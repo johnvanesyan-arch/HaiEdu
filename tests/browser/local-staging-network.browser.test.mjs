@@ -70,3 +70,48 @@ test('a forbidden request arriving after drain still fails final verification',a
   await browser.close();
   assert.throws(()=>guard.verify(),/unexpected_browser_network_destination/);
 });
+
+test('route diagnostics distinguish fetch and fulfillment failures without exposing private details',async()=>{
+  for(const stage of ['fetch','fulfill'])for(const [message,reason]of [
+    ['route.fetch: Timeout 15000ms exceeded','timeout'],
+    ['Target page, context or browser has been closed','context-closed'],
+    ['net::ERR_ABORTED','aborted'],
+    ['socket hang up ECONNRESET','connection-failed'],
+    ['unknown private provider problem','other']
+  ]) {
+    let handler;const context={routeWebSocket:async()=>{},route:async(_pattern,callback)=>{handler=callback;}};
+    const guard=await guardStagingBrowser(context,{frontendOrigin:'http://127.0.0.1:48001',backendOrigin:'http://127.0.0.1:48002'});
+    const secret='do-not-print-local-secret@example.invalid';
+    const failure=()=>{throw Error(message+' '+secret+' Authorization: Bearer '+secret);};
+    const response={status:()=>200};let aborts=0;
+    const route={request:()=>({url:()=>`http://127.0.0.1:48002/functions/v1/${secret}?token=${secret}`,resourceType:()=> 'fetch'}),
+      fetch:async()=>stage==='fetch'?failure():response,fulfill:async()=>stage==='fulfill'?failure():undefined,abort:async()=>{aborts++;}};
+    await handler(route);
+    await assert.rejects(guard.drain(),error=>{
+      const prefix='owned_browser_transport_errors ';
+      const details=JSON.parse(error.message.slice(prefix.length).split('\n')[0]);
+      assert.deepEqual(details,{count:1,first:[{stage,origin:'backend',endpoint:'functions',resourceType:'fetch',reason}]});
+      assert.equal(error.message.includes(secret),false);
+      assert.equal(error.message.includes('Authorization'),false);
+      return true;
+    });
+    assert.equal(aborts,1,'the failed route is still aborted');
+    assert.throws(()=>guard.verify(),/owned_browser_transport_errors/,'failure remains after drain');
+  }
+});
+
+test('route failure details are bounded while the complete failure count is retained',async()=>{
+  let handler;const context={routeWebSocket:async()=>{},route:async(_pattern,callback)=>{handler=callback;}};
+  const guard=await guardStagingBrowser(context,{frontendOrigin:'http://127.0.0.1:48001',backendOrigin:'http://127.0.0.1:48002'});
+  for(let index=0;index<12;index++)await handler({
+    request:()=>({url:()=> 'http://127.0.0.1:48001/owned-static-file',resourceType:()=> 'private-unrecognized-resource-type'}),
+    fetch:async()=>{throw Error('unclassified-private-error');},abort:async()=>{}
+  });
+  await assert.rejects(guard.drain(),error=>{
+    const details=JSON.parse(error.message.slice('owned_browser_transport_errors '.length).split('\n')[0]);
+    assert.equal(details.count,12);assert.equal(details.first.length,8);
+    assert.ok(details.first.every(item=>item.resourceType==='other'&&item.endpoint==='other'&&item.origin==='frontend'));
+    assert.equal(error.message.includes('unclassified-private-error'),false);
+    return true;
+  });
+});

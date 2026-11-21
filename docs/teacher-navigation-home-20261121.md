@@ -62,6 +62,12 @@ Affected production QA: `chapter-ii-pilot-read-acceptance`, `chapter-iii-pilot-r
 
 The 12 canonical checker suites consume either teacher code or shared role CSS; common generated-build paths also match. Chapter II additionally matches the build archive. Performance and loading rollout consume changed runners; the loading rollout retains its existing narrow trigger policy, so it belongs to the affected consumer list even though this diff does not trigger it automatically. There are 14 actual main-push matches and 15 affected consumers in total. The touched usability reads and Teacher Today acceptance follow the new route. Future release verification should select only the affected suites John authorizes; a local pass does not waive the production pause.
 
+## Release preparation — PR524
+
+The owner instructed “Proceed with the release”; [PR524](https://github.com/johnvanesyan-arch/HaiEdu/pull/524) publishes the reviewed candidate. The fresh local full code run passes 1,914/1,914. First exact-head CI at `de02db39` also passes 1,914 code tests, 743 browser tests and institutional concurrency. The database job completed its dashboard, assessment/file and mastery journeys, but its pilot writing/audio journey accumulated two unclassified browser-route transport failures after all interaction assertions printed success. The database and aggregate checks therefore failed; no merge or release is claimed from that run.
+
+Ordinary navigation, AbortController cancellation and cancellation after parsed JSON did not reproduce the guard failure in local native Chromium probes. The guard now reports bounded fixed-enum classifications (operation stage, owned origin category, endpoint category, resource type and reason), excluding raw URLs, headers, request bodies and error text. Every transport failure remains fatal; no timeout, target, cancellation or teardown behavior changed. The five original native network controls and two diagnostic/sanitization checks pass. Exact-head CI must pass before release. This diagnostic addition does not alter the browser build or server bundles.
+
 ## Remaining gates
 
 The broader layout approval is recorded and does not need to be requested again. Owner usability acceptance: not given for this implemented slice; the earlier design approval remains valid.
