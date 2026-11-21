@@ -22,8 +22,15 @@ Deno.serve(async req=>{
   if(url.pathname==='/_local/identity' && req.method==='GET')return result({kind:'owned-local',runId:configuration.runId,sourceCommit:configuration.sourceCommit});
   if(![configuration.anonKey,configuration.serviceKey].includes(req.headers.get('apikey')))return result({error:'local_api_key_required'},401);
   let upstream:string|undefined, service:string|undefined;
+  // Existing-student invitations use the real local Auth mailer. These two
+  // narrowly scoped routes are for unchanged Edge services only: the browser
+  // has neither this private key nor its matching authorization header.
+  const serverIdentity=req.headers.get('apikey')===configuration.serviceKey
+    && req.headers.get('authorization')==='Bearer '+configuration.serviceKey;
   if(/^\/auth\/v1\/(?:token|user|logout|settings|health|\.well-known\/jwks\.json)$/.test(url.pathname)) upstream='http://auth:9999'+url.pathname.slice('/auth/v1'.length)+url.search;
   else if(url.pathname==='/auth/v1/admin/users' && req.headers.get('apikey')===configuration.serviceKey && req.method==='GET') upstream='http://auth:9999/admin/users'+url.search;
+  else if(serverIdentity && req.method==='POST' && url.pathname==='/auth/v1/otp') upstream='http://auth:9999/otp'+url.search;
+  else if(serverIdentity && req.method==='GET' && /^\/auth\/v1\/admin\/users\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(url.pathname)) upstream='http://auth:9999'+url.pathname.slice('/auth/v1'.length)+url.search;
   else if(url.pathname.startsWith('/rest/v1/')) upstream='http://rest:3000'+url.pathname.slice('/rest/v1'.length)+url.search;
   else if(/^\/storage\/v1\/object\/(?:authenticated\/|public\/)?teacher-task-files\/[a-zA-Z0-9_/-]+\.(?:pdf|docx)$/.test(url.pathname)) upstream='http://storage:5000'+url.pathname.slice('/storage/v1'.length)+url.search;
   else if(/^\/storage\/v1\/object\/(?:authenticated\/|public\/)?supplementary-materials\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.pdf$/.test(url.pathname)) upstream='http://storage:5000'+url.pathname.slice('/storage/v1'.length)+url.search;

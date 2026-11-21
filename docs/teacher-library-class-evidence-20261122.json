@@ -73,5 +73,31 @@
     "scripts/teacher-library-class-journey.mjs": "fcd150f06d177e05f3daaf9ad45a9d31d576074454bf9accaab15485bc3547e2",
     "scripts/local-staging-resources.mjs": "d6ccfa101ad54d57fdef6cc38fea247d2f9d44fc76102fdc4ef02f7ce663c624",
     "tests/fixtures/staging_resources.py": "2816d8af26ff24ae54db4987e290214117a009198cd2433070c694e273733761"
+  },
+  "initialCI": {
+    "head": "6a7251e8cf574b7c19ffa7f1b268a9361edb615c",
+    "runId": 44948753458,
+    "unit": {
+      "passed": 1923,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "browser": {
+      "passed": 844,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "codeQL": "passed",
+    "institutionalConcurrency": "passed",
+    "backend": "failed at local email invitation: missing owned gateway Auth routes",
+    "aggregate": "failed",
+    "fixtureCorrection": {
+      "gatewayTargetChecksPassed": 13,
+      "previousGatewayNegativeControl": "failed as expected",
+      "productBackendChanged": false,
+      "exactHeadRerunRequired": true
+    }
   }
 }

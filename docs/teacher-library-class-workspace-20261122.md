@@ -47,6 +47,14 @@ Normal and doubled text mean 100% and 200% root font size in Chromium. Browser z
 
 A [sanitized local receipt](teacher-library-class-evidence-20261122.json) records counts, source hashes and boundaries. Exact-head CI results remain separately attributable.
 
+### First connected CI run and fixture correction
+
+PR531 head `6a7251e8cf574b7c19ffa7f1b268a9361edb615c`, [CI run 44948753458](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44948753458), passed all **1,923 code tests and 844 browser checks**, with zero failures, skips or cancellations in those suites. CodeQL and institutional concurrency also passed. This is the first clean full browser result; the local full-run history above is retained.
+
+The real-provider resource journey stopped at the first local email invitation. Both schools' existing PDF/delivery checks and School A's link revision, student visibility, class tabs and rename had passed. The unchanged invitation service needed two Auth routes missing from the owned staging gateway: sending an existing student's sign-in link and looking up that exact Auth user. The fixture now forwards only `POST /auth/v1/otp` and `GET /auth/v1/admin/users/<UUID>` with both private server headers to local Auth. Browser identities, mismatched credentials, other methods and broader account changes remain refused. Thirteen gateway/target checks pass; the new positive case fails against the prior gateway as expected.
+
+This corrects the isolated test setup, not the application or production service. The invitation case uses an existing fictional account; new-account creation and accepting an invitation are not exercised. The initial backend and aggregate failure remain recorded; the corrected commit must pass the full connected journey and all required CI gates before release.
+
 ## QA currency and release gates
 
 Affected production QA: mobile; teacher feedback; resource assignments; Chapter II–VI; English Units 1–3; Sprint 14 actions; Sprint 14D analytics; teacher performance; teacher-loading rollout (15 suites). Updated drivers use visible tabs/More/confirmations and preserve the existing assertions. Read-only guards permit only the three Sent-list requests within an already inspected exact context; publication, delivery, cancellation, foreign scopes and malformed requests remain refused. Dependency paths and shared fixture locks are retained. Production QA not run (paused by owner).
