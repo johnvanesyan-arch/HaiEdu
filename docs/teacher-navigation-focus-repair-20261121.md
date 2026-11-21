@@ -1,6 +1,6 @@
 # Teacher navigation keyboard focus after resize — 21 November 2026
 
-Status: locally qualified repair on branch `codex/teacher-navigation-resize-focus-20261121`; exact-head CI, specific build-registration approval, merge approval/coordination and verified public delivery remain pending. Product source: `dd0264796091bf53ac207fe2aabb13325304e3ab`. Corrected browser build: `fdbdc70fd0fbb25c9257412879255f144208879cb41b80b93cfb15568a2ca217`. Production QA not run (paused by owner).
+Status: [PR526](https://github.com/johnvanesyan-arch/HaiEdu/pull/526) merged at `f73abe5e1111295d574431f86710951549b97bd2` on 21 November 2026, 16:27:43 UTC. All five checks passed on exact reviewed head `b5d7c79dec226d19819211e41fdd5b068a425cc7`; the reviewed and merged tree is `080ba23f5a74918805c4160ded5bd2c1ea6215b2`. John approved this PR, its exact build registration and release record, and confirmed no competing merger/releaser. Corrected browser build `fdbdc70fd0fbb25c9257412879255f144208879cb41b80b93cfb15568a2ca217` is registered and read back active. All five required merged-source jobs pass (1,914 code tests and 748 browser checks), and independent public static checks verify the intended source/build, all 29 pages and 128 assets on each of the three public addresses. This releases navigation/Home within the stated scope. Production QA not run (paused by owner).
 
 ## Failure and correction
 
@@ -24,23 +24,31 @@ The [sanitized repair receipt](evidence/teacher-navigation-focus-repair-20261121
 | Packaged built-page suite | 35/35 pass; zero failures, skips or cancellations. |
 | Full code suite on unchanged product source `dd026479` | 1,914/1,914 pass; zero failures, skips or cancellations. |
 | Generated artifacts | Teacher bundle parity, web archive parity, typecheck and browser-QA dependency guard pass. Retained archive: 45 releases and 581 assets. Corrected build contains 29 HTML pages and 128 current assets. |
-| Required CI on exact repair head | Pending. Local qualification is not CI or release acceptance. |
-| Merged repair source and main CI | Pending. |
-| Public commit/manifest/all-file verification | Pending. |
+| Required CI on exact repair head | All five jobs pass on `b5d7c79d`, [run44922520020](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44922520020): 1,914 code tests and 748 browser checks. |
+| Merged repair source and main CI | Merged `f73abe5e`, tree equal to reviewed head; all five jobs pass in [run44924702712](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44924702712), including 1,914 code tests and 748 browser checks with no failures, skips or cancellations. |
+| Public commit/manifest/all-file verification | All three addresses pass: exact source before/after, manifest, all 29 pages and 128 assets per address, security/cache/MIME, enforcing CSP and HSTS. [Static receipt](evidence/teacher-navigation-hosted-static-20261121.json). |
 
-The suite counts describe separate verification layers and are not added into a single unique-test total. Earlier main database success remains separate evidence; the repair must still pass the complete required CI on its exact proposed head. Independent source review found no blocker in teacher-only scope, keyboard/pointer behavior, lifecycle behavior or retained assertions.
+The suite counts describe separate verification layers and are not added into a single unique-test total. Earlier main database success remains separate evidence. The repair now passes all five required jobs on its exact reviewed head, including the complete local-provider job; all five required jobs also pass on the merged source. Independent source review found no blocker in teacher-only scope, keyboard/pointer behavior, lifecycle behavior or retained assertions.
 
 Keep both earlier failed runs in the release evidence. PR524's first PR run44914186483 failed on two unclassified pilot writing/audio transport errors; those did not recur after diagnostic-only changes, but their cause remains undiagnosed. The main-branch resize defect is a separate, reproduced and locally repaired issue. Neither earlier failure is relabelled a pass or retrospectively attributed to the other.
 
-## Release hold and registration plan
+## Merge, registration and verified static delivery
 
-Public identity reads on `www.haiedu.am` and `armenian-mastery-platform.vercel.app` still show the preceding source `a3eb5047057e60f46b9f11bf2776ac76c1a092e8`. The PR524 candidate's Vercel READY state does not establish public delivery. No manual promotion/domain change was performed. The navigation/Home release remains on hold until the correction passes the required release gates and public verification.
+The repair is merged, and its required main CI passes. Between 16:39:01.929 and 16:39:22.548 UTC on 21 November, independent public static checks verify source `f73abe5e1111295d574431f86710951549b97bd2` and build `fdbdc70fd0fbb25c9257412879255f144208879cb41b80b93cfb15568a2ca217` on `haiedu.am`, `www.haiedu.am` and `armenian-mastery-platform.vercel.app`. The apex redirects to `www`; the verifier checks source before/after, the exact manifest and all current pages/assets. Security/cache/MIME behavior, enforcing CSP without a report-only header and HSTS pass. Vercel deployment `dpl_FcFuw3goaojuCMbXBVgtnZqdRwZs` has all three aliases; delivery is established by the independent receipts, not READY alone. No manual promotion/domain change was performed.
 
-The owner-approved PR524 browser build `7c1f04640522856036d0cfdde31cec1379850584b8c897fb352dbaf868f8729e` has an active 30-day reporting registration, but has not been verified as served. Its expiry is 21 December 2026, 19:37:37.607636 Asia/Yerevan; the confirmed maintenance reminder is 12 December, 19:37:38. This historical registration and reminder do not cover the corrected build.
+The static check used 480 logical GETs / 727 HTTP GETs including redirects. It read bytes without executing browser scripts, signing in, calling Supabase or dispatching production QA. Earlier observations of preceding source `a3eb5047` remain historical. [Merged CI receipt](evidence/teacher-navigation-main-ci-20261121.json) · [Sanitized static summary](evidence/teacher-navigation-hosted-static-20261121.json).
 
-The corrected build's [registration plan](evidence/teacher-navigation-focus-registration-plan-20261121.json) and [exact SQL statement](evidence/teacher-navigation-focus-registration-20261121.sql) are **prepared, not executed**. The statement upserts only `fdbdc70fd0fbb25c9257412879255f144208879cb41b80b93cfb15568a2ca217` for 30 days, preserving previous registrations and changing no settings, schema, learner data or Edge Function. It needs specific owner approval. After approval, reconfirm the reviewed head, CI and manifest, execute once, read back the exact build and active expiry, then reset and read back the existing reminder for 21 days after the derived registration time in Asia/Yerevan.
+The specifically approved registration statement upserted only corrected build `fdbdc70fd0fbb25c9257412879255f144208879cb41b80b93cfb15568a2ca217` for 30 days. Readback confirms that build and active expiry. No collection setting, schema, learner record or Edge Function changed, and older registrations remain intact.
 
-See the [blocked release record](teacher-navigation-home-release-20261121.md) for the exact prior head/main identities, earlier registration and persistent Vercel-check evidence limits. This repair and record form one reviewable candidate; required exact-head CI, merge approval/coordination, any approved registration and merged-source/public verification precede release closure. This record does not authorize promotion or production-QA dispatch.
+- Derived registration time: **21 November 2026, 20:25:09.244489 Asia/Yerevan**.
+- Saved expiry: **21 December 2026, 20:25:09.244489 Asia/Yerevan**.
+- Existing enabled maintenance reminder reset and read back: **12 December 2026, 20:25:09 Asia/Yerevan**, 21 days after registration.
+
+The catalog has no registration-time column; the receipt derives registration time from the saved expiry minus 30 days. The reminder requests a maintenance review and never renews automatically. [Executed registration receipt](evidence/teacher-navigation-focus-registration-receipt-20261121.json) · [Historical prepared plan](evidence/teacher-navigation-focus-registration-plan-20261121.json) · [Executed SQL](evidence/teacher-navigation-focus-registration-20261121.sql).
+
+PR524's earlier build `7c1f04640522856036d0cfdde31cec1379850584b8c897fb352dbaf868f8729e` remains registered through 21 December, 19:37:37.607636 Asia/Yerevan. It was not verified as served. Its earlier reminder time is superseded by the corrected-build reminder above; the earlier registration is not retroactively evidence for the replacement hash.
+
+The [release record](teacher-navigation-home-release-20261121.md) and [current release checkpoint](evidence/teacher-navigation-final-release-20261121.json) preserve the failed PR524 main check, separate transport failure and persistent Vercel-check evidence limits. Required merged-source CI and actual public-byte receipts now establish the navigation/Home release. This record verifies product source `f73abe5e`; documentation publication and Notion completion are recorded separately in the associated PR and roadmap. No new production-QA dispatch or manual promotion is authorized by this record.
 
 ## Remaining boundaries
 

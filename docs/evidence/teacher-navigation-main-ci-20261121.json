@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "haiedu-required-ci-receipt-v1",
+  "observedAt": "2026-11-21T16:39:41.534631+00:00",
+  "runId": 44924702712,
+  "headSha": "f73abe5e1111295d574431f86710951549b97bd2",
+  "status": "passed",
+  "event": "push",
+  "startedAt": "2026-11-21T16:27:47Z",
+  "updatedAt": "2026-11-21T16:38:18Z",
+  "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44924702712",
+  "jobs": [
+    {
+      "id": 136908136431,
+      "name": "test",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-21T16:27:49Z",
+      "completed_at": "2026-11-21T16:33:16Z"
+    },
+    {
+      "id": 136908136646,
+      "name": "phase3-postgres-17",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-21T16:27:49Z",
+      "completed_at": "2026-11-21T16:36:30Z"
+    },
+    {
+      "id": 136908136659,
+      "name": "role-layout-browser",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-21T16:27:49Z",
+      "completed_at": "2026-11-21T16:38:11Z"
+    },
+    {
+      "id": 136908136670,
+      "name": "institutional-concurrency",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-21T16:27:50Z",
+      "completed_at": "2026-11-21T16:28:12Z"
+    },
+    {
+      "id": 136911019284,
+      "name": "Platform release checks",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-21T16:38:12Z",
+      "completed_at": "2026-11-21T16:38:18Z"
+    }
+  ],
+  "totals": {
+    "test": {
+      "tests": 1914,
+      "pass": 1914,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 309781.059004
+    },
+    "role-layout-browser": {
+      "tests": 748,
+      "pass": 748,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 585138.051293
+    }
+  },
+  "productionQa": "not run (paused by owner)"
+}

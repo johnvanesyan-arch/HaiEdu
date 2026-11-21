@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "haiedu-teacher-navigation-final-release-v1",
+  "status": "merged_ci_and_public_static_verified",
+  "scope": "Teacher navigation and compact Home, including the resize focus correction; no wider teacher-screen, backend or I-2 release.",
+  "pr": 526,
+  "reviewedHead": "b5d7c79dec226d19819211e41fdd5b068a425cc7",
+  "mergedSource": "f73abe5e1111295d574431f86710951549b97bd2",
+  "mergedAt": "2026-11-21T16:27:43Z",
+  "reviewedAndMergedTree": "080ba23f5a74918805c4160ded5bd2c1ea6215b2",
+  "buildId": "fdbdc70fd0fbb25c9257412879255f144208879cb41b80b93cfb15568a2ca217",
+  "reviewedHeadCi": {
+    "runId": 44922520020,
+    "status": "passed",
+    "requiredJobs": 5,
+    "codeTestsPassed": 1914,
+    "browserTestsPassed": 748
+  },
+  "mergedSourceCi": {
+    "runId": 44924702712,
+    "status": "passed",
+    "requiredJobs": 5,
+    "codeTestsPassed": 1914,
+    "browserTestsPassed": 748,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "receipt": "teacher-navigation-main-ci-20261121.json"
+  },
+  "hostedStatic": {
+    "status": "passed",
+    "receipt": "teacher-navigation-hosted-static-20261121.json",
+    "startedAt": "2026-11-21T16:39:01.929Z",
+    "completedAt": "2026-11-21T16:39:22.548Z",
+    "domains": [
+      "https://haiedu.am",
+      "https://www.haiedu.am",
+      "https://armenian-mastery-platform.vercel.app"
+    ],
+    "pagesPerDomain": 29,
+    "assetsPerDomain": 128,
+    "logicalGets": 480,
+    "httpGetsIncludingRedirects": 727,
+    "sourceBeforeAndAfterMatches": true,
+    "allManifestHashesMatch": true,
+    "securityCacheMimeMatches": true,
+    "reportOnlyAbsent": true,
+    "hstsPresent": true,
+    "signIns": 0,
+    "supabaseRequests": 0,
+    "browserExecutions": 0
+  },
+  "vercelCandidate": {
+    "id": "dpl_FcFuw3goaojuCMbXBVgtnZqdRwZs",
+    "state": "READY",
+    "deliveryEstablishedByReady": false,
+    "aliases": [
+      "haiedu.am",
+      "www.haiedu.am",
+      "armenian-mastery-platform.vercel.app"
+    ],
+    "deliveryEvidence": "Independent exact-source public static receipt; not inferred from READY alone."
+  },
+  "registrationReceipt": "teacher-navigation-focus-registration-receipt-20261121.json",
+  "localRepairReceipt": "teacher-navigation-focus-repair-20261121.json",
+  "historicalPr524Receipt": "teacher-navigation-home-release-20261121.json",
+  "retainedFailures": [
+    {
+      "runId": 44914186483,
+      "disposition": "Failed final pilot writing/audio transport guard with two errors; cause undiagnosed; later run passed after diagnostic-only changes."
+    },
+    {
+      "runId": 44920242708,
+      "disposition": "Failed main browser check: keyboard-focused Home outside viewport after native resize. Reproduced on original source and corrected by PR526; historical run remains failed."
+    }
+  ],
+  "productionQa": "Not run; paused by owner",
+  "manualPromotionOrDomainChange": false,
+  "ownerUsabilityAcceptance": "Not given for this implemented slice; broader layout approval remains valid.",
+  "documentationPublication": "Recorded separately by the associated documentation PR after merge; this receipt verifies product source f73abe5e.",
+  "notionSynchronization": "Recorded separately in the source-verified roadmap after the documentation merge.",
+  "laterDocumentationVerification": "A later documentation-only merge may reuse these full static receipts only if all non-documentation trees match; separately verify its source identity, manifest and representative teacher assets on all three public addresses."
+}
