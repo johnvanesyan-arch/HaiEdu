@@ -54,6 +54,8 @@ The ordinary runner records `workingTreeClean: false` because it includes the un
 
 ## Production QA currency
 
+Release preparation found three acceptance-script selectors that matched both the page body and the active section after `data-teacher-view` was added to the body. The Sprint 14 actions and Teacher Today checks now scope those selectors to `#dashboardPanel`. A native regression replays all five affected destinations, verifies unique section selection and confirms that a hidden section cannot pass because its body is visible. The focused suite passes 5/5; the unchanged earlier scripts fail the negative control. No product source or backend assertion changed in this repair.
+
 Production acceptance scripts use stable teacher navigation hooks and open More when necessary. Existing exact-main, designated-fixture, identity, target and cleanup guards remain. The browser QA dependency map is checked locally; no production workflow is dispatched.
 
 Affected production QA: `chapter-ii-pilot-read-acceptance`, `chapter-iii-pilot-read-acceptance`, `chapter-iv-pilot-read-acceptance`, `chapter-v-pilot-read-acceptance`, `chapter-vi-pilot-read-acceptance`, `english-unit1-pilot-read-acceptance`, `english-unit2-pilot-read-acceptance`, `english-unit3-pilot-read-acceptance`, `mobile-browser-qa`, `resource-assignments-acceptance`, `sprint-14-actions-qa`, `sprint-14d-analytics-qa`, `teacher-feedback-acceptance`, `teacher-loading-rollout-acceptance`, and `teacher-performance`.

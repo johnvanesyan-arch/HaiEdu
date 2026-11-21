@@ -1,5 +1,6 @@
 import test, {before, after} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {chromium, expect} from '@playwright/test';
 import {openTeacherNavigation} from '../../scripts/teacher-navigation-qa.mjs';
 
@@ -59,4 +60,33 @@ test('QA rejects ambiguous or unknown destinations instead of silently picking o
   await assert.rejects(openTeacherNavigation(page, 'classes', {timeout: 150}));
   await assert.rejects(openTeacherNavigation(page, 'unknown'), /Unknown teacher navigation target/);
   assert.deepEqual(await page.evaluate(() => ({opened, moreClicks})), {opened: [], moreClicks: 0});
+});
+
+test('production QA view assertions select the section, not the body view marker', async t => {
+  const page = await fixture(t);
+  const scripts = ['sprint-14-actions.mjs', 'teacher-today-acceptance.mjs'];
+  let checked = 0;
+  for (const script of scripts) {
+    const source = await readFile(new URL('../../scripts/' + script, import.meta.url), 'utf8');
+    // Replay the actual selectors without importing acceptance scripts, whose
+    // top-level code can start production QA. Include template-based views.
+    const selectors = [...source.matchAll(/\.locator\((['"`])([^\n]*?\[data-teacher-view=[^\n]*?)\1\)/g)].map(match => match[2]);
+    assert.ok(selectors.length, script + ': expected view assertions');
+    for (const selector of selectors) {
+      const views = selector.includes('${view}') ? ['profile', 'classes', 'archive'] : [selector.match(/data-teacher-view="([^"]+)"/)[1]];
+      for (const view of views) {
+        const actualSelector = selector.replace('${view}', view);
+        await page.setContent(`<body data-teacher-view="${view}"><main id="dashboardPanel"><section data-teacher-view="${view}">Active view</section></main></body>`);
+        const activeView = page.locator(actualSelector);
+        await expect(activeView).toHaveCount(1);
+        await expect(activeView).toBeVisible();
+        assert.equal(await activeView.evaluate(element => element.tagName), 'SECTION');
+        await activeView.evaluate(element => { element.hidden = true; });
+        await expect(activeView).toBeHidden();
+        assert.equal(await page.locator('body').isVisible(), true, 'visible shell cannot pass a hidden-view assertion');
+        checked++;
+      }
+    }
+  }
+  assert.equal(checked, 5, 'Home, profile, classes, archive and review assertions exercised');
 });

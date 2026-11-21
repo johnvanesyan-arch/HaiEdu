@@ -33,7 +33,7 @@ export async function verifyTeacherToday({sides,fixture,check,call,request,pageF
   await queueLink.click();
   await p.waitForURL(url=>url.searchParams.get('view')==='review'&&url.searchParams.get('queue')==='course');
   await p.locator('[data-today-time]').filter({hasText:'Ստուգված է'}).waitFor();
-  check(`${side}: Home queue link opens the real course queue`,await p.locator('[data-teacher-view="review"]').isVisible()&&await p.locator('[data-today-list]').isVisible());
+  check(`${side}: Home queue link opens the real course queue`,await p.locator('#dashboardPanel [data-teacher-view="review"]').isVisible()&&await p.locator('[data-today-list]').isVisible());
   check(`${side}: course queue marks Review as current`,await p.getByTestId('teacher-nav-review').filter({visible:true}).getAttribute('aria-current')==='page');
   check(`${side}: course queue narrow layout does not overflow`,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await p.context().close();

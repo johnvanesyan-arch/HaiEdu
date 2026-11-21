@@ -113,13 +113,13 @@ async function teacherUI(side, entry) {
   check(`${side}: actual rename persists after browser reload`, true);
   stage = `${side}: browser home link`;
   await openTeacherNavigation(page, 'home');
-  await expect(page.locator('[data-teacher-view="home"]')).toBeVisible();
+  await expect(page.locator('#dashboardPanel [data-teacher-view="home"]')).toBeVisible();
   await expect(page.locator('#dashboardPanel')).toBeVisible();
   check(`${side}: teacher home navigation retains authentication`, ['/teacher', '/teacher.html'].includes(new URL(page.url()).pathname));
   for (const view of ['profile', 'classes', 'archive']) {
     stage = `${side}: sidebar ${view}`;
     await openTeacherNavigation(page, view);
-    await expect(page.locator(`[data-teacher-view="${view}"]`)).toBeVisible();
+    await expect(page.locator(`#dashboardPanel [data-teacher-view="${view}"]`)).toBeVisible();
     check(`${side}: sidebar ${view} action`, true);
   }
   await page.goto(`${site}/teacher.html?view=classes`, { waitUntil: 'domcontentloaded' });
