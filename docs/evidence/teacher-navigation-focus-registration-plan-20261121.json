@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "haiedu-client-build-registration-plan-v1",
+  "status": "prepared_not_executed",
+  "productCommit": "dd0264796091bf53ac207fe2aabb13325304e3ab",
+  "buildId": "fdbdc70fd0fbb25c9257412879255f144208879cb41b80b93cfb15568a2ca217",
+  "sqlFile": "teacher-navigation-focus-registration-20261121.sql",
+  "sqlSha256": "4d3ed78bbf08d0bc39d711baf7e4b2fbb0b4e3c94123bd1c695372d0a2bcead9",
+  "scope": "Upsert only this reviewed corrected build with expiry database time plus 30 days; preserve all previous registrations. No setting, schema, learner-data or Edge Function changes.",
+  "approval": "Specific replacement-build registration approval pending; prior 7c1f approval does not cover this hash.",
+  "afterApproval": [
+    "Reconfirm exact reviewed head, CI and manifest",
+    "Execute exact statement once",
+    "Read back exact build,expiry,active flag in a separate query",
+    "Reset existing reminder to derived registration plus 21 days in Asia/Yerevan and read back; retain safeguards"
+  ],
+  "productionQa": "Not run; paused by owner"
+}

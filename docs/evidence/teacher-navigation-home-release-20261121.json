@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "haiedu-teacher-navigation-release-v1",
+  "recordedAt": "2026-11-21T15:52:34Z",
+  "status": "merged_release_verification_failed_repair_pending",
+  "merge": {
+    "pr": 524,
+    "mergedAt": "2026-11-21T15:38:15Z",
+    "reviewedHead": "679d4c185b6df9e718cdbbbe935a71e05286694f",
+    "mergedCommit": "e21ac4ee0a475f4428cfa00d6c53a370f682292c",
+    "baseCommit": "a3eb5047057e60f46b9f11bf2776ac76c1a092e8",
+    "reviewedTree": "fe9bc058ecb6b86f7d302f251e18cfd6248e8b47",
+    "mergedTree": "fe9bc058ecb6b86f7d302f251e18cfd6248e8b47",
+    "treeEqual": true,
+    "ownerReleaseApproval": true,
+    "ownerCoordinationConfirmation": true,
+    "exactBuildRegistrationApproval": true,
+    "preMergeActiveMainRuns": [],
+    "method": "squash",
+    "normalGitDeployment": true,
+    "manualPromotion": false
+  },
+  "reviewedPrCi": {
+    "pr": 524,
+    "head": "679d4c185b6df9e718cdbbbe935a71e05286694f",
+    "base": "a3eb5047057e60f46b9f11bf2776ac76c1a092e8",
+    "runId": 44915187582,
+    "runUrl": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44915187582",
+    "status": "passed",
+    "jobs": [
+      {
+        "id": 136879170185,
+        "name": "institutional-concurrency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 136879170364,
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 136879170453,
+        "name": "phase3-postgres-17",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 136879170521,
+        "name": "role-layout-browser",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 136881925477,
+        "name": "Platform release checks",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "codeTests": {
+      "passed": 1914,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browserTests": {
+      "passed": 745,
+      "failed": 0,
+      "skipped": 0,
+      "logSummary": [
+        "2026-11-21T14:51:31.4942521Z # tests 745",
+        "2026-11-21T14:51:31.4943209Z # pass 745",
+        "2026-11-21T14:51:31.4943481Z # fail 0",
+        "2026-11-21T14:51:31.4943735Z # cancelled 0",
+        "2026-11-21T14:51:31.4944011Z # skipped 0",
+        "2026-11-21T14:51:31.4944545Z # duration_ms 603556.482094"
+      ]
+    },
+    "earlierRun": {
+      "runId": 44914186483,
+      "head": "de02db39210b38788691faf91f5f20cafa4f3ec6",
+      "result": "failed",
+      "cause": "Two unclassified local browser transport errors in pilot-activities. Did not recur after diagnostic-only change; root cause not claimed fixed. All original failure gates retained."
+    },
+    "mainUnchanged": true,
+    "activeMainWorkflowsAtReview": [],
+    "releaseApproval": "User said Proceed with the release",
+    "productionQaRun": false,
+    "evidenceStage": "Reviewed PR524 head before merge; approval and registration subsequently completed."
+  },
+  "mergedSourceCi": {
+    "id": 44920242708,
+    "head_sha": "e21ac4ee0a475f4428cfa00d6c53a370f682292c",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "html_url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44920242708",
+    "run_started_at": "2026-11-21T15:38:17Z",
+    "updated_at": "2026-11-21T15:47:46Z",
+    "jobs": [
+      {
+        "id": 136894482456,
+        "name": "role-layout-browser",
+        "status": "completed",
+        "conclusion": "failure",
+        "current": []
+      },
+      {
+        "id": 136894482674,
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success",
+        "current": []
+      },
+      {
+        "id": 136894482700,
+        "name": "phase3-postgres-17",
+        "status": "completed",
+        "conclusion": "success",
+        "current": []
+      },
+      {
+        "id": 136894482702,
+        "name": "institutional-concurrency",
+        "status": "completed",
+        "conclusion": "success",
+        "current": []
+      },
+      {
+        "id": 136896965338,
+        "name": "Platform release checks",
+        "status": "completed",
+        "conclusion": "failure",
+        "current": []
+      }
+    ]
+  },
+  "mergedSourceTests": {
+    "code": {
+      "jobId": 136894482674,
+      "tests": 1914,
+      "passed": 1914,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "logSummary": [
+        "2026-11-21T15:45:24.3131295Z # tests 1914",
+        "2026-11-21T15:45:24.3131668Z # pass 1914",
+        "2026-11-21T15:45:24.3131851Z # fail 0",
+        "2026-11-21T15:45:24.3132042Z # cancelled 0",
+        "2026-11-21T15:45:24.3132234Z # skipped 0",
+        "2026-11-21T15:45:24.3132628Z # duration_ms 410320.296518"
+      ]
+    },
+    "browser": {
+      "jobId": 136894482456,
+      "tests": 745,
+      "passed": 744,
+      "failed": 1,
+      "skipped": 0,
+      "cancelled": 0,
+      "case": "Forest staff teacher.html: role layout, compact account/logout, text enlargement and keyboard",
+      "failure": "Keyboard-focused Home outside viewport at width360,text100%; top-96,bottom-40."
+    }
+  },
+  "confirmedDefect": {
+    "scope": "Teacher navigation presentation only",
+    "trigger": "Native viewport resize from 390 to 360 px while primary navigation is keyboard-focused and the document is scrolled",
+    "effect": "Focused Home moves above viewport without focus changing",
+    "status": "Reproduced and locally repaired in dd026479; see teacher-navigation-focus-repair-20261121.json. Hosted release remains pending."
+  },
+  "publicIdentityRead": {
+    "scope": "Release metadata only; no full manifest/asset/header verification claimed",
+    "origins": [
+      "https://haiedu.am",
+      "https://www.haiedu.am",
+      "https://armenian-mastery-platform.vercel.app"
+    ],
+    "observedCommit": "a3eb5047057e60f46b9f11bf2776ac76c1a092e8",
+    "candidateServed": false,
+    "apexRedirectsToWww": true
+  },
+  "registration": {
+    "receipt": "teacher-navigation-home-reporting-registration-20261121.json",
+    "build": "7c1f04640522856036d0cfdde31cec1379850584b8c897fb352dbaf868f8729e",
+    "active": true,
+    "servedBuildClaimed": false,
+    "replacementBuildApprovalGranted": false
+  },
+  "hosting": {
+    "deploymentId": "dpl_5LUz5TW6Bm7sL8vJHzVeMpDL3AD4",
+    "state": "READY",
+    "publicAliasesAssigned": false,
+    "manualPromotion": false,
+    "settingsChanged": false,
+    "persistentCheckEvidence": "vercel-deployment-check-verification-20261020.json",
+    "freshSettingsAttestation": false
+  },
+  "productionQa": {
+    "run": false,
+    "reason": "paused by owner"
+  },
+  "boundaries": {
+    "productionSignIns": 0,
+    "hostedBackendJourneys": 0,
+    "schemaChanges": 0,
+    "edgeDeployments": 0,
+    "assessmentRuleChanges": 0,
+    "unreleasedI2Activated": false
+  },
+  "ownerUsabilityAcceptance": "Not given for this implemented navigation/Home slice; layout approval remains valid."
+}
