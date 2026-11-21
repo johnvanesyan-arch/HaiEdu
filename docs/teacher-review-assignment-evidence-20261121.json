@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-21",
+  "scope": "Teacher Review, Assign, My tasks and Sent; local candidate qualification",
+  "baseCommit": "7fec9cb5d6b1f1beb9a153591a6b64e43fe58866",
+  "productionTouched": false,
+  "productionQa": "not run (paused by owner)",
+  "finalBuildId": "855e3388eb48e4a7ddd943ee40b6bb82e73e52e31e69b673bdd3bb216dd58e0c",
+  "tests": {
+    "fullCode": {
+      "passed": 1915,
+      "failed": 0
+    },
+    "fullBrowserBeforeTestLocatorUpdates": {
+      "passed": 789,
+      "failed": 2,
+      "total": 791
+    },
+    "affectedTodayAndForestSuitesAfterLocatorUpdates": {
+      "passed": 29,
+      "failed": 0
+    },
+    "sentFinalIncludingDateRegression": {
+      "passed": 18,
+      "failed": 0
+    },
+    "finalBuildAndStagingTargetCases": {
+      "passed": 14,
+      "failed": 0
+    }
+  },
+  "backend": {
+    "status": "PASS",
+    "scope": "Native teacher Assign/My tasks/Sent/Review and learner text response journeys on disposable local providers",
+    "browserBuildId": "5871bfa53800a03113910984b5094b3d08793c6ab11adb8457423f0c28d4c1a3",
+    "candidateBuildId": "410f891306671d2981abcf005f40f862a11c7e23a7f9f2be7b3362cb892d2250",
+    "sourceHashesUnchanged": true,
+    "browserChecksPassed": 15,
+    "checks": [
+      "owned target identity and separate browser build verified before sign-in",
+      "A teacher: native My tasks save/reload, selected-recipient send, Sent record and foreign-context refusal",
+      "A teacher: native Assign course delivery; independently loaded course/custom Sent groups",
+      "B teacher: native My tasks save/reload, selected-recipient send, Sent record and foreign-context refusal",
+      "B teacher: native Assign course delivery; independently loaded course/custom Sent groups",
+      "A student: native custom and course submissions; foreign task refused",
+      "B student: native custom and course submissions; foreign task refused",
+      "A teacher: all-class Review contains pending course writing only",
+      "A teacher: Sent-to-scoped custom Review, saved feedback, publication and reviewed filter",
+      "A teacher: Sent-to-scoped course Review and native return for revision",
+      "B teacher: all-class Review contains pending course writing only",
+      "B teacher: Sent-to-scoped custom Review, saved feedback, publication and reviewed filter",
+      "B teacher: Sent-to-scoped course Review and native return for revision",
+      "A student: own published custom feedback and returned course work visible",
+      "B student: own published custom feedback and returned course work visible"
+    ],
+    "actualSignedInAccounts": 4,
+    "fixtureSchools": 2,
+    "fixtureSubjects": 2,
+    "databaseCounts": {
+      "auth.sessions": 0,
+      "teacher_task_drafts": 2,
+      "teacher_task_deliveries": 2,
+      "teacher_task_submissions": 2,
+      "teacher_task_reviews": 2,
+      "writing_assignments": 2,
+      "written_work": 2,
+      "written_submissions": 2,
+      "written_reviews": 2,
+      "learning_sessions": 0,
+      "attempts": 0,
+      "private.actor_rate_buckets": 0
+    },
+    "browserShutdownVerified": true,
+    "browserNetworkRefusals": 0,
+    "storageHttpRequests": 0,
+    "ownedCleanupVerified": true,
+    "capacityScope": "Authentic Storage bootstrap schema/status/zero objects verified; only owned unused Storage and mail providers removed before text journey. No Storage acceptance claim. Auth/PostgREST/PostgreSQL/Edge remained real. Gateway counter negative control verified zero journey Storage requests.",
+    "limitations": [
+      "Synthetic isolated data; no production or hosted test acceptance.",
+      "Text authoring and review only; materials/files not exercised through the connected stack.",
+      "Read-only school-admin role not part of this journey.",
+      "No owner usability acceptance."
+    ]
+  },
+  "postBackendChange": "Sent date renderer replaced its private Intl formatter with existing teacherDate. All 18 Sent cases pass; the new date case fails against previous source. Backend runtime and contracts are unchanged. No repeated Auth journey is claimed.",
+  "visual": {
+    "before": 40,
+    "prototypeReferences": 16,
+    "afterCombinations": 56,
+    "freshActualPageCapturesAfterLazyBundleAdjustment": 20,
+    "boundary": "Mixed actual-page and component evidence. Four Sent component screenshots predate the date-only repair. Chromium with 100%/200% root text, not browser zoom. No Safari, real-device or screen-reader claim."
+  },
+  "unexercised": [
+    "Hosted authenticated acceptance",
+    "Production QA",
+    "Connected materials/files and school-admin journey",
+    "Owner usability acceptance"
+  ],
+  "evidenceHashes": {
+    "unit-tests-final.log": "7fb33c98860b7889e0d96e66786116ba7e64730159b189332220dbbb1757b68a",
+    "browser-full.log": "f57327cf817c41c4d0684fc5bef03a0fb6b136d4069965a799c93fd30574c656",
+    "today-forest-final.log": "83c5807bc122414eddec511a5c8f55e07eefc3d674d2e8ae1d78eb687b9906f2",
+    "teacher-sent-shared-date-final.log": "7b6e7bac129ed52fecd6a49beadd50729d78eddef15dedbc7d1f79e69005a530",
+    "teacher-sent-shared-date-negative.log": "ec5ca854d2490c46bdb187a18518f2c9894c5eeb0d23497ade60d4ee0eacb4b5",
+    "final-build-staging-tests.log": "f3f146493d35624bc0d7bfbf4dccf9354279640d4ee7ff76285584d9d82ba5d3",
+    "final-static-checks.log": "1c59059b27f70bfb83fc77e22c3b6abb4b7d38ac19dc710f955d13bcd9d68bd1",
+    "final-archive-check.log": "e3073ee573be1b6bcc888050cd323c94accad732e4ba07f00d17124ce4b7a903",
+    "qa-triggers.log": "47cd63c6fb6b871e17ca2c5efaa467b822478ddba05efb8aab09e16ccb346d5c",
+    "AFTER-AUDIT.md": "1885ad8a13808969b0c4cbbe7ab5676013890ec95a508d6692d271954ab764a0",
+    "after/combined-receipt.json": "00b9a58de0cb5dd91ffb2dd77ffc00294067d162a72a0d396d56d94105fe2b87",
+    "negative-canonical-route.log": "6f7b7edd2da3ba04d236a706603b87c07400f2fda0bcda4ca6112b39c8a9dc1c",
+    "negative-pending-feedback.log": "b384e9b61a0645dbc89a73a6e6d830b346cd8197b60ea327eb3eecb501575c22",
+    "negative-hidden-toolbar.log": "981045a86087738571111ed15637113af1ad1aa1315090df4c41db712327ad1f",
+    "prebuilt-lazy-negative.log": "4e73f328f77c1b49261f0536b4bdbe12ca0dc057eee89f11b65138e6777a15b4",
+    "backend/connected-handoff.json": "b25a226e21767b84f6eed88d291a7c332f56a392fd2535f15e8f7bb9273f2220",
+    "backend/final-frozen/result.json": "334cb490003a18885d658d2bf83a2e818e0a7ed18a7e4c95821d3bf4b48fc499",
+    "backend/final-frozen/capacity-profile.json": "a5fc3fd34a86f067ca03dc4d1e2eaf5aa591e70b480fc2d863de2f8046c111ff",
+    "backend/prior-attempts.json": "27d3a65688f4c4d41385ae15306e49dfb8a11292fc5eb690936f3fe521755d1b"
+  }
+}

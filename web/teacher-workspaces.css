@@ -1,0 +1,267 @@
+/* School teacher Review / Assign / My tasks / Sent. Keep these rules inside
+   the new workspace roots; the released class roster and student panel have
+   their own layout and evidence styles. */
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  color: var(--forest-ink);
+  overflow-wrap: anywhere;
+}
+
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) :is(section, article, fieldset, .wa-heading, .wa-actions, .row, [data-assignment-workspace]) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) :is(button, select, input:not([type="checkbox"]):not([type="radio"]), textarea) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  font: inherit;
+}
+
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) :is(button, select, input:not([type="checkbox"]):not([type="radio"])) {
+  min-block-size: 44px;
+}
+
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) :focus-visible {
+  outline: 3px solid var(--forest-focus);
+  outline-offset: 3px;
+}
+
+/* Native hidden state takes precedence over grid/flex presentation. */
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) [hidden] {
+  display: none !important;
+}
+
+.teacher-assignment-choice,
+.teacher-material-choice > [data-material-catalog] {
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border-color: var(--forest-divider);
+  background: var(--forest-surface);
+}
+
+.teacher-assignment-choice > h2,
+.teacher-material-choice .wa-heading > h2 {
+  margin-block-start: 0;
+  font-size: 1.4rem;
+  line-height: 1.45;
+}
+
+.teacher-assignment-kinds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.teacher-assignment-area .teacher-assignment-kinds > .teacher-assignment-kind {
+  display: grid;
+  align-content: start;
+  gap: .6rem;
+  inline-size: 100%;
+  padding: 1rem;
+  text-align: start;
+  border: 2px solid var(--forest-control);
+  border-radius: 1rem;
+  background: var(--forest-canvas);
+  color: var(--forest-ink);
+}
+
+.teacher-assignment-kind > :is(strong, span) {
+  min-inline-size: 0;
+}
+
+.teacher-assignment-kind > span {
+  font-size: .95em;
+  font-weight: 400;
+  color: var(--forest-muted);
+}
+
+.teacher-assignment-kinds > .teacher-assignment-kind:hover,
+.teacher-assignment-kinds > .teacher-assignment-kind[aria-pressed="true"] {
+  border-color: var(--forest-accent);
+  background: var(--forest-selected);
+  color: var(--forest-ink);
+}
+
+.teacher-assignment-kinds > .teacher-assignment-kind[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--forest-accent);
+}
+
+.teacher-assignment-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-block: 0 1rem;
+}
+
+/* Existing assignment controllers keep their actions and data. Explicit
+   shrinkable tracks prevent a long Armenian title or action from expanding
+   the catalogue or draft cards at enlarged text sizes. */
+:is(.teacher-assignment-area, .teacher-sent-work, #teacherReviewRoot) .wa-panel {
+  inline-size: 100%;
+  max-inline-size: 58rem;
+}
+
+:is(.teacher-assignment-area, .teacher-sent-work, #teacherReviewRoot) :is(.wa-tasks, .written-list) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:is(.teacher-assignment-area, .teacher-sent-work, #teacherReviewRoot) :is(.wa-tasks > article, .wa-history-item, .written-list > article) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) :is(.wa-heading, .wa-actions, .row) > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) :is(summary, .wa-audience label, .wa-roster label, .wa-history-filter) {
+  min-block-size: 44px;
+  box-sizing: border-box;
+}
+
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) summary {
+  padding-block: .65rem;
+  cursor: pointer;
+}
+
+.teacher-review-picker {
+  min-inline-size: 0;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border-color: var(--forest-divider);
+  background: var(--forest-surface);
+}
+
+/* The shared .wa-actions rule otherwise overrides the native hidden state on
+   the sibling kind selector in Assign, My tasks and Sent. */
+[data-role-workspace="teacher"] [data-review-kind][hidden] {
+  display: none !important;
+}
+
+.teacher-review-picker .teacher-review-controls {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: end;
+}
+
+.teacher-review-picker .teacher-review-controls :is(label, select) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.teacher-review-picker .teacher-review-controls select {
+  inline-size: 100%;
+  min-block-size: 44px;
+  box-sizing: border-box;
+  font: inherit;
+}
+
+.teacher-review-picker > .row {
+  align-items: center;
+}
+
+.teacher-review-picker > .row > a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding-block: .5rem;
+  box-sizing: border-box;
+  color: var(--forest-accent);
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+
+#teacherReviewRoot [data-review-kind]:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-block: 1rem;
+}
+
+#teacherReviewRoot [data-review-kind] button[aria-pressed="true"],
+.teacher-sent-work [data-sent-state][aria-pressed="true"],
+.teacher-sent-work [data-sent-state][aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--forest-accent);
+  color: #fff;
+  border-color: var(--forest-accent);
+}
+
+.teacher-material-choice [data-material-list] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-block: 1rem;
+}
+
+.teacher-material-card {
+  padding: clamp(.75rem, 2vw, 1.25rem);
+  border-color: var(--forest-divider);
+  background: var(--forest-canvas);
+}
+
+.teacher-material-card > h3 {
+  margin-block-start: 0;
+  font-size: 1.15rem;
+}
+
+.teacher-material-card > .wa-actions {
+  margin-block-end: 0;
+}
+
+/* The learner card is reused without importing the student page's entire
+   skin. Its decorative button icon still needs the shared compact size. */
+.teacher-material-choice .resource-card-body button > .student-icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  flex: 0 0 1.25rem;
+}
+
+.teacher-material-choice .learner-preview-dialog button {
+  margin-inline: 0;
+}
+
+.teacher-sent-work [data-sent-kind] {
+  margin-block: 1.25rem;
+  margin-inline: 0;
+  max-inline-size: none;
+  border-color: var(--forest-divider);
+}
+
+.teacher-sent-work [data-sent-kind] > h3 {
+  margin-block-start: 0;
+}
+
+.teacher-sent-work [data-sent-list] > .wa-student-task {
+  padding-block: 1rem;
+  border-block-start: 1px solid var(--forest-divider);
+}
+
+.teacher-sent-work [data-sent-list] > .wa-student-task > h4 {
+  margin-block-start: 0;
+}
+
+.teacher-sent-work [data-sent-detail] > [data-sent-back] {
+  margin-block-end: 1rem;
+}
+
+@media (max-width: 40rem) {
+  .teacher-assignment-toolbar > button,
+  .teacher-assignment-choice > [data-assignment-continue] {
+    inline-size: 100%;
+  }
+
+  .teacher-review-picker .teacher-review-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

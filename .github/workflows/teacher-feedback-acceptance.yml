@@ -112,6 +112,9 @@ on:
       - web/teacher-today.mjs
       - web/teacher.css
       - web/teacher.html
+      - web/teacher-workspaces.css
+      - web/supplementary-resources.css
+      - web/resource-assignments.css
       - web/teacher-class-handoff.mjs
       - web/teacher.js
       - web/tokens.css

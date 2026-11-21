@@ -11,6 +11,7 @@ import {execFileSync} from 'node:child_process';
 import {runAssessmentFilesJourney} from './local-staging-assessment-files.mjs';
 import {runResourceJourney} from './local-staging-resources.mjs';
 import {runPilotJourney} from './local-staging-pilot.mjs';
+import {runTeacherWorkspacesJourney} from './local-staging-teacher-workspaces.mjs';
 import {runMasteryJourney} from './local-staging-mastery.mjs';
 import {dashboardReady,dashboardInteraction,dashboardSignedOut,dashboardScreenshots,dashboardLateLogout} from './local-staging-dashboard-checks.mjs';
 import {buildWebAssets,digest} from './build-web-assets.mjs';
@@ -25,7 +26,8 @@ const fixture=JSON.parse(await readFile(process.argv[2],'utf8'));
 loopbackOrigin(fixture.backendOrigin);
 assert.match(fixture.runId,/^[a-f0-9]{24}$/);
 assert.match(fixture.sourceCommit,/^[a-f0-9]{40}$/);
-assert.ok(['two-school-dashboards-v2','two-school-assessment-files-v3','two-school-mastery-v4','two-school-pilot-v5','two-school-resources-v6','two-school-client-failures-v7'].includes(fixture.fixtureVersion));
+assert.ok(['two-school-dashboards-v2','two-school-assessment-files-v3','two-school-mastery-v4','two-school-pilot-v5','two-school-resources-v6','two-school-client-failures-v7','two-school-teacher-workspaces-v8'].includes(fixture.fixtureVersion));
+const teacherWorkspacesJourney=fixture.fixtureVersion==='two-school-teacher-workspaces-v8';
 const clientFailureJourney=fixture.fixtureVersion==='two-school-client-failures-v7';
 const resourceJourney=fixture.fixtureVersion==='two-school-resources-v6';
 assert.equal(fixture.accounts.length,clientFailureJourney?8:resourceJourney?10:6);
@@ -104,7 +106,9 @@ try {
   });
   });
   const page=await context.newPage();
-  if(clientFailureJourney){
+  if(teacherWorkspacesJourney){
+    await runTeacherWorkspacesJourney({page,fixture,target,check,diagnostics});
+  } else if(clientFailureJourney){
     await runClientFailureJourney({page,fixture,target,manifest,check});
   } else if(resourceJourney) {
     await runResourceJourney({page,fixture,target,check,diagnostics});
@@ -213,6 +217,7 @@ try {
   result={passed:true,buildId:manifest.buildId,
     checks,accounts:fixture.accounts.length,schools:2,subjects:2,browserNetworkRefusals:blocked.length,
     boundary:clientFailureJourney?'Five real local sign-in roles, authenticated Edge collector and private database; controlled page failures and notification candidates only. No production or real GitHub notification.':resourceJourney?'Real local resource creation, private PDF delivery, selected and class assignment, cancellation, withdrawal and recipient isolation through unchanged pages/services. No hosted or production acceptance claim.':fixture.fixtureVersion==='two-school-pilot-v5'?'Real local native writing assignment, draft, revision, grading and protected audio playback in two fictional schools. No hosted, content, capacity or production acceptance claim.':fixture.fixtureVersion==='two-school-mastery-v4'?'Real local sign-in and native selected-response Mastery/Chapter Review lifecycle, with two fictional schools and unchanged services. No hosted, capacity, content or production acceptance claim.':fixture.fixtureVersion==='two-school-assessment-files-v3'?'Real local sign-in, native assessment completion and private file/student submission/teacher review through unchanged services in two fictional schools. No hosted or production acceptance claim.':'Real local sign-in, unmodified dashboard documents and services for two fictional schools; same-browser account switching and UI logout. Synthetic navigation curriculum only; no assessment, file, hosted or production acceptance claim.'};
+  if(teacherWorkspacesJourney){result.fixtureAccounts=fixture.accounts.length;result.accounts=4;result.boundary='Real local full teacher documents: native scoped custom authoring, course/custom delivery, Sent and Review; native learner text submission/feedback, two synthetic schools. Storage unexercised; no hosted or production acceptance.';}
 } catch(error) {failure=error;}
 finally {
   for(const cleanup of [()=>network?.drain(),()=>browser?.close(),()=>network?.verify(),()=>server?.close(),()=>rm(temporary,{recursive:true,force:true})]) {

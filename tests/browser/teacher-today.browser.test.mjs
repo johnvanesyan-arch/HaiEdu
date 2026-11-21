@@ -120,7 +120,12 @@ test('Today opens exact work directly, reloads context, reviews and advances acr
  assert.equal(new URL(p.url()).searchParams.get('queue'),'course');
  assert.equal(new URL(p.url()).searchParams.get('queueAssignment'),id(351));
  await p.reload();await expect(summary(p)).toContainText('ընտրված դասարանում');
- await p.locator('[data-today-all]').click();await expect(summary(p)).toContainText('բոլոր ակտիվ');
+ // Embedded Review uses its shared class picker for the all-active scope;
+ // the legacy Today-only button is deliberately hidden in this surface.
+ await p.locator('[data-review-class]').selectOption('');await expect(summary(p)).toContainText('բոլոր ակտիվ');
+ const unfiltered=new URL(p.url());assert.equal(unfiltered.searchParams.get('view'),'review');assert.equal(unfiltered.searchParams.get('queue'),'course');
+ assert.equal(unfiltered.searchParams.has('queueAssignment'),false);assert.equal(unfiltered.searchParams.has('class'),false);
+ assert.equal((await calls(p,'get-teacher-workspace')).at(-1).body.assignmentId,undefined);
  assert.deepEqual(errors,[]);
 });
 

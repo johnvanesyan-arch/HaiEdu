@@ -15,6 +15,7 @@ export function mountWrittenWork({root,supabase,context,actorId,teacher=false,is
  const $=s=>root.querySelector(s);
  const message=(text,bad=false)=>{const el=$('[data-writing-message]');if(current()&&el){el.textContent=text;el.classList.toggle('written-error',bad);}};
  const dirty=()=>Boolean(!teacher&&(pendingSubmission||busy||conflict||($('[data-writing-text]')&&$('[data-writing-text]').value!==savedText)))||teacherDirty||Boolean(teacher&&feedbackEditor.hasUnsaved?.());
+ const canLeave=()=>{if(teacher&&feedbackEditor.isPending?.()){message('Նախ ստուգեք գնահատականի ուղարկման կարգավիճակը։',true);return false;}return !dirty()||window.confirm('Չպահպանված գնահատականը չեղարկե՞լ։');};
  const unload=e=>{if(current()&&(dirty()||saving||busy)){e.preventDefault();e.returnValue='';}};
  window.addEventListener('beforeunload',unload);
  async function api(action,payload={}) {
@@ -28,7 +29,7 @@ export function mountWrittenWork({root,supabase,context,actorId,teacher=false,is
  function shell(content){feedbackEditor();feedbackEditor=()=>{};root.innerHTML=`<section class="card written-work"><h2>${teacher?'Գրավոր աշխատանքների ստուգում':'Գրավոր աշխատանքներ'}</h2><p data-writing-message role="status" aria-live="polite"></p><p class="subtle" data-writing-scope>Գրավոր աշխատանքի գնահատականը ներկայացվում է առանձին։ Այն չի գումարվում ավտոմատ ստուգարքի միավորներին և չի որոշում դրա արդյունքը։</p>${content}</section>`;}
  async function list(){
   if(!(await flush()))return;
-  if(teacher&&feedbackEditor.hasUnsaved?.()&&!window.confirm('Չպահպանված գնահատականը չեղարկե՞լ։'))return;
+  if(teacher&&!canLeave())return;
   teacherDirty=false;feedbackInitial=null;model=null;const request=++sequence;shell('<p>Բեռնվում է…</p>');
   try{const data=await api(teacher?'queue':'tasks',teacher?{state,offset}:{});if(!current()||request!==sequence)return;
    if(teacher){const rows=data.queue.slice(0,50);shell(`${stateButtons?`<div class="written-state-filters" role="group" aria-label="Աշխատանքների կարգավիճակ">${[['submitted','Սպասում են ստուգման'],['changes_requested','Վերադարձված են'],['reviewed','Ստուգված են'],['all','Բոլորը']].map(([v,l])=>`<button type="button" class="ghost" data-writing-state="${v}" aria-pressed="${state===v}">${l}</button>`).join('')}</div>`:`<label>Ցուցադրել <select data-writing-filter>${[['submitted','Սպասում են ստուգման'],['changes_requested','Վերադարձված են'],['reviewed','Ստուգված են'],['all','Բոլորը']].map(([v,l])=>`<option value="${v}"${state===v?' selected':''}>${l}</option>`).join('')}</select></label>`}${data.readOnly?'<p>Արխիվ․ աշխատանքները հասանելի են միայն դիտման համար։</p>':''}<div class="written-list">${rows.map(r=>`<article><div><strong>${esc(r.studentName)}</strong><p>${esc(r.taskTitle)} · ${labels[r.state]}</p></div><button type="button" data-writing-open="${esc(r.id)}">Բացել</button></article>`).join('')||'<p>Այս բաժնում աշխատանքներ չկան։</p>'}</div><div class="row"><button type="button" class="ghost" data-writing-prev${offset===0?' disabled':''}>Նախորդը</button><button type="button" class="ghost" data-writing-next${data.queue.length<=50?' disabled':''}>Հաջորդը</button><button type="button" class="ghost" data-writing-refresh>Թարմացնել</button></div>`);
@@ -125,7 +126,7 @@ export function mountWrittenWork({root,supabase,context,actorId,teacher=false,is
   }catch(e){if(current()&&request===sequence){if(isRateBudgetRefusal(e)){pendingSubmission=null;message(rateLimitMessage(e),true);controls();return;}if(pendingSubmission){busy=false;await recoverSubmission();}else{message((rateLimitMessage(e) ?? (e.message)),true);controls();}}}
   finally{busy=false;controls();}
  }
- const navigate=async e=>{const link=e.target.closest?.('a[href]');if(!current()||teacher||!link||(!dirty()&&!saving)||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||link.target==='_blank')return;e.preventDefault();e.stopImmediatePropagation();if(await flush())location.assign(link.href);};
+ const navigate=async e=>{const link=e.target.closest?.('a[href]');if(!current()||!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||link.target==='_blank'||link.hasAttribute('download'))return;if(teacher){if(feedbackEditor.isPending?.()){e.preventDefault();e.stopImmediatePropagation();message('Նախ ստուգեք գնահատականի ուղարկման կարգավիճակը։',true);}return;}if(!dirty()&&!saving)return;e.preventDefault();e.stopImmediatePropagation();if(await flush())location.assign(link.href);};
  document.addEventListener('click',navigate,true);
  const beforeSignOut=e=>{if(!current())return;if(!teacher)e.detail.waitUntil(flush());else if(feedbackEditor.isPending?.()){e.preventDefault();message('Նախ ստուգեք գնահատականի ուղարկման կարգավիճակը։',true);}};
  document.addEventListener('haiedu-before-signout',beforeSignOut);
@@ -133,5 +134,5 @@ export function mountWrittenWork({root,supabase,context,actorId,teacher=false,is
  const dispose=()=>{if(!alive)return;alive=false;feedbackEditor();feedbackInitial=null;pendingSubmission=null;authSubscription?.unsubscribe?.();sequence++;clearTimeout(timer);window.removeEventListener('beforeunload',unload);document.removeEventListener('click',navigate,true);document.removeEventListener('haiedu-before-signout',beforeSignOut);root.replaceChildren();model=null;savedText='';};
  authSubscription=supabase.auth?.onAuthStateChange?.((_event,session)=>{if(!session||session.user?.id!==actorId)dispose();})?.data?.subscription;
  if(!alive)authSubscription?.unsubscribe?.();
- dispose.flush=()=>flush();dispose.hasUnsaved=dirty;return dispose;
+ dispose.flush=()=>flush();dispose.hasUnsaved=dirty;dispose.canLeave=canLeave;return dispose;
 }

@@ -4,12 +4,12 @@ import {escapeHtml as esc} from './learning-navigation.mjs';
 import {mountTeacherTaskEditor} from './teacher-task-editor.mjs';
 
 // Copies are private saved drafts. Reuse never copies learner work or feedback.
-export function mountTeacherTaskDraftWorkspace({root,client,context,actorId,onClose=()=>{},isCurrent=()=>true}){
+export function mountTeacherTaskDraftWorkspace({root,client,context,actorId,onClose=()=>{},isCurrent=()=>true,heading='Իմ սևագրերը',closeLabel='Դասընթացի գրավորները'}){
  let alive=true,invalid=false,epoch=0,busy=false,editor=null,rows=[],offset=0,retry=null,pendingCopy=null;
  const ctx=Object.fromEntries(['assignmentId','curriculumReleaseId','unitId'].map(k=>[k,context[k]]));
  const current=()=>alive&&!invalid&&isCurrent()&&root.isConnected,$=s=>root.querySelector(s);
  const canLeave=()=>{if(pendingCopy){message('Նախ ստուգեք պատճենի պահպանման հաստատումը։',true);return false;}return editor?.canLeave?.()??true;};
- function shell(){root.innerHTML='<section class="card wa-panel"><div class="wa-heading"><h2>Իմ սևագրերը</h2><button type="button" class="ghost" data-drafts-close>Դասընթացի գրավորները</button></div><p>Սևագրերը տեսնում եք միայն դուք։ Պահպանումը առաջադրանք չի ուղարկում աշակերտներին։</p><p data-drafts-status role="status" aria-live="polite" tabindex="-1"></p><div data-drafts-list></div></section><div data-drafts-editor></div>';}
+ function shell(){root.innerHTML='<section class="card wa-panel"><div class="wa-heading"><h2>'+esc(heading)+'</h2><button type="button" class="ghost" data-drafts-close>'+esc(closeLabel)+'</button></div><p>Սևագրերը տեսնում եք միայն դուք։ Պահպանումը առաջադրանք չի ուղարկում աշակերտներին։</p><p data-drafts-status role="status" aria-live="polite" tabindex="-1"></p><div data-drafts-list></div></section><div data-drafts-editor></div>';}
  const message=(v,bad=false)=>{if(current()){$('[data-drafts-status]').textContent=v;$('[data-drafts-status]').classList.toggle('bad',bad);}};
  const lock=()=>{if(current()){if(busy)root.setAttribute('aria-busy','true');else root.removeAttribute('aria-busy');root.querySelectorAll('button').forEach(b=>{b.disabled=busy||Boolean(pendingCopy)&&!b.hasAttribute('data-drafts-retry');});}};
  async function read(action,payload,done){

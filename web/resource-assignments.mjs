@@ -18,22 +18,24 @@ const errors={
 const errorText=e=>rateLimitMessage(e)||errors[e.message]||'Կապը խափանվել է։ Փորձեք նորից։';
 const scopeText=c=>[c.subjectNameHy??c.subjectName,c.gradeLabelHy,c.unitTitleHy??c.unitTitle,c.className,c.schoolName,c.academicYearLabel].filter(Boolean).join(' · ');
 const exactContext=c=>Object.fromEntries(['assignmentId','enrollmentId','curriculumReleaseId','unitId'].filter(k=>c?.[k]).map(k=>[k,c[k]]));
-function lifetime(root,client){
- let disposed=false,invalidated=false,epoch=0,actor=null,events=0;
+function lifetime(root,client,{actorId=null,isCurrent=()=>true}={}){
+ let disposed=false,invalidated=false,epoch=0,actor=actorId,events=0;
  const urls=new Set();
- const valid=e=>!disposed&&!invalidated&&epoch===e&&root.isConnected;
+ const valid=e=>!disposed&&!invalidated&&epoch===e&&root.isConnected&&isCurrent();
+ const invalidate=()=>{invalidated=true;epoch++;root.removeAttribute('aria-busy');root.innerHTML='<p role="status">Հաշիվը փոխվել է։ Թարմացրեք էջը։</p>';for(const url of urls)URL.revokeObjectURL(url);urls.clear();};
  const subscription=client.auth.onAuthStateChange((event,s)=>{
+  if(disposed||!isCurrent())return;
   events++;const next=s?.user?.id??null;
   if(actor===null&&!invalidated&&event==='INITIAL_SESSION'){actor=next;return;}
   if(next===actor&&event!=='SIGNED_OUT')return;
-  actor=next;invalidated=true;epoch++;root.removeAttribute('aria-busy');root.innerHTML='<p role="status">Հաշիվը փոխվել է։ Թարմացրեք էջը։</p>';
-  for(const url of urls)URL.revokeObjectURL(url);urls.clear();
+  actor=next;invalidate();
  });
  const initialEvents=events;
- const ready=client.auth.getSession().then(r=>{if(disposed||invalidated)return false;if(initialEvents===events)actor=r.data.session?.user?.id??null;return Boolean(actor);});
+ const ready=client.auth.getSession().then(r=>{if(!valid(epoch))return false;const next=r.data.session?.user?.id??null;if(actorId&&next!==actorId){invalidate();return false;}if(initialEvents===events)actor=next;return Boolean(actor);});
+ async function identity(e){if(!valid(e))throw Error('assignment_stale');if(actorId){const session=await client.auth.getSession();if(!valid(e))throw Error('assignment_stale');if(session.data?.session?.user?.id!==actorId){invalidate();throw Error('assignment_stale');}}}
  async function invoke(action,payload={},context={}){
-  const e=epoch;if(!valid(e))throw Error('assignment_stale');const {data,error}=await invokeRateAware(client,'manage-resource-assignments',{body:{action,context:exactContext(context),payload}});
-  if(!valid(e))throw Error('assignment_stale');
+  const e=epoch;await identity(e);const {data,error}=await invokeRateAware(client,'manage-resource-assignments',{body:{action,context:exactContext(context),payload}});
+  await identity(e);
   if(error){if(rateLimitMessage(error))throw error;let code=data?.error;try{code||=(await error.context?.json())?.error;}catch{}throw Error(code||error.message);}
   return data;
  }
@@ -90,15 +92,27 @@ export function mountStudentResourceAssignments({root,client,hubRefresh=false,on
  life.ready.then(ok=>{if(ok&&life.current())void load();else if(life.current())message('Մուտք գործեք առաջադրանքները տեսնելու համար։');}).catch(()=>message('Մուտքը ստուգել չհաջողվեց։ Թարմացրեք էջը։',true));
  return {refresh(){if(!busy&&life.current())void load();},dispose(){generation++;root.removeEventListener('click',click);root.removeEventListener('toggle',toggle,true);life.dispose();}};
 }
-export function mountTeacherResourceAssignments({root,client,context,materialId=null,onClose=()=>{}}){
- const life=lifetime(root,client);let generation=0,busy=false,preview=null,mode='class',selected=new Set(),offset=0,search='',timer=null,pending=null,listRows=[],listOffset=0,listState='current',currentReceipt=null,previewNotice='';
+export function mountTeacherResourceAssignments({root,client,context,materialId=null,initialAssignmentId=null,actorId=null,isCurrent=()=>true,onClose=()=>{}}){
+ const life=lifetime(root,client,{actorId,isCurrent});let generation=0,busy=false,preview=null,mode='class',selected=new Set(),offset=0,search='',timer=null,pending=null,pendingCancel=null,listRows=[],listOffset=0,listState='current',currentReceipt=null,previewNotice='';
  const ctx=exactContext(context),$=q=>root.querySelector(q);
  root.classList.add('resource-assignment-workspace');root.hidden=false;
  root.innerHTML='<section class="card assignment-teacher-panel"><div class="assignment-heading"><div><h3 tabindex="-1" data-assignment-title>Ուղարկել առաջադրանք</h3><p class="assignment-context">'+esc(scopeText(context))+'</p></div><div class="row"><button type="button" class="ghost" data-assignment-history-list>Ուղարկված առաջադրանքները</button><button type="button" class="ghost" data-assignment-close>Վերադառնալ նյութերին</button></div></div><p data-assignment-message role="status" aria-live="polite"></p><div data-assignment-body></div></section>';
+ if(initialAssignmentId)$('[data-assignment-close]').textContent='Վերադառնալ ցանկին';
  const message=(t,bad=false)=>{const m=$('[data-assignment-message]');if(m){m.textContent=t;m.classList.toggle('bad',bad);}};
- const locked=()=>busy||Boolean(pending);
- const hasUnsaved=()=>Boolean($('[data-assignment-compose]')&&(mode!=='class'||selected.size||$('[data-assignment-instructions]')?.value.trim()))||Boolean($('[data-assignment-cancel-reason]')?.value.trim());
- const canLeave=()=>{if(locked()){message('Սպասեք ուղարկման կամ չեղարկման հաստատմանը։');return false;}return !hasUnsaved()||window.confirm('Չպահպանված հրահանգն ու ստացողների ընտրությունը կկորչեն։ Շարունակե՞լ։');};
+ const locked=()=>busy||Boolean(pending)||Boolean(pendingCancel);
+ const hasUnsaved=()=>Boolean(pending||pendingCancel)||Boolean($('[data-assignment-compose]')&&(mode!=='class'||selected.size||$('[data-assignment-instructions]')?.value.trim()))||Boolean($('[data-assignment-cancel-reason]')?.value.trim());
+ const canLeave=()=>{
+  if(!life.current())return true;
+  if(locked()){message('Սպասեք ուղարկման կամ չեղարկման հաստատմանը։');return false;}
+  if(!hasUnsaved())return true;
+  const reason=$('[data-assignment-cancel-reason]');
+  if(!window.confirm(reason?.value.trim()?'Չպահպանված չեղարկման պատճառը կկորչի։ Շարունակե՞լ։':'Չպահպանված հրահանգն ու ստացողների ընտրությունը կկորչեն։ Շարունակե՞լ։'))return false;
+  // A parent router/sign-out can check again during this same exit. The
+  // accepted discard must clear the actual draft so it asks only once.
+  mode='class';selected.clear();if(reason)reason.value='';
+  if($('[data-assignment-compose]')&&preview)drawCompose('');
+  return true;
+ };
  const title=text=>{const h=$('[data-assignment-title]');if(h)h.textContent=text;};
  function lockControls(){
   for(const el of root.querySelectorAll('[data-assignment-history-list],[data-assignment-close],[data-assignment-compose-again]'))el.disabled=locked();
@@ -106,6 +120,7 @@ export function mountTeacherResourceAssignments({root,client,context,materialId=
   for(const el of root.querySelectorAll('[data-assignment-compose] input,[data-assignment-compose] textarea,[data-assignment-compose] button'))el.disabled=locked()||(el.hasAttribute('data-recipient')&&mode!=='selected');
   const send=$('[data-assignment-send]');if(send)send.disabled=locked()||!preview||!(mode==='class'?preview.total:selected.size);
   const retry=$('[data-assignment-retry-send]');if(retry){retry.hidden=!pending;retry.disabled=busy;}
+  const retryCancel=$('[data-assignment-retry-cancel]');if(retryCancel){retryCancel.hidden=!pendingCancel;retryCancel.disabled=busy;}
   if(busy)root.setAttribute('aria-busy','true');else root.removeAttribute('aria-busy');
  }
  function drawCompose(instructions=''){
@@ -138,6 +153,7 @@ export function mountTeacherResourceAssignments({root,client,context,materialId=
   }catch(e){if(life.current()&&token===generation&&e.message!=='assignment_stale'){message((rateLimitMessage(e) ?? (errorText(e))),true);if(!preview)$('[data-assignment-body]').innerHTML='<button type="button" data-assignment-preview-retry>Փորձել նորից</button>';}}
  }
  function drawReceipt(data){
+  if(!data?.assignment||['assignmentId','curriculumReleaseId','unitId'].some(k=>data.assignment.context?.[k]!==ctx[k]))throw Error('assignment_unavailable');
   title('Ուղարկման հաստատում');
   currentReceipt=data.assignment;
   const a=data.assignment;
@@ -145,7 +161,7 @@ export function mountTeacherResourceAssignments({root,client,context,materialId=
  }
  async function inspect(id){
   const token=++generation;busy=true;message('Հաստատումը բեռնվում է…');lockControls();
-  try{const data=await life.invoke('get',{id},ctx);if(life.current()&&token===generation){drawReceipt(data);message('');}}
+  try{const data=await life.invoke('get',{id},ctx);if(life.current()&&token===generation){if(data?.assignment?.id!==id)throw Error('assignment_unavailable');drawReceipt(data);message('');}}
   catch(e){if(life.current()&&token===generation&&e.message!=='assignment_stale')message((rateLimitMessage(e) ?? (errorText(e))),true);}
   finally{if(life.current()&&token===generation){busy=false;lockControls();}}
  }
@@ -154,8 +170,8 @@ export function mountTeacherResourceAssignments({root,client,context,materialId=
   if(!pending)pending={materialId,fingerprint:preview.material.fingerprint,requestId:crypto.randomUUID(),rosterFingerprint:preview.rosterFingerprint,mode,enrollmentIds:mode==='selected'?[...selected].sort():[],instructions:$('[data-assignment-instructions]').value.trim()};
   busy=true;++generation;lockControls();message('Առաջադրանքն ուղարկվում է…');
   try{
-   const data=await life.invoke('assign',pending,ctx);pending=null;
-   if(!life.current())return;drawReceipt(data);message('Պահպանված է։ Առաջադրանքը հասանելի է ստացողների «Իմ աշխատանքները» բաժնում։');
+   const data=await life.invoke('assign',pending,ctx);
+   if(!life.current())return;drawReceipt(data);pending=null;message('Պահպանված է։ Առաջադրանքը հասանելի է ստացողների «Իմ աշխատանքները» բաժնում։');
   }catch(e){
    if(e.message==='assignment_stale'||!life.current())return;
    if(['assignment_preview_stale','assignment_recipients_invalid'].includes(e.message)){pending=null;preview=null;selected.clear();previewNotice=errorText(e);message((rateLimitMessage(e) ?? (previewNotice)),true);}
@@ -167,7 +183,7 @@ export function mountTeacherResourceAssignments({root,client,context,materialId=
  }
  async function loadList(more=false){
   if(!more&&!canLeave())return;
-  if(busy||pending){message('Նախ ավարտեք ընթացիկ ուղարկումը։');return;}
+  if(locked()){message('Նախ ավարտեք ընթացիկ ուղարկումը։');return;}
   const token=++generation;busy=true;title('Ուղարկված առաջադրանքները');message('Ուղարկված առաջադրանքները բեռնվում են…');lockControls();
   if(!more){listRows=[];listOffset=0;}
   try{
@@ -178,14 +194,15 @@ export function mountTeacherResourceAssignments({root,client,context,materialId=
   finally{if(life.current()&&token===generation){busy=false;lockControls();}}
  }
  async function cancel(){
-  if(locked()||!currentReceipt)return;const reason=$('[data-assignment-cancel-reason]')?.value.trim();if(!reason){message(errors.assignment_reason_required,true);$('[data-assignment-cancel-reason]')?.focus();return;}
+  if(busy||pending||!life.current()||!currentReceipt)return;
+  if(!pendingCancel){const reason=$('[data-assignment-cancel-reason]')?.value.trim();if(!reason){message(errors.assignment_reason_required,true);$('[data-assignment-cancel-reason]')?.focus();return;}pendingCancel={id:currentReceipt.id,revision:currentReceipt.revision,reason};}
   busy=true;lockControls();message('Չեղարկման հաստատումը բեռնվում է…');
-  try{const data=await life.invoke('cancel',{id:currentReceipt.id,revision:currentReceipt.revision,reason},ctx);if(life.current()){drawReceipt(data);message('Առաջադրանքը չեղարկված է։ Հրապարակված նյութի հասանելիությունը չի փոխվել։');}}
-  catch(e){if(life.current()&&e.message!=='assignment_stale')message((rateLimitMessage(e) ?? (errorText(e))),true);}
+  try{const data=await life.invoke('cancel',pendingCancel,ctx);if(life.current()){drawReceipt(data);pendingCancel=null;message('Առաջադրանքը չեղարկված է։ Հրապարակված նյութի հասանելիությունը չի փոխվել։');}}
+  catch(e){if(life.current()&&e.message!=='assignment_stale'){if(errors[e.message]||isRateBudgetRefusal(e)){pendingCancel=null;message(errorText(e),true);}else{message('Չեղարկման հաստատումը չի ստացվել։ Կրկնեք նույն գործողությունը։',true);if(!$('[data-assignment-retry-cancel]'))$('[data-assignment-body]').insertAdjacentHTML('beforeend','<button type="button" data-assignment-retry-cancel>Կրկնել նույն գործողությունը</button>');}}}
   finally{busy=false;if(life.current())lockControls();}
  }
  const click=e=>{
-  const b=e.target.closest('button');if(!b)return;
+  const b=e.target.closest('button');if(!b||!life.current()||pendingCancel&&!b.hasAttribute('data-assignment-retry-cancel'))return;
   if(b.hasAttribute('data-assignment-close')){if(canLeave())onClose();return;}
   if(b.hasAttribute('data-assignment-compose-again')){if(canLeave()){mode='class';previewNotice='';void loadPreview(false,true);}return;}
   if(b.hasAttribute('data-assignment-send')||b.hasAttribute('data-assignment-retry-send'))void send();
@@ -195,15 +212,30 @@ export function mountTeacherResourceAssignments({root,client,context,materialId=
   if(b.hasAttribute('data-assignment-list-more'))void loadList(true);
   if(b.dataset.assignmentInspect&&!busy&&!pending)void inspect(b.dataset.assignmentInspect);
   if(b.hasAttribute('data-assignment-cancel'))void cancel();
+  if(b.hasAttribute('data-assignment-retry-cancel'))void cancel();
  };
  const change=e=>{
+  if(!life.current()||pendingCancel)return;
   if(e.target.name==='assignmentAudience'&&!locked()){mode=e.target.value;previewNotice='';message('');summary();}
   if(e.target.hasAttribute('data-recipient')&&!locked()){const id=e.target.dataset.recipient;e.target.checked?selected.add(id):selected.delete(id);previewNotice='';message('');summary();}
   if(e.target.hasAttribute('data-assignment-canceled')&&!busy){listState=e.target.checked?'history':'current';void loadList();}
  };
  const input=e=>{if(e.target.matches('[data-assignment-instructions]'))drawStudentPreview();if(e.target.matches('[data-recipient-search]')&&!locked()){search=e.target.value;clearTimeout(timer);generation++;timer=setTimeout(()=>void loadPreview(),250);}};
+ const unload=e=>{if(life.current()&&(hasUnsaved()||pending||pendingCancel)){e.preventDefault();e.returnValue='';}};
+ const signout=e=>{if(life.current()&&!canLeave())e.preventDefault();};
+ const navigate=e=>{
+  const link=e.target.closest?.('a[href]');
+  if(!life.current()||!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const target=link.target.toLowerCase();if(target&&!['_self','_top','_parent'].includes(target))return;
+  let url;try{url=new URL(link.href,location.href);}catch{return;}
+  if(link.hasAttribute('download')&&(url.protocol==='blob:'||url.origin===location.origin))return;
+  if(!['http:','https:'].includes(url.protocol))return;
+  if(url.origin===location.origin&&url.pathname===location.pathname&&url.search===location.search&&(url.hash||link.getAttribute('href')?.startsWith('#')))return;
+  if(!canLeave()){e.preventDefault();e.stopImmediatePropagation();}
+ };
  root.addEventListener('click',click);root.addEventListener('change',change);root.addEventListener('input',input);
- life.ready.then(ok=>{if(ok&&life.current())materialId?void loadPreview():void loadList();else if(life.current())message('Մուտք գործեք առաջադրանքները կառավարելու համար։');}).catch(()=>message('Մուտքը ստուգել չհաջողվեց։ Թարմացրեք էջը։',true));
+ window.addEventListener('beforeunload',unload);document.addEventListener('haiedu-before-signout',signout);document.addEventListener('click',navigate,true);
+ life.ready.then(ok=>{if(ok&&life.current())initialAssignmentId?void inspect(initialAssignmentId):materialId?void loadPreview():void loadList();else if(life.current())message('Մուտք գործեք առաջադրանքները կառավարելու համար։');}).catch(()=>{if(life.current())message('Մուտքը ստուգել չհաջողվեց։ Թարմացրեք էջը։',true);});
  $('[tabindex="-1"]')?.focus();
- return {isBusy:()=>busy||Boolean(pending),hasUnsaved,dispose(){generation++;clearTimeout(timer);root.removeEventListener('click',click);root.removeEventListener('change',change);root.removeEventListener('input',input);life.dispose();}};
+ return {isBusy:locked,canLeave,hasUnsaved,dispose(){generation++;clearTimeout(timer);root.removeEventListener('click',click);root.removeEventListener('change',change);root.removeEventListener('input',input);window.removeEventListener('beforeunload',unload);document.removeEventListener('haiedu-before-signout',signout);document.removeEventListener('click',navigate,true);life.dispose();}};
 }
