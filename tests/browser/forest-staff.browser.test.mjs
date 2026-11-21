@@ -86,9 +86,20 @@ for(const [file,gate] of pages)test(`Forest staff ${file}: role layout, compact 
     await page.setViewportSize({width,height:960});
     for(const scale of [100,200]) {
       await page.evaluate(scale=>document.documentElement.style.fontSize=scale+'%',scale);
-      await noPageOverflow(page,`${file}/${width}/${scale}`);
       const more=page.getByTestId("teacher-nav-more");
-      if(file==='teacher.html'&&await more.isVisible()&&await more.getAttribute("aria-expanded")==='false')await more.click();
+      if(file==='teacher.html'){
+        // setViewportSize resolves before the browser necessarily delivers resize.
+        // Inspect the intended layout, not desktop links that the pending compact
+        // transition is about to hide. Native transition focus has its own tests.
+        const shell=page.locator('.hm-teacher-navigation');
+        const compact=width<900*scale/100,reflow=width<384*scale/100;
+        if(compact)await expect(shell).toHaveClass(/hm-teacher-compact/);
+        else await expect(shell).not.toHaveClass(/hm-teacher-compact/);
+        if(reflow)await expect(shell).toHaveClass(/hm-teacher-reflow/);
+        else await expect(shell).not.toHaveClass(/hm-teacher-reflow/);
+        if(compact&&await more.getAttribute("aria-expanded")==='false')await more.click();
+      }
+      await noPageOverflow(page,`${file}/${width}/${scale}`);
       const navigation=await checkNavigation(page);
       assert.deepEqual(navigation.errors,[],`${file}/${width}/${scale}: full keyboard-readable navigation`);
       assert.ok(navigation.links.length>=6,'the role menu and account/logout controls must remain present');

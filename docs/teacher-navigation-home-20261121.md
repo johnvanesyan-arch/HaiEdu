@@ -1,6 +1,8 @@
 # Teacher navigation and Home — 21 November 2026
 
-Status: local implementation candidate; code and native browser checks reconciled; real local dashboard backend integration passed on the unchanged candidate `6b654529c82e1eb63b272192927eec1da7eab1fc` using the recorded dashboard-only capacity profile. Not pushed, merged, deployed or activated. Production QA not run (paused by owner). Final browser build: `7c1f04640522856036d0cfdde31cec1379850584b8c897fb352dbaf868f8729e`.
+**Current disposition — 21 November 2026:** PR524 merged as `e21ac4ee0a475f4428cfa00d6c53a370f682292c`, but release verification is blocked. All five reviewed-head jobs passed at `679d4c185b6df9e718cdbbbe935a71e05286694f` ([run44915187582](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44915187582): 1,914 code and 745 browser checks). Main [run44920242708](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44920242708) passed code/database/concurrency but failed a teacher keyboard viewport case (744/745 browser checks) and the aggregate release check. Native 390→360 px resize reproduced the product bug. The [correction candidate](teacher-navigation-focus-repair-20261121.md) is locally qualified at product source `dd0264796091bf53ac207fe2aabb13325304e3ab`: all 1,914 code tests and the 7 navigation, 28 shared-layout and 35 packaged-page cases pass; both new keyboard regressions fail on the original source. Exact repair-head CI, specific registration approval for corrected build `fdbdc70fd0fbb25c9257412879255f144208879cb41b80b93cfb15568a2ca217`, merge and public verification remain pending. Public identity reads still show the preceding release, and no manual promotion was performed. PR524's approved build registration is active but does not prove delivery. The [release-hold record](teacher-navigation-home-release-20261121.md) preserves the separate undiagnosed pilot transport failure, registration and remaining gates. No repaired-CI pass, verified release or production QA is claimed.
+
+Historical local checkpoint: local implementation candidate; code and native browser checks reconciled; real local dashboard backend integration passed on the unchanged candidate `6b654529c82e1eb63b272192927eec1da7eab1fc` using the recorded dashboard-only capacity profile. Not pushed, merged, deployed or activated. Production QA not run (paused by owner). Final browser build: `7c1f04640522856036d0cfdde31cec1379850584b8c897fb352dbaf868f8729e`.
 
 ## Approval and scope
 
@@ -68,8 +70,10 @@ The owner instructed “Proceed with the release”; [PR524](https://github.com/
 
 Ordinary navigation, AbortController cancellation and cancellation after parsed JSON did not reproduce the guard failure in local native Chromium probes. The guard now reports bounded fixed-enum classifications (operation stage, owned origin category, endpoint category, resource type and reason), excluding raw URLs, headers, request bodies and error text. Every transport failure remains fatal; no timeout, target, cancellation or teardown behavior changed. The five original native network controls and two diagnostic/sanitization checks pass. Exact-head CI must pass before release. This diagnostic addition does not alter the browser build or server bundles.
 
-## Remaining gates
+## Remaining gates at the preparation checkpoint
 
 The broader layout approval is recorded and does not need to be requested again. Owner usability acceptance: not given for this implemented slice; the earlier design approval remains valid.
 
 The local dashboard backend gate is complete within the scope above. A pull request, required CI on its exact commit, merge coordination and explicit merge/release authorization remain separate. No live build or deployment is claimed by this local candidate. After a release, verify the served build and update the release record and Notion from the merged source. The next implementation slice is the remaining review/assignment workspace using the same existing data boundaries.
+
+The current release hold and resize-repair preparation above supersede the preparation-only publication/merge status in this historical section. The recorded local measurements and their limits remain unchanged.

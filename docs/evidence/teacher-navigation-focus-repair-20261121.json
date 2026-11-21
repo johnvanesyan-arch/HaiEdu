@@ -1,0 +1,137 @@
+{
+  "recordedAt": "2026-11-21T15:59:00.509511+00:00",
+  "scope": "Native Chromium against real local teacher HTML/modules with synthetic mocked services; no production access or authentication.",
+  "baseline": {
+    "commit": "e21ac4ee0a475f4428cfa00d6c53a370f682292c",
+    "roleLayoutSha256": "b46ba1a3ed8de26036667ca4cef46dccfc50aaa35cc54fc1ccbec53d60f08cf5",
+    "provenance": "Negative runs executed in the isolated focus-fix checkout before web/role-layout.js was modified; regression tests had already been added."
+  },
+  "fixed": {
+    "head": "dd0264796091bf53ac207fe2aabb13325304e3ab",
+    "fileSha256": {
+      "web/role-layout.js": "850aae40caafc4c71510b441713a75ee7902552a32589b3f0392eedfbaf61933",
+      "tests/browser/teacher-navigation.browser.test.mjs": "dc2dfe29cf1f4123f0776f66e41833c15f44a20b57803298683706b540217be0",
+      "tests/browser/forest-staff.browser.test.mjs": "434c71d1f6cb71e8786c04e08a936c7a714885046dca2ed02cdefbd395718af8"
+    }
+  },
+  "runtime": {
+    "playwright": "1.63.0",
+    "chromium": "153.0.8010.12",
+    "browserCache": "Owned local cache containing the pinned Playwright browser; no browser-package version change."
+  },
+  "negative": {
+    "command": "node --test --test-name-pattern='fixed menu reflows|More utility focus|pointer-focused' tests/browser/teacher-navigation.browser.test.mjs",
+    "tests": 3,
+    "passed": 1,
+    "failed": 2,
+    "failures": [
+      "Focused Home moves above the viewport after 390→360 native resize",
+      "Focused sign-out becomes clipped after enlarged More changes from in-flow to fixed"
+    ],
+    "pointerControlPassed": true,
+    "logSha256": "cebb338451cef28780d6df011660d7ddcd1bb797026f2653f7f6dd31968a8ecd",
+    "privateRawLogPublished": false
+  },
+  "positive": [
+    {
+      "command": "node --test tests/browser/teacher-navigation.browser.test.mjs",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "logSha256": "ae6b9312358bb0b5eac7dd234932a2eb4269612e0cb070b4ed7e74efda7778e0",
+      "privateRawLogPublished": false
+    },
+    {
+      "command": "node --test --test-concurrency=1 tests/browser/forest-staff.browser.test.mjs tests/browser/role-layout.browser.test.mjs",
+      "tests": 28,
+      "passed": 28,
+      "failed": 0,
+      "logSha256": "0431b44dc531814d1a17db117c23e5334d2f8e892ad687aa31233dac2656552d",
+      "privateRawLogPublished": false
+    }
+  ],
+  "fixtureSynchronization": {
+    "observation": "At innerWidth 768, old desktop presentation still exposed nine links immediately after setViewportSize; native resize then enabled compact presentation and hid secondary links. Matrix now waits for actual expected compact/reflow presentation before opening More. All readability assertions remain unchanged; dedicated transition tests still fail on old product source.",
+    "timingExample": {
+      "index": 1,
+      "immediate": {
+        "width": 768,
+        "font": "16px",
+        "compact": false,
+        "moreVisible": false,
+        "panelHidden": false,
+        "visibleLinks": [
+          "teacher-nav-home",
+          "teacher-nav-classes",
+          "teacher-nav-review",
+          "teacher-nav-profile",
+          "teacher-nav-assign",
+          "teacher-nav-archive",
+          "teacher-nav-library",
+          "teacher-nav-guide",
+          "teacher-nav-privacy"
+        ]
+      },
+      "settled": {
+        "width": 768,
+        "font": "16px",
+        "compact": true,
+        "moreVisible": true,
+        "panelHidden": true,
+        "visibleLinks": [
+          "teacher-nav-home",
+          "teacher-nav-classes",
+          "teacher-nav-review"
+        ]
+      }
+    }
+  },
+  "changesOwned": [
+    "web/role-layout.js",
+    "tests/browser/teacher-navigation.browser.test.mjs",
+    "tests/browser/forest-staff.browser.test.mjs"
+  ],
+  "limits": "Synthetic mocked services and Chromium only for the local browser checks. No production QA, sign-in, backend change or deployment during this repair verification. Earlier main database success is separate evidence; required repair CI remains pending.",
+  "schemaVersion": "haiedu-teacher-navigation-focus-repair-v1",
+  "codeTests": {
+    "command": "npm test",
+    "tests": 1914,
+    "passed": 1914,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 345007.132514,
+    "logSha256": "2fe6f42a235ab717680c5cef8fdfd196010164aa8ad0cd3be99ee35a06d4f0bf"
+  },
+  "packagedPageTests": {
+    "command": "node --test tests/browser/built-web.browser.test.mjs",
+    "tests": 35,
+    "passed": 35,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 47730.970453,
+    "logSha256": "acbf05dcf715dcc8d789202877c3b1547b4e27eb0678930fe4613e353a59d6b3"
+  },
+  "build": {
+    "id": "fdbdc70fd0fbb25c9257412879255f144208879cb41b80b93cfb15568a2ca217",
+    "pages": 29,
+    "assets": 128,
+    "manifestSha256": "47b2a03e9fc5bcdf6509567ee706d494be4e76926328de6cd42943c91582284c",
+    "retainedReleases": 45,
+    "retainedAssets": 581,
+    "teacherBundleParity": "passed",
+    "webArchiveParity": "passed",
+    "typecheck": "passed",
+    "productionQaDependencyGuard": "passed"
+  },
+  "independentReview": "No blocker found in teacher-only scope, keyboard/pointer distinction, retained assertions or lifecycle behavior.",
+  "releaseStatus": {
+    "registered": false,
+    "merged": false,
+    "served": false,
+    "exactHeadCi": "pending",
+    "specificBuildApproval": "pending",
+    "mergeApprovalAndCoordination": "pending"
+  }
+}

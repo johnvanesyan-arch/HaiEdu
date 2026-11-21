@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "haiedu-client-failure-build-registration-v1",
+  "pr": 524,
+  "reviewedCommit": "679d4c185b6df9e718cdbbbe935a71e05286694f",
+  "mergedCommit": "e21ac4ee0a475f4428cfa00d6c53a370f682292c",
+  "buildId": "7c1f04640522856036d0cfdde31cec1379850584b8c897fb352dbaf868f8729e",
+  "registeredAt": "2026-11-21T15:37:37.607636Z",
+  "registeredAtBasis": "Derived from expires_at minus the exact 30-day interval in the approved SQL; table has no registered_at column.",
+  "expiresAt": "2026-12-21T15:37:37.607636Z",
+  "verifiedAt": "2026-11-21T15:37:46.631108Z",
+  "active": true,
+  "separateReadbackPassed": true,
+  "scope": "One exact approved browser build; other registrations preserved. No schema, settings, learner-data, Edge Function or authentication changes.",
+  "ownerApproval": "Specific 30-day registration approved in the release conversation before execution.",
+  "reminder": {
+    "timezone": "Asia/Yerevan",
+    "nextRunAt": "2026-12-12T19:37:38+04:00",
+    "readbackPassed": true,
+    "scope": "Existing reminder reset to registration plus 21 days, rounded to nearest second; safeguards retained."
+  }
+}

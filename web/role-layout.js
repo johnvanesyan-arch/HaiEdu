@@ -312,7 +312,7 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
     footer.querySelector("span")?.remove();
     footer.prepend(pilot);
   }
-  let compact = false, open = false, route = window.location.href;
+  let compact = false, open = false, route = window.location.href, layoutSize = "";
   const setClass = (element, name, enabled) => {
     if (element.classList.contains(name) === enabled) return;
     if (enabled) element.classList.add(name); else element.classList.remove(name);
@@ -329,9 +329,13 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
   }
   function layout() {
     const fontSize = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
+    const nextSize = `${window.innerWidth}:${window.innerHeight}:${fontSize}`;
+    const resized = nextSize !== layoutSize;
+    layoutSize = nextSize;
     const nextCompact = window.innerWidth < 56.25 * fontSize;
-    const focusInPanel = panel.contains(document.activeElement);
-    const focusOnMore = document.activeElement === more;
+    const focused = document.activeElement;
+    const focusInPanel = panel.contains(focused);
+    const focusOnMore = focused === more;
     if (nextCompact !== compact) { compact = nextCompact; open = false; }
     setClass(sidebar, "hm-teacher-compact", compact);
     setClass(sidebar, "hm-teacher-reflow", compact && window.innerWidth < 24 * fontSize);
@@ -343,6 +347,11 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
     setOpen(open);
     if (compact && !open && focusInPanel) focusMore();
     if (!compact && focusOnMore) primary.querySelector("a")?.focus({preventScroll:true});
+    // A fixed control can move above the scrolled page, or into a clipped More
+    // panel, without receiving another focus event when the layout changes.
+    if (resized && document.activeElement === focused && sidebar.contains(focused) && focused.matches(":focus-visible")) {
+      focused.scrollIntoView({block:"nearest", inline:"nearest", behavior:"instant"});
+    }
   }
   function toggle() { setOpen(!open); }
   function escape(event) {
