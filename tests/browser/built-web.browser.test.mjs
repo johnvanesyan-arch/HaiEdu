@@ -56,7 +56,8 @@ test('compiled signed-in Home and lazy teacher class tools use the shared fixtur
   await expect(teacher.page.locator('#dashboardPanel')).toBeVisible();
   await teacher.page.locator('.hm-role-nav a[href$="view=classes"]').click();
   await teacher.page.locator('#classList .teacher-class-button').first().click();
-  await expect(teacher.page.locator('#rosterAnalyticsCard')).toBeVisible();
+  await expect(teacher.page.getByTestId('teacher-class-panel-invites')).toBeVisible();
+  await expect(teacher.page.locator('#rosterAnalyticsCard')).toBeHidden();
   assert.deepEqual(teacher.errors, []); assert.deepEqual(teacher.external, []);
 });
 

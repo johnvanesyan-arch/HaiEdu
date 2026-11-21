@@ -4,13 +4,14 @@ import {chromium,expect} from '@playwright/test';
 import {mkdir} from 'node:fs/promises';
 import {fixture} from '../fixtures/teacher-performance-browser.mjs';
 import {openTeacherNavigation} from '../../scripts/teacher-navigation-qa.mjs';
+import {openTeacherClassLegacyWorkflows} from '../../scripts/teacher-class-qa.mjs';
 let browser;before(async()=>browser=await chromium.launch({headless:true}));after(async()=>browser?.close());
 const calls=page=>page.evaluate(()=>window.__teacherFixture.calls);
 const nav=openTeacherNavigation;
 for(const archives of [1,1000])test(`home discovery and loaded navigation avoid detail/invitation reads with ${archives} archives`,async t=>{
  const {page,errors}=await fixture(browser,t,{archives});let c=await calls(page);assert.equal(c.filter(r=>r.fn==='get-teacher-dashboard').length,1);assert.equal(c.find(r=>r.fn==='get-teacher-dashboard').body.readMode,'directory');await expect(page.locator('#supportCount')).toHaveCount(0);await expect(page.locator('[data-today-summary]')).toContainText('0 դասընթացի գրավոր');
  await nav(page,'classes');await expect(page.locator('#classList .teacher-class-button')).toHaveCount(2);await nav(page,'home');await nav(page,'classes');assert.equal((await calls(page)).filter(r=>r.fn==='get-teacher-dashboard').length,1);
- await page.locator('#classList .teacher-class-button').first().click();await expect(page.locator('#rosterAnalyticsCard')).toBeVisible();c=await calls(page);assert.equal(c.filter(r=>r.body.readMode==='class').length,1);assert.equal(c.filter(r=>r.fn==='manage-student-invitation').length,0);
+ await page.locator('#classList .teacher-class-button').first().click();await expect(page.getByTestId('teacher-class-panel-invites')).toBeVisible();await expect(page.locator('#rosterAnalyticsCard')).toBeHidden();c=await calls(page);assert.equal(c.filter(r=>r.body.readMode==='class').length,1);assert.equal(c.filter(r=>r.fn==='manage-student-invitation').length,0);
  await page.locator('#institutionalInvitationHistory summary').click();await expect.poll(async()=>(await calls(page)).filter(r=>r.fn==='manage-student-invitation').length).toBe(1);assert.deepEqual(errors,[]);
 });
 test('archive loads one bounded page, searches the whole collection and preserves direct class access',async t=>{
@@ -28,7 +29,7 @@ test('leaving an archive search cancels its debounce and ignores an already pend
  const {page,errors}=await fixture(browser,t);await nav(page,'archive');await expect(page.locator('.archive-group')).toHaveCount(1);
  await page.locator('#archiveServerQuery').fill('Արխիվ 059');await nav(page,'classes');await page.locator('#classList .teacher-class-button').first().click();await expect(page.locator('#institutionalSelectedName')).toHaveText('Ա Դասարան');
  await nav(page,'archive');await page.evaluate(()=>window.__teacherFixture.holds.push('directory:true'));await page.locator('#archiveServerQuery').fill('Արխիվ 058');await expect.poll(async()=>(await calls(page)).some(r=>r.body.search==='Արխիվ 058')).toBe(true);
- await nav(page,'classes');await page.locator('#classList .teacher-class-button').nth(1).click();await expect(page.locator('#institutionalSelectedName')).toHaveText('Բ Դասարան');await page.evaluate(()=>window.__teacherFixture.release('directory:true'));await expect(page.locator('#institutionalSelectedName')).toHaveText('Բ Դասարան');await expect(page.locator('#rosterAnalyticsCard')).toBeVisible();assert.deepEqual(errors,[]);
+ await nav(page,'classes');await page.locator('#classList .teacher-class-button').nth(1).click();await expect(page.locator('#institutionalSelectedName')).toHaveText('Բ Դասարան');await page.evaluate(()=>window.__teacherFixture.release('directory:true'));await expect(page.locator('#institutionalSelectedName')).toHaveText('Բ Դասարան');await expect(page.getByTestId('teacher-class-panel-invites')).toBeVisible();await expect(page.locator('#rosterAnalyticsCard')).toBeHidden();assert.deepEqual(errors,[]);
 });
 
 test('initial directory failure offers a retry without another sign-in',async t=>{
@@ -37,7 +38,7 @@ test('initial directory failure offers a retry without another sign-in',async t=
 });
 
 test('library, resource assignment and writing review have separate context-scoped entry points without eager review reads',async t=>{
- const {page,errors}=await fixture(browser,t);await nav(page,'classes');await page.locator('#classList .teacher-class-button').first().click();await expect(page.locator('#teacherWorkflowEntries')).toBeVisible();
+ const {page,errors}=await fixture(browser,t);await nav(page,'classes');await page.locator('#classList .teacher-class-button').first().click();await openTeacherClassLegacyWorkflows(page,{timeout:5000});await expect(page.locator('#teacherWorkflowEntries')).toBeVisible();
  assert.equal(await page.locator('#teacherWrittenWorkCard #teacherResourcesLink').count(),0);
  if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){await mkdir(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR,{recursive:true});await page.locator('#teacherWorkflowEntries').screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+'/teacher-entrypoints-1280.png'});}
  for(const [id,intent] of [['teacherResourcesLink',null],['teacherAssignResourceLink','assign']]){
@@ -50,7 +51,7 @@ test('library, resource assignment and writing review have separate context-scop
  assert.equal(await page.locator('#teacherAssignResourceLink').getAttribute('href'),null);assert.deepEqual(errors,[]);
 });
 test('teacher workflow cards reflow at narrow and enlarged text sizes without losing action focus',async t=>{
- const {page,errors}=await fixture(browser,t);await nav(page,'classes');await page.locator('#classList .teacher-class-button').first().click();await expect(page.locator('#teacherWorkflowEntries')).toBeVisible();
+ const {page,errors}=await fixture(browser,t);await nav(page,'classes');await page.locator('#classList .teacher-class-button').first().click();await openTeacherClassLegacyWorkflows(page,{timeout:5000});await expect(page.locator('#teacherWorkflowEntries')).toBeVisible();
  for(const width of [360,768,1280]){
   await page.setViewportSize({width,height:960});await page.addStyleTag({content:'html{font-size:200%}'});
   const padding=await page.locator('#teacherResourcesCard').evaluate(e=>parseFloat(getComputedStyle(e).paddingInlineStart));assert.ok(padding>=16,'workflow cards retain internal spacing');

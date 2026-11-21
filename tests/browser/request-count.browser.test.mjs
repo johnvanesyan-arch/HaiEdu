@@ -1,3 +1,4 @@
+import {openTeacherClassLegacyWorkflows} from '../../scripts/teacher-class-qa.mjs';
 import test,{before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -22,6 +23,7 @@ for(const [name,options,ready] of [['home',{},'.amp-subject-card'],['course',{ro
 test('BF07 native teacher class-to-writing request measurement',async t=>{
  const {page,errors}=await teacherFixture(browser,t,{startUrl:'https://teacher.test/teacher.html?view=class&class=a&assignment=assignment-a&release=release-a&unit=unit-1'});
  await expect(page.locator('#teacherAssignWritingLink')).toHaveAttribute('href',/view=assign-writing/);
+ await openTeacherClassLegacyWorkflows(page,{timeout:5000});
  const before=await page.evaluate(()=>window.__teacherFixture.calls.length);
  await page.locator('#teacherAssignWritingLink').click();await expect(page.locator('[data-wa-body]')).toContainText('հրապարակված գրավոր առաջադրանք դեռ չկա');
  const calls=await page.evaluate(n=>window.__teacherFixture.calls.slice(n),before);await receipt(t,'teacher-class-writing',{calls});

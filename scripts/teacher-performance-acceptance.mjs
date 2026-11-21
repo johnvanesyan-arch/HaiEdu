@@ -3,6 +3,8 @@ import {chromium,expect as baseExpect} from '@playwright/test';
 import {waitForRelease} from './wait-for-production-release.mjs';
 import {installTeacherHomeReadiness} from './teacher-home-readiness.mjs';
 import {openTeacherNavigation} from './teacher-navigation-qa.mjs';
+import {openTeacherClassTab,openTeacherClassLegacyWorkflows} from './teacher-class-qa.mjs';
+import {teacherSentListReadAllowed} from './teacher-sent-qa-read.mjs';
 const fixtureScope=process.env.TEACHER_PERF_SCOPE??'all';
 const phase=process.env.TEACHER_PERF_PHASE??'baseline',site='https://www.haiedu.am';
 // Assertion timeouts are independent of page.setDefaultTimeout. The old page
@@ -48,12 +50,13 @@ try{
   }
   report.responseFixtures??=[];report.responseFixtures.push({side,available:Boolean(responseFixture),state:responseFixture?.state??null});
   report.checks.push({label:side+': response fixture state',state:responseFixture?.state??'unavailable'});
+  const sentContexts=[...klass.unitOptions.map(unit=>({assignmentId:unit.assignmentId??klass.assignmentId,curriculumReleaseId:unit.curriculumReleaseId,unitId:unit.unitId})),...(responseFixture?[responseFixture.selection]:[])];
   for(let iteration=0;iteration<10;iteration++){
    const context=await browser.newContext({viewport:{width:1365,height:950},serviceWorkers:'block',storageState:{cookies:[],origins:[{origin:site,localStorage:[{name:`sb-${new URL(url).hostname.split('.')[0]}-auth-token`,value:JSON.stringify(session)}]}]}});
    await context.addInitScript(installTeacherHomeReadiness);
    let requests=[],blocked=0;const responses=new Map();const pageErrors=[];
    await context.route('**/functions/v1/**',route=>{const req=route.request(),fn=new URL(req.url()).pathname.split('/').pop();let b={};try{b=req.postDataJSON()??{};}catch{}
-    const allowed=['get-teacher-dashboard','get-teacher-workspace','get-teacher-student','get-profile'].includes(fn)||(fn==='manage-student-invitation'&&b.action==='list')||(fn==='manage-written-work'&&['queue','inspect'].includes(b.action))||(fn==='manage-teacher-feedback'&&['open','snippets'].includes(b.action));
+    const allowed=['get-teacher-dashboard','get-teacher-workspace','get-teacher-student','get-profile'].includes(fn)||(fn==='manage-student-invitation'&&b.action==='list')||(fn==='manage-written-work'&&['queue','inspect'].includes(b.action))||(fn==='manage-teacher-feedback'&&['open','snippets'].includes(b.action))||(req.method()==='POST'&&new URL(req.url()).pathname==='/functions/v1/'+fn&&teacherSentListReadAllowed(fn,b,sentContexts));
     if(req.method()==='OPTIONS'||allowed)return route.continue();blocked++;return route.abort();});
    const page=await context.newPage();page.setDefaultTimeout(45000);page.on('pageerror',e=>pageErrors.push(e.name));
    const cdp=await context.newCDPSession(page);await cdp.send('Network.enable');await cdp.send('Network.setCacheDisabled',{cacheDisabled:false});await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:1600000/8,uploadThroughput:750000/8});
@@ -84,11 +87,14 @@ try{
    await measure('classes',()=>openTeacherNavigation(page,'classes'),()=>expect(page.locator('#classList .teacher-class-button').filter({hasText:klass.name})).toBeVisible());
    await measure('archive',()=>openTeacherNavigation(page,'archive'),()=>expect(page.locator('.archive-group').first()).toBeVisible());
    await openTeacherNavigation(page,'classes');await expect(page.locator('#classList')).toBeVisible();
-   await measure('selected-class',()=>page.locator('#classList .teacher-class-button').filter({hasText:klass.name}).click(),()=>expect(page.locator('#rosterAnalyticsCard')).toBeVisible());
-   await measure('unit-switch',()=>page.locator('#teacherUnitFilter').selectOption(option.curriculumReleaseId+':'+option.unitId),async()=>{await expect(page.locator('#teacherUnitFilter')).toHaveValue(option.curriculumReleaseId+':'+option.unitId);await expect(page.locator('#rosterAnalyticsCard')).toBeVisible();await expect(page.locator('#matrixUnitTitle')).toHaveText(option.unitTitleHy);});
-   await measure('review',()=>page.locator('#teacherOpenWrittenWork').click(),()=>expect(page.locator('[data-writing-filter]')).toBeVisible());
+   const classReady=async()=>{if(klass.students?.length){await openTeacherClassTab(page,'students');await expect(page.locator('#rosterAnalyticsCard')).toBeVisible();}else await expect(page.getByTestId('teacher-class-panel-invites')).toBeVisible();};
+   await measure('selected-class',()=>page.locator('#classList .teacher-class-button').filter({hasText:klass.name}).click(),classReady);
+   await measure('unit-switch',()=>page.locator('#teacherUnitFilter').selectOption(option.curriculumReleaseId+':'+option.unitId),async()=>{await expect(page.locator('#teacherUnitFilter')).toHaveValue(option.curriculumReleaseId+':'+option.unitId);await classReady();await expect(page.locator('#matrixUnitTitle')).toHaveText(option.unitTitleHy);});
+   // The preserved direct writer is now inside Assignments / Additional details.
+   // Account for those user actions in the review journey, including Sent reads.
+   await measure('review',async()=>{await openTeacherClassLegacyWorkflows(page);await page.locator('#teacherOpenWrittenWork').click();},()=>expect(page.locator('[data-writing-filter]')).toBeVisible());
    if(responseFixture){const responseUrl=new URL(site+'/teacher.html');responseUrl.searchParams.set('view','class');responseUrl.searchParams.set('class',responseFixture.classId);for(const [k,v] of Object.entries(responseFixture.selection))responseUrl.searchParams.set(({assignmentId:'assignment',curriculumReleaseId:'release',unitId:'unit'})[k],v);
-   await page.goto(responseUrl.href,{waitUntil:'domcontentloaded'});await expect(page.locator('#rosterAnalyticsCard')).toBeVisible();await page.locator('#teacherOpenWrittenWork').click();await expect(page.locator('[data-writing-filter]')).toBeVisible();await page.locator('[data-writing-filter]').selectOption('all');const responseButton=page.locator('[data-writing-open="'+responseFixture.workId+'"]');await expect(responseButton).toBeVisible();
+   await page.goto(responseUrl.href,{waitUntil:'domcontentloaded'});await expect(page.locator('#institutionalSelectedName')).toBeVisible();await openTeacherClassLegacyWorkflows(page);await page.locator('#teacherOpenWrittenWork').click();await expect(page.locator('[data-writing-filter]')).toBeVisible();await page.locator('[data-writing-filter]').selectOption('all');const responseButton=page.locator('[data-writing-open="'+responseFixture.workId+'"]');await expect(responseButton).toBeVisible();
    await measure('response-open',()=>responseButton.click(),async()=>{await expect(page.locator('.written-submitted .written-response')).toBeVisible();await expect(page.locator('.written-submitted .written-response')).not.toBeEmpty();});
    }
    check(side+': no page errors in sample '+iteration,pageErrors.length===0);
@@ -101,6 +107,7 @@ try{
  await waitForRelease({expectedCommit:process.env.GITHUB_SHA});check('production source unchanged after measurement',true);
  report.budgetResults=['cold-home','warm-home','selected-class','classes'].map(scenario=>{const rows=report.samples.filter(s=>s.scenario===scenario),limitMs=scenario==='selected-class'?2000:scenario==='classes'?200:3000,p95Ms=quantile(rows.map(s=>s.ms),.95);return {scenario,p95Ms,limitMs,met:p95Ms<=limitMs};});
  report.timingInstrumentation={legacy:'Node elapsed time until the existing Playwright polling assertions finish; retained unchanged for paired comparison.',readiness:'Same visible dashboard + enabled Today refresh + checked snapshot predicate, observed on an animation frame after DOM changes; whole navigation starts at the same Node action timestamp.',baseline:'Earlier reports have no exact DOM timestamp. Do not compare their polling elapsed times as exact historical readiness or claim a like-for-like exact readiness improvement.'};
+ report.timingInstrumentation.classLayout='The Review scenario now includes opening Assignments and Additional details plus its three scoped Sent lists. Empty classes use the visible Invitations panel rather than a hidden empty roster for class readiness. Those elapsed times are not directly comparable with pre-tab timings; Home readiness instrumentation is unchanged.';
  report.homeReadinessBudgetResults=['cold-home','warm-home'].map(scenario=>{const rows=report.samples.filter(s=>s.scenario===scenario),p95Ms=quantile(rows.map(s=>s.readiness.ms),.95);return {scenario,method:'visible-home-today-v1',n:rows.length,p95Ms,limitMs:3000,met:p95Ms<=3000,pollingP95Ms:quantile(rows.map(s=>s.ms),.95)};});
  report.status='passed';report.statusMeaning='All guarded read-only journeys completed; budgetResults separately records performance targets.';console.log(JSON.stringify(report.summary));
 }catch(error){report.status='failed';report.failedStage=stage;report.errorName=error?.name;report.timeout=/timeout|timed out/i.test(error?.message??'');process.exitCode=1;console.error('Teacher performance acceptance failed at '+stage+' ('+report.errorName+', timeout='+report.timeout+')');}

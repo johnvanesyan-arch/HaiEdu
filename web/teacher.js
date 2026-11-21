@@ -4,6 +4,8 @@ import {classNavigationHandoff} from './teacher-class-handoff.mjs';
 import {createModalFocus} from './keyboard-focus.mjs';
 import { signOutAccount } from './account-signout.mjs';
 import { teacherDate, teacherDateTime } from './teacher-dates.mjs';
+import { mountTeacherClassWorkspace } from './teacher-class-workspace.mjs';
+import { mountTeacherLibrary } from './teacher-library-workspace.mjs';
 import {mountTeacherReview,mountTeacherToday,todayRequest,rememberTeacherClass,clearTeacherRecent,subjectArtwork,renderArchive,mountWrittenWork,assessmentResultMarkup,assessmentScopeMarkup,contractMarkup,skillAttentionBand,skillMatrixCell,skillEvidenceMarkup,schoolCheckResultMarkup,schoolCheckStatus,schoolAttemptMarkup,schoolSkillCardsMarkup,supportEvidence,supportFlag,answeredBeforeCheck,schoolNextStep,activeWorkProgress,recentAccuracySummary,SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,roleDestination,createClient} from "./teacher-dependencies.bundle.mjs";
 
 // A delayed async head entry must not start a second read after SDK startup.
@@ -21,11 +23,16 @@ let dashboard = null;
 let disposeToday=()=>{};
 let disposeReview=()=>{};
 let disposeAssignments=()=>{};
+let disposeLibrary=()=>{};
+let classWorkspace = null;
+let classMutation = null;
 let todayBoot=null;
 let lastTeacherUrl=(window.location?.pathname??"")+(window.location?.search??"");
-function hasUnsavedWork(){return Boolean(disposeWriting.hasUnsaved?.()||disposeToday.hasUnsaved?.()||disposeReview.hasUnsaved?.());}
+function hasUnsavedWork(){return Boolean(classMutation||classWorkspace?.hasUnsaved?.()||disposeLibrary.hasUnsaved?.()||disposeWriting.hasUnsaved?.()||disposeToday.hasUnsaved?.()||disposeReview.hasUnsaved?.());}
 function allowTeacherLeave(){
- for(const controller of [disposeAssignments,disposeReview,disposeToday,disposeWriting]){
+ if(classMutation){classWorkspace?.status('Գործողությունն ընթացքի մեջ է։ Սպասեք ավարտին։');history.replaceState({},"",lastTeacherUrl);return false;}
+ if(classWorkspace?.canLeave?.()===false){history.replaceState({},"",lastTeacherUrl);return false;}
+ for(const controller of [disposeLibrary,disposeAssignments,disposeReview,disposeToday,disposeWriting]){
   if(controller.canLeave?!controller.canLeave():controller.hasUnsaved?.()&&!window.confirm("Չպահպանված գնահատականը չեղարկե՞լ։")){history.replaceState({},"",lastTeacherUrl);return false;}
  }
  return true;
@@ -55,6 +62,8 @@ const dashboardRead=async body=>{
  return result;
 };
 function clearDetail() {
+  classWorkspace?.dispose(); classWorkspace = null; classMutation = null;
+  disposeLibrary();disposeLibrary=()=>{};
   disposeAssignments();disposeAssignments=()=>{};
   disposeReview();disposeReview=()=>{};
   disposeToday();disposeToday=()=>{};todayBoot=null;
@@ -68,6 +77,34 @@ function clearDetail() {
   }
   for(const id of ["rosterAnalyticsCard","matrixAnalyticsCard","teacherWrittenWorkCard","teacherWorkflowEntries"]) $(id)?.classList.add("hidden");
   for(const id of ["teacherResourcesLink","teacherAssignResourceLink","teacherAssignWritingLink"]) $(id)?.removeAttribute("href");
+}
+
+// A class operation belongs to the captured actor and exact selection. Forced
+// sign-out/account changes invalidate it; late replies never repaint a new class.
+async function runClassAction(klass, name, options) {
+  if (classMutation || !klass || selectedClass() !== klass || !dashboard) return {stale: true};
+  const operation = {actor: actorId, dashboard: dashboardLoadVersion,
+    detail: institutionalUnitLoadVersion, classId: klass.id, assignmentId: klass.assignmentId};
+  const current = () => actorId === operation.actor && dashboardLoadVersion === operation.dashboard
+    && institutionalUnitLoadVersion === operation.detail
+    && selectedClassId === operation.classId && selectedClass()?.assignmentId === operation.assignmentId
+    && Boolean(dashboard) && navigationSelection().view === 'class';
+  if (!current()) return {stale: true};
+  classMutation = operation;
+  try {
+    const result = await invokeRateAware(supabase, name, options);
+    return current() ? result : {stale: true};
+  } catch (error) { return current() ? {error} : {stale: true}; }
+  finally { if (classMutation === operation) { classMutation = null; classWorkspace?.status(''); } }
+}
+
+function confirmSchoolClassAction(message, trigger) {
+  return classWorkspace?.confirm(message, trigger) ?? Promise.resolve(false);
+}
+function classActionBlocked() {
+  if (!classMutation) return false;
+  classWorkspace?.status('Գործողությունն ընթացքի մեջ է։ Սպասեք ավարտին։');
+  return true;
 }
 function directoryKey(archive) { return archive ? "archive" : "active"; }
 async function loadDirectory(archive=false,{more=false,search=""}={}) {
@@ -100,9 +137,10 @@ let dashboardBootstrapPromise = null;
 let latestInstitutionalJoinCode = "";
 const MAX_STUDENT_INVITE_BATCH = 20;
 const institutionalStudentEmailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const TEACHER_VIEWS = new Set(["home", "profile", "classes", "archive", "create", "class", "review", "assign-writing", "assign", "tasks", "sent"]);
+const TEACHER_VIEWS = new Set(["home", "profile", "classes", "archive", "create", "class", "review", "assign-writing", "assign", "tasks", "sent", "library"]);
 const TEACHER_VIEW_META = {
   home: ["Գլխավոր", ""],
+  library: ["Նյութերի գրադարան", "Լրացուցիչ նյութեր՝ դասարանի ինքնուրույն աշխատանքի համար։"],
   assign: ["Հանձնարարել", "Ընտրեք դասարանը, բաժինը և աշխատանքի տեսակը։"],
   tasks: ["Իմ առաջադրանքները", "Ստեղծեք կամ շարունակեք ձեր առաջադրանքները՝ ընտրված դասարանի և բաժնի համար։"],
   sent: ["Ուղարկված աշխատանքներ", "Ձեր ուղարկած գրավորները, առաջադրանքներն ու նյութերը՝ ըստ դասարանի և բաժնի։"],
@@ -126,7 +164,7 @@ function navigationSelection() {
   const requested = params.get("view");
   const classId = params.get("class");
   return {
-    view: ["review","assign-writing","assign","tasks","sent"].includes(requested) ? requested : requested === "class" || classId
+    view: ["review","assign-writing","assign","tasks","sent","library"].includes(requested) ? requested : requested === "class" || classId
       ? "class"
       : (TEACHER_VIEWS.has(requested) ? requested : "home"),
     source: params.get("source") === "archive" ? "archive" : "classes",
@@ -140,12 +178,13 @@ function navigationSelection() {
 function teacherViewUrl(view,clearToday=false) {
   const url = new URL(window.location.href);
   url.searchParams.set("view", TEACHER_VIEWS.has(view) ? view : "home");
-  if (view !== "class" && !(["review","assign-writing","assign","tasks","sent"].includes(view) && ["class","review","assign-writing","assign","tasks","sent"].includes(navigationSelection().view))) {
+  if (view !== "class" && !(["review","assign-writing","assign","tasks","sent","library"].includes(view) && ["class","review","assign-writing","assign","tasks","sent","library"].includes(navigationSelection().view))) {
     ["class", "assignment", "release", "unit", "source", "state"].forEach((key) => url.searchParams.delete(key));
   }
   if(clearToday||!["home","review"].includes(view))["todayWork","queueAssignment"].forEach(k=>url.searchParams.delete(k));
   if(view!=="review")["queue","taskKind","taskSubmission","state"].forEach(k=>url.searchParams.delete(k));
   if(!["assign","assign-writing"].includes(view))url.searchParams.delete("workKind");
+  if(view!=="library")url.searchParams.delete("intent");
   url.hash = "";
   return `${url.pathname}${url.search}`;
 }
@@ -163,6 +202,15 @@ function renderTeacherView(view = navigationSelection().view,initialClass=null) 
   window.dispatchEvent(new CustomEvent("haiedu:teacher-view", { detail: { view: selected } }));
   window.scrollTo({ top: 0, behavior: "auto" });
   lastTeacherUrl=window.location.pathname+window.location.search;
+  if(selected==='library'&&dashboard){
+    disposeLibrary();
+    const version=dashboardLoadVersion,owner=actorId;
+    disposeLibrary=mountTeacherLibrary({root:$("teacherLibraryRoot"),client:supabase,
+      // A popstate changes the URL before the leave guard runs. The mounted
+      // view stays current until that guard permits disposal/navigation.
+      isCurrent:()=>Boolean(dashboard)&&version===dashboardLoadVersion&&owner===actorId&&document.body.dataset.teacherView==='library',
+      onRoute:()=>{lastTeacherUrl=window.location.pathname+window.location.search;}});
+  }
   if(["assign-writing","assign","tasks","sent","review"].includes(selected)&&dashboard){
    const version=dashboardLoadVersion,page=directoryPages[directoryKey(navigationSelection().source==="archive")];
    const roots={"assign-writing":"teacherAssignWritingRoot",assign:"teacherAssignRoot",tasks:"teacherTasksRoot",sent:"teacherSentRoot",review:"teacherReviewRoot"};
@@ -521,6 +569,7 @@ function closeClassRenameEditors() {
 
 async function renameSelectedClass(event, institutional) {
   event.preventDefault();
+  if (classActionBlocked()) return;
   const klass = selectedClass();
   if (!klass || Boolean(dashboard?.institutionalTeacher) !== institutional) return;
   const inputId = institutional ? "institutionalRenameClassNameInput" : "renameClassNameInput";
@@ -538,9 +587,10 @@ async function renameSelectedClass(event, institutional) {
   button.disabled = true;
   setMessage(messageId, "Անունը պահպանվում է…");
   const functionName = institutional ? "manage-institutional-teacher-class" : "manage-teacher-class";
-  const { data, error } = await invokeRateAware(supabase,functionName, {
+  const { data, error, stale } = await runClassAction(klass,functionName, {
     body: { action: "rename", classId: klass.id, name },
   });
+  if (stale) return;
   button.disabled = false;
   if (error) {
     return setMessage(messageId, (rateLimitMessage(error) ?? (friendlyError(error, "Դասարանի անունը չհաջողվեց փոխել։"))), true);
@@ -551,7 +601,10 @@ async function renameSelectedClass(event, institutional) {
   }
 
   klass.name = savedName;
-  if (institutional) $("institutionalSelectedName").textContent = savedName;
+  if (institutional) {
+    $("institutionalSelectedName").textContent = savedName;
+    classWorkspace?.updateClassName(savedName);
+  }
   else $("selectedClassName").textContent = savedName;
   renderClassList();
   setClassRenameEditor(institutional ? "institutional" : "legacy", false);
@@ -560,6 +613,9 @@ async function renameSelectedClass(event, institutional) {
 
 async function selectClass(id, { pushNavigation = false, navigate = true, detailReady=false, selection=null, assignmentId=null } = {}) {
   if (!allowTeacherLeave()) return;
+  disposeLibrary();disposeLibrary=()=>{};
+  disposeAssignments();disposeAssignments=()=>{};
+  classWorkspace?.dispose(); classWorkspace = null;
   disposeReview();disposeReview=()=>{};
   disposeToday();disposeToday=()=>{};todayBoot=null;
   clearTimeout(archiveSearchTimer);directoryRequestVersion++;
@@ -620,6 +676,8 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
     $("institutionalClassView").classList.remove("hidden");
     $("institutionalSelectedName").textContent = klass.name;
     $("institutionalRenameClassNameInput").value = klass.name;
+    $("institutionalRenameClassSaveBtn").disabled = false;
+    $("institutionalClassToggle").disabled = false;
     $("institutionalSelectedMeta").textContent = [
       klass.schoolName,
       klass.academicYear,
@@ -670,8 +728,8 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
       $("teacherWrittenWorkCard").classList.remove("hidden");
       $("teacherWorkflowEntries").classList.remove("hidden");
       const resourceParams = new URLSearchParams({assignment:klass.assignmentId,release:klass.selectedUnit.curriculumReleaseId,unit:klass.selectedUnit.unitId});
-      $("teacherResourcesLink").href='./resource-library.html?'+resourceParams;
-      $("teacherAssignResourceLink").href='./resource-library.html?'+resourceParams+'&intent=assign';
+      $("teacherResourcesLink").href='./teacher.html?view=library&'+resourceParams;
+      $("teacherAssignResourceLink").href='./teacher.html?view=library&'+resourceParams+'&intent=assign';
       $("teacherAssignWritingLink").href='./teacher.html?view=assign-writing&class='+encodeURIComponent(klass.id)+'&'+resourceParams+(klass.isActive?'':'&source=archive');
       $("teacherAssignWritingLink").textContent=klass.isActive?'Ընտրել գրավոր առաջադրանքը':'Դիտել ուղարկված գրավորները';
       $("teacherWorkflowContext").textContent=[klass.name,klass.subjectName,klass.selectedUnit.unitTitleHy,klass.schoolName,klass.academicYear].filter(Boolean).join(' · ');
@@ -689,6 +747,16 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
     $("institutionalJoinCodeList").replaceChildren();
     $("institutionalInvitationHistory").open=false;
     $("institutionalCodeOption").open=false;
+    const classVersion = institutionalUnitLoadVersion, viewVersion = dashboardLoadVersion, owner = actorId;
+    classWorkspace = mountTeacherClassWorkspace({document,klass,client:supabase,actorId:owner,
+      isCurrent:()=>Boolean(dashboard?.institutionalTeacher) && owner===actorId && viewVersion===dashboardLoadVersion
+        && classVersion===institutionalUnitLoadVersion && selectedClassId===klass.id
+        && selectedClass()?.assignmentId===klass.assignmentId,
+      isSupport:studentHasNeedsSupport,canLeave:allowTeacherLeave,
+      onBeforeTab:()=>{closeDrawer({restoreFocus:false});disposeWriting();disposeWriting=()=>{};$("teacherWrittenWork").replaceChildren();},
+      onFilterChange:()=>renderSchoolRoster(klass),
+      onRoute:url=>navigateTeacherView(url.searchParams.get('view'),true,url),
+      libraryHref:$("teacherResourcesLink").getAttribute('href')});
     return;
   }
 
@@ -706,6 +774,7 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
   $("matrixUnitTitle").textContent = "Բնության ուսումնասիրության ֆիզիկական մեթոդները";
   $("selectedClassName").textContent = klass.name;
   $("renameClassNameInput").value = klass.name;
+  $("renameClassSaveBtn").disabled = false;
   $("selectedClassMeta").textContent = `${klass.academicYear ?? ""} · ${klass.studentCount} աշակերտ · ${klass.needingSupport} աջակցություն է պետք`;
   $("joinCode").textContent = klass.joinCode ?? "—";
   $("copyCodeStatus").textContent = "";
@@ -857,6 +926,7 @@ function renderInstitutionalStudentInviteResults(results) {
 
 async function submitInstitutionalStudentInvitation(event) {
   event.preventDefault();
+  if (classActionBlocked()) return;
   const klass = selectedClass();
   if (!klass || !dashboard?.institutionalTeacher || !klass.isActive) return;
   const button = $("institutionalStudentInviteBtn");
@@ -877,12 +947,13 @@ async function submitInstitutionalStudentInvitation(event) {
   }
   button.disabled = true;
   setMessage("institutionalStudentInviteMessage", `${emails.length} հրավեր է ուղարկվում…`);
-  const { data, error } = await invokeRateAware(supabase,"provision-student-account", {
+  const { data, error, stale } = await runClassAction(klass,"provision-student-account", {
     body: {
       schoolId: klass.schoolId, classId: klass.id,
       assignmentId: klass.assignmentId, emails,
     },
   });
+  if (stale) return;
   button.disabled = false;
   if (error) {
     return setMessage("institutionalStudentInviteMessage",
@@ -914,17 +985,19 @@ async function submitInstitutionalStudentInvitation(event) {
 }
 
 async function revokeInstitutionalStudentInvitation(button) {
+  if (classActionBlocked()) return;
   const klass = selectedClass();
   const invitationId = button?.dataset?.revokeInstitutionalInvite;
   if (!klass || !invitationId || !klass.isActive) return;
-  if (!window.confirm("Չեղարկե՞լ այս աշակերտի սպասվող հրավերը։")) return;
+  if (!await confirmSchoolClassAction("Չեղարկե՞լ այս աշակերտի սպասվող հրավերը։", button)) return;
   button.disabled = true;
-  const { data, error } = await invokeRateAware(supabase,"manage-student-invitation", {
+  const { data, error, stale } = await runClassAction(klass,"manage-student-invitation", {
     body: {
       action: "revoke", invitationId, schoolId: klass.schoolId,
       classId: klass.id, assignmentId: klass.assignmentId,
     },
   });
+  if (stale) return;
   if (error || data?.revoked !== true) {
     button.disabled = false;
     return setMessage("institutionalStudentInviteMessage", (rateLimitMessage(error) ?? ("Հրավերը չեղարկելը չհաջողվեց։")), true);
@@ -967,17 +1040,19 @@ function renderInstitutionalJoinCodes(codes) {
 }
 
 async function generateInstitutionalJoinCode() {
+  if (classActionBlocked()) return;
   const klass = selectedClass();
   if (!klass || !dashboard?.institutionalTeacher || !klass.isActive) return;
   const button = $("institutionalGenerateJoinCodeBtn");
   button.disabled = true;
   setMessage("institutionalJoinCodeMessage", "Մեկանգամյա կոդը ստեղծվում է…");
-  const { data, error } = await invokeRateAware(supabase,"manage-student-invitation", {
+  const { data, error, stale } = await runClassAction(klass,"manage-student-invitation", {
     body: {
       action: "create_code", schoolId: klass.schoolId, classId: klass.id,
       assignmentId: klass.assignmentId,
     },
   });
+  if (stale) return;
   button.disabled = false;
   if (error || typeof data?.joinCode !== "string") {
     return setMessage("institutionalJoinCodeMessage",
@@ -1003,17 +1078,19 @@ async function copyInstitutionalJoinLink() {
 }
 
 async function revokeInstitutionalJoinCode(button) {
+  if (classActionBlocked()) return;
   const klass = selectedClass();
   const codeId = button?.dataset?.revokeInstitutionalCode;
   if (!klass || !codeId || !klass.isActive) return;
-  if (!window.confirm("Չեղարկե՞լ այս չօգտագործված կոդը։")) return;
+  if (!await confirmSchoolClassAction("Չեղարկե՞լ այս չօգտագործված կոդը։", button)) return;
   button.disabled = true;
-  const { data, error } = await invokeRateAware(supabase,"manage-student-invitation", {
+  const { data, error, stale } = await runClassAction(klass,"manage-student-invitation", {
     body: {
       action: "revoke_code", codeId, schoolId: klass.schoolId,
       classId: klass.id, assignmentId: klass.assignmentId,
     },
   });
+  if (stale) return;
   if (error || data?.revoked !== true) {
     button.disabled = false;
     return setMessage("institutionalJoinCodeMessage", (rateLimitMessage(error) ?? ("Կոդը չեղարկելը չհաջողվեց։")), true);
@@ -1175,8 +1252,10 @@ function schoolSupportMeta(item, check) {
 function renderSchoolRoster(klass) {
   const roster = $("roster");
   const query = rosterQuery.trim().toLocaleLowerCase("hy-AM");
-  const students = (klass.students ?? []).filter((student) => !query || String(student.displayName).toLocaleLowerCase("hy-AM").includes(query));
-  $("rosterCount").textContent = query ? `Ցուցադրվում է ${students.length} / ${klass.students.length} աշակերտ` : `${klass.students.length} աշակերտ`;
+  const students = (klass.students ?? []).filter((student) => (!classWorkspace || classWorkspace.matches(student))
+    && (!query || String(student.displayName).toLocaleLowerCase("hy-AM").includes(query)));
+  $("rosterCount").textContent = query || classWorkspace?.filter !== 'all' && classWorkspace
+    ? `Ցուցադրվում է ${students.length} / ${klass.students.length} աշակերտ` : `${klass.students.length} աշակերտ`;
   roster.innerHTML = students.map((student) => {
     const check = student.latestMasteryCheck ?? null;
     const checkStatus = schoolCheckStatus(check);
@@ -1507,15 +1586,17 @@ async function toggleClassStatus() {
 }
 
 async function toggleInstitutionalClassStatus() {
+  if (classActionBlocked()) return;
   const klass = selectedClass();
   if (!klass || !dashboard?.institutionalTeacher) return;
   const action = klass.isActive ? "archive" : "activate";
-  if (klass.isActive && !window.confirm("Արխիվացնե՞լ դպրոցի այս դասարանը։ Աշակերտների և դասարանի պատմությունը կպահպանվի։")) return;
+  if (klass.isActive && !await confirmSchoolClassAction("Արխիվացնե՞լ դպրոցի այս դասարանը։ Աշակերտների և դասարանի պատմությունը կպահպանվի։", $("institutionalClassToggle"))) return;
   $("institutionalClassToggle").disabled = true;
   setMessage("institutionalClassMessage", action === "archive" ? "Արխիվացվում է…" : "Վերակտիվացվում է…");
-  const { data, error } = await invokeRateAware(supabase,"manage-institutional-teacher-class", {
+  const { data, error, stale } = await runClassAction(klass,"manage-institutional-teacher-class", {
     body: { action, classId: klass.id },
   });
+  if (stale) return;
   $("institutionalClassToggle").disabled = false;
   if (error || data?.updated !== true) {
     return setMessage("institutionalClassMessage", (rateLimitMessage(error) ?? ("Դասարանի կարգավիճակը չփոխվեց։ Ստուգեք թույլտվությունները և ուսումնական տարին։")), true);

@@ -4,7 +4,8 @@ import {createWritingDeliveryAcceptance} from './writing-assignment-delivery-acc
 import {createCustomTaskAcceptance} from './teacher-custom-task-acceptance.mjs';
 import {createUsabilityReads} from './b123-usability-reads.mjs';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
-import {chromium} from '@playwright/test';
+import {openTeacherClassLegacyWorkflows} from './teacher-class-qa.mjs';
+import {chromium,expect} from '@playwright/test';
 import {createHash,randomUUID} from 'node:crypto';
 import {validateFixture,roles,sides,runIsolation} from './sprint-14-isolation.mjs';
 import {waitForRelease} from './wait-for-production-release.mjs';
@@ -75,11 +76,17 @@ async function teacherCreateAndSend(actor,d){
   const page=await bc.newPage();page.setDefaultTimeout(45000);const c=selectors.get(actor),params=new URLSearchParams({view:'class',class:fixture[actor[0]].classId,assignment:c.assignmentId,release:c.curriculumReleaseId,unit:c.unitId});
   const teacherUrl='https://www.haiedu.am/teacher.html?'+params;
   await page.goto(teacherUrl,{waitUntil:'domcontentloaded'});
+  await openTeacherClassLegacyWorkflows(page);
   await page.locator('#teacherResourcesLink').waitFor();
   const libraryUrl=new URL(await page.locator('#teacherResourcesLink').getAttribute('href'),page.url()),assignUrl=new URL(await page.locator('#teacherAssignResourceLink').getAttribute('href'),page.url());
   check(actor+': separate library and assignment entry points retain exact context',[libraryUrl,assignUrl].every(u=>u.searchParams.get('assignment')===c.assignmentId&&u.searchParams.get('release')===c.curriculumReleaseId&&u.searchParams.get('unit')===c.unitId)&&!libraryUrl.searchParams.has('intent')&&assignUrl.searchParams.get('intent')==='assign'&&await page.locator('#teacherWrittenWorkCard #teacherResourcesLink').count()===0);
   if(actor==='A_teacher'){await mkdir('qa-results/resource-form',{recursive:true});await page.locator('#teacherWorkflowEntries').screenshot({path:'qa-results/resource-form/teacher-workflow-entrypoints.png'});}
-  await page.locator('#teacherResourcesLink').click();
+  const mainLibrary=page.getByTestId('teacher-class-library');
+  await expect(mainLibrary).toBeVisible();
+  const mainLibraryUrl=new URL(await mainLibrary.getAttribute('href'),page.url());
+  check(actor+': primary Library keeps exact class assignment and unit in teacher shell',mainLibraryUrl.searchParams.get('view')==='library'&&['assignment','release','unit'].every(k=>mainLibraryUrl.searchParams.get(k)===libraryUrl.searchParams.get(k)));
+  await mainLibrary.click();
+  check(actor+': Library opens inside the teacher workspace',new URL(page.url()).searchParams.get('view')==='library');
   await page.locator('[data-resource-new]').click();
   check(actor+': PDF attachment is visible before creating a draft',await page.locator('[data-resource-file]').isVisible()&&await page.locator('[name=format]').inputValue()==='pdf');
   await page.locator('[data-resource-file]').setInputFiles({name:'synthetic-qa.pdf',mimeType:'application/pdf',buffer:Buffer.from(pdf)});
@@ -98,7 +105,7 @@ async function teacherCreateAndSend(actor,d){
   await page.locator('[data-resource-student-preview]:visible').click();await page.locator('.learner-preview-dialog[open]').waitFor();check(actor+': published material preview has inert learner action',await page.locator('.learner-preview-dialog [data-preview-only]').isDisabled()&&await page.locator('.learner-preview-dialog [data-resource-open],.learner-preview-dialog [data-resource-edit]').count()===0);await page.keyboard.press('Escape');
   const beforeInbox=(await assignment(actor.replace('_teacher','_student'),'inbox',{},{})).assignments;
   check(actor+': optional publication does not create a My-work task',beforeInbox.every(a=>a.material.id!==m.id));
-  await page.goto(teacherUrl,{waitUntil:'domcontentloaded'});await page.locator('#teacherAssignResourceLink').click();
+  await page.goto(teacherUrl,{waitUntil:'domcontentloaded'});await openTeacherClassLegacyWorkflows(page);await page.locator('#teacherAssignResourceLink').click();
   await page.locator('[data-resource-assign="'+m.id+'"]').click();await page.locator('[data-assignment-send]').waitFor();
   check(actor+': assignment entry point retains its distinct purpose',new URL(page.url()).searchParams.get('intent')==='assign');
   await page.locator('[data-assignment-instructions]').fill(prefix+' · Synthetic class delivery');
@@ -126,7 +133,7 @@ try{
  check('reviewed main and complete dedicated fixtures',process.env.GITHUB_REF==='refs/heads/main'&&/^[a-f0-9]{40}$/.test(report.revision??'')&&validateFixture(fixture,credentials).length===0&&Boolean(url&&key));
  await waitForRelease({expectedCommit:report.revision});
  report.frontend=[];
- for(const path of ['school-admin.js','teacher-today.css','admin.js','admin.css','admin.html','privacy.css','task-privacy-view.mjs','teacher-task-text.mjs','teacher-task-download.mjs','teacher-task-review.mjs','student-teacher-tasks.mjs','student-teacher-task-client.mjs','teacher-task-send.mjs','teacher-task-draft-workspace.mjs','teacher-task-editor.mjs','teacher-task-form.mjs','teacher-task-source-client.mjs','writing-assignments.mjs','writing-assignments.css','resource-learner-view.mjs','resource-file-input.mjs','resource-assignments.mjs','resource-assignments.css','supplementary-resources.css','supplementary-resources.mjs','multi-subject-home.js','index.html','resource-library.html','privacy.js','student-courses.js','role-layout.js','teacher.html','teacher.js','teacher.css','materials.html','course-page.js','teacher-workflows.html','teacher-workflows.css','ux.css','teacher-dependencies.bundle.mjs','teacher-startup.bundle.mjs','teacher-review.mjs','written-work.mjs','written-work.css','privacy.html','ux.js','student-surfaces.css','school-admin.html','school-teacher.html']){
+ for(const path of ['school-admin.js','teacher-today.css','admin.js','admin.css','admin.html','privacy.css','task-privacy-view.mjs','teacher-task-text.mjs','teacher-task-download.mjs','teacher-task-review.mjs','student-teacher-tasks.mjs','student-teacher-task-client.mjs','teacher-task-send.mjs','teacher-task-draft-workspace.mjs','teacher-task-editor.mjs','teacher-task-form.mjs','teacher-task-source-client.mjs','writing-assignments.mjs','writing-assignments.css','resource-learner-view.mjs','resource-file-input.mjs','resource-assignments.mjs','resource-assignments.css','supplementary-resources.css','supplementary-resources.mjs','multi-subject-home.js','index.html','resource-library.html','privacy.js','student-courses.js','role-layout.js','teacher.html','teacher.js','teacher.css','teacher-class-workspace.mjs','teacher-class-workspace.css','teacher-library-workspace.mjs','teacher-library.css','materials.html','course-page.js','teacher-workflows.html','teacher-workflows.css','ux.css','teacher-dependencies.bundle.mjs','teacher-startup.bundle.mjs','teacher-review.mjs','written-work.mjs','written-work.css','privacy.html','ux.js','student-surfaces.css','school-admin.html','school-teacher.html']){
   const expected=await expectedBrowserDigest(path),response=await fetch('https://www.haiedu.am/'+path+'?source_probe='+report.revision,{cache:'no-store',signal:AbortSignal.timeout(30000)});
   const actual=Buffer.from(await response.arrayBuffer()),digest=b=>createHash('sha256').update(b).digest('hex');
   check('production source parity: '+path,response.ok&&new URL(response.url).origin==='https://www.haiedu.am'&&digest(actual)===expected);

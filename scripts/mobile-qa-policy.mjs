@@ -1,5 +1,6 @@
 import {validateFixture} from './sprint-14-isolation.mjs';
 import {studentWorkReadBody} from './student-work-qa-read.mjs';
+import {teacherSentListReadAllowed} from './teacher-sent-qa-read.mjs';
 
 export const mobileSite = 'https://www.haiedu.am';
 export const reportPath = 'qa-results/mobile-acceptance.json';
@@ -32,6 +33,8 @@ export function mobileReadAllowed({pathname, method, search = '', body, role, co
     return false;
   }
   if (role !== 'teacher') return false;
+  const service=pathname.split('/').pop();
+  if (teacherSentListReadAllowed(service,body,contexts)) return pathname==='/functions/v1/'+service;
   if (['get-teacher-dashboard','get-teacher-workspace','get-teacher-student'].some(fn => pathname === '/functions/v1/' + fn)) return true;
   if (pathname === '/functions/v1/manage-student-invitation') return body.action === 'list';
   if (pathname === '/functions/v1/manage-written-work') return ['queue','inspect'].includes(body.action);

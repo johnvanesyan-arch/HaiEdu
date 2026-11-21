@@ -39,6 +39,12 @@ on:
       - web/account-signout.mjs
       - web/task-privacy-view.mjs
       - web/teacher-*.mjs
+      - web/teacher-class-workspace.css
+      - web/teacher-library.css
+      - web/content-material-mfa.mjs
+      - web/content-materials.css
+      - web/resource-file-input.mjs
+      - web/supplementary-resources.mjs
       - scripts/build-teacher-entry.mjs
       - web/teacher-dependencies.bundle.mjs
       - web/teacher-dependencies.mjs

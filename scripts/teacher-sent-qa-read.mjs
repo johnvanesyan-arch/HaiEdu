@@ -1,0 +1,16 @@
+const actions={'manage-writing-assignments':'list','manage-resource-assignments':'list','manage-teacher-task-review':'deliveries'};
+const keys=['assignmentId','curriculumReleaseId','unitId'];
+const object=value=>value&&typeof value==='object'&&!Array.isArray(value);
+
+// Opening the class Assignments tab reads three lists. Permit only those exact
+// read operations in already inspected class/unit scopes; no delivery, draft,
+// review, upload, cancellation or publication operation is authorized here.
+export function teacherSentListReadAllowed(service,body,contexts=[]) {
+  if (!Object.hasOwn(actions,service)||!object(body)||Object.keys(body).length!==3||body.action!==actions[service]) return false;
+  if (!object(body.context)||Object.keys(body.context).length!==3||!keys.every(key=>typeof body.context[key]==='string'&&body.context[key])) return false;
+  if (!contexts.some(context=>keys.every(key=>context[key]===body.context[key]))) return false;
+  const payload=body.payload,custom=service==='manage-teacher-task-review';
+  return Boolean(object(payload)&&Object.keys(payload).length===(custom?1:2)
+    && Number.isSafeInteger(payload.offset)&&payload.offset>=0&&payload.offset<=100000&&payload.offset%50===0
+    && (custom||['current','history'].includes(payload.state)));
+}

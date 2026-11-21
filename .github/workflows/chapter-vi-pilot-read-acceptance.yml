@@ -28,6 +28,12 @@ on:
       - web/student-teacher-task-client.mjs
       - web/account-signout.mjs
       - web/teacher-*.mjs
+      - web/teacher-class-workspace.css
+      - web/teacher-library.css
+      - web/content-material-mfa.mjs
+      - web/content-materials.css
+      - web/resource-file-input.mjs
+      - web/supplementary-resources.mjs
       - scripts/build-teacher-entry.mjs
       - supabase/functions/_shared/teacher-read-identity.mjs
       - supabase/functions/_shared/teacher-workspace-request.mjs
@@ -52,6 +58,21 @@ on:
       - web/teacher.css
       - web/responsive-qa.css
       - scripts/written-work-read-acceptance.mjs
+      - scripts/teacher-class-qa.mjs
+      - scripts/teacher-sent-qa-read.mjs
+      - supabase/functions/_shared/resource-assignments-handler.mjs
+      - supabase/functions/_shared/supplementary-resources-handler.mjs
+      - supabase/functions/_shared/teacher-task-definition.mjs
+      - supabase/functions/_shared/teacher-task-documents.mjs
+      - supabase/functions/_shared/teacher-task-response.mjs
+      - supabase/functions/_shared/teacher-task-review-handler.mjs
+      - supabase/functions/_shared/teacher-task-sources-handler.mjs
+      - supabase/functions/_shared/teacher-task-student-files-handler.mjs
+      - supabase/functions/_shared/teacher-task-student-handler.mjs
+      - supabase/functions/_shared/writing-assignments-handler.mjs
+      - supabase/functions/manage-resource-assignments/index.ts
+      - supabase/functions/manage-teacher-task-review/index.ts
+      - supabase/functions/manage-writing-assignments/index.ts
       - scripts/learning-audio-read-acceptance.mjs
       - supabase/migrations/*_sprint_16_1c_assessed_listening.sql
       - docs/evidence/assessed-listening-release-20261022.json

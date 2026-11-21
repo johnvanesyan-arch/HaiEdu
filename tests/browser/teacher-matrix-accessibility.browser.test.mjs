@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { chromium, expect } from '@playwright/test';
 import { fixture } from '../fixtures/teacher-performance-browser.mjs';
 import { wordBreaks } from '../fixtures/word-boundaries.mjs';
+import { openTeacherClassTab } from '../../scripts/teacher-class-qa.mjs';
 
 // Real teacher HTML/controller/styles; synthetic identities and service data.
 // These cases never acquire production credentials or submit learner work.
@@ -29,6 +30,7 @@ async function classroom(t, { mobile = true, width = 375, institutionalTeacher =
   });
   await f.page.locator('.hm-role-nav a[href$="view=classes"]').click();
   await f.page.locator('#classList .teacher-class-button').first().click();
+  if (institutionalTeacher) await openTeacherClassTab(f.page, 'skills', { timeout: 5000 });
   await expect(f.page.locator('#matrixAnalyticsCard')).toBeVisible();
   await f.page.evaluate(async () => {
     document.documentElement.style.fontSize = '200%';
@@ -79,6 +81,7 @@ test('skill names are available by touch at 375px and 200% text', async t => {
 
 test('invite counter meets ordinary-text contrast at 375px and 200% text', async t => {
   const { page, errors } = await classroom(t);
+  await openTeacherClassTab(page, 'invites', { timeout: 5000 });
   const metrics = await counterContrast(page);
   t.diagnostic(JSON.stringify(metrics));
   assert.ok(metrics.ratio >= 4.5, 'Invite counter contrast: ' + metrics.ratio.toFixed(3) + ':1');
@@ -109,6 +112,7 @@ for (const institutionalTeacher of [true, false]) test((institutionalTeacher ? '
 
 test('counter contrast and error cue survive empty, full, over-limit and recovered input', async t => {
   const { page, errors } = await classroom(t);
+  await openTeacherClassTab(page, 'invites', { timeout: 5000 });
   const colors = [];
   for (const count of [0, 20, 21, 1, 0]) {
     await page.locator('#institutionalStudentEmail').fill(Array.from({ length: count }, (_, i) => 'learner' + i + '@example.invalid').join('\n'));
@@ -155,6 +159,7 @@ test('a new unit replaces the legend, escapes names and keeps long labels inside
   }, { skills, student, unusual });
   await page.locator('#teacherUnitFilter').selectOption({ index: 1 });
   await expect(page.locator('#matrixSkillNameList')).toContainText(unusual);
+  await openTeacherClassTab(page, 'skills', { timeout: 5000 });
   const summary = page.getByText('Հմտությունների անվանումները', { exact: true });
   if (!(await page.locator('#matrixSkillNames').evaluate(el => el.open))) await summary.tap();
   await expect(page.getByText(unusual, { exact: true })).toBeVisible();

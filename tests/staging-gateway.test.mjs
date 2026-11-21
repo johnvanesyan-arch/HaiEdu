@@ -27,7 +27,25 @@ test('local gateway rejects unknown paths, bad keys and write actions before cre
   for(const name of ['manage-school-academic-year','manage-staff-invitation']) {
     for(const action of ['create','delete','resend','revoke',null])assert.equal((await g.call('/functions/v1/'+name,{action})).status,400);
   }
+  for(const [name,actions] of [
+    ['manage-institutional-teacher-class',['create','delete',null]],
+    ['manage-student-invitation',['accept','delete','resend',null]],
+  ])for(const action of actions)assert.equal((await g.call('/functions/v1/'+name,{action})).status,400);
   assert.equal(g.workers.length,0);assert.equal(g.requests.length,0);
+});
+
+test('local class controls forward the reviewed action and caller identity without authorizing it',async()=>{
+  const g=await gateway();
+  for(const [name,action] of [['manage-institutional-teacher-class','rename'],['manage-student-invitation','revoke_code']]){
+    const r=new Request('http://api:8080/functions/v1/'+name,{method:'POST',
+      headers:{apikey:'local-public',Authorization:'Bearer local-session','Content-Type':'application/json'},
+      body:JSON.stringify({action,classId:'synthetic-class'})});
+    assert.equal((await g.raw(r)).status,200);
+    assert.equal(g.workers.at(-1).servicePath,'/service/'+name);
+    assert.equal(g.requests.at(-1),r);
+    assert.equal(g.requests.at(-1).headers.get('authorization'),'Bearer local-session');
+    assert.deepEqual(await g.requests.at(-1).json(),{action,classId:'synthetic-class'});
+  }
 });
 
 test('private storage routes preserve caller authorization and reject other buckets and methods',async()=>{

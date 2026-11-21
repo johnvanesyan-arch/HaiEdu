@@ -22,6 +22,8 @@ on:
       - scripts/teacher-performance-acceptance.mjs
       - scripts/teacher-home-readiness.mjs
       - scripts/teacher-navigation-qa.mjs
+      - scripts/teacher-class-qa.mjs
+      - scripts/teacher-sent-qa-read.mjs
       - .github/workflows/teacher-performance.yml
 permissions:
   contents: read

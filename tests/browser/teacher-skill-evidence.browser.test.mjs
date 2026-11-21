@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {chromium,expect} from '@playwright/test';
 import {fixture} from '../fixtures/teacher-performance-browser.mjs';
+import {openTeacherClassTab} from '../../scripts/teacher-class-qa.mjs';
 import {historyEntries,historyReports,historyReadability} from '../fixtures/assessment-history.mjs';
 import {wordBreaks} from '../fixtures/word-boundaries.mjs';
 
@@ -24,6 +25,7 @@ for(const width of [390,1280])test(`teacher separates two practice versions from
  const {page:p,errors}=await fixture(browser,t,{analytics:{students:[learner],studentCount:1,skills:rows},
   studentDetails:{...studentDetails,student:learner,matrix:rows,skills:rows,academicContext:{subjectNameHy:'Առարկա',gradeLabelHy:'7-րդ դասարան',unitTitleHy:'Փորձնական գլուխ'}}});
  await p.locator('.hm-role-nav a[href$="view=classes"]').click();await p.locator('#classList .teacher-class-button').first().click();
+ await openTeacherClassTab(p,'skills');
  await p.locator('#matrixWrap [data-skill=s1]').click();const detail=p.locator('[data-skill-evidence=s1]');await expect(detail).toHaveAttribute('open','');
  await expect(detail.locator('[data-evidence-purpose=practice]')).toHaveCount(1);await expect(detail.locator('[data-evidence-purpose=diagnostic]')).toHaveCount(1);
  await expect(p.locator('.teacher-skill-evidence > .evidence-context-label')).toContainText('Առարկա · 7-րդ դասարան · Փորձնական գլուխ');
@@ -45,6 +47,7 @@ test('recorded S02/S04-shaped answers with missing versions open neutral keyboar
  const {page:p,errors}=await fixture(browser,t,{analytics:{students:[learner],studentCount:1,skills:rows},
   studentDetails:{...studentDetails,matrix:rows,skills:rows,student:learner}});
  await p.locator('.hm-role-nav a[href$="view=classes"]').click();await p.locator('#classList .teacher-class-button').first().click();
+ await openTeacherClassTab(p,'skills');
  await expect(p.locator('#matrixNeedsSupportTotal')).toHaveText('0');
  await expect(p.locator('#matrixWrap .skill-evidence-link')).toHaveCount(2);
  for(const skill of ['s02','s04']){
@@ -70,6 +73,7 @@ test('matrix evidence controls preserve classified and neutral colours through F
  ]];
  const {page:p,errors}=await fixture(browser,t,{analytics:{...analytics,skills:rows,students:[{...student,matrix:rows,masteryCheck:null,chapterReview:null}]}});
  await p.locator('.hm-role-nav a[href$="view=classes"]').click();await p.locator('#classList .teacher-class-button').first().click();
+ await openTeacherClassTab(p,'skills');
  const cells=p.locator('#matrixWrap .matrix-cell');await expect(cells).toHaveCount(7);
  const colours=await cells.evaluateAll(elements=>elements.map(el=>({band:el.className.split(' ').at(-1),background:getComputedStyle(el).backgroundColor,colour:getComputedStyle(el).color})));
  assert.equal(new Set(colours.map(c=>c.background)).size,5,'the three classifications, neutral and separate results have distinct surfaces');
@@ -106,6 +110,7 @@ test('sparse observations stay neutral and do not manufacture a classification o
  const learner={...student,matrix:rows,weakSkills:rows,masteryCheck:null,chapterReview:null};
  const {page:p,errors}=await fixture(browser,t,{analytics:{students:[learner],studentCount:1,skills:rows}});
  await p.locator('.hm-role-nav a[href$="view=classes"]').click();await p.locator('#classList .teacher-class-button').first().click();
+ await openTeacherClassTab(p,'skills');
  for(const id of ['matrixMasteredTotal','matrixNeedsSupportTotal','matrixRequiredReviewTotal','matrixNoActivityTotal'])await expect(p.locator('#'+id)).toHaveText('0');
  await expect(p.locator('#matrixStudentTotal')).toHaveText('1');await expect(p.locator('#matrixWrap .matrix-cell.not_assessed')).toHaveCount(12);await expect(p.locator('#matrixWrap .skill-evidence-link')).toHaveCount(4);
  const sparse=await p.locator('#matrixWrap .skill-evidence-link').evaluateAll(elements=>elements.map(el=>({text:el.textContent,background:getComputedStyle(el).backgroundColor,colour:getComputedStyle(el).color,parentColour:getComputedStyle(el.closest('td')).color})));
@@ -117,6 +122,7 @@ test('teacher saved history distinguishes unassessed groups from zero, keeps ver
  const details={...studentDetails,sessions:historyEntries(),latestDiagnostic:{assessmentResult:historyReports[1]},latestMasteryCheck:{assessmentResult:historyReports[2]}};
  const {page:p,errors}=await fixture(browser,t,{analytics,studentDetails:details});
  await p.locator('.hm-role-nav a[href$="view=classes"]').click();await p.locator('#classList .teacher-class-button').first().click();
+ await openTeacherClassTab(p,'skills');
  await p.locator('#matrixWrap td button').first().click();
  const history=p.locator('.teacher-assessment-history');await expect(history.locator('.assessment-history-list>li')).toHaveCount(3);
  await expect(history.locator('[data-assessment-state=unassessed]')).toHaveCount(3);
@@ -146,12 +152,15 @@ test('teacher saved history distinguishes unassessed groups from zero, keeps ver
 test('actual teacher matrix exposes split evidence, support counts and direct keyboard details without false no-data',async t=>{
  const {page:p,errors}=await fixture(browser,t,{analytics,studentDetails});
  await p.locator('.hm-role-nav a[href$="view=classes"]').click();await p.locator('#classList .teacher-class-button').first().click();
+ await openTeacherClassTab(p,'skills');
  await expect(p.locator('#matrixStudentTotal')).toHaveText('1');await expect(p.locator('#matrixMasteredTotal')).toHaveText('1');await expect(p.locator('#matrixNeedsSupportTotal')).toHaveText('1');
  const cells=p.locator('#matrixWrap td');
  for(const [i,text] of ['Առանձին արդյունքներՎարժություն · Ախտորոշիչ','Դիտարկումները դեռ քիչ են','Ցուցանիշը հասանելի չէ','Տվյալ դեռ չկա'].entries())await expect(cells.nth(i)).toHaveText(text);
  // School roster (V12): the support flag names the one skill with a classified red estimate; sparse, unavailable and empty skills never flag.
+ await openTeacherClassTab(p,'students');
  const support=p.locator('#roster [data-testid="school-support-cell"]');await expect(support).toContainText('Առաջին հմտություն');await expect(support).toContainText('Վարժություն');
  assert.doesNotMatch(await support.innerText(),/Երկրորդ|Երրորդ|Չորրորդ|Դիտել ևս/);
+ await openTeacherClassTab(p,'skills');
  await p.locator('#matrixStudentFilter').selectOption('needs_support');await expect(p.locator('#matrixWrap tbody tr')).toHaveCount(1);
  const open=cells.first().getByRole('button');await open.focus();await p.keyboard.press('Enter');
  const detail=p.locator('[data-skill-evidence="s1"]');await expect(detail).toHaveAttribute('open','');
@@ -172,12 +181,14 @@ test('actual teacher matrix exposes split evidence, support counts and direct ke
 test('repeated matrix renders bind one request and late skill details cannot cross class or actor',async t=>{
  const {page:p,errors}=await fixture(browser,t,{analytics,studentDetails});
  await p.locator('.hm-role-nav a[href$="view=classes"]').click();await p.locator('#classList .teacher-class-button').first().click();
+ await openTeacherClassTab(p,'skills');
  await p.locator('#matrixStudentFilter').selectOption('needs_support');await p.locator('#matrixStudentFilter').selectOption('all');
  await p.evaluate(()=>window.__teacherFixture.holds.push('get-teacher-student'));
  await p.locator('#matrixWrap td button').first().click();await expect(p.locator('#studentDrawerName')).toHaveText('Բեռնվում է…');
  assert.equal(await p.evaluate(()=>window.__teacherFixture.calls.filter(c=>c.fn==='get-teacher-student').length),1);
  await p.locator('#closeDrawerBtn').click();await p.locator('.hm-role-nav a[href$="view=classes"]').click();await p.locator('#classList .teacher-class-button').nth(1).click();
  await p.evaluate(()=>window.__teacherFixture.release('get-teacher-student'));await expect(p.locator('#studentDrawer')).toBeHidden();await expect(p.locator('#studentDrawerContent')).toBeEmpty();
+ await openTeacherClassTab(p,'skills');
  await p.locator('#matrixWrap td button').first().click();await expect(p.locator('[data-skill-evidence="s1"]')).toBeVisible();
  await p.locator('#closeDrawerBtn').click();await p.evaluate(()=>window.__teacherFixture.holds.push('get-teacher-student'));await p.locator('#matrixWrap td button').first().click();
  await p.evaluate(()=>{const s=window.__teacherFixture;s.actor='teacher-b';s.listeners.forEach(fn=>fn('SIGNED_IN',{user:{id:s.actor,email:'new@example.invalid'}}));});
