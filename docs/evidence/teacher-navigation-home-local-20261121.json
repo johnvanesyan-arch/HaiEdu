@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-21",
-  "status": "local_candidate_provider_verification_pending",
+  "status": "local_candidate_dashboard_backend_verified",
   "baseCommit": "a3eb5047057e60f46b9f11bf2776ac76c1a092e8",
   "approvedDesignSha256": "5fc061993d216f13bf39353057dc9d9e1fda77f1ae2833a2fa9c6125d007d8ab",
   "buildId": "7c1f04640522856036d0cfdde31cec1379850584b8c897fb352dbaf868f8729e",
@@ -55,24 +55,40 @@
       "scope": "Real teacher handlers and PGlite SQL; intercepted browser auth/transport with synthetic records."
     },
     "connectedLocalBackend": {
-      "status": "pending_environment_capacity",
-      "attempts": 5,
-      "finalAttempt": {
-        "realMigrationsApplied": true,
-        "fictionalAccountsCreated": 6,
-        "healthyProviders": [
-          "Auth",
-          "Storage",
-          "PostgREST"
-        ],
-        "edgeRuntimeStarted": false,
-        "browserExecuted": false,
-        "failure": "Docker disk-full creating owned Edge Runtime container",
-        "ownerCleanupVerified": true,
-        "productionTouched": false,
-        "hostedTestTouched": false
+      "status": "passed_local_dashboard_backend",
+      "receipt": "teacher-navigation-home-backend-20261121.json",
+      "sourceCommit": "6b654529c82e1eb63b272192927eec1da7eab1fc",
+      "checks": 28,
+      "accounts": 6,
+      "schools": 2,
+      "subjects": 2,
+      "profile": "owned-local-dashboards-storage-bootstrap-only-v1",
+      "dashboardStorageRequests": 0,
+      "negativeControlPassed": true,
+      "allTestSessionsClosed": true,
+      "ownedCleanupVerified": true,
+      "productionTouched": false,
+      "hostedTestTouched": false,
+      "previousAttempts": {
+        "count": 5,
+        "finalAttempt": {
+          "realMigrationsApplied": true,
+          "fictionalAccountsCreated": 6,
+          "healthyProviders": [
+            "Auth",
+            "Storage",
+            "PostgREST"
+          ],
+          "edgeRuntimeStarted": false,
+          "browserExecuted": false,
+          "failure": "Docker disk-full creating owned Edge Runtime container",
+          "ownerCleanupVerified": true,
+          "productionTouched": false,
+          "hostedTestTouched": false
+        },
+        "supersededByThisRun": true
       },
-      "limitation": "Provider startup and account seeding do not prove browser-to-Edge integration. Run the unchanged dashboards journey in an environment with more free disk."
+      "limitation": "Real local Auth/PostgREST/Edge/dashboard integration passed. Storage was initialized then stopped, and its absence was checked with a request-counter negative control. This school-teacher fixture has an empty writing queue; positive review and personal-teacher cases remain separate real-handler/PGlite/browser evidence."
     },
     "visual": {
       "matchedCaptures": 4,
@@ -128,7 +144,12 @@
     "connected/SUMMARY.md": "e30bd0914589e4a259be3c5cca4b0d27028f781c90da097b3684433df61c29c5",
     "student-radio-configured-browser.captured.log": "cfb9e1a37431febe64eeb425e3127126b656e0e17f47f2aafc8f0e003c004764",
     "student-radio-system-browser-fixed.captured.log": "ca3ce7e1d15833c534dc3a56e31de0d7d626f640e40dde3823b149c1beb2fd5c",
-    "student-radio-capture-provenance.json": "5f34285aab76aafaceec42d5b9030e190719354a0275fc7a4967a8ec9a8affa8"
+    "student-radio-capture-provenance.json": "5f34285aab76aafaceec42d5b9030e190719354a0275fc7a4967a8ec9a8affa8",
+    "connected/dashboard-capacity/result.json": "0e228aab93100e5fca326937456346ffedaf91c6a1448245214713b6bd9e8b07",
+    "connected/dashboard-capacity/capacity-profile.json": "b3170f6f22ee3fa1ef4efa6b73d100663b45133ebd46905b0c681843dacf0f50",
+    "connected/dashboard-capacity/run.log": "d8fd2d44136e94ff7804c761e15673d27ccb9aef7d80a74198a85794420b0f6d",
+    "connected/dashboard-capacity/target-guards.log": "d35ee889a7a2ecc78e1fe22f86ecc045b4c2b3b68b702368c2977cc40a2804fc",
+    "connected/dashboard-capacity/source-readback.json": "7a81397e3deb56f7415cb2caaae8a360a762f5a6aba26b58c6f2cb55d1a56fff"
   },
   "affectedProductionQa": {
     "checkerTargets": 12,
@@ -218,5 +239,6 @@
       ".github/workflows/teacher-loading-rollout-acceptance.yml",
       ".github/workflows/teacher-performance.yml"
     ]
-  }
+  },
+  "sourceCommit": "6b654529c82e1eb63b272192927eec1da7eab1fc"
 }
