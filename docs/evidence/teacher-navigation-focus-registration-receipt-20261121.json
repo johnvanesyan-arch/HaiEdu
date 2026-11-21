@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "haiedu-client-build-registration-receipt-v1",
+  "status": "executed_and_read_back_active",
+  "buildId": "fdbdc70fd0fbb25c9257412879255f144208879cb41b80b93cfb15568a2ca217",
+  "reviewedHead": "b5d7c79dec226d19819211e41fdd5b068a425cc7",
+  "mergedSource": "f73abe5e1111295d574431f86710951549b97bd2",
+  "preparedPlan": "teacher-navigation-focus-registration-plan-20261121.json",
+  "executedSql": "teacher-navigation-focus-registration-20261121.sql",
+  "executedSqlSha256": "4d3ed78bbf08d0bc39d711baf7e4b2fbb0b4e3c94123bd1c695372d0a2bcead9",
+  "ownerAuthorization": "Specific corrected-build registration, PR526, release record and no-concurrent-release confirmation received before execution/merge.",
+  "derivedRegisteredAt": "2026-11-21T16:25:09.244489Z",
+  "registrationTimeMethod": "Derived from the saved expiry minus the reviewed 30-day interval; the catalog has no registration-time column.",
+  "expiresAt": "2026-12-21T16:25:09.244489Z",
+  "activeAtReadback": true,
+  "reminder": {
+    "enabled": true,
+    "scheduledFor": "2026-12-12T20:25:09+04:00",
+    "timezone": "Asia/Yerevan",
+    "readbackConfirmed": true,
+    "purpose": "Maintenance review 21 days after registration; not automatic renewal."
+  },
+  "scope": "Only this reviewed build registration was upserted; earlier registrations, reporting settings, schema, learner records and Edge Functions are unchanged.",
+  "deliveryStatus": "Verified separately: all five merged-source CI jobs pass, and public static receipts match the exact commit/build and all current pages/assets on all three public addresses. Registration alone does not establish delivery.",
+  "productionQa": "Not run; paused by owner",
+  "freshSignedInCapture": "Not performed",
+  "readbackAt": "2026-11-21T16:25:20.031619Z",
+  "deliveryReceipt": "teacher-navigation-hosted-static-20261121.json"
+}
