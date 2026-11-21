@@ -137,7 +137,7 @@ test('open tabs retain lazy imports and unsaved input across deployment and rede
   await cp(path.join(projectRoot, 'scripts/build-web-assets.mjs'), path.join(root, 'scripts/build-web-assets.mjs'));
   for (const name of ['package.json', 'package-lock.json']) await writeFile(path.join(root, name), '{}');
   await writeFile(path.join(root, 'web/base.css'), 'body{color:green}');
-  await writeFile(path.join(root, 'web/index.html'), '<!doctype html><html><head><link rel="stylesheet" href="./base.css"></head><body><input id="draft"><button id="load">Load</button><output></output><script type="module" src="./app.js"></script></body></html>');
+  await writeFile(path.join(root, 'web/index.html'), '<!doctype html><html><head><link rel="icon" href="data:,"><link rel="stylesheet" href="./base.css"></head><body><input id="draft"><button id="load">Load</button><output></output><script type="module" src="./app.js"></script></body></html>');
   await writeFile(path.join(root, 'web/app.js'), 'document.querySelector("#load").onclick=async()=>{document.querySelector("output").textContent=(await import("./lazy.mjs")).version};');
   const version = async value => { await writeFile(path.join(root, 'web/lazy.mjs'), `export const version=${JSON.stringify(value)};`); return buildWebAssets({ root, update: true }); };
   const first = await version('A'), isolated = await serveWeb(path.join(root, 'dist-web')); t.after(isolated.close);

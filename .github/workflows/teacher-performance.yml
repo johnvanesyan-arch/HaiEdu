@@ -21,6 +21,7 @@ on:
       - supabase/migrations/20261112172643_bf16_actor_rate_budgets.sql
       - scripts/teacher-performance-acceptance.mjs
       - scripts/teacher-home-readiness.mjs
+      - scripts/teacher-navigation-qa.mjs
       - .github/workflows/teacher-performance.yml
 permissions:
   contents: read

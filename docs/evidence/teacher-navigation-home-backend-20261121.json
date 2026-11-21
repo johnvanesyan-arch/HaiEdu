@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-21",
+  "status": "passed_local_dashboard_backend",
+  "sourceCommit": "6b654529c82e1eb63b272192927eec1da7eab1fc",
+  "runId": "93893f5d8d57a72dd11a3247",
+  "startedAt": "2026-11-21T14:09:03.540069+00:00",
+  "finishedAt": "2026-11-21T14:10:21.357431+00:00",
+  "productionConfigurationBuildId": "7c1f04640522856036d0cfdde31cec1379850584b8c897fb352dbaf868f8729e",
+  "localConfigurationBuildId": "b7c14206e36b13899aa892a8aba719a41bc88c768947829ad9f1c9e7af01276b",
+  "buildBoundary": "The actual browser journey uses a separately built local configuration with owned loopback origins. Product sources match the committed candidate; the deployed build was not tested.",
+  "fixtureVersion": "two-school-dashboards-v2",
+  "journeyKind": "dashboards",
+  "journey": {
+    "passed": true,
+    "buildId": "b7c14206e36b13899aa892a8aba719a41bc88c768947829ad9f1c9e7af01276b",
+    "checks": [
+      "owned target identity and separate browser build verified before sign-in",
+      "A student: actual dashboard, owned class data and navigation",
+      "A student: real browser sign-in, role handoff and school-scoped service read",
+      "A student: cross-tab sign-out keeps delayed real data hidden",
+      "A student: UI sign-out and private-page reopening hide prior data",
+      "A student: wrong-role, missing/malformed and revoked-session access refused",
+      "B student: actual dashboard, owned class data and navigation",
+      "B student: real browser sign-in, role handoff and school-scoped service read",
+      "B student: UI sign-out and private-page reopening hide prior data",
+      "B student: wrong-role, missing/malformed and revoked-session access refused",
+      "A teacher: actual dashboard, owned class data and navigation",
+      "A teacher: real browser sign-in, role handoff and school-scoped service read",
+      "A teacher: cross-tab sign-out keeps delayed real data hidden",
+      "A teacher: UI sign-out and private-page reopening hide prior data",
+      "A teacher: wrong-role, missing/malformed and revoked-session access refused",
+      "B teacher: actual dashboard, owned class data and navigation",
+      "B teacher: real browser sign-in, role handoff and school-scoped service read",
+      "B teacher: UI sign-out and private-page reopening hide prior data",
+      "B teacher: wrong-role, missing/malformed and revoked-session access refused",
+      "A school_admin: actual dashboard, owned class data and navigation",
+      "A school_admin: real browser sign-in, role handoff and school-scoped service read",
+      "A school_admin: cross-tab sign-out keeps delayed real data hidden",
+      "A school_admin: UI sign-out and private-page reopening hide prior data",
+      "A school_admin: wrong-role, missing/malformed and revoked-session access refused",
+      "B school_admin: actual dashboard, owned class data and navigation",
+      "B school_admin: real browser sign-in, role handoff and school-scoped service read",
+      "B school_admin: UI sign-out and private-page reopening hide prior data",
+      "B school_admin: wrong-role, missing/malformed and revoked-session access refused"
+    ],
+    "accounts": 6,
+    "schools": 2,
+    "subjects": 2,
+    "browserNetworkRefusals": 0,
+    "boundary": "Real local sign-in, unmodified dashboard documents and services for two fictional schools; same-browser account switching and UI logout. Synthetic navigation curriculum only; no assessment, file, hosted or production acceptance claim.",
+    "browserShutdownVerified": true
+  },
+  "scope": {
+    "accounts": 6,
+    "schools": 2,
+    "subjects": 2,
+    "roles": [
+      "student",
+      "teacher",
+      "school_admin"
+    ],
+    "teacherCoverage": [
+      "compact Home using real authorized class data",
+      "valid zero course-writing count",
+      "Home to existing course queue to Home",
+      "class directory to owned class and unit roster",
+      "phone/desktop with normal and doubled root text",
+      "sign-out and revoked-session access",
+      "cross-tab sign-out with a delayed successful server response"
+    ],
+    "limits": [
+      "Synthetic navigation curriculum and fictional accounts only",
+      "The real-provider fixture has an empty course-writing queue and school teachers; positive writing review and personal-account cases retain separate real-handler/PGlite/browser evidence",
+      "Storage initialized normally, then its owned container was stopped before Edge startup; no file/upload or concurrent Storage acceptance",
+      "No assessment, capacity/load, hosted or production acceptance",
+      "Chromium only; no Safari, real-device or screen-reader acceptance"
+    ]
+  },
+  "capacityProfile": {
+    "profile": "owned-local-dashboards-storage-bootstrap-only-v1",
+    "productionTouched": false,
+    "hostedTestTouched": false,
+    "storageHttpAcceptanceClaimed": false,
+    "journeyAssertionsChanged": false,
+    "repositorySourcesChanged": false,
+    "sourceCommit": "6b654529c82e1eb63b272192927eec1da7eab1fc",
+    "browserBuild": "7c1f04640522856036d0cfdde31cec1379850584b8c897fb352dbaf868f8729e",
+    "passed": true,
+    "componentStarts": [
+      {
+        "component": "mail",
+        "exitCode": 0,
+        "elapsedSeconds": 0.55
+      },
+      {
+        "component": "auth",
+        "exitCode": 0,
+        "elapsedSeconds": 0.81
+      },
+      {
+        "component": "storage",
+        "exitCode": 0,
+        "elapsedSeconds": 28.661
+      },
+      {
+        "component": "rest",
+        "exitCode": 0,
+        "elapsedSeconds": 0.426
+      }
+    ],
+    "startingFreeBytes": 3574808576,
+    "adapterSha256": "f31423ae3eb3ff2ef73ae98ec360178a92d2c9c7952b2d722648932e43a8b4f2",
+    "storageHealthyAfterRealBootstrap": true,
+    "freeBytesBeforeStorageRemoval": 357183488,
+    "storageStoppedAfterBootstrap": true,
+    "freeBytesAfterStorageRemoval": 2741002240,
+    "temporaryGatewayOriginalSha256": "c4f52971e4aa5113a6cc305104edb58026825076660263d6fc2a352d0a142a46",
+    "temporaryGatewayInstrumentedSha256": "4ca57cff8749c5bec80218198adc312393cd0329d2f65a9fd2aa36a7e36f3313",
+    "storageRequestCounterNegativeControlPassed": true,
+    "browserJourneyStarted": true,
+    "dashboardStorageRequests": 0,
+    "browserJourneyAndNoStorageCheckPassed": true,
+    "finishedFreeBytes": 3571204096
+  },
+  "sourceVerification": {
+    "trackedFilesComparedWithCommit": 361,
+    "mismatches": [],
+    "trackedDiffEmptyAtRun": true,
+    "rawWorkingTreeClean": false,
+    "rawWorkingTreeExplanation": "The runner includes untracked dependency links and generated Python cache/output directories in its working-tree flag. The adapter separately required no tracked diff before execution, checked all 254 web files before/after the journey, and a post-run readback matched 361 tracked web/runner/server inputs to the exact commit.",
+    "webFileCount": 254,
+    "runnerFileCount": 30,
+    "webManifestSha256": "da266bd9952a76ddaf877f98377e7e80cd5256c0362ae61e54416917e57b6833",
+    "runnerSources": {
+      "tests/fixtures/client-failure-notification.mjs": "912471dd50310f1d945ac9fc13d6af176b9f5278a93ded0258948b6eb89a1a68",
+      "scripts/client-failure-incidents.mjs": "a991e502de5ea52937e6d52d76032e24dd18a60e15f38c72294947eee07d3bba",
+      "supabase/functions/_shared/client-failure-summary.mjs": "436c02c72487174e79aff1a59eb8d3e739860ff49d64990ec0992a129b342012",
+      "scripts/local-staging-client-failures.mjs": "1a7db89fb5b36aac1006d7fd420ce1f067f966018bc34fb3365205f522c9efd4",
+      "tests/fixtures/staging_client_failures.py": "7c3fc9dc88eaac1bef4b3ec918753139671282b8184c091118cb4722e2dd91c3",
+      "scripts/local-staging-resources.mjs": "54b521072e130345a0c653ebdfd979d6fb01cffb2cea414ac20a98aa4649c224",
+      "tests/fixtures/staging_resources.py": "cea498142c1fd11138a173bf38f2ef2c300f9ce4acfd3c1e44d03440c567f256",
+      "scripts/run-local-staging.py": "07142e6d049e4ed4b746aa77be528377765fc288a6024654f43b65e31b73ab73",
+      "scripts/local-staging-pilot.mjs": "d96a16c93feba04d82a26e5b9b28dda5a61d0bf64bcda5a707a5577307e227fb",
+      "scripts/local-staging-browser-network.mjs": "6888e7584315687594c4f34b8808507e9bcf1f18326b173dea750de3887ecbda",
+      "tests/fixtures/staging_pilot.py": "e592dc600cc76f2a8bfd2b4210be91c8f580405542d9a606bf81799408e426c2",
+      "scripts/local-staging-journey.mjs": "dccad89840326e48033a7407f78b26d34ff8921730dc9db2b247fa2e99705bbf",
+      "scripts/local-staging-assessment-files.mjs": "2abf8cd19e3fee73433c8a9df0bc4b5d0ab66ae15b1cd1c301b9f669531e4ad3",
+      "tests/fixtures/staging_assessments.py": "44c96293d7f9e94fc49973cc15452a90bfc9e028831364bb78d84f9d406a2086",
+      "scripts/local-staging-mastery.mjs": "0ce0af8bd0744c79317de2413b6e24b866ad2e78f1d9ea39f5516f96e166bb19",
+      "tests/fixtures/staging_mastery.py": "05d30e5b2c825b3bfddd143cab885bc4f57c5b9ff95a758974f4ab1ea9acc564",
+      "tests/fixtures/synthetic-task-documents.mjs": "68917194e167cbc52a2fb1a7d106284c63a6711fe1399fefa089916b2bd6fe16",
+      "tests/fixtures/governed-runtime-model.json": "8c1c7a2845f284379caf43d4cb33f515b4629bc0d566c2fb0d45eaada9d5f7d7",
+      "scripts/staging-target.mjs": "5433f2a0266ff626713692093cb5fe03d319a6fd2c9cc9cde78b16f9f2699132",
+      "scripts/build-staging-functions.mjs": "3e59931b824148596e5d980c48e091fb9541ce53787bd7ce04c34f547e00bd73",
+      "scripts/local-staging-dashboard-checks.mjs": "9d4b4235c05b5403ee64888051435bf9db382671e9c946e7ff756d17ffaa8534",
+      "scripts/fresh_update_bridge.py": "2e2253a256b70149629fa961ad576c3c1eec1df23f8601371298b4ab38d678ed",
+      "tests/fixtures/staging_stack.py": "786ade707f2efea4aaa5a921378ca0e0f600c7fa6ee2af2c3826832e92914146",
+      "tests/fixtures/staging_curriculum.py": "4bbc883a64371f7f2769a2328699c5cca96ecf4495f7cd1de1c17aa2be20fe10",
+      "tests/fixtures/staging-gateway.ts": "c4f52971e4aa5113a6cc305104edb58026825076660263d6fc2a352d0a142a46",
+      "tests/fixtures/staging-services.json": "7d40b8106383694075bdc8c7b95fe7e60bf0606ae2e18fbf3eef9d16619dbbc6",
+      "tests/fixtures/staging-egress.js": "6f05d672e8a563666012caee3d00f1e5ec18eae23f04ef0ed4e80b6e3e1da0ca",
+      "tests/fixtures/fresh_baseline_stack.py": "02c51f54768fec1b9318b78da26b0c1360d7e77a566fa6b7660155f51f9c068c",
+      "tests/fixtures/bf16_maintenance_postgres.py": "c94ecfe7df856d84ee6b82539faf19423bfa6591e4608071af34ab8a57a28ee9",
+      "tests/fixtures/fixture_diagnostics.py": "2398e08586aefdae0a3dd3947344652e2ea1d99b66a8db895bdf388570850e5c"
+    },
+    "functionBundles": [
+      {
+        "name": "record-client-failure",
+        "sha256": "a634b9613637b8d7cb57e6535bf59aa47158e3c5b1627769f03f21f620124d49",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "get-client-failure-summary",
+        "sha256": "cac2fe8434c18808ff16c07e9f9f19bc8411e9582b88a9c7946896803bf61baa",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "get-student-classes",
+        "sha256": "a8e145df516dfe7f9998698ebbeb32b92464c90b02fa521161c4b3dcfaf9af05",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "get-student-dashboard",
+        "sha256": "f50225cf3754b648ec8b85efba3e464ba8a3da04779282cef2b15c29f1a7cbe2",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "get-student-work",
+        "sha256": "e2973ae9a28723cfcea1cd3412a2b8e0593d13a6caa6d1a79282b2aa0f14ae73",
+        "sdkVersion": "2.57.4"
+      },
+      {
+        "name": "get-teacher-dashboard",
+        "sha256": "a2b2ade3dc496319d290f0c09a4cc4ce523cfa52983392455c15c5d1317a47d3",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "get-teacher-workspace",
+        "sha256": "9cdee000d801ad7df1a00176ba1e554619d2fcc5d62899636980fd5e342c7e0c",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "get-school-admin-overview",
+        "sha256": "755193585667b7dbe5d4dfbe21c15b4ef7dd8fffe7d4609f893c1ecff6f3faa7",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "get-school-performance-analytics",
+        "sha256": "52134641859b98bd9267333e0727449f188caa7907d6825b328452c9923eb0e4",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "get-school-teachers",
+        "sha256": "2daa5fd5a1080369875614c18013e56068d6ca248f3b48bad0d2c23cf92040d0",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "get-school-subject-options",
+        "sha256": "bff78d8c8f6eced41413bdce2438e445f8861ab6a709fd178856f02fd22fec05",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "manage-school-academic-year",
+        "sha256": "ed256da8d6fd94c644537973e3a38367af8aa4c0a8ee8a97d3c73ad591a836da",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "manage-staff-invitation",
+        "sha256": "4c2213393087d28108ee80149dfa99b00a95d53bcfc4e0ae1fc5d8605420be86",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "start-learning-session",
+        "sha256": "407d6fd9efbebd58ef258ccbb767f66a6ddcdd36e2e1603ecd005113ab94ab71",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "get-session-item",
+        "sha256": "67c9c94bb0fa8ca00c3d99571de208409c23efd26c2b4fd729445cb059bd8417",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "submit-answer",
+        "sha256": "09ad0af548f239497fdb5885088bdc28309e84c066c87221eed609d6c21a07a3",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "submit-mastery-answer",
+        "sha256": "6ce7bc001ec8655081e300609fdb839d796ed3e78251d90c46eee6ded9d31d0f",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "get-mastery-check-status",
+        "sha256": "50f6693e2d9c8f9a2a0ad2b40dbc435f8b781a7b8877f8f3ce065fd2d516aa53",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "get-chapter-mastery-lifecycle",
+        "sha256": "a378930458c40428798697ef6a56ff1c2ba22484937e5e949bffddd4685dde30",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "get-remediation-help",
+        "sha256": "a6d43e8d5fc00177296b091225a6313a875da2f73849fcec9270f98a2255ff06",
+        "sdkVersion": "2.118.0"
+      },
+      {
+        "name": "manage-teacher-task-drafts",
+        "sha256": "1a7a62aff5ff7f1d224053bdd3a34de219d24e58d470d28910ecf42332bfda3f",
+        "sdkVersion": "2.57.4"
+      },
+      {
+        "name": "manage-teacher-task-delivery",
+        "sha256": "fbfdc90204cb5b109f21ef5c70becccbca08f670f3c41bbc90422532f7742b09",
+        "sdkVersion": "2.57.4"
+      },
+      {
+        "name": "manage-teacher-task-student-work",
+        "sha256": "f7a30a0d650b024dc2ec6d039350195dad7b55ff25cba89ac93d7e14e16b8c9e",
+        "sdkVersion": "2.57.4"
+      },
+      {
+        "name": "manage-teacher-task-review",
+        "sha256": "5b652f8965bda8531bcb45894b39621bc411fade8db7dd58883e5e17c4addc46",
+        "sdkVersion": "2.57.4"
+      },
+      {
+        "name": "manage-teacher-task-sources",
+        "sha256": "21a2dd843c462149075b757251eeb791772bf94c9ceea2785a3a6e6a8310b5b0",
+        "sdkVersion": "2.57.4"
+      },
+      {
+        "name": "manage-teacher-task-student-files",
+        "sha256": "176bfb229ec9bdeacff91cfffbc24fe2b46954c9d64c3150a1c7543820cc9657",
+        "sdkVersion": "2.57.4"
+      },
+      {
+        "name": "manage-teacher-task-review-files",
+        "sha256": "f7aa85bf3ebf0116ed034a85bf8fba92046abb0020986de3df31100460d36590",
+        "sdkVersion": "2.57.4"
+      },
+      {
+        "name": "manage-writing-assignments",
+        "sha256": "2f0a096c4081ea67db6d98774ea50dc95e34f2124bfa294501ab333df3d37f98",
+        "sdkVersion": "2.57.4"
+      },
+      {
+        "name": "manage-written-work",
+        "sha256": "aaffd8e7b509eeef86347f6ad9ac686a45a5dcc5ab3b0738071039e77eb8b519",
+        "sdkVersion": "2.57.4"
+      },
+      {
+        "name": "manage-teacher-feedback",
+        "sha256": "613a2062c56326463b06a63a57b9e585e0130e47c1cf793e84d2dc5f0f18f3bd",
+        "sdkVersion": "2.57.4"
+      },
+      {
+        "name": "get-learning-audio",
+        "sha256": "1b4cf8535a33445f7229c77b7d9762c0dcb689d7fd96c38e4feb314008666ad4",
+        "sdkVersion": "2.57.4"
+      },
+      {
+        "name": "manage-supplementary-resources",
+        "sha256": "5dc290ac0ea054242719fe4a707bb722e2d9e8a990baebed3e52ee75fa42ac43",
+        "sdkVersion": "2.57.4"
+      },
+      {
+        "name": "manage-resource-assignments",
+        "sha256": "93e5f87c83f1a821954fceb4aca4231eaeafd157bad21debe626269d332c162a",
+        "sdkVersion": "2.118.0"
+      }
+    ]
+  },
+  "componentImages": {
+    "auth": "supabase/gotrue:v2.197.0@sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b",
+    "rest": "public.ecr.aws/supabase/postgrest:v16.5@sha256:1347d7552b88f17832912c06afbf7c43209af6eeeb60834b04aae12c9bd9d5cc",
+    "storage": "public.ecr.aws/supabase/storage-api:v1.90.1@sha256:b2a04ca607b6cfdeafc47f5fa8cc22fc386d40cc25e7f11bbfda65954f3ae949",
+    "mail": "axllent/mailpit:v1.27.7@sha256:cae83a33cd9b9598e4acb210be673dda7e741d5271ed4045310ab456950a136a",
+    "database": "haiedu-bf16-cron-fixture:7db0a355134f5027"
+  },
+  "edgeImage": "public.ecr.aws/supabase/edge-runtime:v1.78.1@sha256:362e9177660ae4d3affb6978480cc6161a8ea0764f1c2c7f738348eda1c3fbf2",
+  "forwardUpdates": {
+    "applied": [
+      "20261116201934_bf22_client_failure_reports"
+    ],
+    "alreadyApplied": 0,
+    "catalogueSha256": "c2179aa9fbc44278b200620c3edd3ffbdcac21118c552996626d08c25de236b4"
+  },
+  "targetIsolationGuards": {
+    "tests": 5,
+    "passed": 5
+  },
+  "cleanup": {
+    "allTestSessionsClosed": true,
+    "ownedCleanupVerified": true,
+    "rateBudgetCountersCreated": 0,
+    "learningSessionsCreated": 0,
+    "assessmentAttemptsCreated": 0,
+    "independentReadback": {
+      "observedAt": "2026-11-21T14:15:42.633656+00:00",
+      "containerCount": 0,
+      "networkNames": [
+        "bridge",
+        "host",
+        "none"
+      ],
+      "ownedContainersAbsent": true,
+      "ownedNetworksAbsent": true,
+      "scope": "Read-only independent Docker readback after successful fixture cleanup; no additional removal commands."
+    }
+  },
+  "production": {
+    "touched": false,
+    "hostedTestTouched": false,
+    "qaRun": false,
+    "qaStatus": "paused_by_owner",
+    "published": false,
+    "merged": false,
+    "deployed": false
+  },
+  "evidenceSha256": {
+    "result.json": "0e228aab93100e5fca326937456346ffedaf91c6a1448245214713b6bd9e8b07",
+    "capacity-profile.json": "b3170f6f22ee3fa1ef4efa6b73d100663b45133ebd46905b0c681843dacf0f50",
+    "run-dashboard-check.py": "f31423ae3eb3ff2ef73ae98ec360178a92d2c9c7952b2d722648932e43a8b4f2",
+    "run.log": "d8fd2d44136e94ff7804c761e15673d27ccb9aef7d80a74198a85794420b0f6d",
+    "target-guards.log": "d35ee889a7a2ecc78e1fe22f86ecc045b4c2b3b68b702368c2977cc40a2804fc",
+    "source-readback.json": "7a81397e3deb56f7415cb2caaae8a360a762f5a6aba26b58c6f2cb55d1a56fff",
+    "post-run-cleanup.json": "5c60b601effd3b8f7787ebf752a473c9ed20ebeded0a43dd3e3bc29b472a1ac1"
+  }
+}

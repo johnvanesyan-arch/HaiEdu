@@ -1,4 +1,5 @@
 import {verifyTeacherToday} from './teacher-today-acceptance.mjs';
+import {openTeacherNavigation} from './teacher-navigation-qa.mjs';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { chromium, expect as baseExpect } from '@playwright/test';
 import { validateFixture, roles, sides, runIsolation } from './sprint-14-isolation.mjs';
@@ -111,16 +112,14 @@ async function teacherUI(side, entry) {
   await expect(page.locator('#institutionalSelectedName')).toHaveText(renamed);
   check(`${side}: actual rename persists after browser reload`, true);
   stage = `${side}: browser home link`;
-  // Forest uses the shared role navigation; the duplicate header is hidden.
-  const home = page.locator('.hm-role-nav a[href$="view=home"]');
-  await home.click();
-  await expect(page.locator('[data-teacher-view="home"]')).toBeVisible();
+  await openTeacherNavigation(page, 'home');
+  await expect(page.locator('#dashboardPanel [data-teacher-view="home"]')).toBeVisible();
   await expect(page.locator('#dashboardPanel')).toBeVisible();
   check(`${side}: teacher home navigation retains authentication`, ['/teacher', '/teacher.html'].includes(new URL(page.url()).pathname));
   for (const view of ['profile', 'classes', 'archive']) {
     stage = `${side}: sidebar ${view}`;
-    await page.locator(`.hm-role-nav a[href$="view=${view}"]`).click();
-    await expect(page.locator(`[data-teacher-view="${view}"]`)).toBeVisible();
+    await openTeacherNavigation(page, view);
+    await expect(page.locator(`#dashboardPanel [data-teacher-view="${view}"]`)).toBeVisible();
     check(`${side}: sidebar ${view} action`, true);
   }
   await page.goto(`${site}/teacher.html?view=classes`, { waitUntil: 'domcontentloaded' });
@@ -132,7 +131,7 @@ async function teacherUI(side, entry) {
   await expect(page.locator('#institutionalClassToggle')).toHaveText('Վերակտիվացնել դասարանը');
   entry.archived = true;
   check(`${side}: archive empty class through teacher UI`, true);
-  await page.locator('.hm-role-nav a[href$="view=archive"]').click();
+  await openTeacherNavigation(page, 'archive');
   await expect(page.locator('#archivedClassList .archive-group[open]')).toHaveCount(0);
   await page.getByLabel('Որոնել ամբողջ արխիվում', {exact:true}).fill(renamed);
   await expect(page.locator('.archive-group summary')).toContainText('1 դասարան');

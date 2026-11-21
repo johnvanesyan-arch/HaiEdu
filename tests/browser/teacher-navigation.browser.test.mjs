@@ -1,0 +1,180 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {after,before,test} from 'node:test';
+import {chromium,expect} from '@playwright/test';
+import {checkNavigation} from '../fixtures/navigation-readability.mjs';
+
+// Native browser, actual teacher HTML/CSS and navigation module. Only the
+// existing controller's authorization outcome is simulated; no live requests.
+let browser;
+before(async()=>{browser=await chromium.launch({headless:true});});
+after(async()=>{await browser?.close();});
+async function fixture(t,{width=1280,authorized=true,view='home'}={}) {
+  const context=await browser.newContext({viewport:{width,height:960},serviceWorkers:'block'});
+  t.after(()=>context.close());
+  const page=await context.newPage();page.setDefaultTimeout(5000);
+  const errors=[],remote=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  await context.addInitScript(()=>{
+    const NativeObserver=window.MutationObserver;
+    window.__navProbe={deliveries:0,runaway:false,signouts:0};
+    window.MutationObserver=class extends NativeObserver {
+      constructor(callback){super((records,observer)=>{
+        if(++window.__navProbe.deliveries>100){window.__navProbe.runaway=true;observer.disconnect();return;}
+        callback(records,observer);
+      });}
+    };
+  });
+  await context.route('**/*',async route=>{
+    const url=new URL(route.request().url());
+    if(url.origin!=='https://teacher-nav.test'){remote.push(url.href);return route.abort();}
+    try {
+      const name=url.pathname;
+      const blocked=/\.m?js$/.test(name)&&!['/role-layout.js','/navigation-focus.mjs'].includes(name);
+      const source=name==='/role-layout.js'&&process.env.TEACHER_NAVIGATION_SOURCE?process.env.TEACHER_NAVIGATION_SOURCE:new URL('../../web'+name,import.meta.url);
+      const body=blocked?'':await readFile(source);
+      await route.fulfill({body,contentType:name.endsWith('.html')?'text/html':/\.m?js$/.test(name)?'text/javascript':name.endsWith('.css')?'text/css':name.endsWith('.svg')?'image/svg+xml':'application/octet-stream'});
+    }catch{await route.fulfill({status:404,body:''});}
+  });
+  await page.goto(`https://teacher-nav.test/teacher.html?view=${view}`);
+  await page.evaluate(authorized=>{
+    document.getElementById('signOutBtn').addEventListener('click',()=>window.__navProbe.signouts++);
+    if(authorized)document.getElementById('dashboardPanel').classList.remove('hidden');
+  },authorized);
+  if(authorized)await expect(page.locator('.hm-teacher-navigation')).toBeVisible();
+  return {page,errors,remote};
+}
+const nav=(page,key)=>page.getByTestId('teacher-nav-'+key);
+async function moreOpen(page) {
+  const more=nav(page,'more');
+  if(await more.isVisible()&&await more.getAttribute('aria-expanded')==='false')await more.click();
+}
+
+test('teacher navigation preserves working destinations, one pilot disclosure, and readable compact/enlarged layouts',async t=>{
+  const {page,errors,remote}=await fixture(t);
+  const destinations={home:'./teacher.html?view=home',classes:'./teacher.html?view=classes',review:'./teacher.html?view=review&queue=course',assign:'./teacher.html?view=assign-writing',profile:'./teacher.html?view=profile',archive:'./teacher.html?view=archive',library:'./resource-library.html',guide:'./teacher-workflows.html'};
+  for(const [key,href] of Object.entries(destinations)){
+    await expect(nav(page,key)).toHaveCount(1);
+    await expect(nav(page,key)).toHaveAttribute('href',href);
+  }
+  for(const width of [360,390,768,1280])for(const scale of [100,200]){
+    await page.setViewportSize({width,height:960});
+    await page.evaluate(scale=>document.documentElement.style.fontSize=scale+'%',scale);
+    const compact=width<900*scale/100,reflow=width<384*scale/100;
+    await expect(nav(page,'more')).toBeVisible({visible:compact});
+    if(compact){await moreOpen(page);await expect(nav(page,'more')).toHaveAttribute('aria-expanded','true');}
+    const metrics=await page.evaluate(()=>({
+      width:innerWidth,scroll:document.documentElement.scrollWidth,
+      outside:[...document.querySelectorAll('body *')].filter(el=>el.checkVisibility()&&(el.getBoundingClientRect().right>innerWidth+1||el.scrollWidth>el.clientWidth+1)).map(el=>({tag:el.tagName,id:el.id,cl:el.className,text:el.textContent.slice(0,50),right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width,scroll:el.scrollWidth})).slice(0,20),
+      nav:getComputedStyle(document.querySelector('.hm-teacher-primary')).position,
+      targets:[...document.querySelectorAll('.hm-teacher-primary a,.hm-teacher-primary button')].filter(el=>el.checkVisibility()).map(el=>({id:el.dataset.testid,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})),
+      notices:document.querySelectorAll('.teacher-pilot-notice').length
+    }));
+    assert.ok(metrics.scroll<=metrics.width+1,`${width}/${scale}: no document overflow ${JSON.stringify(metrics)}`);
+    assert.equal(metrics.notices,1);
+    if(compact)assert.equal(metrics.nav,reflow?'static':'fixed');
+    for(const target of metrics.targets)assert.ok(target.width>=44&&target.height>=44,`${width}/${scale}: ${JSON.stringify(target)}`);
+    assert.deepEqual((await checkNavigation(page)).errors,[],`${width}/${scale}: every available link is keyboard-readable`);
+    await expect(page.locator('.hm-role-foot a[href="./privacy.html"]')).toBeVisible();
+    await expect(page.locator('.hm-role-foot .hm-sidebar-signout')).toBeVisible();
+  }
+  assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);
+});
+
+test('teacher More opens by keyboard, returns focus on Escape, and follows successful route changes only',async t=>{
+  const {page,errors}=await fixture(t,{width:390});
+  const more=nav(page,'more'),panel=page.locator('#teacherMorePanel');
+  await more.focus();await page.keyboard.press('Enter');
+  await expect(more).toHaveAttribute('aria-expanded','true');
+  await page.keyboard.press('Tab');await expect(nav(page,'profile')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(more).toBeFocused();await expect(panel).toBeHidden();
+  await page.keyboard.press('Space');await expect(panel).toBeVisible();
+  // The application may cancel navigation for unsaved work. A click alone must
+  // not hide the destination or move focus away from its pending confirmation.
+  await nav(page,'assign').evaluate(el=>el.addEventListener('click',event=>event.preventDefault(),{once:true}));
+  await nav(page,'assign').click();await expect(panel).toBeVisible();
+  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('haiedu:teacher-view')));
+  await expect(panel).toBeVisible();
+  await page.evaluate(()=>{
+    history.pushState({},'', '?view=assign-writing');
+    window.dispatchEvent(new CustomEvent('haiedu:teacher-view'));
+  });
+  await expect(panel).toBeHidden();await expect(more).toBeFocused();
+  await expect(nav(page,'assign')).toHaveAttribute('aria-current','page');
+  await expect(more).toHaveClass(/hm-teacher-more-current/);
+  await more.click();await expect(panel).toBeVisible();
+  await page.locator('#teacherPageTitle').click();await expect(panel).toBeHidden();
+  await more.click();await page.locator('.hm-role-breadcrumb a').focus();
+  await expect(panel).toBeHidden();
+  await expect(page.locator('.hm-role-breadcrumb a')).toBeFocused();
+  await page.goBack();await expect(nav(page,'home')).toHaveAttribute('aria-current','page');
+  await expect(more).not.toHaveClass(/hm-teacher-more-current/);
+  await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+  await more.focus();await page.keyboard.press('Enter');await nav(page,'signout').focus();
+  await expect(nav(page,'signout')).toBeFocused();
+  assert.ok((await more.boundingBox()).y<0,'enlarged in-flow menu has scrolled past its opener');
+  await page.keyboard.press('Escape');await expect(more).toBeFocused();
+  const returned=await more.boundingBox();
+  assert.ok(returned.y>=-1&&returned.y+returned.height<=961,`Escape returns a visible opener, including the in-flow fallback: ${JSON.stringify(returned)}`);
+  assert.deepEqual(errors,[]);
+});
+
+test('teacher shell remains gated, disposes its handlers and settles after repeated authorization and resizing',async t=>{
+  const {page,errors}=await fixture(t,{width:390,authorized:false});
+  await expect(page.locator('.hm-teacher-navigation')).toHaveCount(0);
+  await expect(page.getByTestId('teacher-nav-home')).toHaveCount(0);
+  for(let cycle=0;cycle<3;cycle++){
+    await page.evaluate(()=>{
+      document.getElementById('authPanel').classList.add('hidden');
+      document.getElementById('dashboardPanel').classList.remove('hidden');
+    });
+    await expect(page.locator('.hm-teacher-navigation')).toHaveCount(1);
+    for(let i=0;i<5;i++)await page.evaluate(()=>{
+      document.getElementById('dashboardPanel').classList.remove('hidden');
+      window.dispatchEvent(new CustomEvent('haiedu:teacher-view'));
+      window.dispatchEvent(new Event('resize'));
+    });
+    await moreOpen(page);
+    await page.locator('.hm-role-foot .hm-sidebar-signout').click();
+    assert.equal(await page.evaluate(()=>window.__navProbe.signouts),cycle+1);
+    await page.evaluate(()=>{
+      document.getElementById('dashboardPanel').classList.add('hidden');
+      document.getElementById('authPanel').classList.remove('hidden');
+    });
+    await expect(page.locator('.hm-role-sidebar')).toHaveCount(0);
+    await expect(page.locator('main > .teacher-pilot-notice')).toHaveCount(1);
+    await page.evaluate(()=>{document.documentElement.style.fontSize='200%';window.dispatchEvent(new Event('resize'));});
+    await expect(page.locator('body')).not.toHaveClass(/hm-teacher-(shell|compact-shell|reflow-shell)/);
+    await page.evaluate(()=>document.documentElement.style.fontSize='100%');
+  }
+  const before=await page.evaluate(()=>window.__navProbe.deliveries);
+  await page.evaluate(()=>new Promise(resolve=>setTimeout(resolve,100)));
+  assert.equal(await page.evaluate(()=>window.__navProbe.deliveries),before,'observers settle after teardown');
+  assert.equal(await page.evaluate(()=>window.__navProbe.runaway),false);
+  assert.deepEqual(errors,[]);
+});
+
+test('teacher More keeps readable contrast when hovered, expanded and keyboard-focused',async t=>{
+  const {page,errors}=await fixture(t,{width:390});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const more=nav(page,'more');
+  const contrast=()=>more.evaluate(element=>{
+    const style=getComputedStyle(element);
+    const parse=value=>value.match(/[\d.]+/g).map(Number);
+    const foreground=parse(style.color),background=parse(style.backgroundColor);
+    const luminance=rgb=>rgb.slice(0,3).map(value=>{
+      const channel=value/255;return channel<=.04045?channel/12.92:((channel+.055)/1.055)**2.4;
+    }).reduce((sum,value,index)=>sum+value*[.2126,.7152,.0722][index],0);
+    const levels=[luminance(foreground),luminance(background)].sort((a,b)=>b-a);
+    return {ratio:(levels[0]+.05)/(levels[1]+.05),opaque:background.length===3||background[3]===1,color:style.color,background:style.backgroundColor};
+  });
+  for(const state of ['hover','expanded','keyboard']){
+    if(state==='hover')await more.hover();
+    if(state==='expanded')await more.click();
+    if(state==='keyboard'){await page.mouse.move(0,0);await more.focus();await page.keyboard.press('Space');}
+    const result=await contrast();
+    assert.ok(result.opaque&&result.ratio>=4.5,`${state}: ${JSON.stringify(result)}`);
+  }
+  assert.deepEqual(errors,[]);
+});

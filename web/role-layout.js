@@ -11,9 +11,10 @@ const configs = {
       ["Իմ պրոֆիլը", "./teacher.html?view=profile"],
       ["Դասարաններ", "./teacher.html?view=classes"],
       ["Հանձնարարել գրավոր", "./teacher.html?view=assign-writing"],
-      ["Գրավորի ստուգում", "./teacher.html?view=review"],
+      ["Գրավորի ստուգում", "./teacher.html?view=review&queue=course"],
       ["Արխիվացված դասարաններ", "./teacher.html?view=archive"],
-      ["Նյութերի գրադարան", "./resource-library.html"]
+      ["Նյութերի գրադարան", "./resource-library.html"],
+      ["Ուղեցույց", "./teacher-workflows.html"]
     ]
   },
   school: {
@@ -268,6 +269,129 @@ function prefetchWorkspaceLinks(sidebar) {
   });
 }
 
+// A single teacher menu changes presentation, never authorization.
+// Its listeners and root-font observer live only as long as the authorized shell.
+let teacherNavigation = null;
+function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
+  sidebar.classList.add("hm-teacher-navigation");
+  const primary = document.createElement("div");
+  primary.className = "hm-teacher-primary";
+  const secondary = document.createElement("div");
+  secondary.className = "hm-teacher-secondary";
+  const panel = document.createElement("div");
+  panel.id = "teacherMorePanel";
+  panel.className = "hm-teacher-more-panel";
+  const more = document.createElement("button");
+  more.type = "button";
+  more.className = "ghost hm-teacher-more";
+  more.textContent = "Ավելին";
+  more.dataset.testid = "teacher-nav-more";
+  more.setAttribute("aria-controls", panel.id);
+  more.setAttribute("aria-expanded", "false");
+  const keys = {home:"home", classes:"classes", review:"review", "assign-writing":"assign", profile:"profile", archive:"archive"};
+  for (const link of [...nav.querySelectorAll("a")]) {
+    const url = new URL(link.href, window.location.href);
+    const view = url.searchParams.get("view");
+    const key = keys[view] || (url.pathname.endsWith("resource-library.html") ? "library" : "guide");
+    link.dataset.testid = `teacher-nav-${key}`;
+    (["home", "classes", "review"].includes(view) ? primary : secondary).append(link);
+  }
+  primary.append(more);
+  panel.append(secondary, footer);
+  nav.append(primary, panel);
+  const header = document.createElement("div");
+  header.className = "hm-teacher-nav-header";
+  caption.textContent = "Աշխատասեղան · Ուսուցիչ";
+  header.append(brand, caption);
+  sidebar.append(header, nav);
+
+  const pilot = document.querySelector(".teacher-pilot-notice");
+  const originalPilotParent = pilot?.parentNode;
+  const originalPilotNext = pilot?.nextSibling;
+  if (pilot) {
+    footer.querySelector("span")?.remove();
+    footer.prepend(pilot);
+  }
+  let compact = false, open = false, route = window.location.href;
+  const setClass = (element, name, enabled) => {
+    if (element.classList.contains(name) === enabled) return;
+    if (enabled) element.classList.add(name); else element.classList.remove(name);
+  };
+  function focusMore() {
+    more.focus({preventScroll:true});
+    more.scrollIntoView({block:"nearest", inline:"nearest", behavior:"instant"});
+  }
+  function setOpen(value, restoreFocus = false) {
+    open = compact && value;
+    if (panel.hidden !== (compact && !open)) panel.hidden = compact && !open;
+    more.setAttribute("aria-expanded", String(open));
+    if (restoreFocus && compact) focusMore();
+  }
+  function layout() {
+    const fontSize = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
+    const nextCompact = window.innerWidth < 56.25 * fontSize;
+    const focusInPanel = panel.contains(document.activeElement);
+    const focusOnMore = document.activeElement === more;
+    if (nextCompact !== compact) { compact = nextCompact; open = false; }
+    setClass(sidebar, "hm-teacher-compact", compact);
+    setClass(sidebar, "hm-teacher-reflow", compact && window.innerWidth < 24 * fontSize);
+    setClass(document.body, "hm-teacher-compact-shell", compact);
+    setClass(document.body, "hm-teacher-reflow-shell", compact && window.innerWidth < 24 * fontSize);
+    const label = compact ? "Ուսուցիչ" : "Աշխատասեղան · Ուսուցիչ";
+    if (caption.textContent !== label) caption.textContent = label;
+    more.hidden = !compact;
+    setOpen(open);
+    if (compact && !open && focusInPanel) focusMore();
+    if (!compact && focusOnMore) primary.querySelector("a")?.focus({preventScroll:true});
+  }
+  function toggle() { setOpen(!open); }
+  function escape(event) {
+    if (event.key !== "Escape" || !open) return;
+    event.preventDefault();
+    setOpen(false, true);
+  }
+  function outside(event) {
+    if (open && !nav.contains(event.target)) setOpen(false, panel.contains(document.activeElement));
+  }
+  function outsideFocus(event) {
+    if (open && !nav.contains(event.target)) setOpen(false);
+  }
+  function revealUtility(event) {
+    const control = event.target.closest?.("button, summary");
+    if (control?.matches(":focus-visible")) control.scrollIntoView({block:"nearest", inline:"nearest", behavior:"instant"});
+  }
+  function syncRoute() {
+    if (route !== window.location.href) {
+      route = window.location.href;
+      setOpen(false, panel.contains(document.activeElement));
+    }
+    const selected = [...secondary.querySelectorAll("a")].some(link => link.getAttribute("aria-current") === "page");
+    setClass(more, "hm-teacher-more-current", selected);
+  }
+  panel.addEventListener("focusin", revealUtility);
+  more.addEventListener("click", toggle);
+  sidebar.addEventListener("keydown", escape);
+  document.addEventListener("click", outside);
+  document.addEventListener("focusin", outsideFocus);
+  window.addEventListener("resize", layout);
+  const fontObserver = new MutationObserver(layout);
+  fontObserver.observe(document.documentElement, {attributes:true, attributeFilter:["style", "class"]});
+  document.body.classList.add("hm-teacher-shell");
+  layout();
+  teacherNavigation = {syncRoute, dispose() {
+    panel.removeEventListener("focusin", revealUtility);
+    more.removeEventListener("click", toggle);
+    sidebar.removeEventListener("keydown", escape);
+    document.removeEventListener("click", outside);
+    document.removeEventListener("focusin", outsideFocus);
+    window.removeEventListener("resize", layout);
+    fontObserver.disconnect();
+    if (pilot && originalPilotParent?.isConnected) originalPilotParent.insertBefore(pilot, originalPilotNext?.parentNode === originalPilotParent ? originalPilotNext : null);
+    document.body.classList.remove("hm-teacher-shell", "hm-teacher-compact-shell", "hm-teacher-reflow-shell");
+    teacherNavigation = null;
+  }};
+}
+
 function syncTeacherSections() {
   if (page !== "teacher") return;
   const sidebar = document.querySelector(".hm-role-sidebar");
@@ -276,7 +400,8 @@ function syncTeacherSections() {
   const requested = params.get("view");
   const selected = requested === "class"
     ? (params.get("source") === "archive" ? "archive" : "classes")
-    : (["home", "profile", "classes", "archive", "create", "review", "assign-writing"].includes(requested) ? requested : "home");
+    : requested === "create" ? "classes"
+    : (["home", "profile", "classes", "archive", "review", "assign-writing"].includes(requested) ? requested : "home");
   for (const link of sidebar.querySelectorAll(".hm-role-nav a")) {
     const linkUrl = new URL(link.href, window.location.href);
     const linkView = linkUrl.searchParams.get("view") || "home";
@@ -284,6 +409,7 @@ function syncTeacherSections() {
     if (samePage && linkView === selected) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
+  teacherNavigation?.syncRoute();
   syncWorkspaceBreadcrumb();
 }
 
@@ -368,6 +494,7 @@ function syncRoleSidebar() {
   const authorized = gate && !gate.classList.contains("hidden");
   let sidebar = document.querySelector(".hm-role-sidebar");
   if (!authorized) {
+    teacherNavigation?.dispose();
     document.querySelector(".hm-role-chip")?.remove();
     document.querySelector(".hm-role-breadcrumb")?.remove();
     if (hasTerminalAuthSurface()) {
@@ -386,6 +513,7 @@ function syncRoleSidebar() {
     syncPlatformSections();
     return;
   }
+  teacherNavigation?.dispose();
   sidebar?.remove();
   removeWorkspaceLoading();
   document.querySelector(".hm-role-chip")?.remove();
@@ -421,6 +549,7 @@ function syncRoleSidebar() {
   const account = document.createElement("a");
   account.href = "./privacy.html";
   account.textContent = "Հաշիվ և գաղտնիություն";
+  if (page === "teacher") account.dataset.testid = "teacher-nav-privacy";
   footer.append(pilot, account);
   const existingSignOut = document.getElementById("signOutBtn");
   if (existingSignOut) {
@@ -432,11 +561,13 @@ function syncRoleSidebar() {
       signOut.type = "button";
       signOut.className = "ghost hm-sidebar-signout";
       signOut.textContent = "Դուրս գալ";
+      if (page === "teacher") signOut.dataset.testid = "teacher-nav-signout";
       signOut.addEventListener("click", () => existingSignOut.click());
       footer.append(signOut);
     }
   }
-  sidebar.append(brand, caption, nav, footer);
+  if (page === "teacher") installTeacherNavigation(sidebar, brand, caption, nav, footer);
+  else sidebar.append(brand, caption, nav, footer);
   document.body.prepend(sidebar);
   document.body.classList.add("hm-has-role-sidebar");
   document.body.classList.remove("hm-workspace-booting");
@@ -445,7 +576,7 @@ function syncRoleSidebar() {
   chip.className = "hm-role-chip";
   chip.textContent = config.label;
   const topbar = document.querySelector(".teacher-topbar, .school-admin-header, .admin-topbar, .content-topbar, .guide-topbar");
-  topbar?.append(chip);
+  if (page !== "teacher") topbar?.append(chip);
   syncTeacherSections();
   syncSchoolSections();
   syncPlatformSections();

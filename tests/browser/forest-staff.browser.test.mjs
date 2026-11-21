@@ -87,6 +87,8 @@ for(const [file,gate] of pages)test(`Forest staff ${file}: role layout, compact 
     for(const scale of [100,200]) {
       await page.evaluate(scale=>document.documentElement.style.fontSize=scale+'%',scale);
       await noPageOverflow(page,`${file}/${width}/${scale}`);
+      const more=page.getByTestId("teacher-nav-more");
+      if(file==='teacher.html'&&await more.isVisible()&&await more.getAttribute("aria-expanded")==='false')await more.click();
       const navigation=await checkNavigation(page);
       assert.deepEqual(navigation.errors,[],`${file}/${width}/${scale}: full keyboard-readable navigation`);
       assert.ok(navigation.links.length>=6,'the role menu and account/logout controls must remain present');
@@ -113,6 +115,8 @@ for(const [file,gate] of pages)test(`Forest staff ${file}: role layout, compact 
     await page.evaluate(()=>document.documentElement.style.fontSize='100%');
     if(['teacher.html','school-admin.html','admin.html','content-review.html'].includes(file)&&width!==768)await snapshot(page,`${file.replace('.html','')}-${width}`);
   }
+  const more=page.getByTestId("teacher-nav-more");
+  if(file==='teacher.html'&&await more.isVisible()&&await more.getAttribute("aria-expanded")==='false')await more.click();
   await page.locator('.hm-role-foot .hm-sidebar-signout').click();
   assert.equal(await page.evaluate(()=>window.__signouts),1,'the shared logout delegates once to the existing authorized controller');
   await page.evaluate(gate=>{document.getElementById(gate).classList.add('hidden');document.getElementById('authPanel')?.classList.remove('hidden');document.getElementById('signedOut')?.classList.remove('hidden');document.getElementById('denied')?.classList.remove('hidden');},gate);
@@ -137,7 +141,7 @@ test('real teacher Home → Classes → Review retains lazy requests, exact cont
   const nav=view=>page.locator(`.hm-role-nav a[href$="view=${view}"]`).click();
   assert.equal(await page.locator('.hm-role-nav [aria-current="page"]').count(),1,'an external library destination must not inherit the Home selection');
   await expect(page.locator('.hm-role-foot a[href="./teacher-workspace-preview.html"]')).toHaveCount(0);
-  await expect(page.locator('.hm-role-nav a[href="./teacher.html?view=review"]')).toBeVisible();
+  await expect(page.getByTestId('teacher-nav-review')).toHaveAttribute('href','./teacher.html?view=review&queue=course');
   await nav('classes');
   const card=page.locator('#classList .teacher-class-button').first();
   assert.equal(await card.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)','class selection cards must not inherit the primary action fill');
@@ -214,6 +218,7 @@ test('shared keyboard menu reveal binds once across resyncs and ignores pointer 
    for(let i=0;i<5;i++)document.body.classList.toggle('synthetic-resync');
    for(const a of document.querySelectorAll('.hm-role-nav a'))a.addEventListener('click',e=>e.preventDefault());
  });
+ await page.getByTestId('teacher-nav-more').click();
  const first=page.locator('.hm-role-nav a').first(),last=page.locator('.hm-role-nav a').last();
  await first.click();assert.equal(await page.evaluate(()=>window.__navRevealCalls.length),0,'pointer focus must not move its target');
  await page.keyboard.press('Tab');await page.evaluate(()=>window.__navRevealCalls=[]);

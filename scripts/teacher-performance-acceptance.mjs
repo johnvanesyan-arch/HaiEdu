@@ -2,6 +2,7 @@ import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {chromium,expect as baseExpect} from '@playwright/test';
 import {waitForRelease} from './wait-for-production-release.mjs';
 import {installTeacherHomeReadiness} from './teacher-home-readiness.mjs';
+import {openTeacherNavigation} from './teacher-navigation-qa.mjs';
 const fixtureScope=process.env.TEACHER_PERF_SCOPE??'all';
 const phase=process.env.TEACHER_PERF_PHASE??'baseline',site='https://www.haiedu.am';
 // Assertion timeouts are independent of page.setDefaultTimeout. The old page
@@ -80,9 +81,9 @@ try{
    const homeReady=async()=>{await expect(page.locator('#dashboardPanel')).toBeVisible();await expect(page.locator('[data-today-refresh]')).toBeEnabled();await expect(page.locator('[data-today-time]')).toContainText('Ստուգված է՝');};
    await measure('cold-home',()=>page.goto(site+'/teacher.html?view=home',{waitUntil:'domcontentloaded'}),homeReady);
    await measure('warm-home',()=>page.reload({waitUntil:'domcontentloaded'}),homeReady);
-   await measure('classes',()=>page.locator('.hm-role-nav a[href$="view=classes"]').click(),()=>expect(page.locator('#classList .teacher-class-button').filter({hasText:klass.name})).toBeVisible());
-   await measure('archive',()=>page.locator('.hm-role-nav a[href$="view=archive"]').click(),()=>expect(page.locator('.archive-group').first()).toBeVisible());
-   await page.locator('.hm-role-nav a[href$="view=classes"]').click();await expect(page.locator('#classList')).toBeVisible();
+   await measure('classes',()=>openTeacherNavigation(page,'classes'),()=>expect(page.locator('#classList .teacher-class-button').filter({hasText:klass.name})).toBeVisible());
+   await measure('archive',()=>openTeacherNavigation(page,'archive'),()=>expect(page.locator('.archive-group').first()).toBeVisible());
+   await openTeacherNavigation(page,'classes');await expect(page.locator('#classList')).toBeVisible();
    await measure('selected-class',()=>page.locator('#classList .teacher-class-button').filter({hasText:klass.name}).click(),()=>expect(page.locator('#rosterAnalyticsCard')).toBeVisible());
    await measure('unit-switch',()=>page.locator('#teacherUnitFilter').selectOption(option.curriculumReleaseId+':'+option.unitId),async()=>{await expect(page.locator('#teacherUnitFilter')).toHaveValue(option.curriculumReleaseId+':'+option.unitId);await expect(page.locator('#rosterAnalyticsCard')).toBeVisible();await expect(page.locator('#matrixUnitTitle')).toHaveText(option.unitTitleHy);});
    await measure('review',()=>page.locator('#teacherOpenWrittenWork').click(),()=>expect(page.locator('[data-writing-filter]')).toBeVisible());

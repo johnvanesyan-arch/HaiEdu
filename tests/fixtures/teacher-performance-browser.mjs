@@ -3,7 +3,7 @@ export async function fixture(browser,t,{archives=60,initialFailure=false,startU
  const context=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile,timezoneId,locale});t.after(()=>context.close());const page=await context.newPage();page.setDefaultTimeout(5000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(installTeacherPerformanceFixture,{archives,initialFailure,analytics,studentDetails,institutionalTeacher});
  await context.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!=='https://teacher.test')return route.abort();const name=u.pathname==='/teacher'?'/teacher.html':u.pathname;try{const body=await readFile(new URL('../../web'+name,import.meta.url));return route.fulfill({body,contentType:name.endsWith('.html')?'text/html':/\.m?js$/.test(name)?'text/javascript':name.endsWith('.css')?'text/css':name.endsWith('.svg')?'image/svg+xml':'application/octet-stream'});}catch{return route.fulfill({status:404,body:''});}});
- await page.goto(startUrl);await page.locator(initialFailure?'#teacherDashboardRetry':'#dashboardPanel:not(.hidden)').waitFor();return {page,errors};
+ await page.goto(startUrl);await page.locator(initialFailure?'#teacherReadErrorRetry':'#dashboardPanel:not(.hidden)').waitFor();return {page,errors};
 }
 
 export const installTeacherPerformanceFixture = ({archives,initialFailure,analytics,studentDetails,institutionalTeacher=true})=>{

@@ -3,6 +3,16 @@ import {expect} from '@playwright/test';
 import path from 'node:path';
 
 // All responses and documents are real. These checks never supply UI/API data.
+async function visibleSignOut(page, role) {
+  const button=page.getByRole('button',{name:'Դուրս գալ',exact:true}).filter({visible:true});
+  if(role==='teacher'&&await button.count()===0) {
+    await page.getByTestId('teacher-nav-more').click();
+  }
+  await expect(button).toHaveCount(1);
+  await expect(button).toBeVisible();
+  return button;
+}
+
 export async function dashboardReady(page, account, school, other) {
   const label=account.school;
   if(account.role==='student') {
@@ -23,7 +33,8 @@ export async function dashboardReady(page, account, school, other) {
     await expect(page.locator('#dashboardPanel')).toBeVisible();
     await expect(page.locator('[data-today-cards]')).toContainText('Synthetic class '+label);
     await expect(page.locator('[data-today-cards]')).toContainText('Synthetic school '+label);
-    await expect(page.locator('[data-today-list]')).toContainText('ստուգման սպասող գրավոր աշխատանք չկա');
+    await expect(page.locator('[data-today-summary]')).toContainText('0 դասընթացի գրավոր');
+    await expect(page.locator('[data-today-list]')).toBeHidden();
   } else {
     await expect(page.locator('#overviewPanel')).toBeVisible();
     await expect(page.locator('#overviewSchool option')).toHaveCount(1);
@@ -36,7 +47,7 @@ export async function dashboardReady(page, account, school, other) {
     await expect(page.locator('#analyticsMessage')).toHaveText('Ընտրված համատեքստում դեռ հաստատված ուսումնական աշխատանք չկա։');
     await expect(page.locator('#refreshInvitesBtn')).toBeEnabled();
   }
-  await expect(page.getByRole('button',{name:'Դուրս գալ',exact:true})).toBeVisible();
+  await visibleSignOut(page,account.role);
   await expect(page.locator('body')).not.toContainText('Synthetic school '+other.label);
   await expect(page.locator('body')).not.toContainText('Synthetic class '+other.label);
 }
@@ -50,7 +61,16 @@ export async function dashboardInteraction(page, account, school) {
     await page.locator('#studentUnitSelect').selectOption(options[0]);
     await expect(page.locator('#studentNextStep')).toContainText('Synthetic unit '+account.school);
   } else if(account.role==='teacher') {
-    await page.getByRole('link',{name:'Դասարաններ',exact:true}).first().click();
+    // Home's count and queue are separate real pages backed by the same read.
+    await page.getByTestId('teacher-home-course-queue').click();
+    await expect.poll(()=>new URL(page.url()).searchParams.get('view')).toBe('review');
+    await expect.poll(()=>new URL(page.url()).searchParams.get('queue')).toBe('course');
+    await expect(page.locator('[data-today-summary]')).toContainText('0 դասընթացի գրավոր');
+    await expect(page.locator('[data-today-list]')).toContainText('ստուգման սպասող գրավոր աշխատանք չկա');
+    await expect(page.getByTestId('teacher-nav-review')).toHaveAttribute('aria-current','page');
+    await page.getByTestId('teacher-nav-home').click();
+    await expect(page.getByTestId('teacher-home-class-card')).toContainText('Synthetic class '+account.school);
+    await page.getByTestId('teacher-nav-classes').click();
     await expect(page.locator('#teacherClassesView')).toBeVisible();
     await expect(page.locator('#classList')).toContainText('Synthetic class '+account.school);
     await page.locator('#classList').getByRole('button',{name:new RegExp('Synthetic class '+account.school)}).click();
@@ -74,6 +94,20 @@ export async function dashboardScreenshots(page, account, directory) {
   }
   await page.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
   await page.setViewportSize({width:1440,height:1000});
+  if(account.role==='teacher') {
+    await page.getByTestId('teacher-nav-home').click();
+    await expect(page.getByTestId('teacher-home-class-card')).toContainText('Synthetic class '+account.school);
+    for(const width of [390,1280])for(const scale of [1,2]) {
+      await page.setViewportSize({width,height:width===390?844:1000});
+      await page.evaluate(scale=>document.documentElement.style.fontSize=(16*scale)+'px',scale);
+      await expect(page.locator('[data-today-summary]')).toContainText('0 դասընթացի գրավոր');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),
+        `Teacher Home overflow at ${width}px/${scale*100}%`);
+      await page.screenshot({path:path.join(directory,account.school+'-teacher-home-'+width+'-'+scale*100+'.png'),fullPage:true});
+    }
+    await page.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
+    await page.setViewportSize({width:1440,height:1000});
+  }
 }
 
 async function privateDashboardHidden(page,role) {
@@ -112,7 +146,7 @@ export async function dashboardLateLogout(page,account,school,other,backendOrigi
       await page.locator('#studentUnitSelect').selectOption(selected);
     } else await page.locator(account.role==='teacher'?'[data-today-refresh]':'#refreshAnalyticsBtn').click();
     await expect.poll(()=>responseStatus,{timeout:15000}).toBe(200);
-    await companion.getByRole('button',{name:'Դուրս գալ',exact:true}).click();
+    await (await visibleSignOut(companion,account.role)).click();
     await privateDashboardHidden(page,account.role);
     release();await completed;
     await page.waitForLoadState('networkidle');
@@ -125,7 +159,7 @@ export async function dashboardLateLogout(page,account,school,other,backendOrigi
 
 export async function dashboardSignedOut(page, role, alreadySignedOut=false) {
   // Student Home stays on Home; staff dashboards navigate to sign-in.
-  if(!alreadySignedOut)await page.getByRole('button',{name:'Դուրս գալ',exact:true}).click();
+  if(!alreadySignedOut)await (await visibleSignOut(page,role)).click();
   if(role==='student'&&!alreadySignedOut) {
     await expect(page.locator('#publicEntry')).toBeVisible();
     await expect(page.locator('#modePanel')).toBeHidden();

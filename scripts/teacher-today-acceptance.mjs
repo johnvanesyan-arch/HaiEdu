@@ -18,15 +18,24 @@ export async function verifyTeacherToday({sides,fixture,check,call,request,pageF
   const p=await pageFor(actor,'teacher.html?view=home');
   await p.locator('[data-today-time]').filter({hasText:'Ստուգված է'}).waitFor();
   check(`${side}: signed-in Today displays a fresh scoped summary`,await p.locator('[data-today-summary]').innerText().then(s=>/դասընթացի գրավոր է սպասում ստուգման/.test(s)));
-  const card=p.locator('.today-class-card').filter({has:p.locator(`a[href*="class=${fixture[side].classId}"]`)});
+  const queueLink=p.getByTestId('teacher-home-course-queue');
+  const queueUrl=new URL(await queueLink.getAttribute('href'),site);
+  check(`${side}: compact Home opens the course-writing queue`,queueUrl.searchParams.get('view')==='review'&&queueUrl.searchParams.get('queue')==='course');
+  const card=p.getByTestId('teacher-home-class-card').filter({has:p.getByTestId('teacher-home-class-open').and(p.locator(`a[href*="class=${fixture[side].classId}"]`))});
   // Large directories may legitimately omit the original class from the first six.
   if(await card.count()){
    check(`${side}: authorized live class card includes subject art`,await card.locator('svg').count()===1);
-   const href=new URL(await card.locator('a').getAttribute('href'),site);
+   const href=new URL(await card.getByTestId('teacher-home-class-open').getAttribute('href'),site);
    check(`${side}: live card links to its exact assignment`,href.searchParams.get('assignment')===fixture[side].assignmentId&&href.searchParams.get('view')==='class');
   }
   await p.setViewportSize({width:360,height:900});
   check(`${side}: Today narrow layout does not overflow`,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await queueLink.click();
+  await p.waitForURL(url=>url.searchParams.get('view')==='review'&&url.searchParams.get('queue')==='course');
+  await p.locator('[data-today-time]').filter({hasText:'Ստուգված է'}).waitFor();
+  check(`${side}: Home queue link opens the real course queue`,await p.locator('#dashboardPanel [data-teacher-view="review"]').isVisible()&&await p.locator('[data-today-list]').isVisible());
+  check(`${side}: course queue marks Review as current`,await p.getByTestId('teacher-nav-review').filter({visible:true}).getAttribute('aria-current')==='page');
+  check(`${side}: course queue narrow layout does not overflow`,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await p.context().close();
  }
  const unauth=await request(null,'/functions/v1/get-teacher-workspace',{});check('Today unauthenticated read denied',unauth.status===401);

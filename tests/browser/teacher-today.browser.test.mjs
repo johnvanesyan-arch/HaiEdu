@@ -8,15 +8,19 @@ let browser;before(async()=>{browser=await chromium.launch({headless:true});});a
 const summary=p=>p.locator('[data-today-summary]');
 const calls=(p,fn)=>p.evaluate(fn=>window.__today.calls.filter(c=>c.fn===fn),fn);
 
-test('Home exposes the real pending-work action on the first desktop screen and Classes has one page title',async t=>{
- const {page:p,errors}=await todayFixture(browser,t);
+test('Home keeps the real course-only summary compact and opens the dedicated review queue',async t=>{
+ // The optional local source snapshot is used to prove this regression fails
+ // against the pre-change page; all URLs still terminate in the fixture router.
+ const {page:p,errors}=await todayFixture(browser,t,{webRoot:process.env.TEACHER_TEST_WEB_ROOT??null});
  await p.setViewportSize({width:1280,height:900});
  await expect(summary(p)).toContainText('2 դասընթացի գրավոր');
  const next=p.locator('[data-today-continue] button');
  for(const target of [summary(p),next,p.locator('[data-home-progress]'),p.locator('[data-home-review]')]){
   const box=await target.boundingBox();assert.ok(box&&box.y>=0&&box.y+box.height<=900,await target.innerText());
  }
- await expect(p.getByRole('heading',{level:1})).toHaveText('Ուսուցչի գլխավոր');
+ assert.equal(await p.locator('.today-work-row').count(),0,'Home must not duplicate the full queue');
+ assert.equal(await p.locator('.teacher-home-paths').count(),0,'Home must not duplicate navigation path cards');
+ await expect(p.getByRole('heading',{level:1})).toHaveText('Գլխավոր');
  const notice=p.locator('.teacher-pilot-notice');
  await expect(notice.locator('p')).toBeHidden();
  await notice.locator('summary').focus();await p.keyboard.press('Enter');
@@ -34,6 +38,8 @@ test('Home exposes the real pending-work action on the first desktop screen and 
  if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR)await p.screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+'/teacher-classes-compact.png'});
  await p.goBack();await expect(summary(p)).toContainText('2 դասընթացի գրավոր');
  await next.click();await expect(p.locator('[data-writing-feedback]')).toBeVisible();
+ assert.equal(new URL(p.url()).searchParams.get('view'),'review');
+ assert.equal(new URL(p.url()).searchParams.get('queue'),'course');
  assert.deepEqual(errors,[]);
 });
 
@@ -42,23 +48,38 @@ test('teacher Home balances classroom progress and review with readable keyboard
  await expect(summary(p)).toContainText('2 դասընթացի գրավոր');
  await p.emulateMedia({reducedMotion:'reduce'});
  for(const width of [1280,768,390]){
-  await p.setViewportSize({width,height:1000});await p.evaluate(()=>document.documentElement.style.fontSize='200%');
+  await p.setViewportSize({width,height:900});await p.evaluate(()=>document.documentElement.style.fontSize='200%');
+  await expect(p.getByTestId('teacher-nav-more')).toBeVisible();
+  // The compact fixed menu must not obscure the real next focus target. A
+  // page may have no horizontal overflow and still hide this action on Tab.
+  await p.locator('[data-today-refresh]').focus();await p.keyboard.press('Tab');
+  const continueButton=p.locator('[data-today-continue] button');
+  await expect(continueButton).toBeFocused();
+  await expect.poll(()=>continueButton.evaluate(e=>{
+   const r=e.getBoundingClientRect();
+   return [[r.x+r.width/2,r.y+r.height/2],[r.x+r.width/2,r.bottom-4]].every(([x,y])=>{
+    const hit=document.elementFromPoint(x,y);return hit===e||e.contains(hit);
+   });
+  }),{message:`${width}/200: focused Continue remains visible above navigation`}).toBe(true);
   for(const selector of ['[data-home-progress]','[data-home-review]']){
    const link=p.locator(selector);await expect(link).toBeVisible();await link.focus();
    assert.equal(await link.evaluate(e=>e===document.activeElement),true);
   }
+  if(!await p.locator('.teacher-pilot-notice summary').isVisible())await p.getByTestId('teacher-nav-more').click();
   await p.locator('.teacher-pilot-notice summary').click();
   await expect(p.locator('.teacher-pilot-notice p')).toBeVisible();
   const bad=await p.evaluate(teacherHomeReadability);
   assert.deepEqual(bad,[],String(width));
   await p.locator('.teacher-pilot-notice summary').click();
+  if(await p.getByTestId('teacher-nav-more').isVisible()&&await p.getByTestId('teacher-nav-more').getAttribute('aria-expanded')==='true')await p.getByTestId('teacher-nav-more').click();
   if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){await mkdir(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR,{recursive:true});await p.evaluate(()=>window.scrollTo(0,0));await p.screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+'/teacher-home-balanced-'+width+'.png',fullPage:true});}
  }
  await p.evaluate(()=>document.documentElement.style.fontSize='100%');
  await p.locator('[data-home-progress]').click();await expect(p.locator('#teacherClassesView')).toBeVisible();
  assert.equal(new URL(p.url()).searchParams.get('view'),'classes');
- await p.locator('.hm-role-nav a[href="./teacher.html?view=home"]').click();
- await p.locator('[data-home-review]').click();await expect(p.locator('[data-review-class]')).toBeVisible();
+ await p.getByTestId('teacher-nav-home').click();
+ await p.locator('[data-home-review]').click();await expect(p.locator('#teacherReviewRoot .today-work-row')).toHaveCount(2);
+ assert.equal(new URL(p.url()).searchParams.get('queue'),'course');
  assert.equal(new URL(p.url()).searchParams.get('view'),'review');assert.deepEqual(errors,[]);
 });
 
@@ -67,13 +88,15 @@ test('Today opens exact work directly, reloads context, reviews and advances acr
  await expect(summary(p)).toContainText('2 դասընթացի գրավոր');
  assert.equal((await calls(p,'get-teacher-workspace')).length,0);
  assert.equal((await calls(p,'get-teacher-dashboard')).length,1);
- const first=await p.locator('[data-today-open]').first().getAttribute('data-today-open');
+ const first=await p.locator('[data-today-continue] [data-today-open]').getAttribute('data-today-open');
  await p.locator('[data-today-continue] button').click();
  await p.locator('[data-writing-feedback]').waitFor();
  assert.equal(new URL(p.url()).searchParams.get('todayWork'),first);
  let writing=await calls(p,'manage-teacher-feedback');
  assert.deepEqual(writing.map(c=>c.body.action),['open']);
  assert.equal((await calls(p,'get-teacher-dashboard')).length,1);
+ assert.equal(new URL(p.url()).searchParams.get('view'),'review');
+ assert.equal(new URL(p.url()).searchParams.get('queue'),'course');
  const exact=writing[0].body.context;
  if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){await mkdir(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR,{recursive:true});await p.screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+'/teacher-today-review.png'});}
  await p.reload();await p.locator('[data-writing-feedback]').waitFor();
@@ -91,7 +114,10 @@ test('Today opens exact work directly, reloads context, reviews and advances acr
  assert.equal((await calls(p,'get-teacher-dashboard')).filter(c=>c.body.readMode==='class').length,0);
  await p.locator('[data-today-back]').click();await expect(summary(p)).toContainText('1 դասընթացի գրավոր');
  assert.equal(new URL(p.url()).searchParams.has('todayWork'),false);
+ await p.getByTestId('teacher-nav-home').click();await expect(summary(p)).toContainText('1 դասընթացի գրավոր');
  await p.locator('button[data-today-filter]').first().click();await expect(summary(p)).toContainText('ընտրված դասարանում');
+ assert.equal(new URL(p.url()).searchParams.get('view'),'review');
+ assert.equal(new URL(p.url()).searchParams.get('queue'),'course');
  assert.equal(new URL(p.url()).searchParams.get('queueAssignment'),id(351));
  await p.reload();await expect(summary(p)).toContainText('ընտրված դասարանում');
  await p.locator('[data-today-all]').click();await expect(summary(p)).toContainText('բոլոր ակտիվ');
@@ -100,6 +126,9 @@ test('Today opens exact work directly, reloads context, reviews and advances acr
 
 test('Today handles pagination, unknown and denied states, unsaved navigation, and an old account response',async t=>{
  const {page:p,errors}=await todayFixture(browser,t,{count:14});
+ await expect(summary(p)).toContainText('14 դասընթացի գրավոր');
+ assert.equal(await p.locator('.today-work-row').count(),0);
+ await p.locator('[data-home-review]').click();
  await expect(summary(p)).toContainText('14 դասընթացի գրավոր');
  assert.equal(await p.locator('.today-work-row').count(),12);
  const firstPage=await p.locator('.today-work-row [data-today-open]').evaluateAll(nodes=>nodes.map(n=>n.dataset.todayOpen));
@@ -112,14 +141,20 @@ test('Today handles pagination, unknown and denied states, unsaved navigation, a
  assert.equal(await p.locator('.today-class-card').count(),0);
  await p.evaluate(()=>window.__today.fail=[]);await p.locator('[data-today-refresh]').click();await expect(summary(p)).toContainText('14 դասընթացի գրավոր');
  await p.locator('[data-today-continue] button').click();await p.evaluate(()=>window.__today.holds.push('manage-teacher-feedback:save_draft'));await p.locator('[data-writing-feedback]').fill('Unsaved synthetic feedback');
- const reviewURL=p.url();p.once('dialog',d=>d.dismiss());await p.locator('#refreshBtn').click();
+ const reviewURL=p.url();
+ // The visible queue refresh keeps the open editor, including unsaved text.
+ await p.locator('[data-today-refresh]').click();await expect(p.locator('[data-today-refresh]')).toBeEnabled();
  assert.equal(await p.locator('[data-writing-feedback]').inputValue(),'Unsaved synthetic feedback');
- p.once('dialog',d=>d.dismiss());await p.locator('.hm-role-nav a[href$="view=classes"]').first().click();
+ // Preserve the legacy full-dashboard refresh guard even though Home no longer
+ // presents a second refresh control. Invoke its actual event handler locally.
+ p.once('dialog',d=>d.dismiss());await p.locator('#refreshBtn').evaluate(e=>e.click());
+ assert.equal(await p.locator('[data-writing-feedback]').inputValue(),'Unsaved synthetic feedback');
+ p.once('dialog',d=>d.dismiss());await p.getByTestId('teacher-nav-classes').click();
  assert.equal(p.url(),reviewURL);assert.equal(await p.locator('[data-writing-feedback]').inputValue(),'Unsaved synthetic feedback');
  p.once('dialog',d=>d.accept());await p.evaluate(classId=>{history.pushState({},'', '/teacher.html?view=class&class='+classId);dispatchEvent(new PopStateEvent('popstate'));},id(321));
  await p.locator('#teacherClassDetailView:not(.hidden)').waitFor();assert.equal(await p.locator('#teacherToday').innerText(),'');
  assert.equal(await p.locator('[data-writing-feedback]').count(),0);await p.evaluate(()=>window.__today.release());
- await p.locator('.hm-role-nav a[href$="view=home"]').first().click();await expect(summary(p)).toContainText('14 դասընթացի գրավոր');
+ await p.getByTestId('teacher-nav-home').click();await expect(summary(p)).toContainText('14 դասընթացի գրավոր');
  let count=(await calls(p,'get-teacher-workspace')).length;await p.locator('[data-today-refresh]').click();await expect(p.locator('[data-today-refresh]')).toBeEnabled();
  assert.equal((await calls(p,'get-teacher-workspace')).length,count+1);
  await p.evaluate(()=>window.__today.holds.push('get-teacher-workspace'));await p.locator('[data-today-refresh]').click();
@@ -156,7 +191,10 @@ test('live class cards use governed subject art, exact links and account-scoped 
  await p.evaluate(()=>{document.documentElement.style.fontSize='100%';document.activeElement?.blur();window.scrollTo(0,0);});
  if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){await mkdir(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR,{recursive:true});await p.screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+'/teacher-today-wide.png',fullPage:true});await p.setViewportSize({width:360,height:900});await p.screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+'/teacher-today-mobile.png',fullPage:true});}
  await p.evaluate(async()=>{const {rememberTeacherClass}=await import('/teacher-today.mjs');rememberTeacherClass('71000000-0000-4000-8000-000000000020','71000000-0000-4000-8000-000000000321');});
- await p.reload();await expect(p.locator('.today-class-card .staff-status')).toHaveText('Վերջերս բացված');
+ await p.reload();await expect(p.locator('.today-class-card')).toHaveCount(1);
+ const recent=await p.evaluate(()=>JSON.parse(sessionStorage.getItem('haiedu:teacher-recent:v1:71000000-0000-4000-8000-000000000020')));
+ assert.ok(recent,'The account-scoped recent-class hint survives a local reload');
+ assert.equal(await p.locator('.today-class-card .staff-status').count(),0,'Home does not invent a visible current-class status');
  await p.evaluate(()=>window.__today.switchActor(null));await p.locator('#authPanel:not(.hidden)').waitFor();
  assert.equal(await p.evaluate(()=>Object.keys(sessionStorage).filter(k=>k.startsWith('haiedu:teacher-recent:')).length),0);
  assert.equal(await p.locator('.today-class-card').count(),0);assert.deepEqual(errors,[]);
@@ -171,11 +209,48 @@ test('teacher SDK bundle constructs the existing client locally and old-server H
 
 test('a delayed combined Home response cannot replace a newly signed-in teachers queue or multiply refresh handlers',async t=>{
  const {page:p,errors}=await todayFixture(browser,t);
- await p.evaluate(()=>window.__today.holds.push('get-teacher-dashboard'));await p.locator('#refreshBtn').click();
+ // Exercise the existing combined-dashboard refresh handler directly; the
+ // visible Home refresh deliberately fetches only the lightweight workspace.
+ await p.evaluate(()=>window.__today.holds.push('get-teacher-dashboard'));await p.locator('#refreshBtn').evaluate(e=>e.click());
  await p.waitForFunction(()=>window.__today.resolvers.length===1);
  await p.evaluate(()=>window.__today.switchActor(21));await expect(summary(p)).toContainText('0 դասընթացի գրավոր');
  await p.evaluate(()=>window.__today.release());await expect(summary(p)).toContainText('0 դասընթացի գրավոր');
  assert.equal(await p.locator('.today-work-row').count(),0);
  const before=(await calls(p,'get-teacher-workspace')).length;await p.locator('[data-today-refresh]').click();await expect(p.locator('[data-today-refresh]')).toBeEnabled();
  assert.equal((await calls(p,'get-teacher-workspace')).length,before+1);assert.deepEqual(errors,[]);
+});
+
+test('Home caps real class cards at six without inventing learner totals or a current unit',async t=>{
+ const {page:p,errors}=await todayFixture(browser,t,{schoolClasses:8});
+ await expect(p.getByTestId('teacher-home-class-card')).toHaveCount(6);
+ await expect(p.locator('[data-today-cards-scope]')).toContainText('6 դասարան՝ 8-ից');
+ await expect(summary(p)).toContainText('2 դասընթացի գրավոր');
+ assert.equal(await p.locator('.today-work-row').count(),0);
+ assert.doesNotMatch(await p.locator('#teacherHomeView').innerText(),/ընթացիկ բաժին|\d+\s+աշակերտ|\d+\s+աջակցության կարիք/i);
+ await p.locator('[data-home-progress]').click();
+ await expect(p.locator('#classList .teacher-class-button')).toHaveCount(8);
+ assert.deepEqual(errors,[]);
+});
+
+test('personal Home retains schoolless class access and labels unsupported aggregates as unavailable',async t=>{
+ for(const personalClasses of [1,0]){
+  const {page:p,errors}=await todayFixture(browser,t,{count:0,personal:true,personalClasses});
+  await expect(summary(p)).toContainText('միասնական հերթ դեռ չկա');
+  assert.doesNotMatch(await summary(p).innerText(),/^0 /);
+  await expect(p.locator('.today-class-card')).toHaveCount(personalClasses);
+  await expect(p.locator('[data-home-review]')).toBeHidden();
+  await expect(p.locator('.today-secondary-actions')).toBeHidden();
+  assert.equal(await p.locator('button[data-today-filter]').count(),0);
+  assert.equal(await p.locator('.today-work-row').count(),0);
+  if(personalClasses){
+   await expect(p.locator('#teacherLegacyOnboarding')).toBeHidden();
+   const link=new URL(await p.getByTestId('teacher-home-class-open').getAttribute('href'),p.url());
+   assert.equal(link.searchParams.get('class'),id(331));
+   assert.equal(link.searchParams.has('assignment'),false);
+  }else await expect(p.locator('#teacherLegacyOnboarding')).toBeVisible();
+  await p.setViewportSize({width:390,height:1000});
+  await p.evaluate(()=>document.documentElement.style.fontSize='200%');
+  assert.deepEqual(await p.evaluate(teacherHomeReadability),[],`personal classes=${personalClasses}`);
+  assert.deepEqual(errors,[]);
+ }
 });
