@@ -1,6 +1,8 @@
 # Teacher Library and class controls — 22 November 2026
 
-**Disposition:** implementation candidate based on released main `6fb3c4e8508ca5e4537c7cc526757d3330f9e43a`. Local verification is complete within the limits below; exact-head CI and connected verification are release gates. Not merged, released or activated. Production QA not run (paused by owner).
+**Current disposition — 22 November 2026:** owner-approved [PR531](https://github.com/johnvanesyan-arch/HaiEdu/pull/531) is released and verified at `c070bffe1b382737f5b370b4fc0a46e4353dbaa7`, preserving the reviewed tree. All five reviewed-head and merged-source CI jobs pass (1,925 code tests, 844 browser checks), and the corrected real local-provider journey passed 56 checkpoints. All three public addresses serve the intended source/build; all 29 pages and 137 current assets per address are verified. Exact-build reporting registration and the maintenance reminder are verified. The [release record](teacher-library-class-release-20261122.md) records the evidence and remaining implemented-page usability/I-2/account work. Production QA not run (paused by owner). The candidate checkpoints below remain historical evidence.
+
+**Historical candidate disposition:** implementation candidate based on released main `6fb3c4e8508ca5e4537c7cc526757d3330f9e43a`. Local verification is complete within the limits below; exact-head CI and connected verification are release gates. Not merged, released or activated. Production QA not run (paused by owner).
 
 ## Approved scope and existing contracts
 
@@ -55,10 +57,14 @@ The real-provider resource journey stopped at the first local email invitation. 
 
 This corrects the isolated test setup, not the application or production service. The invitation case uses an existing fictional account; new-account creation and accepting an invitation are not exercised. The initial backend and aggregate failure remain recorded; the corrected commit must pass the full connected journey and all required CI gates before release.
 
-## QA currency and release gates
+## Historical candidate QA currency and release gates
 
 Affected production QA: mobile; teacher feedback; resource assignments; Chapter II–VI; English Units 1–3; Sprint 14 actions; Sprint 14D analytics; teacher performance; teacher-loading rollout (15 suites). Updated drivers use visible tabs/More/confirmations and preserve the existing assertions. Read-only guards permit only the three Sent-list requests within an already inspected exact context; publication, delivery, cancellation, foreign scopes and malformed requests remain refused. Dependency paths and shared fixture locks are retained. Production QA not run (paused by owner).
 
 After technical review and all five exact-head CI gates, this candidate still needs specific merge/release approval and coordination. Exact browser-build reporting registration and subsequent public static verification are separate release steps. No production settings, account sign-ins, deployment or reporting registration were changed by this implementation. Sprint 16.5 usability, I-2 and separate teacher-account work remain open.
 
 Owner usability acceptance: not given.
+
+## Reviewed-head qualification after the fixture repair
+
+[CI run 44950011614](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44950011614) on `e9db708cfe290e0eb48933b46489d6ada845087b` passes all five required jobs, with **1,925 code tests and 844 native browser checks**. The resource/class journey passes **56 checkpoints in 2m20s** through actual owned local Auth, Edge, PostgreSQL, PostgREST and Storage, followed by independent durable-record and cleanup verification. The prior failed run remains recorded above. This later result supersedes the candidate gates without relabelling the original local runs. See the [connected receipt](evidence/teacher-library-class-connected-20261122.json) and [release record](teacher-library-class-release-20261122.md). No signed-in production acceptance is claimed.

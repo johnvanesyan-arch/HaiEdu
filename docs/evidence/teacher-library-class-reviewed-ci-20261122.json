@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-22",
+  "timezone": "Asia/Yerevan",
+  "pr": 531,
+  "head": "e9db708cfe290e0eb48933b46489d6ada845087b",
+  "tree": "28cf82153e3935f1bc0a5c90a53164e24868557a",
+  "base": "6fb3c4e8508ca5e4537c7cc526757d3330f9e43a",
+  "build": "209b3794d63ae1d4e1c6fac7823b81a1774774703cd5d8cc2fb5d682a0aafb9b",
+  "runId": 44950011614,
+  "jobs": [
+    {
+      "id": 136985655707,
+      "name": "role-layout-browser",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 136985655766,
+      "name": "phase3-postgres-17",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 136985655779,
+      "name": "institutional-concurrency",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 136985655797,
+      "name": "test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 136989108492,
+      "name": "Platform release checks",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "unit": {
+    "passed": 1925,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "browser": {
+    "passed": 844,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "codeQL": "passed",
+  "productionQA": "not run (paused by owner)",
+  "merged": false,
+  "released": false,
+  "registrationExecuted": false,
+  "scope": "Reviewed-head CI checkpoint before owner release approval; merged/released/registration flags describe that checkpoint, not the current deployment."
+}

@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "repository": "johnvanesyan-arch/HaiEdu",
+  "pullRequest": 531,
+  "head": "e9db708cfe290e0eb48933b46489d6ada845087b",
+  "ciCheckoutCommit": "ce45996a7084869d0d40793ec934d5f13ab5d216",
+  "ciCheckoutSourceMatchesHead": true,
+  "sourceComparisonBasis": "GitHub compare head e9db708 to CI merge ce45996: files=[], 1 commit ahead, 0 behind",
+  "ciRunId": 44950011614,
+  "jobId": 136985655766,
+  "jobName": "phase3-postgres-17",
+  "jobConclusion": "success",
+  "resourceStepConclusion": "success",
+  "command": "python scripts/run-local-staging.py --journey resource-assignments --evidence-dir /tmp/haiedu-resource-assignments-evidence",
+  "stepStartedAt": "2026-11-21T21:16:25.4775327Z",
+  "ownedCleanupPassedAt": "2026-11-21T21:18:45.5836749Z",
+  "elapsedSecondsToCleanup": 140.106,
+  "printedPassCheckpoints": 56,
+  "fictionalAccounts": 10,
+  "schools": 2,
+  "subjects": 2,
+  "offlineFunctionBundles": 36,
+  "services": "real local Auth, Edge, PostgreSQL, PostgREST, Storage and local SMTP; application services unchanged",
+  "verifiedDatabaseAssertions": {
+    "resourceAssignments": 4,
+    "recipientBindings": 6,
+    "materialVersions": 6,
+    "pdfVersions": 2,
+    "linkVersions": 4,
+    "withdrawnMaterials": 4,
+    "privatePdfObjects": 2,
+    "canceledAssignments": 2,
+    "classesRenamedArchivedReactivated": 2,
+    "classAuditEvents": 6,
+    "originalClassEnrollmentsRetained": 4,
+    "localInvitationsIssuedRevoked": 2,
+    "oneUseCodesIssuedRevoked": 2,
+    "openAuthSessions": 0,
+    "rateBudgetCounters": 0,
+    "learningSessionsOrAssessmentAttempts": 0
+  },
+  "sqlVerificationBasis": "Exact runner calls verify_resources and zero-session/counter/learning assertions before verify_resource_storage and the explicit Storage PASS; successful step reaches both markers. Raw per-run result.json was not retrieved.",
+  "privateStorageChecks": 8,
+  "browserShutdownVerified": true,
+  "browserShutdownBasis": "Node child writes its success receipt only after request drain, browser close, network verification, server close and scratch removal; Python asserts its browserShutdownVerified flag before database checks.",
+  "cleanup": {
+    "explicitSuccessLog": {
+      "at": "2026-11-21T21:18:45.5836749Z",
+      "check": "owned containers, network and temporary credentials removed"
+    },
+    "ownedContainersNetworkTemporaryCredentialsRemoved": true,
+    "ownershipAssertions": "Runner asserts no remaining owned network, staging-run-labeled containers or fixture-named containers before printing success."
+  },
+  "runtimeSource": "CI checkout ce45996, same source files as reviewed head e9db708; temporary local browser build validated against every served asset before sign-in. Runtime browser build ID is not printed in this job log.",
+  "productionTouched": false,
+  "hostedTestTouched": false,
+  "productionQA": "not run (paused by owner)",
+  "notCovered": [
+    "New-account invitation creation",
+    "Accepting an invitation or redeeming a code",
+    "Hosted or production signed-in journeys",
+    "External link navigation or real email delivery"
+  ],
+  "initialFailedRunRetained": 44948753458,
+  "privateLogSha256": "b4467bf7926b3823e01544775c8b764d28b5b7f43f49bbe7550e86b8bd54ab2f",
+  "sourceSha256": {
+    "scripts/teacher-library-class-journey.mjs": "fcd150f06d177e05f3daaf9ad45a9d31d576074454bf9accaab15485bc3547e2",
+    "scripts/local-staging-resources.mjs": "d6ccfa101ad54d57fdef6cc38fea247d2f9d44fc76102fdc4ef02f7ce663c624",
+    "scripts/local-staging-journey.mjs": "c0e7995c3ca7a9a21b20b19b5d608874d1ba26df7540deb60aba309e2237b029",
+    "scripts/run-local-staging.py": "0f1002a149a13581c08d23a09127c3082439d2be15f69eab162aece8ec47d9b7",
+    "tests/fixtures/staging_resources.py": "2816d8af26ff24ae54db4987e290214117a009198cd2433070c694e273733761",
+    "tests/fixtures/staging-services.json": "a9976feab10d2b3a9f8627975cce432d7b47ae123c44d16346cff4b17ac67a28",
+    "tests/fixtures/staging-gateway.ts": "dbe63cffefff538ec376712237bbe0b1344c3f6931de00c64b39833c3631af6c",
+    "tests/fixtures/staging_stack.py": "786ade707f2efea4aaa5a921378ca0e0f600c7fa6ee2af2c3826832e92914146"
+  },
+  "checkpoints": [
+    {
+      "at": "2026-11-21T21:16:39.5762055Z",
+      "check": "complete baseline and 10 fictional accounts in two schools"
+    },
+    {
+      "at": "2026-11-21T21:16:41.4169492Z",
+      "check": "owned target identity and separate browser build verified before sign-in"
+    },
+    {
+      "at": "2026-11-21T21:16:46.6687513Z",
+      "check": "A teacher: native private PDF upload, QA and optional library publication without sending"
+    },
+    {
+      "at": "2026-11-21T21:16:48.6343198Z",
+      "check": "A teacher: selected recipients, double click, concurrent retries, conflicting reuse and reload"
+    },
+    {
+      "at": "2026-11-21T21:16:53.3381817Z",
+      "check": "B teacher: native private PDF upload, QA and optional library publication without sending"
+    },
+    {
+      "at": "2026-11-21T21:16:55.1786309Z",
+      "check": "B teacher: selected recipients, double click, concurrent retries, conflicting reuse and reload"
+    },
+    {
+      "at": "2026-11-21T21:16:57.8583511Z",
+      "check": "A selected student: native task, instructions, exact PDF, reload and repeated download"
+    },
+    {
+      "at": "2026-11-21T21:16:58.4967669Z",
+      "check": "A student: resource services reject missing, malformed and revoked sessions"
+    },
+    {
+      "at": "2026-11-21T21:16:59.8754816Z",
+      "check": "A peer: selected task and instructions hidden; class-library boundary preserved"
+    },
+    {
+      "at": "2026-11-21T21:17:00.5336727Z",
+      "check": "A peer: resource services reject missing, malformed and revoked sessions"
+    },
+    {
+      "at": "2026-11-21T21:17:01.8246611Z",
+      "check": "A other_class: selected task and instructions hidden; class-library boundary preserved"
+    },
+    {
+      "at": "2026-11-21T21:17:02.4738556Z",
+      "check": "A other_class: resource services reject missing, malformed and revoked sessions"
+    },
+    {
+      "at": "2026-11-21T21:17:04.2513922Z",
+      "check": "B selected student: native task, instructions, exact PDF, reload and repeated download"
+    },
+    {
+      "at": "2026-11-21T21:17:04.9428783Z",
+      "check": "B student: resource services reject missing, malformed and revoked sessions"
+    },
+    {
+      "at": "2026-11-21T21:17:06.2205794Z",
+      "check": "B peer: selected task and instructions hidden; class-library boundary preserved"
+    },
+    {
+      "at": "2026-11-21T21:17:06.8512639Z",
+      "check": "B peer: resource services reject missing, malformed and revoked sessions"
+    },
+    {
+      "at": "2026-11-21T21:17:08.1705186Z",
+      "check": "B other_class: selected task and instructions hidden; class-library boundary preserved"
+    },
+    {
+      "at": "2026-11-21T21:17:08.7995005Z",
+      "check": "B other_class: resource services reject missing, malformed and revoked sessions"
+    },
+    {
+      "at": "2026-11-21T21:17:11.1683311Z",
+      "check": "A teacher: class recipients, double click, concurrent retries, conflicting reuse and reload"
+    },
+    {
+      "at": "2026-11-21T21:17:14.0413694Z",
+      "check": "B teacher: class recipients, double click, concurrent retries, conflicting reuse and reload"
+    },
+    {
+      "at": "2026-11-21T21:17:16.0518052Z",
+      "check": "A student: whole-class delivery reaches exactly the enrolled class"
+    },
+    {
+      "at": "2026-11-21T21:17:17.9869215Z",
+      "check": "A peer: whole-class delivery reaches exactly the enrolled class"
+    },
+    {
+      "at": "2026-11-21T21:17:19.4068062Z",
+      "check": "A other_class: whole-class delivery reaches exactly the enrolled class"
+    },
+    {
+      "at": "2026-11-21T21:17:21.4650434Z",
+      "check": "B student: whole-class delivery reaches exactly the enrolled class"
+    },
+    {
+      "at": "2026-11-21T21:17:23.2127454Z",
+      "check": "B peer: whole-class delivery reaches exactly the enrolled class"
+    },
+    {
+      "at": "2026-11-21T21:17:24.5215873Z",
+      "check": "B other_class: whole-class delivery reaches exactly the enrolled class"
+    },
+    {
+      "at": "2026-11-21T21:17:25.6335221Z",
+      "check": "A teacher: school/role boundaries and privileged direct RPC enforced"
+    },
+    {
+      "at": "2026-11-21T21:17:26.3543413Z",
+      "check": "A teacher: resource services reject missing, malformed and revoked sessions"
+    },
+    {
+      "at": "2026-11-21T21:17:27.2022331Z",
+      "check": "A school_admin: school/role boundaries and privileged direct RPC enforced"
+    },
+    {
+      "at": "2026-11-21T21:17:28.2701693Z",
+      "check": "A student: school/role boundaries and privileged direct RPC enforced"
+    },
+    {
+      "at": "2026-11-21T21:17:29.3193175Z",
+      "check": "B teacher: school/role boundaries and privileged direct RPC enforced"
+    },
+    {
+      "at": "2026-11-21T21:17:29.9554088Z",
+      "check": "B teacher: resource services reject missing, malformed and revoked sessions"
+    },
+    {
+      "at": "2026-11-21T21:17:30.7036741Z",
+      "check": "B school_admin: school/role boundaries and privileged direct RPC enforced"
+    },
+    {
+      "at": "2026-11-21T21:17:31.8726092Z",
+      "check": "B student: school/role boundaries and privileged direct RPC enforced"
+    },
+    {
+      "at": "2026-11-21T21:17:34.9361563Z",
+      "check": "A teacher: native cancellation and identical retry preserve one cancellation"
+    },
+    {
+      "at": "2026-11-21T21:17:36.5527953Z",
+      "check": "A student: cancellation retained in history, canceled download refused, other assignment still works"
+    },
+    {
+      "at": "2026-11-21T21:17:40.9282996Z",
+      "check": "A teacher: native withdrawal removes published material access"
+    },
+    {
+      "at": "2026-11-21T21:17:42.5997241Z",
+      "check": "A student: withdrawal preserves task history but prevents both download routes"
+    },
+    {
+      "at": "2026-11-21T21:17:45.9170416Z",
+      "check": "B teacher: native cancellation and identical retry preserve one cancellation"
+    },
+    {
+      "at": "2026-11-21T21:17:47.6412591Z",
+      "check": "B student: cancellation retained in history, canceled download refused, other assignment still works"
+    },
+    {
+      "at": "2026-11-21T21:17:51.6629450Z",
+      "check": "B teacher: native withdrawal removes published material access"
+    },
+    {
+      "at": "2026-11-21T21:17:53.1730595Z",
+      "check": "B student: withdrawal preserves task history but prevents both download routes"
+    },
+    {
+      "at": "2026-11-21T21:17:59.8197765Z",
+      "check": "A teacher Library: link draft persists after reload; published preview and separate revision preserve the current publication"
+    },
+    {
+      "at": "2026-11-21T21:18:00.9173285Z",
+      "check": "A student: prior published link remains visible while replacement is a private draft"
+    },
+    {
+      "at": "2026-11-21T21:18:04.6467995Z",
+      "check": "A student: publishing switches to the approved replacement while old version remains a historical record"
+    },
+    {
+      "at": "2026-11-21T21:18:11.1256772Z",
+      "check": "A class: Students/Skills/Sent tabs use the real class context; renamed class survives reload"
+    },
+    {
+      "at": "2026-11-21T21:18:15.0175464Z",
+      "check": "A class: one fictional local email invitation and one-use code are issued and canceled; foreign school actions are refused"
+    },
+    {
+      "at": "2026-11-21T21:18:18.4499826Z",
+      "check": "A class: canceled archive has no effect; archive/reactivate preserves roster and sent history and restricts archived mutations"
+    },
+    {
+      "at": "2026-11-21T21:18:24.8654173Z",
+      "check": "B teacher Library: link draft persists after reload; published preview and separate revision preserve the current publication"
+    },
+    {
+      "at": "2026-11-21T21:18:26.1440612Z",
+      "check": "B student: prior published link remains visible while replacement is a private draft"
+    },
+    {
+      "at": "2026-11-21T21:18:29.2351017Z",
+      "check": "B student: publishing switches to the approved replacement while old version remains a historical record"
+    },
+    {
+      "at": "2026-11-21T21:18:35.3339365Z",
+      "check": "B class: Students/Skills/Sent tabs use the real class context; renamed class survives reload"
+    },
+    {
+      "at": "2026-11-21T21:18:39.0650720Z",
+      "check": "B class: one fictional local email invitation and one-use code are issued and canceled; foreign school actions are refused"
+    },
+    {
+      "at": "2026-11-21T21:18:42.9803025Z",
+      "check": "B class: canceled archive has no effect; archive/reactivate preserves roster and sent history and restricts archived mutations"
+    },
+    {
+      "at": "2026-11-21T21:18:44.2684949Z",
+      "check": "exact private objects verified; public and direct learner downloads refused"
+    },
+    {
+      "at": "2026-11-21T21:18:45.5836749Z",
+      "check": "owned containers, network and temporary credentials removed"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "haiedu-teacher-hosted-static-summary-v1",
+  "status": "passed",
+  "commit": "c070bffe1b382737f5b370b4fc0a46e4353dbaa7",
+  "buildId": "209b3794d63ae1d4e1c6fac7823b81a1774774703cd5d8cc2fb5d682a0aafb9b",
+  "startedAt": "2026-11-21T21:41:16.959Z",
+  "completedAt": "2026-11-21T21:41:35.888Z",
+  "manifestSha256": "a97b27155ea70c39a33ab9d2b9a50fe8ef255d84228ae35862b412fb3c5061f2",
+  "receiptSha256": "a4d11927aff2317b743c05306c3464605ea8ce6b31282f6201811a6bcb25c8dd",
+  "scope": "Public static GETs only: HTML/JavaScript read as bytes, no page execution, cookies, authorization, sign-in, Supabase requests, production QA, settings changes or deployment promotion.",
+  "domains": [
+    {
+      "origin": "https://haiedu.am",
+      "status": "passed",
+      "finalOrigins": [
+        "https://www.haiedu.am"
+      ],
+      "pages": 29,
+      "assets": 137,
+      "uniqueVerifiedFiles": 168,
+      "exactCommitBeforeAndAfter": true,
+      "exactManifestAndAllHashes": true,
+      "securityCacheMimeMatch": true,
+      "reportOnlyAbsent": true,
+      "hstsPresent": true,
+      "logicalGets": 169,
+      "httpGets": 367
+    },
+    {
+      "origin": "https://www.haiedu.am",
+      "status": "passed",
+      "finalOrigins": [
+        "https://www.haiedu.am"
+      ],
+      "pages": 29,
+      "assets": 137,
+      "uniqueVerifiedFiles": 168,
+      "exactCommitBeforeAndAfter": true,
+      "exactManifestAndAllHashes": true,
+      "securityCacheMimeMatch": true,
+      "reportOnlyAbsent": true,
+      "hstsPresent": true,
+      "logicalGets": 169,
+      "httpGets": 198
+    },
+    {
+      "origin": "https://armenian-mastery-platform.vercel.app",
+      "status": "passed",
+      "finalOrigins": [
+        "https://armenian-mastery-platform.vercel.app"
+      ],
+      "pages": 29,
+      "assets": 137,
+      "uniqueVerifiedFiles": 168,
+      "exactCommitBeforeAndAfter": true,
+      "exactManifestAndAllHashes": true,
+      "securityCacheMimeMatch": true,
+      "reportOnlyAbsent": true,
+      "hstsPresent": true,
+      "logicalGets": 169,
+      "httpGets": 198
+    }
+  ],
+  "securityHeaderNames": [
+    "x-content-type-options",
+    "referrer-policy",
+    "x-frame-options",
+    "permissions-policy",
+    "content-security-policy"
+  ],
+  "productionQaRuns": 0,
+  "supabaseRequests": 0,
+  "signIns": 0,
+  "browserExecutions": 0
+}
