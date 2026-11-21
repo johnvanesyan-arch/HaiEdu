@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "repository": "johnvanesyan-arch/HaiEdu",
+  "pullRequest": 528,
+  "sourceCommit": "2412b0e312333b1653f2291e31a854184fafd009",
+  "workflowRun": 44938705812,
+  "workflowUrl": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705812",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 136950936095,
+      "name": "institutional-concurrency",
+      "status": "completed",
+      "conclusion": "success",
+      "completedLogRead": true,
+      "logCharacters": 20723,
+      "githubErrorLines": []
+    },
+    {
+      "id": 136950936333,
+      "name": "phase3-postgres-17",
+      "status": "completed",
+      "conclusion": "success",
+      "completedLogRead": true,
+      "logCharacters": 1035592,
+      "githubErrorLines": []
+    },
+    {
+      "id": 136950936397,
+      "name": "test",
+      "status": "completed",
+      "conclusion": "success",
+      "completedLogRead": true,
+      "logCharacters": 788698,
+      "githubErrorLines": [],
+      "testSummary": [
+        "2026-11-21T19:07:20.3684717Z # tests 1915",
+        "2026-11-21T19:07:20.3685036Z # pass 1915",
+        "2026-11-21T19:07:20.3685201Z # fail 0",
+        "2026-11-21T19:07:20.3685358Z # cancelled 0",
+        "2026-11-21T19:07:20.3685526Z # skipped 0",
+        "2026-11-21T19:07:20.3685693Z # todo 0",
+        "2026-11-21T19:07:20.3685868Z # duration_ms 311801.189654"
+      ]
+    },
+    {
+      "id": 136950936534,
+      "name": "role-layout-browser",
+      "status": "completed",
+      "conclusion": "success",
+      "completedLogRead": true,
+      "logCharacters": 356458,
+      "githubErrorLines": [],
+      "testSummary": [
+        "2026-11-21T19:09:47.1317664Z # tests 792",
+        "2026-11-21T19:09:47.1317903Z # pass 792",
+        "2026-11-21T19:09:47.1318012Z # fail 0",
+        "2026-11-21T19:09:47.1318129Z # cancelled 0",
+        "2026-11-21T19:09:47.1318258Z # skipped 0",
+        "2026-11-21T19:09:47.1318397Z # todo 0",
+        "2026-11-21T19:09:47.1318520Z # duration_ms 441192.213437"
+      ]
+    },
+    {
+      "id": 136953878700,
+      "name": "Platform release checks",
+      "status": "completed",
+      "conclusion": "success",
+      "completedLogRead": true,
+      "logCharacters": 13070,
+      "githubErrorLines": [],
+      "aggregateConfirmation": [
+        "2026-11-21T19:12:22.3751511Z All required platform checks passed."
+      ]
+    }
+  ],
+  "counts": {
+    "codeTests": {
+      "passed": 1915,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "browserTests": {
+      "passed": 792,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0
+    }
+  },
+  "productionQa": "Not run: paused by owner. Skipped production workflow jobs are separate from passed CI tests.",
+  "scope": "Read-only merged-main status and all five completed job logs. No reruns, dispatches or production changes.",
+  "runMetadata": {
+    "conclusion": "success",
+    "createdAt": "2026-11-21T19:01:51Z",
+    "databaseId": 44938705812,
+    "event": "push",
+    "headSha": "2412b0e312333b1653f2291e31a854184fafd009",
+    "name": "CI",
+    "status": "completed",
+    "updatedAt": "2026-11-21T19:12:25Z",
+    "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705812"
+  },
+  "codeQlChecks": [
+    {
+      "name": "Analyze (javascript-typescript)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705500/job/136950939967"
+    },
+    {
+      "name": "Analyze (python)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705500/job/136950939943"
+    },
+    {
+      "name": "Analyze (actions)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705500/job/136950939725"
+    }
+  ],
+  "pausedProductionWorkflows": [
+    {
+      "conclusion": "skipped",
+      "databaseId": 44938705671,
+      "headSha": "2412b0e312333b1653f2291e31a854184fafd009",
+      "name": "English Unit 3 pilot read acceptance",
+      "status": "completed",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705671"
+    },
+    {
+      "conclusion": "skipped",
+      "databaseId": 44938705715,
+      "headSha": "2412b0e312333b1653f2291e31a854184fafd009",
+      "name": "Sprint 14 authenticated action QA",
+      "status": "completed",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705715"
+    },
+    {
+      "conclusion": "skipped",
+      "databaseId": 44938705692,
+      "headSha": "2412b0e312333b1653f2291e31a854184fafd009",
+      "name": "Teacher feedback production acceptance",
+      "status": "completed",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705692"
+    },
+    {
+      "conclusion": "skipped",
+      "databaseId": 44938705775,
+      "headSha": "2412b0e312333b1653f2291e31a854184fafd009",
+      "name": "English Unit 2 pilot read acceptance",
+      "status": "completed",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705775"
+    },
+    {
+      "conclusion": "skipped",
+      "databaseId": 44938705807,
+      "headSha": "2412b0e312333b1653f2291e31a854184fafd009",
+      "name": "Chapter V pilot read acceptance",
+      "status": "completed",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705807"
+    },
+    {
+      "conclusion": "skipped",
+      "databaseId": 44938705789,
+      "headSha": "2412b0e312333b1653f2291e31a854184fafd009",
+      "name": "Resource assignment production acceptance",
+      "status": "completed",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705789"
+    },
+    {
+      "conclusion": "skipped",
+      "databaseId": 44938705701,
+      "headSha": "2412b0e312333b1653f2291e31a854184fafd009",
+      "name": "Teacher performance acceptance",
+      "status": "completed",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705701"
+    },
+    {
+      "conclusion": "skipped",
+      "databaseId": 44938705820,
+      "headSha": "2412b0e312333b1653f2291e31a854184fafd009",
+      "name": "Chapter III pilot read acceptance",
+      "status": "completed",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705820"
+    },
+    {
+      "conclusion": "skipped",
+      "databaseId": 44938705682,
+      "headSha": "2412b0e312333b1653f2291e31a854184fafd009",
+      "name": "Sprint 14D authenticated analytics QA",
+      "status": "completed",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705682"
+    },
+    {
+      "conclusion": "skipped",
+      "databaseId": 44938705867,
+      "headSha": "2412b0e312333b1653f2291e31a854184fafd009",
+      "name": "Mobile browser QA",
+      "status": "completed",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705867"
+    },
+    {
+      "conclusion": "skipped",
+      "databaseId": 44938705962,
+      "headSha": "2412b0e312333b1653f2291e31a854184fafd009",
+      "name": "Chapter II pilot read acceptance",
+      "status": "completed",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705962"
+    },
+    {
+      "conclusion": "skipped",
+      "databaseId": 44938705864,
+      "headSha": "2412b0e312333b1653f2291e31a854184fafd009",
+      "name": "English Unit 1 pilot read acceptance",
+      "status": "completed",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705864"
+    },
+    {
+      "conclusion": "skipped",
+      "databaseId": 44938705705,
+      "headSha": "2412b0e312333b1653f2291e31a854184fafd009",
+      "name": "Chapter VI pilot read acceptance",
+      "status": "completed",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705705"
+    },
+    {
+      "conclusion": "skipped",
+      "databaseId": 44938705874,
+      "headSha": "2412b0e312333b1653f2291e31a854184fafd009",
+      "name": "Chapter IV pilot read acceptance",
+      "status": "completed",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/44938705874"
+    }
+  ],
+  "pausedProductionWorkflowCount": 14,
+  "totalCommitCheckRunsObserved": 32,
+  "otherCheckFailuresObserved": []
+}
