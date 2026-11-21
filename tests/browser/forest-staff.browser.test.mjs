@@ -58,14 +58,14 @@ test('teacher writing breadcrumb follows direct view, repeated view events and B
   await expect(page.locator('.hm-role-breadcrumb [aria-current="page"]')).toHaveText(label);
   assert.equal(await page.locator('.hm-role-breadcrumb').count(),1);
  };
- await check('Հանձնարարել գրավոր');
+ await check('Հանձնարարել');
  for(const view of ['review','assign-writing','assign-writing']){
   await page.evaluate(view=>{const u=new URL(location.href);u.searchParams.set('view',view);u.searchParams.set('assignment','exact-assignment');u.searchParams.set('unit','exact-unit');history.pushState({},'',u);window.dispatchEvent(new CustomEvent('haiedu:teacher-view'));},view);
-  await check(view==='review'?'Գրավորի ստուգում':'Հանձնարարել գրավոր');
+  await check(view==='review'?'Գրավորի ստուգում':'Հանձնարարել');
  }
- await page.goBack();await check('Հանձնարարել գրավոր');
+ await page.goBack();await check('Հանձնարարել');
  await page.goBack();await check('Գրավորի ստուգում');
- await page.goForward();await check('Հանձնարարել գրավոր');
+ await page.goForward();await check('Հանձնարարել');
  assert.match(page.url(),/assignment=exact-assignment/);assert.match(page.url(),/unit=exact-unit/);
  assert.deepEqual(errors,[]);
 });

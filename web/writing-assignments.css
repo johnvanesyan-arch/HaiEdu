@@ -35,3 +35,9 @@
 .task-text-editor { min-width:0; }
 /* Preserve room for ordinary words at enlarged mobile text sizes. */
 @media(max-width:600px){.task-text :is(ul,ol){padding-inline-start:0;list-style-position:inside}}
+
+/* Retained assignment routes use the same catalogue without the new teacher
+   workspace wrapper. Shrink its single column and cards around enlarged
+   text instead of treating a long action label as the minimum track width. */
+.wa-tasks{grid-template-columns:minmax(0,1fr);min-width:0}
+.wa-tasks>article{min-width:0}

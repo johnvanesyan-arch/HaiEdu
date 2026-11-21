@@ -5,9 +5,9 @@ import {chromium,expect} from '@playwright/test';
 import {fixture} from '../fixtures/teacher-performance-browser.mjs';
 import {openTeacherNavigation} from '../../scripts/teacher-navigation-qa.mjs';
 let browser;before(async()=>browser=await chromium.launch({headless:true}));after(async()=>browser?.close());
-// This suite covers the retained class/unit picker route. The main Review
-// menu now opens the cross-class course queue, covered by teacher-today tests.
-const nav=(p,v)=>v==='review'?p.goto(new URL('/teacher.html?view=review',p.url()).href):openTeacherNavigation(p,v==='assign-writing'?'assign':v);
+// Scoped review and the all-class course queue share the same page. The SQL
+// fixture below retains the actual publication/unsaved-edit boundary.
+const nav=(p,v)=>v==='review'?p.goto(new URL('/teacher.html?view=review',p.url()).href):v==='assign-writing'?p.goto(new URL('/teacher.html?view=assign-writing',p.url()).href):openTeacherNavigation(p,v);
 const ready=p=>expect(p.locator('[data-review-class]')).toBeEnabled();
 const choose=async(p,n='0')=>{await p.locator('[data-review-class]').selectOption(n);await expect(p.locator('[data-writing-state="submitted"]')).toBeVisible();};
 
@@ -70,6 +70,49 @@ test('dedicated review uses actual submission/feedback SQL and protects unsaved 
  await p.locator('[data-writing-back]').click();await p.locator('[data-writing-state="reviewed"]').click();await expect(p.locator('[data-writing-open]')).toHaveCount(1);assert.deepEqual(errors,[]);
 });
 
+test('a pending real feedback publication blocks Library navigation until its receipt is confirmed',async t=>{
+ const {todayFixture}=await import('../fixtures/teacher-today-browser.mjs');
+ const {page:p,db,errors}=await todayFixture(browser,t,{count:1});
+ // Only the destination is a stub: this test checks leaving the actual review,
+ // whose publication is processed by the real handler and SQL fixture.
+ await p.route('https://today.test/resource-library.html',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Library destination fixture</title><h1>Library destination fixture</h1>'}));
+ await nav(p,'review');await ready(p);await choose(p);await p.locator('[data-writing-open]').click();await expect(p.locator('[data-writing-feedback]')).toBeVisible();
+ await p.locator('[data-writing-feedback]').fill('Retain this feedback until the saved receipt is confirmed.');
+ for(const select of await p.locator('[data-writing-score]').all())await select.selectOption('2');
+ await p.evaluate(()=>window.__today.holds.push('manage-teacher-feedback:publish'));await p.locator('[data-writing-grade]').click();
+ await expect.poll(()=>p.evaluate(()=>window.__today.calls.filter(call=>call.fn==='manage-teacher-feedback'&&call.body.action==='publish').length)).toBe(1);
+ const pendingUrl=p.url(),dialogs=[];
+ p.on('dialog',async dialog=>{dialogs.push(dialog.type());await dialog.accept();});
+ await openTeacherNavigation(p,'library');
+ assert.equal(p.url(),pendingUrl,'pending publication must block external-page navigation before unload');
+ await expect(p.locator('[data-writing-feedback]')).toHaveValue('Retain this feedback until the saved receipt is confirmed.');
+ await expect(p.locator('[data-writing-message]')).toContainText('Նախ ստուգեք գնահատականի ուղարկման կարգավիճակը');
+ assert.deepEqual(dialogs,[],'a held publication cannot be bypassed by accepting a generic unload prompt');
+ await p.evaluate(()=>window.__today.release());await expect(p.locator('.written-score')).toBeVisible();
+ assert.equal((await db.query('select count(*) n from written_reviews')).rows[0].n,1);
+ await openTeacherNavigation(p,'library');await expect(p).toHaveURL('https://today.test/resource-library.html');
+ assert.deepEqual(errors,[]);
+});
+
 test('writing assignment has a distinct teacher route and guarded class/unit picker',async t=>{
  const {page,errors}=await fixture(browser,t);await nav(page,'assign-writing');await ready(page);await expect(page.locator('#teacherPageTitle')).toHaveText('Հանձնարարել գրավոր աշխատանք');await expect(page.locator('[data-review-source]')).toBeHidden();assert.equal((await page.evaluate(()=>window.__teacherFixture.calls)).filter(c=>c.fn==='manage-writing-assignments').length,0);await page.locator('[data-review-class]').selectOption('0');await expect(page.locator('[data-wa-body]')).toContainText('հրապարակված գրավոր առաջադրանք դեռ չկա');assert.equal(new URL(page.url()).searchParams.get('view'),'assign-writing');await openTeacherNavigation(page,'review');await expect(page.locator('#teacherAssignWritingRoot')).toBeEmpty();await expect(page.locator('#teacherPageTitle')).toHaveText('Գրավորի ստուգում');assert.equal(new URL(page.url()).searchParams.get('queue'),'course');assert.deepEqual(errors,[]);
+});
+
+test('the shared review picker moves from the global course queue to an exact unit without retaining its old work URL',async t=>{
+ const {page,errors}=await fixture(browser,t);await openTeacherNavigation(page,'review');await ready(page);
+ await expect(page.locator('[data-today-summary]')).toContainText('0 դասընթացի գրավոր');
+ await expect(page.locator('[data-review-class]')).toHaveValue('');
+ await expect(page.locator('[data-review-kind]')).toBeHidden();
+ await choose(page);await expect(page.locator('[data-review-unit] option[value="all"]')).toHaveCount(1);
+ await page.evaluate(()=>{const url=new URL(location.href);url.searchParams.set('todayWork','old-work');url.searchParams.set('queueAssignment','assignment-a');url.searchParams.set('taskSubmission','old-submission');history.replaceState({},'',url);});
+ await page.locator('[data-review-unit]').selectOption('1');await expect(page.locator('[data-review-context]')).toContainText('Բաժին 2');
+ let url=new URL(page.url());assert.equal(url.searchParams.get('unit'),'unit-2');
+ for(const key of ['queue','queueAssignment','todayWork','taskSubmission'])assert.equal(url.searchParams.get(key),null,key+' cleared on exact unit selection');
+ await page.locator('[data-review-unit]').selectOption('all');await expect(page.locator('[data-today-summary]')).toBeVisible();
+ url=new URL(page.url());assert.equal(url.searchParams.get('queue'),'course');assert.equal(url.searchParams.get('queueAssignment'),'assignment-a');assert.equal(url.searchParams.get('unit'),null);
+ await page.locator('[data-review-class]').selectOption('');await expect(page.locator('[data-review-unit]')).toBeDisabled();
+ url=new URL(page.url());assert.equal(url.searchParams.get('class'),null);assert.equal(url.searchParams.get('queueAssignment'),null);
+ await page.locator('[data-review-source]').selectOption('archive');await ready(page);await expect(page.locator('[data-review-writing]')).toBeEmpty();
+ await page.locator('[data-review-class]').selectOption('0');await expect(page.locator('[data-writing-state="submitted"]')).toBeVisible();
+ await expect(page.locator('[data-review-unit] option[value="all"]')).toHaveCount(0);assert.deepEqual(errors,[]);
 });

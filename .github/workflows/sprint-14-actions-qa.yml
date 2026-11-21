@@ -6,6 +6,12 @@ on:
   push:
     branches: [main]
     paths:
+      - web/resource-assignments.mjs
+      - web/resource-learner-view.mjs
+      - web/student-visuals.mjs
+      - web/teacher-workspaces.css
+      - web/supplementary-resources.css
+      - web/resource-assignments.css
       - supabase/migrations/20261112172643_bf16_actor_rate_budgets.sql
       - web/rate-budget-feedback.mjs
       - 'web/client-failure-*.mjs'

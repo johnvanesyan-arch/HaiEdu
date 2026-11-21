@@ -13,6 +13,13 @@ const securityHeaders = Object.fromEntries(JSON.parse(await readFile(new URL('..
   .filter(rule => rule.source === '/(.*)').flatMap(rule => rule.headers)
   .filter(header => header.key.toLowerCase() !== 'cache-control').map(header => [header.key.toLowerCase(), header.value]));
 
+test('the prebuilt teacher entry keeps assignment and sent controllers behind native dynamic imports', async () => {
+  const source = await readFile(new URL('../web/teacher-dependencies.bundle.mjs', import.meta.url), 'utf8');
+  for (const file of ['teacher-assignment-workspace.mjs', 'teacher-sent-work.mjs']) {
+    assert.ok(source.includes(`import("./${file}")`), `${file} must stay lazy on source-page entry too`);
+  }
+});
+
 async function fixture(t) {
   const root = await mkdtemp(path.join(tmpdir(), 'haiedu-build-'));
   t.after(() => rm(root, { recursive: true, force: true }));
@@ -135,6 +142,11 @@ test('all page dependencies are local hashed files; teacher startup and student 
   assert.ok(!early.has('web/supabase-browser.mjs'));
   assert.ok(![...early].some(name => name.startsWith('node_modules/@supabase/')));
   const heavy = ['web/teacher-review.mjs', 'web/teacher-today.mjs', 'web/writing-assignments.mjs', 'web/teacher-task-review.mjs'];
+  const teacherInitial = reachable(manifest.pages['teacher.html'].assets.map(name => name.slice(1)));
+  for (const module of ['web/teacher-assignment-workspace.mjs', 'web/teacher-sent-work.mjs']) {
+    assert.ok(Object.values(manifest.graph).some(node => node.inputs.includes(module)), `${module} must remain a separately compiled lazy dependency`);
+    assert.ok(!teacherInitial.has(module), `ordinary teacher entry eagerly loads ${module}`);
+  }
   for (const page of ['index.html', 'course.html', 'materials.html']) {
     const inputs = reachable(manifest.pages[page].assets.map(name => name.slice(1)));
     for (const module of heavy) assert.ok(!inputs.has(module), `${page} unexpectedly loads ${module}`);

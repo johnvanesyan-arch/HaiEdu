@@ -6,7 +6,7 @@ import {todayRequest,rememberTeacherClass} from './teacher-home-request.mjs';
 import {teacherDateTime} from './teacher-dates.mjs';
 export {todayRequest,rememberTeacherClass,recentTeacherClasses,clearTeacherRecent} from './teacher-home-request.mjs';
 const date=teacherDateTime;
-export function mountTeacherToday({root,supabase,actorId,isCurrent=()=>true,initialResponse=null,onRoute=()=>{},surface='queue',institutionalTeacher=true,onNavigate=null}){
+export function mountTeacherToday({root,supabase,actorId,isCurrent=()=>true,initialResponse=null,onRoute=()=>{},surface='queue',institutionalTeacher=true,onNavigate=null,embedded=false}){
  let alive=true,ticket=0,data=null,cursor=null,writing=()=>{},selected=null,loading=false;
  const active=()=>alive&&isCurrent(),$=s=>root.querySelector(s);
  const home=surface==='home';
@@ -26,7 +26,8 @@ export function mountTeacherToday({root,supabase,actorId,isCurrent=()=>true,init
   </div>
   <p class="subtle small" data-today-time></p>
  </section><section class="card today-queue${compact?' hidden':''}"><div class="today-heading"><h2>Դասընթացի գրավորները</h2><button type="button" class="ghost hidden" data-today-all>Բոլոր ակտիվ դասարանները</button></div><p data-today-filter class="subtle"></p><div data-today-list></div><div class="today-actions"><button type="button" class="ghost hidden" data-today-first>Սկզբից</button><button type="button" class="ghost hidden" data-today-more>Հաջորդ էջը</button></div></section><section class="today-review hidden" data-today-review><div class="today-actions"><button type="button" class="ghost" data-today-back>Վերադառնալ հերթին</button><button type="button" class="ghost hidden" data-today-next>Հաջորդ աշխատանքը</button></div><p class="today-context" data-today-context></p><div data-today-writing></div></section><section class="today-classes"><div class="today-heading"><h2>Իմ դասարանները</h2><a href="./teacher.html?view=classes" data-home-progress data-testid="teacher-home-classes">Բոլոր դասարանները</a></div><div class="today-class-grid" data-today-cards></div><p class="subtle" data-today-cards-scope></p></section>`;
- const leave=()=>!writing.hasUnsaved?.()||window.confirm('Չպահպանված գնահատականը չեղարկե՞լ։');
+ if(embedded){root.classList.add('teacher-review-queue');$('.today-classes').hidden=true;$('.today-secondary-actions').hidden=true;$('[data-today-all]').hidden=true;}
+ const leave=()=>writing.canLeave?writing.canLeave():!writing.hasUnsaved?.()||window.confirm('Չպահպանված գնահատականը չեղարկե՞լ։');
  function route(work=null,assignment=undefined){const u=new URL(location.href);u.searchParams.set('view',home?'home':'review');if(!home)u.searchParams.set('queue','course');if(work)u.searchParams.set('todayWork',work);else u.searchParams.delete('todayWork');if(assignment!==undefined){if(assignment)u.searchParams.set('queueAssignment',assignment);else u.searchParams.delete('queueAssignment');}history.pushState({},'',u.pathname+u.search);onRoute();}
  function clearReview(){writing();writing=()=>{};selected=null;$('[data-today-review]').classList.add('hidden');$('[data-today-writing]').replaceChildren();}
  function unknown(text,denied=false){data=null;$('[data-today-summary]').textContent=text;$('[data-today-time]').textContent='Թարմ ամփոփ տվյալները հասանելի չեն։';$('[data-today-continue]').replaceChildren();$('[data-today-list]').replaceChildren();$('[data-today-cards]').replaceChildren();for(const s of ['more','next','first'])$(`[data-today-${s}]`).classList.add('hidden');if(denied)clearReview();$('[data-today-all]').classList.remove('hidden');}
@@ -92,5 +93,5 @@ export function mountTeacherToday({root,supabase,actorId,isCurrent=()=>true,init
  };
  root.addEventListener('click',click);void refresh({initial:true});
  const dispose=()=>{if(!alive)return;alive=false;ticket++;writing();root.removeEventListener('click',click);root.replaceChildren();data=null;selected=null;};
- dispose.hasUnsaved=()=>Boolean(writing.hasUnsaved?.());return dispose;
+ dispose.hasUnsaved=()=>Boolean(writing.hasUnsaved?.());dispose.canLeave=leave;return dispose;
 }

@@ -9,7 +9,7 @@ export async function retainUsabilityReadFailure(report,page,side,role,phase,err
  if(!page)return;
  try{
   const url=new URL(page.url()),view=url.searchParams.get('view'),tab=url.searchParams.get('tab');
-  failure.page={path:/^\/(?:index|teacher|course|privacy|login)(?:\.html)?$/.test(url.pathname)?url.pathname:'other',view:['work','courses','review','archive','home','class','assign-writing'].includes(view)?view:null,tab:['writing','course','assessment','guides','progress'].includes(tab)?tab:null};
+  failure.page={path:/^\/(?:index|teacher|course|privacy|login)(?:\.html)?$/.test(url.pathname)?url.pathname:'other',view:['work','courses','review','archive','home','class','assign-writing','assign','tasks','sent'].includes(view)?view:null,tab:['writing','course','assessment','guides','progress'].includes(tab)?tab:null};
   failure.visibleState={subjectCards:await page.locator('.amp-subject-card').count(),writingLists:await page.locator('.written-list').count(),customReadBusy:await page.locator('#studentCustomTasks[aria-busy="true"]').count()};
   await mkdir('qa-results/resource-form',{recursive:true});
   const path='qa-results/resource-form/usability-failure-'+side+'-'+role+'.png';
