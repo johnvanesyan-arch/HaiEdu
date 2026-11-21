@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "scope": "Owner-approved single-build failure-reporting registration",
+  "reviewedCommit": "e14fbebbf68655fab1fa7da632312125dc8300a5",
+  "mergedCommit": "2412b0e312333b1653f2291e31a854184fafd009",
+  "buildId": "855e3388eb48e4a7ddd943ee40b6bb82e73e52e31e69b673bdd3bb216dd58e0c",
+  "derivedRegisteredAt": "2026-11-21 19:01:21.812948+00",
+  "expiresAt": "2026-12-21 19:01:21.812948+00",
+  "verifiedAt": "2026-11-21 19:01:34.987312+00",
+  "active": true,
+  "previousBuildUnchanged": {
+    "buildId": "fdbdc70fd0fbb25c9257412879255f144208879cb41b80b93cfb15568a2ca217",
+    "expiresAt": "2026-12-21 16:25:09.244489+00",
+    "active": true
+  },
+  "reminder": {
+    "enabled": true,
+    "timeZone": "Asia/Yerevan",
+    "scheduledFor": "2026-12-12T23:01:22+04:00",
+    "cadence": "Maintenance review 21 days after registration; rounded up to the next second",
+    "automaticRenewal": false
+  },
+  "boundary": "Existing private build catalog only. No collection-setting, schema, learner-data or Edge Function change. Registration does not establish signed-in live capture."
+}
