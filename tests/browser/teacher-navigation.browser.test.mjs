@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {after,before,test} from 'node:test';
 import {chromium,expect} from '@playwright/test';
 import {checkNavigation} from '../fixtures/navigation-readability.mjs';
+import {fixture as teacherFixture} from '../fixtures/teacher-performance-browser.mjs';
 
 // Native browser, actual teacher HTML/CSS and navigation module. Only the
 // existing controller's authorization outcome is simulated; no live requests.
@@ -176,5 +177,70 @@ test('teacher More keeps readable contrast when hovered, expanded and keyboard-f
     const result=await contrast();
     assert.ok(result.opaque&&result.ratio>=4.5,`${state}: ${JSON.stringify(result)}`);
   }
+  assert.deepEqual(errors,[]);
+});
+
+
+test('teacher keyboard focus remains visible when the fixed menu reflows after a native resize',async t=>{
+  const {page,errors}=await teacherFixture(browser,t,{viewport:{width:390,height:960}});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.evaluate(()=>document.fonts.ready);
+  await page.keyboard.press('Tab');
+  await page.evaluate(()=>window.scrollTo({top:300,behavior:'instant'}));
+  const home=page.getByTestId('teacher-nav-home');
+  await home.focus();await expect(home).toBeFocused();
+  assert.ok(await page.evaluate(()=>scrollY>100),'the fixed menu can be focused while the document is scrolled');
+  const before=await home.boundingBox();
+  assert.ok(before.y>=0&&before.y+before.height<=960,'the fixed Home link is initially visible');
+  await page.setViewportSize({width:360,height:960});
+  // Wait for the real resize handler to apply its presentation, then verify the
+  // control it moved. Waiting for a particular scroll outcome would hide the bug.
+  await expect(page.locator('.hm-teacher-navigation')).toHaveClass(/hm-teacher-reflow/);
+  await expect(home).toBeFocused();
+  const result=await home.evaluate(element=>{
+    const r=element.getBoundingClientRect();
+    return {top:r.top,bottom:r.bottom,visible:element===document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)};
+  });
+  assert.ok(result.top>=-1&&result.bottom<=961&&result.visible,`reflow must preserve visible keyboard focus: ${JSON.stringify(result)}`);
+  assert.deepEqual(errors,[]);
+});
+
+test('teacher More utility focus remains visible across text resizing and both menu layouts',async t=>{
+  const {page,errors}=await teacherFixture(browser,t,{viewport:{width:390,height:960}});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+  const more=page.getByTestId('teacher-nav-more'),signout=page.getByTestId('teacher-nav-signout');
+  await more.focus();await page.keyboard.press('Enter');await signout.focus();
+  await expect(signout).toBeFocused();
+  const visible=async label=>{
+    const result=await signout.evaluate(element=>{const r=element.getBoundingClientRect();return {top:r.top,bottom:r.bottom,visible:element===document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)};});
+    assert.ok(result.top>=-1&&result.bottom<=961&&result.visible,`${label}: ${JSON.stringify(result)}`);
+  };
+  await visible('enlarged in-flow menu');
+  await page.setViewportSize({width:1280,height:960});
+  await expect(page.locator('.hm-teacher-navigation')).not.toHaveClass(/hm-teacher-reflow/);
+  await expect(signout).toBeFocused();await visible('in-flow to fixed menu');
+  await page.setViewportSize({width:360,height:960});
+  await expect(page.locator('.hm-teacher-navigation')).toHaveClass(/hm-teacher-reflow/);
+  await expect(signout).toBeFocused();await visible('fixed to in-flow menu');
+  await page.evaluate(()=>document.documentElement.style.fontSize='100%');
+  await expect(signout).toBeFocused();await visible('text size reduced while utility remains focused');
+  assert.deepEqual(errors,[]);
+});
+
+test('teacher menu reflow does not scroll a pointer-focused control into view',async t=>{
+  const {page,errors}=await teacherFixture(browser,t,{viewport:{width:390,height:960}});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.evaluate(()=>window.scrollTo({top:300,behavior:'instant'}));
+  const more=page.getByTestId('teacher-nav-more');
+  await more.click();await expect(more).toBeFocused();
+  assert.equal(await more.evaluate(element=>element.matches(':focus-visible')),false);
+  await page.evaluate(()=>{
+    const native=Element.prototype.scrollIntoView;window.__resizeRevealCalls=[];
+    Element.prototype.scrollIntoView=function(options){window.__resizeRevealCalls.push(this.dataset.testid);return native.call(this,options);};
+  });
+  await page.setViewportSize({width:360,height:960});
+  await expect(page.locator('.hm-teacher-navigation')).toHaveClass(/hm-teacher-reflow/);
+  assert.deepEqual(await page.evaluate(()=>window.__resizeRevealCalls),[]);
   assert.deepEqual(errors,[]);
 });
