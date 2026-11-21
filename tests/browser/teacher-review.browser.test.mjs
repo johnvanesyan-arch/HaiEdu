@@ -70,13 +70,17 @@ test('dedicated review uses actual submission/feedback SQL and protects unsaved 
  await p.locator('[data-writing-back]').click();await p.locator('[data-writing-state="reviewed"]').click();await expect(p.locator('[data-writing-open]')).toHaveCount(1);assert.deepEqual(errors,[]);
 });
 
-test('a pending real feedback publication blocks Library navigation until its receipt is confirmed',async t=>{
+test('a pending real feedback publication blocks Library and external navigation until its receipt is confirmed',async t=>{
  const {todayFixture}=await import('../fixtures/teacher-today-browser.mjs');
  const {page:p,db,errors}=await todayFixture(browser,t,{count:1});
- // Only the destination is a stub: this test checks leaving the actual review,
- // whose publication is processed by the real handler and SQL fixture.
- await p.route('https://today.test/resource-library.html',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Library destination fixture</title><h1>Library destination fixture</h1>'}));
  await nav(p,'review');await ready(p);await choose(p);await p.locator('[data-writing-open]').click();await expect(p.locator('[data-writing-feedback]')).toBeVisible();
+ // Only the destination catalogue is empty synthetic data. Publication still
+ // uses the real feedback handler and SQL; Library uses its actual controller.
+ await p.evaluate(()=>{
+  const client=window.__haieduSupabaseClient,original=client.functions.invoke.bind(client.functions);
+  client.functions.invoke=(fn,options)=>fn==='manage-supplementary-resources'&&options.body.action==='contexts'
+   ?Promise.resolve({data:{role:'teacher',contexts:[]}}):original(fn,options);
+ });
  await p.locator('[data-writing-feedback]').fill('Retain this feedback until the saved receipt is confirmed.');
  for(const select of await p.locator('[data-writing-score]').all())await select.selectOption('2');
  await p.evaluate(()=>window.__today.holds.push('manage-teacher-feedback:publish'));await p.locator('[data-writing-grade]').click();
@@ -84,13 +88,19 @@ test('a pending real feedback publication blocks Library navigation until its re
  const pendingUrl=p.url(),dialogs=[];
  p.on('dialog',async dialog=>{dialogs.push(dialog.type());await dialog.accept();});
  await openTeacherNavigation(p,'library');
- assert.equal(p.url(),pendingUrl,'pending publication must block external-page navigation before unload');
+ assert.equal(p.url(),pendingUrl,'pending publication must block embedded Library navigation');
  await expect(p.locator('[data-writing-feedback]')).toHaveValue('Retain this feedback until the saved receipt is confirmed.');
  await expect(p.locator('[data-writing-message]')).toContainText('Նախ ստուգեք գնահատականի ուղարկման կարգավիճակը');
  assert.deepEqual(dialogs,[],'a held publication cannot be bypassed by accepting a generic unload prompt');
+ const privacy=p.getByTestId('teacher-nav-privacy');
+ if(!await privacy.isVisible())await p.getByTestId('teacher-nav-more').click();
+ await privacy.click();
+ assert.equal(p.url(),pendingUrl,'pending publication must also block ordinary external-page navigation before unload');
+ assert.deepEqual(dialogs,[]);
  await p.evaluate(()=>window.__today.release());await expect(p.locator('.written-score')).toBeVisible();
  assert.equal((await db.query('select count(*) n from written_reviews')).rows[0].n,1);
- await openTeacherNavigation(p,'library');await expect(p).toHaveURL('https://today.test/resource-library.html');
+ await openTeacherNavigation(p,'library');await expect(p).toHaveURL(/view=library/);
+ await expect(p.locator('#teacherLibraryRoot')).toContainText('Հասանելի դասընթաց չկա');
  assert.deepEqual(errors,[]);
 });
 

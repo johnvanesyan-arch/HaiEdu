@@ -15,7 +15,7 @@ const configs = {
       ["Ուղարկված աշխատանքներ", "./teacher.html?view=sent"],
       ["Գրավորի ստուգում", "./teacher.html?view=review&queue=course"],
       ["Արխիվացված դասարաններ", "./teacher.html?view=archive"],
-      ["Նյութերի գրադարան", "./resource-library.html"],
+      ["Նյութերի գրադարան", "./teacher.html?view=library"],
       ["Ուղեցույց", "./teacher-workflows.html"]
     ]
   },
@@ -290,7 +290,7 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
   more.dataset.testid = "teacher-nav-more";
   more.setAttribute("aria-controls", panel.id);
   more.setAttribute("aria-expanded", "false");
-  const keys = {home:"home", classes:"classes", review:"review", "assign-writing":"assign", assign:"assign", tasks:"tasks", sent:"sent", profile:"profile", archive:"archive"};
+  const keys = {home:"home", classes:"classes", review:"review", "assign-writing":"assign", assign:"assign", tasks:"tasks", sent:"sent", profile:"profile", archive:"archive", library:"library"};
   for (const link of [...nav.querySelectorAll("a")]) {
     const url = new URL(link.href, window.location.href);
     const view = url.searchParams.get("view");
@@ -412,7 +412,7 @@ function syncTeacherSections() {
   const selected = requested === "class"
     ? (params.get("source") === "archive" ? "archive" : "classes")
     : requested === "create" ? "classes"
-    : (["home", "profile", "classes", "archive", "review", "assign", "tasks", "sent", "assign-writing"].includes(requested) ? (requested==="assign-writing"?"assign":requested) : "home");
+    : (["home", "profile", "classes", "archive", "review", "assign", "tasks", "sent", "assign-writing", "library"].includes(requested) ? (requested==="assign-writing"?"assign":requested) : "home");
   for (const link of sidebar.querySelectorAll(".hm-role-nav a")) {
     const linkUrl = new URL(link.href, window.location.href);
     const linkView = linkUrl.searchParams.get("view") || "home";

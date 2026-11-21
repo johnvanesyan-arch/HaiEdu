@@ -8,6 +8,7 @@
 .resource-history{grid-column:1/-1;border:1px solid #ccd7e4;border-radius:14px;padding:16px;min-width:0}.resource-history>summary{cursor:pointer;font-weight:700;overflow-wrap:anywhere}.resource-history>summary:focus-visible{outline:3px solid #8b551c;outline-offset:3px}.resource-history[open]>.resource-grid{margin-top:16px}
 
 /* Keep library headings and send actions inside the column at enlarged text. */
+.resource-grid>.resource-empty{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
 .resource-list-heading h2{min-width:0;max-width:100%;overflow-wrap:anywhere}
 [data-resource-assignment-history],[data-resource-assign]{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 
@@ -42,6 +43,7 @@
 .resource-workflow-note{padding:1rem;border-inline-start:4px solid #285b45;background:#f5f2e8;border-radius:12px;line-height:1.7;overflow-wrap:anywhere}
 .resource-composing .resource-workflow-note{display:none}
 
+.resource-workflow-note a,[data-resource-staff] .topbar a[href='./teacher-workflows.html']{display:inline-flex;align-items:center;min-height:44px}
 .learner-preview-dialog{width:min(50rem,calc(100vw - 2rem));max-width:calc(100vw - 2rem);max-height:calc(100dvh - 2rem);overflow:auto;box-sizing:border-box;overflow-wrap:anywhere}
 .learner-preview-dialog .resource-card{min-width:0;max-width:100%;box-shadow:none}.learner-preview-dialog>button{min-height:44px;max-width:100%;white-space:normal}
 .learner-preview-dialog [data-preview-only]{cursor:default;opacity:.7}

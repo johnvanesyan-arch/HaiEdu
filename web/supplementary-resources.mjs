@@ -6,6 +6,7 @@ import {studentIcon} from './student-visuals.mjs';
 import {mountTeacherResourceAssignments} from './resource-assignments.mjs';
 import {ensureMaterialMfa} from './content-material-mfa.mjs';
 import {prepareResourceFile,resourceFileTitle,resourceFileDigest} from './resource-file-input.mjs';
+import {teacherDate,teacherDateTime} from './teacher-dates.mjs';
 const labels={draft:'Սևագիր',published:'Հրապարակված',superseded:'Նախորդ տարբերակ',withdrawn:'Հեռացված'};
 const purposes={practice:'Վարժանք',reading:'Ընթերցանություն'};
 const errors={resource_forbidden:'Այս դասընթացի հասանելիությունն ավարտվել է։ Թարմացրեք էջը։',resource_unavailable:'Նյութը հեռացվել կամ փոխարինվել է։ Թարմացրեք ցանկը։',resource_conflict:'Նյութը փոխվել է։ Թարմացրեք ցանկը և բացեք վերջին տարբերակը։',resource_definition_invalid:'Ստուգեք դաշտերն ու աղբյուրի հաստատումները։',resource_file_invalid:'Ընտրեք PDF ֆայլ՝ առավելագույնը 5 ՄԲ։ Ֆայլը պետք է ամբողջական լինի։',resource_too_large:'Ֆայլը գերազանցում է 5 ՄԲ սահմանը։',resource_url_invalid:'Մուտքագրեք արտաքին կայքի HTTPS հղում։',resource_qa_required:'Նախ պահպանեք փոփոխությունները և անցկացրեք QA ստուգումը։',resource_mfa_required:'Հրապարակման համար հաստատեք բազմագործոն մուտքը։',resource_reason_required:'Նշեք փոփոխության պատճառը։'};
@@ -13,42 +14,58 @@ Object.assign(errors,{resource_file_required:'Նախ կցեք PDF ֆայլը։',
 const errorText=e=>rateLimitMessage(e)||errors[e.message]||'Գործողությունը չհաջողվեց։ Փորձեք նորից։';
 export const resourceContext=c=>Object.fromEntries(['enrollmentId','assignmentId','curriculumReleaseId','unitId'].filter(k=>c?.[k]).map(k=>[k,c[k]]));
 const contextLabel=c=>[c.subjectNameHy,c.gradeLabelHy,c.unitTitleHy,c.className,c.schoolName,c.academicYearLabel].filter(Boolean).join(' · ');
-export function filterResources(rows,{query='',purpose='',topic='',provider='',format=''}={}){return rows.filter(m=>{const d=m.definition;return(!purpose||d.purpose===purpose)&&(!topic||d.topic===topic)&&(!provider||m.provider===provider)&&(!format||d.format===format)&&[d.title,d.goal,d.description,d.topic].join(' ').toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());});}
-function card(m,staff,teacher=false){if(!staff)return studentMaterialCard(m);const d=m.definition;
- return `<article class="resource-card ${d.purpose==='practice'?'resource-practice':'resource-reading'}"><div class="resource-art">${studentIcon(d.purpose==='practice'?'practice':'courses')}<span>${purposes[d.purpose]}</span></div><div class="resource-card-body"><div class="resource-badges"><span>${m.provider==='teacher'?'Ուսուցչից':'Հարթակից'}${m.providerName?' · '+esc(m.providerName):''}</span>${d.recommended&&m.provider==='teacher'?'<span class="resource-recommended">Ուսուցչի առաջարկ</span>':''}${staff?`<span>${labels[m.status]}</span>`:''}</div><h3 lang="${esc(d.locale)}">${esc(d.title)}</h3><p class="resource-goal" lang="${esc(d.locale)}">${esc(d.goal||d.description)}</p>${d.goal?`<p lang="${esc(d.locale)}">${esc(d.description)}</p>`:''}<p class="resource-meta">${esc(d.topic||'')}${d.topic?' · ':''}${d.format==='pdf'?'PDF':'Հղում'}${m.fileBytes?' · '+(m.fileBytes/1024/1024).toLocaleString('hy',{maximumFractionDigits:2})+' ՄԲ':''}${Number.isInteger(d.estimatedMinutes)&&d.estimatedMinutes>0?' · Մոտ '+d.estimatedMinutes+' րոպե':''}</p><p class="resource-meta">v${m.version}${m.publishedAt?' · '+new Date(m.publishedAt).toLocaleDateString('hy-AM'):''}</p><button type="button" data-resource-${teacher&&m.provider==='platform'?'assign':staff?'edit':'open'}="${esc(m.id)}">${teacher&&m.provider==='platform'?'Ուղարկել առաջադրանք':staff?'Ստուգել և կառավարել':d.format==='pdf'?'Ներբեռնել PDF':'Բացել նյութը'}${studentIcon('arrow')}</button>${teacher&&m.status==='published'?`<button type="button" class="ghost" data-resource-student-preview="${esc(m.id)}">Աշակերտի տեսքի նախադիտում</button>`:''}${teacher&&m.provider!=='platform'&&m.status==='published'?`<button type="button" class="ghost" data-resource-assign="${esc(m.id)}">Ուղարկել առաջադրանք</button>`:''}</div></article>`;
+export function filterResources(rows,{query='',purpose='',topic='',provider='',format='',status='',locale=''}={}){return rows.filter(m=>{const d=m.definition;return(!purpose||d.purpose===purpose)&&(!topic||d.topic===topic)&&(!provider||m.provider===provider)&&(!format||d.format===format)&&(!status||m.status===status)&&(!locale||d.locale===locale)&&[d.title,d.goal,d.description,d.topic].join(' ').toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());});}
+function card(m,staff,teacher=false,workspace=false){if(!staff)return studentMaterialCard(m);const d=m.definition;
+ if(workspace){const own=m.provider==='teacher',published=m.status==='published';return `<article class="resource-card teacher-library-item" data-testid="teacher-library-item"><div class="resource-card-body"><header><h3 lang="${esc(d.locale)}">${esc(d.title)}</h3><span class="teacher-library-status">${esc(labels[m.status]??m.status)}</span></header><p class="resource-meta">${m.provider==='teacher'?'Ուսուցչից':'Հարթակից'} · ${d.format==='pdf'?'PDF':'Հղում'} · ${esc(d.sourceReference||'')} · v${m.version}${m.publishedAt?' · '+teacherDate(m.publishedAt):''}</p><p lang="${esc(d.locale)}">${esc(d.goal||d.description)}</p><div class="resource-actions">${published?`<button type="button" data-resource-assign="${esc(m.id)}">Ուղարկել առաջադրանք</button><button type="button" class="ghost" data-resource-student-preview="${esc(m.id)}">Աշակերտի տեսքի նախադիտում</button>`:''}${own?`<button type="button" class="ghost" data-resource-edit="${esc(m.id)}">${m.status==='draft'?'Շարունակել խմբագրումը':'Ստուգել և կառավարել'}</button>`:''}${own&&published&&d.format==='pdf'?`<button type="button" class="ghost" data-resource-open="${esc(m.id)}">Ներբեռնել PDF</button>`:''}${own&&published?`<button type="button" class="ghost" data-resource-withdraw="${esc(m.id)}">Հեռացնել հասանելիությունից</button>`:''}</div></div></article>`;}
+ return `<article class="resource-card ${d.purpose==='practice'?'resource-practice':'resource-reading'}"><div class="resource-art">${studentIcon(d.purpose==='practice'?'practice':'courses')}<span>${purposes[d.purpose]}</span></div><div class="resource-card-body"><div class="resource-badges"><span>${m.provider==='teacher'?'Ուսուցչից':'Հարթակից'}${m.providerName?' · '+esc(m.providerName):''}</span>${d.recommended&&m.provider==='teacher'?'<span class="resource-recommended">Ուսուցչի առաջարկ</span>':''}${staff?`<span>${labels[m.status]}</span>`:''}</div><h3 lang="${esc(d.locale)}">${esc(d.title)}</h3><p class="resource-goal" lang="${esc(d.locale)}">${esc(d.goal||d.description)}</p>${d.goal?`<p lang="${esc(d.locale)}">${esc(d.description)}</p>`:''}<p class="resource-meta">${esc(d.topic||'')}${d.topic?' · ':''}${d.format==='pdf'?'PDF':'Հղում'}${m.fileBytes?' · '+(m.fileBytes/1024/1024).toLocaleString('hy',{maximumFractionDigits:2})+' ՄԲ':''}${Number.isInteger(d.estimatedMinutes)&&d.estimatedMinutes>0?' · Մոտ '+d.estimatedMinutes+' րոպե':''}</p><p class="resource-meta">v${m.version}${m.publishedAt?' · '+(teacher?teacherDate(m.publishedAt):new Date(m.publishedAt).toLocaleDateString('hy-AM')):''}</p><button type="button" data-resource-${teacher&&m.provider==='platform'?'assign':staff?'edit':'open'}="${esc(m.id)}">${teacher&&m.provider==='platform'?'Ուղարկել առաջադրանք':staff?'Ստուգել և կառավարել':d.format==='pdf'?'Ներբեռնել PDF':'Բացել նյութը'}${studentIcon('arrow')}</button>${teacher&&m.status==='published'?`<button type="button" class="ghost" data-resource-student-preview="${esc(m.id)}">Աշակերտի տեսքի նախադիտում</button>`:''}${teacher&&m.provider!=='platform'&&m.status==='published'?`<button type="button" class="ghost" data-resource-assign="${esc(m.id)}">Ուղարկել առաջադրանք</button>`:''}</div></article>`;
 }
-export function mountResourceLibrary({root,client,staff=false,onRole=()=>{}}){
+export function mountResourceLibrary({root,client,staff=false,onRole=()=>{},teacherWorkspace=false,isCurrent=()=>true,initialContext,onContextChange}={}){
+ const eventController=new AbortController();
+ const listen=(type,handler)=>root.addEventListener(type,handler,{signal:eventController.signal});
+ root.classList.toggle('teacher-library',teacherWorkspace);
  const assignmentMode=staff&&new URLSearchParams(location.search).get('intent')==='assign';
  let actor=null,epoch=0,request=0,contexts=[],selected=null,rows=[],role=null,current=null,busy=false,dirty=false,disposed=false,operation=0,busyKind='write';
  let assignmentView=null;const lockedControls=new Map();
  function lockWrites(){for(const el of root.querySelectorAll('input,select,textarea,button')){if(!lockedControls.has(el))lockedControls.set(el,el.disabled);el.disabled=true;}}
  function unlockWrites(){for(const [el,disabled]of lockedControls)if(el.isConnected)el.disabled=disabled;lockedControls.clear();if(uncertainCreate)for(const el of root.querySelectorAll('[data-resource-form] button[type=submit]'))el.disabled=true;}
- let pendingFile=null,fileTicket=0,uncertainCreate=false,uploadUncertain=false;
+ let pendingFile=null,fileTicket=0,filePreparing=false,uncertainCreate=false,uploadUncertain=false,uncertainWrite=false;
  const clearAssignments=()=>{assignmentView?.dispose();assignmentView=null;root.classList.remove('resource-composing');const el=root.querySelector('[data-resource-assignments]');if(el)el.hidden=true;};
- const urls=new Set();const $=q=>root.querySelector(q);const valid=(e,q=request)=>!disposed&&e===epoch&&q===request;
+ const urls=new Set();const $=q=>root.querySelector(q);const alive=()=>!disposed&&isCurrent();const valid=(e,q=request)=>alive()&&e===epoch&&q===request;
  const message=(t,bad=false)=>{const el=$('[data-resource-message]');if(el){el.textContent=t;el.classList.toggle('bad',bad);}};
  const clearDelivery=()=>{root.querySelectorAll('dialog').forEach(d=>d.remove());for(const u of urls)URL.revokeObjectURL(u);urls.clear();};
- const canLeave=()=>{if((busy&&busyKind==='write')||assignmentView?.isBusy()){message('Սպասեք գործողության հաստատմանը։');return false;}return !(dirty||pendingFile||assignmentView?.hasUnsaved())||window.confirm('Չպահպանված փոփոխությունները կհեռացվեն։ Շարունակե՞լ։');};
+ const isBusy=()=>Boolean((busy&&busyKind==='write')||filePreparing||assignmentView?.isBusy());
+ const withdrawalDraft=()=>Boolean($('.teacher-library-withdraw textarea')?.value.trim());
+ const hasUnsaved=()=>Boolean(dirty||pendingFile||filePreparing||uncertainCreate||uploadUncertain||uncertainWrite||withdrawalDraft()||assignmentView?.hasUnsaved());
+ const canLeave=()=>{if(!alive())return true;if(isBusy()){message('Սպասեք գործողության հաստատմանը։');return false;}if(assignmentView&&!assignmentView.canLeave())return false;return !(dirty||pendingFile||uncertainCreate||uploadUncertain||uncertainWrite||withdrawalDraft())||window.confirm('Չպահպանված փոփոխությունները կհեռացվեն։ Շարունակե՞լ։');};
  async function invoke(action,payload={},context=resourceContext(selected),file){
+  if(!alive())throw Error('resource_stale');
   const e=epoch,q=request;let body={action,context,payload};
   if(file){const f=new FormData();f.append('request',JSON.stringify(body));f.append('file',file);body=f;}
-  const {data,error}=await invokeRateAware(client,'manage-supplementary-resources',{body});
+  let data,error;
+  try{({data,error}=await invokeRateAware(client,'manage-supplementary-resources',{body}));}
+  catch(failure){if(!valid(e,q))throw Error('resource_stale');if(['publish','withdraw'].includes(action))uncertainWrite=true;throw failure;}
   if(!valid(e,q))throw Error('resource_stale');
-  if(error){if(rateLimitMessage(error))throw error;let code=data?.error;try{code||=(await error.context?.json())?.error;}catch{}throw Error(code||error.message);}
+  if(error||data?.error){if(rateLimitMessage(error))throw error;let code=data?.error;try{code||=(await error?.context?.json())?.error;}catch{}if(['publish','withdraw'].includes(action)&&!/^resource_(forbidden|unavailable|conflict|definition_invalid|request_invalid|mfa_required|qa_required|reason_required)$/.test(code??''))uncertainWrite=true;throw Error(code||error?.message);}
+  if(action==='contexts'&&(!data||!Array.isArray(data.contexts)||!['teacher','student','admin','content_admin'].includes(data.role)))throw Error('resource_unavailable');
+  if(action==='list'&&(!Array.isArray(data?.materials)||typeof data.hasMore!=='boolean'))throw Error('resource_unavailable');
+  if(['get','create','revise','upload','qa','publish','withdraw'].includes(action)&&(!data?.material?.id||(payload.id&&action!=='revise'&&data.material.id!==payload.id))){if(['publish','withdraw'].includes(action))uncertainWrite=true;throw Error('resource_unavailable');}
+  if(action==='get'&&data?.material?.id===current?.id)uncertainWrite=false;
+  if(['publish','withdraw'].includes(action))uncertainWrite=false;
   return data;
  }
  const key=()=>({id:current.id,fingerprint:current.fingerprint});
- function filters(){return Object.fromEntries(['query','purpose','topic','provider','format'].map(k=>[k,$(`[data-filter="${k}"]`)?.value||'']));}
+ function filters(){return Object.fromEntries(['query','purpose','topic','provider','format','status','locale'].map(k=>[k,$(`[data-filter="${k}"]`)?.value||'']));}
  function drawCards(){const f=filters(),shown=filterResources(rows,f),count=Object.values(f).filter(Boolean).length;
+  for(const b of root.querySelectorAll('[data-resource-status]')){const status=b.dataset.resourceStatus;b.setAttribute('aria-pressed',String(f.status===status));b.querySelector('[data-status-count]').textContent=rows.filter(m=>!status||m.status===status).length;}
   $('[data-filter-count]').textContent=count?`Ակտիվ զտիչներ՝ ${count}`:'Բոլոր նյութերը';$('[data-filter-reset]').hidden=!count;
   $('[data-resource-count]').textContent=`${shown.length} նյութ${count?' · ընդհանուր՝ '+rows.length:''}`;
   $('[data-resource-list]').innerHTML=(() => {
-    const active=shown.filter(m=>!staff||!['withdrawn','superseded'].includes(m.status));
-    const history=staff?shown.filter(m=>['withdrawn','superseded'].includes(m.status)):[];
-    return active.map(m=>card(m,staff,role==='teacher')).join('')+(history.length?`<details class="resource-history"><summary>Նյութերի պատմություն · ${history.length}</summary><div class="resource-grid">${history.map(m=>card(m,staff,role==='teacher')).join('')}</div></details>`:'');
+    const active=shown.filter(m=>teacherWorkspace||!staff||!['withdrawn','superseded'].includes(m.status));
+    const history=staff&&!teacherWorkspace?shown.filter(m=>['withdrawn','superseded'].includes(m.status)):[];
+    return active.map(m=>card(m,staff,role==='teacher',teacherWorkspace)).join('')+(history.length?`<details class="resource-history"><summary>Նյութերի պատմություն · ${history.length}</summary><div class="resource-grid">${history.map(m=>card(m,staff,role==='teacher')).join('')}</div></details>`:'');
   })()||`<div class="resource-empty">${studentIcon('courses')}<h2>${rows.length?'Ոչ մի նյութ չի համապատասխանում':'Այստեղ դեռ նյութեր չկան'}</h2><p>${rows.length?'Փոխեք որոնումը կամ մաքրեք զտիչները։':staff?'Ավելացրեք առաջին նյութը ընտրված բաժնի համար։':'Երբ ուսուցիչը կամ հարթակը նյութ ավելացնի, այն կտեսնեք այստեղ։'}</p></div>`;
  }
- function clearEditor(){root.classList.remove('resource-composing');current=null;dirty=false;pendingFile=null;fileTicket++;uncertainCreate=false;uploadUncertain=false;const ed=$('[data-resource-editor]');if(ed){ed.hidden=true;ed.innerHTML='';}}
+ function clearEditor(){root.classList.remove('resource-composing');current=null;dirty=false;pendingFile=null;filePreparing=false;fileTicket++;uncertainCreate=false;uploadUncertain=false;uncertainWrite=false;const ed=$('[data-resource-editor]');if(ed){ed.hidden=true;ed.innerHTML='';}}
  function resetFilters(){for(const el of root.querySelectorAll('[data-filter]'))el.value='';for(const b of root.querySelectorAll('[data-purpose]'))b.setAttribute('aria-pressed',String(!b.dataset.purpose));}
  function drawShell(){root.innerHTML=`<section class="resource-welcome"><div><p class="eyebrow">ՍՈՎՈՐԻՐ ԱՎԵԼԻՆ</p><h2>${staff?(role==='teacher'&&assignmentMode?'Ընտրեք նյութը և հանձնարարեք':'Կիսվեք օգտակար նյութերով'):'Փոքր քայլ, նոր բացահայտում'}</h2><p>${staff?'Ավելացրեք վարժանքներ կամ ընթերցանության նյութեր։ Սովորողները կտեսնեն միայն հրապարակված տարբերակը։':'Լրացուցիչ նյութեր՝ ինքնուրույն աշխատանքի համար։ Ուսուցչի ուղարկած առաջադրանքները գտեք «Իմ աշխատանքները» բաժնում։'}</p></div><div class="resource-welcome-art" aria-hidden="true">${studentIcon('courses')}${studentIcon('practice')}</div></section>
  ${staff&&role==='teacher'?'<p class="resource-workflow-note">'+(assignmentMode?'Ընտրեք հրապարակված նյութի «Ուղարկել առաջադրանք» գործողությունը կամ ավելացրեք նոր նյութ։ Ստացողներին կհաստատեք առանձին քայլում։':'Գրադարանում հրապարակելը լրացուցիչ նյութը հասանելի է դարձնում դասարանին։ Այն «Իմ աշխատանքները» բաժին ուղարկելու համար պետք է առանձին հանձնարարել։')+' <a href="./teacher-workflows.html#'+(assignmentMode?'assign':'library')+'">Գործողությունների ուղեցույց</a></p>':''}
@@ -56,11 +73,17 @@ export function mountResourceLibrary({root,client,staff=false,onRole=()=>{}}){
  <div class="resource-purpose" role="group" aria-label="Նյութի նպատակը"><input type="hidden" data-filter="purpose"><button type="button" class="ghost" data-purpose="" aria-pressed="true">Բոլորը</button><button type="button" class="ghost" data-purpose="practice" aria-pressed="false">${studentIcon('practice')}Վարժանք</button><button type="button" class="ghost" data-purpose="reading" aria-pressed="false">${studentIcon('courses')}Ընթերցանություն</button></div>
  <details class="resource-filter-details"><summary>Լրացուցիչ զտիչներ <span data-filter-count></span></summary><div class="resource-filter-grid"><label>Թեմա<select data-filter="topic"><option value="">Բոլոր թեմաները</option></select></label><label>Տրամադրող<select data-filter="provider"><option value="">Բոլորը</option><option value="teacher">Ուսուցչից</option><option value="platform">Հարթակից</option></select></label><label>Ձևաչափ<select data-filter="format"><option value="">Բոլորը</option><option value="pdf">PDF</option><option value="link">Հղում</option></select></label></div></details><button type="button" class="ghost" data-filter-reset hidden>Մաքրել զտիչները</button></section>
  <p data-resource-message role="status" aria-live="polite"></p><div class="resource-list-heading"><h2>Նյութերի գրադարան</h2><span data-resource-count aria-live="polite"></span>${staff?'<button type="button" data-resource-new>+ Ավելացնել նյութ</button>':''}</div>${staff&&role==='teacher'?'<button type="button" class="ghost" data-resource-assignment-history>Ուղարկված առաջադրանքները</button>':''}<section data-resource-assignments hidden></section><section data-resource-editor class="card resource-editor" hidden aria-label="Նյութի խմբագրում"></section><div data-resource-list class="resource-grid"></div>`;
+  if(teacherWorkspace){
+   const welcome=$('.resource-welcome');welcome.className='teacher-library-header';welcome.replaceChildren($('[data-resource-new]'));
+   $('.resource-search').insertAdjacentHTML('afterend',`<div class="teacher-library-statuses" role="group" aria-label="Կարգավիճակ"><input type="hidden" data-filter="status">${[['','Բոլոր նյութերը'],['published','Հրապարակված'],['draft','Սևագիր'],['withdrawn','Հեռացված']].map(([status,label])=>`<button type="button" class="ghost" data-resource-status="${status}" aria-pressed="${!status}">${label} · <span data-status-count>0</span></button>`).join('')}</div>`);
+   const details=$('.resource-filter-details');details.insertBefore($('.resource-purpose'),$('.resource-filter-grid'));
+   $('.resource-filter-grid').insertAdjacentHTML('beforeend','<label>Լեզու<select data-filter="locale"><option value="">Բոլորը</option><option value="hy">Հայերեն</option><option value="en">Անգլերեն</option><option value="ru">Ռուսերեն</option></select></label>');
+  }
   drawCards();$('[data-resource-list]').innerHTML='<p>Ընտրեք դասընթացն ու բաժինը։</p>';
  }
  async function loadList(){if(!selected)return;const e=epoch,q=++request;clearDelivery();clearAssignments();rows=[];clearEditor();drawCards();message('Նյութերը բեռնվում են…');$('[data-resource-list]').setAttribute('aria-busy','true');
-  try{let offset=0,all=[];do{const r=await invoke('list',{offset});if(!valid(e,q))return;all.push(...r.materials);if(!r.hasMore)break;offset+=r.materials.length;if(!r.materials.length)throw Error('invalid_page');}while(offset<100000);
-   if(role==='teacher'){let page=0;do{const {data,error}=await invokeRateAware(client,'manage-resource-assignments',{body:{action:'catalog',context:resourceContext(selected),payload:{offset:page}}});if(!valid(e,q))return;if(error)throw (rateLimitMessage(error) ? error : (Error('resource_unavailable')));all.push(...data.materials);if(!data.hasMore)break;page=data.nextOffset;}while(page<100000);}
+  try{let offset=0,all=[];do{const r=await invoke('list',{offset});if(!valid(e,q))return;all.push(...r.materials);if(!r.hasMore)break;offset+=r.materials.length;if(!r.materials.length||offset>=100000)throw Error('invalid_page');}while(offset<100000);
+   if(role==='teacher'){let page=0;do{const {data,error}=await invokeRateAware(client,'manage-resource-assignments',{body:{action:'catalog',context:resourceContext(selected),payload:{offset:page}}});if(!valid(e,q))return;if(error||data?.error)throw (rateLimitMessage(error) ? error : (Error('resource_unavailable')));if(!Array.isArray(data?.materials)||typeof data.hasMore!=='boolean')throw Error('resource_unavailable');all.push(...data.materials);if(!data.hasMore)break;if(!Number.isSafeInteger(data.nextOffset)||data.nextOffset<=page||data.nextOffset>=100000)throw Error('resource_unavailable');page=data.nextOffset;}while(page<100000);}
    rows=all;
    const topic=$('[data-filter="topic"]'),previous=topic.value;topic.innerHTML='<option value="">Բոլոր թեմաները</option>'+[...new Set(rows.map(m=>m.definition.topic).filter(Boolean))].sort().map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');topic.value=previous;drawCards();message(rows.length?'Նյութերը թարմացված են։':'');
   }catch(e2){if(valid(e,q)){message((rateLimitMessage(e2) ?? (errorText(e2))),true);$('[data-resource-list]').innerHTML='<div class="resource-empty"><h2>Նյութերը հասանելի չեն</h2><p>Փորձեք թարմացնել ցանկը։</p></div>';}}
@@ -68,12 +91,13 @@ export function mountResourceLibrary({root,client,staff=false,onRole=()=>{}}){
  }
  function selectContext(index){selected=contexts[Number(index)]??null;if(index==='')selected=null;request++;operation++;busy=false;clearDelivery();clearAssignments();clearEditor();rows=[];resetFilters();$('[data-resource-context]').value=selected?String(contexts.indexOf(selected)):'';
   $('[data-resource-scope]').textContent=selected?(role==='teacher'?'Նյութը կտրամադրվի՝ ':'')+contextLabel(selected):'';
-  if(selected){const p=new URLSearchParams();if(role==='teacher'&&assignmentMode)p.set('intent','assign');for(const[k,v]of Object.entries(resourceContext(selected)))p.set(({enrollmentId:'enrollment',assignmentId:'assignment',curriculumReleaseId:'release',unitId:'unit'})[k],v);history.replaceState({},'',location.pathname+'?'+p);void loadList();}
-  else{$('[data-resource-list]').innerHTML='<p>Ընտրեք դասընթացն ու բաժինը։</p>';message('');}
+  if(onContextChange)onContextChange(selected?resourceContext(selected):null);
+  if(selected){if(!onContextChange){const p=new URLSearchParams();if(role==='teacher'&&assignmentMode)p.set('intent','assign');for(const[k,v]of Object.entries(resourceContext(selected)))p.set(({enrollmentId:'enrollment',assignmentId:'assignment',curriculumReleaseId:'release',unitId:'unit'})[k],v);history.replaceState({},'',location.pathname+'?'+p);}void loadList();}
+  else{$('[data-resource-list]').innerHTML='<p>Ընտրեք դասընթացն ու բաժինը։</p>';message('');drawCards();$('[data-resource-list]').innerHTML='<p>Ընտրեք դասընթացն ու բաժինը։</p>';}
  }
  function drawEditor(m=null,history=[],events=[],keepFile=false){
   clearAssignments();root.classList.add('resource-composing');current=m;dirty=false;uncertainCreate=false;
-  if(!keepFile){pendingFile=null;fileTicket++;uploadUncertain=false;}
+  if(!keepFile){pendingFile=null;filePreparing=false;fileTicket++;uploadUncertain=false;}
   const d=m?.definition??{locale:'hy',format:'pdf',purpose:'reading'},ed=$('[data-resource-editor]');ed.hidden=false;
   ed.innerHTML=`<header><h2 tabindex="-1">${m?'Նյութ · v'+m.version:'Նոր նյութ'}</h2><button type="button" class="ghost" data-resource-close>Փակել</button></header>
   <p class="resource-compose-context">${esc(contextLabel(selected))}</p>
@@ -117,7 +141,7 @@ export function mountResourceLibrary({root,client,staff=false,onRole=()=>{}}){
    <button type="button" data-resource-action="publish"${m.status!=='draft'||!m.qa?.passed?' disabled':''}>${role==='teacher'?'Հրապարակել գրադարանում':'Հաստատել և հրապարակել'}</button>
    ${role==='teacher'&&m.status==='published'?`<button type="button" data-resource-assign="${esc(m.id)}">Ուղարկել առաջադրանք</button>`:''}
    <button type="button" class="ghost" data-resource-action="withdraw"${m.status==='withdrawn'?' disabled':''}>Հեռացնել հասանելիությունից</button></div></details>
-   <details><summary>Տարբերակներ և գործողություններ</summary><ul>${history.map(v=>`<li>v${v.version} · ${labels[v.status]}</li>`).join('')}</ul><ul>${events.map(e=>`<li>${esc(({created:'Ստեղծված',revised:'Նոր տարբերակ',qa:'QA ստուգում',published:'Հրապարակված',superseded:'Փոխարինված',withdrawn:'Հեռացված',file_attached:'Ֆայլը կցված է'})[e.event]||e.event)} · v${e.version} · ${new Date(e.at).toLocaleString('hy-AM')}${e.detail?.reason?' · '+esc(e.detail.reason):''}</li>`).join('')}</ul></details>`:''}`;
+   <details><summary>Տարբերակներ և գործողություններ</summary><ul>${history.map(v=>`<li>v${v.version} · ${labels[v.status]}</li>`).join('')}</ul><ul>${events.map(e=>`<li>${esc(({created:'Ստեղծված',revised:'Նոր տարբերակ',qa:'QA ստուգում',published:'Հրապարակված',superseded:'Փոխարինված',withdrawn:'Հեռացված',file_attached:'Ֆայլը կցված է'})[e.event]||e.event)} · v${e.version} · ${(role==='teacher'?teacherDateTime(e.at):new Date(e.at).toLocaleString('hy-AM'))}${e.detail?.reason?' · '+esc(e.detail.reason):''}</li>`).join('')}</ul></details>`:''}`;
   drawFileStatus();if(busy&&busyKind==='write')lockWrites();ed.querySelector('h2').focus();
  }
  function drawFileStatus(error=''){
@@ -125,9 +149,9 @@ export function mountResourceLibrary({root,client,staff=false,onRole=()=>{}}){
   note.textContent=error|| (pendingFile?pendingFile.name+' · '+(pendingFile.size<1024?pendingFile.size+' բայթ':pendingFile.size<1024*1024?(pendingFile.size/1024).toLocaleString('hy-AM',{maximumFractionDigits:1})+' ԿԲ':(pendingFile.size/1024/1024).toLocaleString('hy-AM',{maximumFractionDigits:2})+' ՄԲ')+' · պատրաստ է կցման':'PDF ֆայլ դեռ ընտրված չէ։');note.classList.toggle('bad',Boolean(error));
   $('[data-resource-file-preview]').hidden=!pendingFile;
  }
- function composeMessage(text,bad=false){message(text,bad);const el=$('[data-resource-compose-status]');if(el){el.textContent=text;el.classList.toggle('bad',bad);}}
+ function composeMessage(text,bad=false){message(text,bad);for(const el of root.querySelectorAll('[data-resource-compose-status],[data-resource-withdraw-status]')){el.textContent=text;el.classList.toggle('bad',bad);}}
  function remember(m){current=m;rows=[m,...rows.filter(x=>x.resourceId!==m.resourceId)];drawCards();}
- function openAssignments(materialId){clearAssignments();clearEditor();root.classList.add('resource-composing');assignmentView=mountTeacherResourceAssignments({root:$('[data-resource-assignments]'),client,context:selected,materialId,onClose:()=>{clearAssignments();const b=[...root.querySelectorAll('[data-resource-assign]')].find(b=>b.dataset.resourceAssign===materialId);(b??$('[data-resource-context]'))?.focus();}});}
+ function openAssignments(materialId){clearAssignments();clearEditor();const e=epoch,q=request;root.classList.add('resource-composing');assignmentView=mountTeacherResourceAssignments({root:$('[data-resource-assignments]'),client,context:selected,materialId,actorId:actor,isCurrent:()=>valid(e,q),onClose:()=>{clearAssignments();const b=[...root.querySelectorAll('[data-resource-assign]')].find(b=>b.dataset.resourceAssign===materialId);(b??$('[data-resource-context]'))?.focus();}});}
  const sameDefinition=(a,b)=>['title','topic','description','goal','purpose','locale','format','sourceReference','url','estimatedMinutes','rightsConfirmed','assessmentSafe','recommended'].every(k=>(a[k]??(['recommended'].includes(k)?false:''))===(b[k]??(['recommended'].includes(k)?false:'')));
  async function attachPendingFile(file){
   const e=epoch,q=request;
@@ -195,37 +219,54 @@ export function mountResourceLibrary({root,client,staff=false,onRole=()=>{}}){
   dialog.innerHTML='<h2 id="resourceLearnerPreviewTitle" tabindex="-1">Աշակերտի տեսքի նախադիտում</h2><p>Ցուցադրվում է հրապարակված տարբերակը։ Չպահպանված խմբագրումները չեն ներառվում։</p><p>'+esc(previewExplanation)+'</p><div class="learner-preview-card">'+studentMaterialCard(material,{preview:true})+'</div><button type="button" autofocus>Փակել նախադիտումը</button>';
   const close=()=>{dialog.remove();if(valid(e,q)&&trigger.isConnected)trigger.focus();};dialog.addEventListener('close',close,{once:true});dialog.querySelector('button[autofocus]').addEventListener('click',()=>dialog.close());root.append(dialog);dialog.showModal();dialog.querySelector('h2').focus();
  }
+ async function confirmWithdrawal(id,trigger){
+  const e=epoch,q=request,{material}=await invoke('get',{id});if(!valid(e,q))return;
+  if(material.provider!=='teacher'||material.status!=='published')throw Error('resource_unavailable');
+  clearDelivery();clearEditor();
+  const dialog=document.createElement('dialog');dialog.className='resource-dialog teacher-library-withdraw';dialog.setAttribute('aria-labelledby','resourceWithdrawTitle');
+  dialog.innerHTML=`<form><h2 id="resourceWithdrawTitle" tabindex="-1">Հեռացնե՞լ «${esc(material.definition.title)}»-ը աշակերտների հասանելիությունից</h2><p>Նյութը կանհետանա գրադարանից։ Արդեն ուղարկված առաջադրանքների պատմությունը կպահպանվի։</p><label>Փոփոխության կամ հեռացման պատճառ<textarea name="reason" required maxlength="2000" rows="3"></textarea></label><p data-resource-withdraw-status role="status" aria-live="polite"></p><div class="resource-actions"><button type="submit">Հեռացնել հասանելիությունից</button><button type="button" class="ghost" data-withdraw-cancel>Վերադառնալ</button></div></form>`;
+  const close=()=>{dialog.remove();if(valid(e,q))(trigger?.isConnected?trigger:([...(root.querySelectorAll('[data-resource-edit]'))].find(b=>b.dataset.resourceEdit===id)??$('[data-resource-context]')))?.focus();};dialog.addEventListener('close',close,{once:true});
+  dialog.addEventListener('cancel',event=>{if(!canLeave())event.preventDefault();});dialog.querySelector('[data-withdraw-cancel]').onclick=()=>{if(canLeave())dialog.close();};
+  dialog.querySelector('form').onsubmit=event=>{event.preventDefault();const reason=dialog.querySelector('textarea').value.trim();if(!reason){composeMessage(errors.resource_reason_required,true);return;}void run(async()=>{
+   let saved=material;if(uncertainWrite){saved=(await invoke('get',{id})).material;if(!valid(e,q))return;}
+   if(saved.status!=='withdrawn')saved=(await invoke('withdraw',{id:saved.id,fingerprint:saved.fingerprint,reason})).material;
+   if(!valid(e,q))return;uncertainWrite=false;rows=rows.map(m=>m.resourceId===saved.resourceId?saved:m);drawCards();dialog.close();message('Նյութն այլևս հասանելի չէ սովորողներին։');
+  });};
+  root.append(dialog);dialog.showModal();dialog.querySelector('h2').focus();
+ }
  async function delivery(id){clearDelivery();const data=await invoke('open',{id});
   if(data instanceof Blob){const url=URL.createObjectURL(data);urls.add(url);const a=document.createElement('a');a.href=url;a.download=`haiedu-material-${id}.pdf`;a.click();setTimeout(()=>{URL.revokeObjectURL(url);urls.delete(url);},1000);message('PDF-ը պատրաստ է ներբեռնման։');}
   else if(data.url){if(!isSafeHttpsUrl(data.url))throw Error('resource_unavailable');const u=new URL(data.url);const dialog=document.createElement('dialog');dialog.className='resource-dialog';dialog.innerHTML=`<h2>Արտաքին նյութ</h2><p>Կբացվի նոր ներդիրում՝ <strong>${esc(u.hostname)}</strong></p><a class="button-link" href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">Բացել արտաքին կայքը</a><button type="button" class="ghost">Փակել</button>`;dialog.querySelector('button').onclick=()=>{dialog.close();dialog.remove();};root.append(dialog);dialog.showModal();}
  }
  async function run(fn,kind='write'){
-  if(busy||assignmentView?.isBusy())return;busy=true;busyKind=kind;root.setAttribute('aria-busy','true');const e=epoch,q=request,op=++operation;if(kind==='write')lockWrites();
+  if(!alive()||busy||filePreparing||assignmentView?.isBusy())return;busy=true;busyKind=kind;root.setAttribute('aria-busy','true');const e=epoch,q=request,op=++operation;if(kind==='write')lockWrites();
   try{await fn();}catch(error){if(valid(e,q)&&error.message!=='resource_stale'){
    composeMessage((rateLimitMessage(error) ?? (errorText(error))),true);
    if(error.message==='resource_forbidden'){rows=[];clearEditor();clearDelivery();$('[data-resource-list]').innerHTML='<p>Դասընթացի հասանելիությունն ավարտվել է։ Թարմացրեք էջը։</p>';}
   }}finally{if(op===operation){busy=false;unlockWrites();root.removeAttribute('aria-busy');}}
  }
- root.addEventListener('input',e=>{
+ listen('input',e=>{
   if(e.target.matches('[data-filter]'))drawCards();
   if(e.target.closest('[data-resource-form]')&&!e.target.matches('[data-resource-file]')){dirty=true;$('[data-resource-dirty]').textContent='Կան չպահպանված փոփոխություններ։';}
  });
- root.addEventListener('change',e=>{
+ listen('change',e=>{
   if(e.target.matches('[data-resource-context]')){if(canLeave())selectContext(e.target.value);else e.target.value=selected?String(contexts.indexOf(selected)):'';}
   if(e.target.matches('[data-filter]'))drawCards();
   if(e.target.name==='format'){
    $('[data-url-field]').hidden=e.target.value!=='link';$('[data-pdf-field]').hidden=e.target.value!=='pdf';$('[name="url"]').required=e.target.value==='link';
-   pendingFile=null;fileTicket++;$('[data-resource-file]').value='';drawFileStatus();
+   pendingFile=null;filePreparing=false;fileTicket++;$('[data-resource-file]').value='';drawFileStatus();
   }
   if(e.target.matches('[data-resource-file]')){
-   const file=e.target.files?.[0],ticket=++fileTicket,epoch0=epoch,q=request;pendingFile=null;drawFileStatus();
+   const file=e.target.files?.[0],ticket=++fileTicket,epoch0=epoch,q=request;pendingFile=null;filePreparing=Boolean(file);drawFileStatus();
    if(!file)return;$('[data-resource-file-status]').textContent='Ստուգվում է PDF ֆայլը…';
    void prepareResourceFile(file).then(ready=>{
-    if(!valid(epoch0,q)||ticket!==fileTicket)return;pendingFile=ready;const title=$('[name="title"]');if(!title.value.trim())title.value=resourceFileTitle(file.name);drawFileStatus();
-   }).catch(error=>{if(valid(epoch0,q)&&ticket===fileTicket){e.target.value='';drawFileStatus(errorText(error));}});
+    if(!valid(epoch0,q)||ticket!==fileTicket)return;filePreparing=false;pendingFile=ready;const title=$('[name="title"]');if(!title.value.trim())title.value=resourceFileTitle(file.name);drawFileStatus();
+   }).catch(error=>{if(valid(epoch0,q)&&ticket===fileTicket){filePreparing=false;e.target.value='';drawFileStatus(errorText(error));}});
   }
  });
- root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ listen('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-resource-status')){$('[data-filter="status"]').value=b.dataset.resourceStatus;drawCards();return;}
+  if(b.dataset.resourceWithdraw&&teacherWorkspace){if(!busy&&canLeave())void run(()=>confirmWithdrawal(b.dataset.resourceWithdraw,b),'read');return;}
   if((b.dataset.resourceAssign||b.hasAttribute('data-resource-assignment-history'))&&role==='teacher'){
    if(busy||!canLeave())return;if(!selected){message('Նախ ընտրեք դասընթացն ու բաժինը։');return;}
    openAssignments(b.dataset.resourceAssign||null);return;
@@ -254,27 +295,28 @@ export function mountResourceLibrary({root,client,staff=false,onRole=()=>{}}){
    rows=rows.map(x=>x.resourceId===m.resourceId?m:x);drawCards();drawEditor(m);message(action==='publish'?'Նյութը հրապարակված է։':action==='withdraw'?'Նյութն այլևս հասանելի չէ սովորողներին։':action==='qa'?(m.qa?.passed?'QA ստուգումն անցած է։':'Կցեք PDF-ը և կրկին ստուգեք։'):'Ֆայլը կցված է։');
   });
  });
- root.addEventListener('submit',e=>{
+ listen('submit',e=>{
   if(!e.target.matches('[data-resource-form]'))return;e.preventDefault();
   const intent=role==='teacher'&&['assign','library'].includes(e.submitter?.value)?e.submitter.value:'draft',definition=definitionFromForm(),reason=$('[name="reason"]')?.value.trim()||'';
   void run(()=>saveResource(intent,definition,reason));
  });
- const beforeLeave=e=>{if(dirty||pendingFile||(busy&&busyKind==='write')||assignmentView?.isBusy()||assignmentView?.hasUnsaved()){e.preventDefault();e.returnValue='';}};window.addEventListener('beforeunload',beforeLeave);
- async function session(s,force=false){const next=s?.user?.id??null;if(!force&&next===actor)return;actor=next;epoch++;request++;operation++;clearDelivery();clearAssignments();pendingFile=null;fileTicket++;uncertainCreate=false;uploadUncertain=false;unlockWrites();root.removeAttribute('aria-busy');dirty=false;busy=false;current=null;selected=null;rows=[];contexts=[];document.querySelectorAll('.material-mfa').forEach(d=>d.dispatchEvent(new Event('material-session-ended')));
+ const beforeLeave=e=>{if(alive()&&(hasUnsaved()||isBusy())){e.preventDefault();e.returnValue='';}};window.addEventListener('beforeunload',beforeLeave);
+ async function session(s,force=false){if(!alive())return;const next=s?.user?.id??null;if(!force&&next===actor)return;actor=next;epoch++;request++;operation++;clearDelivery();clearAssignments();pendingFile=null;filePreparing=false;fileTicket++;uncertainCreate=false;uploadUncertain=false;uncertainWrite=false;unlockWrites();root.removeAttribute('aria-busy');dirty=false;busy=false;current=null;selected=null;rows=[];contexts=[];document.querySelectorAll('.material-mfa').forEach(d=>d.dispatchEvent(new Event('material-session-ended')));
   if(!actor){root.classList.remove('resource-composing');root.innerHTML='<section class="card resource-empty"><h2>Մուտք գործեք</h2><p>Նյութերը հասանելի են ձեր դասընթացների շրջանակում։</p><a class="button-link" href="./account-access.html">Մուտք գործել</a></section>';return;}
   root.classList.remove('resource-composing');root.innerHTML='<p role="status">Ստուգվում է նյութերի հասանելիությունը…</p>';const e=epoch,q=request;
   try{const data=await invoke('contexts',{},{});if(!valid(e,q))return;role=data.role;contexts=data.contexts??[];
-   if(staff?(role==='student'):role!=='student'){root.innerHTML=`<section class="card"><p>Այս էջը նախատեսված է ${staff?'նյութերը տրամադրողների':'սովորողների'} համար։</p><a href="./${staff?'materials':'resource-library'}.html">Բացել ձեր նյութերի բաժինը</a></section>`;return;}
+   if((teacherWorkspace&&role!=='teacher')||(staff?(role==='student'):role!=='student')){root.innerHTML=`<section class="card"><p>Այս էջը նախատեսված է ${staff?'նյութերը տրամադրողների':'սովորողների'} համար։</p><a href="./${role==='student'?'materials':'resource-library'}.html">Բացել ձեր նյութերի բաժինը</a></section>`;return;}
    onRole(role);drawShell();
-   if(!contexts.length){$('[data-resource-list]').innerHTML='<section class="resource-empty"><h2>Հասանելի դասընթաց չկա</h2><p>Ակտիվ դասարանին միանալուց հետո այստեղ կհայտնվեն ձեր նյութերը։</p></section>';return;}
-   const p=new URLSearchParams(location.search),wanted={enrollmentId:p.get('enrollment'),assignmentId:p.get('assignment'),curriculumReleaseId:p.get('release'),unitId:p.get('unit')};
+   if(!contexts.length){$('[data-resource-list]').innerHTML='<section class="resource-empty"><h2>Հասանելի դասընթաց չկա</h2><p>'+(role==='teacher'?'Այստեղ հասանելի են ձեր ակտիվ դասարաններին վերագրված առարկաները։ Նշանակումները կառավարում է դպրոցի ադմինիստրատորը։':'Ակտիվ դասարանին միանալուց հետո այստեղ կհայտնվեն ձեր նյութերը։')+'</p></section>';if(teacherWorkspace){for(const control of root.querySelectorAll('input,select,button'))control.disabled=true;for(const control of root.querySelectorAll('[data-resource-new],[data-resource-assignment-history],.teacher-library-statuses,.resource-controls,.resource-list-heading'))control.hidden=true;}return;}
+   const p=new URLSearchParams(location.search),wanted=initialContext===undefined?{enrollmentId:p.get('enrollment'),assignmentId:p.get('assignment'),curriculumReleaseId:p.get('release'),unitId:p.get('unit')}:resourceContext(initialContext);
    const hasSelector=Object.values(wanted).some(Boolean),i=contexts.findIndex(c=>Object.entries(wanted).every(([k,v])=>!v||c[k]===v));
    if(hasSelector&&i<0){message('Ընտրված բաժինն այլևս հասանելի չէ։ Ընտրեք այլ բաժին։',true);return;}
    if(hasSelector||contexts.length===1)selectContext(hasSelector?i:0);
   }catch(error){if(valid(e,q))root.innerHTML=`<section class="card resource-empty"><h2>Հասանելիությունը ստուգել չհաջողվեց</h2><p>${esc(errorText(error))}</p><button type="button" data-resource-retry>Փորձել նորից</button></section>`;}
  }
- root.addEventListener('click',e=>{if(e.target.closest('[data-resource-retry]'))void session({user:{id:actor}},true);});
+ listen('click',e=>{if(e.target.closest('[data-resource-retry]'))void session({user:{id:actor}},true);});
  let events=0;const sub=client.auth.onAuthStateChange((event,s)=>{events++;if(event==='SIGNED_OUT'||s?.user?.id!==actor)void session(event==='SIGNED_OUT'?null:s,true);});const version=events;
- client.auth.getSession().then(r=>{if(version===events)void session(r.data.session,true);}).catch(()=>{if(version===events&&!disposed)root.textContent='Մուտքը ստուգել չհաջողվեց։ Թարմացրեք էջը։';});
- return()=>{disposed=true;epoch++;request++;clearDelivery();clearAssignments();sub.data.subscription.unsubscribe();window.removeEventListener('beforeunload',beforeLeave);pendingFile=null;fileTicket++;lockedControls.clear();root.removeAttribute('aria-busy');root.innerHTML='';};
+ client.auth.getSession().then(r=>{if(version===events&&alive())void session(r.data.session,true);}).catch(()=>{if(version===events&&alive())root.textContent='Մուտքը ստուգել չհաջողվեց։ Թարմացրեք էջը։';});
+ const dispose=()=>{if(disposed)return;disposed=true;epoch++;request++;operation++;eventController.abort();clearDelivery();clearAssignments();sub.data.subscription.unsubscribe();window.removeEventListener('beforeunload',beforeLeave);pendingFile=null;filePreparing=false;fileTicket++;lockedControls.clear();root.removeAttribute('aria-busy');root.classList.remove('teacher-library','resource-composing');root.innerHTML='';};
+ return Object.assign(dispose,{canLeave,hasUnsaved,isBusy});
 }

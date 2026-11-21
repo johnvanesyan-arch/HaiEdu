@@ -4,6 +4,7 @@ import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium, expect } from '@playwright/test';
 import { fixture } from '../fixtures/teacher-performance-browser.mjs';
+import { openTeacherClassTab } from '../../scripts/teacher-class-qa.mjs';
 
 let browser; before(async () => browser = await chromium.launch({ headless: true })); after(async () => browser?.close());
 
@@ -83,7 +84,9 @@ for (const width of [390, 768, 1280]) for (const zoom of [1, 2]) test(`school ro
   await expect(d.locator('[data-testid="school-next-cell"]')).toContainText('Այս դասարանում ավարտվել է գլխի պարտադիր կրկնություն։');
   await expect(d.locator('[data-testid="school-check-cell"]')).toContainText('Չի անցել');
   await expect(page.locator('#roster')).not.toContainText('Հեռացնել');
+  await openTeacherClassTab(page, 'skills');
   await expect(page.locator('#matrixNeedsSupportTotal')).toHaveText('1', { useInnerText: true });
+  await openTeacherClassTab(page, 'students');
   assert.equal(await fits(page, 'main'), true, 'no page overflow');
   for (const cell of await page.locator('#roster .school-roster-row > div').all()) assert.equal(await cell.evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
   assert.deepEqual(errors, []);
@@ -169,6 +172,7 @@ test('school panel keyboard: containment after a text click, Escape and Close re
   const more = row('Դավիթ Հակոբյան').getByRole('button', { name: 'Դիտել ևս 1 հմտություն' });
   await more.click(); await expect(page.locator('#schoolSupportEvidence')).toBeFocused();
   await page.keyboard.press('Escape'); await expect(more).toBeFocused();
+  await openTeacherClassTab(page, 'skills');
   await page.locator('#matrixWrap tbody tr').first().locator('button[data-skill="s7"]').click();
   const card = page.locator('[data-skill-evidence="s7"]'); await expect(card).toHaveAttribute('open', ''); await expect(card.locator(':scope > summary')).toBeFocused();
   await page.keyboard.press('Escape');

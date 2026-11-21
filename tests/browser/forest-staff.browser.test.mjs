@@ -1,3 +1,4 @@
+import {openTeacherClassLegacyWorkflows} from '../../scripts/teacher-class-qa.mjs';
 import {checkNavigation} from '../fixtures/navigation-readability.mjs';
 import {keyboardSkipAcceptance} from '../fixtures/keyboard-acceptance.mjs';
 import {teacherHomeReadability} from '../fixtures/teacher-home-readability.mjs';
@@ -159,6 +160,7 @@ test('real teacher Home → Classes → Review retains lazy requests, exact cont
   await card.click();
   await expect(page.locator('.hm-role-breadcrumb')).toContainText('Ընտրված դասարան');
   assert.equal(await page.evaluate(()=>window.__teacherFixture.calls.filter(c=>c.fn==='manage-written-work').length),0);
+  await openTeacherClassLegacyWorkflows(page,{timeout:5000});
   await page.locator('#teacherOpenWrittenWork').click();
   await expect(page.locator('[data-writing-filter]')).toBeVisible();
   assert.equal(await page.evaluate(()=>window.__teacherFixture.calls.filter(c=>c.fn==='manage-written-work').length),1);
@@ -237,4 +239,30 @@ test('shared keyboard menu reveal binds once across resyncs and ignores pointer 
  await first.focus();assert.equal(await page.evaluate(()=>window.__navRevealCalls.length),2,'reconfiguration must not multiply focus handlers');
  assert.equal(await page.evaluate(()=>window.__navRevealCalls.every(c=>c.options.inline==='nearest'&&c.options.block==='nearest'&&c.options.behavior==='instant')),true);
  assert.deepEqual(errors,[]);
+});
+
+test('preview class navigation renders one feedback form and keeps input entered before queued hash navigation settles',async t=>{
+ const {page,errors,remote}=await pageFixture(t,'teacher-workspace-preview.html#classes');
+ await expect(page.locator('[data-preview-class="english"]')).toBeVisible();
+ await page.evaluate(()=>{
+  window.__firstPreviewField=null;
+  window.__previewEntryObserver=new MutationObserver(()=>{
+   const field=document.getElementById('previewFeedback');
+   if(!field||window.__firstPreviewField)return;
+   // Enter in the first displayed form, before a queued navigation event can
+   // run. This reproduces the original immediate-render/hashchange race.
+   window.__firstPreviewField=field;
+   field.value='Synthetic feedback entered immediately';
+   field.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  window.__previewEntryObserver.observe(document.getElementById('previewContent'),{childList:true,subtree:true});
+ });
+ await page.locator('[data-preview-class="english"]').click();
+ await expect(page.locator('#previewTitle')).toBeFocused();
+ await expect(page.locator('#previewFeedback')).toHaveValue('Synthetic feedback entered immediately');
+ assert.equal(await page.evaluate(()=>window.__firstPreviewField===document.getElementById('previewFeedback')),true,'queued navigation must not replace the displayed form');
+ await page.evaluate(()=>window.__previewEntryObserver.disconnect());
+ await page.locator('#previewFeedbackForm button').click();
+ await expect(page.locator('[data-preview-item]')).toHaveCount(1);
+ assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);
 });

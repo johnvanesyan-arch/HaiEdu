@@ -6,6 +6,7 @@ import {mobileSite as site, reportPath, mobilePreflight, mobileReadAllowed, mobi
 import {mobileUnitLink} from './mobile-qa-navigation.mjs';
 import {mobileNavigationLayout} from './mobile-navigation-layout.mjs';
 import {openTeacherNavigation} from './teacher-navigation-qa.mjs';
+import {openTeacherClassTab,openTeacherClassLegacyWorkflows} from './teacher-class-qa.mjs';
 
 const expect = baseExpect.configure({timeout: 45000});
 const state = {revision: process.env.GITHUB_SHA, status: 'failed', checks: [], isolation: {}, cleanup: []};
@@ -65,6 +66,10 @@ try {
       const r = await request('/functions/v1/get-teacher-dashboard', session.access_token, {readMode: 'directory'});
       className = r.data?.classes?.find(c => c.id === fixture[side].classId)?.name;
       check(stage, r.status === 200 && Boolean(className), {side, role});
+      const detail=await request('/functions/v1/get-teacher-dashboard',session.access_token,{readMode:'class',classId:fixture[side].classId});
+      const klass=detail.data?.classes?.find(c=>c.id===fixture[side].classId);
+      check(stage,detail.status===200&&Boolean(klass?.assignmentId)&&Array.isArray(klass?.unitOptions),{side,role});
+      contexts=klass.unitOptions.map(unit=>({assignmentId:unit.assignmentId??klass.assignmentId,curriculumReleaseId:unit.curriculumReleaseId,unitId:unit.unitId}));
     }
     for (const width of [390,430]) {
       const dimensions = {side, role, width};
@@ -135,9 +140,14 @@ try {
           stage = 'teacher-class';
           await openTeacherNavigation(page, 'classes');
           await page.locator('#classList .teacher-class-button').filter({hasText: className}).click();
+          await openTeacherClassTab(page,'students');
           await expect(page.locator('#rosterAnalyticsCard')).toBeVisible();
           check(stage, true, dimensions); await layout(page, dimensions);
+          await openTeacherClassTab(page,'skills');
+          await expect(page.locator('#matrixAnalyticsCard')).toBeVisible();
+          await layout(page,dimensions);
           stage = 'teacher-review';
+          await openTeacherClassLegacyWorkflows(page);
           await page.locator('#teacherOpenWrittenWork').click();
           await expect(page.locator('[data-writing-filter]')).toBeVisible();
           check(stage, true, dimensions); await layout(page, dimensions);

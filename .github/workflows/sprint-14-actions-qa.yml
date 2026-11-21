@@ -28,6 +28,12 @@ on:
       - web/student-work-hub.mjs
       - web/account-signout.mjs
       - web/teacher-*.mjs
+      - web/teacher-class-workspace.css
+      - web/teacher-library.css
+      - web/content-material-mfa.mjs
+      - web/content-materials.css
+      - web/resource-file-input.mjs
+      - web/supplementary-resources.mjs
       - web/keyboard-focus.mjs
       - web/text-safety.mjs
       - scripts/build-teacher-entry.mjs
@@ -41,6 +47,7 @@ on:
       - scripts/teacher-today-acceptance.mjs
       - scripts/sprint-14-actions.mjs
       - scripts/teacher-navigation-qa.mjs
+      - scripts/teacher-class-qa.mjs
       - scripts/sprint-14-action-guards.mjs
       - scripts/sprint-14-isolation.mjs
       - scripts/qa-request-diagnostics.mjs

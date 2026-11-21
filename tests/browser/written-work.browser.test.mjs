@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFile,mkdir} from 'node:fs/promises';
 import {chromium,expect} from '@playwright/test';
 import {fixture,id,context} from '../fixtures/written-work-api.mjs';
+import {openTeacherClassLegacyWorkflows} from '../../scripts/teacher-class-qa.mjs';
 let browser;before(async()=>{browser=await chromium.launch({headless:true,...(process.env.WRITING_QA_CHROMIUM?{executablePath:process.env.WRITING_QA_CHROMIUM}:{})});});after(async()=>browser?.close());
 const origin='https://written-work.test';
 const href='/course.html?enrollment='+id(371)+'&release='+id(501)+'&unit='+id(511)+'&tab=writing';
@@ -35,6 +36,11 @@ async function pageFixture(t,f,teacher=false,{mobile=false}={}){
    else if(name==='get-student-dashboard'){const r=await f.admin.rpc('service_student_learning_dashboard',{p_student_id:id(10),p_auth_session_id:id(401),p_enrollment_id:id(371),p_release_id:id(501),p_unit_id:id(511)});if(r.error)throw Error(r.error.message);data=r.data;}
    else if(name==='get-teacher-dashboard')data={teacher:{id:id(20),displayName:'Փորձնական ուսուցիչ'},institutionalTeacher:true,institutionalOptions:[],totals:{classes:1,students:1,studentsNeedingSupport:0},classes:[{id:id(321),assignmentId:id(351),name:'7Ա',isActive:true,schoolId:id(301),academicYear:'2026–2027',gradeNumber:7,schoolName:'Փորձնական դպրոց',subjectName:'Փորձնական առարկա',studentCount:1,students:[],skills:[],unitOptions:[{assignmentId:id(351),curriculumReleaseId:id(501),unitId:id(511),unitSequence:1,unitTitleHy:'Փորձնական բաժին',releaseNumber:1}],selectedUnit:{curriculumReleaseId:id(501),unitId:id(511),unitSequence:1,unitTitleHy:'Փորձնական բաժին',releaseNumber:1},analyticsAvailable:true}]};
    else if(name==='manage-student-invitation')data={invitations:[],joinCodes:[]};
+   // The class Assignments tab also reads its independent Sent summary. This
+   // lifecycle fixture has no sends; all writing actions below still use SQL.
+   else if(name==='manage-writing-assignments'&&body.action==='list')data={version:'writing-assignments-v1',assignments:[],readOnly:false,hasMore:false,nextOffset:50};
+   else if(name==='manage-teacher-task-review'&&body.action==='deliveries')data={version:'teacher-task-review-v1',entries:[],readOnly:false,hasMore:false,nextOffset:50};
+   else if(name==='manage-resource-assignments'&&body.action==='list')data={assignments:[],readOnly:false,hasMore:false,nextOffset:50};
    else throw Error('Unexpected fixture API '+name);
    if(name==='get-teacher-dashboard')data.classes[0].unitOptions.push({...data.classes[0].unitOptions[0],unitId:id(512),unitSequence:2,unitTitleHy:'Երկրորդ փորձնական բաժին'});
    if(fault)return route.abort('failed');
@@ -51,7 +57,7 @@ async function pageFixture(t,f,teacher=false,{mobile=false}={}){
   return route.abort();
  });
  await page.goto(origin+(teacher?'/teacher.html?view=class&class='+id(321):href));
- if(teacher)await page.locator('#teacherOpenWrittenWork').click();
+ if(teacher){await openTeacherClassLegacyWorkflows(page,{timeout:5000});await page.locator('#teacherOpenWrittenWork').click();}
  await page.waitForSelector('.written-work');
  return{page,errors,holdNext(action){const slot={action,resolve:null};hold=slot;return slot;},dropNext(action,{afterCommit=false}={}){faults.push({action,afterCommit});}};
 }

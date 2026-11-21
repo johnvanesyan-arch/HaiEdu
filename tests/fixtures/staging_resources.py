@@ -45,7 +45,8 @@ def seed_resource_recipients(database, fixture):
 def verify_resources(connection, fixture):
     assert connection.execute('SELECT count(*) FROM resource_assignments').fetchone()[0] == 4
     assert connection.execute('SELECT count(*) FROM resource_assignment_recipients').fetchone()[0] == 6
-    assert connection.execute('SELECT count(*) FROM supplementary_resource_versions').fetchone()[0] == 2
+    assert connection.execute('SELECT count(*) FROM supplementary_resource_versions').fetchone()[0] == 6
+    assert connection.execute("SELECT count(*) FROM supplementary_resource_versions WHERE definition->>'format'='pdf'").fetchone()[0] == 2
     assert connection.execute("SELECT count(*) FROM storage.objects WHERE bucket_id='supplementary-materials'").fetchone()[0] == 2
     for school in fixture['schools']:
         student = next(a for a in fixture['accounts'] if a['school'] == school['label'] and a['case'] == 'student')
@@ -73,16 +74,44 @@ def verify_resources(connection, fixture):
             assert connection.execute("SELECT count(*) FROM storage.objects WHERE bucket_id='supplementary-materials' AND name=%s", [object_path]).fetchone()[0] == 1
             resource_events = connection.execute('SELECT event FROM supplementary_resource_events WHERE version_id=%s ORDER BY created_at,id', [material_id]).fetchall()
             assert [e[0] for e in resource_events] == ['created', 'file_attached', 'qa', 'published', 'withdrawn']
+        links = connection.execute('''SELECT id,resource_id,version_no,status FROM supplementary_resource_versions
+          WHERE assignment_id=%s AND created_by=%s AND curriculum_release_id=%s AND unit_id=%s
+          AND definition->>'format'='link' ORDER BY version_no''',
+          [school['assignment'], teacher['id'], school['release'], school['unit']]).fetchall()
+        assert len(links) == 2 and links[0][1] == links[1][1]
+        assert [(r[2], r[3]) for r in links] == [(1, 'superseded'), (2, 'withdrawn')]
+        for version in links:
+            events = connection.execute('SELECT event FROM supplementary_resource_events WHERE version_id=%s ORDER BY created_at,id', [version[0]]).fetchall()
+            assert [e[0] for e in events] == (['created', 'qa', 'published', 'superseded'] if version[2] == 1 else ['revised', 'qa', 'published', 'withdrawn'])
+        klass = connection.execute('SELECT name,is_active FROM classes WHERE id=%s', [school['class']]).fetchone()
+        original_name = 'Synthetic class ' + school['label']
+        assert klass == (original_name + ' revised', True)
+        class_events = connection.execute("SELECT old_value,new_value FROM academic_identity_events WHERE table_name='classes' AND row_id=%s AND actor_id=%s AND operation='UPDATE' ORDER BY id",
+          [school['class'], teacher['id']]).fetchall()
+        assert class_events == [({'name': original_name}, {'name': original_name + ' revised'}),
+                                ({'is_active': True}, {'is_active': False}),
+                                ({'is_active': False}, {'is_active': True})]
+        enrollments = connection.execute('SELECT id,student_id,status FROM institutional_class_enrollments WHERE class_id=%s', [school['class']]).fetchall()
+        assert {(str(e),str(s),status) for e,s,status in enrollments} == {
+          (school['enrollment'],student['id'],'active'),(peer['enrollment'],peer['id'],'active')}
+        for table in ('institutional_invitations', 'institutional_join_codes'):
+            revocations = connection.execute('SELECT used_at IS NULL,revoked_at IS NOT NULL FROM '+table+' WHERE school_id=%s AND class_id=%s AND teacher_assignment_id=%s AND issued_by=%s',
+              [school['school'],school['class'],school['assignment'],teacher['id']]).fetchall()
+            assert revocations == [(True, True)]
+        assert connection.execute('SELECT count(*) FROM resource_assignments WHERE class_id=%s', [school['class']]).fetchone()[0] == 2
     return {'resourceAssignmentsCreated': 4, 'resourceRecipientBindingsVerified': 6,
-            'resourceAssignmentsCanceled': 2, 'resourceMaterialsWithdrawn': 2,
-            'privateResourceObjects': 2, 'tenantEvidenceBindingsVerified': True}
+            'resourceAssignmentsCanceled': 2, 'resourceMaterialsWithdrawn': 4,
+            'privateResourceObjects': 2, 'tenantEvidenceBindingsVerified': True,
+            'linkVersionsCreated': 4, 'linkPublicationTransitionsVerified': 2,
+            'classesRenamedArchivedAndReactivated': 2, 'localInvitationsIssuedAndRevoked': 2,
+            'oneUseCodesIssuedAndRevoked': 2, 'classHistoryPreserved': True}
 
 
 def verify_resource_storage(database, fixture):
     """Check real object paths, including a positive byte check before refusals."""
     stack = database.stack
     with database.connect() as connection:
-        objects = connection.execute('SELECT object_path,file_sha256,file_bytes FROM supplementary_resource_versions').fetchall()
+        objects = connection.execute("SELECT object_path,file_sha256,file_bytes FROM supplementary_resource_versions WHERE definition->>'format'='pdf'").fetchall()
     assert len(objects) == 2
     for object_path, digest, size in objects:
         status, data = request(stack['storage'], 'GET', '/object/authenticated/supplementary-materials/' + object_path, token=stack['serviceToken'])

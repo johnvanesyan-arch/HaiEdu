@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {expect} from '@playwright/test';
 import path from 'node:path';
+import {openTeacherClassTab} from './teacher-class-qa.mjs';
 
 // All responses and documents are real. These checks never supply UI/API data.
 async function visibleSignOut(page, role) {
@@ -77,6 +78,7 @@ export async function dashboardInteraction(page, account, school) {
     await expect(page.locator('#institutionalClassView')).toBeVisible();
     await expect(page.locator('#institutionalSelectedName')).toHaveText('Synthetic class '+account.school);
     await expect(page.locator('#teacherUnitFilter')).toContainText('Synthetic unit '+account.school);
+    await openTeacherClassTab(page,'students');
     await expect(page.locator('#roster')).toContainText('Synthetic '+account.school+' student');
   } else {
     await page.getByRole('button',{name:'Թարմացնել տվյալները',exact:true}).click();

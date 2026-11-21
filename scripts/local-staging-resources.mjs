@@ -1,10 +1,12 @@
-// Original pages and unchanged services in the owned local stack only.
+// Candidate teacher Library and real learner pages with unchanged services,
+// restricted to the owned local stack and fictional fixture identities.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {expect} from '@playwright/test';
 import {pdf} from '../tests/fixtures/synthetic-task-documents.mjs';
+import {runTeacherLibraryClassExtensions} from './teacher-library-class-journey.mjs';
 
 const teacherContext=s=>({assignmentId:s.assignment,curriculumReleaseId:s.release,unitId:s.unit});
 const studentContext=(s,a)=>({enrollmentId:a.enrollment??s.enrollment,curriculumReleaseId:s.release,unitId:s.unit});
@@ -16,7 +18,7 @@ export async function runResourceJourney({page,fixture,target,check,diagnostics}
   const positive=(r,label)=>{assert.equal(r.status,200,label+': '+(r.value?.error??r.status));return r.value;};
   const denied=(r,label)=>assert.ok([403,404].includes(r.status),label+': '+JSON.stringify(r));
   const body=(action,context,payload={})=>({action,context,payload});
-  const library=s=>target.frontendOrigin+'/resource-library.html?'+new URLSearchParams({assignment:s.assignment,release:s.release,unit:s.unit,intent:'assign'});
+  const library=s=>target.frontendOrigin+'/teacher.html?'+new URLSearchParams({view:'library',assignment:s.assignment,release:s.release,unit:s.unit,intent:'assign'});
   const work=()=>target.frontendOrigin+'/index.html?view=work';
   async function signin(account) {
     current=account;retainedToken=null;
@@ -98,7 +100,8 @@ export async function runResourceJourney({page,fixture,target,check,diagnostics}
     for(const s of fixture.schools) {
       await signin(actor(s,'teacher'));
       await page.goto(target.frontendOrigin+'/teacher.html?'+new URLSearchParams({view:'class',class:s.class,assignment:s.assignment,release:s.release,unit:s.unit}));
-      await page.locator('#teacherResourcesLink').click();await page.locator('[data-resource-new]').click();
+      await page.getByTestId('teacher-class-library').click();await page.locator('[data-resource-new]').click();
+      assert.equal(new URL(page.url()).searchParams.get('view'),'library','teacher Library stays in the teacher workspace');
       await page.locator('[data-resource-file]').setInputFiles({name:'synthetic-'+s.label+'.pdf',mimeType:'application/pdf',buffer:Buffer.from(pdf)});
       await expect(page.locator('[data-resource-file-status]')).toContainText('պատրաստ');
       await page.locator('[name=title]').fill('Synthetic '+s.label+' class reading');
@@ -187,6 +190,7 @@ export async function runResourceJourney({page,fixture,target,check,diagnostics}
       check(s.label+' student: withdrawal preserves task history but prevents both download routes');await signout();
     }
     assert.equal(diagnostics.filter(d=>d.pageError||d.status>=500).length,0,'resource journey script/service errors');
+    await runTeacherLibraryClassExtensions({page,fixture,target,check,diagnostics});
   } catch(error) {
     await page.screenshot({path:path.join(fixture.screenshotDir,'resources-failure.png'),fullPage:true}).catch(()=>{});
     let message=String(error.stack??error)+' '+JSON.stringify(diagnostics.slice(-50));

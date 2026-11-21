@@ -53,7 +53,7 @@ async function moreOpen(page) {
 
 test('teacher navigation preserves working destinations, one pilot disclosure, and readable compact/enlarged layouts',async t=>{
   const {page,errors,remote}=await fixture(t);
-  const destinations={home:'./teacher.html?view=home',classes:'./teacher.html?view=classes',review:'./teacher.html?view=review&queue=course',assign:'./teacher.html?view=assign',tasks:'./teacher.html?view=tasks',sent:'./teacher.html?view=sent',profile:'./teacher.html?view=profile',archive:'./teacher.html?view=archive',library:'./resource-library.html',guide:'./teacher-workflows.html'};
+  const destinations={home:'./teacher.html?view=home',classes:'./teacher.html?view=classes',review:'./teacher.html?view=review&queue=course',assign:'./teacher.html?view=assign',tasks:'./teacher.html?view=tasks',sent:'./teacher.html?view=sent',profile:'./teacher.html?view=profile',archive:'./teacher.html?view=archive',library:'./teacher.html?view=library',guide:'./teacher-workflows.html'};
   for(const [key,href] of Object.entries(destinations)){
     await expect(nav(page,key)).toHaveCount(1);
     await expect(nav(page,key)).toHaveAttribute('href',href);

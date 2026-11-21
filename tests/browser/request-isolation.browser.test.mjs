@@ -1,3 +1,4 @@
+import {openTeacherClassLegacyWorkflows} from '../../scripts/teacher-class-qa.mjs';
 import test,{before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import {chromium,expect} from '@playwright/test';
@@ -103,12 +104,14 @@ test('late join mutation response cannot verify or redirect a different account'
 test('teacher selector handoff still requests fresh authorized work and fails closed after revocation',async t=>{
  const {page,errors}=await teacherFixture(browser,t,{startUrl:'https://teacher.test/teacher.html?view=class&class=a&assignment=assignment-a&release=release-a&unit=unit-1'});
  await expect(page.locator('#teacherAssignWritingLink')).toHaveAttribute('href',/view=assign-writing/);
+ await openTeacherClassLegacyWorkflows(page,{timeout:5000});
  await page.evaluate(()=>window.__teacherFixture.denied.push('manage-writing-assignments'));await page.locator('#teacherAssignWritingLink').click();await expect(page.locator('[data-wa-read-retry]')).toBeVisible();
  await expect(page.locator('[data-wa-task]')).toHaveCount(0);await expect(page.locator('[data-wa-send]')).toHaveCount(0);assert.deepEqual(errors,[]);
 });
 test('teacher class-inline review reuses only selectors and freshly authorizes the exact work queue',async t=>{
  const {page,errors}=await teacherFixture(browser,t,{startUrl:'https://teacher.test/teacher.html?view=class&class=a&assignment=assignment-a&release=release-a&unit=unit-2'});
  await expect(page.locator('#teacherAssignWritingLink')).toHaveAttribute('href',/unit=unit-2/);
+ await openTeacherClassLegacyWorkflows(page,{timeout:5000});
  const before=await page.evaluate(()=>window.__teacherFixture.calls.length);
  await page.getByRole('button',{name:'Բացել գրավոր աշխատանքները',exact:true}).click();await page.waitForFunction(()=>window.__teacherFixture.queueStates.length===1);
  const calls=await page.evaluate(n=>window.__teacherFixture.calls.slice(n),before);
@@ -118,6 +121,7 @@ test('teacher class-inline review reuses only selectors and freshly authorizes t
 test('teacher token rotation prevents selector handoff and forces a fresh exact-context read',async t=>{
  const {page,errors}=await teacherFixture(browser,t,{startUrl:'https://teacher.test/teacher.html?view=class&class=a&assignment=assignment-a&release=release-a&unit=unit-1'});
  await expect(page.locator('#teacherAssignWritingLink')).toHaveAttribute('href',/view=assign-writing/);
+ await openTeacherClassLegacyWorkflows(page,{timeout:5000});
  const before=await page.evaluate(()=>{const s=window.__teacherFixture;s.listeners.forEach(fn=>fn('TOKEN_REFRESHED',{user:{id:s.actor},access_token:'new-synthetic'}));return s.calls.length;});
  await page.locator('#teacherAssignWritingLink').click();await expect(page.locator('[data-wa-body]')).toContainText('հրապարակված գրավոր առաջադրանք դեռ չկա');
  const calls=await page.evaluate(n=>window.__teacherFixture.calls.slice(n),before);assert.equal(calls.filter(c=>c.fn==='get-teacher-dashboard'&&c.body.readMode==='class').length,1);assert.equal(calls.filter(c=>c.fn==='manage-writing-assignments').length,1);assert.deepEqual(errors,[]);

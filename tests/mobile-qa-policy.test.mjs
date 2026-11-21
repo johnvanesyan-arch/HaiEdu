@@ -40,6 +40,19 @@ test('teacher guard permits only queue, existing response inspection and feedbac
   assert.equal(mobileReadAllowed({pathname:'/auth/v1/token',search:'?grant_type=refresh_token',method:'POST',role:'teacher'}),true);
   assert.equal(mobileReadAllowed({pathname:'/rest/v1/profiles',method:'PATCH',role:'teacher'}),false);
 });
+test('teacher class Assignments permits the scoped Sent list reads but never their write actions',()=>{
+  const context={assignmentId:uuid(30),curriculumReleaseId:uuid(31),unitId:uuid(32)};
+  const call=(fn,body,role='teacher')=>mobileReadAllowed({pathname:'/functions/v1/'+fn,method:'POST',body,role,contexts:[context]});
+  for(const [fn,action]of Object.entries({'manage-writing-assignments':'list','manage-resource-assignments':'list','manage-teacher-task-review':'deliveries'})){
+    const body={action,context,payload:{offset:0,...(action==='list'?{state:'current'}:{})}};
+    assert.equal(call(fn,body),true);
+    assert.equal(call(fn,body,'student'),false);
+    assert.equal(mobileReadAllowed({pathname:'/functions/v1/'+fn,method:'PATCH',body,role:'teacher',contexts:[context]}),false);
+    assert.equal(mobileReadAllowed({pathname:'/unexpected/functions/v1/'+fn,method:'POST',body,role:'teacher',contexts:[context]}),false);
+    assert.equal(call(fn,{...body,context:{...context,assignmentId:uuid(99)}}),false);
+    for(const action of ['assign','cancel','create','save','publish','open'])assert.equal(call(fn,{...body,action}),false);
+  }
+});
 test('failure receipt excludes credentials, raw errors, auth state, URLs and arbitrary fields', () => {
   const secret = 'Bearer secret-password-private-learner-name';
   const receipt = mobileReceipt({revision:secret,status:'failed',failedStage:secret,failureKind:secret,

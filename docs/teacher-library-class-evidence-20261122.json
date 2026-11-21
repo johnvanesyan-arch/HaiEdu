@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-22",
+  "timezone": "Asia/Yerevan",
+  "baseCommit": "6fb3c4e8508ca5e4537c7cc526757d3330f9e43a",
+  "buildId": "209b3794d63ae1d4e1c6fac7823b81a1774774703cd5d8cc2fb5d682a0aafb9b",
+  "scope": "Local source, synthetic Chromium and real-handler/PGlite checks; no connected provider or production attestation",
+  "unit": {
+    "total": 1923,
+    "passed": 1923,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browserFullRun": {
+    "total": 844,
+    "passed": 840,
+    "failed": 4,
+    "allFourCorrected": true,
+    "followups": {
+      "compiled": {
+        "passed": 2,
+        "failed": 0
+      },
+      "tabColor": {
+        "passed": 1,
+        "failed": 0,
+        "negativeControlFailedAsExpected": true
+      },
+      "review": {
+        "passed": 9,
+        "failed": 0
+      }
+    },
+    "cleanFullRerunClaimed": false
+  },
+  "visual": {
+    "finalCaptures": 66,
+    "pageErrors": 0,
+    "documentOverflow": 0,
+    "keyboardGroups": 12,
+    "widths": [
+      390,
+      768,
+      1280
+    ],
+    "rootTextPercent": [
+      100,
+      200
+    ],
+    "browserZoomTested": false,
+    "sharedGuideFollowupPassed": true
+  },
+  "connectedBackend": {
+    "localRun": false,
+    "exactHeadCIRequired": true,
+    "journey": "resource-assignments",
+    "providersSubstituted": false
+  },
+  "productionQA": "not run (paused by owner)",
+  "ownerUsabilityAcceptance": "not given",
+  "sourceSha256": {
+    "web/teacher.js": "1a96efc904ef98e9da96b69641955a42b14b9d8e598cf1b334f846e7c203dc33",
+    "web/teacher.html": "1c71874a33f1c73625d5855b7007f81a5354140d3cc1e3f33489dff61dbbd3b0",
+    "web/teacher-class-workspace.mjs": "13078abefb14c578a624a320bfebd56f4f0a7b2585b284462170f07e53c4e064",
+    "web/teacher-class-workspace.css": "0afeb9226ef5ce653d65d3bdde061c3ec5c566371a966def985603584c48d22a",
+    "web/teacher-library-workspace.mjs": "732d04b0efd406d68631f2586d163742bc2a766247538186b987899bd341ba4b",
+    "web/teacher-library.css": "a5d5287881980a4608af2111d456d7119aaeb91c8f351876e975e5ad5211afba",
+    "web/supplementary-resources.mjs": "3892787e5dac3a7ca196ea407bd6ab13d4acc6e0e440a9dd03667454587da665",
+    "web/supplementary-resources.css": "c4dcd7e42ffb880bf6c08227c246b0308e9c24a2d1d9c54137a8929655f77ecb",
+    "web/resource-assignments.mjs": "2f1cb40badf7c169e5dba31d4fa5ef9082c3309611af28cadec62f2b4adf349c",
+    "web/teacher-sent-work.mjs": "5abcee3a8c3cd16d42050af66a0fabd17531d7872f2e7646a57e7f02785090db",
+    "web/role-layout.js": "aef239b5aac182816482af6cd52fbdc1b86af01feaa6bcc861943fbb45ed609b",
+    "web/teacher-workspace-preview.mjs": "ce546d49f0795374b205e5b9658206e7357f77281462f2940ca0184620fb233e",
+    "scripts/teacher-library-class-journey.mjs": "fcd150f06d177e05f3daaf9ad45a9d31d576074454bf9accaab15485bc3547e2",
+    "scripts/local-staging-resources.mjs": "d6ccfa101ad54d57fdef6cc38fea247d2f9d44fc76102fdc4ef02f7ce663c624",
+    "tests/fixtures/staging_resources.py": "2816d8af26ff24ae54db4987e290214117a009198cd2433070c694e273733761"
+  },
+  "initialCI": {
+    "head": "6a7251e8cf574b7c19ffa7f1b268a9361edb615c",
+    "runId": 44948753458,
+    "unit": {
+      "passed": 1923,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "browser": {
+      "passed": 844,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "codeQL": "passed",
+    "institutionalConcurrency": "passed",
+    "backend": "failed at local email invitation: missing owned gateway Auth routes",
+    "aggregate": "failed",
+    "fixtureCorrection": {
+      "gatewayTargetChecksPassed": 13,
+      "previousGatewayNegativeControl": "failed as expected",
+      "productBackendChanged": false,
+      "exactHeadRerunRequired": true
+    }
+  }
+}

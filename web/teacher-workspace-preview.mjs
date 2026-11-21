@@ -58,7 +58,12 @@ root.addEventListener('click', event=>{
   if(!button) return;
   if(button.hasAttribute('data-preview-retry')) {scenario.value='ready';render();}
   if(button.hasAttribute('data-preview-reset')) {reviewed.clear();render();}
-  if(button.dataset.previewClass) {selected=classes.find(cls=>cls.id===button.dataset.previewClass);itemId=selected.work[0]?.id;location.hash='review';if(view()==='review')render();}
+  if(button.dataset.previewClass) {
+    selected=classes.find(cls=>cls.id===button.dataset.previewClass);itemId=selected.work[0]?.id;
+    // A changed hash owns the render through hashchange. Rendering immediately
+    // as well would replace a just-filled feedback form on that queued event.
+    if(view()==='review')render();else location.hash='review';
+  }
   if(button.dataset.previewItem) {itemId=button.dataset.previewItem;render();document.getElementById('previewFeedback')?.focus();}
 });
 root.addEventListener('input',event=>{

@@ -4,6 +4,7 @@ import {chromium,expect} from '@playwright/test';
 import {fixture} from '../fixtures/teacher-performance-browser.mjs';
 import {todayFixture} from '../fixtures/teacher-today-browser.mjs';
 import {openTeacherNavigation} from '../../scripts/teacher-navigation-qa.mjs';
+import {openTeacherClassLegacyWorkflows} from '../../scripts/teacher-class-qa.mjs';
 
 let browser;
 before(async()=>browser=await chromium.launch({headless:true}));
@@ -132,6 +133,7 @@ test('the existing class writing entry preserves its selected unit and reuses on
  await expect(page.locator('#teacherUnitFilter')).toHaveValue('release-a:unit-2');
  await expect.poll(async()=>new URL(await page.locator('#teacherAssignWritingLink').getAttribute('href'),page.url()).searchParams.get('unit')).toBe('unit-2');
  const before=(await calls(page)).filter(call=>call.fn==='get-teacher-dashboard'&&call.body.readMode==='class').length;
+ await openTeacherClassLegacyWorkflows(page,{timeout:5000});
  await page.locator('#teacherAssignWritingLink').click();await expect(page.locator('[data-wa-body]')).toBeVisible();
  await expect(page.locator('[data-review-context]')).toContainText('Բաժին 2');
  const url=new URL(page.url());assert.equal(url.searchParams.get('class'),'a');assert.equal(url.searchParams.get('assignment'),'assignment-a');assert.equal(url.searchParams.get('unit'),'unit-2');

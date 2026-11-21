@@ -44,7 +44,7 @@ function render(data) {
   };
   const klass={students:[data],name:'Synthetic class',selectedUnit:{unitTitleHy:'Synthetic unit'}};
   const scope=vm.createContext({...reporting,...skills,...provenance,...dates,escapeHtml,$,
-    dashboard:{institutionalTeacher:true},rosterQuery:'',openStudent:()=>{},shortSkillCode:x=>x,
+    dashboard:{institutionalTeacher:true},classWorkspace:null,rosterQuery:'',openStudent:()=>{},shortSkillCode:x=>x,
     reviewData:data,reviewClass:klass});
   vm.runInContext(rendererSource,scope);
   vm.runInContext('renderSchoolRoster(reviewClass); renderSchoolStudentPanel(reviewData,reviewClass,null,null);',scope);

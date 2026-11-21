@@ -1,5 +1,6 @@
 import {verifyTeacherToday} from './teacher-today-acceptance.mjs';
 import {openTeacherNavigation} from './teacher-navigation-qa.mjs';
+import {openTeacherClassMore,confirmTeacherClassAction} from './teacher-class-qa.mjs';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { chromium, expect as baseExpect } from '@playwright/test';
 import { validateFixture, roles, sides, runIsolation } from './sprint-14-isolation.mjs';
@@ -103,6 +104,7 @@ async function teacherUI(side, entry) {
   await expect(page.locator('#institutionalSelectedName')).toHaveText(entry.name);
   stage = `${side}: browser rename`;
   const renamed = `${entry.name}-renamed`;
+  await openTeacherClassMore(page);
   await page.locator('#institutionalRenameClassBtn').click();
   await page.locator('#institutionalRenameClassNameInput').fill(renamed);
   await page.locator('#institutionalRenameClassSaveBtn').click();
@@ -126,8 +128,9 @@ async function teacherUI(side, entry) {
   await page.locator('#classList .teacher-class-button').filter({ hasText: renamed }).click();
   await expect(page.locator('#institutionalSelectedName')).toHaveText(renamed);
   stage = `${side}: browser archive/reactivate`;
-  page.once('dialog', d => d.accept());
+  await openTeacherClassMore(page);
   await page.locator('#institutionalClassToggle').click();
+  await confirmTeacherClassAction(page);
   await expect(page.locator('#institutionalClassToggle')).toHaveText('Վերակտիվացնել դասարանը');
   entry.archived = true;
   check(`${side}: archive empty class through teacher UI`, true);
@@ -142,12 +145,15 @@ async function teacherUI(side, entry) {
   await archivedCard.click();
   await expect(page.locator('#institutionalSelectedName')).toHaveText(renamed);
   check(`${side}: archive search opens the exact run-created class`, true);
+  await openTeacherClassMore(page);
   await page.locator('#institutionalClassToggle').click();
+  await confirmTeacherClassAction(page);
   await expect(page.locator('#institutionalClassToggle')).toHaveText('Արխիվացնել դասարանը');
   entry.archived = false;
   check(`${side}: reactivate empty class through teacher UI`, true);
   stage = `${side}: mobile rename cancellation`;
   await page.setViewportSize({ width: 390, height: 844 });
+  await openTeacherClassMore(page);
   await page.locator('#institutionalRenameClassBtn').click();
   await expect(page.locator('#institutionalRenameClassNameInput')).toBeVisible();
   await page.locator('#institutionalRenameClassCancelBtn').click();
