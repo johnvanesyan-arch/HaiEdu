@@ -5,6 +5,7 @@ import {waitForRelease} from './wait-for-production-release.mjs';
 import {mobileSite as site, reportPath, mobilePreflight, mobileReadAllowed, mobileReceipt, closeOwnedSessions} from './mobile-qa-policy.mjs';
 import {mobileUnitLink} from './mobile-qa-navigation.mjs';
 import {mobileNavigationLayout} from './mobile-navigation-layout.mjs';
+import {openTeacherNavigation} from './teacher-navigation-qa.mjs';
 
 const expect = baseExpect.configure({timeout: 45000});
 const state = {revision: process.env.GITHUB_SHA, status: 'failed', checks: [], isolation: {}, cleanup: []};
@@ -132,7 +133,7 @@ try {
           await expect(page.locator('[data-today-time]')).toContainText('Ստուգված է՝');
           check(stage, true, dimensions); await layout(page, dimensions);
           stage = 'teacher-class';
-          await page.locator('.hm-role-nav a[href$="view=classes"]').click();
+          await openTeacherNavigation(page, 'classes');
           await page.locator('#classList .teacher-class-button').filter({hasText: className}).click();
           await expect(page.locator('#rosterAnalyticsCard')).toBeVisible();
           check(stage, true, dimensions); await layout(page, dimensions);

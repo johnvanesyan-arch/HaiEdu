@@ -26,6 +26,7 @@ let lastTeacherUrl=(window.location?.pathname??"")+(window.location?.search??"")
 function hasUnsavedWork(){return Boolean(disposeWriting.hasUnsaved?.()||disposeToday.hasUnsaved?.()||disposeReview.hasUnsaved?.());}
 function allowTeacherLeave(){if(disposeAssignments.canLeave&&!disposeAssignments.canLeave()){history.replaceState({},"",lastTeacherUrl);return false;}if(!hasUnsavedWork()||window.confirm("Չպահպանված գնահատականը չեղարկե՞լ։"))return true;history.replaceState({},"",lastTeacherUrl);return false;}
 let actorId = null;
+let verifiedTeacherActor = null;
 let teacherAuthGeneration = 0;
 let directoryPages = {};
 let directoryRequestVersion = 0;
@@ -96,7 +97,7 @@ const MAX_STUDENT_INVITE_BATCH = 20;
 const institutionalStudentEmailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TEACHER_VIEWS = new Set(["home", "profile", "classes", "archive", "create", "class", "review", "assign-writing"]);
 const TEACHER_VIEW_META = {
-  home: ["Ուսուցչի գլխավոր", "Ստուգման սպասող աշխատանքները և ձեր դասարանները։"],
+  home: ["Գլխավոր", ""],
   "assign-writing": ["Հանձնարարել գրավոր աշխատանք", "Ընտրեք առաջադրանքը, ստացողներին և հաստատեք ուղարկումը։"],
   review: ["Գրավորի ստուգում", "Ներկայացված աշխատանքներ, գնահատում և մեկնաբանություններ՝ ըստ դասարանի ու բաժնի։"],
   profile: ["Իմ պրոֆիլը", "Ցուցադրվող անունը և մուտքի պաշտպանված կարգավորումները։"],
@@ -134,14 +135,16 @@ function teacherViewUrl(view,clearToday=false) {
   if (view !== "class" && !(["review","assign-writing"].includes(view) && ["class","review","assign-writing"].includes(navigationSelection().view))) {
     ["class", "assignment", "release", "unit", "source", "state"].forEach((key) => url.searchParams.delete(key));
   }
-  if(clearToday||view!=="home")["todayWork","queueAssignment"].forEach(k=>url.searchParams.delete(k));
+  if(clearToday||!["home","review"].includes(view))["todayWork","queueAssignment"].forEach(k=>url.searchParams.delete(k));
+  if(view!=="review")["queue","taskKind"].forEach(k=>url.searchParams.delete(k));
   url.hash = "";
   return `${url.pathname}${url.search}`;
 }
 
 function renderTeacherView(view = navigationSelection().view,initialClass=null) {
   const selected = TEACHER_VIEWS.has(view) ? view : "home";
-  document.querySelectorAll("[data-teacher-view]").forEach((section) => {
+  if(document.body?.dataset)document.body.dataset.teacherView=selected;
+  document.querySelectorAll("#dashboardPanel [data-teacher-view]").forEach((section) => {
     section.classList.toggle("hidden", section.dataset.teacherView !== selected);
   });
   const [title, subtitle] = TEACHER_VIEW_META[selected];
@@ -152,17 +155,18 @@ function renderTeacherView(view = navigationSelection().view,initialClass=null) 
   window.scrollTo({ top: 0, behavior: "auto" });
   lastTeacherUrl=window.location.pathname+window.location.search;
   if(selected==="assign-writing"&&dashboard){disposeAssignments();const version=dashboardLoadVersion;const page=directoryPages[directoryKey(navigationSelection().source==="archive")];disposeAssignments=mountTeacherReview({root:$("teacherAssignWritingRoot"),supabase,actorId,readDashboard:dashboardRead,initialClass,assignmentMode:true,initialDirectory:page?{classes:page.items,directory:page}:null,isCurrent:()=>Boolean(dashboard)&&version===dashboardLoadVersion,onRoute:()=>{lastTeacherUrl=window.location.pathname+window.location.search;}});}
-  if(selected==="review"&&dashboard){disposeReview();const version=dashboardLoadVersion;const key=directoryKey(navigationSelection().source==="archive");const page=directoryPages[key];disposeReview=mountTeacherReview({root:$("teacherReviewRoot"),supabase,actorId,readDashboard:dashboardRead,initialClass,initialDirectory:page?{classes:page.items,directory:page}:null,isCurrent:()=>Boolean(dashboard)&&version===dashboardLoadVersion,onRoute:()=>{lastTeacherUrl=window.location.pathname+window.location.search;}});}
-  if(selected==="home"&&dashboard&&$("teacherToday")){disposeToday();const version=dashboardLoadVersion;disposeToday=mountTeacherToday({root:$("teacherToday"),supabase,actorId,isCurrent:()=>Boolean(dashboard)&&version===dashboardLoadVersion,initialResponse:todayBoot,onRoute:()=>{lastTeacherUrl=window.location.pathname+window.location.search;}});todayBoot=null;}
+  const courseQueue=selected==="review"&&new URLSearchParams(location.search).get('queue')==='course'&&dashboard?.institutionalTeacher===true;
+  if(selected==="review"&&dashboard&&!courseQueue){disposeReview();const version=dashboardLoadVersion;const key=directoryKey(navigationSelection().source==="archive");const page=directoryPages[key];disposeReview=mountTeacherReview({root:$("teacherReviewRoot"),supabase,actorId,readDashboard:dashboardRead,initialClass,initialDirectory:page?{classes:page.items,directory:page}:null,isCurrent:()=>Boolean(dashboard)&&version===dashboardLoadVersion,onRoute:()=>{lastTeacherUrl=window.location.pathname+window.location.search;}});}
+  if((selected==="home"||courseQueue)&&dashboard){disposeToday();const version=dashboardLoadVersion;disposeToday=mountTeacherToday({root:$(selected==="home"?"teacherToday":"teacherReviewRoot"),supabase,actorId,surface:selected==="home"?'home':'queue',institutionalTeacher:dashboard.institutionalTeacher===true,isCurrent:()=>Boolean(dashboard)&&version===dashboardLoadVersion,initialResponse:todayBoot,onNavigate:url=>navigateTeacherView('review',true,new URL(url,location.href)),onRoute:()=>{lastTeacherUrl=window.location.pathname+window.location.search;}});todayBoot=null;}
 }
 
-function navigateTeacherView(view, push = true) {
+function navigateTeacherView(view, push = true, destination = null) {
   if (!allowTeacherLeave()) return;
   const navigation=navigationSelection(),klass=selectedClass(),generation=teacherAuthGeneration,version=dashboardLoadVersion,actor=actorId;
   const initialClass=push&&navigation.view==='class'&&['review','assign-writing'].includes(view)&&classReadGenerations.get(klass)===generation
    ? classNavigationHandoff({actorId:actor,klass,institutionalTeacher:dashboard?.institutionalTeacher,isCurrent:()=>actor===actorId&&generation===teacherAuthGeneration&&version===dashboardLoadVersion}) : null;
   clearDetail();
-  const next = teacherViewUrl(view,push);
+  const next = destination ? destination.pathname+destination.search : push ? teacherViewUrl(view,true) : window.location.pathname+window.location.search;
   const current = `${window.location.pathname}${window.location.search}`;
   if (next !== current) window.history[push ? "pushState" : "replaceState"]({}, "", next);
   renderTeacherView(view,initialClass);
@@ -186,7 +190,7 @@ function syncNavigation(klass, push = false) {
     url.searchParams.delete("release");
     url.searchParams.delete("unit");
   }
-  ["todayWork","queueAssignment"].forEach(k=>url.searchParams.delete(k));
+  ["todayWork","queueAssignment","queue","taskKind"].forEach(k=>url.searchParams.delete(k));
   const next = `${url.pathname}${url.search}`;
   const current = `${window.location.pathname}${window.location.search}`;
   if (next !== current) window.history[push ? "pushState" : "replaceState"]({}, "", next);
@@ -241,18 +245,19 @@ function institutionalOptionKey(option) {
 }
 
 function renderInstitutionalClassCreator(data, institutional) {
-  $("teacherLegacyOnboarding").classList.toggle("hidden", institutional);
+  const hasClasses=(data.directory?.activeCount??data.classes?.filter(klass=>klass.isActive).length??0)>0;
+  $("teacherLegacyOnboarding").classList.toggle("hidden", institutional||hasClasses);
   $("createClassCard").classList.toggle("hidden", institutional);
-  $("institutionalTeacherNotice").classList.toggle("hidden", !institutional);
+  $("institutionalTeacherNotice").classList.toggle("hidden", !institutional||hasClasses);
   $("institutionalCreateCard").classList.toggle("hidden", !institutional);
 
   const shortcut = $("createClassShortcut");
   shortcut.classList.remove("hidden");
   shortcut.href = "?view=create";
 
-  if (institutional) $("teacherWelcomeText").textContent = data.directory?.activeCount===0
+  $("teacherWelcomeText").textContent = !hasClasses && institutional
     ? "Ստեղծեք դասարան ձեր հասանելի դպրոցի, ուսումնական տարվա և առարկայի շրջանակում։"
-    : "";
+    : !hasClasses ? "Սկսեք դասարանի ստեղծումից, տվեք աշակերտներին միանալու կոդը, ապա հետևեք նրանց առաջընթացին այստեղից։" : "";
   if (!institutional) return;
   const options = Array.isArray(data.institutionalOptions) ? data.institutionalOptions : [];
   const select = $("institutionalClassOption");
@@ -291,11 +296,19 @@ async function signOut() {
 function showDashboardReadFailure(message) {
   clearDetail(); dashboard=null;
   $("teacherLoading")?.classList.add("hidden");
-  $("dashboardPanel").classList.add("hidden");
-  $("authPanel").classList.remove("hidden");
-  $("signOutBtn").classList.add("hidden");
-  setMessage("authMessage", message, true);
-  $("teacherDashboardRetry").classList.remove("hidden");
+  const verified=Boolean(verifiedTeacherActor&&verifiedTeacherActor===actorId);
+  $("dashboardPanel").classList.toggle("hidden",!verified);
+  $("authPanel").classList.toggle("hidden",verified);
+  $("signOutBtn").classList.toggle("hidden",!verified);
+  $("teacherReadError").classList.toggle("hidden",!verified);
+  if(verified){
+    document.querySelectorAll('#dashboardPanel [data-teacher-view]').forEach(section=>section.classList.add('hidden'));
+    setMessage("teacherReadErrorMessage",message,true);
+  }else{
+    $("teacherSignInLink").classList.add("hidden");
+    setMessage("authMessage",message,true);
+    $("teacherDashboardRetry").classList.remove("hidden");
+  }
 }
 async function loadDashboard(sessionOverride = null) {
   if (!sessionOverride && !allowTeacherLeave()) return;
@@ -310,12 +323,14 @@ async function loadDashboard(sessionOverride = null) {
 }
 async function readTeacherDashboard(sessionOverride = null) {
   const version = ++dashboardLoadVersion;
+  verifiedTeacherActor=null;
   clearDetail();
   directoryRequestVersion++;
   directoryPages={};
   $("dashboardPanel").classList.add("hidden");
   $("teacherLoading")?.classList.remove("hidden");
   $("teacherDashboardRetry")?.classList.add("hidden");
+  $("teacherReadError").classList.add("hidden");
   setMessage("authMessage", "");
   let sessionData;
   let startup=null;
@@ -327,6 +342,8 @@ async function readTeacherDashboard(sessionOverride = null) {
     if (sessionError || !sessionData?.session?.user) {
       $("teacherLoading")?.classList.add("hidden");
       $("authPanel").classList.remove("hidden");
+      $("teacherSignInLink").classList.toggle("hidden",Boolean(sessionError));
+      if(sessionError){setMessage("authMessage","Չհաջողվեց ստուգել մուտքի տվյալները։ Փորձեք կրկին։",true);$("teacherDashboardRetry").classList.remove("hidden");}
       return;
     }
     startup=window.__haieduTeacherHomeStartup?.claim(sessionData.session)??null;
@@ -353,11 +370,13 @@ async function readTeacherDashboard(sessionOverride = null) {
     if (version !== dashboardLoadVersion) return;
     $("teacherLoading")?.classList.add("hidden");
     $("authPanel").classList.remove("hidden");
+    $("teacherSignInLink").classList.add("hidden");
     setMessage("authMessage", (rateLimitMessage(rateError) ?? ("Չհաջողվեց ստուգել հաշվի դերը։ Փորձեք կրկին։")), true);
     $("teacherDashboardRetry")?.classList.remove("hidden");
     return;
   }
   actorId=sessionData.session.user.id;
+  verifiedTeacherActor=actorId;
   setMessage("classMessage", "");
   const navigation = navigationSelection();
   if (navigation.classId) selectedClassId = navigation.classId;
@@ -365,16 +384,12 @@ async function readTeacherDashboard(sessionOverride = null) {
   const body=navigation.view==="class" && (navigation.classId||navigation.selection)
     ? {readMode:"class",...(navigation.classId?{classId:navigation.classId}:{}),...(navigation.selection?{selection:navigation.selection}:{})}
     : {readMode:"directory",archive:navigation.view==="archive" || (["review","assign-writing"].includes(navigation.view)&&navigation.source==="archive")};
-  const home=navigation.view==="home"&&Boolean($("teacherToday"));
+  const home=(navigation.view==="home"&&Boolean($("teacherToday")))||(navigation.view==="review"&&new URLSearchParams(location.search).get('queue')==='course');
   if(home)body.workspace=todayRequest(actorId);
   const {data:loaded,error}=(await startup?.dashboard(body))??await dashboardRead(body);
   if (version !== dashboardLoadVersion) return;
   if (error) {
-    $("teacherLoading")?.classList.add("hidden");
-    $("dashboardPanel").classList.add("hidden");
-    $("authPanel").classList.remove("hidden");
-    $("teacherDashboardRetry")?.classList.remove("hidden");
-    return setMessage("authMessage", (rateLimitMessage(error) ?? (friendlyError(error, "Չհաջողվեց բեռնել ուսուցչի աշխատասեղանը։"))), true);
+    return showDashboardReadFailure(rateLimitMessage(error) ?? friendlyError(error,"Չհաջողվեց բեռնել ուսուցչի աշխատասեղանը։"));
   }
 
   const {workspace,workspaceError,...data}=loaded;
@@ -397,13 +412,6 @@ async function readTeacherDashboard(sessionOverride = null) {
   $("teacherEmail").value = sessionData.session?.user?.email ?? "";
 
   const classes = Array.isArray(data.classes) ? data.classes : [];
-  $("classCount").textContent = data.directory?.activeCount ?? (institutional ? "—" : classes.filter(klass=>klass.isActive).length);
-  $("studentCount").textContent = dashboard.directoryMode ? "—" : data.totals?.students ?? 0;
-  $("supportCount").textContent = dashboard.directoryMode ? "—" : data.totals?.studentsNeedingSupport ?? 0;
-  $("studentCountScope").textContent=dashboard.directoryMode?"Տվյալները՝ դասարանի էջում":"բոլոր դասարաններում";
-  $("supportCountScope").textContent=dashboard.directoryMode?"Տվյալները՝ դասարանի էջում":"աջակցության կարիք ունեցող աշակերտ";
-
-  $("summaryCards").classList.toggle("hidden",dashboard.directoryMode);
   renderClassList();
   const selected = classes.find((klass) => klass.id === selectedClassId)
     ?? classes.find((klass) => klass.isActive)
@@ -1568,7 +1576,7 @@ document.addEventListener("click", (event) => {
   const view = url.searchParams.get("view");
   if (!TEACHER_VIEWS.has(view) || view === "class") return;
   event.preventDefault();
-  navigateTeacherView(view, true);
+  navigateTeacherView(view, true, url);
 });
 
 window.addEventListener("popstate", () => {
@@ -1581,6 +1589,7 @@ window.addEventListener("popstate", () => {
 });
 $("teacherClassRetry").addEventListener("click",()=>retryClass());
 $("teacherDashboardRetry").addEventListener("click",()=>loadDashboard());
+$("teacherReadErrorRetry").addEventListener("click",()=>loadDashboard());
 $("classesLoadMore").addEventListener("click",()=>loadDirectory(false,{more:true}));
 $("archiveLoadMore").addEventListener("click",()=>loadDirectory(true,{more:true,search:$("archiveServerQuery").value.trim()}));
 $("classesRetry").addEventListener("click",()=>loadDirectory(false));
@@ -1613,12 +1622,14 @@ supabase.auth.onAuthStateChange((event, session) => {
     selectedClassId=null;selectedAssignmentId=null;
     dashboardLoadVersion++;
     clearDetail(); directoryRequestVersion++; directoryPages={}; pendingReads.clear();
-    dashboardBootstrapPromise=null; actorId=null;
+    dashboardBootstrapPromise=null; actorId=null; verifiedTeacherActor=null;
     disposeWriting(); disposeWriting = () => {};
     closeDrawer();
     dashboard = null;
     $("dashboardPanel").classList.add("hidden");
     $("authPanel").classList.remove("hidden");
+    $("teacherSignInLink").classList.remove("hidden");
+    $("teacherReadError").classList.add("hidden");
     $("signOutBtn").classList.add("hidden");
     $("teacherLoading")?.classList.add("hidden");
     if(session?.user && event!=="SIGNED_OUT")void bootstrapTeacherDashboard(session);

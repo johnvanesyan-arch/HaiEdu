@@ -223,3 +223,68 @@ body[data-role-workspace] .class-archive-toggle input[type="checkbox"] {
 body[data-role-workspace] .school-analytics-filters > button {
   flex: 0 0 auto; min-width: max-content;
 }
+
+/* Approved teacher shell. Other staff roles retain their existing navigation. */
+body[data-role-workspace="teacher"] .hm-teacher-navigation {
+  position: fixed; inset: 0 auto 0 0; width: var(--hm-sidebar-width);
+  display: flex; flex-direction: column; align-items: stretch; gap: .75rem;
+  padding: 1.25rem .75rem; overflow-y: auto; border-right: 1px solid var(--hm-line);
+}
+body[data-role-workspace="teacher"] .hm-teacher-nav-header { display: grid; gap: .75rem; min-width: 0; }
+body[data-role-workspace="teacher"] .hm-teacher-navigation .hm-role-brand { min-height: 44px; display:flex; align-items:center; padding: 0 .5rem 1rem; }
+body[data-role-workspace="teacher"] .hm-teacher-navigation .hm-workspace-label { display:block; margin:0 .5rem; font-size:.75rem; letter-spacing:0; white-space:normal; }
+body[data-role-workspace="teacher"] .hm-teacher-navigation .hm-role-nav { display:flex; flex:1; flex-direction:column; gap:.25rem; overflow:visible; min-height:auto; white-space:normal; padding:4px; }
+body[data-role-workspace="teacher"] :is(.hm-teacher-primary,.hm-teacher-secondary) { display:grid; gap:.25rem; min-width:0; }
+body[data-role-workspace="teacher"] .hm-teacher-more-panel { display:flex; flex:1; flex-direction:column; gap:.75rem; min-width:0; }
+body[data-role-workspace="teacher"] .hm-teacher-navigation :is(a,button,summary) { min-height:44px; max-width:100%; }
+body[data-role-workspace="teacher"] .hm-teacher-navigation .hm-role-nav a { padding:.625rem .5rem; font-size:.9375rem; flex:none; }
+body[data-role-workspace="teacher"] .hm-teacher-navigation .hm-role-foot { display:grid; gap:.5rem; margin-top:auto; padding:.75rem .5rem 0; }
+body[data-role-workspace="teacher"] .hm-teacher-navigation .hm-role-foot > a { display:flex; }
+body[data-role-workspace="teacher"] .hm-teacher-navigation .hm-role-foot > span { display:block; }
+body[data-role-workspace="teacher"] .hm-teacher-navigation .teacher-pilot-notice { margin:0; padding:.5rem; font-size:.75rem; overflow-wrap:normal; }
+body[data-role-workspace="teacher"] .hm-teacher-navigation .teacher-pilot-notice summary { display:list-item; padding:.25rem 0; cursor:pointer; }
+body[data-role-workspace="teacher"] .hm-teacher-navigation .teacher-pilot-notice p { margin:.5rem 0 0; }
+body[data-role-workspace="teacher"] .hm-teacher-navigation .hm-sidebar-signout { width:100%; text-align:left; }
+body[data-role-workspace="teacher"] .hm-teacher-navigation [hidden] { display:none!important; }
+body.hm-teacher-shell > main { margin-left:var(--hm-sidebar-width); }
+body.hm-teacher-shell .teacher-topbar { background:transparent; border:0; box-shadow:none; border-radius:0; padding:0; }
+body[data-role-workspace="teacher"] .hm-teacher-compact {
+  position:static; width:100%; padding:.625rem .75rem; border-right:0; border-bottom:1px solid var(--hm-line); overflow:visible;
+}
+body[data-role-workspace="teacher"] .hm-teacher-compact .hm-teacher-nav-header { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1rem; }
+body[data-role-workspace="teacher"] .hm-teacher-compact .hm-role-brand { border:0; padding:0; }
+body[data-role-workspace="teacher"] .hm-teacher-compact .hm-role-brand img { width:7.5rem; }
+body[data-role-workspace="teacher"] .hm-teacher-compact .hm-role-nav { padding:0; }
+body[data-role-workspace="teacher"] .hm-teacher-compact .hm-teacher-primary {
+  position:fixed; inset:auto 0 0; z-index:42; display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0; padding:.25rem .25rem calc(.25rem + env(safe-area-inset-bottom,0px)); background:var(--hm-surface); border-top:1px solid var(--hm-line);
+}
+body[data-role-workspace="teacher"] .hm-teacher-compact .hm-teacher-primary :is(a,button) {
+  display:flex; justify-content:center; align-items:center; text-align:center; min-width:0; min-height:3.5rem; padding:.375rem .125rem;
+  font-size:.75rem; line-height:1.4; white-space:normal; overflow-wrap:normal; font-weight:650; border:0; border-radius:.5rem; color:var(--hm-muted); background:transparent;
+}
+body[data-role-workspace="teacher"] .hm-teacher-compact .hm-teacher-primary :is(a[aria-current="page"],.hm-teacher-more-current,button[aria-expanded="true"]) { background:var(--hm-soft); color:var(--hm-blue); }
+body[data-role-workspace="teacher"] .hm-teacher-compact .hm-teacher-more-panel {
+  position:fixed; z-index:41; inset:auto .5rem calc(4.25rem + env(safe-area-inset-bottom,0px));
+  max-height:calc(100dvh - 9rem); overflow-y:auto; overscroll-behavior:contain; padding:.75rem;
+  border:1px solid var(--hm-line); border-radius:.75rem; background:var(--hm-surface); box-shadow:0 8px 24px #203a5920;
+}
+body[data-role-workspace="teacher"] .hm-teacher-compact .hm-teacher-more-panel .hm-role-foot { margin-top:0; padding-inline:0; }
+body.hm-teacher-compact-shell > main { margin-left:0; padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px)); }
+/* At narrow widths or enlarged text the menu occupies normal flow, so a tall
+   fixed strip cannot cover the lesson, the disclosure or its focused controls. */
+body[data-role-workspace="teacher"] .hm-teacher-reflow .hm-teacher-primary { position:static; grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr)); padding:.25rem 0; border:0; gap:.25rem; }
+body[data-role-workspace="teacher"] .hm-teacher-reflow .hm-teacher-primary :is(a,button) { justify-content:flex-start; text-align:left; padding:.5rem; }
+body[data-role-workspace="teacher"] .hm-teacher-reflow .hm-teacher-more-panel { position:static; max-height:none; overflow:visible; box-shadow:none; padding:.5rem; }
+body.hm-teacher-reflow-shell > main { padding-bottom:2rem; }
+
+/* Keep the compact menu clear of browser-driven keyboard focus scrolling. */
+html:has(> body.hm-teacher-compact-shell:not(.hm-teacher-reflow-shell)) {
+  scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+}
+body[data-role-workspace="teacher"] .hm-teacher-compact .hm-teacher-primary button.hm-teacher-more.ghost {
+  border: 0; color: var(--hm-muted); background: var(--hm-surface);
+}
+body[data-role-workspace="teacher"] .hm-teacher-compact .hm-teacher-primary button.hm-teacher-more.ghost:is(:hover, :focus-visible, [aria-expanded="true"], .hm-teacher-more-current) {
+  color: var(--hm-blue); background: var(--hm-soft);
+}

@@ -43,9 +43,9 @@ try{
    check(s+': designated review tuple configured',Boolean(scope?.classId&&scope?.teacherAssignmentId&&scope?.curriculumReleaseId&&scope?.unitId));
    const reviewUrl=new URL('https://www.haiedu.am/teacher');for(const [k,v]of Object.entries({view:'review',class:scope.classId,assignment:scope.teacherAssignmentId,release:scope.curriculumReleaseId,unit:scope.unitId,state:'reviewed'}))reviewUrl.searchParams.set(k,v);
    await p.goto(reviewUrl.href);await p.locator('[data-writing-state="reviewed"][aria-pressed="true"]').waitFor({timeout:30000});
-   check(s+': permanent review sidebar selected',await p.locator('.hm-role-nav [aria-current="page"]').innerText()==='Գրավորի ստուգում');
+   check(s+': review navigation selected',await p.getByTestId('teacher-nav-review').filter({visible:true}).getAttribute('aria-current')==='page');
    check(s+': exact review tuple retained',new URL(p.url()).searchParams.get('unit')===scope.unitId&&new URL(p.url()).searchParams.get('assignment')===scope.teacherAssignmentId);
-   check(s+': obsolete specimen link absent',await p.locator('.hm-role-foot a[href="./teacher-workspace-preview.html"]').count()===0);
+   check(s+': obsolete specimen link absent',await p.locator('a[href="./teacher-workspace-preview.html"]').count()===0);
    for(const state of ['submitted','changes_requested','reviewed','all']){await p.locator('[data-writing-state="'+state+'"]').click();await p.locator('[data-writing-state="'+state+'"][aria-pressed="true"]').waitFor();check(s+': real '+state+' queue accessible',new URL(p.url()).searchParams.get('state')===state);}
    await mkdir('qa-results',{recursive:true});await p.screenshot({path:'qa-results/teacher-review-'+s+'.png',fullPage:true});
    check(s+': native read has no write attempt or page error',blocked===0&&errors===0);check(s+': native narrow layout',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

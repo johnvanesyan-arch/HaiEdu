@@ -92,6 +92,7 @@ async function openTeacherPage(profile, profileError = null) {
   const getElement = (id) => {
     if (!elements.has(id)) elements.set(id, { textContent: '', style: {}, querySelector(){return {};},replaceChildren(){},setAttribute(){},removeAttribute(){}, classList: {
       values: new Set(), add(value) { this.values.add(value); }, remove(value) { this.values.delete(value); },
+      toggle(value, force) { const enabled = force ?? !this.values.has(value); if (enabled) this.values.add(value); else this.values.delete(value); return enabled; },
     } });
     return elements.get(id);
   };
@@ -106,7 +107,7 @@ async function openTeacherPage(profile, profileError = null) {
     // This import-stripping VM checks routing, not DOM focus. Native Chromium
     // keyboard-focus cases exercise the actual drawer controller separately.
     createModalFocus:()=>({open(){},close(){}}),
-    todayRequest:()=>({recent:[]}),escapeHtml,teacherDate,teacherDateTime,roleDestination, document: { getElementById: getElement }, window: { location: { replace: (url) => redirects.push(url) } }, console, clearTimeout },rateFeedbackBindings));
+    todayRequest:()=>({recent:[]}),escapeHtml,teacherDate,teacherDateTime,roleDestination, document: { getElementById: getElement, querySelectorAll:()=>[] }, window: { location: { replace: (url) => redirects.push(url) } }, console, clearTimeout },rateFeedbackBindings));
   vm.runInContext(source, context);
   await vm.runInContext('loadDashboard()', context);
   return { calls, workspaceCalls, redirects, hidden: getElement('dashboardPanel').classList.values.has('hidden') };

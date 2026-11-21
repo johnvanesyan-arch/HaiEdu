@@ -618,7 +618,10 @@ test('Progress folds the explanations and shows the baseline in its banner',asyn
 // 16.5B review, Phase 5 (D1, D3): one size per heading level, four corner sizes, three weights.
 const studentScale=()=>(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'};const all=s=>[...document.querySelectorAll(s)].filter(vis);
 const sizes=s=>[...new Set(all(s).map(e=>getComputedStyle(e).fontSize))];
-const radii=[...new Set([...document.querySelectorAll('body *')].filter(vis).map(e=>getComputedStyle(e).borderTopLeftRadius).filter(r=>r!=='0px'))];
+// The surface palette belongs to authored UI. Native radio appearance is
+// browser-owned (Chromium versions report either 0px or 50% for its circle).
+const nativeRadio=e=>e.matches('input[type=radio]')&&['auto','radio'].includes(getComputedStyle(e).appearance);
+const radii=[...new Set([...document.querySelectorAll('body *')].filter(e=>vis(e)&&!nativeRadio(e)).map(e=>getComputedStyle(e).borderTopLeftRadius).filter(r=>r!=='0px'))];
 const weights=[...new Set([...document.querySelectorAll('body *')].filter(e=>vis(e)&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).map(e=>getComputedStyle(e).fontWeight))];
 return {h1:sizes('main.shell > .topbar h1'),h2:sizes(':is(#multiSubjectHome,#courseContent,#learningPlayer) h2:not(.course-history-section > h2):not(#studentPathTitle,#studentFeedbackTitle)'),
  card:sizes(':is(#multiSubjectHome,#courseContent,#learningPlayer) h3, #studentPathTitle, #studentFeedbackTitle'),radii,weights};})();
@@ -636,6 +639,14 @@ test('course tabs and the player use one size per heading level, four corner siz
     const {page,errors}=await fixture(t,{width,height:900,active:false,player:true,contextIndex:1});await page.locator('#learningPlayer form').waitFor();
     const s=await page.evaluate(studentScale);
     assert.deepEqual(s.radii.filter(r=>!allowedRadii.includes(r)),[],width+' player');assert.deepEqual(s.weights.filter(w=>!['400','600','700'].includes(w)),[],width+' player');
+    const radios=page.getByRole('radio');await expect(radios).toHaveCount(2);
+    for(const radio of await radios.all()){
+      await expect(radio).toBeVisible();
+      const metrics=await radio.evaluate(e=>{const r=e.getBoundingClientRect();return {appearance:getComputedStyle(e).appearance,width:r.width,height:r.height};});
+      assert.ok(['auto','radio'].includes(metrics.appearance)&&metrics.width>=16&&metrics.height>=16,JSON.stringify(metrics));
+      await radio.focus();await expect(radio).toBeFocused();await page.keyboard.press('Space');await expect(radio).toBeChecked();
+    }
+    await expect(radios.first()).not.toBeChecked();await expect(radios.last()).toBeChecked();
     assert.deepEqual(errors,[]);
   }
 });

@@ -34,6 +34,7 @@ on:
       - web/written-work.css
       - scripts/teacher-today-acceptance.mjs
       - scripts/sprint-14-actions.mjs
+      - scripts/teacher-navigation-qa.mjs
       - scripts/sprint-14-action-guards.mjs
       - scripts/sprint-14-isolation.mjs
       - scripts/qa-request-diagnostics.mjs

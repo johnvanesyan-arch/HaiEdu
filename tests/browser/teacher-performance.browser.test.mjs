@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import {chromium,expect} from '@playwright/test';
 import {mkdir} from 'node:fs/promises';
 import {fixture} from '../fixtures/teacher-performance-browser.mjs';
+import {openTeacherNavigation} from '../../scripts/teacher-navigation-qa.mjs';
 let browser;before(async()=>browser=await chromium.launch({headless:true}));after(async()=>browser?.close());
 const calls=page=>page.evaluate(()=>window.__teacherFixture.calls);
-const nav=(page,v)=>page.locator('.hm-role-nav a[href$="view='+v+'"]').click();
+const nav=openTeacherNavigation;
 for(const archives of [1,1000])test(`home discovery and loaded navigation avoid detail/invitation reads with ${archives} archives`,async t=>{
- const {page,errors}=await fixture(browser,t,{archives});let c=await calls(page);assert.equal(c.filter(r=>r.fn==='get-teacher-dashboard').length,1);assert.equal(c.find(r=>r.fn==='get-teacher-dashboard').body.readMode,'directory');await expect(page.locator('#supportCount')).toHaveText('—');
+ const {page,errors}=await fixture(browser,t,{archives});let c=await calls(page);assert.equal(c.filter(r=>r.fn==='get-teacher-dashboard').length,1);assert.equal(c.find(r=>r.fn==='get-teacher-dashboard').body.readMode,'directory');await expect(page.locator('#supportCount')).toHaveCount(0);await expect(page.locator('[data-today-summary]')).toContainText('0 դասընթացի գրավոր');
  await nav(page,'classes');await expect(page.locator('#classList .teacher-class-button')).toHaveCount(2);await nav(page,'home');await nav(page,'classes');assert.equal((await calls(page)).filter(r=>r.fn==='get-teacher-dashboard').length,1);
  await page.locator('#classList .teacher-class-button').first().click();await expect(page.locator('#rosterAnalyticsCard')).toBeVisible();c=await calls(page);assert.equal(c.filter(r=>r.body.readMode==='class').length,1);assert.equal(c.filter(r=>r.fn==='manage-student-invitation').length,0);
  await page.locator('#institutionalInvitationHistory summary').click();await expect.poll(async()=>(await calls(page)).filter(r=>r.fn==='manage-student-invitation').length).toBe(1);assert.deepEqual(errors,[]);
@@ -31,8 +32,8 @@ test('leaving an archive search cancels its debounce and ignores an already pend
 });
 
 test('initial directory failure offers a retry without another sign-in',async t=>{
- const {page,errors}=await fixture(browser,t,{initialFailure:true});await expect(page.locator('#teacherLoading')).toBeHidden();await expect(page.locator('#dashboardPanel')).toBeHidden();
- await page.evaluate(()=>window.__teacherFixture.fail=[]);await page.locator('#teacherDashboardRetry').click();await expect(page.locator('#dashboardPanel')).toBeVisible();await expect(page.locator('#teacherDashboardRetry')).toBeHidden();assert.equal((await calls(page)).filter(r=>r.fn==='get-teacher-dashboard').length,2);assert.deepEqual(errors,[]);
+ const {page,errors}=await fixture(browser,t,{initialFailure:true});await expect(page.locator('#teacherLoading')).toBeHidden();await expect(page.locator('#authPanel')).toBeHidden();await expect(page.locator('#teacherReadError')).toBeVisible();await expect(page.locator('#teacherHomeView')).toBeHidden();
+ await page.evaluate(()=>window.__teacherFixture.fail=[]);await page.locator('#teacherReadErrorRetry').click();await expect(page.locator('#teacherHomeView')).toBeVisible();await expect(page.locator('#teacherReadError')).toBeHidden();assert.equal((await calls(page)).filter(r=>r.fn==='get-teacher-dashboard').length,2);assert.deepEqual(errors,[]);
 });
 
 test('library, resource assignment and writing review have separate context-scoped entry points without eager review reads',async t=>{
@@ -62,7 +63,9 @@ test('teacher workflow cards reflow at narrow and enlarged text sizes without lo
 
 test('a malformed dashboard reply is a retryable unknown state and cannot create an unhandled error or false counts',async t=>{
  const {page,errors}=await fixture(browser,t);await page.evaluate(()=>window.__teacherFixture.badDashboard=true);
- await page.locator('#refreshBtn').click();await expect(page.locator('#teacherDashboardRetry')).toBeVisible();await expect(page.locator('#dashboardPanel')).toBeHidden();
- await page.evaluate(()=>window.__teacherFixture.badDashboard=false);await page.locator('#teacherDashboardRetry').click();await expect(page.locator('#dashboardPanel')).toBeVisible();
+ // Exercise the retained full-dashboard refresh handler; the visible Home
+ // refresh now requests only the lightweight workspace, not this response.
+ await page.locator('#refreshBtn').evaluate(e=>e.click());await expect(page.locator('#teacherReadErrorRetry')).toBeVisible();await expect(page.locator('#authPanel')).toBeHidden();await expect(page.locator('#teacherHomeView')).toBeHidden();await expect(page.locator('[data-today-summary]')).toHaveCount(0);
+ await page.evaluate(()=>window.__teacherFixture.badDashboard=false);await page.locator('#teacherReadErrorRetry').click();await expect(page.locator('#teacherHomeView')).toBeVisible();await expect(page.locator('#teacherReadError')).toBeHidden();
  assert.deepEqual(errors,[]);
 });

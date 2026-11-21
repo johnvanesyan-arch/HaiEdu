@@ -1,4 +1,5 @@
 import {readFile,mkdir} from 'node:fs/promises';
+import {openTeacherNavigation} from './teacher-navigation-qa.mjs';
 const writingFixtures=JSON.parse(await readFile(new URL('../docs/qa/additional-programme-fixtures.json',import.meta.url),'utf8')).contexts;
 const sameTuple=(a,b)=>a&&b&&Object.keys(a).length===Object.keys(b).length&&Object.entries(a).every(([k,v])=>b[k]===v);
 export async function retainUsabilityReadFailure(report,page,side,role,phase,error){
@@ -49,7 +50,7 @@ export function createUsabilityReads({fixture,roles,sides,request,browserContext
     await p.goto('https://www.haiedu.am/teacher?'+new URLSearchParams({view:'review',class:f.classId,assignment:f.teacherAssignmentId,release:f.curriculumReleaseId,unit:f.unitId,state:'reviewed'}));await p.locator('[data-writing-state="reviewed"][aria-pressed="true"]').waitFor();
     teacherPhase='open-existing-feedback';if(existing){await p.locator('[data-writing-open="'+existing+'"]').click();await p.locator('[data-writing-feedback]').waitFor();check(side+': teacher and learner open the same existing reviewed response',await p.locator('.written-score').count()>0);}
     report.writingReceiptCoverage.push({side,existingReviewedResponse:Boolean(existing),productionWritingMutation:false});
-    teacherPhase='open-archive';await p.locator('.hm-role-nav a[href="./teacher.html?view=archive"]').click();await p.locator('#archiveServerQuery').waitFor();check(side+': archive remains separate and searchable',await p.locator('#teacherArchiveView').isVisible()&&!await p.locator('#teacherReviewView').isVisible());
+    teacherPhase='open-archive';await openTeacherNavigation(p,'archive');await p.locator('#archiveServerQuery').waitFor();check(side+': archive remains separate and searchable',await p.locator('#teacherArchiveView').isVisible()&&!await p.locator('#teacherReviewView').isVisible());
    }catch(error){await retainUsabilityReadFailure(report,teacherPage,side,'teacher',teacherPhase,error);throw error;}finally{await tc.close();}
   }
   for(const side of sides)for(const role of roles){

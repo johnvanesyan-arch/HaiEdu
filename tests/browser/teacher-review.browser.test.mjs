@@ -3,14 +3,17 @@ import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {chromium,expect} from '@playwright/test';
 import {fixture} from '../fixtures/teacher-performance-browser.mjs';
+import {openTeacherNavigation} from '../../scripts/teacher-navigation-qa.mjs';
 let browser;before(async()=>browser=await chromium.launch({headless:true}));after(async()=>browser?.close());
-const nav=(p,v)=>p.locator(`.hm-role-nav a[href="./teacher.html?view=${v}"]`).click();
+// This suite covers the retained class/unit picker route. The main Review
+// menu now opens the cross-class course queue, covered by teacher-today tests.
+const nav=(p,v)=>v==='review'?p.goto(new URL('/teacher.html?view=review',p.url()).href):openTeacherNavigation(p,v==='assign-writing'?'assign':v);
 const ready=p=>expect(p.locator('[data-review-class]')).toBeEnabled();
 const choose=async(p,n='0')=>{await p.locator('[data-review-class]').selectOption(n);await expect(p.locator('[data-writing-state="submitted"]')).toBeVisible();};
 
-test('permanent writing review offers explicit class/unit and four state filters without eager queue fanout',async t=>{
+test('the retained scoped writing-review route offers class/unit and four state filters without eager queue fanout',async t=>{
  const {page,errors}=await fixture(browser,t);await nav(page,'review');await ready(page);
- await expect(page.locator('.hm-role-nav [aria-current="page"]')).toHaveText('Գրավորի ստուգում');
+ await expect(page.getByTestId('teacher-nav-review').filter({visible:true})).toHaveAttribute('aria-current','page');
  assert.equal(await page.locator('a[href="./teacher-workspace-preview.html"]').count(),0);
  assert.equal((await page.evaluate(()=>window.__teacherFixture.calls)).filter(r=>r.fn==='manage-written-work').length,0);
  await choose(page);await page.locator('[data-writing-state="reviewed"]').click();await expect(page.locator('[data-writing-state="reviewed"]')).toHaveAttribute('aria-pressed','true');
@@ -68,5 +71,5 @@ test('dedicated review uses actual submission/feedback SQL and protects unsaved 
 });
 
 test('writing assignment has a distinct teacher route and guarded class/unit picker',async t=>{
- const {page,errors}=await fixture(browser,t);await nav(page,'assign-writing');await ready(page);await expect(page.locator('#teacherPageTitle')).toHaveText('Հանձնարարել գրավոր աշխատանք');await expect(page.locator('[data-review-source]')).toBeHidden();assert.equal((await page.evaluate(()=>window.__teacherFixture.calls)).filter(c=>c.fn==='manage-writing-assignments').length,0);await page.locator('[data-review-class]').selectOption('0');await expect(page.locator('[data-wa-body]')).toContainText('հրապարակված գրավոր առաջադրանք դեռ չկա');assert.equal(new URL(page.url()).searchParams.get('view'),'assign-writing');await nav(page,'review');await expect(page.locator('#teacherAssignWritingRoot')).toBeEmpty();await expect(page.locator('#teacherPageTitle')).toHaveText('Գրավորի ստուգում');assert.deepEqual(errors,[]);
+ const {page,errors}=await fixture(browser,t);await nav(page,'assign-writing');await ready(page);await expect(page.locator('#teacherPageTitle')).toHaveText('Հանձնարարել գրավոր աշխատանք');await expect(page.locator('[data-review-source]')).toBeHidden();assert.equal((await page.evaluate(()=>window.__teacherFixture.calls)).filter(c=>c.fn==='manage-writing-assignments').length,0);await page.locator('[data-review-class]').selectOption('0');await expect(page.locator('[data-wa-body]')).toContainText('հրապարակված գրավոր առաջադրանք դեռ չկա');assert.equal(new URL(page.url()).searchParams.get('view'),'assign-writing');await openTeacherNavigation(page,'review');await expect(page.locator('#teacherAssignWritingRoot')).toBeEmpty();await expect(page.locator('#teacherPageTitle')).toHaveText('Գրավորի ստուգում');assert.equal(new URL(page.url()).searchParams.get('queue'),'course');assert.deepEqual(errors,[]);
 });

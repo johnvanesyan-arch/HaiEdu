@@ -35,6 +35,9 @@ function fixture({ page = "school", hash = "", authorized = true, terminal = nul
       if (!this.listeners.has(type)) this.listeners.set(type, []);
       this.listeners.get(type).push(listener);
     }
+    removeEventListener(type, listener) {
+      this.listeners.set(type, (this.listeners.get(type) || []).filter(item => item !== listener));
+    }
     dispatchEvent(event) {
       for (const listener of this.listeners.get(event.type) || []) listener.call(this, event);
     }
@@ -123,6 +126,10 @@ function fixture({ page = "school", hash = "", authorized = true, terminal = nul
       node.parentElement = parent;
       parent.children.splice(parent.children.indexOf(this) + 1, 0, node);
     }
+    contains(node) {
+      for (let current = node; current; current = current.parentElement) if (current === this) return true;
+      return false;
+    }
     click() { this.dispatchEvent({ type: "click" }); }
     matches(selector) {
       if (selector.startsWith(".")) return this.classList.contains(selector.slice(1));
@@ -166,7 +173,7 @@ function fixture({ page = "school", hash = "", authorized = true, terminal = nul
   body.append(main);
   main.append(topbar);
   const document = Object.assign(new Events(), {
-    body, head,
+    body, head, documentElement: root,
     createElement: tag => new Element(tag),
     getElementById: id => root.querySelector(`#${id}`),
     querySelector: selector => root.querySelector(selector),
@@ -193,6 +200,8 @@ function fixture({ page = "school", hash = "", authorized = true, terminal = nul
   main.append(signOut);
   const window = new Events();
   Object.defineProperty(window, "location", { get: () => location });
+  window.innerWidth = 1280;
+  window.getComputedStyle = () => ({fontSize: "16px"});
   window.scrollTo = () => {};
   window.setTimeout = callback => timers.push(callback);
   window.requestIdleCallback = callback => timers.push(callback);

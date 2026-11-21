@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-21",
+  "status": "local_candidate_provider_verification_pending",
+  "baseCommit": "a3eb5047057e60f46b9f11bf2776ac76c1a092e8",
+  "approvedDesignSha256": "5fc061993d216f13bf39353057dc9d9e1fda77f1ae2833a2fa9c6125d007d8ab",
+  "buildId": "7c1f04640522856036d0cfdde31cec1379850584b8c897fb352dbaf868f8729e",
+  "sourceSha256": {
+    "web/teacher.html": "efe8b59c85ce256d07c79ac1042d317cfd0ea31d516a3a14dd515609f6f33496",
+    "web/teacher.js": "68425c579c7480eb631ba38d36a58c5fbcfae65fbe8f058989bceb9f64a16cbc",
+    "web/teacher-today.mjs": "bf36d128993b7f60d8acb0eba38967a0245fd35020835dc67c5eb6e5631f9f0f",
+    "web/teacher-today.css": "6a81f3c9b928fbe2a049cdf2cb5ec573b8de81816ee90894dbb6e9e7330e3f4f",
+    "web/role-layout.js": "b46ba1a3ed8de26036667ca4cef46dccfc50aaa35cc54fc1ccbec53d60f08cf5",
+    "web/role-layout.css": "cfb1202a24745ab7ed2041f8eced2acbeaadec5e7f2d52203ee793ba0ea1369f",
+    "web/teacher-dependencies.bundle.mjs": "4035b667c9212d52f31e61e4657856f6f1ca57b6fa7541ef36a665252df6b8c4",
+    "web/teacher-startup.bundle.mjs": "7206fd1ed1a3dec8712f39d55ada704e74aabeb5fa7d38c124402ebf0a98f5b5"
+  },
+  "verification": {
+    "codeFullRun": {
+      "tests": 1914,
+      "passed": 1913,
+      "failed": 1,
+      "unresolvedFailures": 0,
+      "reconciliation": "Generated archive stale after final source repairs; final 71 build/observer/role checks pass, including the failed archive case."
+    },
+    "browserFullRun": {
+      "tests": 742,
+      "passed": 740,
+      "failed": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "unresolvedFailures": 0,
+      "reconciliation": "Favicon in the isolated miniature deployment fixture and browser-native radio-radius expectation repaired. Focused cases pass; final compiled-page suite 35/35 passes."
+    },
+    "postFixCodeRun": {
+      "tests": 71,
+      "passed": 71
+    },
+    "finalCompiledPageRun": {
+      "tests": 35,
+      "passed": 35
+    },
+    "navigationRun": {
+      "tests": 4,
+      "passed": 4,
+      "widthTextCombinations": 8
+    },
+    "errorRecoveryRun": {
+      "tests": 3,
+      "passed": 3
+    },
+    "todayScenarios": {
+      "tests": 9,
+      "passed": 9,
+      "scope": "Real teacher handlers and PGlite SQL; intercepted browser auth/transport with synthetic records."
+    },
+    "connectedLocalBackend": {
+      "status": "pending_environment_capacity",
+      "attempts": 5,
+      "finalAttempt": {
+        "realMigrationsApplied": true,
+        "fictionalAccountsCreated": 6,
+        "healthyProviders": [
+          "Auth",
+          "Storage",
+          "PostgREST"
+        ],
+        "edgeRuntimeStarted": false,
+        "browserExecuted": false,
+        "failure": "Docker disk-full creating owned Edge Runtime container",
+        "ownerCleanupVerified": true,
+        "productionTouched": false,
+        "hostedTestTouched": false
+      },
+      "limitation": "Provider startup and account seeding do not prove browser-to-Edge integration. Run the unchanged dashboards journey in an environment with more free disk."
+    },
+    "visual": {
+      "matchedCaptures": 4,
+      "widths": [
+        390,
+        1280
+      ],
+      "rootTextPercent": [
+        100,
+        200
+      ],
+      "overflowCount": 0,
+      "pageErrors": 0,
+      "expandedMoreContrastRatio": 6.6,
+      "keyboardFocusOcclusionFixed": true
+    },
+    "targetIsolationGuards": {
+      "tests": 5,
+      "passed": 5
+    },
+    "studentRadioPortability": {
+      "configuredChromiumUnchangedTestPassed": true,
+      "systemChromiumRepairedTestPassed": true,
+      "learnerProductChanged": false,
+      "receiptOrigin": "Verbatim captured tool output with command/session provenance; not originally redirected shell logs."
+    }
+  },
+  "production": {
+    "touched": false,
+    "qaRun": false,
+    "qaStatus": "paused_by_owner",
+    "published": false,
+    "merged": false,
+    "deployed": false
+  },
+  "limits": [
+    "Chromium; no Safari/real-device/screen-reader claims",
+    "200% root text, not browser zoom",
+    "Prototype approval retained; implemented-page owner usability acceptance not given"
+  ],
+  "logSha256": {
+    "npm-test-final.log": "7bbe7c3843097c79b9202482e5b0179707da8b05f963443f7ccf7ba14e4588fa",
+    "post-fix-code-tests.log": "c2d32ac4980c7cee5e3244a84d1ff991b9dda9430925f8fb9424481bc0a93c62",
+    "browser-final.log": "91f683b07933c5bfcf4f5c9d4235591dad1ac7fb120fed049bbec2a588d58d63",
+    "built-web-final.log": "406fd411307c95c1bf3389b9b492e8c7e6eb4b50d872dcc8d955d29225120c02",
+    "home-errors-final.log": "4952ada413bd473c72f577f9d79d4fe45b3bf8a6a4e099ece667fc029eca97c1",
+    "teacher-nav-final.log": "a7ccc5461cdf118e119458cc75bf2cf3312305d7b431cdbd0f1b91878fe3ef3e",
+    "keyboard-occlusion-negative.log": "6fdb3c049a2cdcb6c9383179680fd4e2378c3a601f9ef81c7453f63bad32e594",
+    "keyboard-occlusion-fixed.log": "8c1a82b4016d9460fd380e4dafba9f2ae3b0f0399c222a520fd44df86c74a466",
+    "home-inplace-error-negative.log": "550f1c373d03259d0ca687757f1f622a2981b611b0f66a4f71e75c31b7ae2e85",
+    "baseline-negative.log": "1dcb7a0ebe375ee71a45764c3ef1ad8d2b3df9be30c6a31828e55220f9513537",
+    "qa-triggers-final.log": "b3cfe35cae2bcee6b407c229067a6e858f9587723fd46b07485477fd7b36e528",
+    "connected/SUMMARY.md": "e30bd0914589e4a259be3c5cca4b0d27028f781c90da097b3684433df61c29c5",
+    "student-radio-configured-browser.captured.log": "cfb9e1a37431febe64eeb425e3127126b656e0e17f47f2aafc8f0e003c004764",
+    "student-radio-system-browser-fixed.captured.log": "ca3ce7e1d15833c534dc3a56e31de0d7d626f640e40dde3823b149c1beb2fd5c",
+    "student-radio-capture-provenance.json": "5f34285aab76aafaceec42d5b9030e190719354a0275fc7a4967a8ec9a8affa8"
+  },
+  "affectedProductionQa": {
+    "checkerTargets": 12,
+    "canonicalRuntimeConsumers": [
+      ".github/workflows/chapter-iii-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-iv-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-v-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-vi-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit1-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit2-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit3-pilot-read-acceptance.yml",
+      ".github/workflows/mobile-browser-qa.yml",
+      ".github/workflows/resource-assignments-acceptance.yml",
+      ".github/workflows/sprint-14-actions-qa.yml",
+      ".github/workflows/sprint-14d-analytics-qa.yml",
+      ".github/workflows/teacher-feedback-acceptance.yml"
+    ],
+    "directTeacherOrNavigationConsumers": [
+      ".github/workflows/chapter-vi-pilot-read-acceptance.yml",
+      ".github/workflows/mobile-browser-qa.yml",
+      ".github/workflows/resource-assignments-acceptance.yml",
+      ".github/workflows/sprint-14-actions-qa.yml",
+      ".github/workflows/sprint-14d-analytics-qa.yml",
+      ".github/workflows/teacher-feedback-acceptance.yml"
+    ],
+    "sharedRoleCssOnlyConsumers": [
+      ".github/workflows/chapter-iii-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-iv-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-v-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit1-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit2-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit3-pilot-read-acceptance.yml"
+    ],
+    "changedRunnerConsumers": [
+      ".github/workflows/mobile-browser-qa.yml",
+      ".github/workflows/resource-assignments-acceptance.yml",
+      ".github/workflows/sprint-14-actions-qa.yml",
+      ".github/workflows/teacher-feedback-acceptance.yml",
+      ".github/workflows/teacher-loading-rollout-acceptance.yml",
+      ".github/workflows/teacher-performance.yml"
+    ],
+    "mainPushMatches": [
+      ".github/workflows/chapter-ii-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-iii-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-iv-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-v-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-vi-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit1-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit2-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit3-pilot-read-acceptance.yml",
+      ".github/workflows/mobile-browser-qa.yml",
+      ".github/workflows/resource-assignments-acceptance.yml",
+      ".github/workflows/sprint-14-actions-qa.yml",
+      ".github/workflows/sprint-14d-analytics-qa.yml",
+      ".github/workflows/teacher-feedback-acceptance.yml",
+      ".github/workflows/teacher-performance.yml"
+    ],
+    "generatedBuildMatches": [
+      ".github/workflows/chapter-ii-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-iii-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-iv-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-v-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-vi-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit1-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit2-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit3-pilot-read-acceptance.yml",
+      ".github/workflows/mobile-browser-qa.yml",
+      ".github/workflows/resource-assignments-acceptance.yml",
+      ".github/workflows/sprint-14-actions-qa.yml",
+      ".github/workflows/sprint-14d-analytics-qa.yml",
+      ".github/workflows/teacher-feedback-acceptance.yml"
+    ],
+    "affectedSuiteUnion": [
+      ".github/workflows/chapter-ii-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-iii-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-iv-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-v-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-vi-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit1-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit2-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit3-pilot-read-acceptance.yml",
+      ".github/workflows/mobile-browser-qa.yml",
+      ".github/workflows/resource-assignments-acceptance.yml",
+      ".github/workflows/sprint-14-actions-qa.yml",
+      ".github/workflows/sprint-14d-analytics-qa.yml",
+      ".github/workflows/teacher-feedback-acceptance.yml",
+      ".github/workflows/teacher-loading-rollout-acceptance.yml",
+      ".github/workflows/teacher-performance.yml"
+    ]
+  }
+}

@@ -106,11 +106,11 @@ test('teacher selector handoff still requests fresh authorized work and fails cl
  await page.evaluate(()=>window.__teacherFixture.denied.push('manage-writing-assignments'));await page.locator('#teacherAssignWritingLink').click();await expect(page.locator('[data-wa-read-retry]')).toBeVisible();
  await expect(page.locator('[data-wa-task]')).toHaveCount(0);await expect(page.locator('[data-wa-send]')).toHaveCount(0);assert.deepEqual(errors,[]);
 });
-test('teacher class-to-review reuses only selectors and freshly authorizes the exact work queue',async t=>{
+test('teacher class-inline review reuses only selectors and freshly authorizes the exact work queue',async t=>{
  const {page,errors}=await teacherFixture(browser,t,{startUrl:'https://teacher.test/teacher.html?view=class&class=a&assignment=assignment-a&release=release-a&unit=unit-2'});
  await expect(page.locator('#teacherAssignWritingLink')).toHaveAttribute('href',/unit=unit-2/);
  const before=await page.evaluate(()=>window.__teacherFixture.calls.length);
- await page.locator('.hm-role-nav a[href="./teacher.html?view=review"]').click();await page.waitForFunction(()=>window.__teacherFixture.queueStates.length===1);
+ await page.getByRole('button',{name:'Բացել գրավոր աշխատանքները',exact:true}).click();await page.waitForFunction(()=>window.__teacherFixture.queueStates.length===1);
  const calls=await page.evaluate(n=>window.__teacherFixture.calls.slice(n),before);
  assert.equal(calls.filter(c=>c.fn==='get-teacher-dashboard'&&c.body.readMode==='class').length,0);
  const queue=calls.filter(c=>c.fn==='manage-written-work');assert.equal(queue.length,1);assert.deepEqual(queue[0].body.context,{assignmentId:'assignment-a',curriculumReleaseId:'release-a',unitId:'unit-2'});assert.deepEqual(errors,[]);
