@@ -1,10 +1,20 @@
 """Owned local database qualification; no supplied DSN or hosted project is accepted."""
 from pathlib import Path
+from datetime import timedelta
 import sys,json,uuid,concurrent.futures,tempfile,time
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from fresh_update_bridge import load_plan,owned_database,capture,comparison
 import psycopg
+OPERATIONS=('dashboard_load','learning_load','draft_save','file_load','audio_load')
+
+def expected_summary(counts,category='service_failure'):
+ return [{'category':category,'operation':op,'count':count} for op,count in sorted(counts.items())]
+
+def assert_summary(connection,expected):
+ summary=connection.execute('select public.service_read_client_failure_summary()').fetchone()[0]
+ assert summary==expected,summary
+
 plan=load_plan();proof={'passed':False,'productionTouched':False,'update':plan['entries'][-1]['id']}
 with tempfile.TemporaryDirectory(prefix='haiedu-client-sql-') as scratch, owned_database(plan,Path(scratch),staging_gateway=True) as db:
  db.apply(plan)
@@ -24,30 +34,83 @@ with tempfile.TemporaryDirectory(prefix='haiedu-client-sql-') as scratch, owned_
   with psycopg.connect(db.stack['uri'],autocommit=True) as c:
    c.execute('set role service_role')
    return c.execute('select public.service_record_client_failure(%s,%s,%s::jsonb)',[*actor,json.dumps(value)]).fetchone()[0]
+ # Fixed two-bucket evidence, independent of when this process starts. These
+ # owner-seeded aggregates exercise the real summary without changing its SQL.
+ with db.connect() as c:
+  with c.transaction(force_rollback=True):
+   anchor=c.execute("select date_bin(interval '10 minutes',clock_timestamp(),'2000-01-01'::timestamptz)").fetchone()[0]
+   insert='insert into private.client_failure_buckets(bucket,build_id,operation,category,reports,actors,admin_reports) values (%s,%s,%s,%s,%s,%s,%s)'
+   for op in OPERATIONS:
+    for minutes,count in [(20,60),(10,40)]:
+     c.execute(insert,[anchor-timedelta(minutes=minutes),'a'*64,op,'service_failure',count,count,0])
+   assert c.execute('select sum(reports) from private.client_failure_buckets').fetchone()[0]==500
+   assert dict(c.execute('select operation,sum(reports) from private.client_failure_buckets group by operation').fetchall())==dict.fromkeys(OPERATIONS,100)
+   # A summary is the largest qualifying bucket, never the 100-report sum.
+   expected=expected_summary(dict.fromkeys(OPERATIONS,60))
+   assert_summary(c,expected)
+   for minutes,op,reports,actors_count,admin_reports in [
+    (20,'auth_action',2,2,0),(10,'auth_action',2,2,0), # Four in total cannot meet three in one bucket.
+    (10,'page_execution',5,1,0),(10,'content_action',3,1,2), # One actor is private; two admin reports are insufficient.
+    (10,'answer_submit',3,2,0),(10,'admin_action',3,1,3), # Exact public and administrator thresholds.
+    (80,'feedback_publish',99,99,0), # Outside the 70-minute summary window.
+   ]:
+    c.execute(insert,[anchor-timedelta(minutes=minutes),'a'*64,op,'request_failed',reports,actors_count,admin_reports])
+   assert_summary(c,expected_summary({'answer_submit':3,'admin_action':3},'request_failed')+expected)
+  assert c.execute('select count(*) from private.client_failure_buckets').fetchone()[0]==0
+ proof.update({'crossBucketMaximumVerified':True,'summaryPrivacyThresholdsVerified':True})
+ print('PASS deterministic 60/40 buckets, maximum rather than sum, and summary privacy thresholds',flush=True)
  for invalid in [report(page=None),report(answer='canary'),report(buildId='b'*64),report(status='503')]:
   assert record(actors[0],invalid)=='invalid'
  first=report();assert record(actors[0],first)=='accepted';assert record(actors[0],first)=='duplicate'
- for op in ['learning_load','draft_save','file_load','audio_load']:assert record(actors[0],report(op))=='accepted'
- assert record(actors[0],report('admin_action'))=='limited'
+ for op in OPERATIONS[1:]:assert record(actors[0],report(op))=='accepted'
  with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
   outcomes=list(pool.map(lambda actor:record(actor,report()),actors[1:100]))
  assert set(outcomes)<= {'accepted','limited'}, {x:outcomes.count(x) for x in set(outcomes)}
  for actor,outcome in zip(actors[1:100],outcomes):
   if outcome=='limited':assert record(actor,report())=='accepted'
  with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-  outcomes=list(pool.map(lambda pair:record(pair[0],report(pair[1])),[(a,op) for a in actors[1:100] for op in ['learning_load','draft_save','file_load','audio_load']]))
+  outcomes=list(pool.map(lambda pair:record(pair[0],report(pair[1])),[(a,op) for a in actors[1:100] for op in OPERATIONS[1:]]))
  assert set(outcomes)<= {'accepted','limited'}, {x:outcomes.count(x) for x in set(outcomes)}
  proof['concurrentAdmissionRefusals']=outcomes.count('limited')
  # A busy diagnostic lock may drop reports, never business actions. Explicit
- # test-only sequential calls fill remaining capacity to verify the hard ceiling.
- for (actor,op),outcome in zip([(a,op) for a in actors[1:100] for op in ['learning_load','draft_save','file_load','audio_load']],outcomes):
+ # test-only sequential calls complete the exact ingestion totals; separate probes
+ # below verify each hourly ceiling independently of boundary timing.
+ for (actor,op),outcome in zip([(a,op) for a in actors[1:100] for op in OPERATIONS[1:]],outcomes):
   if outcome=='limited':assert record(actor,report(op))=='accepted'
- assert record(actors[100],report())=='limited'
  with db.connect() as c:
   assert c.execute('select sum(accepted) from private.client_failure_hours').fetchone()[0]==500
   assert c.execute('select count(*) from private.client_failure_events').fetchone()[0]==500
-  summary=c.execute('select public.service_read_client_failure_summary()').fetchone()[0]
-  assert len(summary)==5 and all(x['count']==100 for x in summary),summary
+  totals=dict.fromkeys(OPERATIONS,100)
+  assert dict(c.execute('select operation,count(*) from private.client_failure_events group by operation').fetchall())==totals
+  assert dict(c.execute('select operation,sum(reports) from private.client_failure_buckets group by operation').fetchall())==totals
+  maxima=dict(c.execute('select operation,max(reports) from private.client_failure_buckets group by operation').fetchall())
+  assert_summary(c,expected_summary(maxima))
+  # Admission can legitimately cross an hour. Prove each hard ceiling in its
+  # own rolled-back fixture, calling the real collector as service_role. Retry
+  # only if the wall-clock hour changed during the probe, never for a refusal.
+  for cap in ['actor','global']:
+   stable=False
+   for _ in range(3):
+    with c.transaction(force_rollback=True):
+     hour=c.execute("select date_trunc('hour',clock_timestamp())").fetchone()[0]
+     accepted=5 if cap=='actor' else 500
+     c.execute('insert into private.client_failure_hours(hour,accepted) values (%s,%s) on conflict(hour) do update set accepted=excluded.accepted',[hour,accepted])
+     if cap=='actor':
+      for op in OPERATIONS:
+       c.execute('insert into private.client_failure_events(actor_id,event_id,received_at,build_id,operation,category) values (%s,%s,%s,%s,%s,%s)',[actors[100][0],str(uuid.uuid4()),hour,'a'*64,op,'service_failure'])
+     c.execute('set local role service_role')
+     outcome=c.execute('select public.service_record_client_failure(%s,%s,%s::jsonb)',[*actors[100],json.dumps(report('auth_action'))]).fetchone()[0]
+     c.execute('reset role')
+     if c.execute("select date_trunc('hour',clock_timestamp())").fetchone()[0]!=hour:
+      continue
+     assert outcome=='limited',(cap,outcome)
+     assert c.execute('select accepted from private.client_failure_hours where hour=%s',[hour]).fetchone()[0]==accepted
+     stable=True
+    if stable:break
+   assert stable,'no stable hour for quota probe'
+  assert c.execute('select sum(accepted) from private.client_failure_hours').fetchone()[0]==500
+  assert c.execute('select count(*) from private.client_failure_events').fetchone()[0]==500
+  proof['perOperationTotalsVerified']=True
   for role in ['anon','authenticated']:
    assert c.execute('select has_function_privilege(%s,%s,%s)',[role,'public.service_record_client_failure(uuid,uuid,jsonb)','EXECUTE']).fetchone()[0] is False
    assert c.execute('select has_function_privilege(%s,%s,%s)',[role,'public.service_read_client_failure_summary()','EXECUTE']).fetchone()[0] is False
