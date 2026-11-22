@@ -32,7 +32,7 @@ async function surface(t,{width=1280,large=false}={}){
    return route.fulfill({status:response.status,headers:Object.fromEntries(response.headers),body:Buffer.from(await response.arrayBuffer())});
   }
   if(u.pathname==='/harness')return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="hy"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+css+'<body data-role-workspace="teacher" class="hm-role-workspace"><main style="max-width:65rem;margin:auto;padding:1rem"><a href="/outside">Գլխավոր էջ</a><div id="root"></div></main><script type="module">import{mountTeacherAssignmentWorkspace}from"/writing-assignments.mjs";if(window.__large)document.documentElement.style.fontSize="32px";window.__view=mountTeacherAssignmentWorkspace({root:document.querySelector("#root"),client:window.__client,actorId:window.__actor,context:window.__scope});</script>'});
-  try{return route.fulfill({body:await readFile(new URL('../../web'+u.pathname,import.meta.url)),contentType:u.pathname.endsWith('.mjs')?'text/javascript':u.pathname.endsWith('.css')?'text/css':u.pathname.endsWith('.woff2')?'font/woff2':'application/octet-stream'});}catch{return route.fulfill({status:404,body:''});}
+  try{return route.fulfill({body:await readFile(u.pathname==='/teacher-task-editor.mjs'&&process.env.TEACHER_TASK_EDITOR_SOURCE_OVERRIDE||new URL('../../web'+u.pathname,import.meta.url)),contentType:u.pathname.endsWith('.mjs')?'text/javascript':u.pathname.endsWith('.css')?'text/css':u.pathname.endsWith('.woff2')?'font/woff2':'application/octet-stream'});}catch{return route.fulfill({status:404,body:''});}
  });
  await page.goto('https://authoring.test/harness');await page.locator('[data-wa-custom]').click();await expect(page.locator('[data-drafts-new]')).toBeVisible();
  return{...f,page,errors,drop(action){drop=action;},hold(action){const slot={action};hold=slot;return slot;}};
@@ -92,4 +92,15 @@ test('BF16 confirmed refusal: custom task send preserves selected recipients wit
  const f=await surface(t),p=f.page;await fill(p);await p.locator('[data-editor-prepare]').click();await expect(p.locator('[data-send-confirm]')).toBeEnabled();await p.locator('[name=customAudience][value=selected]').check();await p.locator('[data-send-recipient]').first().check();
  await refuseAction(p,'manage-teacher-task-delivery','assign');await p.locator('[data-send-confirm]').click();await expect(p.locator('[data-send-status]')).toHaveText(rateWaitMessage);await expect(p.locator('[name=customAudience][value=selected]')).toBeEnabled();await expect(p.locator('[data-send-recipient]').first()).toBeChecked();
  assert.equal(await p.evaluate(()=>window.__rateRefusals.length),1);assert.deepEqual(f.errors,[]);
+});
+
+test('editing saved teacher instructions clears the saved indicator without sending the changed draft',async t=>{
+ const f=await surface(t),p=f.page;await fill(p);await save(p);
+ await p.locator('[data-field=instructions]').fill('A changed private instruction.');
+ await expect(p.locator('[data-editor-message]')).not.toContainText('Սևագիրը պահպանված է');
+ await expect(p.getByTestId('teacher-task-draft-state')).toContainText('Չպահպանված');
+ assert.equal((await f.db.query('select definition from teacher_task_drafts')).rows[0].definition.instructions,'Read the task and explain your answer.');
+ assert.equal((await f.db.query('select count(*)::int n from teacher_task_deliveries')).rows[0].n,0);
+ await p.locator('[data-editor-save]').click();await expect(p.getByTestId('teacher-task-draft-state')).toContainText('Պահպանված սևագիր');
+ assert.equal((await f.db.query('select definition from teacher_task_drafts')).rows[0].definition.instructions,'A changed private instruction.');assert.deepEqual(f.errors,[]);
 });

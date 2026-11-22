@@ -32,7 +32,7 @@ def main():
     assessment_files = args.journey == 'assessment-files'
     pilot = args.journey == 'pilot-activities'
     mastery = args.journey == 'mastery'
-    fixture_version = 'two-school-teacher-workspaces-v8' if teacher_workspaces else 'two-school-client-failures-v7' if client_failures else 'two-school-resources-v6' if resources else 'two-school-pilot-v5' if pilot else 'two-school-mastery-v4' if mastery else 'two-school-assessment-files-v3' if assessment_files else FIXTURE_VERSION
+    fixture_version = 'two-school-teacher-workspaces-v9' if teacher_workspaces else 'two-school-client-failures-v7' if client_failures else 'two-school-resources-v6' if resources else 'two-school-pilot-v5' if pilot else 'two-school-mastery-v4' if mastery else 'two-school-assessment-files-v3' if assessment_files else FIXTURE_VERSION
     output = args.evidence_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
     source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
@@ -107,7 +107,7 @@ def main():
                         if mastery:
                             proof.update(verify_mastery(connection, fixture))
                         if teacher_workspaces:
-                            proof.update(verify_teacher_workspaces(connection))
+                            proof.update(verify_teacher_workspaces(connection, fixture))
                         if assessment_files:
                             assert connection.execute("SELECT count(*) FROM learning_sessions WHERE status<>'completed'").fetchone()[0] == 0
                             assert connection.execute('SELECT count(*) FROM teacher_task_submissions').fetchone()[0] == 2

@@ -1,3 +1,4 @@
+import {openTeacherNavigation} from '../../scripts/teacher-navigation-qa.mjs';
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, cp, rm } from 'node:fs/promises';
@@ -54,7 +55,7 @@ test('compiled signed-in Home and lazy teacher class tools use the shared fixtur
   const teacher = await pageFor(t, installTeacherPerformanceFixture, { archives: 0, initialFailure: false, analytics: null, studentDetails: null });
   await teacher.page.goto(server.origin + '/teacher.html?view=home');
   await expect(teacher.page.locator('#dashboardPanel')).toBeVisible();
-  await teacher.page.locator('.hm-role-nav a[href$="view=classes"]').click();
+  await openTeacherNavigation(teacher.page, 'classes');
   await teacher.page.locator('#classList .teacher-class-button').first().click();
   await expect(teacher.page.getByTestId('teacher-class-panel-invites')).toBeVisible();
   await expect(teacher.page.locator('#rosterAnalyticsCard')).toBeHidden();

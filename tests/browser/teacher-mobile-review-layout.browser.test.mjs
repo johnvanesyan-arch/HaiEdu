@@ -2,6 +2,7 @@ import test,{before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import {chromium,expect} from '@playwright/test';
 import {fixture} from '../fixtures/teacher-performance-browser.mjs';
+import {openTeacherNavigation} from '../../scripts/teacher-navigation-qa.mjs';
 import {wordBreaks} from '../fixtures/word-boundaries.mjs';
 import {openTeacherClassTab,openTeacherClassLegacyWorkflows} from '../../scripts/teacher-class-qa.mjs';
 let browser;before(async()=>browser=await chromium.launch({headless:true}));after(async()=>browser?.close());
@@ -10,7 +11,7 @@ const learner={id:'student-a',displayName:'Փորձնական աշակերտի �
 for(const width of [390,430,768,1280])for(const populated of [false,true])test('teacher review remains inside '+width+'px viewport at ordinary and doubled text ('+(populated?'populated':'empty')+')',async t=>{
  const {page,errors}=await fixture(browser,t,{viewport:{width,height:width===390?844:width===430?932:1000},mobile:width<=430,analytics:populated?{students:[learner],studentCount:1,skills}:null});
  if(populated)await page.evaluate(()=>window.__teacherFixture.queueRows=[{id:'synthetic-work',studentName:'Փորձնական աշակերտի ամբողջական անուն',taskTitle:'Փորձնական գրավոր առաջադրանքի ամբողջական անվանում',state:'submitted'}]);
- await page.locator('.hm-role-nav a[href$="view=classes"]').click();
+ await openTeacherNavigation(page,'classes',{timeout:5000});
  await page.locator('#classList .teacher-class-button').first().click();
  if(populated)await expect(page.locator('#rosterAnalyticsCard')).toBeVisible();
  else{await expect(page.getByTestId('teacher-class-panel-invites')).toBeVisible();await expect(page.locator('#rosterAnalyticsCard')).toBeHidden();}

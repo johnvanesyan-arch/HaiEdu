@@ -8,8 +8,8 @@ import {compile} from '../fixtures/learning-acceptance.mjs';
 const {hasActiveLiveSession:liveSession}=compile((await readFile(new URL('../../supabase/functions/_shared/auth.ts',import.meta.url),'utf8')),{},['hasActiveLiveSession']);
 const combinedHandlers=new WeakMap();
 const combinedHandler=f=>{if(!combinedHandlers.has(f))combinedHandlers.set(f,createStudentWorkHandler({createAdmin:()=>f.admin,hasActiveLiveSession:liveSession,env:{url:'https://fixture.invalid',key:'fixture'}}));return combinedHandlers.get(f);};
-async function surface(t,{definition=textDefinition,width=1280,large=false,home=false,combined=false}={}){
- const f=await studentTaskFixture();t.after(()=>f.db.close());const delivery=await f.send(definition,'selected',[id(371)]);
+async function surface(t,{definition=textDefinition,width=1280,large=false,home=false,combined=false,review=false}={}){
+ const f=await studentTaskFixture({review});t.after(()=>f.db.close());const delivery=await f.send(definition,'selected',[id(371)]);
  const css=[...(await readFile(new URL('../../web/index.html',import.meta.url),'utf8')).matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/g)].map(m=>m[0].replace('href="./','href="/')).join('');
  const bc=await browser.newContext({viewport:{width,height:1000},reducedMotion:'reduce'});t.after(()=>bc.close());const page=await bc.newPage(),errors=[];const drops=new Set();let hold=null;page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(({actor,credential,scope,large,home})=>{
@@ -126,4 +126,84 @@ test('BF16 confirmed refusal: student custom response remains editable and unsub
  const f=await surface(t),p=f.page;await p.locator('[data-task-open]').click();await p.locator('[data-task-text]').fill('My retained explanation');
  await refuseAction(p,'manage-teacher-task-student-work','submit');await p.locator('[data-task-submit]').click();await expect(p.locator('[data-task-status]')).toHaveText(rateWaitMessage);
  await expect(p.locator('[data-task-text]')).toHaveValue('My retained explanation');await expect(p.locator('[data-task-text]')).toBeEnabled();assert.equal(await p.evaluate(()=>window.__rateRefusals.length),1);assert.deepEqual(f.errors,[]);
+});
+
+// Native browser with synthetic Auth/HTTP and PGlite-backed actual handlers/SQL.
+// Connected local Auth/Edge/Postgres coverage lives in teacher-workspaces acceptance.
+test('My work follows one task from private draft through correction, resubmission and final feedback',async t=>{
+ const f=await surface(t,{home:true,combined:true,review:true}),p=f.page;
+ const read=async response=>{assert.equal(response.status,200,await response.clone().text());return response.json();};
+ const teacher=async(action,payload)=>read(await f.handleReview(new Request('https://fixture.invalid',{method:'POST',headers:{Authorization:'Bearer '+token(20),'Content-Type':'application/json'},body:JSON.stringify({action,context:context(0,true),payload})})));
+ const opened=()=>f.request('open',{id:f.delivery.id}).then(read);
+ await p.locator('[data-task-open]').click();
+ await p.locator('[data-task-text]').fill('Temporary text');await p.locator('[data-task-text]').fill('');await expect(p.locator('[data-task-status]')).toHaveText('Պատասխանը դեռ պահպանված չէ։');
+ await p.locator('[data-task-text]').fill('First answer.');await p.locator('[data-task-save]').click();
+ await expect(p.locator('[data-task-status]')).toContainText('Ուսուցչին դեռ չի ուղարկվել');
+ assert.equal((await opened()).work.submissions.length,0);
+ await p.locator('[data-task-text]').fill('First submitted answer.');
+ await expect(p.locator('[data-task-status]')).toContainText('Չպահպանված փոփոխություններ');
+ await p.locator('[data-task-submit]').evaluate(button=>{button.click();button.click();});
+ await expect(p.locator('[data-task-status]')).toContainText('«Ներկայացված»');
+ await expect(p.locator('[data-task-status]')).toContainText('«Class task»');
+ await expect(p.locator('[data-task-status]')).toContainText('Դասարան');
+ await expect(p.locator('[data-task-status]')).toBeFocused();
+ const first=(await opened()).work.submissions[0];
+ assert.equal(await p.evaluate(()=>window.__calls.filter(c=>c.body.action==='submit').length),1);
+ await p.locator('[data-task-back]').click();
+ await expect(p.locator('[data-work-filter=submitted]')).toHaveAttribute('aria-pressed','true');
+ await expect(p.locator('[data-work-status=submitted]')).toHaveCount(1);
+ const correction={decision:'returned',feedback:'Add evidence for your answer.',scores:{},reason:''};
+ const draft=await teacher('save',{submissionId:first.id,expectedRevision:0,review:correction});
+ await p.locator('[data-task-open]').click();await expect(p.locator('[data-task-feedback]')).toHaveCount(0);
+ await teacher('publish',{submissionId:first.id,expectedRevision:draft.draft.revision,review:correction,requestId:crypto.randomUUID()});
+ await p.reload();await expect(p.locator('[data-task-feedback]')).toContainText(correction.feedback);
+ await expect(p.locator('[data-task-submit]')).toHaveText('Կրկին ներկայացնել ուսուցչին');
+ await p.locator('[data-task-back]').click();
+ await expect(p.locator('[data-work-filter=returned]')).toHaveAttribute('aria-pressed','true');
+ await expect(p.locator('[data-work-status=returned] [data-task-open]')).toHaveText('Շտկել և կրկին ներկայացնել');
+ await p.locator('[data-task-open]').click();await p.locator('[data-task-text]').fill('Revised answer with evidence.');
+ await p.locator('[data-task-save]').click();assert.equal((await opened()).work.submissions.length,1);
+ await p.locator('[data-task-submit]').click();await expect(p.locator('[data-task-status]')).toContainText('Ներկայացումը հաստատված է');
+ const second=(await opened()).work.submissions.at(-1);assert.notEqual(first.id,second.id);
+ const final={decision:'reviewed',feedback:'Your evidence now supports the answer.',scores:{},reason:''};
+ const saved=await teacher('save',{submissionId:second.id,expectedRevision:0,review:final});
+ await p.reload();await expect(p.locator('[data-task-feedback]')).toHaveCount(0);
+ await teacher('publish',{submissionId:second.id,expectedRevision:saved.draft.revision,review:final,requestId:crypto.randomUUID()});
+ await p.reload();await expect(p.locator('[data-task-feedback]')).toContainText(final.feedback);
+ await expect(p.locator('[data-task-feedback]')).toContainText('Կրկին ներկայացնելու կարիք չկա');
+ await expect(p.locator('[data-task-submit],[data-task-save],[data-task-text]')).toHaveCount(0);
+ await p.locator('summary').filter({hasText:'Աշխատանքի պատմությունը'}).click();
+ await expect(p.locator('[data-work-focus] [data-task-body]')).toContainText('First submitted answer.');
+ await expect(p.locator('[data-work-focus] [data-task-body]')).toContainText(correction.feedback);
+ await p.locator('[data-task-back]').click();await expect(p.locator('[data-work-status=reviewed] [data-task-open]')).toHaveText('Դիտել ուսուցչի արձագանքը');
+ assert.equal((await opened()).work.submissions.length,2);assert.deepEqual(f.errors,[]);
+});
+
+for(const outcome of ['returned','cancelled'])test(`a recovered submission receipt follows a submission already ${outcome} by the teacher`,async t=>{
+ const f=await surface(t,{review:true,home:true,combined:true}),p=f.page;
+ await p.locator('[data-task-open]').click();await p.locator('[data-task-text]').fill('Answer awaiting receipt.');
+ f.drop('submit');await p.locator('[data-task-submit]').click();await expect(p.locator('[data-task-retry]')).toBeVisible();
+ const opened=await(await f.request('open',{id:f.delivery.id})).json();
+ const review={decision:'returned',feedback:'Please add a reason.',scores:{},reason:''},submissionId=opened.work.submissions[0].id;
+ const rpc=async(action,payload)=>{const result=await f.admin.rpc('service_teacher_task_review',{p_actor:id(20),p_auth:id(420),p_action:action,p_context:context(0,true),p_payload:payload});assert.equal(result.error,null);return result.data;};
+ if(outcome==='returned'){
+  const draft=await rpc('save',{submissionId,expectedRevision:0,review});
+  await rpc('publish',{submissionId,expectedRevision:draft.draft.revision,review,requestId:crypto.randomUUID()});
+ }else await rpc('cancel',{deliveryId:f.delivery.id,reason:'Assignment withdrawn after submission.',requestId:crypto.randomUUID()});
+ await p.locator('[data-task-retry]').click();
+ await expect(p.locator('[data-task-status]')).toContainText('Ներկայացումը հաստատված է');
+ await expect(p.locator('[data-task-status]')).not.toContainText('«Ներկայացված»');
+ if(outcome==='returned'){
+  await expect(p.locator('[data-task-status]')).toContainText('«Ուսուցչի արձագանքը»');
+  await expect(p.locator('[data-task-feedback]')).toContainText(review.feedback);
+  await expect(p.locator('[data-task-submit]')).toHaveText('Կրկին ներկայացնել ուսուցչին');
+ }else{
+  await expect(p.locator('[data-task-status]')).toContainText('«Չեղարկված աշխատանքներ»');
+  await expect(p.locator('[data-task-submit]')).toHaveCount(0);
+  await p.locator('[data-task-back]').click();
+  await expect(p.locator('[data-work-history]')).toHaveAttribute('open','');
+  await expect(p.locator('[data-work-history-items] [data-task-open]')).toBeVisible();
+ }
+ assert.equal((await f.db.query('select count(*)::int n from teacher_task_submissions')).rows[0].n,1);
+ assert.deepEqual(f.errors,[]);
 });

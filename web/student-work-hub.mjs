@@ -7,13 +7,16 @@ const buckets = {
   task: { not_started: 'todo', draft: 'todo', returned: 'returned', reviewed: 'returned', submitted: 'submitted' },
   writing: { not_started: 'todo', draft: 'todo', changes_requested: 'returned', reviewed: 'returned', submitted: 'submitted' },
 };
-export const workFilters = [['todo', 'Կատարելու'], ['returned', 'Վերադարձված'], ['submitted', 'Ներկայացված']];
+// Keep the existing route key: returned is the feedback destination, not a claim
+// that every item in it needs another submission. The source state stays intact.
+export const workFilters = [['todo', 'Կատարելու'], ['submitted', 'Ներկայացված'], ['returned', 'Ուսուցչի արձագանքը']];
 
 // Material assignments record no completion (opening a PDF is not completed work),
 // so they stay in "to do". Unknown states get no bucket and are never hidden.
-// A link may open My work on one tab (Home's teacher-feedback card opens «Returned»).
+// A link may open My work on the feedback tab, including legacy show=returned links.
 export function initialWorkFilter(search = globalThis.location?.search ?? '') {
-  const shown = new URLSearchParams(search).get('show');
+  const requested = new URLSearchParams(search).get('show');
+  const shown = requested === 'feedback' ? 'returned' : requested;
   return workFilters.some(([key]) => key === shown) ? shown : 'todo';
 }
 export function workBucket(source, state) {
@@ -23,7 +26,13 @@ export function workBucket(source, state) {
 }
 export function workStateAttribute(source, state) {
   const bucket = workBucket(source, state);
-  return bucket ? ` data-work-state="${bucket}"` : '';
+  return bucket ? ` data-work-state="${bucket}"${buckets[source]?.[state] ? ` data-work-status="${state}"` : ''}` : '';
+}
+
+export function rememberWorkFilter(filter) {
+  const url = new URL(location.href);
+  url.searchParams.set('show', filter);
+  history.replaceState({}, '', url);
 }
 
 // The count reads « · n» as text; the separator is its own span so phones can put the
@@ -63,7 +72,7 @@ export function mountWorkHub({ toolbar, scope, sources, refresh }) {
   }
   const click = event => {
     const choice = event.target.closest('[data-work-filter]');
-    if (choice) { filter = choice.dataset.workFilter; apply(); return; }
+    if (choice) { filter = choice.dataset.workFilter; rememberWorkFilter(filter); apply(); return; }
     if (event.target.closest('[data-work-refresh]')) refresh();
   };
   toolbar.addEventListener('click', click);

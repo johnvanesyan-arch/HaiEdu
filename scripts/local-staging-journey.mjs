@@ -26,11 +26,11 @@ const fixture=JSON.parse(await readFile(process.argv[2],'utf8'));
 loopbackOrigin(fixture.backendOrigin);
 assert.match(fixture.runId,/^[a-f0-9]{24}$/);
 assert.match(fixture.sourceCommit,/^[a-f0-9]{40}$/);
-assert.ok(['two-school-dashboards-v2','two-school-assessment-files-v3','two-school-mastery-v4','two-school-pilot-v5','two-school-resources-v6','two-school-client-failures-v7','two-school-teacher-workspaces-v8'].includes(fixture.fixtureVersion));
-const teacherWorkspacesJourney=fixture.fixtureVersion==='two-school-teacher-workspaces-v8';
+assert.ok(['two-school-dashboards-v2','two-school-assessment-files-v3','two-school-mastery-v4','two-school-pilot-v5','two-school-resources-v6','two-school-client-failures-v7','two-school-teacher-workspaces-v9'].includes(fixture.fixtureVersion));
+const teacherWorkspacesJourney=fixture.fixtureVersion==='two-school-teacher-workspaces-v9';
 const clientFailureJourney=fixture.fixtureVersion==='two-school-client-failures-v7';
 const resourceJourney=fixture.fixtureVersion==='two-school-resources-v6';
-assert.equal(fixture.accounts.length,clientFailureJourney?8:resourceJourney?10:6);
+assert.equal(fixture.accounts.length,clientFailureJourney||teacherWorkspacesJourney?8:resourceJourney?10:6);
 assert.equal(fixture.schools.length,2);
 for(const account of fixture.accounts) {
   assert.match(account.email,/^[a-f0-9]{24}@example\.invalid$/);

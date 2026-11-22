@@ -197,6 +197,9 @@ jobs:
       - name: Verify local resource delivery, recipient isolation and cancellation
         timeout-minutes: 12
         run: python scripts/run-local-staging.py --journey resource-assignments --evidence-dir /tmp/haiedu-resource-assignments-evidence
+      - name: Verify teacher assignment, correction, resubmission and published feedback
+        timeout-minutes: 12
+        run: python scripts/run-local-staging.py --journey teacher-workspaces --evidence-dir /tmp/haiedu-teacher-workspaces-evidence
       - name: Verify private client reports, concurrent limits, erasure and retention
         timeout-minutes: 8
         run: python tests/client-failure-database.py

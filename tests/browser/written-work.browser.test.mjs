@@ -68,7 +68,7 @@ test('actual student and teacher workspaces complete draft, submit, return, revi
  await s.locator('[data-writing-save]').click();await s.waitForFunction(()=>document.querySelector('[data-writing-message]').textContent==='Սևագիրը պահպանված է։');
  await m.locator('[data-writing-refresh]').click();assert.equal(await m.locator('[data-writing-open]').count(),0);
  await s.evaluate(()=>{const form=document.querySelector('[data-writing-form]');form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));});
- await s.waitForSelector('.written-response');assert.equal((await f.db.query('select count(*) n from written_submissions')).rows[0].n,1);
+ await s.waitForSelector('.written-response');await expect(s.locator('[data-writing-message]')).toHaveText('Աշխատանքը ներկայացված է ուսուցչին։ Ներկայացված տարբերակն ու ուսուցչի հրապարակած արձագանքը կտեսնեք այս նույն աշխատանքում։');assert.equal((await f.db.query('select count(*) n from written_submissions')).rows[0].n,1);
  await m.locator('[data-writing-refresh]').click();await m.locator('[data-writing-open]').click();const heldFeedback=marker.holdNext('save_draft');await m.locator('[data-writing-feedback]').fill('Add a reason for your choice.');await m.locator('[data-writing-feedback]').press('Control+s');
  await new Promise((resolve,reject)=>{const end=Date.now()+5000;const check=()=>heldFeedback.resolve?resolve():Date.now()>end?reject(Error('No held feedback save')):setTimeout(check,20);check();});
  m.once('dialog',d=>d.dismiss());await m.locator('#teacherOpenWrittenWork').click();assert.equal(await m.locator('[data-writing-feedback]').inputValue(),'Add a reason for your choice.');
@@ -76,7 +76,8 @@ test('actual student and teacher workspaces complete draft, submit, return, revi
  assert.equal(await m.locator('#teacherUnitFilter').inputValue(),id(501)+':'+id(511));
  assert.equal(await m.locator('[data-writing-feedback]').inputValue(),'Add a reason for your choice.');
  heldFeedback.resolve();await m.locator('[data-writing-return]').click();await m.waitForFunction(()=>document.querySelector('[data-writing-message]').textContent.includes('վերադարձվել'));
- await s.reload();await s.locator('[data-writing-open]').click();
+ await s.reload();await expect(s.locator('[data-writing-open]')).toHaveText('Շտկել և կրկին ներկայացնել');await s.locator('[data-writing-open]').click();
+ await expect(s.locator('[data-writing-submit]')).toHaveText('Կրկին ներկայացնել ուսուցչին');
  await s.locator('[data-writing-latest-feedback]').waitFor();
  assert.match(await s.locator('[data-writing-next]').innerText(),/Վերանայեք աշխատանքը/);
  assert.match(await s.locator('[data-writing-latest-feedback]').innerText(),/Add a reason for your choice/);
@@ -86,7 +87,7 @@ test('actual student and teacher workspaces complete draft, submit, return, revi
  await s.locator('[data-writing-text]').fill('My revised description explains that the blue jacket is comfortable and suitable for school.');await s.locator('[data-writing-submit]').click();await s.waitForSelector('.written-response');
  await m.locator('[data-writing-back]').click();await m.locator('[data-writing-open]').click();for(const [key,value] of Object.entries({task:3,organisation:2,vocabulary:2,grammar:2}))await m.locator(`[data-writing-score="${key}"]`).selectOption(String(value));
  await m.locator('[data-writing-feedback]').fill('Your reason is clear. Check sentence endings.');await m.locator('[data-writing-grade]').click();await m.waitForSelector('.written-score');
- await s.reload();await s.locator('[data-writing-open]').click();await s.waitForSelector('.written-score');assert.match(await s.locator('[data-writing-next]').innerText(),/Ստուգումն ավարտված է/);assert.equal(await s.locator('[data-writing-latest-feedback] .written-score').innerText(),'Արդյունք՝ 9/12');assert.equal(await s.locator('.written-score').innerText(),'Արդյունք՝ 9/12');assert.equal(await s.locator('[data-writing-text]').count(),0);
+ await s.reload();await expect(s.locator('[data-writing-open]')).toHaveText('Դիտել ուսուցչի արձագանքը');await s.locator('[data-writing-open]').click();await s.waitForSelector('.written-score');assert.match(await s.locator('[data-writing-next]').innerText(),/Ստուգումն ավարտված է/);assert.equal(await s.locator('[data-writing-latest-feedback] .written-score').innerText(),'Արդյունք՝ 9/12');assert.equal(await s.locator('.written-score').innerText(),'Արդյունք՝ 9/12');assert.equal(await s.locator('[data-writing-text]').count(),0);
  assert.match(await s.locator('.written-feedback').first().innerText(),/Check sentence endings/);
  assert.equal((await f.db.query('select count(*) n from written_submissions')).rows[0].n,2);assert.equal((await f.db.query('select count(*) n from written_reviews')).rows[0].n,2);
  assert.ok(await s.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

@@ -1,5 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {createHash,randomUUID} from 'node:crypto';
+import {expectTeacherAssignmentsTab} from './teacher-navigation-qa.mjs';
 
 const configuration=JSON.parse(await readFile(new URL('../docs/qa/additional-programme-fixtures.json',import.meta.url),'utf8'));
 const same=(a,b)=>a&&b&&Object.keys(a).length===Object.keys(b).length&&Object.entries(a).every(([k,v])=>b[k]===v);
@@ -98,8 +99,8 @@ export function createCustomTaskAcceptance({fixture,request,browserContext,check
    try{
     const p=await bc.newPage(),errors=[];p.on('pageerror',()=>errors.push('browser exception'));p.setDefaultTimeout(45000);
     const u=new URL('https://www.haiedu.am/teacher');
-    for(const [k,v]of Object.entries({view:'assign-writing',class:f.classId,assignment:f.teacherAssignmentId,release:f.curriculumReleaseId,unit:f.unitId}))u.searchParams.set(k,v);
-    await p.goto(u.href);await p.locator('[data-wa-custom]').click();
+    for(const [k,v]of Object.entries({view:'assignments',tab:'drafts',class:f.classId,assignment:f.teacherAssignmentId,release:f.curriculumReleaseId,unit:f.unitId}))u.searchParams.set(k,v);
+    await p.goto(u.href);await expectTeacherAssignmentsTab(p,'drafts');
     await p.locator('[data-drafts-open="'+draft.id+'"]').click();await p.locator('[data-editor-prepare]').click();
     await p.locator('[name=customAudience][value=selected]').check();
     await p.locator('[data-send-recipient="'+f.enrollmentId+'"]').check();

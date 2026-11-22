@@ -1,3 +1,4 @@
+import {openTeacherNavigation} from '../../scripts/teacher-navigation-qa.mjs';
 import {openTeacherClassLegacyWorkflows} from '../../scripts/teacher-class-qa.mjs';
 import {checkNavigation} from '../fixtures/navigation-readability.mjs';
 import {keyboardSkipAcceptance} from '../fixtures/keyboard-acceptance.mjs';
@@ -59,14 +60,14 @@ test('teacher writing breadcrumb follows direct view, repeated view events and B
   await expect(page.locator('.hm-role-breadcrumb [aria-current="page"]')).toHaveText(label);
   assert.equal(await page.locator('.hm-role-breadcrumb').count(),1);
  };
- await check('Հանձնարարել');
+ await check('Առաջադրանքներ');
  for(const view of ['review','assign-writing','assign-writing']){
   await page.evaluate(view=>{const u=new URL(location.href);u.searchParams.set('view',view);u.searchParams.set('assignment','exact-assignment');u.searchParams.set('unit','exact-unit');history.pushState({},'',u);window.dispatchEvent(new CustomEvent('haiedu:teacher-view'));},view);
-  await check(view==='review'?'Գրավորի ստուգում':'Հանձնարարել');
+  await check(view==='review'?'Ստուգում':'Առաջադրանքներ');
  }
- await page.goBack();await check('Հանձնարարել');
- await page.goBack();await check('Գրավորի ստուգում');
- await page.goForward();await check('Հանձնարարել');
+ await page.goBack();await check('Առաջադրանքներ');
+ await page.goBack();await check('Ստուգում');
+ await page.goForward();await check('Առաջադրանքներ');
  assert.match(page.url(),/assignment=exact-assignment/);assert.match(page.url(),/unit=exact-unit/);
  assert.deepEqual(errors,[]);
 });
@@ -150,7 +151,7 @@ test('school administration switches to master presentation without inheriting s
 
 test('real teacher Home → Classes → Review retains lazy requests, exact context and Forest controls',async t=>{
   const {page,errors}=await teacherFixture(browser,t);
-  const nav=view=>page.locator(`.hm-role-nav a[href$="view=${view}"]`).click();
+  const nav=view=>openTeacherNavigation(page,view);
   assert.equal(await page.locator('.hm-role-nav [aria-current="page"]').count(),1,'an external library destination must not inherit the Home selection');
   await expect(page.locator('.hm-role-foot a[href="./teacher-workspace-preview.html"]')).toHaveCount(0);
   await expect(page.getByTestId('teacher-nav-review')).toHaveAttribute('href','./teacher.html?view=review&queue=course');

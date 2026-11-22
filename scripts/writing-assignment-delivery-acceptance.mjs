@@ -1,5 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {workBucket} from '../web/student-work-hub.mjs';
+import {expectTeacherAssignmentsTab} from './teacher-navigation-qa.mjs';
 const configuration=JSON.parse(await readFile(new URL('../docs/qa/additional-programme-fixtures.json',import.meta.url),'utf8'));
 const same=(a,b)=>a&&b&&Object.keys(a).length===Object.keys(b).length&&Object.entries(a).every(([k,v])=>b[k]===v);
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
@@ -29,8 +30,8 @@ export function createWritingDeliveryAcceptance({fixture,request,browserContext,
    const oldTasks=await request(student,'/functions/v1/manage-written-work',{action:'tasks',context:context(student),payload:{}});check(side+': writing state snapshot read',oldTasks.status===200&&Array.isArray(oldTasks.data?.tasks));
    const bc=await browserContext(teacher);try{
     const p=await bc.newPage(),errors=[];p.on('pageerror',()=>errors.push('browser exception'));
-    const u=new URL('https://www.haiedu.am/teacher');for(const [k,v]of Object.entries({view:'assign-writing',class:f.classId,assignment:f.teacherAssignmentId,release:f.curriculumReleaseId,unit:f.unitId}))u.searchParams.set(k,v);
-    await p.goto(u.href);await p.locator('[data-wa-task="'+task.id+'"]').waitFor({timeout:30000});check(side+': dedicated teacher assignment page visible',(await p.locator('#teacherPageTitle').innerText())==='Հանձնարարել գրավոր աշխատանք');
+    const u=new URL('https://www.haiedu.am/teacher');for(const [k,v]of Object.entries({view:'assignments',tab:'assign',workKind:'course',class:f.classId,assignment:f.teacherAssignmentId,release:f.curriculumReleaseId,unit:f.unitId}))u.searchParams.set(k,v);
+    await p.goto(u.href);await expectTeacherAssignmentsTab(p,'assign');await p.locator('[data-wa-task="'+task.id+'"]').waitFor({timeout:30000});check(side+': course writing opens in the Assignments action',new URL(p.url()).searchParams.get('workKind')==='course');
     await p.locator('[data-wa-task="'+task.id+'"]').click();await p.locator('.wa-rubric summary').click();check(side+': published prompt/rubric preview visible',(await p.locator('[data-wa-body]').innerText()).includes(task.definition.title));
     await p.locator('[data-wa-recipients]').click();await p.locator('[name=writingAudience][value=selected]').check();await p.locator('[data-wa-recipient="'+f.enrollmentId+'"]').check();check(side+': one designated recipient selected',(await p.locator('[data-wa-summary]').innerText()).includes('1'));
     await p.locator('[data-wa-send]').click();await p.waitForFunction(()=>document.querySelector('[data-wa-step]')?.textContent.includes('Հաստատում'),undefined,{timeout:30000});
