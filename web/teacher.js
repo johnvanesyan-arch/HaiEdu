@@ -137,15 +137,16 @@ let dashboardBootstrapPromise = null;
 let latestInstitutionalJoinCode = "";
 const MAX_STUDENT_INVITE_BATCH = 20;
 const institutionalStudentEmailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const TEACHER_VIEWS = new Set(["home", "profile", "classes", "archive", "create", "class", "review", "assign-writing", "assign", "tasks", "sent", "library"]);
+const TEACHER_VIEWS = new Set(["home", "profile", "classes", "archive", "create", "class", "review", "assign-writing", "assign", "tasks", "sent", "assignments", "library"]);
 const TEACHER_VIEW_META = {
   home: ["Գլխավոր", ""],
   library: ["Նյութերի գրադարան", "Լրացուցիչ նյութեր՝ դասարանի ինքնուրույն աշխատանքի համար։"],
-  assign: ["Հանձնարարել", "Ընտրեք դասարանը, բաժինը և աշխատանքի տեսակը։"],
-  tasks: ["Իմ առաջադրանքները", "Ստեղծեք կամ շարունակեք ձեր առաջադրանքները՝ ընտրված դասարանի և բաժնի համար։"],
-  sent: ["Ուղարկված աշխատանքներ", "Ձեր ուղարկած գրավորները, առաջադրանքներն ու նյութերը՝ ըստ դասարանի և բաժնի։"],
+  assignments: ["Առաջադրանքներ", "Սևագրեր և ուղարկված աշխատանքներ՝ ըստ դասարանի և բաժնի։"],
+  assign: ["Առաջադրանքներ", "Ընտրեք դասարանը, բաժինը և աշխատանքի տեսակը։"],
+  tasks: ["Առաջադրանքներ", "Ստեղծեք կամ շարունակեք ձեր առաջադրանքները՝ ընտրված դասարանի և բաժնի համար։"],
+  sent: ["Առաջադրանքներ", "Ձեր ուղարկած գրավորները, առաջադրանքներն ու նյութերը՝ ըստ դասարանի և բաժնի։"],
   "assign-writing": ["Հանձնարարել գրավոր աշխատանք", "Ընտրեք առաջադրանքը, ստացողներին և հաստատեք ուղարկումը։"],
-  review: ["Գրավորի ստուգում", "Ներկայացված աշխատանքներ, գնահատում և մեկնաբանություններ՝ ըստ դասարանի ու բաժնի։"],
+  review: ["Ստուգում", "Ներկայացված աշխատանքներ, գնահատում և մեկնաբանություններ՝ ըստ դասարանի ու բաժնի։"],
   profile: ["Իմ պրոֆիլը", "Ցուցադրվող անունը և մուտքի պաշտպանված կարգավորումները։"],
   classes: ["Իմ դասարանները", "Միայն ակտիվ դասարանները՝ աշակերտներով, հրավերներով և առաջընթացով։"],
   archive: ["Արխիվացված դասարաններ", "Ավարտված դասարանների պատմությունը՝ ընթացիկ աշխատանքից առանձին։"],
@@ -164,7 +165,7 @@ function navigationSelection() {
   const requested = params.get("view");
   const classId = params.get("class");
   return {
-    view: ["review","assign-writing","assign","tasks","sent","library"].includes(requested) ? requested : requested === "class" || classId
+    view: ["review","assign-writing","assign","tasks","sent","assignments","library"].includes(requested) ? requested : requested === "class" || classId
       ? "class"
       : (TEACHER_VIEWS.has(requested) ? requested : "home"),
     source: params.get("source") === "archive" ? "archive" : "classes",
@@ -178,12 +179,13 @@ function navigationSelection() {
 function teacherViewUrl(view,clearToday=false) {
   const url = new URL(window.location.href);
   url.searchParams.set("view", TEACHER_VIEWS.has(view) ? view : "home");
-  if (view !== "class" && !(["review","assign-writing","assign","tasks","sent","library"].includes(view) && ["class","review","assign-writing","assign","tasks","sent","library"].includes(navigationSelection().view))) {
+  if (view !== "class" && !(["review","assign-writing","assign","tasks","sent","assignments","library"].includes(view) && ["class","review","assign-writing","assign","tasks","sent","assignments","library"].includes(navigationSelection().view))) {
     ["class", "assignment", "release", "unit", "source", "state"].forEach((key) => url.searchParams.delete(key));
   }
   if(clearToday||!["home","review"].includes(view))["todayWork","queueAssignment"].forEach(k=>url.searchParams.delete(k));
   if(view!=="review")["queue","taskKind","taskSubmission","state"].forEach(k=>url.searchParams.delete(k));
-  if(!["assign","assign-writing"].includes(view))url.searchParams.delete("workKind");
+  if(view!=="assignments")url.searchParams.delete("tab");
+  if(!["assign","assign-writing","assignments"].includes(view))url.searchParams.delete("workKind");
   if(view!=="library")url.searchParams.delete("intent");
   url.hash = "";
   return `${url.pathname}${url.search}`;
@@ -211,12 +213,12 @@ function renderTeacherView(view = navigationSelection().view,initialClass=null) 
       isCurrent:()=>Boolean(dashboard)&&version===dashboardLoadVersion&&owner===actorId&&document.body.dataset.teacherView==='library',
       onRoute:()=>{lastTeacherUrl=window.location.pathname+window.location.search;}});
   }
-  if(["assign-writing","assign","tasks","sent","review"].includes(selected)&&dashboard){
+  if(["assign-writing","assign","tasks","sent","assignments","review"].includes(selected)&&dashboard){
    const version=dashboardLoadVersion,page=directoryPages[directoryKey(navigationSelection().source==="archive")];
-   const roots={"assign-writing":"teacherAssignWritingRoot",assign:"teacherAssignRoot",tasks:"teacherTasksRoot",sent:"teacherSentRoot",review:"teacherReviewRoot"};
+   const roots={"assign-writing":"teacherAssignWritingRoot",assign:"teacherAssignRoot",tasks:"teacherTasksRoot",sent:"teacherSentRoot",assignments:"teacherAssignmentsRoot",review:"teacherReviewRoot"};
    if(selected==='review'){disposeReview();disposeReview=()=>{};}else{disposeAssignments();disposeAssignments=()=>{};}
    const controller=mountTeacherReview({root:$(roots[selected]),supabase,actorId,readDashboard:dashboardRead,initialClass,initialWorkspace:todayBoot,
-    assignmentMode:selected==='assign-writing',workspaceMode:selected==='assign-writing'?null:selected,institutionalTeacher:dashboard.institutionalTeacher===true,
+    assignmentMode:selected==='assign-writing',workspaceMode:selected==='assign-writing'?null:selected==='assignments'?({sent:'sent',assign:'assign'}[new URLSearchParams(location.search).get('tab')]??'tasks'):selected,institutionalTeacher:dashboard.institutionalTeacher===true,
     initialDirectory:page?{classes:page.items,directory:page}:null,isCurrent:()=>Boolean(dashboard)&&version===dashboardLoadVersion,
     onNavigate:url=>navigateTeacherView(url.searchParams.get('view'),true,url),onRoute:()=>{lastTeacherUrl=window.location.pathname+window.location.search;}});
    if(selected==='review'){disposeReview=controller;todayBoot=null;}else disposeAssignments=controller;
@@ -227,7 +229,7 @@ function renderTeacherView(view = navigationSelection().view,initialClass=null) 
 function navigateTeacherView(view, push = true, destination = null) {
   if (!allowTeacherLeave()) return;
   const navigation=navigationSelection(),klass=selectedClass(),generation=teacherAuthGeneration,version=dashboardLoadVersion,actor=actorId;
-  const initialClass=push&&navigation.view==='class'&&['review','assign-writing','assign','tasks','sent'].includes(view)&&classReadGenerations.get(klass)===generation
+  const initialClass=push&&navigation.view==='class'&&['review','assign-writing','assign','tasks','sent','assignments'].includes(view)&&classReadGenerations.get(klass)===generation
    ? classNavigationHandoff({actorId:actor,klass,institutionalTeacher:dashboard?.institutionalTeacher,isCurrent:()=>actor===actorId&&generation===teacherAuthGeneration&&version===dashboardLoadVersion}) : null;
   clearDetail();
   const next = destination ? destination.pathname+destination.search : push ? teacherViewUrl(view,true) : window.location.pathname+window.location.search;
@@ -254,7 +256,7 @@ function syncNavigation(klass, push = false) {
     url.searchParams.delete("release");
     url.searchParams.delete("unit");
   }
-  ["todayWork","queueAssignment","queue","taskKind","taskSubmission","state","workKind"].forEach(k=>url.searchParams.delete(k));
+  ["todayWork","queueAssignment","queue","taskKind","taskSubmission","state","workKind","tab"].forEach(k=>url.searchParams.delete(k));
   const next = `${url.pathname}${url.search}`;
   const current = `${window.location.pathname}${window.location.search}`;
   if (next !== current) window.history[push ? "pushState" : "replaceState"]({}, "", next);
@@ -447,7 +449,7 @@ async function readTeacherDashboard(sessionOverride = null) {
   selectedAssignmentId=navigation.selection?.assignmentId??null;
   const body=navigation.view==="class" && (navigation.classId||navigation.selection)
     ? {readMode:"class",...(navigation.classId?{classId:navigation.classId}:{}),...(navigation.selection?{selection:navigation.selection}:{})}
-    : {readMode:"directory",archive:navigation.view==="archive" || (["review","assign-writing","assign","tasks","sent"].includes(navigation.view)&&navigation.source==="archive")};
+    : {readMode:"directory",archive:navigation.view==="archive" || (["review","assign-writing","assign","tasks","sent","assignments"].includes(navigation.view)&&navigation.source==="archive")};
   const home=(navigation.view==="home"&&Boolean($("teacherToday")))||(navigation.view==="review"&&new URLSearchParams(location.search).get('queue')==='course');
   if(home)body.workspace=todayRequest(actorId);
   const {data:loaded,error}=(await startup?.dashboard(body))??await dashboardRead(body);

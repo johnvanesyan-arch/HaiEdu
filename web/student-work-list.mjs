@@ -5,13 +5,13 @@ import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 // the writing open→navigate request, the material download/link dialog).
 // Presentation only: no scoring, submission or authorization logic here.
 import {escapeHtml as esc} from './learning-navigation.mjs';
-import {workBucket,workFilters,initialWorkFilter,writeWorkCount} from './student-work-hub.mjs';
+import {workBucket,workFilters,initialWorkFilter,writeWorkCount,rememberWorkFilter,workStateAttribute} from './student-work-hub.mjs';
 import {mountStudentTeacherTasks} from './student-teacher-tasks.mjs';
 import {createStudentWritingOpener} from './writing-assignments.mjs';
 import {createStudentMaterialOpener} from './resource-assignments.mjs';
 
 const taskStates={not_started:'Չի սկսվել',draft:'Սևագիր',submitted:'Ստուգման է սպասում',returned:'Վերադարձված է շտկման',reviewed:'Ստուգված է'};
-const writingStates={not_started:'Չի սկսվել',draft:'Սևագիր',submitted:'Սպասում է ստուգման',changes_requested:'Վերանայման կարիք ունի',reviewed:'Ստուգված է'};
+const writingStates={not_started:'Չի սկսվել',draft:'Սևագիր',submitted:'Սպասում է ստուգման',changes_requested:'Վերադարձված է շտկման',reviewed:'Ստուգված է'};
 const sourceLabels={task:'Ուսուցչից',writing:'Գրավոր առաջադրանք',material:'Նյութ'};
 
 export function describeWorkItem({source,row},history=false){
@@ -20,10 +20,10 @@ export function describeWorkItem({source,row},history=false){
  const scope=[subject,row.className,unit].filter(Boolean).join(' · ');
  if(source==='task')return {source,course,scope,title:row.title,locale:null,teacher:row.teacherName,
   state:row.cancelled?'Չեղարկված է':taskStates[row.state]??'Հանձնարարված է',bucket:history||row.cancelled?null:workBucket('task',row.state),
-  action:row.state==='submitted'||row.state==='reviewed'||row.cancelled?'Տեսնել աշխատանքը':row.state==='draft'?'Շարունակել աշխատանքը':'Բացել աշխատանքը'};
+  action:row.cancelled||row.state==='submitted'?'Տեսնել աշխատանքը':row.state==='reviewed'?'Դիտել ուսուցչի արձագանքը':row.state==='returned'?'Շտկել և կրկին ներկայացնել':row.state==='draft'?'Շարունակել աշխատանքը':'Բացել աշխատանքը'};
  if(source==='writing'){const d=row.task?.definition??{};return {source,course,scope,title:d.title,locale:d.locale,teacher:row.teacherName,instructions:row.instructions,
   state:history?'Չեղարկված է':writingStates[row.workState]??'Հանձնարարված է',bucket:history?null:workBucket('writing',row.workState),
-  action:history||!row.available?null:row.workState==='reviewed'?'Տեսնել արդյունքը':row.workState==='submitted'?'Տեսնել ներկայացումը':row.workState==='changes_requested'?'Վերանայել աշխատանքը':row.workState==='draft'?'Շարունակել գրելը':'Սկսել գրելը',
+  action:history||!row.available?null:row.workState==='reviewed'?'Դիտել ուսուցչի արձագանքը':row.workState==='submitted'?'Տեսնել ներկայացումը':row.workState==='changes_requested'?'Շտկել և կրկին ներկայացնել':row.workState==='draft'?'Շարունակել գրելը':'Սկսել գրելը',
   note:history?'Աշխատանքի նախկին տարբերակներն ու մեկնաբանությունները պահպանվում են դասընթացի գրավոր բաժնում։':!row.available?'Առաջադրանքն այլևս հասանելի չէ կատարման համար։':null};}
  const d=row.material?.definition??{};
  return {source,course,scope,title:d.title,locale:d.locale,teacher:row.teacherName,instructions:row.instructions,
@@ -36,7 +36,7 @@ export function describeWorkItem({source,row},history=false){
 const compat=({source,row})=>source==='task'?'data-task-open=""':source==='writing'?`data-wa-open="${esc(row.id)}"`:`data-assignment-open="${esc(row.id)}"`;
 function card(item,index,history){
  const v=describeWorkItem(item,history);
- return `<article class="student-work-item"${v.bucket?` data-work-state="${v.bucket}"`:''} data-work-source="${v.source}" data-work-course="${esc(v.course.key)}">
+ return `<article class="student-work-item"${v.bucket?workStateAttribute(v.source,item.row.state??item.row.workState):''} data-work-source="${v.source}" data-work-course="${esc(v.course.key)}">
 <p class="student-work-context">${esc(sourceLabels[v.source])}${v.scope?` · ${esc(v.scope)}`:''}</p>
 <h3${v.locale?` lang="${esc(v.locale)}"`:''}>${esc(v.title??'')}</h3>
 <p class="student-work-meta"><span class="student-work-chip"${v.bucket?` data-work-chip="${v.bucket}"`:''}>${esc(v.state)}</span>${v.teacher?` <span>${esc(v.teacher)}</span>`:''}</p>
@@ -48,7 +48,7 @@ export function mountStudentWorkList({root,client,actorId,onFallback,onClean=()=
  let alive=true,generation=0,filter=initialWorkFilter(),course='',current=null,historyData=null,taskView=null,busy=false,openers=null;
  const $=s=>root.querySelector(s);
  root.innerHTML=`<section class="student-work-toolbar" aria-label="Աշխատանքների ցուցակի կառավարում"><div class="student-work-filter" role="group" aria-label="Ցույց տալ ըստ վիճակի">${workFilters.map(([key,label],i)=>`<button type="button" data-work-filter="${key}" aria-pressed="${key===filter}"><span>${label}</span><span class="student-work-count" data-work-count="${key}"></span></button>`).join('')}</div><label class="student-work-course" hidden><span>Դասընթաց</span><select data-work-course-filter><option value="">Բոլոր դասընթացները</option></select></label><button type="button" class="ghost student-work-refresh" data-work-refresh>Թարմացնել</button></section>
-<section class="student-work-list" aria-labelledby="studentWorkListTitle"><h2 id="studentWorkListTitle">Ուսուցչի առաջադրանքները</h2><p data-work-message role="status" aria-live="polite"></p><div data-work-items data-task-body></div><details data-work-history><summary>Չեղարկված աշխատանքներ</summary><div data-work-history-items></div></details></section>
+<section class="student-work-list" aria-labelledby="studentWorkListTitle"><h2 id="studentWorkListTitle">Ուսուցչից ստացած աշխատանքներ</h2><p data-work-message role="status" aria-live="polite"></p><div data-work-items data-task-body></div><details data-work-history><summary>Չեղարկված աշխատանքներ</summary><div data-work-history-items></div></details></section>
 <div class="student-work-focus" data-work-focus hidden></div>`;
  const message=(text,bad=false)=>{const m=$('[data-work-message]');if(m){m.textContent=text;m.classList.toggle('bad',bad);}};
  function opener(kind){
@@ -104,7 +104,7 @@ export function mountStudentWorkList({root,client,actorId,onFallback,onClean=()=
  function focus(){
   // The teacher-task workspace keeps its own unsaved-work, recovery and submission rules.
   $('.student-work-toolbar').hidden=true;$('.student-work-list').hidden=true;const target=$('[data-work-focus]');target.hidden=false;
-  taskView=mountStudentTeacherTasks({root:target,client,actorId,onClean,onExit:()=>{taskView?.dispose();taskView=null;target.hidden=true;target.replaceChildren();$('.student-work-toolbar').hidden=false;$('.student-work-list').hidden=false;void load();}});
+  taskView=mountStudentTeacherTasks({root:target,client,actorId,onClean,onExit:({state,cancelled=false}={})=>{filter=(!cancelled&&state?workBucket('task',state):null)??filter;if(cancelled)$('[data-work-history]').open=true;rememberWorkFilter(filter);taskView?.dispose();taskView=null;target.hidden=true;target.replaceChildren();$('.student-work-toolbar').hidden=false;$('.student-work-list').hidden=false;void load();}});
  }
  async function open(key){
   const item=(key[0]==='h'?historyData:current)?.items?.[Number(key.slice(1))];if(!item||busy)return;
@@ -116,7 +116,7 @@ export function mountStudentWorkList({root,client,actorId,onFallback,onClean=()=
   finally{busy=false;if(button?.isConnected)button.disabled=false;}
  }
  const click=e=>{
-  const f=e.target.closest('[data-work-filter]');if(f){filter=f.dataset.workFilter;draw();return;}
+  const f=e.target.closest('[data-work-filter]');if(f){filter=f.dataset.workFilter;rememberWorkFilter(filter);draw();return;}
   if(e.target.closest('[data-work-refresh]')){if(!busy)void load();return;}
   const o=e.target.closest('[data-work-open]');if(o)void open(o.dataset.workOpen);
  };

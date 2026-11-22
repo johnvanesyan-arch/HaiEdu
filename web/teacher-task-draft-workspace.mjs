@@ -35,7 +35,7 @@ export function mountTeacherTaskDraftWorkspace({root,client,context,actorId,onCl
  }
  function edit(draft=null,initialNote=''){
   editor?.dispose();editor=null;$('[data-drafts-list]').replaceChildren();message('');
-  editor=mountTeacherTaskEditor({root:$('[data-drafts-editor]'),client,context:ctx,actorId,draft,initialNote,isCurrent:current,onPrepare:record=>{editor?.dispose();editor=mountTeacherTaskSend({root:$('[data-drafts-editor]'),client,context:ctx,actorId,draft:record,isCurrent:current,onClose:()=>list(false,true)});},onClose:()=>list(false,true),onReload:record=>{void read('get',{id:record.id},data=>{if(!data.readOnly)edit(data.draft);else{editor?.dispose();editor=null;queueMicrotask(()=>list());}});}});
+  editor=mountTeacherTaskEditor({root:$('[data-drafts-editor]'),client,context:ctx,actorId,draft,initialNote,isCurrent:current,onPrepare:record=>{editor?.dispose();editor=mountTeacherTaskSend({root:$('[data-drafts-editor]'),client,context,actorId,draft:record,isCurrent:current,onClose:()=>list(false,true)});},onClose:()=>list(false,true),onReload:record=>{void read('get',{id:record.id},data=>{if(!data.readOnly)edit(data.draft);else{editor?.dispose();editor=null;queueMicrotask(()=>list());}});}});
  }
  const click=e=>{if(!current()||busy)return;const b=e.target.closest('button');if(!b||pendingCopy&&!b.hasAttribute('data-drafts-retry'))return;
   if(b.hasAttribute('data-drafts-close')){if(canLeave())onClose();}

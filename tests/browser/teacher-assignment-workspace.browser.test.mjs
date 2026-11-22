@@ -17,7 +17,7 @@ async function surface(t,{mode='assign',initialKind=null,selectedScope=scope(),w
   f.handleSupplementary=createSupplementaryResourcesHandler({createAdmin:()=>f.admin,hasActiveLiveSession,env:{url:'https://fixture.invalid',key:'fixture'}});
   const bc=await browser.newContext({viewport:{width,height:1000},reducedMotion:'reduce'});t.after(()=>bc.close());
   const page=await bc.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  page.setDefaultTimeout(12000);let hold=null,drop=null,wrongReceipt=false;
+  page.setDefaultTimeout(12000);let hold=null,drop=null,wrongReceipt=false,badCustomReceipt=false;
   const css=[...(await readFile(new URL('../../web/teacher.html',import.meta.url),'utf8')).matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/g)].map(m=>m[0].replace('href="./','href="/')).join('');
   await page.addInitScript(({actor,credential,options,large})=>{
     let session={user:{id:actor}},listeners=[];
@@ -40,15 +40,16 @@ async function surface(t,{mode='assign',initialKind=null,selectedScope=scope(),w
       if(hold?.action===body.action){const slot=hold;hold=null;await new Promise(resolve=>{slot.release=resolve;});}
       if(drop===body.action){drop=null;return route.fulfill({status:503,contentType:'application/json',body:'{"error":"unknown_transport"}'});}
       const data=await response.json();
+      if(badCustomReceipt&&name==='manage-teacher-task-delivery'&&body.action==='assign'&&data.delivery){badCustomReceipt=false;data.delivery.draftRevision++;}
       if(wrongReceipt&&body.action==='get'&&data.assignment)data.assignment.context={...data.assignment.context,unitId:id(9999)};
       return route.fulfill({status:response.status,contentType:'application/json',body:JSON.stringify(data)});
     }
     if(u.pathname==='/harness')return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="hy"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+css+'<body class="hm-role-workspace" data-role-workspace="teacher"><main style="max-width:65rem;margin:auto;padding:1rem"><a href="/outside">Գլխավոր էջ</a><div id="root"></div></main><script type="module">import{mountTeacherAssignmentArea}from"/teacher-assignment-workspace.mjs";import{mountTeacherWritingAssignments}from"/writing-assignments.mjs";if(window.__large)document.documentElement.style.fontSize="32px";window.__mount=(options={},writing=false)=>{window.__view?.dispose();const root=document.querySelector("#root");window.__view=(writing?mountTeacherWritingAssignments:mountTeacherAssignmentArea)({root,client:window.__client,actorId:window.__actor,...window.__options,...options,onRoute:value=>window.__routes.push(value)});};window.__mount();</script>'});
-    const source=u.pathname==='/writing-assignments.mjs'&&process.env.TEACHER_WRITING_SOURCE_OVERRIDE||new URL('../../web'+u.pathname,import.meta.url);
+    const source=u.pathname==='/teacher-task-send.mjs'&&process.env.TEACHER_TASK_SEND_SOURCE_OVERRIDE||u.pathname==='/writing-assignments.mjs'&&process.env.TEACHER_WRITING_SOURCE_OVERRIDE||new URL('../../web'+u.pathname,import.meta.url);
     try{return route.fulfill({body:await readFile(source),contentType:/\.m?js$/.test(u.pathname)?'text/javascript':u.pathname.endsWith('.css')?'text/css':u.pathname.endsWith('.woff2')?'font/woff2':'application/octet-stream'});}catch{return route.fulfill({status:404,body:''});}
   });
   await page.goto('https://assignment-area.test/harness');
-  return{...f,page,errors,drop(action){drop=action;},hold(action){const slot={action};hold=slot;return slot;},wrongReceipt(){wrongReceipt=true;}};
+  return{...f,page,errors,drop(action){drop=action;},hold(action){const slot={action};hold=slot;return slot;},wrongReceipt(){wrongReceipt=true;},malformedReceipt(){badCustomReceipt=true;}};
 }
 async function choose(p,kind){await p.locator(`[data-assignment-kind="${kind}"]`).click();await p.locator('[data-assignment-continue]').click();}
 async function courseRecipients(p){await p.locator('[data-wa-task]').first().click();await p.locator('[data-wa-recipients]').click();await expect(p.locator('[data-wa-send]')).toBeEnabled();}
@@ -64,7 +65,7 @@ test('Assign chooses among real work types without reading a catalogue before Co
   await expect(p.locator('[data-assignment-workspace]')).toBeFocused();
   await p.locator('[data-assignment-kind-back]').click();await expect(p.locator('[data-assignment-kind=course]')).toBeFocused();
   await choose(p,'custom');await expect(p.locator('[data-drafts-new]')).toBeVisible();
-  await expect(p.locator('[data-assignment-workspace] h2')).toHaveText('Իմ առաջադրանքները');
+  await expect(p.locator('[data-assignment-workspace] h2')).toHaveText('Սևագրեր');
   await p.locator('[data-assignment-kind-back]').click();await choose(p,'material');
   await expect.poll(()=>p.evaluate(()=>window.__calls.some(x=>x.name==='manage-resource-assignments'&&x.body.action==='catalog'))).toBe(true);
   await p.locator('[data-assignment-kind-back]').click();
@@ -91,7 +92,7 @@ test('an uncertain course send blocks type changes and retries the exact recipie
 test('My tasks mounts only scoped saved drafts and preserves dirty and uncertain-save guards',async t=>{
   const f=await surface(t,{mode:'tasks'}),p=f.page;
   await expect(p.locator('[data-drafts-new]')).toBeVisible();await expect(p.locator('[data-assignment-kind]')).toHaveCount(0);
-  await expect(p.locator('[data-assignment-workspace] h2')).toHaveText('Իմ առաջադրանքները');
+  await expect(p.locator('[data-assignment-workspace] h2')).toHaveText('Սևագրեր');
   await p.locator('[data-drafts-new]').click();await p.locator('[data-field=title]').fill('Private scoped task');
   await p.locator('[data-field=instructions]').fill('Explain your answer.');await p.locator('[data-field=text]').fill('Read this source.');
   p.once('dialog',dialog=>dialog.dismiss());await p.locator('[data-drafts-close]').click();assert.deepEqual(await p.evaluate(()=>window.__routes),[]);
@@ -149,4 +150,26 @@ test('an incomplete school context never mounts a sender or reads a personal cat
   const f=await surface(t,{mode:'tasks',selectedScope:{classId:id(321)}}),p=f.page;
   await expect(p.locator('#root')).toContainText('ընտրեք հասանելի դասարանն ու բաժինը');assert.deepEqual(await p.evaluate(()=>window.__calls),[]);
   await expect(p.locator('[data-drafts-new]')).toHaveCount(0);assert.deepEqual(f.errors,[]);
+});
+
+test('custom send receipt names the learner destination and exact scoped teacher follow-up only after confirmation',async t=>{
+  const selectedScope={...scope(),subjectName:'Առարկա',unitTitleHy:'Բաժին 1'};
+  const f=await surface(t,{mode:'tasks',selectedScope}),p=f.page;
+  await p.locator('[data-drafts-new]').click();await p.locator('[data-field=title]').fill('Պատճառաբանված պատասխան');
+  await p.locator('[data-field=instructions]').fill('Բացատրեք ձեր պատասխանը։');await p.locator('[data-field=text]').fill('Կարդացեք օրինակը։');
+  await p.locator('[data-editor-prepare]').click();await expect(p.locator('[data-send-confirm]')).toBeEnabled();
+  await expect(p.locator('[data-send-context]')).toHaveText('Ցուցադրական դասարան · Առարկա · Բաժին 1');
+  await expect(p.getByTestId('teacher-send-destination')).toContainText('«Իմ աշխատանքները» → «Կատարելու»');
+  f.malformedReceipt();await p.locator('[data-send-confirm]').click();await expect(p.locator('[data-send-retry]')).toBeVisible();
+  await expect(p.getByTestId('teacher-send-sent')).toHaveCount(0);await expect(p.getByTestId('teacher-send-review')).toHaveCount(0);
+  await p.locator('[data-drafts-close]').click();assert.deepEqual(await p.evaluate(()=>window.__routes),[]);
+  await p.locator('[data-send-retry]').click();await expect(p.getByTestId('teacher-send-sent')).toBeVisible();
+  for(const [key,view,tab] of [['sent','assignments','sent'],['review','review',null]]){
+    const target=new URL(await p.getByTestId('teacher-send-'+key).getAttribute('href'),p.url());
+    assert.equal(target.pathname,'/teacher.html');assert.equal(target.searchParams.get('view'),view);assert.equal(target.searchParams.get('tab'),tab);
+    for(const [parameter,field] of [['class','classId'],['assignment','assignmentId'],['release','curriculumReleaseId'],['unit','unitId']])assert.equal(target.searchParams.get(parameter),selectedScope[field]);
+    if(key==='review')assert.equal(target.searchParams.get('taskKind'),'custom');
+  }
+  assert.equal((await f.db.query('select count(*)::int n from teacher_task_deliveries')).rows[0].n,1);
+  assert.deepEqual(f.errors,[]);
 });

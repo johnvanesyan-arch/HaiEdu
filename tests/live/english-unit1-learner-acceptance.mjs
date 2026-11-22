@@ -275,7 +275,7 @@ async function main(){
    model=await workApi('A_student','open',{taskId:writingTaskId});report.workId=model.work.id;await save();
    await teacherQueue();check('unsubmitted draft is absent from teacher queue',await teacher.locator(`[data-writing-open="${report.workId}"]`).count()===0);
    await studentWork();check('draft reload preserves synthetic text',await learner.locator('[data-writing-text]').inputValue()===synthetic);
-   await learner.locator('[data-writing-submit]').click();await expect(learner.locator('[data-writing-message]')).toHaveText('Աշխատանքը ներկայացված է ուսուցչին։');
+   await learner.locator('[data-writing-submit]').click();await expect(learner.locator('[data-writing-message]')).toHaveText('Աշխատանքը ներկայացված է ուսուցչին։ Ներկայացված տարբերակն ու ուսուցչի հրապարակած արձագանքը կտեսնեք այս նույն աշխատանքում։');
    await expect(learner.locator('[data-writing-text]')).toHaveCount(0);await expect(learner.locator('.written-response')).toBeVisible();
    check('pending writing is not a zero score',await learner.locator('.written-score').count()===0);report.writingChecks={draftReload:true,privateDraft:true,pendingNotZero:true};await save();
    model=await workApi('A_student','open',{taskId:writingTaskId});
@@ -289,7 +289,7 @@ async function main(){
   if(model.work?.state==='changes_requested'){
    report.writingPhase='resubmit';
    await learner.locator('[data-writing-text]').fill(Array(80).fill('revised-fixture').concat("don't",'blue-green').join(' '));
-   await learner.locator('[data-writing-submit]').click();await expect(learner.locator('[data-writing-message]')).toHaveText('Աշխատանքը ներկայացված է ուսուցչին։');
+   await learner.locator('[data-writing-submit]').click();await expect(learner.locator('[data-writing-message]')).toHaveText('Աշխատանքը ներկայացված է ուսուցչին։ Ներկայացված տարբերակն ու ուսուցչի հրապարակած արձագանքը կտեսնեք այս նույն աշխատանքում։');
    await expect(learner.locator('[data-writing-text]')).toHaveCount(0);await expect(learner.locator('.written-response')).toBeVisible();
    check('revised submission remains pending without zero',await learner.locator('.written-score').count()===0);report.writingChecks.resubmitted=true;await save();model=await workApi('A_student','open',{taskId:writingTaskId});
   }

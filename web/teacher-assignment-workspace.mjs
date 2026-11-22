@@ -39,14 +39,14 @@ export function mountTeacherAssignmentArea({root,client,actorId,context,isCurren
     const back=()=>{choose(true,true);onRoute({kind:null});};
     const options={root:target,client,actorId,context:scope,isCurrent:childCurrent,onClose:back};
     if(kind==='course')child=mountTeacherWritingAssignments({...options,onCustomDrafts:()=>{open('custom',true);}});
-    else if(kind==='custom')child=mountTeacherTaskDraftWorkspace({...options,heading:'Իմ առաջադրանքները',closeLabel:'Փոխել առաջադրանքի տեսակը'});
+    else if(kind==='custom')child=mountTeacherTaskDraftWorkspace({...options,heading:'Սևագրեր',closeLabel:'Փոխել առաջադրանքի տեսակը'});
     else child=onMaterial(options);
     target.focus();onRoute({kind});
   }
   function tasks(){
     clear();root.innerHTML='<div data-assignment-workspace></div>';
     const ticket=epoch;
-    child=mountTeacherTaskDraftWorkspace({root:root.querySelector('[data-assignment-workspace]'),client,actorId,context:scope,isCurrent:()=>current()&&ticket===epoch,heading:'Իմ առաջադրանքները',closeLabel:'Հանձնարարել',onClose:()=>onRoute({view:'assign',kind:null})});
+    child=mountTeacherTaskDraftWorkspace({root:root.querySelector('[data-assignment-workspace]'),client,actorId,context:scope,isCurrent:()=>current()&&ticket===epoch,heading:'Սևագրեր',closeLabel:'Հանձնարարել',onClose:()=>onRoute({view:'assign',kind:null})});
   }
   const click=event=>{
     if(!current())return;

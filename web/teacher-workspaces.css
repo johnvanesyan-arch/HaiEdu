@@ -265,3 +265,62 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* One scoped assignment destination, with saved drafts and sent history. */
+.teacher-assignments-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-block: 0 1.25rem;
+}
+.teacher-assignments-navigation > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  min-inline-size: 0;
+}
+.teacher-assignments-navigation button {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  font: inherit;
+  font-weight: 700;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+.teacher-assignments-navigation button[aria-current="page"] {
+  background: var(--forest-accent);
+  color: #fff;
+  border-color: var(--forest-accent);
+}
+[data-testid="teacher-review-draft-state"] { font-weight: 700; }
+[data-testid="teacher-review-published"] {
+  border-inline-start: 3px solid var(--forest-accent);
+  padding-inline-start: .75rem;
+  margin-block-end: 1rem;
+}
+
+/* Long Armenian labels need the available line, including at enlarged text.
+   Retain the full body size and let controls stack; never shrink the text. */
+@media (max-width: 30rem) {
+  body[data-role-workspace="teacher"].hm-teacher-reflow-shell .teacher-shell > .teacher-topbar { padding-inline: 0; }
+  body[data-role-workspace="teacher"] #teacherPageTitle,
+  body[data-role-workspace="teacher"] .teacher-view-heading :is(h1,h2),
+  :is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) :is(h2,h3,h4) {
+    font-size: 1em;
+    line-height: 1.5;
+  }
+  .teacher-assignments-navigation,
+  .teacher-assignments-navigation > div { display: grid; grid-template-columns: minmax(0,1fr); inline-size: 100%; }
+  .teacher-assignments-navigation button { inline-size: 100%; }
+  :is(.teacher-assignment-area,.teacher-sent-work,.teacher-material-choice,#teacherReviewRoot) :is(.wa-heading,.wa-actions,.row) {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+  :is(.teacher-assignment-area,.teacher-sent-work,.teacher-material-choice,#teacherReviewRoot) :is(.wa-panel,.teacher-assignment-choice,.teacher-assignment-kind),
+  .teacher-review-picker { padding-inline: .5rem; }
+  /* Course-writing rubric panels retain their own wrapping within nested controls. */
+  :is(.teacher-assignment-area,.teacher-sent-work,.teacher-material-choice,#teacherReviewRoot) :is(button,summary,h2,h3,h4):not(.written-work *) { overflow-wrap: normal; }
+}

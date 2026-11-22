@@ -467,12 +467,12 @@ test('Courses and My work do not apply the remembered unit; signing out forgets 
 });
 
 // 16.5B review, Phase 2d: My work is shorter on phones and keeps every production hook.
-test('My work on a phone: one-row states with counts, filter beside refresh, no gap under the heading',async t=>{
+test('My work on a phone: readable state labels with counts, filter beside refresh, no gap under the heading',async t=>{
   const {page,errors}=await fixture(t,{view:'work',width:390,workItems:true,combinedWork:true});
   const filters=page.locator('.student-work-filter [data-work-filter]');await expect(filters.first().locator('[data-work-count]')).toHaveText(' · 4');
-  await expect(filters).toHaveText(['Կատարելու · 4','Վերադարձված · 2','Ներկայացված · 2']);
+  await expect(filters).toHaveText(['Կատարելու · 4','Ներկայացված · 2','Ուսուցչի արձագանքը · 2']);
   const boxes=await filters.evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()));
-  assert.equal(new Set(boxes.map(b=>Math.round(b.top))).size,1,'three states share one row');
+  assert.ok(boxes.every((box,index)=>!index||box.top>=boxes[index-1].bottom-1||box.left>=boxes[index-1].right-1),'State controls reflow in reading order without overlap');
   const [label,count]=await Promise.all([filters.nth(1).locator('span').first().boundingBox(),filters.nth(1).locator('[data-work-count]').boundingBox()]);
   assert.ok(count.y>=label.y+label.height-1,'count sits under its label');
   const [course,refresh]=await Promise.all([page.locator('.student-work-course').boundingBox(),page.locator('.student-work-refresh').boundingBox()]);

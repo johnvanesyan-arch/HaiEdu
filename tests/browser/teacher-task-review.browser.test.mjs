@@ -49,3 +49,39 @@ test('BF16 confirmed refusal: private review stays editable without an uncertain
  await refuseAction(p,'manage-teacher-task-review','save');await p.locator('[data-tr-save]').click();await expect(p.locator('[data-tr-status]')).toHaveText(rateWaitMessage);
  await expect(p.locator('[data-tr-feedback]')).toHaveValue('Retained private feedback');await expect(p.locator('[data-tr-feedback]')).toBeEnabled();assert.equal(await p.evaluate(()=>window.__rateRefusals.length),1);assert.deepEqual(f.errors,[]);
 });
+
+test('editing private feedback clears its saved claim and publication identifies the learner feedback state',async t=>{
+ const f=await reviewSurface(browser,t),p=f.teacher,s=await f.student();await open(p);
+ await p.locator('[data-tr-feedback]').fill('Private note before publication.');
+ await p.locator('[data-tr-save]').click();await expect(p.locator('[data-tr-status]')).toContainText('Սևագիրը պահպանված է');
+ await p.locator('[data-tr-feedback]').fill('Please add a supporting example.');
+ await expect(p.locator('[data-tr-status]')).not.toContainText('Սևագիրը պահպանված է');
+ await expect(p.getByTestId('teacher-review-draft-state')).toContainText('Չպահպանված');
+ await s.locator('[data-task-open]').click();await expect(s.locator('[data-task-feedback]')).toHaveCount(0);
+ await p.locator('[data-tr-publish="reviewed"]').click();await expect(p.locator('[data-tr-status]')).toContainText('«Իմ աշխատանքները» → «Ուսուցչի արձագանքը»');
+ await expect(p.locator('[data-tr-status]')).toContainText('Ստուգված է');
+ await expect(p.getByTestId('teacher-review-published')).toContainText('Please add a supporting example.');
+ await p.locator('[data-tr-feedback]').fill('A later private edit.');
+ await expect(p.getByTestId('teacher-review-published')).not.toContainText('A later private edit.');
+ await s.reload();await expect(s.locator('[data-task-feedback]')).toContainText('Please add a supporting example.');
+ await expect(s.locator('[data-task-feedback]')).not.toContainText('A later private edit.');
+ assert.deepEqual(f.errors,[]);
+});
+
+test('a delayed return receipt reports a newer student submission without claiming the review is complete',async t=>{
+ const f=await reviewSurface(browser,t),p=f.teacher,s=await f.student();await open(p);
+ await p.locator('[data-tr-feedback]').fill('Add your example and submit the revision.');f.drop('publish');
+ await p.locator('[data-tr-publish="returned"]').click();await expect(p.locator('[data-tr-retry]')).toBeVisible();
+ await s.reload();await s.locator('[data-task-open]').click();await expect(s.locator('[data-task-feedback]')).toContainText('Add your example');
+ await s.locator('[data-task-text]').fill('Revised explanation with a new example.');await s.locator('[data-task-submit]').click();
+ await expect(s.locator('[data-task-status]')).toContainText('Ներկայացումը հաստատված է');
+ await p.locator('[data-tr-retry]').click();await expect(p.locator('[data-tr-status]')).toContainText('Հրապարակումը հաստատված է');
+ await expect(p.locator('[data-tr-status]')).toContainText('«Իմ աշխատանքները» → «Ներկայացված»');
+ await expect(p.locator('[data-tr-status]')).not.toContainText('Ստուգված է');
+ await expect(p.locator('[data-tr-status]')).not.toContainText('նորից ներկայացնել պետք չէ');
+ const publishes=await p.evaluate(()=>window.__calls.filter(c=>c.body.action==='publish'));
+ assert.equal(publishes.length,2);assert.deepEqual(publishes[0],publishes[1]);
+ assert.equal((await f.db.query('select count(*)::int n from teacher_task_reviews')).rows[0].n,1);
+ await p.locator('[data-tr-back]').click();await open(p);await expect(p.locator('[data-tr-body]')).toContainText('Revised explanation with a new example.');
+ assert.deepEqual(f.errors,[]);
+});

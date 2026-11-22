@@ -49,7 +49,7 @@ function unitOptions() {
 }
 function courseCards() {
   const writing = view === 'work';
-  return `<section id="mySubjects" aria-labelledby="mySubjectsTitle"><div class="amp-subjects-heading"><div><h2 id="mySubjectsTitle">${writing ? 'Գրավոր աշխատանքներ՝ ըստ դասընթացի' : 'Իմ դասընթացները'}</h2></div></div><div class="amp-subject-grid">${courses.map(course => {
+  return `<section id="mySubjects" aria-labelledby="mySubjectsTitle"><div class="amp-subjects-heading"><div><h2 id="mySubjectsTitle">${writing ? 'Գրավոր աշխատանքներ՝ ըստ դասընթացի' : 'Իմ դասընթացները'}</h2></div></div><div class="amp-subject-grid${writing ? ' student-writing-grid' : ''}">${courses.map(course => {
     const unit = selected && courseKey(selected) === course.key ? selected : course.units[0];
     const tab = writing ? 'writing' : 'course';
     // Home uses the compact card from the refinement mockup; the card, its links and the
@@ -71,6 +71,7 @@ function render() {
     : '';
   root.innerHTML = `${intro}${view==='work'?'<div id="studentWork"></div>':''}${courseCards()}`;
   root.classList.toggle('student-home-grid', view === 'home');
+  root.classList.toggle('student-work-home', view === 'work');
   if (view === 'home') { void loadSelected(); void loadFeedback(); }
   if(view==='work')mountWork(root.querySelector('#studentWork'));
 }
@@ -81,7 +82,7 @@ function mountWork(target){
   customTaskView=mountStudentWorkList({root:target,client:supabase,actorId,onClean:taskClean,onFallback:()=>{customTaskView=null;mountWorkSections(target);}});
 }
 function mountWorkSections(target){
-  target.innerHTML=workToolbarMarkup()+'<section class="student-work-sources" aria-label="Ուսուցչի առաջադրանքները"><h2>Ուսուցչի առաջադրանքները</h2><div id="studentCustomTasks"></div><div id="studentWritingAssignments"></div><div id="studentResourceAssignments"></div></section>';
+  target.innerHTML=workToolbarMarkup()+'<section class="student-work-sources" aria-label="Ուսուցչից ստացած աշխատանքներ"><h2>Ուսուցչից ստացած աշխատանքներ</h2><div id="studentCustomTasks"></div><div id="studentWritingAssignments"></div><div id="studentResourceAssignments"></div></section>';
   workHub=mountWorkHub({toolbar:target.querySelector('.student-work-toolbar'),scope:target.querySelector('.student-work-sources'),sources:3,refresh:()=>{customTaskView?.refresh();writingAssignmentView?.refresh();assignmentView?.refresh();}});
   customTaskView=mountStudentTeacherTasks({root:target.querySelector('#studentCustomTasks'),client:supabase,actorId,hubRefresh:true,onRender:state=>workHub?.report('task',state),onClean:taskClean});
   writingAssignmentView=mountStudentWritingAssignments({root:target.querySelector('#studentWritingAssignments'),client:supabase,hubRefresh:true,onRender:state=>workHub?.report('writing',state)});
@@ -128,7 +129,7 @@ async function loadFeedback() {
     const returned = data.items.filter(({ source, row }) => (source === 'task' && row.state === 'returned') || (source === 'writing' && row.workState === 'changes_requested'));
     if (!returned.length) return;
     const latest = describeWorkItem(returned[0]);
-    target.innerHTML = `<section class="card student-feedback-card" aria-labelledby="studentFeedbackTitle"><p class="student-feedback-kicker">Ուսուցչի արձագանք</p><h2 id="studentFeedbackTitle">${returned.length === 1 ? 'Ձեր աշխատանքը վերադարձվել է վերանայման' : `${returned.length} աշխատանք վերադարձվել է վերանայման`}</h2><p><span${latest.locale ? ` lang="${esc(latest.locale)}"` : ''}>${esc(latest.title ?? '')}</span>${latest.scope ? ` · ${esc(latest.scope)}` : ''}</p><a href="./index.html?view=work&amp;show=returned">Դիտել արձագանքը</a></section>`;
+    target.innerHTML = `<section class="card student-feedback-card" aria-labelledby="studentFeedbackTitle"><p class="student-feedback-kicker">Ուսուցչի արձագանքը</p><h2 id="studentFeedbackTitle">${returned.length === 1 ? 'Ձեր աշխատանքը վերադարձվել է վերանայման' : `${returned.length} աշխատանք վերադարձվել է վերանայման`}</h2><p><span${latest.locale ? ` lang="${esc(latest.locale)}"` : ''}>${esc(latest.title ?? '')}</span>${latest.scope ? ` · ${esc(latest.scope)}` : ''}</p><a href="./index.html?view=work&amp;show=returned">Դիտել արձագանքը</a></section>`;
   } catch { /* The card is optional: Home stays usable without it. */ }
 }
 async function loadSelected() {

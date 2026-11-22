@@ -27,6 +27,42 @@ test('return requires useful feedback and revision creates new immutable submiss
  const s2=await f.submit(f.delivery,{kind:'text',text:'The revised answer with evidence.'});assert.notEqual(s2.id,s.id);result=await f.publish(s2.id,review());assert.equal(result.response.status,200,await result.response.clone().text());learner=await(await f.request('open',{id:f.delivery.id})).json();assert.equal(learner.work.submissions.length,2);assert.equal(learner.work.submissions[0].content.text,'My first response.');assert.equal(learner.work.submissions[0].reviews[0].review.decision,'returned');assert.equal(learner.work.submissions[1].reviews[0].review.decision,'reviewed');
  assert.equal((await(await f.review('queue',{state:'all'})).json()).entries.length,1);assert.equal((await(await f.review('open',{submissionId:s.id})).json()).submission.editable,false);
 });
+test('late submission and return receipts preserve the final reviewed revision and exact history',async t=>{
+ const f=await setup(t);
+ async function submit(content){
+  const before=await(await f.request('open',{id:f.delivery.id})).json();
+  const saved=await f.request('save',{id:f.delivery.id,expectedRevision:before.work.revision,content});assert.equal(saved.status,200);
+  const payload={id:f.delivery.id,expectedRevision:(await saved.json()).work.revision,content,requestId:crypto.randomUUID()};
+  const response=await f.request('submit',payload);assert.equal(response.status,200);return{payload,value:await response.json()};
+ }
+ const original=await submit({kind:'text',text:'Original answer retained in history.'});
+ const returned=await f.publish(original.value.receipt.id,review('returned','Add supporting evidence.'));
+ assert.equal(returned.response.status,200);const returnReceipt=(await returned.response.json()).receipt;
+ const revised=await submit({kind:'text',text:'Revised answer with supporting evidence.'});
+ assert.notEqual(revised.value.receipt.id,original.value.receipt.id);
+ const finalReview=review('reviewed','Private final feedback until explicitly published.');
+ const saved=await f.review('save',{submissionId:revised.value.receipt.id,expectedRevision:0,review:finalReview});assert.equal(saved.status,200);
+ const privateView=await(await f.request('open',{id:f.delivery.id})).json();
+ assert.equal(privateView.work.state,'submitted');assert.deepEqual(privateView.work.submissions[1].reviews,[]);
+ assert.equal(JSON.stringify(privateView).includes(finalReview.feedback),false);
+ const finalPayload={submissionId:revised.value.receipt.id,expectedRevision:(await saved.json()).draft.revision,review:finalReview,requestId:crypto.randomUUID()};
+ const published=await f.review('publish',finalPayload);assert.equal(published.status,200);const finalReceipt=(await published.json()).receipt;
+ for(const submission of [original,revised]){
+  const replay=await f.request('submit',submission.payload);assert.equal(replay.status,200);const data=await replay.json();
+  assert.deepEqual(data.receipt,submission.value.receipt);assert.equal(data.replayed,true);
+  assert.equal(data.work.state,'reviewed');assert.equal(data.work.submissions.length,2);
+  assert.equal(data.work.submissions[1].id,revised.value.receipt.id);
+ }
+ const lateReturn=await f.review('publish',returned.payload);assert.equal(lateReturn.status,200);const late=await lateReturn.json();
+ assert.deepEqual(late.receipt,returnReceipt);assert.equal(late.submission.state,'reviewed');assert.equal(late.submission.editable,false);
+ const replayFinal=await f.review('publish',finalPayload);assert.equal(replayFinal.status,200);assert.deepEqual((await replayFinal.json()).receipt,finalReceipt);
+ const current=await(await f.request('open',{id:f.delivery.id})).json();
+ assert.deepEqual(current.work.submissions.map(s=>[s.content.text,s.reviews.map(r=>r.review.decision)]),[
+  [original.payload.content.text,['returned']],[revised.payload.content.text,['reviewed']]
+ ]);
+ assert.deepEqual((await f.db.query('select event from teacher_task_work_events order by created_at,id')).rows.map(r=>r.event),['submitted','returned','submitted','reviewed']);
+ assert.equal((await f.db.query('select count(*)::int n from teacher_task_reviews')).rows[0].n,2);
+});
 test('assigned criteria are enforced; corrections require a reason; stale private notes are preserved',async t=>{
  const definition={...textDefinition,assessment:{kind:'criteria',criteria:[{key:'evidence',label:'Evidence',maxPoints:4},{key:'clarity',label:'Clarity',maxPoints:2}]}};const f=await setup(t,definition);const s=await f.submit(f.delivery);
  let a=await f.publish(s.id,review('reviewed','',{}));assert.equal(a.response.status,400);assert.equal((await f.review('save',{submissionId:s.id,expectedRevision:1,review:review('reviewed','',{evidence:5,clarity:2})})).status,400);

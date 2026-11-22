@@ -3,14 +3,14 @@
 // credentials, learners or writes.
 import test,{before,after} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile,mkdir} from 'node:fs/promises';
 import {chromium,expect} from '@playwright/test';
 import {installStudentHomeFixture} from '../fixtures/student-home-fixture.mjs';
 const origin='https://student-home.test';
 let browser;
 before(async()=>{browser=await chromium.launch({headless:true});});
 after(async()=>{await browser?.close();});
-async function work(t,{width=1280,...options}={}) {
+async function work(t,{width=1280,large=false,show='',...options}={}) {
   const context=await browser.newContext({viewport:{width,height:900}});t.after(()=>context.close());
   const page=await context.newPage(),errors=[];page.setDefaultTimeout(8000);
   page.on('pageerror',error=>errors.push(error.message));
@@ -25,7 +25,8 @@ async function work(t,{width=1280,...options}={}) {
       return route.fulfill({body,contentType:url.pathname.endsWith('.html')?'text/html':/\.(js|mjs)$/.test(url.pathname)?'text/javascript':url.pathname.endsWith('.css')?'text/css':url.pathname.endsWith('.ttf')?'font/ttf':'image/svg+xml'});
     } catch { return route.fulfill({status:404,body:'Not found'}); }
   });
-  await page.goto(origin+'/index.html?view=work');
+  await page.goto(origin+'/index.html?view=work'+(show?'&show='+show:''));
+  if(large)await page.evaluate(()=>document.documentElement.style.fontSize='32px');
   await page.locator('.student-work-toolbar').waitFor();
   return {page,errors};
 }
@@ -36,7 +37,7 @@ for(const width of [375,1280]) test(`My work leads with one status filter and on
   const {page,errors}=await work(t,{width,workItems:true});
   assert.equal(await page.locator('#multiSubjectHome .student-home-welcome').count(),0,'No decorative banner on My work');
   const filters=page.locator('.student-work-filter [data-work-filter]');
-  await expect(filters).toHaveText(['Կատարելու · 3','Վերադարձված · 2','Ներկայացված · 2']);
+  await expect(filters).toHaveText(['Կատարելու · 3','Ներկայացված · 2','Ուսուցչի արձագանքը · 2']);
   assert.deepEqual(await filters.evaluateAll(buttons=>buttons.map(b=>b.getAttribute('aria-pressed'))),['true','false','false']);
   assert.equal(await page.locator('[data-work-refresh]').count(),1);
   assert.equal(await page.locator('[data-task-refresh],[data-wa-refresh],.assignment-heading [data-assignment-refresh]').count(),0,'Per-source refresh buttons give way to the single refresh');
@@ -44,7 +45,7 @@ for(const width of [375,1280]) test(`My work leads with one status filter and on
     const buttons=[...document.querySelectorAll('.student-work-toolbar button')].map(b=>b.getBoundingClientRect());
     return {minTarget:Math.min(...buttons.map(r=>Math.min(r.width,r.height))),overflow:document.documentElement.scrollWidth>innerWidth+1,
       toolbarBeforeSources:Boolean(document.querySelector('.student-work-toolbar').compareDocumentPosition(document.querySelector('.student-work-sources'))&Node.DOCUMENT_POSITION_FOLLOWING),
-      splitWords:[...document.querySelectorAll('.student-work-filter button span:first-child')].filter(s=>s.getClientRects().length>1).length};
+      splitWords:[...document.querySelectorAll('.student-work-filter button span:first-child')].flatMap(s=>[...s.firstChild.textContent.matchAll(/\p{L}+/gu)].filter(m=>{const r=document.createRange();r.setStart(s.firstChild,m.index);r.setEnd(s.firstChild,m.index+m[0].length);return new Set([...r.getClientRects()].map(x=>Math.round(x.top))).size>1;})).length};
   });
   assert.ok(layout.minTarget>=44,`Toolbar targets stay at least 44px (${layout.minTarget})`);
   assert.equal(layout.overflow,false);assert.equal(layout.toolbarBeforeSources,true);assert.equal(layout.splitWords,0,'Filter labels never break inside a word');
@@ -118,7 +119,7 @@ for(const width of [375,1280])test(`My work shows one newest-first list with exa
   const {page,errors}=await work(t,{width,workItems:true,combinedWork:true});
   await page.locator('[data-work-items] .student-work-item').first().waitFor();
   assert.equal(await page.locator('.student-work-sources,#studentCustomTasks,#studentWritingAssignments,#studentResourceAssignments').count(),0,'No per-source sections in list mode');
-  await expect(page.locator('.student-work-filter [data-work-filter]')).toHaveText(['Կատարելու · 4','Վերադարձված · 2','Ներկայացված · 2']);
+  await expect(page.locator('.student-work-filter [data-work-filter]')).toHaveText(['Կատարելու · 4','Ներկայացված · 2','Ուսուցչի արձագանքը · 2']);
   assert.deepEqual(await listTitles(page),['Ֆիզիկայի չափումներ','Նախագծի պլան','Գրավոր սևագիր','Լրացուցիչ վարժություններ'],'To-do items from all three sources, newest first');
   assert.deepEqual(await page.locator('[data-work-items] .student-work-item').evaluateAll(n=>n.map(e=>e.dataset.workSource)),['task','task','writing','material']);
   await page.locator('[data-work-filter=returned]').click();
@@ -135,7 +136,7 @@ test('course filter narrows the list and its counts; one refresh reloads the sin
   await expect(select.locator('option')).toHaveText(['Բոլոր դասընթացները','Ֆիզիկա · 7Ա','Անգլերեն · 7Ա']);
   await select.selectOption({label:'Ֆիզիկա · 7Ա'});
   assert.deepEqual(await listTitles(page),['Ֆիզիկայի չափումներ']);
-  await expect(page.locator('.student-work-filter [data-work-filter]')).toHaveText(['Կատարելու · 1','Վերադարձված · 0','Ներկայացված · 0']);
+  await expect(page.locator('.student-work-filter [data-work-filter]')).toHaveText(['Կատարելու · 1','Ներկայացված · 0','Ուսուցչի արձագանքը · 0']);
   const calls=()=>page.evaluate(()=>window.__homeFixture.calls.filter(c=>c.name==='get-student-work').length);
   const before=await calls();await page.locator('[data-work-refresh]').click();
   await expect.poll(calls).toBe(before+1);
@@ -172,7 +173,7 @@ test('opening a writing assignment from the list uses its existing open request 
 test('without the combined endpoint My work falls back to the three source sections',async t=>{
   const {page,errors}=await work(t,{workItems:true,combinedWork:'unavailable'});
   await page.locator('.student-work-sources').waitFor();
-  await expect(page.locator('.student-work-filter [data-work-filter]')).toHaveText(['Կատարելու · 3','Վերադարձված · 2','Ներկայացված · 2']);
+  await expect(page.locator('.student-work-filter [data-work-filter]')).toHaveText(['Կատարելու · 3','Ներկայացված · 2','Ուսուցչի արձագանքը · 2']);
   assert.equal(await page.locator('[data-work-items]').count(),0);
   assert.deepEqual(errors,[]);
 });
@@ -199,4 +200,36 @@ for(const combinedWork of [true,false])test(`a reviewed writing assignment is fo
   await page.locator(`[data-work-filter="${workBucket('writing','reviewed')}"]`).click();
   await expect(page.locator('article',{has:title}).locator('[data-wa-open]')).toBeVisible();
   assert.deepEqual(errors,[]);
+});
+
+for(const combinedWork of [true,false])test(`feedback links retain reviewed and correction status (${combinedWork?'combined':'fallback'})`,async t=>{
+ const {page,errors}=await work(t,{workItems:true,combinedWork,show:'returned'});
+ await expect(page.locator('[data-work-filter=returned]')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('[data-work-status=returned] [data-task-open]')).toHaveText('Շտկել և կրկին ներկայացնել');
+ await expect(page.locator('[data-work-status=reviewed]')).toContainText('Ստուգված է');
+ if(combinedWork)await expect(page.locator('[data-work-status=reviewed] [data-wa-open]')).toHaveText('Դիտել ուսուցչի արձագանքը');
+ await page.locator('[data-work-filter=submitted]').click();
+ assert.equal(new URL(page.url()).searchParams.get('show'),'submitted');
+ await page.reload();await expect(page.locator('[data-work-filter=submitted]')).toHaveAttribute('aria-pressed','true');
+ assert.deepEqual(errors,[]);
+});
+
+for(const combinedWork of [true,false])for(const width of [390,1280])test(`My work retains whole Armenian words and writing cards at ${width}px/200% (${combinedWork?'combined':'fallback'})`,async t=>{
+ const {page,errors}=await work(t,{width,large:true,workItems:true,combinedWork});
+ await page.evaluate(()=>document.fonts.ready);
+ for(const filter of ['todo','submitted','returned']){
+  await page.locator(`[data-work-filter=${filter}]`).click();
+  const metrics=await page.evaluate(()=>{
+   const splits=[];
+   for(const el of document.querySelectorAll('main.shell>.topbar h1,#studentWork h2,#studentWork h3,#studentWork h4,#studentWork button,#mySubjects h2,.student-writing-card h3,.student-writing-card a,.student-writing-card summary')){
+    if(!el.getClientRects().length)continue;
+    const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    while(walk.nextNode()){const n=walk.currentNode;for(const m of n.textContent.matchAll(/[\u0531-\u0587]+/gu)){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);if(new Set([...r.getClientRects()].filter(x=>x.width).map(x=>Math.round(x.top))).size>1)splits.push(m[0]);}}
+   }
+   return{splits,overflow:document.documentElement.scrollWidth>innerWidth+1,outside:[...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>innerWidth+1).slice(-12).map(e=>({tag:e.tagName,class:e.className,text:e.textContent.slice(0,60),width:e.getBoundingClientRect().width})),clipped:[...document.querySelectorAll('#studentWork button,.student-writing-card a')].filter(el=>el.getClientRects().length&&el.scrollWidth>el.clientWidth+1).map(el=>el.textContent)};
+  });
+  assert.deepEqual(metrics.splits,[],JSON.stringify(metrics));assert.equal(metrics.overflow,false,JSON.stringify(metrics));assert.deepEqual(metrics.clipped,[]);
+  if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){await mkdir(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR,{recursive:true});await page.screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+`/student-work-${combinedWork?'combined':'fallback'}-${width}-200-${filter}.png`,fullPage:true});}
+ }
+ assert.deepEqual(errors,[]);
 });
