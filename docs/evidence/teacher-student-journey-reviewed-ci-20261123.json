@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-23",
+  "timezone": "Asia/Yerevan",
+  "pr": 535,
+  "head": "bef8c7bc2fdbc94d6bd74d0ee09ccf2c851237ec",
+  "tree": "33447d79d84d6c1ebf6b4538c99b84aa7ab579cc",
+  "base": "6a67b59b04cc07a6544866ccf7442d70f6881fd0",
+  "build": "9efa57c0cf6a04f05734d7ed05f035df00ed39479de484ae9078564f2fe1f97e",
+  "runId": 45061522758,
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 137328285226,
+      "name": "role-layout-browser",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 137328285530,
+      "name": "institutional-concurrency",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 137328285538,
+      "name": "test",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 137328285552,
+      "name": "phase3-postgres-17",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "id": 137332404365,
+      "name": "Platform release checks",
+      "status": "completed"
+    }
+  ],
+  "unit": {
+    "passed": 1927,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "browser": {
+    "passed": 862,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "connectedTeacherJourney": "passed against real isolated Auth, Edge, PostgREST and PostgreSQL with fictional accounts in two schools/subjects",
+  "codeQL": "passed",
+  "productionQA": "not run (paused by owner)",
+  "scope": "Reviewed-head CI evidence, separately retained from later merged-source verification."
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "haiedu-teacher-hosted-static-summary-v1",
+  "status": "passed",
+  "commit": "435422509432bdf8e5ad4b51e85d4604c1f65467",
+  "buildId": "9efa57c0cf6a04f05734d7ed05f035df00ed39479de484ae9078564f2fe1f97e",
+  "reviewedHead": "bef8c7bc2fdbc94d6bd74d0ee09ccf2c851237ec",
+  "reviewedTree": "33447d79d84d6c1ebf6b4538c99b84aa7ab579cc",
+  "mergedTreeMatchesReviewed": true,
+  "startedAt": "2026-11-22T20:18:14.905Z",
+  "completedAt": "2026-11-22T20:18:33.489Z",
+  "manifestSha256": "a93a49dee0f79a8274f292484303adf88a38cc3851bb73c3da4d56ba9e8bfc6d",
+  "receiptSha256": "6f7bf83c4cdd52d05a400c0e69a4086e2beca82062a7ff091b92262ea5747886",
+  "scope": "Public static GETs only: HTML/JavaScript read as bytes, no page execution, cookies, authorization, sign-in, Supabase requests, production QA, settings changes or deployment promotion.",
+  "domains": [
+    {
+      "origin": "https://haiedu.am",
+      "status": "passed",
+      "finalOrigins": [
+        "https://www.haiedu.am"
+      ],
+      "pages": 29,
+      "assets": 137,
+      "uniqueVerifiedFiles": 168,
+      "exactCommitBeforeAndAfter": true,
+      "exactManifestAndAllHashes": true,
+      "securityCacheMimeMatch": true,
+      "reportOnlyAbsent": true,
+      "hstsPresent": true,
+      "logicalGets": 169,
+      "httpGets": 367
+    },
+    {
+      "origin": "https://www.haiedu.am",
+      "status": "passed",
+      "finalOrigins": [
+        "https://www.haiedu.am"
+      ],
+      "pages": 29,
+      "assets": 137,
+      "uniqueVerifiedFiles": 168,
+      "exactCommitBeforeAndAfter": true,
+      "exactManifestAndAllHashes": true,
+      "securityCacheMimeMatch": true,
+      "reportOnlyAbsent": true,
+      "hstsPresent": true,
+      "logicalGets": 169,
+      "httpGets": 198
+    },
+    {
+      "origin": "https://armenian-mastery-platform.vercel.app",
+      "status": "passed",
+      "finalOrigins": [
+        "https://armenian-mastery-platform.vercel.app"
+      ],
+      "pages": 29,
+      "assets": 137,
+      "uniqueVerifiedFiles": 168,
+      "exactCommitBeforeAndAfter": true,
+      "exactManifestAndAllHashes": true,
+      "securityCacheMimeMatch": true,
+      "reportOnlyAbsent": true,
+      "hstsPresent": true,
+      "logicalGets": 169,
+      "httpGets": 198
+    }
+  ],
+  "securityHeaderNames": [
+    "x-content-type-options",
+    "referrer-policy",
+    "x-frame-options",
+    "permissions-policy",
+    "content-security-policy"
+  ],
+  "productionQaRuns": 0,
+  "supabaseRequests": 0,
+  "signIns": 0,
+  "browserExecutions": 0
+}
