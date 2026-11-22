@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only production deployment metadata; public-byte verification recorded separately",
+  "deploymentId": "dpl_CBDvbGXM2VCzy1wd5816vUT22vDU",
+  "project": "armenian-mastery-platform",
+  "state": "READY",
+  "target": "production",
+  "source": "git",
+  "commit": "435422509432bdf8e5ad4b51e85d4604c1f65467",
+  "createdAt": "2026-11-22T20:03:11.943Z",
+  "readyAt": "2026-11-22T20:03:20.753Z",
+  "publicAliases": [
+    "www.haiedu.am",
+    "armenian-mastery-platform.vercel.app",
+    "haiedu.am"
+  ],
+  "aliasError": null,
+  "manualPromotion": false
+}
