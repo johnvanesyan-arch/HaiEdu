@@ -1,3 +1,4 @@
+import {openTeacherNavigation} from '../../scripts/teacher-navigation-qa.mjs';
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium, expect } from '@playwright/test';
@@ -28,7 +29,7 @@ async function classroom(t, { mobile = true, width = 375, institutionalTeacher =
     analytics: { students: [student], studentCount: 1, skills },
     studentDetails: { student, matrix: skills, skills, recentAttempts: [], sessions: [] },
   });
-  await f.page.locator('.hm-role-nav a[href$="view=classes"]').click();
+  await openTeacherNavigation(f.page, 'classes');
   await f.page.locator('#classList .teacher-class-button').first().click();
   if (institutionalTeacher) await openTeacherClassTab(f.page, 'skills', { timeout: 5000 });
   await expect(f.page.locator('#matrixAnalyticsCard')).toBeVisible();

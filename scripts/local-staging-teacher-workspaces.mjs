@@ -7,6 +7,14 @@ import {openTeacherNavigation} from './teacher-navigation-qa.mjs';
 
 const teacherContext=s=>({assignmentId:s.assignment,curriculumReleaseId:s.release,unitId:s.unit});
 const studentContext=s=>({enrollmentId:s.enrollment,curriculumReleaseId:s.release,unitId:s.unit});
+export async function restoreTeacherWorkspaceDesktop(page){
+  await page.evaluate(()=>{document.documentElement.style.fontSize='';});
+  await page.setViewportSize({width:1280,height:900});
+  // setViewportSize can resolve before the native resize listener changes the
+  // shell. Settle its desktop controls before signout chooses a visible target.
+  await expect(page.getByTestId('teacher-nav-more')).toBeHidden();
+  await expect(page.getByTestId('teacher-nav-signout')).toBeVisible();
+}
 export async function runTeacherWorkspacesJourney({page,fixture,target,check,diagnostics}){
   assert.match(target.backendOrigin,/^http:\/\/127\.0\.0\.1:\d+$/);
   const records=new Map();let current;
@@ -165,7 +173,7 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
         await page.goto(teacherHref(s,'sent'));await page.setViewportSize({width:390,height:900});
         await page.evaluate(()=>{document.documentElement.style.fontSize='200%';});await page.evaluate(()=>document.fonts.ready);
         await expect(page.getByTestId('sent-custom-item')).toBeVisible();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-        await screenshot('A-teacher-sent-phone-200');await page.evaluate(()=>{document.documentElement.style.fontSize='';});await page.setViewportSize({width:1280,height:900});
+        await screenshot('A-teacher-sent-phone-200');await restoreTeacherWorkspaceDesktop(page);
       }
       check(s.label+' teacher: Sent-to-scoped course Review and native return for revision');await signout();
     }

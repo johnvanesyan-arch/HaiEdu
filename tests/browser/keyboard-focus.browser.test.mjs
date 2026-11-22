@@ -1,3 +1,4 @@
+import {openTeacherNavigation} from '../../scripts/teacher-navigation-qa.mjs';
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -14,7 +15,7 @@ const studentDetails = { student, skills: [], matrix: [], recentAttempts: [], se
 
 async function teacher(t, institutionalTeacher = true) {
   const f = await teacherFixture(browser, t, { analytics: { students: [student], studentCount: 1, skills: [] }, studentDetails, institutionalTeacher });
-  await f.page.locator('.hm-role-nav a[href$="view=classes"]').click();
+  await openTeacherNavigation(f.page, 'classes');
   await f.page.locator('#classList .teacher-class-button').first().click();
   return { ...f, opener: f.page.locator('#roster [data-open-student]').first() };
 }

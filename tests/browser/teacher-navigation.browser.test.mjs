@@ -4,13 +4,14 @@ import {after,before,test} from 'node:test';
 import {chromium,expect} from '@playwright/test';
 import {checkNavigation} from '../fixtures/navigation-readability.mjs';
 import {fixture as teacherFixture} from '../fixtures/teacher-performance-browser.mjs';
+import {restoreTeacherWorkspaceDesktop} from '../../scripts/local-staging-teacher-workspaces.mjs';
 
 // Native browser, actual teacher HTML/CSS and navigation module. Only the
 // existing controller's authorization outcome is simulated; no live requests.
 let browser;
 before(async()=>{browser=await chromium.launch({headless:true});});
 after(async()=>{await browser?.close();});
-async function fixture(t,{width=1280,authorized=true,view='home'}={}) {
+async function fixture(t,{width=1280,authorized=true,view='home',resizeDelay=0}={}) {
   const context=await browser.newContext({viewport:{width,height:960},serviceWorkers:'block'});
   t.after(()=>context.close());
   const page=await context.newPage();page.setDefaultTimeout(5000);
@@ -26,6 +27,10 @@ async function fixture(t,{width=1280,authorized=true,view='home'}={}) {
       });}
     };
   });
+  if(resizeDelay)await context.addInitScript(delay=>{
+    const add=window.addEventListener.bind(window);
+    window.addEventListener=(type,listener,options)=>add(type,type==='resize'?event=>setTimeout(()=>listener(event),delay):listener,options);
+  },resizeDelay);
   await context.route('**/*',async route=>{
     const url=new URL(route.request().url());
     if(url.origin!=='https://teacher-nav.test'){remote.push(url.href);return route.abort();}
@@ -242,5 +247,20 @@ test('teacher menu reflow does not scroll a pointer-focused control into view',a
   await page.setViewportSize({width:360,height:960});
   await expect(page.locator('.hm-teacher-navigation')).toHaveClass(/hm-teacher-reflow/);
   assert.deepEqual(await page.evaluate(()=>window.__resizeRevealCalls),[]);
+  assert.deepEqual(errors,[]);
+});
+
+test('connected journey waits for desktop navigation after restoring its phone text-size audit',async t=>{
+  const {page,errors}=await fixture(t,{width:390,resizeDelay:250});
+  await page.evaluate(()=>{document.documentElement.style.fontSize='200%';});
+  await expect(nav(page,'more')).toBeVisible();
+  await expect(nav(page,'signout')).toBeHidden();
+  // Delay delivery of the real resize listener to make the CI race repeatable:
+  // viewport restoration can finish before the shell exposes desktop Sign out.
+  await restoreTeacherWorkspaceDesktop(page);
+  assert.equal(await nav(page,'signout').isVisible(),true,'restoration must settle before the runner chooses Sign out or More');
+  assert.equal(await nav(page,'more').isVisible(),false);
+  await nav(page,'signout').click();
+  assert.equal(await page.evaluate(()=>window.__navProbe.signouts),1);
   assert.deepEqual(errors,[]);
 });

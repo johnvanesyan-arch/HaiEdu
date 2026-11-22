@@ -1,3 +1,4 @@
+import {openTeacherNavigation} from '../../scripts/teacher-navigation-qa.mjs';
 // School teacher roster, student panel and Skills tab (plan revision 2, provisionally accepted 20–21 Nov 2026).
 // Native Chromium on the real compiled teacher page with synthetic class and student responses (no backend).
 import test, { before, after } from 'node:test';
@@ -55,7 +56,7 @@ const byId = { 'student-b': detailsB, 'student-a': detailsA, 'student-c': detail
 async function school(t, options = {}) {
   const { page, errors } = await fixture(browser, t, { analytics, studentDetails: detailsB, timezoneId: 'UTC', ...options });
   await page.evaluate(map => { window.__teacherFixture.studentDetailsById = map; }, byId);
-  await page.locator('.hm-role-nav a[href$="view=classes"]').click(); await page.locator('#classList .teacher-class-button').first().click();
+  await openTeacherNavigation(page, 'classes'); await page.locator('#classList .teacher-class-button').first().click();
   await expect(page.locator('#roster [data-testid="school-roster-row"]')).toHaveCount(students.length);
   return { page, errors, row: name => page.locator('#roster [data-testid="school-roster-row"]').filter({ hasText: name }) };
 }
@@ -193,7 +194,7 @@ test('school panel: a late response for an earlier student never fills the newer
   // Class change while loading.
   await page.evaluate(() => window.__teacherFixture.holds.push('get-teacher-student'));
   await row('Դավիթ Հակոբյան').getByRole('button', { name: 'Դիտել', exact: true }).click(); await page.locator('#closeDrawerBtn').click();
-  await page.locator('.hm-role-nav a[href$="view=classes"]').click(); await page.locator('#classList .teacher-class-button').nth(1).click();
+  await openTeacherNavigation(page, 'classes'); await page.locator('#classList .teacher-class-button').nth(1).click();
   await page.evaluate(() => window.__teacherFixture.release('get-teacher-student'));
   await expect(page.locator('#studentDrawer')).toBeHidden(); await expect(page.locator('#studentDrawerContent')).toBeEmpty();
   // Sign-out while a response is held.
@@ -218,7 +219,7 @@ for (const institutionalTeacher of [true, false]) for (const [timezoneId, date, 
   const { page, errors } = await fixture(browser, t, { analytics: { ...analytics, students: [valid, invalid], studentCount: 2 },
     studentDetails: details(valid), institutionalTeacher, timezoneId, locale: 'en-US' });
   await page.evaluate(map => { window.__teacherFixture.studentDetailsById = map; }, { [valid.id]: details(valid), [invalid.id]: details(invalid) });
-  await page.locator('.hm-role-nav a[href$="view=classes"]').click(); await page.locator('#classList .teacher-class-button').first().click();
+  await openTeacherNavigation(page, 'classes'); await page.locator('#classList .teacher-class-button').first().click();
   const rows = page.locator('#roster .roster-row');
   await expect(rows.first()).toContainText(`Վերջին ակտիվություն՝ ${dateTime}`);
   await expect(rows.nth(1)).toContainText('Վերջին ակտիվություն՝ —');
@@ -245,7 +246,7 @@ for (const institutionalTeacher of [true, false]) for (const [timezoneId, date, 
 
 for (const width of [390, 768, 1280]) test(`personal-account teacher keeps today's roster row and panel at ${width}px, 200% root text`, async t => {
   const { page, errors } = await fixture(browser, t, { analytics, studentDetails: detailsB, institutionalTeacher: false, viewport: { width, height: 950 } });
-  await page.locator('.hm-role-nav a[href$="view=classes"]').click(); await page.locator('#classList .teacher-class-button').first().click();
+  await openTeacherNavigation(page, 'classes'); await page.locator('#classList .teacher-class-button').first().click();
   const rows = page.locator('#roster .roster-row'); await expect(rows).toHaveCount(students.length);
   await expect(page.locator('#roster .school-roster-row, #roster [data-testid^="school-"]')).toHaveCount(0);
   await expect(rows.first()).toContainText('Ուշադրության հմտություններ'); await expect(rows.first()).toContainText('Հաջորդ առաջարկություն');

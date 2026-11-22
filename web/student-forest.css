@@ -419,7 +419,7 @@ body[data-haiedu-student] .student-custom-tasks [data-task-status]:empty { margi
 body[data-haiedu-student] .student-custom-tasks .wa-actions { gap: .5rem; }
 @media (max-width:600px) {
  body[data-haiedu-student] :is(.student-work-list,.student-work-sources,.student-writing-card,.student-custom-tasks) :is(h2,h3,h4) { font-size: 1rem; }
- body[data-haiedu-student] .student-work-home #mySubjects h2 { font-size: 1rem; overflow-wrap: normal; }
+ body[data-haiedu-student] .student-work-home #mySubjects h2 { overflow-wrap: normal; }
  body[data-haiedu-student] .student-writing-head { flex-wrap: wrap; }
  body[data-haiedu-student] .student-writing-head .student-course-body { flex: 1 1 16rem; }
  body[data-haiedu-student] .student-work-toolbar .student-work-filter { flex-basis: 100%; }
@@ -517,9 +517,10 @@ body:is([data-haiedu-student],[data-forest-surface]) .option { font-weight: 600;
 body:is([data-haiedu-student],[data-forest-surface]) .amp-mobile-link { font-weight: 700; }
 
 /* My work keeps its title whole when enlarged text moves the account control to
-   another row; normal phone text can still share the compact heading row. */
+   another row. The normal title reaches the shared 24px phone scale at 384px;
+   narrower phones reflow it, and enlarged text never falls below the body size. */
 @media (max-width:600px) {
  body[data-haiedu-student]:has(.student-work-home):not([data-student-utility]) main.shell > .topbar { padding-inline: 12px; }
  body[data-haiedu-student]:has(.student-work-home):not([data-student-utility]) main.shell > .topbar > div:first-child { flex: 1 1 12rem; }
- body[data-haiedu-student]:has(.student-work-home):not([data-student-utility]) main.shell > .topbar h1 { font-size: clamp(1rem,6vw,1.5rem); overflow-wrap: normal; word-break: normal; }
+ body[data-haiedu-student]:has(.student-work-home):not([data-student-utility]) main.shell > .topbar h1 { font-size: clamp(1rem,6.25vw,var(--student-text-title)); overflow-wrap: normal; word-break: normal; }
 }
