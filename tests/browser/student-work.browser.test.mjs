@@ -20,6 +20,7 @@ async function work(t,{width=1280,large=false,show='',...options}={}) {
     if(url.pathname==='/supabase-browser.bundle.mjs')return route.fulfill({contentType:'text/javascript',body:'export const createClient=()=>window.__client;'});
     if(url.pathname==='/config.js')return route.fulfill({contentType:'text/javascript',body:'export const SUPABASE_URL="https://fixture.invalid";export const SUPABASE_PUBLISHABLE_KEY="synthetic";'});
     if(url.origin!==origin||url.pathname.includes('..'))return route.abort();
+    if(url.pathname==='/student-work-list.mjs'&&process.env.STUDENT_WORK_BASELINE_MODULE)return route.fulfill({contentType:'text/javascript',body:await readFile(process.env.STUDENT_WORK_BASELINE_MODULE)});
     try {
       const body=await readFile(new URL('../../web'+url.pathname,import.meta.url));
       return route.fulfill({body,contentType:url.pathname.endsWith('.html')?'text/html':/\.(js|mjs)$/.test(url.pathname)?'text/javascript':url.pathname.endsWith('.css')?'text/css':url.pathname.endsWith('.ttf')?'font/ttf':'image/svg+xml'});
@@ -133,8 +134,8 @@ for(const width of [375,1280])test(`My work shows one newest-first list with exa
 test('course filter narrows the list and its counts; one refresh reloads the single endpoint',async t=>{
   const {page,errors}=await work(t,{workItems:true,combinedWork:true});
   const select=page.locator('[data-work-course-filter]');await expect(select).toBeVisible();
-  await expect(select.locator('option')).toHaveText(['Բոլոր դասընթացները','Ֆիզիկա · 7Ա','Անգլերեն · 7Ա']);
-  await select.selectOption({label:'Ֆիզիկա · 7Ա'});
+  await expect(select.locator('option')).toHaveText(['Բոլոր դասընթացները','Ֆիզիկա · 7Ա · Փորձնական դպրոց Ա','Անգլերեն · 7Ա · Փորձնական դպրոց Ա']);
+  await select.selectOption({label:'Ֆիզիկա · 7Ա · Փորձնական դպրոց Ա'});
   assert.deepEqual(await listTitles(page),['Ֆիզիկայի չափումներ']);
   await expect(page.locator('.student-work-filter [data-work-filter]')).toHaveText(['Կատարելու · 1','Ներկայացված · 0','Ուսուցչի արձագանքը · 0']);
   const calls=()=>page.evaluate(()=>window.__homeFixture.calls.filter(c=>c.name==='get-student-work').length);
@@ -143,6 +144,52 @@ test('course filter narrows the list and its counts; one refresh reloads the sin
   assert.notEqual(await select.inputValue(),'','The chosen course survives a refresh');
   assert.equal(await page.evaluate(()=>window.__homeFixture.calls.some(c=>['manage-teacher-task-student-work','manage-writing-assignments','manage-resource-assignments'].includes(c.name))),false,'List mode reads only the combined endpoint');
   assert.deepEqual(errors,[]);
+});
+
+for(const width of [390,768,1280])for(const large of [false,true])test(`combined work distinguishes schools and explains materials at ${width}px/${large?'200%':'100%'}`,async t=>{
+ const {page,errors}=await work(t,{width,large,workItems:true,combinedWork:true});
+ // Keep the shared home fixture intact. Only this read fixture has two schools
+ // with matching subject/class/unit names and two material formats.
+ await page.evaluate(()=>{
+  const original=window.__client.functions.invoke;
+  window.__client.functions.invoke=async(name,options)=>{
+   const response=await original(name,options);
+   if(name!=='get-student-work'||options.body.payload?.state==='history')return response;
+   const task=response.data.items.find(i=>i.source==='task'),material=response.data.items.find(i=>i.source==='material');
+   const scope={subjectNameHy:'Առարկա',className:'7Ա',unitTitleHy:'Համեմատվող թեմա',academicYearLabel:'2026–2027',teacherName:'Ուսուցիչ Ա'};
+   const rows=[
+    {...task,row:{...task.row,...scope,schoolName:'Դպրոց Ա',title:'Առաջադրանք Ա'}},
+    {...task,row:{...task.row,...scope,id:'second-school-task',schoolName:'Դպրոց Բ',academicYearLabel:'2027–2028',title:'Առաջադրանք Բ',context:{...task.row.context,enrollmentId:'second-school-enrollment'}}},
+    ...['pdf','link'].map(format=>({...material,row:{...material.row,...scope,status:'assigned',schoolName:'Դպրոց Ա',id:'material-'+format,context:task.row.context,material:{...material.row.material,definition:{...material.row.material.definition,format,title:'Նյութ '+format}}}})),
+   ];
+   return {data:{...response.data,items:rows}};
+  };
+ });
+ await page.locator('[data-work-refresh]').click();
+ const courses=page.locator('[data-work-course-filter]');
+ await expect(courses.locator('option')).toHaveText(['Բոլոր դասընթացները','Առարկա · 7Ա · Դպրոց Ա · 2026–2027','Առարկա · 7Ա · Դպրոց Բ · 2027–2028']);
+ const cards=page.locator('[data-work-items] .student-work-item');
+ await expect(cards).toHaveCount(4);
+ await expect(cards.first().locator('.student-work-context')).toHaveText('Ուսուցչից · Առարկա · 7Ա · Համեմատվող թեմա · Դպրոց Ա · 2026–2027');
+ await expect(cards.first().locator('.student-work-meta')).toContainText('Ուսուցիչ Ա');
+ const explanation='Բացեք նյութը և հետևեք ուսուցչի հրահանգներին։ Նյութի բացումը կամ ներբեռնումը կատարված աշխատանք չի գրանցում։';
+ await expect(page.locator('[data-work-material-explanation]')).toHaveText([explanation,explanation]);
+ await expect(page.locator('[data-work-source=material] [data-work-open]')).toHaveText(['Ներբեռնել PDF','Բացել նյութը']);
+ await courses.selectOption('second-school-enrollment');
+ await expect(page.locator('[data-work-items] h3')).toHaveText(['Առաջադրանք Բ']);
+ await expect(page.locator('[data-work-count=todo]')).toHaveText(' · 1');
+ await courses.selectOption('');
+ await page.evaluate(()=>document.fonts.ready);
+ const {wordBreaks}=await import('../fixtures/word-boundaries.mjs');
+ assert.deepEqual(await wordBreaks(page,'[data-work-items] h3,[data-work-items] button,.student-work-context,.student-work-meta,[data-work-material-explanation]'),[]);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+ assert.equal(await page.locator('[data-work-items] [data-work-state=submitted]').count(),0,'Opening-only resources do not acquire a submission state');
+ if(process.env.STUDENT_CLARITY_SCREENSHOTS_DIR){
+  await mkdir(process.env.STUDENT_CLARITY_SCREENSHOTS_DIR,{recursive:true});
+  await page.locator('[data-work-source=material]').first().scrollIntoViewIfNeeded();
+  await page.screenshot({path:process.env.STUDENT_CLARITY_SCREENSHOTS_DIR+`/combined-clarity-${width}-${large?32:16}.jpg`,type:'jpeg',quality:55,fullPage:false});
+ }
+ assert.deepEqual(errors,[]);
 });
 
 test('a source that fails is named, counts are withheld and the rest of the list stays usable',async t=>{

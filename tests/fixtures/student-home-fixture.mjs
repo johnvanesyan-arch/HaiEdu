@@ -18,7 +18,7 @@ export function installStudentHomeFixture(options = {}) {
   const workItems={
     tasks:['not_started','returned','submitted'].map((state,n)=>({...scope,id:id(600+n),title:['Նախագծի պլան','Լաբորատոր աշխատանքի շտկում','Ընթերցանության ամփոփում'][n],state,cancelled:false,response:{kind:'text'},sentAt:`2026-11-0${4-n}T09:00:00Z`})).concat([{...scope,id:id(609),title:'Չեղարկված առաջադրանք',state:'not_started',cancelled:true,response:{kind:'text'}}]),
     writing:['draft','reviewed','submitted'].map((workState,n)=>({...scope,id:id(610+n),task:{id:id(620+n),definition:{locale:'hy',title:['Գրավոր սևագիր','Ստուգված շարադրություն','Ներկայացված էսսե'][n]}},workState,available:true,assignedAt:`2026-11-0${3-n}T12:00:00Z`})),
-    materials:[{...scope,id:id(630),assignedAt:'2026-11-01T08:00:00Z',status:'active',available:true,material:{id:id(631),version:1,provider:'teacher',definition:{title:'Լրացուցիչ վարժություններ',locale:'hy',purpose:'practice',format:'pdf'}}}],
+    materials:[{...scope,id:id(630),assignedAt:'2026-11-01T08:00:00Z',status:'assigned',available:true,material:{id:id(631),version:1,provider:'teacher',definition:{title:'Լրացուցիչ վարժություններ',locale:'hy',purpose:'practice',format:'pdf'}}}],
   };
   let contexts = options.contexts ?? (options.empty ? [] : options.single ? [all[2]] : all);
   let session = options.signedOut ? null : { user:{id:options.actorId??id(90)}, access_token:'synthetic-only' };

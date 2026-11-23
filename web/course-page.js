@@ -80,9 +80,9 @@ async function load() {
     const { data, error } = await invokeRateAware(supabase,'get-student-dashboard',{body:selection});
     if (!valid()) return;
     if (error || !data?.dashboardVersion) throw (rateLimitMessage(error) ? error : (new Error('Չհաջողվեց բեռնել տվյալները։ Փորձեք նորից։')));
-    // 16.5B review D1: the unit is the page title; course, class and year form one short line.
+    // The unit is the title; retain the authorized school alongside course, class and year.
     document.getElementById('courseTitle').textContent = context.unitTitleHy;
-    document.getElementById('courseSubtitle').textContent = `${courseLabel(context)} · ${context.className} · ${context.academicYearLabel}`;
+    document.getElementById('courseSubtitle').textContent = [courseLabel(context), context.className, context.schoolName, context.academicYearLabel].filter(Boolean).join(' · ');
     const modes = { diagnostic:'Ախտորոշիչ', practice:'Վարժանք', mastery_check:'Յուրացման ստուգում', chapter_review:'Գլխի կրկնություն' };
     const action = (mode, spec, skillId) => {
       const legacy = registeredExtensionHref(spec.extensionKey,mode,context);

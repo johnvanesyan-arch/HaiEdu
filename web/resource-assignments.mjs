@@ -1,6 +1,6 @@
 import {invokeRateAware,rateLimitMessage,isRateBudgetRefusal} from './rate-budget-feedback.mjs';
 import {isSafeHttpsUrl} from './text-safety.mjs';
-import {studentAssignmentCard,previewExplanation} from './resource-learner-view.mjs';
+import {studentAssignmentCard,previewExplanation,materialAssignmentExplanation} from './resource-learner-view.mjs';
 import {escapeHtml as esc} from './learning-navigation.mjs';
 import {studentIcon} from './student-visuals.mjs';
 import {teacherDate,teacherDateTime} from './teacher-dates.mjs';
@@ -49,7 +49,8 @@ function lifetime(root,client,{actorId=null,isCurrent=()=>true}={}){
   if(!isSafeHttpsUrl(data.url))throw Error('assignment_unavailable');const u=new URL(data.url);
   root.querySelectorAll('dialog').forEach(d=>d.remove());
   const dialog=document.createElement('dialog');dialog.className='assignment-dialog';
-  dialog.innerHTML='<h3>Արտաքին նյութ</h3><p>Կբացվի նոր ներդիրում՝ <strong>'+esc(u.hostname)+'</strong></p><a class="button-link" target="_blank" rel="noopener noreferrer" href="'+esc(u.href)+'">Բացել նյութը</a><button type="button" data-assignment-dialog-close>Փակել</button>';
+  const scope=scopeText(assignment),title=assignment.material?.definition?.title;
+  dialog.innerHTML='<h3 tabindex="-1" autofocus>Արտաքին նյութ</h3>'+(title?'<p data-assignment-dialog-title><strong>'+esc(title)+'</strong></p>':'')+(scope?'<p class="assignment-context" data-assignment-dialog-context>'+esc(scope)+'</p>':'')+(assignment.teacherName?'<p class="assignment-meta" data-assignment-dialog-teacher>'+esc(assignment.teacherName)+'</p>':'')+'<p data-assignment-dialog-explanation>'+esc(materialAssignmentExplanation)+'</p><p>Կբացվի նոր ներդիրում՝ <strong>'+esc(u.hostname)+'</strong></p><a class="button-link" target="_blank" rel="noopener noreferrer" href="'+esc(u.href)+'">Բացել նյութը</a><button type="button" data-assignment-dialog-close>Փակել</button>';
   dialog.querySelector('button').addEventListener('click',()=>dialog.remove());root.append(dialog);dialog.showModal();
  }
  return {ready,invoke,open,current:()=>valid(epoch),dispose(){disposed=true;epoch++;subscription.data.subscription.unsubscribe();for(const u of urls)URL.revokeObjectURL(u);urls.clear();root.querySelectorAll('dialog').forEach(d=>d.remove());root.removeAttribute('aria-busy');root.replaceChildren();}};
@@ -66,7 +67,7 @@ export function createStudentMaterialOpener(root,client){
 export function mountStudentResourceAssignments({root,client,hubRefresh=false,onRender=()=>{}}){
  const life=lifetime(root,client);let generation=0,busy=false,rows=[],offset=0,state='current';
  root.classList.add('resource-assignment-workspace');
- root.innerHTML='<section aria-labelledby="assignedMaterialsTitle"><div class="assignment-heading"><div><h3 id="assignedMaterialsTitle">Նյութերով առաջադրանքներ</h3><p>Բացեք նյութը և հետևեք ուսուցչի հրահանգներին։ PDF-ի ներբեռնումը կատարված աշխատանք չի գրանցում։</p></div>'+(hubRefresh?'':'<button type="button" class="ghost" data-assignment-refresh>Թարմացնել</button>')+'</div><p data-assignment-message role="status" aria-live="polite"></p><div data-assignment-list data-work-list></div><button type="button" class="ghost" data-assignment-more hidden>Բեռնել ավելին</button><details data-assignment-history><summary>Չեղարկված առաջադրանքների պատմություն</summary><p>Բացելու դեպքում ցանկում կտեսնեք չեղարկված առաջադրանքները։</p></details></section>';
+ root.innerHTML='<section aria-labelledby="assignedMaterialsTitle"><div class="assignment-heading"><div><h3 id="assignedMaterialsTitle">Նյութերով առաջադրանքներ</h3></div>'+(hubRefresh?'':'<button type="button" class="ghost" data-assignment-refresh>Թարմացնել</button>')+'</div><p data-assignment-message role="status" aria-live="polite"></p><div data-assignment-list data-work-list></div><button type="button" class="ghost" data-assignment-more hidden>Բեռնել ավելին</button><details data-assignment-history><summary>Չեղարկված առաջադրանքների պատմություն</summary><p>Բացելու դեպքում ցանկում կտեսնեք չեղարկված առաջադրանքները։</p></details></section>';
  const $=q=>root.querySelector(q);
  const message=(t,bad=false)=>{const m=$('[data-assignment-message]');if(m){m.textContent=t;m.classList.toggle('bad',bad);}};
  async function load(more=false){
