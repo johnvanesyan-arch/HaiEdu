@@ -1,5 +1,7 @@
 # Class journey, stage 2a — code entry, 23 November 2026
 
+**Historical candidate record, superseded for release status.** Owner-approved PR537 merged as `1a1c6a2bfb482ea870237f1cfbe41f2058d0aa66`, with the reviewed source tree preserved. The candidate checkpoints below remain unchanged as history; their pending-CI and not-released statements describe that earlier checkpoint. Reviewed-head CI and connected isolated acceptance subsequently passed. See the [dated release record](class-entry-journey-release-20261123.md) for exact evidence and remaining release gates. No fresh signed-in production journey or owner usability acceptance is claimed.
+
 **Implementation candidate; not released.** Based on merged main `e80e4b860d07ab0702ff866e636545ee314a0522`. John asked to continue the class journey using 6.1 Sol. The assignment loop released in PR535 remains the preceding stage. This slice covers school class creation, one-use code entry, exact governed course navigation and teacher roster readback. Email invitation acceptance, learning/progress continuity and whole-class usability are later stages.
 
 Owner usability acceptance: not given.
