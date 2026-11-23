@@ -99,7 +99,7 @@ try {
   check('owned target identity and separate browser build verified before sign-in');
   browser=await chromium.launch({headless:true,...(process.env.WRITING_QA_CHROMIUM?{executablePath:process.env.WRITING_QA_CHROMIUM}:{})});
   const context=await browser.newContext({serviceWorkers:'block'});
-  network=await guardStagingBrowser(context,target);
+  network=await guardStagingBrowser(context,target,{staticAssetPaths:Object.keys(manifest.assets).map(name=>'/'+name)});
   const blocked=network.blocked;
   const diagnostics=[];
   context.on('page',page=>{

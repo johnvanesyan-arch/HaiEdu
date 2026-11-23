@@ -24,9 +24,13 @@ function requestKind(request,target) {
 
 // Keep the origin guard installed until the context is closed. Unrouting during
 // teardown would let late browser requests escape without checking their target.
-export async function guardStagingBrowser(context,target,{drainTimeoutMs=15000}={}) {
+export async function guardStagingBrowser(context,target,{drainTimeoutMs=15000,staticAssetPaths=null}={}) {
+  assert.ok(staticAssetPaths===null||Array.isArray(staticAssetPaths)&&staticAssetPaths.length<=2000
+    &&staticAssetPaths.every(value=>typeof value==='string'&&value.length<=240
+      &&/^\/_assets\/[A-Za-z0-9._/-]+$/.test(value)&&!value.split('/').includes('..')),'invalid_public_static_asset_paths');
+  const publicAssets=staticAssetPaths===null?null:new Set(staticAssetPaths);
   const pending=new Set(),failures=[],blocked=[];
-  let stopping=false,failureCount=0;
+  let stopping=false,failureCount=0,requestSequence=0;
   const verify=()=>{
     assert.equal(failureCount,0,'owned_browser_transport_errors '+JSON.stringify({count:failureCount,first:failures}));
     assert.equal(blocked.length,0,'unexpected_browser_network_destination');
@@ -35,6 +39,7 @@ export async function guardStagingBrowser(context,target,{drainTimeoutMs=15000}=
     blocked.push('websocket-outside-journey-scope');socket.close();
   });
   await context.route('**/*',route=>{
+    const requestId=++requestSequence,startedAt=Date.now();
     let stage='target-check';
     const task=(async()=>{
       try {stagingUrl(target,route.request().url());}
@@ -49,10 +54,23 @@ export async function guardStagingBrowser(context,target,{drainTimeoutMs=15000}=
       await route.fulfill({response});
     })().catch(async error=>{
       // Do not print URLs, headers or request bodies: they may contain private
-      // local credentials. Only fixed enum classifications are retained, never
-      // the error text. Every transport failure still fails the entire journey.
+      // local credentials. Static identities come only from the supplied public
+      // build manifest, never arbitrary paths, queries or error text. Every
+      // transport failure still fails the entire journey.
       failureCount++;
-      if(failures.length<8)failures.push({stage,...requestKind(route.request(),target),reason:transportReason(error)});
+      if(failures.length<8){
+        const kind=requestKind(route.request(),target),detail={stage,...kind,reason:transportReason(error)};
+        if(publicAssets){
+          const failedAt=Date.now();
+          Object.assign(detail,{requestId,startedAt:new Date(startedAt).toISOString(),failedAt:new Date(failedAt).toISOString(),
+            durationMs:failedAt-startedAt,duringDrain:stopping,pendingAtFailure:pending.size});
+          if(kind.origin==='frontend'){
+            let pathname;try{pathname=new URL(route.request().url()).pathname;}catch{}
+            detail.staticAsset=publicAssets.has(pathname)?pathname:'unlisted';
+          }
+        }
+        failures.push(detail);
+      }
       await route.abort('failed').catch(()=>{});
     });
     pending.add(task);
