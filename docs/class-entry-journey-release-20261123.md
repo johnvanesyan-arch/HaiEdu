@@ -1,0 +1,50 @@
+# Class journey, stage 2a — release record, 23 November 2026
+
+> RELEASED AND VERIFIED: CLASS JOURNEY, STAGE 2a. Owner-approved [PR537](https://github.com/johnvanesyan-arch/HaiEdu/pull/537) merged as `1a1c6a2bfb482ea870237f1cfbe41f2058d0aa66`, preserving reviewed tree `2738530174b769e0036a4dff410c7f8c475afc5d`. All five required reviewed-head and merged-source checks and CodeQL pass: 1,927 code tests and 885 native browser checks, zero failures, skips or cancellations. Connected isolated acceptance passes in both fictional schools. All three public addresses serve the exact source/build; all current pages and assets are verified. The approved reporting registration is read back active and its maintenance reminder is updated. Production QA not run (paused by owner).
+
+This separate documentation record preserves the [implementation candidate and its historical pending checkpoints](class-entry-journey-20261123.md). Approval to implement and release does not establish hands-on usability acceptance.
+
+## Scope and preserved contracts
+
+Join carries its verified class and joining-account IDs to Home as navigation hints. Home resolves them only against fresh server-authorized contexts for the current account. The hints grant no access. An unambiguous governed course is selected; multiple units or releases require the existing selector. Missing, malformed, duplicated, ambiguous, revoked or wrong-account hints cannot silently reopen an unrelated remembered course. A valid single-unit selection is remembered for ordinary Home reopening. Account changes and old join replies cannot restore the preceding account's view.
+
+Membership without a governed learning context still confirms the join but omits the false promise that a course is opening. This also bounds the personal-account route without qualifying its legacy fixed-subject setup. No API, schema, backend deployment, authorization, assessment, recommendation, curriculum-release or production-settings change is included. The specifically approved browser-build registration is a separate production SQL write; it is not a backend deployment or a settings change.
+
+## CI and isolated evidence
+
+| Checkpoint | Source and run | Result |
+| --- | --- | --- |
+| Reviewed PR537 | `26667b51b2570f36c8f8f9e86a53fa77996b59b2`; [CI 45130036941](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45130036941), [CodeQL 45129990598](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45129990598) | All five required jobs and CodeQL pass; 1,927 code and 885 native browser checks; zero failures/skips/cancellations. [Reviewed receipt](evidence/class-entry-reviewed-ci-20261123.json). |
+| Merged product | `1a1c6a2bfb482ea870237f1cfbe41f2058d0aa66`; [CI 45132126060](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45132126060), [CodeQL 45132125417](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45132125417) | All five required jobs and all three CodeQL jobs pass; 1,927 code and 885 native browser checks; zero failures/skips/cancellations. [Main receipt](evidence/class-entry-main-ci-20261123.json). |
+
+The five required jobs are `test`, `role-layout-browser`, `phase3-postgres-17`, `institutional-concurrency` and `Platform release checks`. Database/concurrency results are separate from code/browser totals. Thirteen production QA push workflows were skipped under the owner pause; those are not skipped code/browser cases or passed production acceptance. Main was read back with no queued or running workflows at 07:50:57 UTC. The reviewed CI checkout used synthetic merge commit `15deaf05476302147faf906400c1f465715196ed`, whose tree equals reviewed source; this does not substitute for exact-main CI.
+
+The reviewed-head connected class-entry journey passed in both fictional schools on 23 November, **07:27:10–07:27:41 UTC** (**11:27:10–11:27:41 Asia/Yerevan**), including the independent SQL validator and owned cleanup. The exact-main class-entry step also passed at **07:45:46–07:46:26 UTC** (**11:45:46–11:46:26 Asia/Yerevan**), with owned containers, network and temporary credentials removed at `07:46:26.6448942Z`. The successful unchanged runner calls its independent SQL validator and cleanup assertions before recording success. These claims derive from CI logs and runner source: the full result JSON was not uploaded. They do not imply an independently inspected full JSON artifact or signed-in production acceptance.
+
+The disposable profile uses real isolated Auth, Edge, PostgREST and PostgreSQL with actual teacher, login, join, Home and roster pages. Fresh learners begin without enrollment or school membership. It creates classes and one-use codes through the UI, preserves the code through login, verifies exact class/programme/release/unit bindings and teacher roster readback, and refuses expired/revoked/malformed/used codes and foreign-school context. Independent SQL checks retain original enrollments and verify invitation states, no learning writes or legacy memberships, drained sessions/rate budgets and owned cleanup. It does not test email delivery/sign-up or start a learning session.
+
+Local `npm test` passed 1,927 checks; the new native handoff suite passed 23, unchanged Home coverage 46, and other request-isolation/rate-budget/learning-context browser coverage 33. Native regressions use actual HTML/modules with synthetic service replies, including phone/desktop and normal/doubled root text. They are distinct from connected provider evidence and do not establish Safari, screen-reader, device or BFCache qualification. Local Docker was not retried with only 87 MB disk remaining; no local connected success is claimed.
+
+## Public static delivery
+
+**Passed for exact PR537 merged source.** Independent public static verification ran on **23 November 2026, 07:50:09.759–07:50:28.488 UTC** (**11:50:09.759–11:50:28.488 Asia/Yerevan**). All three addresses serve the exact merged source and browser build, verified before and after the scan; the apex redirects to `www`. All **29 pages and 137 current assets per address**, manifest/file hashes, cache/MIME rules, five security headers and HSTS pass. The verifier made **507 logical GETs and 763 HTTP GETs including redirects** (367 apex, 198 www, 198 Vercel). Manifest SHA-256 is `e2d06f0ab40c1f0854a6a1441cb9ec1e77b2dba071090984f25f7940f7b7f201`; private full static receipt SHA-256 is `8c60ef967f765941463776f7c9dfebf379f348816b56ba70656e47f0beccd5b6`.
+
+Verified product source is `1a1c6a2bfb482ea870237f1cfbe41f2058d0aa66`; approved browser build is `74964bebafcda47269fe78b06d4ee76760a38bf6b4aa67a1d68fc5825974c48d`. The hosted inventory matches all 29 pages and 137 current assets on each address. Public targets are `haiedu.am`, `www.haiedu.am` and `armenian-mastery-platform.vercel.app`. [Hosted static receipt](evidence/class-entry-hosted-static-20261123.json) · [Deployment metadata receipt](evidence/class-entry-deployment-20261123.json).
+
+Vercel deployment `dpl_6a1UNv5yyFLyANbMsNjokETEBc8D` is READY for exact merged source `1a1c6a2bfb482ea870237f1cfbe41f2058d0aa66`; its deployment readback includes all three public aliases. Independent public-byte/header checks establish static delivery. A READY deployment alone does not prove page usability. Public static reads do not execute pages or sign in. No manual promotion/domain reassignment is claimed. Existing Production Deployment Check configuration evidence remains separately dated; no fresh blocking-settings attestation is inferred.
+
+## Approved reporting registration
+
+The specifically approved build `74964bebafcda47269fe78b06d4ee76760a38bf6b4aa67a1d68fc5825974c48d` was registered at `2026-11-23T07:35:07.758548Z`; expiry is `2026-12-23T07:35:07.748007Z`. Displayed without subsecond precision, these are **23 November 2026, 11:35:07** and **23 December 2026, 11:35:07 Asia/Yerevan**. The build was separately read back active at `2026-11-23T07:36:10.582787Z`. Previous PR535 build `9efa57c0cf6a04f05734d7ed05f035df00ed39479de484ae9078564f2fe1f97e` was read back active with unchanged expiry `2026-12-22T20:02:48.175442Z` (**23 December, 00:02:48 Asia/Yerevan**). Older registrations and reporting settings remain unchanged. [Registration receipt](evidence/class-entry-reporting-registration-20261123.json).
+
+The existing maintenance reminder was updated and read back enabled for **14 December 2026, 11:35:08 Asia/Yerevan** (`2026-12-14T11:35:08+04:00`), 21 days after registration rounded up to the next whole second. The reminder requests maintenance review; it does not automatically renew production. Registration does not establish public delivery or fresh signed-in production reporting capture.
+
+## Production QA and remaining work
+
+**Production QA not run (paused by owner).** The 11 directly affected suites are mobile, teacher feedback, resource assignments, English Units 1–3 pilot reads and Chapters II–VI pilot reads. Static traversal identifies ten suites; Chapter II's computed route was checked manually. Trigger and designated-fixture serialization guards pass. Existing explicit enrollment/release/unit URLs, controls and service shapes remain. Live scripts neither exercise joining nor assert the old redirect; no live locator changes were needed.
+
+Recommend a targeted manual mobile/Home and applicable pilot read when John authorizes production QA. No production QA dispatch or signed-in production journey is claimed. A fresh production join would need its own designated fixture and cleanup plan.
+
+Email invitation new/existing-recipient acceptance; lost-successful-response code recovery; legacy personal fixed-subject setup; connected learning/progress continuity; and the old unexplained Home warning remain open. Current one-use code replay refusal is tested, not repaired by a recovery path. This stage does not activate I-2, migrate teacher accounts, close whole-class usability or supply owner usability acceptance. Documentation publication and source-verified Notion synchronization remain separate and are not claimed complete here.
+
+Owner usability acceptance: not given.

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scope": "Owner-approved exact browser build registration; no learner or account data",
+  "projectId": "xzyjvwiiibuarpotppid",
+  "buildId": "74964bebafcda47269fe78b06d4ee76760a38bf6b4aa67a1d68fc5825974c48d",
+  "registeredAtUtc": "2026-11-23 07:35:07.758548+00",
+  "expiresAtUtc": "2026-12-23 07:35:07.748007+00",
+  "readback": [
+    {
+      "buildId": "74964bebafcda47269fe78b06d4ee76760a38bf6b4aa67a1d68fc5825974c48d",
+      "expiresAtUtc": "2026-12-23 07:35:07.748007+00",
+      "active": true,
+      "observedAtUtc": "2026-11-23 07:36:10.582787+00"
+    },
+    {
+      "buildId": "9efa57c0cf6a04f05734d7ed05f035df00ed39479de484ae9078564f2fe1f97e",
+      "expiresAtUtc": "2026-12-22 20:02:48.175442+00",
+      "active": true,
+      "observedAtUtc": "2026-11-23 07:36:10.582802+00"
+    }
+  ],
+  "previousRegistrationUnchanged": true,
+  "reminder": {
+    "enabled": true,
+    "timezone": "Asia/Yerevan",
+    "scheduledFor": "2026-12-14T11:35:08+04:00",
+    "offset": "21 days after registration, rounded up to next whole second"
+  },
+  "productionSettingsChanged": false,
+  "productionQaRun": false
+}

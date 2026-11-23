@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-11-23 07:50:17 UTC",
+  "sourceCommit": "1a1c6a2bfb482ea870237f1cfbe41f2058d0aa66",
+  "deploymentId": "dpl_6a1UNv5yyFLyANbMsNjokETEBc8D",
+  "readyState": "READY",
+  "target": "production",
+  "gitCommit": "1a1c6a2bfb482ea870237f1cfbe41f2058d0aa66",
+  "publicAliases": [
+    "www.haiedu.am",
+    "armenian-mastery-platform.vercel.app",
+    "haiedu.am"
+  ],
+  "note": "Read-only metadata. Independent byte/header verification is separate; no promotion or alias mutation."
+}
