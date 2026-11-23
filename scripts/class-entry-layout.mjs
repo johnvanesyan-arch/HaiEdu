@@ -54,6 +54,8 @@ export async function assertClassEntryHomeLayout(page,{width,textScale,label='cl
     const diagnostics=await page.evaluate(()=>({viewportWidth:innerWidth,clientWidth:document.documentElement.clientWidth,
       scrollWidth:document.documentElement.scrollWidth,rootFontPx:parseFloat(getComputedStyle(document.documentElement).fontSize),
       fontsStatus:document.fonts.status,navLayout:document.querySelector('.amp-mobile-nav')?.dataset.layout??null,
+      navWidth:Math.round(document.querySelector('.amp-mobile-nav')?.getBoundingClientRect().width??0),
+      navHeight:Math.round(document.querySelector('.amp-mobile-nav')?.getBoundingClientRect().height??0),
       pendingStyles:[...document.querySelectorAll('link[rel~="stylesheet"]')].filter(link=>!link.sheet).length,
       // Geometry and tag names only: never learner names, page text, URLs or tokens.
       overflowing:[...document.body.querySelectorAll('*')].filter(el=>{
