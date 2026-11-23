@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "repository": "johnvanesyan-arch/HaiEdu",
+  "pullRequest": 543,
+  "mergedMainCommit": "86247d2a44d53b37f9b556ecb9c48e800e34d7b4",
+  "reviewedHead": "2a977a9e0d7ab7e87c3d4fb39644b408b121578a",
+  "checkedAt": "2026-11-23T15:43:38.327Z",
+  "sourceComparison": {
+    "reviewedTree": "dcb8fd70452c51fd8ff6aeb34527f5f6c360d05f",
+    "mergedTree": "dcb8fd70452c51fd8ff6aeb34527f5f6c360d05f",
+    "wholeGitTreesEqual": true,
+    "basis": "GitHub commit metadata for reviewed head and actual main merge"
+  },
+  "requiredCI": {
+    "runId": 45204606847,
+    "runUrl": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45204606847",
+    "headSha": "86247d2a44d53b37f9b556ecb9c48e800e34d7b4",
+    "jobs": [
+      {
+        "id": 137796820628,
+        "name": "phase3-postgres-17",
+        "status": "completed",
+        "conclusion": "success",
+        "currentStep": null
+      },
+      {
+        "id": 137796821103,
+        "name": "role-layout-browser",
+        "status": "completed",
+        "conclusion": "success",
+        "currentStep": null
+      },
+      {
+        "id": 137796821202,
+        "name": "institutional-concurrency",
+        "status": "completed",
+        "conclusion": "success",
+        "currentStep": null
+      },
+      {
+        "id": 137796821289,
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success",
+        "currentStep": null
+      },
+      {
+        "id": 137809456949,
+        "name": "Platform release checks",
+        "status": "completed",
+        "conclusion": "success",
+        "currentStep": null
+      }
+    ],
+    "allFivePassed": true,
+    "status": "completed",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "codeql": {
+    "runId": 45204604676,
+    "runUrl": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45204604676",
+    "headSha": "86247d2a44d53b37f9b556ecb9c48e800e34d7b4",
+    "jobs": [
+      {
+        "id": 137796827152,
+        "name": "Analyze (actions)",
+        "status": "completed",
+        "conclusion": "success",
+        "currentStep": null
+      },
+      {
+        "id": 137796827276,
+        "name": "Analyze (javascript-typescript)",
+        "status": "completed",
+        "conclusion": "success",
+        "currentStep": null
+      },
+      {
+        "id": 137796827522,
+        "name": "Analyze (python)",
+        "status": "completed",
+        "conclusion": "success",
+        "currentStep": null
+      }
+    ],
+    "allThreePassed": true,
+    "conclusion": "success",
+    "status": "completed",
+    "runAttempt": 1
+  },
+  "productionQA": {
+    "statement": "production QA not run (paused by owner)",
+    "triggeredWorkflowCount": 13,
+    "allTriggeredWorkflowsSkipped": true,
+    "workflows": [
+      {
+        "id": 45204606417,
+        "name": "English Unit 3 pilot read acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45204606403,
+        "name": "Sprint 14 authenticated action QA",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45204606444,
+        "name": "Chapter IV pilot read acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45204606440,
+        "name": "English Unit 2 pilot read acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45204606499,
+        "name": "Sprint 14D authenticated analytics QA",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45204606608,
+        "name": "Mobile browser QA",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45204606534,
+        "name": "English Unit 1 pilot read acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45204606446,
+        "name": "Resource assignment production acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45204606771,
+        "name": "Chapter III pilot read acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45204606409,
+        "name": "Chapter VI pilot read acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45204606690,
+        "name": "Chapter II pilot read acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45204606427,
+        "name": "Teacher feedback production acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45204606666,
+        "name": "Chapter V pilot read acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      }
+    ],
+    "checkedAt": "2026-11-23T15:43:38.327Z"
+  },
+  "commitStatuses": [
+    {
+      "context": "Vercel",
+      "state": "success",
+      "target_url": "https://vercel.com/kupershtokh-7785/armenian-mastery-platform/9DKpvAkuYo6yX3SsmxH4F4cPZJLu"
+    }
+  ],
+  "scope": "Read-only observation of automatic fresh main CI, CodeQL and workflow metadata. No rerun, dispatch, settings change, production action or merge performed by this monitoring.",
+  "failures": [],
+  "testTotals": {
+    "test": {
+      "tests": 1929,
+      "pass": 1929,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "browser": {
+      "tests": 951,
+      "pass": 951,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "ciCheckoutCommits": {
+    "test": [
+      "86247d2a44d53b37f9b556ecb9c48e800e34d7b4"
+    ],
+    "browser": [
+      "86247d2a44d53b37f9b556ecb9c48e800e34d7b4"
+    ],
+    "backend": [
+      "86247d2a44d53b37f9b556ecb9c48e800e34d7b4"
+    ]
+  },
+  "ownedCleanupEvidence": {
+    "backendVerificationStepCount": 47,
+    "allBackendVerificationStepsPassed": true,
+    "clientFailureQualification": {
+      "explicitMarker": "PASS owned local stack removed",
+      "at": "2026-11-23T15:39:25.1090308Z",
+      "productionTouched": false,
+      "passed": true
+    },
+    "cleanupSteps": [
+      {
+        "name": "Verify safe startup diagnostics and real cleanup after injected failures",
+        "conclusion": "success"
+      },
+      {
+        "name": "Stop containers",
+        "conclusion": "success"
+      }
+    ],
+    "teacherStaging": [
+      {
+        "name": "Verify teacher assignment, correction, resubmission and published feedback",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify teacher class creation, fresh learner code joining and exact roster",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify joined learner progress, resumed practice and class-scoped teacher evidence",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify joined Mastery, required Review, retries and teacher progress",
+        "conclusion": "success"
+      }
+    ],
+    "qualification": "Fresh automatic main CI used isolated owned fixtures. Explicit local-stack removal, injected-failure cleanup controls and final container shutdown passed. No production QA or production cleanup is claimed."
+  },
+  "countsFromFreshMainJobLogs": true
+}

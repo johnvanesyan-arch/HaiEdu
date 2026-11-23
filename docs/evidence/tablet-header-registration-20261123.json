@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "approvedByOwner": true,
+  "ownerApproval": "You may, no other agent is merging or releasing",
+  "pr": 543,
+  "reviewedHead": "2a977a9e0d7ab7e87c3d4fb39644b408b121578a",
+  "merge": "86247d2a44d53b37f9b556ecb9c48e800e34d7b4",
+  "build": "e4f555bb4148f8fec0f57948073f9e8a68f980ba3b0132bbbaa891abaaa3e02a",
+  "priorBuild": "b6a4437156ecc1419834fd85549ad95540bb8598f4d4f197af7eaf9df910f006",
+  "before": [
+    {
+      "build_id": "b6a4437156ecc1419834fd85549ad95540bb8598f4d4f197af7eaf9df910f006",
+      "expires_at": "2026-12-23 13:34:03.585293+00",
+      "active": true,
+      "observed_at": "2026-11-23 15:21:02.668361+00"
+    }
+  ],
+  "written": [
+    {
+      "build_id": "e4f555bb4148f8fec0f57948073f9e8a68f980ba3b0132bbbaa891abaaa3e02a",
+      "expires_at": "2026-12-23 15:21:31.494938+00",
+      "registered_at": "2026-11-23 15:21:31.494938+00",
+      "observed_at": "2026-11-23 15:21:31.503191+00",
+      "active": true
+    }
+  ],
+  "readback": [
+    {
+      "build_id": "b6a4437156ecc1419834fd85549ad95540bb8598f4d4f197af7eaf9df910f006",
+      "expires_at": "2026-12-23 13:34:03.585293+00",
+      "active": true,
+      "observed_at": "2026-11-23 15:22:03.566422+00"
+    },
+    {
+      "build_id": "e4f555bb4148f8fec0f57948073f9e8a68f980ba3b0132bbbaa891abaaa3e02a",
+      "expires_at": "2026-12-23 15:21:31.494938+00",
+      "active": true,
+      "observed_at": "2026-11-23 15:22:03.566436+00"
+    }
+  ],
+  "registrationExecuted": true,
+  "priorExpiryUnchanged": true,
+  "reminder": {
+    "title": "HaiEdu reporting renewal",
+    "isEnabled": true,
+    "nextRunTime": "2026-12-14T19:21:32+04:00",
+    "timezone": "Asia/Yerevan",
+    "schedule": "BEGIN:VEVENT\nDTSTART;TZID=Asia/Yerevan:20261214T192132\nEND:VEVENT",
+    "readbackVerified": true
+  },
+  "boundary": "One approved build-registration row only; prior expiry unchanged. No settings, schema/service deployment, learner data, sign-in or production QA. Reminder reset 21 days after actual registration, rounded up one second. Registration is not proof of public delivery or signed-in reporting."
+}
