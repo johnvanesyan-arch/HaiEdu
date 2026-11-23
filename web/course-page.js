@@ -102,7 +102,8 @@ async function load() {
       const masteryReady = data.skills.some(s => s.requiredForReadiness !== false) && data.skills.filter(s => s.requiredForReadiness !== false).every(s => s.ready === true);
       const state = data.lifecycle?.state;
       const retryReady = /^mastery_retry_\d+_ready$/.test(state ?? '');
-      const masteryBlocked = mode === 'mastery_check' && !active && !retryReady && !masteryReady;
+      const reviewRequired = /^review_required_attempt_\d+$/.test(state ?? '');
+      const masteryBlocked = mode === 'mastery_check' && !active && (reviewRequired || (!retryReady && !masteryReady));
       const final = ['mastery_passed','mastery_failed_final'].includes(state);
       const disabled = Boolean(active) || !enabled || locked || done || (mode === 'mastery_check' && (masteryBlocked || final));
       const rules = assessmentRules(spec,data.skills) || assessmentSkillRules(spec,data.skills);

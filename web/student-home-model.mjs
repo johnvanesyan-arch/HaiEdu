@@ -45,6 +45,10 @@ export function homeLearningSummary(context, data) {
     title: 'Սկսեք ձեր մեկնարկային մակարդակից',
     description: 'Գնահատումների բաժնում տեսեք այս բաժնի ախտորոշիչը և դրա պայմանները։',
     action: 'Անցնել գնահատումներին' };
+  if (/^review_required_attempt_\d+$/.test(data.lifecycle?.state ?? '') && mastery?.state === 'locked') return { ...entry,
+    title: learningModeLabels.chapter_review,
+    description: mastery.detail,
+    action: 'Անցնել գնահատումներին' };
   if (mastery?.state === 'next') return { ...entry,
     title: 'Կարող եք անցնել յուրացման ստուգմանը',
     description: 'Սկսելուց առաջ կարդացեք ստուգման կանոնները։',
@@ -94,9 +98,9 @@ export function homeLearningPath(data) {
     : lifecycle === 'mastery_failed_final' ? step('mastery_check', 'done', 'Ավարտված է')
     : !enabledMode(modes.mastery_check) ? unavailable('mastery_check')
     : active?.mode === 'mastery_check' ? step('mastery_check', 'current', progress('mastery_check'))
+    : /^review_required_attempt_\d+$/.test(lifecycle) ? step('mastery_check', 'locked', 'Նախ ավարտեք պարտադիր կրկնությունը')
     : data.practiceAccess?.unlocked === true && (masteryReady || retryReady)
       ? step('mastery_check', 'next', active ? 'Հասանելի կլինի ընթացիկ աշխատանքն ավարտելուց հետո' : 'Հասանելի է')
-    : /^review_required/.test(lifecycle) ? step('mastery_check', 'locked', 'Նախ ավարտեք պարտադիր կրկնությունը')
     : step('mastery_check', 'locked', known
       ? `Կբացվի, երբ ${required.length} պահանջվող հմտություններն էլ պատրաստ լինեն`
       : 'Կբացվի, երբ պահանջվող հմտությունները պատրաստ լինեն');

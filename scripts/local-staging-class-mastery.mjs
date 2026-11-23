@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {expect} from '@playwright/test';
 import {createClassLearningHooks} from './local-staging-class-learning.mjs';
-import {contextHref} from '../web/learning-navigation.mjs';
+import {contextHref,studentHomeHref} from '../web/learning-navigation.mjs';
 import {openTeacherClassTab} from './teacher-class-qa.mjs';
 
 export function createClassMasteryHooks(config) {
@@ -105,7 +105,13 @@ export function createClassMasteryHooks(config) {
       await stateIs(state,attempt,pass?attempt:null);
       const status=positive(await call('get-mastery-check-status',{sessionId:record.sessionId}));assert.equal(status.session.id,record.sessionId);assert.equal(status.lifecycle.lifecycle_state,state);assert.equal(status.lifecycle.attempts_used,attempt);
       const retry=await start('mastery_check');assert.equal(retry.status,409);assert.equal(retry.value.error,'mastery_check_not_allowed');
-      if(!terminal){await complete('chapter_review',true,{attemptNumber:attempt,partialReviewState:state});await stateIs('mastery_retry_'+(attempt+1)+'_ready',attempt);}
+      if(!terminal){
+        await page.goto(new URL(studentHomeHref('home',c),target.frontendOrigin).href);
+        const masteryStep=page.getByRole('region',{name:'Ձեր ուղին այս բաժնում',exact:true}).getByRole('listitem').filter({hasText:labels.mastery_check});
+        await expect(masteryStep).toHaveAttribute('data-path-state','locked');await expect(masteryStep).toContainText('Նախ ավարտեք պարտադիր կրկնությունը');
+        await expect(page.locator('#studentNextStep')).toContainText('կրկնություն');
+        await page.goto(url(c));
+        await expect(page.getByRole('link',{name:'Բացել՝ '+labels.mastery_check,exact:true})).toHaveCount(0);await expect(page.getByRole('link',{name:'Բացել՝ '+labels.chapter_review,exact:true})).toBeVisible();await complete('chapter_review',true,{attemptNumber:attempt,partialReviewState:state});await stateIs('mastery_retry_'+(attempt+1)+'_ready',attempt);}
     }
     const terminal=s.label==='A'?'mastery_passed':'mastery_failed_final';
     await complete('chapter_review',true);

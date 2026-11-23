@@ -9,13 +9,15 @@ import {installStudentHomeFixture} from '../fixtures/student-home-fixture.mjs';
 const origin='https://student-home.test';
 const id=n=>`76000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
 let browser;
-before(async()=>{browser=await chromium.launch({headless:true});});
+before(async()=>{browser=await chromium.launch({headless:true,...(process.env.WRITING_QA_CHROMIUM?{executablePath:process.env.WRITING_QA_CHROMIUM}:{})});});
 after(async()=>{await browser?.close();});
-async function course(t,{width=1280,height=900,tab='',unit=8,...options}={}) {
+async function course(t,{width=1280,height=900,tab='',unit=8,dashboardState,baseTextSize=100,...options}={}) {
   const context=await browser.newContext({viewport:{width,height}});t.after(()=>context.close());
   const page=await context.newPage(),errors=[];page.setDefaultTimeout(8000);
   page.on('pageerror',error=>errors.push(error.message));
-  await page.addInitScript(`window.__client=(${installStudentHomeFixture.toString()})(${JSON.stringify(options)});`);
+  // Install and tailor the read fixture in one script so initialization order is deterministic.
+  await page.addInitScript(`window.__client=(${installStudentHomeFixture.toString()})(${JSON.stringify(options)});
+    {const state=${JSON.stringify(dashboardState??null)};if(state){const original=window.__client.functions.invoke;window.__client.functions.invoke=async(name,args)=>{const result=await original(name,args);if(name==='get-student-dashboard'&&!args?.body?.navigation&&result.data)result.data={...result.data,...state};return result;};}}`);
   await page.route('**/*',async route=>{
     const url=new URL(route.request().url());
     if(url.pathname==='/supabase-browser.bundle.mjs')return route.fulfill({contentType:'text/javascript',body:'export const createClient=()=>window.__client;'});
@@ -31,6 +33,7 @@ async function course(t,{width=1280,height=900,tab='',unit=8,...options}={}) {
   await page.goto(origin+'/course.html?'+params);
   await page.waitForFunction(()=>document.querySelector('#courseContent .course-tabs')&&document.getElementById('courseLoading').classList.contains('hidden'));
   await page.evaluate(()=>document.fonts.ready);
+  if(baseTextSize!==100)await page.evaluate(scale=>{document.documentElement.style.fontSize=(parseFloat(getComputedStyle(document.documentElement).fontSize)*scale/100)+'px';},baseTextSize);
   return {page,errors};
 }
 const noLearningWrites=page=>page.evaluate(()=>window.__homeFixture.calls.some(c=>['start-learning-session','submit-answer'].includes(c.name)));
@@ -207,4 +210,35 @@ test('opening a unit records it as this account\'s last unit for Home, and Home 
   assert.equal(new URL(page.url()).searchParams.get('unit'),id(10));
   assert.equal(await noLearningWrites(page),false);
   assert.deepEqual(errors,[]);
+});
+
+// Real governed rendering with isolated read fixtures: no learning operations.
+for(const tab of ['course','assessment'])for(const subject of ['english','biology']) {
+  const skill={id:id(70),code:'S1',nameHy:'Synthetic required skill',requiredForReadiness:true};
+  const contexts=[{enrollmentId:id(6),curriculumReleaseId:id(7),unitId:id(8),subjectProgramId:id(9),unitSequence:1,subjectCode:subject,subjectNameHy:subject,gradeLabelHy:'7-րդ դասարան',gradeNumber:7,unitTitleHy:'Synthetic governed unit',className:'Synthetic class',schoolName:'Synthetic school',academicYearLabel:'2026–2027',releaseNumber:1}];
+  for(const gate of [
+    {name:'initial readiness permits Mastery',state:null,ready:true,allowed:true},
+    {name:'required Review overrides ready skills',state:'review_required_attempt_2',ready:true,allowed:false,review:true},
+    {name:'partial required Review stays resumable',state:'review_required_attempt_2',ready:true,allowed:false,active:true},
+    {name:'completed required Review permits retry despite readiness',state:'mastery_retry_2_ready',ready:false,allowed:true},
+    {name:'passed Mastery remains terminal',state:'mastery_passed',ready:true,allowed:false},
+    {name:'final failure remains terminal',state:'mastery_failed_final',ready:true,allowed:false},
+  ])test(`Mastery lifecycle gate ${subject} ${tab}: ${gate.name}`,async t=>{
+    const activeSession=gate.active?{id:'synthetic-review',mode:'chapter_review',answered:1,planned:2,policyBindingId:'synthetic-binding'}:null;
+    const {page,errors}=await course(t,{tab,contexts,active:false,dashboardState:{activeSession,skills:[{...skill,ready:gate.ready}],lifecycle:gate.state?{state:gate.state}:null}});
+    const mastery=page.getByRole('link',{name:'Բացել՝ Յուրացման ստուգում',exact:true});
+    await expect(mastery).toHaveCount(gate.allowed?1:0);
+    if(gate.review){await expect(page.getByRole('link',{name:'Բացել՝ Գլխի կրկնություն',exact:true})).toBeVisible();await expect(page.locator('#courseContent')).toContainText('Նախ ամրապնդեք պահանջվող հմտությունները կամ ավարտեք պարտադիր կրկնությունը։');}
+    if(gate.active)await expect(page.getByRole('link',{name:'Շարունակել · Գլխի կրկնություն',exact:true})).toBeVisible();
+    assert.equal(await noLearningWrites(page),false);assert.deepEqual(errors,[]);
+  });
+}
+
+for(const width of [390,768,1280])for(const tab of ['course','assessment'])test(`required Review lock layout ${tab} ${width}px at 200% text`,async t=>{
+  const {page,errors}=await course(t,{width,tab,active:false,baseTextSize:200,dashboardState:{activeSession:null,lifecycle:{state:'review_required_attempt_2'},skills:[{id:id(70),code:'S1',nameHy:'Synthetic required skill',requiredForReadiness:true,ready:true}]}});
+  await expect(page.getByRole('link',{name:'Բացել՝ Յուրացման ստուգում',exact:true})).toHaveCount(0);
+  const review=page.getByRole('link',{name:'Բացել՝ Գլխի կրկնություն',exact:true});await expect(review).toBeVisible();
+  const message=page.getByText('Նախ ամրապնդեք պահանջվող հմտությունները կամ ավարտեք պարտադիր կրկնությունը։',{exact:true});await expect(message).toBeVisible();
+  const layout=await page.evaluate(()=>{const text=[...document.querySelectorAll('p')].find(e=>e.textContent==='Նախ ամրապնդեք պահանջվող հմտությունները կամ ավարտեք պարտադիր կրկնությունը։');const link=document.querySelector('a[aria-label="Բացել՝ Գլխի կրկնություն"]');const nodes=[text,link];return {viewport:innerWidth,document:document.documentElement.scrollWidth,rootFont:parseFloat(getComputedStyle(document.documentElement).fontSize),clipped:nodes.some(e=>e.scrollWidth>e.clientWidth+1),outside:nodes.some(e=>{const r=e.getBoundingClientRect();return r.left<0||r.right>innerWidth+1;})};});
+  assert.ok(layout.rootFont>=32,'Root text actually doubles');assert.ok(layout.document<=layout.viewport+1,JSON.stringify(layout));assert.equal(layout.clipped,false);assert.equal(layout.outside,false);assert.deepEqual(errors,[]);assert.equal(await noLearningWrites(page),false);
 });
