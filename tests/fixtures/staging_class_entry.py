@@ -50,8 +50,9 @@ def seed_class_entry(database, fixture):
         connection.execute("NOTIFY pgrst,'reload schema'")
 
 
-def verify_class_entry(connection, fixture, *, learning=False):
+def verify_class_entry(connection, fixture, *, learning=False, mastery=False):
     """Discover browser-created rows independently, without trusting its receipts."""
+    assert not mastery or learning, 'class_mastery_requires_learning'
     expected = {'auth.users': 8, 'auth.sessions': 0, 'classes': 4,
                 'teacher_assignments': 4, 'institutional_memberships': 8,
                 'institutional_class_enrollments': 4, 'institutional_invitations': 4,
@@ -61,6 +62,8 @@ def verify_class_entry(connection, fixture, *, learning=False):
     if learning:
         expected.update(institutional_class_enrollments=6, institutional_invitations=6,
                         institutional_join_codes=8, learning_sessions=4, attempts=8)
+    if mastery:
+        expected.update(learning_sessions=14, attempts=28)
     counts = {table: connection.execute('SELECT count(*) FROM ' + table).fetchone()[0]
               for table in expected}
     assert counts == expected, counts
@@ -144,4 +147,4 @@ def verify_class_entry(connection, fixture, *, learning=False):
             'newSchoolClassEnrollmentsVerified': 2, 'exactSchoolYearProgrammeBindingsVerified': True,
             'consumedRevokedExpiredCodeStatesVerified': True,
             'existingStudentEnrollmentsPreserved': True, 'legacyMembershipsCreated': 0,
-            'learningWritesCreated': 8 if learning else 0}
+            'learningWritesCreated': 28 if mastery else 8 if learning else 0}

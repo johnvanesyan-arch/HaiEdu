@@ -14,6 +14,7 @@ import {runPilotJourney} from './local-staging-pilot.mjs';
 import {runTeacherWorkspacesJourney} from './local-staging-teacher-workspaces.mjs';
 import {runClassEntryJourney} from './local-staging-class-entry.mjs';
 import {createClassLearningHooks} from './local-staging-class-learning.mjs';
+import {createClassMasteryHooks} from './local-staging-class-mastery.mjs';
 import {runMasteryJourney} from './local-staging-mastery.mjs';
 import {dashboardReady,dashboardInteraction,dashboardSignedOut,dashboardScreenshots,dashboardLateLogout} from './local-staging-dashboard-checks.mjs';
 import {buildWebAssets,digest} from './build-web-assets.mjs';
@@ -28,13 +29,14 @@ const fixture=JSON.parse(await readFile(process.argv[2],'utf8'));
 loopbackOrigin(fixture.backendOrigin);
 assert.match(fixture.runId,/^[a-f0-9]{24}$/);
 assert.match(fixture.sourceCommit,/^[a-f0-9]{40}$/);
-assert.ok(['two-school-dashboards-v2','two-school-assessment-files-v3','two-school-mastery-v4','two-school-pilot-v5','two-school-resources-v6','two-school-client-failures-v7','two-school-teacher-workspaces-v9','two-school-class-entry-v10','two-school-class-learning-v11'].includes(fixture.fixtureVersion));
+assert.ok(['two-school-dashboards-v2','two-school-assessment-files-v3','two-school-mastery-v4','two-school-pilot-v5','two-school-resources-v6','two-school-client-failures-v7','two-school-teacher-workspaces-v9','two-school-class-entry-v10','two-school-class-learning-v11','two-school-class-mastery-v12'].includes(fixture.fixtureVersion));
 const classEntryJourney=fixture.fixtureVersion==='two-school-class-entry-v10';
 const classLearningJourney=fixture.fixtureVersion==='two-school-class-learning-v11';
+const classMasteryJourney=fixture.fixtureVersion==='two-school-class-mastery-v12';
 const teacherWorkspacesJourney=fixture.fixtureVersion==='two-school-teacher-workspaces-v9';
 const clientFailureJourney=fixture.fixtureVersion==='two-school-client-failures-v7';
 const resourceJourney=fixture.fixtureVersion==='two-school-resources-v6';
-assert.equal(fixture.accounts.length,clientFailureJourney||teacherWorkspacesJourney||classEntryJourney||classLearningJourney?8:resourceJourney?10:6);
+assert.equal(fixture.accounts.length,clientFailureJourney||teacherWorkspacesJourney||classEntryJourney||classLearningJourney||classMasteryJourney?8:resourceJourney?10:6);
 assert.equal(fixture.schools.length,2);
 for(const account of fixture.accounts) {
   assert.match(account.email,/^[a-f0-9]{24}@example\.invalid$/);
@@ -110,8 +112,8 @@ try {
   });
   });
   const page=await context.newPage();
-  if(classEntryJourney||classLearningJourney){
-    const learning=classLearningJourney?createClassLearningHooks({page,fixture,target,check,diagnostics}):null;
+  if(classEntryJourney||classLearningJourney||classMasteryJourney){
+    const learning=classMasteryJourney?createClassMasteryHooks({page,fixture,target,check,diagnostics}):classLearningJourney?createClassLearningHooks({page,fixture,target,check,diagnostics}):null;
     await runClassEntryJourney({page,fixture,target,check,diagnostics,learning});
   } else if(teacherWorkspacesJourney){
     await runTeacherWorkspacesJourney({page,fixture,target,check,diagnostics});
@@ -227,6 +229,7 @@ try {
   if(teacherWorkspacesJourney){result.fixtureAccounts=fixture.accounts.length;result.accounts=4;result.boundary='Real local full teacher documents: native scoped custom authoring, course/custom delivery, Sent and Review; native learner text submission/feedback, two synthetic schools. Storage unexercised; no hosted or production acceptance.';}
   if(classEntryJourney){result.fixtureAccounts=fixture.accounts.length;result.accounts=6;result.boundary='Real isolated teacher class creation and one-use code issuing/revocation, fresh student login and joining, governed context and durable teacher roster. Two fictional schools and subjects, unchanged services. No email invitation acceptance, learning answers, curriculum activation or production acceptance.';}
   if(classLearningJourney){result.fixtureAccounts=fixture.accounts.length;result.accounts=6;result.boundary='Real isolated class creation, fresh student joining, native diagnostic/practice, mid-session logout and resume, saved governed Progress and class-scoped teacher evidence. Same-learner second-class control; two fictional schools and subjects. Existing synthetic assessment policy only; no real curriculum activation, hosted or production acceptance.';}
+  if(classMasteryJourney){result.fixtureAccounts=fixture.accounts.length;result.accounts=6;result.boundary='Real isolated fresh joining and learning followed by native Mastery, required Review, retry/pass and final-attempt refusal; saved student progress and exact teacher results/history. Same-release second-class controls and two fictional schools/subjects. Existing synthetic policies/forms only; no production content approval, activation or acceptance.';}
 } catch(error) {failure=error;}
 finally {
   for(const cleanup of [()=>network?.drain(),()=>browser?.close(),()=>network?.verify(),()=>server?.close(),()=>rm(temporary,{recursive:true,force:true})]) {

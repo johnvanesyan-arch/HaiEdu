@@ -209,6 +209,13 @@ jobs:
         if: ${{ !cancelled() }}
         timeout-minutes: 12
         run: python scripts/run-local-staging.py --journey class-learning --evidence-dir /tmp/haiedu-class-learning-evidence
+      - name: Verify joined Mastery, required Review, retries and teacher progress
+        # Keep joined Mastery evidence independent of other fixture failures;
+        # failures in either step still fail the job and release aggregate.
+        # The dedicated joined cycle also runs before the unrelated reporter.
+        if: ${{ !cancelled() }}
+        timeout-minutes: 12
+        run: python scripts/run-local-staging.py --journey class-mastery --evidence-dir /tmp/haiedu-class-mastery-evidence
       - name: Verify private client reports, concurrent limits, erasure and retention
         timeout-minutes: 8
         run: python tests/client-failure-database.py
