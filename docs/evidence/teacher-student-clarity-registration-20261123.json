@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "approvedByOwner": true,
+  "ownerApproval": "you, no other agent is merging or releasing",
+  "pr": 545,
+  "reviewedHead": "eeb472df80e30c177f00fbed9511ca4151206175",
+  "merge": "7b36fe4e0eaafdfe5699bf1d623b47b9ff961eb5",
+  "build": "ff303f55d48ede4ba9bdbae5b3294a90e950079ebd74528ddeb27306517f3012",
+  "priorBuild": "e4f555bb4148f8fec0f57948073f9e8a68f980ba3b0132bbbaa891abaaa3e02a",
+  "before": [
+    {
+      "build_id": "e4f555bb4148f8fec0f57948073f9e8a68f980ba3b0132bbbaa891abaaa3e02a",
+      "expires_at": "2026-12-23 15:21:31.494938+00",
+      "active": true,
+      "observed_at": "2026-11-23 17:26:12.730056+00"
+    }
+  ],
+  "written": [
+    {
+      "build_id": "ff303f55d48ede4ba9bdbae5b3294a90e950079ebd74528ddeb27306517f3012",
+      "expires_at": "2026-12-23 17:26:28.159975+00",
+      "registered_at": "2026-11-23 17:26:28.159975+00",
+      "active": true,
+      "observed_at": "2026-11-23 17:26:28.17177+00"
+    }
+  ],
+  "readback": [
+    {
+      "build_id": "e4f555bb4148f8fec0f57948073f9e8a68f980ba3b0132bbbaa891abaaa3e02a",
+      "expires_at": "2026-12-23 15:21:31.494938+00",
+      "active": true,
+      "observed_at": "2026-11-23 17:26:46.525305+00"
+    },
+    {
+      "build_id": "ff303f55d48ede4ba9bdbae5b3294a90e950079ebd74528ddeb27306517f3012",
+      "expires_at": "2026-12-23 17:26:28.159975+00",
+      "active": true,
+      "observed_at": "2026-11-23 17:26:46.525318+00"
+    }
+  ],
+  "priorExpiryUnchanged": true,
+  "reminder": {
+    "enabled": true,
+    "title": "HaiEdu reporting renewal",
+    "schedule": "BEGIN:VEVENT\nDTSTART;TZID=Asia/Yerevan:20261214T212629\nEND:VEVENT",
+    "nextRun": "2026-12-14T21:26:29+04:00",
+    "timezone": "Asia/Yerevan",
+    "boundary": "Existing reminder updated/read back 21 days after registration, rounded up to the next whole second; private automation identifiers omitted."
+  },
+  "boundary": "Owner-approved registration of this exact browser build only. No schema, function, settings, account, learner-data or prior-build expiry changes."
+}
