@@ -1,5 +1,7 @@
 # Class journey, stage 2a — release record, 23 November 2026
 
+**Later documentation-source check — 23 November 2026:** PR538 merged as `c96bc54f`, whose final CI failed an isolated Home width measurement. The product-source evidence below remains distinct. The original size was not recorded; no root cause is claimed. A [test-only measurement repair](class-entry-layout-check-repair-20261123.md) is prepared, and final-source/Notion closure remains on hold.
+
 > RELEASED AND VERIFIED: CLASS JOURNEY, STAGE 2a. Owner-approved [PR537](https://github.com/johnvanesyan-arch/HaiEdu/pull/537) merged as `1a1c6a2bfb482ea870237f1cfbe41f2058d0aa66`, preserving reviewed tree `2738530174b769e0036a4dff410c7f8c475afc5d`. All five required reviewed-head and merged-source checks and CodeQL pass: 1,927 code tests and 885 native browser checks, zero failures, skips or cancellations. Connected isolated acceptance passes in both fictional schools. All three public addresses serve the exact source/build; all current pages and assets are verified. The approved reporting registration is read back active and its maintenance reminder is updated. Production QA not run (paused by owner).
 
 This separate documentation record preserves the [implementation candidate and its historical pending checkpoints](class-entry-journey-20261123.md). Approval to implement and release does not establish hands-on usability acceptance.

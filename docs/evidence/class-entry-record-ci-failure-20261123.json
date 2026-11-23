@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Retain failed final documentation-source CI without reclassifying it as passed",
+  "sourceCommit": "c96bc54fc1afb338c3500c69f0d9bc5997055f2e",
+  "productSource": "1a1c6a2bfb482ea870237f1cfbe41f2058d0aa66",
+  "ciRun": 45136362410,
+  "ciUrl": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45136362410",
+  "conclusion": "failure",
+  "failedJobs": [
+    "phase3-postgres-17",
+    "Platform release checks"
+  ],
+  "failedCheck": {
+    "journey": "class-entry",
+    "school": "B",
+    "assertion": "class entry Home overflow",
+    "sourceLine": 134,
+    "observedAtUtc": "2026-11-23T08:18:45.494348Z",
+    "viewportWidth": null,
+    "textScale": null,
+    "measuredWidth": null,
+    "rootCause": "unconfirmed; no geometry recorded",
+    "bRosterAndParentSqlValidationReached": false
+  },
+  "independentlyPassed": {
+    "code": 1927,
+    "nativeBrowser": 885,
+    "codeFailures": 0,
+    "browserFailures": 0,
+    "concurrency": "success",
+    "codeqlAnalyses": 3
+  },
+  "productionQa": "not triggered by documentation-only merge; none dispatched",
+  "unchangedRerunPerformed": false,
+  "privateFullReceiptSha256": "686748ed0614ccf44cd1e0a260dfa250f7bb59a6af72f8985708f6ee215c6d39",
+  "publicStaticBoundary": "The prior complete product proof remains separate. Subsequent identity-only reads through 08:21 UTC still served product1a1c6a2b; no final documentation representative scan ran."
+}
