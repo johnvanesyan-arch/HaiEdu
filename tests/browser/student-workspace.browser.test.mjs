@@ -20,6 +20,33 @@ let browser;
 before(async () => { browser = await chromium.launch({ headless:true }); });
 after(async () => { await browser?.close(); });
 
+// A no-overflow assertion alone misses a title squeezed to zero width: its
+// letters can still paint one per line inside a many-screen-tall header.
+for(const width of [761,768,960,1100])for(const textScale of [100,200])for(const contextIndex of [0,1])
+test(`course header retains whole words at ${width}px/${textScale}% in context ${contextIndex}`,async t=>{
+  const {page,errors}=await fixture(t,{width,contextIndex,tab:contextIndex?'progress':'course',active:false});
+  if(textScale===200)await page.evaluate(()=>document.documentElement.style.fontSize='32px');
+  await page.evaluate(()=>document.fonts.ready);
+  await expect(page.locator('#courseTitle')).toHaveText(contexts[contextIndex].unitTitleHy);
+  const metrics=await page.evaluate(()=>{
+    const title=document.querySelector('#courseTitle'),r=title.getBoundingClientRect(),style=getComputedStyle(title);
+    const actions=[...document.querySelectorAll('main.shell > .topbar a,main.shell > .topbar button')].filter(e=>e.getClientRects().length);
+    return {titleWidth:title.clientWidth,titleLines:r.height/parseFloat(style.lineHeight),
+      overlap:actions.some(e=>{const a=e.getBoundingClientRect();return Math.min(r.right,a.right)>Math.max(r.left,a.left)+1&&Math.min(r.bottom,a.bottom)>Math.max(r.top,a.top)+1;}),
+      clippedActions:actions.filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent),
+      overflow:document.documentElement.scrollWidth>innerWidth+1};
+  });
+  assert.ok(metrics.titleWidth>0,`The heading must have usable layout space: ${JSON.stringify(metrics)}`);
+  assert.ok(metrics.titleLines<=6,`This fixture title must not become character-per-line text: ${JSON.stringify(metrics)}`);
+  assert.deepEqual(await wordBreaks(page,'#courseTitle'),[],'Armenian title words must stay intact');
+  assert.equal(metrics.overlap,false,'Header controls must not cover the title');
+  assert.deepEqual(metrics.clippedActions,[]);
+  assert.equal(metrics.overflow,false);
+  await page.locator('#courseCollectionLink').focus();
+  assert.equal(await page.locator('#courseCollectionLink').evaluate(e=>e===document.activeElement),true);
+  assert.deepEqual(errors,[]);
+});
+
 for(const kind of ['legacy','points'])for(const width of [390,768,1280])test(`Mastery ${kind} requirements use readable names once at ${width}px with enlarged text`,async t=>{
  const {page,errors}=await fixture(t,{width,active:false,contextIndex:1,configuredRules:kind});
  await page.evaluate(()=>document.documentElement.style.fontSize='32px');

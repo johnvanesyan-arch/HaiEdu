@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-23",
+  "baseCommit": "28204fcb44c8445ddea552e44eaaba7a980324b8",
+  "scope": "Tablet student header layout only. Actual local pages with fictional service responses; no production access or backend change.",
+  "before": {
+    "command": "node --import /tmp/class-entry-chromium.mjs --test --test-name-pattern=\"course header retains whole words at 768px/200% in context 1\" tests/browser/student-workspace.browser.test.mjs",
+    "exitCode": 1,
+    "tests": 1,
+    "passed": 0,
+    "failed": 1,
+    "titleClientWidth": 0,
+    "titleLines": 24.998926854395606,
+    "documentOverflow": false
+  },
+  "after": [
+    {
+      "viewport": 390,
+      "rootText": "32px",
+      "titleClientWidth": 292,
+      "titleHeight": 156,
+      "headerHeight": 544.4375,
+      "splitWords": [],
+      "documentOverflow": false
+    },
+    {
+      "viewport": 768,
+      "rootText": "32px",
+      "titleClientWidth": 626,
+      "titleHeight": 145.59375,
+      "headerHeight": 457.171875,
+      "splitWords": [],
+      "documentOverflow": false
+    },
+    {
+      "viewport": 1280,
+      "rootText": "32px",
+      "titleClientWidth": 610,
+      "titleHeight": 145.59375,
+      "headerHeight": 457.171875,
+      "splitWords": [],
+      "documentOverflow": false
+    }
+  ],
+  "focusedCases": {
+    "newTabletRegressions": 16,
+    "passed": 16,
+    "normalTabletHeaderControl": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "browserBuild": "e4f555bb4148f8fec0f57948073f9e8a68f980ba3b0132bbbaa891abaaa3e02a",
+  "independentReview": "No blocker. Confirmed two intact title lines and native keyboard navigation at tablet normal/enlarged text; phone and desktop controls retained.",
+  "productionQA": "not run (paused by owner)",
+  "ownerUsabilityAcceptance": "not given",
+  "nativeBrowserVerification": {
+    "tests": 262,
+    "passed": 262,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 358940.405175,
+    "suites": [
+      "student-workspace",
+      "student-home",
+      "student-course-page",
+      "student-work",
+      "student-utilities",
+      "forest-font",
+      "class-entry-handoff"
+    ],
+    "scope": "Actual repository pages and styles, intercepted fictional browser services in Chromium."
+  },
+  "fullCodeVerification": {
+    "command": "npm test",
+    "tests": 1929,
+    "passed": 1929,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 514733.116362
+  },
+  "launchEnvironment": {
+    "browser": "Chromium",
+    "executablePath": "/usr/bin/chromium"
+  }
+}

@@ -214,7 +214,7 @@ for(const combinedWork of [true,false])test(`feedback links retain reviewed and 
  assert.deepEqual(errors,[]);
 });
 
-for(const combinedWork of [true,false])for(const width of [390,1280])test(`My work retains whole Armenian words and writing cards at ${width}px/200% (${combinedWork?'combined':'fallback'})`,async t=>{
+for(const combinedWork of [true,false])for(const width of [390,768,1280])test(`My work retains whole Armenian words and writing cards at ${width}px/200% (${combinedWork?'combined':'fallback'})`,async t=>{
  const {page,errors}=await work(t,{width,large:true,workItems:true,combinedWork});
  await page.evaluate(()=>document.fonts.ready);
  for(const filter of ['todo','submitted','returned']){
