@@ -200,6 +200,9 @@ jobs:
       - name: Verify teacher assignment, correction, resubmission and published feedback
         timeout-minutes: 12
         run: python scripts/run-local-staging.py --journey teacher-workspaces --evidence-dir /tmp/haiedu-teacher-workspaces-evidence
+      - name: Verify teacher class creation, fresh learner code joining and exact roster
+        timeout-minutes: 12
+        run: python scripts/run-local-staging.py --journey class-entry --evidence-dir /tmp/haiedu-class-entry-evidence
       - name: Verify private client reports, concurrent limits, erasure and retention
         timeout-minutes: 8
         run: python tests/client-failure-database.py

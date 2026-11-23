@@ -89,6 +89,16 @@ function mountWorkSections(target){
   assignmentView=mountStudentResourceAssignments({root:target.querySelector('#studentResourceAssignments'),client:supabase,hubRefresh:true,onRender:state=>workHub?.report('material',state)});
 }
 function readSelectionSafely() { try { return readLearningSelection(location.search); } catch { return {}; } }
+// Presence blocks remembered/default selection even when a hint is invalid or
+// unavailable. A join must never quietly continue a different course.
+function joinedCourse() {
+  const params = new URLSearchParams(location.search);
+  if (!['joinedClass','joinedActor'].some(key => params.has(key))) return undefined;
+  const uuid = value => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value ?? '');
+  if (['joinedClass','joinedActor'].some(key => params.getAll(key).length !== 1 || !uuid(params.get(key))) || params.get('joinedActor') !== actorId) return null;
+  const matches = courses.filter(course => course.units.some(unit => unit.classId === params.get('joinedClass')));
+  return matches.length === 1 ? matches[0] : null;
+}
 function syncSelectionUrl() {
   const url = new URL(studentHomeHref(view, selected), location.href);
   url.hash = location.hash;
@@ -185,17 +195,18 @@ function updateAccess(detail = {}) {
     root.innerHTML = state('Ձեր ուսուցումը սկսվում է այստեղ', 'Հասանելի դասընթացներ դեռ չկան։ Միացեք ձեր ուսուցչի դասարանին տրամադրված կոդով կամ հրավերով։') + '<a class="button-link" href="./join.html">Միանալ դասարանին</a>';
     return;
   }
+  const handoff = view === 'home' ? joinedCourse() : undefined;
   const selection = readSelectionSafely();
-  selected = contexts.find(context => sameContext(context, selection)) ?? null;
+  selected = handoff !== undefined ? (handoff?.units.length === 1 ? handoff.units[0] : null) : contexts.find(context => sameContext(context, selection)) ?? null;
   let recalled = false;
-  if (!selection && contexts.length === 1) selected = contexts[0];
-  else if (!selection && view === 'home') {
+  if (handoff === undefined && !selection && contexts.length === 1) selected = contexts[0];
+  else if (handoff === undefined && !selection && view === 'home') {
     // B7: reopen the unit this account last opened, if it is still one of its units.
     selected = contexts.find(context => sameContext(context, recallLearningSelection(actorId))) ?? null;
     recalled = Boolean(selected);
   }
-  if (selection && selected) rememberLearningSelection(actorId, selected);
-  requestedCourse = selected ? courseKey(selected) : courses.length === 1 ? courses[0].key : '';
+  if ((selection || handoff) && selected) rememberLearningSelection(actorId, selected);
+  requestedCourse = handoff !== undefined ? (handoff?.key ?? '') : selected ? courseKey(selected) : courses.length === 1 ? courses[0].key : '';
   render();
   if (recalled) syncSelectionUrl();
 }
@@ -224,7 +235,7 @@ supabase.auth.onAuthStateChange((event, session) => {
     // Course access can arrive before the session event; remember a linked unit, or apply
     // the remembered one, now that the account is known.
     if (view === 'home' && selected && readSelectionSafely()) rememberLearningSelection(actorId, selected);
-    if (view === 'home' && !selected && contexts.length > 1 && Array.isArray(window.HaiEduCourseAccess?.contexts)) { accessSignature = null; updateAccess(window.HaiEduCourseAccess); }
+    if (view === 'home' && !selected && (contexts.length > 1 || joinedCourse() !== undefined) && Array.isArray(window.HaiEduCourseAccess?.contexts)) { accessSignature = null; updateAccess(window.HaiEduCourseAccess); }
     return;
   }
   if (event === 'SIGNED_OUT') forgetLearningSelection();
