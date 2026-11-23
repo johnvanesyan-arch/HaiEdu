@@ -1,0 +1,15 @@
+{
+  "id": "dpl_Ae4EmQc3KmkFjnM7FbKjruakSBFh",
+  "state": "READY",
+  "target": "production",
+  "commit": "7b36fe4e0eaafdfe5699bf1d623b47b9ff961eb5",
+  "branch": "main",
+  "alias": [
+    "www.haiedu.am",
+    "armenian-mastery-platform.vercel.app",
+    "haiedu.am"
+  ],
+  "readyAt": 1795454724588,
+  "observedAt": "2026-11-23T17:43:50.993Z",
+  "boundary": "Read-only automatic deployment metadata; public source and file/header proof are recorded separately. No promotion, domain or settings change."
+}

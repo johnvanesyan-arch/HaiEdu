@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "haiedu-teacher-student-clarity-full-static-summary-v1",
+  "status": "passed",
+  "commit": "7b36fe4e0eaafdfe5699bf1d623b47b9ff961eb5",
+  "buildId": "ff303f55d48ede4ba9bdbae5b3294a90e950079ebd74528ddeb27306517f3012",
+  "reviewedHead": "eeb472df80e30c177f00fbed9511ca4151206175",
+  "reviewedTree": "88228a72a7c7c71cbb783d314ca4098444267e4b",
+  "mergedTreeMatchesReviewed": true,
+  "startedAt": "2026-11-23T17:43:14.538Z",
+  "completedAt": "2026-11-23T17:43:33.576Z",
+  "manifestSha256": "0d3fe6094b02957d4389d11e7ed8626bc488525c5b82d15d871f56c973011aa4",
+  "fullCoverageFresh": true,
+  "reusedOldBuildCoverage": false,
+  "receiptSha256": "c6db4d72a7ce93d75cf5c8483122da45b10c0ea61236c159fda378ea2ef04843",
+  "scope": "Public static GETs only: HTML/JavaScript read as bytes, no page execution, cookies, authorization, sign-in, Supabase requests, production QA, settings changes or deployment promotion.",
+  "domains": [
+    {
+      "origin": "https://haiedu.am",
+      "status": "passed",
+      "finalOrigins": [
+        "https://www.haiedu.am"
+      ],
+      "pages": 29,
+      "assets": 137,
+      "uniqueVerifiedFiles": 168,
+      "exactCommitBeforeAndAfter": true,
+      "exactManifestAndAllHashes": true,
+      "securityCacheMimeMatch": true,
+      "reportOnlyAbsent": true,
+      "hstsPresent": true,
+      "logicalGets": 169,
+      "httpGets": 367
+    },
+    {
+      "origin": "https://www.haiedu.am",
+      "status": "passed",
+      "finalOrigins": [
+        "https://www.haiedu.am"
+      ],
+      "pages": 29,
+      "assets": 137,
+      "uniqueVerifiedFiles": 168,
+      "exactCommitBeforeAndAfter": true,
+      "exactManifestAndAllHashes": true,
+      "securityCacheMimeMatch": true,
+      "reportOnlyAbsent": true,
+      "hstsPresent": true,
+      "logicalGets": 169,
+      "httpGets": 198
+    },
+    {
+      "origin": "https://armenian-mastery-platform.vercel.app",
+      "status": "passed",
+      "finalOrigins": [
+        "https://armenian-mastery-platform.vercel.app"
+      ],
+      "pages": 29,
+      "assets": 137,
+      "uniqueVerifiedFiles": 168,
+      "exactCommitBeforeAndAfter": true,
+      "exactManifestAndAllHashes": true,
+      "securityCacheMimeMatch": true,
+      "reportOnlyAbsent": true,
+      "hstsPresent": true,
+      "logicalGets": 169,
+      "httpGets": 198
+    }
+  ],
+  "securityHeaderNames": [
+    "x-content-type-options",
+    "referrer-policy",
+    "x-frame-options",
+    "permissions-policy",
+    "content-security-policy"
+  ],
+  "productionQaRuns": 0,
+  "supabaseRequests": 0,
+  "signIns": 0,
+  "browserExecutions": 0
+}

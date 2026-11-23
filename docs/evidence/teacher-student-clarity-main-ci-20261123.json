@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "repository": "johnvanesyan-arch/HaiEdu",
+  "pullRequest": 545,
+  "mergedMainCommit": "7b36fe4e0eaafdfe5699bf1d623b47b9ff961eb5",
+  "reviewedHead": "eeb472df80e30c177f00fbed9511ca4151206175",
+  "checkedAt": "2026-11-23T17:43:44.050Z",
+  "source": {
+    "mergedTree": "88228a72a7c7c71cbb783d314ca4098444267e4b",
+    "reviewedTree": "88228a72a7c7c71cbb783d314ca4098444267e4b",
+    "wholeGitTreesEqual": true,
+    "basis": "Actual merged-main Git tree from GitHub metadata equals the entire reviewed PR head tree."
+  },
+  "requiredCI": {
+    "runId": 45227463622,
+    "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45227463622",
+    "headSha": "7b36fe4e0eaafdfe5699bf1d623b47b9ff961eb5",
+    "jobs": [
+      {
+        "id": 137877691264,
+        "name": "role-layout-browser",
+        "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45227463622/job/137877691264",
+        "status": "completed",
+        "conclusion": "success",
+        "currentStep": null
+      },
+      {
+        "id": 137877691566,
+        "name": "institutional-concurrency",
+        "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45227463622/job/137877691566",
+        "status": "completed",
+        "conclusion": "success",
+        "currentStep": null
+      },
+      {
+        "id": 137877691673,
+        "name": "phase3-postgres-17",
+        "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45227463622/job/137877691673",
+        "status": "completed",
+        "conclusion": "success",
+        "currentStep": null
+      },
+      {
+        "id": 137877691742,
+        "name": "test",
+        "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45227463622/job/137877691742",
+        "status": "completed",
+        "conclusion": "success",
+        "currentStep": null
+      },
+      {
+        "id": 137887998687,
+        "name": "Platform release checks",
+        "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45227463622/job/137887998687",
+        "status": "completed",
+        "conclusion": "success",
+        "currentStep": null
+      }
+    ],
+    "allFivePassed": true,
+    "status": "completed",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "codeql": {
+    "runId": 45227462152,
+    "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45227462152",
+    "headSha": "7b36fe4e0eaafdfe5699bf1d623b47b9ff961eb5",
+    "jobs": [
+      {
+        "id": 137877692404,
+        "name": "Analyze (python)",
+        "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45227462152/job/137877692404",
+        "status": "completed",
+        "conclusion": "success",
+        "currentStep": null
+      },
+      {
+        "id": 137877692875,
+        "name": "Analyze (actions)",
+        "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45227462152/job/137877692875",
+        "status": "completed",
+        "conclusion": "success",
+        "currentStep": null
+      },
+      {
+        "id": 137877692952,
+        "name": "Analyze (javascript-typescript)",
+        "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45227462152/job/137877692952",
+        "status": "completed",
+        "conclusion": "success",
+        "currentStep": null
+      }
+    ],
+    "allThreePassed": true,
+    "status": "completed",
+    "conclusion": "success",
+    "runAttempt": 1
+  },
+  "productionQA": {
+    "statement": "production QA not run (paused by owner)",
+    "triggeredWorkflowCount": 13,
+    "allTriggeredWorkflowsSkipped": true,
+    "workflows": [
+      {
+        "id": 45227463780,
+        "name": "Sprint 14 authenticated action QA",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45227463538,
+        "name": "English Unit 2 pilot read acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45227463432,
+        "name": "Chapter IV pilot read acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45227463932,
+        "name": "Chapter VI pilot read acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45227464032,
+        "name": "English Unit 3 pilot read acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45227463779,
+        "name": "Chapter III pilot read acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45227463792,
+        "name": "Resource assignment production acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45227463275,
+        "name": "Chapter II pilot read acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45227463362,
+        "name": "Sprint 14D authenticated analytics QA",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45227463677,
+        "name": "Teacher feedback production acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45227463844,
+        "name": "Chapter V pilot read acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45227463363,
+        "name": "English Unit 1 pilot read acceptance",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      },
+      {
+        "id": 45227463486,
+        "name": "Mobile browser QA",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runAttempt": 1
+      }
+    ],
+    "checkedAt": "2026-11-23T17:43:44.050Z"
+  },
+  "commitStatuses": [
+    {
+      "context": "Vercel",
+      "state": "success",
+      "target_url": "https://vercel.com/kupershtokh-7785/armenian-mastery-platform/Ae4EmQc3KmkFjnM7FbKjruakSBFh"
+    }
+  ],
+  "scope": "Read-only exact merged-main CI monitoring. No merge, PR edits, push, settings changes, SQL, deployment, registration, workflow dispatch, rerun or production QA performed by this monitoring. Only the requested local receipt is written.",
+  "failures": [],
+  "testTotals": {
+    "test": {
+      "tests": 1932,
+      "pass": 1932,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "browser": {
+      "tests": 979,
+      "pass": 979,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "ciCheckoutCommits": {
+    "test": [
+      "7b36fe4e0eaafdfe5699bf1d623b47b9ff961eb5"
+    ],
+    "browser": [
+      "7b36fe4e0eaafdfe5699bf1d623b47b9ff961eb5"
+    ],
+    "backend": [
+      "7b36fe4e0eaafdfe5699bf1d623b47b9ff961eb5"
+    ]
+  },
+  "automaticFailureObserver": {
+    "runId": 45230422622,
+    "status": "completed",
+    "conclusion": "success",
+    "qualification": "Existing automatic workflow observed after CI; not a manual dispatch or production acceptance QA run by this monitoring."
+  },
+  "localProviderJob": {
+    "id": 137877691673,
+    "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45227463622/job/137877691673",
+    "status": "completed",
+    "conclusion": "success",
+    "verificationStepCount": 47,
+    "allVerificationStepsPassed": true,
+    "providerChecks": [
+      {
+        "name": "Rebuild the complete application schema and verify local provider access",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify forward-update atomicity, preservation and local provider access",
+        "conclusion": "success"
+      }
+    ],
+    "teacherAndJoinedLearnerProfiles": [
+      {
+        "name": "Verify teacher assignment, correction, resubmission and published feedback",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify teacher class creation, fresh learner code joining and exact roster",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify joined learner progress, resumed practice and class-scoped teacher evidence",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify joined Mastery, required Review, retries and teacher progress",
+        "conclusion": "success"
+      }
+    ],
+    "cleanupSteps": [
+      {
+        "name": "Verify safe startup diagnostics and real cleanup after injected failures",
+        "conclusion": "success"
+      },
+      {
+        "name": "Stop containers",
+        "conclusion": "success"
+      }
+    ],
+    "ownedStackRemoved": {
+      "marker": "PASS owned local stack removed",
+      "at": "2026-11-23T17:39:07.4496751Z",
+      "fixtureProofPassed": true,
+      "productionTouched": false
+    },
+    "qualification": "Fresh automatic merged-main CI used isolated owned PostgreSQL/provider fixtures and local signed-in journeys; not production QA."
+  },
+  "logEvidence": {
+    "basis": "Actual completed main CI job logs; unit, native-browser and PostgreSQL checkout lines match merged commit 7b36fe4e0eaafdfe5699bf1d623b47b9ff961eb5.",
+    "jobIds": {
+      "test": 137877691742,
+      "browser": 137877691264,
+      "backend": 137877691673
+    },
+    "rawLogsWritten": false
+  },
+  "countsFromFreshMainJobLogs": true
+}

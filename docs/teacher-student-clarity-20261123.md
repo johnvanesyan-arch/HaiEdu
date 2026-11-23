@@ -1,5 +1,9 @@
 # Teacher/student clarity — 23 November 2026
 
+**Verified product release — 23 November 2026.** Owner-approved PR545 merged as `7b36fe4e`, preserving the reviewed tree. Reviewed/exact-main CI, all three security analyses, fresh full public static verification and approved reporting registration/readback pass. See the [release record](teacher-student-clarity-release-20261123.md). The candidate statements below preserve the earlier local checkpoint; they do not describe current product status. Publication/merge of this separate documentation record remain separate.
+
+## Historical implementation candidate
+
 ## Scope and delivery boundary
 
 John approved audit items 1–3 together: accurate Library failure counts, clearer student assignment context, and an explanation that opening/downloading materials does not record completed work. This candidate starts from released main `fbb74b1feec1e59ddc7bd1dd7175574b92f1e6e4`. The separate phone-navigation proposal is outside this change. The preceding tablet-header repair remains released.
