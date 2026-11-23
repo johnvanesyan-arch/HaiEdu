@@ -8,8 +8,9 @@ import {compile} from '../fixtures/learning-acceptance.mjs';
 const {hasActiveLiveSession:liveSession}=compile((await readFile(new URL('../../supabase/functions/_shared/auth.ts',import.meta.url),'utf8')),{},['hasActiveLiveSession']);
 const combinedHandlers=new WeakMap();
 const combinedHandler=f=>{if(!combinedHandlers.has(f))combinedHandlers.set(f,createStudentWorkHandler({createAdmin:()=>f.admin,hasActiveLiveSession:liveSession,env:{url:'https://fixture.invalid',key:'fixture'}}));return combinedHandlers.get(f);};
-async function surface(t,{definition=textDefinition,width=1280,large=false,home=false,combined=false,review=false}={}){
+async function surface(t,{definition=textDefinition,width=1280,large=false,home=false,combined=false,review=false,clarity=false}={}){
  const f=await studentTaskFixture({review});t.after(()=>f.db.close());const delivery=await f.send(definition,'selected',[id(371)]);
+ if(clarity){await f.db.query('update schools set name=$1 where id=(select school_id from institutional_class_enrollments where id=$2)',['Փորձնական դպրոց <դպրոց>',id(371)]);await f.db.query('update profiles set display_name=$1 where id=$2',['Ուսուցիչ Ա <անուն>',id(20)]);}
  const css=[...(await readFile(new URL('../../web/index.html',import.meta.url),'utf8')).matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/g)].map(m=>m[0].replace('href="./','href="/')).join('');
  const bc=await browser.newContext({viewport:{width,height:1000},reducedMotion:'reduce'});t.after(()=>bc.close());const page=await bc.newPage(),errors=[];const drops=new Set();let hold=null;page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(({actor,credential,scope,large,home})=>{
@@ -24,7 +25,7 @@ async function surface(t,{definition=textDefinition,width=1280,large=false,home=
   window.__switch=()=>{session={user:{id:'other-account'}};[...listeners].forEach(f=>f('SIGNED_IN',session));};
  },{actor:id(10),credential:token(10),scope:context(0,false),large,home});
  await page.route('**/*',async route=>{
-  const req=route.request(),u=new URL(req.url());if(u.pathname==='/supabase-browser.bundle.mjs')return route.fulfill({contentType:'text/javascript',body:'export const createClient=()=>window.__client;'});if(u.origin!=='https://custom-work.test')return route.abort();
+  const req=route.request(),u=new URL(req.url());if(u.pathname==='/student-teacher-tasks.mjs'&&process.env.HAIEDU_TASK_SOURCE)return route.fulfill({contentType:'text/javascript',body:await readFile(process.env.HAIEDU_TASK_SOURCE,'utf8')});if(u.pathname==='/supabase-browser.bundle.mjs')return route.fulfill({contentType:'text/javascript',body:'export const createClient=()=>window.__client;'});if(u.origin!=='https://custom-work.test')return route.abort();
   if(u.pathname==='/config.js')return route.fulfill({contentType:'text/javascript',body:'export const SUPABASE_URL="https://fixture.invalid";export const SUPABASE_PUBLISHABLE_KEY="fixture";'});
   if(u.pathname.startsWith('/fixture/')){const request=new Request('https://fixture.invalid',{method:'POST',headers:req.headers(),body:req.postDataBuffer()}),multipart=req.headers()['content-type']?.includes('multipart');const body=multipart?JSON.parse((await request.clone().formData()).get('request')):req.postDataJSON();const response=await(u.pathname.endsWith('manage-teacher-task-student-files')?f.handleFiles:combined&&u.pathname.endsWith('get-student-work')?combinedHandler(f):f.handleWork)(request);
    if(hold&&hold.action===body.action){const slot=hold;hold=null;await new Promise(r=>slot.release=r);}if(drops.has(body.action)){drops.delete(body.action);return route.fulfill({status:503,contentType:'application/json',body:'{"error":"unknown_transport"}'});}return route.fulfill({status:response.status,headers:Object.fromEntries(response.headers),body:Buffer.from(await response.arrayBuffer())});}
@@ -205,5 +206,30 @@ for(const outcome of ['returned','cancelled'])test(`a recovered submission recei
   await expect(p.locator('[data-work-history-items] [data-task-open]')).toBeVisible();
  }
  assert.equal((await f.db.query('select count(*)::int n from teacher_task_submissions')).rows[0].n,1);
+ assert.deepEqual(f.errors,[]);
+});
+
+
+test('opened teacher task keeps authorized school class unit and teacher context through saved work',async t=>{
+ const f=await surface(t,{clarity:true}),p=f.page;
+ await p.locator('[data-task-open]').click();
+ const scope=p.getByTestId('student-task-context'),teacher=p.getByTestId('student-task-teacher');
+ await expect(scope).toContainText('Փորձնական դպրոց <դպրոց>');
+ await expect(scope).toContainText('Դասարան');await expect(scope).toContainText('Առարկա');
+ const record=(await(await f.request('open',{id:f.delivery.id})).json());
+ await expect(scope).toContainText(record.assignment.unitTitle);
+ await expect(teacher).toHaveText('Ուսուցիչ՝ Ուսուցիչ Ա <անուն>');
+ assert.equal(await scope.locator('դպրոց').count(),0);assert.equal(await teacher.locator('անուն').count(),0);
+ for(const width of [390,768,1280])for(const large of [false,true]){
+  await p.setViewportSize({width,height:1100});await p.evaluate(large=>document.documentElement.style.fontSize=large?'32px':'16px',large);
+  const metrics=await scope.evaluate(e=>{const r=e.getBoundingClientRect();return{left:r.left,right:r.right,viewport:innerWidth,client:e.clientWidth,scroll:e.scrollWidth,body:document.documentElement.scrollWidth};});
+  assert.ok(metrics.left>=0&&metrics.right<=metrics.viewport+1,JSON.stringify({width,large,metrics}));
+  assert.ok(metrics.scroll<=metrics.client+1&&metrics.body<=width+1,JSON.stringify({width,large,metrics}));
+  if(process.env.HAIEDU_CLARITY_SHOTS&&width===768&&large){await mkdir(process.env.HAIEDU_CLARITY_SHOTS,{recursive:true});await scope.scrollIntoViewIfNeeded();await p.screenshot({path:process.env.HAIEDU_CLARITY_SHOTS+'/task-768-32.jpg',type:'jpeg',quality:65});}
+ }
+ await p.locator('[data-task-text]').fill('Մասնավոր պատասխանի սևագիր');await p.locator('[data-task-save]').click();
+ await expect(p.locator('[data-task-status]')).toContainText('Սևագիրը պահպանված է');
+ await expect(scope).toContainText('Փորձնական դպրոց <դպրոց>');await expect(teacher).toHaveText('Ուսուցիչ՝ Ուսուցիչ Ա <անուն>');
+ assert.equal((await f.db.query('select count(*)::int n from teacher_task_submissions')).rows[0].n,0);
  assert.deepEqual(f.errors,[]);
 });

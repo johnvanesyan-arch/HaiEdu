@@ -4,3 +4,13 @@ const material={id:'material-id',version:3,provider:'teacher',providerName:'Teac
 test('one learner display projection excludes editorial, delivery and assessment fields',()=>{const p=learnerMaterialProjection(material);assert.equal(JSON.stringify(p).includes('private-marker'),false);assert.equal(p.definition.title,material.definition.title);assert.equal(Object.hasOwn(p,'qa'),false);assert.equal(Object.hasOwn(p.definition,'url'),false);assert.deepEqual(learnerMaterialProjection(p),p);});
 test('material preview uses the learner card with an inert action and escaped display text',()=>{const learner=studentMaterialCard(material),preview=studentMaterialCard(material,{preview:true});assert.ok(learner.includes('data-resource-open="material-id"'));assert.ok(preview.includes('disabled aria-disabled="true" data-preview-only'));assert.ok(!preview.includes('data-resource-open'));assert.ok(!preview.includes('private-marker'));assert.ok(preview.includes('A &lt;title&gt;'));assert.ok(preview.includes('Teacher &lt;one&gt;'));assert.equal(preview.includes('<title>'),false);assert.equal(learner.replace('data-resource-open="material-id"','disabled aria-disabled="true" data-preview-only'),preview);});
 test('assignment preview has no fabricated assignment receipt, recipient list or active open action',()=>{const a={material,available:true,id:'saved-id',assignedAt:'2026-10-29T00:00:00Z',recipientCount:9,roster:[{name:'private-marker'}],teacherName:'Teacher',subjectName:'Subject',instructions:'Compare <two> ideas.'};const actual=studentAssignmentCard(a),preview=studentAssignmentCard(a,{preview:true});assert.ok(actual.includes('data-assignment-open="saved-id"'));assert.ok(preview.includes('Նախադիտում․ դեռ չի հանձնարարվել'));assert.ok(preview.includes('Դեռ չի ուղարկվել'));assert.ok(preview.includes('Compare &lt;two&gt; ideas.'));for(const secret of ['saved-id','private-marker','data-assignment-open','Ստացողներ՝'])assert.ok(!preview.includes(secret));assert.ok(preview.includes('data-preview-only'));});
+
+test('actual assigned material cards and inert previews explain opening without completion',()=>{
+ const explanation='Նյութի բացումը կամ ներբեռնումը կատարված աշխատանք չի գրանցում։';
+ for(const format of ['pdf','link']){
+  const a={id:'assigned-id',status:'assigned',available:true,material:{...material,definition:{...material.definition,format}},assignedAt:'2026-11-01T08:00:00Z'};
+  assert.ok(studentAssignmentCard(a).includes(explanation));assert.ok(studentAssignmentCard(a,{preview:true}).includes(explanation));
+  assert.ok(!studentAssignmentCard({...a,status:'canceled',cancelReason:'Չեղարկված է'}).includes(explanation));
+  assert.ok(!studentAssignmentCard({...a,available:false}).includes(explanation));
+ }
+});

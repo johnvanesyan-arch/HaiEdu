@@ -1,0 +1,132 @@
+{
+  "scope": "Owner-approved audit1–3 only; no production or backend changes",
+  "baseCommit": "fbb74b1feec1e59ddc7bd1dd7175574b92f1e6e4",
+  "buildId": "ff303f55d48ede4ba9bdbae5b3294a90e950079ebd74528ddeb27306517f3012",
+  "manifestSha256": "0d3fe6094b02957d4389d11e7ed8626bc488525c5b82d15d871f56c973011aa4",
+  "source": [
+    {
+      "path": "web/course-page.js",
+      "sha256": "db9e104d3f26cb1e12e33fd45d6e75a4d7f342197e756b6f43a86eca8a6b931d"
+    },
+    {
+      "path": "web/student-work-list.mjs",
+      "sha256": "9252c0b9a7956edc55230e5c0b87f35776d3e9a8d4a3445d9f464be9a35a5487"
+    },
+    {
+      "path": "web/student-teacher-tasks.mjs",
+      "sha256": "6f7aae8ae39cad410ad90b2e2367ac0a3ad6110e1dc2c12213289aab9e9e27eb"
+    },
+    {
+      "path": "web/resource-learner-view.mjs",
+      "sha256": "d790469251e2be0ddda28121c7c580fd831869a154a8d2ffcee37d7ac10c4cb8"
+    },
+    {
+      "path": "web/resource-assignments.mjs",
+      "sha256": "c92934e8a0983351809cf8e23383468f09983f8b21251a26707763d62e290086"
+    },
+    {
+      "path": "web/resource-assignments.css",
+      "sha256": "8c4be90194104eef0e4dc9d7e9629201257d09491a72e1b20a784948a2e04391"
+    },
+    {
+      "path": "web/supplementary-resources.mjs",
+      "sha256": "b4cbaeeb2e1cc2155aaf46592b74fba4dbc6f835c098ed1fe8668d769d6f954e"
+    }
+  ],
+  "productionQaAffected": [
+    ".github/workflows/mobile-browser-qa.yml",
+    ".github/workflows/teacher-feedback-acceptance.yml",
+    ".github/workflows/resource-assignments-acceptance.yml",
+    ".github/workflows/english-unit3-pilot-read-acceptance.yml",
+    ".github/workflows/english-unit2-pilot-read-acceptance.yml",
+    ".github/workflows/english-unit1-pilot-read-acceptance.yml",
+    ".github/workflows/chapter-vi-pilot-read-acceptance.yml",
+    ".github/workflows/chapter-v-pilot-read-acceptance.yml",
+    ".github/workflows/chapter-iv-pilot-read-acceptance.yml",
+    ".github/workflows/chapter-iii-pilot-read-acceptance.yml",
+    ".github/workflows/sprint-14-actions-qa.yml",
+    ".github/workflows/chapter-ii-pilot-read-acceptance.yml"
+  ],
+  "productionQaRun": false,
+  "schemaVersion": 1,
+  "date": "2026-11-23",
+  "status": "Local candidate qualified; PR CI and release approval pending",
+  "codeTests": {
+    "tests": 1932,
+    "pass": 1932,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "nativeBrowserTests": {
+    "tests": 312,
+    "pass": 312,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "browserSuiteCount": 11,
+  "nativeSuites": [
+    "learning-context",
+    "resource-assignment-link",
+    "resource-assignments",
+    "student-course-page",
+    "student-home",
+    "student-teacher-tasks",
+    "student-work",
+    "student-workspace",
+    "supplementary-resources",
+    "teacher-library-routes",
+    "teacher-library-workspace"
+  ],
+  "baselineControls": {
+    "library": {
+      "failedAsExpected": 5,
+      "fixedPass": 5
+    },
+    "schoolAndMaterialList": {
+      "priorNativeSchoolLabelFailure": true,
+      "finalSqlAssignedStatusLayoutCasesPass": 6
+    },
+    "courseAndWritingContext": {
+      "failedAsExpected": 6,
+      "fixedPass": 6
+    },
+    "openedTaskContext": {
+      "failedAsExpected": 1,
+      "fixedPass": 1,
+      "realSqlHandlers": true
+    },
+    "materialLinkDialog": {
+      "priorModuleFailed": true,
+      "priorCssWholeWordFailed": true,
+      "finalNativePass": 9
+    },
+    "sharedMaterialCard": {
+      "priorPdfAndLinkExplained": false,
+      "currentPdfLinkAndPreviewExplain": true
+    }
+  },
+  "buildChecks": {
+    "teacherBundle": "pass",
+    "browserAssets": "pass",
+    "archive": "pass",
+    "qaDependenciesAndConcurrency": "pass",
+    "currentPages": 29,
+    "currentAssets": 137
+  },
+  "review": {
+    "actualSqlAndEdgeContractsReviewed": true,
+    "syntheticStatusMismatchCorrected": "assigned, not active",
+    "inboxSuppliesYear": false,
+    "courseNavigationSuppliesTeacherName": false,
+    "noAdditionalSourceBlocker": true
+  },
+  "limits": [
+    "Chromium only; doubled root text, not browser zoom",
+    "Intercepted fictional browser reads; task context includes real isolated SQL/handler fixture",
+    "No fresh live account, Supabase provider rehearsal, Safari, screen-reader or real-device qualification",
+    "Production QA paused; no backend, settings, production registration or deployment changes"
+  ],
+  "ownerUsabilityAcceptance": false
+}

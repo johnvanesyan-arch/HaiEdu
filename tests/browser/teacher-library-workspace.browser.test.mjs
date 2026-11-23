@@ -106,3 +106,78 @@ test('shared standalone empty-state width holds for teacher, learner and content
 for(const width of [390,768,1280])for(const large of [false,true])test('teacher library list and editor reflow at '+width+'px '+(large?'doubled':'normal')+' text',async t=>{
  const {page:p,errors}=await surface(t,{width,large});await loaded(p);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);const tooSmall=await p.locator('#root button:visible,#root summary:visible').evaluateAll(nodes=>nodes.filter(el=>el.getBoundingClientRect().height<43).map(el=>el.textContent));assert.deepEqual(tooSmall,[]);await p.locator('[data-resource-new]').click();await expect(p.locator('[data-resource-editor]')).toBeVisible();assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>document.activeElement.matches('[data-resource-close]')),true);assert.deepEqual(errors,[]);
 });
+
+for(const [name,standalone,role] of [['embedded teacher',false,'teacher'],['standalone teacher',true,'teacher'],['content staff',true,'content_admin'],['student','student','student']])test(`${name} library distinguishes unavailable counts from confirmed empty and loaded results`,async t=>{
+ let phase='held',release;
+ const f=await surface(t,{standalone,respond:async c=>{
+  if(c.body.action==='contexts')return {role,contexts};
+  if(c.body.action==='list'){
+   if(phase==='held')await new Promise(resolve=>release=resolve);
+   if(phase==='failed'||phase==='held')return {error:'request_failed'};
+   return {materials:phase==='empty'?[]:[material(1)],hasMore:false};
+  }
+  if(c.service==='manage-resource-assignments')return {materials:[],hasMore:false,nextOffset:50};
+  return defaults(c);
+ }}),p=f.page;
+ if(standalone){await expect(p.locator('[data-resource-context]')).toBeVisible();await p.locator('[data-resource-context]').selectOption('0');}
+ await expect.poll(()=>Boolean(release)).toBe(true);
+ await expect(p.locator('[data-resource-count]')).toHaveText('—');
+ for(const count of await p.locator('[data-status-count]').all())await expect(count).toHaveText('—');
+ await expect(p.locator('[data-resource-list]')).not.toContainText('Այստեղ դեռ նյութեր չկան');
+ phase='failed';release();await loaded(p);
+ await expect(p.locator('[data-resource-count]')).toHaveText('—');
+ await expect(p.locator('[data-resource-list]')).toContainText('Նյութերը հասանելի չեն');
+ await p.locator('[data-filter=query]').fill('missing');
+ await expect(p.locator('[data-resource-count]')).toHaveText('—');
+ await expect(p.locator('[data-resource-list]')).toContainText('Նյութերը հասանելի չեն');
+ phase='empty';await p.locator('[data-resource-refresh]').click();await loaded(p);
+ await expect(p.locator('[data-resource-count]')).toContainText('0 նյութ');
+ await expect(p.locator('[data-resource-list]')).toContainText('Այստեղ դեռ նյութեր չկան');
+ await p.locator('[data-filter=query]').fill('');phase='loaded';await p.locator('[data-resource-refresh]').click();await loaded(p);
+ await expect(p.locator('[data-resource-count]')).toHaveText('1 նյութ');
+ phase='held';release=null;await p.locator('[data-resource-refresh]').click();await expect.poll(()=>Boolean(release)).toBe(true);
+ await expect(p.locator('[data-resource-count]')).toHaveText('—');
+ await expect(p.locator('[data-resource-list]')).not.toContainText('Նյութ 1');
+ phase='failed';release();await loaded(p);assert.deepEqual(f.errors,[]);
+});
+
+test('library count state resets for context and account changes and ignores late old replies',async t=>{
+ let phase='loaded',release;
+ const {page:p,errors}=await surface(t,{respond:async c=>{
+  if(c.body.action==='list'){
+   if(phase==='held'&&c.body.context.assignmentId===contexts[0].assignmentId)await new Promise(resolve=>release=resolve);
+   return {materials:c.body.context.assignmentId===contexts[0].assignmentId?[material(1)]:[],hasMore:false};
+  }
+  if(c.service==='manage-resource-assignments')return {materials:[],hasMore:false,nextOffset:50};
+  return defaults(c);
+ }});await loaded(p);await expect(p.locator('[data-resource-count]')).toHaveText('1 նյութ');
+ phase='held';await p.locator('[data-resource-refresh]').click();await expect.poll(()=>Boolean(release)).toBe(true);
+ await expect(p.locator('[data-resource-count]')).toHaveText('—');
+ await p.locator('[data-resource-context]').selectOption('1');await loaded(p);
+ await expect(p.locator('[data-resource-count]')).toHaveText('0 նյութ');release();
+ await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ await expect(p.locator('[data-resource-count]')).toHaveText('0 նյութ');
+ await p.locator('[data-resource-context]').selectOption('');await expect(p.locator('[data-resource-count]')).toHaveText('—');
+ await expect(p.locator('[data-resource-list]')).toContainText('Ընտրեք դասընթացն ու բաժինը');
+ await p.evaluate(()=>window.__switch(null));await expect(p.locator('#root')).toContainText('Մուտք գործեք');
+ await expect(p.locator('[data-resource-count]')).toHaveCount(0);assert.deepEqual(errors,[]);
+});
+
+test('switching accounts while a library refresh is pending cannot restore the old count',async t=>{
+ let phase='loaded',release;
+ const {page:p,errors}=await surface(t,{respond:async c=>{
+  if(c.body.action==='list'){
+   if(phase==='held'){await new Promise(resolve=>release=resolve);return {materials:[material(1)],hasMore:false};}
+   return {materials:phase==='empty'?[]:[material(1)],hasMore:false};
+  }
+  if(c.service==='manage-resource-assignments')return {materials:[],hasMore:false,nextOffset:50};
+  return defaults(c);
+ }});await loaded(p);await expect(p.locator('[data-resource-count]')).toHaveText('1 նյութ');
+ phase='held';await p.locator('[data-resource-refresh]').click();await expect.poll(()=>Boolean(release)).toBe(true);
+ await expect(p.locator('[data-resource-count]')).toHaveText('—');
+ phase='empty';await p.evaluate(()=>window.__switch());await loaded(p);
+ await expect(p.locator('[data-resource-count]')).toHaveText('0 նյութ');release();
+ await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ await expect(p.locator('[data-resource-count]')).toHaveText('0 նյութ');
+ await expect(p.locator('[data-resource-list]')).not.toContainText('Նյութ 1');assert.deepEqual(errors,[]);
+});

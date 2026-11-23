@@ -9,6 +9,7 @@ import {workBucket,workFilters,initialWorkFilter,writeWorkCount,rememberWorkFilt
 import {mountStudentTeacherTasks} from './student-teacher-tasks.mjs';
 import {createStudentWritingOpener} from './writing-assignments.mjs';
 import {createStudentMaterialOpener} from './resource-assignments.mjs';
+import {materialAssignmentExplanation} from './resource-learner-view.mjs';
 
 const taskStates={not_started:'Չի սկսվել',draft:'Սևագիր',submitted:'Ստուգման է սպասում',returned:'Վերադարձված է շտկման',reviewed:'Ստուգված է'};
 const writingStates={not_started:'Չի սկսվել',draft:'Սևագիր',submitted:'Սպասում է ստուգման',changes_requested:'Վերադարձված է շտկման',reviewed:'Ստուգված է'};
@@ -16,8 +17,8 @@ const sourceLabels={task:'Ուսուցչից',writing:'Գրավոր առաջադ
 
 export function describeWorkItem({source,row},history=false){
  const subject=row.subjectNameHy??row.subjectName,unit=row.unitTitleHy??row.unitTitle;
- const course={key:row.context?.enrollmentId??'',label:[subject,row.className].filter(Boolean).join(' · ')};
- const scope=[subject,row.className,unit].filter(Boolean).join(' · ');
+ const course={key:row.context?.enrollmentId??'',label:[subject,row.className,row.schoolName,row.academicYearLabel].filter(Boolean).join(' · ')};
+ const scope=[subject,row.className,unit,row.schoolName,row.academicYearLabel].filter(Boolean).join(' · ');
  if(source==='task')return {source,course,scope,title:row.title,locale:null,teacher:row.teacherName,
   state:row.cancelled?'Չեղարկված է':taskStates[row.state]??'Հանձնարարված է',bucket:history||row.cancelled?null:workBucket('task',row.state),
   action:row.cancelled||row.state==='submitted'?'Տեսնել աշխատանքը':row.state==='reviewed'?'Դիտել ուսուցչի արձագանքը':row.state==='returned'?'Շտկել և կրկին ներկայացնել':row.state==='draft'?'Շարունակել աշխատանքը':'Բացել աշխատանքը'};
@@ -28,7 +29,8 @@ export function describeWorkItem({source,row},history=false){
  const d=row.material?.definition??{};
  return {source,course,scope,title:d.title,locale:d.locale,teacher:row.teacherName,instructions:row.instructions,
   state:history||row.status==='canceled'?'Չեղարկված է':row.available?'Հանձնարարված է':'Նյութը հասանելի չէ',bucket:history||row.status==='canceled'?null:workBucket('material'),
-  action:history||!row.available?null:d.format==='pdf'?'Ներբեռնել PDF':'Բացել նյութը',note:row.cancelReason??null};
+  action:history||!row.available?null:d.format==='pdf'?'Ներբեռնել PDF':'Բացել նյութը',note:row.cancelReason??null,
+  materialExplanation:!history&&row.status==='assigned'&&row.available?materialAssignmentExplanation:null};
 }
 
 // The per-source open attributes stay on list buttons so production acceptance
@@ -41,6 +43,7 @@ function card(item,index,history){
 <h3${v.locale?` lang="${esc(v.locale)}"`:''}>${esc(v.title??'')}</h3>
 <p class="student-work-meta"><span class="student-work-chip"${v.bucket?` data-work-chip="${v.bucket}"`:''}>${esc(v.state)}</span>${v.teacher?` <span>${esc(v.teacher)}</span>`:''}</p>
 ${v.instructions?`<p class="student-work-instructions">${esc(v.instructions)}</p>`:''}${v.note?`<p class="subtle">${esc(v.note)}</p>`:''}
+${v.materialExplanation?`<p class="subtle" data-work-material-explanation>${esc(v.materialExplanation)}</p>`:''}
 ${v.action?`<button type="button" class="${v.bucket==='todo'?'':'secondary'}" data-work-open="${history?'h':'c'}${index}" ${compat(item)}>${esc(v.action)}</button>`:''}</article>`;
 }
 

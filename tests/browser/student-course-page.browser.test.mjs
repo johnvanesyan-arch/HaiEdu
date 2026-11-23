@@ -24,7 +24,7 @@ async function course(t,{width=1280,height=900,tab='',unit=8,dashboardState,base
     if(url.pathname==='/config.js')return route.fulfill({contentType:'text/javascript',body:'export const SUPABASE_URL="https://fixture.invalid";export const SUPABASE_PUBLISHABLE_KEY="synthetic";'});
     if(url.origin!==origin||url.pathname.includes('..'))return route.abort();
     try {
-      const body=await readFile(new URL('../../web'+url.pathname,import.meta.url));
+      const body=await readFile(url.pathname==='/course-page.js'&&process.env.STUDENT_COURSE_SOURCE_OVERRIDE||new URL('../../web'+url.pathname,import.meta.url));
       return route.fulfill({body,contentType:url.pathname.endsWith('.html')?'text/html':/\.(js|mjs)$/.test(url.pathname)?'text/javascript':url.pathname.endsWith('.css')?'text/css':url.pathname.endsWith('.ttf')?'font/ttf':'image/svg+xml'});
     } catch { return route.fulfill({status:404,body:'Not found'}); }
   });
@@ -167,12 +167,13 @@ test('a skill with too few answers shows the server status instead of needing st
 // Phase 2c (7 November review): the unit is the title, the chapter row shows when more
 // chapters are scrolled away, and Progress no longer repeats the current-work card.
 // Section links stay on every tab (production acceptance navigates through them).
-test('course page titles the unit and keeps course, class and year in one line',async t=>{
+test('course page titles the unit and keeps course, class, school and year in its context line',async t=>{
   const {page,errors}=await course(t,{width:390,height:844});
   const title=await page.locator('#courseTitle').innerText(), subtitle=await page.locator('#courseSubtitle').innerText();
   assert.doesNotMatch(title,/ · /,'Title is the unit only: '+title);
   assert.match(subtitle,/^Անգլերեն · 7-րդ դասարան · /);
-  assert.doesNotMatch(subtitle,/Թողարկում|Փորձնական/,'No release or school in the subtitle');
+  assert.match(subtitle,/7Ա · Փորձնական դպրոց Ա · 2026–2027$/,'The authorized school distinguishes the otherwise matching class');
+  assert.doesNotMatch(subtitle,/Թողարկում/,'Release metadata is not part of the context line');
   // The longest pilot unit title still needs three lines at 390px (four before, with the course in front).
   assert.ok(await page.locator('#courseTitle').evaluate(e=>e.getBoundingClientRect().height<=3*parseFloat(getComputedStyle(e).lineHeight)+2),'Title within three lines at 390px');
   assert.deepEqual(errors,[]);
@@ -241,4 +242,27 @@ for(const width of [390,768,1280])for(const tab of ['course','assessment'])test(
   const message=page.getByText('Նախ ամրապնդեք պահանջվող հմտությունները կամ ավարտեք պարտադիր կրկնությունը։',{exact:true});await expect(message).toBeVisible();
   const layout=await page.evaluate(()=>{const text=[...document.querySelectorAll('p')].find(e=>e.textContent==='Նախ ամրապնդեք պահանջվող հմտությունները կամ ավարտեք պարտադիր կրկնությունը։');const link=document.querySelector('a[aria-label="Բացել՝ Գլխի կրկնություն"]');const nodes=[text,link];return {viewport:innerWidth,document:document.documentElement.scrollWidth,rootFont:parseFloat(getComputedStyle(document.documentElement).fontSize),clipped:nodes.some(e=>e.scrollWidth>e.clientWidth+1),outside:nodes.some(e=>{const r=e.getBoundingClientRect();return r.left<0||r.right>innerWidth+1;})};});
   assert.ok(layout.rootFont>=32,'Root text actually doubles');assert.ok(layout.document<=layout.viewport+1,JSON.stringify(layout));assert.equal(layout.clipped,false);assert.equal(layout.outside,false);assert.deepEqual(errors,[]);assert.equal(await noLearningWrites(page),false);
+});
+
+for(const width of [390,768,1280])for(const tab of ['course','writing'])test(`course context identifies its authorized school safely at ${width}px/200% on ${tab}`,async t=>{
+  const schoolName='Փորձնական դպրոց Ա <b>Անվանում</b>',contexts=[{
+    enrollmentId:id(6),curriculumReleaseId:id(7),unitId:id(8),subjectProgramId:id(9),unitSequence:1,
+    subjectCode:'english',subjectNameHy:'Անգլերեն',gradeLabelHy:'7-րդ դասարան',gradeNumber:7,
+    unitTitleHy:'Սինթետիկ բաժին',className:'7Ա',schoolName,academicYearLabel:'2026–2027',releaseNumber:1
+  }];
+  const {page,errors}=await course(t,{width,tab,contexts,active:false,baseTextSize:200});
+  const subtitle=page.locator('#courseSubtitle');await expect(subtitle).toBeVisible();
+  await expect(subtitle).toHaveText('Անգլերեն · 7-րդ դասարան · 7Ա · '+schoolName+' · 2026–2027');
+  assert.equal(await subtitle.locator('b').count(),0,'school labels render as text, not HTML');
+  const metrics=await subtitle.evaluate(el=>{
+    const r=el.getBoundingClientRect(),words=[];
+    for(const node of el.childNodes)if(node.nodeType===Node.TEXT_NODE)for(const match of node.textContent.matchAll(/\S+/gu)){
+      const range=document.createRange();range.setStart(node,match.index);range.setEnd(node,match.index+match[0].length);
+      const boxes=[...range.getClientRects()].filter(b=>b.width>0&&b.height>0);if(boxes.length>1)words.push(match[0]);
+    }
+    return {width:innerWidth,scroll:document.documentElement.scrollWidth,subtitleWidth:r.width,splitWords:words};
+  });
+  assert.ok(metrics.scroll<=width+1,JSON.stringify(metrics));assert.ok(metrics.subtitleWidth>100,JSON.stringify(metrics));
+  assert.deepEqual(metrics.splitWords,[],JSON.stringify(metrics));
+  assert.equal(await noLearningWrites(page),false);assert.deepEqual(errors,[]);
 });
