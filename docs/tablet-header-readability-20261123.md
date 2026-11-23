@@ -1,5 +1,9 @@
 # Tablet student-header readability — 23 November 2026
 
+**Verified product release — 23 November 2026.** Owner-approved PR543 merged as `86247d2a44d53b37f9b556ecb9c48e800e34d7b4`, preserving the reviewed tree. Reviewed/exact-main CI and CodeQL pass; fresh full public static verification and approved build registration/readback are complete. See the [release record](tablet-header-readability-release-20261123.md). The candidate statements below preserve the earlier implementation checkpoint; they do not describe the current product release status. This documentation branch's publication and Notion synchronization remain separate.
+
+## Historical implementation candidate
+
 John approved repairing the tablet readability defect identified by the paired teacher/student audit. This candidate is based on released main `28204fcb44c8445ddea552e44eaaba7a980324b8` (PR542). It is a separate browser repair, not a new learning rule or backend release. This is a release candidate; exact-head CI, merge, browser-build reporting registration and hosted verification remain release gates. PR metadata tracks publication.
 
 Owner usability acceptance: not given.
