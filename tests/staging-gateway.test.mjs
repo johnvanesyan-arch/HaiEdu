@@ -28,7 +28,7 @@ test('local gateway rejects unknown paths, bad keys and write actions before cre
     for(const action of ['create','delete','resend','revoke',null])assert.equal((await g.call('/functions/v1/'+name,{action})).status,400);
   }
   for(const [name,actions] of [
-    ['manage-institutional-teacher-class',['create','delete',null]],
+    ['manage-institutional-teacher-class',['delete',null]],
     ['manage-student-invitation',['accept','delete','resend',null]],
   ])for(const action of actions)assert.equal((await g.call('/functions/v1/'+name,{action})).status,400);
   assert.equal(g.workers.length,0);assert.equal(g.requests.length,0);
@@ -36,7 +36,7 @@ test('local gateway rejects unknown paths, bad keys and write actions before cre
 
 test('local class controls forward the reviewed action and caller identity without authorizing it',async()=>{
   const g=await gateway();
-  for(const [name,action] of [['manage-institutional-teacher-class','rename'],['manage-student-invitation','revoke_code']]){
+  for(const [name,action] of [['manage-institutional-teacher-class','create'],['manage-institutional-teacher-class','rename'],['manage-student-invitation','revoke_code'],['join-class',null]]){
     const r=new Request('http://api:8080/functions/v1/'+name,{method:'POST',
       headers:{apikey:'local-public',Authorization:'Bearer local-session','Content-Type':'application/json'},
       body:JSON.stringify({action,classId:'synthetic-class'})});

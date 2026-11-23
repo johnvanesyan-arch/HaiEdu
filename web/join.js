@@ -50,6 +50,7 @@ joinBtn.addEventListener("click", async () => {
   const code = joinCode.value.trim().toUpperCase();
   if (!code) return setMessage("Մուտքագրեք միանալու կոդը։", true);
 
+  const joiningActor=actorId;
   const request=++version;joining=true;joinBtn.disabled = true;
   const valid=()=>request===version;
   setMessage("Միանում ենք…");
@@ -83,11 +84,16 @@ joinBtn.addEventListener("click", async () => {
   const courseName = data.course?.subjectNameHy && data.course?.gradeLabelHy
     ? `${data.course.subjectNameHy} · ${data.course.gradeLabelHy}`
     : "դասընթացը";
-  setMessage(data.alreadyMember
-    ? `Դուք արդեն ${data.class.name} դասարանի անդամ եք։ Բացվում է ${courseName}։`
-    : `Միացաք ${data.class.name} դասարանին։ Բացվում է ${courseName}։`);
+  const hasLearningContext = Array.isArray(classData?.contexts) && classData.contexts.some(context => context.classId === data.class.id);
+  const destination = hasLearningContext ? ` Բացվում է ${courseName}։` : '';
+  setMessage((data.alreadyMember
+    ? `Դուք արդեն ${data.class.name} դասարանի անդամ եք։`
+    : `Միացաք ${data.class.name} դասարանին։`) + destination);
 
-  redirectTimer=setTimeout(()=>{if(valid())window.location.replace("./index.html?joined=1");},500);
+  // A class is only a navigation hint. Home resolves it against fresh authorized
+  // contexts; no release or unit is inferred from the join receipt.
+  const handoff = new URLSearchParams({joined:'1',joinedClass:String(data.class.id),joinedActor:joiningActor});
+  redirectTimer=setTimeout(()=>{if(valid())window.location.replace("./index.html?"+handoff);},500);
   }catch(rateError){if(valid())setMessage((rateLimitMessage(rateError) ?? ("Չհաջողվեց հաստատել դասարանին միացումը։ Ստուգեք դասարանների ցանկը՝ նորից փորձելուց առաջ։")),true);}
   finally{if(valid()&&!redirectTimer){joining=false;joinBtn.disabled=!actorId;}}
 });

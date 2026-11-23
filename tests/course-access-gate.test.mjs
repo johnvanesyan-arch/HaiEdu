@@ -71,5 +71,6 @@ test("successful class join is verified through the entitlement endpoint before 
   assert.match(source, /join-class/);
   assert.match(source, /access\.read\(/);
   assert.match(source, /classes\.some/);
-  assert.match(source, /window\.location\.replace\("\.\/index\.html\?joined=1"\)/);
+  assert.match(source, /new URLSearchParams\(\{joined:'1',joinedClass:String\(data\.class\.id\),joinedActor:joiningActor\}\)/);
+  assert.match(source, /window\.location\.replace\("\.\/index\.html\?"\+handoff\)/);
 });
