@@ -130,7 +130,8 @@ export async function runClassEntryJourney({page,fixture,target,check,diagnostic
       check(s.label+' new learner: code retained across login; expired/revoked/malformed refused; join resolves exact class/release/unit without activating assessments');
       for(const width of [390,1280])for(const text of [1,2]) {
         await expect(page.locator('#mySubjects')).toContainText(s.classEntryName);
-        await assertClassEntryHomeLayout(page,{width,textScale:text,label:s.label+' class entry Home'});
+        const size=await assertClassEntryHomeLayout(page,{width,textScale:text,label:s.label+' class entry Home'});
+        check(`${s.label} Home settled layout: viewport ${size.viewportWidth}px, text ${text*100}%, document ${size.scrollWidth}px, fonts ${size.fontsStatus}`);
       }
       await page.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
       await signout('student');await signin(existing);
