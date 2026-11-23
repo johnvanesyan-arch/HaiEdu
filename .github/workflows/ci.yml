@@ -203,6 +203,9 @@ jobs:
       - name: Verify teacher class creation, fresh learner code joining and exact roster
         timeout-minutes: 12
         run: python scripts/run-local-staging.py --journey class-entry --evidence-dir /tmp/haiedu-class-entry-evidence
+      - name: Verify joined learner progress, resumed practice and class-scoped teacher evidence
+        timeout-minutes: 12
+        run: python scripts/run-local-staging.py --journey class-learning --evidence-dir /tmp/haiedu-class-learning-evidence
       - name: Verify private client reports, concurrent limits, erasure and retention
         timeout-minutes: 8
         run: python tests/client-failure-database.py
