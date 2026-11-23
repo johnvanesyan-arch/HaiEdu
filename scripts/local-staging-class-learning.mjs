@@ -147,6 +147,8 @@ export function createClassLearningHooks({page,fixture,target,check,diagnostics}
     await signout('student');await signin(teacher);await page.goto(classUrl(s,control));
     const isolated=await teacherRead(control,{...teacherSelection,assignmentId:s.assignment});const empty=isolated.students.find(x=>x.id===student.id);assert.ok(empty);assert.equal(empty.attempts,0);assert.equal(empty.latestActivityAt,null);
     const emptyDetail=ok(await call('get-teacher-student',{studentId:student.id,classId:s.class,...teacherSelection,assignmentId:s.assignment}));assert.deepEqual(emptyDetail.sessions,[]);assert.deepEqual(emptyDetail.recentAttempts,[]);
+    assert.ok(emptyDetail.matrix.length>0);
+    assert.ok(emptyDetail.matrix.every(skill=>skill.evidenceCount===0&&skill.estimates.length===0&&skill.percent===null));
     await openTeacherClassTab(page,'students');await page.locator('#roster [data-open-student="'+student.id+'"]').filter({visible:true}).first().click();await expect(page.locator('#studentDrawerContent')).toContainText('Աշխատանքների պատմությունը դեռ դատարկ է');
     await page.goto(classUrl(s,classRecord));assert.equal((await teacherRead(classRecord)).students.find(x=>x.id===student.id).attempts,4);
     check(s.label+' teacher: exact class activity/history and sparse evidence; second same-release enrollment preserves learner mastery without leaking target-class sessions');

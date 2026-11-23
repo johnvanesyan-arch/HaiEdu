@@ -6,6 +6,7 @@
   "get-student-dashboard": {},
   "get-student-work": {},
   "get-teacher-dashboard": {},
+  "get-teacher-student": {},
   "get-teacher-workspace": {},
   "manage-institutional-teacher-class": {"actions":["create","rename","archive","activate"]},
   "manage-student-invitation": {"actions":["list","create_code","revoke","revoke_code"]},

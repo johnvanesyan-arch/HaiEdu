@@ -48,6 +48,22 @@ test('local class controls forward the reviewed action and caller identity witho
   }
 });
 
+test('teacher student-detail reads reach the reviewed worker with unchanged limited identity and scope',async()=>{
+  const g=await gateway();
+  const body={studentId:'synthetic-student',classId:'synthetic-class',assignmentId:'synthetic-assignment',
+    curriculumReleaseId:'synthetic-release',unitId:'synthetic-unit'};
+  const request=new Request('http://api:8080/functions/v1/get-teacher-student',{method:'POST',
+    headers:{apikey:'local-public',Authorization:'Bearer local-teacher-session','Content-Type':'application/json'},
+    body:JSON.stringify(body)});
+  const response=await g.raw(request);
+  assert.equal(response.status,200);
+  assert.equal(g.workers.length,1);
+  assert.equal(g.workers[0].servicePath,'/service/get-teacher-student');
+  assert.equal(g.requests[0],request);
+  assert.equal(g.requests[0].headers.get('authorization'),'Bearer local-teacher-session');
+  assert.deepEqual(await g.requests[0].json(),body);
+});
+
 test('existing-student invitations reach only local Auth with the private server identity',async()=>{
   const g=await gateway(),id='11111111-1111-4111-8111-111111111111';
   const headers={apikey:'local-private',Authorization:'Bearer local-private','Content-Type':'application/json'};
