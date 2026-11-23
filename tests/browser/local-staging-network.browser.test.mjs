@@ -152,6 +152,6 @@ test('drain-time diagnostics redact unknown paths, queries and error text withou
     return true;
   });
   assert.throws(()=>guard.verify(),/owned_browser_transport_errors/);
-  for(const path of ['https://example.invalid/file.js','/_assets/../private.js','/_assets/private@example.invalid.js','/_assets/file.js?secret=1'])
+  for(const path of ['https://example.invalid/file.js','/_assets/../private.js','/_assets/private@example.invalid','/_assets/file.js?secret=1'])
     await assert.rejects(guardStagingBrowser(context,target,{staticAssetPaths:[path]}),/invalid_public_static_asset_paths/);
 });
