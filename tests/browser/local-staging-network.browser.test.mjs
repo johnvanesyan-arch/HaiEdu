@@ -4,14 +4,14 @@ import {createServer} from 'node:http';
 import {chromium} from '@playwright/test';
 import {guardStagingBrowser} from '../../scripts/local-staging-browser-network.mjs';
 
-async function setup(t,handler,{drainTimeoutMs=10000}={}) {
+async function setup(t,handler,{drainTimeoutMs=10000,staticAssetPaths=null}={}) {
   const server=createServer(handler);await new Promise(r=>server.listen(0,'127.0.0.1',r));
   t.after(()=>new Promise(r=>{server.close(r);server.closeAllConnections();}));
   const origin='http://127.0.0.1:'+server.address().port;
   const browser=await chromium.launch({headless:true,...(process.env.WRITING_QA_CHROMIUM?{executablePath:process.env.WRITING_QA_CHROMIUM}:{})});
   t.after(()=>browser.close());
   const context=await browser.newContext({serviceWorkers:'block'});
-  const guard=await guardStagingBrowser(context,{frontendOrigin:origin,backendOrigin:origin},{drainTimeoutMs});
+  const guard=await guardStagingBrowser(context,{frontendOrigin:origin,backendOrigin:origin},{drainTimeoutMs,staticAssetPaths});
   const page=await context.newPage();await page.goto(origin);
   return {browser,page,guard,origin};
 }
@@ -114,4 +114,44 @@ test('route failure details are bounded while the complete failure count is reta
     assert.equal(error.message.includes('unclassified-private-error'),false);
     return true;
   });
+});
+
+test('a real failed frontend script retains only its public manifest identity and timing',async t=>{
+  const asset='/_assets/known-public-ABC123.js',secret='private-query-and-error';
+  const {page,guard,origin}=await setup(t,(req,res)=>{
+    if(req.url.startsWith(asset)){req.socket.destroy();return;}
+    res.end('<html>Local</html>');
+  },{staticAssetPaths:[asset]});
+  await page.addScriptTag({url:origin+asset+'?token='+secret}).catch(()=>{});
+  await assert.rejects(guard.drain(),error=>{
+    const detail=JSON.parse(error.message.slice('owned_browser_transport_errors '.length).split('\n')[0]).first[0];
+    assert.equal(detail.staticAsset,asset);assert.equal(detail.origin,'frontend');assert.equal(detail.resourceType,'script');
+    assert.ok(Number.isInteger(detail.requestId)&&detail.requestId>0);
+    assert.ok(Number.isFinite(Date.parse(detail.startedAt))&&Number.isFinite(Date.parse(detail.failedAt)));
+    assert.ok(detail.durationMs>=0);assert.equal(typeof detail.duringDrain,'boolean');
+    assert.equal(error.message.includes(secret),false);assert.equal(error.message.includes(origin),false);
+    return true;
+  });
+});
+
+test('drain-time diagnostics redact unknown paths, queries and error text without suppressing failure',async()=>{
+  let handler,rejectFetch,started;
+  const ready=new Promise(resolve=>started=resolve);
+  const context={routeWebSocket:async()=>{},route:async(_pattern,callback)=>{handler=callback;}};
+  const target={frontendOrigin:'http://127.0.0.1:48001',backendOrigin:'http://127.0.0.1:48002'};
+  const guard=await guardStagingBrowser(context,target,{staticAssetPaths:['/_assets/public-ABC.js']});
+  const secret='private-address@example.invalid';
+  const pending=handler({request:()=>({url:()=>target.frontendOrigin+'/'+secret+'.js?token='+secret,resourceType:()=> 'script'}),
+    fetch:()=>new Promise((_,reject)=>{rejectFetch=reject;started();}),abort:async()=>{}});
+  await ready;const drained=guard.drain();rejectFetch(Error('ECONNRESET Authorization: Bearer '+secret));await pending;
+  await assert.rejects(drained,error=>{
+    const detail=JSON.parse(error.message.slice('owned_browser_transport_errors '.length).split('\n')[0]).first[0];
+    assert.equal(detail.staticAsset,'unlisted');assert.equal(detail.duringDrain,true);
+    assert.equal(detail.reason,'connection-failed');assert.ok(detail.pendingAtFailure>=1);
+    assert.equal(error.message.includes(secret),false);assert.equal(error.message.includes('Authorization'),false);
+    return true;
+  });
+  assert.throws(()=>guard.verify(),/owned_browser_transport_errors/);
+  for(const path of ['https://example.invalid/file.js','/_assets/../private.js','/_assets/private@example.invalid','/_assets/file.js?secret=1'])
+    await assert.rejects(guardStagingBrowser(context,target,{staticAssetPaths:[path]}),/invalid_public_static_asset_paths/);
 });

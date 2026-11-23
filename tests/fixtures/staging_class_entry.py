@@ -50,14 +50,20 @@ def seed_class_entry(database, fixture):
         connection.execute("NOTIFY pgrst,'reload schema'")
 
 
-def verify_class_entry(connection, fixture):
+def verify_class_entry(connection, fixture, *, learning=False, mastery=False):
     """Discover browser-created rows independently, without trusting its receipts."""
+    assert not mastery or learning, 'class_mastery_requires_learning'
     expected = {'auth.users': 8, 'auth.sessions': 0, 'classes': 4,
                 'teacher_assignments': 4, 'institutional_memberships': 8,
                 'institutional_class_enrollments': 4, 'institutional_invitations': 4,
                 'institutional_join_codes': 6, 'class_memberships': 0,
                 'learning_sessions': 0, 'attempts': 0,
                 'private.actor_rate_buckets': 0}
+    if learning:
+        expected.update(institutional_class_enrollments=6, institutional_invitations=6,
+                        institutional_join_codes=8, learning_sessions=4, attempts=8)
+    if mastery:
+        expected.update(learning_sessions=14, attempts=28)
     counts = {table: connection.execute('SELECT count(*) FROM ' + table).fetchone()[0]
               for table in expected}
     assert counts == expected, counts
@@ -81,8 +87,21 @@ def verify_class_entry(connection, fixture):
           JOIN institutional_memberships m ON m.id=e.student_membership_id
           JOIN institutional_invitations i ON i.id=e.invitation_id
           WHERE e.student_id=%s''', [actors['new_student']]).fetchall()
-        assert len(enrollments) == 1, 'class_entry_unexpected_student_enrollment'
-        row = enrollments[0]
+        assert len(enrollments) == (2 if learning else 1), 'class_entry_unexpected_student_enrollment'
+        target = [r for r in enrollments if str(r[0]) == str(class_id)]
+        assert len(target) == 1, 'class_entry_target_enrollment_missing'
+        row = target[0]
+        if learning:
+            control = [r for r in enrollments if str(r[0]) == school['class']]
+            assert len(control) == 1, 'class_learning_control_enrollment_missing'
+            other = control[0]
+            assert tuple(str(v) for v in other[:7]) == (
+                school['class'], school['assignment'], school['school'], school['year'],
+                school['programme'], actors['new_student'], school['school'])
+            assert other[7:10] == ('student', 'active', 'active')
+            assert tuple(str(v) for v in other[10:14]) == (
+                actors['new_student'], school['class'], school['assignment'], school['programme'])
+            assert other[14] is not None and str(other[15]) == actors['teacher']
         assert tuple(str(value) for value in row[:7]) == (
             str(class_id), str(assignment_id), school['school'], school['year'],
             school['programme'], actors['new_student'], school['school'])
@@ -100,11 +119,22 @@ def verify_class_entry(connection, fixture):
           issued_by,used_by,used_at,revoked_at,expires_at<=now() AS expired
           FROM institutional_join_codes WHERE school_id=%s AND academic_year_id=%s''',
           [school['school'], school['year']]).fetchall()
-        assert len(codes) == 3
+        assert len(codes) == (4 if learning else 3)
         expired = [r for r in codes if str(r[0]) == school['expiredJoinCodeId']]
         consumed = [r for r in codes if r[6] is not None]
         revoked = [r for r in codes if r[7] is not None]
-        assert len(expired) == len(consumed) == len(revoked) == 1
+        assert len(expired) == len(revoked) == 1
+        assert len(consumed) == (2 if learning else 1)
+        if learning:
+            control_codes = [r for r in consumed if str(r[1]) == school['class']]
+            assert len(control_codes) == 1
+            control_code = control_codes[0]
+            assert tuple(str(v) for v in control_code[1:6]) == (
+                school['class'], school['assignment'], school['programme'],
+                actors['teacher'], actors['new_student'])
+            assert control_code[7] is None and not control_code[8]
+            consumed = [r for r in consumed if str(r[1]) == str(class_id)]
+            assert len(consumed) == 1
         assert expired[0][5:9] == (None, None, None, True)
         assert tuple(str(v) for v in expired[0][1:5]) == (
             school['class'], school['assignment'], school['programme'], actors['teacher'])
@@ -117,4 +147,4 @@ def verify_class_entry(connection, fixture):
             'newSchoolClassEnrollmentsVerified': 2, 'exactSchoolYearProgrammeBindingsVerified': True,
             'consumedRevokedExpiredCodeStatesVerified': True,
             'existingStudentEnrollmentsPreserved': True, 'legacyMembershipsCreated': 0,
-            'learningWritesCreated': 0}
+            'learningWritesCreated': 28 if mastery else 8 if learning else 0}

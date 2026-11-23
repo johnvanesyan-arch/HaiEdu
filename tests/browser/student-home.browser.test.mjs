@@ -307,6 +307,30 @@ test('Home path stays hidden without a selection and greets plainly without a na
   assert.deepEqual(errors,[]);
 });
 
+for(const width of [390,768,1280]) for(const fontSize of [16,32]) for(const lifecycle of ['review_required_attempt_2','review_required_attempt_3'])
+test(`Home directs a ready learner to required review at ${width}px, ${fontSize}px text (${lifecycle})`,async t=>{
+  const {page,errors}=await fixture(t,{width,selected:true,active:false,allReady:true,lifecycle});
+  await page.evaluate(size=>{document.documentElement.style.fontSize=size+'px';},fontSize);
+  const mastery=page.locator('#studentPath li').filter({has:page.getByText('Յուրացման ստուգում',{exact:true})});
+  await expect(mastery).toHaveAttribute('data-path-state','locked');
+  await expect(mastery).toContainText('Նախ ավարտեք պարտադիր կրկնությունը');
+  const next=page.locator('.student-next-section');
+  await expect(next).toContainText('Գլխի կրկնություն');
+  await expect(next).toContainText('Նախ ավարտեք պարտադիր կրկնությունը');
+  const link=next.getByRole('link',{name:'Անցնել գնահատումներին',exact:true});
+  await expect(link).toBeVisible();
+  const href=new URL(await link.getAttribute('href'),origin);
+  assert.equal(href.searchParams.get('enrollment'),id(6));
+  assert.equal(href.searchParams.get('release'),id(7));
+  assert.equal(href.searchParams.get('unit'),id(8));
+  assert.equal(href.searchParams.get('tab'),'assessment');
+  assert.equal(href.searchParams.has('action'),false);
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  assert.ok(await link.evaluate(el=>Math.min(el.getBoundingClientRect().width,el.getBoundingClientRect().height)>=44));
+  assert.equal(await page.evaluate(()=>window.__homeFixture.calls.some(c=>['start-learning-session','submit-answer','submit-mastery-answer'].includes(c.name))),false);
+  assert.deepEqual(errors,[]);
+});
+
 // Home mockup step 2: compact course cards (readiness on the selected course only),
 // a teacher-feedback card from the read-only combined list, and the desktop layout.
 test('Home course cards are compact, keep their hooks and show readiness only for the selected course',async t=>{

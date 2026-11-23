@@ -74,3 +74,20 @@ test('Home next step follows the path and never adds a player action (16.5B.1)',
   }
   assert.match(homeLearningSummary(context,cases[0][0]).description,/^20 հարց/);
 });
+
+test('required chapter review takes precedence over first-attempt readiness on Home',()=>{
+  for(const state of ['review_required_attempt_2','review_required_attempt_3']) {
+    for(const ready of [true,false]) {
+      const data={baseline:{},practiceAccess:{unlocked:true},modes:configured,
+        lifecycle:{state},skills:[{ready},{ready},{ready:false,requiredForReadiness:false}]};
+      assert.deepEqual(homeLearningPath(data)[2],{mode:'mastery_check',label:'Յուրացման ստուգում',
+        state:'locked',detail:'Նախ ավարտեք պարտադիր կրկնությունը'});
+      const summary=homeLearningSummary(context,data);
+      assert.equal(summary.title,'Գլխի կրկնություն');
+      assert.equal(summary.description,'Նախ ավարտեք պարտադիր կրկնությունը');
+      assert.equal(summary.action,'Անցնել գնահատումներին');
+      assert.equal(summary.href,contextHref(context,'assessment'));
+      assert.equal(new URL(summary.href,'https://fixture.invalid').searchParams.has('action'),false);
+    }
+  }
+});

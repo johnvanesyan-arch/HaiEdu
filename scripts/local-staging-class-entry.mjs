@@ -1,11 +1,12 @@
 // Owned local stack only. Accounts start before class enrollment; no transport
-// mocks, production accounts, curriculum activation or learner answers.
+// mocks or production accounts. The optional learning hooks use only an owned
+// configured synthetic curriculum; the original entry profile stays unconfigured.
 import assert from 'node:assert/strict';
 import {expect} from '@playwright/test';
 import {openTeacherClassTab,confirmTeacherClassAction} from './teacher-class-qa.mjs';
 import {assertClassEntryHomeLayout} from './class-entry-layout.mjs';
 
-export async function runClassEntryJourney({page,fixture,target,check,diagnostics}) {
+export async function runClassEntryJourney({page,fixture,target,check,diagnostics,learning=null}) {
   const generatedCodes=new Set();
   const account=(s,kind)=>fixture.accounts.find(a=>a.school===s.label&&a.case===kind);
   const positive=(r,status=200)=>{assert.equal(r.status,status,r.value?.error??'local service refused');return r.value;};
@@ -121,19 +122,22 @@ export async function runClassEntryJourney({page,fixture,target,check,diagnostic
         enrollmentId:ctx.enrollmentId,curriculumReleaseId:ctx.curriculumReleaseId,unitId:ctx.unitId}));
       assert.equal(dashboard.context.enrollmentId,ctx.enrollmentId);
       refused(await call('get-student-dashboard',{enrollmentId:other.enrollment,curriculumReleaseId:other.release,unitId:other.unit}));
-      // This fixture deliberately has no configured assessment runtime. Joining
-      // grants its released navigation, never activation or an invented score.
-      await expect(page.locator('#studentPath').getByText('Դեռ ակտիվացված չէ',{exact:true})).toHaveCount(3);
+      // Retain the original unconfigured negative control separately from the
+      // new learning profile's preconfigured fictional assessment runtime.
+      if(!learning)await expect(page.locator('#studentPath').getByText('Դեռ ակտիվացված չէ',{exact:true})).toHaveCount(3);
       const used=await call('join-class',{joinCode:live.joinCode});
       assert.equal(used.status,404);assert.equal(used.value.error,'invalid_or_inactive_join_code');
       assert.equal(positive(await call('get-student-classes',{})).contexts.length,1);
-      check(s.label+' new learner: code retained across login; expired/revoked/malformed refused; join resolves exact class/release/unit without activating assessments');
+      check(s.label+' new learner: code retained across login; expired/revoked/malformed refused; join resolves exact class/release/unit'+(learning?' with synthetic learning checked separately':' without activating assessments'));
       for(const width of [390,1280])for(const text of [1,2]) {
         await expect(page.locator('#mySubjects')).toContainText(s.classEntryName);
         const size=await assertClassEntryHomeLayout(page,{width,textScale:text,label:s.label+' class entry Home'});
         check(`${s.label} Home settled layout: viewport ${size.viewportWidth}px, text ${text*100}%, document ${size.scrollWidth}px, fonts ${size.fontsStatus}`);
       }
       await page.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
+      const learningContext={school:s,otherSchool:other,classRecord:c,context:ctx,student:fresh,teacher,
+        call,signin,signout,classUrl,generateCode};
+      if(learning)await learning.afterJoin(learningContext);
       await signout('student');await signin(existing);
       assert.equal((await call('join-class',{joinCode:live.joinCode})).status,404);
       assert.equal(positive(await call('get-student-classes',{})).contexts.length,1);
@@ -147,6 +151,7 @@ export async function runClassEntryJourney({page,fixture,target,check,diagnostic
       await page.reload();await openTeacherClassTab(page,'students');
       await expect(page.locator('#roster [data-open-student="'+fresh.id+'"]').filter({visible:true})).toHaveCount(2);
       check(s.label+' teacher: new learner alone appears in the exact roster after reload; used code cannot admit another learner or duplicate enrollment');
+      if(learning)await learning.afterRoster(learningContext);
       results.push({school:s.label,classId:c.id,assignmentId:c.assignmentId,enrollmentId:ctx.enrollmentId});
       await signout('teacher');
     }
