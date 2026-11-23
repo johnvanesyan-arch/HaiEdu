@@ -56,7 +56,7 @@ def main():
                     'tests/fixtures/fixture_diagnostics.py']
     runner_files += ['scripts/local-staging-teacher-workspaces.mjs', 'tests/fixtures/staging_teacher_workspaces.py', 'scripts/teacher-navigation-qa.mjs',
                      'scripts/teacher-library-class-journey.mjs', 'scripts/teacher-class-qa.mjs']
-    runner_files += ['scripts/local-staging-class-entry.mjs', 'tests/fixtures/staging_class_entry.py']
+    runner_files += ['scripts/local-staging-class-entry.mjs', 'scripts/class-entry-layout.mjs', 'tests/fixtures/staging_class_entry.py']
     proof['runnerSources'] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in runner_files}
     # Generated identities, service keys and data exist only in private temporary
     # files/owned containers. Only the sanitized result survives cleanup.

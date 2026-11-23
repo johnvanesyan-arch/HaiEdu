@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {expect} from '@playwright/test';
 import {openTeacherClassTab,confirmTeacherClassAction} from './teacher-class-qa.mjs';
+import {assertClassEntryHomeLayout} from './class-entry-layout.mjs';
 
 export async function runClassEntryJourney({page,fixture,target,check,diagnostics}) {
   const generatedCodes=new Set();
@@ -128,10 +129,9 @@ export async function runClassEntryJourney({page,fixture,target,check,diagnostic
       assert.equal(positive(await call('get-student-classes',{})).contexts.length,1);
       check(s.label+' new learner: code retained across login; expired/revoked/malformed refused; join resolves exact class/release/unit without activating assessments');
       for(const width of [390,1280])for(const text of [1,2]) {
-        await page.setViewportSize({width,height:960});
-        await page.evaluate(scale=>document.documentElement.style.fontSize=(16*scale)+'px',text);
         await expect(page.locator('#mySubjects')).toContainText(s.classEntryName);
-        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'class entry Home overflow');
+        const size=await assertClassEntryHomeLayout(page,{width,textScale:text,label:s.label+' class entry Home'});
+        check(`${s.label} Home settled layout: viewport ${size.viewportWidth}px, text ${text*100}%, document ${size.scrollWidth}px, fonts ${size.fontsStatus}`);
       }
       await page.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
       await signout('student');await signin(existing);
