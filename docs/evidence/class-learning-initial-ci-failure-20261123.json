@@ -1,0 +1,1335 @@
+{
+  "sourceHead": "0994341ee18d1ef16ae58e4772d2d95436a50389",
+  "checkedAt": "2026-11-23T11:20:03.761489+00:00",
+  "runs": [
+    {
+      "id": 45162330283,
+      "headSha": "0994341ee18d1ef16ae58e4772d2d95436a50389",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45162330283",
+      "jobs": [
+        {
+          "id": 137650588637,
+          "name": "phase3-postgres-17",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45162330283/job/137650588637",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-23T11:07:56Z",
+              "completed_at": "2026-11-23T11:07:56Z"
+            },
+            {
+              "name": "Initialize containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-23T11:07:56Z",
+              "completed_at": "2026-11-23T11:08:09Z"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-23T11:08:09Z",
+              "completed_at": "2026-11-23T11:08:11Z"
+            },
+            {
+              "name": "Set owned fixture report directories",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-23T11:08:11Z",
+              "completed_at": "2026-11-23T11:08:11Z"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-23T11:08:11Z",
+              "completed_at": "2026-11-23T11:08:12Z"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-23T11:08:12Z",
+              "completed_at": "2026-11-23T11:08:12Z"
+            },
+            {
+              "name": "Run npm ci",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-23T11:08:12Z",
+              "completed_at": "2026-11-23T11:08:13Z"
+            },
+            {
+              "name": "Run python -m pip install -r tests/requirements-fresh-baseline.txt",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-23T11:08:13Z",
+              "completed_at": "2026-11-23T11:08:14Z"
+            },
+            {
+              "name": "Verify isolated per-person rate-budget atomicity and actor isolation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-23T11:08:14Z",
+              "completed_at": "2026-11-23T11:08:17Z"
+            },
+            {
+              "name": "Verify session-bound admission and classroom isolation on PostgreSQL 17",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-23T11:08:17Z",
+              "completed_at": "2026-11-23T11:08:19Z"
+            },
+            {
+              "name": "Verify bounded rate-counter housekeeping and real scheduler isolation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-23T11:08:19Z",
+              "completed_at": "2026-11-23T11:08:35Z"
+            },
+            {
+              "name": "Verify safe startup diagnostics and real cleanup after injected failures",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-11-23T11:08:35Z",
+              "completed_at": "2026-11-23T11:08:42Z"
+            },
+            {
+              "name": "Verify fresh-baseline comparison negative controls",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-11-23T11:08:42Z",
+              "completed_at": "2026-11-23T11:08:42Z"
+            },
+            {
+              "name": "Rebuild the complete application schema and verify local provider access",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14,
+              "started_at": "2026-11-23T11:08:42Z",
+              "completed_at": "2026-11-23T11:09:12Z"
+            },
+            {
+              "name": "Verify forward-update plan refusals and historical inventory",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-11-23T11:09:12Z",
+              "completed_at": "2026-11-23T11:09:15Z"
+            },
+            {
+              "name": "Verify historical review coverage and stale-evidence refusals",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16,
+              "started_at": "2026-11-23T11:09:15Z",
+              "completed_at": "2026-11-23T11:09:15Z"
+            },
+            {
+              "name": "Qualify fresh presentation and private-storage requirements locally",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17,
+              "started_at": "2026-11-23T11:09:15Z",
+              "completed_at": "2026-11-23T11:09:23Z"
+            },
+            {
+              "name": "Verify forward-update atomicity, preservation and local provider access",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18,
+              "started_at": "2026-11-23T11:09:23Z",
+              "completed_at": "2026-11-23T11:09:47Z"
+            },
+            {
+              "name": "Rehearse the committed forward-update plan in an owned local database",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19,
+              "started_at": "2026-11-23T11:09:47Z",
+              "completed_at": "2026-11-23T11:09:56Z"
+            },
+            {
+              "name": "Install Chromium for owned local staging",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20,
+              "started_at": "2026-11-23T11:09:56Z",
+              "completed_at": "2026-11-23T11:10:08Z"
+            },
+            {
+              "name": "Verify real local dashboards, account separation and forbidden access",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21,
+              "started_at": "2026-11-23T11:10:08Z",
+              "completed_at": "2026-11-23T11:10:46Z"
+            },
+            {
+              "name": "Verify local assessment completion and private file journeys",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22,
+              "started_at": "2026-11-23T11:10:46Z",
+              "completed_at": "2026-11-23T11:11:26Z"
+            },
+            {
+              "name": "Verify local Mastery attempts, required Review and school separation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23,
+              "started_at": "2026-11-23T11:11:26Z",
+              "completed_at": "2026-11-23T11:12:26Z"
+            },
+            {
+              "name": "Verify local writing revision, feedback and protected audio journeys",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 24,
+              "started_at": "2026-11-23T11:12:26Z",
+              "completed_at": "2026-11-23T11:13:43Z"
+            },
+            {
+              "name": "Verify local resource delivery, recipient isolation and cancellation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25,
+              "started_at": "2026-11-23T11:13:43Z",
+              "completed_at": "2026-11-23T11:15:39Z"
+            },
+            {
+              "name": "Verify teacher assignment, correction, resubmission and published feedback",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 26,
+              "started_at": "2026-11-23T11:15:39Z",
+              "completed_at": "2026-11-23T11:16:37Z"
+            },
+            {
+              "name": "Verify teacher class creation, fresh learner code joining and exact roster",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 27,
+              "started_at": "2026-11-23T11:16:37Z",
+              "completed_at": "2026-11-23T11:17:08Z"
+            },
+            {
+              "name": "Verify joined learner progress, resumed practice and class-scoped teacher evidence",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 28,
+              "started_at": "2026-11-23T11:17:08Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify private client reports, concurrent limits, erasure and retention",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 29,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify real local signed-in failure reports and sanitized alert candidates",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 30,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify isolated Phase 3 races on PostgreSQL 17.6",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 31,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify misconception review and existing item-write races",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 32,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Execute analytics SQL, handler and Evidence page with PostgreSQL 17.6",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 33,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify connected two-subject two-unit Edge and SQL acceptance",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 34,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify versioned scoring, readiness, reporting and preserved v1 rules",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 35,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify typed-field normalization, drafts, scoring and scope on PostgreSQL 17.6",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 36,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify written-work submissions, marking and authorization on PostgreSQL 17.6",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 37,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify supplementary material lifecycle, authorization and PDF delivery",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 38,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify resource assignment recipients, delivery and handler",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 39,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify resource assignment races",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 40,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify supplementary publication and delivery races",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 41,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify material revision, approval and reviewer-session races",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 42,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify guide delivery, assessment start and revocation races",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify private feedback draft, publication retry and revocation races",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 44,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify written-work save, submit, mark and revocation races",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 45,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify atomic answer scoring with independent PostgreSQL 17.6 connections",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 46,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify answer-response recovery, receipts and authorization on PostgreSQL 17.6",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 47,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify governed policy and session authorization races on PostgreSQL 17.6",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 48,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify read-only learning navigation and dashboard revocation races",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 49,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify governed learning API, answer and review races on PostgreSQL 17.6",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 50,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify disjoint curriculum release activation races",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 51,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify assessed listening allowances and cancellation races",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 52,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify shared-source exposure and allocation races",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 53,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify snapshot recovery and publication integrity on PostgreSQL 17",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 54,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Verify governed whole-form mastery selection races",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 55,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Validate public startup diagnostics separately from private logs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 56,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:42Z"
+            },
+            {
+              "name": "Retain only validated startup summaries and expected-failure controls",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 57,
+              "started_at": "2026-11-23T11:17:42Z",
+              "completed_at": "2026-11-23T11:17:43Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 111,
+              "started_at": "2026-11-23T11:17:43Z",
+              "completed_at": "2026-11-23T11:17:43Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 112,
+              "started_at": "2026-11-23T11:17:43Z",
+              "completed_at": "2026-11-23T11:17:43Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 113,
+              "started_at": "2026-11-23T11:17:43Z",
+              "completed_at": "2026-11-23T11:17:43Z"
+            },
+            {
+              "name": "Stop containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 114,
+              "started_at": "2026-11-23T11:17:43Z",
+              "completed_at": "2026-11-23T11:17:43Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 115,
+              "started_at": "2026-11-23T11:17:43Z",
+              "completed_at": "2026-11-23T11:17:43Z"
+            }
+          ]
+        },
+        {
+          "id": 137650588978,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45162330283/job/137650588978",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-23T11:07:56Z",
+              "completed_at": "2026-11-23T11:07:56Z"
+            },
+            {
+              "name": "Checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-23T11:07:56Z",
+              "completed_at": "2026-11-23T11:07:59Z"
+            },
+            {
+              "name": "Setup Node",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-23T11:07:59Z",
+              "completed_at": "2026-11-23T11:08:00Z"
+            },
+            {
+              "name": "Install dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-23T11:08:00Z",
+              "completed_at": "2026-11-23T11:08:02Z"
+            },
+            {
+              "name": "Check mirrored core parity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-23T11:08:02Z",
+              "completed_at": "2026-11-23T11:08:03Z"
+            },
+            {
+              "name": "Check pinned browser SDK and external dependency imports",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-23T11:08:03Z",
+              "completed_at": "2026-11-23T11:08:03Z"
+            },
+            {
+              "name": "Check teacher startup bundle parity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-23T11:08:03Z",
+              "completed_at": "2026-11-23T11:08:03Z"
+            },
+            {
+              "name": "Check hashed browser build and retained asset integrity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-23T11:08:03Z",
+              "completed_at": "2026-11-23T11:08:04Z"
+            },
+            {
+              "name": "Check platform favicon",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-23T11:08:04Z",
+              "completed_at": "2026-11-23T11:08:04Z"
+            },
+            {
+              "name": "Check shared Forest font provenance and preloads",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-23T11:08:04Z",
+              "completed_at": "2026-11-23T11:08:04Z"
+            },
+            {
+              "name": "Check browser QA dependency coverage",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-23T11:08:04Z",
+              "completed_at": "2026-11-23T11:08:05Z"
+            },
+            {
+              "name": "Check public email identifiers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-11-23T11:08:05Z",
+              "completed_at": "2026-11-23T11:08:06Z"
+            },
+            {
+              "name": "Run tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-11-23T11:08:06Z",
+              "completed_at": "2026-11-23T11:12:33Z"
+            },
+            {
+              "name": "Typecheck",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14,
+              "started_at": "2026-11-23T11:12:33Z",
+              "completed_at": "2026-11-23T11:12:34Z"
+            },
+            {
+              "name": "Check browser JavaScript syntax",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-11-23T11:12:34Z",
+              "completed_at": "2026-11-23T11:12:36Z"
+            },
+            {
+              "name": "Post Setup Node",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 29,
+              "started_at": "2026-11-23T11:12:36Z",
+              "completed_at": "2026-11-23T11:12:36Z"
+            },
+            {
+              "name": "Post Checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 30,
+              "started_at": "2026-11-23T11:12:36Z",
+              "completed_at": "2026-11-23T11:12:36Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 31,
+              "started_at": "2026-11-23T11:12:36Z",
+              "completed_at": "2026-11-23T11:12:37Z"
+            }
+          ]
+        },
+        {
+          "id": 137650589067,
+          "name": "role-layout-browser",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45162330283/job/137650589067",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-23T11:07:56Z",
+              "completed_at": "2026-11-23T11:07:57Z"
+            },
+            {
+              "name": "Initialize containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-23T11:07:57Z",
+              "completed_at": "2026-11-23T11:08:26Z"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-23T11:08:26Z",
+              "completed_at": "2026-11-23T11:08:29Z"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-23T11:08:29Z",
+              "completed_at": "2026-11-23T11:08:31Z"
+            },
+            {
+              "name": "Run npm ci",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-23T11:08:31Z",
+              "completed_at": "2026-11-23T11:08:32Z"
+            },
+            {
+              "name": "Verify browser responsiveness and lifecycle regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-23T11:08:32Z",
+              "completed_at": "2026-11-23T11:19:13Z"
+            },
+            {
+              "name": "Keep isolated student interface evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-23T11:19:13Z",
+              "completed_at": "2026-11-23T11:19:16Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-11-23T11:19:16Z",
+              "completed_at": "2026-11-23T11:19:16Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-11-23T11:19:16Z",
+              "completed_at": "2026-11-23T11:19:16Z"
+            },
+            {
+              "name": "Stop containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14,
+              "started_at": "2026-11-23T11:19:16Z",
+              "completed_at": "2026-11-23T11:19:17Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-11-23T11:19:17Z",
+              "completed_at": "2026-11-23T11:19:17Z"
+            }
+          ]
+        },
+        {
+          "id": 137650589248,
+          "name": "institutional-concurrency",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45162330283/job/137650589248",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-23T11:07:56Z",
+              "completed_at": "2026-11-23T11:07:57Z"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-23T11:07:57Z",
+              "completed_at": "2026-11-23T11:08:00Z"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-23T11:08:00Z",
+              "completed_at": "2026-11-23T11:08:01Z"
+            },
+            {
+              "name": "Install isolated PostgreSQL test tools",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-23T11:08:01Z",
+              "completed_at": "2026-11-23T11:08:04Z"
+            },
+            {
+              "name": "Verify administrator and teacher offboarding races",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-23T11:08:04Z",
+              "completed_at": "2026-11-23T11:08:05Z"
+            },
+            {
+              "name": "Verify isolated Phase 3 content races",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-23T11:08:05Z",
+              "completed_at": "2026-11-23T11:08:06Z"
+            },
+            {
+              "name": "Verify misconception review and existing item-write races",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-23T11:08:06Z",
+              "completed_at": "2026-11-23T11:08:07Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-11-23T11:08:07Z",
+              "completed_at": "2026-11-23T11:08:08Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14,
+              "started_at": "2026-11-23T11:08:08Z",
+              "completed_at": "2026-11-23T11:08:08Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-11-23T11:08:08Z",
+              "completed_at": "2026-11-23T11:08:08Z"
+            }
+          ]
+        },
+        {
+          "id": 137656611177,
+          "name": "Platform release checks",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45162330283/job/137656611177",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-23T11:19:21Z",
+              "completed_at": "2026-11-23T11:19:22Z"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-23T11:19:22Z",
+              "completed_at": "2026-11-23T11:19:24Z"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-23T11:19:24Z",
+              "completed_at": "2026-11-23T11:19:25Z"
+            },
+            {
+              "name": "Require every platform check to succeed",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 4,
+              "started_at": "2026-11-23T11:19:25Z",
+              "completed_at": "2026-11-23T11:19:25Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7,
+              "started_at": "2026-11-23T11:19:25Z",
+              "completed_at": "2026-11-23T11:19:25Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-23T11:19:25Z",
+              "completed_at": "2026-11-23T11:19:25Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-23T11:19:25Z",
+              "completed_at": "2026-11-23T11:19:26Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 45162324326,
+      "headSha": "0994341ee18d1ef16ae58e4772d2d95436a50389",
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45162324326",
+      "jobs": [
+        {
+          "id": 137650578751,
+          "name": "Analyze (python)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45162324326/job/137650578751",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-23T11:07:55Z",
+              "completed_at": "2026-11-23T11:07:56Z"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-23T11:07:56Z",
+              "completed_at": "2026-11-23T11:07:58Z"
+            },
+            {
+              "name": "Setup proxy for registries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-23T11:07:58Z",
+              "completed_at": "2026-11-23T11:07:59Z"
+            },
+            {
+              "name": "Initialize CodeQL",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-23T11:07:59Z",
+              "completed_at": "2026-11-23T11:08:10Z"
+            },
+            {
+              "name": "Perform CodeQL Analysis",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-23T11:08:10Z",
+              "completed_at": "2026-11-23T11:08:32Z"
+            },
+            {
+              "name": "Post Perform CodeQL Analysis",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-23T11:08:32Z",
+              "completed_at": "2026-11-23T11:08:33Z"
+            },
+            {
+              "name": "Post Initialize CodeQL",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-23T11:08:33Z",
+              "completed_at": "2026-11-23T11:08:33Z"
+            },
+            {
+              "name": "Post Setup proxy for registries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-23T11:08:33Z",
+              "completed_at": "2026-11-23T11:08:34Z"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-23T11:08:34Z",
+              "completed_at": "2026-11-23T11:08:34Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-23T11:08:34Z",
+              "completed_at": "2026-11-23T11:08:34Z"
+            }
+          ]
+        },
+        {
+          "id": 137650579054,
+          "name": "Analyze (javascript-typescript)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45162324326/job/137650579054",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-23T11:07:55Z",
+              "completed_at": "2026-11-23T11:07:56Z"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-23T11:07:56Z",
+              "completed_at": "2026-11-23T11:07:58Z"
+            },
+            {
+              "name": "Setup proxy for registries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-23T11:07:58Z",
+              "completed_at": "2026-11-23T11:07:59Z"
+            },
+            {
+              "name": "Initialize CodeQL",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-23T11:07:59Z",
+              "completed_at": "2026-11-23T11:08:14Z"
+            },
+            {
+              "name": "Perform CodeQL Analysis",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-23T11:08:14Z",
+              "completed_at": "2026-11-23T11:09:15Z"
+            },
+            {
+              "name": "Post Perform CodeQL Analysis",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-23T11:09:15Z",
+              "completed_at": "2026-11-23T11:09:15Z"
+            },
+            {
+              "name": "Post Initialize CodeQL",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-23T11:09:15Z",
+              "completed_at": "2026-11-23T11:09:16Z"
+            },
+            {
+              "name": "Post Setup proxy for registries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-23T11:09:16Z",
+              "completed_at": "2026-11-23T11:09:16Z"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-23T11:09:16Z",
+              "completed_at": "2026-11-23T11:09:17Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-23T11:09:17Z",
+              "completed_at": "2026-11-23T11:09:17Z"
+            }
+          ]
+        },
+        {
+          "id": 137650579079,
+          "name": "Analyze (actions)",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45162324326/job/137650579079",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-23T11:07:55Z",
+              "completed_at": "2026-11-23T11:07:55Z"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-23T11:07:55Z",
+              "completed_at": "2026-11-23T11:07:58Z"
+            },
+            {
+              "name": "Setup proxy for registries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-23T11:07:58Z",
+              "completed_at": "2026-11-23T11:07:58Z"
+            },
+            {
+              "name": "Initialize CodeQL",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-23T11:07:58Z",
+              "completed_at": "2026-11-23T11:08:09Z"
+            },
+            {
+              "name": "Perform CodeQL Analysis",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-23T11:08:09Z",
+              "completed_at": "2026-11-23T11:08:32Z"
+            },
+            {
+              "name": "Post Perform CodeQL Analysis",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-23T11:08:32Z",
+              "completed_at": "2026-11-23T11:08:32Z"
+            },
+            {
+              "name": "Post Initialize CodeQL",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-23T11:08:32Z",
+              "completed_at": "2026-11-23T11:08:33Z"
+            },
+            {
+              "name": "Post Setup proxy for registries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-23T11:08:33Z",
+              "completed_at": "2026-11-23T11:08:33Z"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-23T11:08:33Z",
+              "completed_at": "2026-11-23T11:08:34Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-23T11:08:34Z",
+              "completed_at": "2026-11-23T11:08:34Z"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "boundary": "Read-only monitoring of fictional isolated CI accounts. No production QA, dispatches, reruns, source mutations, manual sign-in, settings or merge.",
+  "sourceIdentity": {
+    "reviewedHead": "0994341ee18d1ef16ae58e4772d2d95436a50389",
+    "base": "4187a38cb7ae296b71726a1db121220dfe1895a4",
+    "ciCheckout": "e90d90cbf8e96b72867773d0d0e441f7d680f38b",
+    "tree": "38c1afb3f860ea16e31bdd04cfff5bba956db356",
+    "treeEqualToReviewedHead": true
+  },
+  "testCounters": {
+    "code": {
+      "tests": 1927,
+      "pass": 1927,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "nativeBrowser": {
+      "tests": 889,
+      "pass": 889,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "codeLogEvidence": [
+    "2026-11-23T11:12:33.7720888Z # tests 1927",
+    "2026-11-23T11:12:33.7721161Z # pass 1927",
+    "2026-11-23T11:12:33.7721266Z # fail 0",
+    "2026-11-23T11:12:33.7721372Z # cancelled 0",
+    "2026-11-23T11:12:33.7721487Z # skipped 0",
+    "2026-11-23T11:12:33.7721620Z # todo 0",
+    "2026-11-23T11:12:33.7721751Z # duration_ms 266000.106023"
+  ],
+  "browserLogEvidence": [
+    "2026-11-23T11:19:12.9982090Z # tests 889",
+    "2026-11-23T11:19:12.9982527Z # pass 889",
+    "2026-11-23T11:19:12.9982722Z # fail 0",
+    "2026-11-23T11:19:12.9982917Z # cancelled 0",
+    "2026-11-23T11:19:12.9983130Z # skipped 0",
+    "2026-11-23T11:19:12.9983322Z # todo 0",
+    "2026-11-23T11:19:12.9983682Z # duration_ms 640168.693856"
+  ],
+  "oldClassEntry": {
+    "profile": "v10 unconfigured zero learning writes",
+    "stepNumber": 27,
+    "conclusion": "success",
+    "logEvidence": [
+      "##[group]Run python scripts/run-local-staging.py --journey class-entry --evidence-dir /tmp/haiedu-class-entry-evidence",
+      "2026-11-23T11:16:37.7524520Z python scripts/run-local-staging.py --journey class-entry --evidence-dir /tmp/haiedu-class-entry-evidence",
+      "2026-11-23T11:16:46.9523111Z PASS complete baseline and 8 fictional accounts in two schools",
+      "2026-11-23T11:16:48.0489963Z PASS owned target identity and separate browser build verified before sign-in",
+      "2026-11-23T11:16:52.5321164Z PASS A teacher: real class creation and one-use code issuing/revocation; foreign year/programme/teacher scope refused",
+      "2026-11-23T11:16:55.4682828Z PASS A new learner: code retained across login; expired/revoked/malformed refused; join resolves exact class/release/unit without activating assessments",
+      "2026-11-23T11:16:55.5410990Z PASS A Home settled layout: viewport 390px, text 100%, document 390px, fonts loaded",
+      "2026-11-23T11:16:55.6245758Z PASS A Home settled layout: viewport 390px, text 200%, document 390px, fonts loaded",
+      "2026-11-23T11:16:55.6745027Z PASS A Home settled layout: viewport 1280px, text 100%, document 1280px, fonts loaded",
+      "2026-11-23T11:16:55.7243991Z PASS A Home settled layout: viewport 1280px, text 200%, document 1280px, fonts loaded",
+      "2026-11-23T11:16:58.1548268Z PASS A teacher: new learner alone appears in the exact roster after reload; used code cannot admit another learner or duplicate enrollment",
+      "2026-11-23T11:17:01.7013364Z PASS B teacher: real class creation and one-use code issuing/revocation; foreign year/programme/teacher scope refused",
+      "2026-11-23T11:17:04.1975637Z PASS B new learner: code retained across login; expired/revoked/malformed refused; join resolves exact class/release/unit without activating assessments",
+      "2026-11-23T11:17:04.2740612Z PASS B Home settled layout: viewport 390px, text 100%, document 390px, fonts loaded",
+      "2026-11-23T11:17:04.3573803Z PASS B Home settled layout: viewport 390px, text 200%, document 390px, fonts loaded",
+      "2026-11-23T11:17:04.4073217Z PASS B Home settled layout: viewport 1280px, text 100%, document 1280px, fonts loaded",
+      "2026-11-23T11:17:04.4573815Z PASS B Home settled layout: viewport 1280px, text 200%, document 1280px, fonts loaded",
+      "2026-11-23T11:17:06.7848897Z PASS B teacher: new learner alone appears in the exact roster after reload; used code cannot admit another learner or duplicate enrollment",
+      "2026-11-23T11:17:08.4240053Z PASS owned containers, network and temporary credentials removed"
+    ]
+  },
+  "newClassLearning": {
+    "profile": "v11",
+    "stepNumber": 28,
+    "conclusion": "failure",
+    "failureAt": "2026-11-23T11:17:40.9645283Z",
+    "error": "404 local_route_not_enabled; expected200",
+    "source": "scripts/local-staging-class-learning.mjs:113 get-teacher-student",
+    "cause": "get-teacher-student is absent from isolated staging-services.json allowlist; staging-gateway.ts:42 rejects undeclared local routes. Local runner registry gap; not a demonstrated application defect.",
+    "reached": "School A native diagnostic/practice, duplicate/conflict checks, reload/account-switch persistence and roster counts passed. First teacher detail API request refused by local gateway.",
+    "notReached": "School B connected learning, full teacher detail/control-class assertions, explicit 4-session/8-answer SQL PASS line, successful new-profile cleanup assertion.",
+    "sanitizedFailureTail": [
+      "2026-11-23T11:17:18.1024980Z PASS complete baseline and 8 fictional accounts in two schools",
+      "2026-11-23T11:17:19.1505933Z PASS owned target identity and separate browser build verified before sign-in",
+      "2026-11-23T11:17:23.4980949Z PASS A teacher: real class creation and one-use code issuing/revocation; foreign year/programme/teacher scope refused",
+      "2026-11-23T11:17:26.3243604Z PASS A new learner: code retained across login; expired/revoked/malformed refused; join resolves exact class/release/unit with synthetic learning checked separately",
+      "2026-11-23T11:17:26.3898155Z PASS A Home settled layout: viewport 390px, text 100%, document 390px, fonts loaded",
+      "2026-11-23T11:17:26.4731219Z PASS A Home settled layout: viewport 390px, text 200%, document 390px, fonts loaded",
+      "2026-11-23T11:17:26.5229287Z PASS A Home settled layout: viewport 1280px, text 100%, document 1280px, fonts loaded",
+      "2026-11-23T11:17:26.5728405Z PASS A Home settled layout: viewport 1280px, text 200%, document 1280px, fonts loaded",
+      "2026-11-23T11:17:38.3104817Z PASS A fresh join: native Home entry, diagnostic/practice, duplicate/conflict integrity, reload and account-switch persistence",
+      "2026-11-23T11:17:40.8094063Z PASS A teacher: new learner alone appears in the exact roster after reload; used code cannot admit another learner or duplicate enrollment",
+      "2026-11-23T11:17:40.9644445Z     throw Error(message);",
+      "2026-11-23T11:17:40.9645283Z Error: AssertionError [ERR_ASSERTION]: local_route_not_enabled",
+      "2026-11-23T11:17:40.9645594Z 404 !== 200",
+      "2026-11-23T11:17:40.9646402Z     at ok (file:///home/runner/work/HaiEdu/HaiEdu/scripts/local-staging-class-learning.mjs:13:23)",
+      "2026-11-23T11:17:40.9647063Z     at Object.afterRoster (file:///home/runner/work/HaiEdu/HaiEdu/scripts/local-staging-class-learning.mjs:113:18)",
+      "2026-11-23T11:17:40.9647769Z     at async runClassEntryJourney (file:///home/runner/work/HaiEdu/HaiEdu/scripts/local-staging-class-entry.mjs:154:19)",
+      "2026-11-23T11:17:40.9657053Z     at runClassEntryJourney (file:///home/runner/work/HaiEdu/HaiEdu/scripts/local-staging-class-entry.mjs:163:11)",
+      "2026-11-23T11:17:40.9657680Z     at async file:///home/runner/work/HaiEdu/HaiEdu/scripts/local-staging-journey.mjs:115:5",
+      "2026-11-23T11:17:42.2216579Z     raise CalledProcessError(retcode, process.args,",
+      "2026-11-23T11:17:42.2217668Z subprocess.CalledProcessError: Command '['node', 'scripts/local-staging-journey.mjs', '/tmp/haiedu-bf21-xkz0112y/fixture.json', '/tmp/haiedu-bf21-xkz0112y/journey-result.json']' returned non-zero exit status 1.",
+      "2026-11-23T11:17:42.2559653Z ##[error]Process completed with exit code 1."
+    ]
+  },
+  "workflowsForReviewedHead": [
+    {
+      "id": 45162330283,
+      "name": "CI",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 45162324326,
+      "name": "PR #541",
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "productionQa": {
+    "status": "No production QA workflow triggered for this pull-request head; no skipped or passed production-QA claim."
+  },
+  "readback": {
+    "checkedAt": "2026-11-23T11:20:28.100873+00:00",
+    "main": "4187a38cb7ae296b71726a1db121220dfe1895a4",
+    "pr": {
+      "head": "0994341ee18d1ef16ae58e4772d2d95436a50389",
+      "base": "4187a38cb7ae296b71726a1db121220dfe1895a4",
+      "state": "open",
+      "draft": true,
+      "mergeable": true,
+      "mergeableState": "blocked"
+    }
+  }
+}
