@@ -21,7 +21,7 @@ async function fixture(t,{width=1280,view='',selected=false,...options}={}) {
     if(url.pathname==='/config.js')return route.fulfill({contentType:'text/javascript',body:'export const SUPABASE_URL="https://fixture.invalid";export const SUPABASE_PUBLISHABLE_KEY="synthetic";'});
     if(url.origin!==origin || url.pathname.includes('..'))return route.abort();
     try {
-      const body=await readFile(new URL('../../web'+url.pathname,import.meta.url));
+      const body=await readFile(process.env.STUDENT_HOME_BASELINE_WEB_ROOT?path.join(process.env.STUDENT_HOME_BASELINE_WEB_ROOT,url.pathname.replace(/^\//,'')):new URL('../../web'+url.pathname,import.meta.url));
       return route.fulfill({body,contentType:url.pathname.endsWith('.html')?'text/html':/\.(js|mjs)$/.test(url.pathname)?'text/javascript':url.pathname.endsWith('.css')?'text/css':url.pathname.endsWith('.ttf')?'font/ttf':'image/svg+xml'});
     } catch { return route.fulfill({status:404,body:'Not found'}); }
   });
@@ -44,6 +44,30 @@ test('Home modules share one SDK client and load no teacher bundle',async t=>{
   assert.deepEqual(errors,[]);
   assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>new URL(e.name).pathname==='/supabase-browser.bundle.mjs').length),1);
   assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').some(e=>new URL(e.name).hostname==='esm.sh'||new URL(e.name).pathname.includes('teacher-dependencies'))),false);
+});
+
+test('new assigned work is visible before learning content and on the normal-text first Home screen',async t=>{
+ const {page,errors}=await fixture(t,{width:390,selected:true,activity:true});
+ await expect(page.locator('[data-activity-counts]')).toContainText('Կատարելու՝ 1');
+ for(const width of [390,768,1280])for(const large of [false,true]){
+  await page.setViewportSize({width,height:844});
+  await page.evaluate(async large=>{document.documentElement.style.fontSize=large?'200%':'100%';window.scrollTo(0,0);await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));},large);
+  const m=await page.evaluate(()=>{
+   const box=document.querySelector('[data-testid="assignment-activity"]').getBoundingClientRect();
+   const counts=document.querySelector('[data-activity-counts]').getBoundingClientRect();
+   const next=document.querySelector('.student-next-section').getBoundingClientRect();
+   return{boxTop:box.top,boxBottom:box.bottom,countsTop:counts.top,countsBottom:counts.bottom,nextTop:next.top,height:innerHeight,width:innerWidth,scroll:document.documentElement.scrollWidth};
+  });
+  assert.ok(m.boxTop>=0&&m.countsTop>=m.boxTop&&m.countsBottom<=m.boxBottom,JSON.stringify({width,large,...m}));
+  // Enlarged text may scroll vertically; the notice must remain the first
+  // content panel. At normal text its actionable count fits the first screen.
+  if(!large)assert.ok(m.countsBottom<=m.height,JSON.stringify({width,large,...m}));
+  assert.ok(m.boxBottom<=m.nextTop+1,'Assignments must be discoverable before the learning path: '+JSON.stringify(m));
+  assert.ok(m.scroll<=m.width+1,JSON.stringify(m));
+  if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){const dir=path.resolve(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR);await mkdir(dir,{recursive:true});await page.screenshot({path:path.join(dir,`assignment-home-positive-${width}-${large?200:100}.png`),fullPage:true});}
+ }
+ assert.equal(await page.evaluate(()=>window.__homeFixture.calls.some(c=>c.name==='start-learning-session'||c.body?.action==='submit')),false);
+ assert.deepEqual(errors,[]);
 });
 
 test('mobile acceptance selects the chapter link when primary course entry has the same destination',async t=>{
@@ -276,7 +300,8 @@ test('Home without a selection points to the course lists below; Courses opens o
   const courses=await fixture(t,{view:'courses'});
   await courses.page.locator('#mySubjects').waitFor();
   assert.equal(await courses.page.locator('#multiSubjectHome .student-home-welcome').count(),0,'No decorative banner (review C1)');
-  assert.equal(await courses.page.locator('#multiSubjectHome > :first-child').getAttribute('id'),'mySubjects');
+  await expect(courses.page.locator('[data-student-assignment-activity]')).toBeHidden();
+  assert.equal(await courses.page.locator('#multiSubjectHome > :visible').first().getAttribute('id'),'mySubjects');
   assert.deepEqual([...errors,...courses.errors],[]);
 });
 
@@ -356,8 +381,10 @@ test('Home feedback card lists work returned for revision and opens My work on �
   const card=page.locator('#studentFeedback .student-feedback-card');
   await expect(card).toContainText('Ձեր աշխատանքը վերադարձվել է վերանայման');
   await expect(card).toContainText('Լաբորատոր աշխատանքի շտկում');
-  assert.equal(await page.evaluate(()=>window.__homeFixture.calls.filter(c=>c.name==='get-student-work').length),1);
-  assert.deepEqual(await page.evaluate(()=>window.__homeFixture.calls.find(c=>c.name==='get-student-work').body),{action:'inbox',payload:{state:'current'}});
+  const reads=await page.evaluate(()=>window.__homeFixture.calls.filter(c=>c.name==='get-student-work'));
+  assert.equal(reads.length,2);assert.equal(reads.filter(c=>c.body.action==='inbox').length,1);assert.equal(reads.filter(c=>c.body.action==='activity').length,1);
+  assert.deepEqual(reads.find(c=>c.body.action==='inbox').body,{action:'inbox',payload:{state:'current'}});
+  assert.deepEqual(reads.find(c=>c.body.action==='activity').body,{action:'activity',payload:{}});
   await card.locator('a').click();
   await page.locator('.student-work-toolbar').waitFor();
   await expect(page.locator('[data-work-filter="returned"]')).toHaveAttribute('aria-pressed','true');

@@ -71,7 +71,7 @@ function render() {
     ? '<section class="student-next-section" aria-labelledby="studentNextTitle"><h2 id="studentNextTitle">Ձեր հաջորդ քայլը</h2><div id="studentNextStep" aria-live="polite" aria-atomic="true"></div></section><div id="studentPath"></div><div id="studentFeedback"></div>' + selectorMarkup()
     // Courses opens directly on the course list (16.5B review C1: no decorative banner).
     : '';
-  root.innerHTML = `${intro}<div data-student-assignment-activity></div>${view==='work'?'<div id="studentWork"></div>':''}${courseCards()}`;
+  root.innerHTML = `<div data-student-assignment-activity></div>${intro}${view==='work'?'<div id="studentWork"></div>':''}${courseCards()}`;
   root.classList.toggle('student-home-grid', view === 'home');
   root.classList.toggle('student-work-home', view === 'work');
   if (view === 'home') { void loadSelected(); void loadFeedback(); }
