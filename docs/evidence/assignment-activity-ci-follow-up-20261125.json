@@ -39,5 +39,12 @@
     "assertionsRelaxed": false,
     "perTestTimeoutsChanged": false
   },
-  "remainingGate": "Diagnose/qualify the isolated resource journey, then fresh full exact-head CI."
+  "remainingGate": "Fresh full CI on the final head, including the independent teacher-activity authority-denial mapping correction.",
+  "isolatedResourceRegression": {
+    "receipt": "assignment-activity-resource-regression-20261125.json",
+    "passed": true,
+    "connectedChecks": 53,
+    "retainedFailedRun": true,
+    "earlier503Cause": "unconfirmed"
+  }
 }

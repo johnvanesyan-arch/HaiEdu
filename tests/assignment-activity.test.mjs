@@ -100,6 +100,26 @@ test('activity HTTP modes retain verified actor/live-session gates and reject al
  assert.equal((await post(student,{action:'activity',payload:{}},10)).status,403);
 });
 
+test('teacher activity clears authority denials after identity verification without disguising service failures',async()=>{
+ const claims={sub:id(20),session_id:id(420),iss:'https://fixture.invalid/auth/v1',aud:'authenticated',exp:Math.floor(Date.now()/1000)+3600};
+ const verifiedToken='x.'+Buffer.from(JSON.stringify(claims)).toString('base64url')+'.x';
+ for(const [message,status,expected] of [
+  ['resource_forbidden',403,'workspace_context_unavailable'],
+  ['written_context_unavailable',403,'workspace_context_unavailable'],
+  ['private service failure',503,'workspace_unavailable'],
+ ]){
+  const calls=[];
+  const admin={auth:{getClaims:async()=>({data:{claims}})},rpc:async(name)=>{
+   calls.push(name);assert.equal(name,'service_teacher_assignment_activity');
+   return {error:{message,code:'P0001'}};
+  }};
+  const handler=createTeacherWorkspaceHandler({createAdmin:()=>admin,env:{url:'https://fixture.invalid',key:'fixture-only'},rateBudget:async()=>null});
+  const response=await handler(new Request('https://fixture.invalid',{method:'POST',headers:{Authorization:'Bearer '+verifiedToken},body:JSON.stringify({activity:true})}));
+  assert.equal(response.status,status,message);assert.deepEqual(await response.json(),{error:expected});
+  assert.deepEqual(calls,['service_teacher_assignment_activity'],'Denials neither return a snapshot nor continue reading');
+ }
+});
+
 test('a new course submission remains visible when pending work exceeds the old twelve-row page',async t=>{
  const f=await activityFixture(t);let newest;
  for(let n=0;n<21;n++){
