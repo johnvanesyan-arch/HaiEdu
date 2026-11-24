@@ -107,7 +107,7 @@ try {
   const diagnostics=[];
   const observePage=page=>{
   page.on('pageerror',error=>diagnostics.push({pageError:error.name,message:error.message}));
-  page.on('response',response=>{
+  page.on('response',async response=>{
     const url=new URL(response.url());
     if(url.origin===target.backendOrigin){
       let mode;
@@ -115,8 +115,12 @@ try {
       const entry={path:url.pathname,status:response.status(),...(mode?{mode}:{})};
       diagnostics.push(entry);
       if(entry.status>=500&&/^\/functions\/v1\/[a-z][a-z0-9-]{1,80}$/.test(entry.path)&&diagnostics.filter(d=>d.status>=500).length<=8){
-        // Report the fixed service path/status/mode immediately. Never log
-        // response text, request bodies, headers, queries or credentials.
+        // Only fixed-shape enum codes supplement the service path. Raw
+        // response text, messages, request data and credentials stay private.
+        try {
+          const value=await response.json();
+          for(const key of ['error','code'])if(typeof value?.[key]==='string'&&/^[a-zA-Z_]{1,64}$/.test(value[key]))entry[key]=value[key];
+        }catch{}
         console.log('LOCAL_SERVICE_FAILURE '+JSON.stringify(entry));
       }
     }
