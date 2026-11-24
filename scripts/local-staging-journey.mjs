@@ -49,6 +49,7 @@ const checks=[];
 const check=name=>{checks.push(name);console.log('PASS '+name);};
 const temporary=await mkdtemp(path.join(tmpdir(),'haiedu-bf21-web-'));
 let server,browser,network,result,failure;
+const companionNetworks=[];
 try {
   await cp(path.join(root,'web'),path.join(temporary,'web'),{recursive:true});
   await mkdir(path.join(temporary,'scripts'));
@@ -104,7 +105,7 @@ try {
   network=await guardStagingBrowser(context,target,{staticAssetPaths:Object.keys(manifest.assets).map(name=>'/'+name)});
   const blocked=network.blocked;
   const diagnostics=[];
-  context.on('page',page=>{
+  const observePage=page=>{
   page.on('pageerror',error=>diagnostics.push({pageError:error.name,message:error.message}));
   page.on('response',response=>{
     const url=new URL(response.url());
@@ -114,13 +115,20 @@ try {
       diagnostics.push({path:url.pathname,status:response.status(),...(mode?{mode}:{})});
     }
   });
-  });
+  };
+  context.on('page',observePage);
   const page=await context.newPage();
   if(classEntryJourney||classLearningJourney||classMasteryJourney){
     const learning=classMasteryJourney?createClassMasteryHooks({page,fixture,target,check,diagnostics}):classLearningJourney?createClassLearningHooks({page,fixture,target,check,diagnostics}):null;
     await runClassEntryJourney({page,fixture,target,check,diagnostics,learning});
   } else if(teacherWorkspacesJourney){
-    await runTeacherWorkspacesJourney({page,fixture,target,check,diagnostics});
+    const openCompanion=async()=>{
+      const peer=await browser.newContext({serviceWorkers:'block'});
+      const guard=await guardStagingBrowser(peer,target,{staticAssetPaths:Object.keys(manifest.assets).map(name=>'/'+name)});
+      companionNetworks.push(guard);peer.on('page',observePage);
+      return {page:await peer.newPage(),close:async()=>{await guard.drain();await peer.close();guard.verify();}};
+    };
+    await runTeacherWorkspacesJourney({page,fixture,target,check,diagnostics,openCompanion});
   } else if(clientFailureJourney){
     await runClientFailureJourney({page,fixture,target,manifest,check});
   } else if(resourceJourney) {
@@ -230,13 +238,13 @@ try {
   result={passed:true,buildId:manifest.buildId,
     checks,accounts:fixture.accounts.length,schools:2,subjects:2,browserNetworkRefusals:blocked.length,
     boundary:clientFailureJourney?'Five real local sign-in roles, authenticated Edge collector and private database; controlled page failures and notification candidates only. No production or real GitHub notification.':resourceJourney?'Real local candidate teacher Library and class controls: private PDF delivery, selected/class assignments, draft/revision/publication, cancellation, withdrawal, rename, local email invitation/code revocation and archive/reactivation, with real Auth/Edge/Postgres/Storage and unchanged application services. Two fictional schools only; no hosted or production acceptance claim.':fixture.fixtureVersion==='two-school-pilot-v5'?'Real local native writing assignment, draft, revision, grading and protected audio playback in two fictional schools. No hosted, content, capacity or production acceptance claim.':fixture.fixtureVersion==='two-school-mastery-v4'?'Real local sign-in and native selected-response Mastery/Chapter Review lifecycle, with two fictional schools and unchanged services. No hosted, capacity, content or production acceptance claim.':fixture.fixtureVersion==='two-school-assessment-files-v3'?'Real local sign-in, native assessment completion and private file/student submission/teacher review through unchanged services in two fictional schools. No hosted or production acceptance claim.':'Real local sign-in, unmodified dashboard documents and services for two fictional schools; same-browser account switching and UI logout. Synthetic navigation curriculum only; no assessment, file, hosted or production acceptance claim.'};
-  if(teacherWorkspacesJourney){result.fixtureAccounts=fixture.accounts.length;result.accounts=4;result.boundary='Real local full teacher documents: native scoped custom authoring, course/custom delivery, Sent and Review; native learner text submission/feedback, two synthetic schools. Storage unexercised; no hosted or production acceptance.';}
+  if(teacherWorkspacesJourney){result.fixtureAccounts=fixture.accounts.length;result.accounts=6;result.boundary='Real local full teacher documents: native scoped custom authoring, course/custom delivery, Sent and Review; native learner text submission/feedback and separate signed-in observer contexts for automatic activity discovery, two synthetic schools. Storage unexercised; no hosted or production acceptance.';}
   if(classEntryJourney){result.fixtureAccounts=fixture.accounts.length;result.accounts=6;result.boundary='Real isolated teacher class creation and one-use code issuing/revocation, fresh student login and joining, governed context and durable teacher roster. Two fictional schools and subjects, unchanged services. No email invitation acceptance, learning answers, curriculum activation or production acceptance.';}
   if(classLearningJourney){result.fixtureAccounts=fixture.accounts.length;result.accounts=6;result.boundary='Real isolated class creation, fresh student joining, native diagnostic/practice, mid-session logout and resume, saved governed Progress and class-scoped teacher evidence. Same-learner second-class control; two fictional schools and subjects. Existing synthetic assessment policy only; no real curriculum activation, hosted or production acceptance.';}
   if(classMasteryJourney){result.fixtureAccounts=fixture.accounts.length;result.accounts=6;result.boundary='Real isolated fresh joining and learning followed by native Mastery, required Review, retry/pass and final-attempt refusal; saved student progress and exact teacher results/history. Same-release second-class controls and two fictional schools/subjects. Existing synthetic policies/forms only; no production content approval, activation or acceptance.';}
 } catch(error) {failure=error;}
 finally {
-  for(const cleanup of [()=>network?.drain(),()=>browser?.close(),()=>network?.verify(),()=>server?.close(),()=>rm(temporary,{recursive:true,force:true})]) {
+  for(const cleanup of [...companionNetworks.map(guard=>()=>guard.drain()),()=>network?.drain(),()=>browser?.close(),()=>network?.verify(),...companionNetworks.map(guard=>()=>guard.verify()),()=>server?.close(),()=>rm(temporary,{recursive:true,force:true})]) {
     try {await cleanup();}
     catch(error) {failure=failure?new AggregateError([failure,error],'Local journey and cleanup failed'):error;}
   }

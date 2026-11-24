@@ -15,7 +15,7 @@ export async function restoreTeacherWorkspaceDesktop(page){
   await expect(page.getByTestId('teacher-nav-more')).toBeHidden();
   await expect(page.getByTestId('teacher-nav-signout')).toBeVisible();
 }
-export async function runTeacherWorkspacesJourney({page,fixture,target,check,diagnostics}){
+export async function runTeacherWorkspacesJourney({page,fixture,target,check,diagnostics,openCompanion}){
   assert.match(target.backendOrigin,/^http:\/\/127\.0\.0\.1:\d+$/);
   const records=new Map();let current;
   const account=(s,kind)=>fixture.accounts.find(a=>a.school===s.label&&a.case===kind);
@@ -63,13 +63,14 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
     },{base:target.backendOrigin,key:fixture.anonKey});
     denied(result,'direct private review draft table');
   }
-  async function signin(actor){
-    current=actor;await page.goto(target.frontendOrigin+'/account-access');
-    await page.locator('#loginEmail').fill(actor.email);await page.locator('#loginPassword').fill(actor.password);
-    await page.locator('#loginForm button[type=submit]').click();
-    await page.waitForURL(target.frontendOrigin+(actor.role==='teacher'?'/teacher.html':'/index.html'));
-    await expect(page.locator(actor.role==='teacher'?'#dashboardPanel':'#multiSubjectHome')).toBeVisible();
+  async function enter(actor,actorPage=page){
+    await actorPage.goto(target.frontendOrigin+'/account-access');
+    await actorPage.locator('#loginEmail').fill(actor.email);await actorPage.locator('#loginPassword').fill(actor.password);
+    await actorPage.locator('#loginForm button[type=submit]').click();
+    await actorPage.waitForURL(target.frontendOrigin+(actor.role==='teacher'?'/teacher.html':'/index.html'));
+    await expect(actorPage.locator(actor.role==='teacher'?'#dashboardPanel':'#multiSubjectHome')).toBeVisible();
   }
+  async function signin(actor){current=actor;await enter(actor);}
   async function signout(){
     if(current.role==='teacher'){
       const signout=page.getByTestId('teacher-nav-signout').filter({visible:true});
@@ -136,6 +137,9 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
       check(s.label+' unselected classmate: task absent, own/spoofed enrollment refused, direct private draft table refused');await signout();
     }
     for(const s of fixture.schools){
+      const observer=await openCompanion();
+      await enter(account(s,'teacher'),observer.page);
+      await expect(observer.page.locator('[data-activity-counts]')).toContainText('0 աշխատանք է սպասում');
       await signin(account(s,'student'));const record=records.get(s.label);
       await page.goto(target.frontendOrigin+'/index.html?view=home');
       await expect(page.locator('[data-activity-counts]')).toContainText('Կատարելու՝ 2');
@@ -152,6 +156,16 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
       assert.equal((await call(record.first.service,'submit',studentContext(s),{...record.first.payload,requestId:crypto.randomUUID()})).status,409,'new nonce cannot duplicate locked submission');
       await page.goto(courseHref(s));await page.locator('[data-writing-text]').fill('Synthetic '+s.label+' describes a fictional green chair in the classroom.');
       await page.locator('[data-writing-submit]').click();await expect(page.locator('[data-writing-text]')).toHaveCount(0);
+      // This document stays open across both other-person mutations. Returning
+      // focus triggers its real read; no reload/manual refresh or API shortcut.
+      await observer.page.bringToFront();
+      await expect(observer.page.locator('[data-activity-counts]')).toContainText('դասընթացի գրավորներ՝ 1 · ձեր կազմած աշխատանքներ՝ 1',{timeout:40000});
+      await observer.page.locator('[data-activity-details] summary').click();
+      await observer.page.getByRole('link',{name:record.title,exact:true}).click();
+      await expect(observer.page.locator('[data-tr-body]')).toContainText(record.first.payload.content.text);
+      check(s.label+' paired sessions: already-open teacher discovers other-context submissions automatically and links to exact current answer');
+      await observer.page.getByTestId('teacher-nav-signout').filter({visible:true}).click();
+      await observer.page.waitForURL(target.frontendOrigin+'/account-access');await observer.close();
       denied(await call('manage-teacher-task-student-work','open',studentContext(s),{id:records.get(foreign(s).label).customId}),'foreign custom task');
       check(s.label+' student: native custom/course submissions, repeated click/exact retry produce one submission; foreign task refused');await signout();
     }
@@ -246,11 +260,22 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
       check(s.label+' student: teacher final draft absent from page/API and direct PostgREST access refused');await signout();
     }
     for(const s of fixture.schools){
+      const observer=await openCompanion();await enter(account(s,'student'),observer.page);
+      await expect(observer.page.locator('[data-activity-counts]')).toContainText('ուսուցչի արձագանքը՝ 1');
       const record=records.get(s.label);await signin(account(s,'teacher'));await page.goto(teacherHref(s,'sent'));
       await page.locator('[data-sent-review=custom]').click();await page.locator('[data-tr-open]').click();
       await expect(page.locator('[data-tr-feedback]')).toHaveValue(record.privateFeedback);
       record.reviewed=await mutation('manage-teacher-task-review','publish','[data-tr-publish=reviewed]',{repeatClick:true});
       await expect(page.locator('[data-tr-status]')).toContainText('Հրապարակումը հաստատված է');await replay(record.reviewed,'duplicate final publication');
+      await observer.page.bringToFront();
+      await expect(observer.page.locator('[data-activity-counts]')).toContainText('ուսուցչի արձագանքը՝ 2',{timeout:40000});
+      await observer.page.locator('[data-activity-details] summary').click();
+      await observer.page.getByRole('link',{name:record.title,exact:true}).click();
+      await expect(observer.page.locator('[data-work-filter="returned"]')).toHaveAttribute('aria-pressed','true');
+      await expect(observer.page.getByRole('heading',{name:record.title,exact:true})).toBeVisible();
+      check(s.label+' paired sessions: already-open student discovers published feedback automatically and its link finds the reviewed item');
+      await observer.page.getByRole('button',{name:'Դուրս գալ',exact:true}).click();
+      await expect(observer.page.locator('#publicEntry')).toBeVisible();await observer.close();
       const late=await replay(record.returned,'late prior return retry');assert.equal(late.submission.state,'reviewed');
       assert.equal((await call('manage-teacher-task-review','save',teacherContext(s),{submissionId:record.first.value.receipt.id,expectedRevision:record.returned.payload.expectedRevision,review:{...record.returned.payload.review,feedback:'Stale original review overwrite'}})).status,409,'old submission review cannot overwrite latest result');
       await page.locator('[data-tr-back]').click();await page.locator('[data-tr-filter=reviewed]').click();await expect(page.locator('[data-tr-open]')).toHaveCount(1);
