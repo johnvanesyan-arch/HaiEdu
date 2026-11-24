@@ -8,10 +8,10 @@ async function gateway() {
   const source=await readFile(process.env.STAGING_GATEWAY_BASELINE_FILE??new URL('./fixtures/staging-gateway.ts',import.meta.url),'utf8');
   const registry=await readFile(new URL('./fixtures/staging-services.json',import.meta.url),'utf8');
   const configuration={runId:'a'.repeat(24),sourceCommit:'b'.repeat(40),anonKey:'local-public',serviceKey:'local-private'};
-  let handler,clock=0;const workers=[],requests=[],incoming=[],cached=new Map();
+  let handler,clock=0;const workers=[],requests=[],incoming=[];
   const context=vm.createContext({URL,Headers,Request,Response,TextDecoder,AbortSignal,Date:{now:()=>clock},
     Deno:{env:{get:()=>JSON.stringify(configuration)},readTextFileSync:()=>registry,serve:callback=>handler=callback},
-    EdgeRuntime:{userWorkers:{create:async options=>{workers.push(options);if(!options.forceCreate&&cached.has(options.servicePath))return cached.get(options.servicePath);const born=clock;const worker={fetch:async request=>{if(clock-born>=60000)throw Object.assign(Error('Synthetic retired worker'),{name:'WorkerAlreadyRetired'});requests.push(request);return Response.json({untouched:true});}};cached.set(options.servicePath,worker);return worker;} }},
+    EdgeRuntime:{userWorkers:{create:async options=>{workers.push(options);const born=clock;let used=false;return {fetch:async request=>{if(used||clock-born>=60000)throw Error('Synthetic one-shot worker no longer available');used=true;requests.push(request);return Response.json({untouched:true});}};} }},
     fetch:async (...args)=>{requests.push(args);return Response.json({provider:true});}});
   vm.runInContext((await transform(source,{loader:'ts',format:'esm'})).code,context);
   return {workers,requests,incoming,advance:ms=>{clock+=ms;},raw:handler,call:(path,body={},key='local-public')=>{
@@ -20,27 +20,32 @@ async function gateway() {
   }};
 }
 
-test('periodic workspace reads replace retiring workers and fetch each original request only once',async()=>{
+test('periodic workspace reads acquire a fresh one-shot handle and fetch each original request only once',async()=>{
  const g=await gateway(),path='/functions/v1/get-teacher-workspace';
  assert.equal((await g.call(path,{activity:true})).status,200);
  g.advance(30000);assert.equal((await g.call(path,{activity:true})).status,200);
- assert.equal(g.workers.length,1,'A short lease reuses its actual worker');
- g.advance(30000);assert.equal((await g.call(path,{activity:true})).status,200,'A sixty-second cached worker must not receive the request');
- assert.equal(g.workers.length,2);assert.equal(g.workers[1].forceCreate,true);
+ assert.equal(g.workers.length,2,'Every request acquires its own handle');
+ g.advance(30000);assert.equal((await g.call(path,{activity:true})).status,200,'A completed or retired handle must not receive a new request');
+ assert.equal(g.workers.length,3);assert.equal(g.workers[2].forceCreate,false);
  assert.equal(g.requests.length,3);for(let i=0;i<3;i++)assert.equal(g.requests[i],g.incoming[i],'Preserve runtime transport metadata; no request clone/replay');
 });
 
-test('write workers use the same short lease but each original mutation is fetched exactly once',async()=>{
+test('write requests acquire fresh handles and each original mutation is fetched exactly once',async()=>{
  const g=await gateway(),path='/functions/v1/manage-teacher-task-student-work';
  for(let n=0;n<3;n++){
   assert.equal((await g.call(path,{action:'submit',payload:{requestId:'synthetic-'+n}})).status,200);
   if(n<2)g.advance(30000);
  }
- assert.equal(g.workers.length,2);assert.equal(g.requests.length,3);
+ assert.equal(g.workers.length,3);assert.equal(g.requests.length,3);
  for(let n=0;n<3;n++){
   assert.equal(g.requests[n],g.incoming[n]);
   assert.deepEqual(await g.requests[n].json(),{action:'submit',payload:{requestId:'synthetic-'+n}});
  }
+});
+
+test('owned local runtime explicitly uses the supported one-shot pool policy',async()=>{
+ const source=await readFile(new URL('./fixtures/staging_stack.py',import.meta.url),'utf8');
+ assert.match(source,/'--port', '8080', '--policy', 'oneshot'/);
 });
 
 test('local gateway rejects unknown paths, bad keys and write actions before creating workers',async()=>{

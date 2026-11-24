@@ -16,18 +16,6 @@ async function boundedBody(req:Request,limit:number) {
   finally {reader.releaseLock();}
   const bytes=new Uint8Array(length);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}return bytes;
 }
-// A cached local worker can retire after sixty seconds while a request
-// arrives. Renew a short lease before that boundary and fetch
-// the original runtime-tagged request once. This never replays an HTTP action.
-const workerLeases=new Map<string,{at:number,pending:Promise<any>}>();
-async function serviceWorker(service:string,options:any){
- let entry=workerLeases.get(service);
- if(!entry||Date.now()-entry.at>=40000){
-  entry={at:Date.now(),pending:Promise.resolve().then(()=>EdgeRuntime.userWorkers.create({...options,forceCreate:true}))};
-  workerLeases.set(service,entry);
- }
- try{return await entry.pending;}catch(error){if(workerLeases.get(service)===entry)workerLeases.delete(service);throw error;}
-}
 Deno.serve(async req=>{
   const url=new URL(req.url);
   if(req.method==='OPTIONS')return new Response('ok',{headers:cors});
@@ -65,7 +53,10 @@ Deno.serve(async req=>{
     if(service) {
       // One pinned runtime owns isolated workers for the fixed reviewed bundles.
       // No caller controls service paths, imports, credentials or worker settings.
-      const worker=await serviceWorker(service,{servicePath:'/service/'+service,
+      // The owned runtime uses its supported oneshot pool policy. Acquire a
+      // fresh request handle every time; never retain a retired worker handle
+      // or replay a request. This fixture qualifies behaviour, not warm reuse.
+      const worker=await EdgeRuntime.userWorkers.create({servicePath:'/service/'+service,
         memoryLimitMb:150,workerTimeoutMs:60000,noModuleCache:false,forceCreate:false,
         envVars:[['SUPABASE_URL','http://api:8080'],['SUPABASE_SERVICE_ROLE_KEY',configuration.serviceKey],
           ['HAIEDU_RATE_BUDGETS_MODE','off'],
