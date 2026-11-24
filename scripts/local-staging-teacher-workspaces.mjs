@@ -271,7 +271,8 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
     assert.equal(diagnostics.filter(d=>d.pageError||d.status>=500).length,0,'unexpected teacher workspace script or service errors');
   }catch(error){
     await screenshot('teacher-workspaces-failure').catch(()=>{});
-    let message=String(error.stack??error)+' '+JSON.stringify(diagnostics.slice(-40));
+    const failures=diagnostics.filter(d=>d.pageError||d.status>=500);
+    let message=String(error.stack??error)+' '+JSON.stringify({firstFailures:failures.slice(0,8),recent:diagnostics.slice(-20)});
     for(const secret of [...fixture.accounts.flatMap(a=>[a.email,a.password]),fixture.anonKey].filter(Boolean))message=message.replaceAll(secret,'[local-secret]');
     throw Error(message);
   }

@@ -5,6 +5,13 @@ on:
   push:
     branches: [main]
     paths:
+      - web/assignment-activity.mjs
+      - web/assignment-activity.css
+      - web/visible-refresh.mjs
+      - scripts/student-work-qa-read.mjs
+      - supabase/updates/sql/20261124212613_assignment_activity_summary.sql
+      - supabase/functions/_shared/student-work-handler.mjs
+      - supabase/functions/_shared/teacher-workspace-handler.mjs
       - web/rate-budget-feedback.mjs
       - 'web/client-failure-*.mjs'
       - supabase/functions/_shared/rate-budget.mjs

@@ -39,4 +39,10 @@ The HTTP activity regression deliberately run against original main `809df85d` f
 
 The connected local-provider rehearsal and exact-head CI gates are still being completed at this checkpoint. This record is not a passing release receipt. [Read-only deployed bundle comparison](evidence/assignment-activity-deployed-source-20261125.json) · [Owned-local catalogue and row preservation](evidence/assignment-activity-update-catalogue-20261125.json).
 
+### First connected run and local gateway correction
+
+The first full-provider run on `8d6394d9` completed all described application steps in both fictional schools, including the new activity counts/direct links. Its final strict service/script-error check failed with two errors, so the run is **failed**, not accepted as a clean journey. The old last-forty-response diagnostic omitted those original failing requests; no attribution of both errors to one cause is claimed. The retained local runtime log independently records `WorkerAlreadyRetired` during its sixty-second worker lifecycle.
+
+The owned-local gateway now leases each fixed service worker for forty seconds, then creates a fresh worker before the runtime's sixty-second retirement boundary. It fetches the original runtime-tagged request once. There is no HTTP or mutation replay, timeout increase, auth bypass, origin change or relaxed error assertion. Eleven gateway controls pass, including original-request identity for reads/writes. The periodic-read control run against the original gateway fails with HTTP 502 at sixty seconds, as expected. This is a **test-fixture lifecycle correction**, not a production runtime change. Failure reporting now retains the first service/script failures and safe request mode as well as recent responses. A fresh connected run remains required.
+
 Owner usability acceptance: not given.

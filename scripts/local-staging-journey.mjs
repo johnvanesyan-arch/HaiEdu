@@ -108,7 +108,11 @@ try {
   page.on('pageerror',error=>diagnostics.push({pageError:error.name,message:error.message}));
   page.on('response',response=>{
     const url=new URL(response.url());
-    if(url.origin===target.backendOrigin)diagnostics.push({path:url.pathname,status:response.status()});
+    if(url.origin===target.backendOrigin){
+      let mode;
+      if(url.pathname.startsWith('/functions/v1/'))try{const body=response.request().postDataJSON();mode=body?.activity===true?'activity':typeof body?.action==='string'&&/^[a-z_]{1,40}$/.test(body.action)?body.action:undefined;}catch{}
+      diagnostics.push({path:url.pathname,status:response.status(),...(mode?{mode}:{})});
+    }
   });
   });
   const page=await context.newPage();
