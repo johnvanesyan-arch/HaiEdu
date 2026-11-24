@@ -92,6 +92,8 @@ export function mountTeacherToday({root,supabase,actorId,isCurrent=()=>true,init
   if(b.hasAttribute('data-today-first')){cursor=null;void refresh({keepReview:Boolean(selected)});}
  };
  root.addEventListener('click',click);void refresh({initial:true});
- const dispose=()=>{if(!alive)return;alive=false;ticket++;writing();root.removeEventListener('click',click);root.replaceChildren();data=null;selected=null;};
+ const activity=event=>{if(event.detail?.actorId===actorId&&active()&&!loading&&!selected)void refresh();};
+ window.addEventListener('haiedu-assignment-activity',activity);
+ const dispose=()=>{if(!alive)return;alive=false;ticket++;writing();root.removeEventListener('click',click);window.removeEventListener('haiedu-assignment-activity',activity);root.replaceChildren();data=null;selected=null;};
  dispose.hasUnsaved=()=>Boolean(writing.hasUnsaved?.());dispose.canLeave=leave;return dispose;
 }

@@ -6,7 +6,8 @@ import {todayFixture,id} from '../fixtures/teacher-today-browser.mjs';
 import {teacherHomeReadability} from '../fixtures/teacher-home-readability.mjs';
 let browser;before(async()=>{browser=await chromium.launch({headless:true});});after(async()=>browser?.close());
 const summary=p=>p.locator('[data-today-summary]');
-const calls=(p,fn)=>p.evaluate(fn=>window.__today.calls.filter(c=>c.fn===fn),fn);
+// The separate bounded assignment-alert read is covered by its own suite.
+const calls=(p,fn)=>p.evaluate(fn=>window.__today.calls.filter(c=>c.fn===fn&&!c.body.activity),fn);
 
 test('Home keeps the real course-only summary compact and opens the dedicated review queue',async t=>{
  // The optional local source snapshot is used to prove this regression fails
@@ -15,7 +16,7 @@ test('Home keeps the real course-only summary compact and opens the dedicated re
  await p.setViewportSize({width:1280,height:900});
  await expect(summary(p)).toContainText('2 դասընթացի գրավոր');
  const next=p.locator('[data-today-continue] button');
- for(const target of [summary(p),next,p.locator('[data-home-progress]'),p.locator('[data-home-review]')]){
+ for(const target of [p.locator('[data-activity-counts]'),summary(p),next,p.getByTestId('teacher-nav-classes').filter({visible:true}),p.locator('[data-home-review]')]){
   const box=await target.boundingBox();assert.ok(box&&box.y>=0&&box.y+box.height<=900,await target.innerText());
  }
  assert.equal(await p.locator('.today-work-row').count(),0,'Home must not duplicate the full queue');

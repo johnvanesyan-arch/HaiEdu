@@ -16,6 +16,9 @@ export async function verifyTeacherToday({sides,fixture,check,call,request,pageF
   await call(actor,'get-teacher-workspace',{workId:'ffffffff-ffff-4fff-8fff-ffffffffffff'},`${side}: unavailable Today work selector denied`,r=>r.status===403&&r.data?.error==='workspace_context_unavailable');
   for(const role of ['student','admin'])await call(side+'_'+role,'get-teacher-workspace',{},`${side}: ${role} cannot read teacher Today`,r=>r.status===403&&r.data?.error==='workspace_context_unavailable');
   const p=await pageFor(actor,'teacher.html?view=home');
+  const activity=await call(actor,'get-teacher-workspace',{activity:true},`${side}: assignment activity uses existing read-only session boundary`);
+  check(`${side}: activity includes both pending types without learner content`,activity.version==='assignment-activity-v1'&&activity.role==='teacher'&&activity.supported===true&&Number.isSafeInteger(activity.counts?.course)&&Number.isSafeInteger(activity.counts?.custom)&&activity.items.length<=20&&activity.items.every(i=>['course','custom'].includes(i.source)&&i.context?.assignmentId&&!Object.keys(i).some(k=>/answer|response|feedback/i.test(k))));
+  await p.getByTestId('assignment-activity').locator('[data-activity-time]').filter({hasText:'Ստուգված է'}).waitFor();
   await p.locator('[data-today-time]').filter({hasText:'Ստուգված է'}).waitFor();
   check(`${side}: signed-in Today displays a fresh scoped summary`,await p.locator('[data-today-summary]').innerText().then(s=>/դասընթացի գրավոր է սպասում ստուգման/.test(s)));
   const queueLink=p.getByTestId('teacher-home-course-queue');

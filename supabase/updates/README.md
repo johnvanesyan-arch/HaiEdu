@@ -7,7 +7,9 @@ Status: [PR488](https://github.com/johnvanesyan-arch/HaiEdu/pull/488) is merged 
 This is the BF-20 **local qualification bridge**. It defines a separate, versioned
 update list for databases created from the reviewed fresh baseline. It does not
 adopt or modify an existing local/hosted database and is not a production deployer.
-The committed list currently contains **zero application updates**. The two
+The committed list contains the BF-22 client-failure-report update and the
+owner-approved assignment-activity candidate. This list qualifies fresh local
+databases; it does not assert production application of either entry. The two
 synthetic examples used by tests are created in a temporary directory and removed.
 
 ## Rules

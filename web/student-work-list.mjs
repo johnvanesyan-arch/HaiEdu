@@ -48,7 +48,7 @@ ${v.action?`<button type="button" class="${v.bucket==='todo'?'':'secondary'}" da
 }
 
 export function mountStudentWorkList({root,client,actorId,onFallback,onClean=()=>{}}){
- let alive=true,generation=0,filter=initialWorkFilter(),course='',current=null,historyData=null,taskView=null,busy=false,openers=null;
+ let alive=true,generation=0,filter=initialWorkFilter(),course='',current=null,historyData=null,taskView=null,busy=false,openers=null,targetHandled=false;
  const $=s=>root.querySelector(s);
  root.innerHTML=`<section class="student-work-toolbar" aria-label="Աշխատանքների ցուցակի կառավարում"><div class="student-work-filter" role="group" aria-label="Ցույց տալ ըստ վիճակի">${workFilters.map(([key,label],i)=>`<button type="button" data-work-filter="${key}" aria-pressed="${key===filter}"><span>${label}</span><span class="student-work-count" data-work-count="${key}"></span></button>`).join('')}</div><label class="student-work-course" hidden><span>Դասընթաց</span><select data-work-course-filter><option value="">Բոլոր դասընթացները</option></select></label><button type="button" class="ghost student-work-refresh" data-work-refresh>Թարմացնել</button></section>
 <section class="student-work-list" aria-labelledby="studentWorkListTitle"><h2 id="studentWorkListTitle">Ուսուցչից ստացած աշխատանքներ</h2><p data-work-message role="status" aria-live="polite"></p><div data-work-items data-task-body></div><details data-work-history><summary>Չեղարկված աշխատանքներ</summary><div data-work-history-items></div></details></section>
@@ -89,6 +89,14 @@ export function mountStudentWorkList({root,client,actorId,onFallback,onClean=()=
   try{
    const data=await request('current');if(!alive||ticket!==generation)return;
    current=data;message('');draw();
+   const q=new URLSearchParams(location.search);
+   if(!targetHandled&&q.has('workItem')&&!taskView){
+    const index=current.items.findIndex(i=>i.source===q.get('workSource')&&i.row.id===q.get('workItem')&&i.row.context?.enrollmentId===q.get('workEnrollment'));
+    if(index>=0){
+     const item=current.items[index],description=describeWorkItem(item);filter=description.bucket??filter;course=description.course.key;rememberWorkFilter(filter);draw();
+     const button=root.querySelector(`[data-work-open="c${index}"]`);button?.focus();button?.scrollIntoView({block:'nearest'});targetHandled=true;
+    }else if(Object.values(current.sources).every(s=>s.status==='ok'&&s.complete!==false)){message('Այս աշխատանքն այլևս հասանելի չէ այս ցանկում։');targetHandled=true;}
+   }
    if($('[data-work-history]').open)void loadHistory();
   }catch(e){
    if(!alive||ticket!==generation)return;

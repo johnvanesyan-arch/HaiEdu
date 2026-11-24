@@ -14,7 +14,8 @@ export function createTeacherWorkspaceHandler({createAdmin,env,rateBudget=enforc
    const raw=await request.text();if(new TextEncoder().encode(raw).length>4096)return json({error:'workspace_request_invalid'},400);
    let body;try{body=JSON.parse(raw);}catch{return json({error:'workspace_request_invalid'},400);}
    const {assignmentId=null,cursor=null,workId=null,recent=[]}=body??{};
-   if(!isTeacherWorkspaceRequest(body))return json({error:'workspace_request_invalid'},400);
+   const activity=body?.activity===true&&Object.keys(body).length===1;
+   if(!activity&&!isTeacherWorkspaceRequest(body))return json({error:'workspace_request_invalid'},400);
    const admin=createAdmin(env.url,env.key),token=header.replace(/^Bearer\s+/i,'');
    const authStarted=Date.now();
    const identity=await verifyTeacherReadIdentity(admin,token,env.url);if(!identity)return json({error:'unauthorized'},401);
@@ -25,7 +26,9 @@ export function createTeacherWorkspaceHandler({createAdmin,env,rateBudget=enforc
    const rateDenied=await rateBudget(request,admin,data.user.id,token,rateBudgetRoute);if(rateDenied)return rateDenied;
 
    const dataStarted=Date.now();
-   const r=await admin.rpc('service_teacher_workspace',{p_actor:data.user.id,p_auth:auth,p_assignment:assignmentId,p_cursor:cursor,p_work:workId,p_recent:recent});
+   const r=activity
+    ?await admin.rpc('service_teacher_assignment_activity',{p_actor:data.user.id,p_session:auth})
+    :await admin.rpc('service_teacher_workspace',{p_actor:data.user.id,p_auth:auth,p_assignment:assignmentId,p_cursor:cursor,p_work:workId,p_recent:recent});
    if(r.error){const m=String(r.error.message??'');return json({error:m.includes('workspace_context_unavailable')?'workspace_context_unavailable':m.includes('workspace_request_invalid')||r.error.code==='22P02'||r.error.code==='22007'?'workspace_request_invalid':'workspace_unavailable'},m.includes('workspace_context_unavailable')?403:m.includes('workspace_request_invalid')||['22P02','22007'].includes(r.error.code)?400:503);}
    const dataDuration=Date.now()-dataStarted;
    // The workspace transaction validates the actor/session before reading.

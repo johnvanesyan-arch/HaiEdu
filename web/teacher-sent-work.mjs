@@ -101,6 +101,8 @@ export function mountTeacherSentWork({root,client,actorId,context,isCurrent=()=>
   else if(button.dataset.sentRefresh)void load(button.dataset.sentRefresh);
  };
  root.addEventListener('click',click);
+ const activity=event=>{if(event.detail?.actorId===actorId&&current()&&!detail&&!root.contains(document.activeElement))for(const key of Object.keys(kinds))void load(key);};
+ window.addEventListener('haiedu-assignment-activity',activity);
  if(validScope)for(const key of Object.keys(kinds))void load(key);else invalidate('Ընտրեք հասանելի դասարանն ու բաժինը։');
- return{canLeave,hasUnsaved:()=>detail?.hasUnsaved?.()??false,updateClassName(name){if(current()&&typeof name==='string')$('[data-sent-context]').textContent=contextLabel(name);},dispose(){alive=false;epoch++;disposeDetail();auth.data.subscription.unsubscribe();root.removeEventListener('click',click);pages={};root.removeAttribute('aria-busy');root.replaceChildren();}};
+ return{canLeave,hasUnsaved:()=>detail?.hasUnsaved?.()??false,updateClassName(name){if(current()&&typeof name==='string')$('[data-sent-context]').textContent=contextLabel(name);},dispose(){alive=false;epoch++;disposeDetail();auth.data.subscription.unsubscribe();root.removeEventListener('click',click);window.removeEventListener('haiedu-assignment-activity',activity);pages={};root.removeAttribute('aria-busy');root.replaceChildren();}};
 }

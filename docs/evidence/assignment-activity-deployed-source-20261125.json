@@ -1,0 +1,73 @@
+{
+  "productionReadOnly": true,
+  "functions": [
+    {
+      "slug": "get-student-work",
+      "version": 6,
+      "verifyJwt": true,
+      "files": [
+        {
+          "name": "get-student-work/index.ts",
+          "deployedSha256": "f19dff067ea52ad91b470c93ece2e4910f791dc4fea9f225ea4bbbebba55c17a",
+          "intendedSha256": "f19dff067ea52ad91b470c93ece2e4910f791dc4fea9f225ea4bbbebba55c17a",
+          "matches": true
+        },
+        {
+          "name": "_shared/auth.ts",
+          "deployedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "intendedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "matches": true
+        },
+        {
+          "name": "_shared/student-work-handler.mjs",
+          "deployedSha256": "f7af94060b41a0b6c60756dbb2997441750b08af7b9230ddb460a5fec19aca6e",
+          "intendedSha256": "116d39a1843e29cb3e751d3eac8b8cd96a1da31cdef277dbfa39dccb97bbbdf6",
+          "matches": false
+        },
+        {
+          "name": "_shared/rate-budget.mjs",
+          "deployedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "intendedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "slug": "get-teacher-workspace",
+      "version": 10,
+      "verifyJwt": true,
+      "files": [
+        {
+          "name": "get-teacher-workspace/index.ts",
+          "deployedSha256": "e024284aedd9e2ea7e390046a82d3dd00a5e466768378b83deb6ceee90b76c59",
+          "intendedSha256": "e024284aedd9e2ea7e390046a82d3dd00a5e466768378b83deb6ceee90b76c59",
+          "matches": true
+        },
+        {
+          "name": "_shared/teacher-workspace-handler.mjs",
+          "deployedSha256": "0b80abfee0e01cd97f38f66901ccd44efa50f8514a3f7f40e89007eaa7577b19",
+          "intendedSha256": "1388824e2db46355c9b53ee0daa6003d7427974cd60d7c045838667d8e7fbffb",
+          "matches": false
+        },
+        {
+          "name": "_shared/rate-budget.mjs",
+          "deployedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "intendedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "matches": true
+        },
+        {
+          "name": "_shared/teacher-read-identity.mjs",
+          "deployedSha256": "b575f3c0d46ce76f2bef6bc6662fdfe3b323d7df23e6d632c049ec784572cd63",
+          "intendedSha256": "b575f3c0d46ce76f2bef6bc6662fdfe3b323d7df23e6d632c049ec784572cd63",
+          "matches": true
+        },
+        {
+          "name": "_shared/teacher-workspace-request.mjs",
+          "deployedSha256": "6ecfc92b5d5b7d6ac3e6f3b870a8d2a203a852d49342ae56e02cca3555e2f5cb",
+          "intendedSha256": "6ecfc92b5d5b7d6ac3e6f3b870a8d2a203a852d49342ae56e02cca3555e2f5cb",
+          "matches": true
+        }
+      ]
+    }
+  ]
+}

@@ -9,8 +9,9 @@ export function studentWorkReadAllowed(actor, fn, body) {
 export function studentWorkReadBody(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return false;
   const payload = body.payload;
-  if (Object.keys(body).length !== 2 || body.action !== 'inbox') return false;
+  if (Object.keys(body).length !== 2 || !['inbox','activity'].includes(body.action)) return false;
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return false;
   const keys = Object.keys(payload);
+  if(body.action==='activity')return keys.length===0;
   return keys.length === 0 || (keys.length === 1 && ['current', 'history'].includes(payload.state));
 }

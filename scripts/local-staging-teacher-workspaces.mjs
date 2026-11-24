@@ -137,6 +137,13 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
     }
     for(const s of fixture.schools){
       await signin(account(s,'student'));const record=records.get(s.label);
+      await page.goto(target.frontendOrigin+'/index.html?view=home');
+      await expect(page.locator('[data-activity-counts]')).toContainText('Կատարելու՝ 2');
+      await page.locator('[data-activity-details] summary').click();
+      await page.getByRole('link',{name:record.title,exact:true}).click();
+      await expect(page.getByRole('heading',{name:record.title,exact:true})).toBeVisible();
+      await expect(page.locator('[data-work-filter="todo"]')).toHaveAttribute('aria-pressed','true');
+      check(s.label+' student: real activity summary combines assigned types and its link finds exact source/enrollment');
       await page.goto(learnerHref(s,record.customId));await expect(page.locator('[data-task-text]')).toBeVisible();
       await page.locator('[data-task-text]').fill('Synthetic '+s.label+' response about the fictional reading corner.');
       record.first=await mutation('manage-teacher-task-student-work','submit','[data-task-submit]',{repeatClick:true});
@@ -150,9 +157,17 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
     }
     for(const s of fixture.schools){
       await signin(account(s,'teacher'));await openTeacherNavigation(page,'review');
+      await expect(page.locator('[data-activity-counts]')).toContainText('դասընթացի գրավորներ՝ 1 · ձեր կազմած աշխատանքներ՝ 1');
+      await page.locator('[data-activity-details] summary').click();
+      await page.getByRole('link',{name:records.get(s.label).title,exact:true}).click();
+      await expect(page.locator('[data-tr-feedback]')).toBeVisible();
+      assert.equal(new URL(page.url()).searchParams.get('taskKind'),'custom');
+      assert.equal(new URL(page.url()).searchParams.get('unit'),s.unit);
+      check(s.label+' teacher: shared pending summary includes both types and opens exact custom review directly');
+      await openTeacherNavigation(page,'review');
       await expect(page.locator('[data-today-list] [data-today-open]')).toHaveCount(1);
       await expect(page.locator('[data-today-list]')).not.toContainText(records.get(s.label).title);
-      check(s.label+' teacher: all-class Review contains pending course writing only');
+      check(s.label+' teacher: retained course-writing pane stays scoped; shared summary includes custom submissions');
       await page.goto(teacherHref(s,'sent'));
       await expect(page.getByTestId('sent-custom-item')).toContainText('1 ներկայացրած աշակերտ');
       await page.locator('[data-sent-review=custom]').click();await expect(page).toHaveURL(/taskKind=custom/);

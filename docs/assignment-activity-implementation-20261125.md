@@ -1,0 +1,42 @@
+# Assignment activity and automatic summaries — 25 November 2026
+
+Status: owner-approved implementation, local qualification in progress; not released. The owner approved all three proposals in the [diagnosis](assignment-alerts-and-freshness-audit-20261125.md). That approval covers building the interface and preparing the backend change; it does not record a production deployment or merge approval.
+
+## Resulting behaviour
+
+- Every institutional teacher workspace view has one assignment-activity summary. It counts pending course writing and teacher-created tasks separately and together, across authorized active classes/units. The existing course-only Today/review pane keeps its explicit scope. The new cross-class activity list supplies direct links to the exact course work or custom submission, with its class, assignment, release and unit.
+- The student workspace's Home, Courses and My work views show assigned work and published feedback/correction requests. Links reveal/focus the exact source and enrollment in My work, select its current state and leave opening/submission/downloading to the existing explicit action. This also handles an item's state changing after an alert was read. Unavailable/cancelled work cannot become a new actionable alert.
+- A visible workspace checks a bounded summary every 30 seconds, and on focus/visibility return. Slow reads do not overlap; paired browser events coalesce. Hidden/pagehide views suspend checks. Failures back off up to five minutes, retain a labelled previous snapshot and never become an invented zero. Manual refresh remains available.
+- Newly observed event IDs or an increased actionable count produce a polite in-app announcement. Refreshing the same state does not repeat it. Details do not open automatically above an unfinished editor. State counts are **not unread counts**; no read/unread history or learner content is stored in browser storage. Published feedback can remain available as a state, even after the student has read it.
+- Changed summaries refresh idle teacher lists and the student work list. An open response/review editor, unsaved work, in-flight action or a focused list control is protected. Existing save, submit, recovery, cancellation, feedback publication and history contracts remain in charge. There are no email or push notifications in this slice.
+
+This is shared subject-neutral assignment discovery. It does not change mastery, readiness, scoring, curriculum activation or grades. Text, PDF/DOCX, link, course-writing and material deliveries retain their existing response contracts. Opening assigned reference material still does not mean completing it. Other staff roles acquire no assignment/learner access. Personal-account teachers retain their existing layout and receive an explicit unsupported aggregate rather than fabricated institutional counts.
+
+## Backend and release order
+
+The update adds four service-only functions: two private authorized projections and two public invoker wrappers. It adds no tables and writes no notification, answer or review rows. Actor/session identifiers come only from the existing verified Edge identity. Teacher context checks reuse `private.lock_written_teacher_context`; student projections reuse the three authorized inboxes and recheck the returned contexts/session. Private response text, response files and unpublished feedback are not in the activity response.
+
+Teacher counts include all eligible pending work. The list is capped at the latest twenty entries, with `complete:false` when more exist. It does not reuse the old oldest-first twelve-item course page: the 21-pending-course-work test guards against losing new submissions behind that page. Student source traversal retains the existing twenty-page/1,000-row-per-source bound; `countsComplete:false` marks a lower-bound count separately from a truncated displayed list.
+
+The CLI-generated update ID is `20261124212613_assignment_activity_summary`. Its SQL is in `supabase/updates/sql/`, appended to the hash/catalogue-bound local forward-update plan. The historical baseline, source migrations and operation history remain unchanged. Local catalogue qualification checks existing row preservation and cleanup. Production application is a separate, specifically approved operation; the local bridge does not adopt or deploy to a hosted database.
+
+Only **get-teacher-workspace** and **get-student-work** need new Edge bundles. The shared nested workspace validator is unchanged, so get-teacher-dashboard does not acquire an unrelated request mode or need deployment for this change. Read-only production bundle inspection found versions 10 and 6 respectively, `verify_jwt:true`; every deployed file matches intended source except the one intentionally changed handler in each bundle. The source-comparison receipt contains hashes only. No deployed source or setting was changed.
+
+A later authorized release must apply the reviewed SQL, deploy/read back those two runtimes with JWT verification retained, and only then release the browser build. Verify the new read-only modes and their role/session boundaries before accepting the frontend. Preserve the current production QA pause and address the known CAPTCHA-constrained sign-in preflight before claiming a fresh signed-in production journey. No QA/student password entry, protection bypass or role impersonation is part of this implementation.
+
+## Verification register
+
+- Earlier diagnosis: saved production test submission located using read-only metadata; no response contents read and no production writes.
+- Service tests: full custom assign/private-draft/submit/private-review/return/resubmit/final-review sequence, both-source counts, the 21-course-work capacity boundary, tenant/recipient/session/role denials, personal-account handling, strict HTTP modes and safe exact-work links.
+- Native component checks: visible timer delivery, duplicate announcements, focus/visibility coalescing, hidden/pagehide suspension, disposal and remount, held responses/account change, retry backoff, stale/zero distinction, text/focus preservation, and twelve role/width/text-size layout combinations.
+- Existing consumer checks: Home/Today, student My work and exact alert targeting, scoped Review, Sent, assignment workspace/routes, student workspace and written-work recovery/publication flows. Final counts and connected local-provider evidence will be appended after those checks complete.
+- The initial unit run caught missing QA trigger paths; they were added. The initial native runs caught an uncapped synthetic textarea in the new harness and a missing alert-read reply in the existing written-work fixture. Those fixture/trigger corrections are recorded separately from application defects. The new component title also uses a compact wrapping scale.
+- Production acceptance request guards allow only the exact new read shape. Existing reviewed-main, fixture, mutation, isolation and cleanup boundaries remain intact. No production QA workflow was dispatched for this implementation.
+
+Local `npm test` passes **1,939/1,939**, with no failures, skips or cancellations. The six new native component checks, nine retained Today checks, seventy affected consumer cases (with the written-work fixture rerun passing all eleven) and 102 assignment/navigation/student-workspace cases pass within their isolated scopes. The new role HTTP check also passes after the explicit school-admin denials were added. Teacher bundle parity, browser assets/archive parity and production QA trigger coverage pass. Browser build: `e1b5d741dda3e55245ef59930ef8b1282298ae8271750f6ffd3d787067f1ff46` (29 pages, 139 current assets).
+
+The HTTP activity regression deliberately run against original main `809df85d` fails as expected: the old handler rejects `{activity:true}` with HTTP 400. That control demonstrates that deploying only the new browser code cannot qualify the feature. The earlier diagnostic browser test separately reproduces the original manual-refresh behaviour; an absent new widget is not called a live browser qualification.
+
+The connected local-provider rehearsal and exact-head CI gates are still being completed at this checkpoint. This record is not a passing release receipt. [Read-only deployed bundle comparison](evidence/assignment-activity-deployed-source-20261125.json) · [Owned-local catalogue and row preservation](evidence/assignment-activity-update-catalogue-20261125.json).
+
+Owner usability acceptance: not given.

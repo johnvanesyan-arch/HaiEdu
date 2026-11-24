@@ -1,6 +1,8 @@
 # Assignment visibility, alerts and freshness — 25 November 2026
 
-Status: diagnosis complete; the proposed interface/service changes below are awaiting owner approval. No application fix, production write or fresh signed-in browser acceptance is claimed.
+Follow-up: the owner approved all three proposals. [Implementation and qualification](assignment-activity-implementation-20261125.md) are on a separate local implementation branch; nothing is live. The remainder preserves the original diagnosis/proposal checkpoint.
+
+Historical status: diagnosis complete; the proposed interface/service changes below were awaiting owner approval. No application fix, production write or fresh signed-in browser acceptance was claimed by that checkpoint.
 
 ## The reported submission is saved
 

@@ -16,6 +16,7 @@ export const installTeacherPerformanceFixture = ({archives,initialFailure,analyt
     if(state.holds.includes(key))await new Promise(resolve=>(state.resolvers[key]??=[]).push(resolve));
     if(state.denied.includes(key))return {data:{error:'assignment_forbidden'},error:new Error('Synthetic authorization denial')};
     if(state.fail.includes(key))return {error:new Error('Synthetic read unavailable')};
+    if(fn==='get-teacher-workspace'&&body.activity)return {data:{version:'assignment-activity-v1',role:'teacher',supported:true,snapshotAt:new Date().toISOString(),counts:{course:0,custom:0},countsComplete:true,items:[],complete:true}};
     if(fn==='get-teacher-workspace')return {data:{version:'teacher-workspace-v1',snapshotAt:new Date().toISOString(),pendingCount:0,queue:[],cards:[],classCount:2,coverage:'active_writable_school_contexts'}};
     if(fn==='get-teacher-dashboard'){
       const result={teacher:{id:actor,displayName:'Ուսուցիչ'},institutionalTeacher,institutionalOptions:[],totals:{students:null,studentsNeedingSupport:null},...(!institutionalTeacher?{skills:state.analytics?.skills??[]}: {})};

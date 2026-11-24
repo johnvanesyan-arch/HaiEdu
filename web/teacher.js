@@ -6,6 +6,7 @@ import { signOutAccount } from './account-signout.mjs';
 import { teacherDate, teacherDateTime } from './teacher-dates.mjs';
 import { mountTeacherClassWorkspace } from './teacher-class-workspace.mjs';
 import { mountTeacherLibrary } from './teacher-library-workspace.mjs';
+import {mountAssignmentActivity} from './assignment-activity.mjs';
 import {mountTeacherReview,mountTeacherToday,todayRequest,rememberTeacherClass,clearTeacherRecent,subjectArtwork,renderArchive,mountWrittenWork,assessmentResultMarkup,assessmentScopeMarkup,contractMarkup,skillAttentionBand,skillMatrixCell,skillEvidenceMarkup,schoolCheckResultMarkup,schoolCheckStatus,schoolAttemptMarkup,schoolSkillCardsMarkup,supportEvidence,supportFlag,answeredBeforeCheck,schoolNextStep,activeWorkProgress,recentAccuracySummary,SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,roleDestination,createClient} from "./teacher-dependencies.bundle.mjs";
 
 // A delayed async head entry must not start a second read after SDK startup.
@@ -20,6 +21,8 @@ const drawerFocus = createModalFocus({
 });
 
 let dashboard = null;
+let assignmentActivity=null;
+let assignmentActivitySignature=null;
 let disposeToday=()=>{};
 let disposeReview=()=>{};
 let disposeAssignments=()=>{};
@@ -360,6 +363,7 @@ async function signOut() {
 }
 
 function showDashboardReadFailure(message) {
+  assignmentActivity?.dispose();assignmentActivity=null;assignmentActivitySignature=null;
   clearDetail(); dashboard=null;
   $("teacherLoading")?.classList.add("hidden");
   const verified=Boolean(verifiedTeacherActor&&verifiedTeacherActor===actorId);
@@ -470,6 +474,18 @@ async function readTeacherDashboard(sessionOverride = null) {
   $("dashboardPanel").classList.remove("hidden");
   $("signOutBtn").classList.remove("hidden");
   const institutional = data.institutionalTeacher === true;
+  if(assignmentActivity&&(!institutional||!assignmentActivity.active)){assignmentActivity.dispose();assignmentActivity=null;assignmentActivitySignature=null;}
+  if(institutional&&!assignmentActivity){
+    const activityActor=actorId;
+    assignmentActivity=mountAssignmentActivity({root:$("teacherAssignmentActivity"),client:supabase,actorId:activityActor,role:'teacher',
+      isCurrent:()=>actorId===activityActor&&dashboard?.institutionalTeacher===true&&!$("dashboardPanel").classList.contains('hidden'),
+      onUpdate:activity=>{
+        const signature=JSON.stringify([activity.counts,activity.items.map(i=>i.eventId)]);
+        const changed=assignmentActivitySignature!==null&&assignmentActivitySignature!==signature;
+        assignmentActivitySignature=signature;
+        if(changed)window.dispatchEvent(new CustomEvent('haiedu-assignment-activity',{detail:{actorId:activityActor,role:'teacher'}}));
+      }});
+  }
   renderInstitutionalClassCreator(data, institutional);
 
   const displayName = data.teacher?.displayName || "Ուսուցիչ";
@@ -1714,6 +1730,7 @@ function bootstrapTeacherDashboard(session) {
 supabase.auth.onAuthStateChange((event, session) => {
   teacherAuthGeneration++;
   if (event === "SIGNED_OUT" || !session || (actorId && actorId!==session.user?.id)) {
+    assignmentActivity?.dispose();assignmentActivity=null;assignmentActivitySignature=null;
     window.__haieduTeacherHomeStartup?.cancel();
     const switched=actorId && session?.user?.id && actorId!==session.user.id;
     clearTeacherRecent(actorId);
