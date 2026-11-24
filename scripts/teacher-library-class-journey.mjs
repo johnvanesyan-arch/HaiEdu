@@ -160,7 +160,8 @@ export async function runTeacherLibraryClassExtensions({page,fixture,target,chec
     assert.equal(diagnostics.filter(d=>d.pageError||d.status>=500).length,0,'Library/class script or service failure');
   }catch(error){
     await page.screenshot({path:path.join(fixture.screenshotDir,'library-class-failure.png'),fullPage:true}).catch(()=>{});
-    let message=String(error.stack??error)+' '+JSON.stringify(diagnostics.slice(-50));
+    const failures=diagnostics.filter(d=>d.pageError||d.status>=500);
+    let message=String(error.stack??error)+' '+JSON.stringify({firstFailures:failures.slice(0,8),recent:diagnostics.slice(-20)});
     for(const secret of [...fixture.accounts.flatMap(a=>[a.email,a.password]),fixture.anonKey].filter(Boolean))message=message.replaceAll(secret,'[local-secret]');
     throw Error(message);
   }

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "scope": "assignment-activity-ci-failure-follow-up",
+  "productionTouched": false,
+  "rejectedRun": {
+    "id": 45506660726,
+    "headSha": "8e95a09fa842b4a1678e1b7de2494b4bf1ff9e02",
+    "accepted": false,
+    "codeChecks": {
+      "passed": 1942,
+      "failed": 0
+    },
+    "browser": {
+      "conclusion": "cancelled",
+      "lastCompletedCase": 621,
+      "priorFixtureFailure": "onAuthStateChange mock returned an array length; disposal expected the actual SDK subscription handle"
+    },
+    "providerFailure": "Resource/Library/class final assertion saw one earlier script/service error, omitted by the old tail-only diagnostic; cause unconfirmed",
+    "releaseAggregate": "failure"
+  },
+  "localNativeSuite": {
+    "passed": 988,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 883876.038275,
+    "browser": "System Chromium with Playwright; isolated adapters/SQL fixtures, not hosted acceptance",
+    "logSha256": "4b825a559c1be0fed29978dc1ae9bed2dd51458e714c64b0f0ce729632e12301"
+  },
+  "fixtureSha256": {
+    "tests/browser/learning-context.browser.test.mjs": "4e445872835ef685c21d09fb41d485df236a51a87587bc4966d5dd2737f3ab18",
+    "tests/browser/student-workspace.browser.test.mjs": "d99eab8baa32857b2920dc02c801045e2b5935e80970841afe9a4763305b531b",
+    "tests/browser/teacher-startup.browser.test.mjs": "08402da5ad8b27619773a99a91c292fb2060cb9c991d71221e4a026d8b201b58"
+  },
+  "ciCorrection": {
+    "jobTimeoutMinutes": 30,
+    "fileConcurrency": 2,
+    "testsRemoved": 0,
+    "assertionsRelaxed": false,
+    "perTestTimeoutsChanged": false
+  },
+  "remainingGate": "Diagnose/qualify the isolated resource journey, then fresh full exact-head CI."
+}

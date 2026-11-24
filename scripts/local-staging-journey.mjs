@@ -112,7 +112,13 @@ try {
     if(url.origin===target.backendOrigin){
       let mode;
       if(url.pathname.startsWith('/functions/v1/'))try{const body=response.request().postDataJSON();mode=body?.activity===true?'activity':typeof body?.action==='string'&&/^[a-z_]{1,40}$/.test(body.action)?body.action:undefined;}catch{}
-      diagnostics.push({path:url.pathname,status:response.status(),...(mode?{mode}:{})});
+      const entry={path:url.pathname,status:response.status(),...(mode?{mode}:{})};
+      diagnostics.push(entry);
+      if(entry.status>=500&&/^\/functions\/v1\/[a-z][a-z0-9-]{1,80}$/.test(entry.path)&&diagnostics.filter(d=>d.status>=500).length<=8){
+        // Report the fixed service path/status/mode immediately. Never log
+        // response text, request bodies, headers, queries or credentials.
+        console.log('LOCAL_SERVICE_FAILURE '+JSON.stringify(entry));
+      }
     }
   });
   };

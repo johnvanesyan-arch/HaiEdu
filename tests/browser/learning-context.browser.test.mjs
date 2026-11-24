@@ -8,7 +8,8 @@ async function teacherFixture(t,{history=false}={}) {
   window.__teacherPending=[];window.__teacherListeners=[];
   const units=[1,2].map(n=>({assignmentId:'assignment-a',curriculumReleaseId:'release-a',unitId:'unit-'+n,unitSequence:n,unitTitleHy:'Գլուխ '+n,releaseNumber:1}));
   const dashboard=()=>({teacher:{id:'teacher-a',displayName:'Fixture teacher'},institutionalTeacher:true,institutionalOptions:[],totals:{classes:2,students:0,studentsNeedingSupport:0},classes:['a','b'].map(key=>({id:'class-'+key,name:'Դասարան '+key,isActive:!history,schoolId:'school-a',assignmentId:'assignment-'+key,academicYear:'2026',gradeNumber:8,schoolName:'Դպրոց',subjectName:'Առարկա',studentCount:0,students:[],skills:[],unitOptions:units,selectedUnit:units[0],analyticsAvailable:true}))});
-  window.__client={auth:{getSession:async()=>({data:{session:{user:{id:'teacher-a'}}}}),onAuthStateChange:fn=>window.__teacherListeners.push(fn)},from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:{role:'teacher',account_status:'active'}})})})}),functions:{invoke:async(name,{body})=>{
+  window.__client={auth:{getSession:async()=>({data:{session:{user:{id:'teacher-a'}}}}),onAuthStateChange:fn=>{window.__teacherListeners.push(fn);return{data:{subscription:{unsubscribe(){const i=window.__teacherListeners.indexOf(fn);if(i>=0)window.__teacherListeners.splice(i,1);}}}};}},from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:{role:'teacher',account_status:'active'}})})})}),functions:{invoke:async(name,{body})=>{
+   if(name==='get-teacher-workspace'&&body?.activity===true&&Object.keys(body).length===1)return{data:{version:'assignment-activity-v1',role:'teacher',supported:true,snapshotAt:new Date().toISOString(),counts:{course:0,custom:0},countsComplete:true,complete:true,items:[]}};
    if(name==='get-teacher-dashboard'){
     if(body.selection?.unitId==='unit-2')return await new Promise(resolve=>window.__teacherPending.push(()=>{const d=dashboard();d.classes[0].selectedUnit=d.classes[0].unitOptions[1];resolve({data:d});}));
     return {data:dashboard()};
@@ -46,7 +47,7 @@ test('teacher sign-out invalidates a pending chapter response and clears the evi
  const {page,errors}=await teacherFixture(t);
  await page.locator('#teacherUnitFilter').selectOption('release-a:unit-2');
  await page.waitForFunction(()=>window.__teacherPending.length===1);
- await page.evaluate(()=>{document.getElementById('studentDrawerContent').textContent='Private evidence';document.getElementById('studentDrawer').classList.remove('hidden');window.__teacherListeners.forEach(fn=>fn('SIGNED_OUT',null));});
+  await page.evaluate(()=>{document.getElementById('studentDrawerContent').textContent='Private evidence';document.getElementById('studentDrawer').classList.remove('hidden');[...window.__teacherListeners].forEach(fn=>fn('SIGNED_OUT',null));});
  await page.evaluate(()=>window.__teacherPending.shift()());await page.waitForTimeout(60);
  assert.equal(await page.locator('#dashboardPanel').isVisible(),false);
  assert.equal(await page.locator('#studentDrawer').isVisible(),false);
@@ -81,7 +82,7 @@ async function fixture(t,{holdFirst=false,player=false,retired=false,completeAft
  await page.addInitScript(({contexts,holdFirst,player,retired,completeAfterAnswer,id})=>{
   window.__requests=[];window.__pending=[];window.__listeners=[];
   const dashboard=(unit)=>({dashboardVersion:'v1',practiceAccess:{unlocked:true},baseline:{correct:0,answered:5,percent:0},skills:[{id:contexts[0].subjectProgramId,code:'S',nameHy:'Հմտություն',ready:true}],history:[],modes:Object.fromEntries(['diagnostic','practice','mastery_check','chapter_review'].map(mode=>[mode,{status:'configured',questions:unit===contexts[0].unitId?5:9,hintsAllowed:mode==='practice'||mode==='chapter_review',minimumPercent:mode==='mastery_check'?70:null,minimumCorrectBySkill:{[contexts[0].subjectProgramId]:1}}]))});
-  window.__client={auth:{getSession:async()=>({data:{session:{user:{id}}}}),onAuthStateChange:fn=>window.__listeners.push(fn)},functions:{invoke:async(name,{body})=>{
+  window.__client={auth:{getSession:async()=>({data:{session:{user:{id}}}}),onAuthStateChange:fn=>{window.__listeners.push(fn);return{data:{subscription:{unsubscribe(){const i=window.__listeners.indexOf(fn);if(i>=0)window.__listeners.splice(i,1);}}}};}},functions:{invoke:async(name,{body})=>{
     window.__requests.push({name,body});
     if(name==='get-student-classes')return{data:{contexts,navigationVersion:'v1'}};
     if(name==='get-student-dashboard'){

@@ -9,6 +9,9 @@ coverage/
 .supabase/
 dist/
 dist-web/
+# Generated browser verification output; never product source.
+/dist-web-security/
+/artifacts/
 playwright/.auth/
 playwright-report/
 test-results/
