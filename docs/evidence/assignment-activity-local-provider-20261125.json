@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "scope": "assignment-activity-owned-local-qualification",
+  "passed": true,
+  "sourceCommit": "d6502dec0b4234739241806db0715a18c300f9c2",
+  "workingTreeCleanAtStart": true,
+  "finishedAt": "2026-11-24T22:47:41.494559+00:00",
+  "finishedAtYerevan": "2026-11-25T02:47:41.494559+04:00",
+  "receiptSha256": "e7dd461404facf427ddc77cdf6147fe50d6efaa4d1cee3162ecf311d4decbbbb",
+  "productionTouched": false,
+  "hostedTestTouched": false,
+  "applicationBuildId": "292aca28785ea931fcb9e88b7d147ae542f1c1fe31ca7c52ae52614ae1ed91fc",
+  "localReconfiguredBuildId": "4f15fe302850d41bd1952857cd5348b4c7b8a4ad46b0b4b60619de875b0d35df",
+  "actualSignedInAccounts": 6,
+  "fixtureAccounts": 8,
+  "schools": 2,
+  "subjects": 2,
+  "checks": [
+    "owned target identity and separate browser build verified before sign-in",
+    "A teacher: native Assignments draft save/reload, repeated-click selected send, exact retry, Sent and foreign-context refusal",
+    "A paired sessions: already-open student discovers new course/custom assignments automatically and follows the exact assigned item",
+    "A teacher: native Assign course delivery; independently loaded course/custom Sent groups",
+    "B teacher: native Assignments draft save/reload, repeated-click selected send, exact retry, Sent and foreign-context refusal",
+    "B paired sessions: already-open student discovers new course/custom assignments automatically and follows the exact assigned item",
+    "B teacher: native Assign course delivery; independently loaded course/custom Sent groups",
+    "A unselected classmate: task absent, own/spoofed enrollment refused, direct private draft table refused",
+    "B unselected classmate: task absent, own/spoofed enrollment refused, direct private draft table refused",
+    "A student: real activity summary combines assigned types and its link finds exact source/enrollment",
+    "A paired sessions: already-open teacher discovers other-context submissions automatically and links to exact current answer",
+    "A student: native custom/course submissions, repeated click/exact retry produce one submission; foreign task refused",
+    "B student: real activity summary combines assigned types and its link finds exact source/enrollment",
+    "B paired sessions: already-open teacher discovers other-context submissions automatically and links to exact current answer",
+    "B student: native custom/course submissions, repeated click/exact retry produce one submission; foreign task refused",
+    "A teacher: shared pending summary includes both types and opens exact custom review directly",
+    "A teacher: retained course-writing pane stays scoped; shared summary includes custom submissions",
+    "A teacher: Sent-to-scoped custom Review, return publication/exact retry and returned filter",
+    "A teacher: Sent-to-scoped course Review and native return for revision",
+    "B teacher: shared pending summary includes both types and opens exact custom review directly",
+    "B teacher: retained course-writing pane stays scoped; shared summary includes custom submissions",
+    "B teacher: Sent-to-scoped custom Review, return publication/exact retry and returned filter",
+    "B teacher: Sent-to-scoped course Review and native return for revision",
+    "A student: same returned item retains original answer/feedback and saves private revision",
+    "B student: same returned item retains original answer/feedback and saves private revision",
+    "A teacher: saved student revision remains private and original submission is immutable",
+    "B teacher: saved student revision remains private and original submission is immutable",
+    "A student: reload restores revision, resubmit creates second immutable answer; duplicate/late retries preserve latest work",
+    "B student: reload restores revision, resubmit creates second immutable answer; duplicate/late retries preserve latest work",
+    "A teacher: same delivery has two versions but one submitted student; final feedback saved privately",
+    "B teacher: same delivery has two versions but one submitted student; final feedback saved privately",
+    "A student: teacher final draft absent from page/API and direct PostgREST access refused",
+    "B student: teacher final draft absent from page/API and direct PostgREST access refused",
+    "A paired sessions: already-open student discovers published feedback automatically and its link finds the reviewed item",
+    "A teacher: saved final feedback publishes once, late return retry does not undo Reviewed, old submission locked",
+    "B paired sessions: already-open student discovers published feedback automatically and its link finds the reviewed item",
+    "B teacher: saved final feedback publishes once, late return retry does not undo Reviewed, old submission locked",
+    "A student: same Reviewed item shows published final feedback, immutable original/correction/revision history; course return preserved",
+    "B student: same Reviewed item shows published final feedback, immutable original/correction/revision history; course return preserved"
+  ],
+  "browserShutdownVerified": true,
+  "browserNetworkRefusals": 0,
+  "teacherWorkspaceDatabaseCounts": {
+    "auth.sessions": 0,
+    "teacher_task_drafts": 2,
+    "teacher_task_deliveries": 2,
+    "teacher_task_delivery_recipients": 2,
+    "teacher_task_student_work": 2,
+    "teacher_task_submissions": 4,
+    "teacher_task_review_drafts": 4,
+    "teacher_task_reviews": 4,
+    "teacher_task_work_events": 8,
+    "writing_assignments": 2,
+    "written_work": 2,
+    "written_submissions": 2,
+    "written_reviews": 2,
+    "learning_sessions": 0,
+    "attempts": 0,
+    "private.actor_rate_buckets": 0
+  },
+  "allTestSessionsClosed": true,
+  "ownedCleanupVerified": true,
+  "startupAndCleanup": [
+    {
+      "status": "complete",
+      "failure": null,
+      "cleanup": {
+        "network": "removed",
+        "database": "removed",
+        "mail": "removed",
+        "auth": "removed",
+        "storage": "removed",
+        "rest": "removed",
+        "runtime": "removed"
+      },
+      "cleanupFailures": []
+    }
+  ],
+  "rateBudgetCountersCreated": 0,
+  "learningSessionsCreated": 0,
+  "assessmentAttemptsCreated": 0,
+  "forwardUpdates": {
+    "applied": [
+      "20261116201934_bf22_client_failure_reports",
+      "20261124212613_assignment_activity_summary"
+    ],
+    "alreadyApplied": 0,
+    "catalogueSha256": "8aa0464d611eb4edc24dc3e3440d7c98ca307582571e4b6157bb5d71ee2080f2"
+  },
+  "edgeImage": "public.ecr.aws/supabase/edge-runtime:v1.78.1@sha256:362e9177660ae4d3affb6978480cc6161a8ea0764f1c2c7f738348eda1c3fbf2",
+  "componentImages": {
+    "auth": "supabase/gotrue:v2.197.0@sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b",
+    "rest": "public.ecr.aws/supabase/postgrest:v16.5@sha256:1347d7552b88f17832912c06afbf7c43209af6eeeb60834b04aae12c9bd9d5cc",
+    "storage": "public.ecr.aws/supabase/storage-api:v1.90.1@sha256:b2a04ca607b6cfdeafc47f5fa8cc22fc386d40cc25e7f11bbfda65954f3ae949",
+    "mail": "axllent/mailpit:v1.27.7@sha256:cae83a33cd9b9598e4acb210be673dda7e741d5271ed4045310ab456950a136a",
+    "database": "haiedu-bf16-cron-fixture:7db0a355134f5027"
+  },
+  "affectedLocalBundles": [
+    {
+      "name": "get-student-work",
+      "sha256": "9ee916b0fab13e5ce8612a347c2e9ab60842bc0532cf1ab10b20c5fe0394866a"
+    },
+    {
+      "name": "get-teacher-workspace",
+      "sha256": "d3b53fc3aa487810ca8d4fd59038db65e0476e5b2877c5d102ac3dce0d35ab69"
+    }
+  ],
+  "runnerSources": {
+    "scripts/local-staging-browser-network.mjs": "54b581714ad1894d46957d65a2754bf749607096ec81b1810dc9b4f32aa728b5",
+    "scripts/local-staging-journey.mjs": "cd3e167bc69f8b57875d635097df6584110fd9156765d977326af40703e8b8bf",
+    "tests/fixtures/staging_stack.py": "4975ff60220a5aea7205f45f8122651e87b72781fab2e968dba28a7b548c53ec",
+    "tests/fixtures/staging-gateway.ts": "848a55310110087f2dc5cc767be8e2b612403419d6e1979825163c0709380151",
+    "scripts/local-staging-teacher-workspaces.mjs": "241059b7b81dffcbe2f92562c5e7bafd27b71eac258a01644c2a83c6621c6ac1"
+  },
+  "retainedFailedRuns": [
+    {
+      "sourceCommit": "8d6394d9675dcc5a83f8eaca51e9ad62089c4bd2",
+      "passed": false,
+      "receiptSha256": "f44effa1d5c106ac12d9b3c62ff9b0ed3b8eb918400cddb573e2cb85e64d50d3",
+      "reason": "Two final service/script failures; original failing requests omitted by the old diagnostic; runtime log independently records retirement."
+    },
+    {
+      "sourceCommit": "880f27d4de3562c8b06c6bfd2703108a3407ee01",
+      "passed": false,
+      "receiptSha256": "519befeed6cef65985129d39c803f293d5e4abc175295f114efdfbb872527abe",
+      "reason": "Cached local worker handle unavailable; dashboard 502 and reporter 503."
+    },
+    {
+      "sourceCommit": "4a7f64469bab967f568d1f21131325d8ba4151a2",
+      "passed": false,
+      "receiptSha256": "9602085d39c50aa87d7bc41bd87ab6843d6b319bfdfaff931e7f5031d95831e9",
+      "reason": "All application assertions completed, but three local frontend fetches reset; cause unconfirmed. Independent final SQL checks not reached."
+    }
+  ],
+  "jsonPayloadMeasurement": {
+    "scope": "Separate synthetic SQL projection, one actionable item; JSON body only, no headers/compression or production/concurrency claim",
+    "teacherEmptyBytes": 197,
+    "teacherOneItemBytes": 735,
+    "studentOneItemBytes": 755,
+    "visibleIntervalSeconds": 30,
+    "hiddenAutomaticChecksPerMinute": 0,
+    "bodyBytesPerVisibleHourAtOneItem": {
+      "teacher": 88200,
+      "student": 90600
+    },
+    "focusAndManualReadsAdditional": true
+  },
+  "boundary": "Actual local Auth, Edge, PostgREST and PostgreSQL with synthetic text tasks and course writing in two schools. Separate teacher/student contexts observe assignment, submission and published-feedback changes without manual refresh. One-shot local workers qualify function, not warm reuse or capacity. This run does not exercise document/link storage, production CAPTCHA, hosted accounts or live release."
+}
