@@ -8,11 +8,16 @@ const origin='https://assignment-activity.test';
 async function surface(t,{role='teacher',f=null}={}){
  const bc=await browser.newContext({viewport:{width:1280,height:1000}});t.after(()=>bc.close());
  const page=await bc.newPage(),errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));
- await page.clock.install();
+ // Pause before loading the document so request-duration wall time cannot
+ // move an asserted retry boundary while the test advances the native clock.
+ await page.clock.install({time:new Date('2026-11-25T00:00:00Z')});
+ await page.clock.pauseAt(new Date('2026-11-25T00:01:00Z'));
  await page.addInitScript(({role,actor})=>{
   let actorNow=actor;const listeners=[];
-  window.__activity={role,actor,hold:false,pending:[],fail:false,updates:[],release(){this.hold=false;this.pending.splice(0).forEach(fn=>fn());},switch(){actorNow='71000000-0000-4000-8000-000000000999';listeners.forEach(fn=>fn('SIGNED_IN',{user:{id:actorNow}}));}};
+  window.__activity={role,actor,hold:false,pending:[],fail:false,calls:[],updates:[],release(){this.hold=false;this.pending.splice(0).forEach(fn=>fn());},switch(){actorNow='71000000-0000-4000-8000-000000000999';listeners.forEach(fn=>fn('SIGNED_IN',{user:{id:actorNow}}));}};
   window.__client={auth:{getSession:async()=>({data:{session:{user:{id:actorNow}}}}),onAuthStateChange(fn){listeners.push(fn);return{data:{subscription:{unsubscribe(){const n=listeners.indexOf(fn);if(n>=0)listeners.splice(n,1);}}}};}},functions:{async invoke(service,{body}){
+   window.__activity.calls.push({service,body});
+   if(window.__activity.fail==='limited')return{data:{error:'rate_limit_exceeded'},error:{context:new Response(JSON.stringify({error:'rate_limit_exceeded'}),{status:429,headers:{'retry-after':'90'}})}};
    if(window.__activity.fail)return{data:{error:'service_unavailable'},error:{}};
    const response=await fetch('/rpc',{method:'POST',body:JSON.stringify({service,body})});const data=await response.json();
    if(window.__activity.hold)await new Promise(resolve=>window.__activity.pending.push(resolve));
@@ -85,6 +90,19 @@ test('failed refresh keeps a labelled previous snapshot and backs off; a confirm
  const count=requests.length;await p.clock.fastForward(30000);assert.equal(requests.length,count,'No API attempt during the doubled backoff');
  await p.evaluate(()=>window.__activity.fail=false);await p.clock.fastForward(30000);
  await expect(p.locator('[data-activity-status]')).toHaveText('');assert.equal(requests.length,count+1);await expect(p.locator('[data-activity-counts]')).toContainText('0 աշխատանք');assert.deepEqual(errors,[]);
+});
+
+test('focus and visibility do not bypass the provider retry-after deadline',async t=>{
+ const {page:p,errors}=await surface(t);
+ await p.evaluate(()=>window.__activity.fail='limited');await p.clock.fastForward(30000);
+ await expect(p.locator('[data-activity-status]')).toContainText('90 վայրկյան');
+ assert.equal(await p.evaluate(()=>window.__activity.calls.length),2);
+ await p.evaluate(()=>window.__activity.fail=false);await p.clock.fastForward(1001);
+ await p.evaluate(()=>{for(let n=0;n<10;n++){window.dispatchEvent(new Event('focus'));document.dispatchEvent(new Event('visibilitychange'));}});
+ assert.equal(await p.evaluate(()=>window.__activity.calls.length),2,'Returning to the page cannot skip a known cooldown');
+ await p.clock.fastForward(88998);assert.equal(await p.evaluate(()=>window.__activity.calls.length),2);
+ await p.clock.fastForward(1);await expect(p.locator('[data-activity-status]')).toHaveText('');
+ assert.equal(await p.evaluate(()=>window.__activity.calls.length),3);assert.deepEqual(errors,[]);
 });
 
 for(const role of ['teacher','student'])test(`activity is readable at phone/tablet/desktop and 200% text for ${role}`,async t=>{
