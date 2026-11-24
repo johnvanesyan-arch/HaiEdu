@@ -81,7 +81,7 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
     }
     assert.equal(await page.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('sb-')&&k.endsWith('-auth-token'))),false);
   }
-  const screenshot=name=>page.screenshot({path:path.join(fixture.screenshotDir,name+'.png'),fullPage:true});
+  const screenshot=(name,actorPage=page)=>actorPage.screenshot({path:path.join(fixture.screenshotDir,name+'.png'),fullPage:true});
   async function nativeView(s,view){
     await openTeacherNavigation(page,view);
     const picker=page.locator('[data-review-class]:visible');
@@ -94,6 +94,8 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
   try{
     for(const s of fixture.schools){
       await signin(account(s,'teacher'));
+      const observer=await openCompanion();await enter(account(s,'student'),observer.page);
+      await expect(observer.page.locator('[data-activity-counts]')).toContainText('Կատարելու՝ 0');
       await nativeView(s,'tasks');await expect(page.locator('[data-drafts-new]')).toBeVisible();
       await expect(page.locator('[data-review-context]')).toContainText('Synthetic class '+s.label);
       await page.locator('[data-drafts-new]').click();
@@ -125,6 +127,15 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
       await nativeView(s,'sent');await expect(page.getByTestId('sent-course-item')).toHaveCount(1);await expect(page.getByTestId('sent-custom-item')).toHaveCount(1);
       await expect(page.getByTestId('sent-material-item')).toHaveCount(0);
       if(s.label==='A')await screenshot('A-teacher-sent-two-work-types');
+      await observer.page.bringToFront();
+      await expect(observer.page.locator('[data-activity-counts]')).toContainText('Կատարելու՝ 2',{timeout:40000});
+      await observer.page.locator('[data-activity-details] summary').click();
+      if(s.label==='A')await screenshot('A-student-new-assignments-activity',observer.page);
+      await observer.page.getByRole('link',{name:title,exact:true}).click();
+      await expect(observer.page.getByRole('heading',{name:title,exact:true})).toBeVisible();
+      check(s.label+' paired sessions: already-open student discovers new course/custom assignments automatically and follows the exact assigned item');
+      await observer.page.getByRole('button',{name:'Դուրս գալ',exact:true}).click();
+      await expect(observer.page.locator('#publicEntry')).toBeVisible();await observer.close();
       check(s.label+' teacher: native Assign course delivery; independently loaded course/custom Sent groups');await signout();
     }
     for(const s of fixture.schools){
@@ -161,6 +172,7 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
       await observer.page.bringToFront();
       await expect(observer.page.locator('[data-activity-counts]')).toContainText('դասընթացի գրավորներ՝ 1 · ձեր կազմած աշխատանքներ՝ 1',{timeout:40000});
       await observer.page.locator('[data-activity-details] summary').click();
+      if(s.label==='A')await screenshot('A-teacher-new-submissions-activity',observer.page);
       await observer.page.getByRole('link',{name:record.title,exact:true}).click();
       await expect(observer.page.locator('[data-tr-body]')).toContainText(record.first.payload.content.text);
       check(s.label+' paired sessions: already-open teacher discovers other-context submissions automatically and links to exact current answer');
@@ -270,6 +282,7 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
       await observer.page.bringToFront();
       await expect(observer.page.locator('[data-activity-counts]')).toContainText('ուսուցչի արձագանքը՝ 2',{timeout:40000});
       await observer.page.locator('[data-activity-details] summary').click();
+      if(s.label==='A')await screenshot('A-student-published-feedback-activity',observer.page);
       await observer.page.getByRole('link',{name:record.title,exact:true}).click();
       await expect(observer.page.locator('[data-work-filter="returned"]')).toHaveAttribute('aria-pressed','true');
       await expect(observer.page.getByRole('heading',{name:record.title,exact:true})).toBeVisible();
