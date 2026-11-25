@@ -80,5 +80,42 @@
     "controlRequestCount": 512,
     "correctedFixtureConnectedChecks": 95,
     "fixturePolicy": "per_request"
+  },
+  "dashboardTimeoutFollowUp": {
+    "rejectedRun": {
+      "id": 45521447120,
+      "headSha": "f40504fb0cd35723035a2251721220d3096171ab",
+      "attempt": 2,
+      "accepted": false,
+      "codeChecksPassed": 1943,
+      "browserChecksPassed": 988,
+      "pinnedRuntimeProtocolControl": "success",
+      "joinedLearning": "success",
+      "joinedMastery": "success",
+      "failure": "Dashboard step exceeded ten minutes after A teacher service-read success; exact stalled operation was not logged. Earlier attempt failed provider storage startup before application checks."
+    },
+    "cause": "unconfirmed; not waived by a local pass",
+    "localRechecks": {
+      "exactF405SystemChromium": {
+        "checks": 28,
+        "passed": true,
+        "workingTreeClean": true,
+        "resultSha256": "2160ff064ecc930fe79be7c8d80ae9dd0f1a96938a25f82380468766a7dfc02e"
+      },
+      "ciChromiumWithTemporaryStageLogging": {
+        "checks": 28,
+        "passed": true,
+        "workingTreeClean": false,
+        "scope": "Diagnostic run only; same application source and Chromium 153.0.8010.12"
+      }
+    },
+    "controlCorrection": "Delay a POST dashboard response, skipping activity metadata on the same endpoint; bound fetch/delivery and failure screenshots, retain role/stage diagnostics and all failures. No application change, mutation retry, assertion waiver or CI budget increase.",
+    "isolatedNativeControls": {
+      "passed": 11,
+      "failed": 0,
+      "previousSelectionNegativeControl": "Removing the activity exclusion fails the explicit activity-must-not-satisfy-dashboard assertion; cleanup failure remains reported too.",
+      "logSha256": "710ad66a72715a74e9fe083d48e2af3e34e17054d7def20c99b4f1ab9bba812d",
+      "negativeLogSha256": "6b8609b8c4fe7d971e0de3bc7f05b7e3c5741a209c3930b04b2d56b2a42d9d3b"
+    }
   }
 }

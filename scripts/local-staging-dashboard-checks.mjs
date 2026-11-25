@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {expect} from '@playwright/test';
 import path from 'node:path';
 import {openTeacherClassTab} from './teacher-class-qa.mjs';
+import {delayDashboardResponse} from './local-staging-delayed-response.mjs';
 
 // All responses and documents are real. These checks never supply UI/API data.
 async function visibleSignOut(page, role) {
@@ -121,42 +122,41 @@ async function privateDashboardHidden(page,role) {
 export async function dashboardLateLogout(page,account,school,other,backendOrigin) {
   // Hold an actual successful response, then sign out through another real tab.
   // No API response, auth event or dashboard content is fabricated.
+  const stage=name=>console.log('LOCAL_LOGOUT_STAGE '+JSON.stringify({role:account.role,stage:name}));
+  stage('main-dashboard');
   const target={student:'/index.html',teacher:'/teacher.html',school_admin:'/school-admin'}[account.role];
   const address=new URL(target,page.url()).href;
   await page.goto(address);await dashboardReady(page,account,school,other);
   const companion=await page.context().newPage();
-  let release,settle;
-  const held=new Promise(resolve=>release=resolve),completed=new Promise(resolve=>settle=resolve);
-  let captured=false,responseStatus=null;
+  let delayed,failure;
   const service={student:'get-student-dashboard',teacher:'get-teacher-workspace',school_admin:'get-school-performance-analytics'}[account.role];
   const pattern=backendOrigin+'/functions/v1/'+service;
-  const hold=async route=>{
-    if(captured)return route.fallback();
-    captured=true;
-    try {
-      const response=await route.fetch({maxRedirects:0});responseStatus=response.status();
-      await held;await route.fulfill({response});
-    } finally {settle();}
-  };
   try {
+    stage('companion-dashboard');
     await companion.goto(address);await dashboardReady(companion,account,school,other);
     await page.waitForLoadState('networkidle');
-    await page.route(pattern,hold);
+    delayed=await delayDashboardResponse(page,pattern);
+    stage('refresh');
     if(account.role==='student') {
       const selected=await page.locator('#studentUnitSelect').inputValue();
       await page.locator('#studentUnitSelect').selectOption('');
       await page.locator('#studentUnitSelect').selectOption(selected);
     } else await page.locator(account.role==='teacher'?'[data-today-refresh]':'#refreshAnalyticsBtn').click();
-    await expect.poll(()=>responseStatus,{timeout:15000}).toBe(200);
+    await expect.poll(()=>delayed.status,{timeout:15000}).toBe(200);
+    stage('cross-tab-signout');
     await (await visibleSignOut(companion,account.role)).click();
     await privateDashboardHidden(page,account.role);
-    release();await completed;
+    stage('delayed-delivery');
+    await delayed.finish();
     await page.waitForLoadState('networkidle');
     await privateDashboardHidden(page,account.role);
     assert.equal(await page.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('sb-')&&k.endsWith('-auth-token'))),false);
-  } finally {
-    release();await page.unroute(pattern,hold);await companion.close();
+  } catch(error){failure=error;} finally {
+    stage('cleanup');
+    for(const cleanup of [()=>delayed?.dispose(),()=>companion.close()])try{await cleanup();}
+    catch(error){failure=failure?new AggregateError([failure,error],'Delayed dashboard check and cleanup failed'):error;}
   }
+  if(failure)throw failure;
 }
 
 export async function dashboardSignedOut(page, role, alreadySignedOut=false) {

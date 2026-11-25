@@ -238,7 +238,8 @@ try {
       assert.equal(diagnostics.filter(d=>d.pageError).length,0,'dashboard_journey_script_errors');
       check(account.school+' '+account.role+': wrong-role, missing/malformed and revoked-session access refused');
     } catch(error) {
-      await page.screenshot({path:path.join(fixture.screenshotDir,account.school+'-'+account.role+'-failure.png'),fullPage:true}).catch(()=>{});
+      console.error('LOCAL_DASHBOARD_FAILURE '+JSON.stringify({school:account.school,role:account.role}));
+      await page.screenshot({path:path.join(fixture.screenshotDir,account.school+'-'+account.role+'-failure.png'),fullPage:true,timeout:5000}).catch(()=>{});
       let message=String(error.stack??error)+' '+JSON.stringify(diagnostics);
       for(const secret of [...fixture.accounts.flatMap(a=>[a.email,a.password]),fixture.anonKey,retainedToken].filter(Boolean))message=message.replaceAll(secret,'[local-secret]');
       throw Error(message);

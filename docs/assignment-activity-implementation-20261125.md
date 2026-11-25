@@ -102,3 +102,12 @@ Clean corrected-fixture source `d7a5a895e25d75670332da61a6903a671823139d` now pa
 Affected production QA: mobile browser QA; teacher feedback; resource assignments; Sprint 14 actions; Chapter II–VI pilot reads; English Unit 1–3 pilot reads. **Production QA not run (paused by owner).** The earlier owner-requested live run [45481024796](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45481024796) remains failed at CAPTCHA sign-in preflight; no signed-in journey was reached. It has not been rerun, bypassed or waived here. A locally qualified candidate does not close that live finding.
 
 Owner usability acceptance: not given.
+
+
+### Delayed-dashboard control follow-up
+
+Run `45521447120` on `f40504fb` passes 1,943 code and 988 browser checks, but does not pass the release aggregate. Its first backend attempt fails Storage startup before application checks. A fresh runner clears that startup failure, passes the 512-request pinned-runtime control and both joined-learning/Mastery journeys, then still fails the dashboard step's ten-minute deadline after the A teacher service-read check. The precise stalled operation was not recorded; its cause remains **unconfirmed**, and the failed run is not accepted.
+
+The exact source separately passes all 28 local dashboard checks with system Chromium. A diagnostic run with CI's Chromium 153.0.8010.12 and temporary role/stage logging also passes 28/28; that instrumented working tree is not a clean-source qualification. Review finds a distinct test-selection gap: delaying the first request to `get-teacher-workspace` can delay the new activity read instead of the dashboard read. The test now excludes activity metadata and non-POST requests, bounds actual response fetch/delivery, reports fixed role/stage names, and bounds failure screenshots. It retains all authorization, delayed-data, network and cleanup assertions. No application change, retry, mutation replay, waived failure or CI budget increase is involved.
+
+All 11 native network/control checks pass with CI Chromium. Removing only the activity exclusion fails the explicit request-selection regression. Clean connected qualification and fresh exact-head full CI remain required. [Retained CI and control evidence](evidence/assignment-activity-ci-follow-up-20261125.json).
