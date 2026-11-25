@@ -25,3 +25,21 @@ test('hidden ancestors and a state reversed before the frame cannot create a fal
  await p.evaluate(()=>document.querySelector('[data-today-refresh]').disabled=false);await p.waitForFunction(()=>window.__haieduTeacherHomeTiming.readyAtEpochMs!==null);
  const other=await fixture(t,'?view=class');assert.equal(await other.evaluate(()=>window.__haieduTeacherHomeTiming),undefined);
 });
+
+test('school Home readiness waits for the combined summary as well as the class cards and settles once',async t=>{
+ const p=await fixture(t);
+ await p.evaluate(()=>{
+  const panel=document.getElementById('dashboardPanel');
+  panel.insertAdjacentHTML('beforeend','<div id="teacherAssignmentActivity"><section data-testid="assignment-activity"><button data-activity-refresh data-testid="assignment-activity-refresh" disabled>Refresh activity</button><p data-activity-time data-testid="assignment-activity-time"></p></section></div>');
+  panel.classList.remove('hidden');document.querySelector('[data-today-refresh]').disabled=false;document.querySelector('[data-today-time]').textContent='Ստուգված է՝ classes';
+ });
+ await p.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));assert.equal(await p.evaluate(()=>window.__haieduTeacherHomeTiming.readyAtEpochMs),null);
+ await p.evaluate(()=>document.querySelector('[data-activity-time]').textContent='Ստուգված է՝ activity');
+ await p.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));assert.equal(await p.evaluate(()=>window.__haieduTeacherHomeTiming.readyAtEpochMs),null);
+ await p.evaluate(()=>document.querySelector('[data-activity-refresh]').disabled=false);
+ await p.waitForFunction(()=>window.__haieduTeacherHomeTiming.readyAtEpochMs!==null);
+ const first=await p.evaluate(()=>window.__haieduTeacherHomeTiming.readyAtEpochMs);
+ assert.equal(await p.evaluate(()=>window.__haieduTeacherHomeTiming.version),'visible-home-activity-classes-v2');
+ await p.evaluate(installTeacherHomeReadiness);await p.evaluate(()=>document.querySelector('[data-activity-refresh]').disabled=true);
+ await p.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));assert.equal(await p.evaluate(()=>window.__haieduTeacherHomeTiming.readyAtEpochMs),first);
+});

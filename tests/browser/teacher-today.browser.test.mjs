@@ -6,89 +6,68 @@ import {todayFixture,id} from '../fixtures/teacher-today-browser.mjs';
 import {teacherHomeReadability} from '../fixtures/teacher-home-readability.mjs';
 let browser;before(async()=>{browser=await chromium.launch({headless:true});});after(async()=>browser?.close());
 const summary=p=>p.locator('[data-today-summary]');
+const homeCounts=p=>p.getByTestId('assignment-activity').locator('[data-activity-counts]');
 // The separate bounded assignment-alert read is covered by its own suite.
 const calls=(p,fn)=>p.evaluate(fn=>window.__today.calls.filter(c=>c.fn===fn&&!c.body.activity),fn);
 
-test('Home keeps the real course-only summary compact and opens the dedicated review queue',async t=>{
- // The optional local source snapshot is used to prove this regression fails
- // against the pre-change page; all URLs still terminate in the fixture router.
+test('Home has one combined activity summary and opens the dedicated course queue',async t=>{
  const {page:p,errors}=await todayFixture(browser,t,{webRoot:process.env.TEACHER_TEST_WEB_ROOT??null});
  await p.setViewportSize({width:1280,height:900});
- await expect(summary(p)).toContainText('2 դասընթացի գրավոր');
- const next=p.locator('[data-today-continue] button');
- for(const target of [p.locator('[data-activity-counts]'),summary(p),next,p.getByTestId('teacher-nav-classes').filter({visible:true}),p.locator('[data-home-review]')]){
+ await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 2');
+ await expect(p.locator('.today-overview')).toHaveCount(0);
+ const course=p.getByTestId('teacher-home-course-queue'),custom=p.getByTestId('teacher-home-custom-queue');
+ for(const target of [homeCounts(p),course,custom,p.getByTestId('teacher-nav-classes').filter({visible:true})]){
   const box=await target.boundingBox();assert.ok(box&&box.y>=0&&box.y+box.height<=900,await target.innerText());
  }
- assert.equal(await p.locator('.today-work-row').count(),0,'Home must not duplicate the full queue');
- assert.equal(await p.locator('.teacher-home-paths').count(),0,'Home must not duplicate navigation path cards');
+ assert.equal(await p.locator('.today-work-row').count(),0,'Home does not duplicate the full queue');
+ assert.equal(await p.locator('.teacher-home-paths').count(),0,'Home does not duplicate navigation path cards');
  await expect(p.getByRole('heading',{level:1})).toHaveText('Գլխավոր');
- const notice=p.locator('.teacher-pilot-notice');
- await expect(notice.locator('p')).toBeHidden();
- await notice.locator('summary').focus();await p.keyboard.press('Enter');
- await expect(notice.locator('p')).toContainText('պետք է վավերացվեն');
+ const notice=p.locator('.teacher-pilot-notice');await expect(notice.locator('p')).toBeHidden();
+ await notice.locator('summary').focus();await p.keyboard.press('Enter');await expect(notice.locator('p')).toContainText('պետք է վավերացվեն');
  await p.keyboard.press('Enter');await expect(notice.locator('p')).toBeHidden();
- const scope=p.locator('.today-scope');await scope.locator('summary').click();
- await expect(scope.locator('p')).toContainText('առանձին ստուգման ցանկ');
- await scope.locator('summary').click();
+ await expect(course).toHaveAttribute('href','./teacher.html?view=review&queue=course');
+ await expect(custom).toHaveAttribute('href','./teacher.html?view=review&taskKind=custom');
  if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){await mkdir(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR,{recursive:true});await p.screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+'/teacher-home-first-screen.png'});}
- await p.locator('[data-home-progress]').click();
- await expect(p.getByRole('heading',{name:'Իմ դասարանները',exact:true})).toHaveCount(1);
+ await p.locator('[data-home-progress]').click();await expect(p.getByRole('heading',{name:'Իմ դասարանները',exact:true})).toHaveCount(1);
  await expect(p.locator('#classList .teacher-class-button')).toHaveCount(1);
- const pendingWrites=await p.evaluate(()=>window.__today.calls.filter(c=>!['get-teacher-dashboard','get-teacher-workspace'].includes(c.fn)));
- assert.deepEqual(pendingWrites,[]);
- if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR)await p.screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+'/teacher-classes-compact.png'});
- await p.goBack();await expect(summary(p)).toContainText('2 դասընթացի գրավոր');
- await next.click();await expect(p.locator('[data-writing-feedback]')).toBeVisible();
- assert.equal(new URL(p.url()).searchParams.get('view'),'review');
- assert.equal(new URL(p.url()).searchParams.get('queue'),'course');
- assert.deepEqual(errors,[]);
+ assert.deepEqual(await p.evaluate(()=>window.__today.calls.filter(c=>!['get-teacher-dashboard','get-teacher-workspace'].includes(c.fn))),[]);
+ await p.goBack();await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 2');
+ await course.click();await expect(summary(p)).toContainText('2 դասընթացի գրավոր');
+ await p.locator('[data-today-continue] button').click();await expect(p.locator('[data-writing-feedback]')).toBeVisible();
+ assert.equal(new URL(p.url()).searchParams.get('view'),'review');assert.equal(new URL(p.url()).searchParams.get('queue'),'course');assert.deepEqual(errors,[]);
 });
 
-test('teacher Home balances classroom progress and review with readable keyboard paths',async t=>{
- const {page:p,errors}=await todayFixture(browser,t);
- await expect(summary(p)).toContainText('2 դասընթացի գրավոր');
+test('teacher Home keeps combined-review and class controls readable and keyboard reachable',async t=>{
+ const {page:p,errors}=await todayFixture(browser,t);await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 2');
  await p.emulateMedia({reducedMotion:'reduce'});
  for(const width of [1280,768,390]){
   await p.setViewportSize({width,height:900});await p.evaluate(()=>document.documentElement.style.fontSize='200%');
-  await expect(p.getByTestId('teacher-nav-more')).toBeVisible();
-  // The compact fixed menu must not obscure the real next focus target. A
-  // page may have no horizontal overflow and still hide this action on Tab.
-  await p.locator('[data-today-refresh]').focus();await p.keyboard.press('Tab');
-  const continueButton=p.locator('[data-today-continue] button');
-  await expect(continueButton).toBeFocused();
-  await expect.poll(()=>continueButton.evaluate(e=>{
-   const r=e.getBoundingClientRect();
-   return [[r.x+r.width/2,r.y+r.height/2],[r.x+r.width/2,r.bottom-4]].every(([x,y])=>{
-    const hit=document.elementFromPoint(x,y);return hit===e||e.contains(hit);
-   });
-  }),{message:`${width}/200: focused Continue remains visible above navigation`}).toBe(true);
-  for(const selector of ['[data-home-progress]','[data-home-review]']){
-   const link=p.locator(selector);await expect(link).toBeVisible();await link.focus();
-   assert.equal(await link.evaluate(e=>e===document.activeElement),true);
+  const course=p.getByTestId('teacher-home-course-queue'),custom=p.getByTestId('teacher-home-custom-queue');
+  await course.focus();await p.keyboard.press('Tab');await expect(custom).toBeFocused();
+  for(const control of [course,custom,p.locator('[data-today-refresh]'),p.locator('[data-home-progress]')]){
+   await control.focus();await expect(control).toBeFocused();
+   await expect.poll(()=>control.evaluate(e=>{const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return hit===e||e.contains(hit);}),{message:`${width}/200: focused control remains visible above navigation`}).toBe(true);
   }
   if(!await p.locator('.teacher-pilot-notice summary').isVisible())await p.getByTestId('teacher-nav-more').click();
-  await p.locator('.teacher-pilot-notice summary').click();
-  await expect(p.locator('.teacher-pilot-notice p')).toBeVisible();
-  const bad=await p.evaluate(teacherHomeReadability);
-  assert.deepEqual(bad,[],String(width));
+  await p.locator('.teacher-pilot-notice summary').click();await expect(p.locator('.teacher-pilot-notice p')).toBeVisible();
+  assert.deepEqual(await p.evaluate(teacherHomeReadability),[],String(width));
   await p.locator('.teacher-pilot-notice summary').click();
   if(await p.getByTestId('teacher-nav-more').isVisible()&&await p.getByTestId('teacher-nav-more').getAttribute('aria-expanded')==='true')await p.getByTestId('teacher-nav-more').click();
   if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){await mkdir(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR,{recursive:true});await p.evaluate(()=>window.scrollTo(0,0));await p.screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+'/teacher-home-balanced-'+width+'.png',fullPage:true});}
  }
  await p.evaluate(()=>document.documentElement.style.fontSize='100%');
  await p.locator('[data-home-progress]').click();await expect(p.locator('#teacherClassesView')).toBeVisible();
- assert.equal(new URL(p.url()).searchParams.get('view'),'classes');
- await p.getByTestId('teacher-nav-home').click();
- await p.locator('[data-home-review]').click();await expect(p.locator('#teacherReviewRoot .today-work-row')).toHaveCount(2);
- assert.equal(new URL(p.url()).searchParams.get('queue'),'course');
- assert.equal(new URL(p.url()).searchParams.get('view'),'review');assert.deepEqual(errors,[]);
+ await p.getByTestId('teacher-nav-home').click();await p.getByTestId('teacher-home-course-queue').click();
+ await expect(p.locator('#teacherReviewRoot .today-work-row')).toHaveCount(2);
+ assert.equal(new URL(p.url()).searchParams.get('queue'),'course');assert.deepEqual(errors,[]);
 });
 
 test('Today opens exact work directly, reloads context, reviews and advances across units without analytics fanout',async t=>{
  const {page:p,errors}=await todayFixture(browser,t);
- await expect(summary(p)).toContainText('2 դասընթացի գրավոր');
+ await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 2');
  assert.equal((await calls(p,'get-teacher-workspace')).length,0);
  assert.equal((await calls(p,'get-teacher-dashboard')).length,1);
+ await p.getByTestId('teacher-home-course-queue').click();await expect(summary(p)).toContainText('2 դասընթացի գրավոր');
  const first=await p.locator('[data-today-continue] [data-today-open]').getAttribute('data-today-open');
  await p.locator('[data-today-continue] button').click();
  await p.locator('[data-writing-feedback]').waitFor();
@@ -115,7 +94,7 @@ test('Today opens exact work directly, reloads context, reviews and advances acr
  assert.equal((await calls(p,'get-teacher-dashboard')).filter(c=>c.body.readMode==='class').length,0);
  await p.locator('[data-today-back]').click();await expect(summary(p)).toContainText('1 դասընթացի գրավոր');
  assert.equal(new URL(p.url()).searchParams.has('todayWork'),false);
- await p.getByTestId('teacher-nav-home').click();await expect(summary(p)).toContainText('1 դասընթացի գրավոր');
+ await p.getByTestId('teacher-nav-home').click();await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 1');
  await p.locator('button[data-today-filter]').first().click();await expect(summary(p)).toContainText('ընտրված դասարանում');
  assert.equal(new URL(p.url()).searchParams.get('view'),'review');
  assert.equal(new URL(p.url()).searchParams.get('queue'),'course');
@@ -132,7 +111,7 @@ test('Today opens exact work directly, reloads context, reviews and advances acr
 
 test('Today handles pagination, unknown and denied states, unsaved navigation, and an old account response',async t=>{
  const {page:p,errors}=await todayFixture(browser,t,{count:14});
- await expect(summary(p)).toContainText('14 դասընթացի գրավոր');
+ await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 14');
  assert.equal(await p.locator('.today-work-row').count(),0);
  await p.locator('[data-home-review]').click();
  await expect(summary(p)).toContainText('14 դասընթացի գրավոր');
@@ -160,13 +139,13 @@ test('Today handles pagination, unknown and denied states, unsaved navigation, a
  p.once('dialog',d=>d.accept());await p.evaluate(classId=>{history.pushState({},'', '/teacher.html?view=class&class='+classId);dispatchEvent(new PopStateEvent('popstate'));},id(321));
  await p.locator('#teacherClassDetailView:not(.hidden)').waitFor();assert.equal(await p.locator('#teacherToday').innerText(),'');
  assert.equal(await p.locator('[data-writing-feedback]').count(),0);await p.evaluate(()=>window.__today.release());
- await p.getByTestId('teacher-nav-home').click();await expect(summary(p)).toContainText('14 դասընթացի գրավոր');
+ await p.getByTestId('teacher-nav-home').click();await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 14');
  let count=(await calls(p,'get-teacher-workspace')).length;await p.locator('[data-today-refresh]').click();await expect(p.locator('[data-today-refresh]')).toBeEnabled();
  assert.equal((await calls(p,'get-teacher-workspace')).length,count+1);
  await p.evaluate(()=>window.__today.holds.push('get-teacher-workspace'));await p.locator('[data-today-refresh]').click();
  await p.waitForFunction(()=>window.__today.resolvers.length===1);
- await p.evaluate(()=>window.__today.switchActor(21));await expect(summary(p)).toContainText('0 դասընթացի գրավոր');
- await p.evaluate(()=>window.__today.release());await expect(summary(p)).toContainText('0 դասընթացի գրավոր');
+ await p.evaluate(()=>window.__today.switchActor(21));await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 0');
+ await p.evaluate(()=>window.__today.release());await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 0');
  assert.equal(await p.locator('.today-work-row').count(),0);
  assert.equal(await p.evaluate(actor=>sessionStorage.getItem('haiedu:teacher-recent:v1:'+actor),id(20)),null);
  assert.doesNotMatch(await p.locator('[data-today-cards]').innerText(),/School A/);
@@ -180,7 +159,7 @@ test('Today handles pagination, unknown and denied states, unsaved navigation, a
 
 test('live class cards use governed subject art, exact links and account-scoped recent hints at narrow and enlarged sizes',async t=>{
  const {page:p,errors}=await todayFixture(browser,t,{count:0});
- await expect(summary(p)).toContainText('0 դասընթացի գրավոր');
+ await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 0');
  assert.equal(await p.locator('.today-class-card').count(),1);
  assert.ok(await p.locator('.today-class-card svg').count());
  const link=p.locator('.today-class-card a');const href=new URL(await link.getAttribute('href'),p.url());
@@ -219,8 +198,8 @@ test('a delayed combined Home response cannot replace a newly signed-in teachers
  // visible Home refresh deliberately fetches only the lightweight workspace.
  await p.evaluate(()=>window.__today.holds.push('get-teacher-dashboard'));await p.locator('#refreshBtn').evaluate(e=>e.click());
  await p.waitForFunction(()=>window.__today.resolvers.length===1);
- await p.evaluate(()=>window.__today.switchActor(21));await expect(summary(p)).toContainText('0 դասընթացի գրավոր');
- await p.evaluate(()=>window.__today.release());await expect(summary(p)).toContainText('0 դասընթացի գրավոր');
+ await p.evaluate(()=>window.__today.switchActor(21));await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 0');
+ await p.evaluate(()=>window.__today.release());await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 0');
  assert.equal(await p.locator('.today-work-row').count(),0);
  const before=(await calls(p,'get-teacher-workspace')).length;await p.locator('[data-today-refresh]').click();await expect(p.locator('[data-today-refresh]')).toBeEnabled();
  assert.equal((await calls(p,'get-teacher-workspace')).length,before+1);assert.deepEqual(errors,[]);
@@ -230,7 +209,7 @@ test('Home caps real class cards at six without inventing learner totals or a cu
  const {page:p,errors}=await todayFixture(browser,t,{schoolClasses:8});
  await expect(p.getByTestId('teacher-home-class-card')).toHaveCount(6);
  await expect(p.locator('[data-today-cards-scope]')).toContainText('6 դասարան՝ 8-ից');
- await expect(summary(p)).toContainText('2 դասընթացի գրավոր');
+ await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 2');
  assert.equal(await p.locator('.today-work-row').count(),0);
  assert.doesNotMatch(await p.locator('#teacherHomeView').innerText(),/ընթացիկ բաժին|\d+\s+աշակերտ|\d+\s+աջակցության կարիք/i);
  await p.locator('[data-home-progress]').click();

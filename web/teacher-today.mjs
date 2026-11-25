@@ -12,10 +12,11 @@ export function mountTeacherToday({root,supabase,actorId,isCurrent=()=>true,init
  const home=surface==='home';
  const legacyReview=home&&Boolean(new URLSearchParams(location.search).get('todayWork')||new URLSearchParams(location.search).get('queueAssignment'));
  const compact=home&&!legacyReview;
+ const classesOnly=compact&&institutionalTeacher;
  root.classList.add('teacher-today-workspace');
  root.dataset.todaySurface=compact?'home':'queue';
  const queueUrl=(work=null,assignment=null)=>{const u=new URL('./teacher.html',location.href);u.searchParams.set('view','review');u.searchParams.set('queue','course');if(work)u.searchParams.set('todayWork',work);if(assignment)u.searchParams.set('queueAssignment',assignment);return u.pathname+u.search;};
- root.innerHTML=`<section class="card today-overview">
+ root.innerHTML=`${classesOnly?'':`<section class="card today-overview">
   <div class="today-heading"><h2>${compact?'Այսօր':'Ստուգման հերթ'}</h2><button type="button" class="ghost" data-today-refresh>Թարմացնել հերթը</button></div>
   <p class="today-summary" data-today-summary role="status" aria-live="polite">Հերթը բեռնվում է…</p>
   <div data-today-continue></div>
@@ -25,31 +26,31 @@ export function mountTeacherToday({root,supabase,actorId,isCurrent=()=>true,init
    <details class="today-scope"><summary>Ի՞նչ է ներառված այս հերթում</summary><p class="subtle">Դասընթացի գրավորներ՝ ձեր ակտիվ դասարանների գործող բաժիններում։ Ձեր կազմած աշխատանքներն ունեն առանձին ստուգման ցանկ։</p><a href="./teacher-workflows.html#review">Ստուգման ուղեցույց</a></details>
   </div>
   <p class="subtle small" data-today-time></p>
- </section><section class="card today-queue${compact?' hidden':''}"><div class="today-heading"><h2>Դասընթացի գրավորները</h2><button type="button" class="ghost hidden" data-today-all>Բոլոր ակտիվ դասարանները</button></div><p data-today-filter class="subtle"></p><div data-today-list></div><div class="today-actions"><button type="button" class="ghost hidden" data-today-first>Սկզբից</button><button type="button" class="ghost hidden" data-today-more>Հաջորդ էջը</button></div></section><section class="today-review hidden" data-today-review><div class="today-actions"><button type="button" class="ghost" data-today-back>Վերադառնալ հերթին</button><button type="button" class="ghost hidden" data-today-next>Հաջորդ աշխատանքը</button></div><p class="today-context" data-today-context></p><div data-today-writing></div></section><section class="today-classes"><div class="today-heading"><h2>Իմ դասարանները</h2><a href="./teacher.html?view=classes" data-home-progress data-testid="teacher-home-classes">Բոլոր դասարանները</a></div><div class="today-class-grid" data-today-cards></div><p class="subtle" data-today-cards-scope></p></section>`;
+ </section>`}<section class="card today-queue${compact?' hidden':''}"><div class="today-heading"><h2>Դասընթացի գրավորները</h2><button type="button" class="ghost hidden" data-today-all>Բոլոր ակտիվ դասարանները</button></div><p data-today-filter class="subtle"></p><div data-today-list></div><div class="today-actions"><button type="button" class="ghost hidden" data-today-first>Սկզբից</button><button type="button" class="ghost hidden" data-today-more>Հաջորդ էջը</button></div></section><section class="today-review hidden" data-today-review><div class="today-actions"><button type="button" class="ghost" data-today-back>Վերադառնալ հերթին</button><button type="button" class="ghost hidden" data-today-next>Հաջորդ աշխատանքը</button></div><p class="today-context" data-today-context></p><div data-today-writing></div></section><section class="today-classes"><div class="today-heading"><h2>Իմ դասարանները</h2>${classesOnly?'<div class="today-actions"><button type="button" class="ghost" data-today-refresh>Թարմացնել</button>':''}<a href="./teacher.html?view=classes" data-home-progress data-testid="teacher-home-classes">Բոլոր դասարանները</a>${classesOnly?'</div>':''}</div>${classesOnly?'<p class="subtle" data-today-summary data-testid="teacher-home-class-status" role="status" aria-live="polite">Դասարանները բեռնվում են…</p><p class="subtle small" data-today-time></p>':''}<div class="today-class-grid" data-today-cards></div><p class="subtle" data-today-cards-scope></p></section>`;
  if(embedded){root.classList.add('teacher-review-queue');$('.today-classes').hidden=true;$('.today-secondary-actions').hidden=true;$('[data-today-all]').hidden=true;}
  const leave=()=>writing.canLeave?writing.canLeave():!writing.hasUnsaved?.()||window.confirm('Չպահպանված գնահատականը չեղարկե՞լ։');
  function route(work=null,assignment=undefined){const u=new URL(location.href);u.searchParams.set('view',home?'home':'review');if(!home)u.searchParams.set('queue','course');if(work)u.searchParams.set('todayWork',work);else u.searchParams.delete('todayWork');if(assignment!==undefined){if(assignment)u.searchParams.set('queueAssignment',assignment);else u.searchParams.delete('queueAssignment');}history.pushState({},'',u.pathname+u.search);onRoute();}
  function clearReview(){writing();writing=()=>{};selected=null;$('[data-today-review]').classList.add('hidden');$('[data-today-writing]').replaceChildren();}
- function unknown(text,denied=false){data=null;$('[data-today-summary]').textContent=text;$('[data-today-time]').textContent='Թարմ ամփոփ տվյալները հասանելի չեն։';$('[data-today-continue]').replaceChildren();$('[data-today-list]').replaceChildren();$('[data-today-cards]').replaceChildren();for(const s of ['more','next','first'])$(`[data-today-${s}]`).classList.add('hidden');if(denied)clearReview();$('[data-today-all]').classList.remove('hidden');}
+ function unknown(text,denied=false){data=null;$('[data-today-summary]').textContent=text;$('[data-today-time]').textContent='Թարմ ամփոփ տվյալները հասանելի չեն։';$('[data-today-continue]')?.replaceChildren();$('[data-today-list]').replaceChildren();$('[data-today-cards]').replaceChildren();for(const s of ['more','next','first'])$(`[data-today-${s}]`).classList.add('hidden');if(denied)clearReview();$('[data-today-all]').classList.remove('hidden');}
  const entry=r=>`<article class="today-work-row"><div><strong>${esc(r.studentName)}</strong><p>${esc(r.taskTitle)}</p><p class="subtle">${esc(r.className)} · ${esc(r.subjectName)} · ${esc(r.unitTitle)} · ${esc(r.schoolName)}</p><small>Ներկայացվել է՝ ${esc(date(r.submittedAt))}</small></div><button type="button" data-today-open="${esc(r.id)}">Բացել ստուգման համար</button></article>`;
  function draw(){
   const partial=!institutionalTeacher||data.coverage!=='active_writable_school_contexts';
-  $('.today-overview').classList.toggle('today-personal-overview',partial);
-  $('[data-today-continue]').classList.toggle('hidden',partial);
-  $('.today-secondary-actions').classList.toggle('hidden',partial);
+  $('.today-overview')?.classList.toggle('today-personal-overview',partial);
+  $('[data-today-continue]')?.classList.toggle('hidden',partial);
+  $('.today-secondary-actions')?.classList.toggle('hidden',partial);
   $('[data-home-review]')?.classList.toggle('hidden',partial);
   $('.today-queue').classList.toggle('hidden',compact||partial);
-  $('[data-today-summary]').textContent=partial?'Այս դասարանների համար գրավորների միասնական հերթ դեռ չկա։':`${data.pendingCount} դասընթացի գրավոր է սպասում ստուգման${data.assignmentId?'՝ ընտրված դասարանում':'՝ բոլոր ակտիվ դպրոցական դասարաններում'}։`;
+  $('[data-today-summary]').textContent=classesOnly?'':partial?'Այս դասարանների համար գրավորների միասնական հերթ դեռ չկա։':`${data.pendingCount} դասընթացի գրավոր է սպասում ստուգման${data.assignmentId?'՝ ընտրված դասարանում':'՝ բոլոր ակտիվ դպրոցական դասարաններում'}։`;
   $('[data-today-time]').textContent='Ստուգված է՝ '+date(data.snapshotAt);
   $('[data-today-filter]').textContent=data.assignmentId?[data.filterClass?.className,data.filterClass?.subjectName,data.filterClass?.schoolName,'ամենավաղ ներկայացվածից'].filter(Boolean).join(' · '):'Բոլոր ակտիվ դպրոցական դասարանները՝ ամենավաղ ներկայացվածից։';
   $('[data-today-all]').classList.toggle('hidden',!data.assignmentId);
   $('[data-today-list]').innerHTML=compact?'':data.queue.map(entry).join('')||'<p>Այս շրջանակում ստուգման սպասող գրավոր աշխատանք չկա։</p>';
   $('[data-today-more]').classList.toggle('hidden',!data.hasMore);$('[data-today-first]').classList.toggle('hidden',!cursor);
-  $('[data-today-continue]').innerHTML=data.queue.length?`<button type="button" data-today-open="${esc(data.queue[0].id)}">${cursor?'Բացել այս էջի առաջին աշխատանքը':'Շարունակել ստուգումը'}</button>`:'';
+  if($('[data-today-continue]'))$('[data-today-continue]').innerHTML=data.queue.length?`<button type="button" data-today-open="${esc(data.queue[0].id)}">${cursor?'Բացել այս էջի առաջին աշխատանքը':'Շարունակել ստուգումը'}</button>`:'';
   $('[data-today-next]').classList.toggle('hidden',!data.queue.some(r=>r.id!==selected?.id));
   $('[data-today-cards]').innerHTML=data.cards.map(c=>{
    const u=new URL('./teacher.html',location.href);u.searchParams.set('view','class');u.searchParams.set('class',c.id);if(c.assignmentId)u.searchParams.set('assignment',c.assignmentId);
-   return `<article class="card today-class-card" data-testid="teacher-home-class-card">${subjectArtwork(c.subjectCode)}<h3>${esc(c.name)}${c.subjectName?' · '+esc(c.subjectName):''}</h3><p>${esc([c.gradeNumber?c.gradeNumber+'-րդ դասարան':null,c.academicYear,c.schoolName].filter(Boolean).join(' · '))}</p><div class="today-actions"><a class="ghost button-link" data-testid="teacher-home-class-open" href="${esc(u.pathname+u.search)}">Բացել դասարանը</a>${institutionalTeacher&&c.pendingCount!==null?`<button class="ghost" type="button" data-today-filter="${esc(c.assignmentId)}">${c.pendingCount} սպասող գրավոր</button>`:''}</div></article>`;
+   return `<article class="card today-class-card" data-testid="teacher-home-class-card">${subjectArtwork(c.subjectCode)}<h3>${esc(c.name)}${c.subjectName?' · '+esc(c.subjectName):''}</h3><p>${esc([c.gradeNumber?c.gradeNumber+'-րդ դասարան':null,c.academicYear,c.schoolName].filter(Boolean).join(' · '))}</p><div class="today-actions"><a class="ghost button-link" data-testid="teacher-home-class-open" href="${esc(u.pathname+u.search)}">Բացել դասարանը</a>${institutionalTeacher&&c.pendingCount!==null?`<button class="ghost" type="button" data-today-filter="${esc(c.assignmentId)}">Դասընթացի գրավորներ՝ ${c.pendingCount}</button>`:''}</div></article>`;
   }).join('')||'<p>Ակտիվ դասարան դեռ չկա։ Բացեք «Իմ դասարանները»՝ ձեր հասանելի դասարանները տեսնելու համար։</p>';
   $('[data-today-cards-scope]').textContent=data.cardsPartial?`Ցուցադրվում է ${data.cards.length} դասարան՝ ${data.classCount}-ից։ Վերջին ընտրությունները վերստուգված են։`:'Վերջին ընտրությունները հասանելի են միայն այս հաշվի և այս ներդիրի համար։';
  }
@@ -67,7 +68,7 @@ export function mountTeacherToday({root,supabase,actorId,isCurrent=()=>true,init
  }
  async function refresh({initial=false,keepReview=false}={}){
   const request=++ticket;loading=true;$('[data-today-refresh]').disabled=true;
-  if(!keepReview)$('[data-today-summary]').textContent='Հերթը բեռնվում է…';
+  if(!keepReview)$('[data-today-summary]').textContent=classesOnly?'Դասարանները բեռնվում են…':'Հերթը բեռնվում է…';
   try{
    const body=todayRequest(actorId);if(cursor)body.cursor=cursor;
    const response=initial&&initialResponse?await initialResponse:await invokeRateAware(supabase,'get-teacher-workspace',{body});
@@ -77,7 +78,7 @@ export function mountTeacherToday({root,supabase,actorId,isCurrent=()=>true,init
    if(next?.version!=='teacher-workspace-v1')throw Error('workspace_unavailable');
    data=next;draw();
    if(initial&&next.selectedWork)openWork(next.selectedWork);
-  }catch(e){if(active()&&request===ticket)unknown((rateLimitMessage(e) ?? (e.denied?'Այս հերթը կամ աշխատանքն այլևս հասանելի չէ։ Վերադառնալու համար բացեք բոլոր ակտիվ դասարանները։':'Հերթը չբեռնվեց։ Փորձեք «Թարմացնել հերթը»։')),Boolean(e.denied));}
+  }catch(e){if(active()&&request===ticket)unknown((rateLimitMessage(e) ?? (classesOnly?'Դասարանները չբեռնվեցին։ Փորձեք կրկին։':e.denied?'Այս հերթը կամ աշխատանքն այլևս հասանելի չէ։ Վերադառնալու համար բացեք բոլոր ակտիվ դասարանները։':'Հերթը չբեռնվեց։ Փորձեք «Թարմացնել հերթը»։')),Boolean(e.denied));}
   finally{if(active()&&request===ticket){loading=false;$('[data-today-refresh]').disabled=false;}}
  }
  const click=e=>{

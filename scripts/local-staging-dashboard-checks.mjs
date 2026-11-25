@@ -35,7 +35,7 @@ export async function dashboardReady(page, account, school, other) {
     await expect(page.locator('#dashboardPanel')).toBeVisible();
     await expect(page.locator('[data-today-cards]')).toContainText('Synthetic class '+label);
     await expect(page.locator('[data-today-cards]')).toContainText('Synthetic school '+label);
-    await expect(page.locator('[data-today-summary]')).toContainText('0 դասընթացի գրավոր');
+    await expect(page.getByTestId('assignment-activity-counts')).toContainText('դասընթացի գրավորներ՝ 0');
     await expect(page.locator('[data-today-list]')).toBeHidden();
   } else {
     await expect(page.locator('#overviewPanel')).toBeVisible();
@@ -103,7 +103,7 @@ export async function dashboardScreenshots(page, account, directory) {
     for(const width of [390,1280])for(const scale of [1,2]) {
       await page.setViewportSize({width,height:width===390?844:1000});
       await page.evaluate(scale=>document.documentElement.style.fontSize=(16*scale)+'px',scale);
-      await expect(page.locator('[data-today-summary]')).toContainText('0 դասընթացի գրավոր');
+      await expect(page.getByTestId('assignment-activity-counts')).toContainText('դասընթացի գրավորներ՝ 0');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),
         `Teacher Home overflow at ${width}px/${scale*100}%`);
       await page.screenshot({path:path.join(directory,account.school+'-teacher-home-'+width+'-'+scale*100+'.png'),fullPage:true});

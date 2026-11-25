@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-25",
+  "baseCommit": "0ebdc4481ad03165633a78c9b4cae9eda15a563e",
+  "ownerApprovedScope": "Consolidate institutional teacher Home into one pending-work summary; retain course/custom review and class access",
+  "productionReleased": false,
+  "buildId": "b1d3bdff98dd9fee5be347439d9867a06c25fe7d7263bb062bbb7327558addbb",
+  "pages": 29,
+  "currentAssets": 139,
+  "baselineAudit": {
+    "scope": "Real teacher HTML/JS and class/workspace SQL, local synthetic Auth; recorded synthetic activity projection only; no production use",
+    "cases": [
+      {
+        "width": 390,
+        "textScale": 100,
+        "activitySummaries": 1,
+        "oldTodaySummaries": 1,
+        "activityText": "1 աշխատանք է սպասում ստուգման · դասընթացի գրավորներ՝ 0 · ձեր կազմած աշխատանքներ՝ 1",
+        "courseText": "0 դասընթացի գրավոր է սպասում ստուգման՝ բոլոր ակտիվ դպրոցական դասարաններում։",
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "textScale": 200,
+        "activitySummaries": 1,
+        "oldTodaySummaries": 1,
+        "activityText": "1 աշխատանք է սպասում ստուգման · դասընթացի գրավորներ՝ 0 · ձեր կազմած աշխատանքներ՝ 1",
+        "courseText": "0 դասընթացի գրավոր է սպասում ստուգման՝ բոլոր ակտիվ դպրոցական դասարաններում։",
+        "horizontalOverflow": false
+      },
+      {
+        "width": 768,
+        "textScale": 100,
+        "activitySummaries": 1,
+        "oldTodaySummaries": 1,
+        "activityText": "1 աշխատանք է սպասում ստուգման · դասընթացի գրավորներ՝ 0 · ձեր կազմած աշխատանքներ՝ 1",
+        "courseText": "0 դասընթացի գրավոր է սպասում ստուգման՝ բոլոր ակտիվ դպրոցական դասարաններում։",
+        "horizontalOverflow": false
+      },
+      {
+        "width": 768,
+        "textScale": 200,
+        "activitySummaries": 1,
+        "oldTodaySummaries": 1,
+        "activityText": "1 աշխատանք է սպասում ստուգման · դասընթացի գրավորներ՝ 0 · ձեր կազմած աշխատանքներ՝ 1",
+        "courseText": "0 դասընթացի գրավոր է սպասում ստուգման՝ բոլոր ակտիվ դպրոցական դասարաններում։",
+        "horizontalOverflow": false
+      },
+      {
+        "width": 1280,
+        "textScale": 100,
+        "activitySummaries": 1,
+        "oldTodaySummaries": 1,
+        "activityText": "1 աշխատանք է սպասում ստուգման · դասընթացի գրավորներ՝ 0 · ձեր կազմած աշխատանքներ՝ 1",
+        "courseText": "0 դասընթացի գրավոր է սպասում ստուգման՝ բոլոր ակտիվ դպրոցական դասարաններում։",
+        "horizontalOverflow": false
+      },
+      {
+        "width": 1280,
+        "textScale": 200,
+        "activitySummaries": 1,
+        "oldTodaySummaries": 1,
+        "activityText": "1 աշխատանք է սպասում ստուգման · դասընթացի գրավորներ՝ 0 · ձեր կազմած աշխատանքներ՝ 1",
+        "courseText": "0 դասընթացի գրավոր է սպասում ստուգման՝ բոլոր ակտիվ դպրոցական դասարաններում։",
+        "horizontalOverflow": false
+      }
+    ],
+    "errors": []
+  },
+  "nativeRuns": [
+    {
+      "tests": 30,
+      "pass": 30,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "scope": "Home/error/feedback/directory; before final class-label and instrumentation adjustments"
+    },
+    {
+      "tests": 32,
+      "pass": 32,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "scope": "Shared activity, readiness, review, startup, shared keyboard/unload"
+    },
+    {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "scope": "Final consolidation/Home source including class-label adjustment; six layout cases each normal/doubled text"
+    },
+    {
+      "tests": 23,
+      "pass": 23,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "scope": "Final source with stable test hooks; consolidation/Home, shared teacher/student activity and readiness. Includes six final layout cases."
+    }
+  ],
+  "negativeControls": {
+    "baselineDuplicate": {
+      "expectedExit": 1,
+      "observedExit": 1,
+      "actualOverviews": 1,
+      "expectedOverviews": 0
+    },
+    "withoutHomeRefresh": {
+      "expectedExit": 1,
+      "observedExit": 1,
+      "expectedCoursePending": 1,
+      "observedCoursePending": 2,
+      "sourceHashes": {
+        "scope": "Isolated source snapshot only; removes the Home-entry activity refresh",
+        "file": "teacher.js",
+        "candidateSha256": "1e26a8c49689f033b858b147f83f1778582f71a0ff5a40648e8d499acb34b737",
+        "mutatedSha256": "ab67798e53f678ec3a5424e56949708600b6f633164cf9601550c2370b6b5386"
+      }
+    }
+  },
+  "retainedCandidateFailure": "390px/200% word split; fixed with teacher-only padding cap and rerun",
+  "codeSuite": {
+    "status": "passed",
+    "tests": 1943,
+    "pass": 1943,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 288904.13063,
+    "logSha256": "bd1fd2505e235d43a9b2fa288dcf95586a13ada2d3cda1c40edf6ff968d55927",
+    "log": "full-code-final.tap"
+  },
+  "rawLogHashes": {
+    "regression-before.tap": {
+      "sha256": "8f504e64eb260d70ed038998cbf3893e808c413d0ec788992c81c5950cdbc528"
+    },
+    "no-home-refresh-control.tap": {
+      "sha256": "e9a4e9879489663ae80aa3251ee2628ef67ae81821384a7a2bf175d90a9b09ac"
+    },
+    "affected-native.tap": {
+      "sha256": "034f97d4d9842e0f5434e57bacb48e99d6bc2eb632180f3e25f8f8a173968b9b"
+    },
+    "shared-consumers.tap": {
+      "sha256": "ff41797b03edb9e78c8bce2c9c2b0068c62a04e04fecd1bcfc91ecf9e1126675"
+    },
+    "final-home-native.tap": {
+      "sha256": "198682d1ada6f1ae742d9d5c5268f47a201d86a26c1cfd153eb143172478d9a1"
+    },
+    "final-source-native.tap": {
+      "sha256": "e2fee6a749c02f1ec9da23cc044e2625363a0317a4cda8407e8ae4aa84f7bde8"
+    }
+  },
+  "guards": {
+    "teacherBundle": "pass",
+    "currentAndRetainedAssets": "pass",
+    "typecheck": "pass",
+    "browserJsSyntaxFiles": 133,
+    "browserJsSyntax": "pass",
+    "qaTriggerCoverage": "pass",
+    "publicEmailScan": "pass"
+  },
+  "readinessMilestone": {
+    "method": "visible-home-activity-classes-v2",
+    "budgetMs": 3000,
+    "newPerformanceQualification": false
+  },
+  "backendChanges": false,
+  "productionQa": "not run (paused by owner)",
+  "signedInLiveTrial": "Earlier Cloudflare-blocked trial remains owner-deferred",
+  "ownerUsabilityAcceptance": "not given",
+  "scopeBoundary": "Synthetic local Chromium checks. No production accounts, services or learner data; no Safari/real-device/screen-reader/zoom claim. Native reruns are not summed as unique tests.",
+  "qualifiedSourceSha256": {
+    "web/assignment-activity.mjs": "a40c9263bb59625f5fa0d908d14c72dd95f256d1eb2ac844ea25e66a126d1afa",
+    "web/assignment-activity.css": "57a712ea472a56c2bd7b859a2e072e71400ff36780f846b9395b8dc69690ef6d",
+    "web/teacher-today.mjs": "18e684645e962becd7f314fddc0fc59d10b82d3cc206b07383303fc55a64100c",
+    "web/teacher.js": "1e26a8c49689f033b858b147f83f1778582f71a0ff5a40648e8d499acb34b737",
+    "web/teacher-dependencies.bundle.mjs": "32966db7ddb58a4e65b50f6127352f71388f0d3af50de75f8c84cc6300a592de",
+    "web-build/current.json": "e7c9c72c47d8beef8dd86edd160e57b5bf9ac0ec1773556dad3380f43b87cb46",
+    "scripts/teacher-home-readiness.mjs": "c2a629310692fc45ec8c359dda4da79c619b283bd760c94b1f94537de1ef3723",
+    "scripts/teacher-performance-acceptance.mjs": "2fab5b32673301809edf84ecf7bec991af26884e819fa455ef4b11faaef247de",
+    "scripts/teacher-today-acceptance.mjs": "91eccf5ad7dd7af452d27c64dc815fc96b150d92644bc7810cc5e271161af9f5",
+    "scripts/local-staging-dashboard-checks.mjs": "514384abe947e020232c85ed937af3372440abe4f87d6147a4e452cfe5b7eeb7",
+    "tests/browser/teacher-home-consolidation.browser.test.mjs": "7967e5c71ff2e8a00532f45b99c4eacb9d912ea4915757d4c176214aaf3e8cc5",
+    "tests/fixtures/teacher-today-browser.mjs": "d4df479fb71fc524ea1a8154cdec67bccc2289484912f94b8e3a3d1df92e5e18"
+  },
+  "screenshotSha256": {
+    "docs/evidence/teacher-home-consolidation-1280-100.png": "698fa44bea8a7f705a2b0dd67f146fb2a5bdd668eaedfefa71b0546a32fb4b23",
+    "docs/evidence/teacher-home-consolidation-390-200.png": "403bfb938dae58f71c2f6d3d409a16b34463bcc0175a3d4e077135a9f69cbe57"
+  }
+}
