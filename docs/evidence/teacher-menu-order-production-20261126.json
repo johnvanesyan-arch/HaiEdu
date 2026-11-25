@@ -1,0 +1,602 @@
+{
+  "schemaVersion": 1,
+  "pullRequest": 551,
+  "reviewedHead": "f9e54237cea32b59864a44564f21f5a219fe6967",
+  "mergeCommit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+  "reviewedTree": "fcc3f363e5b6d70282cc5272d66701d0caeef568",
+  "buildId": "262d3357ada86ce73ee6ff441286ea4d3f0cf71811a6a99b0010559a4d106488",
+  "authorization": "Owner approved PR551 release, exact-build reporting registration and reminder reset, and confirmed no other agent merging or releasing.",
+  "reviewedHeadQualification": {
+    "pr": 551,
+    "url": "https://github.com/johnvanesyan-arch/HaiEdu/pull/551",
+    "head": "f9e54237cea32b59864a44564f21f5a219fe6967",
+    "base": "8acd450737be7c44c7e3281125e348f02429c5ec",
+    "tree": "fcc3f363e5b6d70282cc5272d66701d0caeef568",
+    "buildId": "262d3357ada86ce73ee6ff441286ea4d3f0cf71811a6a99b0010559a4d106488",
+    "runId": 45662812988,
+    "jobs": [
+      {
+        "id": 139376880787,
+        "name": "phase3-postgres-17",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 139376881102,
+        "name": "role-layout-browser",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 139376881358,
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 139376881359,
+        "name": "institutional-concurrency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 139389432634,
+        "name": "Platform release checks",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "code": {
+      "head": "f9e54237cea32b59864a44564f21f5a219fe6967",
+      "runId": 45662812988,
+      "jobId": 139376881358,
+      "counts": {
+        "tests": 1943,
+        "pass": 1943,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "footer": [
+        "2026-11-25T17:27:08.6909472Z # tests 1943",
+        "2026-11-25T17:27:08.6911370Z # pass 1943",
+        "2026-11-25T17:27:08.6911767Z # fail 0",
+        "2026-11-25T17:27:08.6912163Z # cancelled 0",
+        "2026-11-25T17:27:08.6912596Z # skipped 0",
+        "2026-11-25T17:27:08.6913407Z # duration_ms 683128.823092"
+      ]
+    },
+    "browser": {
+      "head": "f9e54237cea32b59864a44564f21f5a219fe6967",
+      "runId": 45662812988,
+      "jobId": 139376881102,
+      "counts": {
+        "tests": 995,
+        "pass": 995,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "footer": [
+        "2026-11-25T17:34:30.6430689Z # tests 995",
+        "2026-11-25T17:34:30.6439058Z # pass 995",
+        "2026-11-25T17:34:30.6439683Z # fail 0",
+        "2026-11-25T17:34:30.6440189Z # cancelled 0",
+        "2026-11-25T17:34:30.6440633Z # skipped 0",
+        "2026-11-25T17:34:30.6441414Z # duration_ms 1082138.71191"
+      ]
+    },
+    "productionWrites": "none; release and build registration approval pending",
+    "productionQa": "not run (paused by owner)",
+    "previousLiveTrial": "Cloudflare-blocked signed-in trial remains owner-deferred",
+    "ownerUsability": "not given"
+  },
+  "reviewedHeadQualificationBoundary": "Historical pre-approval candidate receipt retained verbatim; current execution authorization and results are recorded separately above and below.",
+  "mainCi": {
+    "head": "97778c79e08abe24c83080353cbbe8455dc3baee",
+    "runId": 45694257706,
+    "runAttempt": 2,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 139499372745,
+        "name": "phase3-postgres-17",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 139499376220,
+        "name": "institutional-concurrency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 139499443369,
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 139499464912,
+        "name": "role-layout-browser",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 139513752726,
+        "name": "Platform release checks",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "code": {
+      "head": "97778c79e08abe24c83080353cbbe8455dc3baee",
+      "runId": 45694257706,
+      "jobId": 139487406761,
+      "counts": {
+        "tests": 1943,
+        "pass": 1943,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "footer": [
+        "2026-11-25T20:35:37.7201666Z # tests 1943",
+        "2026-11-25T20:35:37.7202632Z # pass 1943",
+        "2026-11-25T20:35:37.7203028Z # fail 0",
+        "2026-11-25T20:35:37.7203388Z # cancelled 0",
+        "2026-11-25T20:35:37.7203764Z # skipped 0",
+        "2026-11-25T20:35:37.7205046Z # duration_ms 797985.53046"
+      ]
+    },
+    "browser": {
+      "head": "97778c79e08abe24c83080353cbbe8455dc3baee",
+      "runId": 45694257706,
+      "jobId": 139487406798,
+      "counts": {
+        "tests": 995,
+        "pass": 995,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "footer": [
+        "2026-11-25T20:37:24.9467301Z # tests 995",
+        "2026-11-25T20:37:24.9467691Z # pass 995",
+        "2026-11-25T20:37:24.9467872Z # fail 0",
+        "2026-11-25T20:37:24.9468065Z # cancelled 0",
+        "2026-11-25T20:37:24.9468272Z # skipped 0",
+        "2026-11-25T20:37:24.9468709Z # duration_ms 871070.910632"
+      ]
+    },
+    "successfulSameSourceJobsReused": true,
+    "retryScope": "Only failed CI jobs, no source/assertion/timeout change; original failure retained."
+  },
+  "mainInitialFailure": {
+    "schemaVersion": 1,
+    "head": "97778c79e08abe24c83080353cbbe8455dc3baee",
+    "runId": 45694257706,
+    "attempt": 1,
+    "backendJobId": 139487406597,
+    "failedStep": "Verify real local dashboards, account separation and forbidden access",
+    "timeoutMinutes": 10,
+    "lastProgress": [
+      "2026-11-25T20:26:06.2978589Z PASS complete baseline and 6 fictional accounts in two schools",
+      "2026-11-25T20:26:08.6349140Z PASS owned target identity and separate browser build verified before sign-in",
+      "2026-11-25T20:26:12.1847062Z PASS A student: actual dashboard, owned class data and navigation",
+      "2026-11-25T20:26:12.4766294Z PASS A student: real browser sign-in, role handoff and school-scoped service read",
+      "2026-11-25T20:26:12.7886453Z LOCAL_LOGOUT_STAGE {\"role\":\"student\",\"stage\":\"main-dashboard\"}",
+      "2026-11-25T20:26:13.7597548Z LOCAL_LOGOUT_STAGE {\"role\":\"student\",\"stage\":\"companion-dashboard\"}",
+      "2026-11-25T20:26:15.1884474Z LOCAL_LOGOUT_STAGE {\"role\":\"student\",\"stage\":\"refresh\"}",
+      "2026-11-25T20:26:15.5649693Z LOCAL_LOGOUT_STAGE {\"role\":\"student\",\"stage\":\"cross-tab-signout\"}",
+      "2026-11-25T20:26:15.7041310Z LOCAL_LOGOUT_STAGE {\"role\":\"student\",\"stage\":\"delayed-delivery\"}",
+      "2026-11-25T20:26:15.7216602Z LOCAL_LOGOUT_STAGE {\"role\":\"student\",\"stage\":\"cleanup\"}",
+      "2026-11-25T20:26:15.7469786Z PASS A student: cross-tab sign-out keeps delayed real data hidden",
+      "2026-11-25T20:26:16.0308364Z PASS A student: UI sign-out and private-page reopening hide prior data",
+      "2026-11-25T20:26:16.1233819Z PASS A student: wrong-role, missing/malformed and revoked-session access refused",
+      "2026-11-25T20:26:17.6143423Z PASS B student: actual dashboard, owned class data and navigation",
+      "2026-11-25T20:26:17.7379028Z PASS B student: real browser sign-in, role handoff and school-scoped service read",
+      "2026-11-25T20:26:18.3272708Z PASS B student: UI sign-out and private-page reopening hide prior data",
+      "2026-11-25T20:26:18.4294652Z PASS B student: wrong-role, missing/malformed and revoked-session access refused",
+      "2026-11-25T20:26:22.1273825Z PASS A teacher: actual dashboard, owned class data and navigation",
+      "2026-11-25T20:26:22.2400479Z PASS A teacher: real browser sign-in, role handoff and school-scoped service read",
+      "2026-11-25T20:26:22.4176238Z LOCAL_LOGOUT_STAGE {\"role\":\"teacher\",\"stage\":\"main-dashboard\"}",
+      "2026-11-25T20:26:23.2817016Z LOCAL_LOGOUT_STAGE {\"role\":\"teacher\",\"stage\":\"companion-dashboard\"}",
+      "2026-11-25T20:26:24.0003546Z LOCAL_LOGOUT_STAGE {\"role\":\"teacher\",\"stage\":\"refresh\"}",
+      "2026-11-25T20:26:24.3741263Z LOCAL_LOGOUT_STAGE {\"role\":\"teacher\",\"stage\":\"cross-tab-signout\"}",
+      "2026-11-25T20:26:24.5090946Z LOCAL_LOGOUT_STAGE {\"role\":\"teacher\",\"stage\":\"delayed-delivery\"}",
+      "2026-11-25T20:26:24.5255598Z LOCAL_LOGOUT_STAGE {\"role\":\"teacher\",\"stage\":\"cleanup\"}",
+      "2026-11-25T20:36:01.1287666Z ##[error]The action 'Verify real local dashboards, account separation and forbidden access' has timed out after 10 minutes."
+    ],
+    "location": "dashboardLateLogout cleanup: awaiting delayed.dispose() or companion.close(); the log does not distinguish the awaited operation.",
+    "cause": "not established; no cause or application fix is inferred from a passing local diagnostic",
+    "localDiagnostic": "Exact merged source passes 28 checks with six synthetic accounts, two schools/subjects, browser shutdown and owned cleanup; no production access.",
+    "checksAndTimeoutsChanged": false,
+    "rerun": "Only failed CI jobs on the same source; not a production-QA dispatch or failure waiver."
+  },
+  "sameSourceLocalDashboardDiagnostic": {
+    "sourceCommit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+    "passed": true,
+    "ownedCleanupVerified": true,
+    "allTestSessionsClosed": true,
+    "learningSessionsCreated": 0,
+    "assessmentAttemptsCreated": 0,
+    "browser": {
+      "passed": true,
+      "browserShutdownVerified": true,
+      "accounts": 6,
+      "schools": 2,
+      "subjects": 2,
+      "browserNetworkRefusals": 0
+    },
+    "checks": 28
+  },
+  "publicDelivery": {
+    "startedAt": "2026-11-25T21:11:38.102Z",
+    "finishedAt": "2026-11-25T21:11:46.767Z",
+    "commit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+    "buildId": "262d3357ada86ce73ee6ff441286ea4d3f0cf71811a6a99b0010559a4d106488",
+    "passed": true,
+    "manifestSha256": "6c5e248685c19a62774de413389f9ade3b92d5e496b2d24369cce68bd30b1d56",
+    "origins": [
+      {
+        "origin": "https://haiedu.am",
+        "commit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+        "buildId": "262d3357ada86ce73ee6ff441286ea4d3f0cf71811a6a99b0010559a4d106488",
+        "pages": 29,
+        "assets": 139
+      },
+      {
+        "origin": "https://www.haiedu.am",
+        "commit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+        "buildId": "262d3357ada86ce73ee6ff441286ea4d3f0cf71811a6a99b0010559a4d106488",
+        "pages": 29,
+        "assets": 139
+      },
+      {
+        "origin": "https://armenian-mastery-platform.vercel.app",
+        "commit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+        "buildId": "262d3357ada86ce73ee6ff441286ea4d3f0cf71811a6a99b0010559a4d106488",
+        "pages": 29,
+        "assets": 139
+      }
+    ],
+    "logicalGets": 513,
+    "httpGets": 771,
+    "httpByOrigin": {
+      "https://haiedu.am": 171,
+      "https://www.haiedu.am": 400,
+      "https://armenian-mastery-platform.vercel.app": 200
+    },
+    "checks": [
+      "source before and after",
+      "manifest byte equality",
+      "all current page/asset hashes",
+      "MIME",
+      "cache policies",
+      "CSP/security headers",
+      "HSTS",
+      "redirect destinations"
+    ],
+    "boundary": "Public bytes/headers only; no cookies, authorization, browser execution, Supabase calls or signed-in production QA."
+  },
+  "publicSourceSwitch": {
+    "priorSource": "8acd450737be7c44c7e3281125e348f02429c5ec",
+    "probes": [
+      {
+        "checkedAt": "2026-11-25T20:24:31.200086+00:00",
+        "expectedCommit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+        "origins": [
+          {
+            "origin": "https://haiedu.am",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          },
+          {
+            "origin": "https://www.haiedu.am",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          },
+          {
+            "origin": "https://armenian-mastery-platform.vercel.app",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          }
+        ],
+        "allMatched": false
+      }
+    ],
+    "checkedProbeHistory": [
+      {
+        "checkedAt": "2026-11-25T20:25:21.746Z",
+        "expectedCommit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+        "origins": [
+          {
+            "origin": "https://haiedu.am",
+            "error": "fetch failed"
+          },
+          {
+            "origin": "https://www.haiedu.am",
+            "error": "fetch failed"
+          },
+          {
+            "origin": "https://armenian-mastery-platform.vercel.app",
+            "error": "fetch failed"
+          }
+        ],
+        "allMatched": false
+      },
+      {
+        "checkedAt": "2026-11-25T20:26:18.846Z",
+        "expectedCommit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+        "origins": [
+          {
+            "origin": "https://haiedu.am",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          },
+          {
+            "origin": "https://www.haiedu.am",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          },
+          {
+            "origin": "https://armenian-mastery-platform.vercel.app",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          }
+        ],
+        "allMatched": false
+      },
+      {
+        "checkedAt": "2026-11-25T20:27:29.601Z",
+        "expectedCommit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+        "origins": [
+          {
+            "origin": "https://haiedu.am",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          },
+          {
+            "origin": "https://www.haiedu.am",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          },
+          {
+            "origin": "https://armenian-mastery-platform.vercel.app",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          }
+        ],
+        "allMatched": false
+      },
+      {
+        "checkedAt": "2026-11-25T20:29:48.364Z",
+        "expectedCommit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+        "origins": [
+          {
+            "origin": "https://haiedu.am",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          },
+          {
+            "origin": "https://www.haiedu.am",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          },
+          {
+            "origin": "https://armenian-mastery-platform.vercel.app",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          }
+        ],
+        "allMatched": false
+      },
+      {
+        "checkedAt": "2026-11-25T20:32:07.054Z",
+        "expectedCommit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+        "origins": [
+          {
+            "origin": "https://haiedu.am",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          },
+          {
+            "origin": "https://www.haiedu.am",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          },
+          {
+            "origin": "https://armenian-mastery-platform.vercel.app",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          }
+        ],
+        "allMatched": false
+      },
+      {
+        "checkedAt": "2026-11-25T20:33:57.473Z",
+        "expectedCommit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+        "origins": [
+          {
+            "origin": "https://haiedu.am",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          },
+          {
+            "origin": "https://www.haiedu.am",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          },
+          {
+            "origin": "https://armenian-mastery-platform.vercel.app",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          }
+        ],
+        "allMatched": false
+      },
+      {
+        "checkedAt": "2026-11-25T20:36:25.175Z",
+        "expectedCommit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+        "origins": [
+          {
+            "origin": "https://haiedu.am",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          },
+          {
+            "origin": "https://www.haiedu.am",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          },
+          {
+            "origin": "https://armenian-mastery-platform.vercel.app",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          }
+        ],
+        "allMatched": false
+      },
+      {
+        "checkedAt": "2026-11-25T20:44:13.347Z",
+        "expectedCommit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+        "origins": [
+          {
+            "origin": "https://haiedu.am",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          },
+          {
+            "origin": "https://www.haiedu.am",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          },
+          {
+            "origin": "https://armenian-mastery-platform.vercel.app",
+            "commit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+            "matched": false
+          }
+        ],
+        "allMatched": false
+      },
+      {
+        "checkedAt": "2026-11-25T21:11:14.215Z",
+        "expectedCommit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+        "origins": [
+          {
+            "origin": "https://haiedu.am",
+            "commit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+            "matched": true
+          },
+          {
+            "origin": "https://www.haiedu.am",
+            "commit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+            "matched": true
+          },
+          {
+            "origin": "https://armenian-mastery-platform.vercel.app",
+            "commit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+            "matched": true
+          }
+        ],
+        "allMatched": true
+      }
+    ],
+    "localVerifierSetup": "The first Node probe did not use inherited proxy settings and failed to connect. NODE_USE_ENV_PROXY=1 restored the normal configured proxy path; no policy, proxy, trust or hostname grant was changed. This was a local verifier failure, not a site failure."
+  },
+  "productionDeployment": {
+    "id": "dpl_7xuY17dHdSRuQVc969HEHufKtU76",
+    "projectId": "prj_qevzjLGXsZoSv7GUbO9A7e6hnSqb",
+    "team": "kupershtokh-7785",
+    "target": "production",
+    "state": "READY",
+    "url": "armenian-mastery-platform-9z3vco95k-kupershtokh-7785.vercel.app",
+    "sourceCommit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+    "initialAliases": [
+      "armenian-mastery-platform-kupershtokh-7785.vercel.app",
+      "armenian-mastery-platform-git-main-kupershtokh-7785.vercel.app"
+    ],
+    "checksConfiguration": "Historical blocking configuration is documented in the repository; no fresh configuration claim is inferred from CI or READY. No configuration changed.",
+    "verifiedPublicAliases": [
+      {
+        "hostname": "haiedu.am",
+        "deploymentId": "dpl_7xuY17dHdSRuQVc969HEHufKtU76",
+        "updatedAt": 1795641041517
+      },
+      {
+        "hostname": "www.haiedu.am",
+        "deploymentId": "dpl_7xuY17dHdSRuQVc969HEHufKtU76",
+        "updatedAt": 1795641041501
+      },
+      {
+        "hostname": "armenian-mastery-platform.vercel.app",
+        "deploymentId": "dpl_7xuY17dHdSRuQVc969HEHufKtU76",
+        "updatedAt": 1795641041498
+      }
+    ],
+    "automaticDomainSwitch": true,
+    "manualPromotionPerformed": false
+  },
+  "reportingRegistration": {
+    "schemaVersion": 1,
+    "pullRequest": 551,
+    "reviewedHead": "f9e54237cea32b59864a44564f21f5a219fe6967",
+    "merge": "97778c79e08abe24c83080353cbbe8455dc3baee",
+    "buildId": "262d3357ada86ce73ee6ff441286ea4d3f0cf71811a6a99b0010559a4d106488",
+    "projectRef": "xzyjvwiiibuarpotppid",
+    "registeredAt": "2026-11-25 20:21:21.194468+00",
+    "expiresAt": "2026-12-25 20:21:21.194468+00",
+    "active": true,
+    "priorRowsPreserved": 13,
+    "priorRowsDigestBefore": "2c0f658dae39e633f87e2a7312bedce4",
+    "priorRowsDigestAfter": "2c0f658dae39e633f87e2a7312bedce4",
+    "observedAt": "2026-11-25 20:21:39.746474+00",
+    "authorization": "Owner approved PR551 merge/release, exact-build reporting registration and reminder reset and confirmed no other agent merging or releasing in this turn.",
+    "boundary": "Exact-build operational allowlist row only; no learner-data access, migration, Edge deployment or settings change."
+  },
+  "reportingReminder": {
+    "enabled": true,
+    "schedule": "BEGIN:VEVENT\nDTSTART;TZID=Asia/Yerevan:20261217T002122\nEND:VEVENT",
+    "nextRun": "2026-12-17T00:21:22+04:00",
+    "timezone": "Asia/Yerevan",
+    "buildId": "262d3357ada86ce73ee6ff441286ea4d3f0cf71811a6a99b0010559a4d106488",
+    "boundary": "Maintenance reminder only; no automatic production writes."
+  },
+  "notionSynchronization": {
+    "schemaVersion": 1,
+    "pageId": "3df355a4-72bf-8135-85aa-c229c27f8f9c",
+    "url": "https://app.notion.com/p/3df355a472bf813585aac229c27f8f9c?pvs=204",
+    "sourceCommit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+    "publicationDate": "2026-11-26",
+    "pageLastEditedAt": "2026-11-25T21:12:19.869Z",
+    "command": "insert_content at start",
+    "priorContentPreserved": true,
+    "nativeChildrenBefore": 15,
+    "nativeChildrenAfter": 15,
+    "nativeChildReferencesIdentical": true,
+    "bodyLengthBefore": 1052041,
+    "bodyLengthAfter": 1055855,
+    "sourceBuildAndCiLinksVerified": true,
+    "boundary": "Verified product-source callout; separate documentation PR/main/public-source completion is tracked separately. No unrelated blocks, properties or child pages replaced."
+  },
+  "productionQa": "not run (paused by owner)",
+  "affectedProductionSuites": [
+    "mobile",
+    "teacher feedback",
+    "resource assignments",
+    "Sprint 14 actions",
+    "Sprint 14D analytics",
+    "Chapter II",
+    "Chapter III",
+    "Chapter IV",
+    "Chapter V",
+    "Chapter VI",
+    "English 7 Unit 1",
+    "English 7 Unit 2",
+    "English 7 Unit 3"
+  ],
+  "liveSignedInTrial": "Existing CAPTCHA-preflight failure 45481024796 remains owner-deferred; no new sign-in or production QA dispatch.",
+  "ownerUsabilityAcceptance": "not given",
+  "boundary": "Reviewed/main CI and public static delivery. No fresh signed-in production trial, real-device, Safari, screen-reader, scoring/calibration or wider-pilot acceptance claim. No migration, Edge deployment or reporting-mode/hosting-setting change."
+}

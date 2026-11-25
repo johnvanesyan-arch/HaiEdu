@@ -1,5 +1,7 @@
 # Teacher sidebar order — 25 November 2026
 
+**Released and source-verified, 26 November 2026:** PR551 merged as `97778c79`; reviewed/main CI, full three-address static delivery, exact-build registration and reminder readback pass. [Executed release, receipts and remaining limits](teacher-menu-order-release-20261126.md). The implementation checkpoint below is retained as history.
+
 Status: owner-requested change implemented and locally qualified; not released. Production remains at PR549/PR550 until this browser build and its PR are specifically approved and released.
 
 ## Approved order
