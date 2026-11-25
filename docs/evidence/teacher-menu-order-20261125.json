@@ -1761,7 +1761,7 @@
   },
   "sourceHashes": {
     "web/role-layout.js": "73ea85f919029d30fc80e6c6b5dafb80f3514df09d947ab436ca5b931721014c",
-    "tests/browser/teacher-navigation.browser.test.mjs": "331e78f2eac445eb0e5ceb61e0512e0056ade86f4985be797a09704b84060f77",
+    "tests/browser/teacher-navigation.browser.test.mjs": "13f6baf249938b39945742ab68c6923a655a7c641044262471f66658c5b61bcf",
     "tests/role-layout-observer.test.mjs": "f469789e0f3da0501fcc1fc77a6c8a9bef9889359fb913ec59c4a2fa96ccc036"
   },
   "logHashes": {
@@ -1772,10 +1772,44 @@
     "baseline-audit.tap": "b03e71110779c0d36377b80503f2156cc63e889e60d2490aed10fc03ae293f70",
     "after-audit.tap": "727fd77515432c7a12da016ba243f05282d379a1efba1d1715d983dd5e11c2db",
     "full-code-initial.tap": "b53bd4affadd2aa4478a6e9be11773a82b9349daa46d47b901425de513334d62",
-    "observer-fixture.tap": "3d5609e491a667ee3c7e320a589d5db0a6f6dd3a18d7ca1d58b4299a05f8eb3e"
+    "observer-fixture.tap": "3d5609e491a667ee3c7e320a589d5db0a6f6dd3a18d7ca1d58b4299a05f8eb3e",
+    "delayed-resize-before.tap": "c54e57077acc4883f573632b083a46acf79b826abd0c55da608511fb4270d568",
+    "navigation-role-layout-corrected.tap": "803248c2d41ae7d4a4a7e1e767ebe41d66d5cb2b6cf67fedc94375b9865ade4d"
   },
   "productionWrites": "none",
   "liveSignedInTrial": "Existing Cloudflare-blocked trial remains owner-deferred; no new sign-in or dispatch",
   "ownerUsabilityAcceptance": "not given",
-  "limits": "Native Chromium; synthetic authorization outcomes, not a signed-in production check. Doubled text is not browser zoom, Safari, real-device or screen-reader acceptance."
+  "limits": "Native Chromium; synthetic authorization outcomes, not a signed-in production check. Doubled text is not browser zoom, Safari, real-device or screen-reader acceptance.",
+  "hostedInitialFailure": {
+    "runId": 45658479627,
+    "head": "29523b7a71ecc59371eaba696fba6a6782bdfdc9",
+    "browserJobId": 139361532029,
+    "browser": {
+      "tests": 995,
+      "pass": 994,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "code": {
+      "tests": 1943,
+      "pass": 1943,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "failure": "New resize-focus regression expected More focus before confirming that the intervening desktop layout had settled; More remained expanded.",
+    "controlledReproduction": "Native Chromium with the existing fixture delaying resize listeners 250 ms; the original missing-wait sequence fails the same focus assertion.",
+    "repair": "Wait for More to be hidden at both desktop transitions before accepting Profile focus and changing text size; preserve every focus assertion and the fixed delayed listener.",
+    "correctedLocal": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "applicationSourceChanged": false,
+    "browserBuildChanged": false,
+    "freshExactHeadCi": "required; initial run is not accepted or rerun without a new commit"
+  }
 }

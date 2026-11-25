@@ -236,22 +236,25 @@ test('teacher More utility focus remains visible across text resizing and both m
   await expect(signout).toBeFocused();await visible('fixed to in-flow menu');
   await page.evaluate(()=>document.documentElement.style.fontSize='100%');
   await expect(signout).toBeFocused();await visible('text size reduced while utility remains focused');
-  // Moving the same links between the desktop list and compact More panel
-  // must preserve visible focus rather than silently returning it to body.
-  await page.setViewportSize({width:1280,height:960});
-  await expect(more).toBeHidden();
-  const profile=page.getByTestId('teacher-nav-profile');
+  // Delay the actual resize listener so a focus assertion cannot accidentally
+  // pass in the previous layout before the next font-size change is applied.
+  const delayed=await fixture(t,{width:1280,resizeDelay:250});
+  const resized=delayed.page,resizeMore=nav(resized,'more'),profile=nav(resized,'profile');
+  await expect(resizeMore).toBeHidden();
   await profile.focus();
-  await page.setViewportSize({width:390,height:960});
-  await expect(more).toBeFocused();
-  await page.keyboard.press('Enter');await profile.focus();
-  await page.setViewportSize({width:1280,height:960});
+  await resized.setViewportSize({width:390,height:960});
+  await expect(resizeMore).toBeFocused();
+  await resized.keyboard.press('Enter');await profile.focus();
+  await resized.setViewportSize({width:1280,height:960});
+  await expect(resizeMore).toBeHidden();
   await expect(profile).toBeFocused();
-  await page.evaluate(()=>document.documentElement.style.fontSize='200%');
-  await expect(more).toBeFocused();
-  await page.keyboard.press('Enter');await profile.focus();
-  await page.evaluate(()=>document.documentElement.style.fontSize='100%');
+  await resized.evaluate(()=>document.documentElement.style.fontSize='200%');
+  await expect(resizeMore).toBeFocused();
+  await resized.keyboard.press('Enter');await profile.focus();
+  await resized.evaluate(()=>document.documentElement.style.fontSize='100%');
+  await expect(resizeMore).toBeHidden();
   await expect(profile).toBeFocused();
+  assert.deepEqual(delayed.errors,[]);assert.deepEqual(delayed.remote,[]);
   assert.deepEqual(errors,[]);
 });
 
