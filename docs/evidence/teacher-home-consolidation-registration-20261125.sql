@@ -1,0 +1,1 @@
+insert into private.client_failure_builds(build_id,expires_at) values ('b1d3bdff98dd9fee5be347439d9867a06c25fe7d7263bb062bbb7327558addbb',clock_timestamp()+interval '30 days') on conflict(build_id) do update set expires_at=excluded.expires_at returning build_id, expires_at, expires_at-interval '30 days' as registered_at, expires_at > clock_timestamp() as active;
