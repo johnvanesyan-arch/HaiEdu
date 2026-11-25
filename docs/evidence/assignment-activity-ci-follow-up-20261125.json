@@ -116,6 +116,26 @@
       "previousSelectionNegativeControl": "Removing the activity exclusion fails the explicit activity-must-not-satisfy-dashboard assertion; cleanup failure remains reported too.",
       "logSha256": "710ad66a72715a74e9fe083d48e2af3e34e17054d7def20c99b4f1ab9bba812d",
       "negativeLogSha256": "6b8609b8c4fe7d971e0de3bc7f05b7e3c5741a209c3930b04b2d56b2a42d9d3b"
+    },
+    "cleanCorrectedControlQualification": {
+      "sourceCommit": "6a609ba1a2c3fc98cd2b4cea55d90e5fb9e3d7f3",
+      "workingTreeClean": true,
+      "resultSha256": "9e0af0cfaac03f7ccd6f7f6473f1aed1b56b599bfcc41bae496bc3bc65beaf92",
+      "browser": "Playwright Chromium 153.0.8010.12 headless shell, same as CI",
+      "connectedChecksPassed": 28,
+      "browserShutdownVerified": true,
+      "allTestSessionsClosed": true,
+      "ownedCleanupVerified": true,
+      "browserNetworkRefusals": 0,
+      "learningSessionsCreated": 0,
+      "assessmentAttemptsCreated": 0,
+      "productionTouched": false,
+      "runnerSources": {
+        "scripts/local-staging-dashboard-checks.mjs": "7ae06c6f8cd9f880d0fc2feea420ad2c3dba84a0efbfcdd63c852ed21ddc2741",
+        "scripts/local-staging-delayed-response.mjs": "8ff49880aa6b50991f093899856572a9229288d7fd7d7a354b2b0420c607c2af",
+        "scripts/local-staging-journey.mjs": "6621c9cb9d7958fdf8a52568f9a278381c0cb93705846598a545b1d47d112fb4",
+        "scripts/run-local-staging.py": "61d366a1f7fe032e6d3350d3a53a71fbde709175d31c302355938096a215f5a9"
+      }
     }
   }
 }
