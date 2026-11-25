@@ -23,7 +23,7 @@ test('a verified teacher keeps navigation and can retry a failed Home read witho
  await expect(page.locator('[data-today-summary]')).toHaveCount(0);
  outage=false;
  await page.getByRole('button',{name:'Փորձել կրկին',exact:true}).click();
- await expect(page.locator('[data-today-summary]')).toContainText('2 դասընթացի գրավոր');
+ await expect(page.getByTestId('assignment-activity').locator('[data-activity-counts]')).toContainText('դասընթացի գրավորներ՝ 2');
  await expect(page.locator('#teacherReadError')).toBeHidden();
  await expect(page.getByTestId('teacher-nav-home')).toHaveCount(1);
  assert.deepEqual(errors,[]);
@@ -66,7 +66,7 @@ test('a failed in-place dashboard refresh keeps the rendered document and Retry 
  await expect(page.getByTestId('teacher-nav-home')).toBeVisible();
  outage=false;
  await page.locator('#teacherReadErrorRetry').click();
- await expect(page.locator('[data-today-summary]')).toContainText('2 դասընթացի գրավոր');
+ await expect(page.getByTestId('assignment-activity').locator('[data-activity-counts]')).toContainText('դասընթացի գրավորներ՝ 2');
  await expect(page.locator('#teacherReadError')).toBeHidden();
  assert.deepEqual(errors,[]);
 });

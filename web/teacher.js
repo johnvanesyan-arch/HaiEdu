@@ -226,7 +226,7 @@ function renderTeacherView(view = navigationSelection().view,initialClass=null) 
     onNavigate:url=>navigateTeacherView(url.searchParams.get('view'),true,url),onRoute:()=>{lastTeacherUrl=window.location.pathname+window.location.search;}});
    if(selected==='review'){disposeReview=controller;todayBoot=null;}else disposeAssignments=controller;
   }
-  if(selected==="home"&&dashboard){disposeToday();const version=dashboardLoadVersion;disposeToday=mountTeacherToday({root:$("teacherToday"),supabase,actorId,surface:'home',institutionalTeacher:dashboard.institutionalTeacher===true,isCurrent:()=>Boolean(dashboard)&&version===dashboardLoadVersion,initialResponse:todayBoot,onNavigate:url=>navigateTeacherView('review',true,new URL(url,location.href)),onRoute:()=>{lastTeacherUrl=window.location.pathname+window.location.search;}});todayBoot=null;}
+  if(selected==="home"&&dashboard){disposeToday();const version=dashboardLoadVersion;disposeToday=mountTeacherToday({root:$("teacherToday"),supabase,actorId,surface:'home',institutionalTeacher:dashboard.institutionalTeacher===true,isCurrent:()=>Boolean(dashboard)&&version===dashboardLoadVersion,initialResponse:todayBoot,onNavigate:url=>navigateTeacherView('review',true,new URL(url,location.href)),onRoute:()=>{lastTeacherUrl=window.location.pathname+window.location.search;}});todayBoot=null;void assignmentActivity?.refresh();}
 }
 
 function navigateTeacherView(view, push = true, destination = null) {

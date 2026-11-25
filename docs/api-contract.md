@@ -187,6 +187,8 @@ This is a shared browser display projection, not a new API or learner impersonat
 
 ### Assignment activity — deployed and source-verified (25 November 2026)
 
+**Teacher Home display follow-up — locally qualified, not released:** the prepared consolidation uses the existing deployed activity contract for one combined pending-work summary, with links to `teacher.html?view=review&queue=course` and `teacher.html?view=review&taskKind=custom`. The legacy workspace read still supplies class cards, their scope/status and course review; its duplicate institutional Home overview is removed. Home entry refreshes the existing activity read. No endpoint, payload, response, authorization, schema or deployed runtime change is required. [Prepared scope and verification](teacher-home-consolidation-20261125.md).
+
 Owner-approved PR547 deploys `POST get-teacher-workspace` v11 with **exactly** `{activity:true}`, and `POST get-student-work` v7 with **exactly** `{action:"activity",payload:{}}`. No actor, class, enrollment or unit selector is accepted. Existing Today and student inbox request/response contracts remain unchanged; the nested get-teacher-dashboard workspace validator does not accept this mode.
 
 Hosted migration `20261125042609` installs the four reviewed service-only activity functions. All SQL bodies/grants and nine deployed Edge files match the reviewed source; JWT verification is enabled and four missing/malformed-identity controls return 401. Exact merged-source CI and three-domain static delivery pass. These are source/readback and unsigned-denial checks, not a valid signed-in production trial; that trial is explicitly deferred by the owner. [Verified release and remaining scope](assignment-activity-release-20261125.md).

@@ -3,11 +3,14 @@
 .assignment-activity-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
 .assignment-activity .assignment-activity-heading h2 { margin: 0; min-width: 0; max-width: 100%; font-size: 1.125rem; line-height: 1.5; overflow-wrap: anywhere; }
 .assignment-activity .assignment-activity-card { min-width: 0; padding: 1.25rem; }
+#teacherAssignmentActivity .assignment-activity-card { padding:min(1.25rem,20px); }
 .assignment-activity-card summary { min-height: 2.75rem; cursor: pointer; padding-block: .5rem; }
 .assignment-activity-card button, .assignment-activity-item a { min-height: 2.75rem; }
 .assignment-activity-item { min-width: 0; padding-block: .75rem; border-top: 1px solid var(--border, #d9e3da); }
 .assignment-activity-item a { display: inline-flex; align-items: center; overflow-wrap: anywhere; }
 .assignment-activity-item p, .assignment-activity-item small, [data-activity-counts], [data-activity-status] { overflow-wrap: anywhere; }
+.assignment-activity-queues { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; margin-top:.75rem; min-width:0; }
+.assignment-activity-queues a { display:inline-flex; align-items:center; min-height:2.75rem; min-width:0; max-width:100%; overflow-wrap:anywhere; }
 /* Home's existing desktop panels have explicit rows. Reserve a first row only
    while the activity card is visible; an empty student inbox adds no gap. */
 @media (min-width: 1024px) {

@@ -3,7 +3,7 @@ import {fixture as writingFixture,token,id,context} from './written-work-api.mjs
 import {readBatchedTeacherDashboard} from '../../supabase/functions/_shared/teacher-dashboard-batch.ts';
 import {createTeacherWorkspaceHandler} from '../../supabase/functions/_shared/teacher-workspace-handler.mjs';
 export {id};
-export async function todayFixture(browser,t,{count=2,initialURL='?view=home',combined=true,personal=false,personalClasses=1,schoolClasses=1,webRoot=null}={}){
+export async function todayFixture(browser,t,{count=2,initialURL='?view=home',combined=true,personal=false,personalClasses=1,schoolClasses=1,webRoot=process.env.TEACHER_TEST_WEB_ROOT??null}={}){
  const f=await writingFixture();t.after(()=>f.db.close());
  await f.db.exec(`alter table classes add column if not exists teacher_id uuid,add column if not exists academic_year text;update subjects set code=case when id='${id(101)}' then 'english' else 'physics' end,name_hy=case when id='${id(101)}' then 'Անգլերեն' else 'Ֆիզիկա' end;update classes set name=case when id='${id(321)}' then '7Ա' else '7Բ' end;`);
  await f.db.exec(await readFile('supabase/migrations/20261028180038_teacher_today_workspace.sql','utf8'));
@@ -52,7 +52,13 @@ export async function todayFixture(browser,t,{count=2,initialURL='?view=home',co
   if(u.origin!=='https://today.test')return route.abort();
   if(u.pathname==='/fixture-rpc'){
    const {fn,body,actor}=route.request().postDataJSON();let data,status=200;
-   if(fn==='get-teacher-workspace'&&body.activity){data={version:'assignment-activity-v1',role:'teacher',supported:!personal,snapshotAt:new Date().toISOString(),counts:personal?null:{course:count,custom:0},countsComplete:true,items:[],complete:true};}
+   // Recorded activity adapter: derive course state from this fixture's real
+   // legacy workspace read so review/account changes cannot leave canned
+   // counters behind. The activity SQL itself has its own integration suite.
+   if(fn==='get-teacher-workspace'&&body.activity){
+    const r=await handle(new Request('https://fixture.invalid',{method:'POST',headers:{Authorization:'Bearer '+token(actor)},body:'{}'}));status=r.status;const workspace=await r.json();
+    data=status!==200?workspace:{version:'assignment-activity-v1',role:'teacher',supported:!personal,snapshotAt:workspace.snapshotAt,counts:personal?null:{course:workspace.pendingCount,custom:0},countsComplete:true,complete:!workspace.hasMore,items:personal?[]:workspace.queue.map(row=>({id:row.id,eventId:'fixture-course:'+row.id+':'+row.submittedAt,source:'course',kind:'submission',title:row.taskTitle,at:row.submittedAt,studentName:row.studentName,className:row.className,subjectName:row.subjectName,unitTitle:row.unitTitle,schoolName:row.schoolName,context:{classId:row.classId,assignmentId:row.assignmentId,curriculumReleaseId:row.curriculumReleaseId,unitId:row.unitId}}))};
+   }
    else if(fn==='get-teacher-workspace'){const r=await handle(new Request('https://fixture.invalid',{method:'POST',headers:{Authorization:'Bearer '+token(actor)},body:JSON.stringify(body)}));status=r.status;data=await r.json();}
    else if(fn==='manage-teacher-feedback'){const r=await f.feedbackRequest(body,actor);status=r.status;data=await r.json();}
    else if(fn==='manage-written-work'){const r=await f.request(body,actor);status=r.status;data=await r.json();}
