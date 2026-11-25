@@ -8,13 +8,13 @@ const configs = {
   teacher: {
     gate: "dashboardPanel", label: "Ուսուցիչ", links: [
       ["Գլխավոր", "./teacher.html?view=home", "home"],
-      ["Իմ պրոֆիլը", "./teacher.html?view=profile"],
       ["Դասարաններ", "./teacher.html?view=classes"],
-      ["Առաջադրանքներ", "./teacher.html?view=assignments&tab=drafts"],
       ["Ստուգում", "./teacher.html?view=review&queue=course"],
-      ["Արխիվացված դասարաններ", "./teacher.html?view=archive"],
+      ["Առաջադրանքներ", "./teacher.html?view=assignments&tab=drafts"],
       ["Նյութերի գրադարան", "./teacher.html?view=library"],
-      ["Ուղեցույց", "./teacher-workflows.html"]
+      ["Ուղեցույց", "./teacher-workflows.html"],
+      ["Իմ պրոֆիլը", "./teacher.html?view=profile"],
+      ["Արխիվացված դասարաններ", "./teacher.html?view=archive"]
     ]
   },
   school: {
@@ -289,13 +289,15 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
   more.setAttribute("aria-controls", panel.id);
   more.setAttribute("aria-expanded", "false");
   const keys = {home:"home", classes:"classes", review:"review", assignments:"assignments", "assign-writing":"assignments", assign:"assignments", tasks:"assignments", sent:"assignments", profile:"profile", archive:"archive", library:"library"};
-  for (const link of [...nav.querySelectorAll("a")]) {
+  const desktopLinks = [...nav.querySelectorAll("a")];
+  for (const link of desktopLinks) {
     const url = new URL(link.href, window.location.href);
     const view = url.searchParams.get("view");
     const key = keys[view] || (url.pathname.endsWith("resource-library.html") ? "library" : "guide");
     link.dataset.testid = `teacher-nav-${key}`;
-    (["home", "assignments", "review"].includes(view) ? primary : secondary).append(link);
+    primary.append(link);
   }
+  const compactLinks = ["home", "assignments", "review"].map(key => desktopLinks.find(link => link.dataset.testid === `teacher-nav-${key}`));
   primary.append(more);
   panel.append(secondary, footer);
   nav.append(primary, panel);
@@ -312,7 +314,7 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
     footer.querySelector("span")?.remove();
     footer.prepend(pilot);
   }
-  let compact = false, open = false, route = window.location.href, layoutSize = "";
+  let compact = null, open = false, route = window.location.href, layoutSize = "";
   const setClass = (element, name, enabled) => {
     if (element.classList.contains(name) === enabled) return;
     if (enabled) element.classList.add(name); else element.classList.remove(name);
@@ -334,9 +336,14 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
     layoutSize = nextSize;
     const nextCompact = window.innerWidth < 56.25 * fontSize;
     const focused = document.activeElement;
-    const focusInPanel = panel.contains(focused);
     const focusOnMore = focused === more;
-    if (nextCompact !== compact) { compact = nextCompact; open = false; }
+    if (nextCompact !== compact) {
+      compact = nextCompact; open = false;
+      // Keep desktop reading and Tab order together. Reuse the same anchors
+      // when the compact menu groups its existing three primary destinations.
+      for (const link of compact ? compactLinks : desktopLinks) primary.insertBefore(link, more);
+      if (compact) for (const link of desktopLinks) if (!compactLinks.includes(link)) secondary.append(link);
+    }
     setClass(sidebar, "hm-teacher-compact", compact);
     setClass(sidebar, "hm-teacher-reflow", compact && window.innerWidth < 24 * fontSize);
     setClass(document.body, "hm-teacher-compact-shell", compact);
@@ -345,8 +352,9 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
     if (caption.textContent !== label) caption.textContent = label;
     more.hidden = !compact;
     setOpen(open);
-    if (compact && !open && focusInPanel) focusMore();
-    if (!compact && focusOnMore) primary.querySelector("a")?.focus({preventScroll:true});
+    if (compact && !open && panel.contains(focused)) focusMore();
+    else if (!compact && focusOnMore) primary.querySelector("a")?.focus({preventScroll:true});
+    else if (desktopLinks.includes(focused) && document.activeElement !== focused) focused.focus({preventScroll:true});
     // A fixed control can move above the scrolled page, or into a clipped More
     // panel, without receiving another focus event when the layout changes.
     if (resized && document.activeElement === focused && sidebar.contains(focused) && focused.matches(":focus-visible")) {
