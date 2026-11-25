@@ -1,0 +1,17 @@
+{
+  "pageId": "3df355a4-72bf-8135-85aa-c229c27f8f9c",
+  "url": "https://app.notion.com/p/3df355a472bf813585aac229c27f8f9c?pvs=204",
+  "sourceCommit": "4f33359e6f367142cd308c640f9721a66f29bb74",
+  "insertedAt": "start",
+  "sourceVerifiedBy": "CI45627817344 and full three-domain static receipt",
+  "newCalloutPresent": true,
+  "nativeChildCountBefore": 15,
+  "nativeChildCountAfter": 15,
+  "nativeReferencesPreserved": true,
+  "olderContentExactlyPreserved": true,
+  "tagCountNote": "15 actual child-page references; 16 page-opening tags includes the parent. Earlier records counted all page tags.",
+  "scope": "New dated callout only; prior prose and native references retained. Documentation PR publication and merge are tracked separately.",
+  "nativeReferencesSha256Before": "2787f06c9e566b18d5072da4081233450ca50cdedea2fafc9a0717c817459af2",
+  "nativeReferencesSha256After": "2787f06c9e566b18d5072da4081233450ca50cdedea2fafc9a0717c817459af2",
+  "privacy": "Individual native child-page references are retained only in the task-local readback receipt; public evidence contains their matching digest."
+}

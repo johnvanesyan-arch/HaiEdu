@@ -1,5 +1,7 @@
 # One teacher Home review summary — 25 November 2026
 
+**Released and source-verified:** PR549 merged as `4f33359e`; all five reviewed-head/main checks and full three-domain static delivery pass. The specific build registration and renewal reminder are read back. [Executed release, receipts and remaining limits](teacher-home-consolidation-release-20261125.md). The implementation checkpoint below is retained as history.
+
 Status: owner-approved implementation, locally qualified; not merged or released. Production remains on the earlier PR547/PR548 release until this change is explicitly approved and released. The owner approved consolidating the two overlapping Home summaries into one section headed «Ստուգման սպասող աշխատանքներ».
 
 ## Result
