@@ -15,6 +15,7 @@ test('the CI browser image matches the locked driver and supplies its browsers w
   assert.ok(image, 'use a complete immutable digest from the official browser image registry');
   assert.equal(image[1], driver, 'a driver update also needs a reviewed image update');
   assert.doesNotMatch(job, /\b(?:apt-get|apt|playwright install)\b/, 'browser dependencies are already in the reviewed image');
-  assert.match(job, /run: node --test tests\/browser\/\*\.test\.mjs/);
+  assert.match(job, /^        run: node --test --test-concurrency=2 tests\/browser\/\*\.test\.mjs$/m,
+    'the bounded worker setting must still execute every native browser test file');
   assert.match(job, /STUDENT_LAYOUT_SCREENSHOTS_DIR: artifacts\/student-workspace/);
 });

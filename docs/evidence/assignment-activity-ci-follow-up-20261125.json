@@ -39,12 +39,34 @@
     "assertionsRelaxed": false,
     "perTestTimeoutsChanged": false
   },
-  "remainingGate": "Fresh full CI on the final head, including the independent teacher-activity authority-denial mapping correction.",
+  "remainingGate": "Fresh full CI on the final corrected head; no prior failed or cancelled run is accepted.",
   "isolatedResourceRegression": {
     "receipt": "assignment-activity-resource-regression-20261125.json",
     "passed": true,
     "connectedChecks": 53,
     "retainedFailedRun": true,
     "earlier503Cause": "unconfirmed"
+  },
+  "workflowGuardFollowUp": {
+    "runId": 45513364680,
+    "headSha": "801e75ab47d717c0bda906bb4049ed646b9a8180",
+    "accepted": false,
+    "codeChecks": {
+      "total": 1943,
+      "passed": 1942,
+      "failed": 1,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "failure": "Browser image/driver workflow guard still expected the pre-concurrency command; production/browser source is unchanged by this follow-up.",
+    "resourceLibraryClassStep": "success",
+    "correctedGuard": "Requires exact all-browser-files command with --test-concurrency=2; immutable image/driver and release aggregate guards remain.",
+    "localWorkflowReleaseSafetyChecks": {
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "logSha256": "6528bb63c1c81e47b6a4985725963a279a9a5cc022502aaefe61986120cb5ede"
+    }
   }
 }
