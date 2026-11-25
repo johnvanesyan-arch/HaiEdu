@@ -64,7 +64,9 @@ jobs:
 
   role-layout-browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Run 45506660726 was still executing case 621 at the former 15-minute
+    # limit. Keep the full suite and per-test assertions/timeouts unchanged.
+    timeout-minutes: 30
     env:
       TZ: UTC
     # Keep the installed browsers and system libraries aligned with package-lock.json.
@@ -81,7 +83,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Verify browser responsiveness and lifecycle regressions
-        run: node --test tests/browser/*.test.mjs
+        run: node --test --test-concurrency=2 tests/browser/*.test.mjs
         env:
           STUDENT_LAYOUT_SCREENSHOTS_DIR: artifacts/student-workspace
       - name: Keep isolated student interface evidence
@@ -180,6 +182,9 @@ jobs:
         run: python scripts/rehearse-fresh-updates.py --rehearse --evidence-dir /tmp/haiedu-forward-plan-evidence
       - name: Install Chromium for owned local staging
         run: npx playwright install --with-deps chromium
+      - name: Verify pinned gateway success and denial response integrity
+        timeout-minutes: 4
+        run: python tests/staging-gateway-runtime.py --evidence-dir /tmp/haiedu-gateway-integrity-evidence
       - name: Verify real local dashboards, account separation and forbidden access
         timeout-minutes: 10
         run: |

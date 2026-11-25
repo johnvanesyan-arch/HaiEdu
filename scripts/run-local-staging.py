@@ -53,7 +53,7 @@ def main():
                     'scripts/local-staging-assessment-files.mjs', 'tests/fixtures/staging_assessments.py',
                     'scripts/local-staging-mastery.mjs', 'tests/fixtures/staging_mastery.py',
                     'tests/fixtures/synthetic-task-documents.mjs', 'tests/fixtures/governed-runtime-model.json',
-                    'scripts/staging-target.mjs', 'scripts/build-staging-functions.mjs', 'scripts/local-staging-dashboard-checks.mjs',
+                    'scripts/staging-target.mjs', 'scripts/build-staging-functions.mjs', 'scripts/local-staging-dashboard-checks.mjs', 'scripts/local-staging-delayed-response.mjs',
                     'scripts/fresh_update_bridge.py', 'tests/fixtures/staging_stack.py', 'tests/fixtures/staging_curriculum.py',
                     'tests/fixtures/staging-gateway.ts', 'tests/fixtures/staging-services.json', 'tests/fixtures/staging-egress.js',
                     'tests/fixtures/fresh_baseline_stack.py', 'tests/fixtures/bf16_maintenance_postgres.py',

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "scope": "assignment-visibility-alerts-and-freshness-diagnosis",
+  "dateAsiaYerevan": "2026-11-25",
+  "applicationSourceCommit": "809df85d2cc58c457905d1a9ee01b2a67b18b2aa",
+  "productionReadback": {
+    "access": "read-only SQL, designated QA task metadata only",
+    "responseContentsRetrieved": false,
+    "taskSource": "teacher-created",
+    "unitCode": "PHY7-U02",
+    "releaseNumber": 2,
+    "deliveryCreatedAtAsiaYerevan": "2026-11-25T00:49:43+04:00",
+    "latestSubmittedAtAsiaYerevan": "2026-11-25T00:50:34+04:00",
+    "savedSubmissionCount": 1,
+    "workState": "submitted",
+    "publishedReviews": 0,
+    "cancelled": false,
+    "teacherAssignmentActive": true,
+    "enrollmentActive": true,
+    "classActive": true,
+    "releaseStatus": "pilot",
+    "unitActive": true,
+    "expectedExactContextQueueRows": 1,
+    "screenshotUnit": "Unit 1",
+    "screenshotReviewSource": "course writing",
+    "freshSignedInBrowserRead": false
+  },
+  "isolatedNativeChecks": {
+    "browser": "system Chromium, headless",
+    "teacher": {
+      "api": "real written-work handler and SQL, in-memory PGlite, fixture authentication",
+      "submissionSaved": true,
+      "focusVisibilityEventsTriggeredNewRead": false,
+      "displayedStaleCount": 0,
+      "displayedCountAfterManualRefresh": 1
+    },
+    "student": {
+      "api": "synthetic adapter, actual page and combined work-list controller",
+      "focusVisibilityEventsTriggeredNewRead": false,
+      "newAssignmentVisibleBeforeManualRefresh": false,
+      "newAssignmentVisibleAfterManualRefresh": true
+    },
+    "renderedSurfaces": ["teacher-home", "teacher-review", "student-my-work"],
+    "widthsPx": [390, 768, 1280],
+    "baseTextPercent": [100, 200],
+    "renderedCases": 18,
+    "documentHorizontalOverflowCases": 0,
+    "pageScriptErrors": 0,
+    "browserContextsAndFixtureDatabaseClosed": true,
+    "productionCredentialsUsed": false,
+    "liveTwoUserTrial": false,
+    "browserZoomSafariRealDeviceScreenReaderQualified": false
+  },
+  "priorManualLiveQa": {
+    "runId": "45481024796",
+    "conclusion": "failure",
+    "blocker": "CAPTCHA-required direct-password sign-in preflight",
+    "accountJourneyChecksReached": false,
+    "rerunForThisInvestigation": false
+  },
+  "status": "diagnosed; interface proposals await owner approval",
+  "applicationChanges": false,
+  "productionWrites": false,
+  "newProductionQaRun": false,
+  "notificationsSent": false,
+  "pushedMergedDeployedActivated": false
+}

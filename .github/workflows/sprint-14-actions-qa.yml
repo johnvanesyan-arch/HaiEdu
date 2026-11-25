@@ -6,6 +6,12 @@ on:
   push:
     branches: [main]
     paths:
+      - web/assignment-activity.mjs
+      - web/assignment-activity.css
+      - web/visible-refresh.mjs
+      - supabase/updates/sql/20261124212613_assignment_activity_summary.sql
+      - supabase/functions/_shared/student-work-handler.mjs
+      - supabase/functions/_shared/teacher-workspace-handler.mjs
       - web/resource-assignments.mjs
       - web/resource-learner-view.mjs
       - web/student-visuals.mjs

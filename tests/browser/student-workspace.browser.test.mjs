@@ -89,8 +89,9 @@ async function fixture(t, { width=1280, height=900, isMobile=false, view=null, a
       history:reportingHistory??[{ id:'completed-fixture', mode:'practice', correct:6, answered:8, percent:75, completedAt:'2026-10-01T19:47:56.15+00:00', curriculumReleaseId:selected.curriculumReleaseId, blueprintId:'fixture-blueprint', policyBindingId:'fixture-binding', modelId:'fixture-model', runtimeBuildId:'fixture-runtime', academicMasteryPolicyId:'fixture-lifecycle', provenanceStatus:'registered_legacy' }],
       modes:Object.fromEntries(['diagnostic','practice','mastery_check','chapter_review'].map(mode => [mode, { status:'configured', questions:8, hintsAllowed:mode==='practice'||mode==='chapter_review', minimumPercent:mode==='mastery_check'?80:null, minimumCorrectBySkill:configuredRules&&mode==='mastery_check'?{[selected.subjectProgramId+'-0']:2}:{}, ...(configuredRules==='points'&&mode==='mastery_check'?{schemaVersion:'haiedu-assessment-policy-v4',questionCountBySkill:{[selected.subjectProgramId+'-0']:8},scoredSkillIds:[selected.subjectProgramId+'-0'],reportingGroups:[{label:'Գնահատվող հմտություն',skillIds:[selected.subjectProgramId+'-0']}],responseTypes:['true_false','typed_fields','matching','ordering']}: {}) }]))
     });
-    window.__client={ auth:{ getSession:async()=>({ data:{ session:{ user:{ id:studentId } } } }), getUser:async()=>({ data:{ user:{ id:studentId } } }), onAuthStateChange:fn=>window.__listeners.push(fn) }, from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:{role:'student',account_status:'active'}})})})}), functions:{ invoke:async(name,{body})=>{
+    window.__client={ auth:{ getSession:async()=>({ data:{ session:{ user:{ id:studentId } } } }), getUser:async()=>({ data:{ user:{ id:studentId } } }), onAuthStateChange:fn=>{window.__listeners.push(fn);return{data:{subscription:{unsubscribe(){const i=window.__listeners.indexOf(fn);if(i>=0)window.__listeners.splice(i,1);}}}};} }, from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:{role:'student',account_status:'active'}})})})}), functions:{ invoke:async(name,{body})=>{
       window.__calls.push({name,body});
+      if(name==='get-student-work'&&body.action==='activity'&&Object.keys(body).length===2&&Object.keys(body.payload).length===0)return{data:{version:'assignment-activity-v1',role:'student',supported:true,snapshotAt:new Date().toISOString(),counts:{todo:0,feedback:0},countsComplete:true,complete:true,items:[]}};
       if(name==='get-student-classes') return { data:{ contexts:denied?[]:window.__authorizedContexts, navigationVersion:'v1' } };
       if(name==='get-student-dashboard') return { data:body.navigation?{contexts:denied?[]:window.__authorizedContexts,navigationVersion:'v1'}:dashboard() };
       if(name==='get-unit-guides') return {data:{guidesVersion:'unit-guides-v1',availability:'available',guides:[{id:'guide',schemaVersion:'teaching-guide-v1',locale:'en',title:'Read for meaning',text:'Identify the main idea, then find details.',workedExample:'Compare the reasons given by the speakers.'}]}};
@@ -278,7 +279,7 @@ test('governed student player keeps radio controls beside readable options',asyn
 
 test('full-shell signed-out state clears student evidence',async t=>{
   const {page,errors}=await fixture(t);
-  await page.evaluate(()=>window.__listeners.forEach(fn=>fn('SIGNED_OUT',null)));
+  await page.evaluate(()=>[...window.__listeners].forEach(fn=>fn('SIGNED_OUT',null)));
   assert.equal(await page.locator('#courseContent').innerText(),'');
   assert.equal(await page.locator('.amp-nav-list a[href*="enrollment="]').count(),0);
   assert.deepEqual(errors,[]);

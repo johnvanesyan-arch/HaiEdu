@@ -71,7 +71,14 @@ export function createStudentWorkHandler({createAdmin,hasActiveLiveSession,env,r
    const rateDenied=await rateBudget(request,admin,actor,token,rateBudgetRoute);if(rateDenied)return rateDenied;
 
    const body=await bodyJSON(request);
-   if(!shape(body,['action','payload'])||body.action!=='inbox'||!shape(body.payload??{},['state']))fail('student_work_invalid');
+   if(!shape(body,['action','payload'])||!['inbox','activity'].includes(body.action)||!shape(body.payload??{},body.action==='activity'?[]:['state']))fail('student_work_invalid');
+   if(body.action==='activity'){
+    const result=await admin.rpc('service_student_assignment_activity',{p_actor:actor,p_session:session});
+    if(result.error){if(forbidden.has(code(result.error))||code(result.error)==='student_work_forbidden')fail('student_work_forbidden');throw Error('service_unavailable');}
+    await live();
+    if(result.data?.version!=='assignment-activity-v1'||result.data.role!=='student')throw Error('service_unavailable');
+    return reply(result.data);
+   }
    const state=body.payload?.state??'current';if(!['current','history'].includes(state))fail('student_work_invalid');
    const results={};
    // Sequential reads keep one source's failure from racing another's authorization.

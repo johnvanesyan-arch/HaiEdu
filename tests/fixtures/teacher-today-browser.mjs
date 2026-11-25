@@ -52,7 +52,8 @@ export async function todayFixture(browser,t,{count=2,initialURL='?view=home',co
   if(u.origin!=='https://today.test')return route.abort();
   if(u.pathname==='/fixture-rpc'){
    const {fn,body,actor}=route.request().postDataJSON();let data,status=200;
-   if(fn==='get-teacher-workspace'){const r=await handle(new Request('https://fixture.invalid',{method:'POST',headers:{Authorization:'Bearer '+token(actor)},body:JSON.stringify(body)}));status=r.status;data=await r.json();}
+   if(fn==='get-teacher-workspace'&&body.activity){data={version:'assignment-activity-v1',role:'teacher',supported:!personal,snapshotAt:new Date().toISOString(),counts:personal?null:{course:count,custom:0},countsComplete:true,items:[],complete:true};}
+   else if(fn==='get-teacher-workspace'){const r=await handle(new Request('https://fixture.invalid',{method:'POST',headers:{Authorization:'Bearer '+token(actor)},body:JSON.stringify(body)}));status=r.status;data=await r.json();}
    else if(fn==='manage-teacher-feedback'){const r=await f.feedbackRequest(body,actor);status=r.status;data=await r.json();}
    else if(fn==='manage-written-work'){const r=await f.request(body,actor);status=r.status;data=await r.json();}
    else if(fn==='get-teacher-dashboard'&&body.workspace&&combined){

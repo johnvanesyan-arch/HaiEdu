@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "scope": "assignment-activity-isolated-browser-findability",
+  "passed": true,
+  "browserBuildId": "e4a033179cac47fd3f80f6a48893abc6976672373900b0f6da2ca0f91edf03e5",
+  "browser": "Local system Chromium with Playwright native events; synthetic API adapter, not provider/production",
+  "nativeChecks": 66,
+  "failures": 0,
+  "skips": 0,
+  "cancellations": 0,
+  "widths": [
+    390,
+    768,
+    1280
+  ],
+  "baseTextPercents": [
+    100,
+    200
+  ],
+  "componentLayoutCases": 12,
+  "positiveHomeLayoutCases": 6,
+  "homeViewportHeight": 844,
+  "assertions": [
+    "Nonempty assignment activity precedes the learning panels at all checked sizes",
+    "Normal-text actionable counts fit the first screen",
+    "Enlarged text reflows with vertical scrolling and no horizontal overflow",
+    "Empty activity remains hidden; prior learning/course layout preserved",
+    "Strictly one feedback inbox read and one activity read",
+    "Existing focus/session/retry/private-work guards retained"
+  ],
+  "sourceSha256": {
+    "web/assignment-activity.css": "2301d3f183f59fec14ce5bcb4cf7b96a0e7ca8b68c7f9a68c768a41cfdd13f59",
+    "web/multi-subject-home.js": "d4a77fa88afe72afc4ad2f10f309d0e9c588d148421ed879a67ed322a89709ed",
+    "web/visible-refresh.mjs": "f5eaa09b6770f24701d8794a6ce3c2e0370bfed3439996255f86ce3636c50afc",
+    "tests/browser/student-home.browser.test.mjs": "9650de39248cf50b54af2c6b24c0ac6f28377848ff1ad01a17e86ca0a5b99ff8",
+    "tests/browser/assignment-activity.browser.test.mjs": "c22581ccdc6f1588f5e637c6bb050818b64dfd740b8711b89dc96da7b887fdf8",
+    "tests/fixtures/student-home-fixture.mjs": "152fddd55483231f3923af1bb9eabe4c41daa3e442c881fa9555691f5b267e01"
+  },
+  "logSha256": "e8bcc666d7fa057bbf32f36fd9d06e182f9594b1cfa604d748376e658eea8867",
+  "beforeControl": {
+    "passed": false,
+    "expectedFailure": true,
+    "source": "e18cb28b prior candidate web snapshot",
+    "logSha256": "e2df6c0f9564079ab2c7c1c069f19f02ece26e3c715aa68d569bc69fc5c624d6",
+    "width": 390,
+    "baseTextPercent": 100,
+    "viewportHeight": 844,
+    "countTop": 1199.4375
+  },
+  "providerEvidence": "Separate receipt assignment-activity-local-provider-20261125.json retains its original tested source/build; no new provider claim from this isolated UI run. Current-source full CI remains required.",
+  "productionTouched": false
+}

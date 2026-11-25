@@ -53,6 +53,10 @@ Deno.serve(async req=>{
     if(service) {
       // One pinned runtime owns isolated workers for the fixed reviewed bundles.
       // No caller controls service paths, imports, credentials or worker settings.
+      // The owned runtime uses its supported per_request pool policy. Acquire a
+      // fresh request handle every time; never retain a retired worker handle
+      // or replay a request. The pool may reuse an idle worker; this fixture
+      // qualifies functional behaviour, not production reuse or performance.
       const worker=await EdgeRuntime.userWorkers.create({servicePath:'/service/'+service,
         memoryLimitMb:150,workerTimeoutMs:60000,noModuleCache:false,forceCreate:false,
         envVars:[['SUPABASE_URL','http://api:8080'],['SUPABASE_SERVICE_ROLE_KEY',configuration.serviceKey],

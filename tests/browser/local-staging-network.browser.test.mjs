@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {chromium} from '@playwright/test';
+import {chromium,expect} from '@playwright/test';
 import {guardStagingBrowser} from '../../scripts/local-staging-browser-network.mjs';
+import {delayDashboardResponse} from '../../scripts/local-staging-delayed-response.mjs';
 
 async function setup(t,handler,{drainTimeoutMs=10000,staticAssetPaths=null}={}) {
   const server=createServer(handler);await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -15,6 +16,51 @@ async function setup(t,handler,{drainTimeoutMs=10000,staticAssetPaths=null}={}) 
   const page=await context.newPage();await page.goto(origin);
   return {browser,page,guard,origin};
 }
+
+test('delayed-dashboard control lets activity through and holds the actual dashboard body unchanged',{timeout:10000},async t=>{
+  const {page,origin}=await setup(t,(req,res)=>{
+    if(req.url!=='/functions/v1/get-teacher-workspace'){res.end('<html>Local dashboard control</html>');return;}
+    let body='';req.on('data',bytes=>body+=bytes);req.on('end',()=>{
+      res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({received:JSON.parse(body)}));
+    });
+  });
+  const delayed=await delayDashboardResponse(page,origin+'/functions/v1/get-teacher-workspace');
+  try {
+    await page.evaluate(()=>{window.activityDone=false;window.activityRead=fetch('/functions/v1/get-teacher-workspace',{
+      method:'POST',body:JSON.stringify({activity:true})
+    }).then(r=>r.json()).then(value=>{window.activityDone=true;return value;});});
+    await expect.poll(async()=>delayed.status!==null||await page.evaluate(()=>window.activityDone),{timeout:3000}).toBe(true);
+    assert.equal(delayed.status,null,'activity must not satisfy the delayed-dashboard control');
+    assert.deepEqual(await page.evaluate(()=>window.activityRead),{received:{activity:true}});
+    await page.evaluate(()=>{window.delivered=false;window.delayedDashboard=fetch('/functions/v1/get-teacher-workspace',{
+      method:'POST',body:JSON.stringify({recent:[]})
+    }).then(r=>r.json()).then(value=>{window.delivered=true;return value;});});
+    const deadline=Date.now()+3000;
+    while(delayed.status===null&&Date.now()<deadline)await new Promise(r=>setTimeout(r,10));
+    assert.equal(delayed.status,200);
+    assert.equal(await page.evaluate(()=>window.delivered),false);
+    await delayed.finish();
+    assert.deepEqual(await page.evaluate(()=>window.delayedDashboard),{received:{recent:[]}});
+  }catch(error){
+    try{await delayed.dispose();}catch(cleanup){throw new AggregateError([error,cleanup],'Delayed dashboard control and cleanup failed');}
+    throw error;
+  }
+  await delayed.dispose();
+});
+
+test('a failed delayed response stays a bounded failed control and its route is removed',async t=>{
+  let started;const ready=new Promise(resolve=>started=resolve);
+  const {page,origin}=await setup(t,(req,res)=>{
+    if(req.url==='/functions/v1/get-teacher-workspace'){started();req.socket.destroy();return;}
+    res.end('<html>Local dashboard control</html>');
+  });
+  const delayed=await delayDashboardResponse(page,origin+'/functions/v1/get-teacher-workspace',{timeoutMs:1000});
+  await page.evaluate(()=>{void fetch('/functions/v1/get-teacher-workspace',{method:'POST',body:'{}'}).catch(()=>{});});
+  await ready;
+  await assert.rejects(delayed.finish(),/delayed_dashboard_response_(delivery_failed|timeout)/);
+  await assert.rejects(delayed.dispose(),/delayed_dashboard_response_delivery_failed/);
+  assert.equal(await page.evaluate(()=>fetch('/after-cleanup').then(r=>r.status)),200);
+});
 
 test('shutdown waits for an in-flight real response and refuses new requests without removing the guard',async t=>{
   let release,started;const ready=new Promise(r=>started=r);let late=0;

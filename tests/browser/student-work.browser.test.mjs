@@ -34,6 +34,21 @@ async function work(t,{width=1280,large=false,show='',...options}={}) {
 const inboxCalls=page=>page.evaluate(()=>Object.fromEntries(['manage-teacher-task-student-work','manage-writing-assignments','manage-resource-assignments'].map(name=>[name,window.__homeFixture.calls.filter(c=>c.name===name&&c.body.action==='inbox').length])));
 const visibleStates=page=>page.locator('.student-work-sources [data-work-state]:visible').evaluateAll(cards=>cards.map(card=>card.dataset.workState));
 
+test('an assignment alert reveals the exact source and enrollment even when another state was selected',async t=>{
+ const {page,errors}=await work(t,{workItems:true,combinedWork:true,show:'submitted'});
+ const target=await page.evaluate(async()=>{
+  const r=await window.__client.functions.invoke('get-student-work',{body:{action:'inbox',payload:{state:'current'}}});
+  return r.data.items.find(i=>i.source==='task'&&i.row.state==='returned');
+ });
+ const url=new URL(page.url());url.searchParams.set('workItem',target.row.id);url.searchParams.set('workSource',target.source);url.searchParams.set('workEnrollment',target.row.context.enrollmentId);
+ await page.goto(url.href);
+ await expect(page.locator('[data-work-filter="returned"]')).toHaveAttribute('aria-pressed','true');
+ await expect(page.getByRole('heading',{name:target.row.title,exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Շտկել և կրկին ներկայացնել',exact:true})).toBeFocused();
+ assert.equal(await page.evaluate(()=>window.__homeFixture.calls.some(c=>/submit|save|open/.test(c.body?.action??''))),false,'Revealing a notification never submits, downloads or opens work automatically');
+ assert.deepEqual(errors,[]);
+});
+
 for(const width of [375,1280]) test(`My work leads with one status filter and one refresh at ${width}px`,async t=>{
   const {page,errors}=await work(t,{width,workItems:true});
   assert.equal(await page.locator('#multiSubjectHome .student-home-welcome').count(),0,'No decorative banner on My work');

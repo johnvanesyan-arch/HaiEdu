@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "scope": "assignment-activity-ci-failure-follow-up",
+  "productionTouched": false,
+  "rejectedRun": {
+    "id": 45506660726,
+    "headSha": "8e95a09fa842b4a1678e1b7de2494b4bf1ff9e02",
+    "accepted": false,
+    "codeChecks": {
+      "passed": 1942,
+      "failed": 0
+    },
+    "browser": {
+      "conclusion": "cancelled",
+      "lastCompletedCase": 621,
+      "priorFixtureFailure": "onAuthStateChange mock returned an array length; disposal expected the actual SDK subscription handle"
+    },
+    "providerFailure": "Resource/Library/class final assertion saw one earlier script/service error, omitted by the old tail-only diagnostic; cause unconfirmed",
+    "releaseAggregate": "failure"
+  },
+  "localNativeSuite": {
+    "passed": 988,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 883876.038275,
+    "browser": "System Chromium with Playwright; isolated adapters/SQL fixtures, not hosted acceptance",
+    "logSha256": "4b825a559c1be0fed29978dc1ae9bed2dd51458e714c64b0f0ce729632e12301"
+  },
+  "fixtureSha256": {
+    "tests/browser/learning-context.browser.test.mjs": "4e445872835ef685c21d09fb41d485df236a51a87587bc4966d5dd2737f3ab18",
+    "tests/browser/student-workspace.browser.test.mjs": "d99eab8baa32857b2920dc02c801045e2b5935e80970841afe9a4763305b531b",
+    "tests/browser/teacher-startup.browser.test.mjs": "08402da5ad8b27619773a99a91c292fb2060cb9c991d71221e4a026d8b201b58"
+  },
+  "ciCorrection": {
+    "jobTimeoutMinutes": 30,
+    "fileConcurrency": 2,
+    "testsRemoved": 0,
+    "assertionsRelaxed": false,
+    "perTestTimeoutsChanged": false
+  },
+  "remainingGate": "Fresh full exact-head CI after the qualified fixture correction; production release/live acceptance remain separate.",
+  "isolatedResourceRegression": {
+    "receipt": "assignment-activity-resource-regression-20261125.json",
+    "passed": true,
+    "connectedChecks": 53,
+    "retainedFailedRun": true,
+    "earlier503Cause": "unconfirmed"
+  },
+  "workflowGuardFollowUp": {
+    "runId": 45513364680,
+    "headSha": "801e75ab47d717c0bda906bb4049ed646b9a8180",
+    "accepted": false,
+    "codeChecks": {
+      "total": 1943,
+      "passed": 1942,
+      "failed": 1,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "failure": "Browser image/driver workflow guard still expected the pre-concurrency command; production/browser source is unchanged by this follow-up.",
+    "resourceLibraryClassStep": "success",
+    "correctedGuard": "Requires exact all-browser-files command with --test-concurrency=2; immutable image/driver and release aggregate guards remain.",
+    "localWorkflowReleaseSafetyChecks": {
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "logSha256": "6528bb63c1c81e47b6a4985725963a279a9a5cc022502aaefe61986120cb5ede"
+    }
+  },
+  "runtimeIntegrityFollowUp": {
+    "receipt": "assignment-activity-runtime-integrity-20261125.json",
+    "rejectedCiRunId": 45515702853,
+    "codeChecksPassed": 1943,
+    "browserChecksPassed": 988,
+    "backendAndAggregate": "failure",
+    "controlBeforeEmpty503s": 2,
+    "controlAfterEmpty503s": 0,
+    "controlRequestCount": 512,
+    "correctedFixtureConnectedChecks": 95,
+    "fixturePolicy": "per_request"
+  },
+  "dashboardTimeoutFollowUp": {
+    "rejectedRun": {
+      "id": 45521447120,
+      "headSha": "f40504fb0cd35723035a2251721220d3096171ab",
+      "attempt": 2,
+      "accepted": false,
+      "codeChecksPassed": 1943,
+      "browserChecksPassed": 988,
+      "pinnedRuntimeProtocolControl": "success",
+      "joinedLearning": "success",
+      "joinedMastery": "success",
+      "failure": "Dashboard step exceeded ten minutes after A teacher service-read success; exact stalled operation was not logged. Earlier attempt failed provider storage startup before application checks."
+    },
+    "cause": "unconfirmed; not waived by a local pass",
+    "localRechecks": {
+      "exactF405SystemChromium": {
+        "checks": 28,
+        "passed": true,
+        "workingTreeClean": true,
+        "resultSha256": "2160ff064ecc930fe79be7c8d80ae9dd0f1a96938a25f82380468766a7dfc02e"
+      },
+      "ciChromiumWithTemporaryStageLogging": {
+        "checks": 28,
+        "passed": true,
+        "workingTreeClean": false,
+        "scope": "Diagnostic run only; same application source and Chromium 153.0.8010.12"
+      }
+    },
+    "controlCorrection": "Delay a POST dashboard response, skipping activity metadata on the same endpoint; bound fetch/delivery and failure screenshots, retain role/stage diagnostics and all failures. No application change, mutation retry, assertion waiver or CI budget increase.",
+    "isolatedNativeControls": {
+      "passed": 11,
+      "failed": 0,
+      "previousSelectionNegativeControl": "Removing the activity exclusion fails the explicit activity-must-not-satisfy-dashboard assertion; cleanup failure remains reported too.",
+      "logSha256": "710ad66a72715a74e9fe083d48e2af3e34e17054d7def20c99b4f1ab9bba812d",
+      "negativeLogSha256": "6b8609b8c4fe7d971e0de3bc7f05b7e3c5741a209c3930b04b2d56b2a42d9d3b"
+    },
+    "cleanCorrectedControlQualification": {
+      "sourceCommit": "6a609ba1a2c3fc98cd2b4cea55d90e5fb9e3d7f3",
+      "workingTreeClean": true,
+      "resultSha256": "9e0af0cfaac03f7ccd6f7f6473f1aed1b56b599bfcc41bae496bc3bc65beaf92",
+      "browser": "Playwright Chromium 153.0.8010.12 headless shell, same as CI",
+      "connectedChecksPassed": 28,
+      "browserShutdownVerified": true,
+      "allTestSessionsClosed": true,
+      "ownedCleanupVerified": true,
+      "browserNetworkRefusals": 0,
+      "learningSessionsCreated": 0,
+      "assessmentAttemptsCreated": 0,
+      "productionTouched": false,
+      "runnerSources": {
+        "scripts/local-staging-dashboard-checks.mjs": "7ae06c6f8cd9f880d0fc2feea420ad2c3dba84a0efbfcdd63c852ed21ddc2741",
+        "scripts/local-staging-delayed-response.mjs": "8ff49880aa6b50991f093899856572a9229288d7fd7d7a354b2b0420c607c2af",
+        "scripts/local-staging-journey.mjs": "6621c9cb9d7958fdf8a52568f9a278381c0cb93705846598a545b1d47d112fb4",
+        "scripts/run-local-staging.py": "61d366a1f7fe032e6d3350d3a53a71fbde709175d31c302355938096a215f5a9"
+      }
+    }
+  }
+}

@@ -10,13 +10,15 @@ import { homeLearningSummary, homeLearningPath } from './student-home-model.mjs'
 import { mountStudentResourceAssignments } from './resource-assignments.mjs';
 import { mountWorkHub, workToolbarMarkup } from './student-work-hub.mjs';
 import { mountStudentWorkList, describeWorkItem } from './student-work-list.mjs';
+import {mountAssignmentActivity} from './assignment-activity.mjs';
 const supabase = window.__haieduSupabaseClient ||= createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const panel = document.getElementById('modePanel');
 const requestedView = new URLSearchParams(location.search).get('view');
 const view = ['courses', 'work'].includes(requestedView) ? requestedView : 'home';
 let root, contexts = [], courses = [], selected = null, requestedCourse = '';
 let assignmentView = null,writingAssignmentView=null,customTaskView=null,deferredTaskAccess=null,workHub=null;
-function clearAssignments() { workHub?.dispose();workHub=null; customTaskView?.dispose();customTaskView=null; writingAssignmentView?.dispose();writingAssignmentView=null; assignmentView?.dispose(); assignmentView = null; }
+let activityView=null,activityTicket=0;
+function clearAssignments() { activityTicket++;activityView?.dispose();activityView=null;workHub?.dispose();workHub=null; customTaskView?.dispose();customTaskView=null; writingAssignmentView?.dispose();writingAssignmentView=null; assignmentView?.dispose(); assignmentView = null; }
 let epoch = 0, accessSignature = null, actorId = null;
 
 function ensureRoot() {
@@ -69,11 +71,28 @@ function render() {
     ? '<section class="student-next-section" aria-labelledby="studentNextTitle"><h2 id="studentNextTitle">Ձեր հաջորդ քայլը</h2><div id="studentNextStep" aria-live="polite" aria-atomic="true"></div></section><div id="studentPath"></div><div id="studentFeedback"></div>' + selectorMarkup()
     // Courses opens directly on the course list (16.5B review C1: no decorative banner).
     : '';
-  root.innerHTML = `${intro}${view==='work'?'<div id="studentWork"></div>':''}${courseCards()}`;
+  root.innerHTML = `<div data-student-assignment-activity></div>${intro}${view==='work'?'<div id="studentWork"></div>':''}${courseCards()}`;
   root.classList.toggle('student-home-grid', view === 'home');
   root.classList.toggle('student-work-home', view === 'work');
   if (view === 'home') { void loadSelected(); void loadFeedback(); }
   if(view==='work')mountWork(root.querySelector('#studentWork'));
+  void mountStudentActivity(root.querySelector('[data-student-assignment-activity]'));
+}
+async function mountStudentActivity(target){
+ const ticket=++activityTicket;
+ const {data,error}=await supabase.auth.getSession();
+ const actor=data?.session?.user?.id;
+ if(error||!actor||ticket!==activityTicket||!target?.isConnected||actorId&&actorId!==actor)return;
+ actorId=actor;let previous=null;
+ activityView=mountAssignmentActivity({root:target,client:supabase,actorId:actor,role:'student',isCurrent:()=>ticket===activityTicket&&actorId===actor,
+  onUpdate:data=>{
+   const signature=JSON.stringify([data.counts,data.items.map(i=>i.eventId)]);
+   if(previous!==null&&previous!==signature&&!customTaskView?.hasUnsaved()){
+    customTaskView?.refresh();writingAssignmentView?.refresh();assignmentView?.refresh();
+    if(view==='home')void loadFeedback();
+   }
+   previous=signature;
+  }});
 }
 // Re-check access only after an open teacher task has no unsaved work.
 const taskClean=()=>queueMicrotask(()=>{if(deferredTaskAccess&&!customTaskView?.hasUnsaved()){const latest=deferredTaskAccess;deferredTaskAccess=null;updateAccess(latest);}});
