@@ -105,6 +105,33 @@ test('focus and visibility do not bypass the provider retry-after deadline',asyn
  assert.equal(await p.evaluate(()=>window.__activity.calls.length),3);assert.deepEqual(errors,[]);
 });
 
+for(const role of ['teacher','student'])test(`refreshing a partial ${role} activity list preserves focus on its full-list link`,async t=>{
+ const {page:p,empty,setReply,errors}=await surface(t,{role});
+ const source=role==='teacher'?'custom':'task';
+ const reply=(n,complete=false)=>({...empty(),complete,counts:role==='teacher'?{course:0,custom:21}:{todo:21,feedback:0},items:[{
+  source,kind:role==='teacher'?'submission':'assigned',id:id(n),eventId:source+':'+id(n),title:'Synthetic activity '+n,at:'2026-11-25T00:00:00Z',
+  context:{classId:id(321),assignmentId:id(351),enrollmentId:id(371),curriculumReleaseId:id(501),unitId:id(511)}
+ }]});
+ setReply(reply(900));await p.clock.fastForward(30000);
+ await expect(p.locator('[data-activity-event]')).toHaveText('Synthetic activity 900');
+ const summary=p.locator('[data-activity-details] summary');await summary.click();
+ const more=p.getByRole('link',{name:role==='teacher'?'Բացել ստուգումը':'Իմ աշխատանքները',exact:true});
+ await more.focus();await expect(more).toBeFocused();
+ setReply(reply(901));await p.clock.fastForward(30000);
+ await expect(p.locator('[data-activity-event]')).toHaveText('Synthetic activity 901');
+ await expect(more).toBeFocused();
+ setReply(reply(902,true));await p.clock.fastForward(30000);
+ await expect(p.locator('[data-activity-event]')).toHaveText('Synthetic activity 902');
+ await expect(more).toHaveCount(0);await expect(summary).toBeFocused();
+ setReply(empty());await p.clock.fastForward(30000);
+ await expect(p.locator('[data-activity-event]')).toHaveCount(0);
+ await expect(p.locator('#root')).toBeVisible();await expect(summary).toBeFocused();
+ await p.locator('#draft').focus();await p.clock.fastForward(30000);
+ if(role==='student')await expect(p.locator('#root')).toBeHidden();
+ await expect(p.locator('#draft')).toBeFocused();
+ assert.deepEqual(errors,[]);
+});
+
 for(const role of ['teacher','student'])test(`activity is readable at phone/tablet/desktop and 200% text for ${role}`,async t=>{
  const {page:p,empty,setReply,errors}=await surface(t,{role});
  const source=role==='teacher'?'custom':'task';

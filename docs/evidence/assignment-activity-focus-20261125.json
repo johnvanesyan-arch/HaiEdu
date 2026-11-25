@@ -1,0 +1,32 @@
+{
+  "scope": "isolated native focus and Home regressions",
+  "productionTouched": false,
+  "browser": "Playwright Chromium153.0.8010.12 headless shell",
+  "earlierSource": "d4e7ff147978be5fc5f1c19cc8399350503a1308",
+  "reproducedBefore": {
+    "roles": [
+      "teacher",
+      "student"
+    ],
+    "failures": 2,
+    "failure": "Refreshed partial list loses focus from its review/work navigation link",
+    "logSha256": "96283052c488ee8ba4a365869614e4e9973decf47d82170a96fc5c9a03459630"
+  },
+  "correction": "Retain a focused navigation link by its exact destination; fall back to the visible disclosure summary when removed. Keep an empty student card visible while it contains focus, then permit hiding on an unfocused refresh.",
+  "nativeActivityAndNetwork": {
+    "passed": 20,
+    "failed": 0,
+    "logSha256": "810e5e25504bd2caf0baf294012a59239712a1816b84f7e5f4975b7850cdc4bb"
+  },
+  "nativeHomeConsumers": {
+    "passed": 71,
+    "failed": 0,
+    "logSha256": "aaa961f7dc17877c6631884ecbd27c21c3fad7416f75de63ff69ced7cc1a6621"
+  },
+  "inputSha256": {
+    "web/assignment-activity.mjs": "59dd4e14d1a5ed7114f1ec8fd179f0801ea2cf6b5194dfff847c525424fadd1e",
+    "tests/browser/assignment-activity.browser.test.mjs": "8aaa7fba3df110b3e3d3c43ca52cc60070ce2a90329d3a4d538a1c666a780378"
+  },
+  "browserBuild": "3593c285b027a15bbafe0e1eb9c8fe1b43310f048837d47ebe7fed7b9345e2fd",
+  "actualProviderAndExactHeadCi": "pending after the focus correction"
+}

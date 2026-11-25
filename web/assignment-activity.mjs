@@ -44,17 +44,19 @@ export function mountAssignmentActivity({root,client,actorId,role,isCurrent=()=>
  async function identity(){const {data,error}=await client.auth.getSession();if(!active()||error||data?.session?.user?.id!==actorId){invalidate();throw Error('stale');}}
  function render(data){
   if(!data.supported){root.hidden=true;return;}
-  root.hidden=role==='student'&&data.items.length===0&&data.counts.todo===0&&data.counts.feedback===0&&data.countsComplete!==false;
+  // Keep a now-empty card visible while its reader still has keyboard focus.
+  // The next unfocused refresh may hide it without removing the focus target.
+  root.hidden=role==='student'&&data.items.length===0&&data.counts.todo===0&&data.counts.feedback===0&&data.countsComplete!==false&&!root.contains(document.activeElement);
   const plus=data.countsComplete===false?'+':'';
   $('[data-activity-counts]').textContent=role==='teacher'?`${data.counts.course+data.counts.custom}${plus} աշխատանք է սպասում ստուգման · դասընթացի գրավորներ՝ ${data.counts.course}${plus} · ձեր կազմած աշխատանքներ՝ ${data.counts.custom}${plus}`:`Կատարելու՝ ${data.counts.todo}${plus} · ուսուցչի արձագանքը՝ ${data.counts.feedback}${plus}`;
   $('[data-activity-time]').textContent='Ստուգված է՝ '+teacherDateTime(data.snapshotAt);
   const signature=JSON.stringify(data.items);
   // Do not rebuild links while the reader is navigating the same results.
   if(root.dataset.activitySignature!==signature){
-   const focused=$('[data-activity-items]')?.contains(document.activeElement)?document.activeElement?.dataset.activityEvent:null;
+   const focused=$('[data-activity-items]')?.contains(document.activeElement)?{eventId:document.activeElement.dataset.activityEvent,href:document.activeElement.getAttribute('href')}:null;
    $('[data-activity-items]').innerHTML=data.items.map(item=>`<article class="assignment-activity-item"><p class="subtle">${esc(sources[item.source])} · ${esc(labels[item.kind])}</p><a data-activity-event="${esc(item.eventId)}" href="${esc(activityHref(item,role))}">${esc(item.title)}</a><p>${esc([item.studentName,item.teacherName,item.className,item.subjectName,item.unitTitle,item.schoolName].filter(Boolean).join(' · '))}</p><small>${esc(teacherDateTime(item.at))}</small></article>`).join('')||'<p>Այս պահին գործողություն պահանջող աշխատանք չկա։</p>';
    if(!data.complete)$('[data-activity-items]').insertAdjacentHTML('beforeend',`<p class="subtle">Ցուցադրված է ցանկի մի մասը։</p><a href="${role==='teacher'?'./teacher.html?view=review':'./index.html?view=work'}">${role==='teacher'?'Բացել ստուգումը':'Իմ աշխատանքները'}</a>`);
-   if(focused){const target=[...root.querySelectorAll('[data-activity-event]')].find(e=>e.dataset.activityEvent===focused);if(target)target.focus();else $('[data-activity-details] summary').focus();}
+   if(focused){const target=[...$('[data-activity-items]').querySelectorAll('a')].find(e=>focused.eventId?e.dataset.activityEvent===focused.eventId:e.getAttribute('href')===focused.href);if(target)target.focus();else $('[data-activity-details] summary').focus();}
    root.dataset.activitySignature=signature;
   }
  }
