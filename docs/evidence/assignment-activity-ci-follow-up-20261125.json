@@ -39,7 +39,7 @@
     "assertionsRelaxed": false,
     "perTestTimeoutsChanged": false
   },
-  "remainingGate": "Fresh full CI on the final corrected head; no prior failed or cancelled run is accepted.",
+  "remainingGate": "Fresh full exact-head CI after the qualified fixture correction; production release/live acceptance remain separate.",
   "isolatedResourceRegression": {
     "receipt": "assignment-activity-resource-regression-20261125.json",
     "passed": true,
@@ -68,5 +68,17 @@
       "cancelled": 0,
       "logSha256": "6528bb63c1c81e47b6a4985725963a279a9a5cc022502aaefe61986120cb5ede"
     }
+  },
+  "runtimeIntegrityFollowUp": {
+    "receipt": "assignment-activity-runtime-integrity-20261125.json",
+    "rejectedCiRunId": 45515702853,
+    "codeChecksPassed": 1943,
+    "browserChecksPassed": 988,
+    "backendAndAggregate": "failure",
+    "controlBeforeEmpty503s": 2,
+    "controlAfterEmpty503s": 0,
+    "controlRequestCount": 512,
+    "correctedFixtureConnectedChecks": 95,
+    "fixturePolicy": "per_request"
   }
 }
