@@ -11,7 +11,7 @@ async function gateway() {
   let handler,clock=0;const workers=[],requests=[],incoming=[];
   const context=vm.createContext({URL,Headers,Request,Response,TextDecoder,AbortSignal,Date:{now:()=>clock},
     Deno:{env:{get:()=>JSON.stringify(configuration)},readTextFileSync:()=>registry,serve:callback=>handler=callback},
-    EdgeRuntime:{userWorkers:{create:async options=>{workers.push(options);const born=clock;let used=false;return {fetch:async request=>{if(used||clock-born>=60000)throw Error('Synthetic one-shot worker no longer available');used=true;requests.push(request);return Response.json({untouched:true});}};} }},
+    EdgeRuntime:{userWorkers:{create:async options=>{workers.push(options);const born=clock;let used=false;return {fetch:async request=>{if(used||clock-born>=60000)throw Error('Synthetic request handle no longer available');used=true;requests.push(request);return Response.json({untouched:true});}};} }},
     fetch:async (...args)=>{requests.push(args);return Response.json({provider:true});}});
   vm.runInContext((await transform(source,{loader:'ts',format:'esm'})).code,context);
   return {workers,requests,incoming,advance:ms=>{clock+=ms;},raw:handler,call:(path,body={},key='local-public')=>{
@@ -20,7 +20,7 @@ async function gateway() {
   }};
 }
 
-test('periodic workspace reads acquire a fresh one-shot handle and fetch each original request only once',async()=>{
+test('periodic workspace reads acquire a fresh request handle and fetch each original request only once',async()=>{
  const g=await gateway(),path='/functions/v1/get-teacher-workspace';
  assert.equal((await g.call(path,{activity:true})).status,200);
  g.advance(30000);assert.equal((await g.call(path,{activity:true})).status,200);
@@ -43,9 +43,9 @@ test('write requests acquire fresh handles and each original mutation is fetched
  }
 });
 
-test('owned local runtime explicitly uses the supported one-shot pool policy',async()=>{
+test('owned local runtime uses per-request scheduling without premature one-shot termination',async()=>{
  const source=await readFile(new URL('./fixtures/staging_stack.py',import.meta.url),'utf8');
- assert.match(source,/'--port', '8080', '--policy', 'oneshot'/);
+ assert.match(source,/'--port', '8080', '--policy', 'per_request'/);
 });
 
 test('local gateway rejects unknown paths, bad keys and write actions before creating workers',async()=>{

@@ -45,14 +45,16 @@ def service_runtime(database, bundle, run_id, source, diagnostic_dir, *, client_
                     'runId': run_id, 'sourceCommit': source,
                     'anonKey': stack['anonToken'], 'serviceKey': stack['serviceToken'],
                     'clientFailureSummaryKey': client_failure_summary_key})]
-        # A single pinned runtime creates one-shot workers for the fixed registry.
-        # Obtain a handle for every request; workers retire after their response.
-        # This functional fixture makes no warm-worker/performance claim.
+        # Per-request scheduling resets request budgets without terminating a
+        # worker while its response is still being forwarded. In this pinned
+        # runtime, oneshot can cancel the gateway connection before headers.
+        # Obtain a fresh handle for each request; never cache or replay it.
+        # This functional fixture makes no production reuse/performance claim.
         # Only its owned network aliases are exempted from an inherited proxy.
         with diagnostics.stage('runtime', 'container-start'):
             diagnostics.track('runtime')
             docker(*args, EDGE_IMAGE, 'start', '--main-service', '/service/gateway',
-                   '--port', '8080', '--policy', 'oneshot', timeout=120)
+                   '--port', '8080', '--policy', 'per_request', timeout=120)
         with diagnostics.stage('runtime', 'runtime-isolation'):
             settings = json.loads(docker('inspect', container))[0]
             if (set(settings['NetworkSettings']['Networks']) != {stack['network']} or

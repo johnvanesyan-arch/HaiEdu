@@ -182,6 +182,9 @@ jobs:
         run: python scripts/rehearse-fresh-updates.py --rehearse --evidence-dir /tmp/haiedu-forward-plan-evidence
       - name: Install Chromium for owned local staging
         run: npx playwright install --with-deps chromium
+      - name: Verify pinned gateway success and denial response integrity
+        timeout-minutes: 4
+        run: python tests/staging-gateway-runtime.py --evidence-dir /tmp/haiedu-gateway-integrity-evidence
       - name: Verify real local dashboards, account separation and forbidden access
         timeout-minutes: 10
         run: |
