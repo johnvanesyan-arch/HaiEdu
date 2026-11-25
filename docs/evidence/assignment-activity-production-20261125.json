@@ -1,0 +1,126 @@
+{
+  "scope": "owner-approved PR547 release",
+  "sourceCommit": "618d84995d0ba670b7eae334426b065a47c923c1",
+  "buildId": "3593c285b027a15bbafe0e1eb9c8fe1b43310f048837d47ebe7fed7b9345e2fd",
+  "mergeSha": "9ce0bb52325e5c627179cc39f77c266a2b315616",
+  "reviewedTreeSha": "5fa07996af235e1c3b6f3f19564a9f56b07dd44f",
+  "mergedTreeMatchesReview": true,
+  "migration": {
+    "version": "20261125042609",
+    "name": "assignment_activity_summary",
+    "reviewedSql": "20261124212613_assignment_activity_summary",
+    "sha256": "297cd8803eb34a30bb532a172316c7aa0367fe528fd0a8f9575c2151385468b0",
+    "newFunctions": 4,
+    "bodyAndGrantReadbackVerified": true
+  },
+  "functions": [
+    {
+      "slug": "get-teacher-workspace",
+      "version": 11,
+      "active": true,
+      "verifyJwt": true,
+      "readbackSourceMatches": true,
+      "files": {
+        "get-teacher-workspace/index.ts": "e024284aedd9e2ea7e390046a82d3dd00a5e466768378b83deb6ceee90b76c59",
+        "_shared/teacher-workspace-handler.mjs": "9ea2470e215295a2b1adcfad8baf23c17947a0eb1815faae5100e9cbb236e1b3",
+        "_shared/rate-budget.mjs": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+        "_shared/teacher-read-identity.mjs": "b575f3c0d46ce76f2bef6bc6662fdfe3b323d7df23e6d632c049ec784572cd63",
+        "_shared/teacher-workspace-request.mjs": "6ecfc92b5d5b7d6ac3e6f3b870a8d2a203a852d49342ae56e02cca3555e2f5cb"
+      }
+    },
+    {
+      "slug": "get-student-work",
+      "version": 7,
+      "active": true,
+      "verifyJwt": true,
+      "readbackSourceMatches": true,
+      "files": {
+        "get-student-work/index.ts": "f19dff067ea52ad91b470c93ece2e4910f791dc4fea9f225ea4bbbebba55c17a",
+        "_shared/auth.ts": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+        "_shared/student-work-handler.mjs": "116d39a1843e29cb3e751d3eac8b8cd96a1da31cdef277dbfa39dccb97bbbdf6",
+        "_shared/rate-budget.mjs": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e"
+      }
+    }
+  ],
+  "registration": {
+    "registration": {
+      "active": true,
+      "buildId": "3593c285b027a15bbafe0e1eb9c8fe1b43310f048837d47ebe7fed7b9345e2fd",
+      "expiresAt": "2026-12-25T04:30:16.465696+00:00",
+      "registeredAt": "2026-11-25T04:30:16.465696+00:00"
+    },
+    "retained_count": 11,
+    "retained_digest": "b1a1a0a3ca357efb3ba2a85f7f99ec87"
+  },
+  "reportingReminder": {
+    "nextRun": "2026-12-16T08:30:17+04:00",
+    "timezone": "Asia/Yerevan",
+    "enabled": true
+  },
+  "securityAdvisorDelta": {
+    "newIssues": 0,
+    "existingInfo": 1,
+    "existingWarning": 1,
+    "ownerDeclinedPaidLeakedPasswordProtectionUnchanged": true
+  },
+  "signedInLiveTrial": "Deferred by owner; original Cloudflare failure remains open",
+  "sourceCommitMeaning": "Reviewed PR head; mergeSha is the production source. The trees are identical.",
+  "sqlFunctions": [
+    {
+      "name": "private.teacher_assignment_activity",
+      "bodyMd5": "0689a49496ce44484a6cba235ee3f3f9",
+      "anonExecute": false,
+      "authenticatedExecute": false,
+      "serviceRoleExecute": true
+    },
+    {
+      "name": "private.student_assignment_activity",
+      "bodyMd5": "40d36cd8a33c14d891a71a1a7f2fdfe8",
+      "anonExecute": false,
+      "authenticatedExecute": false,
+      "serviceRoleExecute": true
+    },
+    {
+      "name": "public.service_teacher_assignment_activity",
+      "bodyMd5": "adb85e626f949e059d993e4008e1ff3e",
+      "anonExecute": false,
+      "authenticatedExecute": false,
+      "serviceRoleExecute": true
+    },
+    {
+      "name": "public.service_student_assignment_activity",
+      "bodyMd5": "0b9f6f86feb6c536d979190b853057ee",
+      "anonExecute": false,
+      "authenticatedExecute": false,
+      "serviceRoleExecute": true
+    }
+  ],
+  "serviceRolePrivateSchemaUsage": true,
+  "unsignedChecks": {
+    "signedIn": false,
+    "productionReadOnly": true,
+    "checks": [
+      {
+        "service": "get-teacher-workspace",
+        "control": "missing_identity",
+        "status": 401
+      },
+      {
+        "service": "get-teacher-workspace",
+        "control": "malformed_identity",
+        "status": 401
+      },
+      {
+        "service": "get-student-work",
+        "control": "missing_identity",
+        "status": 401
+      },
+      {
+        "service": "get-student-work",
+        "control": "malformed_identity",
+        "status": 401
+      }
+    ]
+  },
+  "boundary": "Owner-approved SQL, two Edge deployments and build registration with production readbacks. Four unsigned refusal checks only; no new production QA or signed-in live acceptance. No learner contents or credentials included."
+}

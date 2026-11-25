@@ -1,0 +1,50 @@
+{
+  "startedAt": "2026-11-25T04:57:47.402Z",
+  "finishedAt": "2026-11-25T04:57:55.726Z",
+  "commit": "9ce0bb52325e5c627179cc39f77c266a2b315616",
+  "buildId": "3593c285b027a15bbafe0e1eb9c8fe1b43310f048837d47ebe7fed7b9345e2fd",
+  "passed": true,
+  "manifestSha256": "bbfb4f908d204444e6541e9f4a819d17aee3ed0480a0f4654376fff256d65768",
+  "origins": [
+    {
+      "origin": "https://haiedu.am",
+      "commit": "9ce0bb52325e5c627179cc39f77c266a2b315616",
+      "buildId": "3593c285b027a15bbafe0e1eb9c8fe1b43310f048837d47ebe7fed7b9345e2fd",
+      "pages": 29,
+      "assets": 139
+    },
+    {
+      "origin": "https://www.haiedu.am",
+      "commit": "9ce0bb52325e5c627179cc39f77c266a2b315616",
+      "buildId": "3593c285b027a15bbafe0e1eb9c8fe1b43310f048837d47ebe7fed7b9345e2fd",
+      "pages": 29,
+      "assets": 139
+    },
+    {
+      "origin": "https://armenian-mastery-platform.vercel.app",
+      "commit": "9ce0bb52325e5c627179cc39f77c266a2b315616",
+      "buildId": "3593c285b027a15bbafe0e1eb9c8fe1b43310f048837d47ebe7fed7b9345e2fd",
+      "pages": 29,
+      "assets": 139
+    }
+  ],
+  "logicalGets": 513,
+  "httpGets": 771,
+  "httpByOrigin": {
+    "https://haiedu.am": 171,
+    "https://www.haiedu.am": 400,
+    "https://armenian-mastery-platform.vercel.app": 200
+  },
+  "checks": [
+    "source before and after",
+    "manifest byte equality",
+    "all current page/asset hashes",
+    "MIME",
+    "cache policies",
+    "CSP/security headers",
+    "HSTS",
+    "redirect destinations"
+  ],
+  "boundary": "Public bytes/headers only; no cookies, authorization, browser execution, Supabase calls or signed-in production QA.",
+  "rawReceiptSha256": "0840209c8422a0bd1a5e8a296214d2a067f49a8f8c44531e82aff0537c95384c"
+}

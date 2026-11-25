@@ -1,6 +1,8 @@
 # Assignment activity and automatic summaries — 25 November 2026
 
-Status: owner-approved implementation, locally qualified; unmerged and not released. The owner approved all three proposals in the [diagnosis](assignment-alerts-and-freshness-audit-20261125.md). That approval covers building the interface and preparing the backend change; it does not record a production deployment or merge approval. The final two-school provider receipt below supersedes the earlier local qualification checkpoints while preserving every failed run.
+Current status: owner-approved [PR547](https://github.com/johnvanesyan-arch/HaiEdu/pull/547) is released and source-verified at `9ce0bb52`; the approved SQL, two Edge runtimes and browser registration are installed. See the [verified release record](assignment-activity-release-20261125.md). Fresh signed-in live acceptance remains explicitly deferred by the owner. The following status and release-order notes are preserved historical implementation checkpoints, not current deployment status.
+
+**Historical pre-release status (superseded):** Status: owner-approved implementation, locally qualified; unmerged and not released. The owner approved all three proposals in the [diagnosis](assignment-alerts-and-freshness-audit-20261125.md). That approval covers building the interface and preparing the backend change; it does not record a production deployment or merge approval. The final two-school provider receipt below supersedes the earlier local qualification checkpoints while preserving every failed run.
 
 ## Resulting behaviour
 
