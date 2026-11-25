@@ -1,0 +1,64 @@
+{
+  "sourceCommit": "9ce0bb52325e5c627179cc39f77c266a2b315616",
+  "runId": 45547556681,
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 138980710581,
+      "name": "institutional-concurrency",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 138980710725,
+      "name": "phase3-postgres-17",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 138980710783,
+      "name": "test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 138980710988,
+      "name": "role-layout-browser",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 138988627634,
+      "name": "Platform release checks",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "verifiedAt": "2026-11-25T04:59:28.749Z",
+  "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45547556681",
+  "requiredJobs": 5,
+  "allRequiredJobsPassed": true,
+  "countsSource": "Decoded logs for completed test and role-layout-browser jobs; statuses and step conclusions for the three other jobs.",
+  "productionQa": "not run (paused by owner)",
+  "securityAnalyses": "No fresh CodeQL result asserted for this release.",
+  "suites": [
+    {
+      "jobId": 138980710783,
+      "tests": 1943,
+      "pass": 1943,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 550570.479886
+    },
+    {
+      "jobId": 138980710988,
+      "tests": 992,
+      "pass": 992,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 990700.639274
+    }
+  ]
+}

@@ -8,8 +8,11 @@ This is the BF-20 **local qualification bridge**. It defines a separate, version
 update list for databases created from the reviewed fresh baseline. It does not
 adopt or modify an existing local/hosted database and is not a production deployer.
 The committed list contains the BF-22 client-failure-report update and the
-owner-approved assignment-activity candidate. This list qualifies fresh local
-databases; it does not assert production application of either entry. The two
+owner-approved assignment-activity update. This list qualifies fresh local
+databases; it does not itself deploy either entry. The separate, explicitly
+approved production application of assignment activity is recorded as hosted
+migration `20261125042609` in the [verified release](../../docs/assignment-activity-release-20261125.md).
+The local qualification bridge has not adopted or deployed to the hosted database. The two
 synthetic examples used by tests are created in a temporary directory and removed.
 
 ## Rules

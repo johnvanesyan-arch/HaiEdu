@@ -185,9 +185,11 @@ This is a shared browser display projection, not a new API or learner impersonat
 
 ## Teacher Today metadata — 16.5B.10 (deployed; source verified)
 
-### Assignment activity — candidate, not deployed (25 November 2026)
+### Assignment activity — deployed and source-verified (25 November 2026)
 
-The approved candidate adds `POST get-teacher-workspace` with **exactly** `{activity:true}`, and `POST get-student-work` with **exactly** `{action:"activity",payload:{}}`. No actor, class, enrollment or unit selector is accepted. Existing Today and student inbox request/response contracts remain unchanged; the nested get-teacher-dashboard workspace validator does not accept this mode.
+Owner-approved PR547 deploys `POST get-teacher-workspace` v11 with **exactly** `{activity:true}`, and `POST get-student-work` v7 with **exactly** `{action:"activity",payload:{}}`. No actor, class, enrollment or unit selector is accepted. Existing Today and student inbox request/response contracts remain unchanged; the nested get-teacher-dashboard workspace validator does not accept this mode.
+
+Hosted migration `20261125042609` installs the four reviewed service-only activity functions. All SQL bodies/grants and nine deployed Edge files match the reviewed source; JWT verification is enabled and four missing/malformed-identity controls return 401. Exact merged-source CI and three-domain static delivery pass. These are source/readback and unsigned-denial checks, not a valid signed-in production trial; that trial is explicitly deferred by the owner. [Verified release and remaining scope](assignment-activity-release-20261125.md).
 
 Both activity modes return `assignment-activity-v1`, the role, a fresh `snapshotAt`, `supported`, `counts`, `countsComplete`, `complete` and at most twenty metadata-only `items`. Teacher counts are exact pending `course` and `custom` work across current authorized writable contexts. Student counts are actionable `todo` and published `feedback`; source traversal is bounded and an incomplete traversal explicitly marks counts as lower bounds. `complete:false` can also mean that the displayed twenty-item list is truncated. Items include an immutable event identifier, source, kind, work/submission ID, title, date and authorized route context. Responses, files, private drafts and unpublished feedback are excluded. Personal teachers receive unsupported/null institutional counts. These are state summaries, not unread receipts. [Implementation, local checks and release order](assignment-activity-implementation-20261125.md).
 
