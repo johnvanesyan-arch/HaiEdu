@@ -126,3 +126,12 @@ CI `45528002728` is cancelled for this concrete correction rather than accepted 
 
 
 Clean focus-corrected source `3dbd19b2c39e5ddd60d3bd9175ed9bbc652ea6c6` passes a fresh **39/39** actual connected two-school teacher/student journey with CI Chromium, including already-open assignment, submission and final-feedback observers, the full correction/resubmission loop, private-draft/recipient/tenant denials and immutable history. Independent SQL, all session closures, zero network refusals, browser shutdown and owned cleanup pass; no learning, assessment or rate-budget rows are created. The focus receipt pins that source, its actual generated local build and raw result hash `4c7b6aca406b1fcb0aa3c46791203cce5b12320f5106e33f71035f12667675b0`. This final receipt does not retag earlier Resource/writing/Mastery receipts or replace fresh full CI. Only this qualification record follows the tested source.
+
+
+### Preview attribution preflight
+
+CI `45530815991` on `2973d3b7245a11a8f792156085d32959c26fedeb` completes **1,943/1,943** code and **992/992** native browser checks, zero failures/skips/cancellations. Its connected dashboard, assessment/files, mastery, writing/audio, Resource and teacher-correction steps pass; the remaining backend job/aggregate is not yet accepted.
+
+The same branch head's automatic Vercel preview `dpl_Ew1LstXt7KFD5rpL3MBUw3mkMarL` is **BLOCKED** before build events exist. Its error link is Vercel's [account-configuration guidance](https://vercel.com/docs/deployments/troubleshoot-project-collaboration#account-configuration); GitHub reports both local commit author and committer as unassociated with an account. The read-only production deployment is still READY at main `809df85d`. This is evidence of an attribution/configuration issue, not a qualified preview.
+
+This record is submitted through the existing authenticated GitHub file-update API on the same draft branch, using the provider's own commit identity rather than supplying author fields. It preserves the implementation tree and earlier commit history. Account/team settings, production targets and deployment approvals remain unchanged. Read back the resulting GitHub identity and preview status; fresh full exact-head CI remains required after this documentation commit.
