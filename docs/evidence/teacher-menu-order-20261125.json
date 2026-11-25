@@ -1,0 +1,1815 @@
+{
+  "schemaVersion": 1,
+  "scope": "Owner-requested teacher sidebar order, locally qualified; not released",
+  "baseCommit": "8acd450737be7c44c7e3281125e348f02429c5ec",
+  "buildId": "262d3357ada86ce73ee6ff441286ea4d3f0cf71811a6a99b0010559a4d106488",
+  "desktopMenu": [
+    "Գլխավոր",
+    "Դասարաններ",
+    "Ստուգում",
+    "Առաջադրանքներ",
+    "Նյութերի գրադարան",
+    "Ուղեցույց",
+    "Իմ պրոֆիլը",
+    "Արխիվացված դասարաններ"
+  ],
+  "phonePrimaryPreserved": [
+    "Գլխավոր",
+    "Առաջադրանքներ",
+    "Ստուգում",
+    "Ավելին"
+  ],
+  "phoneMoreOrder": [
+    "Դասարաններ",
+    "Նյութերի գրադարան",
+    "Ուղեցույց",
+    "Իմ պրոֆիլը",
+    "Արխիվացված դասարաններ"
+  ],
+  "nonTeacherConfigurationsUnchanged": true,
+  "nonTeacherConfigurationsSha256": "5bea12990f50d3ca8bc60b3eaef3b7d0d4ec8f1a7620fc629c89f9e0571d7a47",
+  "before": {
+    "scope": "Native Chromium; actual teacher HTML/CSS/navigation, synthetic authorization gate only; no live account or backend requests",
+    "rows": [
+      {
+        "width": 390,
+        "font": "16px",
+        "documentWidth": 390,
+        "links": [
+          {
+            "key": "teacher-nav-home",
+            "label": "Գլխավոր",
+            "href": "./teacher.html?view=home",
+            "visible": true,
+            "top": 900
+          },
+          {
+            "key": "teacher-nav-assignments",
+            "label": "Առաջադրանքներ",
+            "href": "./teacher.html?view=assignments&tab=drafts",
+            "visible": true,
+            "top": 900
+          },
+          {
+            "key": "teacher-nav-review",
+            "label": "Ստուգում",
+            "href": "./teacher.html?view=review&queue=course",
+            "visible": true,
+            "top": 900
+          },
+          {
+            "key": "teacher-nav-profile",
+            "label": "Իմ պրոֆիլը",
+            "href": "./teacher.html?view=profile",
+            "visible": true,
+            "top": 448.40625
+          },
+          {
+            "key": "teacher-nav-classes",
+            "label": "Դասարաններ",
+            "href": "./teacher.html?view=classes",
+            "visible": true,
+            "top": 496.40625
+          },
+          {
+            "key": "teacher-nav-archive",
+            "label": "Արխիվացված դասարաններ",
+            "href": "./teacher.html?view=archive",
+            "visible": true,
+            "top": 544.40625
+          },
+          {
+            "key": "teacher-nav-library",
+            "label": "Նյութերի գրադարան",
+            "href": "./teacher.html?view=library",
+            "visible": true,
+            "top": 592.40625
+          },
+          {
+            "key": "teacher-nav-guide",
+            "label": "Ուղեցույց",
+            "href": "./teacher-workflows.html",
+            "visible": true,
+            "top": 640.40625
+          },
+          {
+            "key": "teacher-nav-privacy",
+            "label": "Հաշիվ և գաղտնիություն",
+            "href": "./privacy.html",
+            "visible": true,
+            "top": 779.40625
+          }
+        ],
+        "primary": [
+          "teacher-nav-home",
+          "teacher-nav-assignments",
+          "teacher-nav-review"
+        ],
+        "secondary": [
+          "teacher-nav-profile",
+          "teacher-nav-classes",
+          "teacher-nav-archive",
+          "teacher-nav-library",
+          "teacher-nav-guide"
+        ],
+        "scale": 100,
+        "compact": true,
+        "keyboard": {
+          "errors": [],
+          "links": [
+            {
+              "label": "Գլխավոր",
+              "href": "./teacher.html?view=home",
+              "current": "page"
+            },
+            {
+              "label": "Առաջադրանքներ",
+              "href": "./teacher.html?view=assignments&tab=drafts",
+              "current": null
+            },
+            {
+              "label": "Ստուգում",
+              "href": "./teacher.html?view=review&queue=course",
+              "current": null
+            },
+            {
+              "label": "Իմ պրոֆիլը",
+              "href": "./teacher.html?view=profile",
+              "current": null
+            },
+            {
+              "label": "Դասարաններ",
+              "href": "./teacher.html?view=classes",
+              "current": null
+            },
+            {
+              "label": "Արխիվացված դասարաններ",
+              "href": "./teacher.html?view=archive",
+              "current": null
+            },
+            {
+              "label": "Նյութերի գրադարան",
+              "href": "./teacher.html?view=library",
+              "current": null
+            },
+            {
+              "label": "Ուղեցույց",
+              "href": "./teacher-workflows.html",
+              "current": null
+            },
+            {
+              "label": "Հաշիվ և գաղտնիություն",
+              "href": "./privacy.html",
+              "current": null
+            },
+            {
+              "label": "Դուրս գալ",
+              "href": null,
+              "current": null
+            }
+          ]
+        },
+        "scriptErrors": [],
+        "remoteRequests": []
+      },
+      {
+        "width": 390,
+        "font": "32px",
+        "documentWidth": 390,
+        "links": [
+          {
+            "key": "teacher-nav-home",
+            "label": "Գլխավոր",
+            "href": "./teacher.html?view=home",
+            "visible": true,
+            "top": 187.578125
+          },
+          {
+            "key": "teacher-nav-assignments",
+            "label": "Առաջադրանքներ",
+            "href": "./teacher.html?view=assignments&tab=drafts",
+            "visible": true,
+            "top": 307.578125
+          },
+          {
+            "key": "teacher-nav-review",
+            "label": "Ստուգում",
+            "href": "./teacher.html?view=review&queue=course",
+            "visible": true,
+            "top": 427.578125
+          },
+          {
+            "key": "teacher-nav-profile",
+            "label": "Իմ պրոֆիլը",
+            "href": "./teacher.html?view=profile",
+            "visible": true,
+            "top": 692.578125
+          },
+          {
+            "key": "teacher-nav-classes",
+            "label": "Դասարաններ",
+            "href": "./teacher.html?view=classes",
+            "visible": true,
+            "top": 785.578125
+          },
+          {
+            "key": "teacher-nav-archive",
+            "label": "Արխիվացված դասարաններ",
+            "href": "./teacher.html?view=archive",
+            "visible": true,
+            "top": 878.578125
+          },
+          {
+            "key": "teacher-nav-library",
+            "label": "Նյութերի գրադարան",
+            "href": "./teacher.html?view=library",
+            "visible": true,
+            "top": 1016.578125
+          },
+          {
+            "key": "teacher-nav-guide",
+            "label": "Ուղեցույց",
+            "href": "./teacher-workflows.html",
+            "visible": true,
+            "top": 1109.578125
+          },
+          {
+            "key": "teacher-nav-privacy",
+            "label": "Հաշիվ և գաղտնիություն",
+            "href": "./privacy.html",
+            "visible": true,
+            "top": 1386.359375
+          }
+        ],
+        "primary": [
+          "teacher-nav-home",
+          "teacher-nav-assignments",
+          "teacher-nav-review"
+        ],
+        "secondary": [
+          "teacher-nav-profile",
+          "teacher-nav-classes",
+          "teacher-nav-archive",
+          "teacher-nav-library",
+          "teacher-nav-guide"
+        ],
+        "scale": 200,
+        "compact": true,
+        "keyboard": {
+          "errors": [],
+          "links": [
+            {
+              "label": "Գլխավոր",
+              "href": "./teacher.html?view=home",
+              "current": "page"
+            },
+            {
+              "label": "Առաջադրանքներ",
+              "href": "./teacher.html?view=assignments&tab=drafts",
+              "current": null
+            },
+            {
+              "label": "Ստուգում",
+              "href": "./teacher.html?view=review&queue=course",
+              "current": null
+            },
+            {
+              "label": "Իմ պրոֆիլը",
+              "href": "./teacher.html?view=profile",
+              "current": null
+            },
+            {
+              "label": "Դասարաններ",
+              "href": "./teacher.html?view=classes",
+              "current": null
+            },
+            {
+              "label": "Արխիվացված դասարաններ",
+              "href": "./teacher.html?view=archive",
+              "current": null
+            },
+            {
+              "label": "Նյութերի գրադարան",
+              "href": "./teacher.html?view=library",
+              "current": null
+            },
+            {
+              "label": "Ուղեցույց",
+              "href": "./teacher-workflows.html",
+              "current": null
+            },
+            {
+              "label": "Հաշիվ և գաղտնիություն",
+              "href": "./privacy.html",
+              "current": null
+            },
+            {
+              "label": "Դուրս գալ",
+              "href": null,
+              "current": null
+            }
+          ]
+        },
+        "scriptErrors": [],
+        "remoteRequests": []
+      },
+      {
+        "width": 768,
+        "font": "16px",
+        "documentWidth": 768,
+        "links": [
+          {
+            "key": "teacher-nav-home",
+            "label": "Գլխավոր",
+            "href": "./teacher.html?view=home",
+            "visible": true,
+            "top": 900
+          },
+          {
+            "key": "teacher-nav-assignments",
+            "label": "Առաջադրանքներ",
+            "href": "./teacher.html?view=assignments&tab=drafts",
+            "visible": true,
+            "top": 900
+          },
+          {
+            "key": "teacher-nav-review",
+            "label": "Ստուգում",
+            "href": "./teacher.html?view=review&queue=course",
+            "visible": true,
+            "top": 900
+          },
+          {
+            "key": "teacher-nav-profile",
+            "label": "Իմ պրոֆիլը",
+            "href": "./teacher.html?view=profile",
+            "visible": true,
+            "top": 448.40625
+          },
+          {
+            "key": "teacher-nav-classes",
+            "label": "Դասարաններ",
+            "href": "./teacher.html?view=classes",
+            "visible": true,
+            "top": 496.40625
+          },
+          {
+            "key": "teacher-nav-archive",
+            "label": "Արխիվացված դասարաններ",
+            "href": "./teacher.html?view=archive",
+            "visible": true,
+            "top": 544.40625
+          },
+          {
+            "key": "teacher-nav-library",
+            "label": "Նյութերի գրադարան",
+            "href": "./teacher.html?view=library",
+            "visible": true,
+            "top": 592.40625
+          },
+          {
+            "key": "teacher-nav-guide",
+            "label": "Ուղեցույց",
+            "href": "./teacher-workflows.html",
+            "visible": true,
+            "top": 640.40625
+          },
+          {
+            "key": "teacher-nav-privacy",
+            "label": "Հաշիվ և գաղտնիություն",
+            "href": "./privacy.html",
+            "visible": true,
+            "top": 779.40625
+          }
+        ],
+        "primary": [
+          "teacher-nav-home",
+          "teacher-nav-assignments",
+          "teacher-nav-review"
+        ],
+        "secondary": [
+          "teacher-nav-profile",
+          "teacher-nav-classes",
+          "teacher-nav-archive",
+          "teacher-nav-library",
+          "teacher-nav-guide"
+        ],
+        "scale": 100,
+        "compact": true,
+        "keyboard": {
+          "errors": [],
+          "links": [
+            {
+              "label": "Գլխավոր",
+              "href": "./teacher.html?view=home",
+              "current": "page"
+            },
+            {
+              "label": "Առաջադրանքներ",
+              "href": "./teacher.html?view=assignments&tab=drafts",
+              "current": null
+            },
+            {
+              "label": "Ստուգում",
+              "href": "./teacher.html?view=review&queue=course",
+              "current": null
+            },
+            {
+              "label": "Իմ պրոֆիլը",
+              "href": "./teacher.html?view=profile",
+              "current": null
+            },
+            {
+              "label": "Դասարաններ",
+              "href": "./teacher.html?view=classes",
+              "current": null
+            },
+            {
+              "label": "Արխիվացված դասարաններ",
+              "href": "./teacher.html?view=archive",
+              "current": null
+            },
+            {
+              "label": "Նյութերի գրադարան",
+              "href": "./teacher.html?view=library",
+              "current": null
+            },
+            {
+              "label": "Ուղեցույց",
+              "href": "./teacher-workflows.html",
+              "current": null
+            },
+            {
+              "label": "Հաշիվ և գաղտնիություն",
+              "href": "./privacy.html",
+              "current": null
+            },
+            {
+              "label": "Դուրս գալ",
+              "href": null,
+              "current": null
+            }
+          ]
+        },
+        "scriptErrors": [],
+        "remoteRequests": []
+      },
+      {
+        "width": 768,
+        "font": "32px",
+        "documentWidth": 768,
+        "links": [
+          {
+            "key": "teacher-nav-home",
+            "label": "Գլխավոր",
+            "href": "./teacher.html?view=home",
+            "visible": true,
+            "top": 840
+          },
+          {
+            "key": "teacher-nav-assignments",
+            "label": "Առաջադրանքներ",
+            "href": "./teacher.html?view=assignments&tab=drafts",
+            "visible": true,
+            "top": 840
+          },
+          {
+            "key": "teacher-nav-review",
+            "label": "Ստուգում",
+            "href": "./teacher.html?view=review&queue=course",
+            "visible": true,
+            "top": 840
+          },
+          {
+            "key": "teacher-nav-profile",
+            "label": "Իմ պրոֆիլը",
+            "href": "./teacher.html?view=profile",
+            "visible": true,
+            "top": 177
+          },
+          {
+            "key": "teacher-nav-classes",
+            "label": "Դասարաններ",
+            "href": "./teacher.html?view=classes",
+            "visible": true,
+            "top": 270
+          },
+          {
+            "key": "teacher-nav-archive",
+            "label": "Արխիվացված դասարաններ",
+            "href": "./teacher.html?view=archive",
+            "visible": true,
+            "top": 363
+          },
+          {
+            "key": "teacher-nav-library",
+            "label": "Նյութերի գրադարան",
+            "href": "./teacher.html?view=library",
+            "visible": true,
+            "top": 456
+          },
+          {
+            "key": "teacher-nav-guide",
+            "label": "Ուղեցույց",
+            "href": "./teacher-workflows.html",
+            "visible": true,
+            "top": 549
+          },
+          {
+            "key": "teacher-nav-privacy",
+            "label": "Հաշիվ և գաղտնիություն",
+            "href": "./privacy.html",
+            "visible": true,
+            "top": 787.390625
+          }
+        ],
+        "primary": [
+          "teacher-nav-home",
+          "teacher-nav-assignments",
+          "teacher-nav-review"
+        ],
+        "secondary": [
+          "teacher-nav-profile",
+          "teacher-nav-classes",
+          "teacher-nav-archive",
+          "teacher-nav-library",
+          "teacher-nav-guide"
+        ],
+        "scale": 200,
+        "compact": true,
+        "keyboard": {
+          "errors": [],
+          "links": [
+            {
+              "label": "Գլխավոր",
+              "href": "./teacher.html?view=home",
+              "current": "page"
+            },
+            {
+              "label": "Առաջադրանքներ",
+              "href": "./teacher.html?view=assignments&tab=drafts",
+              "current": null
+            },
+            {
+              "label": "Ստուգում",
+              "href": "./teacher.html?view=review&queue=course",
+              "current": null
+            },
+            {
+              "label": "Իմ պրոֆիլը",
+              "href": "./teacher.html?view=profile",
+              "current": null
+            },
+            {
+              "label": "Դասարաններ",
+              "href": "./teacher.html?view=classes",
+              "current": null
+            },
+            {
+              "label": "Արխիվացված դասարաններ",
+              "href": "./teacher.html?view=archive",
+              "current": null
+            },
+            {
+              "label": "Նյութերի գրադարան",
+              "href": "./teacher.html?view=library",
+              "current": null
+            },
+            {
+              "label": "Ուղեցույց",
+              "href": "./teacher-workflows.html",
+              "current": null
+            },
+            {
+              "label": "Հաշիվ և գաղտնիություն",
+              "href": "./privacy.html",
+              "current": null
+            },
+            {
+              "label": "Դուրս գալ",
+              "href": null,
+              "current": null
+            }
+          ]
+        },
+        "scriptErrors": [],
+        "remoteRequests": []
+      },
+      {
+        "width": 1280,
+        "font": "16px",
+        "documentWidth": 1280,
+        "links": [
+          {
+            "key": "teacher-nav-home",
+            "label": "Գլխավոր",
+            "href": "./teacher.html?view=home",
+            "visible": true,
+            "top": 138.984375
+          },
+          {
+            "key": "teacher-nav-assignments",
+            "label": "Առաջադրանքներ",
+            "href": "./teacher.html?view=assignments&tab=drafts",
+            "visible": true,
+            "top": 186.984375
+          },
+          {
+            "key": "teacher-nav-review",
+            "label": "Ստուգում",
+            "href": "./teacher.html?view=review&queue=course",
+            "visible": true,
+            "top": 234.984375
+          },
+          {
+            "key": "teacher-nav-profile",
+            "label": "Իմ պրոֆիլը",
+            "href": "./teacher.html?view=profile",
+            "visible": true,
+            "top": 282.984375
+          },
+          {
+            "key": "teacher-nav-classes",
+            "label": "Դասարաններ",
+            "href": "./teacher.html?view=classes",
+            "visible": true,
+            "top": 330.984375
+          },
+          {
+            "key": "teacher-nav-archive",
+            "label": "Արխիվացված դասարաններ",
+            "href": "./teacher.html?view=archive",
+            "visible": true,
+            "top": 378.984375
+          },
+          {
+            "key": "teacher-nav-library",
+            "label": "Նյութերի գրադարան",
+            "href": "./teacher.html?view=library",
+            "visible": true,
+            "top": 447.984375
+          },
+          {
+            "key": "teacher-nav-guide",
+            "label": "Ուղեցույց",
+            "href": "./teacher-workflows.html",
+            "visible": true,
+            "top": 495.984375
+          },
+          {
+            "key": "teacher-nav-privacy",
+            "label": "Հաշիվ և գաղտնիություն",
+            "href": "./privacy.html",
+            "visible": true,
+            "top": 815.40625
+          }
+        ],
+        "primary": [
+          "teacher-nav-home",
+          "teacher-nav-assignments",
+          "teacher-nav-review"
+        ],
+        "secondary": [
+          "teacher-nav-profile",
+          "teacher-nav-classes",
+          "teacher-nav-archive",
+          "teacher-nav-library",
+          "teacher-nav-guide"
+        ],
+        "scale": 100,
+        "compact": false,
+        "keyboard": {
+          "errors": [],
+          "links": [
+            {
+              "label": "Գլխավոր",
+              "href": "./teacher.html?view=home",
+              "current": "page"
+            },
+            {
+              "label": "Առաջադրանքներ",
+              "href": "./teacher.html?view=assignments&tab=drafts",
+              "current": null
+            },
+            {
+              "label": "Ստուգում",
+              "href": "./teacher.html?view=review&queue=course",
+              "current": null
+            },
+            {
+              "label": "Իմ պրոֆիլը",
+              "href": "./teacher.html?view=profile",
+              "current": null
+            },
+            {
+              "label": "Դասարաններ",
+              "href": "./teacher.html?view=classes",
+              "current": null
+            },
+            {
+              "label": "Արխիվացված դասարաններ",
+              "href": "./teacher.html?view=archive",
+              "current": null
+            },
+            {
+              "label": "Նյութերի գրադարան",
+              "href": "./teacher.html?view=library",
+              "current": null
+            },
+            {
+              "label": "Ուղեցույց",
+              "href": "./teacher-workflows.html",
+              "current": null
+            },
+            {
+              "label": "Հաշիվ և գաղտնիություն",
+              "href": "./privacy.html",
+              "current": null
+            },
+            {
+              "label": "Դուրս գալ",
+              "href": null,
+              "current": null
+            }
+          ]
+        },
+        "scriptErrors": [],
+        "remoteRequests": []
+      },
+      {
+        "width": 1280,
+        "font": "32px",
+        "documentWidth": 1280,
+        "links": [
+          {
+            "key": "teacher-nav-home",
+            "label": "Գլխավոր",
+            "href": "./teacher.html?view=home",
+            "visible": true,
+            "top": 840
+          },
+          {
+            "key": "teacher-nav-assignments",
+            "label": "Առաջադրանքներ",
+            "href": "./teacher.html?view=assignments&tab=drafts",
+            "visible": true,
+            "top": 840
+          },
+          {
+            "key": "teacher-nav-review",
+            "label": "Ստուգում",
+            "href": "./teacher.html?view=review&queue=course",
+            "visible": true,
+            "top": 840
+          },
+          {
+            "key": "teacher-nav-profile",
+            "label": "Իմ պրոֆիլը",
+            "href": "./teacher.html?view=profile",
+            "visible": true,
+            "top": 177
+          },
+          {
+            "key": "teacher-nav-classes",
+            "label": "Դասարաններ",
+            "href": "./teacher.html?view=classes",
+            "visible": true,
+            "top": 270
+          },
+          {
+            "key": "teacher-nav-archive",
+            "label": "Արխիվացված դասարաններ",
+            "href": "./teacher.html?view=archive",
+            "visible": true,
+            "top": 363
+          },
+          {
+            "key": "teacher-nav-library",
+            "label": "Նյութերի գրադարան",
+            "href": "./teacher.html?view=library",
+            "visible": true,
+            "top": 456
+          },
+          {
+            "key": "teacher-nav-guide",
+            "label": "Ուղեցույց",
+            "href": "./teacher-workflows.html",
+            "visible": true,
+            "top": 549
+          },
+          {
+            "key": "teacher-nav-privacy",
+            "label": "Հաշիվ և գաղտնիություն",
+            "href": "./privacy.html",
+            "visible": true,
+            "top": 787.390625
+          }
+        ],
+        "primary": [
+          "teacher-nav-home",
+          "teacher-nav-assignments",
+          "teacher-nav-review"
+        ],
+        "secondary": [
+          "teacher-nav-profile",
+          "teacher-nav-classes",
+          "teacher-nav-archive",
+          "teacher-nav-library",
+          "teacher-nav-guide"
+        ],
+        "scale": 200,
+        "compact": true,
+        "keyboard": {
+          "errors": [],
+          "links": [
+            {
+              "label": "Գլխավոր",
+              "href": "./teacher.html?view=home",
+              "current": "page"
+            },
+            {
+              "label": "Առաջադրանքներ",
+              "href": "./teacher.html?view=assignments&tab=drafts",
+              "current": null
+            },
+            {
+              "label": "Ստուգում",
+              "href": "./teacher.html?view=review&queue=course",
+              "current": null
+            },
+            {
+              "label": "Իմ պրոֆիլը",
+              "href": "./teacher.html?view=profile",
+              "current": null
+            },
+            {
+              "label": "Դասարաններ",
+              "href": "./teacher.html?view=classes",
+              "current": null
+            },
+            {
+              "label": "Արխիվացված դասարաններ",
+              "href": "./teacher.html?view=archive",
+              "current": null
+            },
+            {
+              "label": "Նյութերի գրադարան",
+              "href": "./teacher.html?view=library",
+              "current": null
+            },
+            {
+              "label": "Ուղեցույց",
+              "href": "./teacher-workflows.html",
+              "current": null
+            },
+            {
+              "label": "Հաշիվ և գաղտնիություն",
+              "href": "./privacy.html",
+              "current": null
+            },
+            {
+              "label": "Դուրս գալ",
+              "href": null,
+              "current": null
+            }
+          ]
+        },
+        "scriptErrors": [],
+        "remoteRequests": []
+      }
+    ]
+  },
+  "after": {
+    "scope": "Native Chromium; actual teacher HTML/CSS/navigation, synthetic authorization gate only; no live account or backend requests",
+    "rows": [
+      {
+        "width": 390,
+        "font": "16px",
+        "documentWidth": 390,
+        "links": [
+          {
+            "key": "teacher-nav-home",
+            "label": "Գլխավոր",
+            "href": "./teacher.html?view=home",
+            "visible": true,
+            "top": 900
+          },
+          {
+            "key": "teacher-nav-assignments",
+            "label": "Առաջադրանքներ",
+            "href": "./teacher.html?view=assignments&tab=drafts",
+            "visible": true,
+            "top": 900
+          },
+          {
+            "key": "teacher-nav-review",
+            "label": "Ստուգում",
+            "href": "./teacher.html?view=review&queue=course",
+            "visible": true,
+            "top": 900
+          },
+          {
+            "key": "teacher-nav-classes",
+            "label": "Դասարաններ",
+            "href": "./teacher.html?view=classes",
+            "visible": true,
+            "top": 448.40625
+          },
+          {
+            "key": "teacher-nav-library",
+            "label": "Նյութերի գրադարան",
+            "href": "./teacher.html?view=library",
+            "visible": true,
+            "top": 496.40625
+          },
+          {
+            "key": "teacher-nav-guide",
+            "label": "Ուղեցույց",
+            "href": "./teacher-workflows.html",
+            "visible": true,
+            "top": 544.40625
+          },
+          {
+            "key": "teacher-nav-profile",
+            "label": "Իմ պրոֆիլը",
+            "href": "./teacher.html?view=profile",
+            "visible": true,
+            "top": 592.40625
+          },
+          {
+            "key": "teacher-nav-archive",
+            "label": "Արխիվացված դասարաններ",
+            "href": "./teacher.html?view=archive",
+            "visible": true,
+            "top": 640.40625
+          },
+          {
+            "key": "teacher-nav-privacy",
+            "label": "Հաշիվ և գաղտնիություն",
+            "href": "./privacy.html",
+            "visible": true,
+            "top": 779.40625
+          }
+        ],
+        "primary": [
+          "teacher-nav-home",
+          "teacher-nav-assignments",
+          "teacher-nav-review"
+        ],
+        "secondary": [
+          "teacher-nav-classes",
+          "teacher-nav-library",
+          "teacher-nav-guide",
+          "teacher-nav-profile",
+          "teacher-nav-archive"
+        ],
+        "scale": 100,
+        "compact": true,
+        "keyboard": {
+          "errors": [],
+          "links": [
+            {
+              "label": "Գլխավոր",
+              "href": "./teacher.html?view=home",
+              "current": "page"
+            },
+            {
+              "label": "Առաջադրանքներ",
+              "href": "./teacher.html?view=assignments&tab=drafts",
+              "current": null
+            },
+            {
+              "label": "Ստուգում",
+              "href": "./teacher.html?view=review&queue=course",
+              "current": null
+            },
+            {
+              "label": "Դասարաններ",
+              "href": "./teacher.html?view=classes",
+              "current": null
+            },
+            {
+              "label": "Նյութերի գրադարան",
+              "href": "./teacher.html?view=library",
+              "current": null
+            },
+            {
+              "label": "Ուղեցույց",
+              "href": "./teacher-workflows.html",
+              "current": null
+            },
+            {
+              "label": "Իմ պրոֆիլը",
+              "href": "./teacher.html?view=profile",
+              "current": null
+            },
+            {
+              "label": "Արխիվացված դասարաններ",
+              "href": "./teacher.html?view=archive",
+              "current": null
+            },
+            {
+              "label": "Հաշիվ և գաղտնիություն",
+              "href": "./privacy.html",
+              "current": null
+            },
+            {
+              "label": "Դուրս գալ",
+              "href": null,
+              "current": null
+            }
+          ]
+        },
+        "scriptErrors": [],
+        "remoteRequests": []
+      },
+      {
+        "width": 390,
+        "font": "32px",
+        "documentWidth": 390,
+        "links": [
+          {
+            "key": "teacher-nav-home",
+            "label": "Գլխավոր",
+            "href": "./teacher.html?view=home",
+            "visible": true,
+            "top": 187.578125
+          },
+          {
+            "key": "teacher-nav-assignments",
+            "label": "Առաջադրանքներ",
+            "href": "./teacher.html?view=assignments&tab=drafts",
+            "visible": true,
+            "top": 307.578125
+          },
+          {
+            "key": "teacher-nav-review",
+            "label": "Ստուգում",
+            "href": "./teacher.html?view=review&queue=course",
+            "visible": true,
+            "top": 427.578125
+          },
+          {
+            "key": "teacher-nav-classes",
+            "label": "Դասարաններ",
+            "href": "./teacher.html?view=classes",
+            "visible": true,
+            "top": 692.578125
+          },
+          {
+            "key": "teacher-nav-library",
+            "label": "Նյութերի գրադարան",
+            "href": "./teacher.html?view=library",
+            "visible": true,
+            "top": 785.578125
+          },
+          {
+            "key": "teacher-nav-guide",
+            "label": "Ուղեցույց",
+            "href": "./teacher-workflows.html",
+            "visible": true,
+            "top": 878.578125
+          },
+          {
+            "key": "teacher-nav-profile",
+            "label": "Իմ պրոֆիլը",
+            "href": "./teacher.html?view=profile",
+            "visible": true,
+            "top": 971.578125
+          },
+          {
+            "key": "teacher-nav-archive",
+            "label": "Արխիվացված դասարաններ",
+            "href": "./teacher.html?view=archive",
+            "visible": true,
+            "top": 1064.578125
+          },
+          {
+            "key": "teacher-nav-privacy",
+            "label": "Հաշիվ և գաղտնիություն",
+            "href": "./privacy.html",
+            "visible": true,
+            "top": 1386.359375
+          }
+        ],
+        "primary": [
+          "teacher-nav-home",
+          "teacher-nav-assignments",
+          "teacher-nav-review"
+        ],
+        "secondary": [
+          "teacher-nav-classes",
+          "teacher-nav-library",
+          "teacher-nav-guide",
+          "teacher-nav-profile",
+          "teacher-nav-archive"
+        ],
+        "scale": 200,
+        "compact": true,
+        "keyboard": {
+          "errors": [],
+          "links": [
+            {
+              "label": "Գլխավոր",
+              "href": "./teacher.html?view=home",
+              "current": "page"
+            },
+            {
+              "label": "Առաջադրանքներ",
+              "href": "./teacher.html?view=assignments&tab=drafts",
+              "current": null
+            },
+            {
+              "label": "Ստուգում",
+              "href": "./teacher.html?view=review&queue=course",
+              "current": null
+            },
+            {
+              "label": "Դասարաններ",
+              "href": "./teacher.html?view=classes",
+              "current": null
+            },
+            {
+              "label": "Նյութերի գրադարան",
+              "href": "./teacher.html?view=library",
+              "current": null
+            },
+            {
+              "label": "Ուղեցույց",
+              "href": "./teacher-workflows.html",
+              "current": null
+            },
+            {
+              "label": "Իմ պրոֆիլը",
+              "href": "./teacher.html?view=profile",
+              "current": null
+            },
+            {
+              "label": "Արխիվացված դասարաններ",
+              "href": "./teacher.html?view=archive",
+              "current": null
+            },
+            {
+              "label": "Հաշիվ և գաղտնիություն",
+              "href": "./privacy.html",
+              "current": null
+            },
+            {
+              "label": "Դուրս գալ",
+              "href": null,
+              "current": null
+            }
+          ]
+        },
+        "scriptErrors": [],
+        "remoteRequests": []
+      },
+      {
+        "width": 768,
+        "font": "16px",
+        "documentWidth": 768,
+        "links": [
+          {
+            "key": "teacher-nav-home",
+            "label": "Գլխավոր",
+            "href": "./teacher.html?view=home",
+            "visible": true,
+            "top": 900
+          },
+          {
+            "key": "teacher-nav-assignments",
+            "label": "Առաջադրանքներ",
+            "href": "./teacher.html?view=assignments&tab=drafts",
+            "visible": true,
+            "top": 900
+          },
+          {
+            "key": "teacher-nav-review",
+            "label": "Ստուգում",
+            "href": "./teacher.html?view=review&queue=course",
+            "visible": true,
+            "top": 900
+          },
+          {
+            "key": "teacher-nav-classes",
+            "label": "Դասարաններ",
+            "href": "./teacher.html?view=classes",
+            "visible": true,
+            "top": 448.40625
+          },
+          {
+            "key": "teacher-nav-library",
+            "label": "Նյութերի գրադարան",
+            "href": "./teacher.html?view=library",
+            "visible": true,
+            "top": 496.40625
+          },
+          {
+            "key": "teacher-nav-guide",
+            "label": "Ուղեցույց",
+            "href": "./teacher-workflows.html",
+            "visible": true,
+            "top": 544.40625
+          },
+          {
+            "key": "teacher-nav-profile",
+            "label": "Իմ պրոֆիլը",
+            "href": "./teacher.html?view=profile",
+            "visible": true,
+            "top": 592.40625
+          },
+          {
+            "key": "teacher-nav-archive",
+            "label": "Արխիվացված դասարաններ",
+            "href": "./teacher.html?view=archive",
+            "visible": true,
+            "top": 640.40625
+          },
+          {
+            "key": "teacher-nav-privacy",
+            "label": "Հաշիվ և գաղտնիություն",
+            "href": "./privacy.html",
+            "visible": true,
+            "top": 779.40625
+          }
+        ],
+        "primary": [
+          "teacher-nav-home",
+          "teacher-nav-assignments",
+          "teacher-nav-review"
+        ],
+        "secondary": [
+          "teacher-nav-classes",
+          "teacher-nav-library",
+          "teacher-nav-guide",
+          "teacher-nav-profile",
+          "teacher-nav-archive"
+        ],
+        "scale": 100,
+        "compact": true,
+        "keyboard": {
+          "errors": [],
+          "links": [
+            {
+              "label": "Գլխավոր",
+              "href": "./teacher.html?view=home",
+              "current": "page"
+            },
+            {
+              "label": "Առաջադրանքներ",
+              "href": "./teacher.html?view=assignments&tab=drafts",
+              "current": null
+            },
+            {
+              "label": "Ստուգում",
+              "href": "./teacher.html?view=review&queue=course",
+              "current": null
+            },
+            {
+              "label": "Դասարաններ",
+              "href": "./teacher.html?view=classes",
+              "current": null
+            },
+            {
+              "label": "Նյութերի գրադարան",
+              "href": "./teacher.html?view=library",
+              "current": null
+            },
+            {
+              "label": "Ուղեցույց",
+              "href": "./teacher-workflows.html",
+              "current": null
+            },
+            {
+              "label": "Իմ պրոֆիլը",
+              "href": "./teacher.html?view=profile",
+              "current": null
+            },
+            {
+              "label": "Արխիվացված դասարաններ",
+              "href": "./teacher.html?view=archive",
+              "current": null
+            },
+            {
+              "label": "Հաշիվ և գաղտնիություն",
+              "href": "./privacy.html",
+              "current": null
+            },
+            {
+              "label": "Դուրս գալ",
+              "href": null,
+              "current": null
+            }
+          ]
+        },
+        "scriptErrors": [],
+        "remoteRequests": []
+      },
+      {
+        "width": 768,
+        "font": "32px",
+        "documentWidth": 768,
+        "links": [
+          {
+            "key": "teacher-nav-home",
+            "label": "Գլխավոր",
+            "href": "./teacher.html?view=home",
+            "visible": true,
+            "top": 840
+          },
+          {
+            "key": "teacher-nav-assignments",
+            "label": "Առաջադրանքներ",
+            "href": "./teacher.html?view=assignments&tab=drafts",
+            "visible": true,
+            "top": 840
+          },
+          {
+            "key": "teacher-nav-review",
+            "label": "Ստուգում",
+            "href": "./teacher.html?view=review&queue=course",
+            "visible": true,
+            "top": 840
+          },
+          {
+            "key": "teacher-nav-classes",
+            "label": "Դասարաններ",
+            "href": "./teacher.html?view=classes",
+            "visible": true,
+            "top": 177
+          },
+          {
+            "key": "teacher-nav-library",
+            "label": "Նյութերի գրադարան",
+            "href": "./teacher.html?view=library",
+            "visible": true,
+            "top": 270
+          },
+          {
+            "key": "teacher-nav-guide",
+            "label": "Ուղեցույց",
+            "href": "./teacher-workflows.html",
+            "visible": true,
+            "top": 363
+          },
+          {
+            "key": "teacher-nav-profile",
+            "label": "Իմ պրոֆիլը",
+            "href": "./teacher.html?view=profile",
+            "visible": true,
+            "top": 456
+          },
+          {
+            "key": "teacher-nav-archive",
+            "label": "Արխիվացված դասարաններ",
+            "href": "./teacher.html?view=archive",
+            "visible": true,
+            "top": 549
+          },
+          {
+            "key": "teacher-nav-privacy",
+            "label": "Հաշիվ և գաղտնիություն",
+            "href": "./privacy.html",
+            "visible": true,
+            "top": 787.390625
+          }
+        ],
+        "primary": [
+          "teacher-nav-home",
+          "teacher-nav-assignments",
+          "teacher-nav-review"
+        ],
+        "secondary": [
+          "teacher-nav-classes",
+          "teacher-nav-library",
+          "teacher-nav-guide",
+          "teacher-nav-profile",
+          "teacher-nav-archive"
+        ],
+        "scale": 200,
+        "compact": true,
+        "keyboard": {
+          "errors": [],
+          "links": [
+            {
+              "label": "Գլխավոր",
+              "href": "./teacher.html?view=home",
+              "current": "page"
+            },
+            {
+              "label": "Առաջադրանքներ",
+              "href": "./teacher.html?view=assignments&tab=drafts",
+              "current": null
+            },
+            {
+              "label": "Ստուգում",
+              "href": "./teacher.html?view=review&queue=course",
+              "current": null
+            },
+            {
+              "label": "Դասարաններ",
+              "href": "./teacher.html?view=classes",
+              "current": null
+            },
+            {
+              "label": "Նյութերի գրադարան",
+              "href": "./teacher.html?view=library",
+              "current": null
+            },
+            {
+              "label": "Ուղեցույց",
+              "href": "./teacher-workflows.html",
+              "current": null
+            },
+            {
+              "label": "Իմ պրոֆիլը",
+              "href": "./teacher.html?view=profile",
+              "current": null
+            },
+            {
+              "label": "Արխիվացված դասարաններ",
+              "href": "./teacher.html?view=archive",
+              "current": null
+            },
+            {
+              "label": "Հաշիվ և գաղտնիություն",
+              "href": "./privacy.html",
+              "current": null
+            },
+            {
+              "label": "Դուրս գալ",
+              "href": null,
+              "current": null
+            }
+          ]
+        },
+        "scriptErrors": [],
+        "remoteRequests": []
+      },
+      {
+        "width": 1280,
+        "font": "16px",
+        "documentWidth": 1280,
+        "links": [
+          {
+            "key": "teacher-nav-home",
+            "label": "Գլխավոր",
+            "href": "./teacher.html?view=home",
+            "visible": true,
+            "top": 138.984375
+          },
+          {
+            "key": "teacher-nav-classes",
+            "label": "Դասարաններ",
+            "href": "./teacher.html?view=classes",
+            "visible": true,
+            "top": 186.984375
+          },
+          {
+            "key": "teacher-nav-review",
+            "label": "Ստուգում",
+            "href": "./teacher.html?view=review&queue=course",
+            "visible": true,
+            "top": 234.984375
+          },
+          {
+            "key": "teacher-nav-assignments",
+            "label": "Առաջադրանքներ",
+            "href": "./teacher.html?view=assignments&tab=drafts",
+            "visible": true,
+            "top": 282.984375
+          },
+          {
+            "key": "teacher-nav-library",
+            "label": "Նյութերի գրադարան",
+            "href": "./teacher.html?view=library",
+            "visible": true,
+            "top": 330.984375
+          },
+          {
+            "key": "teacher-nav-guide",
+            "label": "Ուղեցույց",
+            "href": "./teacher-workflows.html",
+            "visible": true,
+            "top": 378.984375
+          },
+          {
+            "key": "teacher-nav-profile",
+            "label": "Իմ պրոֆիլը",
+            "href": "./teacher.html?view=profile",
+            "visible": true,
+            "top": 426.984375
+          },
+          {
+            "key": "teacher-nav-archive",
+            "label": "Արխիվացված դասարաններ",
+            "href": "./teacher.html?view=archive",
+            "visible": true,
+            "top": 474.984375
+          },
+          {
+            "key": "teacher-nav-privacy",
+            "label": "Հաշիվ և գաղտնիություն",
+            "href": "./privacy.html",
+            "visible": true,
+            "top": 815.40625
+          }
+        ],
+        "primary": [
+          "teacher-nav-home",
+          "teacher-nav-classes",
+          "teacher-nav-review",
+          "teacher-nav-assignments",
+          "teacher-nav-library",
+          "teacher-nav-guide",
+          "teacher-nav-profile",
+          "teacher-nav-archive"
+        ],
+        "secondary": [],
+        "scale": 100,
+        "compact": false,
+        "keyboard": {
+          "errors": [],
+          "links": [
+            {
+              "label": "Գլխավոր",
+              "href": "./teacher.html?view=home",
+              "current": "page"
+            },
+            {
+              "label": "Դասարաններ",
+              "href": "./teacher.html?view=classes",
+              "current": null
+            },
+            {
+              "label": "Ստուգում",
+              "href": "./teacher.html?view=review&queue=course",
+              "current": null
+            },
+            {
+              "label": "Առաջադրանքներ",
+              "href": "./teacher.html?view=assignments&tab=drafts",
+              "current": null
+            },
+            {
+              "label": "Նյութերի գրադարան",
+              "href": "./teacher.html?view=library",
+              "current": null
+            },
+            {
+              "label": "Ուղեցույց",
+              "href": "./teacher-workflows.html",
+              "current": null
+            },
+            {
+              "label": "Իմ պրոֆիլը",
+              "href": "./teacher.html?view=profile",
+              "current": null
+            },
+            {
+              "label": "Արխիվացված դասարաններ",
+              "href": "./teacher.html?view=archive",
+              "current": null
+            },
+            {
+              "label": "Հաշիվ և գաղտնիություն",
+              "href": "./privacy.html",
+              "current": null
+            },
+            {
+              "label": "Դուրս գալ",
+              "href": null,
+              "current": null
+            }
+          ]
+        },
+        "scriptErrors": [],
+        "remoteRequests": []
+      },
+      {
+        "width": 1280,
+        "font": "32px",
+        "documentWidth": 1280,
+        "links": [
+          {
+            "key": "teacher-nav-home",
+            "label": "Գլխավոր",
+            "href": "./teacher.html?view=home",
+            "visible": true,
+            "top": 840
+          },
+          {
+            "key": "teacher-nav-assignments",
+            "label": "Առաջադրանքներ",
+            "href": "./teacher.html?view=assignments&tab=drafts",
+            "visible": true,
+            "top": 840
+          },
+          {
+            "key": "teacher-nav-review",
+            "label": "Ստուգում",
+            "href": "./teacher.html?view=review&queue=course",
+            "visible": true,
+            "top": 840
+          },
+          {
+            "key": "teacher-nav-classes",
+            "label": "Դասարաններ",
+            "href": "./teacher.html?view=classes",
+            "visible": true,
+            "top": 177
+          },
+          {
+            "key": "teacher-nav-library",
+            "label": "Նյութերի գրադարան",
+            "href": "./teacher.html?view=library",
+            "visible": true,
+            "top": 270
+          },
+          {
+            "key": "teacher-nav-guide",
+            "label": "Ուղեցույց",
+            "href": "./teacher-workflows.html",
+            "visible": true,
+            "top": 363
+          },
+          {
+            "key": "teacher-nav-profile",
+            "label": "Իմ պրոֆիլը",
+            "href": "./teacher.html?view=profile",
+            "visible": true,
+            "top": 456
+          },
+          {
+            "key": "teacher-nav-archive",
+            "label": "Արխիվացված դասարաններ",
+            "href": "./teacher.html?view=archive",
+            "visible": true,
+            "top": 549
+          },
+          {
+            "key": "teacher-nav-privacy",
+            "label": "Հաշիվ և գաղտնիություն",
+            "href": "./privacy.html",
+            "visible": true,
+            "top": 787.390625
+          }
+        ],
+        "primary": [
+          "teacher-nav-home",
+          "teacher-nav-assignments",
+          "teacher-nav-review"
+        ],
+        "secondary": [
+          "teacher-nav-classes",
+          "teacher-nav-library",
+          "teacher-nav-guide",
+          "teacher-nav-profile",
+          "teacher-nav-archive"
+        ],
+        "scale": 200,
+        "compact": true,
+        "keyboard": {
+          "errors": [],
+          "links": [
+            {
+              "label": "Գլխավոր",
+              "href": "./teacher.html?view=home",
+              "current": "page"
+            },
+            {
+              "label": "Առաջադրանքներ",
+              "href": "./teacher.html?view=assignments&tab=drafts",
+              "current": null
+            },
+            {
+              "label": "Ստուգում",
+              "href": "./teacher.html?view=review&queue=course",
+              "current": null
+            },
+            {
+              "label": "Դասարաններ",
+              "href": "./teacher.html?view=classes",
+              "current": null
+            },
+            {
+              "label": "Նյութերի գրադարան",
+              "href": "./teacher.html?view=library",
+              "current": null
+            },
+            {
+              "label": "Ուղեցույց",
+              "href": "./teacher-workflows.html",
+              "current": null
+            },
+            {
+              "label": "Իմ պրոֆիլը",
+              "href": "./teacher.html?view=profile",
+              "current": null
+            },
+            {
+              "label": "Արխիվացված դասարաններ",
+              "href": "./teacher.html?view=archive",
+              "current": null
+            },
+            {
+              "label": "Հաշիվ և գաղտնիություն",
+              "href": "./privacy.html",
+              "current": null
+            },
+            {
+              "label": "Դուրս գալ",
+              "href": null,
+              "current": null
+            }
+          ]
+        },
+        "scriptErrors": [],
+        "remoteRequests": []
+      }
+    ]
+  },
+  "codeSuite": {
+    "tests": 1943,
+    "pass": 1943,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "navigationAndRoleSuite": {
+    "tests": 16,
+    "pass": 16,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "sharedConsumerSuite": {
+    "tests": 47,
+    "pass": 47,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "checks": {
+    "teacherBundle": "pass, bytes unchanged",
+    "browserAssets": "pass, 29 pages /139 assets; 59 retained releases /711 immutable files",
+    "typecheck": "pass",
+    "syntax": "all133 browser JS pass",
+    "qaDependencyCoverage": "pass",
+    "negativeBaseline": "Requested desktop Tab order fails on previous source: Classes is not second",
+    "productionQa": "not run (paused by owner)"
+  },
+  "sourceHashes": {
+    "web/role-layout.js": "73ea85f919029d30fc80e6c6b5dafb80f3514df09d947ab436ca5b931721014c",
+    "tests/browser/teacher-navigation.browser.test.mjs": "13f6baf249938b39945742ab68c6923a655a7c641044262471f66658c5b61bcf",
+    "tests/role-layout-observer.test.mjs": "f469789e0f3da0501fcc1fc77a6c8a9bef9889359fb913ec59c4a2fa96ccc036"
+  },
+  "logHashes": {
+    "full-code.tap": "806b7e008d9cc744128508d49a6df2d4c37957cbb380d10ee37a2558a80e5acf",
+    "navigation-role-layout.tap": "d5dea6f51d1a8c877b2eb24afb180b146ff7a9f31bb586b01af106ca312752d5",
+    "shared-navigation-consumers.tap": "2c111f1a7b62494945d613e0c0346068d0e7c48954d01acd8257fcb43c37c771",
+    "regression-before.tap": "d55f409e77c24a881cbfa43ad308406e207d7bd5b7bb1c1bc195643af5d003b8",
+    "baseline-audit.tap": "b03e71110779c0d36377b80503f2156cc63e889e60d2490aed10fc03ae293f70",
+    "after-audit.tap": "727fd77515432c7a12da016ba243f05282d379a1efba1d1715d983dd5e11c2db",
+    "full-code-initial.tap": "b53bd4affadd2aa4478a6e9be11773a82b9349daa46d47b901425de513334d62",
+    "observer-fixture.tap": "3d5609e491a667ee3c7e320a589d5db0a6f6dd3a18d7ca1d58b4299a05f8eb3e",
+    "delayed-resize-before.tap": "c54e57077acc4883f573632b083a46acf79b826abd0c55da608511fb4270d568",
+    "navigation-role-layout-corrected.tap": "803248c2d41ae7d4a4a7e1e767ebe41d66d5cb2b6cf67fedc94375b9865ade4d"
+  },
+  "productionWrites": "none",
+  "liveSignedInTrial": "Existing Cloudflare-blocked trial remains owner-deferred; no new sign-in or dispatch",
+  "ownerUsabilityAcceptance": "not given",
+  "limits": "Native Chromium; synthetic authorization outcomes, not a signed-in production check. Doubled text is not browser zoom, Safari, real-device or screen-reader acceptance.",
+  "hostedInitialFailure": {
+    "runId": 45658479627,
+    "head": "29523b7a71ecc59371eaba696fba6a6782bdfdc9",
+    "browserJobId": 139361532029,
+    "browser": {
+      "tests": 995,
+      "pass": 994,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "code": {
+      "tests": 1943,
+      "pass": 1943,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "failure": "New resize-focus regression expected More focus before confirming that the intervening desktop layout had settled; More remained expanded.",
+    "controlledReproduction": "Native Chromium with the existing fixture delaying resize listeners 250 ms; the original missing-wait sequence fails the same focus assertion.",
+    "repair": "Wait for More to be hidden at both desktop transitions before accepting Profile focus and changing text size; preserve every focus assertion and the fixed delayed listener.",
+    "correctedLocal": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "applicationSourceChanged": false,
+    "browserBuildChanged": false,
+    "freshExactHeadCi": "required; initial run is not accepted or rerun without a new commit"
+  }
+}

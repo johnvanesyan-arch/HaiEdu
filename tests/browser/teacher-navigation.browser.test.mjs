@@ -58,17 +58,23 @@ async function moreOpen(page) {
 
 test('teacher navigation preserves working destinations, one pilot disclosure, and readable compact/enlarged layouts',async t=>{
   const {page,errors,remote}=await fixture(t);
-  const destinations={home:'./teacher.html?view=home',classes:'./teacher.html?view=classes',review:'./teacher.html?view=review&queue=course',assignments:'./teacher.html?view=assignments&tab=drafts',profile:'./teacher.html?view=profile',archive:'./teacher.html?view=archive',library:'./teacher.html?view=library',guide:'./teacher-workflows.html'};
+  const destinations={home:'./teacher.html?view=home',classes:'./teacher.html?view=classes',review:'./teacher.html?view=review&queue=course',assignments:'./teacher.html?view=assignments&tab=drafts',library:'./teacher.html?view=library',guide:'./teacher-workflows.html',profile:'./teacher.html?view=profile',archive:'./teacher.html?view=archive'};
+  const desktopOrder=Object.keys(destinations),compactPrimary=['home','assignments','review'];
   for(const [key,href] of Object.entries(destinations)){
     await expect(nav(page,key)).toHaveCount(1);
     await expect(nav(page,key)).toHaveAttribute('href',href);
   }
+  await nav(page,'home').focus();
+  for(const key of desktopOrder){await expect(nav(page,key)).toBeFocused();await page.keyboard.press('Tab');}
   for(const width of [360,390,768,1280])for(const scale of [100,200]){
     await page.setViewportSize({width,height:960});
     await page.evaluate(scale=>document.documentElement.style.fontSize=scale+'%',scale);
     const compact=width<900*scale/100,reflow=width<384*scale/100;
     await expect(nav(page,'more')).toBeVisible({visible:compact});
     if(compact){await moreOpen(page);await expect(nav(page,'more')).toHaveAttribute('aria-expanded','true');}
+    const expectedOrder=compact?[...compactPrimary,...desktopOrder.filter(key=>!compactPrimary.includes(key))]:desktopOrder;
+    const actualOrder=await page.locator('.hm-role-nav a[data-testid^="teacher-nav-"]').evaluateAll((links,keys)=>links.map(link=>link.dataset.testid.replace('teacher-nav-','')).filter(key=>keys.includes(key)),desktopOrder);
+    assert.deepEqual(actualOrder,expectedOrder,`${width}/${scale}: rendered menu order follows the approved desktop list or existing compact primary group`);
     const metrics=await page.evaluate(()=>({
       width:innerWidth,scroll:document.documentElement.scrollWidth,
       outside:[...document.querySelectorAll('body *')].filter(el=>el.checkVisibility()&&(el.getBoundingClientRect().right>innerWidth+1||el.scrollWidth>el.clientWidth+1)).map(el=>({tag:el.tagName,id:el.id,cl:el.className,text:el.textContent.slice(0,50),right:el.getBoundingClientRect().right,width:el.getBoundingClientRect().width,scroll:el.scrollWidth})).slice(0,20),
@@ -92,7 +98,7 @@ test('teacher More opens by keyboard, returns focus on Escape, and follows succe
   const more=nav(page,'more'),panel=page.locator('#teacherMorePanel');
   await more.focus();await page.keyboard.press('Enter');
   await expect(more).toHaveAttribute('aria-expanded','true');
-  await page.keyboard.press('Tab');await expect(nav(page,'profile')).toBeFocused();
+  await page.keyboard.press('Tab');await expect(nav(page,'classes')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(more).toBeFocused();await expect(panel).toBeHidden();
   await page.keyboard.press('Space');await expect(panel).toBeVisible();
@@ -230,6 +236,25 @@ test('teacher More utility focus remains visible across text resizing and both m
   await expect(signout).toBeFocused();await visible('fixed to in-flow menu');
   await page.evaluate(()=>document.documentElement.style.fontSize='100%');
   await expect(signout).toBeFocused();await visible('text size reduced while utility remains focused');
+  // Delay the actual resize listener so a focus assertion cannot accidentally
+  // pass in the previous layout before the next font-size change is applied.
+  const delayed=await fixture(t,{width:1280,resizeDelay:250});
+  const resized=delayed.page,resizeMore=nav(resized,'more'),profile=nav(resized,'profile');
+  await expect(resizeMore).toBeHidden();
+  await profile.focus();
+  await resized.setViewportSize({width:390,height:960});
+  await expect(resizeMore).toBeFocused();
+  await resized.keyboard.press('Enter');await profile.focus();
+  await resized.setViewportSize({width:1280,height:960});
+  await expect(resizeMore).toBeHidden();
+  await expect(profile).toBeFocused();
+  await resized.evaluate(()=>document.documentElement.style.fontSize='200%');
+  await expect(resizeMore).toBeFocused();
+  await resized.keyboard.press('Enter');await profile.focus();
+  await resized.evaluate(()=>document.documentElement.style.fontSize='100%');
+  await expect(resizeMore).toBeHidden();
+  await expect(profile).toBeFocused();
+  assert.deepEqual(delayed.errors,[]);assert.deepEqual(delayed.remote,[]);
   assert.deepEqual(errors,[]);
 });
 

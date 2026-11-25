@@ -109,6 +109,15 @@ function fixture({ page = "school", hash = "", authorized = true, terminal = nul
         this.children.push(node);
       }
     }
+    insertBefore(node, reference) {
+      if (reference == null) { this.append(node); return node; }
+      assert.equal(reference.parentElement, this);
+      if (node === reference) return node;
+      node.remove();
+      node.parentElement = this;
+      this.children.splice(this.children.indexOf(reference), 0, node);
+      return node;
+    }
     prepend(node) {
       node.remove();
       node.parentElement = this;
