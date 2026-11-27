@@ -21,6 +21,7 @@ on:
       - web-build/**
       - web/**
       - scripts/**
+      - docs/qa/additional-programme-fixtures.json
       - supabase/functions/**
       - package.json
       - package-lock.json

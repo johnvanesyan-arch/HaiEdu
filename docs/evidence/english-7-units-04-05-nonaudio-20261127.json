@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "preparedManifestDate": "2026-11-27",
+  "status": "live non-audio pilot",
+  "activatedAtAsiaYerevan": "2026-11-28T00:31:17.893305+04:00",
+  "manifestSha256": "09ddd4f1e2e1ac6000df2f083868f41bbd9f8026853a1c0c5991aedc4970a2d1",
+  "ownerAcceptance": {
+    "approved": true,
+    "clientDate": "2026-11-28",
+    "scope": "Exact 186 question versions and 22 material definitions; two 18-question non-audio Diagnostic forms per unit; Practice and teacher writing; no recordings or full-unit Mastery.",
+    "individualManualReview": "waived for the exact186 eligible versions under the existing temporary MVP policy",
+    "independentSmeApproved": false,
+    "reviewerBrowserOrMfaClaimed": false
+  },
+  "activationReceipt": {
+    "materials": 22,
+    "recordings": 0,
+    "manifestSha256": "09ddd4f1e2e1ac6000df2f083868f41bbd9f8026853a1c0c5991aedc4970a2d1",
+    "policyBindings": 4,
+    "publishedUnits": 2,
+    "preservedTables": 152,
+    "publishedQuestions": 186
+  },
+  "independentLiveReadback": {
+    "units": [
+      {
+        "audio": 0,
+        "title": "Present Past Future",
+        "guides": 11,
+        "writing": 1,
+        "releaseKey": "english7_u04_nonaudio_pilot_v1",
+        "unitStatus": "published",
+        "activatedAt": "2026-11-27T20:31:17.893305+00:00",
+        "activeEntry": true,
+        "readingSets": 8,
+        "releaseStatus": "pilot",
+        "policyBindings": 2,
+        "publishedPractice": 60,
+        "heldDraftQuestions": 96,
+        "publishedDiagnostic": 36,
+        "masteryPolicyConfigured": false,
+        "chapterReviewPolicyConfigured": false
+      },
+      {
+        "audio": 0,
+        "title": "I Am a Fan of the Olympics",
+        "guides": 9,
+        "writing": 1,
+        "releaseKey": "english7_u05_nonaudio_pilot_v1",
+        "unitStatus": "published",
+        "activatedAt": "2026-11-27T20:31:17.893305+00:00",
+        "activeEntry": true,
+        "readingSets": 8,
+        "releaseStatus": "pilot",
+        "policyBindings": 2,
+        "publishedPractice": 54,
+        "heldDraftQuestions": 0,
+        "publishedDiagnostic": 36,
+        "masteryPolicyConfigured": false,
+        "chapterReviewPolicyConfigured": false
+      }
+    ],
+    "observedAtUtc": "2026-11-27T20:32:39.019441+00:00",
+    "diagnosticForms": [
+      {
+        "code": "eng7_u04_nonaudio_da",
+        "status": "active",
+        "questions": 18
+      },
+      {
+        "code": "eng7_u04_nonaudio_db",
+        "status": "active",
+        "questions": 18
+      },
+      {
+        "code": "eng7_u05_nonaudio_da",
+        "status": "active",
+        "questions": 18
+      },
+      {
+        "code": "eng7_u05_nonaudio_db",
+        "status": "active",
+        "questions": 18
+      }
+    ],
+    "newReviewRecords": 186,
+    "materialSqlIssues": 0,
+    "publishedHintBindings": 114,
+    "writingProjectionMatches": 2,
+    "materialFingerprintMatches": 22
+  },
+  "qa": {
+    "eligibleItemQaPasses": 186,
+    "choiceGraderCases": 728,
+    "unchangedTypedItemsWithReusedActualEvidence": 4,
+    "materialSqlQaPasses": 22
+  },
+  "wholeBankComparison": {
+    "retainedOldVersions": 744,
+    "allOldSnapshotHashesPreservedAfterActivation": true,
+    "candidateExistingPairs": 155664,
+    "candidatePairs": 39621,
+    "automatedAuthorReview": true,
+    "independentSmeOrEmpiricalFormEquivalenceClaimed": false
+  },
+  "localIntegration": {
+    "realOwnedPgAuthApiEdgeAndPages": true,
+    "normalConstraintsAndTriggersEnabled": true,
+    "journeys": [
+      {
+        "unit": 4,
+        "baseline": {
+          "seen": 18,
+          "reading": 6,
+          "reusedCompleted": true
+        },
+        "language": {
+          "seen": 2,
+          "reading": 0,
+          "typed": 2
+        },
+        "reading": {
+          "seen": 3,
+          "reading": 3,
+          "typed": 0
+        },
+        "submissions": 2,
+        "score": "11/12"
+      },
+      {
+        "unit": 5,
+        "baseline": {
+          "seen": 18,
+          "reading": 6,
+          "typed": 0
+        },
+        "language": {
+          "seen": 2,
+          "reading": 0,
+          "typed": 0
+        },
+        "reading": {
+          "seen": 3,
+          "reading": 3,
+          "typed": 0
+        },
+        "submissions": 2,
+        "score": "11/12"
+      }
+    ],
+    "courseMenuDiscovery": true,
+    "stableGuideLayoutCases": 12,
+    "anonymousInvalidAndOtherSchoolRefusals": true,
+    "preservationGuardDeliberateNegativeCase": true,
+    "productionTouched": false
+  },
+  "publicationRehearsal": {
+    "completedRollbackRehearsalPassed": true,
+    "initialGuardFailures": "Two rollback rehearsals identified expected private active-unit projection and append-only hint snapshot additions. The guard now permits only those owned additions and still preserves earlier snapshots. The final rehearsal and committed transaction pass all152 table preservation checks.",
+    "productionDataLeftByFailedRehearsals": false
+  },
+  "applicationOrSchemaChange": false,
+  "edgeDeployment": false,
+  "frontendRelease": false,
+  "frontendGuideSpacingFix": "Earlier local candidate98792ea9 remains unreleased. Do not attribute its visual checks to hosted CSS.",
+  "productionQa": "not run (paused by owner)",
+  "qaCurrency": {
+    "newUnitScopes": "Four exact additional A/B contexts use unchanged existing English enrolments and class assignments; SQL identity verification passed.",
+    "accountsOrEnrollmentsWritten": false,
+    "signedInProductionVerification": false,
+    "change": "Only QA allowlist and targeted isolation regression; product access rules unchanged.",
+    "affectedProductionQa": [
+      ".github/workflows/mobile-browser-qa.yml",
+      ".github/workflows/teacher-feedback-acceptance.yml",
+      ".github/workflows/resource-assignments-acceptance.yml",
+      ".github/workflows/english-unit3-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit2-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit1-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-vi-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-v-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-iv-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-iii-pilot-read-acceptance.yml",
+      ".github/workflows/sprint-14-actions-qa.yml"
+    ],
+    "localRegression": {
+      "tests": 40,
+      "passed": 40,
+      "failed": 0,
+      "oldManifestNegativeControl": true
+    },
+    "mobilePath": "Explicit manifest dependency and matching main-push path added; automatic QA pause retained.",
+    "delivery": "The four exact QA contexts and mobile manifest trigger are included in this release-record change. The content activation completed independently beforehand."
+  },
+  "recordingExport": {
+    "scripts": 4,
+    "spokenWords": 349,
+    "purpose": "Familiar Practice only; verbatim versions of already accepted Practice reading sources P-R01–P-R04. Same source lineages retained; no unseen assessment or new independent evidence claim.",
+    "formats": [
+      "ZIP",
+      "PDF",
+      "DOCX",
+      "TXT"
+    ],
+    "archiveFilename": "english-7-unit-05-recording-scripts-20261128.zip",
+    "archiveSha256": "d9f63c994343e0d583e21c33b69ea5d80c5253b3d01ceb5b0bf2eb79f25f6f3a",
+    "audioCreated": false,
+    "audioRegistered": false,
+    "assessmentScriptsIncluded": false,
+    "unit4Unchanged": true
+  },
+  "remaining": [
+    "Recordings and listening delivery remain deferred.",
+    "Full-unit Mastery and chapter review remain unconfigured; no full-unit pass is available.",
+    "Independent SME and empirical classroom calibration are not claimed.",
+    "A future signed-in production acceptance run requires a separate owner request while QA is paused."
+  ],
+  "recordChecks": {
+    "localCodeTests": 1944,
+    "failed": 0,
+    "skipped": 0,
+    "triggerCoveragePassed": true,
+    "publicManifestHashExact": true,
+    "sqlOperatorSha256": "e8d0540b40370ea82ace0af88f81e21648f3b910d8d2606159bfe5118fef23a7",
+    "committedActivationSqlSha256": "2a26d6a4fb9173f6f52ad7b417fdeba4e9d4aa21861bb9bee57b9991fcbb3d4f"
+  }
+}
