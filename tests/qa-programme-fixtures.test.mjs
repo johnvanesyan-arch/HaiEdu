@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { additionalContexts, ownNavigation, ownStudentClasses } from '../scripts/qa-programme-fixtures.mjs';
+import { additionalFixtures, additionalContexts, ownNavigation, ownStudentClasses } from '../scripts/qa-programme-fixtures.mjs';
+import {readFile} from 'node:fs/promises';
 
 const f = { schoolId:'school-a',classId:'class-a',assignmentId:'assignment-a',studentId:'student-a',teacherId:'teacher-a',adminId:'admin-a' };
 const c = { ...f,baseClassId:f.classId,baseAssignmentId:f.assignmentId,classId:'extra-class',teacherAssignmentId:'extra-assignment',enrollmentId:'extra-enrollment',subjectProgramId:'extra-programme',curriculumReleaseId:'extra-release',unitId:'extra-unit' };
@@ -38,4 +39,29 @@ test('three releases in one programme retain exact unit scopes but count their c
   const crossUnits=[c,next,third].flatMap(left=>[c,next,third].filter(right=>right!==left).map(right=>({...left,unitId:right.unitId})));
   for(const mixed of [...crossUnits,{...next,enrollmentId:'other'},{...third,teacherAssignmentId:'other'}])
     assert.equal(ownNavigation([c,mixed],f,multi),false);
+});
+
+test('the published non-audio units retain exact designated enrolments and reject unregistered or mixed scopes',async()=>{
+  const published=JSON.parse(await readFile(new URL('../docs/content/english-7-units-04-05-nonaudio-manifest.json',import.meta.url),'utf8')).units;
+  const releases=new Set(published.map(u=>u.release));
+  for(const side of ['A','B']){
+    const base=additionalFixtures.contexts.find(c=>c.side===side);
+    const fixture={schoolId:base.schoolId,studentId:base.studentId,teacherId:base.teacherId,adminId:base.adminId,classId:base.baseClassId,assignmentId:base.baseAssignmentId};
+    const own=additionalContexts(fixture);
+    const targets=published.map(u=>own.filter(c=>c.curriculumReleaseId===u.release&&c.unitId===u.unit));
+    assert.ok(targets.every(rows=>rows.length===1),'both newly published unit/release pairs must be explicitly designated');
+    const scopes=targets.map(([row])=>row);
+    assert.ok(scopes.every(c=>c.classId===base.classId&&c.enrollmentId===base.enrollmentId&&c.teacherAssignmentId===base.teacherAssignmentId&&c.subjectProgramId===base.subjectProgramId));
+    assert.equal(ownNavigation(scopes,fixture),true);
+    assert.equal(ownStudentClasses({classes:[{id:fixture.classId},{id:base.classId}]},fixture),true);
+    const previous={...additionalFixtures,contexts:additionalFixtures.contexts.filter(c=>!releases.has(c.curriculumReleaseId))};
+    assert.equal(ownNavigation(scopes,fixture,previous),false,'the earlier manifest must reject these additional scopes');
+    for(const row of scopes){
+      for(const key of ['schoolId','classId','teacherAssignmentId','enrollmentId','subjectProgramId','curriculumReleaseId','unitId']){
+        assert.equal(ownNavigation([{...row,[key]:'unregistered'}],fixture),false,key);
+      }
+      const other=scopes.find(c=>c.unitId!==row.unitId);
+      assert.equal(ownNavigation([{...row,unitId:other.unitId}],fixture),false,'release and unit cannot be mixed');
+    }
+  }
 });

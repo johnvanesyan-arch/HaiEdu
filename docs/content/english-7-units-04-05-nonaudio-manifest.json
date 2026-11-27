@@ -1,0 +1,1470 @@
+{
+  "schemaVersion": "haiedu-english7-u04-u05-nonaudio-publication-v1",
+  "date": "2026-11-27",
+  "units": [
+    {
+      "code": "ENG7-U04",
+      "title": "Present Past Future",
+      "release": "0f2274fa-70ad-583d-a441-4adb68434781",
+      "unit": "5dc6cd69-07e0-55b0-8683-bf994c6fc446",
+      "questions": 96,
+      "practice": 60,
+      "diagnostic": 36,
+      "diagnosticForms": 2,
+      "diagnosticQuestionsPerForm": 18,
+      "guides": 11,
+      "writing": 1,
+      "policySha256": [
+        "105dc3f9dd3a3b0dcb85833814f2ca45735bd38f1dbd193477b62141f4f56b29",
+        "dd06af555652e460db6555dd18e382baec16b05015d4c6570a5f5fe9fff6b275"
+      ]
+    },
+    {
+      "code": "ENG7-U05",
+      "title": "I Am a Fan of the Olympics",
+      "release": "550c022d-c80d-53cc-bd07-b9cf7209c1bd",
+      "unit": "89a8b445-45b3-5550-9736-d63812f8752e",
+      "questions": 90,
+      "practice": 54,
+      "diagnostic": 36,
+      "diagnosticForms": 2,
+      "diagnosticQuestionsPerForm": 18,
+      "guides": 9,
+      "writing": 1,
+      "policySha256": [
+        "8d0af1fe5ea3602a03dc7fa6088fc5ab0de8f105dbcf7a126c82c12ea1b8816b",
+        "7cb324157d479971c8983911d913c971812b3260b3f0401a345b7ef4f8fcb79c"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "ENG7-U04-P01",
+      "id": "fc9a8a6a-4ad9-51c3-bd25-eeaa0ef5291d",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "f84c1a248e22a78ae694f02ad0551e15c028d6277d51541622b8ccec3e87c263"
+    },
+    {
+      "code": "ENG7-U04-P02",
+      "id": "0e3e8163-f62e-5b37-8aeb-ed5b48c92718",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "4f93dda99735fbe333f8052a0a3ad078a44975fb3167e3132afbc6ed9386a663"
+    },
+    {
+      "code": "ENG7-U04-P03",
+      "id": "491dd8c4-cf19-5e7b-b4fd-ff2a6412e620",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "2f962bc21ed075961260106ee5a3417fa58e049caa6ce127f2673164bfa71bcb"
+    },
+    {
+      "code": "ENG7-U04-P04",
+      "id": "66bf0bad-3b9d-5c5d-bd52-6e58cba72ce2",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "915e13cb36fa3e7bf20ed83ba52788067a5ee17a076d331d69ee808f088a44b2"
+    },
+    {
+      "code": "ENG7-U04-P05",
+      "id": "757a1f5c-c43c-5817-a015-0dbe8d512992",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "ce58c05cdf7686dca1aff7f08776ad2f68066a000b0abbde1675a4947ad14d25"
+    },
+    {
+      "code": "ENG7-U04-P06",
+      "id": "fd93d085-ed14-53a3-81f4-e8adae5df0fb",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "0926873ec43a3d7969ed72f39231f8078974be0194f71b8c4836f9e8b7199ff5"
+    },
+    {
+      "code": "ENG7-U04-P07",
+      "id": "6b937819-0584-55bb-b7d3-aa6d8b84b859",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "00b3b2b5ec8ff3ed93cdebf66492088d267908fb52d66ecae3a773c3584af2de"
+    },
+    {
+      "code": "ENG7-U04-P08",
+      "id": "fe0e79b2-74d8-5a5f-b68b-df0d2e0a9f3d",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "60bcc614888e2e1a885768a020852a987fecd019294afbc01e07f6dc83e89bc1"
+    },
+    {
+      "code": "ENG7-U04-P09",
+      "id": "038b171d-cb40-5463-b6e8-319d3bd69e75",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "e80ec61f53aafb7a18eb2a84d316ab790fc418825ee0e2ff2efd56ace157384e"
+    },
+    {
+      "code": "ENG7-U04-P10",
+      "id": "cdd617d2-e6b8-5f4f-a7ae-c4a75d1844a2",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "80576853ebcce2b02bf9a3d1b2ac1be3aee2eb4c7909adda89c3faaa5638b776"
+    },
+    {
+      "code": "ENG7-U04-P11",
+      "id": "d3b5a6ef-5727-525c-8cd6-99ecdb73506b",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "9cf4a8530e0047de4f4d545845209c299f45c1a9239e326e44133fcdf48c01f1"
+    },
+    {
+      "code": "ENG7-U04-P12",
+      "id": "6c75d22c-ba81-5e55-8dc3-7fabb7f23860",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "a2d135299a84794030c9c18e837c53474307b57258722027ddce969b86c58540"
+    },
+    {
+      "code": "ENG7-U04-P13",
+      "id": "407d1c30-320d-57d4-a41b-581f8a8dff89",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "20b5ae9fb4243e8b5998e8c41260e0ffa0ac0794591be4086a1a7c5bea067f20"
+    },
+    {
+      "code": "ENG7-U04-P14",
+      "id": "92c43f2f-cc0f-5704-96eb-7c8c46e65011",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "ded3849cd7ac18e5ffabaf4e02697c15b45c56f0247a696d5b8e77b46e20f6d8"
+    },
+    {
+      "code": "ENG7-U04-P15",
+      "id": "85726840-de03-503b-b4e4-3130a4af86a8",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "262673af5419d1ecf44b593bd23387905c79bcbb0af811f8e4054341db879457"
+    },
+    {
+      "code": "ENG7-U04-P16",
+      "id": "1a952d5a-2f8f-5a98-8a43-0c4fe218863f",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "6a415b26e12f1949dcfe5f0eca0d93ba35cf952ee7351e73bb130341c947d882"
+    },
+    {
+      "code": "ENG7-U04-P17",
+      "id": "19f2848c-1352-5ef9-9ef0-392c001f0147",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "161ba7d9495ef17dd1e912759a69e399513edfdec8cd647d6cc27499a208a322"
+    },
+    {
+      "code": "ENG7-U04-P18",
+      "id": "777ab23a-d951-5519-986d-066549a9f99b",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "d5a618c0e51f0f4840e66ee3ff30c2b405908a474d35a0e07eef97193a187738"
+    },
+    {
+      "code": "ENG7-U04-P19",
+      "id": "5785a430-a895-550e-864d-15ba83956b12",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "d9e5efcc1fb8f221d0b48019d0915b2cf7fd51fc15771804993699c088067e4a"
+    },
+    {
+      "code": "ENG7-U04-P20",
+      "id": "ab56c273-fe22-52a4-8417-a2ffb9edd8f7",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "df794934b7601a5e6d4c87d4d45e68c3d6961ffe90df63cd33448478c2debb02"
+    },
+    {
+      "code": "ENG7-U04-P21",
+      "id": "e78fd7ba-779a-5715-a230-b0ccda30eb8d",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "6322088c8ed38c447d901a9b8b8e51f9d4117e15a9abe8e2c6c947ccf314b619"
+    },
+    {
+      "code": "ENG7-U04-P22",
+      "id": "a0230989-b4ae-553a-a108-ae87564b9aed",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "a982d64443df776630285d1cf802651fe8b3039b62a403aa8a564cb66197e9cc"
+    },
+    {
+      "code": "ENG7-U04-P23",
+      "id": "b447e4d4-3cdf-5d9b-bc23-6ace0e012f2e",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "74703d028b24b79ccdd0ffea17d8623b059c1e723e994f5acb8993dd7bc571ae"
+    },
+    {
+      "code": "ENG7-U04-P24",
+      "id": "9b481430-fd30-5135-a28c-5c9f9f40d621",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "70eeedfbb1cbac03666e97fbd13844332df4cdeb4ccd6332f8c0c74650cd2956"
+    },
+    {
+      "code": "ENG7-U04-P25",
+      "id": "81152d78-ccae-5698-b5bf-e0cce416d837",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "f21884a3bf6a50f6acabef9c5389afddf1db565ae5f712c31809c54169038a39"
+    },
+    {
+      "code": "ENG7-U04-P26",
+      "id": "39779be5-b740-5f30-a5a2-ff6a98faff1b",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "0970d20ee5e2142a10c27cfaff38c137e36807f6355830b4816917049b26bc96"
+    },
+    {
+      "code": "ENG7-U04-P27",
+      "id": "5972b9b5-70de-570e-b22a-51670be54f6d",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "0bab5ce66f954801ea0e202615a94bf338ecc8cfdeb202c08ec45ed30d0be622"
+    },
+    {
+      "code": "ENG7-U04-P28",
+      "id": "e43fc4b1-5872-5b38-b1d8-c7aeded1a5e1",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "b293e2ca0349b43ebc7c6a2525330f3b762c9ede26246d276ae2935f40afe3d4"
+    },
+    {
+      "code": "ENG7-U04-P29",
+      "id": "c3f05dce-42fd-50b8-9236-2f10274ee24b",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "e4c5d49996366d75e18782a1bfe49d2429e6b07f62a5dd097d992eb57bdedf52"
+    },
+    {
+      "code": "ENG7-U04-P30",
+      "id": "cdf383ec-c4ea-5f4e-b548-b2f0b8f927a2",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "1462939df2b35a7ecd7713c3a8a88468f29bb5d2c0a843199216aa3b1f62e3d9"
+    },
+    {
+      "code": "ENG7-U04-P31",
+      "id": "3c67921f-a9bf-5290-a200-83a568cf82e8",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "300baf05fad350c32de2253b706deecef3ef71c3fb90ab9c51e25beab4e1a14e"
+    },
+    {
+      "code": "ENG7-U04-P32",
+      "id": "60d0163d-bc4c-5ab1-90d1-6fe4f0140dd3",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "758c73b43796a1ea34acb91c11a2af308397c79930f24c0f4170e92cfcf14f88"
+    },
+    {
+      "code": "ENG7-U04-P33",
+      "id": "02ca65ab-6bee-5a00-8a82-4c00b3c966da",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "81c84de81d319246e8d7a002ca17cbfdad2fa47f7bdf1f71e6b788c28a313808"
+    },
+    {
+      "code": "ENG7-U04-P34",
+      "id": "df2547d7-ec61-59dd-91b0-875b89e5ad9a",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "483db5b907c0e71d6d5ddd7a7ee86d98b7a573bdd4946fe890dbaf0b84e0f032"
+    },
+    {
+      "code": "ENG7-U04-P35",
+      "id": "9f237017-797d-5f37-8342-60b764516312",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "9ba7f7bfd9a0552efe631f169c512a95e13fc4af7e529a28ac19af4913dbc5a0"
+    },
+    {
+      "code": "ENG7-U04-P36",
+      "id": "a62f36a6-2645-5628-a8a6-45f1037fcfbd",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "e1081ae1cd3e86899716a3db7606872e76de007419d4cee27b0d049a555535fd"
+    },
+    {
+      "code": "ENG7-U04-P37",
+      "id": "93a74c65-dff5-558d-942e-d29595aa1e69",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "54e54ce02b69b689b83d8b9e1e4bf02d95058b3fb7b2ffafc0ab7b83e07342f2"
+    },
+    {
+      "code": "ENG7-U04-P38",
+      "id": "6c80a539-cb34-5919-826d-97f6b1a78935",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "503b9f4b4c6070cb709e08c6edcd767effe13a41177f202b5695ad49a3e31ddd"
+    },
+    {
+      "code": "ENG7-U04-P39",
+      "id": "d5eeab3b-970d-5222-9381-67876349b1bc",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "d365834db38d774a2db0b5a48616362bf6daa50e321789bdac7a176a5188c874"
+    },
+    {
+      "code": "ENG7-U04-P40",
+      "id": "add11f02-3214-5d0f-9cb5-f3e25dc18362",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "e9d90a0f635d83e34ae5328af7e0769fc2f87c4e3070b734c94302c65970a8cb"
+    },
+    {
+      "code": "ENG7-U04-P41",
+      "id": "c4a8432f-bb9f-5a61-83f8-2d2fd8f9b14a",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "81bcc4088afbcff1d0847389b8a2b2b2f36c2ecb578ec8863343e9485b6110fa"
+    },
+    {
+      "code": "ENG7-U04-P42",
+      "id": "156bab4f-bbc7-5e77-a859-97520fc494b9",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "cc52f28f8c590e6e81a5463a34632e4ef7fb0e1104bacac862ce8cfabac27b00"
+    },
+    {
+      "code": "ENG7-U04-P43",
+      "id": "0e30dc39-f5fb-5462-98b8-42b640e51e34",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "51e3f0c3d35c79476e183bfc6716d552bc32b31725ecb06213ca4b0016782a9d"
+    },
+    {
+      "code": "ENG7-U04-P44",
+      "id": "2fb2831d-cb3c-5299-b0e1-613e343dbb66",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "16ab3a3c78f2ff252caf27bee042bf5a3184b7cddef5234d5ee93af17c717b0d"
+    },
+    {
+      "code": "ENG7-U04-P45",
+      "id": "d23b86f0-0801-5203-92df-8d3f0b908381",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "d9c02c750356f97507bbaaf04408b0930f00b519819e75bfb927a16d28f05cab"
+    },
+    {
+      "code": "ENG7-U04-P46",
+      "id": "4f81771f-d225-5454-b620-132de0346f1b",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "01b9f292bb206da528f53bc9555fdae8ee30293c2addce0ea6ae2bc633a5a3e0"
+    },
+    {
+      "code": "ENG7-U04-P47",
+      "id": "4b3490b9-c985-5ff7-a338-2ba407c11f5f",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "68ae33a832fc5e9dc19336079d84135ffc21aa7e1d88058bca3445597fb6a066"
+    },
+    {
+      "code": "ENG7-U04-P48",
+      "id": "1d7183f7-b98d-562e-9249-f0636ceb36e3",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "72f6714a3766e8d2b1d2a365a17c8c5e91ea7e54eae288b1b5b35e5e9fce24df"
+    },
+    {
+      "code": "ENG7-U04-P61",
+      "id": "b83036d7-a0b3-5588-86d6-7cde1b0facd4",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "d3feebc850fddd4672130365743ab62828ba91e5d4db86fe4712484936f6c80c"
+    },
+    {
+      "code": "ENG7-U04-P62",
+      "id": "5c18aa3e-e510-5ad9-9067-1298f856e71e",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "945c506f6aa33c21a7e0d2a05bebf92bf79d206d54b6d32014cb0d50ed197046"
+    },
+    {
+      "code": "ENG7-U04-P63",
+      "id": "6eba818d-b958-5656-b3fc-8db9b5ff08c9",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "cbb9dd60a71acf2eac9d09a3077c6f8dafafd7e3274336e444e4c3702d58f456"
+    },
+    {
+      "code": "ENG7-U04-P64",
+      "id": "687aac54-60b0-5745-8d22-fbab276032b4",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "690c7e78022b6c7f8b86b92c3370f51d6e988efb2e2dd849362e3ed3475d132e"
+    },
+    {
+      "code": "ENG7-U04-P65",
+      "id": "7d5d22c6-132c-5180-b836-42ad6e4e5e4b",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "6961008c18600fdba4194df6aedc660587282979f0bfd8933c7d3a9448ee5dcc"
+    },
+    {
+      "code": "ENG7-U04-P66",
+      "id": "dfffe513-aeb3-5e87-be56-d2878e6d29c8",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "722902bbcd0cd7a2333e52dd286c05c309075d8248131f424022baa28d8fc86b"
+    },
+    {
+      "code": "ENG7-U04-P67",
+      "id": "740d7dc7-42db-5611-bf24-a7ac4820bda1",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "a71ffc0c32f9015f9e3b02424374e586d05b1d1819c32fbc86c8ecdd994efcbf"
+    },
+    {
+      "code": "ENG7-U04-P68",
+      "id": "6298a16b-75a8-573f-9bf3-b05d819a482d",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "cc30e49c28e1240897817a0d380b5b3112e8f095ff691ba2b31e104f7108822d"
+    },
+    {
+      "code": "ENG7-U04-P69",
+      "id": "9b8beef1-1fcd-5280-bec7-30838b8550c7",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "37f64ffffafc8a19c1791b4f8ee21a97ba59af5739b69dd179b655a1012e0241"
+    },
+    {
+      "code": "ENG7-U04-P70",
+      "id": "854a2027-1b03-5a99-b95c-95bd712d25b7",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "b56cf8bbd09449cd5b19121ad7b88cefb4145ed94f9bc86cd392b447b88ef11b"
+    },
+    {
+      "code": "ENG7-U04-P71",
+      "id": "d495c0b4-10ff-5f77-a9f7-d4e22bb9559b",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "f7bfb399f606dea244427c68e0a9254db5215f02cbfcb9e3b37d80dff1ee0d14"
+    },
+    {
+      "code": "ENG7-U04-P72",
+      "id": "b10b83f3-8dd1-5a4b-9324-1ccb039abce3",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "a235087f4cf5ed9b48d1cd18a77f6a78283211a900e8e240eb9f14da6ae1b318"
+    },
+    {
+      "code": "ENG7-U04-DA-01",
+      "id": "09fbc565-a9e7-578e-bac9-687dd9d04c09",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "8af132e59bf778e88258f8d6408d9d6a95aa7d3dea8fc19e98bc06ff4ce8388b"
+    },
+    {
+      "code": "ENG7-U04-DA-02",
+      "id": "ebab6ab3-e1d7-55f8-9482-b3222dc1a7ca",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "438fd2f10f19b7f5192b7c7de65f9765938bc1078860394b747572af5d3a1965"
+    },
+    {
+      "code": "ENG7-U04-DA-03",
+      "id": "4b4166e1-3392-57a0-93b2-1d92feb87ef1",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "910cf074478fdde678d717f1933409ee187475b785e4cd39f00bcde9ff956be2"
+    },
+    {
+      "code": "ENG7-U04-DA-04",
+      "id": "6c1dffcf-74fc-5a36-b47a-352d59ab514f",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "4d686aee948fb620301fdb22731d3e0132ae7c874c253d93552f473d1f512a2c"
+    },
+    {
+      "code": "ENG7-U04-DA-05",
+      "id": "09f3b48b-dc1e-52b7-9407-3fe7601a1750",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "f851ed43bf97b5071e51edd538f329cc6241b0203654ebf01346bdbabae1fe11"
+    },
+    {
+      "code": "ENG7-U04-DA-06",
+      "id": "70217f4c-05da-53a3-acce-04d17533f0a9",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "637d7c2f34634d9852dbe046c9d11c893d06d56bfb7befbd2ee49aadcf19e3ff"
+    },
+    {
+      "code": "ENG7-U04-DA-07",
+      "id": "ce9a1232-f4c3-5b87-bfd4-520c72ff48c3",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "e0563e5b160a69eb7cc1bb235bfc3e424ee18177a079e6603a431406084b1012"
+    },
+    {
+      "code": "ENG7-U04-DA-08",
+      "id": "4ef6deb9-e768-540f-9d09-6507be2f0458",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "0f95cca29f54f8ebd978d27cbd83023ca3e76df50da141e3de56ebdedf3b0938"
+    },
+    {
+      "code": "ENG7-U04-DA-09",
+      "id": "28f0637a-b0ca-59f4-9ef3-f1eee4334363",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "10e03fd2cad3d49ee14f4965456acc4ea4bf6d08097d4de07e3e0c7cd76e358d"
+    },
+    {
+      "code": "ENG7-U04-DA-10",
+      "id": "dba57aa9-df0f-50a6-9970-db2072a6476c",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "1e70eb6b532afbe152d393aca32f430f621953f7190c91bb37d6534a9979525d"
+    },
+    {
+      "code": "ENG7-U04-DA-11",
+      "id": "b8f01c4b-0983-50b5-95ef-be47594655b5",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "5c323108a5301470c28014d0ba570106fd62f51a5f6eb10b3815513f6d74c1a3"
+    },
+    {
+      "code": "ENG7-U04-DA-12",
+      "id": "08989ed8-cd4b-5a3c-b4ce-a8359c4360cb",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "35debf8f20e0ba9fa520735c362c9aa75d50c987a5976c1838553ada40dc83c8"
+    },
+    {
+      "code": "ENG7-U04-DA-13",
+      "id": "3d558ff2-b894-51f2-bf0f-82dcdacda175",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "8fa1d86551b943cffd0baeed98fea86484b3c20f4784e4c36614dcd45c05188e"
+    },
+    {
+      "code": "ENG7-U04-DA-14",
+      "id": "7e63795d-2838-565d-9103-a717d16ea3c0",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "9ea8455be7e4cadc5e25862e9dce3262ed68b0b1be0a5f4bf6b266f4cd81fdda"
+    },
+    {
+      "code": "ENG7-U04-DA-15",
+      "id": "a8127de7-0e02-5f36-8663-aecef374f688",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "6b2c0fa567595357231d249d4dbcb25883ebea1ebbb6a4a7cea36fc789600dfe"
+    },
+    {
+      "code": "ENG7-U04-DA-16",
+      "id": "a075364a-a5ee-59e8-8dfc-832dfdb7fe54",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "d60ce48b2badeddfe9de39f0736c0a8e81da4aa3a87b10ddff4018918c107fa1"
+    },
+    {
+      "code": "ENG7-U04-DA-17",
+      "id": "0be06a1d-1348-5556-b949-0a4f7665ad8b",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "1acc1e1cee52691f1d0eb03b5b9014c17dbd806e97681310671756978f05038e"
+    },
+    {
+      "code": "ENG7-U04-DA-18",
+      "id": "4953bf16-9feb-5b7d-9cf4-e9ac7399d454",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "7b7e66f57e4e26a2e5135e22d75e5bf186cc9ef78ee4939bce63e07e6abb111a"
+    },
+    {
+      "code": "ENG7-U04-DB-01",
+      "id": "5541bf46-023b-56c9-bdbd-e92942e58103",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "b47a4decb0979c16957f6edb653d643e7e406112158d7d39e2b8af64c8828551"
+    },
+    {
+      "code": "ENG7-U04-DB-02",
+      "id": "b0ffd987-f0f7-5442-98a7-a4b448073aa3",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "96265939457a6c2b555ba6bf479522a416f59504c77f9c330a6d2382068546ec"
+    },
+    {
+      "code": "ENG7-U04-DB-03",
+      "id": "4ce9fb2a-332e-59fc-9232-d8c6b7b0f707",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "a3fbbe77ecb32a151d6bcf64e1eeeaf8f3176afeaaff24a0bf3810c3dc2ef122"
+    },
+    {
+      "code": "ENG7-U04-DB-04",
+      "id": "002db81d-ad18-55c2-8b5a-91a86c9ee631",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "6eb9d91520761c20b7034d14b911397a2a8682cec4b1a63b26bc2d07cf570ff0"
+    },
+    {
+      "code": "ENG7-U04-DB-05",
+      "id": "85581310-cb11-5a88-8748-70dc4aacc9f8",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "a291ce62cff49f39094855e95b34c266d6de0b113ed168aff62b81d6026e0eeb"
+    },
+    {
+      "code": "ENG7-U04-DB-06",
+      "id": "0dd8e238-3cd2-5382-ae79-2f6ea516612d",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "f6f01d8ea69da8b25e334c8391428bd3be92d0c11276f179bbf3e89d1fbeff1b"
+    },
+    {
+      "code": "ENG7-U04-DB-07",
+      "id": "b7c7a704-bdf9-5fa8-9a2a-0e4987e781d3",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "01ca34c47521b707effc22d4006214e17465d493dc731ec6d82ae221a6b67bb6"
+    },
+    {
+      "code": "ENG7-U04-DB-08",
+      "id": "7b7e4775-b008-57e3-b709-27d7dd5d57a9",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "01d4372cc54f8460a48e90554cb42f332be4eb77bddcd9a0cc3bab627f535d87"
+    },
+    {
+      "code": "ENG7-U04-DB-09",
+      "id": "f6dcf6fe-7429-567b-939e-63e1019d4027",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "4688d3739df555b571da0c35389d072d78a682f99c9cb329274e2dc1e4639240"
+    },
+    {
+      "code": "ENG7-U04-DB-10",
+      "id": "e70ef0fe-28ce-55fb-bc53-7644fc00a156",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "ebb6fbd29fcc04c0c40e1a2bf9f194c93509a66da16efd9df51df079e911deef"
+    },
+    {
+      "code": "ENG7-U04-DB-11",
+      "id": "302c729e-d1f8-5f3c-a818-77a6895948b1",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "d8eb4f0a60c9c2e3764659e67da47e3c462344fb351a22f7e7420e4174b7ed43"
+    },
+    {
+      "code": "ENG7-U04-DB-12",
+      "id": "3dcccfce-079d-5205-b1ba-0140976621fa",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "7ff0c0787ef3835d71ba41da1e6a3a8a1a16f1978f8b8757ff62a5430ed860e0"
+    },
+    {
+      "code": "ENG7-U04-DB-13",
+      "id": "c5700957-7fb7-563c-91ca-5f80ff090ea9",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "5484afabec652bfd5e8c59e26a0742e6aedcd3e1e6ed7856a520069d101da04c"
+    },
+    {
+      "code": "ENG7-U04-DB-14",
+      "id": "0258f80a-85df-52e6-a199-6b9414411f25",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "ab0b538c5a83c312a8072e75b177e4184ec6645a601f1b5b8830b2d4101234f3"
+    },
+    {
+      "code": "ENG7-U04-DB-15",
+      "id": "79599186-4abc-5255-8f75-70ea860439ca",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "cda786234d0421ffdae63e0f4e51f80ec0bc473b8d661553a81a349e51358b21"
+    },
+    {
+      "code": "ENG7-U04-DB-16",
+      "id": "3f19096b-12d4-5fe8-a1ca-d1f2ba0f1ae5",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "42c891ccbfa6fce3a01c898b91369d98d918ccfc48f509f2459bbdc9a0357842"
+    },
+    {
+      "code": "ENG7-U04-DB-17",
+      "id": "1b3b5787-3cb6-51b7-9541-0b79659b9dc5",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "36ecc03895fd0728b42451ae0a397af14b630c0c57b0e967234773bd57bb0a08"
+    },
+    {
+      "code": "ENG7-U04-DB-18",
+      "id": "94a59dfc-f677-5ae5-a5bd-4332adf697de",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "e9cec8e52089a2475a7fcd500c9d0a2cced3a50f01ffddf170edf9a96e7a13a0"
+    },
+    {
+      "code": "ENG7-U05-C15-1",
+      "id": "dee72324-c70e-5495-941a-3bb2f3c688ff",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "4f24e00a3d98a5c91b07949f2811fb5084e7326c83f37e6c445bb031dfb37b8a"
+    },
+    {
+      "code": "ENG7-U05-C15-2",
+      "id": "3c3fb542-f538-5271-b173-7213e41bc393",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "699de4875d53064fd957c491197e99fd5699aac8808305f376c9af64c8c7a42e"
+    },
+    {
+      "code": "ENG7-U05-C15-3",
+      "id": "413db52d-c1ab-5e88-a2e4-3642122f60f2",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "9ad2165c2cf774e576ea7ef7097650b65ae6b4b7525cb7a1fc729b495784ba89"
+    },
+    {
+      "code": "ENG7-U05-C15-4",
+      "id": "73c52d58-558b-5173-b74e-6629768e53a4",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "17a880c9c05e2b71a82bcf534e93a79094d359e6d5a8c6ecded9446ee90f9ac8"
+    },
+    {
+      "code": "ENG7-U05-C15-5",
+      "id": "f887b5f2-1b98-57c7-a684-4a9fb46f8436",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "d35227ea403f2170587cc1ffb75c5381e6f9307c4bdede40b37c992c1b9c7847"
+    },
+    {
+      "code": "ENG7-U05-C15-6",
+      "id": "83132686-cba1-5769-93be-c649171a5f19",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "3846d23545d43afe921c3aaa03551a9716b7e8ba551ea59bae188b6ca630bc95"
+    },
+    {
+      "code": "ENG7-U05-C15-7",
+      "id": "61dc2896-dda7-5c93-815a-6aafc06c0cdb",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "ea699d715e5e57328b02a05c43be58907a29547a9445ce4c8be852927a3b0f0c"
+    },
+    {
+      "code": "ENG7-U05-C15-8",
+      "id": "0f1e79d4-68f3-565c-80d2-a98e4da5839d",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "6385c10bede3ebbbb9d986fe8fc9503b2d94394dbd30e651d3a9f2cf273eb164"
+    },
+    {
+      "code": "ENG7-U05-C15-9",
+      "id": "0891d908-b9d0-5b31-8956-ee013b1ac92b",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "e9a3469398626ef525759892621d6caf2160692399a483d28d85d40513e841ec"
+    },
+    {
+      "code": "ENG7-U05-C15-10",
+      "id": "48ff2535-c4cb-54b8-bc7d-7d09a0092654",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "1f7e9e26f4a7798ce89797dcd73cd435bf7374d18a4796a1fdf00ed93e10b1c5"
+    },
+    {
+      "code": "ENG7-U05-C15-11",
+      "id": "ae40d593-9dc3-5aa8-9833-94b0e4d0490a",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "02c9a549964cdc0bce05b8095cc9d9bd0483606506c912b9ad8906ddb5052f16"
+    },
+    {
+      "code": "ENG7-U05-C16-1",
+      "id": "2cc706ae-7227-5c8c-9d33-cf0bebc89910",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "0d0e6f18e22e441273702f58cee98c4eabe5318753c3729471e4ac33ac55815b"
+    },
+    {
+      "code": "ENG7-U05-C16-2",
+      "id": "6c7e392a-fc77-5ef1-b504-b2acfebbd2f4",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "9db6eb0c611b4ebca1410e16f21b44a1058f869ef13136c71d2aead7962ff88c"
+    },
+    {
+      "code": "ENG7-U05-C16-3",
+      "id": "9ebf1499-d317-5bad-bd23-e8375065f0f6",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "bf2f182cba9af1b5b7d1f7a70083c72b197af550faec4ce1ca3c1b197488b6d0"
+    },
+    {
+      "code": "ENG7-U05-C16-4",
+      "id": "b4776400-d266-5f76-af4b-2810d5ddfc56",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "1795cbbf8c78abfc8f9f2a2d28a971d05b1717529f31930e0a3211980a93e2c1"
+    },
+    {
+      "code": "ENG7-U05-C16-5",
+      "id": "e41f60b8-0b54-59d2-8bdf-f8a3a36cb194",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "3ebf34bedc9d6dc38f006eff2f20fb49f1e0490316a8bc83c3ba87d21a72df09"
+    },
+    {
+      "code": "ENG7-U05-C16-6",
+      "id": "ac80355e-ce6f-55c5-a5b3-6803dd834526",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "d7b62ae898a3e47bf48e9e9dd5fee09f97081d235376013ebbbf3f3c1daccd36"
+    },
+    {
+      "code": "ENG7-U05-C16-7",
+      "id": "7d63095b-fe04-51ac-b9af-fe00ed7fb1c5",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "169a62cbd46a371dd538cfa0a9792db2370ffeeedc20a210b9dd6629653acf81"
+    },
+    {
+      "code": "ENG7-U05-C16-8",
+      "id": "3d806a65-02c5-51ba-becd-40138a43e5d5",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "b0941b6e5d626332ec5793e9598c42ae541a6acff7072532c27e4d316c3ae02b"
+    },
+    {
+      "code": "ENG7-U05-C16-9",
+      "id": "0ae6cabd-c350-5947-a1bd-d9184d53836a",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "5a330e6acb7b9652d104d2d98daa8a2d8425dadbde44857accdb2ba98aa28de3"
+    },
+    {
+      "code": "ENG7-U05-C16-10",
+      "id": "a2546f38-c77c-55dd-b830-9218cb577047",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "b53e5149fc23ca881495bfc040e9e64e3df2a0d2592831dd7b220b5be2ee8a81"
+    },
+    {
+      "code": "ENG7-U05-C16-11",
+      "id": "c768cca9-ba92-50e4-bf66-a9d07869673c",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "f40f977020d3aa0d40c86550dda48a4dee844b57a54dbb9993b3215097c0d778"
+    },
+    {
+      "code": "ENG7-U05-C16-12",
+      "id": "18c72b29-cd05-530c-b42f-aa0131f5e4ab",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "77e9a68bd3e6542d3e4e874c07795b60795e566509d787e6599ff2212ee048ae"
+    },
+    {
+      "code": "ENG7-U05-C16-13",
+      "id": "175e810f-1988-5553-b64a-107e5acba201",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "8af0f68961eaac995805b5e315d83559f85794f7d7fa9510b4dcbc88de5f17db"
+    },
+    {
+      "code": "ENG7-U05-C16-14",
+      "id": "8085dc36-c906-5376-b141-dabf01eea9ff",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "7bc6c12fde2ff1a01e81800a39053fbae550c9bf1a285660686ec0cc0af1a7b5"
+    },
+    {
+      "code": "ENG7-U05-C16-15",
+      "id": "acf50f8b-e37a-5214-923d-eb1beb34c82c",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "ca60c7ba82fa4e52ff32e65364ddf9fbcd6772665da61da3ebc4da841ee16b16"
+    },
+    {
+      "code": "ENG7-U05-P01",
+      "id": "1f9ad49d-ab3a-5543-9426-0a929a233a3f",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "d362d797fc5b125f9993137dc0c0486f18842c8e06c0a8136bc81c2fe30569e6"
+    },
+    {
+      "code": "ENG7-U05-P02",
+      "id": "4d187f5c-7bd1-5a3e-a316-0e4fc069ffc1",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "f8c60ace00e48512fcbc9e19ec7de919071797688349cd84588edc1ea68ce5d9"
+    },
+    {
+      "code": "ENG7-U05-P03",
+      "id": "34e705f2-b2a9-5fbd-b763-79afe19ab546",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "4fa8062ddcc4859019f1514d2f30b4f32ea04778d290426559bbc77666a76ada"
+    },
+    {
+      "code": "ENG7-U05-P04",
+      "id": "af6c9349-4972-5e83-ae55-fd5e20ac0ecb",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "6a3f1498964ec1f053ff9fd946a62c645fa49aff9bbf7bd85b39c548d73ea7c3"
+    },
+    {
+      "code": "ENG7-U05-P05",
+      "id": "7a3cfb54-e101-54ba-b4ee-524fb9b22c99",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "f6ee77d9c328f6bb25d8b44a3cbce1ed0717a136bc475764951cb4009c167dbe"
+    },
+    {
+      "code": "ENG7-U05-P06",
+      "id": "44c2d585-2312-5cb0-8544-450164b9192c",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "15441619d13e523a30f559e04b58db603f0a9d90a4973fc4c9cfd5fc2c6d3024"
+    },
+    {
+      "code": "ENG7-U05-P07",
+      "id": "1a57e273-a252-5d40-81a6-0361c9fae37e",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "1740a0111c4d07b9aa020ec515f2334f39f40e252560ca98a6b41e08b6baffa5"
+    },
+    {
+      "code": "ENG7-U05-P08",
+      "id": "4e6b8848-aca2-5d03-860e-f8ba4ec616b0",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "ca2530922d440462f15cdf466646b10c2aceb08b2d59dcf2b61e18b27ff9a918"
+    },
+    {
+      "code": "ENG7-U05-P09",
+      "id": "74d2ce93-1110-542d-acb3-7901a277be60",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "a3f10d2c0c5b96366e299c553539f2201ba93af5f6ad21938b97cba1f1f6dc3f"
+    },
+    {
+      "code": "ENG7-U05-P10",
+      "id": "0cdce295-b589-56bd-b602-ccf8bc887864",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "ae487e451e4191373834972f0f5ec8f8ef5aae1ff68caf63b6c1ed532376a6d7"
+    },
+    {
+      "code": "ENG7-U05-P11",
+      "id": "c0755038-a1ff-51b8-ba61-82b8b62fd515",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "65c43369e2a4133404a0cab9b43ab6c4fbe5510b1a5d0b484a13fa91c85c09fa"
+    },
+    {
+      "code": "ENG7-U05-P12",
+      "id": "c8c65888-d009-5cf1-85c1-a862a2a68c6b",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "fdd51034309d6b625cd418299f2b8deaa45055659aa6d80b7f68e402be19ccfd"
+    },
+    {
+      "code": "ENG7-U05-P13",
+      "id": "743ec2db-fa44-5523-8a79-18a056d04b0d",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "e42514eee231d9251d1aebcdd615e8da9eed8d9ea4feaf8f37a27ee42dd5462b"
+    },
+    {
+      "code": "ENG7-U05-P14",
+      "id": "3175366c-0478-59a3-b836-66dac5772353",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "fbce9334814196cd0dc8542972a959f6a0d58b455ac7ff0bc98f016739f896a2"
+    },
+    {
+      "code": "ENG7-U05-P15",
+      "id": "802e3d20-3505-5658-ab63-feaac0e3c88e",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "2f7ca03ebef333610559a2be2ebc7fbb84a20731812b591f336a561160876cd4"
+    },
+    {
+      "code": "ENG7-U05-P16",
+      "id": "2406cc90-248d-5d52-84d9-2cfe8051bbc6",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "e5cb4c737d0d7a38b7cc7100c78a3d694deeb80763aebfd507be01f3e947ce75"
+    },
+    {
+      "code": "ENG7-U05-P-R01-1",
+      "id": "ce1afedf-242d-510f-a8bd-55c64f95332b",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "27d97e87b0eac792e167945912c5c1a3654cbd31023f0d05768a1c2100629339"
+    },
+    {
+      "code": "ENG7-U05-P-R01-2",
+      "id": "2cf64a79-dd3b-53c1-846a-b22ee35291f4",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "a3e7075145e6e11e897fa6aed5b8b1cfe6cd59fdf4b20f612e1b4a43b067899b"
+    },
+    {
+      "code": "ENG7-U05-P-R01-3",
+      "id": "5eb1d6e7-a718-501e-952c-48d801c008ae",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "b226f94175a1c4a8d9d75754d14d3d85730439a747e5f75c377e3918a617c2ae"
+    },
+    {
+      "code": "ENG7-U05-P-R02-1",
+      "id": "d9e059b7-6074-55b1-a50b-99413fb899ca",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "e831212ecfe04ce35b9f8cd18ae2777d28c99f61f28378a9d763e1c49954c8be"
+    },
+    {
+      "code": "ENG7-U05-P-R02-2",
+      "id": "c380b2d4-92e1-5d96-8cc4-ad0e2a8bd1e2",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "5e138f1e487d8f4cea676b3a4cf7360c217e10766b79d418687c13a222d087a9"
+    },
+    {
+      "code": "ENG7-U05-P-R02-3",
+      "id": "17d8277f-9474-5916-b53b-cc91098cefe5",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "00654909bfefe1795c35c5f7c18b00df177371af3768aab47ff40a0a37c06e8f"
+    },
+    {
+      "code": "ENG7-U05-P-R03-1",
+      "id": "e0c12731-d761-5c7f-b461-52d62ebaafca",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "e48f681594632d5139f743224311d2ef2cc4af780b2510dff1623aaa3bda45e6"
+    },
+    {
+      "code": "ENG7-U05-P-R03-2",
+      "id": "dc7b766b-e047-5cad-840e-232e16634d7e",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "5d1f02d9bf29556e4abcf26dfb0daf24ed564a5b4911395e71eeabcb4a69fd9d"
+    },
+    {
+      "code": "ENG7-U05-P-R03-3",
+      "id": "17d9c101-0c92-5412-aee9-aa6c6df456d1",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "8da677d8b9d0a748c6b5fa9b23311b5f3c70a8e9a913721baabb5098f56d3d94"
+    },
+    {
+      "code": "ENG7-U05-P-R04-1",
+      "id": "63591662-6c89-53ac-8e05-f9f21b50bfec",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "d60abd208edc46937beece8f830c45ab5f0657ff3b418b335fc0b10dae6e3b0d"
+    },
+    {
+      "code": "ENG7-U05-P-R04-2",
+      "id": "0aed8f9b-7688-574d-89d1-4eb539e81574",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "aa7fd140b5720ef3dd286abf7a9cc32657582e82c32c3accd1471a89b5398d08"
+    },
+    {
+      "code": "ENG7-U05-P-R04-3",
+      "id": "bc2c0a25-dd79-5d13-9dda-d85e0ca34f36",
+      "version": 1,
+      "purpose": "practice",
+      "sha256": "4feb68de6ea2a2727e733b4ae70c15b1f79670648d2b38dd7244597bfcc0ed82"
+    },
+    {
+      "code": "ENG7-U05-DA-01",
+      "id": "13a2aec5-1231-5c79-9704-a0b876e36d64",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "e0b234945398b2f567002003623a08abc45beb8dc8991917b968e026a57b1e9e"
+    },
+    {
+      "code": "ENG7-U05-DA-02",
+      "id": "a47144a0-44ef-5c46-9900-a61fa452b1b7",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "208f13fd8d84ee1d5aa1c9429993c1cf26aab667b4340f2ad27603b71c642147"
+    },
+    {
+      "code": "ENG7-U05-DA-03",
+      "id": "79847ff8-adbb-5b40-a5a0-26e4ee5fb2fa",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "6705faf5b4fbb8d1c645465527b7ef3340b036b6fe0aa1ee7c1c147b52db9c96"
+    },
+    {
+      "code": "ENG7-U05-DA-04",
+      "id": "46a7e79f-8e37-500a-a4ec-b2601ffc0d48",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "299570201b7e201d38750e638233ada0478c12a7186159dc390e1e357eb6c0e3"
+    },
+    {
+      "code": "ENG7-U05-DA-05",
+      "id": "c064c68f-7717-56be-a4e3-db9d4d0ed3cf",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "b23497ba42b350da8643d029a2859bdea18e3f090daf29d61767fd456ddce79b"
+    },
+    {
+      "code": "ENG7-U05-DA-06",
+      "id": "5d800ceb-7525-51ca-a0a0-2511d8f669e8",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "265d4d4ef7d96a298af7a98c9c033d07a17a75c5ac17288c5404cb7aacfcd7bc"
+    },
+    {
+      "code": "ENG7-U05-DA-07",
+      "id": "90c7e779-3f01-5eaa-9261-deb51cea84a8",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "1f470807b84bc5f39a81da9d8c35ed7809fdd594cbc6b1e4772e4cd46601d120"
+    },
+    {
+      "code": "ENG7-U05-DA-08",
+      "id": "0b24cf06-7e74-58ef-abce-15c2c98348ef",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "5d98f2e861f40e111fd8fe5694c00541a124be3eef57f083de98b6e096765ca7"
+    },
+    {
+      "code": "ENG7-U05-DA-09",
+      "id": "b1d499c4-6b73-5fdc-b58f-4cdbbcb31d4a",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "165a21177617722a860b9626fc5447833f8ae9d20b6f486a631c53742b0abdf4"
+    },
+    {
+      "code": "ENG7-U05-DA-10",
+      "id": "103a20bd-c91b-5774-89e5-43a31e70a617",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "6ead43a2d196eb052a2bbd38a15e0592137811a350898dc3252da975c2ebce22"
+    },
+    {
+      "code": "ENG7-U05-DA-11",
+      "id": "6bb14816-23e1-5043-a44a-80ffefd766d2",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "60ce19efd1c224ab21fb97e9a7677d7d81d95963b5fcf8f21086a13861e2417b"
+    },
+    {
+      "code": "ENG7-U05-DA-12",
+      "id": "212a7a39-8e7e-58e7-8d32-0caa93cd09cf",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "af09d4160013d39eeaf02d9f152147b9c97858828c89156670606c583671f09b"
+    },
+    {
+      "code": "ENG7-U05-DB-01",
+      "id": "0faa645f-8cd1-5d17-8ed5-13ed57606056",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "3429a21ab9c88373a66343ae5cb17b9d21fcfd034338ff367ef052fe8b88cff3"
+    },
+    {
+      "code": "ENG7-U05-DB-02",
+      "id": "80e98d00-24be-5b8c-adfc-ffa4c68d2adc",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "98530fa5890511b55cac3099875afd2793c9034cc3df890763195db9832b0f03"
+    },
+    {
+      "code": "ENG7-U05-DB-03",
+      "id": "5c5a56de-cc9d-528b-ad27-8f24dd8faf13",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "80215866bf46cac8282c46d6314f9e029975797f3f85f6131217f86b3207a2fc"
+    },
+    {
+      "code": "ENG7-U05-DB-04",
+      "id": "be14a893-b998-5a30-a838-0c66e82f37eb",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "053c173189f65ac88617a6c187aac2bb5427b41c30b6ddb0d14e38a41705912b"
+    },
+    {
+      "code": "ENG7-U05-DB-05",
+      "id": "82c13bc5-f85a-500c-a141-633a5c7dca19",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "b98b3348507230c912e5b27c7d674cbe4bf0b84cc963d2a5d40b8a62d6430433"
+    },
+    {
+      "code": "ENG7-U05-DB-06",
+      "id": "7f1e49c7-7196-5f3b-bef4-76f81487ca97",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "c23f6d55686227ba375e0a7755607b0ec1f1ec2032ed715ea2b58f98ad1ead02"
+    },
+    {
+      "code": "ENG7-U05-DB-07",
+      "id": "f26afef9-2eec-5457-9937-6c319277b038",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "17a715e8572445020b47f644d0c735da8eb6e48970677134c1585801342a0e29"
+    },
+    {
+      "code": "ENG7-U05-DB-08",
+      "id": "d4a69f80-4179-5c6c-8353-8c93025c433a",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "af08d8ea555333a530ea957340af6b42de9a841cbda9863051de5a55b84548e8"
+    },
+    {
+      "code": "ENG7-U05-DB-09",
+      "id": "b25bbdad-b824-596f-ac89-13356a0a8449",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "b773b7ad906f58ee4737f2e15c2bf5453d288993261508dd72de8ea189bef8c4"
+    },
+    {
+      "code": "ENG7-U05-DB-10",
+      "id": "b53a47b8-2836-5f04-ac7b-66105c55df77",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "a14e692899a4ffbd9569394bb2b53fd13533779fa2ef08c79fed516e486876f1"
+    },
+    {
+      "code": "ENG7-U05-DB-11",
+      "id": "7394eee3-70db-5bcf-9306-5cca2c0cb4eb",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "c04a587cff1e8d5684e5c36af6e5f2bdb3dc070b785e74e15489cb3fa555f9fe"
+    },
+    {
+      "code": "ENG7-U05-DB-12",
+      "id": "5f89d47d-55ad-5b37-94d4-36121de0ebe4",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "706d2c16cdbb38fd2f21b4a94d73812f74a0a46169cf001e0dfb3537f8f46863"
+    },
+    {
+      "code": "ENG7-U05-DA-R-A-1",
+      "id": "1c576065-ff74-5284-adbc-dab21219833c",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "504a3efb05f900f24369c04c4b98029e253376be931e24c85f073863a68123a4"
+    },
+    {
+      "code": "ENG7-U05-DA-R-A-2",
+      "id": "bb74799f-2f68-55c7-940b-1e4d972beb26",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "b331fac8596fb2173860d977b83c99a754f799c2517ae39b3250069edc9cd65d"
+    },
+    {
+      "code": "ENG7-U05-DA-R-A-3",
+      "id": "631e090e-971d-5ba7-9125-e23bb2f9241a",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "dd7fd90f73189b5e93ad2b0cf9470cdc79a9a5cef518f0a8ed1d7c73758ee110"
+    },
+    {
+      "code": "ENG7-U05-DA-R-B-1",
+      "id": "6d6cb7eb-97f2-585e-b9f2-8779b0e8a549",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "18cd19a7c3b0132f71135ff1976fba72adc7a11fdce746a943dbcef1248e7a6e"
+    },
+    {
+      "code": "ENG7-U05-DA-R-B-2",
+      "id": "3f4771ee-f23b-5392-a5aa-9c67fb140421",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "9111ecbf8b80957331a7239c6405d452a77ee92b468e5bbea598c9209c6d4160"
+    },
+    {
+      "code": "ENG7-U05-DA-R-B-3",
+      "id": "8bff405d-57be-503f-8dba-d79ec7f29443",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "eb2ac5d6107294ef728c6d55db0ff5d16e71605c7ae130a241bb2588b8e9a7e2"
+    },
+    {
+      "code": "ENG7-U05-DB-R-A-1",
+      "id": "2822fa56-437e-5221-bd1a-d4856c01c3de",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "8221b75f485795ea9551d479c408844f4d7db94932086a67b629af60b16f557f"
+    },
+    {
+      "code": "ENG7-U05-DB-R-A-2",
+      "id": "4277db65-a7aa-5e54-bf6a-f617dc05fd97",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "01db66cd71fcc0ba8639e0f0775c8e01205ee397c11506008e3b27b49358070e"
+    },
+    {
+      "code": "ENG7-U05-DB-R-A-3",
+      "id": "44960c61-ddc1-5aa4-aaac-49ef168e5e2d",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "45e597c5dcf62030842afaf13fce7d29857213e6497343b783a4acff6286f726"
+    },
+    {
+      "code": "ENG7-U05-DB-R-B-1",
+      "id": "07326f81-622c-5a9b-baf0-cb547f22df09",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "6f209d3362877965c5efd44731ef822fc7b70caf6f5fecbd7f7de9ff8b30b255"
+    },
+    {
+      "code": "ENG7-U05-DB-R-B-2",
+      "id": "d2e16503-fb23-5e61-a554-57c70c9a68d7",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "bc3705cce50f627dfad6959ffbdc92b829b0bb1424bb1df37f3264981a62a8e0"
+    },
+    {
+      "code": "ENG7-U05-DB-R-B-3",
+      "id": "d854a9e4-9506-575b-9b49-011a4771a420",
+      "version": 1,
+      "purpose": "diagnostic",
+      "sha256": "c5771313aee4c0532eee20793622e2cda53cea17e912a17f96d2415f473f1320"
+    }
+  ],
+  "materials": [
+    {
+      "key": "ENG7-U04-G00",
+      "version": 1,
+      "definitionSha256": "e4858019e0b8b48bf2d139df5cb6b166ca45ce9391d6b5f3d12c578468309028"
+    },
+    {
+      "key": "ENG7-U04-G01",
+      "version": 1,
+      "definitionSha256": "74a93ee0d31b167b09672b7b410abe403302a84f935df581c2e007cee08a2ca3"
+    },
+    {
+      "key": "ENG7-U04-G02",
+      "version": 1,
+      "definitionSha256": "34172ca66e281f684912367791913c9cf5f213959085f035eadf51379d58404e"
+    },
+    {
+      "key": "ENG7-U04-G03",
+      "version": 1,
+      "definitionSha256": "e848734643e179b0c4671dbc7c1b69a9790a9df78a017ecab4be9f0880a81ee7"
+    },
+    {
+      "key": "ENG7-U04-G04",
+      "version": 1,
+      "definitionSha256": "7d5371f17cb589e60369b220d39e9f36fd62390423bc362b3c6c8352c3fdbd3f"
+    },
+    {
+      "key": "ENG7-U04-G05",
+      "version": 1,
+      "definitionSha256": "b9767da6206123fe15bef32d74e994210211b36ff87a8cad9edd89a9449b6810"
+    },
+    {
+      "key": "ENG7-U04-G06",
+      "version": 1,
+      "definitionSha256": "88083872fe795f31d48cbe1a7a91181a725b7604fc7d105054907bf1dfdc2a15"
+    },
+    {
+      "key": "ENG7-U04-G07",
+      "version": 1,
+      "definitionSha256": "f6c9836dd54503ce5b8245bfab5f13534a9d792f132ee985301ffde834084b96"
+    },
+    {
+      "key": "ENG7-U04-G08",
+      "version": 1,
+      "definitionSha256": "fbb0fd00d18280cdb0494e3dc2b4050a2f38710d6e0394305c7e6f9189a1b387"
+    },
+    {
+      "key": "ENG7-U04-G09",
+      "version": 1,
+      "definitionSha256": "f9ce8dbcd3ca420e4301b4271a4997062efc9c8fb638e78ac9370a67d14f94b9"
+    },
+    {
+      "key": "ENG7-U04-G10",
+      "version": 1,
+      "definitionSha256": "70f7fa4c28413fa123877d1a3a024e4b59f44e78981eca69f3e285522d44bf15"
+    },
+    {
+      "key": "ENG7-U04-W01",
+      "version": 1,
+      "definitionSha256": "c588f39c0d8ef025286aec6e91a85b944db4a38d70c36e2373ce41efdef20ba3"
+    },
+    {
+      "key": "ENG7-U05-G00",
+      "version": 1,
+      "definitionSha256": "ba90cf76dc1a07d21c068c9f1a6b7e5f3647dc2456238987787fcd89312bca25"
+    },
+    {
+      "key": "ENG7-U05-G01",
+      "version": 1,
+      "definitionSha256": "eae40d22933013d28e299dc6d220c8d8f4b3d055467c61b2248c43b277466e82"
+    },
+    {
+      "key": "ENG7-U05-G02",
+      "version": 1,
+      "definitionSha256": "37d11b04a67c8dcb57aaf2efedd5a1f08d3fd905da719ab1aa8ea3f9d20391ae"
+    },
+    {
+      "key": "ENG7-U05-G03",
+      "version": 1,
+      "definitionSha256": "59fb82f0a131720c0661eca261569922c778a12a44924fec79670bc0aeae692f"
+    },
+    {
+      "key": "ENG7-U05-G04",
+      "version": 1,
+      "definitionSha256": "43148601039fc5298ab5f16050699e3680e246adb4603d3db5dd7344ff81ce68"
+    },
+    {
+      "key": "ENG7-U05-G05",
+      "version": 1,
+      "definitionSha256": "da02fb07e1a74709588c8cc2580dd862f6b91ef451595a869cb239a4480c2a4b"
+    },
+    {
+      "key": "ENG7-U05-G06",
+      "version": 1,
+      "definitionSha256": "668953c7d2a5664056b902ec20b8032ebd93901dfb2af807e9179218e99e1376"
+    },
+    {
+      "key": "ENG7-U05-G07",
+      "version": 1,
+      "definitionSha256": "7c018187264f1fe91de6266d9dd2e13f379614175b832fa63958dc27c7789dbb"
+    },
+    {
+      "key": "ENG7-U05-G08",
+      "version": 1,
+      "definitionSha256": "053859a1e025c0387cab8ee226d6d9b537fde7b0b1a2fa6cb867a167c5c67373"
+    },
+    {
+      "key": "ENG7-U05-W01",
+      "version": 1,
+      "definitionSha256": "0cf39df52986efafd09c105151a8168f182dc326b4be841869f4bd703bb28023"
+    }
+  ],
+  "sourceSha256": "625d6337cd16ca8a4f3347b3905cd7e86e5e01433824d080e329c68bc76f9f27",
+  "scope": "Non-audio pilot; two 18-question reading/language starting-check forms per unit. Complete a starting check to unlock guides/Practice. No Diagnostic pass threshold. Writing teacher-assigned, separately assessed.",
+  "held": "All recordings/listening and all full-unit Mastery/Review modes; U4 other 96 draft questions remain held. No full-unit pass can be earned here.",
+  "unchanged": "Units1–3 and all existing model numeric thresholds; previous approvals/results preserved. Speaking remains classroom work.",
+  "acceptance": "Exact-bank acceptance requested under temporary MVP policy: individual manual review waived; automated source/QA/comparison retained, not independent SME validation.",
+  "evidence": {
+    "eligibleQaPasses": 186,
+    "choiceCases": 728,
+    "materialQaPasses": 22,
+    "historicalSnapshotHashesMatched": 744,
+    "comparisonExistingPairs": 155664,
+    "comparisonWithinPairs": 39621,
+    "semanticQualification": "Automated-author review, not independent or empirical certification."
+  }
+}
