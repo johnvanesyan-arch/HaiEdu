@@ -39,4 +39,4 @@ A four-script Practice export is prepared in PDF, DOCX, TXT and ZIP. Spoken word
 
 ZIP: `english-7-unit-05-recording-scripts-20261128.zip` · SHA-256 `d9f63c994343e0d583e21c33b69ea5d80c5253b3d01ceb5b0bf2eb79f25f6f3a`. These are downloadable owner files, not public-repository assets.
 
-[Release evidence](evidence/english-7-units-04-05-nonaudio-20261127.json) · [Current status](project-status.md). Documentation/QA-manifest merge and merged-source Notion synchronization remain separate from this completed content activation.
+[Release evidence](evidence/english-7-units-04-05-nonaudio-20261127.json) · [Current status](project-status.md). The QA manifest update is included in this source change; the completed content activation is independent of it. Roadmap synchronization cites the final merged source.

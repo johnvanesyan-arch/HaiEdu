@@ -170,7 +170,6 @@
     "accountsOrEnrollmentsWritten": false,
     "signedInProductionVerification": false,
     "change": "Only QA allowlist and targeted isolation regression; product access rules unchanged.",
-    "mainBranchUpdate": "pending review/merge of release-record PR",
     "affectedProductionQa": [
       ".github/workflows/mobile-browser-qa.yml",
       ".github/workflows/teacher-feedback-acceptance.yml",
@@ -190,7 +189,8 @@
       "failed": 0,
       "oldManifestNegativeControl": true
     },
-    "mobilePath": "Explicit manifest dependency and matching main-push path added; automatic QA pause retained."
+    "mobilePath": "Explicit manifest dependency and matching main-push path added; automatic QA pause retained.",
+    "delivery": "The four exact QA contexts and mobile manifest trigger are included in this release-record change. The content activation completed independently beforehand."
   },
   "recordingExport": {
     "scripts": 4,
@@ -213,7 +213,7 @@
     "Recordings and listening delivery remain deferred.",
     "Full-unit Mastery and chapter review remain unconfigured; no full-unit pass is available.",
     "Independent SME and empirical classroom calibration are not claimed.",
-    "Documentation/QA-fixture PR merge and merged-source Notion synchronization remain separate."
+    "A future signed-in production acceptance run requires a separate owner request while QA is paused."
   ],
   "recordChecks": {
     "localCodeTests": 1944,
