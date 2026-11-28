@@ -1,0 +1,558 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter-source-plan-v1",
+  "preparedDate": "2026-11-28",
+  "status": "preparation-complete-implementation-and-release-pending",
+  "identifiers": "All localPlanningId and family labels are editorial planning labels, not official outcome codes or registered database IDs.",
+  "textbook": {
+    "titleHy": "Հանրահաշիվ 7",
+    "authorsHy": [
+      "Սմբատ Գոգյան",
+      "Վաչագան Դիլանյան"
+    ],
+    "publisherHy": "Մասնակցային դպրոց ԿՀ",
+    "year": 2023,
+    "isbn": "978-9939-1-1724-9",
+    "sha256": "c65064d0b04fddf1779b0fc99290568e48d1141e77808d01b4c96131299a578a",
+    "bytes": 9667709,
+    "pdfPages": 170,
+    "printedLength": 168
+  },
+  "chapter": {
+    "number": 1,
+    "titleHy": "Թվային և տառային արտահայտություններ",
+    "printedPages": {
+      "start": 10,
+      "end": 37
+    },
+    "pdfPageOffset": 1,
+    "geometryIncluded": false,
+    "wholeOfficialThemeCompleted": false
+  },
+  "sources": [
+    {
+      "id": "framework-2026",
+      "url": "https://www.arlis.am/hy/acts/225446",
+      "authority": "Government N439-Ն, 2010-04-08, amended N699-Ն, 2026-05-21",
+      "effectiveDate": "2026-05-22",
+      "retrievedDate": "2026-11-28",
+      "retrievedHtmlSha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+      "locator": "Section 4, paragraph 10, basic-school outcomes"
+    },
+    {
+      "id": "standard-2026",
+      "url": "https://www.arlis.am/hy/acts/229330",
+      "amendmentUrl": "https://www.arlis.am/hy/acts/229257",
+      "authority": "Ministerial N41-Ն, 2023-03-30, appendix replaced by N54-Ն, 2026-07-28",
+      "effectiveDate": "2026-08-14",
+      "retrievedDate": "2026-11-28",
+      "appendixUrl": "https://www.arlis.am/acts/files/366114/57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490",
+      "appendixSha256": "57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490",
+      "appendixBytes": 109731,
+      "coordinateConvention": "zero-based direct body table, row, cell; no nested-table flattening"
+    },
+    {
+      "id": "programme-2026",
+      "url": "https://www.arlis.am/hy/acts/229440",
+      "amendmentUrl": "https://www.arlis.am/hy/acts/229315",
+      "authority": "Ministerial N33-Ն, 2024-05-07, appendix replaced by N53-Ն, 2026-07-28",
+      "effectiveDate": "2026-08-14",
+      "retrievedDate": "2026-11-28",
+      "appendixUrl": "https://www.arlis.am/acts/files/366181/dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+      "appendixSha256": "dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+      "appendixBytes": 258217,
+      "coordinateConvention": "zero-based direct body table, row, cell; Theme 3 continues in table 24",
+      "supersedes": "Grade 7 programme N60-Ն, 2022-11-24, repealed from 2026-08-14"
+    }
+  ],
+  "programmeOutcomes": [
+    {
+      "localPlanningId": "P-T1-EVALUATE",
+      "officialCode": null,
+      "source": "programme-2026",
+      "coordinate": {
+        "table": 21,
+        "row": 5,
+        "cell": 0,
+        "zeroBased": true
+      },
+      "textHy": "Հաշվի հանրահաշվական արտահայտության թվային արժեքը։ (Հ4)",
+      "status": "mandatory",
+      "printedFrameworkReferences": [
+        "Հ4"
+      ]
+    },
+    {
+      "localPlanningId": "P-T1-POWERS",
+      "officialCode": null,
+      "source": "programme-2026",
+      "coordinate": {
+        "table": 21,
+        "row": 6,
+        "cell": 0,
+        "zeroBased": true
+      },
+      "textHy": "Սահմանի բնական ցուցիչով աստիճանը և կիրառի դրա հատկությունները: (Հ2), (Հ25)",
+      "status": "mandatory",
+      "printedFrameworkReferences": [
+        "Հ2",
+        "Հ25"
+      ]
+    },
+    {
+      "localPlanningId": "P-T1-MONOMIALS",
+      "officialCode": null,
+      "source": "programme-2026",
+      "coordinate": {
+        "table": 21,
+        "row": 7,
+        "cell": 0,
+        "zeroBased": true
+      },
+      "textHy": "Գումարի, հանի, բազմապատկի, աստիճան բարձրացնի միանդամները։",
+      "status": "mandatory",
+      "printedFrameworkReferences": []
+    },
+    {
+      "localPlanningId": "P-T1-IDENTITIES",
+      "officialCode": null,
+      "source": "programme-2026",
+      "coordinate": {
+        "table": 21,
+        "row": 9,
+        "cell": 0,
+        "zeroBased": true
+      },
+      "textHy": "Կատարի հանրահաշվական արտահայտությունների նույնական ձևափոխություններ։",
+      "status": "additional",
+      "printedFrameworkReferences": []
+    },
+    {
+      "localPlanningId": "P-T3-LINEAR",
+      "officialCode": null,
+      "source": "programme-2026",
+      "coordinate": {
+        "table": 23,
+        "row": 5,
+        "cell": 0,
+        "zeroBased": true
+      },
+      "textHy": "Լուծի մեկ անհայտով գծային հավասարումները։ (Հ6)",
+      "status": "mandatory",
+      "printedFrameworkReferences": [
+        "Հ6"
+      ]
+    },
+    {
+      "localPlanningId": "P-T3-PART-PERCENT",
+      "officialCode": null,
+      "source": "programme-2026",
+      "coordinate": {
+        "table": 23,
+        "row": 6,
+        "cell": 0,
+        "zeroBased": true
+      },
+      "textHy": "Գտնի թիվը տրված մասով, տոկոսով։ (Հ4)",
+      "status": "mandatory",
+      "printedFrameworkReferences": [
+        "Հ4"
+      ]
+    },
+    {
+      "localPlanningId": "P-T3-WORD-PROBLEMS",
+      "officialCode": null,
+      "source": "programme-2026",
+      "coordinate": {
+        "table": 23,
+        "row": 7,
+        "cell": 0,
+        "zeroBased": true
+      },
+      "textHy": "Լուծի տեքստային խնդիրներ շարժման, մասերի, տոկոսների, ուղիղ և հակադարձ համեմատականության վերաբերյալ։ (Հ7)",
+      "status": "mandatory",
+      "printedFrameworkReferences": [
+        "Հ7"
+      ]
+    },
+    {
+      "localPlanningId": "P-T3-FINANCE",
+      "officialCode": null,
+      "source": "programme-2026",
+      "coordinate": {
+        "table": 23,
+        "row": 8,
+        "cell": 0,
+        "zeroBased": true
+      },
+      "textHy": "Կիրառի պարզ տոկոսը խնայողության, պարտքի և գնումների համատեքստով խնդիրներ լուծելիս, գործնական, հետազոտական և/կամ նախագծային առաջադրանքներ կատարելիս: (Հ19), (Հ28)",
+      "status": "mandatory",
+      "printedFrameworkReferences": [
+        "Հ19",
+        "Հ28"
+      ]
+    }
+  ],
+  "gradeBandStandardReferences": [
+    {
+      "source": "standard-2026",
+      "coordinate": {
+        "table": 2,
+        "row": 4,
+        "cell": 2,
+        "zeroBased": true
+      },
+      "textHy": "1. Գումարի, հանի, բազմապատկի, բաժանի և աստիճան բարձրացնի բազմանդամները։ Վերլուծի բազմանդամը արտադրիչների, կիրառի կրճատ բազմապատկման բանաձևերը։",
+      "scope": "Algebra Grades 7–9; broad contextual reference, not a Chapter 1 completion claim"
+    },
+    {
+      "source": "standard-2026",
+      "coordinate": {
+        "table": 2,
+        "row": 6,
+        "cell": 2,
+        "zeroBased": true
+      },
+      "textHy": "3. Սահմանի բնական, ամբողջ ցուցիչով աստիճանը և կիրառի հատկությունները։",
+      "scope": "Algebra Grades 7–9; broad contextual reference, not a Chapter 1 completion claim"
+    },
+    {
+      "source": "standard-2026",
+      "coordinate": {
+        "table": 2,
+        "row": 15,
+        "cell": 2,
+        "zeroBased": true
+      },
+      "textHy": "1․ Լուծի գծային, քառակուսային, ռացիոնալ, իռացիոնալ, մոդուլի նշան պարունակող, վերածվող հավասարումներ։",
+      "scope": "Algebra Grades 7–9; broad contextual reference, not a Chapter 1 completion claim"
+    },
+    {
+      "source": "standard-2026",
+      "coordinate": {
+        "table": 2,
+        "row": 24,
+        "cell": 2,
+        "zeroBased": true
+      },
+      "textHy": "1․ Լուծի տեքստային խնդիրներ շարժման, մասերի, պարզ և բարդ տոկոսների, խնայողության և պարտքի, ուղիղ և հակադարձ համեմատականության վերաբերյալ։ ",
+      "scope": "Algebra Grades 7–9; broad contextual reference, not a Chapter 1 completion claim"
+    }
+  ],
+  "frameworkReferenceDisposition": {
+    "status": "printed-references-preserved-source-mismatch-recorded",
+    "examples": [
+      {
+        "programmePrints": "Հ4",
+        "programmeUse": "numerical evaluation / parts and percentages",
+        "currentFrameworkMeaning": "foreign-language communication"
+      },
+      {
+        "programmePrints": "Հ6",
+        "programmeUse": "linear equations",
+        "currentFrameworkMeaning": "geometry"
+      },
+      {
+        "programmePrints": [
+          "Հ19",
+          "Հ28"
+        ],
+        "programmeUse": "simple-interest financial applications",
+        "currentFrameworkMeaning": [
+          "sustainability",
+          "learning confidence"
+        ]
+      }
+    ],
+    "editorialAlignmentCandidates": [
+      "basic-school-5",
+      "basic-school-7",
+      "basic-school-8",
+      "basic-school-20",
+      "basic-school-21"
+    ],
+    "candidatesAreOfficialReplacementReferences": false,
+    "registrationGate": "Resolve or explicitly preserve the discrepancy before any framework-ID-dependent registration; do not silently renumber."
+  },
+  "lessons": [
+    {
+      "section": "1.1",
+      "titleHy": "Բնական թվի աստիճանի բարձրացում",
+      "printedPages": {
+        "start": 10,
+        "end": 12
+      },
+      "programmeReferences": [
+        "P-T1-POWERS"
+      ],
+      "coverage": "partial",
+      "proposedEvidenceFamilies": [
+        "power-value",
+        "base-exponent",
+        "negative-base-sign"
+      ],
+      "responseDispositions": [
+        "bounded-choice",
+        "needs-exact-number"
+      ],
+      "note": "Natural powers and sign/parity; state domains for missing bases."
+    },
+    {
+      "section": "1.2",
+      "titleHy": "Թվային արտահայտություններ, թվաբանական գործողությունների կարգը",
+      "printedPages": {
+        "start": 13,
+        "end": 15
+      },
+      "programmeReferences": [
+        "P-T1-EVALUATE"
+      ],
+      "coverage": "supports",
+      "proposedEvidenceFamilies": [
+        "operation-order",
+        "division-domain",
+        "numeric-evaluation"
+      ],
+      "responseDispositions": [
+        "bounded-choice",
+        "needs-exact-number",
+        "teacher-reviewed-working"
+      ],
+      "note": "Independent operations can have more than one valid order."
+    },
+    {
+      "section": "1.3",
+      "titleHy": "Բնական թվի պարզ արտադրիչների վերլուծման գրառումը",
+      "printedPages": {
+        "start": 16,
+        "end": 18
+      },
+      "programmeReferences": [
+        "P-T1-POWERS"
+      ],
+      "coverage": "partial",
+      "proposedEvidenceFamilies": [
+        "prime-factorization",
+        "same-base-products",
+        "comparison"
+      ],
+      "responseDispositions": [
+        "bounded-choice",
+        "explicitly-structured-fields",
+        "teacher-reviewed-proof"
+      ],
+      "note": "Not full monomial coverage; factorial enrichment is separate."
+    },
+    {
+      "section": "1.4",
+      "titleHy": "Մեծ թվերի գրառումը ցուցչային տեսքի գրառման միջոցով",
+      "printedPages": {
+        "start": 19,
+        "end": 20
+      },
+      "programmeReferences": [
+        "P-T1-POWERS",
+        "P-T1-EVALUATE"
+      ],
+      "coverage": "supports",
+      "proposedEvidenceFamilies": [
+        "powers-of-ten",
+        "exact-large-values",
+        "supplied-models"
+      ],
+      "responseDispositions": [
+        "bounded-choice",
+        "explicitly-structured-fields",
+        "teacher-reviewed-working",
+        "needs-exact-number"
+      ],
+      "note": "Do not silently impose normalized scientific notation; exactness and source facts need review."
+    },
+    {
+      "section": "1.5",
+      "titleHy": "Տառային արտահայտություններ և հավասարումներ",
+      "printedPages": {
+        "start": 21,
+        "end": 24
+      },
+      "programmeReferences": [
+        "P-T1-EVALUATE",
+        "P-T3-LINEAR"
+      ],
+      "coverage": "partial",
+      "proposedEvidenceFamilies": [
+        "substitution",
+        "expression-equation-modelling",
+        "variable-meaning"
+      ],
+      "responseDispositions": [
+        "bounded-choice",
+        "needs-exact-number",
+        "teacher-reviewed-modelling"
+      ],
+      "note": "Recognition differs from independent construction; units/context must be stated."
+    },
+    {
+      "section": "1.6",
+      "titleHy": "Տառային արտահայտությունների նույնական ձևափոխություններ",
+      "printedPages": {
+        "start": 25,
+        "end": 26
+      },
+      "programmeReferences": [
+        "P-T1-IDENTITIES"
+      ],
+      "coverage": "additional",
+      "proposedEvidenceFamilies": [
+        "distribution",
+        "like-terms",
+        "identity-and-domain"
+      ],
+      "responseDispositions": [
+        "bounded-choice",
+        "explicitly-structured-fields",
+        "teacher-reviewed-transformation"
+      ],
+      "note": "Separate additional outcome reporting; necessary transformations remain part of required equation work."
+    },
+    {
+      "section": "1.7",
+      "titleHy": "Հավասարում, մեկ անհայտով պարզագույն հավասարումների լուծում, հավասարման արմատ",
+      "printedPages": {
+        "start": 27,
+        "end": 30
+      },
+      "programmeReferences": [
+        "P-T3-LINEAR",
+        "P-T3-PART-PERCENT",
+        "P-T3-WORD-PROBLEMS"
+      ],
+      "coverage": "partial",
+      "proposedEvidenceFamilies": [
+        "root-verification",
+        "equivalent-equation-steps",
+        "exact-rational-root",
+        "word-problem-modelling"
+      ],
+      "responseDispositions": [
+        "bounded-choice",
+        "needs-exact-number",
+        "teacher-reviewed-working"
+      ],
+      "note": "Exact rational roots occur; candidate-root checks do not introduce general quadratic solving."
+    },
+    {
+      "section": "1.8",
+      "titleHy": "Գծային հավասարման լուծումների քանակը",
+      "printedPages": {
+        "start": 31,
+        "end": 34
+      },
+      "programmeReferences": [
+        "P-T3-LINEAR",
+        "P-T3-WORD-PROBLEMS"
+      ],
+      "coverage": "partial",
+      "proposedEvidenceFamilies": [
+        "zero-one-infinite-solutions",
+        "parameter-cases",
+        "contextual-admissibility"
+      ],
+      "responseDispositions": [
+        "bounded-choice",
+        "needs-exact-number",
+        "teacher-reviewed-reasoning"
+      ],
+      "note": "No solution is a category, not an empty numeric value; counts require contextual admissibility."
+    }
+  ],
+  "outcomeCoverage": {
+    "P-T1-EVALUATE": "Chapter teaches substitution/numeric evaluation; does not certify all later expression forms.",
+    "P-T1-POWERS": "Partial; formal monomial operations and further properties continue in book Chapter 2.",
+    "P-T1-MONOMIALS": "Later Chapter 2; no Chapter 1 completion claim.",
+    "P-T1-IDENTITIES": "Taught in 1.6; additional outcome kept separate from required readiness/pass classification.",
+    "P-T3-LINEAR": "Core Chapter 1 topic; include rational roots and zero/one/infinite solution cases.",
+    "P-T3-PART-PERCENT": "Partial applications; task-level ledger required before claiming full coverage.",
+    "P-T3-WORD-PROBLEMS": "Partial; motion/parts/percent/proportionality must each be evidenced explicitly.",
+    "P-T3-FINANCE": "A source loan example supports context; the full simple-interest practical/project outcome is not established."
+  },
+  "supplementaryWork": {
+    "printedPages": {
+      "start": 35,
+      "end": 37
+    },
+    "newOutcomeClaim": false,
+    "disposition": "Reuse family grading rules; explanations/proofs remain teacher reviewed."
+  },
+  "gradingAudit": {
+    "sourceBaseCommit": "ae26a402f9ecbe8d2073e98716b0237f51be5f03",
+    "auditSnapshot": "9dee816caff2307841be200e6d4dd0fcd9423c6e",
+    "relevantRuntimeFilesEqualBetweenSnapshots": true,
+    "currentGovernedFormats": [
+      "single_choice",
+      "true_false",
+      "typed_fields",
+      "matching",
+      "ordering"
+    ],
+    "numericRationalGovernedCapabilityExists": false,
+    "arbitrarySymbolicEquivalenceExists": false,
+    "teacherReviewedRoute": "teacher-task-v1; text/PDF/DOCX/HTTPS link; no essay word minimum; no automatic mastery contribution in inspected paths",
+    "recommendedNextSlice": "versioned subject-neutral exact numeric/rational response contract; not general symbolic grading",
+    "probeScope": "Direct local grader/normalizer calls; no browser/database/production runtime verification"
+  },
+  "sourceIssueLocators": [
+    {
+      "printedPage": 18,
+      "exercise": "25(d)",
+      "disposition": "Explain zero-exponent convention before an initial gate."
+    },
+    {
+      "printedPage": 20,
+      "exercise": "36",
+      "disposition": "Verify or replace physical context; do not repeat 80-times Saturn claim as fact."
+    },
+    {
+      "printedPage": 20,
+      "exercise": "37",
+      "disposition": "Declare year-to-day approximation."
+    },
+    {
+      "printedPage": 20,
+      "exercise": "38",
+      "disposition": "Replace football-air-mass context with an explicit supplied sample or separately verified correction."
+    },
+    {
+      "printedPage": 20,
+      "exercise": "39",
+      "disposition": "State ideal doubling/no-loss assumptions and timing."
+    },
+    {
+      "printedPage": 24,
+      "exercise": "59",
+      "disposition": "Supplied fictional values/formula only; no personal measurement collection or health judgment."
+    }
+  ],
+  "assessmentPolicy": {
+    "approved": false,
+    "countsFormsThresholdReadinessReviewAttempts": "not set by this plan",
+    "additionalOutcomeGate": "Do not silently let separately classified additional identity-transformation outcome block required readiness/pass.",
+    "uncoveredMandatoryOutcomes": "Remain open until task-level coverage and approved plan; do not claim unit/theme closure."
+  },
+  "verification": {
+    "textbookChapterTextRead": true,
+    "printedPagesVisuallyInspected": [
+      12,
+      18,
+      20,
+      24
+    ],
+    "exactOfficialSelectedCellsChecked": true,
+    "smallDirectGraderProbes": true,
+    "wholeNewBankCompared": false,
+    "newQuestionsAuthored": 0,
+    "fullSuitesOrGitHubActionsStarted": false,
+    "productionChanged": false,
+    "published": false,
+    "subjectExpertAcceptance": "not given"
+  }
+}
