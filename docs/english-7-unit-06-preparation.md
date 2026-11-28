@@ -1,6 +1,6 @@
 # English 7 Unit 6 — non-audio preparation
 
-**28 November 2026 · Draft; not live.** Owner instruction: “start with unit 6.” This prepares *I Value the Importance of Inventions* (Grigoryan, English 7, Zangak 2023, printed pp. 124–143) using the existing subject-neutral runtime. Recordings stay deferred. The content uses unchanged application logic, schema, Edge and learning parameters. A separately owner-authorized shared student CSS spacing correction is now prepared locally; production is unchanged.
+**Historical preparation record; publication completed28 November2026.** See [the current release record](english-7-unit-06-publication-20261128.md). The paragraphs below retain the preparation evidence and its then-open gates. Owner instruction: “start with unit 6.” This prepares *I Value the Importance of Inventions* (Grigoryan, English 7, Zangak 2023, printed pp. 124–143) using the existing subject-neutral runtime. Recordings stay deferred. The content uses unchanged application logic, schema, Edge and learning parameters. A separately owner-authorized shared student CSS spacing correction is now prepared locally; production is unchanged.
 
 ## Prepared scope
 

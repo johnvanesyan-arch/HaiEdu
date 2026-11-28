@@ -781,7 +781,7 @@
     "ownerReadAuthorization": "explicitly given2026-11-28",
     "productionReleaseAllowed": false
   },
-  "productionAccepted": false,
+  "productionAccepted": true,
   "source": {
     "textbook": "LusineGrigoryan,English7,Zangak2023",
     "printedPages": "124–143",
@@ -864,7 +864,7 @@
     "readingDiagnosticFreshnessReviews": 12,
     "contentFindingLimit": "No defect found in bounded automated review is not a guarantee or approval."
   },
-  "readiness": "draft preparation; no production approval, import or learner activation",
+  "readiness": "non-audio pilot published; current evidence in publication record",
   "sourceAuditSha256": "4abc106e78df0faaa51ffadc04f8728750ecabea151e3b405bcfc5de6a0d5505",
   "currentPacketSha256": "b5d277a3251b182be85284bc8b8e342e58367af760b4d676e54441ae878df453",
   "technicalEvidence": "docs/evidence/english-7-unit-06-preparation-20261128.json",
@@ -879,5 +879,7 @@
     "geometryCasesPassed": 12,
     "keyboardControlAppearancesPassed": 96,
     "phone200PercentPaddingFix": "owner-authorized; locally implemented and focused checks pass; not released"
-  }
+  },
+  "publicationManifestSha256": "3eec4f855d993e3f72f0bc3aca4383ac3b7b5631c968c997e3ff78f9762efedd",
+  "publicationEvidence": "docs/evidence/english-7-unit-06-publication-20261128.json"
 }
