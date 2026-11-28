@@ -2,7 +2,7 @@
   "schemaVersion": "haiedu-unit6-draft-manifest-v1",
   "unit": "ENG7-U06",
   "date": "2026-11-28",
-  "bankSha256": "94e0d0f0c732fbb4b22704199d75f8289f41789748da771743ec2482a1340a45",
+  "bankSha256": "c422f795528a246caee10052a2ce45eb344c6fab9029bee967dfb44de53ab4c4",
   "sourceSha256": "bf91943c71f184fcacf6212ec610cba8ea43f4058fb056a3313c478c5c87236e",
   "materialsSha256": "daa175746b7d27cb83ce63511f0c9fc37419a6715babf42d07bbd9bb44e0d051",
   "questions": [
@@ -12,7 +12,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S01",
-      "sha256": "85e479506b5b22a17e1afcd525759404b7fcf481d2708469659a575530e935a0"
+      "sha256": "d5c015551b8072a5aa0fbbd3a3b6655fe267af7920615c3cfc1441e8f560dcb2"
     },
     {
       "code": "ENG7-U06-P-S01-02",
@@ -20,7 +20,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S01",
-      "sha256": "9705f847b2d7c2e58212e43441b8a219537dd55247692f3599d7ab59b89e0d24"
+      "sha256": "3880b68bd7ebff88607870e354005a790629e571ca13026f7481aa492d8bbd59"
     },
     {
       "code": "ENG7-U06-P-S01-03",
@@ -28,7 +28,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S01",
-      "sha256": "0566719c86f031b3c668c0cee8791d5555209b94a1889f185dcfa5e1a8a8db8a"
+      "sha256": "40becac20ad5373a35434b01f251a10e58df24e0c779eb31b9306a76c086970b"
     },
     {
       "code": "ENG7-U06-P-S01-04",
@@ -36,7 +36,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S01",
-      "sha256": "3f94285814f712fc4f62ac4ea16dbd71b94432a39ef2a065c4c924de594b2428"
+      "sha256": "49af3ea900aea5a9fe3115074b2c88b55e2ab6e8b81af3895d263159ff012dc3"
     },
     {
       "code": "ENG7-U06-P-S01-05",
@@ -44,7 +44,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S01",
-      "sha256": "43d1aa8b1bcfc8522ac9fa2da282e2f4a482a0b2d2b85280f763a5ca9437c2d8"
+      "sha256": "11a94eb27ad781b82691573aba05695ffa73328b9d5e5f90dc77db9ea881c0cc"
     },
     {
       "code": "ENG7-U06-P-S01-06",
@@ -52,7 +52,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S01",
-      "sha256": "d9fec31d80d2507e0cb3232e5e964721995ecb02bdc4ff313214f05dbae1aaae"
+      "sha256": "76c571d15915ea6e40bb3802c960600d2d438bc1d3f7d62f66d76184c3722411"
     },
     {
       "code": "ENG7-U06-P-S01-07",
@@ -60,7 +60,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S01",
-      "sha256": "3a2db45c8d4f3992fe5402257008f8c0e9dd4196656bd32aaaf4cf6a1084d4e9"
+      "sha256": "6b2881f0775065cd600633d2bffe83ad8d24804160c3b62fc0eb107720acd9f0"
     },
     {
       "code": "ENG7-U06-P-S01-08",
@@ -68,7 +68,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S01",
-      "sha256": "031bb442cee6e198c38efb127081ee6b69f4777af21b00cc644d343f8a3c3048"
+      "sha256": "4f24a76b4a829172795bc5ef23840c8fabbe4cec7945f042e0d45139e324dcda"
     },
     {
       "code": "ENG7-U06-P-S02-01",
@@ -76,7 +76,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S02",
-      "sha256": "54105734935db95e78081acc7fb8dc0d2019612d48da7df118fef54d7a37a2cf"
+      "sha256": "087db49021ee0fc03f814011740ceb2ec22d8c8eabfa0106df14c96c1ed588eb"
     },
     {
       "code": "ENG7-U06-P-S02-02",
@@ -84,7 +84,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S02",
-      "sha256": "467bc172690b1698f3e0c297f4226e6fce5602bb4e70dacbb512279d649c24ad"
+      "sha256": "c9035521aceca4efb0ccdbb0e15f5ac2b7dec465994fe79bf77a5fbd5e342f3e"
     },
     {
       "code": "ENG7-U06-P-S02-03",
@@ -92,7 +92,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S02",
-      "sha256": "6aefe31768c31f223ef6ce46176891752460b20cbff00af36eb3fd19195f4a5c"
+      "sha256": "5a0d2170075585e4f1a669923ab0f3b30aca8588cb36a4acd72f3bd1d2c7e814"
     },
     {
       "code": "ENG7-U06-P-S02-04",
@@ -100,7 +100,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S02",
-      "sha256": "38e86cd19ad75fa06790c26364406bbfbdae839cf078ba65655911f4b18972e0"
+      "sha256": "13f7ef9ba4667d649fa8e163d48af7279073d967447fd3f6d97c03496bb52930"
     },
     {
       "code": "ENG7-U06-P-S02-05",
@@ -108,7 +108,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S02",
-      "sha256": "875f82ccf99ee94217752e424457e48dd1518883cbefcc40d4b0d4b50b6e8aef"
+      "sha256": "bfcac45b355a606b0aadbecf1dcbf642b0dd429f9c5c1e23dd4db60edeb1b2b3"
     },
     {
       "code": "ENG7-U06-P-S02-06",
@@ -116,7 +116,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S02",
-      "sha256": "3578a0b7c24aa3476a720770f62d2777b46108462ef226c615a3afaa9b0dae13"
+      "sha256": "15821c5b8c54762d46feab8083c16212ea16e6cbdc53f924eb9d40042634c1d9"
     },
     {
       "code": "ENG7-U06-P-S02-07",
@@ -124,7 +124,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S02",
-      "sha256": "843a696f34cfb18cfcfc05166b147c04017bf997bccdb47fab117b28967bfdb7"
+      "sha256": "90690ee4c8b0a5ffb7b2aac21b06acb7c1f4120eaa345fed1ad8f9f586fe1379"
     },
     {
       "code": "ENG7-U06-P-S02-08",
@@ -132,7 +132,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S02",
-      "sha256": "85e2209930ee8503f26ac038efabd22da376d7270f002a56cf6f15d3523dbe9d"
+      "sha256": "56394093f1a996b61b5380814f80158bb81a80833bbdb3ca7d13dc93c6c5b8e5"
     },
     {
       "code": "ENG7-U06-P-R01-01",
@@ -140,7 +140,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S03",
-      "sha256": "18dc90f5dbee7903f45a7d9f13f82162bc40aa3d1db6ba046ca58164c5af9329"
+      "sha256": "d3935151e17a472db380a7465ee28463c3e7e55237b4e90b297d30611d5bbf7e"
     },
     {
       "code": "ENG7-U06-P-R01-02",
@@ -148,7 +148,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S03",
-      "sha256": "96d7f9fca11838d7df49ace88feaba1d554843dd5d506fa5030a46231427e207"
+      "sha256": "aed09372ec6a7fb2b7adafd4e3ea61793e17b77f1504ff78954273e50e0c8fad"
     },
     {
       "code": "ENG7-U06-P-R01-03",
@@ -156,7 +156,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S03",
-      "sha256": "68250e35bb17cc3fb2cb55a79fe1e54dbf41a7f54b5416f945995d783dd4ee52"
+      "sha256": "8aff49e3937266155975dfb37ad9428cb754b8368377960225f486a0b035c525"
     },
     {
       "code": "ENG7-U06-P-R02-01",
@@ -164,7 +164,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S03",
-      "sha256": "29150ea2f03bf1ee3978c65d590a2444b0f3e32ab4e1e0f03aec3b18c3aa75ae"
+      "sha256": "02d02a20a2252a660930f46f5f98dc7c8ca424e2b268c1198966f7939532f644"
     },
     {
       "code": "ENG7-U06-P-R02-02",
@@ -172,7 +172,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S03",
-      "sha256": "c5144412b01e8bff0330715590bfc15ed91c5cbbfeffa9db7e0d4783bae0e6d8"
+      "sha256": "b78c540cba2a8d817eac411dbfd1ce5273508ba97864307f49cd3d89e53e7c9e"
     },
     {
       "code": "ENG7-U06-P-R02-03",
@@ -180,7 +180,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S03",
-      "sha256": "e0640a086206704f0f4ae8bfc0cbb97b9277b4e42e254a554720883a41a545ce"
+      "sha256": "de4ceeab2ec4f74decbaec3a94e43ec65df06cb73282f6757bac47f83fd6c5cb"
     },
     {
       "code": "ENG7-U06-P-R03-01",
@@ -188,7 +188,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S03",
-      "sha256": "104abba358288b76d3ea0d4e7346a49c1979d2876950c2a3bb07eaae51f4760d"
+      "sha256": "19567d9c9d1d5b66932cde0cc5a5edae73c1823741cdb793ebe70290bf37f452"
     },
     {
       "code": "ENG7-U06-P-R03-02",
@@ -196,7 +196,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S03",
-      "sha256": "6af984287b07e01b492e7204e4e5d156364e30528c766763ca4e1452cf445738"
+      "sha256": "63081986712e514a92f2f0edb0d300fec1ae271b80bc33bc6885b88b459178a9"
     },
     {
       "code": "ENG7-U06-P-R03-03",
@@ -204,7 +204,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S03",
-      "sha256": "26f2e8b25879fa7cde9453a11a6a5d60c05e5a5e4658c4a7aa9973d8a7ad5b5e"
+      "sha256": "633d599c718daeed00321077162839be14355b627cfd48f967f6668e819db52f"
     },
     {
       "code": "ENG7-U06-P-R04-01",
@@ -212,7 +212,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S03",
-      "sha256": "fb36bcfa6f7f38ed33e94deaa7e4006382a2f5fbe5507d25a41d7f3ee28eb94f"
+      "sha256": "bf740b20a9f6245f0cf5ffe7632c28d20a4cfc6d143bf33eb68349fc62e566d9"
     },
     {
       "code": "ENG7-U06-P-R04-02",
@@ -220,7 +220,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S03",
-      "sha256": "a740ee21e910f466a5fdb0fcdbc79ec5b2056ebd1d22e6ae6ce08198c033e1ab"
+      "sha256": "3a6af2c0e7ab05ad86c78677c6241a7c859380684def1d7667d80cda219e8d11"
     },
     {
       "code": "ENG7-U06-P-R04-03",
@@ -228,7 +228,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S03",
-      "sha256": "dee978fef1afea3c7177b73871ce358b173f9a12879b70837ad33aed64359bf1"
+      "sha256": "e406e9a3cbdeb0be8bb3ca79b0265e1692a5a4dd8e21d91bd7ae0d678603186c"
     },
     {
       "code": "ENG7-U06-P-S04-01",
@@ -236,7 +236,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S04",
-      "sha256": "96a60735a59f23ba85c01e99f9e312649f0efe4082340974bafcceab3c3562a4"
+      "sha256": "22fdea380449fc4c750c8b9e99977fcb49e7a0ff1fa6ce6564d089852d46392b"
     },
     {
       "code": "ENG7-U06-P-S04-02",
@@ -244,7 +244,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S04",
-      "sha256": "71f0446ca2ee7c47d84fe6a74b4f47b796fa4b9a6f5a915b4c0d19b51226a20e"
+      "sha256": "5f3950a2d93b2f0f4f20c34e3ff434a99219837bec12de6ce060eadfc844cd87"
     },
     {
       "code": "ENG7-U06-P-S04-03",
@@ -252,7 +252,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S04",
-      "sha256": "9daecbed164f6bc1a507688458b4010dea29246dfef2226382f6db5ddb0788c8"
+      "sha256": "ae6f50f15a7c5964fd0651a0099ad26055cc4729eedcb7e2bde318714de2d3f5"
     },
     {
       "code": "ENG7-U06-P-S04-04",
@@ -260,7 +260,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S04",
-      "sha256": "57b29cb4e96aeb3914b80eb6133c91c9e41255a3f0e3a8542a82be817edf4dc9"
+      "sha256": "76ce02cc57895b26bfc45b43e01797c04377fcd940893d9c452183c839858af3"
     },
     {
       "code": "ENG7-U06-P-S04-05",
@@ -268,7 +268,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S04",
-      "sha256": "744691903e22b37ae67f1cbc7d610472b2f2ebf564e80dc9dafea0c7c56dbc8c"
+      "sha256": "0dab68c8bdb1a44c20f99fe32782112388f4254c52218e2fb7cd4cc33b2a8c6d"
     },
     {
       "code": "ENG7-U06-P-S04-06",
@@ -276,7 +276,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S04",
-      "sha256": "807638e891355a1e58a2fa1fdc66ddcfa055561c7937aaa03a0304b15c505be6"
+      "sha256": "df0cba01d38407cb75dc663b997b51675ac5ba466685951ada2b626e4ad33ee8"
     },
     {
       "code": "ENG7-U06-P-S04-07",
@@ -284,7 +284,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S04",
-      "sha256": "71bf44ebe4b7dd5bd0e2fbb889a53c55533274b8ffa07a54db5f331c311c265e"
+      "sha256": "84c57f7d1d94f30142820c661c3e073453322b9f37addbd0c2aaf88282535bce"
     },
     {
       "code": "ENG7-U06-P-S04-08",
@@ -292,7 +292,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S04",
-      "sha256": "aefef40852138e2de6464304361d32518df4200e352b223d20e8d83f92eaa45c"
+      "sha256": "96193659ac971bc5d7f4400a585e9f458ea357ac12101ed7c9170b6625460c02"
     },
     {
       "code": "ENG7-U06-P-S05-01",
@@ -300,7 +300,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S05",
-      "sha256": "36f67d07583cd01a539784f4ff21be89de08c22fad7eb7782cd1fb467549ef21"
+      "sha256": "8928e6c6128866671a522ceb2424defad0b93eed6a56f63c4508e8ce4b29fb03"
     },
     {
       "code": "ENG7-U06-P-S05-02",
@@ -308,7 +308,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S05",
-      "sha256": "29f1a8498245b10adaa9035107c80e1e7cee40a4ba6a8e1e76a4567fa159bdae"
+      "sha256": "643833049129894165e7cdd63901d0f4cb0a8f86973f99a103bf175960e04348"
     },
     {
       "code": "ENG7-U06-P-S05-03",
@@ -316,7 +316,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S05",
-      "sha256": "cc4ec591a8715754a1a327ed242244e80be9e59d8578a178a1e68b798ca3e79d"
+      "sha256": "6d14eca5cb6b2db8ef565c9cafb74acaf6b577d78f83d7eff7964ea83b5b7d6f"
     },
     {
       "code": "ENG7-U06-P-S05-04",
@@ -324,7 +324,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S05",
-      "sha256": "131a4dedd1164fbcd2be5789624857130f19032bb80c2b9547be76b4bac1bed4"
+      "sha256": "e4d28a23ba5505fc469183ec36ee5f3ba8fc7349db7a65176f72cc2ce203bd17"
     },
     {
       "code": "ENG7-U06-P-S05-05",
@@ -332,7 +332,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S05",
-      "sha256": "07140df6f9bd5ee7b364f69bd5ceab1974859b8f0a5de8eace0cb62471aa8fb8"
+      "sha256": "d3ae30022790850b00bf58e988372f154b710e20bfd65b29d2ab9d4dd0afb1f1"
     },
     {
       "code": "ENG7-U06-P-S05-06",
@@ -340,7 +340,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S05",
-      "sha256": "8c7994369da11bd8557bacdd482eda5f167d565385b5289a6cb5002f6b5e0db2"
+      "sha256": "e2e4fc92dd3cf23da10454cb4c696584fe37fa4aee7a97c00722c90228bf1a09"
     },
     {
       "code": "ENG7-U06-P-S05-07",
@@ -348,7 +348,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S05",
-      "sha256": "49419c6ff28d317b4b95839f2e093626042ff392338bb9dfc089994c71ea41d8"
+      "sha256": "433796165b6330c40a42f9203877a1b8733cf611f697e64b9a4dae0552bb2da9"
     },
     {
       "code": "ENG7-U06-P-S05-08",
@@ -356,7 +356,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S05",
-      "sha256": "7474207f0fada58269b929dfff65f9063170f7f948a7b6c20a21106228869c56"
+      "sha256": "f5afd3a6ae90e1c952ecb61741e80a642e3ba65fe93df44f207ea710a4d6384e"
     },
     {
       "code": "ENG7-U06-P-S06-01",
@@ -364,7 +364,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S06",
-      "sha256": "87f17209f7e3192252438933d746539513227d37325e454eb26003bf1bebda1a"
+      "sha256": "9b1dd88a6a4021cc891cadc67e62d4cfccbb27301b665859813aefbab864276f"
     },
     {
       "code": "ENG7-U06-P-S06-02",
@@ -372,7 +372,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S06",
-      "sha256": "5ec38466f45fc95dabe69892ae22f3af83f12ca8ffb12200e7019b428dfe7c94"
+      "sha256": "e204d790e37884091cca80910508c95d513c094a08ee18237be0c0982c2be9fe"
     },
     {
       "code": "ENG7-U06-P-S06-03",
@@ -380,7 +380,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S06",
-      "sha256": "607c55ba96e4590bf81ca591945e928adc1b74efda6eed238480dad08fa2c345"
+      "sha256": "12027ea064527e698e2cbc4756a1551b8fbfde1f4c5fc9468b24626c243346eb"
     },
     {
       "code": "ENG7-U06-P-S06-04",
@@ -388,7 +388,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S06",
-      "sha256": "81f0356efafa37852fd1671a685d7c6a258683f47b1670d7e742015b2d0ec69c"
+      "sha256": "c82398086e58bd84f8c538e41231602159413157da46635604cf121f89440cfd"
     },
     {
       "code": "ENG7-U06-P-S06-05",
@@ -396,7 +396,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S06",
-      "sha256": "d17b02fccf572eac50699108802b37e6c7a986710f1e05ccb3e5d9a551131418"
+      "sha256": "b7bcaa7139786fd5bd6ae57c45173612c44ec00916da99a075b74bdff263bf2b"
     },
     {
       "code": "ENG7-U06-P-S06-06",
@@ -404,7 +404,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S06",
-      "sha256": "4b0a6c15ac99c79971aef87a3d94e3e83f660e89dae1e5dee69b611fd683b88d"
+      "sha256": "039a6ec9e29011303a36c46598b5b6d626f3c900e52032e8f4d6f03d367bc12c"
     },
     {
       "code": "ENG7-U06-P-S06-07",
@@ -412,7 +412,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S06",
-      "sha256": "7b5fc8aee89fec13001af2ab7d7548a9095b128c2aec25fb8c6e9ddf52c31f7e"
+      "sha256": "69881beb758df9a1b76a5b3d0a32e94277f0451e4076e98c0166afb0ac816d17"
     },
     {
       "code": "ENG7-U06-P-S06-08",
@@ -420,7 +420,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S06",
-      "sha256": "25735794392085ce31838170b669b410703208d9b90caca278ba2fab768dd353"
+      "sha256": "10f1d6a7fa0d239e43c502a9a780528295d33ccf1e977243eff904a0f32d8808"
     },
     {
       "code": "ENG7-U06-P-S07-01",
@@ -428,7 +428,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S07",
-      "sha256": "c8464619f41c1a498886cdae460932ecc09e8fa09bef4505553458fc41c0b837"
+      "sha256": "3a07b32b42a2e8bd7ef2000c0bd0db9c53b02b5592464f6d8a1e8561ffb31c46"
     },
     {
       "code": "ENG7-U06-P-S07-02",
@@ -436,7 +436,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S07",
-      "sha256": "0c8c8e56b71ceea3c19d458a310316d5ee8882a9caa758405e5750997d1be3ff"
+      "sha256": "48b6c1282997c192f1f4c13b79f9b9bbbc63e45aac53596dfdfbfee0df3ba144"
     },
     {
       "code": "ENG7-U06-P-S07-03",
@@ -444,7 +444,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S07",
-      "sha256": "d84797b153c7e8c6883ba23a65183340e04d1bb68827e09f6d1b64ca9082f550"
+      "sha256": "27bd64c9f4abab966957e43547f93851217852cb72bb609a6ea7968d8ff51c87"
     },
     {
       "code": "ENG7-U06-P-S07-04",
@@ -452,7 +452,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S07",
-      "sha256": "97a89c23966c627294d5601a0534c33205fe7e695a99a1fa323392a31828debb"
+      "sha256": "db6b036431e187b2d6e22f7ced7c1d8b88316a84991d988324bf24850688fc5a"
     },
     {
       "code": "ENG7-U06-P-S07-05",
@@ -460,7 +460,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S07",
-      "sha256": "63be359a121b24e76840a584bf725f45431b075f599b2e27cc2e67093904142c"
+      "sha256": "03b6b5ac151edca0cfe51aa8fc19d7a8f38b217168b731d650b9bcb5c2f36e59"
     },
     {
       "code": "ENG7-U06-P-S07-06",
@@ -468,7 +468,7 @@
       "purpose": "practice",
       "form": null,
       "skill": "ENG7-U06-S07",
-      "sha256": "e988709c44461ceffcacd8a5d24459fc99b00b902d4f599850a54361b85d2109"
+      "sha256": "95b427a5c80422b2c9e769a59ebcc4ecab8baf33f38a23e91c994016cef14cd8"
     },
     {
       "code": "ENG7-U06-DA-S01-01",
@@ -476,7 +476,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S01",
-      "sha256": "7a0654017b853aa810af6cf38ca771ae5068e01fda13c8b0236d503700387093"
+      "sha256": "ff380a105451f2a4dac142646f96c2f440280f43c63d8b1c0d1f3b642db051af"
     },
     {
       "code": "ENG7-U06-DA-S01-02",
@@ -484,7 +484,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S01",
-      "sha256": "b6ca0d979bc3365e80d8e6cba125f48c14246474a1e29d37e49fff2a3308f3af"
+      "sha256": "b45d117afde4e23223f1c5edd4e55484d76f1f16867b20453135292a5203771d"
     },
     {
       "code": "ENG7-U06-DA-S02-01",
@@ -492,7 +492,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S02",
-      "sha256": "0704544e24a668c62fa6cb2486deb4eb85a4eb77de94672d5a30a87023a1c2f2"
+      "sha256": "cbf4ec36c7e31617079e198d406039c170f35f91d1e7c6f35b550fcfe07ce710"
     },
     {
       "code": "ENG7-U06-DA-S02-02",
@@ -500,7 +500,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S02",
-      "sha256": "467f0a718f90c4bc304c7ce11fe6dda81bef46efa8a13358976eac15c02a4ab1"
+      "sha256": "4e7d1b83ee113f732af7368ca47b579fc6d33f4a180ed7476ed89de8cdaa1196"
     },
     {
       "code": "ENG7-U06-DA-R01-01",
@@ -508,7 +508,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S03",
-      "sha256": "0d5b3b9ccf8252932c12de24cceb64014f9497f6f1540445cef4dae3cc2b3df4"
+      "sha256": "de15eaabcf8f306468c9fbe0c6faac6d0792a778ec010553bc3673d125f6026f"
     },
     {
       "code": "ENG7-U06-DA-R01-02",
@@ -516,7 +516,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S03",
-      "sha256": "9e5338e33b9f9cceb21e626101e51c8607af3cbf91fcb2ea5ad4b3b2a523f70e"
+      "sha256": "aa5a981919efd4800a050d1c6be947ce8b19a2db14864098ec33babec93c17f7"
     },
     {
       "code": "ENG7-U06-DA-R01-03",
@@ -524,7 +524,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S03",
-      "sha256": "baa82a79064004b7709e2ab785d8752f4d9ee07977d2f3955608052794f9111d"
+      "sha256": "6621e9134a50581c80abbc28087474e4cb18443b12cd4ae32a632e4ee143b531"
     },
     {
       "code": "ENG7-U06-DA-R02-01",
@@ -532,7 +532,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S03",
-      "sha256": "27aa641ce441592b140af7983a85c694861e17213ea5703b316004f83885b5d0"
+      "sha256": "212da7d819ff2d9b622a26cdaffed3f993881382ea33baf8cb9ced4c36077776"
     },
     {
       "code": "ENG7-U06-DA-R02-02",
@@ -540,7 +540,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S03",
-      "sha256": "afec12513da4705f94fa70d0ab81ace7fe1ab03bb91daefdaa0a345c44abf2d0"
+      "sha256": "7761b36402477464f13262ef4ae237ee18809fdda371d89ec4857b8ef79704d3"
     },
     {
       "code": "ENG7-U06-DA-R02-03",
@@ -548,7 +548,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S03",
-      "sha256": "06d14e32d1e1c796f023cbb96927854b9c37af52dddd6ba259f150c39f3fc41e"
+      "sha256": "de2bc083384ac68ff7aa75c43d293efa2beb0e2c7dab1325f8bd7e7ee1f8f638"
     },
     {
       "code": "ENG7-U06-DA-S04-01",
@@ -556,7 +556,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S04",
-      "sha256": "f7790d83abe3947f20f81fa65c5cad720a871cdb54f44f8bc56a6c93ce9e7851"
+      "sha256": "a7562aa4aeb8dcb60f9cd24c8fa0dce7724126e8fc408ea6665528ff005eb3e1"
     },
     {
       "code": "ENG7-U06-DA-S04-02",
@@ -564,7 +564,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S04",
-      "sha256": "8e6cf5dee6cf3a27db3c4b6cb62af83876c2ac320ac4d0359f7a8a02c38c1a5f"
+      "sha256": "d50ea80a7a0f208102da0b0ffc41a63fd5a3206d219a4a0474d489dc6c0b3f64"
     },
     {
       "code": "ENG7-U06-DA-S04-03",
@@ -572,7 +572,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S04",
-      "sha256": "b62e7074494b8cf2e0e1b48ea3f7279eba3ee3b12daf2932771b8c7cacfe474c"
+      "sha256": "adddad93d749c7c05ddfec4b23ca24122130a302b6c5c64720d887141fd2a098"
     },
     {
       "code": "ENG7-U06-DA-S05-01",
@@ -580,7 +580,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S05",
-      "sha256": "05e4d34cdc674e3e7fa2a268cdff60f151c325beb24701b9c3d5286f2f60e2b5"
+      "sha256": "b195044e265f3fe497380eb87f6638c9dbd7c0fc5db4bbda16b19706d4e063d7"
     },
     {
       "code": "ENG7-U06-DA-S05-02",
@@ -588,7 +588,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S05",
-      "sha256": "8854f88c10cf399a77657560197fd0d5c652ba9753e908755381053271a890b8"
+      "sha256": "fd58775eedb51429701278a382b942af764249974922b7f2c23daa439c140c54"
     },
     {
       "code": "ENG7-U06-DA-S05-03",
@@ -596,7 +596,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S05",
-      "sha256": "cf87fd5de0d183ed7ee21ce25dfe86f985aeb3f064bd6ae69e5fc801471f3887"
+      "sha256": "3cccc661589aa66a86cf9f1b604a9cb7e779e55780f5b91a90f0db3c56a963ad"
     },
     {
       "code": "ENG7-U06-DA-S06-01",
@@ -604,7 +604,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S06",
-      "sha256": "a8b5ca16b4d35ab8e67abad1734c9742a5e914802ff7906513862dca914477bb"
+      "sha256": "a0b00509af0442baa471b03df0b4c99011434499e5b7c8b4d53f4242746dbac8"
     },
     {
       "code": "ENG7-U06-DA-S06-02",
@@ -612,7 +612,7 @@
       "purpose": "diagnostic",
       "form": "DA",
       "skill": "ENG7-U06-S06",
-      "sha256": "2ef0496c9fd446da2185221d6d7b4c1e8f969c163017dbdced19566ac2a65e73"
+      "sha256": "1d1c18f5dbd62f0f159b7c1baa656cec9234b9a3bcb6abf70c9e2ebea07c1d91"
     },
     {
       "code": "ENG7-U06-DB-S01-01",
@@ -620,7 +620,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S01",
-      "sha256": "574228e3878d75268e7353ba0f6b4abbee56a04f92b30ecf991fde5d89dc2f74"
+      "sha256": "db118a2c96b93142e4e40a9654a61a04f8f5d4b7a90df4cc834cbd496854c2dd"
     },
     {
       "code": "ENG7-U06-DB-S01-02",
@@ -628,7 +628,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S01",
-      "sha256": "7a72faa45cf2d697709dccabf2e48a5f5bc7d428ac7155973988ae404d13fb3c"
+      "sha256": "714773961aa09ac5b30191d5cc65a2db772dbd5d08fcbcfdba6413c849950469"
     },
     {
       "code": "ENG7-U06-DB-S02-01",
@@ -636,7 +636,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S02",
-      "sha256": "b7ace0a0a3b1f27d8830fcbcbe926c86b2d8098482093ac2e7fc480a8a3ab9c3"
+      "sha256": "77fee5780a1d59c70d6e9c82dad4d8e10df39e95c3a127dd97966a8107f54658"
     },
     {
       "code": "ENG7-U06-DB-S02-02",
@@ -644,7 +644,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S02",
-      "sha256": "b9e3764723a5010cc8263d259a4c74faef4035296ed62ad4b5f7573fc4b0bd78"
+      "sha256": "5aee0426740395dfc0ceb2e35250ff156f60ae017e49a59e4ce9f515b98b4824"
     },
     {
       "code": "ENG7-U06-DB-R01-01",
@@ -652,7 +652,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S03",
-      "sha256": "40f2747713d66f0617c81fcc8064161d8eca1ea8a4ce72fa51e447d630ae8043"
+      "sha256": "0c9aba743ca8504e4836e7284290bfa026a5557e0e4b2ac131c80ca42759a3fd"
     },
     {
       "code": "ENG7-U06-DB-R01-02",
@@ -660,7 +660,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S03",
-      "sha256": "a3700136d3da77e27041b7eeadf5fa1aca17a67904ac8c4e862fe3059b05370c"
+      "sha256": "e91e8b9efb254880795804b023fbcf5dd453cebee6bea1f63ae9fbb7bce348f3"
     },
     {
       "code": "ENG7-U06-DB-R01-03",
@@ -668,7 +668,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S03",
-      "sha256": "021debfc2af5ed9fb958731b45a509caee495bcf6aee5039a9a4d46764d96b1f"
+      "sha256": "1ec983a381f179eef089dd7e9f0408548f4e119b97cace3998fcd6ba1c0d0d9b"
     },
     {
       "code": "ENG7-U06-DB-R02-01",
@@ -676,7 +676,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S03",
-      "sha256": "1a5e28301cd45115e5a60a2b3b2bfa53071283748b9696b8b2a08bac2a73da11"
+      "sha256": "a9195e65972d94c113631e3eaccbc876f3f78ed9715238f2f9f93788c2cf568f"
     },
     {
       "code": "ENG7-U06-DB-R02-02",
@@ -684,7 +684,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S03",
-      "sha256": "769028bbcb7f2bbddb4ebcba78b94ef5e62ce16a933de7cd8f9b01f8a8746742"
+      "sha256": "bda325cf89e5257c4596b9f73ea787772b4489fe69db71873236e60659663747"
     },
     {
       "code": "ENG7-U06-DB-R02-03",
@@ -692,7 +692,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S03",
-      "sha256": "a4f7077dd45562844bfad7214655f2155a30a4d1f36e22f44e739b201489b570"
+      "sha256": "65c228df5db7908d7052124c7012084d47aab731dc7c70ff834c646422906bdb"
     },
     {
       "code": "ENG7-U06-DB-S04-01",
@@ -700,7 +700,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S04",
-      "sha256": "020d2b77924b11da1b54aa279535e923a441c800172e4ffd5e93c864456df0c4"
+      "sha256": "9dbf7418e06776b558f3981fa75f73afe4d4455b371da201a77c5d336503fbbe"
     },
     {
       "code": "ENG7-U06-DB-S04-02",
@@ -708,7 +708,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S04",
-      "sha256": "a776284152b7b00662884490e50eb5d338a886d8bcf1b707201d6dcc402266a0"
+      "sha256": "a48d56d9b1fcf16e905d3e2dfcb92c851a25c4cff6954fda536af864644e1829"
     },
     {
       "code": "ENG7-U06-DB-S04-03",
@@ -716,7 +716,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S04",
-      "sha256": "991ed660fed3b1f329adab1d2ca4e0ff76da59bfd70a07c959318e0eb1c9477c"
+      "sha256": "f0e738ca9e3bb22c092dafcab11e1505a0b228610babd64e9a09a82d46a67dc7"
     },
     {
       "code": "ENG7-U06-DB-S05-01",
@@ -724,7 +724,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S05",
-      "sha256": "8e6eac8b684b29d769fd2acfd397ce302c2fb584b103de78277d5c6ca115c8a0"
+      "sha256": "309290d56ba2423783845bb66cdee8b7905448efda9671afda0e056eed7fa8f7"
     },
     {
       "code": "ENG7-U06-DB-S05-02",
@@ -732,7 +732,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S05",
-      "sha256": "0a2e5ef5ac299775a6a44cc2790025d72e94805580b2ce4f1bc5b86cb42d9a37"
+      "sha256": "2d79ff770d0d77d1cfb6bbbb91f5ddfa909542f26eb3f65363e8fe72b7a761c6"
     },
     {
       "code": "ENG7-U06-DB-S05-03",
@@ -740,7 +740,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S05",
-      "sha256": "21a0c7b886a0889f784b5ddd88ce45b80cf164cabcbc53d452624606f5c85708"
+      "sha256": "e1e0883e53c3b87508afa3ebd1a130c92a661da1c68f29ff5e8e62ba457bd1e0"
     },
     {
       "code": "ENG7-U06-DB-S06-01",
@@ -748,7 +748,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S06",
-      "sha256": "35a78fba5b8a56c3b0fa780ed8c0f94ca957f5ff75f604cd63aecbf62f7478ca"
+      "sha256": "eed6e526dadec07f733761df478b5d985634f870b122ae17aa9cd681ca1d3908"
     },
     {
       "code": "ENG7-U06-DB-S06-02",
@@ -756,7 +756,7 @@
       "purpose": "diagnostic",
       "form": "DB",
       "skill": "ENG7-U06-S06",
-      "sha256": "c71d1e4495ae1211eda6d05fce57eb76c18f4b5c40a3b93f61ce81e842e9120c"
+      "sha256": "c9441157b4a82ead12e3916cfd2eef47f1c1fa0576783a4e75e94d4288b271a5"
     }
   ],
   "counts": {
@@ -769,11 +769,17 @@
     "audio": 0
   },
   "wholeBankComparison": {
-    "status": "blocked_pending_explicit_protected_bank_access",
-    "earlierItemsMetadataCount": 834,
-    "earlierImmutableVersionsMetadataCount": 1026,
-    "priorSemanticComparisonsCompleted": 0,
-    "newCandidatePairs": 4371
+    "status": "automated_author_review_complete",
+    "earlierItems": 834,
+    "earlierImmutableVersions": 1026,
+    "earlierLinkedTexts": 121,
+    "newPriorLexicalPairs": 96444,
+    "newCandidatePairs": 4371,
+    "contentRewritesRequired": 0,
+    "independentReasoningClaimed": false,
+    "evidence": "docs/evidence/english-7-unit-06-whole-bank-comparison-20261128.json",
+    "ownerReadAuthorization": "explicitly given2026-11-28",
+    "productionReleaseAllowed": false
   },
   "productionAccepted": false,
   "source": {
@@ -860,7 +866,7 @@
   },
   "readiness": "draft preparation; no production approval, import or learner activation",
   "sourceAuditSha256": "4abc106e78df0faaa51ffadc04f8728750ecabea151e3b405bcfc5de6a0d5505",
-  "currentPacketSha256": "0f4e63975ab649d5f2e7685069f53005b36eb9ffa5f6a013eee3ed805a1a05b4",
+  "currentPacketSha256": "b5d277a3251b182be85284bc8b8e342e58367af760b4d676e54441ae878df453",
   "technicalEvidence": "docs/evidence/english-7-unit-06-preparation-20261128.json",
   "technicalVerification": {
     "actualSqlQaItems": 94,
@@ -872,6 +878,6 @@
   "nativeReadability": {
     "geometryCasesPassed": 12,
     "keyboardControlAppearancesPassed": 96,
-    "phone200PercentPaddingFix": "owner approval pending"
+    "phone200PercentPaddingFix": "owner-authorized; locally implemented and focused checks pass; not released"
   }
 }

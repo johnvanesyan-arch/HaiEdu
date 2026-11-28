@@ -131,6 +131,10 @@ body:is([data-haiedu-student],[data-forest-surface]) :is(.privacy-card,.unit-gui
  body[data-haiedu-student] .student-account-sections { display:grid; grid-template-columns:1fr 1fr; }
  body[data-haiedu-student] .student-account-sections a { font-size:.875rem; }
  body[data-haiedu-student][data-student-player=active] > main.shell { padding-bottom:1.5rem; }
+ /* Nested panels must leave room for reading when text is enlarged on phones.
+    Keep vertical spacing and control sizes; only horizontal gutters contract. */
+ body[data-haiedu-student] #courseContent :is(.unit-guides,.written-work,.unit-guide,.written-rubric) { padding-inline:10px; }
+ body[data-haiedu-student] :is(.unit-guide-list,.written-rubric ol) { padding-inline-start:1.25em; }
 }
 
 body:is([data-haiedu-student],[data-forest-surface])[data-student-utility=access] .auth-card { max-width:42rem; width:100%; padding:2rem; }
