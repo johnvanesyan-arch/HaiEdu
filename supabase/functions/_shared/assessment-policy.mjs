@@ -4,6 +4,7 @@ export const ASSESSMENT_POLICY_SCHEMA = 'haiedu-assessment-policy-v1';
 export const ASSESSMENT_POLICY_SCHEMA_V2 = 'haiedu-assessment-policy-v2';
 export const ASSESSMENT_POLICY_SCHEMA_V3 = 'haiedu-assessment-policy-v3';
 export const ASSESSMENT_POLICY_SCHEMA_V4 = 'haiedu-assessment-policy-v4';
+export const ASSESSMENT_POLICY_SCHEMA_V5 = 'haiedu-assessment-policy-v5';
 export class AssessmentPolicyInvalid extends Error {
   constructor() { super('assessment_policy_invalid'); }
 }
@@ -45,8 +46,9 @@ export function readAssessmentPolicy(snapshot, scope) {
   const value = snapshot?.assessmentPolicy;
   if (value === undefined) return null;
   assert(value && typeof value === 'object' && !Array.isArray(value));
+  const v5 = value.schemaVersion === ASSESSMENT_POLICY_SCHEMA_V5;
   const v4 = value.schemaVersion === ASSESSMENT_POLICY_SCHEMA_V4;
-  const v3 = v4 || value.schemaVersion === ASSESSMENT_POLICY_SCHEMA_V3;
+  const v3 = v5 || v4 || value.schemaVersion === ASSESSMENT_POLICY_SCHEMA_V3;
   const v2 = v3 || value.schemaVersion === ASSESSMENT_POLICY_SCHEMA_V2;
   assert((v2 || value.schemaVersion === ASSESSMENT_POLICY_SCHEMA) && typeof value.policyKey === 'string' && value.policyKey.trim().length > 0 && positive(value.version));
   assert(modes.has(value.mode) && value.mode === scope.mode &&
@@ -55,6 +57,7 @@ export function readAssessmentPolicy(snapshot, scope) {
     uuid(value.unitId) && value.unitId === scope.unitId);
   assert(positive(value.plannedQuestionCount) && uuid(value.learningModelConfigurationId) && uuid(value.academicMasteryPolicyId));
   const capabilityVersions = {typed_fields:'haiedu-typed-fields-v1',matching:'haiedu-matching-v1',ordering:'haiedu-ordering-v1'};
+  if (v5) capabilityVersions.exact_number = 'haiedu-exact-number-v1';
   assert(Array.isArray(value.responseTypes) && value.responseTypes.length > 0 && new Set(value.responseTypes).size === value.responseTypes.length && value.responseTypes.every(type => responseTypes.has(type) || (v3 && Object.hasOwn(capabilityVersions,type))));
   assert(value.scoringStrategy === (v3 ? 'normalized-item-score-v1' : 'selected-response-v1') && typeof value.hintsAllowed === 'boolean' && typeof value.baselineRequired === 'boolean');
   if (v3) {
@@ -83,7 +86,7 @@ export function readAssessmentPolicy(snapshot, scope) {
     readV2Scope(value);
   }
   if (v3) for (const key of ['responseCapabilities','itemWeight']) allowed.add(key);
-  if (v4) {
+  if (v4 || (v5 && Object.hasOwn(value, 'audioPlayback'))) {
     allowed.add('audioPlayback');
     assert(['diagnostic','mastery_check'].includes(value.mode) && validAssessedAudioPolicy(value.audioPlayback));
   }

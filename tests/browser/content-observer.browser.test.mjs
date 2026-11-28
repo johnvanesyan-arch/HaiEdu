@@ -8,7 +8,7 @@ import { dashboardFixture } from "../fixtures/content-dashboard-endpoint.mjs";
 
 // Native browser regression with real UI modules and offline auth/network doubles.
 // This covers DOM/event lifecycle, not live backend authorization or content workflows.
-const sources = new Map(await Promise.all(["client-failure-config.mjs","client-failure-contract.mjs","client-failure-catalog.mjs","client-failure-reporter.mjs","rate-budget-feedback.mjs", "account-signout.mjs", "content-review-resume.mjs", "content-list-navigation.mjs", "content.js", "content-review-workflow.js", "learning-stimulus.mjs", "learning-audio.mjs", "assessed-audio.mjs", "learning-task-set.mjs", "learning-navigation.mjs", "text-safety.mjs", "typed-fields-editor.mjs", "typed-fields-contract.mjs", "typed-fields-ui.mjs", "arrangement-ui.mjs", "arrangement-editor.mjs", "arrangement-contract.mjs"].map(async (name) => [name, await readFile(new URL(`../../web/${name}`, import.meta.url), "utf8")])));
+const sources = new Map(await Promise.all(["client-failure-config.mjs","client-failure-contract.mjs","client-failure-catalog.mjs","client-failure-reporter.mjs","rate-budget-feedback.mjs", "account-signout.mjs", "content-review-resume.mjs", "content-list-navigation.mjs", "content.js", "content-review-workflow.js", "learning-stimulus.mjs", "learning-audio.mjs", "assessed-audio.mjs", "learning-task-set.mjs", "learning-navigation.mjs", "text-safety.mjs", "typed-fields-editor.mjs", "typed-fields-contract.mjs", "typed-fields-ui.mjs", "exact-number-contract.mjs", "exact-number-editor.mjs", "exact-number-ui.mjs", "arrangement-ui.mjs", "arrangement-editor.mjs", "arrangement-contract.mjs"].map(async (name) => [name, await readFile(new URL(`../../web/${name}`, import.meta.url), "utf8")])));
 const origin = "https://content-lifecycle.test";
 let browser;
 before(async () => { browser = await chromium.launch({ headless: true, ...(process.env.WRITING_QA_CHROMIUM?{executablePath:process.env.WRITING_QA_CHROMIUM}:{}) }); }, { timeout: 30_000 });
@@ -311,6 +311,24 @@ test("late item or account responses cannot restore a previous stimulus", { time
   await page.evaluate(detail => window.__pendingDetails["fixture-item"]({data:{detail},error:null}), mediaDetail({kind:"text",contentHy:"Անջատված հաշվի տվյալներ"}));
   assert.equal(await page.locator("#learnerPreviewStimulus").count(), 0);
   await assertSettled(state);
+});
+
+test('exact numeric reviewer edits a versioned rational key while learner preview stays blank and escaped',async t=>{
+ const state=await fixture(t,'content.js','active'),{page}=state;
+ const definition={schemaVersion:'haiedu-exact-number-v1',locale:'hy',label:'<img src=x onerror=alert(1)> Պատասխանը',maxLength:160},key={schemaVersion:definition.schemaVersion,value:'-80/3'};
+ const detail={...mediaDetail({}),item:{...mediaDetail({}).item,type:'exact_number',itemFamily:'application',config:{responseDefinition:definition}},options:[],answerKey:{answer:key,feedbackCode:'exact-feedback'},editing:{contentEditable:true}};
+ await page.evaluate(detail=>window.__editorFixture.preview(detail),detail);
+ const preview=page.locator('.learner-preview');
+ await expect(preview.locator('[data-exact-number]')).toHaveValue('');await expect(preview.locator('[data-exact-number]')).toBeDisabled();
+ assert.equal(await preview.locator('img').count(),0);assert.match(await preview.innerText(),/<img/);assert.doesNotMatch(await preview.innerHTML(),/-80\/3|exact-feedback/);
+ await page.getByRole('button',{name:'Բովանդակություն',exact:true}).click();
+ await page.locator('[data-exact-label]').fill('Արժեքը');await page.locator('[data-exact-key]').fill('9007199254740993');
+ const payload=await page.evaluate(()=>window.__editorFixture.collect());
+ assert.deepEqual(payload.responseDefinition,{...definition,label:'Արժեքը'});assert.deepEqual(payload.answerKey,{answer:{schemaVersion:key.schemaVersion,value:'9007199254740993'},feedbackCode:'exact-feedback'});
+ await expect(page.locator('#approveBtn')).toBeDisabled();
+ await page.locator('[data-exact-key]').fill('1/0');
+ const invalid=await page.evaluate(()=>{try{window.__editorFixture.collect();return false;}catch{return true;}});assert.equal(invalid,true);await expect(page.locator('[data-exact-key]')).toHaveValue('1/0');
+ await assertSettled(state);
 });
 
 for(const [type,definition,key] of [['matching',matchingDefinition,matchingKey],['ordering',orderingDefinition,orderingKey]]) {

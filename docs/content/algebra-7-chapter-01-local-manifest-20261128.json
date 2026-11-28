@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter-local-manifest-v1",
+  "date": "2026-11-28",
+  "status": "local implementation and draft content; release unapproved",
+  "unitProposal": "ALG7-U01",
+  "chapterTitleHy": "Թվային և տառային արտահայտություններ",
+  "printedPages": [
+    10,
+    37
+  ],
+  "counts": {
+    "practice": 52,
+    "diagnostic": 0,
+    "mastery": 0,
+    "exactNumber": 34,
+    "singleChoice": 18,
+    "guides": 8,
+    "optionalTeacherTasks": 8,
+    "additionalLesson": "1.6",
+    "sourceFamiliarPractice": 5,
+    "intentionalPracticeVariants": 9
+  },
+  "textbookSha256": "c65064d0b04fddf1779b0fc99290568e48d1141e77808d01b4c96131299a578a",
+  "programmeSourceMap": "docs/content/algebra-7-chapter-01-source-map-20261128.json",
+  "sourceMapSha256": "3c176bfa9a91b9488d36109a3f2ace1e554fae12d961a45e12df2ff3849d05f1",
+  "practicePacketSha256": "6d6384938e2ff3e914c1e041ffcb53e80c3c1819a2d584d5e14a0be88d51617e",
+  "guideAndTaskPacketSha256": "9ffdcd601f977daf17368e331360b3bdacbc75bda4146de4bb97b12f7e154989",
+  "reviewPacketSha256": "d527390c051949baa6507c4603d8c5ede3d0c2c1f1718cceb552186f6b671eb6",
+  "comparisonSha256": "433eac0757724d107aefbe6fac3ada3f24cebae52ab048ee99cc397163759d6b",
+  "restrictedPacket": "restricted:algebra-7-chapter-01-review-20261128",
+  "existingBank": {
+    "registeredMathematicsSkills": 0,
+    "matchingItems": 0,
+    "matchingVersions": 0,
+    "readAt": "2026-11-28T13:24:48.926932+00:00"
+  },
+  "verification": {
+    "schemaVersion": "haiedu-algebra7-content-check-v1",
+    "passed": true,
+    "practiceItems": 52,
+    "numericItems": 34,
+    "singleChoiceItems": 18,
+    "jsSqlGradingChecks": 102,
+    "independentArithmeticChecks": 35,
+    "guideQa": 8,
+    "teacherTaskContracts": 8,
+    "packetSha256": "6d6384938e2ff3e914c1e041ffcb53e80c3c1819a2d584d5e14a0be88d51617e",
+    "guidesAndTasksSha256": "9ffdcd601f977daf17368e331360b3bdacbc75bda4146de4bb97b12f7e154989",
+    "scope": "Inactive authored practice; PGlite SQL with synthetic scope aliases; no real browser/backend or production content registration claimed",
+    "choiceSemanticReview": "Separate automated author/reviewer read, not inferred from key membership",
+    "productionTouched": false
+  },
+  "classification": "Identity transformations taught/reported separately as additional. No final scored/readiness skill allocation, threshold, attempt count or forms approved.",
+  "teacherWork": "Existing teacher-task-v1, feedback only; not automatic mastery evidence; needs authorized registered class/release context.",
+  "approval": {
+    "ownerBankAcceptance": false,
+    "independentSubjectExpertAcceptance": false,
+    "curriculumRegistered": false,
+    "productionChanged": false,
+    "published": false
+  },
+  "deferred": "Formal monomial operations and remaining theme-wide proportionality/finance/project coverage; symbolic/proof auto-grading; Geometry; assessment contract and protected forms."
+}

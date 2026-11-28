@@ -16,11 +16,11 @@ test('English rules present the approved four-domain 5/15/4/4 scope without clai
  assert.deepEqual(groups.map(g=>g.possible),[5,15,4,4]);
 });
 
-test('v2/v3/v4 and legacy skill requirements use governed names and retain every exact minimum once',()=>{
+test('v2/v3/v4/v5 and legacy skill requirements use governed names and retain every exact minimum once',()=>{
  const ids=Object.keys(policy.minimumCorrectBySkill);
  const skills=ids.map((id,i)=>({id,code:'INTERNAL-'+i,nameHy:i===0?'<img>Meaning':`Readable skill ${i+1}`}));
  const original=structuredClone(policy);
- for(const schemaVersion of ['haiedu-assessment-policy-v2','haiedu-assessment-policy-v3','haiedu-assessment-policy-v4']){
+ for(const schemaVersion of ['haiedu-assessment-policy-v2','haiedu-assessment-policy-v3','haiedu-assessment-policy-v4','haiedu-assessment-policy-v5']){
   const html=assessmentRules({...policy,schemaVersion},skills);
   assert.match(html,/<details class="assessment-skill-rules"><summary>/);
   assert.doesNotMatch(html,/INTERNAL-|<img>|assessment-skill-rules" open/);
@@ -34,6 +34,11 @@ test('v2/v3/v4 and legacy skill requirements use governed names and retain every
  const absent=assessmentSkillRules({minimumCorrectBySkill:{unknown:0}},[]);
  assert.match(absent,/Հմտություն 1՝ 0/);assert.doesNotMatch(absent,/unknown|undefined/);
  assert.deepEqual(policy,original);
+});
+
+test('v5 exact numeric rules use configured point thresholds without claiming component partial credit',()=>{
+ const html=assessmentRules({...policy,schemaVersion:'haiedu-assessment-policy-v5',responseTypes:['exact_number'],minimumPercent:65});
+ assert.match(html,/առավելագույն միավորը 1 է/);assert.match(html,/65%/);assert.doesNotMatch(html,/ըստ ճիշտ լրացված մասերի բաժնի/);assert.ok(html.includes(assessmentScopeText));
 });
 
 test('display follows the saved pass decision even when rounded percentage looks sufficient',()=>{

@@ -96,6 +96,9 @@ export async function routeGovernedLearning({admin,studentId,token,request,opera
       return {status:500,body:{error:'hint_recording_failed'}};
     }
     // Never expose tenant/catalogue details or raw SQL errors.
+    const exactNumberError = ['invalid','empty','malformed','zero_denominator','too_long','too_many_digits']
+      .map(reason => `exact_number_response_${reason}`).find(value => message === value);
+    if (exactNumberError) return {status:400,body:{error:exactNumberError}};
     const code = ['chapter_diagnostic_required','skills_not_ready','mastery_check_not_allowed','chapter_review_not_available','assessment_policy_unconfigured','session_item_already_answered','answer_response_conflict','answer_result_unavailable','invalid_option_presentation_key','help_not_available_in_assessment','remediation_guide_missing','session_not_active','typed_fields_response_invalid','typed_fields_draft_conflict','arrangement_response_invalid','response_draft_conflict'].find(value=>message.includes(value));
     return {status:code ? 409 : 403,body:{error:code ?? 'learning_context_unavailable'}};
   }

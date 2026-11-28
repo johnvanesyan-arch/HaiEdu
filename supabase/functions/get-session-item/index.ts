@@ -108,6 +108,7 @@ async function itemPayload(admin: any, studentId: string, session: any, sessionI
     .eq("id", sessionItem.item_id)
     .single();
   if (itemError || !item) throw new Error(`item_load_failed:${itemError?.message ?? "missing"}`);
+  if (item.item_type === "exact_number") throw new Error("response_capability_requires_governed_policy");
 
   const { data: skill, error: skillError } = await admin
     .from("skills")
@@ -292,7 +293,8 @@ Deno.serve(async (req) => {
       .eq("skill_id", session.target_skill_id)
       .eq("status", "published");
     if (itemError || !candidatesData?.length) return json({ error: "no_item_for_skill", detail: itemError?.message ?? null }, 404);
-    const candidates = candidatesData as PracticeCandidate[];
+    const candidates = (candidatesData as PracticeCandidate[]).filter(item => item.item_type !== "exact_number");
+    if (!candidates.length) return json({error:"response_capability_requires_governed_policy"},409);
 
     let consecutiveWrong = 0;
     for (const row of answeredRows) {
@@ -359,6 +361,7 @@ Deno.serve(async (req) => {
       },
     });
   } catch (err) {
+    if (err instanceof Error && err.message === "response_capability_requires_governed_policy") return json({error:err.message},409);
     console.error("get-session-item fatal", err);
     return json({ error: "get_session_item_failed", detail: err instanceof Error ? err.message : String(err) }, 500);
   }

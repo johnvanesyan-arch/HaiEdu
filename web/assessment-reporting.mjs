@@ -21,7 +21,7 @@ export function assessmentSkillRules(policy, skills = []) {
   return minima ? `<details class="assessment-skill-rules"><summary>Ըստ հմտության պահանջները</summary><p>Ամբողջությամբ ճիշտ պատասխանների նվազագույն թիվը՝</p><ul>${minima}</ul></details>` : '';
 }
 export function assessmentRules(policy, skills = []) {
-  const points=['haiedu-assessment-policy-v3','haiedu-assessment-policy-v4'].includes(policy?.schemaVersion);
+  const points=['haiedu-assessment-policy-v3','haiedu-assessment-policy-v4','haiedu-assessment-policy-v5'].includes(policy?.schemaVersion);
   if (!points && policy?.schemaVersion !== 'haiedu-assessment-policy-v2') return '';
   if (!policy.questionCountBySkill) return '';
   const counts=policy.questionCountBySkill;

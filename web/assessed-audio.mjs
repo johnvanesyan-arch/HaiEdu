@@ -17,6 +17,7 @@ export function mountAssessedAudio({root,stimulus,invoke,context,isCurrent=()=>t
   for(const o of options??[])add(li,`${o.option_key?o.option_key+'. ':''}${o.content_hy}`);
   const d=q.responseDefinition;
   if(q.type==='typed_fields')for(const f of d.fields)add(li,f.label+' ______');
+  if(q.type==='exact_number')add(li,d.label+' ______');
   if(q.type==='matching'){for(const f of d.sources)add(li,f.label);add(li,d.targets.map(x=>x.label).join(' · '));}
   if(q.type==='ordering')for(const f of d.segments)add(li,f.label);
   questions.append(li);

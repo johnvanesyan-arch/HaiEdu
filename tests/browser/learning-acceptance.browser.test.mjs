@@ -8,18 +8,21 @@ import {chromium,expect} from '@playwright/test';
 import {verifyChapterIIPracticeGate,verifyChapterIIVisibleState} from '../../scripts/chapter-ii-pilot-read-acceptance.mjs';
 import {acceptanceFixture,answerBody,finishThroughAPI,href,id,selection} from '../fixtures/learning-acceptance.mjs';
 import {installTyped,configureTyped} from '../fixtures/typed-fields-db.mjs';
+import {installExactNumber,configureExactNumber} from '../fixtures/exact-number-db.mjs';
 import {installAnswerRecovery} from '../fixtures/answer-recovery-db.mjs';
 
 let browser;
 before(async()=>{browser=await chromium.launch({headless:true,...(process.env.WRITING_QA_CHROMIUM?{executablePath:process.env.WRITING_QA_CHROMIUM}:{})});});
 after(async()=>{await browser?.close();});
 
-async function fixture(t) {
+async function fixture(t,{studentSurface=false}={}) {
  const f=await acceptanceFixture();t.after(()=>f.close());
  // Keep the real production styles; the full-shell suite separately covers
  // cross-document navigation. Include the stylesheet normally inserted by the
  // omitted student shell. Application errors remain asserted in both.
- const html=(await readFile('web/course.html','utf8')).replace(/<script\b[\s\S]*?<\/script>/g,'').replace('</head>','<link rel="stylesheet" href="./responsive-qa.css"></head>').replace('</body>','<script type="module" src="./course-page.js"></script></body>');
+ let html=(await readFile('web/course.html','utf8')).replace(/<script\b[\s\S]*?<\/script>/g,'').replace('</head>','<link rel="stylesheet" href="./responsive-qa.css"></head>').replace('</body>','<script type="module" src="./course-page.js"></script></body>');
+ // The signed-in shell supplies these presentation hooks in production.
+ if(studentSurface)html=html.replace('<body ','<body class="amp-student-shell-active" data-haiedu-student ').replace('<html ','<html data-haiedu-student-root ');
  const server=createServer(async(req,res)=>{
   try{
    const url=new URL(req.url,'http://isolated.invalid');
@@ -39,7 +42,7 @@ async function fixture(t) {
  await context.addInitScript(({token,student})=>{
   window.__listeners=[];window.__client={auth:{getSession:async()=>({data:{session:{user:{id:student}}}}),onAuthStateChange:fn=>window.__listeners.push(fn)},functions:{invoke:async(name,{body})=>{
    const response=await fetch('/functions/v1/'+name,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body)});
-   const data=await response.json();return {data:response.ok?data:null,error:response.ok?null:data};
+   const data=await response.json();return {data:response.ok?data:null,error:response.ok?null:{...data,status:response.status}};
   }}};
  },{token:f.defaultToken,student:id(10)});
  await context.route('**/supabase-browser.bundle.mjs',route=>route.fulfill({contentType:'text/javascript',body:'export const createClient=()=>window.__client;'}));
@@ -143,6 +146,78 @@ test('v2 native player and history show the 10/2/4 scales and preserve mandatory
  await expect(historyScope.locator('[data-assessment-scope]')).toBeVisible();assert.match(await historyScope.innerText(),/ամբողջ դասընթացի ընդհանուր գնահատականը չէ/);
  await page.setViewportSize({width:375,height:812});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
  assert.deepEqual(errors,[]);assert.deepEqual(f.logs,[]);
+});
+
+test('exact numeric input keeps incomplete drafts and rejects invalid answers before an attempt through real Edge/SQL',async t=>{
+ const {f,page,origin,errors}=await fixture(t,{studentSurface:true});
+ await installV2(f.db);await installTyped(f.db);await installArrangement(f.db);await installExactNumber(f.db);await configureExactNumber(f.db);
+ await page.setViewportSize({width:390,height:844});await page.goto(origin+href(0,'diagnostic'));
+ const input=page.locator('[data-exact-number]'),submit=page.getByRole('button',{name:'Ուղարկել պատասխանը',exact:true});
+ await expect(input).toHaveAttribute('type','text');await expect(input).toHaveAttribute('inputmode','text');await expect(input).toHaveAccessibleName(/Պատասխան/);
+ for(const width of [390,768,1280])for(const size of [100,200]){
+  await page.setViewportSize({width,height:1000});
+  await page.evaluate(size=>document.documentElement.style.setProperty('font-size',`${size}%`,'important'),size);
+  const overflow=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(element=>{const box=element.getBoundingClientRect();return box.width&&box.right>innerWidth+1;}).map(element=>({tag:element.tagName,id:element.id,className:element.className,right:Math.round(element.getBoundingClientRect().right)})).slice(0,12));
+  if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){await mkdir(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR,{recursive:true});await page.locator('#learningPlayer').screenshot({path:`${process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR}/exact-number-${width}-${size}.png`});}
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`${width}px at ${size}% text: ${JSON.stringify(overflow)}`);
+  const box=await input.boundingBox();assert.ok(box.x>=0&&box.x+box.width<=width+1);
+ }
+ await page.setViewportSize({width:390,height:844});await page.evaluate(()=>document.documentElement.style.setProperty('font-size','100%','important'));
+ await input.focus();await page.keyboard.type('-');
+ await page.waitForFunction(()=>document.querySelector('[data-draft-status]')?.textContent==='Սևագիրը պահպանված է։');
+ await page.reload();await expect(input).toHaveValue('-');
+ assert.equal((await f.db.query('select count(*)::int n from attempts')).rows[0].n,0);
+ await input.fill('9'.repeat(161));
+ await expect(page.locator('#exactNumberError')).toContainText('չափազանց երկար');
+ await expect(input).toHaveValue('9'.repeat(161));assert.deepEqual(errors,[]);
+ for(const value of ['', '1/0','2^3','1 2','9'.repeat(129),'9'.repeat(161)]){
+  await input.fill(value);await submit.click();
+  await expect(input).toHaveValue(value);await expect(input).toHaveAttribute('aria-invalid','true');await expect(input).toBeFocused();
+  await expect(page.locator('#exactNumberError')).toContainText('փորձ չի օգտագործվել');
+  assert.equal((await f.db.query('select count(*)::int n from attempts')).rows[0].n,0);
+ }
+ assert.equal(f.calls.filter(x=>x.name==='submit-answer'&&!x.body.saveDraft).length,0);
+ // The plain keyboard admits minus and slash without a numeric coercion or truncation.
+ await input.fill('');await page.keyboard.type('-2/-4');await expect(input).not.toHaveAttribute('aria-invalid');
+ await page.evaluate(()=>{const form=document.querySelector('#learningPlayer form');form.requestSubmit();form.requestSubmit();});
+ await page.getByRole('button',{name:'Հաջորդը',exact:true}).waitFor();
+ const attempts=(await f.db.query('select response,score from attempts')).rows;assert.equal(attempts.length,1);assert.equal(attempts[0].response.value,'-2/-4');assert.equal(Number(attempts[0].score),1);
+ assert.doesNotMatch(await page.locator('[data-feedback]').innerText(),/1\/2|-2\/-4|ճիշտ պատասխանն է|Միավոր/);
+ await expect(page.locator('[data-feedback]')).toContainText('Պատասխանն ընդունված է');
+ assert.equal((await f.db.query('select count(*)::int n from learning_response_drafts')).rows[0].n,0);
+ assert.deepEqual(errors,[]);assert.deepEqual(f.logs,[]);
+});
+
+test('exact numeric server format rejection keeps text and allows a corrected answer once',async t=>{
+ const {f,page,origin,errors}=await fixture(t,{studentSurface:true});
+ await installV2(f.db);await installTyped(f.db);await installArrangement(f.db);await installExactNumber(f.db);await configureExactNumber(f.db);
+ let rejected=false;
+ await page.route('**/functions/v1/submit-answer',async route=>{
+  if(!rejected&&!route.request().postDataJSON().saveDraft){rejected=true;await route.fulfill({status:400,contentType:'application/json',body:JSON.stringify({error:'exact_number_response_malformed'})});}else await route.continue();
+ });
+ await page.goto(origin+href(0,'diagnostic'));const input=page.locator('[data-exact-number]');await input.fill('1/2');
+ await page.getByRole('button',{name:'Ուղարկել պատասխանը',exact:true}).click();await expect(page.locator('#exactNumberError')).toContainText('Ստուգեք թվի գրությունը');
+ await expect(input).toHaveValue('1/2');await expect(input).toBeEnabled();await expect(input).toBeFocused();
+ assert.equal((await f.db.query('select count(*)::int n from attempts')).rows[0].n,0);
+ await input.fill('2/4');await page.getByRole('button',{name:'Ուղարկել պատասխանը',exact:true}).click();await page.getByRole('button',{name:'Հաջորդը',exact:true}).waitFor();
+ assert.equal((await f.db.query('select count(*)::int n from attempts')).rows[0].n,1);assert.deepEqual(errors,[]);
+});
+
+test('exact numeric uncertain retry preserves the immutable answer and creates one attempt',async t=>{
+ const {f,page,origin,errors}=await fixture(t,{studentSurface:true});
+ await installV2(f.db);await installTyped(f.db);await installArrangement(f.db);await installExactNumber(f.db);await configureExactNumber(f.db);
+ let dropped=false;
+ await page.route('**/functions/v1/submit-answer',async route=>{
+  const response=await route.fetch();
+  if(!dropped&&!route.request().postDataJSON().saveDraft&&response.ok()){dropped=true;await route.abort('failed');}else await route.fulfill({response});
+ });
+ await page.goto(origin+href(0,'diagnostic'));const input=page.locator('[data-exact-number]');await input.fill('-2/-4');
+ await page.getByRole('button',{name:'Ուղարկել պատասխանը',exact:true}).click();
+ await expect(page.locator('[data-feedback]')).toContainText('գրանցումը դեռ հաստատված չէ');await expect(input).toBeDisabled();await expect(input).toHaveValue('-2/-4');
+ assert.equal((await f.db.query('select count(*)::int n from attempts')).rows[0].n,1);
+ await page.getByRole('button',{name:'Կրկին փորձել',exact:true}).click();await page.getByRole('button',{name:'Հաջորդը',exact:true}).waitFor();
+ const writes=f.calls.filter(call=>call.name==='submit-answer'&&!call.body.saveDraft);assert.equal(writes.length,2);assert.deepEqual(writes[0].body,writes[1].body);
+ assert.equal((await f.db.query('select count(*)::int n from attempts')).rows[0].n,1);assert.deepEqual(errors,[]);
 });
 
 test('typed fields save and resume through real Edge/SQL, submit once, and report partial points on mobile',async t=>{

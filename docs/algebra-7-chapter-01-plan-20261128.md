@@ -1,5 +1,7 @@
 # Algebra 7 Chapter 1: source and grading plan
 
+**Later local implementation:** the owner authorized the capability and content work after this preparation. See the [28 November delivery](algebra-7-chapter-01-delivery-20261128.md); the preparation decisions below remain the scope reference.
+
 28 November 2026. **Preparation complete; implementation, bank acceptance and release pending.** John supplied the textbook and authorized the first-chapter curriculum/answer-format preparation. This record does not authorize production writes or establish subject-expert acceptance, learner usability acceptance, or Mathematics MVP completion.
 
 The eight textbook lessons on printed pages 10–37 can form the first Algebra slice. They span parts of two current official themes. They are not the whole first official theme, the complete Algebra course, or the separate Geometry course. Existing Mathematics navigation fixtures remain non-normative and must not be promoted as this curriculum.

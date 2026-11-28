@@ -26,6 +26,15 @@
       "afterCatalogueSha256": "8aa0464d611eb4edc24dc3e3440d7c98ca307582571e4b6157bb5d71ee2080f2",
       "requiredData": [],
       "dataPolicy": "preserve-existing-rows"
+    },
+    {
+      "id": "20261128130813_exact_number",
+      "file": "supabase/updates/sql/20261128130813_exact_number.sql",
+      "sha256": "014bfd009ba75b68500ffa999e587f384f62710b1b2260005096eca401b5305b",
+      "beforeCatalogueSha256": "8aa0464d611eb4edc24dc3e3440d7c98ca307582571e4b6157bb5d71ee2080f2",
+      "afterCatalogueSha256": "6055705c79f7cc9fb0b1cb961b37e74c6dbf10cad1120a719c7ca0be33a95af2",
+      "requiredData": [],
+      "dataPolicy": "preserve-existing-rows"
     }
   ]
 }

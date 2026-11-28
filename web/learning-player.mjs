@@ -5,12 +5,13 @@ import { escapeHtml as esc } from './learning-navigation.mjs';
 import { renderLearningStimulus } from './learning-stimulus.mjs';
 import {decodeLearningAudio} from './learning-audio.mjs';
 import {typedFieldsMarkup,collectTypedResponse} from './typed-fields-ui.mjs';
+import {exactNumberMarkup,collectExactNumberResponse,showExactNumberError,clearExactNumberError} from './exact-number-ui.mjs';
 import {arrangementMarkup,collectArrangementResponse,bindArrangement} from './arrangement-ui.mjs';
 import {invokeLearnerFunction,createAnswerRequest,showAnswerRecovery,clearAnswerRecovery} from './answer-response-recovery.mjs';
 import {focusHint,hintConflictMessage,hintRefreshLabel,invokeForHint} from './remediation-request.mjs';
 import {captureFocusHandoff} from './keyboard-focus.mjs';
-const draftable=type=>['typed_fields','matching','ordering'].includes(type);
-const collectResponse=(root,item)=>item.type==='typed_fields'?collectTypedResponse(root,item.responseDefinition):collectArrangementResponse(root,item.type,item.responseDefinition);
+const draftable=type=>['typed_fields','exact_number','matching','ordering'].includes(type);
+const collectResponse=(root,item)=>item.type==='exact_number'?collectExactNumberResponse(root,item.responseDefinition,{draft:true}):item.type==='typed_fields'?collectTypedResponse(root,item.responseDefinition):collectArrangementResponse(root,item.type,item.responseDefinition);
 // Server-owned counts, option presentation, scoring, help and original bound policy.
 export function mountLearningPlayer({root,supabase,context,skills=[],mode,targetSkillId,isCurrent,onComplete}) {
   let live=true, busy=false, session, current, started, serial=0, policy, saveTimer,disposeStimulus;
@@ -43,9 +44,9 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
     current=data;started=performance.now();
     data.hintLevel=Number(data.remediation?.hintLevelUsed??0);
     const type=data.item.type;
-    if(!['single_choice','true_false','typed_fields','matching','ordering'].includes(type))throw new Error('Այս հարցի պատասխանման ձևը դեռ չի աջակցվում։');
+    if(!['single_choice','true_false','typed_fields','exact_number','matching','ordering'].includes(type))throw new Error('Այս հարցի պատասխանման ձևը դեռ չի աջակցվում։');
     const options=type==='true_false'?[{option_key:'true',content_hy:'Ճիշտ'},{option_key:'false',content_hy:'Սխալ'}]:data.item.options;
-    const controls=type==='typed_fields'?typedFieldsMarkup(data.item.responseDefinition,data.responseDraft):['matching','ordering'].includes(type)?arrangementMarkup(type,data.item.responseDefinition,data.responseDraft):options.map(o=>`<label class="option"><input type="radio" name="answer" value="${esc(o.option_key)}" required> ${esc(o.content_hy)}</label>`).join('');
+    const controls=type==='exact_number'?exactNumberMarkup(data.item.responseDefinition,data.responseDraft):type==='typed_fields'?typedFieldsMarkup(data.item.responseDefinition,data.responseDraft):['matching','ordering'].includes(type)?arrangementMarkup(type,data.item.responseDefinition,data.responseDraft):options.map(o=>`<label class="option"><input type="radio" name="answer" value="${esc(o.option_key)}" required> ${esc(o.content_hy)}</label>`).join('');
     root.innerHTML=`<section class="card student-task-card"><details class="student-rule-details"${Number(data.session.position)>1?'':' open'}><summary>Աշխատանքի կանոնները</summary><p>Սեսիայի սկզբնական կանոններ՝ ${policy.plannedQuestionCount} հարց${policy.minimumPercent == null ? "" : ` · անցողիկ շեմ՝ ${policy.minimumPercent}%`}${policy.hintsAllowed ? " · օգնությունը հասանելի է" : " · առանց օգնության"}</p>${assessmentRules(policy,skills)}</details>${data.skill?.nameHy?`<p class="learning-skill">${esc(data.skill.nameHy)}</p>`:''}<h2 tabindex="-1">Հարց ${data.session.position}/${data.session.total}</h2>${Number(data.session.total)>0&&Number(data.session.position)>0?`<span class="learning-progress" aria-hidden="true"><span style="width:${Math.min(100,Math.round(Number(data.session.position)/Number(data.session.total)*100))}%"></span></span>`:''}<p>${esc(data.item.promptHy)}</p>${data.item.taskSet?`<p data-task-set>${esc(data.item.taskSet.title)} · Հարց ${esc(data.item.taskSet.position)}/${esc(data.item.taskSet.total)}՝ այս նյութի վերաբերյալ</p>`:''}<div id="governedStimulus"></div><form><fieldset><legend class="sr-only">Ձեր պատասխանը</legend>${controls}</fieldset><p data-draft-status role="status"></p><button type="submit">Ուղարկել պատասխանը</button></form><div data-feedback role="status"></div>${data.remediation.available?`<section id="governedHelp" data-help-content tabindex="-1" aria-labelledby="governedHelpTitle" hidden></section><button type="button" data-help aria-controls="governedHelp"${data.hintLevel>=3?' disabled':''}>Օգնություն</button>`:''}<div data-next></div></section>`;
     data.audioReady=data.item.stimulus?.kind!=='audio';
     disposeStimulus=renderLearningStimulus(root.querySelector('#governedStimulus'),data.item.stimulus,{
@@ -56,11 +57,11 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
     if(['matching','ordering'].includes(type))bindArrangement(root.querySelector('[data-arrangement]'),type,data.item.responseDefinition);
     if(draftable(type))data.savedSignature=JSON.stringify(collectResponse(root,data.item));
     root.querySelector('form').addEventListener('submit',event=>{event.preventDefault();void answer();});
-    if(draftable(type))root.querySelector('form').addEventListener('input',()=>{clearTimeout(saveTimer);root.querySelector('[data-draft-status]').textContent='Կան չպահպանված փոփոխություններ։';saveTimer=setTimeout(()=>{saveDraft(data).catch(fail);},600);});
+    if(draftable(type))root.querySelector('form').addEventListener('input',()=>{if(type==='exact_number')clearExactNumberError(root);clearTimeout(saveTimer);root.querySelector('[data-draft-status]').textContent='Կան չպահպանված փոփոխություններ։';saveTimer=setTimeout(()=>{saveDraft(data).catch(error=>{if(valid()&&current===data&&type==='exact_number'&&error.message?.startsWith('exact_number_response_'))showExactNumberError(root,error,{focus:false});else fail(error);});},600);});
     root.querySelector('[data-help]')?.addEventListener('click',()=>void help());
     focusHandoff?.move(root.querySelector('h2'));
   }
-  function saveDraft(item) {
+  async function saveDraft(item) {
     clearTimeout(saveTimer);
     const response=collectResponse(root,item.item),signature=JSON.stringify(response);
     item.saveQueue=(item.saveQueue??Promise.resolve()).catch(()=>{}).then(async()=>{
@@ -78,6 +79,10 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
     const value=root.querySelector('input[name="answer"]:checked')?.value;
     const typed=draftable(current.item.type);
     if(!typed&&!value)return;
+    if(current.item.type==='exact_number'&&!current.answerRequest){
+      try{collectExactNumberResponse(root,current.item.responseDefinition);}catch(error){showExactNumberError(root,error);return;}
+      clearExactNumberError(root);
+    }
     const form=root.querySelector('form'),focusHandoff=captureFocusHandoff(form);
     busy=true;const item=current;form.dataset.answerSubmitting='true';root.querySelector('button[type="submit"]').disabled=true;root.querySelector('fieldset').disabled=true;
     try {
@@ -90,6 +95,9 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
       if(!valid() || current!==item)return;
       if(stale)return;
       if(error){
+        if(item.item.type==='exact_number'&&!request.uncertain&&error.code?.startsWith('exact_number_response_')){
+          item.answerRequest=null;clearAnswerRecovery(form);root.querySelector('fieldset').disabled=false;root.querySelector('button[type="submit"]').disabled=!item.audioReady;showExactNumberError(root,error);return;
+        }
         const locked=showAnswerRecovery(form,root.querySelector('[data-feedback]'),request,{error});
         if(!locked)item.answerRequest=null;
         if(root.querySelector('[data-help]'))root.querySelector('[data-help]').disabled=locked||(!item.refreshHint&&item.hintLevel>=3);
@@ -109,8 +117,9 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
       disposeStimulus?.();disposeStimulus=null;
       const feedback=root.querySelector('[data-feedback]');
       // Outcome colour only; the wording and grading data are unchanged.
-      feedback.dataset.outcome=data.revealCorrect===false?'accepted':typed?(data.grading.correctComponents>=data.grading.requiredComponents?'correct':data.grading.correctComponents>0?'partial':'incorrect'):data.grading?.correct?'correct':'incorrect';
-      feedback.textContent=data.revealCorrect===false?'Պատասխանն ընդունված է։ Արդյունքները կտեսնեք ավարտից հետո։':typed?`${item.item.type==='matching'?'Ճիշտ համապատասխանեցումներ':item.item.type==='ordering'?'Ճիշտ հերթականություն':'Ճիշտ լրացված դաշտեր'}՝ ${data.grading.correctComponents}/${data.grading.requiredComponents}։ Միավոր՝ ${Number(data.grading.score.toFixed(2))}/1։`:data.grading?.correct?'Ճիշտ պատասխան։':'Պատասխանը սխալ է։';
+      const components=typed&&item.item.type!=='exact_number';
+      feedback.dataset.outcome=data.revealCorrect===false?'accepted':components?(data.grading.correctComponents>=data.grading.requiredComponents?'correct':data.grading.correctComponents>0?'partial':'incorrect'):data.grading?.correct?'correct':'incorrect';
+      feedback.textContent=data.revealCorrect===false?'Պատասխանն ընդունված է։ Արդյունքները կտեսնեք ավարտից հետո։':components?`${item.item.type==='matching'?'Ճիշտ համապատասխանեցումներ':item.item.type==='ordering'?'Ճիշտ հերթականություն':'Ճիշտ լրացված դաշտեր'}՝ ${data.grading.correctComponents}/${data.grading.requiredComponents}։ Միավոր՝ ${Number(data.grading.score.toFixed(2))}/1։`:data.grading?.correct?'Ճիշտ պատասխան։':'Պատասխանը սխալ է։';
       const next=document.createElement('button');next.type='button';next.textContent='Հաջորդը';next.onclick=()=>{
         if(busy)return;
         const nextFocus=captureFocusHandoff(root);busy=true;
