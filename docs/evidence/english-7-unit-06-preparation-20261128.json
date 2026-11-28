@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "haiedu-unit6-preparation-evidence-v1",
+  "date": "2026-11-28",
+  "baseCommit": "ae26a402f9ecbe8d2073e98716b0237f51be5f03",
+  "status": "draft; protected-bank comparison and responsive layout approval pending",
+  "ownerDirection": "start with unit 6",
+  "productionTouched": false,
+  "localChecks": {
+    "itemQa": 94,
+    "coreGraderChoiceCases": 376,
+    "actualSqlMaterialQa": 11,
+    "unrelatedTablePreservationChecks": 152,
+    "realLocalAuthApi": true,
+    "writing": {
+      "passed": true,
+      "taskKey": "ENG7-U06-W01",
+      "submissions": 2,
+      "maximumPoints": 12
+    },
+    "normalRoleSchoolAuthDenials": true,
+    "wholeUnitMasteryAndReviewConfigured": false,
+    "audioRows": 0,
+    "typedItems": 0,
+    "limitation": "Reading Practice completed immediately because the all-correct Diagnostic already made reading secure under unchanged parameters; exact passages were exercised in the Diagnostic. The retry reused that baseline."
+  },
+  "automatedReview": {
+    "items": 94,
+    "answerKeysReviewed": 94,
+    "distractorsReviewed": 282,
+    "readingSources": 8,
+    "guides": 10,
+    "writingTasks": 1,
+    "definiteWrongKeysFound": 0,
+    "definiteSecondCorrectChoicesFoundUnderStatedConstraints": 0,
+    "unresolvedContentFindings": 0,
+    "rawStructuralErrors": 0,
+    "normalizationErrors": 0,
+    "nonreadingDiagnosticFreshnessReviews": 24,
+    "readingDiagnosticFreshnessReviews": 12,
+    "contentFindingLimit": "No defect found in bounded automated review is not a guarantee or approval."
+  },
+  "nativeLayout": {
+    "method": "Native Chromium with unchanged real page/module/CSS source and mocked NEW Unit6 data; not a connected browser/backend acceptance run",
+    "summary": {
+      "cases": 12,
+      "geometryPassed": 12,
+      "errorCases": [],
+      "externalRequests": 0,
+      "unsupportedRequests": 0,
+      "rawCenterHitDiagnosticPassed": 4,
+      "keyboardReachPassed": 12,
+      "essentialControlAppearances": 96,
+      "visibleFocusAppearances": 96,
+      "pointerCenterConclusion": "Unconfirmed harness limitation; not classified as a product failure. Initial focus setup/smooth scrolling produced offscreen diagnostics, while several settled centers hit mobile navigation. No dedicated pointer or occlusion follow-up was run."
+    },
+    "readabilityFinding": {
+      "width": 390,
+      "textScale": "200%",
+      "guideTextWidthPx": 126.81,
+      "guideTextFontPx": 32,
+      "writingRubricWidthPx": 133.2,
+      "proposedFix": "Reduce nested guide/rubric padding and list indentation at narrow/enlarged-text layouts",
+      "ownerApproval": "pending"
+    },
+    "notCovered": [
+      "Real signed-in Auth/DB/Edge or RLS and release gates",
+      "Teacher assignment, save, submit, teacher grading, feedback and recovery journeys",
+      "Browser zoom, operating-system font scaling, Safari, Firefox and assistive-technology testing",
+      "Human owner usability acceptance or independent language/SME validation",
+      "Any older protected question bank or older cached payload"
+    ]
+  },
+  "comparison": {
+    "earlierBankMetadataQuestions": 834,
+    "earlierImmutableVersionHashes": 1026,
+    "earlierSemanticComparisonsCompleted": 0,
+    "withinCandidatePairs": 4371,
+    "status": "blocked by automatic approval review; explicit protected-bank access authorization required",
+    "noWorkaroundUsed": true,
+    "completeEarlierProtectedCorpusRead": false,
+    "scopeNote": "Existing Unit1/3 sample structures were inspected before the live Unit4/5 protected-content read was rejected. No complete earlier-bank semantic comparison was performed; no further protected content was accessed after that rejection."
+  },
+  "recordingScripts": {
+    "scope": "Four familiar Practice scripts only",
+    "spokenWords": 484,
+    "recordingsCreated": 0,
+    "zipSha256": "e9cd293a75591dec5d0920079d3b733f2dd8e281b118340373bcbceb7b4c07db"
+  },
+  "cleanup": {
+    "passed": true,
+    "runnerCleanupPassed": true,
+    "ownedContainersRemaining": 0,
+    "ownedGatewaysRemaining": 0,
+    "privateEvidencePreserved": true,
+    "productionTouched": false
+  },
+  "privateReceiptSha256": {
+    "unit6-authoring.json": "0f4e63975ab649d5f2e7685069f53005b36eb9ffa5f6a013eee3ed805a1a05b4",
+    "source-audit.json": "4abc106e78df0faaa51ffadc04f8728750ecabea151e3b405bcfc5de6a0d5505",
+    "independent-final-review.json": "a01f10bd2ee24f953936414d7bfeb87f49ff27390b438519ddfbc3d7756ed115",
+    "qa-results.json": "9a9032217c2db2d62b5d7d6e4240301376cd856b4363ceead091f93faf78354e",
+    "local-api-results.json": "e6857e03b8ede63af91b6e5a7ed5ecde4f16908384035ed611aaa65d67915083",
+    "owned-cleanup-verification.json": "fea170e31ece343b296803b3ee30626cc725ff839224121eb5ee237a48790e8b"
+  },
+  "productionQa": "not run (paused by owner)",
+  "ownerBankMaterialPolicyAcceptance": "pending",
+  "independentSmeApprovalClaimed": false,
+  "learnerRelease": false
+}

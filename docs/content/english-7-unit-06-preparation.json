@@ -1,0 +1,877 @@
+{
+  "schemaVersion": "haiedu-unit6-draft-manifest-v1",
+  "unit": "ENG7-U06",
+  "date": "2026-11-28",
+  "bankSha256": "94e0d0f0c732fbb4b22704199d75f8289f41789748da771743ec2482a1340a45",
+  "sourceSha256": "bf91943c71f184fcacf6212ec610cba8ea43f4058fb056a3313c478c5c87236e",
+  "materialsSha256": "daa175746b7d27cb83ce63511f0c9fc37419a6715babf42d07bbd9bb44e0d051",
+  "questions": [
+    {
+      "code": "ENG7-U06-P-S01-01",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S01",
+      "sha256": "85e479506b5b22a17e1afcd525759404b7fcf481d2708469659a575530e935a0"
+    },
+    {
+      "code": "ENG7-U06-P-S01-02",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S01",
+      "sha256": "9705f847b2d7c2e58212e43441b8a219537dd55247692f3599d7ab59b89e0d24"
+    },
+    {
+      "code": "ENG7-U06-P-S01-03",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S01",
+      "sha256": "0566719c86f031b3c668c0cee8791d5555209b94a1889f185dcfa5e1a8a8db8a"
+    },
+    {
+      "code": "ENG7-U06-P-S01-04",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S01",
+      "sha256": "3f94285814f712fc4f62ac4ea16dbd71b94432a39ef2a065c4c924de594b2428"
+    },
+    {
+      "code": "ENG7-U06-P-S01-05",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S01",
+      "sha256": "43d1aa8b1bcfc8522ac9fa2da282e2f4a482a0b2d2b85280f763a5ca9437c2d8"
+    },
+    {
+      "code": "ENG7-U06-P-S01-06",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S01",
+      "sha256": "d9fec31d80d2507e0cb3232e5e964721995ecb02bdc4ff313214f05dbae1aaae"
+    },
+    {
+      "code": "ENG7-U06-P-S01-07",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S01",
+      "sha256": "3a2db45c8d4f3992fe5402257008f8c0e9dd4196656bd32aaaf4cf6a1084d4e9"
+    },
+    {
+      "code": "ENG7-U06-P-S01-08",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S01",
+      "sha256": "031bb442cee6e198c38efb127081ee6b69f4777af21b00cc644d343f8a3c3048"
+    },
+    {
+      "code": "ENG7-U06-P-S02-01",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S02",
+      "sha256": "54105734935db95e78081acc7fb8dc0d2019612d48da7df118fef54d7a37a2cf"
+    },
+    {
+      "code": "ENG7-U06-P-S02-02",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S02",
+      "sha256": "467bc172690b1698f3e0c297f4226e6fce5602bb4e70dacbb512279d649c24ad"
+    },
+    {
+      "code": "ENG7-U06-P-S02-03",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S02",
+      "sha256": "6aefe31768c31f223ef6ce46176891752460b20cbff00af36eb3fd19195f4a5c"
+    },
+    {
+      "code": "ENG7-U06-P-S02-04",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S02",
+      "sha256": "38e86cd19ad75fa06790c26364406bbfbdae839cf078ba65655911f4b18972e0"
+    },
+    {
+      "code": "ENG7-U06-P-S02-05",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S02",
+      "sha256": "875f82ccf99ee94217752e424457e48dd1518883cbefcc40d4b0d4b50b6e8aef"
+    },
+    {
+      "code": "ENG7-U06-P-S02-06",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S02",
+      "sha256": "3578a0b7c24aa3476a720770f62d2777b46108462ef226c615a3afaa9b0dae13"
+    },
+    {
+      "code": "ENG7-U06-P-S02-07",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S02",
+      "sha256": "843a696f34cfb18cfcfc05166b147c04017bf997bccdb47fab117b28967bfdb7"
+    },
+    {
+      "code": "ENG7-U06-P-S02-08",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S02",
+      "sha256": "85e2209930ee8503f26ac038efabd22da376d7270f002a56cf6f15d3523dbe9d"
+    },
+    {
+      "code": "ENG7-U06-P-R01-01",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S03",
+      "sha256": "18dc90f5dbee7903f45a7d9f13f82162bc40aa3d1db6ba046ca58164c5af9329"
+    },
+    {
+      "code": "ENG7-U06-P-R01-02",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S03",
+      "sha256": "96d7f9fca11838d7df49ace88feaba1d554843dd5d506fa5030a46231427e207"
+    },
+    {
+      "code": "ENG7-U06-P-R01-03",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S03",
+      "sha256": "68250e35bb17cc3fb2cb55a79fe1e54dbf41a7f54b5416f945995d783dd4ee52"
+    },
+    {
+      "code": "ENG7-U06-P-R02-01",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S03",
+      "sha256": "29150ea2f03bf1ee3978c65d590a2444b0f3e32ab4e1e0f03aec3b18c3aa75ae"
+    },
+    {
+      "code": "ENG7-U06-P-R02-02",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S03",
+      "sha256": "c5144412b01e8bff0330715590bfc15ed91c5cbbfeffa9db7e0d4783bae0e6d8"
+    },
+    {
+      "code": "ENG7-U06-P-R02-03",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S03",
+      "sha256": "e0640a086206704f0f4ae8bfc0cbb97b9277b4e42e254a554720883a41a545ce"
+    },
+    {
+      "code": "ENG7-U06-P-R03-01",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S03",
+      "sha256": "104abba358288b76d3ea0d4e7346a49c1979d2876950c2a3bb07eaae51f4760d"
+    },
+    {
+      "code": "ENG7-U06-P-R03-02",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S03",
+      "sha256": "6af984287b07e01b492e7204e4e5d156364e30528c766763ca4e1452cf445738"
+    },
+    {
+      "code": "ENG7-U06-P-R03-03",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S03",
+      "sha256": "26f2e8b25879fa7cde9453a11a6a5d60c05e5a5e4658c4a7aa9973d8a7ad5b5e"
+    },
+    {
+      "code": "ENG7-U06-P-R04-01",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S03",
+      "sha256": "fb36bcfa6f7f38ed33e94deaa7e4006382a2f5fbe5507d25a41d7f3ee28eb94f"
+    },
+    {
+      "code": "ENG7-U06-P-R04-02",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S03",
+      "sha256": "a740ee21e910f466a5fdb0fcdbc79ec5b2056ebd1d22e6ae6ce08198c033e1ab"
+    },
+    {
+      "code": "ENG7-U06-P-R04-03",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S03",
+      "sha256": "dee978fef1afea3c7177b73871ce358b173f9a12879b70837ad33aed64359bf1"
+    },
+    {
+      "code": "ENG7-U06-P-S04-01",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S04",
+      "sha256": "96a60735a59f23ba85c01e99f9e312649f0efe4082340974bafcceab3c3562a4"
+    },
+    {
+      "code": "ENG7-U06-P-S04-02",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S04",
+      "sha256": "71f0446ca2ee7c47d84fe6a74b4f47b796fa4b9a6f5a915b4c0d19b51226a20e"
+    },
+    {
+      "code": "ENG7-U06-P-S04-03",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S04",
+      "sha256": "9daecbed164f6bc1a507688458b4010dea29246dfef2226382f6db5ddb0788c8"
+    },
+    {
+      "code": "ENG7-U06-P-S04-04",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S04",
+      "sha256": "57b29cb4e96aeb3914b80eb6133c91c9e41255a3f0e3a8542a82be817edf4dc9"
+    },
+    {
+      "code": "ENG7-U06-P-S04-05",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S04",
+      "sha256": "744691903e22b37ae67f1cbc7d610472b2f2ebf564e80dc9dafea0c7c56dbc8c"
+    },
+    {
+      "code": "ENG7-U06-P-S04-06",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S04",
+      "sha256": "807638e891355a1e58a2fa1fdc66ddcfa055561c7937aaa03a0304b15c505be6"
+    },
+    {
+      "code": "ENG7-U06-P-S04-07",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S04",
+      "sha256": "71bf44ebe4b7dd5bd0e2fbb889a53c55533274b8ffa07a54db5f331c311c265e"
+    },
+    {
+      "code": "ENG7-U06-P-S04-08",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S04",
+      "sha256": "aefef40852138e2de6464304361d32518df4200e352b223d20e8d83f92eaa45c"
+    },
+    {
+      "code": "ENG7-U06-P-S05-01",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S05",
+      "sha256": "36f67d07583cd01a539784f4ff21be89de08c22fad7eb7782cd1fb467549ef21"
+    },
+    {
+      "code": "ENG7-U06-P-S05-02",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S05",
+      "sha256": "29f1a8498245b10adaa9035107c80e1e7cee40a4ba6a8e1e76a4567fa159bdae"
+    },
+    {
+      "code": "ENG7-U06-P-S05-03",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S05",
+      "sha256": "cc4ec591a8715754a1a327ed242244e80be9e59d8578a178a1e68b798ca3e79d"
+    },
+    {
+      "code": "ENG7-U06-P-S05-04",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S05",
+      "sha256": "131a4dedd1164fbcd2be5789624857130f19032bb80c2b9547be76b4bac1bed4"
+    },
+    {
+      "code": "ENG7-U06-P-S05-05",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S05",
+      "sha256": "07140df6f9bd5ee7b364f69bd5ceab1974859b8f0a5de8eace0cb62471aa8fb8"
+    },
+    {
+      "code": "ENG7-U06-P-S05-06",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S05",
+      "sha256": "8c7994369da11bd8557bacdd482eda5f167d565385b5289a6cb5002f6b5e0db2"
+    },
+    {
+      "code": "ENG7-U06-P-S05-07",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S05",
+      "sha256": "49419c6ff28d317b4b95839f2e093626042ff392338bb9dfc089994c71ea41d8"
+    },
+    {
+      "code": "ENG7-U06-P-S05-08",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S05",
+      "sha256": "7474207f0fada58269b929dfff65f9063170f7f948a7b6c20a21106228869c56"
+    },
+    {
+      "code": "ENG7-U06-P-S06-01",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S06",
+      "sha256": "87f17209f7e3192252438933d746539513227d37325e454eb26003bf1bebda1a"
+    },
+    {
+      "code": "ENG7-U06-P-S06-02",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S06",
+      "sha256": "5ec38466f45fc95dabe69892ae22f3af83f12ca8ffb12200e7019b428dfe7c94"
+    },
+    {
+      "code": "ENG7-U06-P-S06-03",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S06",
+      "sha256": "607c55ba96e4590bf81ca591945e928adc1b74efda6eed238480dad08fa2c345"
+    },
+    {
+      "code": "ENG7-U06-P-S06-04",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S06",
+      "sha256": "81f0356efafa37852fd1671a685d7c6a258683f47b1670d7e742015b2d0ec69c"
+    },
+    {
+      "code": "ENG7-U06-P-S06-05",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S06",
+      "sha256": "d17b02fccf572eac50699108802b37e6c7a986710f1e05ccb3e5d9a551131418"
+    },
+    {
+      "code": "ENG7-U06-P-S06-06",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S06",
+      "sha256": "4b0a6c15ac99c79971aef87a3d94e3e83f660e89dae1e5dee69b611fd683b88d"
+    },
+    {
+      "code": "ENG7-U06-P-S06-07",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S06",
+      "sha256": "7b5fc8aee89fec13001af2ab7d7548a9095b128c2aec25fb8c6e9ddf52c31f7e"
+    },
+    {
+      "code": "ENG7-U06-P-S06-08",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S06",
+      "sha256": "25735794392085ce31838170b669b410703208d9b90caca278ba2fab768dd353"
+    },
+    {
+      "code": "ENG7-U06-P-S07-01",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S07",
+      "sha256": "c8464619f41c1a498886cdae460932ecc09e8fa09bef4505553458fc41c0b837"
+    },
+    {
+      "code": "ENG7-U06-P-S07-02",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S07",
+      "sha256": "0c8c8e56b71ceea3c19d458a310316d5ee8882a9caa758405e5750997d1be3ff"
+    },
+    {
+      "code": "ENG7-U06-P-S07-03",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S07",
+      "sha256": "d84797b153c7e8c6883ba23a65183340e04d1bb68827e09f6d1b64ca9082f550"
+    },
+    {
+      "code": "ENG7-U06-P-S07-04",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S07",
+      "sha256": "97a89c23966c627294d5601a0534c33205fe7e695a99a1fa323392a31828debb"
+    },
+    {
+      "code": "ENG7-U06-P-S07-05",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S07",
+      "sha256": "63be359a121b24e76840a584bf725f45431b075f599b2e27cc2e67093904142c"
+    },
+    {
+      "code": "ENG7-U06-P-S07-06",
+      "version": 1,
+      "purpose": "practice",
+      "form": null,
+      "skill": "ENG7-U06-S07",
+      "sha256": "e988709c44461ceffcacd8a5d24459fc99b00b902d4f599850a54361b85d2109"
+    },
+    {
+      "code": "ENG7-U06-DA-S01-01",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S01",
+      "sha256": "7a0654017b853aa810af6cf38ca771ae5068e01fda13c8b0236d503700387093"
+    },
+    {
+      "code": "ENG7-U06-DA-S01-02",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S01",
+      "sha256": "b6ca0d979bc3365e80d8e6cba125f48c14246474a1e29d37e49fff2a3308f3af"
+    },
+    {
+      "code": "ENG7-U06-DA-S02-01",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S02",
+      "sha256": "0704544e24a668c62fa6cb2486deb4eb85a4eb77de94672d5a30a87023a1c2f2"
+    },
+    {
+      "code": "ENG7-U06-DA-S02-02",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S02",
+      "sha256": "467f0a718f90c4bc304c7ce11fe6dda81bef46efa8a13358976eac15c02a4ab1"
+    },
+    {
+      "code": "ENG7-U06-DA-R01-01",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S03",
+      "sha256": "0d5b3b9ccf8252932c12de24cceb64014f9497f6f1540445cef4dae3cc2b3df4"
+    },
+    {
+      "code": "ENG7-U06-DA-R01-02",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S03",
+      "sha256": "9e5338e33b9f9cceb21e626101e51c8607af3cbf91fcb2ea5ad4b3b2a523f70e"
+    },
+    {
+      "code": "ENG7-U06-DA-R01-03",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S03",
+      "sha256": "baa82a79064004b7709e2ab785d8752f4d9ee07977d2f3955608052794f9111d"
+    },
+    {
+      "code": "ENG7-U06-DA-R02-01",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S03",
+      "sha256": "27aa641ce441592b140af7983a85c694861e17213ea5703b316004f83885b5d0"
+    },
+    {
+      "code": "ENG7-U06-DA-R02-02",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S03",
+      "sha256": "afec12513da4705f94fa70d0ab81ace7fe1ab03bb91daefdaa0a345c44abf2d0"
+    },
+    {
+      "code": "ENG7-U06-DA-R02-03",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S03",
+      "sha256": "06d14e32d1e1c796f023cbb96927854b9c37af52dddd6ba259f150c39f3fc41e"
+    },
+    {
+      "code": "ENG7-U06-DA-S04-01",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S04",
+      "sha256": "f7790d83abe3947f20f81fa65c5cad720a871cdb54f44f8bc56a6c93ce9e7851"
+    },
+    {
+      "code": "ENG7-U06-DA-S04-02",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S04",
+      "sha256": "8e6cf5dee6cf3a27db3c4b6cb62af83876c2ac320ac4d0359f7a8a02c38c1a5f"
+    },
+    {
+      "code": "ENG7-U06-DA-S04-03",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S04",
+      "sha256": "b62e7074494b8cf2e0e1b48ea3f7279eba3ee3b12daf2932771b8c7cacfe474c"
+    },
+    {
+      "code": "ENG7-U06-DA-S05-01",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S05",
+      "sha256": "05e4d34cdc674e3e7fa2a268cdff60f151c325beb24701b9c3d5286f2f60e2b5"
+    },
+    {
+      "code": "ENG7-U06-DA-S05-02",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S05",
+      "sha256": "8854f88c10cf399a77657560197fd0d5c652ba9753e908755381053271a890b8"
+    },
+    {
+      "code": "ENG7-U06-DA-S05-03",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S05",
+      "sha256": "cf87fd5de0d183ed7ee21ce25dfe86f985aeb3f064bd6ae69e5fc801471f3887"
+    },
+    {
+      "code": "ENG7-U06-DA-S06-01",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S06",
+      "sha256": "a8b5ca16b4d35ab8e67abad1734c9742a5e914802ff7906513862dca914477bb"
+    },
+    {
+      "code": "ENG7-U06-DA-S06-02",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DA",
+      "skill": "ENG7-U06-S06",
+      "sha256": "2ef0496c9fd446da2185221d6d7b4c1e8f969c163017dbdced19566ac2a65e73"
+    },
+    {
+      "code": "ENG7-U06-DB-S01-01",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S01",
+      "sha256": "574228e3878d75268e7353ba0f6b4abbee56a04f92b30ecf991fde5d89dc2f74"
+    },
+    {
+      "code": "ENG7-U06-DB-S01-02",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S01",
+      "sha256": "7a72faa45cf2d697709dccabf2e48a5f5bc7d428ac7155973988ae404d13fb3c"
+    },
+    {
+      "code": "ENG7-U06-DB-S02-01",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S02",
+      "sha256": "b7ace0a0a3b1f27d8830fcbcbe926c86b2d8098482093ac2e7fc480a8a3ab9c3"
+    },
+    {
+      "code": "ENG7-U06-DB-S02-02",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S02",
+      "sha256": "b9e3764723a5010cc8263d259a4c74faef4035296ed62ad4b5f7573fc4b0bd78"
+    },
+    {
+      "code": "ENG7-U06-DB-R01-01",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S03",
+      "sha256": "40f2747713d66f0617c81fcc8064161d8eca1ea8a4ce72fa51e447d630ae8043"
+    },
+    {
+      "code": "ENG7-U06-DB-R01-02",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S03",
+      "sha256": "a3700136d3da77e27041b7eeadf5fa1aca17a67904ac8c4e862fe3059b05370c"
+    },
+    {
+      "code": "ENG7-U06-DB-R01-03",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S03",
+      "sha256": "021debfc2af5ed9fb958731b45a509caee495bcf6aee5039a9a4d46764d96b1f"
+    },
+    {
+      "code": "ENG7-U06-DB-R02-01",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S03",
+      "sha256": "1a5e28301cd45115e5a60a2b3b2bfa53071283748b9696b8b2a08bac2a73da11"
+    },
+    {
+      "code": "ENG7-U06-DB-R02-02",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S03",
+      "sha256": "769028bbcb7f2bbddb4ebcba78b94ef5e62ce16a933de7cd8f9b01f8a8746742"
+    },
+    {
+      "code": "ENG7-U06-DB-R02-03",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S03",
+      "sha256": "a4f7077dd45562844bfad7214655f2155a30a4d1f36e22f44e739b201489b570"
+    },
+    {
+      "code": "ENG7-U06-DB-S04-01",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S04",
+      "sha256": "020d2b77924b11da1b54aa279535e923a441c800172e4ffd5e93c864456df0c4"
+    },
+    {
+      "code": "ENG7-U06-DB-S04-02",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S04",
+      "sha256": "a776284152b7b00662884490e50eb5d338a886d8bcf1b707201d6dcc402266a0"
+    },
+    {
+      "code": "ENG7-U06-DB-S04-03",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S04",
+      "sha256": "991ed660fed3b1f329adab1d2ca4e0ff76da59bfd70a07c959318e0eb1c9477c"
+    },
+    {
+      "code": "ENG7-U06-DB-S05-01",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S05",
+      "sha256": "8e6eac8b684b29d769fd2acfd397ce302c2fb584b103de78277d5c6ca115c8a0"
+    },
+    {
+      "code": "ENG7-U06-DB-S05-02",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S05",
+      "sha256": "0a2e5ef5ac299775a6a44cc2790025d72e94805580b2ce4f1bc5b86cb42d9a37"
+    },
+    {
+      "code": "ENG7-U06-DB-S05-03",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S05",
+      "sha256": "21a0c7b886a0889f784b5ddd88ce45b80cf164cabcbc53d452624606f5c85708"
+    },
+    {
+      "code": "ENG7-U06-DB-S06-01",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S06",
+      "sha256": "35a78fba5b8a56c3b0fa780ed8c0f94ca957f5ff75f604cd63aecbf62f7478ca"
+    },
+    {
+      "code": "ENG7-U06-DB-S06-02",
+      "version": 1,
+      "purpose": "diagnostic",
+      "form": "DB",
+      "skill": "ENG7-U06-S06",
+      "sha256": "c71d1e4495ae1211eda6d05fce57eb76c18f4b5c40a3b93f61ce81e842e9120c"
+    }
+  ],
+  "counts": {
+    "practice": 58,
+    "diagnostic": 36,
+    "forms": 2,
+    "questionsPerForm": 18,
+    "guides": 10,
+    "writingTasks": 1,
+    "audio": 0
+  },
+  "wholeBankComparison": {
+    "status": "blocked_pending_explicit_protected_bank_access",
+    "earlierItemsMetadataCount": 834,
+    "earlierImmutableVersionsMetadataCount": 1026,
+    "priorSemanticComparisonsCompleted": 0,
+    "newCandidatePairs": 4371
+  },
+  "productionAccepted": false,
+  "source": {
+    "textbook": "LusineGrigoryan,English7,Zangak2023",
+    "printedPages": "124–143",
+    "textbookSha256": "9118c0f8847672eab33e4a2a78087d7097566cb347c83b5912036e091a7b9ab9",
+    "programmeTableIndex": 39,
+    "grammarTableIndex": 103,
+    "docxTableIndexesAreZeroBased": true,
+    "officialOutcomeIdsInvented": false
+  },
+  "skills": [
+    {
+      "code": "ENG7-U06-S01",
+      "role": "core",
+      "name": "Invention vocabulary and word families"
+    },
+    {
+      "code": "ENG7-U06-S02",
+      "role": "core",
+      "name": "Expressions about change and innovation"
+    },
+    {
+      "code": "ENG7-U06-S03",
+      "role": "core",
+      "name": "Reading supplied invention and problem-solving texts"
+    },
+    {
+      "code": "ENG7-U06-S04",
+      "role": "core",
+      "name": "Future Continuous statements and negatives"
+    },
+    {
+      "code": "ENG7-U06-S05",
+      "role": "core",
+      "name": "Future Continuous questions"
+    },
+    {
+      "code": "ENG7-U06-S06",
+      "role": "core",
+      "name": "Present and Past Simple passive"
+    },
+    {
+      "code": "ENG7-U06-S07",
+      "role": "supporting",
+      "name": "Reported requests and commands: supporting revision"
+    },
+    {
+      "code": "ENG7-U06-S08",
+      "role": "teacher_reviewed",
+      "name": "A descriptive trip into the future: teacher-reviewed writing"
+    },
+    {
+      "code": "ENG7-U06-S09",
+      "role": "deferred_audio",
+      "name": "Listening about inventions: recording deferred"
+    }
+  ],
+  "writing": {
+    "task": "ENG7-U06-W01",
+    "minWords": 80,
+    "maxWords": 100,
+    "criteria": 4,
+    "maximumPoints": 12,
+    "modelWords": 86,
+    "teacherReviewed": true,
+    "automaticMasteryContribution": false
+  },
+  "review": {
+    "items": 94,
+    "answerKeysReviewed": 94,
+    "distractorsReviewed": 282,
+    "readingSources": 8,
+    "guides": 10,
+    "writingTasks": 1,
+    "definiteWrongKeysFound": 0,
+    "definiteSecondCorrectChoicesFoundUnderStatedConstraints": 0,
+    "unresolvedContentFindings": 0,
+    "rawStructuralErrors": 0,
+    "normalizationErrors": 0,
+    "nonreadingDiagnosticFreshnessReviews": 24,
+    "readingDiagnosticFreshnessReviews": 12,
+    "contentFindingLimit": "No defect found in bounded automated review is not a guarantee or approval."
+  },
+  "readiness": "draft preparation; no production approval, import or learner activation",
+  "sourceAuditSha256": "4abc106e78df0faaa51ffadc04f8728750ecabea151e3b405bcfc5de6a0d5505",
+  "currentPacketSha256": "0f4e63975ab649d5f2e7685069f53005b36eb9ffa5f6a013eee3ed805a1a05b4",
+  "technicalEvidence": "docs/evidence/english-7-unit-06-preparation-20261128.json",
+  "technicalVerification": {
+    "actualSqlQaItems": 94,
+    "choiceCases": 376,
+    "materials": 11,
+    "localWritingJourney": "passed",
+    "productionTouched": false
+  },
+  "nativeReadability": {
+    "geometryCasesPassed": 12,
+    "keyboardControlAppearancesPassed": 96,
+    "phone200PercentPaddingFix": "owner approval pending"
+  }
+}
