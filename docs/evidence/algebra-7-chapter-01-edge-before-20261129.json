@@ -1,0 +1,870 @@
+{
+  "schemaVersion": "haiedu-algebra7-affected-edge-comparison-v1",
+  "date": "2026-11-29",
+  "method": "Read-only Supabase get_edge_function source, exact UTF8 SHA256 per mapped deployed file; source comparison only, not deployment/readback acceptance",
+  "all12Retrieved": true,
+  "affectedFunctions": [
+    {
+      "slug": "start-learning-session",
+      "version": 35,
+      "verifyJwt": true,
+      "deployedBundleSha256": "69cb7488d7927f509341c894831a3b72d9e8d4e5e058576953d3b76cadf7c68c",
+      "files": [
+        {
+          "name": "start-learning-session/index.ts",
+          "deployedSha256": "f83c472391ceaa9b5d64390c70dd08f70a50d874165bf6a57ce36a1772c91c3a",
+          "intendedSha256": "f83c472391ceaa9b5d64390c70dd08f70a50d874165bf6a57ce36a1772c91c3a",
+          "matches": true
+        },
+        {
+          "name": "_shared/rate-budget.mjs",
+          "deployedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "intendedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "matches": true
+        },
+        {
+          "name": "_shared/governed-learning-runtime.mjs",
+          "deployedSha256": "ff3275862ea2089119fbcbba7161dd81a66d49e895b08be85474e3807d975ab7",
+          "intendedSha256": "c3df4ad6c7df6142b1b7772b662a66cc5ce51f70cccbd95c82aa76fd0ca09216",
+          "matches": false
+        },
+        {
+          "name": "_shared/student-learning-context.mjs",
+          "deployedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "intendedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "matches": true
+        },
+        {
+          "name": "_shared/assessment-policy.mjs",
+          "deployedSha256": "73e71127babefc223389ca50b47ce054d85b82e41a9eb6b8f7304e9dc09f6518",
+          "intendedSha256": "d3f6b18280617811dfa8a2d5810d2b3a7c305dbdb90ec5ee81356b3f11a193d7",
+          "matches": false
+        },
+        {
+          "name": "_shared/assessed-audio-policy.mjs",
+          "deployedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "intendedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "matches": true
+        },
+        {
+          "name": "_shared/practice-diagnostic-gate.ts",
+          "deployedSha256": "e031c1193433ce694a5b41ff6134b9a4d678313610b6fb0950379743406c5929",
+          "intendedSha256": "e031c1193433ce694a5b41ff6134b9a4d678313610b6fb0950379743406c5929",
+          "matches": true
+        },
+        {
+          "name": "_shared/initial-diagnostic.ts",
+          "deployedSha256": "d0c82d221e6bfd32fe1de126f71a7baa127de91fe2c3ebdfe86ba82a79a7bd07",
+          "intendedSha256": "d0c82d221e6bfd32fe1de126f71a7baa127de91fe2c3ebdfe86ba82a79a7bd07",
+          "matches": true
+        },
+        {
+          "name": "_shared/auth.ts",
+          "deployedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "intendedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "matches": true
+        },
+        {
+          "name": "_shared/course-access.ts",
+          "deployedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "intendedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "matches": true
+        },
+        {
+          "name": "_shared/recommendation-telemetry.ts",
+          "deployedSha256": "13afe6f8d836e4a016796dbbe8be7e04fbec6e55109687d4792d0e1f3564124e",
+          "intendedSha256": "13afe6f8d836e4a016796dbbe8be7e04fbec6e55109687d4792d0e1f3564124e",
+          "matches": true
+        },
+        {
+          "name": "_shared/curriculum-release.ts",
+          "deployedSha256": "0872d80e13ee45b367fd188bf648bc28bfde74198764df39fed6dc2cc85aa031",
+          "intendedSha256": "0872d80e13ee45b367fd188bf648bc28bfde74198764df39fed6dc2cc85aa031",
+          "matches": true
+        },
+        {
+          "name": "_shared/assessment-integrity.ts",
+          "deployedSha256": "8aac4251c800aee4bf060f5ee5e93a230074e2765ef8165e72a165ca921de1b6",
+          "intendedSha256": "8aac4251c800aee4bf060f5ee5e93a230074e2765ef8165e72a165ca921de1b6",
+          "matches": true
+        }
+      ],
+      "staleFiles": [
+        "_shared/governed-learning-runtime.mjs",
+        "_shared/assessment-policy.mjs"
+      ],
+      "unmappedFiles": [],
+      "stale": true
+    },
+    {
+      "slug": "get-session-item",
+      "version": 27,
+      "verifyJwt": true,
+      "deployedBundleSha256": "4bb88414c01751c98f060f69f1b20b000c039cd1bfa9601b837ad9411a4b3ae6",
+      "files": [
+        {
+          "name": "get-session-item/index.ts",
+          "deployedSha256": "ac1080fe018ca19ecacf58c8ee1766c57f21894e2e08d38208ae46e3682f8218",
+          "intendedSha256": "31f7cebd016ab8db3b317d0bac79dce6714003886f51221f72390f188d125860",
+          "matches": false
+        },
+        {
+          "name": "_shared/rate-budget.mjs",
+          "deployedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "intendedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "matches": true
+        },
+        {
+          "name": "_shared/governed-learning-runtime.mjs",
+          "deployedSha256": "ff3275862ea2089119fbcbba7161dd81a66d49e895b08be85474e3807d975ab7",
+          "intendedSha256": "c3df4ad6c7df6142b1b7772b662a66cc5ce51f70cccbd95c82aa76fd0ca09216",
+          "matches": false
+        },
+        {
+          "name": "_shared/student-learning-context.mjs",
+          "deployedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "intendedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "matches": true
+        },
+        {
+          "name": "_shared/assessment-policy.mjs",
+          "deployedSha256": "73e71127babefc223389ca50b47ce054d85b82e41a9eb6b8f7304e9dc09f6518",
+          "intendedSha256": "d3f6b18280617811dfa8a2d5810d2b3a7c305dbdb90ec5ee81356b3f11a193d7",
+          "matches": false
+        },
+        {
+          "name": "_shared/assessed-audio-policy.mjs",
+          "deployedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "intendedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "matches": true
+        },
+        {
+          "name": "_shared/practice-diagnostic-gate.ts",
+          "deployedSha256": "e031c1193433ce694a5b41ff6134b9a4d678313610b6fb0950379743406c5929",
+          "intendedSha256": "e031c1193433ce694a5b41ff6134b9a4d678313610b6fb0950379743406c5929",
+          "matches": true
+        },
+        {
+          "name": "_shared/auth.ts",
+          "deployedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "intendedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "matches": true
+        },
+        {
+          "name": "_shared/course-access.ts",
+          "deployedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "intendedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "matches": true
+        },
+        {
+          "name": "_shared/curriculum-release.ts",
+          "deployedSha256": "0872d80e13ee45b367fd188bf648bc28bfde74198764df39fed6dc2cc85aa031",
+          "intendedSha256": "0872d80e13ee45b367fd188bf648bc28bfde74198764df39fed6dc2cc85aa031",
+          "matches": true
+        },
+        {
+          "name": "_shared/assessment-integrity.ts",
+          "deployedSha256": "8aac4251c800aee4bf060f5ee5e93a230074e2765ef8165e72a165ca921de1b6",
+          "intendedSha256": "8aac4251c800aee4bf060f5ee5e93a230074e2765ef8165e72a165ca921de1b6",
+          "matches": true
+        }
+      ],
+      "staleFiles": [
+        "get-session-item/index.ts",
+        "_shared/governed-learning-runtime.mjs",
+        "_shared/assessment-policy.mjs"
+      ],
+      "unmappedFiles": [],
+      "stale": true
+    },
+    {
+      "slug": "submit-answer",
+      "version": 30,
+      "verifyJwt": true,
+      "deployedBundleSha256": "2a2694c844f20118c7ecca87b131aed3591abf18196061d56cf0c4c43abdf1e5",
+      "files": [
+        {
+          "name": "submit-answer/index.ts",
+          "deployedSha256": "f478914516d3bb6937c62b1e254e166a7da42ebf84adabf0c8f8acad56a4a543",
+          "intendedSha256": "baf03228c1eb14d65a56066f4999ab7f12f746ad0d0db6428d3c120038a084dd",
+          "matches": false
+        },
+        {
+          "name": "_shared/rate-budget.mjs",
+          "deployedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "intendedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "matches": true
+        },
+        {
+          "name": "_shared/governed-learning-runtime.mjs",
+          "deployedSha256": "ff3275862ea2089119fbcbba7161dd81a66d49e895b08be85474e3807d975ab7",
+          "intendedSha256": "c3df4ad6c7df6142b1b7772b662a66cc5ce51f70cccbd95c82aa76fd0ca09216",
+          "matches": false
+        },
+        {
+          "name": "_shared/student-learning-context.mjs",
+          "deployedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "intendedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "matches": true
+        },
+        {
+          "name": "_shared/assessment-policy.mjs",
+          "deployedSha256": "73e71127babefc223389ca50b47ce054d85b82e41a9eb6b8f7304e9dc09f6518",
+          "intendedSha256": "d3f6b18280617811dfa8a2d5810d2b3a7c305dbdb90ec5ee81356b3f11a193d7",
+          "matches": false
+        },
+        {
+          "name": "_shared/assessed-audio-policy.mjs",
+          "deployedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "intendedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "matches": true
+        },
+        {
+          "name": "_shared/answer-response-recovery.mjs",
+          "deployedSha256": "c5487d27c6b20c3762334f02b035ed54bf125f0ebd8174bd28b2b362f1db841e",
+          "intendedSha256": "c5487d27c6b20c3762334f02b035ed54bf125f0ebd8174bd28b2b362f1db841e",
+          "matches": true
+        },
+        {
+          "name": "_shared/practice-diagnostic-gate.ts",
+          "deployedSha256": "e031c1193433ce694a5b41ff6134b9a4d678313610b6fb0950379743406c5929",
+          "intendedSha256": "e031c1193433ce694a5b41ff6134b9a4d678313610b6fb0950379743406c5929",
+          "matches": true
+        },
+        {
+          "name": "_shared/auth.ts",
+          "deployedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "intendedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "matches": true
+        },
+        {
+          "name": "_shared/course-access.ts",
+          "deployedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "intendedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "matches": true
+        },
+        {
+          "name": "_shared/curriculum-release.ts",
+          "deployedSha256": "0872d80e13ee45b367fd188bf648bc28bfde74198764df39fed6dc2cc85aa031",
+          "intendedSha256": "0872d80e13ee45b367fd188bf648bc28bfde74198764df39fed6dc2cc85aa031",
+          "matches": true
+        },
+        {
+          "name": "_shared/learning-model.ts",
+          "deployedSha256": "3e36ef2fa021f540cb803a46e0c42db6544c3ed16abc7db0ae0c4daef5d66c9c",
+          "intendedSha256": "3e36ef2fa021f540cb803a46e0c42db6544c3ed16abc7db0ae0c4daef5d66c9c",
+          "matches": true
+        },
+        {
+          "name": "_shared/recommendation-telemetry.ts",
+          "deployedSha256": "13afe6f8d836e4a016796dbbe8be7e04fbec6e55109687d4792d0e1f3564124e",
+          "intendedSha256": "13afe6f8d836e4a016796dbbe8be7e04fbec6e55109687d4792d0e1f3564124e",
+          "matches": true
+        },
+        {
+          "name": "_shared/grading.ts",
+          "deployedSha256": "61471c82f277906f0334730dc1a8c5fd84633371c050a1a7fb8ceb0bb21891b4",
+          "intendedSha256": "61471c82f277906f0334730dc1a8c5fd84633371c050a1a7fb8ceb0bb21891b4",
+          "matches": true
+        },
+        {
+          "name": "_shared/recommendation.ts",
+          "deployedSha256": "a55dddab18eb4ec72eb91d9da044c83987ac591b1767ddc14d28b11bd544a4d9",
+          "intendedSha256": "a55dddab18eb4ec72eb91d9da044c83987ac591b1767ddc14d28b11bd544a4d9",
+          "matches": true
+        }
+      ],
+      "staleFiles": [
+        "submit-answer/index.ts",
+        "_shared/governed-learning-runtime.mjs",
+        "_shared/assessment-policy.mjs"
+      ],
+      "unmappedFiles": [],
+      "stale": true
+    },
+    {
+      "slug": "submit-mastery-answer",
+      "version": 19,
+      "verifyJwt": true,
+      "deployedBundleSha256": "ec89fb35ea871f12c36e9ce7c2e1ad761b3e35f4d4c59e7111ea525e44233d59",
+      "files": [
+        {
+          "name": "submit-mastery-answer/index.ts",
+          "deployedSha256": "1fe82bbb85e25f5e563b56888577d9ebb16fc4c1400ed79c01517060dd498e7c",
+          "intendedSha256": "1fe82bbb85e25f5e563b56888577d9ebb16fc4c1400ed79c01517060dd498e7c",
+          "matches": true
+        },
+        {
+          "name": "_shared/rate-budget.mjs",
+          "deployedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "intendedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "matches": true
+        },
+        {
+          "name": "_shared/governed-learning-runtime.mjs",
+          "deployedSha256": "ff3275862ea2089119fbcbba7161dd81a66d49e895b08be85474e3807d975ab7",
+          "intendedSha256": "c3df4ad6c7df6142b1b7772b662a66cc5ce51f70cccbd95c82aa76fd0ca09216",
+          "matches": false
+        },
+        {
+          "name": "_shared/student-learning-context.mjs",
+          "deployedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "intendedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "matches": true
+        },
+        {
+          "name": "_shared/assessment-policy.mjs",
+          "deployedSha256": "73e71127babefc223389ca50b47ce054d85b82e41a9eb6b8f7304e9dc09f6518",
+          "intendedSha256": "d3f6b18280617811dfa8a2d5810d2b3a7c305dbdb90ec5ee81356b3f11a193d7",
+          "matches": false
+        },
+        {
+          "name": "_shared/assessed-audio-policy.mjs",
+          "deployedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "intendedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "matches": true
+        },
+        {
+          "name": "_shared/answer-response-recovery.mjs",
+          "deployedSha256": "c5487d27c6b20c3762334f02b035ed54bf125f0ebd8174bd28b2b362f1db841e",
+          "intendedSha256": "c5487d27c6b20c3762334f02b035ed54bf125f0ebd8174bd28b2b362f1db841e",
+          "matches": true
+        },
+        {
+          "name": "_shared/auth.ts",
+          "deployedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "intendedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "matches": true
+        },
+        {
+          "name": "_shared/course-access.ts",
+          "deployedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "intendedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "matches": true
+        }
+      ],
+      "staleFiles": [
+        "_shared/governed-learning-runtime.mjs",
+        "_shared/assessment-policy.mjs"
+      ],
+      "unmappedFiles": [],
+      "stale": true
+    },
+    {
+      "slug": "get-remediation-help",
+      "version": 23,
+      "verifyJwt": true,
+      "deployedBundleSha256": "075df68263d1ffdce899640a29cfc888026b777b3ef738a94d0bac9930fab88d",
+      "files": [
+        {
+          "name": "get-remediation-help/index.ts",
+          "deployedSha256": "59bdde983856f355d36a4ae85119d1ffba3514849decaaad9b3645f316c44061",
+          "intendedSha256": "59bdde983856f355d36a4ae85119d1ffba3514849decaaad9b3645f316c44061",
+          "matches": true
+        },
+        {
+          "name": "_shared/rate-budget.mjs",
+          "deployedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "intendedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "matches": true
+        },
+        {
+          "name": "_shared/governed-learning-runtime.mjs",
+          "deployedSha256": "ff3275862ea2089119fbcbba7161dd81a66d49e895b08be85474e3807d975ab7",
+          "intendedSha256": "c3df4ad6c7df6142b1b7772b662a66cc5ce51f70cccbd95c82aa76fd0ca09216",
+          "matches": false
+        },
+        {
+          "name": "_shared/student-learning-context.mjs",
+          "deployedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "intendedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "matches": true
+        },
+        {
+          "name": "_shared/assessment-policy.mjs",
+          "deployedSha256": "73e71127babefc223389ca50b47ce054d85b82e41a9eb6b8f7304e9dc09f6518",
+          "intendedSha256": "d3f6b18280617811dfa8a2d5810d2b3a7c305dbdb90ec5ee81356b3f11a193d7",
+          "matches": false
+        },
+        {
+          "name": "_shared/assessed-audio-policy.mjs",
+          "deployedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "intendedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "matches": true
+        },
+        {
+          "name": "_shared/practice-diagnostic-gate.ts",
+          "deployedSha256": "e031c1193433ce694a5b41ff6134b9a4d678313610b6fb0950379743406c5929",
+          "intendedSha256": "e031c1193433ce694a5b41ff6134b9a4d678313610b6fb0950379743406c5929",
+          "matches": true
+        },
+        {
+          "name": "_shared/auth.ts",
+          "deployedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "intendedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "matches": true
+        },
+        {
+          "name": "_shared/course-access.ts",
+          "deployedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "intendedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "matches": true
+        }
+      ],
+      "staleFiles": [
+        "_shared/governed-learning-runtime.mjs",
+        "_shared/assessment-policy.mjs"
+      ],
+      "unmappedFiles": [],
+      "stale": true
+    },
+    {
+      "slug": "get-mastery-check-status",
+      "version": 22,
+      "verifyJwt": true,
+      "deployedBundleSha256": "c70747fd2a522c386dd8355612488c03e19e4d55c34eb927ff23d96b2b1e00bf",
+      "files": [
+        {
+          "name": "get-mastery-check-status/index.ts",
+          "deployedSha256": "c7c595eb6850533f0b517415e4df5db4c6ffa9e63b6a6f6dd2ef127be5fcd0e1",
+          "intendedSha256": "c7c595eb6850533f0b517415e4df5db4c6ffa9e63b6a6f6dd2ef127be5fcd0e1",
+          "matches": true
+        },
+        {
+          "name": "_shared/rate-budget.mjs",
+          "deployedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "intendedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "matches": true
+        },
+        {
+          "name": "_shared/governed-learning-runtime.mjs",
+          "deployedSha256": "ff3275862ea2089119fbcbba7161dd81a66d49e895b08be85474e3807d975ab7",
+          "intendedSha256": "c3df4ad6c7df6142b1b7772b662a66cc5ce51f70cccbd95c82aa76fd0ca09216",
+          "matches": false
+        },
+        {
+          "name": "_shared/student-learning-context.mjs",
+          "deployedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "intendedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "matches": true
+        },
+        {
+          "name": "_shared/assessment-policy.mjs",
+          "deployedSha256": "73e71127babefc223389ca50b47ce054d85b82e41a9eb6b8f7304e9dc09f6518",
+          "intendedSha256": "d3f6b18280617811dfa8a2d5810d2b3a7c305dbdb90ec5ee81356b3f11a193d7",
+          "matches": false
+        },
+        {
+          "name": "_shared/assessed-audio-policy.mjs",
+          "deployedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "intendedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "matches": true
+        },
+        {
+          "name": "_shared/auth.ts",
+          "deployedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "intendedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "matches": true
+        },
+        {
+          "name": "_shared/course-access.ts",
+          "deployedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "intendedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "matches": true
+        },
+        {
+          "name": "_shared/curriculum-release.ts",
+          "deployedSha256": "0872d80e13ee45b367fd188bf648bc28bfde74198764df39fed6dc2cc85aa031",
+          "intendedSha256": "0872d80e13ee45b367fd188bf648bc28bfde74198764df39fed6dc2cc85aa031",
+          "matches": true
+        }
+      ],
+      "staleFiles": [
+        "_shared/governed-learning-runtime.mjs",
+        "_shared/assessment-policy.mjs"
+      ],
+      "unmappedFiles": [],
+      "stale": true
+    },
+    {
+      "slug": "get-chapter-mastery-lifecycle",
+      "version": 14,
+      "verifyJwt": true,
+      "deployedBundleSha256": "a9afb3aea9930766985ce8630421e9b8dc4b49173bc61a65780674a14a9535b5",
+      "files": [
+        {
+          "name": "get-chapter-mastery-lifecycle/index.ts",
+          "deployedSha256": "aa738f71808ae79651ed3fabfc6f249d7531dbc27b04094600a2383961cddbe6",
+          "intendedSha256": "aa738f71808ae79651ed3fabfc6f249d7531dbc27b04094600a2383961cddbe6",
+          "matches": true
+        },
+        {
+          "name": "_shared/rate-budget.mjs",
+          "deployedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "intendedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "matches": true
+        },
+        {
+          "name": "_shared/curriculum-release.ts",
+          "deployedSha256": "0872d80e13ee45b367fd188bf648bc28bfde74198764df39fed6dc2cc85aa031",
+          "intendedSha256": "0872d80e13ee45b367fd188bf648bc28bfde74198764df39fed6dc2cc85aa031",
+          "matches": true
+        },
+        {
+          "name": "_shared/governed-learning-runtime.mjs",
+          "deployedSha256": "ff3275862ea2089119fbcbba7161dd81a66d49e895b08be85474e3807d975ab7",
+          "intendedSha256": "c3df4ad6c7df6142b1b7772b662a66cc5ce51f70cccbd95c82aa76fd0ca09216",
+          "matches": false
+        },
+        {
+          "name": "_shared/student-learning-context.mjs",
+          "deployedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "intendedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "matches": true
+        },
+        {
+          "name": "_shared/assessment-policy.mjs",
+          "deployedSha256": "73e71127babefc223389ca50b47ce054d85b82e41a9eb6b8f7304e9dc09f6518",
+          "intendedSha256": "d3f6b18280617811dfa8a2d5810d2b3a7c305dbdb90ec5ee81356b3f11a193d7",
+          "matches": false
+        },
+        {
+          "name": "_shared/assessed-audio-policy.mjs",
+          "deployedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "intendedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "matches": true
+        },
+        {
+          "name": "_shared/auth.ts",
+          "deployedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "intendedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "matches": true
+        },
+        {
+          "name": "_shared/course-access.ts",
+          "deployedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "intendedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "matches": true
+        }
+      ],
+      "staleFiles": [
+        "_shared/governed-learning-runtime.mjs",
+        "_shared/assessment-policy.mjs"
+      ],
+      "unmappedFiles": [],
+      "stale": true
+    },
+    {
+      "slug": "get-student-classes",
+      "version": 20,
+      "verifyJwt": true,
+      "deployedBundleSha256": "5fc3ce933f51863af9d7fe2c062653005ac4de22a77f39be7c11f2adbdc9f385",
+      "files": [
+        {
+          "name": "get-student-classes/index.ts",
+          "deployedSha256": "6066f9eb356fde0b627266741bf652951cd2674edb7ac91f9d4075ab79efd357",
+          "intendedSha256": "6066f9eb356fde0b627266741bf652951cd2674edb7ac91f9d4075ab79efd357",
+          "matches": true
+        },
+        {
+          "name": "_shared/rate-budget.mjs",
+          "deployedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "intendedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "matches": true
+        },
+        {
+          "name": "_shared/teacher-read-identity.mjs",
+          "deployedSha256": "b575f3c0d46ce76f2bef6bc6662fdfe3b323d7df23e6d632c049ec784572cd63",
+          "intendedSha256": "b575f3c0d46ce76f2bef6bc6662fdfe3b323d7df23e6d632c049ec784572cd63",
+          "matches": true
+        },
+        {
+          "name": "_shared/auth.ts",
+          "deployedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "intendedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "matches": true
+        },
+        {
+          "name": "_shared/course-access.ts",
+          "deployedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "intendedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "matches": true
+        },
+        {
+          "name": "_shared/governed-learning-runtime.mjs",
+          "deployedSha256": "ff3275862ea2089119fbcbba7161dd81a66d49e895b08be85474e3807d975ab7",
+          "intendedSha256": "c3df4ad6c7df6142b1b7772b662a66cc5ce51f70cccbd95c82aa76fd0ca09216",
+          "matches": false
+        },
+        {
+          "name": "_shared/student-learning-context.mjs",
+          "deployedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "intendedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "matches": true
+        },
+        {
+          "name": "_shared/assessment-policy.mjs",
+          "deployedSha256": "73e71127babefc223389ca50b47ce054d85b82e41a9eb6b8f7304e9dc09f6518",
+          "intendedSha256": "d3f6b18280617811dfa8a2d5810d2b3a7c305dbdb90ec5ee81356b3f11a193d7",
+          "matches": false
+        },
+        {
+          "name": "_shared/assessed-audio-policy.mjs",
+          "deployedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "intendedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "matches": true
+        }
+      ],
+      "staleFiles": [
+        "_shared/governed-learning-runtime.mjs",
+        "_shared/assessment-policy.mjs"
+      ],
+      "unmappedFiles": [],
+      "stale": true
+    },
+    {
+      "slug": "record-recommendation-event",
+      "version": 14,
+      "verifyJwt": true,
+      "deployedBundleSha256": "8b0385d577de21e6c79a87575f3123ab1cdaa4d532723618230d9327ce089296",
+      "files": [
+        {
+          "name": "record-recommendation-event/index.ts",
+          "deployedSha256": "0c5a67abab8048a223ac78dfb8456b7e993d5988e5728625061501c43fe2e902",
+          "intendedSha256": "0c5a67abab8048a223ac78dfb8456b7e993d5988e5728625061501c43fe2e902",
+          "matches": true
+        },
+        {
+          "name": "_shared/rate-budget.mjs",
+          "deployedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "intendedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "matches": true
+        },
+        {
+          "name": "_shared/governed-learning-runtime.mjs",
+          "deployedSha256": "ff3275862ea2089119fbcbba7161dd81a66d49e895b08be85474e3807d975ab7",
+          "intendedSha256": "c3df4ad6c7df6142b1b7772b662a66cc5ce51f70cccbd95c82aa76fd0ca09216",
+          "matches": false
+        },
+        {
+          "name": "_shared/student-learning-context.mjs",
+          "deployedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "intendedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "matches": true
+        },
+        {
+          "name": "_shared/assessment-policy.mjs",
+          "deployedSha256": "73e71127babefc223389ca50b47ce054d85b82e41a9eb6b8f7304e9dc09f6518",
+          "intendedSha256": "d3f6b18280617811dfa8a2d5810d2b3a7c305dbdb90ec5ee81356b3f11a193d7",
+          "matches": false
+        },
+        {
+          "name": "_shared/assessed-audio-policy.mjs",
+          "deployedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "intendedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "matches": true
+        },
+        {
+          "name": "_shared/auth.ts",
+          "deployedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "intendedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "matches": true
+        }
+      ],
+      "staleFiles": [
+        "_shared/governed-learning-runtime.mjs",
+        "_shared/assessment-policy.mjs"
+      ],
+      "unmappedFiles": [],
+      "stale": true
+    },
+    {
+      "slug": "get-student-dashboard",
+      "version": 33,
+      "verifyJwt": true,
+      "deployedBundleSha256": "a958d5fa51ab0000d2d5bc77c15f85bd79a9db3391ca4c1fda9a1942c8a359c2",
+      "files": [
+        {
+          "name": "get-student-dashboard/index.ts",
+          "deployedSha256": "cbfc3b86bf51606f781f1ce1af820ad309bd3757a66745b9fe6c94762c616b97",
+          "intendedSha256": "cbfc3b86bf51606f781f1ce1af820ad309bd3757a66745b9fe6c94762c616b97",
+          "matches": true
+        },
+        {
+          "name": "_shared/rate-budget.mjs",
+          "deployedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "intendedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "matches": true
+        },
+        {
+          "name": "_shared/auth.ts",
+          "deployedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "intendedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "matches": true
+        },
+        {
+          "name": "_shared/course-access.ts",
+          "deployedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "intendedSha256": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+          "matches": true
+        },
+        {
+          "name": "_shared/curriculum-release.ts",
+          "deployedSha256": "0872d80e13ee45b367fd188bf648bc28bfde74198764df39fed6dc2cc85aa031",
+          "intendedSha256": "0872d80e13ee45b367fd188bf648bc28bfde74198764df39fed6dc2cc85aa031",
+          "matches": true
+        },
+        {
+          "name": "_shared/learning-model.ts",
+          "deployedSha256": "3e36ef2fa021f540cb803a46e0c42db6544c3ed16abc7db0ae0c4daef5d66c9c",
+          "intendedSha256": "3e36ef2fa021f540cb803a46e0c42db6544c3ed16abc7db0ae0c4daef5d66c9c",
+          "matches": true
+        },
+        {
+          "name": "_shared/recommendation-telemetry.ts",
+          "deployedSha256": "13afe6f8d836e4a016796dbbe8be7e04fbec6e55109687d4792d0e1f3564124e",
+          "intendedSha256": "13afe6f8d836e4a016796dbbe8be7e04fbec6e55109687d4792d0e1f3564124e",
+          "matches": true
+        },
+        {
+          "name": "_shared/student-dashboard-handler.mjs",
+          "deployedSha256": "6c6a8cb71a11bee135d5971bee96aba9886d192d282c06e824db4b7847c8dcaf",
+          "intendedSha256": "6c6a8cb71a11bee135d5971bee96aba9886d192d282c06e824db4b7847c8dcaf",
+          "matches": true
+        },
+        {
+          "name": "_shared/governed-learning-runtime.mjs",
+          "deployedSha256": "ff3275862ea2089119fbcbba7161dd81a66d49e895b08be85474e3807d975ab7",
+          "intendedSha256": "c3df4ad6c7df6142b1b7772b662a66cc5ce51f70cccbd95c82aa76fd0ca09216",
+          "matches": false
+        },
+        {
+          "name": "_shared/student-learning-context.mjs",
+          "deployedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "intendedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "matches": true
+        },
+        {
+          "name": "_shared/assessment-policy.mjs",
+          "deployedSha256": "73e71127babefc223389ca50b47ce054d85b82e41a9eb6b8f7304e9dc09f6518",
+          "intendedSha256": "d3f6b18280617811dfa8a2d5810d2b3a7c305dbdb90ec5ee81356b3f11a193d7",
+          "matches": false
+        },
+        {
+          "name": "_shared/assessed-audio-policy.mjs",
+          "deployedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "intendedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "matches": true
+        }
+      ],
+      "staleFiles": [
+        "_shared/governed-learning-runtime.mjs",
+        "_shared/assessment-policy.mjs"
+      ],
+      "unmappedFiles": [],
+      "stale": true
+    },
+    {
+      "slug": "get-learning-context",
+      "version": 10,
+      "verifyJwt": true,
+      "deployedBundleSha256": "365f40aac7dae7b27860f801753a652cb1cc5afdb08267595d6f515aa7745d25",
+      "files": [
+        {
+          "name": "get-learning-context/index.ts",
+          "deployedSha256": "2e3280fefd8ae4c5aa6e0d30bbf6d5eaae992e266b02c34b63a8aa8716bb3a39",
+          "intendedSha256": "2e3280fefd8ae4c5aa6e0d30bbf6d5eaae992e266b02c34b63a8aa8716bb3a39",
+          "matches": true
+        },
+        {
+          "name": "_shared/auth.ts",
+          "deployedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "intendedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "matches": true
+        },
+        {
+          "name": "_shared/learning-context-handler.mjs",
+          "deployedSha256": "bf9525f5f1026fae57c824b4ff5d5b94a82898414894453128ba3b84dbc0e6bf",
+          "intendedSha256": "bf9525f5f1026fae57c824b4ff5d5b94a82898414894453128ba3b84dbc0e6bf",
+          "matches": true
+        },
+        {
+          "name": "_shared/rate-budget.mjs",
+          "deployedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "intendedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "matches": true
+        },
+        {
+          "name": "_shared/student-learning-context.mjs",
+          "deployedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "intendedSha256": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+          "matches": true
+        },
+        {
+          "name": "_shared/assessment-policy.mjs",
+          "deployedSha256": "73e71127babefc223389ca50b47ce054d85b82e41a9eb6b8f7304e9dc09f6518",
+          "intendedSha256": "d3f6b18280617811dfa8a2d5810d2b3a7c305dbdb90ec5ee81356b3f11a193d7",
+          "matches": false
+        },
+        {
+          "name": "_shared/assessed-audio-policy.mjs",
+          "deployedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "intendedSha256": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+          "matches": true
+        }
+      ],
+      "staleFiles": [
+        "_shared/assessment-policy.mjs"
+      ],
+      "unmappedFiles": [],
+      "stale": true
+    },
+    {
+      "slug": "manage-content-quality",
+      "version": 20,
+      "verifyJwt": true,
+      "deployedBundleSha256": "84df32309d4adf4ae05bc8069b30ed36625c10600bb27ec81a998a4cec9219ad",
+      "files": [
+        {
+          "name": "manage-content-quality/index.ts",
+          "deployedSha256": "ae907ce33a6c79744877470168ffa52ef3ee383120d6fd3f327f1bdef80bf444",
+          "intendedSha256": "eee745790ed389c58c39eac049da67624e756d657851fa45fd3bda29bb2d0c6e",
+          "matches": false
+        },
+        {
+          "name": "_shared/rate-budget.mjs",
+          "deployedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "intendedSha256": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+          "matches": true
+        },
+        {
+          "name": "_shared/arrangement-responses.mjs",
+          "deployedSha256": "e1e09b133d815020a9ff20279251a86b84b405a411c2d1f670838ae3a87cbd66",
+          "intendedSha256": "e1e09b133d815020a9ff20279251a86b84b405a411c2d1f670838ae3a87cbd66",
+          "matches": true
+        },
+        {
+          "name": "_shared/typed-fields.mjs",
+          "deployedSha256": "4b8a90c112914e5f878d6545ad8870ebca1b7e22d2889215667a3aa675eb2cbc",
+          "intendedSha256": "4b8a90c112914e5f878d6545ad8870ebca1b7e22d2889215667a3aa675eb2cbc",
+          "matches": true
+        },
+        {
+          "name": "_shared/auth.ts",
+          "deployedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "intendedSha256": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+          "matches": true
+        }
+      ],
+      "staleFiles": [
+        "manage-content-quality/index.ts"
+      ],
+      "unmappedFiles": [],
+      "stale": true
+    }
+  ],
+  "staleFunctionCount": 12,
+  "sourceChangesRequiredForAlgebra": true,
+  "productionTouched": false,
+  "deploymentsPerformed": 0
+}

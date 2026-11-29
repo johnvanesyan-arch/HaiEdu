@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter01-launch-local-evidence-v1",
+  "date": "2026-11-29",
+  "status": "Focused owned-local rehearsal passed; production approval and release pending",
+  "passed": true,
+  "codeSourceCommit": "a9b9c0a1acefaa87fb4cc7e0ec80708903671a12",
+  "manifestSha256": "62c90d0336d8465081c053a220be9ff9dc179338f6c826831c852d742e73d4fa",
+  "registrationSha256": "7997f38afacb825e587b17de61c4c880bc2486212a2a19b34224ecf06085ad71",
+  "configurationProposalSha256": "4c271ca7b424cf2dc693ea2da42a43adebb17f5d310322dea62674ceb18f6e70",
+  "contentQa": {
+    "actualSqlRows": true,
+    "evaluator": "Compiled current manage-content-quality.evaluateQa, existing core choice grader and PostgreSQL guide QA",
+    "questionsPassed": 80,
+    "exactNumberKeysValidated": 48,
+    "choiceOptionGradingCases": 104,
+    "guidesPassed": 8,
+    "rowsSha256": "1d73d3abf1cefef2db9513aad10cf83eed44019c9420ab1e4ea145821c80b917",
+    "evaluatorSourceSha256": {
+      "qaEvaluatorSha256": "eee745790ed389c58c39eac049da67624e756d657851fa45fd3bda29bb2d0c6e",
+      "coreGraderSha256": "f4f0f8a27e5f65b00ebb689906bf745edb80fcaacd904270d15d4ff87f5ea50c"
+    },
+    "independentStartingKeyReview": 28,
+    "syntheticServiceApprovals": 80,
+    "ownerProductionApprovals": 0
+  },
+  "connectedJourney": {
+    "method": "Native Chromium pages with actual owned loopback GoTrue/Auth/API/Edge/PostgreSQL and fictional schools/accounts",
+    "checks": [
+      "native Algebra course; guides and Practice closed before baseline; no Mastery/Review binding",
+      "14 native starting-check answers; no pass/fail; 8 guides and additional S06 available",
+      "native one correct S06 Practice answer saved in learner progress",
+      "other student/school denied; second disjoint form passed server admission and actual projection",
+      "class-scoped teacher analytics show saved 15 answers; other-school class denied"
+    ],
+    "nativeStartingAnswers": 14,
+    "nativePracticeAnswers": 1,
+    "teacherClassAnswerCount": 15,
+    "guidesAvailable": 8,
+    "masteryOrPassAwarded": false,
+    "baselineResult": "Result-v3 reports overall/group observations with determinesPass=false; no passing threshold",
+    "reserveForm": "Second disjoint14-question form passed normal atomic service admission and real Auth/Edge projection, not another full answered check",
+    "unconfiguredModes": [
+      {
+        "school": "A",
+        "requestedMode": "mastery_check",
+        "status": 200,
+        "actualMode": "practice",
+        "resumed": true
+      },
+      {
+        "school": "A",
+        "requestedMode": "chapter_review",
+        "status": 200,
+        "actualMode": "practice",
+        "resumed": true
+      },
+      {
+        "school": "B",
+        "mode": "mastery_check",
+        "status": 409,
+        "error": "assessment_policy_unconfigured"
+      },
+      {
+        "school": "B",
+        "mode": "chapter_review",
+        "status": 403,
+        "error": "learning_context_unavailable"
+      }
+    ],
+    "layouts": [
+      {
+        "name": "learner-before-baseline-phone-200",
+        "textScale": 2,
+        "width": 390,
+        "scrollWidth": 390,
+        "textSize": "32px"
+      },
+      {
+        "name": "guides-phone-200",
+        "textScale": 2,
+        "width": 390,
+        "scrollWidth": 390,
+        "textSize": "32px"
+      },
+      {
+        "name": "learner-progress-desktop",
+        "textScale": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "textSize": "16px"
+      },
+      {
+        "name": "teacher-algebra-class-desktop",
+        "textScale": 1,
+        "width": 1280,
+        "scrollWidth": 1280,
+        "textSize": "16px"
+      },
+      {
+        "name": "teacher-algebra-class-phone-200",
+        "textScale": 2,
+        "width": 390,
+        "scrollWidth": 390,
+        "textSize": "32px"
+      }
+    ],
+    "rootVisualInspection": [
+      "guides at390px/200%",
+      "teacher class at390px/200%"
+    ]
+  },
+  "sourceEquivalence": {
+    "passed": true,
+    "sourceCommit": "a9b9c0a1acefaa87fb4cc7e0ec80708903671a12",
+    "actualNativeBuildId": "85746212efae607554449da43b58a318e80c914a764ef599403dd58db1762eb1",
+    "identicalPrivateBuildReconstruction": true,
+    "changedInputs": [
+      {
+        "path": "web/auth-challenge-config.mjs",
+        "repositorySha256": "6d4e2ade6cb97ee87b075d265689b02f4cd25843d455eee12f3e6f862ddecf18",
+        "stagingSha256": "bbc2557c61ee6d512a63cc78a28129c265d88c6cd06b1a18cf4753b85e522b33"
+      },
+      {
+        "path": "web/config.js",
+        "repositorySha256": "721242de821877470224c671fc8069c1fbe4ae860f082062e13dae36a61d0eae",
+        "stagingSha256": "90d19fb7c2fb5e5a89f9c6086c239cf35891aa7674c88b1cfd7c66395c347f71"
+      }
+    ],
+    "allOtherInputsMatchRepository": true,
+    "explanation": "Only owned loopback URL/public fictional key and local CAPTCHA-disabled configuration differ. All other actual frontend input bytes match the source commit. This is a staging frontend build, not the unchanged reviewed production build.",
+    "productionTouched": false
+  },
+  "finalRowEquivalence": {
+    "passed": true,
+    "registrationSha256": "7997f38afacb825e587b17de61c4c880bc2486212a2a19b34224ecf06085ad71",
+    "proposalSha256": "4c271ca7b424cf2dc693ea2da42a43adebb17f5d310322dea62674ceb18f6e70",
+    "immutableVersion1AttachmentsMatchFinalRegistration": 80,
+    "modelConfigurationMatchesFinalProposal": true,
+    "modelInsertedApprovedSyntheticOnce": true,
+    "finalPlaceholderMatchesProposal": true,
+    "onlyConfiguredPolicyBindings": 2,
+    "masteryReviewPolicyBindings": 0,
+    "productionTouched": false,
+    "productionApproval": false
+  },
+  "preservation": {
+    "passed": true,
+    "originalTablesPreserved": 152,
+    "originalFixtureAndMathematicsPreserved": true,
+    "localPolicies": 2,
+    "masteryReviewPolicies": 0,
+    "localItems": 80,
+    "localGuides": 8,
+    "sessions": 3,
+    "attempts": 15,
+    "teacherTasksCreated": 0,
+    "productionTouched": false
+  },
+  "cleanup": {
+    "passed": true,
+    "allOwnedContainersRemoved": true,
+    "allOwnedNetworksRemoved": true,
+    "finalContainersRemoved": 6,
+    "initialFailedImportStackAlsoCleaned": true,
+    "productionTouched": false
+  },
+  "reusedEvidence": {
+    "reference": "docs/evidence/algebra-7-chapter-01-local-20261128.json",
+    "unchanged": "Exact-number backend/browser/draft/precision/isolation, 52Practice math keys, eight guide/task contracts, 48 guide layout measures, generic writing journey, build/asset/QA guards",
+    "fullSuiteRepeated": false,
+    "hostedActionsStarted": 0
+  },
+  "setupCorrections": [
+    "Pool reconciliation required count columns derived from exact members",
+    "Standalone bibliography uses textbookSource instead of shared-stimulus source in v1 review attachment; corrected packet reimported in clean owned fixture without editing immutable snapshots",
+    "Empty unconfigured Mastery catalogue placeholder added for existing activation shape; no policy/items/form/binding",
+    "Unchanged get-unit-guides handler compiled and allowed only in local gateway"
+  ],
+  "limits": [
+    "Automated math/source/Armenian review is not independent human SME approval",
+    "28protected starting candidates remain provisional; no unseen/reliability/equivalence assertion or qualified live allocation",
+    "Only local backend configuration and local CAPTCHA differ from production frontend inputs; this is not live signed-in acceptance",
+    "No new full-unit Mastery/Review, symbolic/proof grader, Geometry or complete Mathematics course",
+    "Eight optional teacher-task definitions are not automatically created for real teachers"
+  ],
+  "privateProofSha256": {
+    "qa-input.json": "3b7dfad4d284744896d6317f6b4912a555dd5b999fb51ffe23cbf8d61691b711",
+    "qa-results.json": "acfd6e3a793293c7fdb517a6e8d49ea65aa76b9cc0cc8f30c1a10f7dfc243a75",
+    "journey-result.json": "815ce7824c4ca5312cf3aa5d610a50b547eb675d42244a076ef721e5039973ca",
+    "sql-verification.json": "4f2054cd95fcbc26450562b294ca77d2a485f2e4402cfce279f3779244555572",
+    "sql-independent-readback.json": "b74fcf448a750af2fe56e3768c2b9bdc0b7ae37f06f1f5f0a46dad8b1c763e8f",
+    "final-source-row-equivalence.json": "55f1869b1b2d305e12d3c64de5df62ad359dca78f18eb37a554266f385d2e194",
+    "frontend-source-equivalence.json": "183a3a8baefa2e0b570792524658a4a2d615b2c005523d07564756f16a75fd87",
+    "unconfigured-mode-proof.json": "7a959769cce721440fb7d79f4684b22348ff936f683226186e9bd9e5d6690921",
+    "reserve-proof.json": "edc5983d21c52319eb5d51c0638ef2eb77c6dd14175a027da368dcecf3273684",
+    "reserve-abandonment.json": "1f9f0d5ca8dfbbc16576b015e3cfc1034d2138276aacddd077407b627d4df85d",
+    "owned-cleanup-verification.json": "7f21dc605fbac37f4f6368f40616d1cccdc5764b52a767d07dcb84f2facc9e06"
+  },
+  "ownerUsabilityAcceptance": "not given",
+  "productionTouched": false,
+  "productionQa": "not run (paused by owner)"
+}

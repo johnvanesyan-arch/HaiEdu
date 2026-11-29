@@ -1,5 +1,7 @@
 # Algebra 7 Chapter 1: local implementation and content delivery
 
+**Later launch preparation:** the [29 November package](algebra-7-chapter-01-launch-20261129.md) adds concrete curriculum registration, a two-form starting check and the focused connected student/teacher rehearsal. The 52 Practice questions and eight guides/tasks below remain frozen and unchanged. Production publication is still pending.
+
 28 November 2026. **The exact-number capability and Chapter 1 draft materials are built and locally verified. Nothing is published or activated.** John's instruction authorizes this implementation and authoring; it does not supply bank acceptance, a pass policy or production release approval.
 
 ## Delivered

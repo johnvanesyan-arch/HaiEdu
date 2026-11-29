@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Compile source-traceable Algebra7 Chapter1 draft imports; no network or DB writes.
+
+Restricted inputs/outputs stay outside Git. SQL only inserts new, inactive rows;
+the existing Mathematics subject, architecture fixture and histories are never
+updated. This is a data package, not a migration or an approval/activation tool.
+"""
+import argparse
+import collections
+import hashlib
+import json
+from pathlib import Path
+import re
+import uuid
+
+ROOT = Path(__file__).resolve().parents[2]
+NAMESPACE = 'https://www.haiedu.am/algebra7/chapter01/launch/20261129/'
+STAMP = '2026-11-29T00:00:00+00:00'
+CODE = 'ALG7-U01'
+FIXTURE = '008814e3-fe88-46c4-a9ce-415b2fbafa27'
+
+
+def js(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+
+
+def sha(value):
+    return hashlib.sha256(value if isinstance(value, bytes) else js(value).encode()).hexdigest()
+
+
+def uid(key):
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, NAMESPACE + key))
+
+
+def lit(value):
+    return "'" + str(value).replace("'", "''") + "'"
+
+
+def jsql(value):
+    return lit(js(value)) + '::jsonb'
+
+
+def insert(table, rows):
+    assert re.fullmatch('[a-z_]+', table) and rows
+    columns = list(rows[0])
+    assert all(list(row) == columns for row in rows)
+    names = ','.join(columns)
+    return f'insert into public.{table}({names}) select {names} from jsonb_populate_recordset(null::public.{table},{jsql(rows)});'
+
+
+def save(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+    path.chmod(0o600)
+
+
+def load(path):
+    return json.loads(path.read_text())
+
+
+def build(private, output, diagnostics=None):
+    source_path = ROOT / 'docs/content/algebra-7-chapter-01-source-map-20261128.json'
+    sm = load(source_path)
+    p = load(private / 'chapter1-practice.json')
+    materials = load(private / 'guides-and-worked-tasks.json')
+    meta = load(output / 'metadata-readback.json')['metadata']
+    assert p['officialSourceMapSha256'] == sha(source_path.read_bytes())
+    assert len(p['items']) == 52 and len(p['skills']) == len(materials['guides']) == len(materials['teacherTasks']) == 8
+    assert meta['fixture']['id'] == FIXTURE and meta['fixture']['status'] == 'draft'
+    assert meta['fixture']['version_label'] == 'Sprint 11G architecture fixture'
+    subject = uid('subject:algebra')
+    grade, framework = (meta[k]['id'] for k in ('grade', 'framework'))
+    docs = {'framework': meta['frameworkSource']['id'], 'standard': uid('source:math-standard-41n-54n'), 'programme': uid('source:math-grade7-programme-33n-53n')}
+    programme, unit, release, recon = [uid(k) for k in ('programme', 'unit', 'release', 'reconciliation')]
+    ids = {'namespace': NAMESPACE, 'subject': subject, 'grade': grade, 'framework': framework,
+           'programme': programme, 'unit': unit, 'release': release, 'reconciliation': recon,
+           'sourceDocuments': docs, 'skills': {s['code']: uid('skill:' + s['code']) for s in p['skills']},
+           'forms': {form: uid('form:' + form) for form in ('DA', 'DB')},
+           'pools': {mode: uid('pool:' + mode) for mode in ('practice', 'diagnostic')},
+           'blueprints': {mode: uid('blueprint:' + mode) for mode in ('practice', 'diagnostic')},
+           'model': uid('model'), 'runtime': uid('runtime'), 'runtimeBinding': uid('runtime-binding')}
+    title = 'Հանրահաշիվ. Գլուխ 1. ' + p['title']
+    tables = collections.OrderedDict()
+    def add(table, **row):
+        tables.setdefault(table, []).append(row)
+    add('subjects', id=subject, code='algebra', name_hy='Հանրահաշիվ', name_en='Algebra', status='draft')
+    ministry = next(a['id'] for a in meta['authorities'] if a['code'] == 'ra_mescs')
+    for key, legal, amendment, adopted, hy, en in [
+        ('standard', 'N 41-Ն', 'N 54-Ն', '2023-03-30', '«Մաթեմատիկա» առարկայի չափորոշիչ', 'Mathematics subject standard'),
+        ('programme', 'N 33-Ն', 'N 53-Ն', '2024-05-07', '«Մաթեմատիկա» 1–12-րդ դասարանների ծրագիր՝ հանրահաշվի 7-րդ դասարանի կիրառությամբ', 'Mathematics Grades1–12 programme — Algebra Grade7 applicability')]:
+        src = next(s for s in sm['sources'] if s['id'] == key + '-2026')
+        add('curriculum_source_documents', id=docs[key], source_key='am_algebra_mathematics_standard_2026_41n_54n' if key == 'standard' else 'am_algebra_grade7_mathematics_programme_2026_33n_53n', authority_id=ministry,
+            source_class='normative', document_type='subject_standard' if key == 'standard' else 'grade_programme', subject_id=subject, grade_id=None if key == 'standard' else grade,
+            title_hy=hy, title_en=en, legal_identifier=legal, current_amendment_identifier=amendment, version_label=legal + ', appendix replaced 28 July 2026 by ' + amendment,
+            official_url=src['url'], adopted_on=adopted, current_revision_published_on='2026-07-28', effective_from='2026-08-14', effective_to=None,
+            revision_status='current', verification_status='verified', supersedes_document_id=None, verified_at=STAMP, verified_by=None,
+            notes='Exact appendix SHA256 ' + src['appendixSha256'] + '. Same Mathematics legal document, scoped Algebra applicability only: ' + ('DOCX table2 Algebra Grades7–9; Chapter1 references rows4,6,15,24 cell2 (zero-based).' if key == 'standard' else 'DOCX Grade7 Algebra tables21,23,24; Chapters/themes remain partial.') + ' Geometry excluded. Fixture and previous source history preserved. Automated source verification, no independent SME claim.')
+    add('subject_programs', id=programme, curriculum_framework_id=framework, subject_id=subject, grade_id=grade,
+        version_label='Հանրահաշիվ 7 · 2026 թ. ծրագիր N33-Ն / N53-Ն', source_url=next(s['url'] for s in sm['sources'] if s['id'] == 'programme-2026'), effective_from='2026-08-14', status='draft')
+    add('subject_program_source_bindings', subject_program_id=programme, framework_document_id=docs['framework'], subject_standard_document_id=docs['standard'], programme_document_id=docs['programme'], applicability_status='governing', fixture_reason=None, reviewed_at=STAMP, reviewed_by=None,
+        notes='New formal Algebra7 programme. Mathematics architecture fixture is neither reused nor promoted. Algebra is separate from Geometry. Chapter1 has partial theme coverage.')
+    add('textbooks', id=uid('textbook'), subject_id=subject, grade_id=grade, title=sm['textbook']['titleHy'], authors=', '.join(sm['textbook']['authorsHy']), publisher=sm['textbook']['publisherHy'], publication_year=2023, edition='2023; supplied PDF SHA256 ' + sm['textbook']['sha256'], isbn=sm['textbook']['isbn'], status='draft')
+    add('units', id=unit, subject_program_id=programme, code=CODE, title_hy=title, title_en='Algebra. Chapter1. Numerical and literal expressions', sequence_order=1, status='draft')
+    topics = {theme: uid('topic:' + theme) for theme in ('T1', 'T3')}
+    for seq, (theme, name) in enumerate([('T1', 'Արտահայտություններ և աստիճաններ՝ գլուխ 1-ի սահմաններում'), ('T3', 'Գծային հավասարումներ՝ գլուխ 1-ի սահմաններում')], 1):
+        add('topics', id=topics[theme], unit_id=unit, code=CODE + '-' + theme, title_hy=name, title_en=None, sequence_order=seq, status='draft')
+    refs = {'P-T1-EVALUATE': [5], 'P-T3-LINEAR': [7]}
+    snapshot = {'schemaVersion': 'haiedu-algebra7-curriculum-source-snapshot-v1', 'scope': 'Grade7 Algebra Chapter1 only; Geometry excluded; partial official Themes1/3',
+        'sources': sm['sources'], 'textbook': sm['textbook'], 'gradeBandStandardReferences': sm['gradeBandStandardReferences'], 'sourceMapSha256': sha(source_path.read_bytes()),
+        'referenceRecheckSha256': sha((ROOT / 'docs/evidence/algebra-7-standards-reference-recheck-20261129.json').read_bytes()),
+        'nationalStage': 'basic-school', 'printedReferencesPreserved': True, 'currentSemanticAlignmentIsEditorial': True,
+        'checkedSemanticAlignments': [{'programmePrints': 'Հ4', 'historical2021Outcome': 4, 'currentOutcome': 5, 'source': 'Annex2.section4.paragraph10(5)', 'aspect': 'calculation'}, {'programmePrints': 'Հ6', 'historical2021Outcome': 6, 'currentOutcome': 7, 'source': 'Annex2.section4.paragraph10(7)', 'aspect': 'mathematical modelling/problem solving'}],
+        'allOtherPrintedReferences': 'Preserved exactly; no mechanical offset or unverified current cross-link.',
+        'wholeThemeCompletion': False, 'independentSmeApproved': False, 'masteryAndReview': 'deferred', 'passMark': None,
+        'startingCheck': {'proposedForms': 2, 'itemsPerForm': 14, 'perMandatorySkill': 2, 'additionalS06Included': False}}
+    add('curriculum_reconciliation_runs', id=recon, reconciliation_key='algebra7_chapter01_20261129', subject_program_id=programme, unit_id=unit, framework_document_id=docs['framework'], subject_standard_document_id=docs['standard'], programme_document_id=docs['programme'], status='complete', source_snapshot=snapshot, completed_at=STAMP, reviewed_by=None,
+        notes='Technical source registration and scoped mapping only; no learner achievement, bank/material acceptance, release approval or independent review claim. Reference drift adds no extra gate.')
+    add('curriculum_releases', id=release, release_key='algebra7_chapter01_candidate_v1', subject_program_id=programme, release_number=1, version_label='Հանրահաշիվ 7. Գլուխ 1 · չհրապարակված նախագիծ', status='draft', provenance_quality='exact', reconciliation_id=recon, predecessor_release_id=None, source_snapshot=snapshot, content_fingerprint=sha({'practice': p, 'materials': materials}), activated_at=None, activated_by=None,
+        notes='Inactive preparation only. Existing fixture and all earlier history preserved. Starting check proposed; no pass mark, Mastery or Review. Approval and publication belong to a separate bounded transaction.')
+    add('curriculum_release_units', curriculum_release_id=release, unit_id=unit, unit_code_snapshot=CODE, title_hy_snapshot=title, title_en_snapshot='Algebra Chapter1', sequence_order_snapshot=1)
+    add('curriculum_release_reconciliations', curriculum_release_id=release, reconciliation_id=recon, unit_id=unit)
+    outcomes = {}
+    for seq, o in enumerate(sm['programmeOutcomes'], 1):
+        key = o['localPlanningId']; oid = uid('outcome:' + key); outcomes[key] = oid
+        coordinate = o['coordinate']; locator = 'DOCX.body.table[{table}].row[{row}].cell[{cell}] (zero-based); local locator {key}'.format(**coordinate, key=key)
+        current = ['Annex2.section4.paragraph10(' + str(n) + ')' for n in refs.get(key, [])]
+        note = js({'printedFrameworkReferences': o['printedFrameworkReferences'], 'currentEditorialSemanticAlignments': current, 'sourceFrameworkEdition': 'N439-Ն / N699-Ն, 2026-05-22', 'stage': 'basic-school', 'partialCoverage': sm['outcomeCoverage'][key], 'allOtherReferences': 'source printed references only; current alignment not assigned without content check'})
+        add('learning_outcomes', id=oid, topic_id=topics[key.split('-')[1]], official_code=None, statement_hy=o['textHy'], statement_en=None, source_reference='N33-Ն / N53-Ն; Grade7 Algebra; ' + key, sequence_order=seq, status='draft', source_document_id=docs['programme'], source_locator=locator, requirement_level=o['status'], source_transcription_notes='Exact source text and printed references. P-* is editorial, not an official code. ' + note)
+        add('learning_outcome_normative_mappings', reconciliation_id=recon, learning_outcome_id=oid, disposition='new_official_outcome_missing', framework_references=current, subject_standard_references=[], mapping_notes=note)
+        add('curriculum_release_outcomes', curriculum_release_id=release, learning_outcome_id=oid, source_document_id=docs['programme'], official_code_snapshot=None, statement_hy_snapshot=o['textHy'], statement_en_snapshot=None, source_locator_snapshot=locator, requirement_level_snapshot=o['status'], source_transcription_notes_snapshot='Exact source wording and printed references retained; local planning key is not an official code.', framework_references_snapshot=current, subject_standard_references_snapshot=[], mapping_notes_snapshot=note, sequence_order_snapshot=seq)
+    ids['outcomes'] = outcomes
+    primary = {}
+    for seq, s in enumerate(p['skills'], 1):
+        code = s['code']; sid = ids['skills'][code]; links = s['programmeReferences']; primary[code] = outcomes[links[0]]
+        rationale = 'Lesson ' + s['lesson'] + '; scoped support/partial coverage only. ' + ('Additional; excluded from starting check and any required pass gate.' if code.endswith('S06') else 'Required chapter scope; does not close the broader official theme.')
+        add('skills', id=sid, subject_id=subject, grade_id=grade, code=code, name_hy=s['nameHy'], name_en=None, description_hy=None, description_en=rationale, layer='application', sequence_order=seq, status='draft')
+        mappings = [{'learningOutcomeId': outcomes[k], 'mappingType': 'derived_supporting', 'rationale': sm['outcomeCoverage'][k]} for k in links]
+        add('curriculum_release_skills', curriculum_release_id=release, skill_id=sid, skill_code_snapshot=code, name_hy_snapshot=s['nameHy'], name_en_snapshot=None, description_hy_snapshot=None, description_en_snapshot=rationale, layer_snapshot='application', sequence_order_snapshot=seq, disposition_snapshot='additional' if code.endswith('S06') else 'partial_mandatory_scope', rationale_snapshot=rationale, outcome_mapping_snapshot=mappings)
+        add('skill_curriculum_reconciliations', reconciliation_id=recon, skill_id=sid, disposition='new_official_outcome_missing', rationale=rationale)
+        for key in links:
+            add('skill_outcome_curriculum_mappings', reconciliation_id=recon, skill_id=sid, learning_outcome_id=outcomes[key], mapping_type='derived_supporting', rationale=sm['outcomeCoverage'][key])
+            add('skill_outcomes', skill_id=sid, learning_outcome_id=outcomes[key])
+        lesson = next(x for x in sm['lessons'] if x['section'] == s['lesson'])
+        for key in links:
+            add('textbook_mappings', id=uid('textbook-mapping:' + code + ':' + key), textbook_id=uid('textbook'), learning_outcome_id=outcomes[key], section_label=s['lesson'], start_page=lesson['printedPages']['start'], end_page=lesson['printedPages']['end'], notes=rationale)
+    items = list(p['items']); extra = []
+    if diagnostics:
+        extra = load(diagnostics); extra = extra['items'] if isinstance(extra, dict) else extra
+        assert len(extra) == 28
+        expected = {c: 2 for c in ids['skills'] if not c.endswith('S06')}
+        for form in ('DA', 'DB'):
+            assert dict(collections.Counter(i['skill'] for i in extra if i['form'] == form)) == expected
+        assert all(i['purpose'] == 'diagnostic' and i.get('approved', False) is False for i in extra)
+        items += extra
+    assert len({i['code'] for i in items}) == len(items)
+    attachments = []
+    for item in items:
+        code = item['code']; sid = ids['skills'][item['skill']]; iid, fid, tid = [uid(k + ':' + code) for k in ('item', 'family', 'template')]
+        assert code.startswith(CODE + '-') and item['responseType'] in ('single_choice', 'exact_number')
+        assert item.get('version', 1) == 1 and not item.get('approved', False)
+        assert item['source'].get('section') and item['source'].get('printedPages'), 'Book lesson and printed page locators required'
+        diagnostic = item['purpose'] == 'diagnostic'
+        evidence = 'core_understanding' if diagnostic else 'application'
+        rationale = 'Standalone original item; ' + ('starting-check candidate; no pass mark or protected qualification claimed.' if diagnostic else 'intentional familiar practice; no independent new reasoning claim.')
+        add('item_families', id=fid, skill_id=sid, code=code + '-F1', name_hy=code, description=rationale, metadata={'sourceUnit': CODE, 'semanticFamily': item['profile']['family'], 'source': item['source'], 'approvalPending': True, 'purpose': item['purpose'], 'independentNewReasoning': False})
+        add('item_templates', id=tid, item_family_id=fid, code=code + '-T1', template_kind='fixed', template_version=1, generation_config={'authoringProfileVersion': 'haiedu-evidence-blueprint-v1', 'evidenceBlueprintPolicy': 'distinct-purpose-v1', 'requiredEvidencePurposes': [evidence], 'enforceUniqueEvidencePurposes': True, 'misconceptionMappingPolicy': 'review_notes_only'}, status='draft')
+        add('item_family_curriculum_reconciliations', reconciliation_id=recon, item_family_id=fid, primary_learning_outcome_id=primary[item['skill']], disposition='new_official_outcome_missing', mapping_type='derived_supporting', rationale=rationale)
+        add('curriculum_release_item_families', curriculum_release_id=release, item_family_id=fid, skill_id=sid, family_code_snapshot=code + '-F1', name_hy_snapshot=code, description_snapshot=rationale, primary_learning_outcome_id=primary[item['skill']], disposition_snapshot='new_official_outcome_missing', mapping_type_snapshot='derived_supporting', rationale_snapshot=rationale)
+        config = {'authoringProfileVersion': 'haiedu-evidence-blueprint-v1', 'evidencePurpose': evidence, 'sprint11dBucket': item['purpose'], 'shuffleOptions': True, 'sourceProvenance': item['source'], 'hint': item['hint'], 'feedback': item['feedback'], 'authoringReview': {'schemaVersion': 'haiedu-authoring-review-v1', 'snapshotVersion': 1}}
+        if item['responseType'] == 'exact_number':
+            config['responseDefinition'] = item.get('responseDefinition', item.get('definition'))
+            assert config['responseDefinition']['schemaVersion'] == 'haiedu-exact-number-v1'
+        add('items', id=iid, skill_id=sid, item_type=item['responseType'], prompt_hy=item['prompt'], prompt_en=None, stimulus={}, difficulty=2, config=config, status='draft', code=code, difficulty_band='core', item_family=evidence, source_reference=js(item['source']), validation_state='provisional_no_sme_review', review_status='needs_review', version_no=1, item_template_id=tid, variant_key='authored_v1', variant_seed=None, variant_parameters={}, variant_fingerprint=None)
+        for order, option in enumerate(item.get('options', []), 1):
+            add('item_options', id=uid('option:' + code + ':' + option['key']), item_id=iid, option_key=option['key'], content_hy=option['text'], content_en=None, display_order=order)
+        answer = item['key']['value'] if item['responseType'] == 'single_choice' else item['key']
+        add('item_answer_keys', item_id=iid, answer=answer, tolerance=None, canonical_unit=None, accepted_units=[], feedback_code=None)
+        add('item_curriculum_scopes', id=uid('scope:' + code), item_id=iid, subject_program_id=programme, unit_id=unit, is_primary=True)
+        if not diagnostic:
+            guide = next(g for g in materials['guides'] if g['localSkill'] == item['skill'])
+            gd = guide['definition']
+            add('item_template_remediation_guides', id=uid('remediation:' + code), item_template_id=tid, trigger_error_code=None, guide_version=1, title_hy=gd['title'], strategy_hy=item['hint'], hint_1_hy=item['hint'], hint_2_hy=gd['text'], worked_example_hy=gd['workedExample'], allowed_parameter_keys=[], status='draft', metadata={'sourceMaterial': guide['id'], 'scope': CODE, 'basis': 'Unchanged authored hint plus matching source teaching guide; no live AI', 'approvalPending': True})
+        # `source` in this review contract is reserved for registered shared
+        # task-set/audio stimuli. These are standalone authored questions, so
+        # keep their complete bibliography without inventing a stimulus family.
+        attachments.append({'itemId': iid, 'versionId': uid('version:' + code + ':1'), 'context': {'schemaVersion': 'haiedu-authoring-review-v1', 'itemCode': code, 'version': 1, 'hint': item['hint'], 'feedback': item['feedback'], 'profile': item['profile'], 'textbookSource': item['source']}})
+    for seq, g in enumerate(materials['guides'], 1):
+        add('unit_material_versions', id=uid('material:' + g['id'] + ':v1'), subject_program_id=programme, curriculum_release_id=release, unit_id=unit, material_key=g['id'], kind='guide', version_no=1, sequence_order=seq, definition=g['definition'], review_package={'sourceReference': js(g['definition']['source']), 'comparisonReference': 'Frozen chapter1-review-packet.json + candidate-comparison.json; ' + sha((private / 'candidate-comparison.json').read_bytes()), 'comparisonProfile': g['comparisonProfile'], 'approvalPending': True}, fingerprint='', status='draft', qa={}, created_by=None, reviewed_by=None, reviewed_at=None)
+    tables['curriculum_releases'][0]['content_fingerprint'] = sha({'practice': p, 'materials': materials, 'diagnosticCandidates': extra})
+    teacher = {'schemaVersion': 'haiedu-algebra7-optional-teacher-task-import-v1', 'unitId': unit, 'subjectProgramId': programme, 'curriculumReleaseId': release, 'status': 'import-ready definitions only; no teacher, class, draft, version, delivery or submission rows', 'creationRoute': 'Normal authorized teacher-task-v1 draft creation and assignment in selected Algebra class; no writing minimum and no automatic mastery contribution.', 'tasks': materials['teacherTasks']}
+    ids['items'] = {i['code']: {'item': uid('item:' + i['code']), 'family': uid('family:' + i['code']), 'template': uid('template:' + i['code']), 'version': uid('version:' + i['code'] + ':1'), 'skill': ids['skills'][i['skill']], 'purpose': i['purpose'], 'form': i.get('form')} for i in items}
+    ids['materials'] = {g['id']: uid('material:' + g['id'] + ':v1') for g in materials['guides']}
+    counts = {t: len(rows) for t, rows in tables.items()}
+    data = {'schemaVersion': 'haiedu-algebra7-curriculum-registration-v1', 'namespace': NAMESPACE, 'ids': ids, 'tables': tables, 'versionAttachments': attachments, 'counts': counts, 'practiceItems': 52, 'diagnosticItems': len(items) - 52, 'teacherTaskDefinitions': 8, 'sharedTaskSetOrAudioSourceFamilies': 0, 'preservation': {'fixtureProgramme': meta['fixture'], 'existingMathematicsSubject': meta['subject'], 'noUpdatesOrDeletes': True, 'frozenInputs': {n: sha((private / n).read_bytes()) for n in ['chapter1-practice.json', 'guides-and-worked-tasks.json', 'candidate-comparison.json', 'chapter1-review-packet.json']}, 'referenceDriftCreatesExtraGate': False}, 'approvalOrActivationIncluded': False}
+    data['registrationSha256'] = sha(data)
+    save(output / 'identity-plan.json', ids)
+    save(output / 'registration.json', data)
+    save(output / 'optional-teacher-task-definitions.json', teacher)
+    compile_sql(output, data)
+    return data
+
+
+def compile_sql(output, data):
+    """Each SQL transaction checks every pre-existing app row after insertion.
+
+    Preservation stores/digests complete row JSON only inside its transaction;
+    output contains counts/hashes, never learner rows. Existing records are not
+    updated or ignored on conflict. Any identity collision stops the import.
+    """
+    tables = data['tables']
+    all_ids = {t: {k: sorted({r[k] for r in rows}) for k in rows[0] if k in ('id', 'item_id', 'skill_id', 'curriculum_release_id', 'reconciliation_id', 'subject_program_id')} for t, rows in tables.items()}
+    predicates = {}
+    for t, rows in tables.items():
+        key = next(k for k in ('id', 'curriculum_release_id', 'reconciliation_id', 'item_id', 'skill_id', 'subject_program_id') if k in rows[0])
+        predicates['public.' + t] = key + ' not in (' + ','.join(lit(v) for v in all_ids[t][key]) + ')'
+    predicates['public.item_versions'] = 'item_id not in (' + ','.join(lit(a['itemId']) for a in data['versionAttachments']) + ')'
+    predicates['public.remediation_guide_versions'] = "not(guide_scope='template' and guide_source_id in (" + ','.join(lit(r['id']) for r in tables['item_template_remediation_guides']) + '))'
+    predicate_json = jsql(predicates)
+    capture = "for t in select schemaname,tablename from pg_tables where schemaname in('public','private') order by schemaname,tablename loop preserve_predicate:=coalesce(" + predicate_json + "->>(t.schemaname||'.'||t.tablename),'true');execute format('select jsonb_build_object(''rows'',count(*),''md5'',md5(coalesce(string_agg(md5(to_jsonb(r)::text),'''' order by md5(to_jsonb(r)::text)),''''))) from %I.%I r where %s',t.schemaname,t.tablename,preserve_predicate) into state;inventory:=inventory||jsonb_build_array(jsonb_build_object('schema',t.schemaname,'table',t.tablename,'state',state));end loop;"
+    def transaction(body, name):
+        preserved = 'do $preservation$ declare t record;preserve_predicate text;state jsonb;inventory jsonb:=\'[]\';before_rows jsonb;begin ' + capture + 'before_rows:=inventory;' + '\n'.join(body) + "inventory:='[]';" + capture + "if inventory<>before_rows then raise exception 'preexisting_application_rows_changed';end if;end $preservation$;"
+        text = "begin; set local lock_timeout='5s'; set local statement_timeout='90s';\n" + preserved + '\ncommit;\n'
+        target = output / 'sql' / (name + '.sql'); target.write_text(text); target.chmod(0o600)
+        return {'name': name, 'sha256': sha(text.encode()), 'bytes': len(text.encode())}
+    folder = output / 'sql'; folder.mkdir(exist_ok=True, mode=0o700)
+    skeleton = ['subjects', 'curriculum_source_documents', 'subject_programs', 'subject_program_source_bindings', 'textbooks', 'units', 'topics', 'curriculum_reconciliation_runs', 'curriculum_releases', 'curriculum_release_units', 'curriculum_release_reconciliations', 'learning_outcomes', 'learning_outcome_normative_mappings', 'curriculum_release_outcomes', 'skills', 'curriculum_release_skills', 'skill_curriculum_reconciliations', 'skill_outcome_curriculum_mappings', 'skill_outcomes', 'textbook_mappings']
+    guard = "if exists(select 1 from public.subjects where code='algebra') or exists(select 1 from public.units where code='ALG7-U01') or exists(select 1 from public.subject_programs where id=" + lit(data['ids']['programme']) + ") then raise exception 'new_curriculum_identity_collision';end if;if (select to_jsonb(p) from public.subject_programs p where id=" + lit(FIXTURE) + ') is distinct from ' + jsql(data['preservation']['fixtureProgramme']) + " then raise exception 'fixture_programme_changed';end if;if (select to_jsonb(s) from public.subjects s where id=" + lit(data['preservation']['existingMathematicsSubject']['id']) + ') is distinct from ' + jsql(data['preservation']['existingMathematicsSubject']) + " then raise exception 'mathematics_subject_changed';end if;"
+    index = [transaction([guard] + [insert(t, tables[t]) for t in skeleton], '001-curriculum-skeleton')]
+    item_groups = [(prefix, selected[start:start + 10], start // 10 + 1) for purpose, prefix in [('practice', '010-items-'), ('diagnostic', '011-starting-check-')] for selected in [[i for i in tables['items'] if i['config']['sprint11dBucket'] == purpose]] for start in range(0, len(selected), 10)]
+    for prefix, selected, number in item_groups:
+        itemids = {i['id'] for i in selected}; tids = {i['item_template_id'] for i in selected}; fids = {r['item_family_id'] for r in tables['item_templates'] if r['id'] in tids}
+        subsets = {'item_families': [r for r in tables['item_families'] if r['id'] in fids], 'item_templates': [r for r in tables['item_templates'] if r['id'] in tids], 'item_family_curriculum_reconciliations': [r for r in tables['item_family_curriculum_reconciliations'] if r['item_family_id'] in fids], 'curriculum_release_item_families': [r for r in tables['curriculum_release_item_families'] if r['item_family_id'] in fids], 'items': selected, 'item_options': [r for r in tables.get('item_options', []) if r['item_id'] in itemids], 'item_answer_keys': [r for r in tables['item_answer_keys'] if r['item_id'] in itemids], 'item_curriculum_scopes': [r for r in tables['item_curriculum_scopes'] if r['item_id'] in itemids]}
+        attachments = [a for a in data['versionAttachments'] if a['itemId'] in itemids]
+        body = [insert(t, rows) for t, rows in subsets.items() if rows]
+        body.append("insert into public.item_versions(id,item_id,version_no,snapshot,change_summary) select (v->>'versionId')::uuid,(v->>'itemId')::uuid,1,private.current_item_version_snapshot((v->>'itemId')::uuid)||jsonb_build_object('authoringReview',v->'context'),'Initial immutable source-linked candidate; acceptance pending' from jsonb_array_elements(" + jsql(attachments) + ') v;')
+        index.append(transaction(body, prefix + str(number).zfill(2)))
+    index.append(transaction([insert(t, tables[t]) for t in ('unit_material_versions', 'item_template_remediation_guides')], '020-guides'))
+    save(output / 'sql-index.json', index)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--private-input', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--diagnostic', type=Path)
+    args = parser.parse_args()
+    output = args.output.resolve(); output.mkdir(parents=True, exist_ok=True, mode=0o700); output.chmod(0o700)
+    assert not output.is_relative_to(ROOT), 'restricted output must stay outside repository'
+    data = build(args.private_input.resolve(), output, args.diagnostic)
+    print(js({'registrationSha256': data['registrationSha256'], 'counts': data['counts'], 'practice': 52, 'diagnostic': data['diagnosticItems'], 'teacherTaskDefinitions': 8, 'approvalOrActivationIncluded': False}))
+
+
+if __name__ == '__main__':
+    main()
