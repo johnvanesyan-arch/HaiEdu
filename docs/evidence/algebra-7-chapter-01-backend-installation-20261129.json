@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "haiedu-algebra7-approved-backend-installation-v1",
+  "date": "2026-11-29",
+  "status": "Approved capability/backend installed; browser merge and Algebra content activation pending",
+  "ownerAcceptance": "docs/evidence/algebra-7-chapter-01-owner-acceptance-20261129.json",
+  "manifestSha256": "62c90d0336d8465081c053a220be9ff9dc179338f6c826831c852d742e73d4fa",
+  "sqlInstallation": {
+    "installed": true,
+    "triggersAdded": 3,
+    "sourceSqlSha256": "014bfd009ba75b68500ffa999e587f384f62710b1b2260005096eca401b5305b",
+    "contentActivated": false,
+    "functionsReplaced": 12,
+    "privateHelpersAdded": 8,
+    "functionBodiesVerified": 20,
+    "preexistingTablesPreserved": 152,
+    "existingFunctionSecurityPreserved": true
+  },
+  "edgeReadback": {
+    "passed": true,
+    "allAffectedFunctions": 12,
+    "functions": [
+      {
+        "name": "start-learning-session",
+        "version": 36,
+        "status": "ACTIVE",
+        "verifyJwt": true,
+        "bundleSha256": "8a48b972d6bda7bef92698ba55369789aeae3cedfa126284edc286c5aee379a6",
+        "expectedFileCount": 13,
+        "readBackFileCount": 13,
+        "fileHashesMatch": true,
+        "mismatches": [],
+        "extraFiles": [],
+        "omittedTypeOnlyFiles": [],
+        "runtimeSourceMatches": true
+      },
+      {
+        "name": "get-session-item",
+        "version": 28,
+        "status": "ACTIVE",
+        "verifyJwt": true,
+        "bundleSha256": "ffec314999fc25e19d27521427f09f37352e7537ca1106c0ac87d5b01aa57136",
+        "expectedFileCount": 11,
+        "readBackFileCount": 11,
+        "fileHashesMatch": true,
+        "mismatches": [],
+        "extraFiles": [],
+        "omittedTypeOnlyFiles": [],
+        "runtimeSourceMatches": true
+      },
+      {
+        "name": "submit-answer",
+        "version": 31,
+        "status": "ACTIVE",
+        "verifyJwt": true,
+        "bundleSha256": "3298189b97958f2297f6f72bdbd32b25bcf6a3d3699ead546e8cd4c9ace1c740",
+        "expectedFileCount": 16,
+        "readBackFileCount": 15,
+        "fileHashesMatch": false,
+        "mismatches": [
+          "_shared/types.ts"
+        ],
+        "extraFiles": [],
+        "omittedTypeOnlyFiles": [
+          "_shared/types.ts"
+        ],
+        "runtimeSourceMatches": true
+      },
+      {
+        "name": "submit-mastery-answer",
+        "version": 20,
+        "status": "ACTIVE",
+        "verifyJwt": true,
+        "bundleSha256": "db879f1e5e197bbee0a1b67c17f784bd33407db487da8303a4e9d485a5337b5d",
+        "expectedFileCount": 9,
+        "readBackFileCount": 9,
+        "fileHashesMatch": true,
+        "mismatches": [],
+        "extraFiles": [],
+        "omittedTypeOnlyFiles": [],
+        "runtimeSourceMatches": true
+      },
+      {
+        "name": "get-remediation-help",
+        "version": 24,
+        "status": "ACTIVE",
+        "verifyJwt": true,
+        "bundleSha256": "63c3995db7d6d87ae45de5a283d426651ce3eca4db29e519540a76fa57524a9e",
+        "expectedFileCount": 9,
+        "readBackFileCount": 9,
+        "fileHashesMatch": true,
+        "mismatches": [],
+        "extraFiles": [],
+        "omittedTypeOnlyFiles": [],
+        "runtimeSourceMatches": true
+      },
+      {
+        "name": "get-mastery-check-status",
+        "version": 23,
+        "status": "ACTIVE",
+        "verifyJwt": true,
+        "bundleSha256": "ae6db42a4d56aeffe58f480feaa5d750aa7056b8aa003090f03979404ced5a64",
+        "expectedFileCount": 9,
+        "readBackFileCount": 9,
+        "fileHashesMatch": true,
+        "mismatches": [],
+        "extraFiles": [],
+        "omittedTypeOnlyFiles": [],
+        "runtimeSourceMatches": true
+      },
+      {
+        "name": "get-chapter-mastery-lifecycle",
+        "version": 15,
+        "status": "ACTIVE",
+        "verifyJwt": true,
+        "bundleSha256": "33da9449834eddac781cc2b717e318d1fe1f3b43fd8a860153e3c931f8926402",
+        "expectedFileCount": 9,
+        "readBackFileCount": 9,
+        "fileHashesMatch": true,
+        "mismatches": [],
+        "extraFiles": [],
+        "omittedTypeOnlyFiles": [],
+        "runtimeSourceMatches": true
+      },
+      {
+        "name": "get-student-classes",
+        "version": 21,
+        "status": "ACTIVE",
+        "verifyJwt": true,
+        "bundleSha256": "d19dd9d0b615fb80958865a81069aeb416bb1458153a6d2d4627aa4756ce369d",
+        "expectedFileCount": 9,
+        "readBackFileCount": 9,
+        "fileHashesMatch": true,
+        "mismatches": [],
+        "extraFiles": [],
+        "omittedTypeOnlyFiles": [],
+        "runtimeSourceMatches": true
+      },
+      {
+        "name": "record-recommendation-event",
+        "version": 15,
+        "status": "ACTIVE",
+        "verifyJwt": true,
+        "bundleSha256": "ea88a54bba520a33b844cf86c56d6a6a40b65c249781c5dd2245dfd860e17f87",
+        "expectedFileCount": 7,
+        "readBackFileCount": 7,
+        "fileHashesMatch": true,
+        "mismatches": [],
+        "extraFiles": [],
+        "omittedTypeOnlyFiles": [],
+        "runtimeSourceMatches": true
+      },
+      {
+        "name": "get-student-dashboard",
+        "version": 34,
+        "status": "ACTIVE",
+        "verifyJwt": true,
+        "bundleSha256": "02f748a42126ad039270ee39a8307330aafa66de04c839e5c68b3e54f1c00dd5",
+        "expectedFileCount": 12,
+        "readBackFileCount": 12,
+        "fileHashesMatch": true,
+        "mismatches": [],
+        "extraFiles": [],
+        "omittedTypeOnlyFiles": [],
+        "runtimeSourceMatches": true
+      },
+      {
+        "name": "get-learning-context",
+        "version": 11,
+        "status": "ACTIVE",
+        "verifyJwt": true,
+        "bundleSha256": "503975a4c1960e23f5c1495d489113fce78f5c253688cc0e34c54b62de40b1f1",
+        "expectedFileCount": 7,
+        "readBackFileCount": 7,
+        "fileHashesMatch": true,
+        "mismatches": [],
+        "extraFiles": [],
+        "omittedTypeOnlyFiles": [],
+        "runtimeSourceMatches": true
+      },
+      {
+        "name": "manage-content-quality",
+        "version": 21,
+        "status": "ACTIVE",
+        "verifyJwt": true,
+        "bundleSha256": "735dbfe3f864711236a2f56205331bb47ebf03e32cdf072169e16ba042c70b02",
+        "expectedFileCount": 6,
+        "readBackFileCount": 6,
+        "fileHashesMatch": true,
+        "mismatches": [],
+        "extraFiles": [],
+        "omittedTypeOnlyFiles": [],
+        "runtimeSourceMatches": true
+      }
+    ],
+    "method": "Full deployed runtime-source readback compared with every intended entrypoint and dependency; all runtime bytes match. Sole compiler-elided module contains only type declarations and type-only references, verified by TypeScript AST and empty transpilation.",
+    "productionDeployment": true,
+    "contentActivated": false,
+    "typeOnlyOmission": {
+      "passed": true,
+      "file": "_shared/types.ts",
+      "sha256": "f998bab078e0715096316babb5871ccef56139a693d5bdab9645da6f71a92876",
+      "allDeclarationsTypeOnly": true,
+      "allReferencingImportsTypeOnly": true,
+      "referencingFiles": [
+        "_shared/grading.ts",
+        "_shared/recommendation.ts",
+        "submit-answer/index.ts"
+      ],
+      "transpiledOutput": "export {};",
+      "explanation": "Deno source bundle omits a module referenced solely through import type; no runtime code is missing. Exact source was supplied in deployment payload."
+    }
+  },
+  "unchangedTeacherAnalytics": {
+    "passed": true,
+    "function": "get-teacher-dashboard",
+    "version": 33,
+    "verifyJwt": true,
+    "path": "supabase/functions/_shared/analytics-evidence.mjs",
+    "expectedSha256": "b9f395e9ebde18970effd0ef3aa649d88d15911c623b6b250b972b64f7b11d6f",
+    "actualSha256": "b9f395e9ebde18970effd0ef3aa649d88d15911c623b6b250b972b64f7b11d6f",
+    "deployedInThisRelease": false
+  },
+  "readOnlyGradingChecks": {
+    "scope": "Read-only exact synthetic values; no session or learner row created",
+    "rows": [
+      {
+        "equivalent_fraction": {
+          "score": 1,
+          "correct": true,
+          "errorCode": null,
+          "normalizedResponse": {
+            "numerator": "1",
+            "denominator": "2",
+            "schemaVersion": "haiedu-exact-number-v1"
+          }
+        },
+        "distinct_large_integer": {
+          "score": 0,
+          "correct": false,
+          "errorCode": "incorrect_exact_number",
+          "normalizedResponse": {
+            "numerator": "9007199254740992",
+            "denominator": "1",
+            "schemaVersion": "haiedu-exact-number-v1"
+          }
+        },
+        "inactive_algebra_subjects": 0
+      }
+    ]
+  },
+  "securityAdvisors": {
+    "checked": true,
+    "newExactNumberNotices": 0,
+    "existingNotices": [
+      "rls_enabled_no_policy",
+      "auth_leaked_password_protection"
+    ],
+    "existingNoticesChanged": false
+  },
+  "browserRegistration": {
+    "build_id": "4996a89fa91d719dcd66719da30f4933de7332bad0e9bb43abc9936cbef03d15",
+    "expires_at": "2026-12-29 18:16:05.537953+00",
+    "registered_at": "2026-11-29 18:16:05.537953+00",
+    "renewal_reminder_at": "2026-12-20 18:16:05.537953+00",
+    "earlier_registrations_preserved": 14,
+    "servedOnProductionDomains": false
+  },
+  "verificationLimits": [
+    "No complete production schema/source/security catalogue exported. Narrow affected-body fingerprints plus in-database data/security preservation checks used.",
+    "The first installation wrapper refused an ambiguous variable before DDL; corrected wrapper then committed. Exact reviewed SQL was unchanged.",
+    "The strict initial Edge file-count check found a compiler-elided type-only module. AST and transpilation verify no missing runtime code; no redeployment performed for it.",
+    "No real user sign-in, learner history or course activated by this backend update."
+  ],
+  "productionQa": "not run (paused by owner)",
+  "coursePublicationPending": true
+}

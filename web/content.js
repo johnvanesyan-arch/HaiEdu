@@ -8,6 +8,8 @@ import {arrangementEditorMarkup,bindArrangementEditor,collectArrangementEditor} 
 import {arrangementMarkup} from './arrangement-ui.mjs';
 import {typedEditorMarkup,bindTypedEditor,collectTypedEditor} from './typed-fields-editor.mjs';
 import {typedFieldsMarkup} from './typed-fields-ui.mjs';
+import {exactNumberEditorMarkup,collectExactNumberEditor} from './exact-number-editor.mjs';
+import {exactNumberMarkup} from './exact-number-ui.mjs';
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 import { clearContentDashboardCache, loadContentDashboard } from "./content-workspace.js";
@@ -85,6 +87,7 @@ function itemTypeLabel(value) {
   return ({
     single_choice: "Ընտրովի պատասխան",
     typed_fields: "Մուտքագրվող պատասխան / բացթողումներ",
+    exact_number: "Ճշգրիտ թվային պատասխան / կոտորակ",
     matching: "Համապատասխանեցում / խմբավորում",
     ordering: "Հերթականության որոշում",
     true_false: "Ճիշտ / սխալ",
@@ -358,6 +361,7 @@ function answerEditorHtml(detail, disabled) {
   const key = detail.answerKey ?? {};
   if (['matching','ordering'].includes(item.type)) return arrangementEditorMarkup(detail,disabled);
   if (item.type === 'typed_fields') return typedEditorMarkup(detail,disabled);
+  if (item.type === 'exact_number') return exactNumberEditorMarkup(detail,disabled);
   if (item.type === "single_choice") {
     return `<div class="answer-grid"><label>Ճիշտ տարբերակ<select id="answerSingleChoice" ${disabled ? "disabled" : ""}></select></label></div>`;
   }
@@ -379,7 +383,7 @@ function learnerPreviewHtml(detail) {
     ? (detail.options ?? []).map((option) => `<div class="learner-preview-option"><strong>${esc(option.key)}.</strong> ${esc(option.contentHy || "")}</div>`).join("")
     : item.type === "true_false"
       ? '<div class="learner-preview-option">Ճիշտ</div><div class="learner-preview-option">Սխալ</div>'
-      : ['matching','ordering'].includes(item.type) ? arrangementMarkup(item.type,item.config.responseDefinition,null,true) : item.type === 'typed_fields' ? typedFieldsMarkup(item.config.responseDefinition,null,true) : '<div class="learner-preview-option subtle">Սովորողը այստեղ մուտքագրում է իր պատասխանը։</div>';
+      : ['matching','ordering'].includes(item.type) ? arrangementMarkup(item.type,item.config.responseDefinition,null,true) : item.type === 'typed_fields' ? typedFieldsMarkup(item.config.responseDefinition,null,true) : item.type === 'exact_number' ? exactNumberMarkup(item.config.responseDefinition,null,true) : '<div class="learner-preview-option subtle">Սովորողը այստեղ մուտքագրում է իր պատասխանը։</div>';
   return `<section class="detail-section learner-preview" data-item-tab="preview"><h3>Սովորողի տեսքը</h3><p class="learner-preview-prompt">${esc(item.promptHy || "Հարցի տեքստ չկա")}</p><div id="learnerPreviewStimulus"></div><div class="learner-preview-options">${options}</div></section>`;
 }
 
@@ -441,6 +445,7 @@ const QA_MESSAGE_HY = {
   unsupported_item_type: "Այս հարցի տեսակը տեխնիկական QA-ն դեռ չի սպասարկում։",
   arrangement_contract_invalid: "Համապատասխանեցման կամ հերթականության տվյալները վավեր չեն։ Ստուգեք կոդերը, տարբերակները և ճիշտ պատասխանները։",
   typed_fields_contract_invalid: "Պատասխանի դաշտերը կամ ընդունվող տարբերակները վավեր չեն։ Ստուգեք կայուն կոդերը, պիտակները և գնահատման կանոնները։",
+  exact_number_contract_invalid: "Թվային պատասխանի տվյալները վավեր չեն։ Ստուգեք պիտակը, լեզվի կոդը, նիշերի սահմանը և ճիշտ թվային արժեքը։",
   source_reference_missing: "Հարցի աղբյուրի հղումը կամ նշումը բացակայում է։",
   item_family_unspecified: "Հարցերի ընտանիքը նշված չէ։",
   misconception_mapping_missing: "Հարցի համար սխալ պատկերացման կապակցում նշված չէ։",
@@ -557,7 +562,7 @@ function renderDetail() {
       <summary>Ընդլայնված · տեխնիկական տվյալներ</summary>
       <p class="subtle tiny">Սովորական խմբագրման համար այս դաշտերը փոխելու կարիք չկա։ Բաժինը փակելիս դաշտերի արժեքները չեն փոխվում։</p>
       <label>Խթանիչ տվյալներ (JSON)<textarea id="editStimulus" class="code-field" rows="6" spellcheck="false" ${disabled ? "disabled" : ""}>${esc(JSON.stringify(detail.item.stimulus ?? {}, null, 2))}</textarea></label>
-      ${!['matching','ordering','typed_fields'].includes(item.type) ? `<label>Հետադարձ կապի կոդ<input id="answerFeedbackCode" value="${esc(detail.answerKey?.feedbackCode ?? "")}" ${disabled ? "disabled" : ""} /></label>` : ''}
+      ${!['matching','ordering','typed_fields','exact_number'].includes(item.type) ? `<label>Հետադարձ կապի կոդ<input id="answerFeedbackCode" value="${esc(detail.answerKey?.feedbackCode ?? "")}" ${disabled ? "disabled" : ""} /></label>` : ''}
     </details>
 
     ${editable ? `<section class="detail-section save-revision-section" data-item-tab="content"><label>Փոփոխության ամփոփում<input id="changeSummary" placeholder="Օրինակ՝ հստակեցվել է ձևակերպումը և ուղղվել է B տարբերակը" /></label><p class="subtle tiny">Պահպանումը ատոմային է։ Հարցն անմիջապես վերադառնում է <strong>ստուգման սպասող</strong> վիճակին․ հրապարակումից կամ ակտիվացումից առաջ ընթացիկ տարբերակի QA-ն և հաստատումը պետք է նորից կատարվեն։</p></section>` : ""}
@@ -823,6 +828,7 @@ function collectMisconceptions() {
 function collectAnswerKey(type) {
   if (['matching','ordering'].includes(type)) return {answer:collectArrangementEditor($('arrangementEditor')).key,feedbackCode:selectedDetail?.answerKey?.feedbackCode??null};
   if (type === 'typed_fields') return {answer:collectTypedEditor($('typedFieldsEditor')).key,feedbackCode:selectedDetail?.answerKey?.feedbackCode??null};
+  if (type === 'exact_number') return {answer:collectExactNumberEditor($('exactNumberEditor')).key,feedbackCode:selectedDetail?.answerKey?.feedbackCode??null};
   const feedbackCode = $("answerFeedbackCode")?.value.trim() || null;
   if (type === "single_choice") return { answer: $("answerSingleChoice").value, feedbackCode };
   if (type === "true_false") return { answer: $("answerTrueFalse").value === "true", feedbackCode };
@@ -856,6 +862,7 @@ function buildRevisionPayload(item, defaultSummary = "Content editor revision") 
   const payload = {
     ...(['matching','ordering'].includes(item.type) ? {responseDefinition:collectArrangementEditor($('arrangementEditor')).definition} : {}),
     ...(item.type === 'typed_fields' ? {responseDefinition:collectTypedEditor($('typedFieldsEditor')).definition} : {}),
+    ...(item.type === 'exact_number' ? {responseDefinition:collectExactNumberEditor($('exactNumberEditor')).definition} : {}),
     promptHy: $("editPromptHy").value.trim(),
     promptEn: $("editPromptEn").value.trim() || null,
     stimulus,

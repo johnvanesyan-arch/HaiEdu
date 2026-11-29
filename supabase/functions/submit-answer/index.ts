@@ -147,6 +147,7 @@ Deno.serve(async (req) => {
     if (itemError || !item || item.status !== "published") {
       return json({ error: "item_not_found" }, 404);
     }
+    if (item.item_type === "exact_number") return json({error:"response_capability_requires_governed_policy"},409);
 
     let gradingResponse: StudentResponse = payload.response;
     if (item.item_type === "single_choice" && sessionItem) {

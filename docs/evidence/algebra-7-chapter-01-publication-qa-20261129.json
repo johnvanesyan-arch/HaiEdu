@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "haiedu-algebra7-publication-qa-fingerprint-evidence-v1",
+  "date": "2026-11-29",
+  "status": "Current-content QA passed; normal production approval and course activation pending",
+  "manifestSha256": "62c90d0336d8465081c053a220be9ff9dc179338f6c826831c852d742e73d4fa",
+  "registrationSha256": "7997f38afacb825e587b17de61c4c880bc2486212a2a19b34224ecf06085ad71",
+  "method": "Unchanged current evaluateQa over the known private actual-owned-local draft packet, after current production canonical fingerprint/family/duplicate equality proof. No production content or actual production row export claimed.",
+  "inputKind": "production-fingerprint-matched-private-packet",
+  "productionContentExported": false,
+  "actualProductionRowExport": false,
+  "privatePacketFingerprintMatched": true,
+  "eligibleQuestions": 80,
+  "choiceOptionGradingCases": 104,
+  "canonicalExactNumberKeysValidated": 48,
+  "guidesPassed": 8,
+  "guideIssues": 0,
+  "sourceEvaluatorAndCoreGrader": {
+    "qaEvaluatorSha256": "eee745790ed389c58c39eac049da67624e756d657851fa45fd3bda29bb2d0c6e",
+    "coreGraderSha256": "f4f0f8a27e5f65b00ebb689906bf745edb80fcaacd904270d15d4ff87f5ea50c"
+  },
+  "privateQaResultFileSha256": "d4d207855cd643023690691f94c65ed4a1607d69d5fd29179c6baa0ef1c755da",
+  "productionProof": {
+    "projectRef": "xzyjvwiiibuarpotppid",
+    "readOnlyExecuted": true,
+    "querySha256": "72ddd776ceb8c1582fb267e4442d7c53d8bb7325037b5d4039adab864c398b58",
+    "resultFileSha256": "a09e35c1b4c7d71174df43b44952aeb72d76232935357b9611dbbc6e73e6b8bf",
+    "executedAt": "2026-11-29T18:50:53.406306+00:00",
+    "matchingQuestionBundles": 80,
+    "matchingFamilyFingerprints": 80,
+    "duplicateCountsMatch": true,
+    "matchingGuides": 8,
+    "all48CurrentSqlKeyChecksPassed": true
+  },
+  "normalization": "Only QA-irrelevant created_at/updated_at timestamps at explicit row/version paths; authored content, review/status, sources, version identities, options, keys and definitions remain strict. Actual immutable v1 snapshots separately match current production rows and exact review attachments.",
+  "sqlQaAndApprovalHelpers": {
+    "passed": true,
+    "functions": [
+      {
+        "schema": "private",
+        "name": "current_item_version_snapshot",
+        "body_md5": "563b8bd9015ca3f5f63c8bd7be6cbd8d",
+        "matchesReviewedSource": true
+      },
+      {
+        "schema": "private",
+        "name": "grade_exact_number",
+        "body_md5": "749b6f89046e635d826c310376494a41",
+        "matchesReviewedSource": true
+      },
+      {
+        "schema": "private",
+        "name": "unit_material_issues",
+        "body_md5": "ba30e459b0990e763b4481371d2d0fe9",
+        "matchesReviewedSource": true
+      },
+      {
+        "schema": "public",
+        "name": "approve_item_if_family_qa_current",
+        "body_md5": "dacc1f608e566749a0fee6deff764107",
+        "matchesReviewedSource": true
+      }
+    ],
+    "scope": "Four current QA/approval helper-body fingerprints against reviewed baseline plus committed forward updates; no private source export"
+  },
+  "blockedExportHandling": "Automatic approval review rejected full protected question/key/config/version exports. That mode is archived and its active entrypoints refuse. Data-minimizing in-database fingerprints and current SQL checks were used instead; no rejected export was retried or routed through another channel.",
+  "scope": "Eighty exact newly imported Algebra draft items and eight draft guides only; no real learner data or historical bank exported. Current proof is rechecked immediately before approval/activation writes.",
+  "independentSmeApproved": false,
+  "specialistExposureValidationPassed": false,
+  "productionQa": "not run (paused by owner)"
+}

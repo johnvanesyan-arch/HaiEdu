@@ -1,5 +1,6 @@
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import {validateArrangementKey} from '../_shared/arrangement-responses.mjs';
+import {validateExactNumberKey} from '../_shared/exact-number.mjs';
 import { validateTypedKey } from '../_shared/typed-fields.mjs';
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
@@ -300,6 +301,10 @@ async function evaluateQa(admin: any, item: any) {
       try { validateArrangementKey(item.item_type,item.config?.responseDefinition,key.answer); }
       catch { errors.push("arrangement_contract_invalid"); }
       if ((options ?? []).length) errors.push("arrangement_contract_invalid");
+    } else if (item.item_type === "exact_number") {
+      try { validateExactNumberKey(item.config?.responseDefinition, key.answer); }
+      catch { errors.push("exact_number_contract_invalid"); }
+      if ((options ?? []).length) errors.push("exact_number_contract_invalid");
     } else if (item.item_type === "typed_fields") {
       try { validateTypedKey(item.config?.responseDefinition, key.answer); }
       catch { errors.push("typed_fields_contract_invalid"); }

@@ -132,6 +132,19 @@ class PlanControls(unittest.TestCase):
             with self.subTest(table=table), self.assertRaisesRegex(Refusal, 'protected_schema_reference'):
                 validate_sql('DELETE FROM '+table+';')
 
+    def test_enum_updates_only_append_to_explicit_application_types(self):
+        source = "ALTER TYPE public.item_type ADD VALUE IF NOT EXISTS 'exact_number';"
+        self.assertEqual(validate_sql(source), source)
+        for source in ("ALTER TYPE public.item_type RENAME VALUE 'a' TO 'b';",
+                       "ALTER TYPE public.item_type ADD VALUE 'x' BEFORE 'y';",
+                       "ALTER TYPE public.item_type ADD VALUE 'x' AFTER 'y';"):
+            with self.subTest(source=source), self.assertRaisesRegex(Refusal, 'enum_append_only'):
+                validate_sql(source)
+        with self.assertRaisesRegex(Refusal, 'protected_schema_reference'):
+            validate_sql("ALTER TYPE auth.fixture ADD VALUE 'x';")
+        with self.assertRaisesRegex(Refusal, 'explicit_application_schema_required'):
+            validate_sql("ALTER TYPE fixture ADD VALUE 'x';")
+
     def test_quoted_provider_and_untracked_objects_refused(self):
         for source in ('DELETE FROM "auth"."users";', 'CREATE TABLE unqualified(id int);',
                        'WITH removed AS (DELETE FROM auth.users RETURNING id) INSERT INTO public.profiles(id) SELECT id FROM removed;',

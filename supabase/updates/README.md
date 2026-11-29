@@ -7,8 +7,12 @@ Status: [PR488](https://github.com/johnvanesyan-arch/HaiEdu/pull/488) is merged 
 This is the BF-20 **local qualification bridge**. It defines a separate, versioned
 update list for databases created from the reviewed fresh baseline. It does not
 adopt or modify an existing local/hosted database and is not a production deployer.
-The committed list contains the BF-22 client-failure-report update and the
-owner-approved assignment-activity update. This list qualifies fresh local
+The committed list contains the BF-22 client-failure-report update, the
+owner-approved assignment-activity update, and the prospective exact-number
+capability update. The exact-number entry changes the item-type enum, function
+definitions and admission/history guards; it provisions no content, assessment
+policy, release binding or learner data. Its local qualification is separate from
+production application, which has not been authorized or performed. This list qualifies fresh local
 databases; it does not itself deploy either entry. The separate, explicitly
 approved production application of assignment activity is recorded as hosted
 migration `20261125042609` in the [verified release](../../docs/assignment-activity-release-20261125.md).
@@ -44,6 +48,9 @@ synthetic examples used by tests are created in a temporary directory and remove
    Data API and Storage checks separately verify the tested access boundaries.
 
 This v1 contract supports transactional updates that preserve existing rows.
+Enum changes may append a label to an explicitly named application enum;
+renaming labels, positioning them before/after existing labels, and altering
+provider or unqualified enums are refused.
 Intentional data rewrites/deletions, provider settings/schemas, cron jobs, external
 effects, procedural blocks, transaction control and adoption of hosted/existing
 databases require a separately reviewed extension or deployment plan. PostgreSQL

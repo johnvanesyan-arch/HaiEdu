@@ -1,0 +1,73 @@
+{
+  "kind": "owned-local-exact-number-test-transport-fix",
+  "createdAt": "2026-11-29T19:36:44.881077+00:00",
+  "sourceHead": "9cd10ea9a5ef4e12c9c77c87694b1bf8070470b0",
+  "trackedFile": "tests/exact-number.test.mjs",
+  "sourceBeforeSha256": "e5badfb189f0ae8279dfef4878bb58e9f0f358ef871c5d2bc20a0cff3fefc7a3",
+  "sourceAfterSha256": "c8c70d3047f23bf083fad503c846aaaaed428745348780542a14531174eff5e2",
+  "changes": [
+    "Serialize invalid definition JSON argument before SQL bridge binding",
+    "Serialize invalid key definition/key JSON arguments before SQL bridge binding"
+  ],
+  "remainingQueryAudit": "All other SQL JSON arguments in this file already use JSON.stringify; remaining parameters are strings, IDs, numeric scalars or native SQL arrays. Handler mock objects are not SQL query parameters.",
+  "baseline": {
+    "tests": 1,
+    "pass": 0,
+    "fail": 1,
+    "location": "tests/exact-number.test.mjs:31",
+    "error": "cannot adapt type 'dict' using placeholder '%s' (format: AUTO)"
+  },
+  "fixedNative": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "files": [
+      "tests/exact-number.test.mjs",
+      "tests/exact-number-authoring.test.mjs"
+    ],
+    "invalidDefinitionCasesReached": 8,
+    "invalidKeyCasesReached": 3,
+    "postgresVersion": "PostgreSQL 17.6 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit",
+    "postgresVersionNum": "170006",
+    "psycopgVersion": "3.2.6"
+  },
+  "fixedPGlite": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0
+  },
+  "harness": {
+    "nodeVersion": "v24.22.3",
+    "image": "haiedu-bf16-cron-fixture:7db0a355134f5027",
+    "lifecycle": "Existing bf16_maintenance_postgres.cron_database owned fixture using cached image only; no maintenance tests run",
+    "differenceFromCI": "Node native-client selector enabled; private Python launcher removes PHASE3_POSTGRES_17_CI and preloads per-test owned-database context over the exact owned loopback fixture. Original phase3_sql_bridge.py runs unchanged. No GITHUB_ACTIONS spoof, remote DSN, global bridge change or Auth stack.",
+    "pgserverVersionProbeOnly": {
+      "psycopgVersion": "3.2.6",
+      "postgresVersion": "PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit",
+      "postgresVersionNum": "160002"
+    }
+  },
+  "cleanup": {
+    "ownedPerTestDatabaseCount": 0,
+    "ownedContainerExists": false,
+    "ownedNetworkExists": false,
+    "privateConnectionStateRemoved": true,
+    "pgserverTempDirectoriesRemaining": []
+  },
+  "logs": {
+    "native-before.private.log": {
+      "sha256": "3de5f96e1998936ca226c73a555b58b107ecd95ee44a129ecdeb54da465daeca"
+    },
+    "native-after.private.log": {
+      "sha256": "9bc5a0b74004aa4f7b7cc4e23754a51b3f462e1970bd70e937dc01f5fae5f736"
+    },
+    "pglite-after.private.log": {
+      "sha256": "c0a2e6ebc1e0526b84c1ad592fc65555af372d90ebb3893edd5200770330864d"
+    },
+    "native-lifecycle.private.log": {
+      "sha256": "5ec086869c10756230642eff5f9a935f487c0fe6d62d5f570d68cdf4638cb4e2"
+    }
+  },
+  "productionAccess": false,
+  "commitPushActions": false
+}

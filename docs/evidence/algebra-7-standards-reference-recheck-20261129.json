@@ -1,0 +1,67 @@
+{
+  "checkedDate": "2026-11-29",
+  "programmeAppendixSha256": "dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+  "national2021Url": "https://www.arlis.am/hy/acts/149788",
+  "national2021HtmlSha256": "1d31c8feeeead936fa0155259fe8397083e771cc83b8dfe7aa56f61384f77d7e",
+  "examples": [
+    {
+      "sourceTable": 21,
+      "sourceRow": 5,
+      "sourceCell": 0,
+      "coordinateZeroBased": true,
+      "programmeText": "Հաշվի հանրահաշվական արտահայտության թվային արժեքը։ (Հ4)",
+      "publishedReference": "Հ4",
+      "historicalNationalParagraph": 4,
+      "currentNationalParagraph": 5,
+      "currentLinkIsEditorialSemanticAlignment": true
+    },
+    {
+      "sourceTable": 23,
+      "sourceRow": 5,
+      "sourceCell": 0,
+      "coordinateZeroBased": true,
+      "programmeText": "Լուծի մեկ անհայտով գծային հավասարումները։ (Հ6)",
+      "publishedReference": "Հ6",
+      "historicalNationalParagraph": 6,
+      "currentNationalParagraph": 7,
+      "currentLinkIsEditorialSemanticAlignment": true
+    }
+  ],
+  "conclusion": "Programme labels correspond to earlier national outcome numbering; retaining that numbering is strongly supported, but intent/prefix expansion is not expressly defined in the inspected annexes. No additional registration blocker is established by these sources.",
+  "freshRetrieval": [
+    {
+      "kind": "national",
+      "url": "https://www.arlis.am/hy/acts/225446",
+      "htmlSha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178"
+    },
+    {
+      "kind": "programme",
+      "url": "https://www.arlis.am/hy/acts/229440",
+      "htmlSha256": "e78d58299f9dcfc7491f3f37474740e9eb4be4caea996943ac9a04b970fd8987",
+      "annexUrl": "https://www.arlis.am/acts/files/366181/dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+      "annexSha256": "dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+      "matchesPriorAnnex": true
+    },
+    {
+      "kind": "standard",
+      "url": "https://www.arlis.am/hy/acts/229330",
+      "htmlSha256": "152d07eddde707d946d0406815b5ba459d052eaf1858f9988a0bde72a6e1afce",
+      "annexUrl": "https://www.arlis.am/acts/files/366114/57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490",
+      "annexSha256": "57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490",
+      "matchesPriorAnnex": true
+    }
+  ],
+  "interpretation": "Confirmed difference in current numbering; historical official numbers strongly explain the programme labels. Prefix expansion/editorial intent is not expressly defined in inspected mathematics annexes.",
+  "processCorrection": "No additional registration or stop-work gate follows from this discrepancy. Preserve the published source reference and record a separate current semantic alignment within ordinary mapping/review.",
+  "independentCheck": "Separate Codex source reviewer inspected current/historical national basic-stage sections and exact current mathematics annex; no independent human/SME acceptance claimed.",
+  "productPurpose": "HaiEdu is an educational and educational-management application; teaching/learning and teacher/school management belong to one connected product.",
+  "productionChanged": false,
+  "applicationCodeChanged": false,
+  "applicationTestsOrGitHubActionsStarted": false,
+  "unchangedArtifactHashes": {
+    "chapter1-practice.json": "6d6384938e2ff3e914c1e041ffcb53e80c3c1819a2d584d5e14a0be88d51617e",
+    "guides-and-worked-tasks.json": "9ffdcd601f977daf17368e331360b3bdacbc75bda4146de4bb97b12f7e154989",
+    "chapter1-review-packet.json": "d527390c051949baa6507c4603d8c5ede3d0c2c1f1718cceb552186f6b671eb6"
+  },
+  "sourceMapAsAuthoredSha256": "3c176bfa9a91b9488d36109a3f2ace1e554fae12d961a45e12df2ff3849d05f1"
+}

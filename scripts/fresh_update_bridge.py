@@ -79,7 +79,7 @@ def validate_sql(source):
     allowed = {'CreateStmt', 'AlterTableStmt', 'IndexStmt', 'CommentStmt',
                'CreatePolicyStmt', 'AlterPolicyStmt', 'GrantStmt', 'ViewStmt',
                'CreateFunctionStmt', 'CreateTrigStmt', 'DropStmt',
-               'InsertStmt', 'UpdateStmt', 'DeleteStmt', 'RenameStmt'}
+               'InsertStmt', 'UpdateStmt', 'DeleteStmt', 'RenameStmt', 'AlterEnumStmt'}
     require(all(type(s.stmt).__name__ in allowed for s in statements), 'unsupported_update_statement')
     def scoped_object(target):
         if hasattr(target, 'schemaname'):
@@ -104,6 +104,11 @@ def validate_sql(source):
         elif kind == 'CreateFunctionStmt':
             require(not node.is_procedure, 'unsupported_update_statement')
             scoped_object(node.funcname)
+        elif kind == 'AlterEnumStmt':
+            scoped_object(node.typeName)
+            require(node.oldVal is None and isinstance(node.newVal, str)
+                    and bool(node.newVal) and node.newValNeighbor is None,
+                    'enum_append_only')
         elif kind == 'CommentStmt':
             scoped_object(node.object)
         elif kind in ('DropStmt', 'GrantStmt'):

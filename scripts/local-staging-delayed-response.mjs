@@ -1,6 +1,16 @@
 // Delay one real dashboard response, not another read sharing its endpoint.
 // The response is never replaced, and every fetch/delivery failure still fails.
-export async function delayDashboardResponse(page,pattern,{timeoutMs=15000}={}) {
+export async function boundedLocalCleanup(operation,{timeoutMs=15000,code}={}) {
+  let timer;
+  try {
+    await Promise.race([
+      Promise.resolve().then(operation),
+      new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(typeof code==='function'?code():code)),timeoutMs);})
+    ]);
+  }finally{clearTimeout(timer);}
+}
+
+export async function delayDashboardResponse(page,pattern,{timeoutMs=15000,onCleanupStage=()=>{}}={}) {
   let release,settle,captured=false,status=null,failure=null;
   const held=new Promise(resolve=>release=resolve),completed=new Promise(resolve=>settle=resolve);
   const handler=async route=>{
@@ -25,6 +35,15 @@ export async function delayDashboardResponse(page,pattern,{timeoutMs=15000}={}) 
   return {
     get status(){return status;},
     async finish(){release();if(!captured)throw Error('delayed_dashboard_response_not_captured');await wait();},
-    async dispose(){release();await page.unroute(pattern,handler);if(captured)await wait();}
+    async dispose(){
+      release();let phase='unroute';
+      await boundedLocalCleanup(async()=>{
+        onCleanupStage('delayed-unroute-start');
+        await page.unroute(pattern,handler);
+        onCleanupStage('delayed-unroute-end');
+        phase='completion';
+        if(captured)await wait();
+      },{timeoutMs,code:()=>phase==='unroute'?'delayed_dashboard_unroute_timeout':'delayed_dashboard_response_timeout'});
+    }
   };
 }
