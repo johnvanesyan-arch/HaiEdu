@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter01-final-release-v1",
+  "verifiedAt": "2026-11-29T21:10:39.049019+00:00",
+  "localTimezone": "Asia/Yerevan",
+  "localDate": "2026-11-30",
+  "status": "live provisional learning-only pilot",
+  "pr": 557,
+  "reviewedHead": "c91d5e15862c39cb2aeb72ad3effc5d995aff0c7",
+  "mergedCommit": "a9434f0c612f23db4fc01cafa41e09ec16742903",
+  "runtimeSourceCommit": "a9b9c0a1acefaa87fb4cc7e0ec80708903671a12",
+  "manifestSha256": "62c90d0336d8465081c053a220be9ff9dc179338f6c826831c852d742e73d4fa",
+  "registrationSha256": "7997f38afacb825e587b17de61c4c880bc2486212a2a19b34224ecf06085ad71",
+  "configurationSha256": "4c271ca7b424cf2dc693ea2da42a43adebb17f5d310322dea62674ceb18f6e70",
+  "deploymentReceiptSha256": "d44ab77707f396c48cc32453757095f370679f54e68da5d53609ba1834a3c3bb",
+  "ci": {
+    "reviewedRun": 46301924689,
+    "mergedRun": 46303955976,
+    "allFiveRequiredJobsPassedOnBoth": true,
+    "mergedTreeMatchesReviewedHead": true,
+    "codeTests": 1954,
+    "nativeBrowserTests": 1003,
+    "failures": 0,
+    "skips": 0,
+    "cancellations": 0,
+    "privateMainCodeCountReceiptSha256": "0476d9ed193414f716b4cfaf5c71472417e12a3f10109bf20accb3c4aaf718c4",
+    "privateMainBrowserCountReceiptSha256": "466d78f6cdb9e47ab2caaa7206192e8bfa5ab35b567b20f5b30f7a47d76005c0"
+  },
+  "staticFrontend": {
+    "schemaVersion": "haiedu-algebra7-production-static-source-v1",
+    "observedAt": "2026-11-29T20:27:31.566Z",
+    "expectedCommit": "a9434f0c612f23db4fc01cafa41e09ec16742903",
+    "passed": true,
+    "results": [
+      {
+        "origin": "https://www.haiedu.am",
+        "commit": "a9434f0c612f23db4fc01cafa41e09ec16742903",
+        "buildId": "4996a89fa91d719dcd66719da30f4933de7332bad0e9bb43abc9936cbef03d15",
+        "pages": 29,
+        "assets": 139,
+        "logicalGets": 171,
+        "allHashesCacheSecurityMimeAndHstsPassed": true
+      },
+      {
+        "origin": "https://haiedu.am",
+        "commit": "a9434f0c612f23db4fc01cafa41e09ec16742903",
+        "buildId": "4996a89fa91d719dcd66719da30f4933de7332bad0e9bb43abc9936cbef03d15",
+        "pages": 29,
+        "assets": 139,
+        "logicalGets": 171,
+        "allHashesCacheSecurityMimeAndHstsPassed": true
+      },
+      {
+        "origin": "https://armenian-mastery-platform.vercel.app",
+        "commit": "a9434f0c612f23db4fc01cafa41e09ec16742903",
+        "buildId": "4996a89fa91d719dcd66719da30f4933de7332bad0e9bb43abc9936cbef03d15",
+        "pages": 29,
+        "assets": 139,
+        "logicalGets": 171,
+        "allHashesCacheSecurityMimeAndHstsPassed": true
+      }
+    ],
+    "browserExecution": false,
+    "signIn": false,
+    "backendRequests": false,
+    "productionQa": "not run (paused by owner)"
+  },
+  "publication": {
+    "practiceQuestions": 52,
+    "startingCandidates": 28,
+    "startingQuestionCount": 14,
+    "startingFormsDisjoint": true,
+    "startingRequiresCompletionNotPass": true,
+    "passMark": null,
+    "optionalTeacherDefinitionsImportReady": 8,
+    "realTeacherTasksCreated": 0,
+    "unconfiguredMasteryPlaceholderDeliversNothing": true,
+    "approvedPublishedVersionOneItems": 80,
+    "activeItemTemplates": 80,
+    "approvedGuides": 8,
+    "freshGuardsRecheckedInsideTransactions": true,
+    "normalCurrentFamilyApprovalServiceUsed": true,
+    "rollbackPassed": true,
+    "postRollbackDraftStateConfirmed": true,
+    "commitSucceeded": true,
+    "existingApplicationTablesPreserved": 152,
+    "realClassEnrollmentLearnerOrTaskRowsCreatedByPublication": false,
+    "boundedReadback": {
+      "forms": [
+        {
+          "code": "alg7_u01_da",
+          "items": 14,
+          "status": "active"
+        },
+        {
+          "code": "alg7_u01_db",
+          "items": 14,
+          "status": "active"
+        }
+      ],
+      "items": 80,
+      "guides": 8,
+      "release": {
+        "label": "Հանրահաշիվ 7. Գլուխ 1 · v1",
+        "status": "pilot",
+        "activated": true
+      },
+      "bindings": [
+        {
+          "mode": "diagnostic",
+          "hasPassMark": false,
+          "schemaVersion": "haiedu-assessment-policy-v5"
+        },
+        {
+          "mode": "practice",
+          "hasPassMark": false,
+          "schemaVersion": "haiedu-assessment-policy-v5"
+        }
+      ],
+      "manifestSha256": "62c90d0336d8465081c053a220be9ff9dc179338f6c826831c852d742e73d4fa",
+      "specialistReview": "pending",
+      "newTeacherTasksCreated": 0,
+      "existingFixtureUnchanged": true,
+      "mathematicsSubjectUnchanged": true
+    }
+  },
+  "qa": {
+    "kind": "production-fingerprint-matched-private-packet",
+    "questionsPassed": 80,
+    "choiceOptionGradingCases": 104,
+    "canonicalExactNumberSqlKeysPassed": 48,
+    "guidesPassed": 8,
+    "actualProductionContentExported": false,
+    "actualProductionRowExportClaimed": false,
+    "specialistExposureValidationPassed": false,
+    "individualManualReviewWaivedByOwnerForExactManifest": true,
+    "independentSmeApproved": false
+  },
+  "reporting": {
+    "buildId": "4996a89fa91d719dcd66719da30f4933de7332bad0e9bb43abc9936cbef03d15",
+    "registeredAt": "2026-11-29T18:16:05.537953+00:00",
+    "expiresAt": "2026-12-29T18:16:05.537953+00:00",
+    "earlierRegistrationsPreserved": 14,
+    "existingReminderNextRun": "2026-12-20T22:16:06+04:00",
+    "duplicateReminderCreated": false
+  },
+  "productionQa": "not run (paused by owner)",
+  "productionQaSuitesAffected": [
+    "mobile",
+    "teacher feedback",
+    "resource assignments",
+    "English Units 1–3",
+    "Physics Chapters III–VI",
+    "Sprint 14 actions",
+    "Sprint 14D analytics"
+  ],
+  "ownerUsabilityAcceptance": "not given",
+  "preservedBoundaries": [
+    "existing Mathematics draft and Sprint11G fixture",
+    "all old learner/class/enrollment/task records",
+    "legacy response-serving guards",
+    "no recordings or full Mathematics/Geometry completion"
+  ],
+  "privateReceiptSha256s": {
+    "production-configuration-import-receipt.json": "09ea106ad96a178a86cfe9748a9633f534614a5d7a0d1e672c8a33b1d8fea01a",
+    "production-current-qa-receipt.json": "b5674870c69b36a1bb1d645a51a6274e8fbfe091c9309ca21dabbf312460989a",
+    "production-activation-rollback-receipt.json": "f41c120e48dfe7f7e1b87c33b4670f7ae3370faa92f7b1a9545d1f6ede2ebfc0",
+    "production-post-rollback-state.json": "875f766a5a56c5b2920c75b7cbcdea7b690254254e5ec8f7991d685d0465f214",
+    "production-activation-commit-receipt.json": "cf423961eea662d306a38cd170138baf54651c6801fb5ef6f1a5973d673a40cd",
+    "production-final-readback.json": "d633e8b2cef337c5f11a169daf947de6979733b139b4344593498d3480986aa9"
+  }
+}
