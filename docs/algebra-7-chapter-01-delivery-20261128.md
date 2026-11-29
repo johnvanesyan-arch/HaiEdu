@@ -46,7 +46,7 @@ The initial guide-QA check used the wrong synthetic skill alias and the initial 
 
 ## Remaining release and learning decisions
 
-Curriculum/source registration, the framework-reference discrepancy disposition, bank/material acceptance, final learning model, starting-check/form coverage, readiness, threshold, attempts and review behavior are not approved by this authoring instruction. Existing guide delivery requires a registered context and completed baseline; this package must not be called a live playable course while those are absent. Protected assessment authoring requires its own bounded scope and fresh comparison.
+Curriculum/source registration, bank/material acceptance, final learning model, starting-check/form coverage, readiness, threshold, attempts and review behavior are not approved by this authoring instruction. The [29 November source-reference recheck](algebra-7-standards-reference-recheck-20261129.md) explains the historical numbering and records its handling; it adds no registration blocker or additional approval gate. Existing guide delivery requires a registered context and completed baseline; this package must not be called a live playable course while those are absent. Protected assessment authoring requires its own bounded scope and fresh comparison.
 
 Before an eventual release: exact-head hosted CI; specifically approved forward SQL; comparison/deployment/readback of all affected Edge consumers; reviewed browser-build registration; merge coordination and approval; exact live source verification. The local task performs none of those production actions. No GitHub Actions run, sign-in, production write or Notion update was initiated. Deferred English work and the pending Unit 6 release record remain separate.
 
