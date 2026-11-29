@@ -28,11 +28,11 @@ test('exact rational arithmetic agrees in JS and PostgreSQL without Number colli
     validateExactNumberKey(definition,key);
     for(const bad of [{...definition,maxLength:0},{...definition,maxLength:161},{...definition,maxLength:1.5},{...definition,label:''},{...definition,label:'\u00a0\u202f\ufeff'},{...definition,locale:'hy_AM'},{...definition,locale:'hy\n'},{...definition,tolerance:0}]) {
       assert.throws(()=>validateExactNumberDefinition(bad),/exact_number_contract_invalid/);
-      await assert.rejects(db.query('select private.validate_exact_number_definition($1)',[bad]),/exact_number_contract_invalid/);
+      await assert.rejects(db.query('select private.validate_exact_number_definition($1)',[bad].map(JSON.stringify)),/exact_number_contract_invalid/);
     }
     for(const bad of [response('1/0'),{...key,tolerance:0},response('2^3')]) {
       assert.throws(()=>validateExactNumberKey(definition,bad),/exact_number_contract_invalid/);
-      await assert.rejects(db.query('select private.validate_exact_number_key($1,$2)',[definition,bad]),/exact_number_contract_invalid/);
+      await assert.rejects(db.query('select private.validate_exact_number_key($1,$2)',[definition,bad].map(JSON.stringify)),/exact_number_contract_invalid/);
     }
     validateExactNumberResponse(definition,response('-'),{draft:true});
     assert.throws(()=>validateExactNumberResponse(definition,{...response(),score:1}),/exact_number_response_invalid/);
