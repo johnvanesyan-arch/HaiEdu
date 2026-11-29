@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter01-acceptance-v1",
+  "manifestSha256": "62c90d0336d8465081c053a220be9ff9dc179338f6c826831c852d742e73d4fa",
+  "registrationSha256": "7997f38afacb825e587b17de61c4c880bc2486212a2a19b34224ecf06085ad71",
+  "proposalSha256": "4c271ca7b424cf2dc693ea2da42a43adebb17f5d310322dea62674ceb18f6e70",
+  "approved": true,
+  "ownerQuestion": "May I publish this exact pilot, including grading database/backend updates, using automated content review now and specialist review later?",
+  "ownerDecision": "yes you may",
+  "recordedAt": "2026-11-29T18:03:40.357589+00:00",
+  "individualManualReviewWaived": true,
+  "specialistReviewDeferredForThisPilot": true,
+  "exposureValidationDeferredForThisPilot": true,
+  "materialAndLearningContractAccepted": true,
+  "specificProductionChangesApproved": true,
+  "scope": "Exact 80-question/eight-guide Algebra7 Chapter1 provisional learning-only pilot, 14-question starting check and Practice; optional task definitions only",
+  "protectedParallelDisposition": "Exact 28 candidates provisionally accepted for this low-stakes pilot; specialist/exposure validation deferred, not passed; zero independent reasoning or empirical-equivalence claim",
+  "independentSmeApproved": false,
+  "specialistExposureValidationPassed": false,
+  "ownerUsabilityAcceptance": "not given",
+  "operator": "Owner-authorized administrative publication using the existing protected admin; no sign-in/MFA or individual specialist-review claim",
+  "productionTouched": false
+}
