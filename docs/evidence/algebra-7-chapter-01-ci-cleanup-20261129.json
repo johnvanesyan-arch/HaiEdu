@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "haiedu-owned-school-admin-cleanup-fix-v1",
+  "passed": true,
+  "baseHead": "69d14227c27d11255d26fc7cbf3a348255a45855",
+  "testedSource": "Fixture-only candidate on base69d14227; helper SHA-256 values identify exact subsequently committed files",
+  "helperHashes": {
+    "scripts/local-staging-dashboard-checks.mjs": "edf6bc6ae2c5bbe599d7dd807a2c0a9c260c57736260d2d137cf5fc09c952290",
+    "scripts/local-staging-delayed-response.mjs": "d01c9e37f273ca398b5b96f633853a58c39df4aef5a96633dda825819484f03a",
+    "tests/browser/local-staging-cleanup.browser.test.mjs": "8d358006d06066e6e3478fdc09df2df0b31c14f3577a92e7845f254e53cb945e"
+  },
+  "originalCiObservation": {
+    "jobId": 141452115253,
+    "role": "school_admin",
+    "lastStage": "cleanup",
+    "lastStageAt": "2026-11-29T18:45:30.4831080Z",
+    "externalTimeoutAt": "2026-11-29T18:55:07.4843614Z",
+    "originalHangOperationIdentified": false,
+    "possibleOperations": [
+      "delayed page.unroute",
+      "companion.close"
+    ],
+    "applicationDefectEstablished": false
+  },
+  "deterministicBeforeControl": "Old source remains pending beyond its response budget when unroute never resolves; saved before-negative-control.json",
+  "focusedRegressions": {
+    "passed": 6,
+    "failed": 0,
+    "coverage": [
+      "stalled unroute fails with specific deadline code",
+      "stalled companion close fails with specific deadline code",
+      "both cleanup errors preserved",
+      "actual native page and route eventually cleaned",
+      "real delayed response bytes and navigating companion preserved",
+      "existing delivery failure remains a failure"
+    ]
+  },
+  "oneRealOwnedProbe": {
+    "role": "school_admin",
+    "accountsExercised": 1,
+    "actualAuthEdgeFrontend": true,
+    "lateResponsePrivacyChecksPassed": true,
+    "delayedUnrouteCompleted": true,
+    "companionCloseCompleted": true,
+    "newTimeoutObserved": false,
+    "stages": [
+      {
+        "role": "school_admin",
+        "stage": "main-dashboard"
+      },
+      {
+        "role": "school_admin",
+        "stage": "companion-dashboard"
+      },
+      {
+        "role": "school_admin",
+        "stage": "refresh"
+      },
+      {
+        "role": "school_admin",
+        "stage": "cross-tab-signout"
+      },
+      {
+        "role": "school_admin",
+        "stage": "delayed-delivery"
+      },
+      {
+        "role": "school_admin",
+        "stage": "delayed-delivery-end"
+      },
+      {
+        "role": "school_admin",
+        "stage": "private-state-hidden"
+      },
+      {
+        "role": "school_admin",
+        "stage": "cleanup"
+      },
+      {
+        "role": "school_admin",
+        "stage": "delayed-control-dispose-start"
+      },
+      {
+        "role": "school_admin",
+        "stage": "delayed-unroute-start"
+      },
+      {
+        "role": "school_admin",
+        "stage": "delayed-unroute-end"
+      },
+      {
+        "role": "school_admin",
+        "stage": "delayed-control-dispose-end"
+      },
+      {
+        "role": "school_admin",
+        "stage": "companion-close-start"
+      },
+      {
+        "role": "school_admin",
+        "stage": "companion-close-end"
+      }
+    ],
+    "browserNetworkAndTemporaryFrontendCleanupPassed": true
+  },
+  "cleanup": {
+    "ownedContainersRemoved": 6,
+    "ownedNetworkRemoved": true,
+    "initialServicesContextCleanupPassed": true
+  },
+  "sourceInvariants": {
+    "browserApplicationFilesUnchangedFrom69": true,
+    "runtimeManifestFilesMatchPinnedA9Source": 17,
+    "reviewedBrowserBuildRemains": "4996a89fa91d719dcd66719da30f4933de7332bad0e9bb43abc9936cbef03d15",
+    "productionBrowserDeploymentClaimed": false,
+    "sqlBankModelConfigurationChanged": false
+  },
+  "ciWorkflowTimeoutChanged": false,
+  "ciOrProductionActionRequested": false,
+  "commitOrPushRequested": false,
+  "productionTouched": false,
+  "limitation": "Controlled stalls prove the formerly unbounded fixture cleanup gap and the real candidate one-role control completed. The precise underlying Chrome operation that stalled in the original CI run remains unknown; fresh required CI must still verify the committed candidate.",
+  "date": "2026-11-29",
+  "freshRequiredCi": "pending on the committed candidate"
+}

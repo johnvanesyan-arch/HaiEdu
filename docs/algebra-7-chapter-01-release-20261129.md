@@ -20,10 +20,16 @@ Automatic approval review rejected a complete production schema catalogue export
 
 ## Pending completion
 
-1. Required CI and merge of the exact code, then verify all production pages/assets serve the intended build/source.
-2. Import the accepted new curriculum, questions and guides as inactive rows; recheck exact draft fields and immutable v1 snapshots.
-3. Evaluate actual production-row QA privately, call the existing current-family approval service, and atomically publish only the accepted learning pilot. Recheck source/configuration/version fingerprints and preserve all unrelated rows. Insert the approved immutable model once; no candidate promotion in place.
-4. Verify the bounded catalogue/policy/material readback, record final release evidence, synchronize Notion to merged source and reset the existing reporting reminder to 21 days after this registration.
+**Current content verification:** all eleven accepted inactive-import transactions are committed, and a read-only guard confirms every authored field, all 80 immutable v1 snapshots/attachments and eight guides match the accepted package. The course remains draft/invisible. [Publication QA](evidence/algebra-7-chapter-01-publication-qa-20261129.json) passes for all 80 questions, 104 choice-option grading cases, 48 exact keys and eight guides.
+
+Automatic review refused exporting full production questions, keys, configuration and version records for QA. Those exports were not retried through another route. Instead, SQL reconstructs and compares canonical fingerprints inside the database and returns only IDs, counts, hashes, family/duplicate summaries, guide issues and key-check booleans. After current production fingerprints match the private reviewed inputs, the unchanged QA evaluator runs on those known private inputs. Only operational timestamps that QA never reads are normalized; authored/source/version/review fields remain strict. The evidence is labelled `production-fingerprint-matched-private-packet`, not an actual production-row export. Four database QA/approval helper bodies also match the reviewed source. Current fingerprints are rechecked within the guarded approval transaction.
+
+The first CI run passed all 1,954 code checks and 999 browser checks, but its local-stack job stopped during Storage startup. One failed-job retry passed startup, then hung after the school-admin privacy assertions while cleaning up the browser fixture. The exact browser operation that stalled is not established. [The bounded fixture repair](evidence/algebra-7-chapter-01-ci-cleanup-20261129.json) adds separate cleanup stages and 15-second limits without suppressing failures or increasing the workflow timeout. Six focused native regressions and one real owned-local school-admin Auth/Edge control pass; all owned containers, browser, network and temporary frontend were removed. Application/runtime/content sources and build `4996a89f…` are unchanged. Required CI must pass on the new exact commit before merge.
+
+1. Complete required CI, merge the exact approved code and verify all production pages/assets serve the intended build/source.
+2. Import the accepted model/pool/form configuration once, retaining the already verified inactive content and immutable snapshots.
+3. Recheck current production fingerprints, record source-equivalent QA honestly, call the existing current-family approval service and atomically publish only the accepted learning pilot. Preserve all unrelated rows; no candidate promotion in place.
+4. Verify the bounded catalogue/policy/material readback, record final release evidence and synchronize Notion to merged source. The existing reporting reminder has already been reset to **20 December 2026, 22:16:06 Asia/Yerevan**, 21 days after the new registration; no duplicate reminder is created.
 
 The previous [owned-local student/teacher rehearsal](evidence/algebra-7-chapter-01-launch-local-20261129.json) is reused with its exact source/configuration scope. No broad writing journey or full local suite is repeated for the release records. Production QA remains paused; fresh signed-in production learner acceptance is not claimed.
 

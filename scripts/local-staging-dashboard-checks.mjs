@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {expect} from '@playwright/test';
 import path from 'node:path';
 import {openTeacherClassTab} from './teacher-class-qa.mjs';
-import {delayDashboardResponse} from './local-staging-delayed-response.mjs';
+import {boundedLocalCleanup,delayDashboardResponse} from './local-staging-delayed-response.mjs';
 
 // All responses and documents are real. These checks never supply UI/API data.
 async function visibleSignOut(page, role) {
@@ -119,6 +119,20 @@ async function privateDashboardHidden(page,role) {
   await expect.poll(()=>page.locator('body').innerText()).not.toMatch(/Synthetic (school|class) [AB]/);
 }
 
+export async function disposeLogoutControl(delayed,companion,stage=()=>{},{timeoutMs=15000}={}) {
+  const failures=[];
+  for(const [name,cleanup] of [
+    ['delayed-control-dispose',()=>delayed?.dispose()],
+    ['companion-close',()=>boundedLocalCleanup(()=>companion.close(),{timeoutMs,code:'logout_companion_close_timeout'})]
+  ]) {
+    stage(name+'-start');
+    try {await cleanup();stage(name+'-end');}
+    catch(error){stage(name+'-failed');failures.push(error);}
+  }
+  if(failures.length===1)throw failures[0];
+  if(failures.length)throw new AggregateError(failures,'Logout control cleanup failed');
+}
+
 export async function dashboardLateLogout(page,account,school,other,backendOrigin) {
   // Hold an actual successful response, then sign out through another real tab.
   // No API response, auth event or dashboard content is fabricated.
@@ -135,7 +149,7 @@ export async function dashboardLateLogout(page,account,school,other,backendOrigi
     stage('companion-dashboard');
     await companion.goto(address);await dashboardReady(companion,account,school,other);
     await page.waitForLoadState('networkidle');
-    delayed=await delayDashboardResponse(page,pattern);
+    delayed=await delayDashboardResponse(page,pattern,{onCleanupStage:stage});
     stage('refresh');
     if(account.role==='student') {
       const selected=await page.locator('#studentUnitSelect').inputValue();
@@ -148,12 +162,14 @@ export async function dashboardLateLogout(page,account,school,other,backendOrigi
     await privateDashboardHidden(page,account.role);
     stage('delayed-delivery');
     await delayed.finish();
+    stage('delayed-delivery-end');
     await page.waitForLoadState('networkidle');
     await privateDashboardHidden(page,account.role);
     assert.equal(await page.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('sb-')&&k.endsWith('-auth-token'))),false);
+    stage('private-state-hidden');
   } catch(error){failure=error;} finally {
     stage('cleanup');
-    for(const cleanup of [()=>delayed?.dispose(),()=>companion.close()])try{await cleanup();}
+    try{await disposeLogoutControl(delayed,companion,stage);}
     catch(error){failure=failure?new AggregateError([failure,error],'Delayed dashboard check and cleanup failed'):error;}
   }
   if(failure)throw failure;
