@@ -33,6 +33,11 @@
   "independentSmeApproved": false,
   "specialistExposureReviewPassed": false,
   "ownerUsabilityAcceptance": "not given",
-  "publicationState": "accepted; production publication pending actual current QA and guarded activation",
+  "databaseWriteContinuationQuestion": "May I run the remaining production database writes to save Chapter 2’s learning configuration, approve its questions/guides, and make it live?",
+  "databaseWriteContinuationReply": "yes",
+  "databaseWriteContinuationRecordedAt": "2026-11-30T16:49:01.143174+00:00",
+  "databaseWriteContinuationApproved": true,
+  "remainingScope": "Stage030newChapter2approved-model-first-insert/inactivebinding and two-policy/two-form configuration, then fresh versionQA/normal78question+nineguideapproval and rollback/commit activation of Diagnostic/Practice only. No repeat of committed001–020. PreserveChapter1 andallolddata.",
+  "publicationState": "completed; production readback confirms exact live pilot",
   "runtimeChangesApprovedOrNeeded": false
 }
