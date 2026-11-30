@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter02-bounded-learning-pilot-v1",
+  "preparedDate": "2026-11-30",
+  "timezone": "Asia/Yerevan",
+  "baseSourceCommit": "8ab0e64d52ee7d5ec95c99bedd07d06b1685a04d",
+  "status": "locally verified; exact owner acceptance and production publication pending",
+  "unit": "ALG7-U02",
+  "chapterTitleHy": "Միանդամ և բազմանդամ",
+  "textbookPrintedPages": [
+    38,
+    69
+  ],
+  "counts": {
+    "guides": 9,
+    "practice": 60,
+    "startingCandidates": 18,
+    "forms": 2,
+    "questionsPerForm": 9,
+    "exactNumber": 37,
+    "singleChoice": 41,
+    "optionalTeacherTaskDefinitions": 9,
+    "realAssignmentsCreated": 0
+  },
+  "identity": {
+    "subject": "3271c819-f194-5db8-8286-9899418887b0",
+    "programme": "6a0103b3-2eb9-5e89-8aaa-fd60469e7d37",
+    "unit": "f511572e-2568-5d7a-8eb0-291714378643",
+    "release": "a46a5e6f-dc26-5551-8439-856cbccd2de3",
+    "existingChapter1Release": "f4820e1d-db8e-56d5-896d-954edf14a3f4",
+    "model": "908bfa5b-d5bd-57af-a44a-0146000b7543",
+    "runtime": "52ab64f0-2800-5fa3-95ae-7e70ed95bcc1",
+    "runtimeBinding": "9b8b4c24-0650-5df3-94d9-78bdbae5cc45"
+  },
+  "registrationSha256": "53f393a70d054aa4a5e0de72bfc3a7a528a3b9bdc856af2d125bd07aed3aa03f",
+  "configurationProposalSha256": "e8391777ec600b3d0f7461f54f5a596d96e76cfcea175034e0a26ad3acfb278f",
+  "filesSha256": {
+    "source-map-review.json": "8b90ccb3c440d656455c173b849b60892f19252f3d90fb4dcb8d5470eb90cce7",
+    "chapter2-practice.json": "43ee9caf9236d108a99bd6701f3405b08d60c0c4f6c8c154e6e33f74641c5dd1",
+    "chapter2-starting-check.json": "aedf45fc1ab57acd4410c47e72b29b67f5235055e4d58568266056069a3f5ad3",
+    "guides-and-worked-tasks.json": "d38cfddc1cb438210a71abdb8168ad763d4bc7c995353c01588049df3a750e6b",
+    "candidate-comparison.json": "69e997a571b520a1848837ee31b94e2345e662b90b67989154d8704cfe6fdf59",
+    "chapter2-review-packet.json": "41664ef92115be98a2dca269ba7557a8bd61396ecd67f4c20291de410e2a78f9",
+    "independent-math-review.json": "6aaca9e65d4efed63120512656e2fc9fb07870429f3903882d20a9d9e0654008",
+    "independent-sympy-options-review.json": "903f9420ff8446e2f5740f42156b590cb358deba1c91f130d06531fedd416cfb",
+    "content-contract-validation.json": "76f3e7a0d611f3befcaf2bb22d05e23e023b23d5c532e20a2395817f25046c09",
+    "existing-bank-metadata.json": "5194de1b9e7a4a9e63f9efc650b28cb96797ea71c97f8af75ea7e8880fc2b059",
+    "existing-bank-content-integrity.json": "4120111e97cab9c4fe4d6029d705a069e81b1a416211abf2e78e0e0a9132defc",
+    "curriculum/registration.json": "12fee7f23c07e08aa17a41ae9f059ae08ca5019adb533cf2172e2a3826013cdf",
+    "configuration-proposal.json": "cd9e47c0c5cfe84abf607614798bd67c91285401d70e7d71200b7f97f133709f",
+    "integration/verification-summary.json": "f96bf792c6bb55e2e7fbe16070ccd08395ac95e5cd8bfb227648f7012b02ca15",
+    "integration/sql-verification.json": "b88e72e8afb2556806fd1c0ec3693c1767ee4195baef107ee3b586a7c22b1a34",
+    "integration/native-layout-result.json": "2a607b7670badb40252996637daea0dcbd6807ea65f535cc2a2387a992dc08bd",
+    "integration/owned-cleanup-verification.json": "712e73a4c0b77ebfdc6255a88a4ca2128b8ea3588a839577382d1f7997b6259f",
+    "integration/integration-freeze-manifest.json": "50d43f10489d0f0bc868c6ae2bbee3d6abb61847170fc4909f3fc0bdf613293f",
+    "integration/preservation-runtime-fence-exceptions.json": "9d6342649dc15b6f406f61e25fe1419d8f0e93d8863464df749db7098446f537",
+    "integration/learner-class-continuity.json": "b557ff19644fed218dc0b5727dd7187058ac672fa298383fecae59fd9db4f82f",
+    "integration/teacher-class-discovery.json": "b1a07bebe14a9749bcee9c7a621e0b26c47e4bd75874a0f1282666be4c5f6551",
+    "integration/chapter1-preservation.json": "273cfc7da2e3af135c3ff7900c95ced1901083ff87d2ac46497bfe137ba6b4b8"
+  },
+  "preparationHelpersSha256": {
+    "scripts/content/prepare-algebra-7-chapter-02-curriculum.py": "014de60ba3be7d11fdf1959df6c8a83c5ee02818608170e6dcc19fb9e5236db6",
+    "scripts/content/prepare-algebra-7-chapter-02-configuration.py": "3ff95f38cb075459fe2e9a2991eb7351c65cd425cfdcaf48393fb2eaf081e443",
+    "scripts/content/validate-algebra-7-chapter-02.mjs": "66bb653500f53312cd69cd25334633a740569ea0c8e97a844422b0bef22d1165"
+  },
+  "learningContract": {
+    "startingCheck": "Complete9questions, one per lesson area; any score opens learning",
+    "practice": "Existing hinting/recovery model, at most8items; not a fixed8question session",
+    "scoring": "Exact requested numbers and selected expressions only; no free symbolic-expression grading",
+    "writtenConstruction": "Optional teacher reviewed, feedback only; no automatic mastery/readiness/pass contribution",
+    "masteryAndReview": "Unconfigured; empty structural Mastery pool/blueprint only; no deliverable or policy",
+    "fullOfficialOutcomeAttainment": false,
+    "recordings": "Deferred; no audio dependency"
+  },
+  "verification": {
+    "ownedLocalActualRowQa": {
+      "items": 78,
+      "guides": 9,
+      "choiceCases": 160,
+      "exactNumberItems": 37
+    },
+    "nativeBrowserCases": 4,
+    "nineGuidesRendered": true,
+    "mainJourneyAnswers": 14,
+    "mainPracticeAnswers": 5,
+    "mainPracticeHintedAnswers": 1,
+    "mainPracticeIndependentAnswers": 4,
+    "mainPracticeCompletionReason": "independent_recovery",
+    "twoStartingFormsCompleted": true,
+    "totalNewScopeAttempts": 33,
+    "nativeSetupAnswers": 10,
+    "existingClassDiscoversBothChapters": true,
+    "newClassAssignmentOrEnrollmentRequired": false,
+    "chapter1OpenSessionPreserved": true,
+    "preexistingApplicationTablesCompared": 152,
+    "preservationException": "Only generation9→61 on one owned synthetic learner concurrency-fence row differs; all other prior rows exact. Ten inactive imports individually preserve all prior rows. No intermediate post-activation counter snapshot, so no exact phase/call attribution.",
+    "ownedLocalServicesCleanedUp": true,
+    "productionQa": "not run (paused by owner)",
+    "fullPlatformSuiteOrHostedActionsRepeated": false
+  },
+  "productionActionsProposed": [
+    "Import exact new Chapter2unit/release/outcome snapshots/skills/items/guide versions through guarded append-only content transactions; reuse formal programme/textbook/source/runtime identities.",
+    "Insert the specifically accepted model as approved at first production insertion, plus inactive new binding, two v5 policies, two forms and empty structural Mastery placeholder. Do not mutate an immutable candidate model.",
+    "Run actual-current-version QA and record normal service approvals for exactly78question versions and9guides with the explicit bounded MVP audit note if John accepts it.",
+    "Activate only Chapter2Diagnostic/Practice learning pilot, with both starting forms; preserve Chapter1 releases/open sessions and all existing real data.",
+    "Publish/merge the reviewed subject-aware preparation helpers and sanitized record through required CI and coordinated owner-approved merge; synchronize Notion to merged source."
+  ],
+  "productionActionsExcluded": [
+    "No schema/SQLfunction/Edge or browser capability deployment.",
+    "No account sign-in, real class/enrollment/assignment creation, user-data export, paid service, or settings change.",
+    "No production browser QA dispatch."
+  ],
+  "authority": {
+    "preparation": "Owner: Yes, proceed",
+    "exactChapter2BankMaterialModelAcceptance": "pending",
+    "individualManualReviewWaiver": "pending",
+    "specialistExposureDeferral": "pending",
+    "specificProductionContentWrites": "pending",
+    "publicationAndMergeCoordination": "pending",
+    "ownerUsabilityAcceptance": "not given"
+  },
+  "productionTouched": false,
+  "published": false,
+  "manifestSha256": "7c4c0e5c8096cdc28a717df6b8b76d4a8762a82aeefef809447cefdd48d21269",
+  "restrictedScope": "Exact78version fingerprints and teacher-only models stay in the private review manifest; no questions/options/answer keys, credentials or learner rows are in this public record.",
+  "review": {
+    "independentAgentAnswers": 78,
+    "uniqueChoiceItems": 41,
+    "optionsReviewed": 160,
+    "fixedWordingOrHintDefects": 2,
+    "independentHumanSmeApproved": false,
+    "individualManualReviewWaived": false,
+    "specialistExposureDeferralAcceptedForThisPilot": false,
+    "zeroIndependentReasoningCredit": true,
+    "unseenOrEquivalentFormClaim": false,
+    "wholeBankComparison": "All78 against80existingAlgebraquestions and bothchapters materials, with freshcurrent/history metadata proof; intentional familiar overlaps retained",
+    "blockingContentDefectCount": 0
+  }
+}

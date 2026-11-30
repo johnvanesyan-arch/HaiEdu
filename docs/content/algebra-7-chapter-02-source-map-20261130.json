@@ -1,0 +1,684 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter2-independent-source-review-v1",
+  "reviewedDate": "2026-11-30",
+  "sourceReuse": "Current official artifacts verified29Nov2026; unchanged-source reuse, no new national-reference blocker.",
+  "sources": {
+    "textbook": {
+      "titleHy": "Հանրահաշիվ 7",
+      "authorsHy": [
+        "Սմբատ Գոգյան",
+        "Վաչագան Դիլանյան"
+      ],
+      "year": 2023,
+      "publisherHy": "Մասնակցային դպրոց ԿՀ",
+      "isbn": "978-9939-1-1724-9",
+      "sha256": "c65064d0b04fddf1779b0fc99290568e48d1141e77808d01b4c96131299a578a",
+      "chapter": {
+        "number": 2,
+        "titleHy": "Միանդամ և բազմանդամ",
+        "printedPages": [
+          38,
+          69
+        ],
+        "lessonPages": [
+          38,
+          65
+        ],
+        "supplementaryPages": [
+          66,
+          69
+        ],
+        "supplementaryExercises": [
+          201,
+          227
+        ],
+        "nextChapterStartsPrinted": 70
+      },
+      "pageConvention": "printed pN is zero-based PDF index N and human PDF page N+1; confirmed original PDF indices61–72",
+      "visuallyInspectedPrintedPages": [
+        39,
+        45,
+        63
+      ]
+    },
+    "programme": {
+      "url": "https://www.arlis.am/hy/acts/229440",
+      "edition": "N33-Ն as amended by N53-Ն, incorporation effective 2026-08-14",
+      "sha256": "dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+      "locators": "zero-based top-level DOCX table/row/cell; Grade7 Algebra tables21–22"
+    },
+    "subjectStandard": {
+      "url": "https://www.arlis.am/hy/acts/229330",
+      "edition": "N41-Ն as amended by N54-Ն, incorporation effective 2026-08-14",
+      "sha256": "57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490",
+      "locators": "table2 row4 cell2 and row6 cell2; Grades7–9 Algebra"
+    },
+    "currentNationalFramework": {
+      "url": "https://www.arlis.am/hy/acts/225446",
+      "locator": "Annex2 section4 paragraph10 basic-school graduation outcomes"
+    },
+    "acceptedReferenceHandling": "docs/algebra-7-standards-reference-recheck-20261129.md"
+  },
+  "programmeOutcomes": [
+    {
+      "id": "programme-t1-r5",
+      "status": "mandatory",
+      "officialTextHy": "Հաշվի հանրահաշվական արտահայտության թվային արժեքը։ (Հ4)",
+      "printedReferences": [
+        "Հ4"
+      ],
+      "locator": {
+        "table": 21,
+        "row": 5,
+        "cell": 0
+      },
+      "lessons": [
+        "2.1",
+        "2.3",
+        "2.5",
+        "2.7"
+      ],
+      "demonstration": "Construct an exact numerical value after substitution and operation order. A selected result only demonstrates recognition of that value.",
+      "currentNationalSemanticLinks": [
+        {
+          "paragraph": "10(5)",
+          "scope": "partial contribution: exact calculation",
+          "confidence": "confirmed by accepted 2026-11-29 reference recheck"
+        }
+      ]
+    },
+    {
+      "id": "programme-t1-r6",
+      "status": "mandatory",
+      "officialTextHy": "Սահմանի բնական ցուցիչով աստիճանը և կիրառի դրա հատկությունները: (Հ2), (Հ25)",
+      "printedReferences": [
+        "Հ2",
+        "Հ25"
+      ],
+      "locator": {
+        "table": 21,
+        "row": 6,
+        "cell": 0
+      },
+      "lessons": [
+        "2.3",
+        "2.4"
+      ],
+      "demonstration": "Explain repeated multiplication and construct/apply same-base product, product power, and power-of-a-power transformations; exact scalar exponent/coefficient answers demonstrate the requested component.",
+      "currentNationalSemanticLinks": [
+        {
+          "paragraph": "10(7)",
+          "scope": "editorial partial link: algorithmic mathematical transformation"
+        },
+        {
+          "paragraph": "10(2)",
+          "scope": "conditional: learner defines/explains accurately in Armenian"
+        },
+        {
+          "paragraph": "10(26)",
+          "scope": "conditional: learner evaluates and justifies competing arguments"
+        }
+      ],
+      "referenceCaution": "Do not identify printed Հ25 with current 10(25), or invent an official renumbering. Conditional links require the described evidence."
+    },
+    {
+      "id": "programme-t1-r7",
+      "status": "mandatory",
+      "officialTextHy": "Գումարի, հանի, բազմապատկի, աստիճան բարձրացնի միանդամները։",
+      "printedReferences": [],
+      "locator": {
+        "table": 21,
+        "row": 7,
+        "cell": 0
+      },
+      "lessons": [
+        "2.2",
+        "2.3",
+        "2.4"
+      ],
+      "demonstration": "Construct the resulting monomial for each operation, including sign and exponent handling. Coefficient/degree-only questions establish only a component.",
+      "currentNationalSemanticLinks": [
+        {
+          "paragraph": "10(7)",
+          "scope": "editorial partial link: algorithms and logical reasoning"
+        }
+      ]
+    },
+    {
+      "id": "programme-t1-r9",
+      "status": "additional",
+      "officialTextHy": "Կատարի հանրահաշվական արտահայտությունների նույնական ձևափոխություններ։",
+      "printedReferences": [],
+      "locator": {
+        "table": 21,
+        "row": 9,
+        "cell": 0
+      },
+      "lessons": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "2.6",
+        "2.7",
+        "2.8",
+        "2.9"
+      ],
+      "demonstration": "Construct a chain of transformations preserving value for every permitted variable assignment, and justify the laws used. Agreement at a finite sample of inputs is insufficient.",
+      "currentNationalSemanticLinks": [
+        {
+          "paragraph": "10(7)",
+          "scope": "editorial partial link: algorithms/logical justification"
+        }
+      ]
+    },
+    {
+      "id": "programme-t2-r5",
+      "status": "mandatory",
+      "officialTextHy": "Սահմանի բազմանդամ հասկացությունը, գումարի, հանի բազմանդամները։ (Հ2)",
+      "printedReferences": [
+        "Հ2"
+      ],
+      "locator": {
+        "table": 22,
+        "row": 5,
+        "cell": 0
+      },
+      "lessons": [
+        "2.5",
+        "2.7"
+      ],
+      "demonstration": "State a definition and construct the sum/difference in perfect form; ensure subtraction changes every sign in the subtrahend. Selecting a polynomial or result establishes recognition.",
+      "currentNationalSemanticLinks": [
+        {
+          "paragraph": "10(7)",
+          "scope": "editorial partial link: addition/subtraction algorithms"
+        },
+        {
+          "paragraph": "10(2)",
+          "scope": "conditional: definition/explanation in accurate Armenian"
+        }
+      ]
+    },
+    {
+      "id": "programme-t2-r6",
+      "status": "mandatory",
+      "officialTextHy": "Բազմապատկի բազմանդամը միանդամով, բազմանդամը՝ բազմանդամով։ Բազմանդամը բերի կատարյալ տեսքի։ (Հ6)",
+      "printedReferences": [
+        "Հ6"
+      ],
+      "locator": {
+        "table": 22,
+        "row": 6,
+        "cell": 0
+      },
+      "lessons": [
+        "2.5",
+        "2.6",
+        "2.8"
+      ],
+      "demonstration": "Construct every required term product, then collect like monomials. One requested coefficient demonstrates only that component, and one substituted numeric value does not establish a complete symbolic expansion.",
+      "currentNationalSemanticLinks": [
+        {
+          "paragraph": "10(7)",
+          "scope": "editorial partial link: mathematical algorithm and reasoning"
+        }
+      ]
+    },
+    {
+      "id": "programme-t2-r7",
+      "status": "mandatory",
+      "officialTextHy": "Վերլուծի բազմանդամը արտադրիչների ընդհանուր արտադրիչը դուրս բերելու եղանակով: (Հ8)",
+      "printedReferences": [
+        "Հ8"
+      ],
+      "locator": {
+        "table": 22,
+        "row": 7,
+        "cell": 0
+      },
+      "lessons": [
+        "2.6",
+        "2.9"
+      ],
+      "demonstration": "Construct a valid common-factor product and expand it to verify equivalence. Full product and explanation are stronger evidence than choosing the factorisation.",
+      "currentNationalSemanticLinks": [
+        {
+          "paragraph": "10(7)",
+          "scope": "editorial partial link: reversing distributivity"
+        },
+        {
+          "paragraph": "10(8)",
+          "scope": "conditional: choose/compare problem-solving approaches"
+        }
+      ],
+      "referenceCaution": "Printed Հ8 is preserved; semantic links are based on activity content, not an automatic index offset."
+    }
+  ],
+  "subjectStandardAlignment": [
+    {
+      "locator": {
+        "table": 2,
+        "row": 4,
+        "cell": 2
+      },
+      "officialTextHy": "1. Գումարի, հանի, բազմապատկի, բաժանի և աստիճան բարձրացնի բազմանդամները։ Վերլուծի բազմանդամը արտադրիչների, կիրառի կրճատ բազմապատկման բանաձևերը։",
+      "chapterContribution": "Addition, subtraction, multiplication and common-factor/grouping factorisation; partial contribution to a multi-year standard.",
+      "excludedFromChapterByThisSource": "Polynomial division and special-product formula mastery are not imported from the broader standard."
+    },
+    {
+      "locator": {
+        "table": 2,
+        "row": 6,
+        "cell": 2
+      },
+      "officialTextHy": "3. Սահմանի բնական, ամբողջ ցուցիչով աստիճանը և կիրառի հատկությունները։",
+      "chapterContribution": "Positive natural exponent meaning and product/power laws; partial contribution.",
+      "excludedFromChapterByThisSource": "No requirement for integer/negative or zero exponents from this broad standard."
+    }
+  ],
+  "lessons": [
+    {
+      "section": "2.1",
+      "titleHy": "Միանդամ, միանդամի կարգը",
+      "printedPages": [
+        38,
+        40
+      ],
+      "exerciseNumbers": [
+        109,
+        116
+      ],
+      "outcomeIds": [
+        "programme-t1-r5",
+        "programme-t1-r9"
+      ],
+      "prerequisites": [
+        "1.5 substitution",
+        "1.6 identity transformations",
+        "signed rational multiplication",
+        "commutative/associative multiplication"
+      ],
+      "content": [
+        "product of numbers and letter variables",
+        "zero and opposite monomials",
+        "order as number of letter factors; nonzero constant order 0; zero has no order"
+      ],
+      "evidence": [
+        "classify with reasons",
+        "construct examples/nonexamples",
+        "calculate monomial value",
+        "determine order after attending to zero"
+      ],
+      "boundary": "Monomial recognition and order are programme content supporting later operations, not separately worded mandatory outcomes."
+    },
+    {
+      "section": "2.2",
+      "titleHy": "Նման միանդամներ",
+      "printedPages": [
+        41,
+        43
+      ],
+      "exerciseNumbers": [
+        117,
+        126
+      ],
+      "outcomeIds": [
+        "programme-t1-r7",
+        "programme-t1-r9"
+      ],
+      "prerequisites": [
+        "2.1",
+        "distributivity"
+      ],
+      "content": [
+        "nonzero monomials with identical variable-factor multisets are similar",
+        "coefficient includes all numeric factors and sign",
+        "combine coefficients of similar terms only"
+      ],
+      "evidence": [
+        "group similar monomials and explain criterion",
+        "construct sum/difference",
+        "identify and correct illegal combining"
+      ],
+      "boundary": "The book excludes zero monomials from the definition of similar monomials. A cancellation result can be zero even when the original terms are similar."
+    },
+    {
+      "section": "2.3",
+      "titleHy": "Միանդամի գրառման մեջ ցուցիչի օգտագործումը, միանդամի կատարյալ տեսքը",
+      "printedPages": [
+        44,
+        48
+      ],
+      "exerciseNumbers": [
+        127,
+        142
+      ],
+      "outcomeIds": [
+        "programme-t1-r5",
+        "programme-t1-r6",
+        "programme-t1-r7",
+        "programme-t1-r9"
+      ],
+      "prerequisites": [
+        "1.1 positive natural powers",
+        "2.1",
+        "2.2"
+      ],
+      "content": [
+        "base and exponent",
+        "perfect monomial form",
+        "monomial product",
+        "a^m*a^n=a^(m+n)"
+      ],
+      "evidence": [
+        "construct a normalised monomial",
+        "construct monomial product",
+        "explain exponent addition with repeated factors",
+        "calculate after substitution"
+      ],
+      "boundary": "A letter without a written exponent has exponent 1. Preserve numbers between letters as numeric factors, not misread superscripts."
+    },
+    {
+      "section": "2.4",
+      "titleHy": "Աստիճանի բարձրացման հատկությունները",
+      "printedPages": [
+        49,
+        51
+      ],
+      "exerciseNumbers": [
+        143,
+        156
+      ],
+      "outcomeIds": [
+        "programme-t1-r6",
+        "programme-t1-r7",
+        "programme-t1-r9"
+      ],
+      "prerequisites": [
+        "2.3",
+        "sign parity for integer powers",
+        "prime factorisation from 1.3"
+      ],
+      "content": [
+        "(ab)^n=a^n*b^n",
+        "(a^m)^n=a^(mn)",
+        "powers of monomials",
+        "reverse power representation",
+        "square-area scaling"
+      ],
+      "evidence": [
+        "construct power of a monomial",
+        "explain why exponents multiply for power of a power",
+        "contrast same-base multiplication and powering",
+        "reverse representation with valid sign/parity"
+      ],
+      "boundary": "Positive natural exponents here; no automatic import of integer or zero-exponent rules from the broad 7–9 standard."
+    },
+    {
+      "section": "2.5",
+      "titleHy": "Բազմանդամ, բազմանդամի կատարյալ տեսքը",
+      "printedPages": [
+        52,
+        54
+      ],
+      "exerciseNumbers": [
+        157,
+        163
+      ],
+      "outcomeIds": [
+        "programme-t2-r5",
+        "programme-t2-r6",
+        "programme-t1-r5",
+        "programme-t1-r9"
+      ],
+      "prerequisites": [
+        "2.2",
+        "2.3",
+        "1.5"
+      ],
+      "content": [
+        "polynomial is a sum of monomials",
+        "a monomial is also a polynomial",
+        "normalise each term then collect similar monomials"
+      ],
+      "evidence": [
+        "state/instantiate definition",
+        "construct perfect form",
+        "calculate value using simplification when useful"
+      ],
+      "boundary": "The definition includes a single monomial and constants. The book does not require a specific descending polynomial-term order for mathematical equivalence."
+    },
+    {
+      "section": "2.6",
+      "titleHy": "Միանդամի և բազմանդամի արտադրյալը",
+      "printedPages": [
+        55,
+        57
+      ],
+      "exerciseNumbers": [
+        164,
+        176
+      ],
+      "outcomeIds": [
+        "programme-t2-r6",
+        "programme-t2-r7",
+        "programme-t1-r9"
+      ],
+      "prerequisites": [
+        "2.3",
+        "2.5",
+        "distributivity"
+      ],
+      "content": [
+        "multiply monomial by every polynomial term",
+        "opposite polynomial changes every sign",
+        "reverse distributivity and extract a common factor"
+      ],
+      "evidence": [
+        "construct complete expansion including every sign",
+        "construct opposite polynomial",
+        "construct common-factor form and expand to verify"
+      ],
+      "boundary": "Common-factor extraction already appears on p56 and ex168 p57, before formal factorisation lesson."
+    },
+    {
+      "section": "2.7",
+      "titleHy": "Բազմանդամների գումարն ու տարբերությունը",
+      "printedPages": [
+        58,
+        60
+      ],
+      "exerciseNumbers": [
+        177,
+        187
+      ],
+      "outcomeIds": [
+        "programme-t2-r5",
+        "programme-t1-r5",
+        "programme-t1-r9"
+      ],
+      "prerequisites": [
+        "2.5",
+        "2.6 opposite polynomial",
+        "1.7/1.8 for interspersed equation tasks"
+      ],
+      "content": [
+        "polynomial sum",
+        "subtract by adding the opposite",
+        "collect like terms after parentheses"
+      ],
+      "evidence": [
+        "construct sum/difference",
+        "explain signs after subtraction",
+        "evaluate after simplification"
+      ],
+      "boundary": "Source includes linear equations and word problems as spiral review; do not treat those as new Chapter2 polynomial outcomes."
+    },
+    {
+      "section": "2.8",
+      "titleHy": "Բազմանդամների արտադրյալը",
+      "printedPages": [
+        61,
+        62
+      ],
+      "exerciseNumbers": [
+        188,
+        192
+      ],
+      "outcomeIds": [
+        "programme-t2-r6",
+        "programme-t1-r9"
+      ],
+      "prerequisites": [
+        "2.3",
+        "2.5",
+        "2.6",
+        "2.7"
+      ],
+      "content": [
+        "each term of first polynomial times each term of second",
+        "all partial products then like-term collection",
+        "rectangle area illustration"
+      ],
+      "evidence": [
+        "construct complete product",
+        "organise products with area/grid or written distribution",
+        "explain why no cross terms are missing"
+      ],
+      "boundary": "Rectangle illustration assumes positive side lengths; algebraic distributivity also applies to signed algebraic expressions. Do not label general identities as a newly required special-product formula topic."
+    },
+    {
+      "section": "2.9",
+      "titleHy": "Բազմանդամի արտադրիչների վերլուծում",
+      "printedPages": [
+        63,
+        65
+      ],
+      "exerciseNumbers": [
+        193,
+        200
+      ],
+      "outcomeIds": [
+        "programme-t2-r7",
+        "programme-t1-r9"
+      ],
+      "prerequisites": [
+        "2.6 reverse distributivity",
+        "2.7 signs",
+        "2.8 product verification"
+      ],
+      "content": [
+        "common monomial or polynomial factor",
+        "grouping to create a common factor",
+        "opposite factors and sign adjustment",
+        "split a middle term to enable grouping"
+      ],
+      "evidence": [
+        "construct factorisation into nonconstant factors for textbook 2.9 prompt",
+        "show grouping and common-factor steps",
+        "verify by expansion"
+      ],
+      "boundary": "Grouping and middle-term splitting are explicitly textbook-supported; they are not separate named additional official programme outcomes. Avoid arbitrary general quadratic-factorisation algorithms or root methods."
+    }
+  ],
+  "terminologyHy": {
+    "monomial": "միանդամ",
+    "monomialOrder": "միանդամի կարգը",
+    "similarMonomials": "նման միանդամներ",
+    "coefficient": "գործակից",
+    "base": "հիմք",
+    "exponent": [
+      "ցուցիչ",
+      "աստիճանացույց"
+    ],
+    "perfectForm": "կատարյալ տեսք",
+    "polynomial": "բազմանդամ",
+    "opposite": "հակադիր",
+    "identityTransformation": "նույնական ձևափոխություն",
+    "commonFactorExtraction": [
+      "ընդհանուր արտադրիչի առանձնացում",
+      "փակագծերից դուրս բերում"
+    ],
+    "factorisation": "արտադրիչների վերլուծում",
+    "grouping": "խմբավորում"
+  },
+  "sourceTraps": [
+    {
+      "id": "zero-order",
+      "source": "printed39, visibly inspected",
+      "rule": "Zero monomial has no order; a nonzero constant has order 0. A variable assignment that makes a nonzero monomial evaluate to zero does not turn it into the zero monomial.",
+      "authoringImpact": "Do not use an exact-number answer for the order of a zero monomial; use a clear choice or teacher explanation instead."
+    },
+    {
+      "id": "similar-zero",
+      "source": "printed41–42",
+      "rule": "Similar monomials are defined as two nonzero monomials. Nonzero numeric constants are similar; zero is excluded.",
+      "authoringImpact": "Avoid saying 0x and 5x are similar; cancellation of similar terms can yield zero."
+    },
+    {
+      "id": "degree-order-language",
+      "source": "printed39,44–45",
+      "rule": "Use the textbook term միանդամի կարգը; count letter factors or sum variable exponents. The numeric coefficient does not contribute.",
+      "authoringImpact": "Do not confuse exponent (ցուցիչ/աստիճանացույց), power (աստիճան), and monomial order (կարգ)."
+    },
+    {
+      "id": "normal-form",
+      "source": "printed44–45, visibly inspected45; printed53",
+      "rule": "Perfect monomial form combines numeric factors first, writes each variable once with exponent and alphabetical variable order, suppresses coefficient 1, and writes zero alone. Polynomial perfect form normalises terms and combines similar terms.",
+      "authoringImpact": "Separate mathematical equivalence from the requested display convention; do not invent a unique polynomial term order."
+    },
+    {
+      "id": "numbers-between-letters",
+      "source": "printed40,42,44–48,66–69",
+      "rule": "Plain text extraction flattens fractions and superscripts; e.g. x2 in an early lesson can mean x times 2 while x^2 means a square.",
+      "authoringImpact": "Author and verify from original PDF math for ambiguous items; never infer exponents from OCR/plain-text adjacency."
+    },
+    {
+      "id": "factorisation-convention",
+      "source": "printed63, visibly inspected",
+      "rule": "The book explicitly does not call 2x+6=1(2x+6) or 2x+6=2(x+3) factorisation, because factors cannot be numbers in its Chapter2.9 convention. It calls 2xy+6ax=2x(y+3a) factorisation.",
+      "authoringImpact": "Use ընդհանուր արտադրիչի առանձնացում / փակագծերից դուրս բերում for numeric common-factor extraction, and nonconstant factors for prompts using Chapter2.9 արտադրիչների վերլուծում. Preserve programme wording separately."
+    },
+    {
+      "id": "domain",
+      "source": "printed40 ex111; printed66 ex201",
+      "rule": "A numeric denominator can be absorbed into a coefficient; a variable denominator generally falls outside the taught monomial/polynomial form.",
+      "authoringImpact": "Avoid cancellation/domain edge cases such as x/x or a reducible variable-denominator expression unless the prompt explicitly addresses their domain. Keep variables in numerators for operation tasks."
+    },
+    {
+      "id": "identity-vs-sample",
+      "source": "printed44–45,52–53; Chapter1.6 prerequisite",
+      "rule": "An identity holds for every admissible variable assignment; agreement at one or several numeric inputs does not prove it.",
+      "authoringImpact": "Scalar evaluation can directly assess calculation, not certify full symbolic-equivalence ability."
+    },
+    {
+      "id": "power-sign",
+      "source": "printed49–51",
+      "rule": "A power applies to its whole parenthesised base; even/odd exponent and a leading minus differ. Same-base products add exponents, powers of powers multiply them.",
+      "authoringImpact": "Use complete parentheses and explicit exponents; keep positive natural exponent scope."
+    },
+    {
+      "id": "spiral-review",
+      "source": "printed43,48,54,57,60,62,65,69",
+      "rule": "Exercises interleave factorial, percent, linear-equation, divisibility proof, and paper-folding review/applications.",
+      "authoringImpact": "These do not all become new mandatory Chapter2 skills; choose only taught, useful contexts and supplied assumptions. Paper-folding needs unit conversion and a given Earth–Moon comparison distance if asked."
+    }
+  ],
+  "evidenceContracts": {
+    "exactNumber": "Existing exact-number-v1/v5 can directly establish a requested numeric value or component such as monomial order, exponent, or specified coefficient. It does not accept general symbolic expressions or establish complete expansion/factorisation production.",
+    "selectedExpression": "A correct selected symbolic form establishes recognition/discrimination of the shown choices. Rich distractor logic can expose errors, but do not claim unaided symbolic construction or explanation.",
+    "constructedSymbolic": "Learner writes the complete monomial/polynomial/factorisation and sufficient reasoning. Teacher observation/written work can capture this now; automated general symbolic/CAS grading is not deployed.",
+    "componentQuestions": "Use a fixed, unambiguous requested coefficient or exponent when supported; label the covered component. Do not claim a complete transformation from a single coefficient or numeric evaluation.",
+    "teacherActivity": "Optional teacher activities can invite full symbolic construction, comparison and explanation; their existence alone is not evidence that any learner attained the outcome.",
+    "attainment": "Do not invent fixed question counts, Physics pass criteria, or new automatic mastery rules. Coverage, materials, assessment evidence and learner attainment remain distinct."
+  },
+  "releaseNotes": [
+    "Source map is ready for authoring comparison and private reviewer handoff.",
+    "This source map does not approve any future question bank, curriculum registration, merge, deployment or learner activation.",
+    "Whole-bank semantic comparison remains necessary for authored questions; no existing-bank content was inspected in this bounded source task."
+  ],
+  "status": "Source-aligned Chapter2 preparation; not published or owner/SME accepted",
+  "privateSourceMapSha256": "8b90ccb3c440d656455c173b849b60892f19252f3d90fb4dcb8d5470eb90cce7"
+}

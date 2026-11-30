@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter02-focused-local-evidence-v1",
+  "passed": true,
+  "date": "2026-11-30",
+  "baseSourceCommit": "8ab0e64d52ee7d5ec95c99bedd07d06b1685a04d",
+  "manifestSha256": "7c4c0e5c8096cdc28a717df6b8b76d4a8762a82aeefef809447cefdd48d21269",
+  "registrationSha256": "53f393a70d054aa4a5e0de72bfc3a7a528a3b9bdc856af2d125bd07aed3aa03f",
+  "configurationProposalSha256": "e8391777ec600b3d0f7461f54f5a596d96e76cfcea175034e0a26ad3acfb278f",
+  "counts": {
+    "guides": 9,
+    "practice": 60,
+    "startingCandidates": 18,
+    "forms": 2,
+    "questionsPerForm": 9,
+    "exactNumber": 37,
+    "singleChoice": 41,
+    "optionalTeacherTaskDefinitions": 9,
+    "realAssignmentsCreated": 0
+  },
+  "mathematics": {
+    "blindAgentKeysMatched": 78,
+    "uniqueChoiceItems": 41,
+    "optionsReviewed": 160,
+    "humanSmeApproval": false
+  },
+  "contracts": {
+    "schemaVersion": "haiedu-algebra7-chapter2-content-contract-check-v1",
+    "passed": true,
+    "practiceItems": 60,
+    "startingCandidates": 18,
+    "forms": 2,
+    "itemsPerForm": 9,
+    "exactNumberItems": 37,
+    "singleChoiceItems": 41,
+    "numericResponseChecks": 111,
+    "guides": 9,
+    "teacherTaskContracts": 9,
+    "sourceFilesSha256": {
+      "chapter2-practice.json": "43ee9caf9236d108a99bd6701f3405b08d60c0c4f6c8c154e6e33f74641c5dd1",
+      "chapter2-starting-check.json": "aedf45fc1ab57acd4410c47e72b29b67f5235055e4d58568266056069a3f5ad3",
+      "guides-and-worked-tasks.json": "d38cfddc1cb438210a71abdb8168ad763d4bc7c995353c01588049df3a750e6b"
+    },
+    "scope": "Current exact-number JS and teacher-task contracts on private new content only; no database/browser/production/SME claim",
+    "independentlyProvesMathematicalKeys": false,
+    "ownerAcceptance": false,
+    "productionTouched": false
+  },
+  "actualLocal": {
+    "ownedLocalActualRowQa": {
+      "items": 78,
+      "guides": 9,
+      "choiceCases": 160,
+      "exactNumberItems": 37
+    },
+    "nativeBrowserCases": 4,
+    "nineGuidesRendered": true,
+    "mainJourneyAnswers": 14,
+    "mainPracticeAnswers": 5,
+    "mainPracticeHintedAnswers": 1,
+    "mainPracticeIndependentAnswers": 4,
+    "mainPracticeCompletionReason": "independent_recovery",
+    "twoStartingFormsCompleted": true,
+    "totalNewScopeAttempts": 33,
+    "nativeSetupAnswers": 10,
+    "existingClassDiscoversBothChapters": true,
+    "newClassAssignmentOrEnrollmentRequired": false,
+    "chapter1OpenSessionPreserved": true,
+    "preexistingApplicationTablesCompared": 152,
+    "preservationException": "Only generation9→61 on one owned synthetic learner concurrency-fence row differs; all other prior rows exact. Ten inactive imports individually preserve all prior rows. No intermediate post-activation counter snapshot, so no exact phase/call attribution.",
+    "ownedLocalServicesCleanedUp": true,
+    "productionQa": "not run (paused by owner)",
+    "fullPlatformSuiteOrHostedActionsRepeated": false
+  },
+  "geometry": [
+    {
+      "name": "guides-g09-desktop",
+      "width": 1280,
+      "textScale": 1,
+      "documentWidth": 1280,
+      "measuredElements": 2
+    },
+    {
+      "name": "guides-g09-phone-200",
+      "width": 390,
+      "textScale": 2,
+      "documentWidth": 390,
+      "measuredElements": 2
+    },
+    {
+      "name": "longest-mc-desktop",
+      "width": 1280,
+      "textScale": 1,
+      "documentWidth": 1280,
+      "measuredElements": 5
+    },
+    {
+      "name": "longest-mc-phone-200",
+      "width": 390,
+      "textScale": 2,
+      "documentWidth": 390,
+      "measuredElements": 5
+    }
+  ],
+  "freshExistingBankMetadata": {
+    "capturedAt": "2026-11-30T15:07:50.274646+00:00",
+    "items": 80,
+    "versions": 80,
+    "versionsMatched": 80,
+    "unmatchedCurrentItems": 0
+  },
+  "freshExistingContentIntegrity": {
+    "items": 80,
+    "capturedAt": "2026-11-30T15:11:46.311447+00:00",
+    "mismatchCount": 0,
+    "productionTouched": false,
+    "currentContentMatchesKnownVersion": 80
+  },
+  "reusedRuntime": "17sourcefiles match previously verified deployed Chapter1runtime; no new capability deployment proposed",
+  "failuresRetained": [
+    "A fixed-length Practice harness assumption was corrected to observe actual independent_recovery after5answers.",
+    "Initial normal UI setup answered5items correctly and recovered the target skill before the longest MC; existing second synthetic learner answered5setupitems incorrectly through normal admission to reach that item."
+  ],
+  "cleanup": {
+    "passed": true,
+    "ownedContainersRemaining": 0,
+    "ownedNetworksRemaining": 0,
+    "ownedLabelledVolumesRemaining": 0,
+    "ownedTaskScriptProcessesRemaining": 0,
+    "formerBackendLoopbackListenerClosed": true,
+    "runnerExited": true,
+    "productionCredentialsUsed": false,
+    "productionTouched": false,
+    "unrelatedServicesStopped": false
+  },
+  "previewCleanupLimit": "Native script finally awaited server.close(); exec process exited0; no matching native script process remains. Former ephemeral frontend port was not retained for a separate port probe.",
+  "scopeLimits": [
+    "Owned local PostgreSQL/Auth/Edge and Chromium only; no signed-in production verification.",
+    "Phone390px with doubled base text and desktop1280px; no Safari/device/zoom/owner-usability claim.",
+    "No repeated broad writing journey/full local suite/hosted Actions.",
+    "Normal synthetic approvals do not confer real owner bank or production acceptance.",
+    "No intermediate post-activation concurrency-fence snapshot; phase attribution remains unclaimed."
+  ],
+  "productionTouched": false,
+  "productionQa": "not run (paused by owner)"
+}
