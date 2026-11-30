@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter2-final-publication-v1",
+  "date": "2026-11-30",
+  "timezone": "Asia/Yerevan",
+  "live": true,
+  "verifiedAt": "2026-11-30T17:32:51.674689+00:00",
+  "exactManifestSha256": "7c4c0e5c8096cdc28a717df6b8b76d4a8762a82aeefef809447cefdd48d21269",
+  "registrationSha256": "53f393a70d054aa4a5e0de72bfc3a7a528a3b9bdc856af2d125bd07aed3aa03f",
+  "configurationProposalSha256": "e8391777ec600b3d0f7461f54f5a596d96e76cfcea175034e0a26ad3acfb278f",
+  "counts": {
+    "guides": 9,
+    "practice": 60,
+    "startingCandidates": 18,
+    "forms": 2,
+    "questionsPerForm": 9,
+    "exactNumber": 37,
+    "singleChoice": 41,
+    "optionalTeacherTaskDefinitions": 9,
+    "realAssignmentsCreated": 0
+  },
+  "actualIndependentReadback": {
+    "forms": [
+      {
+        "code": "alg7_u02_da",
+        "items": 9,
+        "status": "active"
+      },
+      {
+        "code": "alg7_u02_db",
+        "items": 9,
+        "status": "active"
+      }
+    ],
+    "capturedAt": "2026-11-30T17:32:51.674689+00:00",
+    "activeUnits": [
+      {
+        "unit": "ALG7-U01",
+        "release": "pilot"
+      },
+      {
+        "unit": "ALG7-U02",
+        "release": "pilot"
+      }
+    ],
+    "policyModes": [
+      "diagnostic",
+      "practice"
+    ],
+    "approvedGuides": 9,
+    "newRuntimeRows": 0,
+    "newLearnerSessions": 0,
+    "publishedQuestions": 78,
+    "normalContentReviews": 78
+  },
+  "guardedReadback": {
+    "items": 78,
+    "guides": 9,
+    "manifestSha256": "7c4c0e5c8096cdc28a717df6b8b76d4a8762a82aeefef809447cefdd48d21269",
+    "configuredModes": [
+      "diagnostic",
+      "practice"
+    ],
+    "newRuntimeBuilds": 0,
+    "specialistReview": "pending",
+    "chapter1ReleaseStatus": "pilot",
+    "chapter2ReleaseStatus": "pilot",
+    "masteryReviewConfigured": false,
+    "teacherTasksCreatedByPublication": 0
+  },
+  "preservation": {
+    "all152PreexistingApplicationTablesPreserved": true,
+    "learnerFenceExceptions": 0,
+    "chapter1NotSuperseded": true,
+    "oldRealAccountsClassesEnrollmentsTasksAndResultsUnchanged": true,
+    "realRowsExported": false
+  },
+  "verification": {
+    "finalContentCheckNewDefects": 0,
+    "acceptedContentEdited": false,
+    "keysIndependentlyChecked": 78,
+    "uniqueChoiceItems": 41,
+    "choiceGradeCases": 160,
+    "exactNumberItems": 37,
+    "guidesSqlQaPassed": 9,
+    "freshProductionBundleFingerprintsMatchPrivatePacket": 78,
+    "productionContentExported": false,
+    "currentSqlHelperBodiesMatchVerifiedReference": 4,
+    "normalVersionQaRunsWritten": 78,
+    "normalApprovalServiceContentApprovals": 78,
+    "rollbackRestoredDraftState": {
+      "qaRuns": 78,
+      "reviews": 0,
+      "approvedGuides": 0,
+      "chapter1Status": "pilot",
+      "chapter2Status": "draft",
+      "policyBindings": 0,
+      "publishedItems": 0
+    },
+    "newSchemaOrRuntimeDeployments": 0,
+    "sharedApplicationSourceChanged": false,
+    "browserBuild": "4996a89fa91d719dcd66719da30f4933de7332bad0e9bb43abc9936cbef03d15"
+  },
+  "productionTransactions": [
+    {
+      "stage": "030-configuration-import.sql",
+      "committed": true,
+      "rolledBack": false,
+      "executableBodySha256": "5ce75689ba62c62e3452891ca0df848cf44340853e73985cd1c68772166c193e",
+      "submittedSqlSha256": "70a117b979e437cceb29efb5a7b07a02557fbcce3c4e0aa738fb363298315c34",
+      "receiptSha256": "0f5b52cee1bdf0549b579c967666bfac288b813a767c89ff44faff6025b2e9cb",
+      "observedAt": "2026-11-30T16:50:47.615Z"
+    },
+    {
+      "stage": "060-current-production-qa-01.sql",
+      "committed": true,
+      "rolledBack": false,
+      "executableBodySha256": "df57a1bb452326eed5892032fe81b872068d2c58b26d790240cdae4a34c931d4",
+      "submittedSqlSha256": "334c2240f759cc30484b63da0984ee49efe26ea10abb7e6b7ddcf80fc5e0b8fc",
+      "receiptSha256": "1a7bb1bbf5c752cf36fcfb45de8913a14578da94ea7491f3acebb043fbc9ec53",
+      "observedAt": "2026-11-30T16:51:36.323Z"
+    },
+    {
+      "stage": "060-current-production-qa-02.sql",
+      "committed": true,
+      "rolledBack": false,
+      "executableBodySha256": "47ab7119b25503ba5f8d39f1b1db5ffdf7f964ca0dcae09c57929b52c62f1daf",
+      "submittedSqlSha256": "19aabcc8476ab39141d425aa1cb79de6f79e8f14d7ebe178a19828f0c57cea38",
+      "receiptSha256": "6f7487dd1aaca5c8970fda6bc7684339cbbeae186c9d8f68283c91e361790f26",
+      "observedAt": "2026-11-30T16:52:01.370Z"
+    },
+    {
+      "stage": "060-current-production-qa-03.sql",
+      "committed": true,
+      "rolledBack": false,
+      "executableBodySha256": "b34b0c1f88de1e6f4ffebec6d64900af86eda344f9e39a6418b4845f60f92e54",
+      "submittedSqlSha256": "e465da7aba8a2dab128cab39b4017e4e69c90f27a5adbc9767bbc71e8a4f7d8e",
+      "receiptSha256": "e2b22d75390a72f6b6dfd74108ce0ba7e4765c7eb16e08c6559cbf2ab4a6b723",
+      "observedAt": "2026-11-30T16:52:25.208Z"
+    },
+    {
+      "stage": "060-current-production-qa-04.sql",
+      "committed": true,
+      "rolledBack": false,
+      "executableBodySha256": "8bc0d7bceb5b7b1096941dd3f0974bcfa42ebf0ad3c83010e7dd99421228907a",
+      "submittedSqlSha256": "adf49f8dcbabcf821a92697f1ba638b25b91948169ad3db5c848a9860e455157",
+      "receiptSha256": "bddf38be795004f7de050540180c031c5abd4d40569546db0cafbfa5dc67cb2a",
+      "observedAt": "2026-11-30T16:53:01.660Z"
+    },
+    {
+      "stage": "060-current-production-qa-05.sql",
+      "committed": true,
+      "rolledBack": false,
+      "executableBodySha256": "5773e299c85d516eb7972ec5860ef07ad77d6e45983d6d63901989eed478df1f",
+      "submittedSqlSha256": "861537ee071a13120447f461dbdef6243f4770211c4b344edb480bdfa4b34dda",
+      "receiptSha256": "30181f01fcfc94713008151ac9d846dbdbd7fd6d15f11d055bc656c0a56ee47a",
+      "observedAt": "2026-11-30T16:53:29.097Z"
+    },
+    {
+      "stage": "060-current-production-qa-06.sql",
+      "committed": true,
+      "rolledBack": false,
+      "executableBodySha256": "c4e1730aba554dbebb660b0b7fc3b7f00a7284a9404181227c25c84655c6ac46",
+      "submittedSqlSha256": "ee524393ba5131e8ca6b280dd0e2981814e56a5d18c10edcbdf503e7272fd353",
+      "receiptSha256": "143d7fd5a81c50d1ad6c6e5905a18e1817500ac20a167400f0a4b0e1653b24b4",
+      "observedAt": "2026-11-30T16:53:53.376Z"
+    },
+    {
+      "stage": "060-current-production-qa-07.sql",
+      "committed": true,
+      "rolledBack": false,
+      "executableBodySha256": "d6897c1bf6639e0fe7b790f174d7543447c82845c8e583e70c65892f26a54f2f",
+      "submittedSqlSha256": "700ea89495b4b902a4a06c21cbde17e072a86ec11e108e850546bee567b8eb73",
+      "receiptSha256": "f6945c5a1919b3e9439d5e0fd0d837efa818269d081d569d5e7135603d73c147",
+      "observedAt": "2026-11-30T16:54:15.634Z"
+    },
+    {
+      "stage": "060-current-production-qa-08.sql",
+      "committed": true,
+      "rolledBack": false,
+      "executableBodySha256": "b60ae2ab2b8d4c00e99b9422400247b1b852a0c73f72127dbe150379bc4a3827",
+      "submittedSqlSha256": "fdea3592b422fd0f7e369f8536f4350dc5e831084b9b5b3d8e6156f560ac490d",
+      "receiptSha256": "2270e9159f42b4b85048ec84e8fa5e6d595995ffbec89fe013ae62463e3ae057",
+      "observedAt": "2026-11-30T16:54:38.608Z"
+    },
+    {
+      "stage": "070-activate-rollback.sql",
+      "committed": false,
+      "rolledBack": true,
+      "executableBodySha256": "413e97fc48fb3d5fefeac074b9f6b40baf819ce883dbb62fb5b534f8021f355c",
+      "submittedSqlSha256": "6a49a3e2802a708812821a15181e7cd5af6d275f912bf6bd0eea3af563216cc7",
+      "receiptSha256": "382cf82de2af1c4c69c0630c85794d66fdf678726b5e2216682730e92f383427",
+      "observedAt": "2026-11-30T17:18:16.673Z"
+    },
+    {
+      "stage": "071-activate-commit.sql",
+      "committed": true,
+      "rolledBack": false,
+      "executableBodySha256": "c03ff47ca3f4a34919f42f5c883d877d17a4ab874732782a7941556f2a49a3fa",
+      "submittedSqlSha256": "25a088d07f9ca7a85059d54c108c5f443671215dbb9e90a4a3ec9b3302826892",
+      "receiptSha256": "ab45395cdba42376684b829f9177dd2b2c14b80236c6ec23bacd15f73a735ee8",
+      "observedAt": "2026-11-30T17:32:01.923Z"
+    }
+  ],
+  "knownHistory": [
+    "Initial automatic-review publication blocks resolved by owner explicit remaining-production-database-write confirmation. No indirect route or guard removal.",
+    "First070and071attempts returned expired confirmation before execution. Independent state remained draft; identical same-tool/project retries succeeded."
+  ],
+  "learningScope": {
+    "startingCheck": "9questions; completion at any score unlocks learning;2disjoint available forms",
+    "practice": "60questions across9lesson skills; hints, at most8per session, existing recovery model",
+    "masteryAndReview": "unconfigured; empty structural Mastery placeholder has no delivery policy/items/forms/binding",
+    "symbolicWorking": "Optional teacher-reviewed construction, no automatic mastery/readiness/pass contribution",
+    "teacherTasks": "9import-readydefinitions only;0realassignments created",
+    "unseenOrEquivalentFormsClaimed": false,
+    "fullOutcomeOrCourseQualificationClaimed": false
+  },
+  "independentSpecialistExposureReviewPassed": false,
+  "specialistExposureReview": "deferred by owner for this exact provisional pilot; pending",
+  "ownerUsabilityAcceptance": "not given",
+  "recordings": "deferred",
+  "repositoryDelivery": "Subject-aware preparation helpers and sanitized release records only. Required CI/merge gates and final merged-source verification follow normal workflow; actual checks are linked from the PR and merged-source Notion callout.",
+  "productionQa": "not run (paused by owner)",
+  "affectedProductionQa": "none; existing designated-unit fixtures and app behavior unchanged",
+  "frontendBeforeContentEvidenceSha256": "69d132ec76c374c26c604923711dac73994ba44303cfa30c310887a8379b4698",
+  "fingerprintProofSha256": "fd802259cddf93ee13e466ce60090bf1bbf399a46e457c3a29174fb64eb93028",
+  "fingerprintExecutionBindingSha256": "fe03e88b519cd54b1cce3dccb1d33c15276750b0c8f27497b0328ec90f013958",
+  "actualCurrentQaResultsSha256": "603ec4ce8c792a26f897a50396429e7ab6ab8c1be20b503ef05793eead27d793"
+}

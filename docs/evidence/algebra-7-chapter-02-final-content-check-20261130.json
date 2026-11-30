@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "private-final-content-release-check-v1",
+  "checkedUtc": "2026-11-30T15:35:04.494952+00:00",
+  "result": "No new concrete content defect found in the frozen scope; no content changed.",
+  "approvalBoundary": "Bounded final agent content review only. This is not independent human SME/Armenian-educator approval, owner acceptance, empirical validation, deployment verification, or publication.",
+  "scope": {
+    "practiceItems": 60,
+    "startingItems": 18,
+    "guides": 9,
+    "optionalTeacherTasks": 9,
+    "sourcePrintedPages": [
+      38,
+      69
+    ]
+  },
+  "fileSha256": {
+    "chapter2-practice.json": "43ee9caf9236d108a99bd6701f3405b08d60c0c4f6c8c154e6e33f74641c5dd1",
+    "chapter2-starting-check.json": "aedf45fc1ab57acd4410c47e72b29b67f5235055e4d58568266056069a3f5ad3",
+    "guides-and-worked-tasks.json": "d38cfddc1cb438210a71abdb8168ad763d4bc7c995353c01588049df3a750e6b",
+    "source-map-review.json": "8b90ccb3c440d656455c173b849b60892f19252f3d90fb4dcb8d5470eb90cce7",
+    "guide-review.md": "982670a4fd46b185353268e699237ee427dbb3c2bc6ddd700461eb11e5e74171",
+    "independent-math-review.json": "6aaca9e65d4efed63120512656e2fc9fb07870429f3903882d20a9d9e0654008",
+    "independent-sympy-options-review.json": "903f9420ff8446e2f5740f42156b590cb358deba1c91f130d06531fedd416cfb",
+    "launch-review-manifest.json": "2eb1e9639b95146cbe0c9806477910d92ded5749d7a321cb4df96c635d2232cb",
+    "curriculum/optional-teacher-task-definitions.json": "eeb6b7c2fec9147d0ee04952031434c17352a5d53f1b6e1d441b373e819956ee"
+  },
+  "originalSourcePdfSha256": "c65064d0b04fddf1779b0fc99290568e48d1141e77808d01b4c96131299a578a",
+  "launchManifestCanonicalSha256": "7c4c0e5c8096cdc28a717df6b8b76d4a8762a82aeefef809447cefdd48d21269",
+  "frozenEvidence": {
+    "itemAndSourceHashesMatchPriorReview": true,
+    "launchFileHashMismatches": [],
+    "manifestVersionFingerprintPurposeMismatches": [],
+    "materialDefinitionHashMismatches": [],
+    "guideAndTaskAggregateSha256": "e7907de35230771ee557904a81f745ba5176cb1c84d209ad5df5745a4f2480d9",
+    "aggregateMatchesGuideReview": true,
+    "preparedOptionalTaskDefinitionsMatchSource": true
+  },
+  "reusedProof": {
+    "path": "../independent-sympy-options-review.json",
+    "unchangedExactNumberAnswers": 37,
+    "unchangedChoiceItems": 41,
+    "unchangedOptionsReviewed": 160,
+    "allKeysMatch": true,
+    "allChoiceItemsUnique": true,
+    "rerun": false
+  },
+  "finalRead": {
+    "learnerItems": "All78 frozen prompts/options read for semantic clarity and response demand; prior hints/feedback review reused unchanged.",
+    "materials": "All9 complete guide texts/worked examples and all9 teacher instructions/sources/private models read once for signs, coefficients, exponents, substitutions, identity steps, optional wording and Armenian meaning.",
+    "source": "Unchanged source-map and previous original-PDF trap-page review reused. Source numerical-factor and optional grouping boundaries cross-checked against all affected materials.",
+    "recordedGuideReviewHashMatches": true
+  },
+  "checks": [
+    {
+      "name": "Response demand",
+      "result": "pass",
+      "detail": "All37 exact-number items explicitly request an order, exponent, coefficient, count, numeric value or zero result. All41 choice items ask selection/recognition of the shown forms; symbolic wording does not require unaided typed construction. Teacher tasks use text response and feedback for full working."
+    },
+    {
+      "name": "Starting prompt disclosure",
+      "result": "pass",
+      "detail": "All18 prompts read; none states its solved answer or supplies a worked transformation that answers the requested demand. Correct options remain normal choice stimuli. All starting hints are empty. Stored post-answer feedback was not treated as a starting prompt; this is a content-field check, not a new runtime secrecy test."
+    },
+    {
+      "name": "Source conventions",
+      "result": "pass",
+      "detail": "Zero has no order; nonzero constants order0; zero excluded from similarity. Monomial perfect-form alphabetization and omitted1 preserved; no invented polynomial term order. No polynomial degree, polynomial division, zero/negative exponent procedure or general root method introduced."
+    },
+    {
+      "name": "Numeric factor and optional grouping",
+      "result": "pass",
+      "detail": "S06-P07/S09-P04, G06/G09 and W06 distinguish numerical common-factor extraction from the p63 factorisation convention. W09 asks two nonconstant factors. S09-P07, G09 grouping/splitting examples and W09 tasks2/3 are explicitly optional; no mandatory grouping gate is implied."
+    },
+    {
+      "name": "Guide/task math and Armenian",
+      "result": "pass",
+      "detail": "All18 worked examples/private models match their learner tasks; no new arithmetic, sign, exponent, factorisation, terminology or material Armenian ambiguity found. Teacher private models remain outside learner definition objects; all9 tasks use text response and feedback only."
+    }
+  ],
+  "responseFormatCounts": {
+    "practice": {
+      "exact_number": 28,
+      "single_choice": 32
+    },
+    "startingCheck": {
+      "exact_number": 9,
+      "single_choice": 9
+    }
+  },
+  "newDefects": [],
+  "actions": {
+    "contentEdits": 0,
+    "network": false,
+    "database": false,
+    "ciOrFullSuite": false,
+    "browserOrWritingJourney": false,
+    "production": false,
+    "newBlindDerivationOrCasRun": false,
+    "writes": "Only this private final-review JSON/Markdown record."
+  },
+  "productionTouched": false
+}

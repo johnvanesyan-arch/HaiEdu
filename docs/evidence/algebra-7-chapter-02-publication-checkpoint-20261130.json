@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter2-publication-checkpoint-v1",
+  "date": "2026-11-30",
+  "timezone": "Asia/Yerevan",
+  "status": "inactive draft import verified; learning-configuration SQL blocked by automatic approval review",
+  "approvedManifestSha256": "7c4c0e5c8096cdc28a717df6b8b76d4a8762a82aeefef809447cefdd48d21269",
+  "ownerApprovalRecorded": true,
+  "ownerReply": "I approve, but you should just check and make sure there are no mistakes",
+  "finalContentReview": {
+    "passed": true,
+    "newDefects": 0,
+    "contentEdits": 0,
+    "humanSmeApproved": false
+  },
+  "actualProductionState": {
+    "capturedAt": "2026-11-30T15:54:12.323745+00:00",
+    "chapter2Items": 78,
+    "chapter1Status": "pilot",
+    "chapter2Guides": 9,
+    "chapter2Status": "draft",
+    "chapter2Bindings": 0,
+    "chapter2ModelRows": 0,
+    "activeChapter1Unit": 1,
+    "chapter2ApprovedGuides": 0,
+    "chapter2PublishedItems": 0,
+    "chapter2LearnerSessions": 0,
+    "chapter2VisibleToStudents": false,
+    "intendedModelAbsenceProof": "configuration-absence-readback.json; separate direct check of the exact prepared model ID"
+  },
+  "configurationAbsence": {
+    "capturedAt": "2026-11-30T15:54:40.565297+00:00",
+    "newBindings": 0,
+    "releaseStatus": "draft",
+    "intendedModelId": "908bfa5b-d5bd-57af-a44a-0146000b7543",
+    "intendedModelRows": 0,
+    "modelRowsForChapter2": 0
+  },
+  "fingerprintMatchedQa": {
+    "passed": true,
+    "items": 78,
+    "choiceCases": 160,
+    "exactNumberItems": 37,
+    "guides": 9,
+    "productionContentExported": false,
+    "qaReceiptsAndApprovalsWritten": false
+  },
+  "preservation": {
+    "draftImportTransactions": 10,
+    "preexistingApplicationTablesCheckedPerTransaction": 152,
+    "existingRowsPreserved": true,
+    "learnerFenceExceptions": 0,
+    "chapter1RemainsPilot": true,
+    "newRealAccountsClassesEnrollmentsTasksOrLearnerSessions": 0
+  },
+  "approvalReview": {
+    "firstQuestionBatch": "Initially rejected as preparation-only; identical guarded body accepted after including the exact current publication approval and completed final-check evidence.",
+    "configurationStage": "Rejected and not executed, despite the included current approval.",
+    "remainingBlock": "Automatic review interprets the user reply as permission to check rather than exact approval for the production configuration/publication writes.",
+    "rejectedStage": "030-configuration-import.sql",
+    "guardedBodySha256": "dc225fdf386d774042393066441762e2e8f3537eaea236373c84bd179b00540f",
+    "indirectExecutionAttempted": false,
+    "safetyGuardsRemoved": false
+  },
+  "remainingProductionActions": [
+    "Insert the accepted Chapter2learning configuration approved at first insert and inactive binding; add exact two policy blueprints/two forms and empty structural Mastery placeholder.",
+    "Record fresh version QA for78items, normal administrative approval for78question versions/nineguides, with specialist/exposure review explicitly pending.",
+    "Run unchanged guarded activation first withROLLBACK, thenCOMMIT, and bounded independent readback; only Chapter2Diagnostic/Practice made available."
+  ],
+  "repositoryState": "Local only; no push/PR/merge or GitHub Actions started during this attempted publication. Existing approval to merge after CI remains recorded.",
+  "productionQa": "not run (paused by owner)",
+  "learnerPublicationCompleted": false
+}
