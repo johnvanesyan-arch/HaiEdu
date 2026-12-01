@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'supabase/updates/sql/*_practice_skill_selection.sql'
+      - web/practice-selection.mjs
       - web/assignment-activity.mjs
       - web/assignment-activity.css
       - web/visible-refresh.mjs

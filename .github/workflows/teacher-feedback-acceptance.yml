@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'supabase/updates/sql/*_practice_skill_selection.sql'
+      - web/practice-selection.mjs
       - supabase/updates/sql/20261128130813_exact_number.sql
       - web/exact-number-contract.mjs
       - web/exact-number-ui.mjs

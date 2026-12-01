@@ -673,7 +673,12 @@ Deno.serve(async (req) => {
     target = skills.find((skill) => !isComplete(mastery.get(skill.id), attempts, skill.id)) ?? null;
   }
 
-  if (!target) return json({ unitReadyForMasteryCheck: true, unitCode: UNIT_CODE, messageHy: "Բոլոր հմտությունները պատրաստ են mastery check-ի համար։" });
+  if (!target) return json({
+    practiceSelectionComplete: true,
+    selectionPolicyVersion: "haiedu-practice-skill-order-v1",
+    unitCode: UNIT_CODE,
+    messageHy: "Կարող եք ընտրել հմտություն և շարունակել վարժվել։",
+  });
 
   const { data: session, error: sessionError } = await admin.from("learning_sessions").insert({
     student_id: studentId,
@@ -687,6 +692,11 @@ Deno.serve(async (req) => {
       targetSkillCode: target.code,
       bounded: true,
       recommendedTarget: Boolean(body.targetSkillId),
+      practiceSkillSelection: {
+        selectionPolicyVersion: "haiedu-practice-skill-order-v1",
+        source: body.targetSkillId ? "explicit" : "automatic",
+        targetSkillId: target.id,
+      },
       poolCode: CHAPTER_I_POOLS.practice,
       selectionPolicyVersion: "11B-v1",
       exactRepeatFallbackOnly: true,

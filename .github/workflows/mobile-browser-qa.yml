@@ -8,6 +8,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'supabase/updates/sql/*_practice_skill_selection.sql'
       - supabase/updates/sql/20261128130813_exact_number.sql
       - web/assignment-activity.mjs
       - web/assignment-activity.css

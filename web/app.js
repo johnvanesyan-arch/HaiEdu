@@ -4,6 +4,7 @@ import {setRemediationQuestion} from "./remediation.js";
 import {learnerAccess,publishLearnerAccess} from './learner-access.mjs';
 import {invokeLearnerFunction,createAnswerRequest,showAnswerRecovery,clearAnswerRecovery,numericAnswerInput} from './answer-response-recovery.mjs';
 import {captureFocusHandoff} from './keyboard-focus.mjs';
+import {practiceSelectionComplete,practiceSelectionMessage} from './practice-selection.mjs';
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 import { routeSession, roleRoutingReady } from "./role-router.js";
@@ -194,10 +195,8 @@ function renderDashboard(data) {
 
   if (!diagnostic) {
     $("practiceCardText").textContent = "Նախ ավարտեք գլխի սկզբնական ախտորոշիչը։ Ցանկացած արդյունք բացում է վարժանքները։";
-  } else if (skill) {
-    $("practiceCardText").textContent = `Առաջարկվող մեկնարկ՝ ${skill.code} — ${skill.nameHy}`;
   } else {
-    $("practiceCardText").textContent = "Սկսեք սահմանափակ adaptive practice սեսիա։";
+    $("practiceCardText").textContent = "Վարժանքի հարցերը հիմնված են այս բաժնի պահանջվող հմտությունների վրա։";
   }
 
   $("startPracticeBtn").textContent = diagnostic ? "Սկսել վարժանքը" : "Նախ ավարտեք ախտորոշիչը";
@@ -275,6 +274,7 @@ async function startSession(mode, targetSkillId = null) {
     return;
   }
   if (mode === "diagnostic") return window.location.assign("./diagnostic.html");
+  const requestEpoch=dashboardEpoch,requestAccountId=authenticatedAccountId;
   setModeMessage(mode === "diagnostic" ? "Ախտորոշիչը պատրաստվում է…" : "Վարժանքը պատրաստվում է…");
   $("startDiagnosticBtn").disabled = true;
   $("startPracticeBtn").disabled = true;
@@ -282,18 +282,34 @@ async function startSession(mode, targetSkillId = null) {
 
   const body = mode === "practice" && targetSkillId ? { mode, targetSkillId } : { mode };
   const { data, error } = await invokeLearnerFunction(supabase,"start-learning-session", { body });
+  if(requestEpoch!==dashboardEpoch||requestAccountId!==authenticatedAccountId)return;
 
   $("startDiagnosticBtn").disabled = false;
   $("startPracticeBtn").disabled = false;
   $("resumeLearningBtn").disabled = false;
 
   if (error) return setModeMessage(`Չհաջողվեց սկսել․ ${error.message}`, true);
+  if (practiceSelectionComplete(data,mode)) {
+    currentSession=null;current=null;
+    modePanel.classList.remove('hidden');practicePanel.classList.add('hidden');
+    setModeMessage('');
+    const message=document.createElement('span');message.dataset.testid='practice-selection-complete';
+    message.textContent=practiceSelectionMessage.title+' '+practiceSelectionMessage.description;
+    const choose=document.createElement('a');choose.className='button-link';choose.textContent=practiceSelectionMessage.chooseSkill;
+    const context=new URLSearchParams(),selection=new URLSearchParams(location.search);
+    for(const key of ['enrollment','release','unit'])for(const value of selection.getAll(key))context.append(key,value);
+    choose.href='./physics-7.html'+(context.size?'?'+context:'');
+    message.append(document.createElement('br'),choose);modeMessage.append(message);
+    return;
+  }
   if (data?.unitComplete) {
     modePanel.classList.add("hidden");
     practicePanel.classList.remove("hidden");
     renderUnitComplete(data);
     return;
   }
+
+  if (!data?.session?.id) return setModeMessage('Այս պահին նոր վարժանքի սեսիա չի ստեղծվել։',true);
 
   currentSession = data.session;
   modePanel.classList.add("hidden");
@@ -671,7 +687,7 @@ function renderStack(spec) {
 
 
 $("startDiagnosticBtn").addEventListener("click", () => startSession("diagnostic"));
-$("startPracticeBtn").addEventListener("click", () => startSession("practice", dashboardData?.recommendation?.skill?.id ?? null));
+$("startPracticeBtn").addEventListener("click", () => startSession("practice"));
 $("resumeLearningBtn").addEventListener("click", resumeRecommendedAction);
 $("refreshDashboardBtn").addEventListener("click", () => showDashboard({ force: true }));
 signOutBtn.addEventListener("click", signOut);

@@ -35,6 +35,15 @@
       "afterCatalogueSha256": "6055705c79f7cc9fb0b1cb961b37e74c6dbf10cad1120a719c7ca0be33a95af2",
       "requiredData": [],
       "dataPolicy": "preserve-existing-rows"
+    },
+    {
+      "id": "20261201180239_practice_skill_selection",
+      "file": "supabase/updates/sql/20261201180239_practice_skill_selection.sql",
+      "sha256": "a8c772aa29868dfd4d8c7241e415abbd20bb48ffb913581cc0c7e51a53605db0",
+      "beforeCatalogueSha256": "6055705c79f7cc9fb0b1cb961b37e74c6dbf10cad1120a719c7ca0be33a95af2",
+      "afterCatalogueSha256": "26105f351223ece38f20ac390f43f1d7ffaf4a5bb9b3661b4a45a58d3b599da8",
+      "requiredData": [],
+      "dataPolicy": "preserve-existing-rows"
     }
   ]
 }

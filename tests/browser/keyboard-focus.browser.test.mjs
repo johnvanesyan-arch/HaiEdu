@@ -192,11 +192,11 @@ test('clicking a non-focusable area during grading cancels the delayed focus mov
   assert.equal(await page.evaluate(() => document.activeElement === document.body), true); assert.deepEqual(errors, []);
 });
 
-async function legacyLearning(t, file, review = false) {
+async function legacyLearning(t, file, review = false, selectionComplete = null) {
   const context = await browser.newContext(); t.after(() => context.close());
   const page = await context.newPage(), errors = []; page.setDefaultTimeout(4000);
   page.on('pageerror', error => errors.push(error.message));
-  await page.addInitScript(({ file, review }) => {
+  await page.addInitScript(({ file, review, selectionComplete }) => {
     const mode = file === 'diagnostic' ? 'diagnostic' : file === 'mastery' ? 'mastery_check' : review ? 'chapter_review' : 'practice';
     const state = window.__legacyFocus = { mode, answered: 0, calls: [], hold: null, pending: [], failNext: false,
       release() { this.hold = null; this.pending.splice(0).forEach(resolve => resolve()); } };
@@ -217,7 +217,7 @@ async function legacyLearning(t, file, review = false) {
         if (name === 'get-mastery-check-status') return { data: { activeSession: state.answered < 2 ? session : null, eligible: true,
           unitComplete: state.answered === 2, latestCheck: state.answered === 2 ? summary : null, requiredSkills: [] } };
         if (name === 'get-chapter-mastery-lifecycle') return { data: { lifecycleState: 'not_started' } };
-        if (name === 'start-learning-session') return { data: { session } };
+        if (name === 'start-learning-session') return { data: selectionComplete ?? { session } };
         if (name === 'get-session-item') {
           if (state.failNext) { state.failNext = false; return { error: { message: 'Synthetic unavailable read' } }; }
           return { data: state.answered === 2 ? { complete: true, summary, session: { ...session, status: 'completed' } }
@@ -232,7 +232,7 @@ async function legacyLearning(t, file, review = false) {
       } },
     };
     window.__legacyClient = client;
-  }, { file, review });
+  }, { file, review, selectionComplete });
   const filename = file === 'app' ? 'index' : file;
   // Omit independent navigation-shell startup, retain the actual role router,
   // and supply its shell's resolved layout class for the legacy Home surface.
@@ -245,13 +245,13 @@ async function legacyLearning(t, file, review = false) {
     if (url.pathname === '/supabase-browser.bundle.mjs') return route.fulfill({ contentType: 'text/javascript', body: 'export const createClient=()=>window.__legacyClient;' });
     if (url.pathname === '/config.js') return route.fulfill({ contentType: 'text/javascript', body: 'export const SUPABASE_URL="https://synthetic.invalid",SUPABASE_PUBLISHABLE_KEY="synthetic";' });
     if (url.pathname.endsWith('.html')) return route.fulfill({ contentType: 'text/html', body: html });
-    try { return route.fulfill({ body: await readFile(new URL('../../web' + url.pathname, import.meta.url)), contentType: /\.m?js$/.test(url.pathname) ? 'text/javascript' : url.pathname.endsWith('.css') ? 'text/css' : 'application/octet-stream' }); }
+    try { return route.fulfill({ body: await readFile(url.pathname==='/app.js'&&process.env.LEGACY_APP_SOURCE_OVERRIDE||new URL('../../web' + url.pathname, import.meta.url)), contentType: /\.m?js$/.test(url.pathname) ? 'text/javascript' : url.pathname.endsWith('.css') ? 'text/css' : 'application/octet-stream' }); }
     catch { return route.fulfill({ status: 404, body: '' }); }
   });
   await page.goto('https://legacy-focus.test/' + filename + '.html' + (review ? '?mode=chapter_review' : ''));
   if (file === 'app') await page.locator('#startPracticeBtn').click();
   else if (file === 'diagnostic') await page.locator('#startBtn').click();
-  await page.locator('#answerForm input').first().waitFor();
+  if(!selectionComplete)await page.locator('#answerForm input').first().waitFor();
   return { page, errors };
 }
 
@@ -273,6 +273,34 @@ for (const [file, review] of [['app', false], ['practice', false], ['practice', 
     assert.equal(await page.evaluate(() => window.__legacyFocus.answered), 2); assert.deepEqual(errors, []);
   });
 }
+
+test('legacy Home generic Practice card and fallback start do not promise a named target',async t=>{
+  const {page,errors}=await legacyLearning(t,'app');
+  await expect(page.locator('#practiceCardText')).toHaveText('Վարժանքի հարցերը հիմնված են այս բաժնի պահանջվող հմտությունների վրա։');
+  await expect(page.locator('#startPracticeBtn')).toHaveText('Սկսել վարժանքը');
+  await expect.poll(()=>page.evaluate(()=>window.__legacyFocus.calls.filter(c=>c.name==='start-learning-session').length)).toBe(1);
+  const start=await page.evaluate(()=>window.__legacyFocus.calls.find(c=>c.name==='start-learning-session'));
+  assert.equal(Object.hasOwn(start.body,'targetSkillId'),false);
+  assert.deepEqual(errors,[]);
+});
+
+for(const flag of ['practiceSelectionComplete','unitReadyForMasteryCheck'])test(`legacy Home fallback handles ${flag} without a session or false pass`,async t=>{
+  const {page,errors}=await legacyLearning(t,'app',false,{[flag]:true});
+  const gate=page.getByTestId('practice-selection-complete');
+  await expect(gate).toContainText('Վարժանքի ընթացիկ նպատակներին հասել եք։');
+  const choose=gate.getByRole('link',{name:'Ընտրել հմտություն',exact:true});await expect(choose).toHaveAttribute('href','./physics-7.html');
+  await choose.focus();await expect(choose).toBeFocused();
+  assert.equal(await page.evaluate(()=>window.__legacyFocus.calls.some(c=>['get-session-item','submit-answer'].includes(c.name))),false);
+  assert.deepEqual(errors,[]);
+});
+
+test('legacy Home fallback rejects malformed success without opening an empty player',async t=>{
+  const {page,errors}=await legacyLearning(t,'app',false,{});
+  await expect(page.locator('#modeMessage')).toHaveText('Այս պահին նոր վարժանքի սեսիա չի ստեղծվել։');
+  await expect(page.locator('#practicePanel')).toHaveClass(/hidden/);
+  assert.equal(await page.evaluate(()=>window.__legacyFocus.calls.some(c=>['get-session-item','submit-answer'].includes(c.name))),false);
+  assert.deepEqual(errors,[]);
+});
 
 test('legacy practice retries a failed next-question read with keyboard focus retained on Retry', async t => {
   const { page, errors } = await legacyLearning(t, 'practice');

@@ -1,7 +1,8 @@
 import {beginClientFailure} from './client-failure-reporter.mjs';
 import {rateLimitMessage} from './rate-budget-feedback.mjs';
 import {assessmentRules,assessmentResultMarkup} from './assessment-reporting.mjs';
-import { escapeHtml as esc } from './learning-navigation.mjs';
+import { contextHref, escapeHtml as esc } from './learning-navigation.mjs';
+import {practiceSelectionComplete,practiceSelectionMessage} from './practice-selection.mjs';
 import { renderLearningStimulus } from './learning-stimulus.mjs';
 import {decodeLearningAudio} from './learning-audio.mjs';
 import {typedFieldsMarkup,collectTypedResponse} from './typed-fields-ui.mjs';
@@ -177,6 +178,15 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
   }
   root.innerHTML='<p>Սեսիան բեռնվում է…</p>';
   invoke('start-learning-session',{enrollmentId:context.enrollmentId,curriculumReleaseId:context.curriculumReleaseId,unitId:context.unitId,mode,...(targetSkillId?{targetSkillId}:{})})
-    .then(async data=>{session=data.session;const status=await invoke('get-mastery-check-status',{sessionId:session.id});policy=status.assessmentPolicy;if(!policy)throw new Error('Սեսիայի սկզբնական կանոնները հասանելի չեն։');return serve();}).catch(fail);
+    .then(async data=>{
+      if(!valid())return;
+      if(practiceSelectionComplete(data,mode)){
+        const message=practiceSelectionMessage;
+        root.innerHTML=`<section class="card student-task-card practice-selection-complete" data-testid="practice-selection-complete" aria-labelledby="practiceSelectionTitle"><h2 id="practiceSelectionTitle">${esc(message.title)}</h2><p role="status">${esc(message.description)}</p><a class="button-link" href="${esc(contextHref(context,'course')+'#courseSkills')}">${esc(message.chooseSkill)}</a></section>`;
+        return;
+      }
+      if(!data?.session?.id)throw new Error('Այս գործողությունն այս պահին հասանելի չէ։ Ձեր պատասխանը պահպանեք և կրկին փորձեք։');
+      session=data.session;const status=await invoke('get-mastery-check-status',{sessionId:session.id});policy=status.assessmentPolicy;if(!policy)throw new Error('Սեսիայի սկզբնական կանոնները հասանելի չեն։');return serve();
+    }).catch(fail);
   return ()=>{live=false;++serial;clearTimeout(saveTimer);disposeStimulus?.();window.removeEventListener('beforeunload',guardUnsaved);root.replaceChildren();};
 }

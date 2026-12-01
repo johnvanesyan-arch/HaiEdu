@@ -61,7 +61,9 @@ practiceBtn?.addEventListener("click", (event) => {
   event.preventDefault();
   event.stopImmediatePropagation();
   rememberPracticeBootstrap(dashboard);
-  window.location.href = practiceHref(dashboard);
+  // This button requests automatic Practice. Named recommendations retain
+  // their explicit target through the separate resume/recommendation route.
+  window.location.href = dashboard?.latestDiagnostic ? './practice.html' : './diagnostic.html';
 }, true);
 
 resumeBtn?.addEventListener("click", async (event) => {
