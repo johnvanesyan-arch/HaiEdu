@@ -1,0 +1,357 @@
+{
+  "schemaVersion": "haiedu-practice-skill-selection-production-v1",
+  "date": "2026-12-02",
+  "timezone": "Asia/Yerevan",
+  "status": "Released and independently read back; repository publication of this record tracked separately",
+  "ownerApproval": {
+    "reviewedRelease": true,
+    "instruction": "Proceed with the reviewed release.",
+    "mergeCoordinationConfirmed": true,
+    "productionResetApprovedOrPerformed": false,
+    "ownerUsabilityAcceptance": "not given"
+  },
+  "source": {
+    "pr": 560,
+    "head": "8d6ad1dd2647e5009eda3f72491de7fc290bf3c8",
+    "implementationCommit": "d9bd7e3518346266e36dbb4ee6644705f49a7dc6",
+    "mergedCommit": "ff811d15f8b4b691384e88e4f1f8cbbfcd4a1169",
+    "reviewedTree": "2d0a50d9e603624cbf683515d6dba0fe2dc29bbd",
+    "reviewedTreePreserved": true
+  },
+  "ci": {
+    "reviewedHeadRun": 46723805541,
+    "reviewedHeadUrl": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/46723805541",
+    "reviewedHeadChecks": {
+      "test": "success",
+      "role-layout-browser": "success",
+      "institutional-concurrency": "success",
+      "phase3-postgres-17": "success",
+      "Platform release checks": "success"
+    },
+    "mergedSource": {
+      "runId": 46728961105,
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/46728961105",
+      "commit": "ff811d15f8b4b691384e88e4f1f8cbbfcd4a1169",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 142934693236,
+          "name": "phase3-postgres-17",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/46728961105/job/142934693236"
+        },
+        {
+          "id": 142934693544,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/46728961105/job/142934693544"
+        },
+        {
+          "id": 142934693603,
+          "name": "institutional-concurrency",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/46728961105/job/142934693603"
+        },
+        {
+          "id": 142934693915,
+          "name": "role-layout-browser",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/46728961105/job/142934693915"
+        },
+        {
+          "id": 142953761937,
+          "name": "Platform release checks",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/46728961105/job/142953761937"
+        }
+      ]
+    }
+  },
+  "frontend": {
+    "deploymentId": "dpl_FRqYeRm2Tud2Ltj1F8kw3gibQhqK",
+    "target": "production",
+    "team": "kupershtokh-7785",
+    "projectId": "prj_qevzjLGXsZoSv7GUbO9A7e6hnSqb",
+    "buildId": "25e7306bf9d71afea2307d2e7a50a614748887c3fc148639bd468af11ac7690c",
+    "verification": {
+      "passed": true,
+      "expectedCommit": "ff811d15f8b4b691384e88e4f1f8cbbfcd4a1169",
+      "buildId": "25e7306bf9d71afea2307d2e7a50a614748887c3fc148639bd468af11ac7690c",
+      "primaryFullStatic": {
+        "commit": "ff811d15f8b4b691384e88e4f1f8cbbfcd4a1169",
+        "buildId": "25e7306bf9d71afea2307d2e7a50a614748887c3fc148639bd468af11ac7690c",
+        "pages": 29,
+        "assets": 139
+      },
+      "aliasBoundedChecks": [
+        {
+          "base": "https://haiedu.am",
+          "passed": true,
+          "reads": [
+            {
+              "path": "release.json",
+              "status": 200,
+              "effectiveOrigin": "https://www.haiedu.am",
+              "redirected": true
+            },
+            {
+              "path": "asset-manifest.json",
+              "status": 200,
+              "effectiveOrigin": "https://www.haiedu.am",
+              "redirected": true
+            },
+            {
+              "path": "index.html",
+              "status": 200,
+              "effectiveOrigin": "https://www.haiedu.am",
+              "redirected": true
+            },
+            {
+              "path": "practice.html",
+              "status": 200,
+              "effectiveOrigin": "https://www.haiedu.am",
+              "redirected": true
+            },
+            {
+              "path": "course.html",
+              "status": 200,
+              "effectiveOrigin": "https://www.haiedu.am",
+              "redirected": true
+            },
+            {
+              "path": "_assets/app-BTTPWKF4.js",
+              "status": 200,
+              "effectiveOrigin": "https://www.haiedu.am",
+              "redirected": true
+            },
+            {
+              "path": "_assets/practice-ZA46TXZT.js",
+              "status": 200,
+              "effectiveOrigin": "https://www.haiedu.am",
+              "redirected": true
+            },
+            {
+              "path": "_assets/student-shell-J7ZFDZMI.js",
+              "status": 200,
+              "effectiveOrigin": "https://www.haiedu.am",
+              "redirected": true
+            },
+            {
+              "path": "release.json",
+              "status": 200,
+              "effectiveOrigin": "https://www.haiedu.am",
+              "redirected": true
+            }
+          ]
+        },
+        {
+          "base": "https://armenian-mastery-platform.vercel.app",
+          "passed": true,
+          "reads": [
+            {
+              "path": "release.json",
+              "status": 200,
+              "effectiveOrigin": "https://armenian-mastery-platform.vercel.app",
+              "redirected": false
+            },
+            {
+              "path": "asset-manifest.json",
+              "status": 200,
+              "effectiveOrigin": "https://armenian-mastery-platform.vercel.app",
+              "redirected": false
+            },
+            {
+              "path": "index.html",
+              "status": 200,
+              "effectiveOrigin": "https://armenian-mastery-platform.vercel.app",
+              "redirected": true
+            },
+            {
+              "path": "practice.html",
+              "status": 200,
+              "effectiveOrigin": "https://armenian-mastery-platform.vercel.app",
+              "redirected": true
+            },
+            {
+              "path": "course.html",
+              "status": 200,
+              "effectiveOrigin": "https://armenian-mastery-platform.vercel.app",
+              "redirected": true
+            },
+            {
+              "path": "_assets/app-BTTPWKF4.js",
+              "status": 200,
+              "effectiveOrigin": "https://armenian-mastery-platform.vercel.app",
+              "redirected": false
+            },
+            {
+              "path": "_assets/practice-ZA46TXZT.js",
+              "status": 200,
+              "effectiveOrigin": "https://armenian-mastery-platform.vercel.app",
+              "redirected": false
+            },
+            {
+              "path": "_assets/student-shell-J7ZFDZMI.js",
+              "status": 200,
+              "effectiveOrigin": "https://armenian-mastery-platform.vercel.app",
+              "redirected": false
+            },
+            {
+              "path": "release.json",
+              "status": 200,
+              "effectiveOrigin": "https://armenian-mastery-platform.vercel.app",
+              "redirected": false
+            }
+          ]
+        }
+      ],
+      "scope": "Public static HTTP delivery only. No browser sign-in, Auth/learner service call or production QA workflow.",
+      "productionBrowserQa": "not run (paused by owner)"
+    },
+    "manualPromotion": false,
+    "domainOrProjectSettingsChanged": false,
+    "aliasDelayObservedOver15Minutes": true,
+    "switchObservedAfterMergedCi": true,
+    "persistentDeploymentCheckConfiguration": "not separately verified; observation does not establish enforcement"
+  },
+  "edge": {
+    "function": "start-learning-session",
+    "version": 37,
+    "status": "ACTIVE",
+    "verifyJwt": true,
+    "providerBundleSha256": "1ad552261fbef7cbc8ae31c1bafc51c15a0646d8a8e899ddae52c06c88794288",
+    "fileSha256": {
+      "start-learning-session/index.ts": "4082fc237651e9a2cb2e210463c28760a248d103d38eb552c578882e48b160b5",
+      "_shared/rate-budget.mjs": "d194bbb4a00b03a151dd7c019d9769af83f5e272684f213d87027d7d124a3b8e",
+      "_shared/governed-learning-runtime.mjs": "c3df4ad6c7df6142b1b7772b662a66cc5ce51f70cccbd95c82aa76fd0ca09216",
+      "_shared/student-learning-context.mjs": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+      "_shared/assessment-policy.mjs": "d3f6b18280617811dfa8a2d5810d2b3a7c305dbdb90ec5ee81356b3f11a193d7",
+      "_shared/assessed-audio-policy.mjs": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+      "_shared/practice-diagnostic-gate.ts": "e031c1193433ce694a5b41ff6134b9a4d678313610b6fb0950379743406c5929",
+      "_shared/initial-diagnostic.ts": "d0c82d221e6bfd32fe1de126f71a7baa127de91fe2c3ebdfe86ba82a79a7bd07",
+      "_shared/auth.ts": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+      "_shared/course-access.ts": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+      "_shared/recommendation-telemetry.ts": "13afe6f8d836e4a016796dbbe8be7e04fbec6e55109687d4792d0e1f3564124e",
+      "_shared/curriculum-release.ts": "0872d80e13ee45b367fd188bf648bc28bfde74198764df39fed6dc2cc85aa031",
+      "_shared/assessment-integrity.ts": "8aac4251c800aee4bf060f5ee5e93a230074e2765ef8165e72a165ca921de1b6"
+    },
+    "all13FilesMatchReviewedSource": true,
+    "sharedFilesChanged": 0
+  },
+  "database": {
+    "projectId": "xzyjvwiiibuarpotppid",
+    "sqlArtifact": "docs/evidence/practice-skill-selection-production-20261202.sql",
+    "sqlSha256": "c6229f03074332ceed7c1a84e74b2ec8051621d03fbcd4369e6e6867d1758c52",
+    "forwardSql": "supabase/updates/sql/20261201180239_practice_skill_selection.sql",
+    "forwardSqlSha256": "a8c772aa29868dfd4d8c7241e415abbd20bb48ffb913581cc0c7e51a53605db0",
+    "transactionReceipt": {
+      "answers": 332,
+      "sessions": 37,
+      "committed": true,
+      "runtimeId": "dedd5829-51f9-5fc1-a9ca-c109218d644a",
+      "browserBuild": "25e7306bf9d71afea2307d2e7a50a614748887c3fc148639bd468af11ac7690c",
+      "registration": {
+        "expiresAt": "2026-12-31T20:10:30.232649+00:00",
+        "registeredAt": "2026-12-01T20:10:30.232649+00:00"
+      },
+      "launcherBodyMd5": "f8c39d90cda6bd7fa6b4d8dea8db4839",
+      "preservedTables": 189,
+      "updatedBindings": 14,
+      "implementationCommit": "d9bd7e3518346266e36dbb4ee6644705f49a7dc6",
+      "existingApplicationTables": 152
+    },
+    "independentReadback": {
+      "passed": true,
+      "runtimeManifestExact": true,
+      "unchangedBindingFields": 14,
+      "parentRuntimeFingerprintsPreserved": 6,
+      "launcherSecurityAndAclPreserved": true,
+      "sessions": 37,
+      "answers": 332,
+      "reportingRegistrationActive": true,
+      "independentObservedAt": "2026-12-01T20:11:06.077756+00:00",
+      "reminderDue": "2026-12-23T00:10:31+04:00",
+      "registrationLocal": "2026-12-02T00:10:30.232649+04:00",
+      "expiryLocal": "2027-01-01T00:10:30.232649+04:00"
+    },
+    "independentReadbackAt": "2026-12-01T20:11:06.077756+00:00",
+    "intentionalChanges": {
+      "existingFunctionDefinitionsReplaced": 1,
+      "newImmutableRuntimeRows": 1,
+      "existingRuntimeBindingsUpdated": 14,
+      "bindingFieldsAllowed": [
+        "runtime_build_id",
+        "updated_at"
+      ],
+      "newReportingBuildRegistrations": 1
+    },
+    "preservationScope": "All189 existing ordinary tables in public/private/Auth/Storage compared. For152 application tables, only one appended runtime row, fourteen runtime pointer/timestamp changes and one reporting registration are excluded intentionally. Every other row/field remains exact.",
+    "modelsPassRulesAndContentChanged": false,
+    "historyRescored": false,
+    "productionRowsReset": 0
+  },
+  "reporting": {
+    "buildId": "25e7306bf9d71afea2307d2e7a50a614748887c3fc148639bd468af11ac7690c",
+    "registrationUtc": {
+      "expiresAt": "2026-12-31T20:10:30.232649+00:00",
+      "registeredAt": "2026-12-01T20:10:30.232649+00:00"
+    },
+    "registrationLocal": "2026-12-02T00:10:30.232649+04:00",
+    "expiryLocal": "2027-01-01T00:10:30.232649+04:00",
+    "activeIndependentReadback": true,
+    "reminderDueLocal": "2026-12-23T00:10:31+04:00",
+    "reminderEnabled": true,
+    "reminderSchedule": "BEGIN:VEVENT\nDTSTART;TZID=Asia/Yerevan:20261223T001031\nEND:VEVENT",
+    "allOlderRegistrationValuesPreserved": true,
+    "reportingSettingsOrSecretsChanged": false,
+    "freshSignedInProductionCapture": "not performed"
+  },
+  "localEvidence": {
+    "source": "docs/evidence/practice-skill-selection-local-20261201.json",
+    "codeTests": 1972,
+    "nativeCases": 166,
+    "freshOwnedLocalDriverExitCode": 0,
+    "actualAnswersAcceptedRun": 10,
+    "cumulativeActualAnswersAcrossThreeFunctionalRuns": 30,
+    "earlierFailedAggregateReceiptsRetained": 2,
+    "actualBackendNativeScope": "Governed terminal UI only; connected baseline/Practice/teacher flow uses real local HTTP APIs."
+  },
+  "productionQa": "not run (paused by owner)",
+  "affectedProductionQaWorkflows": [
+    ".github/workflows/mobile-browser-qa.yml",
+    ".github/workflows/teacher-feedback-acceptance.yml",
+    ".github/workflows/resource-assignments-acceptance.yml",
+    ".github/workflows/english-unit3-pilot-read-acceptance.yml",
+    ".github/workflows/english-unit2-pilot-read-acceptance.yml",
+    ".github/workflows/english-unit1-pilot-read-acceptance.yml",
+    ".github/workflows/chapter-vi-pilot-read-acceptance.yml",
+    ".github/workflows/chapter-v-pilot-read-acceptance.yml",
+    ".github/workflows/chapter-iv-pilot-read-acceptance.yml",
+    ".github/workflows/chapter-iii-pilot-read-acceptance.yml",
+    ".github/workflows/chapter-ii-pilot-read-acceptance.yml"
+  ],
+  "additionalStaffStyleTriggerAudit": "Sprint14 actions/analytics keep existing shared-style/archive triggers. Their pages do not render the new Practice completion card; no acceptance locator, state or fixture change is required.",
+  "scopeLimits": [
+    "Existing named dashboard/after-answer recommendation priorities remain separate.",
+    "No new prerequisite traversal, hard gate or cross-unit progression.",
+    "No new course/model/content activation. Algebra Chapter3 remains prepared/unpublished and must refresh runtime references.",
+    "No production sign-in or designated-QA-account activity.",
+    "No learner/teacher usability acceptance, empirical learning validation, Safari/screen-reader/device acceptance is inferred."
+  ],
+  "artifactSha256": {
+    "production-transaction-receipt.json": "edcef2371784b0eca3bda79b4cc5b6ca735e1f81e3e4fc631a8b4d6c8b698da7",
+    "production-independent-readback.json": "5f39f5e960dd41d6e8878c162bd3a5c53060a2d2c941a59b7cb6b4bf8a623150",
+    "production-readback-proof.json": "106df79143b2b20d62d88506d7629463d34b7431b4265f02a9a9853de2cae0ed",
+    "edge-readback-proof.json": "cb5561833778cd1fd80fae7ba74fba5f899359b618988b48251aa65bdc1de1d2",
+    "production-frontend-verification.json": "f295d04ae1d6d5e8de644be3a68bf2ff974bf8ef45bda715e0f09fa79196f19a",
+    "main-ci-proof.json": "95b3f11be6e396756842b54e7436f2778968795aee75538d155bc371ad89057b",
+    "premerge-proof.json": "96e8285cf61d9d9ad5afb7cf68e365ff7c631139f7758510f49e330f4297c1fd",
+    "release-guard-checks.json": "ac77dca33e2e5237ba6f8af63cf1c96941802ef70dc293a6dec750a0d05995ea",
+    "reporting-reminder-result.json": "78e4f0707479b33f957d00aa97c547d738f21b2ea663052154b08473ac283c4b"
+  }
+}

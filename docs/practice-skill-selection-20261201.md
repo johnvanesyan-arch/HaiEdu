@@ -1,5 +1,9 @@
 # Practice skill selection and the all-ready result
 
+**Current delivery — 2 December 2026:** released and independently read back. [Verified release](practice-skill-selection-release-20261202.md). The remaining sections preserve the pre-release implementation checkpoint; their historical pending-release wording is superseded by that record. Owner usability acceptance remains not given.
+
+## Historical implementation checkpoint — 1 December 2026
+
 1 December 2026, Asia/Yerevan. **Implemented and locally qualified; not released.** John approved the bounded implementation and exact Armenian completion wording, with existing scoring, assessment rules and code compatibility retained. He also stated that continuity of older test estimates is unimportant. No production activity was reset or deleted.
 
 [Candidate source and release scope](content/practice-skill-selection-release-proposal-20261201.json) · [Sanitized local evidence](evidence/practice-skill-selection-local-20261201.json).
