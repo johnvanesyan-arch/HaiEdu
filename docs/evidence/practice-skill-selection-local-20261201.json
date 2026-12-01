@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "haiedu-practice-skill-selection-local-v1",
+  "date": "2026-12-01",
+  "timezone": "Asia/Yerevan",
+  "baseCommit": "6fd668670986e8703e7e12eab235b1e61b01bf42",
+  "scope": "Actual candidate source hashes below; synthetic owned-local data and isolated native fixtures. Not production acceptance.",
+  "implementationApproved": true,
+  "visibleCopyApproved": true,
+  "sourceFilesSha256": {
+    "supabase/updates/sql/20261201180239_practice_skill_selection.sql": "a8c772aa29868dfd4d8c7241e415abbd20bb48ffb913581cc0c7e51a53605db0",
+    "supabase/updates/plan.json": "abe1b6068ac0c769b2085bb5f3efeb49f22f8791cc39701f9eecc823afe7908d",
+    "supabase/functions/start-learning-session/index.ts": "4082fc237651e9a2cb2e210463c28760a248d103d38eb552c578882e48b160b5",
+    "web/practice-selection.mjs": "0d7e47040322580b89ba6ac372f805f7cc67ebf80723a18be07be8956a92cfde",
+    "web/learning-player.mjs": "f59fab9597b275d9a2e486f5ee21eb9e4ae0e7bd25bd278e3f3954c8f9753a30",
+    "web/practice.js": "e4d6c7839f1037abda897a1842a7ff97f251060a2e41290152893d5d6f223094",
+    "web/home-practice-router.js": "6278ae46d770ad1e8b3168c49ff5bf1f25031665c035539b91a8cf6b0e5c6615",
+    "web/course-page.js": "abc028340a6f65f6bf3afc6e3e1327deef4d4e17f0eb1d31a1f923575b5d3879",
+    "web/student-surfaces.css": "29e80f64cbdcb0d99033c798922109e9ec44ec70e4e7134dcb68c4427a3b1998",
+    "web/app.js": "6bcc05169eda8e0e88f34fe3f474e0dbc17ff93ebd3c09873797f2ac1735f174",
+    "web/index.html": "c2cbb722a81d127929511a44d8598468552ecdb704c7f14a27d4b91fa51cadd1"
+  },
+  "codeChecks": {
+    "testedImplementationCommit": "d9bd7e3518346266e36dbb4ee6644705f49a7dc6",
+    "npmTestPassed": 1972,
+    "npmTestFailed": 0,
+    "npmTestSkippedOrCancelled": 0,
+    "finalRelevantNativeRunPassed": 152,
+    "finalLegacyWholePageKeyboardRunPassed": 14,
+    "finalNativeCasesTotal": 166,
+    "finalNativeFailuresSkippedOrCancelled": 0,
+    "freshUpdateRefusalCasesPassed": 16,
+    "typecheck": "pass",
+    "teacherBundleParity": "pass",
+    "browserAssetsAndArchive": "pass",
+    "historicalSourceAndDispositionGuards": "pass",
+    "earlierRunsRetainedNotIncludedInFinalNativeCount": true
+  },
+  "sqlUpdate": {
+    "sqlSha256": "a8c772aa29868dfd4d8c7241e415abbd20bb48ffb913581cc0c7e51a53605db0",
+    "beforeCatalogue": "6055705c79f7cc9fb0b1cb961b37e74c6dbf10cad1120a719c7ca0be33a95af2",
+    "afterCatalogue": "26105f351223ece38f20ac390f43f1d7ffaf4a5bb9b3661b4a45a58d3b599da8",
+    "catalogueDelta": "Exactly the existing seven-argument public.service_launch_governed_learning definition only; signature/security/search_path/owner/ACL/RLS/tables/schemas unchanged.",
+    "transactionRolledBack": true,
+    "all152PublicPrivateTablesPreserved": true,
+    "authStorageRowsHashChecked": true,
+    "guardedForwardUpdateApplications": 1
+  },
+  "ownedLocalFlow": {
+    "subjects": 2,
+    "skillsPerNewScope": 3,
+    "releasedOrderDiffersFromUuidAndLiveOrder": true,
+    "actualAnswers": 10,
+    "AAnswers": 7,
+    "BAnswers": 3,
+    "baselineAnswers": 6,
+    "baselineCorrect": 0,
+    "PracticeAnswers": 4,
+    "teacherObservedActualAttemptsAtMilestone": 4,
+    "newSessions": 5,
+    "oldOpenSetupSessions": 1,
+    "oldOpenSetupAnswers": 0,
+    "resumeAndExplicitTargetVerified": true,
+    "crossContextRefusal": true,
+    "configuredAndUnconfiguredAssessmentStatesRetained": true,
+    "preUpdateOpenSessionAndPendingItemPreserved": true,
+    "method": "Actual local HTTP/Auth/Edge services, including authorized teacher analytics; not a wholly browser-driven baseline/Practice/teacher-page journey.",
+    "acceptedRunActualAnswers": 10,
+    "cumulativeActualAnswersAllThreeFunctionalRuns": 30,
+    "cumulativeBootstrapAndNativeSetupAnswers": 0
+  },
+  "ownedLocalAllReady": {
+    "syntheticProjectionRows": 3,
+    "syntheticProjectionSetupNotLearnerAnswers": true,
+    "actualPrivatePracticeReadinessVerified": true,
+    "nativeNeutralResponses": 2,
+    "newSessionsAnswersItemsExposures": 0,
+    "MasteryReviewAttempts": 0
+  },
+  "actualBackendNative": {
+    "actualBackendPlayer": "Governed learning-player only",
+    "captures": 2,
+    "phoneWidth": 390,
+    "phoneBaseTextPercent": 200,
+    "desktopWidth": 1280,
+    "keyboardContextPreservingChooseSkillAction": true,
+    "browserErrors": 0,
+    "layoutFailures": 0,
+    "noMasteryOffer": true,
+    "APIResponsesMocked": false,
+    "visualInspection": "Both actual screenshots inspected; approved Armenian copy and focus indicator render, contained controls and no clipped text.",
+    "legacyPlayerCoverage": "Separate root isolated native/controller tests; no actual-backend legacy claim."
+  },
+  "contractPreservation": {
+    "oldOpenSession": true,
+    "policyBindingsPreserved": 14,
+    "immutableContractAndClassTablesCompared": 9,
+    "scoringReadinessPoliciesChanged": false
+  },
+  "integrationHarness": {
+    "acceptedRun": {
+      "processExitCode": 0,
+      "runId": "8015590b38003cdec7e57bae",
+      "sourceCommit": "d9bd7e3518346266e36dbb4ee6644705f49a7dc6",
+      "all40CommittedFilesUnchanged": true,
+      "firstAttemptGatewayStartup": "passed",
+      "normalShutdown": "passed",
+      "independentCleanup": {
+        "status": "passed",
+        "ownedContainersRemaining": 0,
+        "ownedNetworksRemaining": 0,
+        "labelledOwnedVolumesRemaining": 0,
+        "productionTouched": false
+      }
+    },
+    "earlierRuns": [
+      {
+        "directory": "integration",
+        "processExitCode": 1,
+        "actualSavedAnswers": 10,
+        "reason": "A corrected initial gateway startup diagnostic remained in the aggregate driver. Focused assertions completed; the original failure receipt remains."
+      },
+      {
+        "directory": "integration-final",
+        "processExitCode": 1,
+        "actualSavedAnswers": 10,
+        "reason": "Source-freeze guard correctly rejected root editing web/app.js during the run, despite completed focused assertions. The sequencing error was acknowledged; receipt retained."
+      }
+    ],
+    "separateStartupOnlySmoke": {
+      "processExitCode": 0,
+      "newAccounts": 0,
+      "learnerAnswers": 0,
+      "learningSessions": 0,
+      "scope": "Startup/shutdown and cleanup only, not a functional run."
+    },
+    "cumulativeActualAnswers": 30,
+    "failureHistoryRetained": true,
+    "permissions": {
+      "publicCodeDirectories": "0755",
+      "publicCodeEntries": "0644",
+      "privateOutputDirectory": "0700",
+      "privateCredentials": "0600",
+      "secretPermissionsWidened": false
+    }
+  },
+  "runtimeSourceReuse": {
+    "offlineBundles": 39,
+    "unchangedReused": 38,
+    "rebuilt": [
+      "start-learning-session"
+    ],
+    "all13ReadOnlyDeployedComparisonInputsVerified": true,
+    "allInputAndFrozenAppHashesStillMatch": true,
+    "all40CommittedSourceHashesStillMatch": true,
+    "acceptedRunBundlesCompiled": 0
+  },
+  "ownedCleanupVerified": true,
+  "productionPreflight": {
+    "readOnly": true,
+    "deployedStartVersion": 36,
+    "jwtVerified": true,
+    "deployedFilesMatchBase": 13,
+    "changedEdgeEntrypoints": [
+      "start-learning-session"
+    ],
+    "changedSharedEdgeHelpers": 0,
+    "activeUnitBindings": 14,
+    "distinctOldRuntimeBuilds": 6,
+    "liveLauncherMatchesReviewedBase": true,
+    "prospectiveRuntimeChange": "One new immutable neutral runtime build; update only runtime_build_id and updated_at on fourteen exact existing active bindings. Preserve model IDs, scopes, statuses, binding IDs and all old runtime/session records. Specific guarded operation remains unapproved."
+  },
+  "productionResetRows": 0,
+  "productionWrites": false,
+  "productionReleaseApproved": false,
+  "productionBrowserQa": "not run (paused by owner)",
+  "ownerUsabilityAcceptance": "not given",
+  "affectedProductionQaWorkflows": [
+    ".github/workflows/mobile-browser-qa.yml",
+    ".github/workflows/teacher-feedback-acceptance.yml",
+    ".github/workflows/resource-assignments-acceptance.yml",
+    ".github/workflows/english-unit3-pilot-read-acceptance.yml",
+    ".github/workflows/english-unit2-pilot-read-acceptance.yml",
+    ".github/workflows/english-unit1-pilot-read-acceptance.yml",
+    ".github/workflows/chapter-vi-pilot-read-acceptance.yml",
+    ".github/workflows/chapter-v-pilot-read-acceptance.yml",
+    ".github/workflows/chapter-iv-pilot-read-acceptance.yml",
+    ".github/workflows/chapter-iii-pilot-read-acceptance.yml",
+    ".github/workflows/chapter-ii-pilot-read-acceptance.yml"
+  ],
+  "artifactsSha256": {
+    "integration-accepted/verification-summary.json": "884ebd38fa3c9cfbed4ad8da9f81c5419f73586939d89ba7313acfa49505a33d",
+    "integration-accepted/source-freeze.json": "b54804921145f04a9ba65c043b500139d8c12c825642cb69883c5e1886983e84",
+    "integration-accepted/preflight.json": "264073213eb78acfcd204f63bd80112eb8ed1ea386f12be1e4c39ef4ca28ee9e",
+    "integration-accepted/guarded-update-result.json": "1c4e8fee6e1716f8e63b9168fe3f69a3329eda470fe0d6e617a8c19d08504483",
+    "integration-accepted/journey-result.json": "2769c65714ad6203374a9540afe0665309fa9933a5c42c85b11ea931a6a2408c",
+    "integration-accepted/native-selection-result.json": "dc0bd55c1b122d08bfd69150f23be1ff8778476678976717da05d0c1374875ec",
+    "integration-accepted/sql-verification.json": "6764fa181587c8a1a0bdb1c4d4d463c235378850b08dd69b96b0179923c6225b",
+    "integration-accepted/completed-components.json": "6aa26da80a3bec20c1484a659a0547eca6b73f2f45dbeaffe602e5f753b42101",
+    "integration-accepted/cleanup-independent-verification.json": "8c568edeaa01a8df6e83cc11308b1f7d64652f492e38fccd709ca997353855ee",
+    "integration-accepted/final-run-result.json": "c7d0d910bb3ff000a55131ef2d5ae5790146bf9624355df482610c1afb5d55e1",
+    "integration/catalogue-qualification.json": "1d43a1e5c62f1ac9fd589cd32f8fad91d23204ae25824ea60d1252c938b3abb2",
+    "integration/verification-summary.json": "074bea23f6d2a3f88f6653a4fe33f7a0c5254dad5604311c95c4c63cdedf65b0",
+    "integration/startup-smoke-result.json": "c9c87097d7b8af0baae0a7c85474b11d9babaab2e1e607e147702442d04a29bd",
+    "integration-final/final-run-result.json": "9987d3b82bfc13ad7971b5040418d89cd2ad50e2cd7be1d1898657abe8f758f2",
+    "npm-test-final.log": "c66185d25498c5bfede875e89ea464bc4375a84646ec138ec5482f3f72cb29f9",
+    "browser-after/canonical-native.log": "e3cf1f13fdd52b38c4831ed7473920cca753863064fd3c1c4f132167430c1d99",
+    "browser-after/canonical-legacy-keyboard.log": "392e660a87f0f5dea8719e9c696de54e9d254d7937cd3c54f3e20ea717262279",
+    "launcher-live-fingerprint-preflight.json": "3883a067677a657e97968309d9b8146f37ce80b3d730b8c9516f77ab66bfdacf"
+  },
+  "implementationCommit": "d9bd7e3518346266e36dbb4ee6644705f49a7dc6",
+  "browserBuildId": "25e7306bf9d71afea2307d2e7a50a614748887c3fc148639bd468af11ac7690c"
+}
