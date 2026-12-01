@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "haiedu-practice-skill-selection-release-proposal-v1",
+  "date": "2026-12-01",
+  "status": "implemented and locally qualified; production release unapproved",
+  "skillSelectionPolicyVersion": "haiedu-practice-skill-order-v1",
+  "baseCommit": "6fd668670986e8703e7e12eab235b1e61b01bf42",
+  "sourceFilesSha256": {
+    "supabase/updates/sql/20261201180239_practice_skill_selection.sql": "a8c772aa29868dfd4d8c7241e415abbd20bb48ffb913581cc0c7e51a53605db0",
+    "supabase/updates/plan.json": "abe1b6068ac0c769b2085bb5f3efeb49f22f8791cc39701f9eecc823afe7908d",
+    "supabase/functions/start-learning-session/index.ts": "4082fc237651e9a2cb2e210463c28760a248d103d38eb552c578882e48b160b5",
+    "web/practice-selection.mjs": "0d7e47040322580b89ba6ac372f805f7cc67ebf80723a18be07be8956a92cfde",
+    "web/learning-player.mjs": "f59fab9597b275d9a2e486f5ee21eb9e4ae0e7bd25bd278e3f3954c8f9753a30",
+    "web/practice.js": "e4d6c7839f1037abda897a1842a7ff97f251060a2e41290152893d5d6f223094",
+    "web/home-practice-router.js": "6278ae46d770ad1e8b3168c49ff5bf1f25031665c035539b91a8cf6b0e5c6615",
+    "web/course-page.js": "abc028340a6f65f6bf3afc6e3e1327deef4d4e17f0eb1d31a1f923575b5d3879",
+    "web/student-surfaces.css": "29e80f64cbdcb0d99033c798922109e9ec44ec70e4e7134dcb68c4427a3b1998",
+    "web/app.js": "6bcc05169eda8e0e88f34fe3f474e0dbc17ff93ebd3c09873797f2ac1735f174",
+    "web/index.html": "c2cbb722a81d127929511a44d8598468552ecdb704c7f14a27d4b91fa51cadd1"
+  },
+  "browserBuildId": "25e7306bf9d71afea2307d2e7a50a614748887c3fc148639bd468af11ac7690c",
+  "sql": {
+    "file": "supabase/updates/sql/20261201180239_practice_skill_selection.sql",
+    "sha256": "a8c772aa29868dfd4d8c7241e415abbd20bb48ffb913581cc0c7e51a53605db0",
+    "scope": "Replace existing seven-argument service_launch_governed_learning body only; no schema/grant/model/content row change.",
+    "qualifiedBeforeCatalogueSha256": "6055705c79f7cc9fb0b1cb961b37e74c6dbf10cad1120a719c7ca0be33a95af2",
+    "qualifiedAfterCatalogueSha256": "26105f351223ece38f20ac390f43f1d7ffaf4a5bb9b3661b4a45a58d3b599da8",
+    "reviewedBaseBodyMd5": "a1aa8d28261844894821b022e3f6b28d",
+    "candidateBodyMd5": "f8c39d90cda6bd7fa6b4d8dea8db4839"
+  },
+  "edge": {
+    "function": "start-learning-session",
+    "preserveJwtVerification": true,
+    "changedSharedHelpers": false,
+    "deployedSourceBeforeVersion": 36
+  },
+  "runtimeProvenance": {
+    "scope": "Append one immutable neutral runtime_builds record and update runtime_build_id plus updated_at only on fourteen exact allowlisted existing active learning_model_runtime_bindings rows. No new learning model or binding identity.",
+    "observedActiveUnitBindings": 14,
+    "observedDistinctOldRuntimeBuilds": 6,
+    "preserve": [
+      "binding IDs",
+      "model IDs",
+      "statuses",
+      "release and unit scopes",
+      "six existing runtime builds",
+      "historical session/runtime references"
+    ],
+    "separateFromSqlUpdateRowPreservationClaim": true,
+    "exactGuardedRegistrationOperationPrepared": false,
+    "freshBindingAndActivityReadbackBeforeExecutionRequired": true,
+    "ownerApproval": false
+  },
+  "reporting": "Register the exact new browser build through the existing bounded reporting-registration process; no reporting secret/settings change.",
+  "releaseOrder": [
+    "Publish backward-compatible frontend through reviewed CI/merge and verify all production aliases.",
+    "Deploy/read back the changed start service with JWT enabled during the coordinated maintenance window.",
+    "Apply the reviewed selection SQL and runtime registration/binding operation with fresh identity/function/activity guards.",
+    "Read back source, runtime references and preserved data; production browser QA remains paused."
+  ],
+  "legacyPolicyBoundary": "Generic automatic Practice aligns with curriculum order; existing named legacy dashboard/after-answer recommendation priorities retain their recorded separate scopes.",
+  "prerequisites": "No new automatic prerequisite routing or hard gates.",
+  "historicalTestEstimateContinuity": "Not required by owner; no evidence-merging feature.",
+  "productionReset": "None; trial used fresh owned-local actors.",
+  "newContentOrCourseActivation": false,
+  "implementationAndWordingApproved": true,
+  "productionSqlOrEdgeReleaseApproved": false,
+  "mergeApproved": false,
+  "mergeCoordinationConfirmed": false,
+  "implementationCommit": "d9bd7e3518346266e36dbb4ee6644705f49a7dc6",
+  "localVerification": {
+    "implementationCommit": "d9bd7e3518346266e36dbb4ee6644705f49a7dc6",
+    "npmTestPassed": 1972,
+    "finalNativePassed": 166,
+    "acceptedFreshLocalDriverExitCode": 0,
+    "sourceFreezeFiles": 40,
+    "actualSavedAnswersAcceptedRun": 10,
+    "cumulativeActualSavedAnswers": 30,
+    "priorFailedAggregatesRetained": 2,
+    "actualBackendNativeScope": "Governed terminal UI only; actual connected learner/teacher flow uses HTTP APIs."
+  }
+}

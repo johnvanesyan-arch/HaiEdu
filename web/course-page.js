@@ -121,7 +121,7 @@ async function load() {
     // Phase 4 (R5): on Progress the scope notes fold away so the skills come first.
     const learningContent = tab === 'progress'
       ? `<section class="card course-data-section"><h2>Հմտությունների առաջընթաց</h2><details class="assessment-scope student-evidence-notes"><summary>Ինչի մասին են այս ցուցանիշները</summary>${evidenceScope}<p class="subtle">Տարբեր կանոններով սեսիաները ներկայացվում են առանձին։</p></details>${skillTable}</section>`
-      : `${active ? '' : `<div class="amp-subject-grid">${modeCards}</div>`}${tab === 'course' ? `<section class="card course-data-section"><h2>Հմտություններ</h2>${readinessSummary(data)}${evidenceScope}${skillTable}</section>` : ''}`;
+      : `${active ? '' : `<div class="amp-subject-grid">${modeCards}</div>`}${tab === 'course' ? `<section class="card course-data-section" id="courseSkills"><h2>Հմտություններ</h2>${readinessSummary(data)}${evidenceScope}${skillTable}</section>` : ''}`;
     const chapters = navigation.contexts.filter(c=>sameCourse(c,context)).sort((a,b)=>a.unitSequence-b.unitSequence);
     const chapterLinks = chapters.length>1 ? `<nav class="row course-chapters" aria-label="Դասընթացի գլուխներ">${chapters.map(c=>`<a class="button-link ghost" href="${esc(contextHref(c,tab))}"${sameContext(c,context)?' aria-current="page"':''}>${esc(c.unitTitleHy)}</a>`).join('')}</nav>` : '';
     // Three primary sections first; guides, written work and materials follow the current work as secondary links.

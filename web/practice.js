@@ -7,6 +7,7 @@ import { signOutAccount, isTerminalAuthError, showSessionReadFailure } from './a
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 import { recordRecommendationTelemetry } from "./recommendation-telemetry.js";
+import {practiceSelectionComplete,practiceSelectionMessage} from './practice-selection.mjs';
 
 const supabase = window.__haieduSupabaseClient ||= createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = (id) => document.getElementById(id);
@@ -254,29 +255,12 @@ async function startOrResumePractice() {
     return;
   }
 
-  let automaticRecommendationInstanceId = null;
-  if (!targetSkill && dashboard?.recommendation?.action === "practice_skill") {
-    targetSkill = dashboard.recommendation.skill ?? null;
-    if (targetSkill?.id && dashboard.recommendation.instanceId) {
-      await recordRecommendationTelemetry(
-        supabase,
-        dashboard.recommendation,
-        "shown",
-        "practice_auto_target",
-      );
-      await recordRecommendationTelemetry(
-        supabase,
-        dashboard.recommendation,
-        "clicked",
-        "practice_auto_target",
-      );
-      automaticRecommendationInstanceId = dashboard.recommendation.instanceId;
-    }
-  }
-
-  const recommendationInstanceId =
-    automaticRecommendationInstanceId ??
-    sessionStorage.getItem("pendingRecommendationInstanceId");
+  // A generic Practice entry belongs to the server's selection policy. Named
+  // recommendation/remedial links still supply an explicit ?skill selection.
+  // Do not turn a cached dashboard recommendation (or stale event ID) into one.
+  const recommendationInstanceId = targetSkill?.id
+    ? sessionStorage.getItem("pendingRecommendationInstanceId")
+    : null;
   const body = desiredMode === "chapter_review"
     ? { mode: "chapter_review" }
     : targetSkill?.id
@@ -293,6 +277,18 @@ async function startOrResumePractice() {
   if (error) {
     showGate("Չհաջողվեց սկսել վարժանքը", error.message, [
       { href: "./physics-7.html", label: "Վերադառնալ Ֆիզիկա 7", primary: true },
+    ]);
+    return;
+  }
+
+  if (practiceSelectionComplete(data, desiredMode)) {
+    const context = new URLSearchParams();
+    const selection = new URLSearchParams(window.location.search);
+    for (const key of ["enrollment", "release", "unit"]) {
+      for (const value of selection.getAll(key)) context.append(key, value);
+    }
+    showGate(practiceSelectionMessage.title, practiceSelectionMessage.description, [
+      { href: `./physics-7.html${context.size ? `?${context}` : ""}`, label: practiceSelectionMessage.chooseSkill, primary: true },
     ]);
     return;
   }

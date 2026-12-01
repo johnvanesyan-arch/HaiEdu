@@ -73,13 +73,13 @@ for(const width of [390,768,1280])test(`focused Mastery player retains full word
  assert.deepEqual(metrics.words,[]);assert.equal(metrics.overflow,false);assert.deepEqual(errors,[]);
 });
 
-async function fixture(t, { width=1280, height=900, isMobile=false, view=null, active=true, player=false, contextIndex=0, denied=false, route='course.html', tab='assessment', locked=false, manySkills=false, reportingHistory=null, configuredRules=false, availableContexts=contexts, submitResult=null, position=1 }={}) {
+async function fixture(t, { width=1280, height=900, isMobile=false, view=null, active=true, player=false, contextIndex=0, denied=false, route='course.html', tab='assessment', locked=false, manySkills=false, reportingHistory=null, configuredRules=false, availableContexts=contexts, submitResult=null, position=1, startResult=null, startDelay=0, playerMode=null }={}) {
   const context=await browser.newContext({ viewport:{ width, height }, isMobile, hasTouch:isMobile });
   t.after(() => context.close());
   const page=await context.newPage(), errors=[];
   page.setDefaultTimeout(8000);
   page.on('pageerror', error => errors.push(error.message));
-  await page.addInitScript(({ contexts, active, denied, studentId, selected, locked, manySkills, reportingHistory, configuredRules, submitResult, position }) => {
+  await page.addInitScript(({ contexts, active, denied, studentId, selected, locked, manySkills, reportingHistory, configuredRules, submitResult, position, startResult, startDelay }) => {
     window.__calls=[]; window.__listeners=[]; window.__authorizedContexts=contexts;
     const dashboard=()=>({ dashboardVersion:'v1', practiceAccess:{ unlocked:!locked }, baseline:locked?null:{ correct:16, answered:20, percent:80 },
       latestDiagnostic:locked?null:{correct:16,answered:20,percent:80,completedAt:'2026-10-01T19:47:56.15+00:00'},
@@ -99,7 +99,7 @@ async function fixture(t, { width=1280, height=900, isMobile=false, view=null, a
         if(body.action==='tasks')return {data:{version:'written-work-v1',tasks:[{id:'task',title:'My view',locale:'en',available:true,state:'changes_requested'}]}};
         if(body.action==='open')return {data:{version:'written-work-v1',task:{definition:{title:'My view',locale:'en',prompt:'Explain your view with reasons.',minWords:40,maxWords:70,assistance:{spellcheck:false},criteria:[{key:'meaning',label:'Meaning',descriptors:['Developing','Clear']}] }},work:{state:'changes_requested'},draftText:'My draft.',submissions:[{version:1,text:'My first response.',wordCount:3,submittedAt:'2026-10-01T10:00:00Z',reviews:[{decision:'return',feedback:'Give one more reason.',createdAt:'2026-10-02T10:00:00Z'}]}]}};
       }
-      if(name==='start-learning-session') return { data:{ session:{ id:'player-fixture', mode:body.mode } } };
+      if(name==='start-learning-session'){if(startDelay)await new Promise(resolve=>setTimeout(resolve,startDelay));return { data:startResult??{ session:{ id:'player-fixture', mode:body.mode } } };}
       if(name==='get-mastery-check-status') return { data:{ eligible:false,requiredSkills:[],messageHy:'Ամրապնդեք պահանջվող հմտությունները։', assessmentPolicy:{ ...(configuredRules==='points'?dashboard().modes.mastery_check:{}), plannedQuestionCount:8, hintsAllowed:configuredRules!=='points' } } };
       if(name==='get-chapter-mastery-lifecycle') return {data:{lifecycleState:'not_started',attemptsUsed:0}};
       // Opt-in practice answer outcomes; 'drop-then-correct' loses the first reply (unknown outcome).
@@ -107,26 +107,72 @@ async function fixture(t, { width=1280, height=900, isMobile=false, view=null, a
       if(name==='get-session-item') return { data:{ complete:false, session:{ id:'player-fixture', mode:configuredRules==='points'?'mastery_check':'practice', position,total:8 }, skill:dashboard().skills[0], sessionItemId:'item-fixture', item:{ id:'question-fixture', code:'QA-001', difficulty:2, type:'true_false', promptHy:'Կարդացեք պնդումը և ընտրեք պատասխանը։', stimulus:{} }, remediation:{ available:false } } };
       throw Error('Unexpected API '+name);
     } } };
-  }, { contexts:availableContexts, active, denied, studentId:id(10), selected:availableContexts[contextIndex], locked, manySkills, reportingHistory, configuredRules, submitResult, position });
+  }, { contexts:availableContexts, active, denied, studentId:id(10), selected:availableContexts[contextIndex], locked, manySkills, reportingHistory, configuredRules, submitResult, position, startResult, startDelay });
   await page.route('**/*', async route => {
     const url=new URL(route.request().url());
     if(url.pathname==='/supabase-browser.bundle.mjs') return route.fulfill({ contentType:'text/javascript',body:'export const createClient=()=>window.__client;' });
     if(url.pathname==='/config.js') return route.fulfill({ contentType:'text/javascript',body:'export const SUPABASE_URL="https://fixture.invalid";export const SUPABASE_PUBLISHABLE_KEY="fixture-only";' });
     if(url.origin!==origin || url.pathname.includes('..')) return route.abort();
     try {
-      const body=await readFile(new URL('../../web'+url.pathname,import.meta.url));
+      const body=await readFile(url.pathname==='/learning-player.mjs'&&process.env.PRACTICE_PLAYER_SOURCE_OVERRIDE||new URL('../../web'+url.pathname,import.meta.url));
       const contentType=url.pathname.endsWith('.html')?'text/html':/\.(js|mjs)$/.test(url.pathname)?'text/javascript':url.pathname.endsWith('.css')?'text/css':'image/svg+xml';
       return route.fulfill({contentType,body});
     } catch { return route.fulfill({status:404,body:'Not found'}); }
   });
   const selected=availableContexts[contextIndex];
-  const params=new URLSearchParams({ enrollment:selected.enrollmentId, release:selected.curriculumReleaseId, unit:selected.unitId, tab, ...(player?{action:configuredRules==='points'?'mastery_check':'practice'}:{}) });
+  const params=new URLSearchParams({ enrollment:selected.enrollmentId, release:selected.curriculumReleaseId, unit:selected.unitId, tab, ...(player?{action:playerMode??(configuredRules==='points'?'mastery_check':'practice')}:{}) });
   if(view)params.set('view',view);
   await page.goto(origin+'/'+route+'?'+params);
   if(route==='course.html') await page.waitForFunction(denied=>(denied || document.querySelector('.amp-nav-list a[href*="view=courses"]')) && document.getElementById('courseLoading').classList.contains('hidden'),denied);
   else await page.waitForFunction(()=>document.querySelector('.amp-nav-list a[href*="view=courses"]') && !document.body.dataset.roleRouting);
   return {page,errors};
 }
+
+for (const resultKind of ['neutral','legacy']) for (const width of [390,1280])
+test(`Practice selection ${resultKind} completion at ${width}px keeps the selected course`, async t => {
+  const startResult=resultKind==='neutral'
+    ? {practiceSelectionComplete:true,selectionPolicyVersion:'haiedu-practice-skill-order-v1'}
+    : {unitReadyForMasteryCheck:true};
+  const {page,errors}=await fixture(t,{width,active:false,player:true,contextIndex:1,startResult});
+  if(width===390)await page.evaluate(()=>document.documentElement.style.fontSize='32px');
+  await page.waitForFunction(()=>window.__calls.some(c=>c.name==='start-learning-session'));
+  await page.evaluate(()=>document.fonts.ready);
+  await capture(page,`practice-selection-${resultKind}-${width}`,{width,resultKind});
+  const result=page.getByTestId('practice-selection-complete');
+  await expect(result.getByRole('heading',{name:'Վարժանքի ընթացիկ նպատակներին հասել եք։',exact:true})).toBeVisible({timeout:1500});
+  await expect(result).toContainText('Կարող եք ընտրել հմտություն և շարունակել վարժվել։');
+  const choose=result.getByRole('link',{name:'Ընտրել հմտություն',exact:true});
+  const href=new URL(await choose.getAttribute('href'),page.url());
+  for(const [key,value] of [['enrollment',contexts[1].enrollmentId],['release',contexts[1].curriculumReleaseId],['unit',contexts[1].unitId]])assert.equal(href.searchParams.get(key),value);
+  assert.equal(href.searchParams.get('tab'),'course');assert.equal(href.searchParams.has('action'),false);assert.equal(href.searchParams.has('skill'),false);
+  assert.equal(await page.evaluate(()=>window.__calls.filter(c=>['get-mastery-check-status','get-session-item','submit-answer'].includes(c.name)).length),0);
+  const metrics=await result.evaluate(e=>{const heading=e.querySelector('h2'),style=getComputedStyle(heading),canvas=document.createElement('canvas').getContext('2d');canvas.font=style.font;return{clipped:e.scrollWidth>e.clientWidth+1,overflow:document.documentElement.scrollWidth>innerWidth+1,width:e.clientWidth,headingWidth:heading.clientWidth,headingFont:style.font,longestWordWidth:canvas.measureText('նպատակներին').width,minTarget:Math.min(...[...e.querySelectorAll('a')].map(a=>{const r=a.getBoundingClientRect();return Math.min(r.width,r.height);}))};});
+  assert.equal(metrics.clipped,false,JSON.stringify(metrics));assert.equal(metrics.overflow,false,JSON.stringify(metrics));assert.ok(metrics.minTarget>=44);
+  assert.deepEqual(await wordBreaks(page,'[data-testid="practice-selection-complete"]'),[],'Completion words remain intact at enlarged text');
+  assert.equal(await page.evaluate(()=>window.__calls.filter(c=>c.name==='start-learning-session').length),1);
+  await choose.focus();await expect(choose).toBeFocused();await page.keyboard.press('Enter');
+  await expect(page.locator('#courseSkills h2')).toHaveText('Հմտություններ');
+  assert.equal(await page.evaluate(()=>window.__calls.filter(c=>c.name==='start-learning-session').length),0);
+  assert.deepEqual(errors,[]);
+});
+
+test('Practice selection late completion cannot repaint a different course view',async t=>{
+  const {page,errors}=await fixture(t,{active:false,player:true,contextIndex:1,startResult:{practiceSelectionComplete:true},startDelay:250});
+  await page.waitForFunction(()=>window.__calls.some(c=>c.name==='start-learning-session'));
+  await page.evaluate(()=>{const url=new URL(location.href);url.searchParams.set('tab','progress');url.searchParams.delete('action');history.pushState({},'',url);window.dispatchEvent(new PopStateEvent('popstate'));});
+  await expect(page.getByRole('heading',{name:'Հմտությունների առաջընթաց',exact:true})).toBeVisible();
+  await page.waitForTimeout(300);
+  await expect(page.getByTestId('practice-selection-complete')).toHaveCount(0);
+  assert.deepEqual(errors,[]);
+});
+
+test('Practice selection flag never substitutes for a Mastery session',async t=>{
+  const {page,errors}=await fixture(t,{active:false,player:true,contextIndex:1,startResult:{practiceSelectionComplete:true},playerMode:'mastery_check'});
+  await expect(page.locator('#learningPlayer')).toContainText('Այս գործողությունն այս պահին հասանելի չէ։');
+  await expect(page.getByTestId('practice-selection-complete')).toHaveCount(0);
+  assert.equal(await page.evaluate(()=>window.__calls.filter(c=>['get-mastery-check-status','get-session-item'].includes(c.name)).length),0);
+  assert.deepEqual(errors,[]);
+});
 
 const releasedPhysics = [contexts[0], ...[
   'Նյութի կառուցվածքը', 'Մեխանիկական շարժում', 'Մարմինների փոխազդեցությունը',

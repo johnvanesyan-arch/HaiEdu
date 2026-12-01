@@ -72,6 +72,12 @@ body[data-haiedu-student] :is(.progress-skill-row.recommended,.skill-card.recomm
 body[data-haiedu-student] .progress-skill-label { text-transform:none; letter-spacing:normal; }
 body[data-haiedu-student] .student-task-card { padding:2rem; }
 body[data-haiedu-student] #learningPlayer { max-width:51.25rem; width:100%; margin-inline:auto; }
+/* Keep the approved completion sentence readable at enlarged phone text. */
+body[data-haiedu-student] .student-task-card.practice-selection-complete { min-width:0; max-width:100%; padding-inline:clamp(8px,3vw,1rem); }
+body[data-haiedu-student] .practice-selection-complete h2 { overflow-wrap:normal; word-break:normal; }
+@media (max-width:480px) {
+ body[data-haiedu-student] #learningPlayer .practice-selection-complete h2 { font-size:1rem; }
+}
 body[data-haiedu-student][data-student-player=active] :is(.amp-side-nav,.amp-mobile-nav) { display:none; }
 body[data-haiedu-student][data-student-player=active] > main.shell { max-width:61.25rem; margin-inline:auto; }
 body[data-haiedu-student][data-student-player=active] #courseContent > :is(.student-course-hero,.course-overview,.course-active-session,.amp-subject-grid,.course-data-section,.course-chapters) { display:none; }
