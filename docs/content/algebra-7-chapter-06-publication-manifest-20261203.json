@@ -1,0 +1,1253 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter6-publication-review-manifest-v1",
+  "date": "2026-12-03",
+  "timezone": "Asia/Yerevan",
+  "status": "publication package prepared; exact owner acceptance and release execution pending",
+  "unit": "ALG7-U06",
+  "titleHy": "Կրճատ բազմապատկման բանաձևեր",
+  "counts": {
+    "guides": 8,
+    "practiceQuestions": 48,
+    "startingQuestions": 16,
+    "startingForms": 2,
+    "questionsPerForm": 8,
+    "exactNumber": 36,
+    "singleChoice": 28,
+    "optionalTeacherTaskDefinitions": 8,
+    "authoredCharts": 0,
+    "literalOfficialProgrammeOutcomes": 1,
+    "textbookLessons": 8
+  },
+  "learningContract": {
+    "startingCompletionUnlocksAtAnyScore": true,
+    "startingPassMark": null,
+    "startingItemsPerForm": 8,
+    "practiceMaximum": 8,
+    "masteryReview": "unconfigured",
+    "newThresholdOrAttemptBudget": false,
+    "formEquivalenceClaimed": false,
+    "newIndependentReasoningQualification": 0,
+    "recordings": "deferred",
+    "teacherConstructionEvidence": "Optional existing feedback-only PDF/DOCX tasks; no automatic mastery/readiness contribution",
+    "coverage": "Eight literal textbook lessons and one broad mandatory programme outcome. Scalar/choice evidence does not certify complete unaided symbolic transformations or justifications."
+  },
+  "curriculum": {
+    "namespace": "https://www.haiedu.am/algebra7/chapter06/draft/20261202/",
+    "subject": "3271c819-f194-5db8-8286-9899418887b0",
+    "programme": "6a0103b3-2eb9-5e89-8aaa-fd60469e7d37",
+    "grade": "7c8e33b7-0927-4820-83ca-59d88603ccc7",
+    "framework": "45adf723-7e0f-44e7-9000-be9820b92509",
+    "unit": "fe62e41d-99e7-546a-9639-6ca2a3157fbb",
+    "release": "694b9fcc-c637-566e-8af7-2932baf32c78",
+    "reconciliation": "298b07f3-3082-50d0-b6b1-98a8381cc109",
+    "sourceDocuments": {
+      "framework": "9ad48ba8-7541-408b-ba27-401efdaa6eef",
+      "standard": "966d398d-4aab-550b-aa1f-4a1ada243549",
+      "programme": "fb809189-ae78-5024-bd58-7cf2b1c96316"
+    },
+    "textbook": "34ee40db-edc4-57f6-a04a-9eb0733fb2c0",
+    "existingChapter1Release": "f4820e1d-db8e-56d5-896d-954edf14a3f4",
+    "existingChapter2Release": "a46a5e6f-dc26-5551-8439-856cbccd2de3",
+    "existingChapter3Release": "6cd45dec-9a53-5c3f-a7f3-77e5e12cdc7e",
+    "existingChapter4Release": "0d655856-11a6-58bd-8642-26deeada25ef",
+    "existingChapter5Release": "05cb99d3-eb1e-5057-bfd7-909c65b38d7d",
+    "skills": {
+      "ALG7-U06-S01": "9078b3a6-99c3-5ed1-ad14-ace98518f841",
+      "ALG7-U06-S02": "9f1d02e1-9f2f-5bbd-b0d1-21fe8c5aaf7a",
+      "ALG7-U06-S03": "3cfe9253-2839-5f7b-89d0-d3a9d0a006d4",
+      "ALG7-U06-S04": "2191fbfe-732a-585f-899d-f31d11e1ae9d",
+      "ALG7-U06-S05": "fe507a4c-c4d2-571f-9215-c228dcc07f42",
+      "ALG7-U06-S06": "61b41c46-1647-5e26-8f08-e6e64266546d",
+      "ALG7-U06-S07": "15c5ebf1-c9a2-5f2d-9770-d58522042ce7",
+      "ALG7-U06-S08": "ab51c21d-b0d6-5218-b8d4-e1024b3673fd"
+    },
+    "forms": {
+      "DA": "df2ad17c-6b73-5cfe-a13b-908fa38ce794",
+      "DB": "b114a45a-6382-5ab2-bac3-a59762a2e478"
+    },
+    "pools": {
+      "practice": "1a845c56-6033-5070-aa3c-e0126eb7d491",
+      "diagnostic": "57f2c696-c93b-5686-8a54-5ba5f4f5e18f"
+    },
+    "blueprints": {
+      "practice": "c4c8a970-6d69-594d-9b1f-5c8f15576ed4",
+      "diagnostic": "ff815f4e-29da-5755-836d-914d3a710ba9"
+    },
+    "model": "0b94d51d-07cc-536f-b9ee-0415972714d1",
+    "runtime": "dedd5829-51f9-5fc1-a9ca-c109218d644a",
+    "runtimeBinding": "6cc13e38-afa3-5549-9f67-d60e7d884626",
+    "outcomes": {
+      "programme-t4-r5": "261a41af-b34b-51cd-8ee5-66c52083e557"
+    },
+    "items": {
+      "ALG7-U06-S01-P01": {
+        "item": "5ebe4e3a-23f3-5e48-bc6f-f5443a66cafc",
+        "family": "7daaf7f2-180d-5da2-acb9-c0f5cae91325",
+        "template": "a7726999-5b9a-5786-bd59-d315371fcd5e",
+        "version": "9b2f91d3-0a37-5ccc-8edb-036de134513a",
+        "skill": "9078b3a6-99c3-5ed1-ad14-ace98518f841",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S01-P02": {
+        "item": "2ab3b6bb-1b05-5dcf-b2a1-009fe79d834f",
+        "family": "b0c34490-87ce-5a65-a8ac-9656976a3ba3",
+        "template": "8f880a91-2ea5-53b7-9e1c-4deac2bfb964",
+        "version": "b9234671-1a73-57cf-8e80-6fb5e841d972",
+        "skill": "9078b3a6-99c3-5ed1-ad14-ace98518f841",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S01-P03": {
+        "item": "5761e9c1-8f1b-50af-978d-449a7cde196b",
+        "family": "72f207f5-3267-5963-ae8a-d6d0ce02d69c",
+        "template": "ac832a8a-b9db-5cff-b37e-9b52726f434e",
+        "version": "3d859ff0-0074-571e-ba82-f038ab40b4ac",
+        "skill": "9078b3a6-99c3-5ed1-ad14-ace98518f841",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S01-P04": {
+        "item": "eca86e67-d31c-5020-b18d-0a8a5270b16c",
+        "family": "ba0049c0-616e-5c3e-b871-ba59b80c483e",
+        "template": "7cb86cb3-47da-5df7-830f-92919978eef6",
+        "version": "202f83bc-9186-5160-b696-08c2134a7ca3",
+        "skill": "9078b3a6-99c3-5ed1-ad14-ace98518f841",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S01-P05": {
+        "item": "89cae14b-cc4c-5d61-96f5-bf0501a95dab",
+        "family": "50d82e41-fb94-5f5e-a7a7-05944bd3d2eb",
+        "template": "ff8435b4-05d1-502a-bc70-43fb45f5608d",
+        "version": "cfffcf69-fee6-54a9-a8f6-f9ce70d77f1b",
+        "skill": "9078b3a6-99c3-5ed1-ad14-ace98518f841",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S01-P06": {
+        "item": "94283290-6c6c-5fce-a144-17b65f8a54b6",
+        "family": "34c107d6-b7c3-5902-b55e-ee8c19c5468e",
+        "template": "fd669d6f-9e19-547f-af82-e09f034182ba",
+        "version": "b92cdbb0-632a-5163-9fe6-16453b71f68e",
+        "skill": "9078b3a6-99c3-5ed1-ad14-ace98518f841",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S02-P01": {
+        "item": "1bd69c4f-2f1c-557e-a9c9-911d2fbd755c",
+        "family": "32cb12bd-f3d0-5605-afc7-578626090620",
+        "template": "3af53ebf-5c99-5051-a51b-547a4b1a6dda",
+        "version": "db73a5cb-9d98-56e4-906f-ce9cf1030164",
+        "skill": "9f1d02e1-9f2f-5bbd-b0d1-21fe8c5aaf7a",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S02-P02": {
+        "item": "bae6642d-6564-5424-9fea-dcc7a6b11213",
+        "family": "46325afc-d65a-5b6a-914d-32931e72896b",
+        "template": "e30147b5-f556-5810-99b0-cf4c5162e964",
+        "version": "9a53958e-3103-5500-a46a-8b869d13a73f",
+        "skill": "9f1d02e1-9f2f-5bbd-b0d1-21fe8c5aaf7a",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S02-P03": {
+        "item": "df19b7a4-cdab-588d-b1a0-12094934e549",
+        "family": "4a64f079-8b56-5947-84bb-0605bd84c8aa",
+        "template": "8e752db9-31a6-5872-a605-93de6fc65818",
+        "version": "0f8f6fd2-a2aa-5e8b-9262-d2a368e9d650",
+        "skill": "9f1d02e1-9f2f-5bbd-b0d1-21fe8c5aaf7a",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S02-P04": {
+        "item": "1e5290b6-1f7f-50ef-926a-12a485f3967b",
+        "family": "5b0c660b-b9a4-5476-80e6-eee552470b75",
+        "template": "7191c9c3-e266-5f09-8073-eeb68d58f96c",
+        "version": "ba5dc359-7ec7-5bbb-b703-da2c3f31e9c0",
+        "skill": "9f1d02e1-9f2f-5bbd-b0d1-21fe8c5aaf7a",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S02-P05": {
+        "item": "baf86f40-916c-51fa-9bfe-08b6c746a5ca",
+        "family": "1c29b075-20d7-57d6-8472-8bf367fbbe13",
+        "template": "20afb9c4-3908-5f9c-a127-903207aead54",
+        "version": "4e55b34b-d836-5f70-816f-23d566db127d",
+        "skill": "9f1d02e1-9f2f-5bbd-b0d1-21fe8c5aaf7a",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S02-P06": {
+        "item": "3d1c9162-576f-5e90-afc0-f2a753e12f2a",
+        "family": "20672b20-433f-59ed-91a7-17688dbb3f4b",
+        "template": "98145bee-adf3-5ff2-b6ee-1b248f82971b",
+        "version": "7cfd36a5-21f7-56f2-a442-36bf68a0e384",
+        "skill": "9f1d02e1-9f2f-5bbd-b0d1-21fe8c5aaf7a",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S03-P01": {
+        "item": "1a3a050a-73f1-54a9-9261-d0cde322b46a",
+        "family": "dd39fe04-22ca-5d5b-94bd-65453675a0e7",
+        "template": "755b8cf6-7383-52fc-8954-f5c07a922b93",
+        "version": "a34ae122-586f-5d13-a21f-d7dfcc20147c",
+        "skill": "3cfe9253-2839-5f7b-89d0-d3a9d0a006d4",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S03-P02": {
+        "item": "c018f2a3-199c-5fb9-a632-09be1d3c02dd",
+        "family": "1b9d1316-75f0-5a5b-b9db-978c72473140",
+        "template": "f6db7280-6f32-5307-b807-5b792a0e46ea",
+        "version": "660109ba-b802-5d01-924f-c4009aeaacd2",
+        "skill": "3cfe9253-2839-5f7b-89d0-d3a9d0a006d4",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S03-P03": {
+        "item": "5d253e7e-e926-52b3-904a-de2852b715e9",
+        "family": "4768756d-29ba-5613-ac64-f6856327211c",
+        "template": "701cd5b1-f5a9-5101-a386-d81ea91fb5b2",
+        "version": "0866c6ae-9f35-5ade-9077-5d4467c87dd0",
+        "skill": "3cfe9253-2839-5f7b-89d0-d3a9d0a006d4",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S03-P04": {
+        "item": "4c8bf7d4-151e-5863-9fd8-33e05a5a2df6",
+        "family": "494c55b2-ba4f-5e2a-8552-dc8b10319ce5",
+        "template": "37c5187f-49a4-5552-9636-5dab3b66a22e",
+        "version": "9eddd8f7-774e-539c-a606-50194a1c5d6a",
+        "skill": "3cfe9253-2839-5f7b-89d0-d3a9d0a006d4",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S03-P05": {
+        "item": "10e6d32a-a59e-51ca-9eaa-47ee0bc49c62",
+        "family": "d4c60932-d174-511f-a455-a8c37ca24cc9",
+        "template": "03aa444a-b4c8-54e9-a0b7-0e18c2e99422",
+        "version": "49037a12-e7e2-5c70-bf35-fa02f88e507c",
+        "skill": "3cfe9253-2839-5f7b-89d0-d3a9d0a006d4",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S03-P06": {
+        "item": "cb39afff-4aa6-5240-83a9-19f80a90ffbe",
+        "family": "67364d55-b5dc-52a0-a8c6-c976255420bd",
+        "template": "1fb864e7-ac98-50eb-bd4e-a4a0ee25cda6",
+        "version": "c973efac-3b5a-5325-8a59-658de7d9e75f",
+        "skill": "3cfe9253-2839-5f7b-89d0-d3a9d0a006d4",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S04-P01": {
+        "item": "40224588-3ce8-5965-8e4e-c71415e4dc71",
+        "family": "5a8f305b-769d-5ae1-822a-002d6eeb5498",
+        "template": "278ecc52-b8f2-5d80-bbc6-b685231c62ac",
+        "version": "aa1ca21e-7b46-5b62-b72d-bb69bc8837a6",
+        "skill": "2191fbfe-732a-585f-899d-f31d11e1ae9d",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S04-P02": {
+        "item": "2629df95-0113-5eca-8771-4a7d1b59a662",
+        "family": "f3e2e132-493a-5624-86b6-ec0bf7929534",
+        "template": "aaffc64d-d20c-5e57-9347-24b406e336ef",
+        "version": "2fc83ab8-793b-528f-a4fc-77f5880e6bb3",
+        "skill": "2191fbfe-732a-585f-899d-f31d11e1ae9d",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S04-P03": {
+        "item": "0f1d19f5-5085-595c-9240-0c0d5d6b935a",
+        "family": "d8a9af50-44d1-5fbb-ae10-8ac9774d6615",
+        "template": "97950b5e-117c-57bf-b3a7-b390eb40ab4e",
+        "version": "142990d2-883f-5033-ac16-3ca250b53cf7",
+        "skill": "2191fbfe-732a-585f-899d-f31d11e1ae9d",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S04-P04": {
+        "item": "656eab8c-326d-5077-8d4e-e28775f638aa",
+        "family": "a5346824-f492-505f-ad33-439cfe9d3b61",
+        "template": "e0a2302b-e7c2-5d64-ba81-5ce29ba39d5d",
+        "version": "abf37eba-ac2f-5c62-a9fb-7380a59cfdfc",
+        "skill": "2191fbfe-732a-585f-899d-f31d11e1ae9d",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S04-P05": {
+        "item": "56d3a095-ee12-5382-b9ac-e2e1b9965bf8",
+        "family": "896c5c27-2124-542c-88ec-b5c200e0b29f",
+        "template": "07c3bfba-1447-580f-bb4d-4951ef14e293",
+        "version": "4664a107-5d61-55f3-b511-f5466e11e358",
+        "skill": "2191fbfe-732a-585f-899d-f31d11e1ae9d",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S04-P06": {
+        "item": "9152464c-4e4c-5172-a74b-b3da8255029a",
+        "family": "35bac20e-5617-5d19-928e-2274b0c52437",
+        "template": "a146293f-5a99-56bf-9bff-fd118b122fa7",
+        "version": "660a39fc-2d0c-59aa-91e1-24c497a7cbc3",
+        "skill": "2191fbfe-732a-585f-899d-f31d11e1ae9d",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S05-P01": {
+        "item": "fd1239f2-6985-5183-9bde-ec1d1fa41de8",
+        "family": "52c5aa16-8a7e-5d1c-ae82-99fb72477e82",
+        "template": "4abbc795-7510-5fd4-afca-188ddc088682",
+        "version": "4a50289b-e619-50ff-8de9-29a3ef2345a8",
+        "skill": "fe507a4c-c4d2-571f-9215-c228dcc07f42",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S05-P02": {
+        "item": "8bd0d01a-33ed-5535-a807-0570fb545106",
+        "family": "b15fa02a-a49a-5c4b-82d9-ce54cfdd8630",
+        "template": "0e5931e2-b414-51e5-87f8-a7aade365b3c",
+        "version": "8978c019-ef8e-57a2-b18d-e12102ac14b6",
+        "skill": "fe507a4c-c4d2-571f-9215-c228dcc07f42",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S05-P03": {
+        "item": "e79c975e-ad68-5705-9bf4-4171f755b662",
+        "family": "de93fdb0-4c72-5f9c-b00c-9ac6817e8094",
+        "template": "6efab539-86a6-5752-9786-d1d3aa29d788",
+        "version": "4790a556-20be-5699-b143-8faa7e7a0d03",
+        "skill": "fe507a4c-c4d2-571f-9215-c228dcc07f42",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S05-P04": {
+        "item": "595220a1-a28c-5f95-8679-e79a1a2f0868",
+        "family": "61fb4a97-96ed-56aa-92da-e49145b06339",
+        "template": "d26a101e-80d6-50d2-8749-b2101b875db5",
+        "version": "c0d183e7-4c72-51e7-a83f-d339885f650a",
+        "skill": "fe507a4c-c4d2-571f-9215-c228dcc07f42",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S05-P05": {
+        "item": "bb38ee9f-18dc-5d88-8a74-b86e7af96847",
+        "family": "55ea235b-dead-5271-a656-5c88205d455d",
+        "template": "e72c378f-31fb-533d-9ab9-2b85fd75f833",
+        "version": "945b0328-9d0b-584a-911f-2ea94b250cdd",
+        "skill": "fe507a4c-c4d2-571f-9215-c228dcc07f42",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S05-P06": {
+        "item": "6393848e-9817-5f64-87ea-f47e15893fe8",
+        "family": "76a13b1b-ed7a-5c50-8e16-7be870866afe",
+        "template": "c9be03db-b82b-5037-adca-184915e1c112",
+        "version": "14a2607b-5105-5911-9143-e48f7f9798a7",
+        "skill": "fe507a4c-c4d2-571f-9215-c228dcc07f42",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S06-P01": {
+        "item": "26c67e78-334e-54d1-bbdc-482b81638bdd",
+        "family": "2e3b0197-526b-581f-86e0-0f195daca046",
+        "template": "17471a7d-81aa-5553-946e-36fc0409b10a",
+        "version": "b9da1bae-cb60-5b20-ac91-8e4fe3d508c5",
+        "skill": "61b41c46-1647-5e26-8f08-e6e64266546d",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S06-P02": {
+        "item": "ec9235cc-6c29-5f34-9f4c-0ad663db7872",
+        "family": "e7340d89-62b8-533e-9bac-96677f29c345",
+        "template": "bf34acdb-1943-5f15-908f-41861340f618",
+        "version": "f5d782ea-ee68-5e23-af30-f9a78643a217",
+        "skill": "61b41c46-1647-5e26-8f08-e6e64266546d",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S06-P03": {
+        "item": "f470bd59-c478-59fd-a3f1-e1f16a5535ba",
+        "family": "c70030e8-ba40-515a-b22a-190945789ace",
+        "template": "4d061f80-c336-5637-8f8b-fa6c5da87331",
+        "version": "4fa21ab3-8ad5-5f2c-94f0-f6bc04a04d0d",
+        "skill": "61b41c46-1647-5e26-8f08-e6e64266546d",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S06-P04": {
+        "item": "2a7ba9fb-84a1-547c-9e5e-16b82485f312",
+        "family": "f530e5c7-fa6f-5f01-a998-f3e4acc29363",
+        "template": "c49a1ab6-04eb-55b3-8a54-0b9fc1d3ea0b",
+        "version": "4384ac1d-f0e5-59cd-bdc7-f49a4fd0d557",
+        "skill": "61b41c46-1647-5e26-8f08-e6e64266546d",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S06-P05": {
+        "item": "1ab7824d-63c3-5de3-8705-5757f2d7ebd1",
+        "family": "9ada8b60-34c9-5794-a376-625cb412e192",
+        "template": "b31faeef-3f48-5db1-8825-68b3a83c5eee",
+        "version": "14dcf82d-edaa-54e5-9be8-0ef46b8fedf2",
+        "skill": "61b41c46-1647-5e26-8f08-e6e64266546d",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S06-P06": {
+        "item": "1899233c-a560-56fa-8daf-0fbabc4e80a5",
+        "family": "d2d7567d-3786-5fda-a142-d8fc4103d313",
+        "template": "bb856bcb-20f1-58ef-a8bf-b847ac35a1eb",
+        "version": "0cf9fd51-1e31-555d-b341-3993e777f70f",
+        "skill": "61b41c46-1647-5e26-8f08-e6e64266546d",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S07-P01": {
+        "item": "f8dbcf93-e2cf-5485-81e1-fa0909cb63d2",
+        "family": "8f5ef93d-5f43-5d50-89a8-242e1c6151a0",
+        "template": "3ae1739d-3af3-5d52-a812-ca2acc97a0be",
+        "version": "674f5be7-56ab-5d8e-a8f2-ea05eb4b26bb",
+        "skill": "15c5ebf1-c9a2-5f2d-9770-d58522042ce7",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S07-P02": {
+        "item": "e0b0e02d-4af7-5a17-92fa-6db13cd7e009",
+        "family": "d1da29d6-7d59-583f-8ee2-ecb93831f899",
+        "template": "c02ac386-3ece-5656-b787-517c01061411",
+        "version": "77a32537-3c85-541d-96f3-132d95956ecb",
+        "skill": "15c5ebf1-c9a2-5f2d-9770-d58522042ce7",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S07-P03": {
+        "item": "d7b0ad1f-b7cd-5c2f-8ff6-b3c92473a7d2",
+        "family": "c0bfc9ca-8255-538b-8410-753df468bb9d",
+        "template": "e101954f-ea7a-5745-a4e4-3e4226140c46",
+        "version": "601e8c29-9f52-50e9-be4c-1fc47cf8890b",
+        "skill": "15c5ebf1-c9a2-5f2d-9770-d58522042ce7",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S07-P04": {
+        "item": "e8cb1ae0-0581-50ac-a16e-7422fffc82cf",
+        "family": "d577b116-bec5-5f3b-b2d8-c3709aa7b261",
+        "template": "8a29a070-2c9d-5802-804c-0473d1101b95",
+        "version": "580108aa-8c23-5d9d-af79-9ee791f1284f",
+        "skill": "15c5ebf1-c9a2-5f2d-9770-d58522042ce7",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S07-P05": {
+        "item": "787739bc-df6c-52bb-84b8-57b88486e320",
+        "family": "1cb73b3d-82dd-5674-b384-59a65c1a49cd",
+        "template": "2b450db2-9bac-5503-95f8-bc2fe9f893c2",
+        "version": "3af1885c-8348-5ee2-8020-50883648b9ae",
+        "skill": "15c5ebf1-c9a2-5f2d-9770-d58522042ce7",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S07-P06": {
+        "item": "9964b8a9-577b-57e4-bc4f-50ef569338f6",
+        "family": "4cf46eed-f82f-502f-b93f-26f86a80a44d",
+        "template": "728a4268-8113-55e4-aaa9-12e4378f94ff",
+        "version": "f45e9a91-a6bc-5900-82ec-92d660463ef4",
+        "skill": "15c5ebf1-c9a2-5f2d-9770-d58522042ce7",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S08-P01": {
+        "item": "4824d1ca-f04f-5fea-9a1b-9eec49d1f800",
+        "family": "2724b107-2bf3-57e8-ba6d-9becbdb8aff0",
+        "template": "3134733d-7b45-57c9-a97c-e6c756908347",
+        "version": "b4c11173-5817-5808-9791-d77982ee4991",
+        "skill": "ab51c21d-b0d6-5218-b8d4-e1024b3673fd",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S08-P02": {
+        "item": "54782df0-98f4-5810-8b0d-8a8a6c6997da",
+        "family": "724c456d-f0df-5d35-8bb4-d983e1daef14",
+        "template": "bb907851-003d-5f87-a8ea-9178f969e143",
+        "version": "d50a684f-44e9-5df8-b7cc-1f13fa09c1f3",
+        "skill": "ab51c21d-b0d6-5218-b8d4-e1024b3673fd",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S08-P03": {
+        "item": "9c5409aa-5efd-563e-bc4c-a773b2bd84d5",
+        "family": "4d0b92b1-ef96-5612-b51f-e039c775681a",
+        "template": "023218dd-a741-59e0-a012-41db0d027c21",
+        "version": "6a05f746-1168-5234-be4b-fe43ecb34a9d",
+        "skill": "ab51c21d-b0d6-5218-b8d4-e1024b3673fd",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S08-P04": {
+        "item": "1aa9b218-416c-53b2-97f3-b929a18a999b",
+        "family": "2666cb7b-d5f9-5608-b814-e573527a3b2c",
+        "template": "f093dbdf-13fb-5c0e-a896-b42ad3e07f05",
+        "version": "40dc44bb-e52d-5906-9685-091547e18559",
+        "skill": "ab51c21d-b0d6-5218-b8d4-e1024b3673fd",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S08-P05": {
+        "item": "3417c2f3-3a91-5d3c-8add-045b7c358062",
+        "family": "386ca248-8cd1-5759-8b8d-69741a3adf4a",
+        "template": "50df4d05-2fef-5c45-a25e-40513929c5bd",
+        "version": "b48978ac-7a46-5932-af2b-02e7dc861b0c",
+        "skill": "ab51c21d-b0d6-5218-b8d4-e1024b3673fd",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S08-P06": {
+        "item": "d0d8fcfa-8f2e-5b0d-98eb-052ceba52092",
+        "family": "a246c5ff-31be-5dbb-9e20-6bfb22fd8305",
+        "template": "c634339d-2791-5d25-ac50-aa26f72d0eba",
+        "version": "3f4a3d39-5bd5-5070-bc93-d0b6a450afa5",
+        "skill": "ab51c21d-b0d6-5218-b8d4-e1024b3673fd",
+        "purpose": "practice",
+        "form": null
+      },
+      "ALG7-U06-S01-DA": {
+        "item": "d7ba9654-1e81-5002-912c-07e6cdc7f795",
+        "family": "1136c8b2-f228-5580-ae67-8e0eb4e766ea",
+        "template": "b5345e5d-c289-5a30-beb2-d9f0fcaa990e",
+        "version": "fccb1e52-9c1b-51fe-8e09-beddb167a62f",
+        "skill": "9078b3a6-99c3-5ed1-ad14-ace98518f841",
+        "purpose": "diagnostic",
+        "form": "DA"
+      },
+      "ALG7-U06-S02-DA": {
+        "item": "ff4eb306-2d43-5834-b8e0-d6f072bcd4cd",
+        "family": "fee5ef90-aa5d-5177-a715-698a48a8affc",
+        "template": "55b44292-6674-54b5-878a-390af20c3e69",
+        "version": "3f813d3f-4ad9-5a59-8f5a-8f07f8ace7a6",
+        "skill": "9f1d02e1-9f2f-5bbd-b0d1-21fe8c5aaf7a",
+        "purpose": "diagnostic",
+        "form": "DA"
+      },
+      "ALG7-U06-S03-DA": {
+        "item": "0edb36a8-8d8e-5124-b42b-3e2f655b2dc7",
+        "family": "15b06726-888f-554a-8343-97c97ba5ae78",
+        "template": "c38b4189-b2d5-533f-8e61-751bd8cec922",
+        "version": "a2b511f5-a8e4-5449-a08c-6b2a0fe44c1a",
+        "skill": "3cfe9253-2839-5f7b-89d0-d3a9d0a006d4",
+        "purpose": "diagnostic",
+        "form": "DA"
+      },
+      "ALG7-U06-S04-DA": {
+        "item": "bb250083-4615-54dd-a4ca-6b39ca68c0b4",
+        "family": "86668ed3-152b-57cc-b70c-d763d66c7b78",
+        "template": "00063fce-41c7-5428-bdef-15f3103cfe59",
+        "version": "745cdd72-413b-5fd8-90f1-4575508b2002",
+        "skill": "2191fbfe-732a-585f-899d-f31d11e1ae9d",
+        "purpose": "diagnostic",
+        "form": "DA"
+      },
+      "ALG7-U06-S05-DA": {
+        "item": "b797ef21-9c28-5ec6-af11-5262307c645c",
+        "family": "e2c31925-301c-5320-9eb2-a6f90f928daf",
+        "template": "5794cca8-64de-5c95-ac2a-7ecc63788c0b",
+        "version": "e3c1075f-9eb2-5926-ad30-3ac939fde171",
+        "skill": "fe507a4c-c4d2-571f-9215-c228dcc07f42",
+        "purpose": "diagnostic",
+        "form": "DA"
+      },
+      "ALG7-U06-S06-DA": {
+        "item": "9c5ff4b8-374e-50e7-b4f4-5d1a95ef3964",
+        "family": "e25d16ee-38f1-546c-8bc1-c19c1edbead9",
+        "template": "3931dd1b-6eba-5b98-89fd-c9c8e609924d",
+        "version": "6cec38da-49eb-534d-9c78-34c78a102b57",
+        "skill": "61b41c46-1647-5e26-8f08-e6e64266546d",
+        "purpose": "diagnostic",
+        "form": "DA"
+      },
+      "ALG7-U06-S07-DA": {
+        "item": "03767138-88ec-55ca-bad6-e7b3acc60f05",
+        "family": "90457c36-16fe-5534-b5c3-160a7c70d98c",
+        "template": "bb8f3c14-6ffb-5540-af11-d24905b42939",
+        "version": "6cc94221-6738-50df-85c8-54c06c578569",
+        "skill": "15c5ebf1-c9a2-5f2d-9770-d58522042ce7",
+        "purpose": "diagnostic",
+        "form": "DA"
+      },
+      "ALG7-U06-S08-DA": {
+        "item": "482f4bd2-fbe5-53bf-8d97-46def29c2c67",
+        "family": "95cd783a-ad00-5c3b-934c-4e83e5f6255b",
+        "template": "f8954200-14f4-51a9-9340-6195778bf242",
+        "version": "a3eaedc2-d056-5bed-8598-4f5adf3ea2c3",
+        "skill": "ab51c21d-b0d6-5218-b8d4-e1024b3673fd",
+        "purpose": "diagnostic",
+        "form": "DA"
+      },
+      "ALG7-U06-S01-DB": {
+        "item": "fd1555e2-5ef8-574a-ab4d-29c3eb29f3e0",
+        "family": "55461d91-e30f-57b7-852a-259ddeb68a59",
+        "template": "1ab398b1-33cf-581f-bc96-51be67fd23b9",
+        "version": "9c914712-d872-51c5-a97e-b0f61da3a9c5",
+        "skill": "9078b3a6-99c3-5ed1-ad14-ace98518f841",
+        "purpose": "diagnostic",
+        "form": "DB"
+      },
+      "ALG7-U06-S02-DB": {
+        "item": "8c98a066-9c5b-5ad8-8821-ee02755534b6",
+        "family": "6cc4031e-12a6-5d0f-b3d6-a0797432ad30",
+        "template": "38efff23-2898-5427-a709-d1658cedb874",
+        "version": "c80c48b7-529e-5825-8860-8a20d0997434",
+        "skill": "9f1d02e1-9f2f-5bbd-b0d1-21fe8c5aaf7a",
+        "purpose": "diagnostic",
+        "form": "DB"
+      },
+      "ALG7-U06-S03-DB": {
+        "item": "7a00e889-458c-5d2b-906a-b4015d70c5ab",
+        "family": "c6dd006d-5f29-5f72-b24c-92fde772da31",
+        "template": "319feacd-0554-57b4-a4c4-022e6ab8bd4d",
+        "version": "33f46c37-5bd4-53dc-a824-e609b9e36d64",
+        "skill": "3cfe9253-2839-5f7b-89d0-d3a9d0a006d4",
+        "purpose": "diagnostic",
+        "form": "DB"
+      },
+      "ALG7-U06-S04-DB": {
+        "item": "05bb5809-3841-5e84-b7d6-a7f92b0b63ae",
+        "family": "e7420546-e44c-5cd0-96c5-7417b15f787e",
+        "template": "f0658d03-b441-50be-9daa-cc52772a09c8",
+        "version": "7cc92d2e-d07e-5d44-af75-129c331fdf3e",
+        "skill": "2191fbfe-732a-585f-899d-f31d11e1ae9d",
+        "purpose": "diagnostic",
+        "form": "DB"
+      },
+      "ALG7-U06-S05-DB": {
+        "item": "88553a98-0dfb-5957-b132-12ab4544af19",
+        "family": "93ceb2ca-d81e-5403-aec5-858fdc940893",
+        "template": "b54183fd-1751-5a0e-9fc3-bca357d37606",
+        "version": "5d7bd67d-739f-5380-967f-98b5ef66cbb5",
+        "skill": "fe507a4c-c4d2-571f-9215-c228dcc07f42",
+        "purpose": "diagnostic",
+        "form": "DB"
+      },
+      "ALG7-U06-S06-DB": {
+        "item": "dd860702-a09f-502b-aec2-be3696a58a6c",
+        "family": "6a27f1ec-6c52-5436-9c31-11250436a6f3",
+        "template": "a7a348a2-25b1-5350-a368-509d8c60afc3",
+        "version": "634388c5-5297-58f7-99b3-edfef379cbd1",
+        "skill": "61b41c46-1647-5e26-8f08-e6e64266546d",
+        "purpose": "diagnostic",
+        "form": "DB"
+      },
+      "ALG7-U06-S07-DB": {
+        "item": "701a618b-9d73-5e8d-9c56-3597d8c6b841",
+        "family": "ff543099-9312-5ebf-a449-2abae3394c89",
+        "template": "0f20e604-f28f-5c93-b1c6-85bcea78a4be",
+        "version": "99f304d3-88a9-5b97-9c5c-7b49caefca0b",
+        "skill": "15c5ebf1-c9a2-5f2d-9770-d58522042ce7",
+        "purpose": "diagnostic",
+        "form": "DB"
+      },
+      "ALG7-U06-S08-DB": {
+        "item": "417a6089-3b60-5d44-8747-f7c011ae0006",
+        "family": "5d08a5fb-a613-5b06-a80c-c628e02cc538",
+        "template": "8ea367bc-ba0e-5de4-bf60-86a31f904763",
+        "version": "a5732d41-2b99-545d-9fed-21bb927c7f9e",
+        "skill": "ab51c21d-b0d6-5218-b8d4-e1024b3673fd",
+        "purpose": "diagnostic",
+        "form": "DB"
+      }
+    },
+    "materials": {
+      "ALG7-U06-G01": "a478928d-f3e5-5484-a2a7-33aa627d0455",
+      "ALG7-U06-G02": "753bd28f-8f08-54fe-8e8b-6568e71dbe4d",
+      "ALG7-U06-G03": "25a07828-9016-5b4b-92ea-c24f094252d2",
+      "ALG7-U06-G04": "5345c093-92c3-5981-a5bc-33891d2a9443",
+      "ALG7-U06-G05": "05287409-1308-5034-ac16-b71a636f4053",
+      "ALG7-U06-G06": "a9d87396-67d1-510e-bf33-296afd4e7551",
+      "ALG7-U06-G07": "485281b3-a476-5289-9575-4f70b03e8965",
+      "ALG7-U06-G08": "344f6a74-66ff-5fc0-ae4f-24b782a70b7e"
+    }
+  },
+  "sourceScope": "Literal textbook Chapter6 printed142–160; eight sections6.1–6.8 and mixed ex550–557. ProgrammeTheme4 table25r5c0 exact one broad mandatory outcome. Existing Chapter4Theme7 coverage remains separate.",
+  "sourceMapSha256": "ff661ee419f03897136c8916f265900abf555da2af8ee201e24a93d85b5793e6",
+  "candidateFilesSha256": {
+    "chapter6-practice.json": "5016c174489dfacdb47241007e3b2531131c3bc5782d10c22f24a3007f09a990",
+    "chapter6-starting-check.json": "0d8b6360d63ad9dbe62bb0187e45760ec4360aa11cf1c580235a8e0270c8ba7a",
+    "guides-and-worked-tasks.json": "a77572e4625accf250a8655ec0131d0eeb546c730bade9f84470b1042d838f3b"
+  },
+  "itemVersions": [
+    {
+      "code": "ALG7-U06-S01-DA",
+      "itemId": "d7ba9654-1e81-5002-912c-07e6cdc7f795",
+      "versionId": "fccb1e52-9c1b-51fe-8e09-beddb167a62f",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S01-DB",
+      "itemId": "fd1555e2-5ef8-574a-ab4d-29c3eb29f3e0",
+      "versionId": "9c914712-d872-51c5-a97e-b0f61da3a9c5",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S01-P01",
+      "itemId": "5ebe4e3a-23f3-5e48-bc6f-f5443a66cafc",
+      "versionId": "9b2f91d3-0a37-5ccc-8edb-036de134513a",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S01-P02",
+      "itemId": "2ab3b6bb-1b05-5dcf-b2a1-009fe79d834f",
+      "versionId": "b9234671-1a73-57cf-8e80-6fb5e841d972",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S01-P03",
+      "itemId": "5761e9c1-8f1b-50af-978d-449a7cde196b",
+      "versionId": "3d859ff0-0074-571e-ba82-f038ab40b4ac",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S01-P04",
+      "itemId": "eca86e67-d31c-5020-b18d-0a8a5270b16c",
+      "versionId": "202f83bc-9186-5160-b696-08c2134a7ca3",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S01-P05",
+      "itemId": "89cae14b-cc4c-5d61-96f5-bf0501a95dab",
+      "versionId": "cfffcf69-fee6-54a9-a8f6-f9ce70d77f1b",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S01-P06",
+      "itemId": "94283290-6c6c-5fce-a144-17b65f8a54b6",
+      "versionId": "b92cdbb0-632a-5163-9fe6-16453b71f68e",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-DA",
+      "itemId": "ff4eb306-2d43-5834-b8e0-d6f072bcd4cd",
+      "versionId": "3f813d3f-4ad9-5a59-8f5a-8f07f8ace7a6",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S02-DB",
+      "itemId": "8c98a066-9c5b-5ad8-8821-ee02755534b6",
+      "versionId": "c80c48b7-529e-5825-8860-8a20d0997434",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S02-P01",
+      "itemId": "1bd69c4f-2f1c-557e-a9c9-911d2fbd755c",
+      "versionId": "db73a5cb-9d98-56e4-906f-ce9cf1030164",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-P02",
+      "itemId": "bae6642d-6564-5424-9fea-dcc7a6b11213",
+      "versionId": "9a53958e-3103-5500-a46a-8b869d13a73f",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-P03",
+      "itemId": "df19b7a4-cdab-588d-b1a0-12094934e549",
+      "versionId": "0f8f6fd2-a2aa-5e8b-9262-d2a368e9d650",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-P04",
+      "itemId": "1e5290b6-1f7f-50ef-926a-12a485f3967b",
+      "versionId": "ba5dc359-7ec7-5bbb-b703-da2c3f31e9c0",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-P05",
+      "itemId": "baf86f40-916c-51fa-9bfe-08b6c746a5ca",
+      "versionId": "4e55b34b-d836-5f70-816f-23d566db127d",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-P06",
+      "itemId": "3d1c9162-576f-5e90-afc0-f2a753e12f2a",
+      "versionId": "7cfd36a5-21f7-56f2-a442-36bf68a0e384",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-DA",
+      "itemId": "0edb36a8-8d8e-5124-b42b-3e2f655b2dc7",
+      "versionId": "a2b511f5-a8e4-5449-a08c-6b2a0fe44c1a",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S03-DB",
+      "itemId": "7a00e889-458c-5d2b-906a-b4015d70c5ab",
+      "versionId": "33f46c37-5bd4-53dc-a824-e609b9e36d64",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S03-P01",
+      "itemId": "1a3a050a-73f1-54a9-9261-d0cde322b46a",
+      "versionId": "a34ae122-586f-5d13-a21f-d7dfcc20147c",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-P02",
+      "itemId": "c018f2a3-199c-5fb9-a632-09be1d3c02dd",
+      "versionId": "660109ba-b802-5d01-924f-c4009aeaacd2",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-P03",
+      "itemId": "5d253e7e-e926-52b3-904a-de2852b715e9",
+      "versionId": "0866c6ae-9f35-5ade-9077-5d4467c87dd0",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-P04",
+      "itemId": "4c8bf7d4-151e-5863-9fd8-33e05a5a2df6",
+      "versionId": "9eddd8f7-774e-539c-a606-50194a1c5d6a",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-P05",
+      "itemId": "10e6d32a-a59e-51ca-9eaa-47ee0bc49c62",
+      "versionId": "49037a12-e7e2-5c70-bf35-fa02f88e507c",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-P06",
+      "itemId": "cb39afff-4aa6-5240-83a9-19f80a90ffbe",
+      "versionId": "c973efac-3b5a-5325-8a59-658de7d9e75f",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-DA",
+      "itemId": "bb250083-4615-54dd-a4ca-6b39ca68c0b4",
+      "versionId": "745cdd72-413b-5fd8-90f1-4575508b2002",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S04-DB",
+      "itemId": "05bb5809-3841-5e84-b7d6-a7f92b0b63ae",
+      "versionId": "7cc92d2e-d07e-5d44-af75-129c331fdf3e",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S04-P01",
+      "itemId": "40224588-3ce8-5965-8e4e-c71415e4dc71",
+      "versionId": "aa1ca21e-7b46-5b62-b72d-bb69bc8837a6",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-P02",
+      "itemId": "2629df95-0113-5eca-8771-4a7d1b59a662",
+      "versionId": "2fc83ab8-793b-528f-a4fc-77f5880e6bb3",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-P03",
+      "itemId": "0f1d19f5-5085-595c-9240-0c0d5d6b935a",
+      "versionId": "142990d2-883f-5033-ac16-3ca250b53cf7",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-P04",
+      "itemId": "656eab8c-326d-5077-8d4e-e28775f638aa",
+      "versionId": "abf37eba-ac2f-5c62-a9fb-7380a59cfdfc",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-P05",
+      "itemId": "56d3a095-ee12-5382-b9ac-e2e1b9965bf8",
+      "versionId": "4664a107-5d61-55f3-b511-f5466e11e358",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-P06",
+      "itemId": "9152464c-4e4c-5172-a74b-b3da8255029a",
+      "versionId": "660a39fc-2d0c-59aa-91e1-24c497a7cbc3",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-DA",
+      "itemId": "b797ef21-9c28-5ec6-af11-5262307c645c",
+      "versionId": "e3c1075f-9eb2-5926-ad30-3ac939fde171",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S05-DB",
+      "itemId": "88553a98-0dfb-5957-b132-12ab4544af19",
+      "versionId": "5d7bd67d-739f-5380-967f-98b5ef66cbb5",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S05-P01",
+      "itemId": "fd1239f2-6985-5183-9bde-ec1d1fa41de8",
+      "versionId": "4a50289b-e619-50ff-8de9-29a3ef2345a8",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-P02",
+      "itemId": "8bd0d01a-33ed-5535-a807-0570fb545106",
+      "versionId": "8978c019-ef8e-57a2-b18d-e12102ac14b6",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-P03",
+      "itemId": "e79c975e-ad68-5705-9bf4-4171f755b662",
+      "versionId": "4790a556-20be-5699-b143-8faa7e7a0d03",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-P04",
+      "itemId": "595220a1-a28c-5f95-8679-e79a1a2f0868",
+      "versionId": "c0d183e7-4c72-51e7-a83f-d339885f650a",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-P05",
+      "itemId": "bb38ee9f-18dc-5d88-8a74-b86e7af96847",
+      "versionId": "945b0328-9d0b-584a-911f-2ea94b250cdd",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-P06",
+      "itemId": "6393848e-9817-5f64-87ea-f47e15893fe8",
+      "versionId": "14a2607b-5105-5911-9143-e48f7f9798a7",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-DA",
+      "itemId": "9c5ff4b8-374e-50e7-b4f4-5d1a95ef3964",
+      "versionId": "6cec38da-49eb-534d-9c78-34c78a102b57",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S06-DB",
+      "itemId": "dd860702-a09f-502b-aec2-be3696a58a6c",
+      "versionId": "634388c5-5297-58f7-99b3-edfef379cbd1",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S06-P01",
+      "itemId": "26c67e78-334e-54d1-bbdc-482b81638bdd",
+      "versionId": "b9da1bae-cb60-5b20-ac91-8e4fe3d508c5",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-P02",
+      "itemId": "ec9235cc-6c29-5f34-9f4c-0ad663db7872",
+      "versionId": "f5d782ea-ee68-5e23-af30-f9a78643a217",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-P03",
+      "itemId": "f470bd59-c478-59fd-a3f1-e1f16a5535ba",
+      "versionId": "4fa21ab3-8ad5-5f2c-94f0-f6bc04a04d0d",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-P04",
+      "itemId": "2a7ba9fb-84a1-547c-9e5e-16b82485f312",
+      "versionId": "4384ac1d-f0e5-59cd-bdc7-f49a4fd0d557",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-P05",
+      "itemId": "1ab7824d-63c3-5de3-8705-5757f2d7ebd1",
+      "versionId": "14dcf82d-edaa-54e5-9be8-0ef46b8fedf2",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-P06",
+      "itemId": "1899233c-a560-56fa-8daf-0fbabc4e80a5",
+      "versionId": "0cf9fd51-1e31-555d-b341-3993e777f70f",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-DA",
+      "itemId": "03767138-88ec-55ca-bad6-e7b3acc60f05",
+      "versionId": "6cc94221-6738-50df-85c8-54c06c578569",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S07-DB",
+      "itemId": "701a618b-9d73-5e8d-9c56-3597d8c6b841",
+      "versionId": "99f304d3-88a9-5b97-9c5c-7b49caefca0b",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S07-P01",
+      "itemId": "f8dbcf93-e2cf-5485-81e1-fa0909cb63d2",
+      "versionId": "674f5be7-56ab-5d8e-a8f2-ea05eb4b26bb",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-P02",
+      "itemId": "e0b0e02d-4af7-5a17-92fa-6db13cd7e009",
+      "versionId": "77a32537-3c85-541d-96f3-132d95956ecb",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-P03",
+      "itemId": "d7b0ad1f-b7cd-5c2f-8ff6-b3c92473a7d2",
+      "versionId": "601e8c29-9f52-50e9-be4c-1fc47cf8890b",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-P04",
+      "itemId": "e8cb1ae0-0581-50ac-a16e-7422fffc82cf",
+      "versionId": "580108aa-8c23-5d9d-af79-9ee791f1284f",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-P05",
+      "itemId": "787739bc-df6c-52bb-84b8-57b88486e320",
+      "versionId": "3af1885c-8348-5ee2-8020-50883648b9ae",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-P06",
+      "itemId": "9964b8a9-577b-57e4-bc4f-50ef569338f6",
+      "versionId": "f45e9a91-a6bc-5900-82ec-92d660463ef4",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-DA",
+      "itemId": "482f4bd2-fbe5-53bf-8d97-46def29c2c67",
+      "versionId": "a3eaedc2-d056-5bed-8598-4f5adf3ea2c3",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S08-DB",
+      "itemId": "417a6089-3b60-5d44-8747-f7c011ae0006",
+      "versionId": "a5732d41-2b99-545d-9fed-21bb927c7f9e",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S08-P01",
+      "itemId": "4824d1ca-f04f-5fea-9a1b-9eec49d1f800",
+      "versionId": "b4c11173-5817-5808-9791-d77982ee4991",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-P02",
+      "itemId": "54782df0-98f4-5810-8b0d-8a8a6c6997da",
+      "versionId": "d50a684f-44e9-5df8-b7cc-1f13fa09c1f3",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-P03",
+      "itemId": "9c5409aa-5efd-563e-bc4c-a773b2bd84d5",
+      "versionId": "6a05f746-1168-5234-be4b-fe43ecb34a9d",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-P04",
+      "itemId": "1aa9b218-416c-53b2-97f3-b929a18a999b",
+      "versionId": "40dc44bb-e52d-5906-9685-091547e18559",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-P05",
+      "itemId": "3417c2f3-3a91-5d3c-8add-045b7c358062",
+      "versionId": "b48978ac-7a46-5932-af2b-02e7dc861b0c",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-P06",
+      "itemId": "d0d8fcfa-8f2e-5b0d-98eb-052ceba52092",
+      "versionId": "3f4a3d39-5bd5-5070-bc93-d0b6a450afa5",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    }
+  ],
+  "registrationSha256": "ea669445f40e9b4dd9caf37d0a8bf9b6e0641744d9ae8bf58b19f48235e45e14",
+  "configurationProposalSha256": "c5a4e7d516c6782f6802a9b6448656b0d392245d92718d3fb92f7e355a64088a",
+  "ownedLocalManifestSha256": "d6998632598910840938a1d2a6a67ff307213c1dbf0744ef3a2b4c24d2480a24",
+  "ownedLocalRegistrationSha256": "8f6c3cdc56c149da49904d1051bed2c715b55de41aec72f9a90d31e79e7a1a9f",
+  "ownedLocalConfigurationSha256": "fc4424d20eccca57b7e8e1fe28b54c05832b80a75c848c33e4cb542fd9ac8613",
+  "assetFiles": [],
+  "baseBrowserProof": {
+    "baseSourceCommit": "1b72ed837a01b1923640aebe3e524c71095830c2",
+    "buildId": "25e7306bf9d71afea2307d2e7a50a614748887c3fc148639bd468af11ac7690c",
+    "assetManifestSha256": "b3eeee3bba7eab201c0e77bf1a323ea5ae11a67de5c369b0925ed35bebb5df79",
+    "browserSourceFilesSha256": {
+      "web/unit-guides.mjs": "4fbb5377593348d6f32480f7b72954ffe2bc4724e3fcd720b0a68d56ee15d02d",
+      "web/learning-stimulus.mjs": "2c843af3ddf9578dbd1e0fc1be213c5fdc0e67d4edcf9200477be3b67f6b6cbe",
+      "web/components.css": "896f44f0242d534f7d95894edb668f736156896dcb081b3a718ab9ba8314164b",
+      "web/course-workspace.css": "8838b94cd16513f955a3f50fd453699af682001c25f22de55acb9a97b95b089e",
+      "web/written-work.css": "c1a980027b6efed1c96a7af9965b6ee009de1e33ea8b03bc8632d2cd23f71c1a"
+    }
+  },
+  "publicationEvidenceSha256": {
+    "current-bank-proof.json": "35d8094a83d37933bf7f6041cdf9357895c9c2e24c87b481d314c0d6f5e92ce8",
+    "production/preflight.json": "0c6e1d84ce35b646b29489f90cacdd41e175e66726ae485991e2172af5ea89a7",
+    "production/preflight-readback.json": "3118b1468f0ce1e5e42419fb810039b826b4a5083108fdf8580c05c921261b63",
+    "official-currency-20261203.json": "f5036ca9e9f802bd3222c2fa81c66c946f6f9d48789e21170aabcea1bf1c18ba",
+    "local-production-equivalence.json": "25b92d4d97ac1af5477c0b9d91a8fab77dbde99769533cf7ea832f7b925cf97a",
+    "production/compile_publication.py": "ad685e14f1deac495bf23bc04ccea344053d3a2a6b2dbefd8c7fce4076256c10",
+    "production/fingerprint_qa.py": "a27f347f7cbff7b18761254dc5194062799e8bbb5f5f1c5421443e9fe606b39d",
+    "production/evaluate_fingerprint_matched_private_packet.mjs": "aa7a2dc43d9d6bb76e1222b228f417191625291dcbc80cb9f7d8670afd8f2ff1",
+    "production/compiler-preparation-audit.json": "e6467b8053dd512d92a9d7b88a96a30b4b3f09945a27edeb37d9e2ac7acdedf7"
+  },
+  "preservation": {
+    "earlierPilotReleases": 5,
+    "unchangedPriorQuestionVersions": 332,
+    "applicationTables": 152,
+    "existingLearnerSessions": 37,
+    "existingLearnerAnswers": 332,
+    "learnerReset": false,
+    "runtimeDeployments": 0,
+    "schemaChanges": 0,
+    "browserChanges": 0,
+    "automaticallyCreatedTeacherAssignments": 0
+  },
+  "freshOfficialAppendicesUnchanged": true,
+  "newIndependentReasoningQualification": 0,
+  "formEquivalenceClaimed": false,
+  "recordings": "deferred",
+  "ownerBankAcceptance": false,
+  "individualManualReviewWaived": false,
+  "specialistExposureReviewDeferredByOwner": false,
+  "independentSmeApproved": false,
+  "specialistExposureReviewPassed": false,
+  "materialsAndLearningContractAccepted": false,
+  "productionApproval": false,
+  "published": false,
+  "productionWrites": false,
+  "currentProductionQaPassed": false,
+  "sourceDeliveryPassed": false,
+  "pushPrMergeOrHostedActions": false,
+  "productionBrowserQa": "not run (paused by owner)",
+  "affectedProductionQa": "none",
+  "requiredOwnerDecision": "Accept this exact 64-version bank, eight guides, eight optional teacher document-work definitions and learning-only model; use the bounded MVP individual manual-review waiver and explicitly defer independent human specialist/exposure review; authorize normal reviewed source release and guarded production publication. This does not claim SME validation, unseen/equivalent-form qualification or complete independent symbolic mastery.",
+  "manifestSha256": "1b370923d27719bd1a9bc23572ba6cb52a840fd9c40505edc63586b4c1b6bbfe"
+}

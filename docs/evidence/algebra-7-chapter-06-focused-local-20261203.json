@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter6-focused-local-evidence-v1",
+  "date": "2026-12-03",
+  "timezone": "Asia/Yerevan",
+  "verifiedAt": "2026-12-02T20:31:59.175884+00:00",
+  "status": "focused owned-local check passed; not published",
+  "baseRuntimeSourceCommit": "1b72ed837a01b1923640aebe3e524c71095830c2",
+  "localCompilerFilesSha256": {
+    "scripts/content/prepare-algebra-7-chapter-06-curriculum.py": "8f8b4bc1b96de668560e3744b7a914e344be240dc40b0f652d958a160c935cb9",
+    "scripts/content/prepare-algebra-7-chapter-06-configuration.py": "74768d72491c8c564353f37ffbfaf83f9252dec11ce3e718dadcc4edb8e7f856"
+  },
+  "scope": "New Chapter6 through owned PostgreSQL/Auth/PostgREST and39 hash-matched compiled services. Native browser replays actual returned guide/Practice DTOs using unchanged renderers/CSS. No production sign-in or broad platform/writing journey.",
+  "qa": {
+    "newItems": 64,
+    "exactNumberGradingCases": 36,
+    "singleChoiceOptionCases": 112,
+    "actualSqlMaterialPasses": 8,
+    "warningCounts": {
+      "misconception_mapping_missing": 64
+    },
+    "warningMeaning": "Current policy records missing misconception mappings as review notes; no automatic misconception diagnosis is claimed."
+  },
+  "learnerTeacher": {
+    "sameExistingClassDiscoversSixUnits": true,
+    "startingAnswered": 8,
+    "startingCorrect": 0,
+    "completionUnlocksAtAnyScore": true,
+    "guidesReturned": 8,
+    "genericPracticeSelectsFirstReleasedSkill": true,
+    "sameSessionResumes": true,
+    "practiceAnswers": 1,
+    "requestedHintRecorded": true,
+    "teacherAttempts": 9,
+    "foreignSchoolRefused": true,
+    "oldChapter1OpenSessionUnchanged": true,
+    "newChapterSessions": 2,
+    "newChapterAnswers": 9,
+    "oldChapterSetupAnswers": 1,
+    "secondStartingFormCompletedThroughApi": false,
+    "secondFormScope": "Both forms structurally checked:8 distinct skills per form, disjoint item IDs. One actual form completed; no unseen/equivalence qualification."
+  },
+  "preservation": {
+    "tablesCompared": 152,
+    "oldRowChangesBeforeActivity": 0,
+    "ownedLearnerGenerationFenceExceptionsDuringActivity": 1,
+    "classAssignmentEnrollmentRowsExact": true,
+    "fivePriorChapterRowsPreserved": true,
+    "teacherAssignmentsCreated": 0
+  },
+  "native": {
+    "passed": true,
+    "allEightActualGuideDtosOpened": true,
+    "actualServedPracticePromptRendered": true,
+    "newCharts": 0,
+    "cases": [
+      {
+        "width": 390,
+        "baseTextScale": 2
+      },
+      {
+        "width": 1280,
+        "baseTextScale": 1
+      }
+    ],
+    "browserErrors": 0,
+    "productionNetworkRequests": 0,
+    "additionalAnswers": 0,
+    "method": "Native Chromium with unchanged actual guide/text renderers and CSS; exact recorded owned-backend guide/Practice DTO replay. Not a signed-in full-page browser journey.",
+    "limits": [
+      "200% base text size, not browser zoom",
+      "Chromium only; no Safari or real devices"
+    ]
+  },
+  "reuse": {
+    "earlierQuestionQaJudgments": 332,
+    "oldItemsRegraded": 0,
+    "services": 39,
+    "newCompilation": false,
+    "existingRuntimeBuild": "dedd5829-51f9-5fc1-a9ca-c109218d644a",
+    "referenceHintScoringRecoveryAndSelectionUnchanged": true,
+    "newCoreSchemaOrEdgeDeployment": false
+  },
+  "governance": {
+    "localOnlyRegistration": true,
+    "externalOwnedFixtureSessionMarkerRequired": true,
+    "defaultCompilerRefusesPendingProductionFreshness": true,
+    "currentProductionHistoryFreshness": "pending before deployment",
+    "ordinaryQaApprovalExercisedInOwnedFixtureOnly": true,
+    "localSyntheticApprovedModelInsertedOnce": true,
+    "noExistingModelPromotedOrEdited": true,
+    "masteryReviewConfigured": false
+  },
+  "ownedCleanupPassed": true,
+  "independentPlanAndReceiptReviewPassed": true,
+  "evidenceFilesSha256": {
+    "independent-review.json": "5dc890ae27eb824a5c07f2c5799b2a272fb45195b438afb365f1c734f37afcaa",
+    "independent-material-review.json": "50781ec47697823d7ac70f422a1b29fab100b529e0b13bb4a13536fc7815d5a7",
+    "whole-bank-semantic-review.json": "81397990726bf5ebd278908777dc45cb956f3c22beccf7f5192640989f3df527",
+    "compiler-review.json": "932c0a078741fbc9a1b806cbe662f1436230d7837968d3dd2045e08ac26614f0",
+    "independent-local-plan-review.json": "9be040fdc88a3abb8e95aba5b6e95eb76512b92f1e2b8702a3be4dc1688bade4",
+    "model-metadata-reuse.json": "07ffa84cd13f08ee04761af59fdfb15884a827a171f43d6b8b60298f5635be46",
+    "local-integration-input-freeze.json": "3f380e4d682d903139943dcc9ca3c46a1d83be91795cf93c9a515a19edc57c11",
+    "integration/integration-inputs.json": "cb0c64da4a4d705a7494b4f55d9efbe6836de443028d0036567a9e89f6168e17",
+    "integration/qa-results.json": "0ed65ae568aacefb046d68cd4540222c756992d0a6c42cff4dd3d557c129ea91",
+    "integration/sql-verification.json": "8d0b0c501ba019b19e5a839c9e4671decce7a8c71d54abdd7a31645043bef5a5",
+    "integration/journey-result.json": "4db3edcb9046624b0781c6c05d11213a605c3b18c9da683625d09394b9070f5a",
+    "integration/native-recorded-content.json": "3b3d54d8491f1ae374c1888559ea7a817cdb8e9c91d3da1decc7f6aff4a7f3ce",
+    "integration/execution-result.json": "0704d73442a7bc6e96c553e134abb38db6c09828bd7a7bc8a84509bbcffacf7d",
+    "integration/source-reuse-proof.json": "d4bcba92d54c866e681d509c0d62b2ef0fa73b0c7ad69dd86fc0c6b4c7bf2489",
+    "integration/reference-reuse-proof.json": "ca73706955db7698ca6374a202d530498855e93603123f8a2f9bf47f6a16c7a5",
+    "integration/owned-cleanup-independent.json": "f876bccf9277c390e1640fe214f5e6fe4b0640e867fa2461e0ea7bfe10644929"
+  },
+  "productionTouched": false,
+  "productionApproval": false,
+  "ownerBankAcceptance": false,
+  "individualManualReviewWaived": false,
+  "independentHumanSmeApproved": false,
+  "productionBrowserQa": "not run (paused by owner)",
+  "affectedProductionQa": "none; existing designated fixtures/selectors and shared runtime/browser sources unchanged",
+  "recordings": "deferred"
+}
