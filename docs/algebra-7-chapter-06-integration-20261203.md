@@ -1,5 +1,7 @@
 # Algebra 7 Chapter 6 — focused owned-local integration
 
+> Historical prepublication evidence. For the current live state, see the [publication record](algebra-7-chapter-06-publication-20261203.md).
+
 3 December 2026, Asia/Yerevan. **The focused local learner–teacher check passed. Chapter 6 is not published.** [Exact local manifest](content/algebra-7-chapter-06-local-manifest-20261203.json) · [Sanitized verification evidence](evidence/algebra-7-chapter-06-focused-local-20261203.json) · [Source/content preparation](algebra-7-chapter-06-preparation-20261202.md).
 
 ## Content and governed scope

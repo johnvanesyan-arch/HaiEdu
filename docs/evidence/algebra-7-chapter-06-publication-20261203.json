@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter6-live-publication-evidence-v1",
+  "date": "2026-12-03",
+  "timezone": "Asia/Yerevan",
+  "published": true,
+  "publicationCompletedAt": "2026-12-02T22:08:12.840254+00:00",
+  "manifestSha256": "1b370923d27719bd1a9bc23572ba6cb52a840fd9c40505edc63586b4c1b6bbfe",
+  "sourcePr": {
+    "number": 567,
+    "url": "https://github.com/johnvanesyan-arch/HaiEdu/pull/567",
+    "reviewedHead": "7f70cea7b553fd8fa5629574484a74ea38159487",
+    "mergedCommit": "714be31ba526f508b9347a1fa04770e0ee09ac8b",
+    "reviewedTreePreserved": true
+  },
+  "sourceCi": {
+    "reviewedHead": {
+      "passed": true,
+      "commit": "7f70cea7b553fd8fa5629574484a74ea38159487",
+      "runId": 46969994855,
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/46969994855",
+      "verifiedAt": "2026-12-02T21:26:15.231Z",
+      "jobs": [
+        {
+          "id": 143781614420,
+          "name": "phase3-postgres-17",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143781614863,
+          "name": "institutional-concurrency",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143781614953,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143781615055,
+          "name": "role-layout-browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143796752169,
+          "name": "Platform release checks",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "mergedMain": {
+      "passed": true,
+      "commit": "714be31ba526f508b9347a1fa04770e0ee09ac8b",
+      "runId": 46974404105,
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/46974404105",
+      "verifiedAt": "2026-12-02T21:51:23.246Z",
+      "jobs": [
+        {
+          "id": 143797719001,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143797719580,
+          "name": "institutional-concurrency",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143797719819,
+          "name": "phase3-postgres-17",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143797720099,
+          "name": "role-layout-browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143813659081,
+          "name": "Platform release checks",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  },
+  "publicSourceVerification": {
+    "passed": true,
+    "sourceCommit": "714be31ba526f508b9347a1fa04770e0ee09ac8b",
+    "addresses": 3,
+    "boundedStaticGets": 12,
+    "browserBuild": "25e7306bf9d71afea2307d2e7a50a614748887c3fc148639bd468af11ac7690c",
+    "browserPayloadUnchanged": true,
+    "newReportingRegistration": false,
+    "manualPromotionExecuted": false,
+    "initialAliasDelayResolved": true
+  },
+  "currentNewContentQa": {
+    "passed": true,
+    "inputKind": "production-fingerprint-matched-private-packet",
+    "approvedImmutableVersions": 64,
+    "numericKeys": 36,
+    "singleChoiceQuestions": 28,
+    "choiceOptionCases": 112,
+    "guides": 8,
+    "sourceAndSqlImplementationsMatch": true,
+    "productionContentExported": false,
+    "dependencyLinkSetupFailureRetained": true,
+    "broadExtraLocalSuiteRun": false
+  },
+  "rollbackRehearsal": {
+    "passed": true,
+    "independentDraftStateRestorationPassed": true,
+    "qaRecordsRetained": 64,
+    "oldApplicationTablesPreserved": 152
+  },
+  "committedPublication": {
+    "passed": true,
+    "capturedAt": "2026-12-02T22:06:07.127Z",
+    "items": 64,
+    "guides": 8,
+    "manifestSha256": "1b370923d27719bd1a9bc23572ba6cb52a840fd9c40505edc63586b4c1b6bbfe",
+    "configuredModes": [
+      "diagnostic",
+      "practice"
+    ],
+    "newRuntimeBuilds": 0,
+    "specialistReview": "pending",
+    "chapter1ReleaseStatus": "pilot",
+    "chapter6ReleaseStatus": "pilot",
+    "masteryReviewConfigured": false,
+    "teacherTasksCreatedByPublication": 0
+  },
+  "independentActualReadback": {
+    "passed": true,
+    "forms": [
+      {
+        "id": "b114a45a-6382-5ab2-bac3-a59762a2e478",
+        "items": 8,
+        "status": "active",
+        "distinctSkills": 8
+      },
+      {
+        "id": "df2ad17c-6b73-5cfe-a13b-908fa38ce794",
+        "items": 8,
+        "status": "active",
+        "distinctSkills": 8
+      }
+    ],
+    "capturedAt": "2026-12-02T22:06:50.29425+00:00",
+    "approvedGuides": 8,
+    "learnerAnswers": 332,
+    "configuredModes": [
+      "diagnostic",
+      "practice"
+    ],
+    "learnerSessions": 37,
+    "applicationTables": 152,
+    "contentReviewRows": 64,
+    "immutableVersions": 64,
+    "liveAlgebraPilots": 6,
+    "currentQaRowsPassed": 64,
+    "humanSpecialistGate": "pending",
+    "priorPilotsPreserved": 5,
+    "runtimeBindingStatus": "active",
+    "chapter6ReleaseStatus": "pilot",
+    "newReleaseLearnerSessions": 0,
+    "publishedApprovedVersion1Items": 64
+  },
+  "optionalTeacherWork": "Eight import-ready private PDF/DOCX feedback definitions; no precreated published or automatically assignable teacher tasks.",
+  "authority": {
+    "exactOwnerBankMaterialsModelAndProductionAcceptance": true,
+    "boundedMvpIndividualManualReviewWaived": true,
+    "specialistExposureReviewDeferredByOwner": true,
+    "independentHumanSmeApproved": false,
+    "specialistExposureValidationPassed": false
+  },
+  "scopeLimits": {
+    "oneLiteralProgrammeOutcome": true,
+    "startingCompletionUnlocksAtAnyScore": true,
+    "passMark": null,
+    "practiceMaximum": 8,
+    "masteryReview": "unconfigured",
+    "recordings": "deferred",
+    "independentUnseenQualification": false,
+    "equivalentFormQualification": false,
+    "completeIndependentSymbolicMasteryClaimed": false
+  },
+  "noLearnerResetSchemaEdgeRuntimeOrBrowserChange": true,
+  "noRealTeacherTaskAccountClassEnrollmentSessionOrSubmissionCreated": true,
+  "productionBrowserQa": "not run (paused by owner)",
+  "affectedProductionQa": "none",
+  "documentationDelivery": "Separate record PR and its exact-head/main CI/public-source/Notion closure pending at this checkpoint",
+  "privateEvidenceFileSha256": {
+    "owner-publication-acceptance.json": "952ed161a09e7086b3bca94602d0d9bc67ee4756ea4560a3cbc7489581a502bd",
+    "production-qa-input.json": "ce2bf40619509df29cb2683a4f4de570e20b5b9ca84725ab2e65395fab0d4064",
+    "production-qa-results.json": "09d28d49418097ea012f3692ec675a2785bc19b33f3659c6c51ea5b042d90e4b",
+    "current-fingerprint-proof.json": "2233844507f264bc86fb0107814da3270a10030bc8f7d26c01d1a92983ccd690",
+    "fingerprint-execution-binding.json": "ff3464ee659a61aa7c7c82aca517ba5fba6a71b6c9ec952b26ee5ffe97637e7c",
+    "source-reviewed-ci.json": "5190897322f46cf8e490a1228c46ee46180fb1dcdf2275303bda7451a7b2a019",
+    "source-main-ci.json": "35c01eaf427f381d13ac659f107e2651334eb11f10b47d1baed0a7f50c64afb9",
+    "source-tree-equivalence.json": "44fefa760235061bfdf768c244c69a692094666be5f3e23311df700d5ea284b6",
+    "source-static-delivery.json": "8695e285fcbf4ee50296f5035a278d29feb1d5076476606093ef5cd36cca51c6",
+    "source-delivery-proof.json": "cd0e1bad52513d6c90169c20b2091cccbcedb50c3d2f29e12cf7362b37c5f357",
+    "rollback-independent-readback.json": "e5ac8b4231aab9a731b70b67a9608e36890228d0288feb97211f175fdba08688",
+    "bounded-publication-readback.json": "e6a5c05844787c9aad8fc7687b032ed01d92cb5a66dd16f10955f81c992da8ae",
+    "independent-publication-readback.json": "0e00ae3e5177d3d2716216ca70cafbafdccdae9383b2769ed9d7e2b2d95aae38",
+    "execution-journal.json": "f082fda6192a742bce67d055baeda7066ee355be43c766582df2e5f17e0f50ad",
+    "execution/070-activate-rollback.sql.json": "2e68377b20c4c9ea243cbf1e239685d60b6cc3a748dda14b220e0502c5ff7aee",
+    "execution/071-activate-commit.sql.json": "e0923003445d7dcfdbcc1d5f98223f2f181811c3d6f0e3865ad185de88b0e045"
+  }
+}

@@ -1,0 +1,27 @@
+# Algebra 7 Chapter 6 — published learning pilot
+
+3 December 2026, Asia/Yerevan. **Chapter 6 is live and independently read back.** [Sanitized publication evidence](evidence/algebra-7-chapter-06-publication-20261203.json) · [Exact accepted manifest](content/algebra-7-chapter-06-publication-manifest-20261203.json) · [Owner acceptance](evidence/algebra-7-chapter-06-owner-acceptance-20261203.json) · [Source alignment](content/algebra-7-chapter-06-source-map-20261202.json).
+
+## Published behavior
+
+«Կրճատ բազմապատկման բանաձևեր» adds eight Armenian guides, 48 Practice questions and two active eight-question familiar starting forms. The bank contains 64 immutable approved versions, with 36 numeric-answer and 28 single-choice questions. Completing the starting assessment opens guides and Practice at any score; there is no pass mark. Practice retains the released help/scoring/recovery/selection settings and maximum of eight questions. Only Diagnostic and Practice are configured. Mastery and Chapter Review remain unavailable, and recordings remain deferred.
+
+The scope follows eight literal textbook lessons on printed pages 142–160 and one broad mandatory programme Theme 4 outcome. Eight teaching skills do not become eight official outcomes. Current official programme/subject-standard appendix bytes match the reviewed sources. Scalar/choice results support learning and do not certify complete independent symbolic derivation, the entire outcome, unseen-question qualification or equivalent forms. Three confirmed textbook misprints are avoided.
+
+Eight optional PDF/DOCX teacher-work definitions remain import-ready in the private packet. They are not precreated published teacher tasks or automatically assignable tasks. A teacher can create optional feedback work through the existing authorized route. Publication created no real teacher assignment, account, class, enrollment, learner session or submission.
+
+## Verification and preservation
+
+The retained focused owned-local learner–teacher run covers starting completion → eight guides → generic Practice/resume → saved progress → selected-class teacher visibility, with foreign-school refusal and earlier-session preservation. Actual guide/Practice data replay passed phone/doubled-text and desktop checks. That evidence remains local; no fresh signed-in production journey is claimed.
+
+Fresh production fingerprints match all 64 new item/family bundles and eight guide rows against the accepted private inputs. All 36 SQL numeric keys and four SQL helper implementations match the qualified references. Current QA/core grading passes all 64 versions, 112 choice-option cases and eight SQL guide checks. The first local evaluator attempt had a missing dependency link; it was retained and fixed using existing dependencies after package-lock equality, then the focused evaluator passed. No protected production question/key export or broad extra local suite was used.
+
+The normal content-approval service recorded 64 version-specific content approvals under the exact bounded MVP individual manual-review waiver. The full activation first passed inside a rolled-back transaction; a separate readback confirmed the draft/inactive state was restored. The same reviewed activation then committed. Both transactions guarded all 152 pre-existing public/private application tables. The five earlier pilots and 332 earlier question versions are preserved. Existing 37 sessions and 332 answers are unchanged; there are zero new-release learner sessions. Independent readback confirms six live Algebra pilots, 64 approved published version-1 items, 64 current QA records, 64 content reviews, eight approved guides, two active eight-skill forms and exactly two Diagnostic/Practice bindings.
+
+No existing model was edited, no learner data was reset, and no schema, Edge Function, runtime or browser code changed. The new accepted model was inserted once and bound to the already verified runtime. The empty Mastery placeholder remains unbound. The human specialist/exposure gate remains pending under explicit owner deferral; individual manual review and independent human SME validation are not claimed.
+
+## Source delivery
+
+[PR567](https://github.com/johnvanesyan-arch/HaiEdu/pull/567) merged as `714be31ba526f508b9347a1fa04770e0ee09ac8b`, preserving the exact reviewed tree. All five [reviewed-head CI jobs](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/46969994855) and all five [merged-main CI jobs](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/46974404105) pass. All three public addresses serve that merged source, with unchanged browser build `25e7306bf9d71afea2307d2e7a50a614748887c3fc148639bd468af11ac7690c`. Twelve bounded static GETs verify the source/manifest/app payload; earlier unchanged browser/static evidence is retained. The initial 15-minute alias delay resolved automatically after CI; no manual promotion or setting change was performed. No new reporting-build registration or reminder reset was needed.
+
+Production QA not run (paused by owner). **Affected production QA: none**; existing fixtures, selectors, browser code and runtime dependencies are unchanged. Owner usability acceptance: not given. This separate documentation record's exact-head/main CI, coordinated merge, final public-source readback and source-verified Notion closure are tracked separately from the already completed content publication.

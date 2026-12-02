@@ -1,5 +1,7 @@
 # Algebra 7 Chapter 6 — publication review
 
+> Historical prepublication evidence. For the current live state, see the [publication record](algebra-7-chapter-06-publication-20261203.md).
+
 3 December 2026, Asia/Yerevan. **The owner has accepted the exact publication package. Chapter 6 is not live.** [Exact bounded manifest](content/algebra-7-chapter-06-publication-manifest-20261203.json) · [Preparation evidence](evidence/algebra-7-chapter-06-publication-preparation-20261203.json) · [Focused local learner–teacher verification](algebra-7-chapter-06-integration-20261203.md) · [Textbook and standards source map](content/algebra-7-chapter-06-source-map-20261202.json).
 
 ## What publication would add
