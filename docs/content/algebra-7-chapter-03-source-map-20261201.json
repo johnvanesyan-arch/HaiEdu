@@ -1,0 +1,442 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter3-independent-source-review-v1",
+  "reviewedDate": "2026-12-01",
+  "sourceReuse": "Programme/standard pages and their current linked DOCX were freshly checked1Dec2026; actual appendix bytes exactly match29Nov. ARLIS file-record IDs changed but normative content did not. Reuse accepted national-reference handling without a new blocker.",
+  "sources": {
+    "textbook": {
+      "titleHy": "Հանրահաշիվ 7",
+      "authorsHy": [
+        "Սմբատ Գոգյան",
+        "Վաչագան Դիլանյան"
+      ],
+      "year": 2023,
+      "publisherHy": "Մասնակցային դպրոց ԿՀ",
+      "isbn": "978-9939-1-1724-9",
+      "sha256": "c65064d0b04fddf1779b0fc99290568e48d1141e77808d01b4c96131299a578a",
+      "chapter": {
+        "number": 3,
+        "titleHy": "Բազմություն և կարգավորություն",
+        "printedPages": [
+          70,
+          89
+        ],
+        "lessonPages": [
+          70,
+          86
+        ],
+        "supplementaryPages": [
+          87,
+          89
+        ],
+        "supplementaryExercises": [
+          301,
+          325
+        ],
+        "nextChapterStartsPrinted": 90
+      },
+      "pageConvention": "Printed pN is zero-based PDF index N and human PDF page N+1; original pages71,72,74,75,78,79,81,82,85 were rendered and text/page markers checked.",
+      "visuallyInspectedPrintedPages": [
+        72,
+        75,
+        78,
+        82,
+        85
+      ]
+    },
+    "programme": {
+      "url": "https://www.arlis.am/hy/acts/229440",
+      "edition": "N33-Ն as amended by N53-Ն, incorporation effective 2026-08-14",
+      "sha256": "dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+      "locators": "Zero-based top-level DOCX table/row/cell; Grade7 Algebra Theme5 is table26, rows5–6, cell0.",
+      "verifiedDate": "2026-12-01",
+      "statusHy": "Գործում է (14.08.2026-մինչ օրս)",
+      "currentAnnexUrl": "https://www.arlis.am/acts/files/366224/dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+      "currentAnnexSha256": "dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+      "unchangedSince": "2026-11-29",
+      "sourceRecheck": "Live act page and current linked DOCX fetched; actual appendix bytes exactly match prior verified artifact."
+    },
+    "subjectStandard": {
+      "url": "https://www.arlis.am/hy/acts/229330",
+      "edition": "N41-Ն as amended by N54-Ն, incorporation effective 2026-08-14",
+      "sha256": "57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490",
+      "locators": "Zero-based DOCX table2, rows2–3 cell2; multi-year Grades7–9 Algebra. Table2 row14 names combinatorics but its outcome cell is empty.",
+      "verifiedDate": "2026-12-01",
+      "statusHy": "Գործում է (14.08.2026-մինչ օրս)",
+      "currentAnnexUrl": "https://www.arlis.am/acts/files/366157/57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490",
+      "currentAnnexSha256": "57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490",
+      "unchangedSince": "2026-11-29",
+      "sourceRecheck": "Live act page and current linked DOCX fetched; actual appendix bytes exactly match prior verified artifact."
+    },
+    "currentNationalFramework": {
+      "url": "https://www.arlis.am/hy/acts/225446",
+      "locator": "Annex2 section4 paragraph10 basic-school graduation outcomes",
+      "reviewedDate": "2026-11-29",
+      "reuseScope": "Accepted current-framework semantic alignment is reused; this bounded1Dec freshness check refetched programme and subject-standard pages/appendices, not the whole national framework."
+    },
+    "acceptedReferenceHandling": "docs/algebra-7-standards-reference-recheck-20261129.md"
+  },
+  "programmeOutcomes": [
+    {
+      "id": "programme-t5-r5",
+      "status": "mandatory",
+      "officialTextHy": "Ճանաչի և գրի բնական, ամբողջ և ռացիոնալ թվերի բազմությունները և դրանց տարրերը։ Որոշի տարրի պատկանելությունը բազմությանը։",
+      "printedReferences": [],
+      "locator": {
+        "table": 26,
+        "row": 5,
+        "cell": 0
+      },
+      "lessons": [
+        "3.1",
+        "3.3"
+      ],
+      "demonstration": "Recognise/write N, Z and Q, classify given numbers and decide membership. A selected response establishes recognition, not unaided writing/explanation. Q is a current-programme-supported clarification; this textbook chapter explicitly names only N and Z.",
+      "currentNationalSemanticLinks": [
+        {
+          "paragraph": "10(9)",
+          "scope": "editorial partial link: classify mathematical objects by an explicit criterion"
+        },
+        {
+          "paragraph": "10(2)",
+          "scope": "conditional: learner constructs an accurate Armenian explanation rather than only selecting an answer"
+        }
+      ]
+    },
+    {
+      "id": "programme-t5-r6",
+      "status": "mandatory",
+      "officialTextHy": "Միավորի, հատի տրված վերջավոր բազմությունները և հաշվի դրանց տարրերի քանակը։ (Հ8)",
+      "printedReferences": [
+        "Հ8"
+      ],
+      "locator": {
+        "table": 26,
+        "row": 6,
+        "cell": 0
+      },
+      "lessons": [
+        "3.2",
+        "3.3"
+      ],
+      "supportOnlyLessons": [
+        "3.4",
+        "3.5"
+      ],
+      "demonstration": "Construct finite union/intersection and calculate their cardinalities; subset relations support these operations. Ordered tuples/product counting are textbook-supported extensions and do not by themselves demonstrate union/intersection.",
+      "currentNationalSemanticLinks": [
+        {
+          "paragraph": "10(5)",
+          "scope": "editorial partial link: exact finite-count calculation"
+        },
+        {
+          "paragraph": "10(7)",
+          "scope": "editorial partial link: set/Venn models and justified counting"
+        },
+        {
+          "paragraph": "10(9)",
+          "scope": "editorial partial link: explicit grouping and classification criteria"
+        }
+      ],
+      "referenceCaution": "Preserve printed Հ8. Current10(8) is not silently substituted for that reference, nor is10(9) claimed to be an official renumbering."
+    }
+  ],
+  "officialAdditionalOutcomes": [],
+  "subjectStandardAlignment": [
+    {
+      "locator": {
+        "table": 2,
+        "row": 2,
+        "cell": 2
+      },
+      "officialTextHy": "1․ Սահմանի բնական, ամբողջ, ռացիոնալ և իրական թվերի բազմությունները, դրանց տարրերը։ ",
+      "chapterContribution": "Natural, integer and rational set notation/membership; partial contribution to the7–9-year standard. The programme explicitly requires Q even though the textbook chapter names N and Z only.",
+      "excludedFromChapterByThisSource": "Real numbers are in the broader7–9 standard, not a new Grade7 requirement in this chapter. No irrational-number or real-number-system extension is introduced."
+    },
+    {
+      "locator": {
+        "table": 2,
+        "row": 3,
+        "cell": 2
+      },
+      "officialTextHy": "2.Միավորի, հատի տրված վերջավոր բազմությունները և հաշվի դրանց տարրերի քանակը։",
+      "chapterContribution": "Finite union/intersection, empty sets, subset reasoning and finite cardinality; completion of the guides or a short starting form is not evidence of full attainment."
+    },
+    {
+      "locator": {
+        "table": 2,
+        "row": 14,
+        "cell": 1
+      },
+      "officialTextHy": "Կոմբինատորիկա(Կ)",
+      "outcomeCell": {
+        "table": 2,
+        "row": 14,
+        "cell": 2,
+        "officialTextHy": ""
+      },
+      "chapterContribution": "The standard names combinatorics as a second-level idea. Its outcome cell is empty; do not invent a separately worded official ordered-tuple/product-principle outcome."
+    }
+  ],
+  "lessons": [
+    {
+      "section": "3.1",
+      "titleHy": "Բազմություն",
+      "printedPages": [
+        70,
+        73
+      ],
+      "exerciseNumbers": [
+        228,
+        238
+      ],
+      "outcomeIds": [
+        "programme-t5-r5"
+      ],
+      "prerequisites": [
+        "positive/negative integers and zero",
+        "fractions and rational values from prior learning"
+      ],
+      "content": [
+        "set and distinct elements",
+        "brace notation, membership and equality independent of listed order",
+        "finite and infinite sets; N starts1 and Z includes0",
+        "programme-supported Q clarification, explicitly distinguished from literal textbook exposition"
+      ],
+      "evidence": [
+        "recognise a correctly stated set and membership",
+        "construct a finite set from a criterion",
+        "classify a given number in N/Z/Q",
+        "count distinct listed elements in a valid finite set"
+      ],
+      "boundary": "Do not treat a repeated-element brace list as a valid source-convention set or infer a unique infinite sequence from an ellipsis. Interspersed percentage/equation tasks236–238 are spiral review, not new set outcomes."
+    },
+    {
+      "section": "3.2",
+      "titleHy": "Բազմությունների հատում և միավորում. դատարկ բազմություն",
+      "printedPages": [
+        74,
+        77
+      ],
+      "exerciseNumbers": [
+        239,
+        254
+      ],
+      "outcomeIds": [
+        "programme-t5-r6"
+      ],
+      "prerequisites": [
+        "3.1 membership",
+        "addition/subtraction of nonnegative integers"
+      ],
+      "content": [
+        "intersection/common elements",
+        "union/at least one set",
+        "empty set",
+        "Venn regions",
+        "finite-cardinality identity |A|+|B|=|A∪B|+|A∩B|"
+      ],
+      "evidence": [
+        "construct finite intersection and union",
+        "identify or construct disjoint sets",
+        "calculate union/intersection cardinality from valid data",
+        "explain which Venn region represents both/only one/neither"
+      ],
+      "boundary": "Cardinality arithmetic applies to finite sets. Choosing a shown set is recognition; counting one region does not establish unaided production of the complete union/intersection. Explicitly state a finite universe for neither counts."
+    },
+    {
+      "section": "3.3",
+      "titleHy": "Ենթաբազմություն",
+      "printedPages": [
+        78,
+        80
+      ],
+      "exerciseNumbers": [
+        255,
+        271
+      ],
+      "outcomeIds": [
+        "programme-t5-r5",
+        "programme-t5-r6"
+      ],
+      "prerequisites": [
+        "3.1",
+        "3.2"
+      ],
+      "content": [
+        "B is a subset of A iff every element of B belongs to A",
+        "inclusive subset relation, including equality and the empty set",
+        "subset implies A∩B=B and A∪B=A",
+        "finite counterexamples and Venn containment"
+      ],
+      "evidence": [
+        "recognise/prove inclusion or give a counterexample",
+        "construct examples and nonexamples",
+        "explain empty/self-subset cases",
+        "enumerate small finite subsets without assuming an untaught general formula"
+      ],
+      "boundary": "The book uses⊂ inclusively and explicitly writes A⊂A. This is not a proper-subset convention. Subset is supporting programme content, not a separately worded mandatory outcome; spiral problems269–271 are not new set targets."
+    },
+    {
+      "section": "3.4",
+      "titleHy": "Կարգավորություն, համարակալված դասավորություն",
+      "printedPages": [
+        81,
+        83
+      ],
+      "exerciseNumbers": [
+        272,
+        278
+      ],
+      "outcomeIds": [],
+      "supportingProgrammeOutcomeIds": [
+        "programme-t5-r6"
+      ],
+      "classification": "textbook-supported extension/supporting counting, not a separately prescribed Grade7 mandatory/additional outcome",
+      "prerequisites": [
+        "3.1 distinction between set and order-sensitive list",
+        "reading positions in a finite list"
+      ],
+      "content": [
+        "ordered collections and coordinate meaning",
+        "ordered pairs/tuples",
+        "positionwise equality",
+        "repetitions may occur in tuples",
+        "small explicit rearrangements and unordered choices"
+      ],
+      "evidence": [
+        "read a specified position using the given coordinate convention",
+        "construct an ordered tuple from an ordered description",
+        "distinguish reordered sets from reordered tuples",
+        "enumerate small arrangements, accounting for repeated values"
+      ],
+      "boundary": "Order-sensitive repetition is not a set-cardinality rule. Declare the meaning of each position. Do not silently apply n! when entries repeat or introduce a general binomial/factorial formula as a new pass requirement."
+    },
+    {
+      "section": "3.5",
+      "titleHy": "Արտադրյալի սկզբունքը",
+      "printedPages": [
+        84,
+        86
+      ],
+      "exerciseNumbers": [
+        279,
+        300
+      ],
+      "outcomeIds": [],
+      "supportingProgrammeOutcomeIds": [
+        "programme-t5-r6"
+      ],
+      "classification": "textbook-supported extension/supporting finite counting, not a separately prescribed Grade7 mandatory/additional outcome",
+      "prerequisites": [
+        "3.4 ordered choices",
+        "multiplication and simple organised enumeration"
+      ],
+      "content": [
+        "a choices followed by b available choices for each first choice yields a·b ordered choices",
+        "multi-stage choices",
+        "digit/role/path counting under explicit restrictions",
+        "small subset enumeration as a textbook exercise"
+      ],
+      "evidence": [
+        "calculate a finite number of choices with all assumptions stated",
+        "construct a table/tree/list to justify the multiplication",
+        "contrast repetition permitted versus distinct-role selections",
+        "enforce a nonzero first digit in a multi-digit natural number"
+      ],
+      "boundary": "Do not infer independence, replacement, distinctness of roles or interchangeable objects from context. If the second-stage count varies, use an explicit branch count/sum rather than a blanket product. Ordinary exercise wording sometimes leaves these conventions implicit; new prompts must state them."
+    }
+  ],
+  "terminologyHy": {
+    "set": "բազմություն",
+    "element": [
+      "տարր",
+      "էլեմենտ"
+    ],
+    "membership": "պատկանելություն",
+    "naturalNumbers": "բնական թվեր",
+    "integers": "ամբողջ թվեր",
+    "rationalNumbers": "ռացիոնալ թվեր",
+    "intersection": "հատում",
+    "union": "միավորում",
+    "emptySet": "դատարկ բազմություն",
+    "cardinality": "տարրերի քանակը",
+    "subset": "ենթաբազմություն",
+    "orderedCollection": [
+      "կարգավորություն",
+      "կարգավորված հավաքածու"
+    ],
+    "orderedPair": "կարգավորված զույգ",
+    "productPrinciple": "արտադրյալի սկզբունքը"
+  },
+  "sourceTraps": [
+    {
+      "id": "set-distinct-list-convention",
+      "source": "printed70,72 Q3 and73 ex234; visibly inspected72",
+      "rule": "The text describes sets as collections of distinct elements and asks why{1,2,2,5} is not a set. Listed order is irrelevant, but a repeated-element brace list is treated as nonconforming notation in this source.",
+      "authoringImpact": "Prefer valid distinct-element brace lists. Do not call a repeated list a valid set and silently deduplicate it as if that were the textbook convention; a rewrite task may explicitly ask for a correct set listing."
+    },
+    {
+      "id": "natural-zero",
+      "source": "printed71–72",
+      "rule": "N={1,2,3,…};0 is not natural in this textbook, while0 belongs to Z.",
+      "authoringImpact": "State/use this convention, especially for digit problems and subset/membership choices. A nonnegative count can still be0."
+    },
+    {
+      "id": "rational-programme-clarification",
+      "source": "programme table26 row5; textbook71–72 explicitly presents N/Z only",
+      "rule": "Current Grade7 programme requires natural, integer and rational sets. The supplied chapter does not explicitly introduce the name/notationQ in its text.",
+      "authoringImpact": "Add a short programme-supported definition of rational numbers and Q when addressing that mandatory scope; attribute it as a programme/prerequisite clarification, not a quotation or literal Chapter3 exposition. Do not import R/irrational numbers from the broader7–9 standard."
+    },
+    {
+      "id": "subset-symbol",
+      "source": "printed78 and79 ex257; visibly inspected78",
+      "rule": "⊂ is inclusive in the book: A⊂A and∅⊂A are explicitly valid.",
+      "authoringImpact": "Use the inclusive definition consistently. If using⊆ as an unambiguous modern rendering, explain that it has the meaning assigned to⊂ by this book; never mix it with a strict/proper-subset reading."
+    },
+    {
+      "id": "finite-cardinality",
+      "source": "printed74–75, visibly inspected75",
+      "rule": "|A| denotes the number of elements of a finite A, and the union/intersection count identity is established for finite sets. Empty set has0 elements;{0} has1.",
+      "authoringImpact": "Do not grade infinite set cardinalities through the exact-number response. Do not conflate∅ with0 or{0}. For a neither region, define the encompassing finite group."
+    },
+    {
+      "id": "ellipsis-not-definition",
+      "source": "printed71 and72 Q2",
+      "rule": "The initial list1,2,3,… does not by itself uniquely determine all following elements; the book explicitly discusses a competing pattern.",
+      "authoringImpact": "Give a generating property or named set, rather than relying on an ellipsis alone to establish a unique answer."
+    },
+    {
+      "id": "tuple-repetition",
+      "source": "printed81–83, visibly inspected82",
+      "rule": "An ordered collection has a specified role for every position; order matters and repeated entries are allowed.",
+      "authoringImpact": "Use parentheses and explicit coordinate meaning. Count distinct permutations correctly when values repeat; avoid equating the number of notational orders of a set with different mathematical sets."
+    },
+    {
+      "id": "product-choice-assumptions",
+      "source": "printed84–86; visibly inspected85",
+      "rule": "Product rule counts ordered choices from stated options; the stated second-stage choices must be available for each first-stage choice.",
+      "authoringImpact": "Specify repetition, leading-zero restrictions, whether role holders must differ, and whether objects are distinguishable. Avoid ambiguous battery/colour/goalkeeper-captain/colour-mixing claims without explicit assumptions."
+    },
+    {
+      "id": "source-spiral-and-supplements",
+      "source": "printed73 ex236–238;80 ex269–271;87–89 ex301–325",
+      "rule": "The book interleaves earlier algebra/percentage problems and optional multi-step counting, logical or contextual investigations.",
+      "authoringImpact": "Do not convert every supplement or spiral problem into a new required Chapter3 skill/gate. Avoid real-world taxonomy or changing geography assumptions when a purely specified finite set serves the same outcome."
+    }
+  ],
+  "evidenceContracts": {
+    "exactNumber": "Can directly establish a requested finite count or specified tuple entry. A count does not establish construction of the complete set, tuple, Venn model or explanation.",
+    "selectedSetOrTuple": "A correct choice establishes recognition of the displayed alternatives; do not claim unaided construction or comprehensive reasoning.",
+    "constructedSetTupleDiagram": "A learner writes a complete finite set/tuple, creates a Venn/table/tree model and explains the rule; existing teacher-reviewed work can capture it. No new automatic set/tuple parser or diagram grader is asserted.",
+    "teacherActivity": "Teacher work can ask for full listing, diagramming and justification. A definition alone is not learner attainment, and it does not automatically update mastery/readiness/pass status.",
+    "attainment": "Do not import Physics pass marks, fixed bank counts, factorial/binomial algorithms, new automatic outcome gates or whole-course qualification. Textbook extensions remain labelled separately from the two literal Grade7 programme outcomes."
+  },
+  "releaseNotes": [
+    "Source map is ready for authoring and independent mathematical/language review.",
+    "No question bank was accepted or published by this source review; exact material/model acceptance and production writes remain separate.",
+    "Whole-bank semantic comparison is still required for authored questions; this bounded source task did not read the existing protected bank.",
+    "Programme row5 needs a supported Q clarification; ordered tuples/product counting are supported textbook scope but are not invented official mandatory/additional outcomes."
+  ],
+  "status": "Source-aligned Chapter3 preparation; no bank, owner/SME acceptance or publication claimed",
+  "privateSourceMapSha256": "e057c6149480bfd016cc4a6572323e0edca431b9f3004fdcc9ce68f0008a4f95"
+}

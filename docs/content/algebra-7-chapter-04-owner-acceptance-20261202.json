@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter04-owner-acceptance-v1",
+  "approved": true,
+  "recordedAt": "2026-12-02T12:34:31.521839+00:00",
+  "manifestSha256": "7f6a3ee77e3d06b560f4a8ecc173a015a288ca1dd7e91650a17f1a6b3c4f72f0",
+  "registrationSha256": "131448795dd644f8248f171f2cc767012880eb83c1cc4cdd6e9b50b53c7a48d9",
+  "configurationProposalSha256": "56e1ab3827520261668956ed446609717e66b06345724ec564ff49708827ac58",
+  "scope": {
+    "guides": 9,
+    "practiceQuestions": 49,
+    "startingQuestions": 18,
+    "startingForms": 2,
+    "questionsPerForm": 9,
+    "exactNumber": 49,
+    "singleChoice": 18,
+    "optionalTeacherTaskDefinitions": 9,
+    "authoredCharts": 7,
+    "literalOfficialProgrammeOutcomes": 3,
+    "textbookLessons": 8,
+    "programmeSupplementSkills": 1
+  },
+  "ownerQuestion": "Do you accept this exact package for publication, with individual manual review waived and human specialist review deferred, and confirm no other agent is merging or releasing?",
+  "ownerDecision": "yes do accept",
+  "materialsAndLearningContractAccepted": true,
+  "specificProductionContentChangesApproved": true,
+  "individualManualReviewWaived": true,
+  "specialistExposureReviewDeferred": true,
+  "independentSmeApproved": false,
+  "specialistExposureReviewPassed": false,
+  "finalCheckPassed": true,
+  "runtimeDeploymentApprovedOrNeeded": false,
+  "staticSvgDeploymentRequiredBeforeActivation": true,
+  "coordination": {
+    "questionIncludedNoOtherAgentConfirmation": true,
+    "ownerAffirmativeReply": "yes do accept",
+    "scope": "This Chapter4 publication and existing coordinated PR563 delivery; recheck current remote/main workflow state before merge"
+  },
+  "method": "Explicit owner acceptance of the frozen prepared Chapter4 package under temporary MVP policy; administrative approvals only, no individual reviewer dashboard click or human SME claim."
+}

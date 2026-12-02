@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter3-focused-local-evidence-v1",
+  "date": "2026-12-01",
+  "sourceCommit": "6fd668670986e8703e7e12eab235b1e61b01bf42",
+  "runId": "eb697c16b474e76b96d5a4cf",
+  "passed": true,
+  "newBankAndMaterials": {
+    "guides": 5,
+    "practiceQuestions": 32,
+    "startingCandidates": 10,
+    "startingForms": 2,
+    "questionsPerForm": 5,
+    "exactNumber": 25,
+    "singleChoice": 17,
+    "optionalTeacherTaskDefinitions": 5,
+    "literalOfficialProgrammeOutcomes": 2,
+    "textbookExtensionSkills": 2
+  },
+  "verification": {
+    "passed": true,
+    "newActualItemQa": 42,
+    "exactNumberGradingCases": 25,
+    "singleChoiceOptionCases": 68,
+    "newGuideQa": 5,
+    "sameClassDiscoversThreeUnits": true,
+    "zeroOfFiveUnlockVerified": true,
+    "teacherMainLearnerAttempts": 6,
+    "secondFormCompleted": true,
+    "foreignSchoolRefused": true,
+    "newSessions": 3,
+    "newChapter3Answers": 11,
+    "oldChapter1SetupAnswers": 1,
+    "nativeSetupAnswers": 0,
+    "applicationTablesCompared": 152,
+    "existingRowsBeforeActivityChanged": 0,
+    "allowedOwnedLearnerFenceGenerationChangesDuringActivity": 1,
+    "nativePhoneCases": 4,
+    "browserErrors": 0,
+    "cleanupIndependentlyVerified": true,
+    "reusedCompiledServiceBundles": 39,
+    "unchangedSourceDependencyHashes": 185
+  },
+  "newActualQaVsReferenceReuse": "42 new items and five guides executed with current QA and actual owned SQL rows. Earlier 158-question QA reused only after current source and normalized actual-row equality; not regraded.",
+  "preservation": "All old application rows exact before new learning; during owned learning one existing synthetic learner fence changes only generation. Chapters 1–2 content/model rows and class/enrollment stay exact; old Chapter 1 open work unchanged. No real learner data.",
+  "counterBoundary": "Successful fixture: 11 new Chapter 3 answers + 1 old Chapter 1 setup answer = 12 saved. Earlier discarded harness fixture: 1 old setup + 1 Diagnostic = 2; 14 synthetic saved answers across both runs. Native capture: 0 answers. No per-call fence-increment attribution.",
+  "native": {
+    "method": "Native headless Chromium over unchanged tracked frontend/CSS/SDK and actual owned-local Auth/Edge. Only owned transport/challenge configuration is replaced; no browser build.",
+    "cases": 4,
+    "viewportWidth": 390,
+    "baseTextPercent": 200,
+    "guideListCount": 5,
+    "openedGuides": [
+      "G01 membership",
+      "G03 subsets",
+      "G04 ordered collections"
+    ],
+    "practice": "the actual current question; not claimed longest",
+    "browserErrors": 0,
+    "newAnswerOrDraftWrites": 0,
+    "scope": "Actual unchanged frontend with owned-local backend; not browser zoom, Safari, real devices, every page, or owner usability acceptance"
+  },
+  "harnessCorrections": [
+    "System Python lacked pglast before any Docker action; reused installed project venv.",
+    "First disposable API run assumed immediate diagnostic grading. Corrected only the private test assertion to the existing API contract; preserved run history and cleaned its resources. Final run passed."
+  ],
+  "knownPlatformIssue": "Source-only untargeted Practice exhaustion response mismatch, separately recorded; not exercised or fixed by this run. Per-skill Practice path passed.",
+  "artifactSha256": {
+    "integration/verification-summary.json": "c8712b297405db0bf0b429cf2e050795c190d9f25eb71004bb59cce56a97b4b1",
+    "integration/qa-results.json": "c7207f6958591fc68958b33b2c80100edc00daf561b42b6c7a9e13f132db03f6",
+    "integration/journey-result.json": "2e19608d99569e7bcfdec6c9a0c5d395c75a22fa0c66c02a78aa5d7a9b3df99e",
+    "integration/sql-verification.json": "930bd48bde7165e4161d53e401a52dca130c4b17d14c601624d69707545d295a",
+    "integration/native-layout-result.json": "488f2fde07429f523e5fc5f37bfba9cdf926b010659809f331bb063ccb10442a",
+    "integration/cleanup-independent-verification.json": "abd339c07a116c290607c4ba2c7b4f7db73b36a42e48f814bfed0de284ed05b7"
+  },
+  "reviewEvidenceSha256": {
+    "whole-bank-semantic-review.json": "dbca326044082bf58c54b37015b7d2d5592f42feda2f1ebd7e63ecb2e02c2cdc",
+    "independent-blind-answers.json": "40e1ba95d774021b3ce151685617446db54a95fef4d0dac52fda0b7c0e909f70",
+    "independent-feedback-and-delta-review.json": "90f464784df5294330c6523a77bbc55a12371ea256d504b4dddfa63d4b440b41",
+    "independent-material-notation-delta.json": "f999965f65981e0d459e5ee8b0cd409217dc6a577bbf3403061746f1455d2947",
+    "existing-bank-metadata.json": "e7f535dd87ad0211cbf48aae5e37101fffbc5ae595c30bf36a62895c60ccd5d8",
+    "existing-bank-execution-binding.json": "f3b4d7b1f92b127e4b050a3630f12cd868b7bac8c38d6a5d9cc2256d287d80dc",
+    "content-contract-validation.json": "dde98ca06803a4fc794453ad7334ce07efa4ffe96fb329a75049463f72041e58",
+    "offline-enumeration-review.json": "67c96c32eb9c331096278b9798e1c26ebbaf3b617c4f803e2519ed7cf9299550"
+  },
+  "ownerBankAcceptance": false,
+  "independentHumanSmeApproval": false,
+  "ownerUsabilityAcceptance": "not given",
+  "productionWrites": false,
+  "productionReadOnlyScope": "Metadata/fingerprint-only corpus currency check; no protected prompts, keys or learner rows exported. The integration run uses owned-local services only.",
+  "productionBrowserQa": "not run (paused by owner)",
+  "fullPlatformSuiteOrHostedActionsRun": false,
+  "affectedProductionQa": "none"
+}

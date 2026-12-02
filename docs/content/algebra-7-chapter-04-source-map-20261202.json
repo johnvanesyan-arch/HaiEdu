@@ -1,0 +1,919 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter4-independent-source-review-v1",
+  "reviewedDate": "2026-12-02",
+  "reviewer": {
+    "agent": "algebra4_source_review",
+    "type": "automated independent source review",
+    "humanSmeAcceptance": false
+  },
+  "sourceReuse": "Local current programme/standard appendices and current framework text were read. Known official DOCX hashes/locators are reused from the accepted Chapter3 record. Root is attaching a separate fresh official-annex check; this reviewer made no network retrieval.",
+  "sources": {
+    "textbook": {
+      "titleHy": "Հանրահաշիվ 7",
+      "authorsHy": [
+        "Սմբատ Գոգյան",
+        "Վաչագան Դիլանյան"
+      ],
+      "year": 2023,
+      "publisherHy": "Մասնակցային դպրոց ԿՀ",
+      "isbn": "978-9939-1-1724-9",
+      "sha256": "c65064d0b04fddf1779b0fc99290568e48d1141e77808d01b4c96131299a578a",
+      "chapter": {
+        "number": 4,
+        "titleHy": "Վիճակագրություն և հավանականություն",
+        "printedPages": [
+          90,
+          115
+        ],
+        "lessonPages": [
+          90,
+          113
+        ],
+        "supplementaryPages": [
+          114,
+          115
+        ],
+        "supplementaryExercises": [
+          411,
+          421
+        ],
+        "nextChapterStartsPrinted": 116
+      },
+      "pageConvention": "Printed pN is zero-based PDF index N and human PDF page N+1; this review used extracted text and printed page markers.",
+      "visuallyInspectedPrintedPages": [],
+      "relatedExampleOutsideChapter": {
+        "chapter": 5,
+        "printedPage": 121,
+        "exercise": 428,
+        "purpose": "related exchange-rate graph supporting a clearly programme-based supplement"
+      },
+      "visuallyInspectedOriginalPagesByRoot": [
+        105,
+        111
+      ]
+    },
+    "programme": {
+      "url": "https://www.arlis.am/hy/acts/229440",
+      "edition": "N33-Ն as amended by N53-Ն, incorporation effective 2026-08-14",
+      "sha256": "dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+      "locators": "Zero-based top-level DOCX table28, rows5–7, cell0; Theme7 of Grade7 Algebra.",
+      "verifiedDate": "2026-12-02",
+      "verificationScope": "Independent source/locator review plus root fresh official act and linked appendix byte check.",
+      "currentAnnexSha256": "dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+      "freshCheckByRoot": "Official act HTTP200 and actual current linked DOCX HTTP200; bytes match accepted edition exactly.",
+      "currentAnnexUrl": "https://www.arlis.am/acts/files/366264/dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3"
+    },
+    "subjectStandard": {
+      "url": "https://www.arlis.am/hy/acts/229330",
+      "edition": "N41-Ն as amended by N54-Ն, incorporation effective 2026-08-14",
+      "sha256": "57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490",
+      "locators": "Zero-based DOCX table2, rows9–12 and27, cell2; multi-year Grades7–9 Algebra.",
+      "verifiedDate": "2026-12-02",
+      "verificationScope": "Independent source/locator review plus root fresh official act and linked appendix byte check.",
+      "currentAnnexSha256": "57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490",
+      "freshCheckByRoot": "Official act HTTP200 and actual current linked DOCX HTTP200; bytes match accepted edition exactly.",
+      "currentAnnexUrl": "https://www.arlis.am/acts/files/366197/57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490"
+    },
+    "currentNationalFramework": {
+      "url": "https://www.arlis.am/hy/acts/225446",
+      "locator": "Annex2 section4 paragraph10 basic-school graduation outcomes",
+      "reviewedDate": "2026-12-02",
+      "reviewScope": "Supplied current framework text only; no live refetch by this reviewer.",
+      "semanticLinkStatus": "Editorial partial semantic alignment; preserves programme printed references and asserts no official renumbering."
+    },
+    "acceptedReferenceHandling": "docs/algebra-7-standards-reference-recheck-20261129.md"
+  },
+  "programmeOutcomes": [
+    {
+      "id": "programme-t7-r5",
+      "status": "mandatory",
+      "officialTextHy": "Հավաքի և մշակի տվյալներ, ներկայացնի դրանք ցողուն-տերև դիագրամների տեսքով։ (Հ29)",
+      "printedReferences": [
+        "Հ29"
+      ],
+      "locator": {
+        "table": 28,
+        "row": 5,
+        "cell": 0
+      },
+      "lessons": [
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4",
+        "4.5",
+        "4.6"
+      ],
+      "demonstration": "Collect and process data and construct a complete stem-leaf representation. Selected/numeric tasks establish partial components; collection and unaided construction require separately reviewed learner work.",
+      "currentNationalSemanticLinks": [
+        {
+          "paragraph": "10(30)",
+          "scope": "obtain, analyse, evaluate and present necessary data; partial classroom contribution",
+          "classification": "editorial partial semantic alignment, not an official renumbering"
+        },
+        {
+          "paragraph": "10(9)",
+          "scope": "justify grouping criteria for the given data question",
+          "classification": "editorial partial semantic alignment, not an official renumbering"
+        },
+        {
+          "paragraph": "10(3)",
+          "scope": "communicate with tables/graphs when actually produced and interpreted",
+          "classification": "editorial partial semantic alignment, not an official renumbering"
+        },
+        {
+          "paragraph": "10(29)",
+          "scope": "conditional on learner planning and conducting an investigation, not from choice completion alone",
+          "classification": "editorial partial semantic alignment, not an official renumbering"
+        }
+      ],
+      "referenceCaution": "Preserve the printed references exactly. These semantic links do not replace them, claim official renumbering, or establish full basic-school graduation attainment."
+    },
+    {
+      "id": "programme-t7-r6",
+      "status": "mandatory",
+      "officialTextHy": "Հաշվի տրված պատահույթի հավանականությունը (օր.` գտնի երկու զառերը նետելիս վերին նիստերի թվերի գումարը 7 լինելու հավանականությունը): (Հ7)",
+      "printedReferences": [
+        "Հ7"
+      ],
+      "locator": {
+        "table": 28,
+        "row": 6,
+        "cell": 0
+      },
+      "lessons": [
+        "4.6",
+        "4.7",
+        "4.8"
+      ],
+      "demonstration": "Calculate a specified probability under a valid stated model; justify outcomes, denominator and equal-likelihood assumptions. A correct calculation does not establish all programme or national attainment.",
+      "currentNationalSemanticLinks": [
+        {
+          "paragraph": "10(5)",
+          "scope": "exact count/ratio calculations",
+          "classification": "editorial partial semantic alignment, not an official renumbering"
+        },
+        {
+          "paragraph": "10(7)",
+          "scope": "construct and justify a finite probability model",
+          "classification": "editorial partial semantic alignment, not an official renumbering"
+        },
+        {
+          "paragraph": "10(26)",
+          "scope": "conditional on explanation of uncertainty and supported conclusions",
+          "classification": "editorial partial semantic alignment, not an official renumbering"
+        }
+      ],
+      "referenceCaution": "Preserve the printed references exactly. These semantic links do not replace them, claim official renumbering, or establish full basic-school graduation attainment."
+    },
+    {
+      "id": "programme-t7-r7",
+      "status": "mandatory",
+      "officialTextHy": "Համեմատի տարբեր արժույթները՝ ըստ փոխարժեքի և կայացնի ֆինանսական որոշումներ։ (Հ20)",
+      "printedReferences": [
+        "Հ20"
+      ],
+      "locator": {
+        "table": 28,
+        "row": 7,
+        "cell": 0
+      },
+      "lessons": [
+        "programme-t7-currency"
+      ],
+      "demonstration": "Compare explicit rates in the correct conversion direction and justify a finite financial choice. Programme supplement covers this real Grade7 scope, separately from literal Chapter4 exposition.",
+      "currentNationalSemanticLinks": [
+        {
+          "paragraph": "10(5)",
+          "scope": "exact exchange conversions with stated units",
+          "classification": "editorial partial semantic alignment, not an official renumbering"
+        },
+        {
+          "paragraph": "10(21)",
+          "scope": "partial financial-information comparison; does not establish all financial-service comparison or citizen rights/duties",
+          "classification": "editorial partial semantic alignment, not an official renumbering"
+        }
+      ],
+      "referenceCaution": "Preserve the printed references exactly. These semantic links do not replace them, claim official renumbering, or establish full basic-school graduation attainment."
+    }
+  ],
+  "officialAdditionalOutcomes": [],
+  "currentNationalFrameworkAlignment": [
+    {
+      "paragraph": "10(3)",
+      "officialTextHy": "օգտվի տեսողական և թվային օժանդակ նյութերից (աղյուսակներ, գրաֆիկներ, պատկերներ)՝ համադրելով լեզվական միջոցները տեսողական, ձայնային և թվային նյութերի հետ՝ հաղորդակցությունը ավելի ընկալելի դարձնելու համար.",
+      "classification": "current basic-school graduation outcome; only partial/conditional chapter contribution"
+    },
+    {
+      "paragraph": "10(5)",
+      "officialTextHy": "իրականացնի չափումներ, կատարի մոտավոր ու ճշգրիտ հաշվարկներ և գնահատի արդյունքները՝ ընտրելով և օգտագործելով համապատասխան հասկացություններ, սկզբունքներ, նյութեր և սարքավորումներ.",
+      "classification": "current basic-school graduation outcome; only partial/conditional chapter contribution"
+    },
+    {
+      "paragraph": "10(7)",
+      "officialTextHy": "կառուցի և կիրառի տարբեր մաթեմատիկական մոդելներ, լուծի խնդիրներ՝ օգտագործելով պարզ ալգորիթմներ և տրամաբանական հիմնավորումներ.",
+      "classification": "current basic-school graduation outcome; only partial/conditional chapter contribution"
+    },
+    {
+      "paragraph": "10(9)",
+      "officialTextHy": "վերլուծի, գնահատի և առաջարկի դասակարգման, տարբերակման կամ խմբավորման չափանիշներ՝ ելնելով խնդրի պահանջից.",
+      "classification": "current basic-school graduation outcome; only partial/conditional chapter contribution"
+    },
+    {
+      "paragraph": "10(21)",
+      "officialTextHy": "վերլուծելով ֆինանսական տեղեկությունը՝ կարողանա համեմատել ֆինանսական ծառայություններ և կազմակերպություններ։ Ճանաչի ֆինանսական ոլորտում քաղաքացու իրավունքներն ու պարտականությունները.",
+      "classification": "current basic-school graduation outcome; only partial/conditional chapter contribution"
+    },
+    {
+      "paragraph": "10(26)",
+      "officialTextHy": "գնահատի իր և ուրիշների կարծիքն ու փաստարկները, վերլուծի պատճառահետևանքային կապերը և կայացնի որոշումներ.",
+      "classification": "current basic-school graduation outcome; only partial/conditional chapter contribution"
+    },
+    {
+      "paragraph": "10(29)",
+      "officialTextHy": "դրսևորի հետազոտելու, փորձարկելու, տարբեր գործիքակազմեր համադրելու կարողություն, ուրիշների հետ համատեղ կամ ինքնուրույն մշակի և իրականացնի նախագծեր.",
+      "classification": "current basic-school graduation outcome; only partial/conditional chapter contribution"
+    },
+    {
+      "paragraph": "10(30)",
+      "officialTextHy": "ստանա, վերլուծի, գնահատի և ներկայացնի անհրաժեշտ տվյալներ, առաջարկի վարկածներ.",
+      "classification": "current basic-school graduation outcome; only partial/conditional chapter contribution"
+    }
+  ],
+  "subjectStandardAlignment": [
+    {
+      "locator": {
+        "table": 2,
+        "row": 9,
+        "cell": 2
+      },
+      "officialTextHy": "1․ Հաշվի տվյալների միջին թվաբանականը, մեդիանը, մոդան, լայնքը, միջին քառակուսային շեղումը, քվարտիլները և պրոցենտիլները։",
+      "chapterContribution": "Textbook contribution is arithmetic mean, mode and range.",
+      "excludedFromChapterByThisSource": "Median, standard deviation, quartiles and percentiles are not Chapter4 requirements."
+    },
+    {
+      "locator": {
+        "table": 2,
+        "row": 10,
+        "cell": 2
+      },
+      "officialTextHy": "2․ Ներկայացնի և վերլուծի տվյալները ցողուն-տերև, գումարային հաճախության դիագրամների և հիստոգրամների միջոցով։",
+      "chapterContribution": "Stem-leaf and elementary frequency/histogram representations contribute to this multi-year outcome.",
+      "excludedFromChapterByThisSource": "No cumulative-frequency method, frequency density or unequal-width histogram algorithm is introduced."
+    },
+    {
+      "locator": {
+        "table": 2,
+        "row": 11,
+        "cell": 2
+      },
+      "officialTextHy": "3․ Կատարի բյուջեի վերլուծություն և վերահսկողություն վիճակագրական տվյալների օգտագործմամբ:",
+      "chapterContribution": "Savings examples are supporting finite arithmetic contexts; the currency supplement can support a bounded comparison only.",
+      "excludedFromChapterByThisSource": "Do not claim full budget analysis/control from Chapter4 or a single exchange-rate calculation."
+    },
+    {
+      "locator": {
+        "table": 2,
+        "row": 12,
+        "cell": 2
+      },
+      "officialTextHy": "1․ Լուծի պատահույթի հավանականությունը գտնելու, երկրաչափական հավանականության, ֆինանսական որոշումներ կայացնելու  մասին խնդիրներ։",
+      "chapterContribution": "Finite experimental/uniform-selection and equally likely probability models; the programme currency supplement supports bounded financial decisions.",
+      "excludedFromChapterByThisSource": "Geometric probability is not imported into this Grade7 chapter."
+    },
+    {
+      "locator": {
+        "table": 2,
+        "row": 27,
+        "cell": 2
+      },
+      "officialTextHy": "1․ Համեմատի տարբեր արժույթները՝ ըստ փոխարժեքի և կայացնի ֆինանսական որոշումներ։",
+      "chapterContribution": "Programme-based currency supplement directly addresses the Grade7 exchange-rate mandate with partial selected/numeric evidence and optional reviewed explanation.",
+      "excludedFromChapterByThisSource": "No real financial transaction, financial-service expertise or full multi-year standard attainment is claimed."
+    }
+  ],
+  "lessonSkillCount": 9,
+  "textbookLessonCount": 8,
+  "programmeSupplementCount": 1,
+  "skillOrder": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "4.6",
+    "4.7",
+    "4.8",
+    "programme-t7-currency"
+  ],
+  "lessons": [
+    {
+      "order": 1,
+      "section": "4.1",
+      "titleHy": "Ի՞նչ է տվյալը, տվյալների հավաքագրում",
+      "printedPages": [
+        90,
+        92
+      ],
+      "exerciseNumbers": [
+        326,
+        338
+      ],
+      "outcomeIds": [
+        "programme-t7-r5"
+      ],
+      "classification": "textbook lesson; contribution to programme outcomes is partial unless full constructed evidence is separately reviewed",
+      "prerequisites": [
+        "reading simple tables",
+        "counts and measurement units"
+      ],
+      "content": [
+        "measurement/observation as data",
+        "numerical and categorical observations",
+        "collecting and organising observations for a specified question"
+      ],
+      "automaticEvidence": [
+        "recognise which observation answers a stated question",
+        "count or compare a specified category in supplied data"
+      ],
+      "teacherEvidence": [
+        "collect observations under stated conditions and record units, source and complete raw data",
+        "explain what the chosen observations can and cannot establish"
+      ],
+      "limitations": [
+        "Selecting a supplied observation is not original data collection.",
+        "Avoid changing external facts or unsupplied geography/sport knowledge as mathematical pass requirements.",
+        "Exercise338 is spiral algebra, not a new statistics target."
+      ],
+      "evidence": [
+        "recognise which observation answers a stated question",
+        "count or compare a specified category in supplied data",
+        "collect observations under stated conditions and record units, source and complete raw data",
+        "explain what the chosen observations can and cannot establish"
+      ],
+      "boundary": "Selecting a supplied observation is not original data collection. Avoid changing external facts or unsupplied geography/sport knowledge as mathematical pass requirements. Exercise338 is spiral algebra, not a new statistics target."
+    },
+    {
+      "order": 2,
+      "section": "4.2",
+      "titleHy": "Տվյալների վերլուծություն և ներկայացման ձևեր",
+      "printedPages": [
+        93,
+        98
+      ],
+      "exerciseNumbers": [
+        339,
+        365
+      ],
+      "outcomeIds": [
+        "programme-t7-r5"
+      ],
+      "classification": "textbook lesson; contribution to programme outcomes is partial unless full constructed evidence is separately reviewed",
+      "prerequisites": [
+        "4.1",
+        "addition, division and signed numbers",
+        "simple equations"
+      ],
+      "content": [
+        "ordered numerical observations",
+        "minimum, maximum and range",
+        "arithmetic mean of finite nonempty numerical data",
+        "frequency table",
+        "mode, multiple modes and all-distinct no-mode convention"
+      ],
+      "automaticEvidence": [
+        "calculate a requested mean, range, frequency or total from complete supplied data",
+        "recognise all modal values among displayed alternatives",
+        "recover a specified missing value using a stated mean"
+      ],
+      "teacherEvidence": [
+        "construct a complete frequency table, preserving repeated observations",
+        "explain the difference between an individual value and a mean",
+        "compare numerical summaries against complete data"
+      ],
+      "limitations": [
+        "Numeric/choice answers support components and do not establish collection or stem-leaf construction.",
+        "The p94 displayed addition has a final17 inconsistent with p93 last datum15; use the p93/p95 consistent dataset with sum140 and mean14.",
+        "Averaging distinct values without their frequencies is generally incorrect.",
+        "Exercises364–365 are spiral algebra."
+      ],
+      "evidence": [
+        "calculate a requested mean, range, frequency or total from complete supplied data",
+        "recognise all modal values among displayed alternatives",
+        "recover a specified missing value using a stated mean",
+        "construct a complete frequency table, preserving repeated observations",
+        "explain the difference between an individual value and a mean",
+        "compare numerical summaries against complete data"
+      ],
+      "boundary": "Numeric/choice answers support components and do not establish collection or stem-leaf construction. The p94 displayed addition has a final17 inconsistent with p93 last datum15; use the p93/p95 consistent dataset with sum140 and mean14. Averaging distinct values without their frequencies is generally incorrect. Exercises364–365 are spiral algebra."
+    },
+    {
+      "order": 3,
+      "section": "4.3",
+      "titleHy": "Տվյալների խմբավորում",
+      "printedPages": [
+        99,
+        101
+      ],
+      "exerciseNumbers": [
+        366,
+        373
+      ],
+      "outcomeIds": [
+        "programme-t7-r5"
+      ],
+      "classification": "textbook lesson; contribution to programme outcomes is partial unless full constructed evidence is separately reviewed",
+      "prerequisites": [
+        "4.1",
+        "4.2",
+        "place value"
+      ],
+      "content": [
+        "grouping by a declared meaningful criterion",
+        "stem-leaf representation with tens as stems and units as leaves",
+        "conversion between supplied lists and frequency/stem-leaf representations"
+      ],
+      "automaticEvidence": [
+        "decode a stem-leaf entry under an explicit key",
+        "count observations or threshold cases from a supplied complete representation",
+        "recognise a correctly preserved stem-leaf representation"
+      ],
+      "teacherEvidence": [
+        "construct a complete stem-leaf display from collected/raw data and state its key and unit",
+        "explain grouping choices and preserve every repeated leaf",
+        "construct a frequency table from a complete stem-leaf display"
+      ],
+      "limitations": [
+        "A selected display establishes recognition, not unaided construction.",
+        "State the leaf unit; negative and decimal stem conventions are not introduced here.",
+        "Some source exercises contain unsorted leaves; do not require sorted leaves without an explicit instruction.",
+        "Weekday patterns require dates/day-labelled observations; aggregate frequency counts cannot establish them."
+      ],
+      "evidence": [
+        "decode a stem-leaf entry under an explicit key",
+        "count observations or threshold cases from a supplied complete representation",
+        "recognise a correctly preserved stem-leaf representation",
+        "construct a complete stem-leaf display from collected/raw data and state its key and unit",
+        "explain grouping choices and preserve every repeated leaf",
+        "construct a frequency table from a complete stem-leaf display"
+      ],
+      "boundary": "A selected display establishes recognition, not unaided construction. State the leaf unit; negative and decimal stem conventions are not introduced here. Some source exercises contain unsorted leaves; do not require sorted leaves without an explicit instruction. Weekday patterns require dates/day-labelled observations; aggregate frequency counts cannot establish them."
+    },
+    {
+      "order": 4,
+      "section": "4.4",
+      "titleHy": "Վիճակագրական պարամետրերի թերությունները",
+      "printedPages": [
+        102,
+        104
+      ],
+      "exerciseNumbers": [
+        374,
+        380
+      ],
+      "outcomeIds": [
+        "programme-t7-r5"
+      ],
+      "classification": "textbook lesson; contribution to programme outcomes is partial unless full constructed evidence is separately reviewed",
+      "prerequisites": [
+        "4.2",
+        "4.3"
+      ],
+      "content": [
+        "different datasets can share mean, mode and range",
+        "summary statistics do not generally recover all observations",
+        "limits of inference and construction of finite counterexamples"
+      ],
+      "automaticEvidence": [
+        "recognise whether a conclusion is supported by supplied data",
+        "compare specified summaries of complete finite datasets",
+        "identify a valid displayed counterexample"
+      ],
+      "teacherEvidence": [
+        "construct distinct datasets with specified matching summaries and justify each condition",
+        "explain a counterexample to an inference from summaries alone",
+        "complete and justify a table subject to explicitly stated constraints"
+      ],
+      "limitations": [
+        "Recognition of a counterexample is not independent production of one.",
+        "Do not treat summary agreement as equality of datasets or as proof of a real-world causal conclusion.",
+        "Open construction tasks can admit multiple valid solutions."
+      ],
+      "evidence": [
+        "recognise whether a conclusion is supported by supplied data",
+        "compare specified summaries of complete finite datasets",
+        "identify a valid displayed counterexample",
+        "construct distinct datasets with specified matching summaries and justify each condition",
+        "explain a counterexample to an inference from summaries alone",
+        "complete and justify a table subject to explicitly stated constraints"
+      ],
+      "boundary": "Recognition of a counterexample is not independent production of one. Do not treat summary agreement as equality of datasets or as proof of a real-world causal conclusion. Open construction tasks can admit multiple valid solutions."
+    },
+    {
+      "order": 5,
+      "section": "4.5",
+      "titleHy": "Հիստոգրամ",
+      "printedPages": [
+        105,
+        106
+      ],
+      "exerciseNumbers": [
+        381,
+        385
+      ],
+      "outcomeIds": [
+        "programme-t7-r5"
+      ],
+      "classification": "textbook lesson; contribution to programme outcomes is partial unless full constructed evidence is separately reviewed",
+      "prerequisites": [
+        "4.2",
+        "4.3"
+      ],
+      "content": [
+        "frequency bars with labelled categories/values and axes",
+        "including categories of frequency0",
+        "grouped numerical intervals",
+        "reading/updating supplied representations and combining stated group totals"
+      ],
+      "automaticEvidence": [
+        "read a specified frequency or total from an actually supplied labelled figure",
+        "recognise a correctly updated or grouped representation",
+        "calculate a requested missing category count from an explicit finite total"
+      ],
+      "teacherEvidence": [
+        "construct a complete histogram/bar representation from complete data",
+        "label axes, units and frequency scale and justify interval allocation",
+        "explain grouping and colour/team membership when relevant"
+      ],
+      "limitations": [
+        "Textbook uses հիստոգրամ for category bars and numerical frequency groups; do not silently introduce density/unequal-width area rules.",
+        "State boundary ownership for adjacent intervals and use a zero baseline; a zero count is0, not a positive tiny bar.",
+        "Text extraction omits bar heights/colours; inspect original figures before using their values.",
+        "Reading one bar or selecting a finished figure is not complete graph construction."
+      ],
+      "evidence": [
+        "read a specified frequency or total from an actually supplied labelled figure",
+        "recognise a correctly updated or grouped representation",
+        "calculate a requested missing category count from an explicit finite total",
+        "construct a complete histogram/bar representation from complete data",
+        "label axes, units and frequency scale and justify interval allocation",
+        "explain grouping and colour/team membership when relevant"
+      ],
+      "boundary": "Textbook uses հիստոգրամ for category bars and numerical frequency groups; do not silently introduce density/unequal-width area rules. State boundary ownership for adjacent intervals and use a zero baseline; a zero count is0, not a positive tiny bar. Text extraction omits bar heights/colours; inspect original figures before using their values. Reading one bar or selecting a finished figure is not complete graph construction."
+    },
+    {
+      "order": 6,
+      "section": "4.6",
+      "titleHy": "Փորձ, փորձի արդյունք",
+      "printedPages": [
+        107,
+        108
+      ],
+      "exerciseNumbers": [
+        386,
+        389
+      ],
+      "outcomeIds": [
+        "programme-t7-r5",
+        "programme-t7-r6"
+      ],
+      "classification": "textbook lesson; contribution to programme outcomes is partial unless full constructed evidence is separately reviewed",
+      "prerequisites": [
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.5"
+      ],
+      "content": [
+        "trial, recorded result and elementary outcome",
+        "counts of trials and qualifying results",
+        "interpreting frequency data under a stated event rule"
+      ],
+      "automaticEvidence": [
+        "count recorded trials and results satisfying an explicit condition",
+        "calculate a specified observed proportion or statistic",
+        "recognise what the supplied aggregate data can support"
+      ],
+      "teacherEvidence": [
+        "define and conduct a bounded trial, record all results and classify the specified event",
+        "explain the difference between observed values and all possible outcomes",
+        "justify what further observations are needed for a claimed pattern"
+      ],
+      "limitations": [
+        "Observed values10–18 are not a proof that other future commute times are impossible.",
+        "A marginal frequency table cannot identify which weekday a result occurred on.",
+        "Commute duration does not independently prove pie purchases; an explicit stipulated event rule is needed.",
+        "The p108 graph requires original visual verification before extracting values."
+      ],
+      "evidence": [
+        "count recorded trials and results satisfying an explicit condition",
+        "calculate a specified observed proportion or statistic",
+        "recognise what the supplied aggregate data can support",
+        "define and conduct a bounded trial, record all results and classify the specified event",
+        "explain the difference between observed values and all possible outcomes",
+        "justify what further observations are needed for a claimed pattern"
+      ],
+      "boundary": "Observed values10–18 are not a proof that other future commute times are impossible. A marginal frequency table cannot identify which weekday a result occurred on. Commute duration does not independently prove pie purchases; an explicit stipulated event rule is needed. The p108 graph requires original visual verification before extracting values."
+    },
+    {
+      "order": 7,
+      "section": "4.7",
+      "titleHy": "Պատահույթ և հավանականություն",
+      "printedPages": [
+        109,
+        110
+      ],
+      "exerciseNumbers": [
+        390,
+        396
+      ],
+      "outcomeIds": [
+        "programme-t7-r6"
+      ],
+      "classification": "textbook lesson; contribution to programme outcomes is partial unless full constructed evidence is separately reviewed",
+      "prerequisites": [
+        "4.2",
+        "4.6",
+        "fractions and comparison of ratios"
+      ],
+      "content": [
+        "event defined by a question about results",
+        "observed relative frequency: qualifying trials divided by all recorded trials",
+        "uniform selection from an explicitly stated finite recorded group",
+        "comparison of observed proportions and cautious predictions"
+      ],
+      "automaticEvidence": [
+        "calculate a requested observed proportion or finite uniform-selection probability",
+        "compare event proportions with different denominators",
+        "recognise a justified cautious prediction among displayed alternatives"
+      ],
+      "teacherEvidence": [
+        "conduct a repeated experiment and explain the recorded relative frequency",
+        "distinguish exact description of recorded cases from an estimate for new trials",
+        "justify denominators after a stated object is removed"
+      ],
+      "limitations": [
+        "The p109 experimental definition must be distinguished from an exact theoretical probability for future trials.",
+        "A sample proportion does not prove a bag composition or guarantee the next result.",
+        "State uniform selection of individual objects and any replacement/removal.",
+        "Different observed success rates do not establish causation or certain future reliability."
+      ],
+      "evidence": [
+        "calculate a requested observed proportion or finite uniform-selection probability",
+        "compare event proportions with different denominators",
+        "recognise a justified cautious prediction among displayed alternatives",
+        "conduct a repeated experiment and explain the recorded relative frequency",
+        "distinguish exact description of recorded cases from an estimate for new trials",
+        "justify denominators after a stated object is removed"
+      ],
+      "boundary": "The p109 experimental definition must be distinguished from an exact theoretical probability for future trials. A sample proportion does not prove a bag composition or guarantee the next result. State uniform selection of individual objects and any replacement/removal. Different observed success rates do not establish causation or certain future reliability."
+    },
+    {
+      "order": 8,
+      "section": "4.8",
+      "titleHy": "Հավասարահավանական պատահարներ",
+      "printedPages": [
+        111,
+        113
+      ],
+      "exerciseNumbers": [
+        397,
+        410
+      ],
+      "outcomeIds": [
+        "programme-t7-r6"
+      ],
+      "classification": "textbook lesson; contribution to programme outcomes is partial unless full constructed evidence is separately reviewed",
+      "prerequisites": [
+        "Chapter3 ordered collections/product principle as supporting prior textbook learning",
+        "4.6",
+        "4.7"
+      ],
+      "content": [
+        "finite equally likely outcomes",
+        "favourable/total count under an explicit equal-likelihood model",
+        "ordered outcomes of independent fair throws",
+        "sure/impossible events and at-least-one reasoning",
+        "selection from individual indistinguishable-looking objects"
+      ],
+      "automaticEvidence": [
+        "calculate an event probability after valid favourable/total counting",
+        "count ordered outcomes for two stated independent fair throws",
+        "recognise a complete valid sample space or correct event set"
+      ],
+      "teacherEvidence": [
+        "construct a full organised outcome table/list and justify its completeness",
+        "explain why equal likelihood is warranted by the stated model",
+        "justify at-least-one counting without overlap and compare models"
+      ],
+      "limitations": [
+        "State fair dice/coins and independence; fairness of each marginal alone does not prove joint independence.",
+        "Two dice have36 ordered equally likely outcomes, while their11 possible sums are not equally likely.",
+        "State replacement, distinguishability, order and selection unit.",
+        "Ex410 is ambiguous unless choosing uniformly among20 individual cartons rather than uniformly among three brands.",
+        "A numeric result alone does not establish complete enumeration or justification."
+      ],
+      "evidence": [
+        "calculate an event probability after valid favourable/total counting",
+        "count ordered outcomes for two stated independent fair throws",
+        "recognise a complete valid sample space or correct event set",
+        "construct a full organised outcome table/list and justify its completeness",
+        "explain why equal likelihood is warranted by the stated model",
+        "justify at-least-one counting without overlap and compare models"
+      ],
+      "boundary": "State fair dice/coins and independence; fairness of each marginal alone does not prove joint independence. Two dice have36 ordered equally likely outcomes, while their11 possible sums are not equally likely. State replacement, distinguishability, order and selection unit. Ex410 is ambiguous unless choosing uniformly among20 individual cartons rather than uniformly among three brands. A numeric result alone does not establish complete enumeration or justification."
+    },
+    {
+      "order": 9,
+      "section": "programme-t7-currency",
+      "titleHy": "Արժույթների համեմատում և փոխանակում",
+      "printedPages": [
+        121,
+        121
+      ],
+      "exerciseNumbers": [
+        428,
+        428
+      ],
+      "outcomeIds": [
+        "programme-t7-r7"
+      ],
+      "classification": "explicit programme-based supplement outside the eight textbook Chapter4 lessons",
+      "prerequisites": [
+        "proportions, multiplication and division",
+        "reading a labelled table or graph"
+      ],
+      "content": [
+        "programme-based supplement: compare explicitly stated exchange rates and make a justified finite financial choice",
+        "meaning and direction of a rate such as AMD per1USD",
+        "multiplication/division for a specified direction of exchange",
+        "comparing proceeds or required payment under a stated no-fee model"
+      ],
+      "automaticEvidence": [
+        "calculate a specified converted amount from a supplied positive rate",
+        "recognise the more favourable displayed rate for the stated exchange direction",
+        "select a financial choice justified by explicitly supplied rates and conditions"
+      ],
+      "teacherEvidence": [
+        "compare supplied exchange options, show conversions and explain a decision in Armenian",
+        "state the rate direction, exchange direction and any commission/rounding assumptions",
+        "interpret a related dated exchange-rate graph only after its labels and values are verified"
+      ],
+      "limitations": [
+        "This is not lesson4.9 and is not literal Chapter4 currency exposition.",
+        "Printed121/ex428 belongs to Chapter5 and is a related textbook example; primary mandate is programme t28/r7/c0.",
+        "Do not present historical March2023 graph values as current market rates.",
+        "A single unlabelled exchange rate or an unspecified fee/buy-sell spread does not determine a unique financial choice.",
+        "Automatic selected/numeric evidence remains partial support for the full outcome; no financial-service expertise or real transaction is implied."
+      ],
+      "evidence": [
+        "calculate a specified converted amount from a supplied positive rate",
+        "recognise the more favourable displayed rate for the stated exchange direction",
+        "select a financial choice justified by explicitly supplied rates and conditions",
+        "compare supplied exchange options, show conversions and explain a decision in Armenian",
+        "state the rate direction, exchange direction and any commission/rounding assumptions",
+        "interpret a related dated exchange-rate graph only after its labels and values are verified"
+      ],
+      "boundary": "This is not lesson4.9 and is not literal Chapter4 currency exposition. Printed121/ex428 belongs to Chapter5 and is a related textbook example; primary mandate is programme t28/r7/c0. Do not present historical March2023 graph values as current market rates. A single unlabelled exchange rate or an unspecified fee/buy-sell spread does not determine a unique financial choice. Automatic selected/numeric evidence remains partial support for the full outcome; no financial-service expertise or real transaction is implied.",
+      "textbookProvenance": {
+        "chapter": 5,
+        "printedPage": 121,
+        "exercise": 428,
+        "relationship": "related exchange-rate graph and conversion-decision example, not Chapter4 exposition",
+        "visualInspection": "not performed by this reviewer; no graph values extracted"
+      },
+      "primaryProgrammeLocator": {
+        "table": 28,
+        "row": 7,
+        "cell": 0
+      }
+    }
+  ],
+  "terminologyHy": {
+    "data": "տվյալներ",
+    "dataCollection": "տվյալների հավաքագրում",
+    "frequencyTable": "հաճախականային աղյուսակ",
+    "arithmeticMean": "միջին թվաբանական",
+    "mode": "մոդ",
+    "range": "լայնք",
+    "stemLeaf": "ցողուն-տերև դիագրամ / աղյուսակ",
+    "histogram": "հիստոգրամ",
+    "trial": "փորձ",
+    "trialResult": "փորձի արդյունք",
+    "event": "պատահույթ",
+    "probability": "հավանականություն",
+    "equallyLikely": "հավասարահավանական",
+    "exchangeRate": "փոխարժեք",
+    "currency": "արժույթ"
+  },
+  "sourceTraps": [
+    {
+      "id": "p94-sum-misprint",
+      "source": "printed93 table,94 displayed addition/sorted list,95 frequency table",
+      "rule": "The displayed addition ends with17 although the last chronological value is15. Its displayed addends sum142; the consistent dataset totals140 with mean14, range7 and mode15.",
+      "authoringImpact": "Use the p93 table/p95 frequencies; record the source inconsistency rather than copy the wrong equality."
+    },
+    {
+      "id": "data-not-set",
+      "source": "printed94–95,99–101",
+      "rule": "Repeated observations are retained; a frequency table writes each value once with its frequency, while repeated leaves each represent an observation.",
+      "authoringImpact": "Do not deduplicate a dataset or average distinct values without weights."
+    },
+    {
+      "id": "mode-convention",
+      "source": "printed95",
+      "rule": "Multiple highest-frequency values can be modes; if every observation occurs once, the book calls the data mode-free.",
+      "authoringImpact": "Avoid a single-number response for a multimodal dataset and avoid unspecified all-tied cases."
+    },
+    {
+      "id": "finite-statistics",
+      "source": "printed94–98,102–104",
+      "rule": "Mean requires finite nonempty numerical data; range is max minus min. A mean need not be observed or integral, and matching summaries do not imply identical datasets.",
+      "authoringImpact": "State data domain and frequency weights; accept multiple correct open constructions through teacher review."
+    },
+    {
+      "id": "stem-leaf-key",
+      "source": "printed99–101,104",
+      "rule": "The source uses tens as stems and units as leaves, and some exercises have unsorted leaves.",
+      "authoringImpact": "State a key and unit; preserve repeats; do not add negative/decimal conventions or an unstated sorting gate."
+    },
+    {
+      "id": "histogram-source-convention",
+      "source": "printed105–106",
+      "rule": "The source calls categorical bars and grouped numerical counts հիստոգրամ; it mentions small markers for zero counts.",
+      "authoringImpact": "Use labelled frequency heights, an honest zero baseline and explicit interval endpoints. Do not treat a small zero marker as positive data or import density rules."
+    },
+    {
+      "id": "summary-and-sampling-limits",
+      "source": "printed91,93,99,102,107–110",
+      "rule": "Data-dependent conclusions require the necessary observations and labels; more observations do not by themselves prove causation, representativeness or a weekday effect.",
+      "authoringImpact": "Ask for justified limited claims. A commute-time event must be explicitly stipulated rather than inferred as a causal purchase rule."
+    },
+    {
+      "id": "observed-vs-possible",
+      "source": "printed107",
+      "rule": "The observed commute values10–18 are presented as possible recorded results.",
+      "authoringImpact": "Distinguish observed support from the full set of all future possible values."
+    },
+    {
+      "id": "empirical-probability",
+      "source": "printed109–110",
+      "rule": "Recorded favourable/total proportions describe the trials or uniform selection from recorded cases; future-trial predictions are estimates.",
+      "authoringImpact": "Do not infer exact unknown bag contents or guarantee the next result from empirical frequencies."
+    },
+    {
+      "id": "equal-likelihood-model",
+      "source": "printed111–113",
+      "rule": "Favourable/total finite counting needs equally likely elementary outcomes; two independent fair throws produce36 ordered outcomes and nonuniform sums.",
+      "authoringImpact": "State fairness, independence, order, replacement and the selection unit. Avoid double counting overlapping at-least-one cases."
+    },
+    {
+      "id": "carton-selection-unit",
+      "source": "printed113 ex410",
+      "rule": "Uniform choice among20 individual cartons differs from uniform choice among three brands.",
+      "authoringImpact": "Specify uniform individual-object selection in authored equivalents."
+    },
+    {
+      "id": "currency-provenance-and-direction",
+      "source": "programme t28/r7/c0; textbook Chapter5 printed121 ex428",
+      "rule": "Exchange-rate comparison is required by the current Grade7 programme but not taught literally in textbook Chapter4; Chapter5 supplies a related dated example.",
+      "authoringImpact": "Label the supplement, rate units and conversion direction. State no commission/spread or give those terms explicitly; specify rounding only when needed."
+    },
+    {
+      "id": "spiral-and-supplementary-scope",
+      "source": "printed92 ex338;98 ex364–365;114–115 ex411–421",
+      "rule": "Spiral algebra and optional multi-step investigations coexist with the chapter lessons.",
+      "authoringImpact": "Do not turn every supplement into a new mandatory skill or import later-grade topics merely because the broad standard lists them."
+    }
+  ],
+  "representationRequirements": {
+    "frequencyTable": "Two labelled columns with value/unit and nonnegative integer frequency, with totals when needed.",
+    "stemLeaf": "Visible stems and repeated leaves, explicit key/unit and all observations retained.",
+    "histogram": "Legible categories/intervals, axes/units, frequency scale and true zero baseline; interval boundaries stated.",
+    "probabilityModel": "Explicit complete finite outcome model or source table when needed; fairness/independence/replacement/selection unit stated.",
+    "currency": "Rate units and conversion direction; stated dated hypothetical rates or verified dated source; fees/spread/rounding assumptions.",
+    "uninspectedSourceFigures": [
+      "printed105 figs1–3",
+      "printed106 figs4–7",
+      "printed108 fig1",
+      "printed115 ex421 graph",
+      "Chapter5 printed121 ex428 graph"
+    ],
+    "visualVerificationBoundary": "This reviewer inspected text only. Do not extract bar heights, colours or exchange-graph values from text omissions. Root must attach visual review before using source-specific graphical values."
+  },
+  "evidenceContracts": {
+    "exactNumber": "A requested frequency/count/mean/range/probability/conversion result supplies partial evidence for the stated component under its explicit model; it does not establish full programme outcome attainment.",
+    "selectedResponse": "Recognition of a displayed representation, model, conclusion or decision is partial support; it does not establish original collection, unaided construction or explanation.",
+    "constructedDataRepresentation": "Existing optional teacher-reviewed work can capture complete raw observations, collection conditions, full stem-leaf/frequency/histogram construction, complete finite outcome models and explanations; no new automatic diagram/table/parser grading is asserted.",
+    "teacherActivity": "An activity definition or completion marker is not verified learner attainment and does not automatically update mastery/readiness/pass status.",
+    "attainment": "All nine teaching skills contribute partial evidence to three literal mandatory Grade7 outcomes. No automatic full-outcome gate, Physics pass mark, fixed bank target, later-grade method or whole-course qualification is imported."
+  },
+  "releaseNotes": [
+    "Ready for bounded authoring preparation and independent mathematical/language review, with the explicit programme-based currency supplement.",
+    "No question bank, keys, protected assessment contents, human acceptance, source registration or learner publication was performed by this review.",
+    "Fresh official annex receipt and relevant original-figure visual evidence are to be attached by root.",
+    "Whole-bank semantic comparison and ordinary content/material/assessment/release decisions remain separate."
+  ],
+  "status": "Source-aligned Chapter4 draft: eight textbook lessons plus clearly labelled programme currency supplement; no owner/SME acceptance or publication inferred.",
+  "rootFreshOfficialCurrencyReceiptSha256": "b5f76727f12f244283de4361aeebf435bf6d8a89f1422b022c9b1fea1f24fbf5"
+}
