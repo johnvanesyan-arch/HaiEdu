@@ -1,0 +1,523 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter6-prepared-draft-manifest-v1",
+  "startedDate": "2026-12-02",
+  "completedLocalDate": "2026-12-03",
+  "preparedAt": "2026-12-02T20:02:53.088197+00:00",
+  "timezone": "Asia/Yerevan",
+  "unit": "ALG7-U06",
+  "titleHy": "Կրճատ բազմապատկման բանաձևեր",
+  "baseCommit": "1b72ed837a01b1923640aebe3e524c71095830c2",
+  "status": "source/content preparation passed; backend integration, current production freshness and exact owner acceptance pending",
+  "counts": {
+    "guides": 8,
+    "optionalTeacherTasks": 8,
+    "documentTasks": 8,
+    "practiceQuestions": 48,
+    "startingQuestions": 16,
+    "startingForms": 2,
+    "questionsPerForm": 8,
+    "teachingSkills": 8,
+    "literalTextbookSections": 8,
+    "literalProgrammeOutcomes": 1,
+    "exactNumber": 36,
+    "singleChoice": 28,
+    "newCharts": 0
+  },
+  "sourceMapSha256": "ff661ee419f03897136c8916f265900abf555da2af8ee201e24a93d85b5793e6",
+  "privatePacketFilesSha256": {
+    "chapter6-practice.json": "5016c174489dfacdb47241007e3b2531131c3bc5782d10c22f24a3007f09a990",
+    "chapter6-starting-check.json": "0d8b6360d63ad9dbe62bb0187e45760ec4360aa11cf1c580235a8e0270c8ba7a",
+    "guides-and-worked-tasks.json": "a77572e4625accf250a8655ec0131d0eeb546c730bade9f84470b1042d838f3b"
+  },
+  "itemVersions": [
+    {
+      "code": "ALG7-U06-S01-P01",
+      "version": 1,
+      "skill": "ALG7-U06-S01",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S01-P02",
+      "version": 1,
+      "skill": "ALG7-U06-S01",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S01-P03",
+      "version": 1,
+      "skill": "ALG7-U06-S01",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S01-P04",
+      "version": 1,
+      "skill": "ALG7-U06-S01",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S01-P05",
+      "version": 1,
+      "skill": "ALG7-U06-S01",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S01-P06",
+      "version": 1,
+      "skill": "ALG7-U06-S01",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-P01",
+      "version": 1,
+      "skill": "ALG7-U06-S02",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-P02",
+      "version": 1,
+      "skill": "ALG7-U06-S02",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-P03",
+      "version": 1,
+      "skill": "ALG7-U06-S02",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-P04",
+      "version": 1,
+      "skill": "ALG7-U06-S02",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-P05",
+      "version": 1,
+      "skill": "ALG7-U06-S02",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-P06",
+      "version": 1,
+      "skill": "ALG7-U06-S02",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-P01",
+      "version": 1,
+      "skill": "ALG7-U06-S03",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-P02",
+      "version": 1,
+      "skill": "ALG7-U06-S03",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-P03",
+      "version": 1,
+      "skill": "ALG7-U06-S03",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-P04",
+      "version": 1,
+      "skill": "ALG7-U06-S03",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-P05",
+      "version": 1,
+      "skill": "ALG7-U06-S03",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-P06",
+      "version": 1,
+      "skill": "ALG7-U06-S03",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-P01",
+      "version": 1,
+      "skill": "ALG7-U06-S04",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-P02",
+      "version": 1,
+      "skill": "ALG7-U06-S04",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-P03",
+      "version": 1,
+      "skill": "ALG7-U06-S04",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-P04",
+      "version": 1,
+      "skill": "ALG7-U06-S04",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-P05",
+      "version": 1,
+      "skill": "ALG7-U06-S04",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-P06",
+      "version": 1,
+      "skill": "ALG7-U06-S04",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-P01",
+      "version": 1,
+      "skill": "ALG7-U06-S05",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-P02",
+      "version": 1,
+      "skill": "ALG7-U06-S05",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-P03",
+      "version": 1,
+      "skill": "ALG7-U06-S05",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-P04",
+      "version": 1,
+      "skill": "ALG7-U06-S05",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-P05",
+      "version": 1,
+      "skill": "ALG7-U06-S05",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-P06",
+      "version": 1,
+      "skill": "ALG7-U06-S05",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-P01",
+      "version": 1,
+      "skill": "ALG7-U06-S06",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-P02",
+      "version": 1,
+      "skill": "ALG7-U06-S06",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-P03",
+      "version": 1,
+      "skill": "ALG7-U06-S06",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-P04",
+      "version": 1,
+      "skill": "ALG7-U06-S06",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-P05",
+      "version": 1,
+      "skill": "ALG7-U06-S06",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-P06",
+      "version": 1,
+      "skill": "ALG7-U06-S06",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-P01",
+      "version": 1,
+      "skill": "ALG7-U06-S07",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-P02",
+      "version": 1,
+      "skill": "ALG7-U06-S07",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-P03",
+      "version": 1,
+      "skill": "ALG7-U06-S07",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-P04",
+      "version": 1,
+      "skill": "ALG7-U06-S07",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-P05",
+      "version": 1,
+      "skill": "ALG7-U06-S07",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-P06",
+      "version": 1,
+      "skill": "ALG7-U06-S07",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-P01",
+      "version": 1,
+      "skill": "ALG7-U06-S08",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-P02",
+      "version": 1,
+      "skill": "ALG7-U06-S08",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-P03",
+      "version": 1,
+      "skill": "ALG7-U06-S08",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-P04",
+      "version": 1,
+      "skill": "ALG7-U06-S08",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-P05",
+      "version": 1,
+      "skill": "ALG7-U06-S08",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-P06",
+      "version": 1,
+      "skill": "ALG7-U06-S08",
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S01-DA",
+      "version": 1,
+      "skill": "ALG7-U06-S01",
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S02-DA",
+      "version": 1,
+      "skill": "ALG7-U06-S02",
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S03-DA",
+      "version": 1,
+      "skill": "ALG7-U06-S03",
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S04-DA",
+      "version": 1,
+      "skill": "ALG7-U06-S04",
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S05-DA",
+      "version": 1,
+      "skill": "ALG7-U06-S05",
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S06-DA",
+      "version": 1,
+      "skill": "ALG7-U06-S06",
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S07-DA",
+      "version": 1,
+      "skill": "ALG7-U06-S07",
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S08-DA",
+      "version": 1,
+      "skill": "ALG7-U06-S08",
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S01-DB",
+      "version": 1,
+      "skill": "ALG7-U06-S01",
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S02-DB",
+      "version": 1,
+      "skill": "ALG7-U06-S02",
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S03-DB",
+      "version": 1,
+      "skill": "ALG7-U06-S03",
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S04-DB",
+      "version": 1,
+      "skill": "ALG7-U06-S04",
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S05-DB",
+      "version": 1,
+      "skill": "ALG7-U06-S05",
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S06-DB",
+      "version": 1,
+      "skill": "ALG7-U06-S06",
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S07-DB",
+      "version": 1,
+      "skill": "ALG7-U06-S07",
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S08-DB",
+      "version": 1,
+      "skill": "ALG7-U06-S08",
+      "purpose": "diagnostic",
+      "form": "DB"
+    }
+  ],
+  "sourceScope": "Literal textbook Chapter6 printed142–160; eight sections6.1–6.8 and mixed ex550–557. ProgrammeTheme4 table25r5c0 exact one broad mandatory outcome. Existing Chapter4Theme7 coverage remains separate.",
+  "learningProposal": {
+    "startingCompletionUnlocksAtAnyScore": true,
+    "startingPassMark": null,
+    "startingItemsPerForm": 8,
+    "practiceMaximum": 8,
+    "masteryReview": "unconfigured",
+    "newThresholdOrAttemptBudget": false,
+    "formEquivalenceClaimed": false,
+    "newIndependentReasoningQualification": 0,
+    "recordings": "deferred",
+    "teacherConstructionEvidence": "Optional existing feedback-only PDF/DOCX tasks; no automatic mastery/readiness contribution",
+    "coverage": "Eight literal textbook lessons and one broad mandatory programme outcome. Scalar/choice evidence does not certify complete unaided symbolic transformations or justifications."
+  },
+  "comparison": {
+    "earlierQuestions": 332,
+    "earlierMaterialDefinitions": 78,
+    "newItems": 64,
+    "intentionalPractice": 48,
+    "familiarStarting": 16,
+    "newIndependentReasoningQualified": 0,
+    "unseenOrEquivalentFormQualification": false,
+    "productionFreshnessPending": true
+  },
+  "evidenceSha256": "5f3b0f6a39a8cd911653cd2d9a190ff34832dc702e7a70943f6249d459b8fc93",
+  "anticipatedNewCapabilityChange": false,
+  "currentStage": "local source/material/question preparation; no curriculum/model registration or backend integration",
+  "nextSteps": [
+    "Compile governed inactive registration/model proposal against current source and preserve prior five releases",
+    "Run only the focused new-chapter learner/progress/teacher check and actual guide rendering; reuse unchanged earlier evidence",
+    "Obtain explicit exact bounded bank/material/model publication acceptance; SME/exposure decisions remain separate",
+    "Normal required release gates and guarded publication only after acceptance"
+  ],
+  "published": false,
+  "productionWrites": false,
+  "pushPrMergeOrHostedActionsStarted": false,
+  "ownerAcceptance": false,
+  "individualManualReviewWaived": false,
+  "humanSmeApproved": false,
+  "recordings": "deferred",
+  "manifestSha256": "100f4298da6d51057dedf3c54cd4526e3a878205eea32ba23181c7b090be539c"
+}

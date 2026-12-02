@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter6-source-map-v1",
+  "reviewedDate": "2026-12-02",
+  "status": "source scope independently checked; local content draft, no registration or activation",
+  "sources": {
+    "textbook": {
+      "titleHy": "Հանրահաշիվ 7",
+      "authorsHy": [
+        "Սմբատ Գոգյան",
+        "Վաչագան Դիլանյան"
+      ],
+      "year": 2023,
+      "publisherHy": "Մասնակցային դպրոց ԿՀ",
+      "isbn": "978-9939-1-1724-9",
+      "sha256": "c65064d0b04fddf1779b0fc99290568e48d1141e77808d01b4c96131299a578a",
+      "pdfByteHashIndependentlyChecked": true,
+      "chapter": {
+        "number": 6,
+        "titleHy": "Կրճատ բազմապատկման բանաձևեր",
+        "printedPages": [
+          142,
+          160
+        ],
+        "lessonPages": [
+          142,
+          159
+        ],
+        "supplementaryPages": [
+          160,
+          160
+        ],
+        "supplementaryExercises": [
+          550,
+          557
+        ],
+        "answersStartPrinted": 161
+      },
+      "pageConvention": "Printed pN is zero-based PDF indexN,human PDF pageN+1. Original PDF renders and printed markers were checked.",
+      "visuallyInspectedPrintedPages": [],
+      "extractedChapterTextSha256": "539cf964c7fde4487f340768f4db51348fe83475ddca8ca13a267ca7ef649c63",
+      "visualReviewEvidence": {
+        "printedPages": [
+          144,
+          155,
+          158,
+          159,
+          160,
+          161
+        ],
+        "purpose": "Verify suspected variable/exponent/identity defects and actual lesson/supplement/answer boundary. All remaining literal chapter theory/exercises read in the source text and page-by-page PDF text."
+      }
+    },
+    "programme": {
+      "url": "https://www.arlis.am/hy/acts/229440",
+      "edition": "N33-Ն as amended by N53-Ն,incorporation effective2026-08-14",
+      "sha256": "dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+      "currentAnnexSha256": "dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+      "currentAnnexUrl": "https://www.arlis.am/acts/files/366264/dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+      "verifiedDate": "2026-12-02",
+      "locators": "Zero-based DOCX table25,row5,cell0; Grade7 Algebra Theme4. Content list table25,row7,cell0.",
+      "sourceRecheck": "Same-day official linked appendix receipt from Chapter5 reused after exact local-byte hash validation; no new network check claimed."
+    },
+    "subjectStandard": {
+      "url": "https://www.arlis.am/hy/acts/229330",
+      "edition": "N41-Ն as amended by N54-Ն,incorporation effective2026-08-14",
+      "sha256": "57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490",
+      "currentAnnexSha256": "57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490",
+      "currentAnnexUrl": "https://www.arlis.am/acts/files/366197/57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490",
+      "verifiedDate": "2026-12-02",
+      "locators": "Zero-based DOCX table2,row4,cell2 primary; rows6,15,17,cell2 limited supporting scope.",
+      "sourceRecheck": "Same-day verified current appendix reused by exact local hash; chapter-specific locators reviewed separately."
+    },
+    "currentNationalFramework": {
+      "url": "https://www.arlis.am/hy/acts/225446",
+      "locator": "Annex2 section4 paragraph10 basic-school graduation outcomes",
+      "reviewedDate": "2026-12-02",
+      "reuseScope": "Reused accepted current basic-school text/reference decision; semantic links are partial and editorial,not a new normative renumbering or stop gate."
+    },
+    "acceptedReferenceHandling": "docs/algebra-7-standards-reference-recheck-20261129.md",
+    "rootFreshOfficialReceiptSha256": "b5f76727f12f244283de4361aeebf435bf6d8a89f1422b022c9b1fea1f24fbf5"
+  },
+  "programmeOutcomes": [
+    {
+      "id": "programme-t4-r5",
+      "status": "mandatory",
+      "officialTextHy": "Կիրառի կրճատ բազմապատկման բանաձևերը։",
+      "printedReferences": [],
+      "locator": {
+        "table": 25,
+        "row": 5,
+        "cell": 0
+      },
+      "lessons": [
+        "6.1",
+        "6.2",
+        "6.3",
+        "6.4",
+        "6.5",
+        "6.6",
+        "6.7",
+        "6.8"
+      ],
+      "demonstration": "Apply identities, complete squares and factor expressions. Numeric/selected responses are components; full symbolic derivation and justification remain teacher-reviewed.",
+      "currentNationalSemanticLinks": [
+        {
+          "paragraph": "10(5)",
+          "scope": "exact calculation and checking results",
+          "classification": "editorial partial semantic alignment, not an official numbered reference or full graduation attainment"
+        },
+        {
+          "paragraph": "10(7)",
+          "scope": "apply explicit algebraic algorithms and logical justifications",
+          "classification": "editorial partial semantic alignment, not an official numbered reference or full graduation attainment"
+        }
+      ]
+    }
+  ],
+  "officialAdditionalOutcomes": [],
+  "subjectStandardAlignment": [
+    {
+      "locator": {
+        "table": 2,
+        "row": 4,
+        "cell": 2
+      },
+      "officialTextHy": "1. Գումարի, հանի, բազմապատկի, բաժանի և աստիճան բարձրացնի բազմանդամները։ Վերլուծի բազմանդամը արտադրիչների, կիրառի կրճատ բազմապատկման բանաձևերը։",
+      "role": "Primary exact aggregate alignment: polynomial operations/factorisation and abbreviated multiplication identities.",
+      "gradeBoundary": "Grades7–9 aggregate: do not import polynomial division or every later algebraic operation as a Chapter6 requirement."
+    },
+    {
+      "locator": {
+        "table": 2,
+        "row": 6,
+        "cell": 2
+      },
+      "officialTextHy": "3. Սահմանի բնական, ամբողջ ցուցիչով աստիճանը և կիրառի հատկությունները։",
+      "role": "Supporting prerequisite: natural-power monomial substitutions.",
+      "gradeBoundary": "Natural positive exponents suffice here; integer-exponent theory is not a new Chapter6 gate."
+    },
+    {
+      "locator": {
+        "table": 2,
+        "row": 15,
+        "cell": 2
+      },
+      "officialTextHy": "1․ Լուծի գծային, քառակուսային, ռացիոնալ, իռացիոնալ, մոդուլի նշան պարունակող, վերածվող հավասարումներ։",
+      "role": "Partial taught application only: elementary factored equations with complete rational roots, ex528/557 and sum-of-squares ex516.",
+      "gradeBoundary": "Do not import the general quadratic formula, irrational/rational equations or modulus methods."
+    },
+    {
+      "locator": {
+        "table": 2,
+        "row": 17,
+        "cell": 2
+      },
+      "officialTextHy": "1․ Լուծի գծային, քառակուսային, ռացիոնալ, իռացիոնալ, մոդուլի նշան պարունակող անհավասարումներ։",
+      "role": "Partial taught application only: nonnegative squares, equality cases and fixed numeric bounds in6.3.",
+      "gradeBoundary": "Do not treat this as general quadratic/rational/irrational inequality-solving coverage."
+    }
+  ],
+  "currentNationalFrameworkAlignment": [
+    {
+      "paragraph": "10(5)",
+      "officialTextHy": "իրականացնի չափումներ, կատարի մոտավոր ու ճշգրիտ հաշվարկներ և գնահատի արդյունքները՝ ընտրելով և օգտագործելով համապատասխան հասկացություններ, սկզբունքներ, նյութեր և սարքավորումներ.",
+      "classification": "current basic-school outcome; only a partial/conditional chapter contribution"
+    },
+    {
+      "paragraph": "10(7)",
+      "officialTextHy": "կառուցի և կիրառի տարբեր մաթեմատիկական մոդելներ, լուծի խնդիրներ՝ օգտագործելով պարզ ալգորիթմներ և տրամաբանական հիմնավորումներ.",
+      "classification": "current basic-school outcome; only a partial/conditional chapter contribution"
+    }
+  ],
+  "textbookLessonCount": 8,
+  "programmeSupplementCount": 0,
+  "lessonSkillCount": 8,
+  "lessons": [
+    {
+      "section": "6.1",
+      "titleHy": "Գումարի քառակուսին",
+      "printedPages": [
+        142,
+        144
+      ],
+      "exerciseNumbers": [
+        494,
+        503
+      ],
+      "outcomeIds": [
+        "programme-t4-r5"
+      ],
+      "skillCode": "ALG7-U06-S01"
+    },
+    {
+      "section": "6.2",
+      "titleHy": "Տարբերության քառակուսին",
+      "printedPages": [
+        145,
+        146
+      ],
+      "exerciseNumbers": [
+        504,
+        510
+      ],
+      "outcomeIds": [
+        "programme-t4-r5"
+      ],
+      "skillCode": "ALG7-U06-S02"
+    },
+    {
+      "section": "6.3",
+      "titleHy": "Լրիվ քառակուսու առանձնացումը",
+      "printedPages": [
+        147,
+        149
+      ],
+      "exerciseNumbers": [
+        511,
+        517
+      ],
+      "outcomeIds": [
+        "programme-t4-r5"
+      ],
+      "skillCode": "ALG7-U06-S03"
+    },
+    {
+      "section": "6.4",
+      "titleHy": "Քառակուսիների տարբերությունը",
+      "printedPages": [
+        150,
+        151
+      ],
+      "exerciseNumbers": [
+        518,
+        522
+      ],
+      "outcomeIds": [
+        "programme-t4-r5"
+      ],
+      "skillCode": "ALG7-U06-S04"
+    },
+    {
+      "section": "6.5",
+      "titleHy": "Բազմանդամի վերլուծումն արտադրիչների",
+      "printedPages": [
+        152,
+        153
+      ],
+      "exerciseNumbers": [
+        523,
+        528
+      ],
+      "outcomeIds": [
+        "programme-t4-r5"
+      ],
+      "skillCode": "ALG7-U06-S05"
+    },
+    {
+      "section": "6.6",
+      "titleHy": "Խորանարդների գումարը",
+      "printedPages": [
+        154,
+        155
+      ],
+      "exerciseNumbers": [
+        529,
+        536
+      ],
+      "outcomeIds": [
+        "programme-t4-r5"
+      ],
+      "skillCode": "ALG7-U06-S06"
+    },
+    {
+      "section": "6.7",
+      "titleHy": "Խորանարդների տարբերությունը",
+      "printedPages": [
+        156,
+        157
+      ],
+      "exerciseNumbers": [
+        537,
+        544
+      ],
+      "outcomeIds": [
+        "programme-t4-r5"
+      ],
+      "skillCode": "ALG7-U06-S07"
+    },
+    {
+      "section": "6.8",
+      "titleHy": "Գումարի և տարբերության խորանարդը",
+      "printedPages": [
+        158,
+        159
+      ],
+      "exerciseNumbers": [
+        545,
+        549
+      ],
+      "outcomeIds": [
+        "programme-t4-r5"
+      ],
+      "skillCode": "ALG7-U06-S08"
+    }
+  ],
+  "skillOrder": [
+    "ALG7-U06-S01",
+    "ALG7-U06-S02",
+    "ALG7-U06-S03",
+    "ALG7-U06-S04",
+    "ALG7-U06-S05",
+    "ALG7-U06-S06",
+    "ALG7-U06-S07",
+    "ALG7-U06-S08"
+  ],
+  "sourceTraps": [
+    "Do not reuse ex502b variable mismatch, ex531b false identity, or the wrong intermediate a² terms on p158. Use correct boxed cube identities.",
+    "A few numeric substitutions do not establish a polynomial identity.",
+    "Do not import the separate programme Theme7 statistics/probability/finance content into literal textbook Chapter6.",
+    "No quadratic formula, discriminants, irrational/complex root theory, calculus or general polynomial solver is introduced."
+  ],
+  "evidenceContracts": {
+    "automaticFormats": [
+      "exact_number",
+      "single_choice"
+    ],
+    "fullSymbolicWork": "optional feedback-only PDF/DOCX tasks through existing teacher route",
+    "masteryReview": "unconfigured",
+    "independentNewReasoningQualification": 0,
+    "unseenOrEquivalentFormsClaimed": false,
+    "recordings": "deferred"
+  },
+  "concreteCapabilityNeeds": {
+    "newParser": false,
+    "newCoreSchemaOrEdge": false,
+    "newBrowserBuildOrCharts": false,
+    "localBackendIntegration": "not yet run; current preparation only"
+  },
+  "independentSourceReviewSha256": "f698938034e83fd84822afc01bc9efb9cc4f3de054bc45b4d30fc605079ad5cb",
+  "sourceDefects": [
+    {
+      "printedPage": 144,
+      "exercise": "502բ",
+      "finding": "The expression is4y²+4y+1, but the supplied values are labelled x=9.5,34.5,10.",
+      "status": "Actual PDF-verified variable typo; do not reproduce it. State y values explicitly in a new authored task.",
+      "blocksLiteralReuse": true
+    },
+    {
+      "printedPage": 155,
+      "exercise": "531բ",
+      "printedExpression": "(x²+4)(x⁴−4x+16)=(x³−4x+8)(x³+4x+8)",
+      "finding": "This printed equality is not an identity. Atx=3 the left side is13·85=1105, the right side23·47=1081. It happens to agree atx=0,1,2, illustrating why a few substitutions do not prove an identity.",
+      "status": "Actual PDF-verified false proof task. Avoid literal reuse; no guessed intended correction is asserted.",
+      "blocksLiteralReuse": true
+    },
+    {
+      "printedPage": 158,
+      "exercise": "Both derivations before their final cube formulas",
+      "finding": "After distributing, the first displayed collected term is printed a² where a³ is required, in both the sum-cube and difference-cube derivations.",
+      "status": "Actual PDF-verified exponent typos; displayed final formulas and worked example are correct. Use a correct fresh derivation.",
+      "blocksLiteralReuse": true
+    }
+  ],
+  "reviewer": "Root author plus existing independent source reviewer; no independent human SME approval",
+  "sourceReviewLimitations": "Same-day exact official appendix bytes and receipt reused, no new network currency check. Component evidence only; deployment history freshness and backend integration remain pending."
+}

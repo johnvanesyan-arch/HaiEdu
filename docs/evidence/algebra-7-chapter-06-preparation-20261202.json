@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter6-preparation-evidence-v1",
+  "startedDate": "2026-12-02",
+  "preparedAt": "2026-12-02T20:02:53.088197+00:00",
+  "completedLocalDate": "2026-12-03",
+  "timezone": "Asia/Yerevan",
+  "baseCommit": "1b72ed837a01b1923640aebe3e524c71095830c2",
+  "status": "source/content preparation passed; backend integration, current production freshness and exact owner acceptance pending",
+  "counts": {
+    "guides": 8,
+    "optionalTeacherTasks": 8,
+    "documentTasks": 8,
+    "practiceQuestions": 48,
+    "startingQuestions": 16,
+    "startingForms": 2,
+    "questionsPerForm": 8,
+    "teachingSkills": 8,
+    "literalTextbookSections": 8,
+    "literalProgrammeOutcomes": 1,
+    "exactNumber": 36,
+    "singleChoice": 28,
+    "newCharts": 0
+  },
+  "verification": {
+    "sourceAndArmenian": "Independent source/material review; three confirmed book misprints excluded, sign-vs-term-value wording refined",
+    "promptFirst": {
+      "answers": 64,
+      "allMatch": true,
+      "priorTeachingExampleExposureDisclosed": true,
+      "unseenOrHumanSmeClaim": false
+    },
+    "exactMath": {
+      "numericKeys": 36,
+      "symbolicOrCompleteRootSetQuestions": 28,
+      "choiceOptionCases": 112,
+      "squareBoundChecks": 4
+    },
+    "actualSharedNumericGrader": {
+      "items": 36,
+      "correctAndIncorrectCases": 72,
+      "newCode": false
+    },
+    "wholeBank": {
+      "oldQuestionVersions": 332,
+      "oldMaterialDefinitions": 78,
+      "newMaterialDefinitions": 16,
+      "newItemsReviewed": 64,
+      "retainedPractice": 48,
+      "retainedFamiliarStarting": 16,
+      "independentNewReasoningQualified": 0,
+      "currentProductionHistoryFreshness": "pending before registration/deployment",
+      "interimDraftAliases": "retained as comparison history, not counted as additional published versions"
+    },
+    "preview": {
+      "passed": true,
+      "cases": [
+        {
+          "width": 390,
+          "textScale": 2,
+          "guides": 8,
+          "tasks": 8,
+          "documentOverflow": false,
+          "overflowElements": 0,
+          "smallControls": 0,
+          "browserErrors": 0
+        },
+        {
+          "width": 1280,
+          "textScale": 1,
+          "guides": 8,
+          "tasks": 8,
+          "documentOverflow": false,
+          "overflowElements": 0,
+          "smallControls": 0,
+          "browserErrors": 0
+        }
+      ],
+      "scope": "Owner material preview only; not real learner/teacher pages or backend integration.",
+      "externalRequests": 0,
+      "headingOverflowFixed": true
+    },
+    "backendLearnerTeacherIntegration": "not run for Chapter6; no new session or assignment created"
+  },
+  "privateProofFilesSha256": {
+    "chapter6-source-review.json": "f698938034e83fd84822afc01bc9efb9cc4f3de054bc45b4d30fc605079ad5cb",
+    "chapter6-early-material-review.json": "e41dd6c00300065eb5c0839667b2db304d3e7ee714597cdd488c6142a984bfdd",
+    "independent-blind-answers.json": "0e5fe9f43c38e058aa705da353bbf81160443621c61a027da23077466dbff327",
+    "independent-review.json": "5dc890ae27eb824a5c07f2c5799b2a272fb45195b438afb365f1c734f37afcaa",
+    "independent-material-review.json": "50781ec47697823d7ac70f422a1b29fab100b529e0b13bb4a13536fc7815d5a7",
+    "whole-bank-semantic-review.json": "81397990726bf5ebd278908777dc45cb956f3c22beccf7f5192640989f3df527",
+    "offline-math-proof.json": "40f15edfb111606ad18b1ac63963091b6319bda2fcbc5b6c736f9de490d1f690",
+    "numeric-grader-proof.json": "e59a587ebee80c61ed241333250ddde1ac17f3ae1a49ce6a31c426942b757fd7",
+    "preview-layout-proof.json": "205f6119f55d448e1b738e337c7f8a936ac59bb1f964e284fd1c6cb393fb29e7"
+  },
+  "capabilityPlan": {
+    "existingResponseFormats": [
+      "exact_number",
+      "single_choice"
+    ],
+    "optionalFullDerivations": "existing feedback-only PDF/DOCX teacher route",
+    "newCoreSchemaOrEdgeChange": false,
+    "browserSourceChange": false,
+    "newRuntimeCreated": false,
+    "newModelOrBindingRegistered": false
+  },
+  "productionTouched": false,
+  "published": false,
+  "ownerBankAcceptance": false,
+  "individualManualReviewWaived": false,
+  "independentHumanSmeApproved": false,
+  "masteryReviewConfigured": false,
+  "recordings": "deferred",
+  "productionBrowserQa": "not run (paused by owner)",
+  "affectedProductionQa": "none at preparation; no shared browser/runtime or designated fixture contract changed"
+}

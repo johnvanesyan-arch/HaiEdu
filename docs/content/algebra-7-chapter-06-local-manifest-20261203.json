@@ -1,0 +1,606 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter6-learning-pilot-local-manifest-v1",
+  "date": "2026-12-03",
+  "timezone": "Asia/Yerevan",
+  "status": "prepared and focused-locally-verified; exact owner acceptance and production preparation pending",
+  "unit": "ALG7-U06",
+  "titleHy": "Կրճատ բազմապատկման բանաձևեր",
+  "baseRuntimeSourceCommit": "1b72ed837a01b1923640aebe3e524c71095830c2",
+  "initialPreparationManifestSha256": "100f4298da6d51057dedf3c54cd4526e3a878205eea32ba23181c7b090be539c",
+  "counts": {
+    "guides": 8,
+    "optionalTeacherTasks": 8,
+    "documentTasks": 8,
+    "practiceQuestions": 48,
+    "startingQuestions": 16,
+    "startingForms": 2,
+    "questionsPerForm": 8,
+    "teachingSkills": 8,
+    "literalTextbookSections": 8,
+    "literalProgrammeOutcomes": 1,
+    "exactNumber": 36,
+    "singleChoice": 28,
+    "newCharts": 0
+  },
+  "learningContract": {
+    "startingCompletionUnlocksAtAnyScore": true,
+    "startingPassMark": null,
+    "startingItemsPerForm": 8,
+    "practiceMaximum": 8,
+    "masteryReview": "unconfigured",
+    "newThresholdOrAttemptBudget": false,
+    "formEquivalenceClaimed": false,
+    "newIndependentReasoningQualification": 0,
+    "recordings": "deferred",
+    "teacherConstructionEvidence": "Optional existing feedback-only PDF/DOCX tasks; no automatic mastery/readiness contribution",
+    "coverage": "Eight literal textbook lessons and one broad mandatory programme outcome. Scalar/choice evidence does not certify complete unaided symbolic transformations or justifications."
+  },
+  "curriculum": {
+    "subject": "3271c819-f194-5db8-8286-9899418887b0",
+    "programme": "6a0103b3-2eb9-5e89-8aaa-fd60469e7d37",
+    "unit": "fe62e41d-99e7-546a-9639-6ca2a3157fbb",
+    "release": "694b9fcc-c637-566e-8af7-2932baf32c78",
+    "model": "0b94d51d-07cc-536f-b9ee-0415972714d1",
+    "runtime": "dedd5829-51f9-5fc1-a9ca-c109218d644a",
+    "existingChapter1Release": "f4820e1d-db8e-56d5-896d-954edf14a3f4",
+    "existingChapter2Release": "a46a5e6f-dc26-5551-8439-856cbccd2de3",
+    "existingChapter3Release": "6cd45dec-9a53-5c3f-a7f3-77e5e12cdc7e",
+    "existingChapter4Release": "0d655856-11a6-58bd-8642-26deeada25ef",
+    "existingChapter5Release": "05cb99d3-eb1e-5057-bfd7-909c65b38d7d"
+  },
+  "sourceScope": "Literal textbook Chapter6 printed142–160; eight sections6.1–6.8 and mixed ex550–557. ProgrammeTheme4 table25r5c0 exact one broad mandatory outcome. Existing Chapter4Theme7 coverage remains separate.",
+  "sourceMapSha256": "ff661ee419f03897136c8916f265900abf555da2af8ee201e24a93d85b5793e6",
+  "candidateFilesSha256": {
+    "chapter6-practice.json": "5016c174489dfacdb47241007e3b2531131c3bc5782d10c22f24a3007f09a990",
+    "chapter6-starting-check.json": "0d8b6360d63ad9dbe62bb0187e45760ec4360aa11cf1c580235a8e0270c8ba7a",
+    "guides-and-worked-tasks.json": "a77572e4625accf250a8655ec0131d0eeb546c730bade9f84470b1042d838f3b"
+  },
+  "itemVersions": [
+    {
+      "code": "ALG7-U06-S01-DA",
+      "itemId": "d7ba9654-1e81-5002-912c-07e6cdc7f795",
+      "versionId": "fccb1e52-9c1b-51fe-8e09-beddb167a62f",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S01-DB",
+      "itemId": "fd1555e2-5ef8-574a-ab4d-29c3eb29f3e0",
+      "versionId": "9c914712-d872-51c5-a97e-b0f61da3a9c5",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S01-P01",
+      "itemId": "5ebe4e3a-23f3-5e48-bc6f-f5443a66cafc",
+      "versionId": "9b2f91d3-0a37-5ccc-8edb-036de134513a",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S01-P02",
+      "itemId": "2ab3b6bb-1b05-5dcf-b2a1-009fe79d834f",
+      "versionId": "b9234671-1a73-57cf-8e80-6fb5e841d972",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S01-P03",
+      "itemId": "5761e9c1-8f1b-50af-978d-449a7cde196b",
+      "versionId": "3d859ff0-0074-571e-ba82-f038ab40b4ac",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S01-P04",
+      "itemId": "eca86e67-d31c-5020-b18d-0a8a5270b16c",
+      "versionId": "202f83bc-9186-5160-b696-08c2134a7ca3",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S01-P05",
+      "itemId": "89cae14b-cc4c-5d61-96f5-bf0501a95dab",
+      "versionId": "cfffcf69-fee6-54a9-a8f6-f9ce70d77f1b",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S01-P06",
+      "itemId": "94283290-6c6c-5fce-a144-17b65f8a54b6",
+      "versionId": "b92cdbb0-632a-5163-9fe6-16453b71f68e",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-DA",
+      "itemId": "ff4eb306-2d43-5834-b8e0-d6f072bcd4cd",
+      "versionId": "3f813d3f-4ad9-5a59-8f5a-8f07f8ace7a6",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S02-DB",
+      "itemId": "8c98a066-9c5b-5ad8-8821-ee02755534b6",
+      "versionId": "c80c48b7-529e-5825-8860-8a20d0997434",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S02-P01",
+      "itemId": "1bd69c4f-2f1c-557e-a9c9-911d2fbd755c",
+      "versionId": "db73a5cb-9d98-56e4-906f-ce9cf1030164",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-P02",
+      "itemId": "bae6642d-6564-5424-9fea-dcc7a6b11213",
+      "versionId": "9a53958e-3103-5500-a46a-8b869d13a73f",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-P03",
+      "itemId": "df19b7a4-cdab-588d-b1a0-12094934e549",
+      "versionId": "0f8f6fd2-a2aa-5e8b-9262-d2a368e9d650",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-P04",
+      "itemId": "1e5290b6-1f7f-50ef-926a-12a485f3967b",
+      "versionId": "ba5dc359-7ec7-5bbb-b703-da2c3f31e9c0",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-P05",
+      "itemId": "baf86f40-916c-51fa-9bfe-08b6c746a5ca",
+      "versionId": "4e55b34b-d836-5f70-816f-23d566db127d",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S02-P06",
+      "itemId": "3d1c9162-576f-5e90-afc0-f2a753e12f2a",
+      "versionId": "7cfd36a5-21f7-56f2-a442-36bf68a0e384",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-DA",
+      "itemId": "0edb36a8-8d8e-5124-b42b-3e2f655b2dc7",
+      "versionId": "a2b511f5-a8e4-5449-a08c-6b2a0fe44c1a",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S03-DB",
+      "itemId": "7a00e889-458c-5d2b-906a-b4015d70c5ab",
+      "versionId": "33f46c37-5bd4-53dc-a824-e609b9e36d64",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S03-P01",
+      "itemId": "1a3a050a-73f1-54a9-9261-d0cde322b46a",
+      "versionId": "a34ae122-586f-5d13-a21f-d7dfcc20147c",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-P02",
+      "itemId": "c018f2a3-199c-5fb9-a632-09be1d3c02dd",
+      "versionId": "660109ba-b802-5d01-924f-c4009aeaacd2",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-P03",
+      "itemId": "5d253e7e-e926-52b3-904a-de2852b715e9",
+      "versionId": "0866c6ae-9f35-5ade-9077-5d4467c87dd0",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-P04",
+      "itemId": "4c8bf7d4-151e-5863-9fd8-33e05a5a2df6",
+      "versionId": "9eddd8f7-774e-539c-a606-50194a1c5d6a",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-P05",
+      "itemId": "10e6d32a-a59e-51ca-9eaa-47ee0bc49c62",
+      "versionId": "49037a12-e7e2-5c70-bf35-fa02f88e507c",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S03-P06",
+      "itemId": "cb39afff-4aa6-5240-83a9-19f80a90ffbe",
+      "versionId": "c973efac-3b5a-5325-8a59-658de7d9e75f",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-DA",
+      "itemId": "bb250083-4615-54dd-a4ca-6b39ca68c0b4",
+      "versionId": "745cdd72-413b-5fd8-90f1-4575508b2002",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S04-DB",
+      "itemId": "05bb5809-3841-5e84-b7d6-a7f92b0b63ae",
+      "versionId": "7cc92d2e-d07e-5d44-af75-129c331fdf3e",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S04-P01",
+      "itemId": "40224588-3ce8-5965-8e4e-c71415e4dc71",
+      "versionId": "aa1ca21e-7b46-5b62-b72d-bb69bc8837a6",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-P02",
+      "itemId": "2629df95-0113-5eca-8771-4a7d1b59a662",
+      "versionId": "2fc83ab8-793b-528f-a4fc-77f5880e6bb3",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-P03",
+      "itemId": "0f1d19f5-5085-595c-9240-0c0d5d6b935a",
+      "versionId": "142990d2-883f-5033-ac16-3ca250b53cf7",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-P04",
+      "itemId": "656eab8c-326d-5077-8d4e-e28775f638aa",
+      "versionId": "abf37eba-ac2f-5c62-a9fb-7380a59cfdfc",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-P05",
+      "itemId": "56d3a095-ee12-5382-b9ac-e2e1b9965bf8",
+      "versionId": "4664a107-5d61-55f3-b511-f5466e11e358",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S04-P06",
+      "itemId": "9152464c-4e4c-5172-a74b-b3da8255029a",
+      "versionId": "660a39fc-2d0c-59aa-91e1-24c497a7cbc3",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-DA",
+      "itemId": "b797ef21-9c28-5ec6-af11-5262307c645c",
+      "versionId": "e3c1075f-9eb2-5926-ad30-3ac939fde171",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S05-DB",
+      "itemId": "88553a98-0dfb-5957-b132-12ab4544af19",
+      "versionId": "5d7bd67d-739f-5380-967f-98b5ef66cbb5",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S05-P01",
+      "itemId": "fd1239f2-6985-5183-9bde-ec1d1fa41de8",
+      "versionId": "4a50289b-e619-50ff-8de9-29a3ef2345a8",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-P02",
+      "itemId": "8bd0d01a-33ed-5535-a807-0570fb545106",
+      "versionId": "8978c019-ef8e-57a2-b18d-e12102ac14b6",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-P03",
+      "itemId": "e79c975e-ad68-5705-9bf4-4171f755b662",
+      "versionId": "4790a556-20be-5699-b143-8faa7e7a0d03",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-P04",
+      "itemId": "595220a1-a28c-5f95-8679-e79a1a2f0868",
+      "versionId": "c0d183e7-4c72-51e7-a83f-d339885f650a",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-P05",
+      "itemId": "bb38ee9f-18dc-5d88-8a74-b86e7af96847",
+      "versionId": "945b0328-9d0b-584a-911f-2ea94b250cdd",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S05-P06",
+      "itemId": "6393848e-9817-5f64-87ea-f47e15893fe8",
+      "versionId": "14a2607b-5105-5911-9143-e48f7f9798a7",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-DA",
+      "itemId": "9c5ff4b8-374e-50e7-b4f4-5d1a95ef3964",
+      "versionId": "6cec38da-49eb-534d-9c78-34c78a102b57",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S06-DB",
+      "itemId": "dd860702-a09f-502b-aec2-be3696a58a6c",
+      "versionId": "634388c5-5297-58f7-99b3-edfef379cbd1",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S06-P01",
+      "itemId": "26c67e78-334e-54d1-bbdc-482b81638bdd",
+      "versionId": "b9da1bae-cb60-5b20-ac91-8e4fe3d508c5",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-P02",
+      "itemId": "ec9235cc-6c29-5f34-9f4c-0ad663db7872",
+      "versionId": "f5d782ea-ee68-5e23-af30-f9a78643a217",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-P03",
+      "itemId": "f470bd59-c478-59fd-a3f1-e1f16a5535ba",
+      "versionId": "4fa21ab3-8ad5-5f2c-94f0-f6bc04a04d0d",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-P04",
+      "itemId": "2a7ba9fb-84a1-547c-9e5e-16b82485f312",
+      "versionId": "4384ac1d-f0e5-59cd-bdc7-f49a4fd0d557",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-P05",
+      "itemId": "1ab7824d-63c3-5de3-8705-5757f2d7ebd1",
+      "versionId": "14dcf82d-edaa-54e5-9be8-0ef46b8fedf2",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S06-P06",
+      "itemId": "1899233c-a560-56fa-8daf-0fbabc4e80a5",
+      "versionId": "0cf9fd51-1e31-555d-b341-3993e777f70f",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-DA",
+      "itemId": "03767138-88ec-55ca-bad6-e7b3acc60f05",
+      "versionId": "6cc94221-6738-50df-85c8-54c06c578569",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S07-DB",
+      "itemId": "701a618b-9d73-5e8d-9c56-3597d8c6b841",
+      "versionId": "99f304d3-88a9-5b97-9c5c-7b49caefca0b",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S07-P01",
+      "itemId": "f8dbcf93-e2cf-5485-81e1-fa0909cb63d2",
+      "versionId": "674f5be7-56ab-5d8e-a8f2-ea05eb4b26bb",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-P02",
+      "itemId": "e0b0e02d-4af7-5a17-92fa-6db13cd7e009",
+      "versionId": "77a32537-3c85-541d-96f3-132d95956ecb",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-P03",
+      "itemId": "d7b0ad1f-b7cd-5c2f-8ff6-b3c92473a7d2",
+      "versionId": "601e8c29-9f52-50e9-be4c-1fc47cf8890b",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-P04",
+      "itemId": "e8cb1ae0-0581-50ac-a16e-7422fffc82cf",
+      "versionId": "580108aa-8c23-5d9d-af79-9ee791f1284f",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-P05",
+      "itemId": "787739bc-df6c-52bb-84b8-57b88486e320",
+      "versionId": "3af1885c-8348-5ee2-8020-50883648b9ae",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S07-P06",
+      "itemId": "9964b8a9-577b-57e4-bc4f-50ef569338f6",
+      "versionId": "f45e9a91-a6bc-5900-82ec-92d660463ef4",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-DA",
+      "itemId": "482f4bd2-fbe5-53bf-8d97-46def29c2c67",
+      "versionId": "a3eaedc2-d056-5bed-8598-4f5adf3ea2c3",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U06-S08-DB",
+      "itemId": "417a6089-3b60-5d44-8747-f7c011ae0006",
+      "versionId": "a5732d41-2b99-545d-9fed-21bb927c7f9e",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U06-S08-P01",
+      "itemId": "4824d1ca-f04f-5fea-9a1b-9eec49d1f800",
+      "versionId": "b4c11173-5817-5808-9791-d77982ee4991",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-P02",
+      "itemId": "54782df0-98f4-5810-8b0d-8a8a6c6997da",
+      "versionId": "d50a684f-44e9-5df8-b7cc-1f13fa09c1f3",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-P03",
+      "itemId": "9c5409aa-5efd-563e-bc4c-a773b2bd84d5",
+      "versionId": "6a05f746-1168-5234-be4b-fe43ecb34a9d",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-P04",
+      "itemId": "1aa9b218-416c-53b2-97f3-b929a18a999b",
+      "versionId": "40dc44bb-e52d-5906-9685-091547e18559",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-P05",
+      "itemId": "3417c2f3-3a91-5d3c-8add-045b7c358062",
+      "versionId": "b48978ac-7a46-5932-af2b-02e7dc861b0c",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U06-S08-P06",
+      "itemId": "d0d8fcfa-8f2e-5b0d-98eb-052ceba52092",
+      "versionId": "3f4a3d39-5bd5-5070-bc93-d0b6a450afa5",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    }
+  ],
+  "ownedLocalRegistrationSha256": "8f6c3cdc56c149da49904d1051bed2c715b55de41aec72f9a90d31e79e7a1a9f",
+  "ownedLocalConfigurationSha256": "fc4424d20eccca57b7e8e1fe28b54c05832b80a75c848c33e4cb542fd9ac8613",
+  "compiledArtifactScope": "These exact registration/configuration files are owned-local rehearsal artifacts, not production-authorized SQL. Preserve them as evidence; prepare a separate hash-bound current-production proposal after freshness checks without changing this content bank.",
+  "localVerificationEvidenceSha256": "71e22bbfe7feb9bc59f9bb4643736432dd34f6ecf817c5ebfea42cbf4e2a4696",
+  "comparison": {
+    "earlierQuestions": 332,
+    "earlierMaterialDefinitions": 78,
+    "newItems": 64,
+    "intentionalPractice": 48,
+    "familiarStarting": 16,
+    "newIndependentReasoningQualified": 0,
+    "unseenOrEquivalentFormQualification": false,
+    "productionFreshnessPending": true
+  },
+  "capabilityDeploymentNeeded": false,
+  "staticSvgDeploymentNeeded": false,
+  "ownerAcceptance": false,
+  "individualManualReviewWaived": false,
+  "specialistExposureReviewDeferredByOwner": false,
+  "independentSpecialistExposureReviewPassed": false,
+  "ownerUsabilityAcceptance": "not given",
+  "published": false,
+  "productionWrites": false,
+  "productionBrowserQa": "not run (paused by owner)",
+  "affectedProductionQa": "none",
+  "pushPrMergeOrHostedActions": false,
+  "recordings": "deferred",
+  "nextSteps": [
+    "Fresh read-only production source/runtime/history and preservation checks, retaining all five live chapters",
+    "Prepare separate production-intent registration/configuration from this unchanged64-version bank; retain local input snapshots and prove only expected provenance/freshness-mode differences",
+    "Obtain exact bounded owner bank/material/model publication acceptance and any explicit MVP/manual-review waiver or specialist deferral",
+    "Normal approved source release and guarded publication; independent readback and aligned source-verified documentation/Notion"
+  ],
+  "manifestSha256": "d6998632598910840938a1d2a6a67ff307213c1dbf0744ef3a2b4c24d2480a24"
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter6-publication-preparation-evidence-v1",
+  "date": "2026-12-03",
+  "timezone": "Asia/Yerevan",
+  "status": "prepared; awaiting exact owner acceptance",
+  "manifestSha256": "1b370923d27719bd1a9bc23572ba6cb52a840fd9c40505edc63586b4c1b6bbfe",
+  "sourceBaseCommit": "1b72ed837a01b1923640aebe3e524c71095830c2",
+  "unchangedBrowserBuild": "25e7306bf9d71afea2307d2e7a50a614748887c3fc148639bd468af11ac7690c",
+  "readOnlyProduction": {
+    "earlierPilotReleases": 5,
+    "knownQuestionVersionsMatched": 332,
+    "unmatchedCurrentItems": 0,
+    "currentVersionMismatches": 0,
+    "additionalEquivalentMappedSkills": 0,
+    "applicationTables": 152,
+    "learnerSessions": 37,
+    "learnerAnswers": 332,
+    "chapter6Present": false,
+    "runtimeBaselineAndPinnedAcademicFieldsMatch": true
+  },
+  "currentOfficialAppendicesUnchanged": true,
+  "localEvidenceReusedOnlyAfterExactCorrespondence": true,
+  "localProductionAuthoredDeltaPaths": 18,
+  "questionVersionAttachmentsUnchanged": true,
+  "configurationPoliciesAndTablesUnchanged": true,
+  "guideDefinitionsUnchanged": true,
+  "changedGuideComparisonReferences": 8,
+  "derivedGuideFingerprintsComputedOffline": true,
+  "canonicalEncoderMatchesActualOwnedLocalFingerprints": 8,
+  "retainedFocusedLocalQa": {
+    "questions": 64,
+    "numericKeys": 36,
+    "choiceCases": 112,
+    "guides": 8
+  },
+  "preapprovalCompiler": {
+    "parsedSqlFiles": 13,
+    "mutatingFilesFailClosedWithoutExactOwnerAcceptance": 10,
+    "defaultModeRefusedWithoutWritingFiles": true,
+    "ownerReceiptCreated": false,
+    "activationSqlGenerated": false,
+    "reviewModelKind": "candidate"
+  },
+  "evidenceFileSha256": {
+    "current-bank-proof.json": "35d8094a83d37933bf7f6041cdf9357895c9c2e24c87b481d314c0d6f5e92ce8",
+    "production/preflight.json": "0c6e1d84ce35b646b29489f90cacdd41e175e66726ae485991e2172af5ea89a7",
+    "official-currency-20261203.json": "f5036ca9e9f802bd3222c2fa81c66c946f6f9d48789e21170aabcea1bf1c18ba",
+    "local-production-equivalence.json": "25b92d4d97ac1af5477c0b9d91a8fab77dbde99769533cf7ea832f7b925cf97a",
+    "prepublication-guard-audit.json": "2652746d7adf3a6a4ad613a2f08806597cb40f2900abd4dcb5559cfc60280cb3"
+  },
+  "qaDependencyGuardPassed": true,
+  "affectedProductionQa": "none",
+  "productionBrowserQa": "not run (paused by owner)",
+  "currentProductionNewItemQaPassed": false,
+  "ownerAcceptance": false,
+  "individualManualReviewWaived": false,
+  "independentSmeApproved": false,
+  "specialistExposureReviewPassed": false,
+  "sourceDeliveryPassed": false,
+  "productionWrites": false,
+  "pushPrMergeOrHostedActions": false,
+  "recordings": "deferred",
+  "masteryReview": "unconfigured",
+  "limits": [
+    "The new expected fingerprint packet is prepared private input, not a current production export or QA pass.",
+    "Focused owned-local evidence is preserved; no broad suite was repeated.",
+    "Owner acceptance, current new-draft QA and actual source/CI/domain delivery are execution gates."
+  ],
+  "technicalPacketReview": {
+    "blockingFindings": 0,
+    "evidenceSha256": "14004434cdde3ae41f713ea7e9d9c0965d61f25fe741689bfc3bbf76b2776755",
+    "scope": "Reviewer separately checked root-generated packet, equivalence, manifest and SQL correspondence; reviewer also authored adapted helpers. Root separately inspected the helper source and performed the negative owner-gate test. No human SME claim."
+  }
+}
