@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter4-publication-evidence-v1",
+  "date": "2026-12-02",
+  "timezone": "Asia/Yerevan",
+  "published": true,
+  "unit": "ALG7-U04",
+  "titleHy": "Վիճակագրություն և հավանականություն",
+  "manifestSha256": "7f6a3ee77e3d06b560f4a8ecc173a015a288ca1dd7e91650a17f1a6b3c4f72f0",
+  "registrationSha256": "131448795dd644f8248f171f2cc767012880eb83c1cc4cdd6e9b50b53c7a48d9",
+  "configurationProposalSha256": "56e1ab3827520261668956ed446609717e66b06345724ec564ff49708827ac58",
+  "counts": {
+    "guides": 9,
+    "practiceQuestions": 49,
+    "startingQuestions": 18,
+    "startingForms": 2,
+    "questionsPerForm": 9,
+    "exactNumber": 49,
+    "singleChoice": 18,
+    "optionalTeacherTaskDefinitions": 9,
+    "authoredCharts": 7,
+    "literalOfficialProgrammeOutcomes": 3,
+    "textbookLessons": 8,
+    "programmeSupplementSkills": 1
+  },
+  "ownerAcceptance": true,
+  "individualManualReviewWaived": true,
+  "specialistExposureReviewDeferredByOwner": true,
+  "independentHumanSmeApproved": false,
+  "sourceReleaseCommit": "8c031036d14051b6bb89c5066d37296c1b9e307e",
+  "sourceCi": {
+    "mainCommit": "8c031036d14051b6bb89c5066d37296c1b9e307e",
+    "reviewedHead": {
+      "passed": true,
+      "runId": 46882789911,
+      "commit": "a844a8fe64fb525d8c6b1f888edb673a745e0ebe",
+      "event": "pull_request",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/46882789911",
+      "jobs": [
+        {
+          "name": "phase3-postgres-17",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T13:05:07Z"
+        },
+        {
+          "name": "institutional-concurrency",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T12:36:45Z"
+        },
+        {
+          "name": "role-layout-browser",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T12:54:45Z"
+        },
+        {
+          "name": "test",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T12:52:18Z"
+        },
+        {
+          "name": "Platform release checks",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T13:05:20Z"
+        }
+      ]
+    },
+    "sourceTree": "Reviewed a844a8fe is a direct parent of the merged source; application, helpers and seven SVG bytes unchanged by merge",
+    "mainRunId": 46887970879,
+    "mainCiStatusAtRecordSnapshot": "all five passed",
+    "mainCiPassedClaimed": true,
+    "currentMainCiEvidence": "Final status is recorded on GitHub and in the source-verified Notion update; not asserted prospectively by this snapshot.",
+    "mergedMain": {
+      "passed": true,
+      "runId": 46887970879,
+      "commit": "8c031036d14051b6bb89c5066d37296c1b9e307e",
+      "event": "push",
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/46887970879",
+      "jobs": [
+        {
+          "name": "role-layout-browser",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T13:29:36Z"
+        },
+        {
+          "name": "institutional-concurrency",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T13:06:47Z"
+        },
+        {
+          "name": "phase3-postgres-17",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T13:30:32Z"
+        },
+        {
+          "name": "test",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T13:17:21Z"
+        },
+        {
+          "name": "Platform release checks",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T13:30:45Z"
+        }
+      ]
+    }
+  },
+  "verification": {
+    "currentFingerprintMatchedQa": {
+      "passed": true,
+      "items": 67,
+      "numericKeys": 49,
+      "choiceOptionCases": 72,
+      "guides": 9,
+      "productionContentExported": false,
+      "normalServiceApproval": true
+    },
+    "static": {
+      "passed": true,
+      "newSvgFiles": 7,
+      "publicAddresses": 3,
+      "buildId": "25e7306bf9d71afea2307d2e7a50a614748887c3fc148639bd468af11ac7690c",
+      "browserPayloadUnchanged": true,
+      "signInOrLearnerApiCalls": 0
+    },
+    "production": {
+      "passed": true,
+      "independentReadbackAt": "2026-12-02T13:43:00.204789+00:00",
+      "allPriorApplicationTables": 152,
+      "fullOldRowsBeforeAfterEqual": true,
+      "oldSessions": 37,
+      "oldAnswers": 332,
+      "newReleaseSessions": 0,
+      "activeAlgebraChapters": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "forms": [
+        9,
+        9
+      ],
+      "modes": [
+        "diagnostic",
+        "practice"
+      ],
+      "newRuntimeBuilds": 0,
+      "newCoreSchemaOrEdgeDeployment": false,
+      "realClassEnrollmentAccountTaskCreation": false,
+      "specialistGate": "pending"
+    },
+    "local": "Reuse exact focused local evidence in algebra-7-chapter-04-focused-local-20261202.json; no repeated broad suite or production learner journey"
+  },
+  "receiptFilesSha256": {
+    "receipt-001-curriculum-skeleton.json": "c1d3a0c16aa404095876f182c2e71545ce77343c0a9c3024467318bf649023b7",
+    "receipt-010-items-01.json": "f9744cbcfaacde57122df55e27df42423d024b5ac9dba3162bc9ad580fb86b19",
+    "receipt-010-items-02.json": "1087dffd7c2d44f12f24f37d958a1412aa38f37859721a139c37979d91a65703",
+    "receipt-010-items-03.json": "f7dbbc53780c901416558011c588c3c7bf79623ee40acf4d4ee5ac38185f65b8",
+    "receipt-010-items-04.json": "711bdf4a51cf05ae9562137cd9cbb6da4bcb20f5091ec9a7dcb80f0c7c2dc96e",
+    "receipt-010-items-05.json": "6aebcf5f9d3b2603671672343c6e685222a28c645627fa08f2b54d3a5d4fde32",
+    "receipt-011-starting-check-01.json": "14692769b57acfb1c84c435b31606ae2b82728873ec7f0659912ef735874ee4a",
+    "receipt-011-starting-check-02.json": "e9432c56b1123949c11ad29238eb7dba4e328a0da93a7b2fc74c410ce9f4a074",
+    "receipt-020-guides.json": "e7cc28e826eb3dce840eea9eb4240fdcd02ee3da7c65ecfa308525791735e02a",
+    "receipt-025-exact-draft-check.json": "52cc3f94aa23d62b2aafaccee9267138108c577424e1d78cf0737d5c8b5b983d",
+    "receipt-030-configuration-import.json": "0eb040eb95c9f5ef81496d9588b2bd367ba0310dd49f411fe95b0185643dadb4",
+    "receipt-051-current-fingerprint-proof.json": "4352c7a02ad708e4a796fc03b0f319d0a1b3081b2d17b7173bb9327bd73e4c81",
+    "receipt-060-current-production-qa-01.json": "c0a850ec2523b4ee174bd430ea0538b30870133a5c5089e34997671036b80635",
+    "receipt-060-current-production-qa-02.json": "faaeaaea0e753fab73a0f8d0c86a25b14e71f2bbf481f0e0331c772e98507607",
+    "receipt-060-current-production-qa-03.json": "8a6623ae7d224fe23669265ef7b6fd7399bac430b922452eac61bafd87d46214",
+    "receipt-060-current-production-qa-04.json": "3f5129ba1d03fc0dac6884bb53e994457bc8b35f9cfda0accbce9561d569489a",
+    "receipt-060-current-production-qa-05.json": "b4fd6a01a4a4979bad22f68a9600820f26264c4464759665b8e1312a6cb6cb7a",
+    "receipt-060-current-production-qa-06.json": "9057e2091305445b18050a0e5ffc858d7f9d63b48b2746163b5ac30c8d125b9d",
+    "receipt-060-current-production-qa-07.json": "37a9841a7c1280d64c9015eeaa38402dfa892c4d92c122ed2f0551fcf8681eee",
+    "receipt-070-activate-rollback.json": "7734f4c143ab2787d949102aa709049e3fc33dbad1fb663298e9ec483e7f6400",
+    "receipt-071-activate-commit.json": "0de8b83396e327818c0b21931514098e8d0f9f57bb4837c1accc5c5f1f7d8bc8",
+    "receipt-080-bounded-readback.json": "2474836a84fbb5f21199bbfcf66528911f98c8cd8310b60de20abdb7f8cf05b8"
+  },
+  "privateProofsSha256": {
+    "owner-publication-acceptance.json": "8ef8f505de072c8d1694e6d011274ab3941c4ad8e4f3bc64e84c3824559e439c",
+    "preflight.json": "01858f63113d2403ee557688f306a6a7eab0e60ee0ede964d6470d3cd76c8776",
+    "fingerprint-proof.production.json": "198e0889b05bd307881babf2ebff1c94e8e053489627a2493ffc667e607e2175",
+    "production-qa-results.json": "18587f1ad7e9c371393e2747e46049d9a05bb0cf02a22dc6ad2ef94b9210189a",
+    "static-asset-verification.json": "40910fac7265b7d5544c6d233f9929056210498e9e8b34e1bc4578df67f75f17",
+    "old-row-inventory-before.json": "51ac6b67beabe0ea6048caf5de8ddcdc6b32e1c1ed9fdc1e5829ede827d6f90b",
+    "old-row-inventory-after.json": "a7ea4ee5c0231b684587d49bbfc3f78e77367a920b2753cd899d4e497df2c191",
+    "final-independent-readback.json": "f8a4902c18edc0f25511de5244909ca90835948f13ba70a868815a8ee90f669e",
+    "source-ci-verification.json": "246b16cffdb5eef547f972da5fa94c68356eb121a36abc66e4d5c751d40a4526"
+  },
+  "masteryReviewConfigured": false,
+  "recordings": "deferred",
+  "optionalTeacherDefinitions": "Nine import-ready feedback-only definitions; no real assignments created",
+  "productionBrowserQa": "not run (paused by owner)",
+  "affectedProductionQa": "none; existing designated-unit fixtures and selectors unchanged",
+  "ownerUsabilityAcceptance": "not given",
+  "repositoryRecord": "Final documentation commit/CI/coordinated merge is tracked in its record PR and source-verified Notion update; not asserted prospectively by this immutable receipt."
+}
