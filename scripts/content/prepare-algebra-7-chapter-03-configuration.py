@@ -54,7 +54,8 @@ def prepare(private,source):
     configuration['assessmentPolicyContracts']=list(policies.values())
     files=['supabase/functions/_shared/assessment-policy.mjs','supabase/functions/_shared/governed-learning-runtime.mjs',
            'supabase/functions/_shared/exact-number.mjs','supabase/functions/_shared/analytics-evidence.mjs',
-           'supabase/updates/sql/20261128130813_exact_number.sql']
+           'supabase/updates/sql/20261128130813_exact_number.sql',
+           'supabase/updates/sql/20261201180239_practice_skill_selection.sql']
     files += [f'supabase/functions/{name}/index.ts' for name in [
         'start-learning-session','get-session-item','submit-answer','submit-mastery-answer','get-remediation-help',
         'get-mastery-check-status','get-chapter-mastery-lifecycle','get-student-classes','record-recommendation-event',

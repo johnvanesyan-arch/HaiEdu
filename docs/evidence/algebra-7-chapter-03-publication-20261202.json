@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter3-publication-evidence-v1",
+  "date": "2026-12-02",
+  "timezone": "Asia/Yerevan",
+  "published": true,
+  "unit": "ALG7-U03",
+  "titleHy": "Բազմություն և կարգավորություն",
+  "manifestSha256": "0f402807a77e949d9d06f5521ce4985a54d89340c17977ff9669d6c9f9eeee87",
+  "preparationManifestSha256": "a1755b02580dd21feafd31ba93f1329dffb2217be5b7395aedd1d0038c2e6660",
+  "registrationSha256": "9fe43532a2fd93908dcec4840393f6980623e72f5db545e3f79e2194c93e827c",
+  "configurationProposalSha256": "705fceb222c65b0fd02b6e8e423d2cc8a52c1691b5d4b14475de65e770fbf5fb",
+  "counts": {
+    "guides": 5,
+    "practiceQuestions": 32,
+    "startingCandidates": 10,
+    "startingForms": 2,
+    "questionsPerForm": 5,
+    "exactNumber": 25,
+    "singleChoice": 17,
+    "optionalTeacherTaskDefinitions": 5,
+    "literalOfficialProgrammeOutcomes": 2,
+    "textbookExtensionSkills": 2
+  },
+  "contentAndCriteriaUnchanged": true,
+  "runtimeReference": {
+    "id": "dedd5829-51f9-5fc1-a9ca-c109218d644a",
+    "newBuildInserted": false,
+    "capabilityDeploymentsIncluded": false,
+    "deployedSourceCommit": "d9bd7e3518346266e36dbb4ee6644705f49a7dc6",
+    "sourceFilesVerifiedAt": "b8cf0f72a2beb7d6596bbef38c64254201ff53ee",
+    "sourceFiles": {
+      "supabase/functions/_shared/assessment-policy.mjs": "d3f6b18280617811dfa8a2d5810d2b3a7c305dbdb90ec5ee81356b3f11a193d7",
+      "supabase/functions/_shared/governed-learning-runtime.mjs": "c3df4ad6c7df6142b1b7772b662a66cc5ce51f70cccbd95c82aa76fd0ca09216",
+      "supabase/functions/_shared/exact-number.mjs": "f28e19ed24f55852e16c460279d70d60a890a4fb9cc37750858090227962e304",
+      "supabase/functions/_shared/analytics-evidence.mjs": "b9f395e9ebde18970effd0ef3aa649d88d15911c623b6b250b972b64f7b11d6f",
+      "supabase/updates/sql/20261128130813_exact_number.sql": "014bfd009ba75b68500ffa999e587f384f62710b1b2260005096eca401b5305b",
+      "supabase/updates/sql/20261201180239_practice_skill_selection.sql": "a8c772aa29868dfd4d8c7241e415abbd20bb48ffb913581cc0c7e51a53605db0",
+      "supabase/functions/start-learning-session/index.ts": "4082fc237651e9a2cb2e210463c28760a248d103d38eb552c578882e48b160b5",
+      "supabase/functions/get-session-item/index.ts": "31f7cebd016ab8db3b317d0bac79dce6714003886f51221f72390f188d125860",
+      "supabase/functions/submit-answer/index.ts": "baf03228c1eb14d65a56066f4999ab7f12f746ad0d0db6428d3c120038a084dd",
+      "supabase/functions/submit-mastery-answer/index.ts": "1fe82bbb85e25f5e563b56888577d9ebb16fc4c1400ed79c01517060dd498e7c",
+      "supabase/functions/get-remediation-help/index.ts": "59bdde983856f355d36a4ae85119d1ffba3514849decaaad9b3645f316c44061",
+      "supabase/functions/get-mastery-check-status/index.ts": "c7c595eb6850533f0b517415e4df5db4c6ffa9e63b6a6f6dd2ef127be5fcd0e1",
+      "supabase/functions/get-chapter-mastery-lifecycle/index.ts": "aa738f71808ae79651ed3fabfc6f249d7531dbc27b04094600a2383961cddbe6",
+      "supabase/functions/get-student-classes/index.ts": "6066f9eb356fde0b627266741bf652951cd2674edb7ac91f9d4075ab79efd357",
+      "supabase/functions/record-recommendation-event/index.ts": "0c5a67abab8048a223ac78dfb8456b7e993d5988e5728625061501c43fe2e902",
+      "supabase/functions/get-student-dashboard/index.ts": "cbfc3b86bf51606f781f1ce1af820ad309bd3757a66745b9fe6c94762c616b97",
+      "supabase/functions/get-learning-context/index.ts": "2e3280fefd8ae4c5aa6e0d30bbf6d5eaae992e266b02c34b63a8aa8716bb3a39",
+      "supabase/functions/manage-content-quality/index.ts": "eee745790ed389c58c39eac049da67624e756d657851fa45fd3bda29bb2d0c6e"
+    }
+  },
+  "verification": {
+    "freshCurrentRuntimeOwnedLocal": {
+      "passed": true,
+      "sourceCommit": "b8cf0f72a2beb7d6596bbef38c64254201ff53ee",
+      "method": "Actual owned local PostgreSQL/Auth/PostgREST/Edge API, synthetic identities; not a signed-in production journey",
+      "zeroOfFiveUnlocks": true,
+      "guidesAvailable": 5,
+      "genericPracticeSelectsReleasedFirstSkill": true,
+      "genericResumeReturnsSameSession": true,
+      "savedHintedPracticeAnswers": 1,
+      "authorizedTeacherAttempts": 6,
+      "oldChapter1SetupAnswers": 1,
+      "totalSavedSyntheticAnswersThisRun": 7,
+      "foreignSchoolRefused": true,
+      "oldChapter1OpenWorkPreserved": true,
+      "nativeChecksRepeated": 0,
+      "secondFormRunRepeated": false,
+      "priorUnchangedSecondFormAndLayoutEvidenceReused": true,
+      "sourceMatchedReusedServiceBundles": 39,
+      "ownedContainersNetworksVolumesRemaining": 0
+    },
+    "wholeBankCurrency": {
+      "oldItems": 158,
+      "oldImmutableVersions": 158,
+      "versionsMatched": 158,
+      "currentContentMismatches": 0,
+      "additionalMappedEquivalentSkills": 0,
+      "semanticReviewReusedForUnchangedBytes": true,
+      "newContentEdited": false
+    },
+    "currentFingerprintMatchedPrivateQa": {
+      "passed": true,
+      "items": 42,
+      "singleChoiceOptionCases": 68,
+      "exactNumberCanonicalKeys": 25,
+      "guides": 5,
+      "productionContentExported": false,
+      "normalCurrentApprovalServiceUsed": true
+    },
+    "production": {
+      "passed": true,
+      "independentReadbackAt": "2026-12-02T05:54:15.525031+00:00",
+      "applicationTablesPreserved": 152,
+      "committedMutationStages": 14,
+      "activationRollbackPassed": true,
+      "runtimeBuildInserted": false,
+      "capabilityDeployments": 0,
+      "oldSessions": 37,
+      "oldAnswers": 332,
+      "oldLearnerRowsUnchanged": true,
+      "newReleaseSessions": 0,
+      "liveAlgebraChapters": [
+        1,
+        2,
+        3
+      ],
+      "boundModes": [
+        "diagnostic",
+        "practice"
+      ],
+      "activeForms": [
+        5,
+        5
+      ],
+      "specialistGate": "pending"
+    }
+  },
+  "ownerDecision": "Refresh Practice references, check starting assessment → guides/Practice → saved progress → teacher visibility, publish the reviewed chapter and update records.",
+  "administrativeApproval": "Existing owner-approved MVP process for this accepted bounded pilot; individual manual review waived; specialist/exposure validation deferred, not passed.",
+  "independentHumanSmeApproved": false,
+  "masteryReviewConfigured": false,
+  "recordings": "deferred",
+  "teacherTasks": "Five optional import-ready definitions only; no real task/assignment created by publication.",
+  "productionBrowserQa": "not run (paused by owner)",
+  "affectedProductionQa": "none; no existing designated-unit fixture contract changed",
+  "repositoryDelivery": {
+    "requiredCi": "pending on publication record head and main",
+    "coordinatedMerge": "pending",
+    "applicationBytesChanged": false,
+    "newBrowserRegistrationNeeded": false
+  },
+  "ownerUsabilityAcceptance": "not given",
+  "confirmationHistory": "First activation rollback request expired without execution; the same request was renewed and passed. Commit then passed, followed by independent readback."
+}

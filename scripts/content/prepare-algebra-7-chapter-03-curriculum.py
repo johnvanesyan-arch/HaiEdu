@@ -85,6 +85,8 @@ def build(private, output, predecessor, diagnostics):
     assert {g['localSkill'] for g in materials['guides']} == set(s['code'] for s in p['skills'])
     assert {t['localSkill'] for t in materials['teacherTasks']} == set(s['code'] for s in p['skills'])
     assert all(t.get('optional') is True for t in materials['teacherTasks']), 'Teacher activities remain optional'
+    runtime = load(private/'model-source-metadata.json')['runtimeReference']['id']
+    assert str(uuid.UUID(runtime)) == runtime, 'Explicit reviewed runtime identity required'
     subject, programme, grade, framework = (before[k] for k in ('subject','programme','grade','framework'))
     docs = before['sourceDocuments']; textbook = before['textbook']
     unit, release, recon = [uid(k) for k in ('unit','release','reconciliation')]
@@ -94,7 +96,7 @@ def build(private, output, predecessor, diagnostics):
         'forms':{f:uid('form:'+f) for f in ('DA','DB')},
         'pools':{m:uid('pool:'+m) for m in ('practice','diagnostic')},
         'blueprints':{m:uid('blueprint:'+m) for m in ('practice','diagnostic')},
-        'model':uid('model'), 'runtime':RUNTIME, 'runtimeBinding':uid('runtime-binding')}
+        'model':uid('model'), 'runtime':runtime, 'runtimeBinding':uid('runtime-binding')}
     title = 'Հանրահաշիվ. Գլուխ 3. ' + p.get('title','Բազմություն և կարգավորություն')
     tables = collections.OrderedDict()
     def add(table, **row):
@@ -211,7 +213,7 @@ def build(private, output, predecessor, diagnostics):
     teacher={'schemaVersion':'haiedu-algebra7-optional-teacher-task-import-v1','unitId':unit,'subjectProgramId':programme,'curriculumReleaseId':release,'status':'Five optional definitions only; no teacher/class/assignment/submission created','creationRoute':'Normal authorized teacher-task-v1 route in the selected Algebra class; full set/tuple listing, Venn models and explanation, no writing minimum or automatic mastery contribution.','tasks':materials['teacherTasks']}
     ids['items']={i['code']:{'item':uid('item:'+i['code']),'family':uid('family:'+i['code']),'template':uid('template:'+i['code']),'version':uid('version:'+i['code']+':1'),'skill':ids['skills'][i['skill']],'purpose':i['purpose'],'form':i.get('form')} for i in items}
     ids['materials']={g['id']:uid('material:'+g['id']+':v1') for g in materials['guides']}
-    required=[('subjects',subject,{'code':'algebra'}),('subject_programs',programme,{'subject_id':subject,'grade_id':grade}),('curriculum_releases',before['existingChapter1Release'],{'subject_program_id':programme}),('curriculum_releases',before['release'],{'subject_program_id':programme}),('textbooks',textbook,{'subject_id':subject,'grade_id':grade}),('runtime_builds',RUNTIME,{'source_commit':load(private/'model-source-metadata.json')['runtimeReference']['source_commit']})]
+    required=[('subjects',subject,{'code':'algebra'}),('subject_programs',programme,{'subject_id':subject,'grade_id':grade}),('curriculum_releases',before['existingChapter1Release'],{'subject_program_id':programme}),('curriculum_releases',before['release'],{'subject_program_id':programme}),('textbooks',textbook,{'subject_id':subject,'grade_id':grade}),('runtime_builds',runtime,{'source_commit':load(private/'model-source-metadata.json')['runtimeReference']['source_commit']})]
     required += [('curriculum_source_documents',identity,{}) for identity in docs.values()]
     data={'schemaVersion':'haiedu-algebra7-chapter3-curriculum-registration-v1','namespace':NAMESPACE,'ids':ids,'tables':tables,'versionAttachments':attachments,'counts':{t:len(rows) for t,rows in tables.items()},'practiceItems':len(p['items']),'diagnosticItems':len(extra),'teacherTaskDefinitions':5,'sharedTaskSetOrAudioSourceFamilies':0,
         'preservation':{'requiredExistingIdentities':required,'noUpdatesOrDeletes':True,'existingChapter1Release':before['existingChapter1Release'], 'existingChapter2Release':before['release'],'newOfficialT5Outcomes':2,'inventedOfficialOutcomes':0,'textbookExtensionSkillsMappedSupportingOnly':2,'frozenInputs':{n:sha((private/n).read_bytes()) for n in ['chapter3-source-map.json','chapter3-practice.json','chapter3-starting-check.json','guides-and-worked-tasks.json','candidate-comparison.json','chapter3-review-packet.json','registration-prepared-at.json']},'predecessorRegistrationSha256':previous['registrationSha256']},

@@ -1,5 +1,7 @@
 # General Practice error after all delivered skills are ready
 
+**2 December 2026 — Resolved separately by PR560.** Shared generic Practice selection and the all-ready no-session consumers are released and verified; see [verified engine release](practice-skill-selection-release-20261202.md). Chapter 3 now reuses that runtime and its fresh generic start/resume/save/teacher path passes. The dated source-audit history below is retained unchanged.
+
 1 December 2026. **Existing shared-platform issue identified by source audit; no fix or production reproduction is claimed.** This is separate from Algebra Chapter 3 content correctness and its initial learner flow. Broader platform refinement remains deferred by the owner.
 
 ## Trigger and current behavior
