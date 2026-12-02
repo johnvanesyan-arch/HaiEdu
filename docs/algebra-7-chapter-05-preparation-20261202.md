@@ -1,6 +1,6 @@
 # Algebra 7 Chapter 5 — prepared learning pilot
 
-**2 December 2026 · Asia/Yerevan. Prepared and locally verified; not published.**
+**2 December 2026 · Asia/Yerevan. Accepted and locally verified; publication in progress.**
 
 Chapter 5, **«Ֆունկցիա»**, follows the uploaded Gogyan–Dilanyan textbook (2023), printed pages 116–141. Its five literal sections are decomposed into seven teaching skills. An eighth, explicitly labelled programme supplement covers inverse-proportionality tables. It is not a fictitious textbook section 5.6.
 
@@ -66,9 +66,9 @@ Owned containers, networks and volumes are independently confirmed absent after 
 
 ## Publication boundary
 
-**Exact owner bank/material/model acceptance is pending.** Any expedited administrative content approvals must identify this manifest and state that individual manual review was waived under the [temporary MVP policy](mvp-bank-approval-policy.md). This is not independent human subject-specialist or exposure validation. No acceptance is invented.
+**The owner accepted the exact bank/material/model package on 2 December 2026**, including whole-bank MVP approval and deferral of human specialist review. [Actual decision receipt](content/algebra-7-chapter-05-owner-acceptance-20261202.json). The immutable prepared manifest retains its original pre-acceptance flags; this receipt records the later decision. Any expedited administrative content approvals must identify this manifest and state that individual manual review was waived under the [temporary MVP policy](mvp-bank-approval-policy.md). This is not independent human subject-specialist or exposure validation. This receipt claims no individual review or independent specialist validation.
 
-After acceptance, the normal approved/coordinated exact-head CI and repository release apply. Ten exact SVG paths must deploy and be read back before activating their learner content. Fresh source/runtime/bank/preservation guards, current QA, normal content approval, guide publication and pilot/binding activation remain required. No production transaction has been executed.
+The normal approved/coordinated exact-head CI and repository release apply. Ten exact SVG paths must deploy and be read back before activating their learner content. Fresh source/runtime/bank/preservation guards, current QA, normal content approval, guide publication and pilot/binding activation remain required. No production transaction has been executed.
 
 Production QA not run (paused by owner). **Affected production QA: none**; existing designated fixtures, shared runtime sources, selectors and assessment policies are unchanged. The QA trigger guard passed. No push, PR, hosted Actions, merge, deployment, activation or learner reset occurred during preparation. Notion synchronization follows an actual merged source commit.
 
