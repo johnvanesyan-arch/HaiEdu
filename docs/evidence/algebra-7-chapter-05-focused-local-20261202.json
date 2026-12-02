@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter5-focused-local-evidence-v1",
+  "date": "2026-12-02",
+  "timezone": "Asia/Yerevan",
+  "status": "passed; production acceptance pending",
+  "sourceCommit": "427c262b5a26b1c445c4c195abb3bc53db7a9d9e",
+  "scope": "New Chapter5 content through owned PostgreSQL/Auth/PostgREST/Edge APIs; browser replays actual returned guide/chart DTOs using unchanged native renderers/CSS. No production sign-in or broad platform/writing journey.",
+  "qa": {
+    "newItems": 65,
+    "exactNumberGradingCases": 46,
+    "singleChoiceOptionCases": 76,
+    "guides": 8,
+    "warningCounts": {
+      "misconception_mapping_missing": 65
+    },
+    "warningMeaning": "Existing policy treats absent misconception mappings as review notes; no automatic misconception diagnosis is claimed."
+  },
+  "learnerTeacher": {
+    "sameExistingClassDiscoversFiveUnits": true,
+    "startingCorrect": 0,
+    "startingAnswered": 8,
+    "completionUnlocksAtAnyScore": true,
+    "guidesReturned": 8,
+    "genericPracticeSelectsFirstReleasedSkill": true,
+    "sameSessionResumes": true,
+    "practiceAnswers": 1,
+    "requestedHintRecorded": true,
+    "teacherAttempts": 9,
+    "foreignSchoolRefused": true,
+    "oldChapter1OpenSessionUnchanged": true,
+    "newChapterSessions": 2,
+    "newChapterAnswers": 9,
+    "oldChapterSetupAnswers": 1,
+    "secondStartingFormCompletedThroughApi": false,
+    "secondFormScope": "Both new forms structurally validated; eight distinct skills per form and disjoint item IDs. No equivalent-score/unseen qualification."
+  },
+  "preservation": {
+    "tablesCompared": 152,
+    "beforeActivityOldRowChanges": 0,
+    "ownedLearnerGenerationFenceExceptionsDuringActivity": 1,
+    "classAssignmentEnrollmentRowsExact": true,
+    "oldChapter1And2And3And4ContentPreserved": true,
+    "teacherAssignmentsCreated": 0
+  },
+  "native": {
+    "passed": true,
+    "guideCount": 8,
+    "allGuidesOpened": true,
+    "cases": [
+      {
+        "width": 390,
+        "baseTextScale": 2
+      },
+      {
+        "width": 1280,
+        "baseTextScale": 1
+      }
+    ],
+    "actualServedChartRendered": true,
+    "allTenAssetHashesVerified": true,
+    "browserErrors": 0,
+    "productionNetworkRequests": 0,
+    "newAnswerRequests": 0,
+    "method": "Native Chromium with unchanged guide/image renderers and CSS; replay of exact recorded owned-backend DTOs. Images fulfilled locally only after exact SVG hash verification. Not a signed-in full-page browser journey.",
+    "limits": [
+      "200% base text size, not browser zoom",
+      "Chromium only; no Safari or real devices"
+    ]
+  },
+  "reuse": {
+    "unchangedEarlierQuestionQa": 267,
+    "services": 39,
+    "newCompilation": false,
+    "runtimeBuild": "dedd5829-51f9-5fc1-a9ca-c109218d644a",
+    "sharedCoreSchemaOrEdgeChange": false
+  },
+  "harnessHistory": {
+    "boundedOwnedExecutionPassed": true,
+    "totalSyntheticSavedAnswers": 10,
+    "noAdditionalOldLearningOrWritingJourney": true
+  },
+  "ownedCleanupPassed": true,
+  "evidenceFilesSha256": {
+    "independent-blind-answers.json": "7249143497ac5a5cc5df287f5d4dbcf4f2426c94490eb007b10d764d7aedc410",
+    "independent-review.json": "86eed317e7bf146724154a495e0598d18f25dc506821bafb3c9713035ba3451c",
+    "independent-material-review.json": "b9c11a0caf3579178568bbd1d1d28b8c8165e3548be0f2870deba6131d28f7fc",
+    "whole-bank-semantic-review.json": "12a40b85fa303c952cfec6cbaa3ace4e61a86b5c0411fa0a41285b381de820c1",
+    "offline-math-and-blind-key-proof.json": "be38269316e3adc7887ebaaacddeeb80b593e9efef0fcf13119fd69582a47c16",
+    "existing-bank-metadata-proof.json": "e5ad51777760ff05aaef6f2e4564c7337ca02c09c289ae0f96c80c77ccf7208f",
+    "integration/qa-results.json": "d3db72ffb2abfe8763e7d0efad1e9a0618e8d701a20e577447fdde8dc23b8ca0",
+    "integration/sql-verification.json": "c297f28a65d7d46625e0512684f0b332a72b7dd7fe65acc1785d01e93edd851f",
+    "integration/journey-result.json": "079bd39d30605e6a19b0f93c605677068421e61f209b26dc739798a8cc341434",
+    "integration/native-recorded-content.json": "e9d46bcf45bbccf139f09004ae5facd28b12a4a46b87110efccfd6056a6c9c3d",
+    "integration/execution-result.json": "73cd02ee70cb988f98685f08d0bba532ecb920d91c4051acfbd51584a2f9d550",
+    "integration/source-reuse-proof.json": "b99d41ace2bd7b620b82b4140da3950010594a473638db4083eef00e8e1a3a67",
+    "integration/reference-reuse-proof.json": "8ec00cf26aab087df8229173fc643a054b24d5e0a7be226991ecc9bec5d4589c",
+    "integration/owned-cleanup-independent.json": "2fc5cc0c66f0c1c0f3d8f55c660881c7a3af36fe8c92a43acad3932ff67f113e",
+    "official-currency-20261202.json": "b5f76727f12f244283de4361aeebf435bf6d8a89f1422b022c9b1fea1f24fbf5",
+    "runtime-preflight.json": "7cb6ddb9225e674fb129b9c1e8c201dd379b255446ba6606b91f93fe72e69e02",
+    "compiler-review.json": "0c97aa7e52265cc88254f70f4e4c4b3cd8d5ac16aefac5bd5f0d81142450c7f9"
+  },
+  "productionTouched": false,
+  "ownerAcceptance": false,
+  "independentHumanSmeReview": false,
+  "productionBrowserQa": "not run (paused by owner)",
+  "affectedProductionQa": "none; existing designated fixtures and selectors unchanged"
+}

@@ -1,0 +1,974 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter5-learning-pilot-manifest-v1",
+  "date": "2026-12-02",
+  "timezone": "Asia/Yerevan",
+  "status": "prepared and focused-locally-verified; exact bank acceptance pending",
+  "unit": "ALG7-U05",
+  "titleHy": "Ֆունկցիա",
+  "baseCommit": "427c262b5a26b1c445c4c195abb3bc53db7a9d9e",
+  "counts": {
+    "guides": 8,
+    "practiceQuestions": 49,
+    "startingQuestions": 16,
+    "startingForms": 2,
+    "questionsPerForm": 8,
+    "exactNumber": 46,
+    "singleChoice": 19,
+    "optionalTeacherTaskDefinitions": 8,
+    "authoredCharts": 10,
+    "literalOfficialProgrammeOutcomes": 3,
+    "textbookLessons": 5,
+    "textbookSkillDecompositions": 7,
+    "programmeSupplementSkills": 1
+  },
+  "learningContract": {
+    "startingCompletionUnlocksAtAnyScore": true,
+    "baselinePassMark": null,
+    "practiceMaximumQuestions": 8,
+    "hints": "Practice only; unchanged reference settings",
+    "masteryReviewConfigured": false,
+    "structuralMasteryPlaceholderHasPolicyOrItems": false,
+    "fullCollectionConstructionAndJustification": "Optional teacher-reviewed feedback only; no automatic official attainment",
+    "newIndependentReasoningQualification": 0,
+    "unseenQualification": false,
+    "formEquivalenceClaimed": false,
+    "wholeOutcomeOrCourseQualificationClaimed": false,
+    "recordings": "deferred"
+  },
+  "curriculum": {
+    "subject": "3271c819-f194-5db8-8286-9899418887b0",
+    "programme": "6a0103b3-2eb9-5e89-8aaa-fd60469e7d37",
+    "unit": "9a6acc3e-24aa-554e-815a-ebe9874db9c1",
+    "release": "05cb99d3-eb1e-5057-bfd7-909c65b38d7d",
+    "model": "0980c798-cb7d-5996-bd13-dd34dd9a75d7",
+    "runtime": "dedd5829-51f9-5fc1-a9ca-c109218d644a",
+    "existingChapter1Release": "f4820e1d-db8e-56d5-896d-954edf14a3f4",
+    "existingChapter2Release": "a46a5e6f-dc26-5551-8439-856cbccd2de3",
+    "existingChapter3Release": "6cd45dec-9a53-5c3f-a7f3-77e5e12cdc7e",
+    "existingChapter4Release": "0d655856-11a6-58bd-8642-26deeada25ef"
+  },
+  "sourceScope": "Book pp116–141; five literal sections split into seven teaching skills. Programme Theme6 inverse geometric/physical tables are an explicit eighth supplement,not textbook5.6. Three exact outcomes; printed H2/H6/H12 retained and current national partial semantic links separate.",
+  "registrationSha256": "8113a4edcc5c4ed7e162645abc3a283371e56ccac795816577849d5878c0a943",
+  "configurationProposalSha256": "49cc356c57bde990ad9e87d52ca8d967f74a5301ae21e0ace98111d2fde964eb",
+  "candidateFilesSha256": {
+    "chapter5-practice.json": "f71dd77c47ab423ffc990bdf17dd3e8dbcf1c7fd354c6398d368c9a1fd34a719",
+    "chapter5-starting-check.json": "a684e359acc9d7aa9af1e1f245c38e3100f56998b59e8057f2117f4d656c528d",
+    "guides-and-worked-tasks.json": "b112c84b4933fc0b079dd803c854a4f2bdc0c5fa6cb251b3abddaf1a9cc3b7d9",
+    "candidate-comparison.json": "0a4bf1ba9cf75e87ca8cec7c846f5cde094a5c7792f77602e97994b32392bf8a",
+    "chapter5-review-packet.json": "d70faad71a92f5760a3d66d5a994d8096dac1753a85164ef68f4513a3078b623",
+    "diagram-manifest.json": "d1c79b12552753de5f025a5b2fe393d849e72383363efb50e1357391de1edd53"
+  },
+  "itemVersions": [
+    {
+      "code": "ALG7-U05-S01-DA",
+      "itemId": "587e5a3d-818a-5eac-9dc3-10ce2ebe6171",
+      "versionId": "0dfcb82d-14dc-5d3f-b1cb-c0aca5867214",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U05-S01-DB",
+      "itemId": "23b142b6-0df2-5a9c-93a9-23864cb4d78b",
+      "versionId": "197101d9-982e-5931-8fa4-f2da67817822",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U05-S01-P01",
+      "itemId": "26dcb58e-0a99-5d55-a5c2-d9f015475be0",
+      "versionId": "3c7b43c5-94b3-505f-b54a-0dd736006d69",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S01-P02",
+      "itemId": "ec4d24ce-9d81-52fd-a03e-9970d02e9d2d",
+      "versionId": "a799a384-8e5d-594b-b009-bf24f01bb232",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S01-P03",
+      "itemId": "607dbd01-f689-5047-ad12-dd73d8548a14",
+      "versionId": "b9df4220-f4d9-5ffb-82f6-e971bfadbc7b",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S01-P04",
+      "itemId": "05b802e5-feab-5f5e-8f9c-886ad113fe25",
+      "versionId": "b60094e4-7545-582d-b1b6-55cdf212ac6e",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S01-P05",
+      "itemId": "329b62ed-8e80-50aa-8865-354e2afc7cfe",
+      "versionId": "28dd860c-e954-526d-906d-ae536f071afc",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S01-P06",
+      "itemId": "0e21153f-07d3-5516-b16e-19599ab181aa",
+      "versionId": "02cb28d8-61d8-50fa-830c-f70c4beaf7dc",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S02-DA",
+      "itemId": "d1972e4f-2ad4-55e0-a3f3-d7b937f55364",
+      "versionId": "f3e416c6-5bd2-51e9-95d5-8fcfee4db257",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U05-S02-DB",
+      "itemId": "6243d437-ce6c-55b0-80eb-0d802c0888e5",
+      "versionId": "260375e3-9c38-5b8c-b187-67d9c1ab224d",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U05-S02-P01",
+      "itemId": "11e47f3c-c4bf-5423-869c-291723accbe6",
+      "versionId": "cbfb1e0d-e627-57a5-b4ad-b008912ec9b9",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S02-P02",
+      "itemId": "e2a89a09-f7dc-56bb-b24e-cfd75b770b75",
+      "versionId": "ee8b22cf-0557-5206-b8cc-6f24fdb5ceca",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S02-P03",
+      "itemId": "d8b2917c-0325-5c1b-99d9-b59f481b7000",
+      "versionId": "ebba8b4a-63f9-51c7-8fbd-fff694d76bf9",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S02-P04",
+      "itemId": "6fb5f847-22c7-5de1-9cb2-e8cf22c28514",
+      "versionId": "acc29af1-7a31-5344-bf31-b112d690274f",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S02-P05",
+      "itemId": "1c5c3910-414e-5e81-8d2f-723414c2220b",
+      "versionId": "ed78c0ae-adef-5df9-9f6e-5a8b980d8654",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S02-P06",
+      "itemId": "8bd11be7-8895-5a76-95f0-35f3cee5e743",
+      "versionId": "0d47d9a6-42fc-5945-9195-8b21e0dc54c0",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S03-DA",
+      "itemId": "c4d0fe00-3893-5c3d-a5d4-0f826c5e2401",
+      "versionId": "90beed2d-f925-5d61-bc67-da18972123d8",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U05-S03-DB",
+      "itemId": "e39c6b75-57f8-51d5-8c23-29c93325ec5d",
+      "versionId": "63340dba-8a4b-5bdd-a18b-5e0e79c83512",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U05-S03-P01",
+      "itemId": "533f7825-d006-534c-8ec3-e3444a6045a4",
+      "versionId": "e78b3f8f-de98-53e4-82f2-a965b91eb4d5",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S03-P02",
+      "itemId": "0e35cf95-785c-5b5e-b8ea-5b9ca22217c3",
+      "versionId": "2e725d69-b388-535d-b88b-e3e3740b4f58",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S03-P03",
+      "itemId": "eaccfc3f-2d9c-54c0-8d51-58871f0140a1",
+      "versionId": "d79b8d66-32e3-5c8f-b8a5-2e9f983e720b",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S03-P04",
+      "itemId": "16f437b8-439a-5e1c-8334-a18f07a1c442",
+      "versionId": "97b52ef0-c740-5592-bb32-939ed7365b80",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S03-P05",
+      "itemId": "899737ae-33a9-52e3-a86d-edf88ccc82ef",
+      "versionId": "e4d0359d-3b9a-531f-9bec-61b1bdde3ce7",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S04-DA",
+      "itemId": "7cc990d3-1240-53fa-8a7a-7d7ec7aba4f6",
+      "versionId": "11bc3aca-5d01-51b7-b47a-3e37ea0a5e4a",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U05-S04-DB",
+      "itemId": "1e26e496-ef3a-59dd-8782-5047fc035603",
+      "versionId": "ad800fd0-8c60-5677-acb1-ed21f06a097b",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U05-S04-P01",
+      "itemId": "6892b62b-1cdd-5199-a148-229405300700",
+      "versionId": "4d88974e-eeaf-5e1c-824b-968c5584c47e",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S04-P02",
+      "itemId": "bcf7080e-5edc-5ec1-907f-4ef9079a26a8",
+      "versionId": "5b8c5914-8ce0-5ad7-a2bf-1cba0fc61e9c",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S04-P03",
+      "itemId": "bd191a66-0e7b-56d8-8871-669941706c44",
+      "versionId": "ce011a19-9660-57bb-a971-76bb1d6c4516",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S04-P04",
+      "itemId": "648dfc64-77e1-57aa-ba44-cc8bd5dbf26c",
+      "versionId": "f83abbd7-f871-5542-8802-aa551a618563",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S04-P05",
+      "itemId": "c802451c-6172-521f-a0e5-b2e767196cb6",
+      "versionId": "0ceb24d7-0960-5a2b-aa18-f60dba0d34a2",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S04-P06",
+      "itemId": "15ba039d-409f-5ea1-8d1a-e5a4e721d3d1",
+      "versionId": "a09c61ad-159b-50dd-9957-b955e9fd777b",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S04-P07",
+      "itemId": "474def4e-8ae1-5549-b87e-2db5d2092ddc",
+      "versionId": "b1216670-0817-5843-972c-3c030ad8bd8a",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S05-DA",
+      "itemId": "da2df315-e93c-5311-a149-0186122f11df",
+      "versionId": "17e5c826-76bb-5bea-8a78-b212932b7a68",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U05-S05-DB",
+      "itemId": "0cf6c26a-f8cf-5f8a-9b73-cf9edc9445f9",
+      "versionId": "a42ed71a-8c3c-531b-b0f1-bfd22b3d71df",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U05-S05-P01",
+      "itemId": "948d8835-3709-5387-ab8e-a27dd17d2e62",
+      "versionId": "e4f8c4db-7349-5c09-bf6a-c615cc935bb0",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S05-P02",
+      "itemId": "2ce68693-e1da-5bdb-b7e9-6ed0e714eea9",
+      "versionId": "bfcf4c1d-3ba7-5846-bf8d-6012559ada07",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S05-P03",
+      "itemId": "c5e5c8b2-1f41-5601-9616-f85620f79cb7",
+      "versionId": "024c5b17-ea9b-5002-be23-44ed651b1f8c",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S05-P04",
+      "itemId": "f4d564c8-d401-57a3-a93c-79b0f7a65255",
+      "versionId": "d9010549-976f-5976-8af9-e40b8904ba94",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S05-P05",
+      "itemId": "8f71d668-032e-50d4-b65b-113dda9b8bc9",
+      "versionId": "9ad58842-8f61-5291-99c0-004d0f4562b0",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S05-P06",
+      "itemId": "7db728ab-4284-5b1a-a8cb-800bbd88fab8",
+      "versionId": "862d0a0a-e91c-53d3-b3b6-1559b3052668",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S06-DA",
+      "itemId": "c3dfb6b6-5869-5394-b127-55665ff3b6d0",
+      "versionId": "7eac35cc-b0e2-572e-afb5-19396d506e9f",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U05-S06-DB",
+      "itemId": "2dfcd277-4455-5159-85d1-d873bbebb9f5",
+      "versionId": "aedf4744-ec76-5f9a-84c6-62dc2b2d8b36",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U05-S06-P01",
+      "itemId": "06520982-c632-5e54-a02e-2ff6222d9a71",
+      "versionId": "1568eb75-9e74-5164-ab6e-3965f279656f",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S06-P02",
+      "itemId": "323b4047-fddf-51f9-a2d4-85350d60ff06",
+      "versionId": "1b6eb01c-569b-576b-a560-ce49cde4043a",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S06-P03",
+      "itemId": "391e4bde-ea50-53d5-b5dc-1615a552f6c4",
+      "versionId": "281a50fb-cb09-518e-bc07-e69cc64a1b63",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S06-P04",
+      "itemId": "22c6315c-81c2-5204-bb38-aab5bafc7d5b",
+      "versionId": "2d17e510-5f08-5a62-88f6-c56ff6622011",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S06-P05",
+      "itemId": "addba9b5-dcbc-5b54-9b65-a28cd737f8ec",
+      "versionId": "931450a8-bb15-5df1-bf94-4a6f9d922489",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S06-P06",
+      "itemId": "1547fd76-1e24-5d3d-9138-9b5d2c1e5182",
+      "versionId": "4e669060-d2da-577d-85b9-100b43534eb6",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S06-P07",
+      "itemId": "e3578c72-e5a6-5b81-a8f5-50bfcbccca4a",
+      "versionId": "e71b8aea-726e-5128-98ea-0fd49095834c",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S07-DA",
+      "itemId": "d94002a7-2d93-5560-8986-d0fa4d0b66db",
+      "versionId": "a35734dc-a336-57f6-81cb-ad930838fb19",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U05-S07-DB",
+      "itemId": "025a7879-83a2-5dc5-8f73-c3b34b2a434b",
+      "versionId": "bc96cbc0-7b0f-56fa-a5ff-cbd69ce6e1b6",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U05-S07-P01",
+      "itemId": "882d8a9d-90d7-536a-84e0-dee4ef371bff",
+      "versionId": "81a4e48b-542a-50cc-a6ab-c78af5aa6639",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S07-P02",
+      "itemId": "970d37e0-695a-5cd1-8187-01935c7b87f5",
+      "versionId": "03d9a1d7-bb32-5b77-a900-be5410dedaa4",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S07-P03",
+      "itemId": "cea5b17e-f2ff-541c-a12a-3a3818a5d0dd",
+      "versionId": "b3b16068-de75-54bd-b0ba-bd7757aa40ce",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S07-P04",
+      "itemId": "31d3687f-9cf0-5ba5-b1fc-ebef64c007f9",
+      "versionId": "28afb6df-5fbb-5d6a-bd1c-6ef03b7f08cf",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S07-P05",
+      "itemId": "df5dc699-3a63-53c5-bf07-5575e71faf86",
+      "versionId": "2e8e1b56-5bf1-577c-b70d-81af5f4de640",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S07-P06",
+      "itemId": "4ddeb2b6-f91f-5822-a3a6-f86f5a1d1065",
+      "versionId": "4a380769-913a-5889-80c6-118882547d99",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S08-DA",
+      "itemId": "86af481c-665c-5914-9083-7098282bb39b",
+      "versionId": "d2b53732-aab2-53c2-845e-0fc2572b29c2",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DA"
+    },
+    {
+      "code": "ALG7-U05-S08-DB",
+      "itemId": "33731f86-8a6d-5571-b20f-eacda7488489",
+      "versionId": "0cd385f5-600f-5798-8cb9-fdbefb16627b",
+      "versionNo": 1,
+      "purpose": "diagnostic",
+      "form": "DB"
+    },
+    {
+      "code": "ALG7-U05-S08-P01",
+      "itemId": "ab2aa99e-670b-5ca7-bd48-03458d6d66f0",
+      "versionId": "9a4f2d3e-eae6-59d3-b945-d13dad6b5378",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S08-P02",
+      "itemId": "31577ac9-f288-5bb5-b94c-3ea72a2eafc2",
+      "versionId": "8acfab99-a3b2-58c0-aea5-aad73fdae242",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S08-P03",
+      "itemId": "128f4c76-7ed2-5827-b855-20a0851b7f5c",
+      "versionId": "4ecd1561-eb07-558a-9f8f-c9c73060b4d5",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S08-P04",
+      "itemId": "6bbeaf52-4363-53dc-8ed0-4fd70ea8a9fc",
+      "versionId": "c5f7835a-dc0c-55cd-99a6-7153c18f7de5",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S08-P05",
+      "itemId": "eece9965-b92b-5384-bfc7-d4b2d80c1595",
+      "versionId": "71fa0f1a-340b-5abb-8a66-08de5866898e",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    },
+    {
+      "code": "ALG7-U05-S08-P06",
+      "itemId": "a425c36e-58f9-5dad-8afa-6056eb6afabd",
+      "versionId": "8e475453-1e41-59c3-bff6-5566ce625198",
+      "versionNo": 1,
+      "purpose": "practice",
+      "form": null
+    }
+  ],
+  "sourceMapSha256": "a899c11f6c7ec17e48eee3569b16aef33ed34795c04b25a0a7cc7cfdc4fa27d9",
+  "assetFiles": [
+    {
+      "code": "ALG7-U05-S01-P01",
+      "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s01-p01-4b5f64bdfedf.svg",
+      "sha256": "4b5f64bdfedf19f07fd84ecbf0e9532c2144b8835c089781b06f8e301b701bb6",
+      "kind": "polyline",
+      "data": {
+        "kind": "polyline",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "xlabel": "Ժամանակ (րոպե)",
+        "ylabel": "Հեռավորություն (մ)",
+        "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s01-p01-4b5f64bdfedf.svg",
+        "sha256": "4b5f64bdfedf19f07fd84ecbf0e9532c2144b8835c089781b06f8e301b701bb6"
+      },
+      "accessibleEquivalentData": "Ժամանակ (րոպե) — Հեռավորություն (մ)։ Ուղիղ հատվածներով միացված կետեր՝ (0, 0), (1, 3), (2, 6), (3, 6)։ Կոորդինատների հերթականությունը՝ հորիզոնական, ապա ուղղաձիգ։ Սանդղակները թվերով նշված են։",
+      "externalRequestsOrScripts": 0
+    },
+    {
+      "code": "ALG7-U05-S01-P03",
+      "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s01-p03-53b58e4d4ada.svg",
+      "sha256": "53b58e4d4adaa86dae06663fe8d66fb5885f4aefed7b35e266852928309f4af3",
+      "kind": "bars",
+      "data": {
+        "kind": "bars",
+        "points": [
+          [
+            8,
+            14
+          ],
+          [
+            10,
+            18
+          ],
+          [
+            12,
+            16
+          ]
+        ],
+        "xlabel": "Ժամ",
+        "ylabel": "Ջերմաստիճան (°C)",
+        "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s01-p03-53b58e4d4ada.svg",
+        "sha256": "53b58e4d4adaa86dae06663fe8d66fb5885f4aefed7b35e266852928309f4af3"
+      },
+      "accessibleEquivalentData": "Ժամ — Ջերմաստիճան (°C)։ Միայն նշված պահերի չափումներ՝ (8, 14), (10, 18), (12, 16)։ Սյունակները ցույց են տալիս չափված արժեքները, ոչ հաճախականությունները։Կոորդինատների հերթականությունը՝ հորիզոնական, ապա ուղղաձիգ։ Սանդղակները թվերով նշված են։",
+      "externalRequestsOrScripts": 0
+    },
+    {
+      "code": "ALG7-U05-S01-P05",
+      "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s01-p05-85253d49bb21.svg",
+      "sha256": "85253d49bb219b1664263631bfbecbd333d4cff293f9e85ab738df41cf7f7e28",
+      "kind": "polyline",
+      "data": {
+        "kind": "polyline",
+        "points": [
+          [
+            0,
+            1
+          ],
+          [
+            4,
+            9
+          ]
+        ],
+        "xlabel": "Ժամանակ (րոպե)",
+        "ylabel": "Բարձրություն (սմ)",
+        "extraTicksX": [
+          2
+        ],
+        "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s01-p05-85253d49bb21.svg",
+        "sha256": "85253d49bb219b1664263631bfbecbd333d4cff293f9e85ab738df41cf7f7e28"
+      },
+      "accessibleEquivalentData": "Ժամանակ (րոպե) — Բարձրություն (սմ)։ Ուղիղ հատվածներով միացված կետեր՝ (0, 1), (4, 9)։ Կոորդինատների հերթականությունը՝ հորիզոնական, ապա ուղղաձիգ։ Սանդղակները թվերով նշված են։",
+      "externalRequestsOrScripts": 0
+    },
+    {
+      "code": "ALG7-U05-S02-P05",
+      "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s02-p05-73d39e66fbf5.svg",
+      "sha256": "73d39e66fbf567f8dd25322985378cf18cf3031d4d2d36bf8835ca483ce8d91a",
+      "kind": "points",
+      "data": {
+        "kind": "points",
+        "points": [
+          [
+            -2,
+            3
+          ]
+        ],
+        "xlabel": "x",
+        "ylabel": "y",
+        "labels": [
+          "M"
+        ],
+        "limits": [
+          -4,
+          4,
+          -4,
+          4
+        ],
+        "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s02-p05-73d39e66fbf5.svg",
+        "sha256": "73d39e66fbf567f8dd25322985378cf18cf3031d4d2d36bf8835ca483ce8d91a"
+      },
+      "accessibleEquivalentData": "x — y։ Միայն նշված կետեր՝ M(-2, 3)։ Կոորդինատների հերթականությունը՝ հորիզոնական, ապա ուղղաձիգ։ Սանդղակները թվերով նշված են։",
+      "externalRequestsOrScripts": 0
+    },
+    {
+      "code": "ALG7-U05-S05-P04",
+      "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s05-p04-aca3fb960452.svg",
+      "sha256": "aca3fb96045280d0c3d62621ab806a6c96da36ecf1a13c11f3ecdfa65fdd87a4",
+      "kind": "line",
+      "data": {
+        "kind": "line",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "xlabel": "x",
+        "ylabel": "y",
+        "limits": [
+          -1,
+          3,
+          -2,
+          6
+        ],
+        "lineLabel": "y = kx",
+        "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s05-p04-aca3fb960452.svg",
+        "sha256": "aca3fb96045280d0c3d62621ab806a6c96da36ecf1a13c11f3ecdfa65fdd87a4"
+      },
+      "accessibleEquivalentData": "x — y։ Ուղիղը անցնում է (0, 0), (1, 2), (2, 4) կետերով։ Կոորդինատների հերթականությունը՝ հորիզոնական, ապա ուղղաձիգ։ Սանդղակները թվերով նշված են։",
+      "externalRequestsOrScripts": 0
+    },
+    {
+      "code": "ALG7-U05-S06-P05",
+      "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s06-p05-6e3fbb9d7b75.svg",
+      "sha256": "6e3fbb9d7b75ea788b88b75ab13c639e3c688674a2b8b11f87bd4972fcc6c8d5",
+      "kind": "line",
+      "data": {
+        "kind": "line",
+        "points": [
+          [
+            -2,
+            4
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "xlabel": "x",
+        "ylabel": "y",
+        "limits": [
+          -3,
+          3,
+          -1,
+          5
+        ],
+        "lineLabel": "y = kx + b",
+        "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s06-p05-6e3fbb9d7b75.svg",
+        "sha256": "6e3fbb9d7b75ea788b88b75ab13c639e3c688674a2b8b11f87bd4972fcc6c8d5"
+      },
+      "accessibleEquivalentData": "x — y։ Ուղիղը անցնում է (-2, 4), (0, 2), (2, 0) կետերով։ Կոորդինատների հերթականությունը՝ հորիզոնական, ապա ուղղաձիգ։ Սանդղակները թվերով նշված են։",
+      "externalRequestsOrScripts": 0
+    },
+    {
+      "code": "ALG7-U05-S07-P06",
+      "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s07-p06-b9bb1ab989a2.svg",
+      "sha256": "b9bb1ab989a21515f335f4850c9e4dfc5fc6be78797dae6533313911d52ce31e",
+      "kind": "two-lines",
+      "data": {
+        "kind": "two-lines",
+        "points": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "xlabel": "x",
+        "ylabel": "y",
+        "other": [
+          [
+            0,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "lineLabel": "y = x + 1",
+        "otherLabel": "y = −x + 5",
+        "intersection": [
+          2,
+          3
+        ],
+        "limits": [
+          -1,
+          5,
+          -1,
+          6
+        ],
+        "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s07-p06-b9bb1ab989a2.svg",
+        "sha256": "b9bb1ab989a21515f335f4850c9e4dfc5fc6be78797dae6533313911d52ce31e"
+      },
+      "accessibleEquivalentData": "x — y։ Ուղիղը անցնում է (0, 1), (2, 3), (4, 5) կետերով։ Երկրորդ ուղիղը՝ (0, 5), (2, 3), (4, 1) կետերով։ Կոորդինատների հերթականությունը՝ հորիզոնական, ապա ուղղաձիգ։ Սանդղակները թվերով նշված են։",
+      "externalRequestsOrScripts": 0
+    },
+    {
+      "code": "ALG7-U05-S02-DA",
+      "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s02-da-6f2ec53b391c.svg",
+      "sha256": "6f2ec53b391c185dc56ff2b7d3dbc586bf98f72df2a4bb808068783ee811824e",
+      "kind": "points",
+      "data": {
+        "kind": "points",
+        "points": [
+          [
+            3,
+            -2
+          ]
+        ],
+        "xlabel": "x",
+        "ylabel": "y",
+        "labels": [
+          "N"
+        ],
+        "limits": [
+          -4,
+          4,
+          -4,
+          4
+        ],
+        "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s02-da-6f2ec53b391c.svg",
+        "sha256": "6f2ec53b391c185dc56ff2b7d3dbc586bf98f72df2a4bb808068783ee811824e"
+      },
+      "accessibleEquivalentData": "x — y։ Միայն նշված կետեր՝ N(3, -2)։ Կոորդինատների հերթականությունը՝ հորիզոնական, ապա ուղղաձիգ։ Սանդղակները թվերով նշված են։",
+      "externalRequestsOrScripts": 0
+    },
+    {
+      "code": "ALG7-U05-S06-DA",
+      "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s06-da-8ea4a5faf09c.svg",
+      "sha256": "8ea4a5faf09cc4255592d829b123c4c66465d72d4a7f1029d5bf09366fcba7b0",
+      "kind": "line",
+      "data": {
+        "kind": "line",
+        "points": [
+          [
+            -2,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "xlabel": "x",
+        "ylabel": "y",
+        "limits": [
+          -3,
+          3,
+          -1,
+          6
+        ],
+        "lineLabel": "y = kx + b",
+        "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s06-da-8ea4a5faf09c.svg",
+        "sha256": "8ea4a5faf09cc4255592d829b123c4c66465d72d4a7f1029d5bf09366fcba7b0"
+      },
+      "accessibleEquivalentData": "x — y։ Ուղիղը անցնում է (-2, 1), (0, 3), (2, 5) կետերով։ Կոորդինատների հերթականությունը՝ հորիզոնական, ապա ուղղաձիգ։ Սանդղակները թվերով նշված են։",
+      "externalRequestsOrScripts": 0
+    },
+    {
+      "code": "ALG7-U05-S01-DB",
+      "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s01-db-1454819acc9b.svg",
+      "sha256": "1454819acc9b6a996d6f27c1f01988375b1f76908fea4a2fab5fc9da8320b671",
+      "kind": "points",
+      "data": {
+        "kind": "points",
+        "points": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "xlabel": "Ժամանակ (րոպե)",
+        "ylabel": "Բարձրություն (սմ)",
+        "limits": [
+          0,
+          4,
+          0,
+          9
+        ],
+        "path": "web/assets/algebra7/chapter05/v1/alg7-u05-s01-db-1454819acc9b.svg",
+        "sha256": "1454819acc9b6a996d6f27c1f01988375b1f76908fea4a2fab5fc9da8320b671"
+      },
+      "accessibleEquivalentData": "Ժամանակ (րոպե) — Բարձրություն (սմ)։ Միայն նշված կետեր՝ (1, 4), (2, 7), (3, 5)։ Կոորդինատների հերթականությունը՝ հորիզոնական, ապա ուղղաձիգ։ Սանդղակները թվերով նշված են։",
+      "externalRequestsOrScripts": 0
+    }
+  ],
+  "verificationEvidenceSha256": "32bf88bee4283a1182c10f1b39971374bd758c67c3177ebbbc51e4fc78d352b5",
+  "localVerificationPassed": true,
+  "wholeBankComparison": {
+    "earlierQuestions": 267,
+    "newQuestions": 65,
+    "earlierAndNewMaterialDefinitions": 78,
+    "intentionalPracticeVariants": 49,
+    "familiarStartingParallels": 16,
+    "newIndependentReasoningQualified": 0,
+    "reworkOrOmitBlockers": 0,
+    "limitations": [
+      "All49Practiceitemsand16startingitems are retained for intentional procedural/conceptual practice; no numerical quota or requirement for independent novel reasoning was imposed.",
+      "Single scalar entries and recognition cannot establish full unaided table/formula/graph construction, comprehensive domain analysis or modelling explanation.",
+      "S08-P06 evaluates two different models at a coincidence point; its valid scalar0 is especially limited evidence for distinguishing the models.",
+      "Chapter5 formal real-number wording is used to describe unrestricted lines, not a new classification/theory requirement.",
+      "Parent-supplied metadata proof supplies current-version binding; reviewer independently inspected local hashes/content and did not query production.",
+      "This independent agent review is not human subject-specialist acceptance, empirical form equating, runtime QA or publication approval."
+    ]
+  },
+  "publicationSequence": [
+    "Obtain exact bounded bank/material/model pilot acceptance; record any individual-review waiver and specialist deferral honestly",
+    "Commit reviewed source/asset/docs; normal exact-head CI and coordinated approved merge",
+    "Verify ten SVG assets deployed at the exact hashed paths before activation",
+    "Fresh read-only currency/source/runtime/preservation checks; guarded draft/configuration/current-QA/normal-content-approval/material-publication/pilot-activation transactions",
+    "Independent readback preserves earlier chapters, all prior application rows and existing learner work; align source-verified records/Notion"
+  ],
+  "ownerAcceptance": false,
+  "individualManualReviewWaived": false,
+  "specialistExposureReviewDeferredByOwner": false,
+  "independentSpecialistExposureReviewPassed": false,
+  "ownerUsabilityAcceptance": "not given",
+  "published": false,
+  "productionWrites": false,
+  "productionBrowserQa": "not run (paused by owner)",
+  "affectedProductionQa": "none; no designated fixture contracts change",
+  "pushPrMergeOrHostedActions": false,
+  "capabilityDeploymentNeeded": false,
+  "staticSvgDeploymentNeeded": true,
+  "dependency": "Chapters1–4 are live and closed on base427c262b; preserve their exact identities/content/sessions. No prior release record remains pending.",
+  "manifestSha256": "e1fcad5cf1159ab73d4005f8b8097f71e3fdf74b7c932569f3f643714a92e16a"
+}

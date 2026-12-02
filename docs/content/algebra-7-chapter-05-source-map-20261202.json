@@ -1,0 +1,1000 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter5-independent-source-review-v1",
+  "reviewedDate": "2026-12-02",
+  "reviewer": {
+    "agent": "algebra4_source_review",
+    "type": "independent automated source review",
+    "humanSmeAcceptance": false
+  },
+  "sourceReuse": "Accepted national-framework reference handling is reused. Root freshly retrieved current official acts/linked DOCX on2Dec; this reviewer read that receipt and independently checked local DOCX bytes against the known unchanged hashes. This reviewer made no network/service request.",
+  "sources": {
+    "textbook": {
+      "titleHy": "Հանրահաշիվ 7",
+      "authorsHy": [
+        "Սմբատ Գոգյան",
+        "Վաչագան Դիլանյան"
+      ],
+      "year": 2023,
+      "publisherHy": "Մասնակցային դպրոց ԿՀ",
+      "isbn": "978-9939-1-1724-9",
+      "sha256": "c65064d0b04fddf1779b0fc99290568e48d1141e77808d01b4c96131299a578a",
+      "pdfByteHashIndependentlyChecked": true,
+      "chapter": {
+        "number": 5,
+        "titleHy": "Ֆունկցիա",
+        "printedPages": [
+          116,
+          141
+        ],
+        "lessonPages": [
+          116,
+          139
+        ],
+        "supplementaryPages": [
+          140,
+          141
+        ],
+        "supplementaryExercises": [
+          487,
+          493
+        ],
+        "nextChapterStartsPrinted": 142
+      },
+      "pageConvention": "Printed pN is zero-based PDF indexN,human PDF pageN+1. Original PDF renders and printed markers were checked.",
+      "visuallyInspectedPrintedPages": [
+        117,
+        118,
+        119,
+        120,
+        122,
+        126,
+        128,
+        132,
+        135,
+        136,
+        137,
+        138,
+        141
+      ],
+      "extractedChapterTextSha256": "b089b72d5b3e5882f499c506bae5998bd024c1b6508fca22edf7269bde2c76c9"
+    },
+    "programme": {
+      "url": "https://www.arlis.am/hy/acts/229440",
+      "edition": "N33-Ն as amended by N53-Ն,incorporation effective2026-08-14",
+      "sha256": "dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+      "currentAnnexSha256": "dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+      "currentAnnexUrl": "https://www.arlis.am/acts/files/366264/dfda6284927de196b19bff99763f3eb4364ccbfb29460b9f018eeb166ecb77e3",
+      "verifiedDate": "2026-12-02",
+      "locators": "Zero-based top-level DOCX table27,rows5–7,cell0; Grade7 Algebra Theme6.",
+      "sourceRecheck": "Root official act/linked appendix HTTP200 receipt; this reviewer checked the supplied receipt/local actual appendix bytes,not network."
+    },
+    "subjectStandard": {
+      "url": "https://www.arlis.am/hy/acts/229330",
+      "edition": "N41-Ն as amended by N54-Ն,incorporation effective2026-08-14",
+      "sha256": "57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490",
+      "currentAnnexSha256": "57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490",
+      "currentAnnexUrl": "https://www.arlis.am/acts/files/366197/57b47e56a2e89167e61958bbbf3770000414d2c751490a2a504507db80a50490",
+      "verifiedDate": "2026-12-02",
+      "locators": "Zero-based DOCX table2,rows19–21 and24,cell2; multi-year Grades7–9 Algebra.",
+      "sourceRecheck": "Root official act/linked appendix HTTP200 receipt; local actual appendix bytes unchanged."
+    },
+    "currentNationalFramework": {
+      "url": "https://www.arlis.am/hy/acts/225446",
+      "locator": "Annex2 section4 paragraph10 basic-school graduation outcomes",
+      "reviewedDate": "2026-12-02",
+      "reuseScope": "Reused accepted current basic-school text/reference decision; semantic links are partial and editorial,not a new normative renumbering or stop gate."
+    },
+    "acceptedReferenceHandling": "docs/algebra-7-standards-reference-recheck-20261129.md",
+    "rootFreshOfficialReceiptSha256": "b5f76727f12f244283de4361aeebf435bf6d8a89f1422b022c9b1fea1f24fbf5"
+  },
+  "programmeOutcomes": [
+    {
+      "id": "programme-t6-r5",
+      "status": "mandatory",
+      "officialTextHy": "Ծանոթ լինի ֆունկցիայի, ֆունկցիայի գրաֆիկի և որոշման տիրույթի գաղափարներին։",
+      "printedReferences": [],
+      "locator": {
+        "table": 27,
+        "row": 5,
+        "cell": 0
+      },
+      "lessons": [
+        "5.1",
+        "5.2-coordinates",
+        "5.2-axis-relations",
+        "5.3"
+      ],
+      "demonstration": "Recognise a function on an explicit domain,read/evaluate values and relate table/graph/formula representations. Scalar/choice evidence is partial; full learner construction/explanation remains separately teacher-reviewed.",
+      "currentNationalSemanticLinks": [
+        {
+          "paragraph": "10(7)",
+          "scope": "construct/use a simple numerical dependence model",
+          "classification": "editorial partial semantic alignment; not an official renumbering or full graduation attainment"
+        },
+        {
+          "paragraph": "10(3)",
+          "scope": "use a table/graph to communicate or interpret a dependence",
+          "classification": "editorial partial semantic alignment; not an official renumbering or full graduation attainment"
+        },
+        {
+          "paragraph": "10(9)",
+          "scope": "partial classification of relations by an explicit single-valued/domain criterion",
+          "classification": "editorial partial semantic alignment; not an official renumbering or full graduation attainment"
+        }
+      ],
+      "referenceCaution": "Preserve the printed references exactly. Current semantic links are editorial and partial,not official renumbering. In particular printedՀ12 is not mechanically attached to current national10(12). Reuse the accepted national-reference decision; no new stop gate."
+    },
+    {
+      "id": "programme-t6-r6",
+      "status": "mandatory",
+      "officialTextHy": "Սահմանի գծային ֆունկցիան։ Կառուցի գծային ֆունկցիայի գրաֆիկը։ (Հ2), (Հ6)",
+      "printedReferences": [
+        "Հ2",
+        "Հ6"
+      ],
+      "locator": {
+        "table": 27,
+        "row": 6,
+        "cell": 0
+      },
+      "lessons": [
+        "5.2-coordinates",
+        "5.2-axis-relations",
+        "5.4",
+        "5.5-linear-form",
+        "5.5-line-applications"
+      ],
+      "demonstration": "Define the book-affine function y=kx+b and construct its graph. Coordinate prerequisites and numeric/selected tasks contribute components; they do not establish unaided full formula/graph construction.",
+      "currentNationalSemanticLinks": [
+        {
+          "paragraph": "10(7)",
+          "scope": "construct and justify affine mathematical models",
+          "classification": "editorial partial semantic alignment; not an official renumbering or full graduation attainment"
+        },
+        {
+          "paragraph": "10(6)",
+          "scope": "partial coordinate/line geometric representation",
+          "classification": "editorial partial semantic alignment; not an official renumbering or full graduation attainment"
+        },
+        {
+          "paragraph": "10(5)",
+          "scope": "exact coefficient,value and intercept calculations",
+          "classification": "editorial partial semantic alignment; not an official renumbering or full graduation attainment"
+        },
+        {
+          "paragraph": "10(3)",
+          "scope": "conditional on actual complete graphical presentation and interpretation,not merely a selected answer",
+          "classification": "editorial partial semantic alignment; not an official renumbering or full graduation attainment"
+        }
+      ],
+      "referenceCaution": "Preserve the printed references exactly. Current semantic links are editorial and partial,not official renumbering. In particular printedՀ12 is not mechanically attached to current national10(12). Reuse the accepted national-reference decision; no new stop gate."
+    },
+    {
+      "id": "programme-t6-r7",
+      "status": "mandatory",
+      "officialTextHy": "Կազմի երկրաչափական, ֆիզիկական մեծությունների միջև ուղիղ և հակադարձ համեմատականությունների աղյուսակներ։ (Հ12)",
+      "printedReferences": [
+        "Հ12"
+      ],
+      "locator": {
+        "table": 27,
+        "row": 7,
+        "cell": 0
+      },
+      "lessons": [
+        "5.4",
+        "programme-t6-inverse-proportionality"
+      ],
+      "demonstration": "Construct direct AND inverse proportionality tables between explicit geometric/physical quantities. Literal5.4 supplies direct scope; the clearly labelled supplement supplies the absent inverse-table exposition. A single missing-cell answer or selected table is partial support only.",
+      "currentNationalSemanticLinks": [
+        {
+          "paragraph": "10(5)",
+          "scope": "measure/calculate stated geometric or physical quantities with consistent units",
+          "classification": "editorial partial semantic alignment; not an official renumbering or full graduation attainment"
+        },
+        {
+          "paragraph": "10(7)",
+          "scope": "construct explicit fixed-ratio/fixed-product quantity models",
+          "classification": "editorial partial semantic alignment; not an official renumbering or full graduation attainment"
+        },
+        {
+          "paragraph": "10(3)",
+          "scope": "conditional on actual learner construction/presentation of complete tables",
+          "classification": "editorial partial semantic alignment; not an official renumbering or full graduation attainment"
+        }
+      ],
+      "referenceCaution": "Preserve the printed references exactly. Current semantic links are editorial and partial,not official renumbering. In particular printedՀ12 is not mechanically attached to current national10(12). Reuse the accepted national-reference decision; no new stop gate."
+    }
+  ],
+  "officialAdditionalOutcomes": [],
+  "subjectStandardAlignment": [
+    {
+      "locator": {
+        "table": 2,
+        "row": 19,
+        "cell": 2
+      },
+      "officialTextHy": "1․ Գաղափար ունենա թվային ֆունկցիայի, նրա տրման եղանակների մասին: Իմանա ֆունկցիայի վարքը բնութագրող հիմնական հասկացությունները և կիրառի խնդիրներ լուծելիս (որոշման տիրույթ և արժեքների բազմություն, զրոներ, նշանապահպանման, աճման և նվազման միջակայքեր, մեծագույն և փոքրագույն արժեքներ):",
+      "chapterContribution": "Function idea,domain,formula/table/graph representation,straight-line zero/intercept and explicitly plotted behaviour contribute partially.",
+      "excludedFromChapterByThisSource": "Do not import the complete multi-year behavioural toolkit,formal range/sign/monotonicity interval notation or general optimisation methods as new Grade7 Chapter5 gates."
+    },
+    {
+      "locator": {
+        "table": 2,
+        "row": 20,
+        "cell": 2
+      },
+      "officialTextHy": "2․ Իմանա և կիրառի գծային, քառակուսային, y=√x և y=|x| ֆունկցիաների հիմնական հատկությունները, կառուցի գրաֆիկները։",
+      "chapterContribution": "Affine y=kx+b and proportional/constant special cases; supplied nonlinear formulas can illustrate evaluation/classification.",
+      "excludedFromChapterByThisSource": "No general quadratic, square-root or modulus graph construction/properties requirement is imported from this Grades7–9 aggregate."
+    },
+    {
+      "locator": {
+        "table": 2,
+        "row": 21,
+        "cell": 2
+      },
+      "officialTextHy": "3․ Լուծի քառակուսային անհավասարումներ, առաջին և երկրորդ աստիճանի հավասարումների համակարգեր գրաֆիկական եղանակով (նաև դինամիկ մաթեմատիկայի ծրագրերով):",
+      "chapterContribution": "Source5.5 explicitly finds intersections of two straight y expressions; equating them gives a previously taught one-unknown linear equation.",
+      "excludedFromChapterByThisSource": "Do not add general two-variable elimination,quadratic inequalities or nonlinear system methods."
+    },
+    {
+      "locator": {
+        "table": 2,
+        "row": 24,
+        "cell": 2
+      },
+      "officialTextHy": "1․ Լուծի տեքստային խնդիրներ շարժման, մասերի, պարզ և բարդ տոկոսների, խնայողության և պարտքի, ուղիղ և հակադարձ համեմատականության վերաբերյալ։ ",
+      "chapterContribution": "Explicit direct/inverse quantity applications and comparisons contribute to ratio-modelling aspects; the inverse table supplement follows the literal Grade7 programme.",
+      "excludedFromChapterByThisSource": "No compound interest or new general finance qualification is imported; book currency graph ex428 overlaps existing Chapter4 scope."
+    }
+  ],
+  "currentNationalFrameworkAlignment": [
+    {
+      "paragraph": "10(3)",
+      "officialTextHy": "օգտվի տեսողական և թվային օժանդակ նյութերից (աղյուսակներ, գրաֆիկներ, պատկերներ)՝ համադրելով լեզվական միջոցները տեսողական, ձայնային և թվային նյութերի հետ՝ հաղորդակցությունը ավելի ընկալելի դարձնելու համար.",
+      "classification": "current basic-school outcome; only a partial/conditional chapter contribution"
+    },
+    {
+      "paragraph": "10(5)",
+      "officialTextHy": "իրականացնի չափումներ, կատարի մոտավոր ու ճշգրիտ հաշվարկներ և գնահատի արդյունքները՝ ընտրելով և օգտագործելով համապատասխան հասկացություններ, սկզբունքներ, նյութեր և սարքավորումներ.",
+      "classification": "current basic-school outcome; only a partial/conditional chapter contribution"
+    },
+    {
+      "paragraph": "10(6)",
+      "officialTextHy": "կիրառի երկրաչափական պատկերների և մարմինների մասին գիտելիքներն ամենօրյա կյանքում և հարակից ուսումնական առարկաներն ուսումնասիրելիս.",
+      "classification": "current basic-school outcome; only a partial/conditional chapter contribution"
+    },
+    {
+      "paragraph": "10(7)",
+      "officialTextHy": "կառուցի և կիրառի տարբեր մաթեմատիկական մոդելներ, լուծի խնդիրներ՝ օգտագործելով պարզ ալգորիթմներ և տրամաբանական հիմնավորումներ.",
+      "classification": "current basic-school outcome; only a partial/conditional chapter contribution"
+    },
+    {
+      "paragraph": "10(9)",
+      "officialTextHy": "վերլուծի, գնահատի և առաջարկի դասակարգման, տարբերակման կամ խմբավորման չափանիշներ՝ ելնելով խնդրի պահանջից.",
+      "classification": "current basic-school outcome; only a partial/conditional chapter contribution"
+    }
+  ],
+  "textbookLessonCount": 5,
+  "programmeSupplementCount": 1,
+  "lessonSkillCount": 8,
+  "skillOrder": [
+    "5.1",
+    "5.2-coordinates",
+    "5.2-axis-relations",
+    "5.3",
+    "5.4",
+    "5.5-linear-form",
+    "5.5-line-applications",
+    "programme-t6-inverse-proportionality"
+  ],
+  "lessons": [
+    {
+      "order": 1,
+      "localSkill": "ALG7-U05-S01",
+      "section": "5.1",
+      "titleHy": "Հիստոգրամն ու կարգավորված զույգերը",
+      "printedPages": [
+        116,
+        121
+      ],
+      "exerciseNumbers": [
+        422,
+        432
+      ],
+      "textbookSection": "5.1",
+      "outcomeIds": [
+        "programme-t6-r5"
+      ],
+      "classification": "local teaching decomposition of the cited textbook section; partial supporting evidence for official outcomes",
+      "content": [
+        "sampled observations and ordered(time,value) pairs",
+        "frequency bars versus measured-value bars",
+        "continuous graph under a stated model versus isolated recorded observations",
+        "reading a plotted quantity, interval and extrema"
+      ],
+      "automaticEvidence": [
+        "read a specified displayed value/time pair or one scalar coordinate",
+        "recognise a statement supported by the actually plotted quantity",
+        "evaluate an explicitly supplied interpolation/constant-rate model at a stated allowed input"
+      ],
+      "teacherEvidence": [
+        "construct an ordered table and corresponding graph under explicit assumptions",
+        "distinguish raw observations from a chosen interpolation model and justify limits of inference",
+        "label axes, units and observation/graph domain"
+      ],
+      "limitations": [
+        "Chapter5 calls sampled temperatures/heights/distances հիստոգրամ too; bar heights are not automatically frequencies, totals of observations or modal frequencies.",
+        "Finite samples do not uniquely determine intermediate values. Linear interpolation must be given or clearly chosen as a model, not asserted as observed fact.",
+        "Distance from home is different from cumulative path length; cumulative completed-task counts are different from per-hour production.",
+        "A temperature plateau does not by itself prove electrical on-time; unchanged completed-task counts do not prove no effort.",
+        "Ex428 is a dated March2023 exchange graph, not live rates or a new Theme6 official currency outcome. Exercises431 and optional139 last-digit work are spiral/supporting material."
+      ],
+      "evidence": [
+        "read a specified displayed value/time pair or one scalar coordinate",
+        "recognise a statement supported by the actually plotted quantity",
+        "evaluate an explicitly supplied interpolation/constant-rate model at a stated allowed input",
+        "construct an ordered table and corresponding graph under explicit assumptions",
+        "distinguish raw observations from a chosen interpolation model and justify limits of inference",
+        "label axes, units and observation/graph domain"
+      ],
+      "boundary": "Chapter5 calls sampled temperatures/heights/distances հիստոգրամ too; bar heights are not automatically frequencies, totals of observations or modal frequencies. Finite samples do not uniquely determine intermediate values. Linear interpolation must be given or clearly chosen as a model, not asserted as observed fact. Distance from home is different from cumulative path length; cumulative completed-task counts are different from per-hour production. A temperature plateau does not by itself prove electrical on-time; unchanged completed-task counts do not prove no effort. Ex428 is a dated March2023 exchange graph, not live rates or a new Theme6 official currency outcome. Exercises431 and optional139 last-digit work are spiral/supporting material."
+    },
+    {
+      "order": 2,
+      "localSkill": "ALG7-U05-S02",
+      "section": "5.2-coordinates",
+      "titleHy": "Կոորդինատային հարթություն և քառորդներ",
+      "printedPages": [
+        122,
+        126
+      ],
+      "exerciseNumbers": [
+        433,
+        447
+      ],
+      "textbookSection": "5.2",
+      "outcomeIds": [
+        "programme-t6-r5",
+        "programme-t6-r6"
+      ],
+      "classification": "local teaching decomposition of the cited textbook section; partial supporting evidence for official outcomes",
+      "content": [
+        "perpendicular numerical axes, common origin and ordered(x,y) coordinates",
+        "abscissa first/horizontal and ordinate second/vertical",
+        "quadrant signs and axis/origin boundary cases",
+        "constructing/reading coordinates and stated coordinate offsets"
+      ],
+      "automaticEvidence": [
+        "read a specified abscissa or ordinate from a labelled plot",
+        "recognise a complete coordinate pair, quadrant or axis location",
+        "calculate one coordinate from an explicit horizontal/vertical offset"
+      ],
+      "teacherEvidence": [
+        "plot complete labelled coordinate pairs on a suitable scaled plane",
+        "construct a point or simple stated coordinate figure and explain the position",
+        "retain zero coordinates and identify points on axes as outside all quadrants"
+      ],
+      "limitations": [
+        "These are textbook prerequisites for function/graph outcomes, not separately worded official coordinate outcomes.",
+        "x/y roles and numerical scales must be explicit; do not infer coordinate order or units from pixel size.",
+        "Origin is(0,0); an axis point belongs to no quadrant. Two axes may use different unit scales.",
+        "Reading a scalar or choosing a pair does not establish plotting or unaided complete-pair construction.",
+        "The displayed segments in ex447 are stated coordinate offsets, not a request for an untaught general point-distance formula."
+      ],
+      "evidence": [
+        "read a specified abscissa or ordinate from a labelled plot",
+        "recognise a complete coordinate pair, quadrant or axis location",
+        "calculate one coordinate from an explicit horizontal/vertical offset",
+        "plot complete labelled coordinate pairs on a suitable scaled plane",
+        "construct a point or simple stated coordinate figure and explain the position",
+        "retain zero coordinates and identify points on axes as outside all quadrants"
+      ],
+      "boundary": "These are textbook prerequisites for function/graph outcomes, not separately worded official coordinate outcomes. x/y roles and numerical scales must be explicit; do not infer coordinate order or units from pixel size. Origin is(0,0); an axis point belongs to no quadrant. Two axes may use different unit scales. Reading a scalar or choosing a pair does not establish plotting or unaided complete-pair construction. The displayed segments in ex447 are stated coordinate offsets, not a request for an untaught general point-distance formula.",
+      "selectedExerciseNumbers": [
+        433,
+        434,
+        435,
+        436,
+        437,
+        438,
+        447
+      ]
+    },
+    {
+      "order": 3,
+      "localSkill": "ALG7-U05-S03",
+      "section": "5.2-axis-relations",
+      "titleHy": "Հեռավորություններ առանցքներից և համաչափ կետեր",
+      "printedPages": [
+        123,
+        126
+      ],
+      "exerciseNumbers": [
+        439,
+        444
+      ],
+      "textbookSection": "5.2",
+      "outcomeIds": [
+        "programme-t6-r5",
+        "programme-t6-r6"
+      ],
+      "classification": "local teaching decomposition of the cited textbook section; partial supporting evidence for official outcomes",
+      "content": [
+        "nonnegative distance to an axis from the appropriate coordinate magnitude",
+        "reflection in x-axis:(x,−y), in y-axis:(−x,y)",
+        "axis points fixed by reflection in their own axis",
+        "recovering signs/coordinates from a quadrant and axis distances"
+      ],
+      "automaticEvidence": [
+        "calculate a specified distance to a named axis",
+        "recognise a reflected coordinate pair or one reflected coordinate",
+        "recover one coordinate from a stated quadrant and axis distances"
+      ],
+      "teacherEvidence": [
+        "plot complete reflected points and show the unchanged/changed coordinates",
+        "construct a point from both axis distances and quadrant conditions",
+        "explain why an axis distance is nonnegative and which coordinate it uses"
+      ],
+      "limitations": [
+        "Distance to x-axis uses the magnitude of y; distance to y-axis uses the magnitude of x. Explain the meaning if magnitude/modulus notation is used.",
+        "Do not import Pythagorean distance between arbitrary points, trigonometry or a new modulus-function graph requirement.",
+        "Reflection changes the perpendicular coordinate sign only; points on the reflection axis stay fixed.",
+        "A scalar distance or selected pair remains partial recognition/calculation evidence."
+      ],
+      "evidence": [
+        "calculate a specified distance to a named axis",
+        "recognise a reflected coordinate pair or one reflected coordinate",
+        "recover one coordinate from a stated quadrant and axis distances",
+        "plot complete reflected points and show the unchanged/changed coordinates",
+        "construct a point from both axis distances and quadrant conditions",
+        "explain why an axis distance is nonnegative and which coordinate it uses"
+      ],
+      "boundary": "Distance to x-axis uses the magnitude of y; distance to y-axis uses the magnitude of x. Explain the meaning if magnitude/modulus notation is used. Do not import Pythagorean distance between arbitrary points, trigonometry or a new modulus-function graph requirement. Reflection changes the perpendicular coordinate sign only; points on the reflection axis stay fixed. A scalar distance or selected pair remains partial recognition/calculation evidence.",
+      "selectedExerciseNumbers": [
+        439,
+        440,
+        441,
+        442,
+        443,
+        444
+      ]
+    },
+    {
+      "order": 4,
+      "localSkill": "ALG7-U05-S04",
+      "section": "5.3",
+      "titleHy": "Գաղափար ֆունկցիայի մասին",
+      "printedPages": [
+        127,
+        129
+      ],
+      "exerciseNumbers": [
+        448,
+        458
+      ],
+      "textbookSection": "5.3",
+      "outcomeIds": [
+        "programme-t6-r5"
+      ],
+      "classification": "local teaching decomposition of the cited textbook section; partial supporting evidence for official outcomes",
+      "content": [
+        "a specified domain and rule assigning exactly one output to every domain input",
+        "different inputs may share an output; repeated identical input-output rows do not invalidate a function",
+        "function notation, domain and value evaluation",
+        "tables/formulas/graphs as representations; y as a function of x versus a vertical line"
+      ],
+      "automaticEvidence": [
+        "recognise whether a supplied relation is single-valued on the stated domain",
+        "evaluate a given formula at a stated allowed input",
+        "recognise an allowed input/domain boundary or a complete finite-domain table"
+      ],
+      "teacherEvidence": [
+        "state an explicit domain and construct a complete corresponding table",
+        "explain missing/conflicting outputs, repeated rows and shared output values",
+        "construct a finite-domain graph or explain whether a given graph defines y as a function of x"
+      ],
+      "limitations": [
+        "Every declared domain input needs one output; uniqueness is not a requirement that different inputs have different outputs.",
+        "Equal numerical inputs such as1/2 and0.5 must receive the same output; a rule on written strings is a different domain from a rule on numbers.",
+        "A formula and a function with a restricted domain are not interchangeable. Do not evaluate outside a stated physical/time domain as if the model defined that value.",
+        "Vertical x=c is not a graph of y(x), although it can describe x as a function of y; specify dependent/input axes.",
+        "The given quadratic-height example supports evaluating a supplied formula, not deriving gravity/projectile laws, a vertex formula or a mandatory general quadratic graph."
+      ],
+      "evidence": [
+        "recognise whether a supplied relation is single-valued on the stated domain",
+        "evaluate a given formula at a stated allowed input",
+        "recognise an allowed input/domain boundary or a complete finite-domain table",
+        "state an explicit domain and construct a complete corresponding table",
+        "explain missing/conflicting outputs, repeated rows and shared output values",
+        "construct a finite-domain graph or explain whether a given graph defines y as a function of x"
+      ],
+      "boundary": "Every declared domain input needs one output; uniqueness is not a requirement that different inputs have different outputs. Equal numerical inputs such as1/2 and0.5 must receive the same output; a rule on written strings is a different domain from a rule on numbers. A formula and a function with a restricted domain are not interchangeable. Do not evaluate outside a stated physical/time domain as if the model defined that value. Vertical x=c is not a graph of y(x), although it can describe x as a function of y; specify dependent/input axes. The given quadratic-height example supports evaluating a supplied formula, not deriving gravity/projectile laws, a vertex formula or a mandatory general quadratic graph."
+    },
+    {
+      "order": 5,
+      "localSkill": "ALG7-U05-S05",
+      "section": "5.4",
+      "titleHy": "Ուղիղ համեմատականության ֆունկցիան և գրաֆիկը",
+      "printedPages": [
+        130,
+        134
+      ],
+      "exerciseNumbers": [
+        459,
+        473
+      ],
+      "textbookSection": "5.4",
+      "outcomeIds": [
+        "programme-t6-r6",
+        "programme-t6-r7"
+      ],
+      "classification": "local teaching decomposition of the cited textbook section; partial supporting evidence for official outcomes",
+      "content": [
+        "y=kx with the textbook-inclusive k=0 case",
+        "known proportional line through(0,0) and(1,k)",
+        "coefficient from a nonzero-input point; value and missing-cell calculations",
+        "direct proportionality tables between explicitly fixed geometric/physical quantities",
+        "sign/quadrant patterns of an unrestricted proportional line"
+      ],
+      "automaticEvidence": [
+        "calculate a specified y,nonzero-input k,or missing direct-table cell",
+        "recognise a y=kx formula or a correctly displayed proportional graph/table",
+        "recognise quadrant/axis behaviour under the stated domain and k sign"
+      ],
+      "teacherEvidence": [
+        "construct complete direct-proportion tables with stated units/fixed conditions",
+        "construct the line using two distinct points and justify why the given model is linear",
+        "compare constant ratios at nonzero inputs and explain the k=0 boundary"
+      ],
+      "limitations": [
+        "The source definition and ex461է include y=0x. Do not silently impose k≠0 for the book direct-proportionality classification.",
+        "One point(0,0) alone does not identify k; a point(0,y≠0) is incompatible with y=kx.",
+        "For k=0 the unrestricted graph is the x-axis, not a graph through any quadrant.",
+        "A physical restricted-domain ray/discrete set is not the complete unrestricted line; retain the stated domain.",
+        "Speed-distance requires fixed time; rectangle area-length requires fixed width. The variable pair alone does not guarantee direct proportionality.",
+        "Two plotted points determine the entire graph only after a line/affine model is specified; finitely sampled points alone are not proof of a general law.",
+        "Given density, production or oscillation rates are stipulated models, not untaught scientific or biological facts."
+      ],
+      "evidence": [
+        "calculate a specified y,nonzero-input k,or missing direct-table cell",
+        "recognise a y=kx formula or a correctly displayed proportional graph/table",
+        "recognise quadrant/axis behaviour under the stated domain and k sign",
+        "construct complete direct-proportion tables with stated units/fixed conditions",
+        "construct the line using two distinct points and justify why the given model is linear",
+        "compare constant ratios at nonzero inputs and explain the k=0 boundary"
+      ],
+      "boundary": "The source definition and ex461է include y=0x. Do not silently impose k≠0 for the book direct-proportionality classification. One point(0,0) alone does not identify k; a point(0,y≠0) is incompatible with y=kx. For k=0 the unrestricted graph is the x-axis, not a graph through any quadrant. A physical restricted-domain ray/discrete set is not the complete unrestricted line; retain the stated domain. Speed-distance requires fixed time; rectangle area-length requires fixed width. The variable pair alone does not guarantee direct proportionality. Two plotted points determine the entire graph only after a line/affine model is specified; finitely sampled points alone are not proof of a general law. Given density, production or oscillation rates are stipulated models, not untaught scientific or biological facts."
+    },
+    {
+      "order": 6,
+      "localSkill": "ALG7-U05-S06",
+      "section": "5.5-linear-form",
+      "titleHy": "Գծային ֆունկցիա․ գործակիցներ և առանցքների հետ հատումներ",
+      "printedPages": [
+        135,
+        137
+      ],
+      "exerciseNumbers": [
+        474,
+        476
+      ],
+      "textbookSection": "5.5",
+      "outcomeIds": [
+        "programme-t6-r6"
+      ],
+      "classification": "local teaching decomposition of the cited textbook section; partial supporting evidence for official outcomes",
+      "content": [
+        "affine textbook definition y=kx+b; k angular coefficient and b free term",
+        "proportional case b=0 and constant cases k=0",
+        "change in y for a one-unit x increment",
+        "y-axis intercept(0,b) and x-axis intercept by y=0 when permitted",
+        "graph construction from two distinct-input points"
+      ],
+      "automaticEvidence": [
+        "identify k or b after a taught algebraic rearrangement",
+        "calculate a function value or one intercept coordinate",
+        "recognise a correct affine formula, constant-function graph or pair of points"
+      ],
+      "teacherEvidence": [
+        "state the complete y=kx+b formula and explain both coefficients",
+        "construct a complete appropriate-scale graph from two distinct-input points",
+        "justify intercepts and all k=0 or restricted-domain exceptions"
+      ],
+      "limitations": [
+        "Book linear includes nonzero constant functions and y=0; it uses the affine convention y=kx+b.",
+        "x-intercept−b/k requires k≠0. If k=0,b≠0 there is no x-intercept; if k=b=0 all x-axis points lie on the graph.",
+        "(0,b) is on the model graph only when0 is in the declared domain; distinguish an algebraic extension from a restricted applied graph.",
+        "Read the actual fractions in the PDF: ex474ե=(15x+1)/5 is linear, while ex474դ=1/(2x) and ex474զ=(4x+3)/(x−1) are contrasts. OCR reverses/misgroups these.",
+        "Do not require tangent/angle calculations from the term անկյունային գործակից or a general rational-expression simplification algorithm."
+      ],
+      "evidence": [
+        "identify k or b after a taught algebraic rearrangement",
+        "calculate a function value or one intercept coordinate",
+        "recognise a correct affine formula, constant-function graph or pair of points",
+        "state the complete y=kx+b formula and explain both coefficients",
+        "construct a complete appropriate-scale graph from two distinct-input points",
+        "justify intercepts and all k=0 or restricted-domain exceptions"
+      ],
+      "boundary": "Book linear includes nonzero constant functions and y=0; it uses the affine convention y=kx+b. x-intercept−b/k requires k≠0. If k=0,b≠0 there is no x-intercept; if k=b=0 all x-axis points lie on the graph. (0,b) is on the model graph only when0 is in the declared domain; distinguish an algebraic extension from a restricted applied graph. Read the actual fractions in the PDF: ex474ե=(15x+1)/5 is linear, while ex474դ=1/(2x) and ex474զ=(4x+3)/(x−1) are contrasts. OCR reverses/misgroups these. Do not require tangent/angle calculations from the term անկյունային գործակից or a general rational-expression simplification algorithm."
+    },
+    {
+      "order": 7,
+      "localSkill": "ALG7-U05-S07",
+      "section": "5.5-line-applications",
+      "titleHy": "Գծային ֆունկցիայի կիրառություններ․ ուղիղների համեմատում և հատում",
+      "printedPages": [
+        134,
+        139
+      ],
+      "exerciseNumbers": [
+        473,
+        486
+      ],
+      "textbookSection": "5.5",
+      "outcomeIds": [
+        "programme-t6-r6",
+        "programme-t6-r5"
+      ],
+      "classification": "local teaching decomposition of the cited textbook section; partial supporting evidence for official outcomes",
+      "content": [
+        "comparisons of two affine models and intersection coordinates",
+        "same slope/distinct free terms versus coincident lines",
+        "parallel line through a stated point",
+        "fixed-cost versus per-unit models, break-even and restricted applied domains",
+        "piecewise/finite-interval models only under supplied rules"
+      ],
+      "automaticEvidence": [
+        "calculate one coordinate of a specified intersection by equating two y expressions",
+        "recognise parallel/coincident/distinct-slope relations",
+        "compare specified model values or identify an allowed break-even quantity"
+      ],
+      "teacherEvidence": [
+        "derive a complete affine application model from explicit quantities/units/cost terms",
+        "construct both graphs and justify their intersection/comparison on the allowed domain",
+        "give the full intersection pair and explain contextual feasibility"
+      ],
+      "limitations": [
+        "This local skill combines related ex473 in5.4 with the cited5.5 material; it is not a separate textbook lesson.",
+        "Same k gives distinct parallel lines only when b values differ; same k and same b gives coincident lines.",
+        "For two known y expressions, equating them uses the prior one-unknown linear equation method. Do not import a general systems/elimination or quadratic-intersection curriculum.",
+        "Define a fixed fee plus a per-unit rate explicitly; minimum-fare wording alone can mean an included-distance threshold instead.",
+        "Use profit/net result rather than an ambiguous revenue term when subtracting fixed expenses; state any other costs are absent.",
+        "Observed averages are not exact future shot counts; charging rates need a stipulated percentage-point/stop-at-full model, not an unstated universal battery law.",
+        "Counted objects have integer nonnegative domains; a continuous drawn line may be an extension rather than the actual set of feasible observations."
+      ],
+      "evidence": [
+        "calculate one coordinate of a specified intersection by equating two y expressions",
+        "recognise parallel/coincident/distinct-slope relations",
+        "compare specified model values or identify an allowed break-even quantity",
+        "derive a complete affine application model from explicit quantities/units/cost terms",
+        "construct both graphs and justify their intersection/comparison on the allowed domain",
+        "give the full intersection pair and explain contextual feasibility"
+      ],
+      "boundary": "This local skill combines related ex473 in5.4 with the cited5.5 material; it is not a separate textbook lesson. Same k gives distinct parallel lines only when b values differ; same k and same b gives coincident lines. For two known y expressions, equating them uses the prior one-unknown linear equation method. Do not import a general systems/elimination or quadratic-intersection curriculum. Define a fixed fee plus a per-unit rate explicitly; minimum-fare wording alone can mean an included-distance threshold instead. Use profit/net result rather than an ambiguous revenue term when subtracting fixed expenses; state any other costs are absent. Observed averages are not exact future shot counts; charging rates need a stipulated percentage-point/stop-at-full model, not an unstated universal battery law. Counted objects have integer nonnegative domains; a continuous drawn line may be an extension rather than the actual set of feasible observations.",
+      "selectedExerciseNumbers": [
+        473,
+        477,
+        478,
+        479,
+        480,
+        481,
+        482,
+        483,
+        484,
+        485,
+        486
+      ]
+    },
+    {
+      "order": 8,
+      "localSkill": "ALG7-U05-S08",
+      "section": "programme-t6-inverse-proportionality",
+      "titleHy": "Ծրագրային լրացում․ հակադարձ համեմատականության աղյուսակներ",
+      "printedPages": [
+        121,
+        141
+      ],
+      "exerciseNumbers": [
+        432,
+        492
+      ],
+      "textbookSection": null,
+      "outcomeIds": [
+        "programme-t6-r7"
+      ],
+      "classification": "explicit programme-based supplement; no inverse-table exposition in the five literal textbook lessons",
+      "content": [
+        "explicit programme-based inverse-proportionality table supplement",
+        "for chosen positive geometric/physical quantities,xy=c>0 and y=c/x",
+        "fixed-product versus fixed-ratio comparison; zero excluded from the denominator",
+        "complete positive-input tables with units and stated invariant conditions"
+      ],
+      "automaticEvidence": [
+        "calculate a specified missing inverse-table cell from a stated positive fixed product",
+        "recognise a table satisfying the given invariant product",
+        "distinguish a shown direct table from a shown inverse table under explicit definitions"
+      ],
+      "teacherEvidence": [
+        "construct complete direct and inverse tables for explicit geometric/physical models",
+        "state the constant product,positive domain,units and what is fixed",
+        "explain why increasing one positive quantity decreases the other while keeping the product fixed"
+      ],
+      "limitations": [
+        "This is a literal current-programme requirement, not a fictitious lesson5.6 or literal Chapter5 inverse-table exposition.",
+        "The printed-page/exercise bounds locate related book examples only: ex432/p121 contains implicit fixed-distance travel time; ex474դ/p137 and ex492դ/p141 merely classify reciprocal formulas as nonlinear.",
+        "A reciprocal formula appearing as a classification contrast is not evidence that inverse-table construction or reciprocal-graph construction was taught in this chapter.",
+        "Use positive quantities and an explicitly positive fixed product for the geometric/physical examples; exclude input0 and do not silently divide by0.",
+        "A decreasing table alone is not proof of inverse proportionality; the stated constant-product model is needed.",
+        "No hyperbola terminology,reciprocal-graph construction,untaught science or full-function/parser capability is required."
+      ],
+      "evidence": [
+        "calculate a specified missing inverse-table cell from a stated positive fixed product",
+        "recognise a table satisfying the given invariant product",
+        "distinguish a shown direct table from a shown inverse table under explicit definitions",
+        "construct complete direct and inverse tables for explicit geometric/physical models",
+        "state the constant product,positive domain,units and what is fixed",
+        "explain why increasing one positive quantity decreases the other while keeping the product fixed"
+      ],
+      "boundary": "This is a literal current-programme requirement, not a fictitious lesson5.6 or literal Chapter5 inverse-table exposition. The printed-page/exercise bounds locate related book examples only: ex432/p121 contains implicit fixed-distance travel time; ex474դ/p137 and ex492դ/p141 merely classify reciprocal formulas as nonlinear. A reciprocal formula appearing as a classification contrast is not evidence that inverse-table construction or reciprocal-graph construction was taught in this chapter. Use positive quantities and an explicitly positive fixed product for the geometric/physical examples; exclude input0 and do not silently divide by0. A decreasing table alone is not proof of inverse proportionality; the stated constant-product model is needed. No hyperbola terminology,reciprocal-graph construction,untaught science or full-function/parser capability is required.",
+      "textbookProvenance": {
+        "relationship": "related examples only, not an inverse-proportion lesson",
+        "anchors": [
+          {
+            "chapter": 5,
+            "printedPage": 121,
+            "exercise": 432,
+            "scope": "implicit time=distance/speed in a fixed-distance application; not a full inverse table lesson"
+          },
+          {
+            "chapter": 5,
+            "printedPage": 137,
+            "exercise": "474դ",
+            "formula": "y=1/(2x)",
+            "scope": "nonlinear classification contrast"
+          },
+          {
+            "chapter": 5,
+            "printedPage": 141,
+            "exercise": "492դ",
+            "formula": "y=−1/(2x)",
+            "scope": "nonlinear classification contrast"
+          }
+        ]
+      },
+      "primaryProgrammeLocator": {
+        "table": 27,
+        "row": 7,
+        "cell": 0
+      },
+      "recommendedModelScope": [
+        "geometric direct: fixed positive rectangle width,area versus length",
+        "geometric inverse: fixed positive rectangle area,one side versus the other",
+        "physical direct: stipulated constant speed,distance versus time",
+        "physical inverse: fixed positive travel distance,time versus stipulated positive constant speed"
+      ]
+    }
+  ],
+  "textbookLessonBoundaries": [
+    {
+      "section": "5.1",
+      "titleHy": "Հիստոգրամն ու կարգավորված զույգերը",
+      "printedPages": [
+        116,
+        121
+      ],
+      "exerciseNumbers": [
+        422,
+        432
+      ]
+    },
+    {
+      "section": "5.2",
+      "titleHy": "Կոորդինատային հարթություն",
+      "printedPages": [
+        122,
+        126
+      ],
+      "exerciseNumbers": [
+        433,
+        447
+      ]
+    },
+    {
+      "section": "5.3",
+      "titleHy": "Գաղափար ֆունկցիայի մասին",
+      "printedPages": [
+        127,
+        129
+      ],
+      "exerciseNumbers": [
+        448,
+        458
+      ]
+    },
+    {
+      "section": "5.4",
+      "titleHy": "Ուղիղ համեմատականության ֆունկցիան և գրաֆիկը",
+      "printedPages": [
+        130,
+        134
+      ],
+      "exerciseNumbers": [
+        459,
+        473
+      ]
+    },
+    {
+      "section": "5.5",
+      "titleHy": "Ուղիղ գծի հավասարումը, գծային ֆունկցիայի կիրառությունները",
+      "printedPages": [
+        135,
+        139
+      ],
+      "exerciseNumbers": [
+        474,
+        486
+      ]
+    }
+  ],
+  "inverseCoverageDecision": {
+    "mandatory": true,
+    "programmeLocator": {
+      "table": 27,
+      "row": 7,
+      "cell": 0
+    },
+    "literalChapterHasDirectProportionalityExposition": true,
+    "literalChapterHasInverseTableExposition": false,
+    "reciprocalFormulaAppearanceIsNotTableInstruction": true,
+    "supplementSection": "programme-t6-inverse-proportionality",
+    "domainChoice": "Explicit positive geometric/physical quantities with fixed positive product; input0 excluded.",
+    "scope": "Complete table construction/explanation via optional teacher review; automatic scalar/choice components are partial support. No new graph engine or inverse-curve requirement."
+  },
+  "relatedPriorScope": [
+    {
+      "outcomeId": "programme-t7-r7",
+      "textbookAnchor": "Chapter5 p121 ex428",
+      "relationship": "Historical exchange-rate graph overlaps Chapter4 programme currency work. It is not a fourth Theme6 outcome or independent new reasoning merely through chapter relabelling."
+    }
+  ],
+  "terminologyHy": {
+    "function": "ֆունկցիա",
+    "argument": "արգումենտ",
+    "functionValue": "ֆունկցիայի արժեք",
+    "domain": "որոշման տիրույթ",
+    "graph": "գրաֆիկ",
+    "coordinatePlane": "կոորդինատային հարթություն",
+    "coordinates": "կոորդինատներ",
+    "orderedPair": "կարգավորված զույգ",
+    "abscissa": "աբսցիս",
+    "ordinate": "օրդինատ",
+    "origin": "սկզբնակետ",
+    "quadrant": "քառորդ",
+    "directProportionality": "ուղիղ համեմատականություն",
+    "inverseProportionality": "հակադարձ համեմատականություն",
+    "linearFunction": "գծային ֆունկցիա",
+    "slopeCoefficient": "անկյունային գործակից",
+    "freeTerm": "ազատ անդամ"
+  },
+  "sourceTraps": [
+    {
+      "id": "sampled-height-not-frequency",
+      "source": "printed116–121; visually checked118–120",
+      "rule": "Histogram/bar heights can represent sampled dependent values,per-interval distances or cumulative counts,not frequencies.",
+      "authoringImpact": "Name both axes and the plotted quantity; do not sum heights as observation counts or infer modes automatically."
+    },
+    {
+      "id": "finite-samples-and-interpolation",
+      "source": "printed117–119,129ex455,130–131",
+      "rule": "Observed sample points do not uniquely determine every intermediate value. The known y=kx/y=kx+b model separately warrants a straight-line construction.",
+      "authoringImpact": "State interpolation/model assumptions and discrete/continuous domain; a chosen curve is not an observed temperature truth."
+    },
+    {
+      "id": "ordered-coordinates-and-axis-boundary",
+      "source": "printed122–126; visually checked122,126",
+      "rule": "Coordinates are ordered(x,y); axis points are outside all quadrants; origin(0,0).",
+      "authoringImpact": "Use explicit axis direction/origin/units. Retain zeros and do not infer coordinates from unequal pixel scales."
+    },
+    {
+      "id": "axis-distance-and-reflection",
+      "source": "printed124–126,140–141",
+      "rule": "Distance to x-axis uses nonnegative y magnitude; distance to y-axis uses x magnitude. Reflections negate only the perpendicular coordinate.",
+      "authoringImpact": "Do not import arbitrary Euclidean distance,Pythagoras or trigonometry. Points on the reflection axis stay fixed."
+    },
+    {
+      "id": "single-valued-is-not-one-to-one",
+      "source": "printed127–129ex448; visually checked128",
+      "rule": "Every domain input has exactly one output,but distinct inputs may share an output. Duplicate identical rows are harmless; conflicting outputs at the same input are not.",
+      "authoringImpact": "Keep domain completeness and output uniqueness separate. Equivalent numbers are the same input unless the declared domain is written strings."
+    },
+    {
+      "id": "restricted-domain",
+      "source": "printed128ball0≤t≤3,129ex455,136flowers,137battery/shots",
+      "rule": "Formula-only algebraic extension differs from a function on a stated interval or feasible discrete count domain.",
+      "authoringImpact": "Check endpoints,units and feasibility; no negative time,division by0 or fractional object count is admitted without a model meaning."
+    },
+    {
+      "id": "vertical-line",
+      "source": "printed129ex457–458",
+      "rule": "A vertical line x=c is not y as a function of x,even though it is a geometric line and could describe x(y).",
+      "authoringImpact": "Specify input/dependent axes when asking whether a line is a function graph."
+    },
+    {
+      "id": "direct-zero-coefficient",
+      "source": "printed130–132; visually checked132ex461է",
+      "rule": "The book defines y=kx for a given k and explicitly includes y=0x.",
+      "authoringImpact": "Accept k=0 in the book convention; its graph is the x-axis. Do not apply nonzero-k quadrant claims to it."
+    },
+    {
+      "id": "affine-and-intercepts",
+      "source": "printed135–138; visually checked135–138",
+      "rule": "Linear means affine y=kx+b,including constant functions. y-intercept is(0,b) on an applicable domain.",
+      "authoringImpact": "For x-intercepts distinguish k≠0,k=0/b≠0 and k=b=0; do not divide by0 or confuse b with the point(0,b)."
+    },
+    {
+      "id": "coefficient-identifiability-and-parallels",
+      "source": "printed132–138",
+      "rule": "A nonzero-input point identifies proportional k. Two affine points need distinct inputs. Same slope with different intercepts is parallel; same slope/intercept is coincident.",
+      "authoringImpact": "Origin alone does not identify k; a point(0,y≠0) cannot lie on y=kx. Do not claim same slope means no intersection without distinguishing coincidence."
+    },
+    {
+      "id": "fraction-layout-ocr",
+      "source": "visually checked printed137ex474 and141ex492",
+      "rule": "Actual ex474ե is(15x+1)/5;474զ is(4x+3)/(x−1);492ե is(17x+1)/7;492զ is(−3x+5)/x. Reciprocal contrasts474դ=1/(2x),492դ=−1/(2x).",
+      "authoringImpact": "Read source fractions visually; extracted text reverses/misgroups numerators and denominators. Constant denominator does not make a formula nonlinear."
+    },
+    {
+      "id": "physical-model-fidelity",
+      "source": "printed116–121,128–130,136–137",
+      "rule": "A plotted temperature alone does not identify switch state; flat completed counts do not prove inactivity; rates/averages are stipulated models,not laws or guarantees.",
+      "authoringImpact": "State constant speed,density,fixed width,rate interval or fee model as needed. Do not derive projectile physics,real battery behaviour,shot guarantees or biological production from unprovided facts."
+    },
+    {
+      "id": "profit-and-price-model",
+      "source": "printed121ex428,134ex473,136greenhouse",
+      "rule": "Historical rates are dated; base-fee versus minimum-fare interpretations differ; revenue versus net profit differs.",
+      "authoringImpact": "Give the exact fixed+per-unit rule and fees; state all costs when computing net result. Disclose prior Chapter4 currency/Chapter1 scaling overlaps rather than claim a new official outcome."
+    },
+    {
+      "id": "inverse-programme-gap",
+      "source": "programme t27/r7/c0; related printed121ex432,137ex474դ,141ex492դ",
+      "rule": "Current Grade7 requires both direct and inverse tables. Reciprocal classification examples do not teach the missing inverse-table construction.",
+      "authoringImpact": "Use an explicit programme-t6-inverse-proportionality supplement with positive fixed product and stated units/domain; do not invent5.6 or require a hyperbola graph."
+    },
+    {
+      "id": "spiral-and-later-grade-boundary",
+      "source": "printed121ex431,125ex445–446,139large-power investigation,140–141supplements",
+      "rule": "Earlier arithmetic/equations and optional investigations are interleaved; the large-power task is23^361,not the decimal23361.",
+      "authoringImpact": "No padding or new compulsory outcome follows from every source exercise. Do not copy the colloquial claim that a finite large integer is mathematically impossible to write."
+    }
+  ],
+  "representationRequirements": {
+    "graphStimulus": "Explicit input/output axes,origin,units,scale and declared domain. Show whether a curve/line model is given or only isolated observations; state interpolation if needed.",
+    "coordinatePlane": "Perpendicular axes with numeric directions and a consistent scale on each axis; complete equivalent alternative data for required plotted values.",
+    "table": "Input/output meaning and units,complete declared finite inputs and stated constant ratio/product where applicable; show all learner-created cells for constructed evidence.",
+    "formula": "State allowed domain and which variable is input/output; retain fraction layout,negative parentheses and the exact affine convention.",
+    "sourceImages": "When source figures materially support a question,retain appropriate page/figure citation and governed readability/alternative text review. Authored equivalents must preserve explicit mathematical meaning.",
+    "noGraphicParserClaim": "Existing image/text stimuli plus exact-number/single-choice responses cover scalar/recognition components. Complete point/table/graph construction and justification use existing optional teacher text/document work; no automatic drawing/table/equation parser is asserted."
+  },
+  "evidenceContracts": {
+    "exactNumber": "Can establish a requested value,coordinate component,coefficient,axis distance,intercept component or table cell under explicit conditions. Every such result is partial support,not proof of complete graph/table/equation construction or full official attainment.",
+    "selectedResponse": "A correct chosen pair,table,formula or graph establishes recognition among the shown alternatives,not unaided production.",
+    "constructedRepresentation": "A learner supplies complete coordinates,tables,affine formulas,graphs and explanation. Existing optional teacher-reviewed text or document routes can capture this; graph/table evidence must be inspected as a representation,not reduced to one final scalar.",
+    "teacherActivity": "Optional feedback-only work; its definition/completion marker does not automatically certify mastery/readiness/pass or full mandatory outcome attainment.",
+    "attainment": "Eight local teaching skills support three literal Grade7 outcomes. No arbitrary bank quota,pass mark,new automatic qualification,later-grade general method or whole-course attainment is introduced."
+  },
+  "concreteCapabilityNeeds": [
+    "Legible governed static coordinate/line/quantity graph stimuli with explicit scales and equivalent data when a task needs a graph.",
+    "Existing optional teacher document/text collection for complete graph/table/formula construction and justification; scalar/choice delivery remains partial."
+  ],
+  "blockers": [],
+  "releaseNotes": [
+    "Source plan supports bounded content-first authoring with five literal lessons decomposed into seven local teaching skills plus one programme inverse-table supplement.",
+    "Fresh official byte/source evidence is root retrieval plus independent local hash/locator review; no separate network action by this reviewer.",
+    "No questions,keys,oracles,bank approvals,SQL,tests,deployment or publication were performed in this source stage.",
+    "Subsequent prompt-only blind derivation must precede access to new author keys/oracles; later whole-bank/material review will include all267 earlier Algebra questions and62 earlier guide/task definitions."
+  ],
+  "status": "Independent automated Chapter5 source preparation; no human SME/owner content acceptance or learner publication claimed"
+}

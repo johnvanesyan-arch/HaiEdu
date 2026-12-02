@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "haiedu-algebra7-chapter05-owner-acceptance-v1",
+  "approved": true,
+  "recordedAt": "2026-12-02T16:59:46.973680+00:00",
+  "timezone": "Asia/Yerevan",
+  "manifestSha256": "e1fcad5cf1159ab73d4005f8b8097f71e3fdf74b7c932569f3f643714a92e16a",
+  "registrationSha256": "8113a4edcc5c4ed7e162645abc3a283371e56ccac795816577849d5878c0a943",
+  "configurationProposalSha256": "49cc356c57bde990ad9e87d52ca8d967f74a5301ae21e0ace98111d2fde964eb",
+  "preparedSourceCommit": "c2b7d6e0b31a687608a1d2826bf160252ef28f14",
+  "scope": {
+    "guides": 8,
+    "practiceQuestions": 49,
+    "startingQuestions": 16,
+    "startingForms": 2,
+    "questionsPerForm": 8,
+    "exactNumber": 46,
+    "singleChoice": 19,
+    "optionalTeacherTaskDefinitions": 8,
+    "authoredCharts": 10,
+    "literalOfficialProgrammeOutcomes": 3,
+    "textbookLessons": 5,
+    "textbookSkillDecompositions": 7,
+    "programmeSupplementSkills": 1
+  },
+  "ownerQuestion": "May I publish this exact package, using whole-bank MVP approval with human specialist review deferred?",
+  "ownerDecision": "yes, you may",
+  "materialsAndLearningContractAccepted": true,
+  "specificProductionContentChangesApproved": true,
+  "individualManualReviewWaived": true,
+  "specialistExposureReviewDeferred": true,
+  "independentSmeApproved": false,
+  "specialistExposureReviewPassed": false,
+  "finalCheckPassed": true,
+  "runtimeDeploymentApprovedOrNeeded": false,
+  "staticSvgDeploymentRequiredBeforeActivation": true,
+  "coordination": {
+    "questionIncludedNoOtherAgentConfirmation": false,
+    "currentMergeCoordinationPending": true
+  },
+  "method": "Explicit acceptance of the frozen Chapter5 prepared package under temporary MVP policy; normal administrative version approvals, no individual reviewer click or human SME claim."
+}
