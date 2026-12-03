@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit2-explicit-live-publication-approval-v1",
+  "approved": true,
+  "manifestSha256": "73db250ae8faec7945111bd9376883ffb6283cc2e635ec844f363418d7ff0230",
+  "recordedAt": "2026-12-03T14:51:48.286902+00:00",
+  "question": "May I finish publishing Unit 2 on live HaiEdu—save the remaining content, record normal approvals, and activate its starting check and Practice? This is the reviewed 69-question, ten-guide packet; Unit 1 stays intact and recordings remain deferred.",
+  "ownerQuote": "Yes—save and activate Unit 2 on live HaiEdu",
+  "specificLiveContentWritesApproved": true,
+  "normalVersionApprovalsApproved": true,
+  "diagnosticPracticeActivationApproved": true,
+  "humanSmeApproved": false,
+  "existingLearnerResetApproved": false,
+  "unit1AndAllExistingRowsPreserved": true,
+  "recordingsDeferred": true,
+  "scope": {
+    "questions": 69,
+    "guides": 10,
+    "startingQuestions": 10,
+    "practiceItems": 59,
+    "modelApprovedFirstInsert": true,
+    "diagnosticPracticePolicyBindings": 2,
+    "privateUnassignedFeedbackTemplates": 2
+  },
+  "approvalSha256": "73a0bb0560f9b7963319403bc430bd490d2e67a7ce96a4c59d204f5960d2733d",
+  "privateExactReceiptFileSha256": "44efe10d719e2623cb56dbd32ca5a040851b11c9336bea4eeb5ea31901fa7122",
+  "sanitizedCopyNote": "Selected authority fields from the actual private receipt; approvalSha256 identifies the exact full receipt, not this selected-field copy."
+}
