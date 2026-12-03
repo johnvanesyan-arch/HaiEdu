@@ -1,0 +1,660 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit1-publication-review-manifest-v1",
+  "unit": "ARM7-U01",
+  "titleHy": "Հայոց լեզու7․ Խոսքի մասեր",
+  "counts": {
+    "questions": 28,
+    "singleChoice": 27,
+    "typedFields": 1,
+    "choiceCases": 81,
+    "practiceQuestions": 22,
+    "startingQuestions": 6,
+    "startingForms": 1,
+    "questionsPerForm": 6,
+    "guides": 6,
+    "optionalTeacherTaskDefinitions": 2,
+    "editorialComponents": 6,
+    "mandatoryProgrammeParagraphs": 3,
+    "additionalProgrammeParagraphs": 1,
+    "authoredStaticAssets": 0
+  },
+  "curriculum": {
+    "namespace": "https://www.haiedu.am/armenian7/unit01/local/20261203/",
+    "subject": "1207f317-7205-5036-bfb6-249ab46b86af",
+    "programme": "04e08cfb-0256-52a0-b3ca-24cb5ce8c897",
+    "grade": "7c8e33b7-0927-4820-83ca-59d88603ccc7",
+    "framework": "45adf723-7e0f-44e7-9000-be9820b92509",
+    "unit": "7b958bec-6486-5c4b-917a-5e071507c088",
+    "release": "87c34c7c-598a-5c70-94d0-f5e65129c814",
+    "reconciliation": "d37836b2-02fc-5110-81ca-0ba5089b94bc",
+    "textbook": "962d7587-c908-5b45-9de3-fb2f5ce27251",
+    "sourceDocuments": {
+      "framework": "9ad48ba8-7541-408b-ba27-401efdaa6eef",
+      "standard": "9a8be3a7-3012-51dc-aa25-de07345f0404",
+      "programme": "c7d5876b-c5d9-5e99-84d1-342cd4437a49"
+    },
+    "skills": {
+      "ARM7-U01-S01": "2b39e854-504e-5a2d-9daf-d5ac2cd4e289",
+      "ARM7-U01-S02": "0a6acb40-6769-5828-b83c-f430d8128bd0",
+      "ARM7-U01-S03": "7fd91fbe-20f2-5d00-aa38-7507ac4ce4bf",
+      "ARM7-U01-S04": "1a65c500-f07a-52dc-9879-1b677ea6c08b",
+      "ARM7-U01-S05": "3ae4f7fd-be66-527b-b051-e99aae05a291",
+      "ARM7-U01-S06": "60bb33d2-5578-5159-b8c7-ac6911b71f5b"
+    },
+    "forms": {
+      "DA": "6746f69c-1146-589c-b6fe-b2638b859cbb"
+    },
+    "pools": {
+      "diagnostic": "5301d25c-f15d-5c73-9bc1-fea1b86401f9",
+      "practice": "afd367aa-ab28-5a96-885e-9a7d1fd6a2aa"
+    },
+    "blueprints": {
+      "diagnostic": "1aea71a0-7824-5dfb-91e3-bcc2fc59ab51",
+      "practice": "8d84c510-3fe8-5bc7-8882-1f2c8203094b"
+    },
+    "model": "01b2c098-4446-519d-b55f-d3894cf7e6c4",
+    "runtime": "dedd5829-51f9-5fc1-a9ca-c109218d644a",
+    "runtimeBinding": "ebf3c562-49cf-57e5-a4ca-330bda5823aa",
+    "unconfiguredMastery": {
+      "pool": "1608cc4c-8987-57ec-82c3-9bf5378f942c",
+      "blueprint": "598a2a34-2df5-502f-856c-6df99d08812b"
+    },
+    "outcomes": {
+      "programme-t21-r5-c0-p1": "24ba40b0-f5eb-5e7a-bcc0-aadb53c8fa6b",
+      "programme-t21-r5-c0-p2": "89d1a2bd-592b-59d3-a184-ba6896c16634",
+      "programme-t21-r5-c0-p3": "b84918e6-8b66-5928-972c-cc4676e27d6d",
+      "programme-t21-r5-c0-p5": "f20adead-d90b-5bce-9cb3-53aa5cb0d9df"
+    },
+    "items": {
+      "ARM7-U01-S01-P01": {
+        "item": "3485ae47-9784-5911-bb94-36c4e87cfa3a",
+        "family": "dd002c75-f1ab-5618-8524-5dc5ab46e950",
+        "template": "47a701f6-8c7c-5808-aea6-a5fdb63e28fd",
+        "version": "74663a1c-cc44-5840-8e03-18cabe681cbb",
+        "skill": "2b39e854-504e-5a2d-9daf-d5ac2cd4e289",
+        "purpose": "diagnostic",
+        "form": "DA"
+      },
+      "ARM7-U01-S01-P02": {
+        "item": "b56b81cc-924b-5319-a14b-21f7f290cd84",
+        "family": "258ed195-a789-5e88-83a0-e87071a810dd",
+        "template": "34fc6215-54c6-54f0-805b-0312c8ad0f22",
+        "version": "d30977d9-85a2-57e6-bd4b-4d219c7a63a4",
+        "skill": "2b39e854-504e-5a2d-9daf-d5ac2cd4e289",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S02-P01": {
+        "item": "4c475ad6-7f85-56eb-a37f-3151d47c227e",
+        "family": "f8361373-d4ca-509a-9705-25e8cdcbf309",
+        "template": "cfba9ec6-d1ee-5523-8648-1ffe0ae2920b",
+        "version": "cfa952f8-b65e-59f8-9f7f-51dec89e1c28",
+        "skill": "0a6acb40-6769-5828-b83c-f430d8128bd0",
+        "purpose": "diagnostic",
+        "form": "DA"
+      },
+      "ARM7-U01-S02-P02": {
+        "item": "fa98a6f1-871c-591d-81ff-a53f9eee1c40",
+        "family": "83faafe9-1522-5cde-b519-8c6d5e163fa5",
+        "template": "3b5ce98c-7ee5-535b-80cb-3aaed32bacc7",
+        "version": "e8cb615b-73f2-5527-b3b5-c28c77bbb649",
+        "skill": "0a6acb40-6769-5828-b83c-f430d8128bd0",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S02-P03": {
+        "item": "40b7b533-fe8f-5798-bcd0-b444a5efed77",
+        "family": "c808e33a-73ab-59b2-852e-175751b85723",
+        "template": "169fa3b1-1ae9-5501-8345-3c53b751b149",
+        "version": "62fbfe1f-a51d-519b-b311-9996fe43eb73",
+        "skill": "0a6acb40-6769-5828-b83c-f430d8128bd0",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S03-P01": {
+        "item": "b0e1a212-f098-584f-8464-ccec53649b0a",
+        "family": "95ceac28-a4ca-583a-bd9f-1960137ebbb4",
+        "template": "eb12a602-01d0-58ac-b419-ebdd53b3b436",
+        "version": "61bd927a-a9fb-57f0-9668-b2b4b063445f",
+        "skill": "7fd91fbe-20f2-5d00-aa38-7507ac4ce4bf",
+        "purpose": "diagnostic",
+        "form": "DA"
+      },
+      "ARM7-U01-S03-P02": {
+        "item": "cbffb064-badc-5ab5-b431-3f3417d44ffc",
+        "family": "cd14bfd6-79dd-553e-8f20-0af9fec7d3b1",
+        "template": "2ee56a5f-b486-5968-9932-7023fe1956f4",
+        "version": "b6663efe-edf4-5c30-8e9b-4af2d796b029",
+        "skill": "7fd91fbe-20f2-5d00-aa38-7507ac4ce4bf",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S03-P03": {
+        "item": "e82a54bc-2493-5aa8-85e3-515a8cf441ca",
+        "family": "977af3ef-b64b-5e6a-9eea-3daf599bb408",
+        "template": "db44447b-3b2c-533d-b684-069c470ed2da",
+        "version": "3d060597-c57b-5fec-8561-84e134a306b6",
+        "skill": "7fd91fbe-20f2-5d00-aa38-7507ac4ce4bf",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S04-P01": {
+        "item": "a7971e00-8220-5c4f-8995-818381c089f1",
+        "family": "c301c125-da8b-589f-84bb-4c1e849d2c4f",
+        "template": "6f644c3f-5878-5c57-a1cc-678e568d91f9",
+        "version": "c9dedbcd-29c9-50d3-8395-111839e0bf84",
+        "skill": "1a65c500-f07a-52dc-9879-1b677ea6c08b",
+        "purpose": "diagnostic",
+        "form": "DA"
+      },
+      "ARM7-U01-S04-P02": {
+        "item": "4cb7909f-7c5c-51ab-9b1f-b1ffffec8010",
+        "family": "e64a2f91-4ce8-5ee9-96b4-a31fcba1d14e",
+        "template": "25501cfd-d4a9-5f70-b33f-4a1e555a3dd0",
+        "version": "420ae855-ff60-5b98-8f55-8b41f50d8228",
+        "skill": "1a65c500-f07a-52dc-9879-1b677ea6c08b",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S05-P01": {
+        "item": "074022b5-4e89-5c68-94fa-9753225de1c4",
+        "family": "0c045786-7c36-59f8-9290-a7a82f5c72c6",
+        "template": "20b3c1ab-5ce6-5011-9f19-60144a97289b",
+        "version": "838c95e0-c382-5d3d-9727-338a42c39a93",
+        "skill": "3ae4f7fd-be66-527b-b051-e99aae05a291",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S05-P02": {
+        "item": "96cd03d8-2abf-5013-9bfc-250a7d3bc3be",
+        "family": "e84d6d8d-0b0e-5201-8c17-746efb89cadd",
+        "template": "2c9c01ac-2067-5f39-8183-a949daf335ac",
+        "version": "74633286-15a6-5e24-82b9-86e5844a47fe",
+        "skill": "3ae4f7fd-be66-527b-b051-e99aae05a291",
+        "purpose": "diagnostic",
+        "form": "DA"
+      },
+      "ARM7-U01-S05-P03": {
+        "item": "56bf4a31-2155-5d0a-b880-110732f70795",
+        "family": "9bebda98-8c8b-5a94-bca5-7673cdd92fec",
+        "template": "f2ae4168-dcbd-5ab2-8a92-a8e976f44d27",
+        "version": "1b5250b6-75f9-51f3-b398-b04f03b3738b",
+        "skill": "3ae4f7fd-be66-527b-b051-e99aae05a291",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S05-P04": {
+        "item": "155358fa-b982-54e8-b0c8-08c7feced500",
+        "family": "8a26f59a-19ab-58d2-9bc5-f1671bea505f",
+        "template": "a3349c46-56e6-5a0f-b09a-b1a3962cdab5",
+        "version": "1ae9e88a-2af6-5460-9092-bfaf0a6c12b5",
+        "skill": "3ae4f7fd-be66-527b-b051-e99aae05a291",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S05-P05": {
+        "item": "4044e55e-9efe-53bd-b53d-d87df81ad5e3",
+        "family": "3e84fa14-b12d-5dfa-93fc-fb66983db6d1",
+        "template": "dad32f12-f8f0-59d0-8d5c-67f95dfe9f39",
+        "version": "d8aa3d1a-4278-55ab-863a-71aa648a5d59",
+        "skill": "3ae4f7fd-be66-527b-b051-e99aae05a291",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S05-P06": {
+        "item": "e0f8dc85-de73-57dd-843e-714351cb8b83",
+        "family": "45bcbde5-1adc-54d4-a0df-8368d5ae6596",
+        "template": "8adf9e76-1f03-55f7-9de7-df29363bbee8",
+        "version": "e9c9447b-8f3c-5ac5-abf0-c1a735a283c6",
+        "skill": "3ae4f7fd-be66-527b-b051-e99aae05a291",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S05-P07": {
+        "item": "af2de52a-6881-5599-9e88-5274a063fae5",
+        "family": "35bf817e-1c47-55fb-b0a9-c9ba3335ec39",
+        "template": "c6eabf99-bc30-58d5-9266-f4fb4d8186fe",
+        "version": "5ba3de0c-9b19-5b70-a421-bc479a50f15e",
+        "skill": "3ae4f7fd-be66-527b-b051-e99aae05a291",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S05-P08": {
+        "item": "114f08f2-621e-5351-ab62-b13d669c91b1",
+        "family": "6e55adf8-0ed7-5eaf-a685-4e71dd88aaf5",
+        "template": "de189753-0539-50a1-bc9f-0b2aee0de4fc",
+        "version": "b4b2e790-5fe7-52ad-bd3a-dbc1c6cf12d1",
+        "skill": "3ae4f7fd-be66-527b-b051-e99aae05a291",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S05-P09": {
+        "item": "e9033560-310a-5e1e-a83e-a0c8e4203e1b",
+        "family": "ab76f829-ec3f-58ae-a417-5d173376b78d",
+        "template": "72d9e58a-49e9-5c3d-927f-72f8a503b5c6",
+        "version": "7d52b2db-705e-582f-916a-97c47c2823d1",
+        "skill": "3ae4f7fd-be66-527b-b051-e99aae05a291",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S05-P10": {
+        "item": "5288f397-a27a-5229-98b1-ed70d541179a",
+        "family": "877596ba-9590-570c-a198-276936f6a8c7",
+        "template": "e11e6533-8cc9-5462-ab49-12cd5f2c3c73",
+        "version": "bd358e05-59d3-5a3e-bae3-3df9379b3c2c",
+        "skill": "3ae4f7fd-be66-527b-b051-e99aae05a291",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S05-P11": {
+        "item": "77e86586-9a72-5458-9eb4-b68b2befb883",
+        "family": "3e66c7d0-b9c4-591a-8883-631084fedb73",
+        "template": "01eec710-1c98-5bb0-a5a1-a5978bbe36e7",
+        "version": "681b16b2-b7ae-542c-8b23-97eb4c09cd3f",
+        "skill": "3ae4f7fd-be66-527b-b051-e99aae05a291",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S05-P12": {
+        "item": "c45a225e-6ad2-567b-a437-b4a6797cca2a",
+        "family": "184d4de0-6bb7-5ac1-8f76-ae32028302cc",
+        "template": "0a06b321-9550-5aea-8774-92e4b1dfd919",
+        "version": "6c258155-cc77-50ba-ae1b-cbbd9396ccb2",
+        "skill": "3ae4f7fd-be66-527b-b051-e99aae05a291",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S05-P13": {
+        "item": "baa8f6c3-922f-59ee-9131-b597975d5beb",
+        "family": "8c8311a1-8c4d-5922-afb5-a3df7852e281",
+        "template": "1f3c855f-6018-5c59-9c78-21c5e8494af5",
+        "version": "5572cf81-10af-5877-8a39-c8ec2e32b499",
+        "skill": "3ae4f7fd-be66-527b-b051-e99aae05a291",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S06-P01": {
+        "item": "44f1889d-68ae-5200-aa63-74faa579ef4e",
+        "family": "062f95f9-226b-590d-8c72-4a7d10c09e20",
+        "template": "41b2ef9d-2475-5162-b9cc-b98abf77b3b0",
+        "version": "69503424-4462-5605-93b9-67ca2fb8584f",
+        "skill": "60bb33d2-5578-5159-b8c7-ac6911b71f5b",
+        "purpose": "diagnostic",
+        "form": "DA"
+      },
+      "ARM7-U01-S06-P02": {
+        "item": "3dfe2205-2593-5fe0-9f12-ddb847f85023",
+        "family": "d75e812c-d468-5c90-a0b1-a3cfbf61c6a1",
+        "template": "41052186-5291-5cef-8005-e31d987dc6f7",
+        "version": "e0d4a78b-801a-5d74-9178-5f21edd0e88d",
+        "skill": "60bb33d2-5578-5159-b8c7-ac6911b71f5b",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S06-P03": {
+        "item": "8311d414-cc33-5f12-93eb-a9039f91c796",
+        "family": "5f8f9910-bcc2-5217-b925-5d935f678065",
+        "template": "d3dfd8e1-835d-576e-b665-b90b2dd44945",
+        "version": "55f20801-eacd-5fca-83a8-5dee14dcbd39",
+        "skill": "60bb33d2-5578-5159-b8c7-ac6911b71f5b",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S06-P04": {
+        "item": "6648de52-6d93-5a70-876d-dbbb366a9dd9",
+        "family": "a1bf80cf-d1ba-52a4-9b59-6a25a79f0560",
+        "template": "5175ce81-26ad-5310-8226-3285e5b7c104",
+        "version": "cf7c4ffd-e308-5195-bb3b-92705efcd340",
+        "skill": "60bb33d2-5578-5159-b8c7-ac6911b71f5b",
+        "purpose": "practice",
+        "form": null
+      },
+      "ARM7-U01-S06-P05": {
+        "item": "b71bbe73-69b5-5d9d-8091-67dc11cefc93",
+        "family": "ec6b15a8-1bd2-52fb-9adc-57db08c8e3d2",
+        "template": "14b59c69-9404-5438-81ea-30f711cff38a",
+        "version": "5f93550d-0f2b-54ad-87bb-c0609d7fed11",
+        "skill": "60bb33d2-5578-5159-b8c7-ac6911b71f5b",
+        "purpose": "practice",
+        "form": null
+      }
+    },
+    "materials": {
+      "ARM7-U01-G01": "d5c61dde-d7f7-5ec8-a4e1-fa4f8dcb843b",
+      "ARM7-U01-G02": "2a96d17f-28cb-5a4e-aa1d-34cf377004b4",
+      "ARM7-U01-G03": "adb60530-d135-535e-b106-66bc8c12829a",
+      "ARM7-U01-G04": "e515c070-884c-5a73-a8ff-69a5cae94d7f",
+      "ARM7-U01-G05": "1755bff8-6cdb-508c-9cb8-38a9dd34bd1c",
+      "ARM7-U01-G06": "4dd55b6d-00c5-5ac7-9694-7cb20e966f4e"
+    }
+  },
+  "registrationSha256": "8159482a0b1134985fb0297b5be8c0046918c8b05b41a941238b0d4eb1edde88",
+  "configurationProposalSha256": "0deee1c911ecbff613de0c74da8ed54477171fe9f02cc2fd93842eefa77ac388",
+  "sourceMapSha256": "5426509e1f31afef2c8a52a49e8320fa7420e85c95cf5259287741b265b4300f",
+  "sourceCurrencyProofSha256": "8f152a92cb9cff297328f1eb6d73715e2e673997969c0d33ea46f8f645bd57eb",
+  "candidateFilesSha256": {
+    "question-candidates.json": "bc49640117c3220a11d72021e8509cf103d4971c7804d71ac64787420e467fef",
+    "authored-materials.json": "186c94701af45f81e324084308801965c5c6fe86a10cace91787b3d603b12b36",
+    "allocation-proposal.json": "588bf56d17ccf8284641091b5ff8e65f038b82073a50ca314cd6532ac67a3e06",
+    "author-comparison.json": "54ddf4457971d641bf1f554d814fa301a3fca5af9641815cad4b9ced8063edb1",
+    "prompt-first-review.json": "ee4c311ff958075255696cdcf2aa49ac10d3aeda0ec197bf577163501fdacbe4",
+    "authoring-notes.md": "64657ed4e4644f7c588fa39bbf0218835143b6b0d93ac36cdb02d2eeaa0b4255"
+  },
+  "itemVersions": [
+    {
+      "itemId": "3485ae47-9784-5911-bb94-36c4e87cfa3a",
+      "versionId": "74663a1c-cc44-5840-8e03-18cabe681cbb",
+      "versionNo": 1
+    },
+    {
+      "itemId": "b56b81cc-924b-5319-a14b-21f7f290cd84",
+      "versionId": "d30977d9-85a2-57e6-bd4b-4d219c7a63a4",
+      "versionNo": 1
+    },
+    {
+      "itemId": "4c475ad6-7f85-56eb-a37f-3151d47c227e",
+      "versionId": "cfa952f8-b65e-59f8-9f7f-51dec89e1c28",
+      "versionNo": 1
+    },
+    {
+      "itemId": "fa98a6f1-871c-591d-81ff-a53f9eee1c40",
+      "versionId": "e8cb615b-73f2-5527-b3b5-c28c77bbb649",
+      "versionNo": 1
+    },
+    {
+      "itemId": "40b7b533-fe8f-5798-bcd0-b444a5efed77",
+      "versionId": "62fbfe1f-a51d-519b-b311-9996fe43eb73",
+      "versionNo": 1
+    },
+    {
+      "itemId": "b0e1a212-f098-584f-8464-ccec53649b0a",
+      "versionId": "61bd927a-a9fb-57f0-9668-b2b4b063445f",
+      "versionNo": 1
+    },
+    {
+      "itemId": "cbffb064-badc-5ab5-b431-3f3417d44ffc",
+      "versionId": "b6663efe-edf4-5c30-8e9b-4af2d796b029",
+      "versionNo": 1
+    },
+    {
+      "itemId": "e82a54bc-2493-5aa8-85e3-515a8cf441ca",
+      "versionId": "3d060597-c57b-5fec-8561-84e134a306b6",
+      "versionNo": 1
+    },
+    {
+      "itemId": "a7971e00-8220-5c4f-8995-818381c089f1",
+      "versionId": "c9dedbcd-29c9-50d3-8395-111839e0bf84",
+      "versionNo": 1
+    },
+    {
+      "itemId": "4cb7909f-7c5c-51ab-9b1f-b1ffffec8010",
+      "versionId": "420ae855-ff60-5b98-8f55-8b41f50d8228",
+      "versionNo": 1
+    },
+    {
+      "itemId": "074022b5-4e89-5c68-94fa-9753225de1c4",
+      "versionId": "838c95e0-c382-5d3d-9727-338a42c39a93",
+      "versionNo": 1
+    },
+    {
+      "itemId": "96cd03d8-2abf-5013-9bfc-250a7d3bc3be",
+      "versionId": "74633286-15a6-5e24-82b9-86e5844a47fe",
+      "versionNo": 1
+    },
+    {
+      "itemId": "56bf4a31-2155-5d0a-b880-110732f70795",
+      "versionId": "1b5250b6-75f9-51f3-b398-b04f03b3738b",
+      "versionNo": 1
+    },
+    {
+      "itemId": "155358fa-b982-54e8-b0c8-08c7feced500",
+      "versionId": "1ae9e88a-2af6-5460-9092-bfaf0a6c12b5",
+      "versionNo": 1
+    },
+    {
+      "itemId": "4044e55e-9efe-53bd-b53d-d87df81ad5e3",
+      "versionId": "d8aa3d1a-4278-55ab-863a-71aa648a5d59",
+      "versionNo": 1
+    },
+    {
+      "itemId": "e0f8dc85-de73-57dd-843e-714351cb8b83",
+      "versionId": "e9c9447b-8f3c-5ac5-abf0-c1a735a283c6",
+      "versionNo": 1
+    },
+    {
+      "itemId": "af2de52a-6881-5599-9e88-5274a063fae5",
+      "versionId": "5ba3de0c-9b19-5b70-a421-bc479a50f15e",
+      "versionNo": 1
+    },
+    {
+      "itemId": "114f08f2-621e-5351-ab62-b13d669c91b1",
+      "versionId": "b4b2e790-5fe7-52ad-bd3a-dbc1c6cf12d1",
+      "versionNo": 1
+    },
+    {
+      "itemId": "e9033560-310a-5e1e-a83e-a0c8e4203e1b",
+      "versionId": "7d52b2db-705e-582f-916a-97c47c2823d1",
+      "versionNo": 1
+    },
+    {
+      "itemId": "5288f397-a27a-5229-98b1-ed70d541179a",
+      "versionId": "bd358e05-59d3-5a3e-bae3-3df9379b3c2c",
+      "versionNo": 1
+    },
+    {
+      "itemId": "77e86586-9a72-5458-9eb4-b68b2befb883",
+      "versionId": "681b16b2-b7ae-542c-8b23-97eb4c09cd3f",
+      "versionNo": 1
+    },
+    {
+      "itemId": "c45a225e-6ad2-567b-a437-b4a6797cca2a",
+      "versionId": "6c258155-cc77-50ba-ae1b-cbbd9396ccb2",
+      "versionNo": 1
+    },
+    {
+      "itemId": "baa8f6c3-922f-59ee-9131-b597975d5beb",
+      "versionId": "5572cf81-10af-5877-8a39-c8ec2e32b499",
+      "versionNo": 1
+    },
+    {
+      "itemId": "44f1889d-68ae-5200-aa63-74faa579ef4e",
+      "versionId": "69503424-4462-5605-93b9-67ca2fb8584f",
+      "versionNo": 1
+    },
+    {
+      "itemId": "3dfe2205-2593-5fe0-9f12-ddb847f85023",
+      "versionId": "e0d4a78b-801a-5d74-9178-5f21edd0e88d",
+      "versionNo": 1
+    },
+    {
+      "itemId": "8311d414-cc33-5f12-93eb-a9039f91c796",
+      "versionId": "55f20801-eacd-5fca-83a8-5dee14dcbd39",
+      "versionNo": 1
+    },
+    {
+      "itemId": "6648de52-6d93-5a70-876d-dbbb366a9dd9",
+      "versionId": "cf7c4ffd-e308-5195-bb3b-92705efcd340",
+      "versionNo": 1
+    },
+    {
+      "itemId": "b71bbe73-69b5-5d9d-8091-67dc11cefc93",
+      "versionId": "5f93550d-0f2b-54ad-87bb-c0609d7fed11",
+      "versionNo": 1
+    }
+  ],
+  "privatePacketSha256": "683eb27ec075b7d4ab36a6120c7e109cbb2b2d0dc6a4269c389ada160f719001",
+  "localProductionEquivalenceSha256": "83696843d99eb36326753869a13cc0c52e859da93f95376c5e31bb3cd3f0beff",
+  "productionPreflightSha256": "07a0c5db0eb25b7c91c15e77a2de67135bfd7d4ef4e67cdccdab6ca87a4c5180",
+  "productionReadbackSha256": "6da6533c26916a0618b838a040074c62583247c0d088b3acbbdbbd9d24c97dfe",
+  "freshModelMetadataSha256": "01b5a9e2dc7f6428acaf12f9d5d5ae9cae272c0e3365f49799c11ccdfe636773",
+  "retainedOwnedLocalEvidenceSha256": {
+    "/workspace/armenian-7-chapter-01-private-20261203/integration/qa-results.json": "fc2d2b8354c2a5689fb91e8b25999576d0d7059c661b57124585401ddb6e8e7f",
+    "/workspace/armenian-7-chapter-01-private-20261203/integration/sql-verification.json": "429edea556d143cf41e9ec39691ffd68548b2677c62eb7eab03f06e19fe2689c",
+    "/workspace/armenian-7-chapter-01-private-20261203/integration/journey-result.json": "7776bccccef2ad80ca41d00b894960a63ffa4894640cd540d219ff5578a6a551",
+    "/workspace/armenian-7-chapter-01-private-20261203/integration/sql-typed-controls.json": "c63d901b488a1cd0249cb3e55eef7f89d051775284fc93434c878d9978892124",
+    "/workspace/armenian-7-chapter-01-private-20261203/integration/actual-browser-result.json": "be312f55b788e1d151be203c74b56e16520fbd11409c1019b0232b7140e73475",
+    "/workspace/armenian-7-chapter-01-private-20261203/integration/owned-cleanup-independent.json": "22eff41f0a0c446b05dbea091c39c65a085a9a55b028f7213da49c4e541b50c7"
+  },
+  "helperSha256": "b34a544c7620cc5758322058b5d09eae1d9bd8b5116701c36a7377476577115d",
+  "learningContract": {
+    "modes": [
+      "diagnostic",
+      "practice"
+    ],
+    "startingSnapshot": "One familiar six-item form, one/editorial component; completion at any score.",
+    "practiceMaxQuestions": 8,
+    "practiceBankItems": 22,
+    "practiceRepetition": "Current unchanged runtime cycles the selected skill finite bank to fill max8. S01/S04 each have one Practice candidate; repeated presentation is familiar practice, not new independent evidence. No quota padding.",
+    "mastery": "Empty existing-governance placeholder, unbound and unavailable.",
+    "review": "unconfigured",
+    "thresholdOrSchoolMarks": null,
+    "recordings": "deferred",
+    "teacherWork": "Two private import-ready PDF/DOCX feedback-only teacher-created task templates; no precreated/automatically assignable tasks."
+  },
+  "preservation": {
+    "applicationTables": 152,
+    "allExistingReleases": [
+      {
+        "id": "05cb99d3-eb1e-5057-bfd7-909c65b38d7d",
+        "release_key": "algebra7_chapter05_candidate_v1",
+        "subject_program_id": "6a0103b3-2eb9-5e89-8aaa-fd60469e7d37",
+        "status": "pilot"
+      },
+      {
+        "id": "0d655856-11a6-58bd-8642-26deeada25ef",
+        "release_key": "algebra7_chapter04_candidate_v1",
+        "subject_program_id": "6a0103b3-2eb9-5e89-8aaa-fd60469e7d37",
+        "status": "pilot"
+      },
+      {
+        "id": "0f2274fa-70ad-583d-a441-4adb68434781",
+        "release_key": "english7_u04_nonaudio_pilot_v1",
+        "subject_program_id": "a88ac34c-3b29-5c9d-a5c4-95339b71c067",
+        "status": "pilot"
+      },
+      {
+        "id": "18eb78e8-79f7-5307-bef2-38c4baa1d809",
+        "release_key": "physics7_u04_2026_08_14_pilot_r4",
+        "subject_program_id": "258955e9-30e7-43ef-95c5-324a53143270",
+        "status": "pilot"
+      },
+      {
+        "id": "44e5e99a-43bc-5937-8793-b2c614e38700",
+        "release_key": "physics7_u06_2026_08_14_pilot_r6",
+        "subject_program_id": "258955e9-30e7-43ef-95c5-324a53143270",
+        "status": "pilot"
+      },
+      {
+        "id": "550c022d-c80d-53cc-bd07-b9cf7209c1bd",
+        "release_key": "english7_u05_nonaudio_pilot_v1",
+        "subject_program_id": "a88ac34c-3b29-5c9d-a5c4-95339b71c067",
+        "status": "pilot"
+      },
+      {
+        "id": "633ef1f7-080b-5500-9be0-9a53dadfcbf4",
+        "release_key": "english7_u02_review_r1",
+        "subject_program_id": "a88ac34c-3b29-5c9d-a5c4-95339b71c067",
+        "status": "pilot"
+      },
+      {
+        "id": "694b9fcc-c637-566e-8af7-2932baf32c78",
+        "release_key": "algebra7_chapter06_candidate_v1",
+        "subject_program_id": "6a0103b3-2eb9-5e89-8aaa-fd60469e7d37",
+        "status": "pilot"
+      },
+      {
+        "id": "6cd45dec-9a53-5c3f-a7f3-77e5e12cdc7e",
+        "release_key": "algebra7_chapter03_candidate_v1",
+        "subject_program_id": "6a0103b3-2eb9-5e89-8aaa-fd60469e7d37",
+        "status": "pilot"
+      },
+      {
+        "id": "80bbe575-ad49-4a7f-881a-e55726b1eaeb",
+        "release_key": "physics7_u01_2026_08_14_pilot_r1",
+        "subject_program_id": "258955e9-30e7-43ef-95c5-324a53143270",
+        "status": "pilot"
+      },
+      {
+        "id": "91e7c736-c544-527c-9957-54f220b8bf74",
+        "release_key": "english7_u06_nonaudio_candidate_v1",
+        "subject_program_id": "a88ac34c-3b29-5c9d-a5c4-95339b71c067",
+        "status": "pilot"
+      },
+      {
+        "id": "9f93b58d-e1a2-49ba-ba96-89e76c697884",
+        "release_key": "physics7_u01_legacy_pre_11k",
+        "subject_program_id": "258955e9-30e7-43ef-95c5-324a53143270",
+        "status": "legacy"
+      },
+      {
+        "id": "a2d0c2da-c04f-5900-a45d-dd325fe24324",
+        "release_key": "physics7_u05_2026_08_14_pilot_r5",
+        "subject_program_id": "258955e9-30e7-43ef-95c5-324a53143270",
+        "status": "pilot"
+      },
+      {
+        "id": "a46a5e6f-dc26-5551-8439-856cbccd2de3",
+        "release_key": "algebra7_chapter02_candidate_v1",
+        "subject_program_id": "6a0103b3-2eb9-5e89-8aaa-fd60469e7d37",
+        "status": "pilot"
+      },
+      {
+        "id": "b626705a-a355-5937-b20b-38550dc5b0fe",
+        "release_key": "physics7_u03_2026_08_14_pilot_r3",
+        "subject_program_id": "258955e9-30e7-43ef-95c5-324a53143270",
+        "status": "pilot"
+      },
+      {
+        "id": "b83dc4a4-f5c2-486a-82a6-d7489e7e6407",
+        "release_key": "physics7_u02_2026_08_14_pilot_r2",
+        "subject_program_id": "258955e9-30e7-43ef-95c5-324a53143270",
+        "status": "pilot"
+      },
+      {
+        "id": "e17ab807-a531-5099-aeb7-d10206c26de4",
+        "release_key": "english7_u03_review_r1",
+        "subject_program_id": "a88ac34c-3b29-5c9d-a5c4-95339b71c067",
+        "status": "pilot"
+      },
+      {
+        "id": "e40991ee-ca0b-5666-a9f2-a3453de8fccb",
+        "release_key": "english7_u01_review_r1",
+        "subject_program_id": "a88ac34c-3b29-5c9d-a5c4-95339b71c067",
+        "status": "pilot"
+      },
+      {
+        "id": "f4820e1d-db8e-56d5-896d-954edf14a3f4",
+        "release_key": "algebra7_chapter01_candidate_v1",
+        "subject_program_id": "6a0103b3-2eb9-5e89-8aaa-fd60469e7d37",
+        "status": "pilot"
+      }
+    ],
+    "existingLearnerSessions": 37,
+    "existingLearnerAnswers": 332,
+    "learnerReset": false,
+    "newRuntimeBuilds": 0,
+    "schemaChanges": 0,
+    "browserChanges": 0,
+    "teacherAssignmentsCreated": 0
+  },
+  "scopeLimits": [
+    "Exact3 unnumbered mandatory paragraphs+1additional; six editorial partial components, not six official lessons.",
+    "Grammar pp5–9 is prerequisite; official Theme1 Parts of Speech pp10–14. NounTheme2 is not expanded.",
+    "Selected/typed/reading evidence is partial; oral/listening/autonomy/full-production evidence remains human/unassessed.",
+    "Familiar intentionally reused practice and starting exposure; no new independent/unseen/form-equivalence qualification.",
+    "No third-party delivery guarantees."
+  ],
+  "ownerPublicationAcceptance": false,
+  "individualManualReviewWaived": false,
+  "materialsAndLearningContractAccepted": false,
+  "specialistExposureReviewDeferredByOwner": false,
+  "independentSmeApproved": false,
+  "specialistExposureReviewPassed": false,
+  "productionApproval": false,
+  "productionWrites": false,
+  "published": false,
+  "currentProductionQaPassed": false,
+  "sourceDeliveryPassed": false,
+  "requiredOwnerDecision": "Accept this exact28-version bank,6guides,2private feedback document-task templates and unchanged learning-only model/policies; authorize bounded MVP manual-review waiver, human specialist/exposure and recording deferrals, then normal reviewed source delivery and guarded production content publication.",
+  "manifestSha256": "5fa6abf0fb5016fa9f75041bbfbe7e5a9a82b2f1200bca8dccb2c194b28a75d5"
+}

@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit1-intake-evidence-v1",
+  "date": "2026-12-03",
+  "timezone": "Asia/Yerevan",
+  "baseSourceCommit": "10d05cc8d6c475863744bda26d2d24808cbbb0a2",
+  "textbookSha256": "a07df2d05b2ce157a138b21f37d5048e800813af6f3f531d1367cecfbaabba8a",
+  "textbookPages": 176,
+  "sourceMapSha256": "d55a3f3e39bfec46c910e6e91a3a5bc27bbb785ef0e134c7146659444c75630d",
+  "officialCurrentnessBlockers": [],
+  "officialFirstTheme": "Խոսքի մասեր",
+  "textbookSupportPages": [
+    5,
+    9
+  ],
+  "textbookFirstThemePages": [
+    10,
+    14
+  ],
+  "followingNounThemePages": [
+    15,
+    54
+  ],
+  "mandatoryUnnumberedParagraphs": 3,
+  "additionalNumberedOutcomes": 1,
+  "sourceVerification": {
+    "passed": true,
+    "checkedOfficialAppendixBytes": 2,
+    "exactMandatoryParagraphs": 3,
+    "exactAdditionalParagraphs": 1,
+    "officialOutcomeCodesInvented": false,
+    "theme1": "Խոսքի մասեր",
+    "introGrammar": "textbook prerequisite support",
+    "firstThemePrintedNationalReferences": null,
+    "rootVisualChecks": [
+      5,
+      10,
+      11
+    ],
+    "actualSourceBankAuthored": false,
+    "productionChanges": false
+  },
+  "authoringCapabilityAudit": {
+    "schemaVersion": "haiedu-armenian7-authoring-contract-intake-v1",
+    "passed": true,
+    "date": "2026-12-03",
+    "sourceCommit": "10d05cc8d6c475863744bda26d2d24808cbbb0a2",
+    "checks": [
+      {
+        "name": "hy-locale and explicit accepted Armenian label variants are valid",
+        "passed": true
+      },
+      {
+        "name": "ASCII whitespace is trimmed without changing Armenian letters",
+        "passed": true
+      },
+      {
+        "name": "Armenian case remains significant by default",
+        "passed": true
+      },
+      {
+        "name": "ASCII-insensitive mode does not promise Armenian case folding",
+        "passed": true
+      },
+      {
+        "name": "Proper-name capitalization remains distinguishable",
+        "passed": true
+      },
+      {
+        "name": "Armenian full stop is not silently changed to colon",
+        "passed": true
+      },
+      {
+        "name": "Ligature and letter-sequence variants need an explicit item decision",
+        "passed": true
+      },
+      {
+        "name": "PDF soft-hyphen artifacts are not hidden by the response contract",
+        "passed": true
+      }
+    ],
+    "method": "Direct existing JavaScript authoring contract and normalization calls; corresponding SQL normalizer read statically. No current/deployed SQL execution or learner grading is claimed.",
+    "sourceFilesSha256": {
+      "supabase/functions/_shared/typed-fields.mjs": "4b8a90c112914e5f878d6545ad8870ebca1b7e22d2889215667a3aa675eb2cbc",
+      "supabase/migrations/20261020140928_sprint_16_1b_typed_fields.sql": "4802ec7ec42abf6fc0c809c5a5ebc1663d12b17099061ab16af3164fd4f72b15"
+    },
+    "newCoreBehaviorImplemented": false,
+    "productionRequests": 0,
+    "learnerAnswersSubmitted": 0,
+    "hostedCiStarted": false,
+    "decisions": [
+      "For classification labels, enumerate acceptable variants explicitly when spelling/case is not the target.",
+      "For capitalization/orthography tasks, preserve the distinctions being taught; no global folding or punctuation removal.",
+      "Author clean text without extraction soft-hyphens; retain original textbook separately.",
+      "A finite accepted-text list is not a morphological analyzer or an essay/argumentation grader."
+    ],
+    "actualServerNewContentQa": "not run; authoring and registration have not happened"
+  },
+  "bookTableCrossReferenceMismatchVisuallyVerified": true,
+  "plannedGuides": 6,
+  "guideCountMeaning": "Proposed editorial decomposition, not six official textbook lessons/outcomes.",
+  "plannedTeacherWorkDefinitions": {
+    "purposefulWriting": 1,
+    "additionalDialogueStory": 1,
+    "state": "Planned private import-ready definitions only; not built/precreated/assignable tasks."
+  },
+  "questionBudgetSet": false,
+  "guideOrQuestionBankBuilt": false,
+  "learningModelAdopted": false,
+  "actualCurrentSqlOrLearnerGradingRun": false,
+  "newRegistrationOrPublication": false,
+  "productionRequests": 0,
+  "productionWrites": false,
+  "coreSchemaEdgeBrowserChange": false,
+  "broadTestsRun": false,
+  "hostedCiOrPushPrMergeStarted": false,
+  "recordings": "deferred",
+  "productionBrowserQa": "not run (paused by owner)",
+  "affectedProductionQa": "none",
+  "humanSpecialistApproval": false,
+  "ownerUsabilityAcceptance": "not given",
+  "privateEvidenceSha256": {
+    "textbook-intake.json": "60678b98ca7f10de55a142b61725be37d70064da83c928f9981e0a467e8a8694",
+    "source-review/armenian7-first-topic-source-review.json": "5a30d6d0dd1326f06c6352415c98d1bcf118ab48e88a1e9bb815e0b1f61c48b9",
+    "root-source-verification.json": "f741b18e86cc51ca6dbef26f6a750cc3c69d1dc18315c1aa9e2d056eb6979a29",
+    "authoring-capability-audit.json": "7fc3f629b4f138b41ec604f30b344d981c8fc6e66313e241059b4c3e241b2149"
+  },
+  "technicalIntakeReview": {
+    "blockingFindings": 0,
+    "reviewEvidenceSha256": "988604f7f9ecbdbb59def234c7efc636743296f5efe6f72ba8766c66507465fe",
+    "scope": "Source and factual/scope correspondence only; no bank or human SME acceptance."
+  }
+}
