@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit3-preparation-evidence-v1",
+  "authoringDate": "2026-12-03",
+  "evidenceAssembledAtUtc": "2026-12-03T20:24:44.529632+00:00",
+  "unit": "ARM7-U03",
+  "status": "prepared_and_locally_verified_not_published",
+  "sourceCommitChecked": "2505e85c3a8fccb37f1428fe588025d1bae1e0e8",
+  "reviewManifestSha256": "6a745ee8aa93cb226c96a145de7287563ff3c22608ecf3d1aa65e2267a93b871",
+  "reviewManifestFileSha256": "94afbc1fafb31cad3ceae482a1fa3b38185bb31fd86b133b741ce3899be5d263",
+  "sourceMapFileSha256": "e9a1692932c89880a22976bf48bc8adcf120124edb586841c901a59710285f3d",
+  "counts": {
+    "questions": 34,
+    "startingSnapshot": 3,
+    "practice": 31,
+    "singleChoice": 31,
+    "typedFields": 3,
+    "guides": 6,
+    "privateFeedbackTeacherTemplates": 2,
+    "editorialComponents": 6,
+    "literalMandatoryOutcomes": 2,
+    "literalAdditionalOutcomes": 2
+  },
+  "contentReview": {
+    "textbookPrintedPages": [
+      55,
+      74
+    ],
+    "teachingBlocks": 4,
+    "literalMandatoryOutcomes": 2,
+    "literalAdditionalOutcomes": 2,
+    "mandatoryPrintedIdentifiersNull": true,
+    "additionalOnlyComponents": [
+      "S02",
+      "S03",
+      "S04"
+    ],
+    "mandatoryProductionRequiresHumanEvidence": true,
+    "earlierImmutableVersionsCompared": 97,
+    "initialPromptFirstSolutions": 36,
+    "finalKeyAgreements": 34,
+    "redundantDraftsOmitted": 2,
+    "withinBatchPairs": 561,
+    "priorBankPairs": 3298,
+    "independentUnseenOrNovelReasoningClaimed": false,
+    "sourceCurrentness": "Same-day qualified official HTML/DOCX receipts reused; primary source byte hashes rechecked. No new currentness fetch or human SME validation."
+  },
+  "actualLocalChecks": {
+    "startingCorrect": 0,
+    "startingAnswers": 3,
+    "practiceAnswers": 6,
+    "typedPracticeAnswers": 1,
+    "helpedChoiceAnswers": 2,
+    "totalSubmissions": 9,
+    "completedPracticeAnswers": 5,
+    "completedPracticeReason": "independent_recovery",
+    "finitePoolExhaustionVerified": false,
+    "separatePendingPracticeAnswers": 1,
+    "pendingQuestionPosition": 2,
+    "explicitSavedSessionResumed": true,
+    "actualSqlTypedControls": 24,
+    "questionQaPasses": 34,
+    "singleChoiceCases": 93,
+    "guideSqlQaPasses": 6,
+    "guideCount": 6,
+    "startingCompletionOpensAllSixGuidesAndPractice": true,
+    "additionalComponentsInitiallyUnanswered": true,
+    "actualSessions": 3,
+    "teacherSubmissionsVisible": 9,
+    "nativeChromiumActualBackend": true,
+    "nativeGuideWidthTextCases": [
+      [
+        1280,
+        100
+      ],
+      [
+        390,
+        200
+      ]
+    ],
+    "scriptAndServiceErrors": 0,
+    "threeArmenianUnitContexts": true,
+    "earlierUnitSelectedDashboardsPendingSessionsAndTeacherDetailsExact": 2,
+    "wrongSubjectForeignSchoolAndSessionRefused": true,
+    "preexistingLocalApplicationTables": 152,
+    "ownedCoordinationGenerationException": {
+      "beforeGeneration": 50,
+      "afterGeneration": 76,
+      "olderAnswersAndSessionsUnchanged": true
+    },
+    "ownedStackCleanupIndependentlyChecked": true
+  },
+  "sourceReuse": {
+    "currentQualifiedFunctions": 15,
+    "currentQualifiedSourceFiles": 44,
+    "localUnchangedServiceBundles": 39,
+    "newRuntimeSchemaOrBrowserDeploymentRequired": false,
+    "broadUnchangedJourneysRerun": false
+  },
+  "privateArtifactSha256": {
+    "source-review/prompt-first-solutions.json": "813c6bf8104fa753f890eb73cf69539544d237658602eeb10b91a46eed7e0205",
+    "source-review/older-bank-semantic-review.json": "dfbda2a9b4f6aa7ba6467180d873d9138e2bef3076c914b54fe2d555f25540b7",
+    "source-review/final34-semantic-ledger.json": "75c3e5b2e36ad725ba9f425fef0bb0d0491c1626713de3aa2037e8a9a1594f45",
+    "source-review/targeted-followup-final34.json": "64fa601183ccdd813cef805534778610d89116c6729cfc39d3f453027cc52aa1",
+    "source-review/targeted-final34-collision-clarification.json": "396b20e7677b8cf4ac37d70d367717f5357fdc3a6e34ae92570bd2fb38e3255a",
+    "source-review/comparison-metadata-qualification.json": "61dbc10bfb5d4b488bf73557796c03d080674f7ffc403c3ae86eda4f0064fad3",
+    "source-review/primary-source-rehashes.json": "90845f385595f923a7d3a9c92d5973139aedc4d311b9cac2089679114a5ee135",
+    "compiler-notes/root-preparation-review.json": "30b7bee3b192f534b9e2d6ae146537c53ba8e18b9ba2703c11b3e7928f83873b",
+    "compiler-notes/root-local-evidence-review.json": "6ac92d31542d3b2ffc214cb007c54f311ad177121725dcac4d02b267abc2f5e6",
+    "compiler-notes/null-snapshot-correction-review.json": "fcad0fad1fc6767ee2f6b0ede79b03b81d272280cb4752cfcba2aca816131d88",
+    "compiler-notes/sql-parse-review.json": "3698c8f22f2cbc21eca9bb5c4faeee288f9bc313aa3d1a8fc63463fe473124b3",
+    "compiler-notes/policy-validation.json": "800cb3945f174daa94677f676b1ab43427154dc030a6c490ea3409c471cda1e3",
+    "compiler-notes/compiled-scope-review.json": "e5e568aa07ff307c684230f0ec2bf9e8fd35cc4cbe9cf634aa38d5238bbe1c99"
+  },
+  "focusedLocalEvidenceSha256": {
+    "integration/qa-input.json": "cdfdfb0815cf41053083d3664069f9fc6c86102fbb0df64ca50b7dc01084cfb1",
+    "integration/qa-results.json": "d0983bac6d333a0c6a1690117d449ac524efc0995ce7bec349ddd84bc4af9a12",
+    "integration/unit1-reference-journey-result.json": "5fc1c33339db375ddd926045fce6ea84e6e2cc8efc46c1f91e5164498b01e44b",
+    "integration/unit2-reference-journey-result.json": "b647da1c3e8a817de45cd19122f606da0574d4e5183c622e7c7414a68836c8e6",
+    "integration/journey-result.json": "772cf0f1f5df2340a6fae1a5e04583fb3ab828933849f2eed4bbdef7cf6e2cb1",
+    "integration/actual-browser-result.json": "95c3a8662493379beb0862d6b36461abc814cd4caecc018f8911a6e5c143291c",
+    "integration/sql-typed-controls.json": "ddd6d2c18c426289221e05eac1d50e3fba37678ebb28cb63ea3e09167ab382c6",
+    "integration/sql-verification.json": "458dbd03a0c38c8bb4bb7b323d4115a1562cb4d3dedd6336aea1e2d81ec60d7c",
+    "integration/sql-independent-readback.json": "45669f72ea73b8888525f197cd96e1d48efb44554ae5857e46c72d051f963df2",
+    "integration/local-guard-refusal.json": "e00f2839d48e597808cd28ae52810dd2058bec7983db1211a27e5869b62c84b8",
+    "integration/preservation-runtime-fence-exceptions.json": "a87f0bded95612160e0bdc3761e92072de9a75b3341a21318317b6a189629a8e",
+    "integration/cleanup.json": "1d1bf8fdebbbcd7d372c61fd7749809d7ce0113c9303c52d7822a7dff02a0954",
+    "integration/source-reuse-proof.json": "ee3c7431defd0031da71d8a3bb394f569c2e5709f88faa2466fd384fb8a05a01",
+    "integration/focused-local-result.json": "03312863e26bad961efef2c526062c4b1e93ef6f9625d1cc4f0a022bdf4be868",
+    "integration/derived-completion-reason-correction.json": "826c5a8c2f88afaec48d3f7a10073d9ef577558921fc643cd80ee35f471c5d50",
+    "integration/owned-cleanup-independent.json": "308a0aab57d4ed709b44ecfd5cc661cfe4b13d9bb67d83af8fd4c1933d9815ab",
+    "runtime-currentness.json": "28d6a3d97ad6cefa47d44bc4100c61503f3bee90c536bebac992ada537795d22",
+    "source-review/targeted-followup-final34.json": "64fa601183ccdd813cef805534778610d89116c6729cfc39d3f453027cc52aa1",
+    "source-review/targeted-final34-collision-clarification.json": "396b20e7677b8cf4ac37d70d367717f5357fdc3a6e34ae92570bd2fb38e3255a",
+    "source-review/comparison-metadata-qualification.json": "61dbc10bfb5d4b488bf73557796c03d080674f7ffc403c3ae86eda4f0064fad3"
+  },
+  "production": {
+    "writes": false,
+    "sourcePush": false,
+    "githubActionsRun": false,
+    "qa": "not run (paused by owner)",
+    "affectedProductionQa": [],
+    "browserQaTriggerValidatorPassed": true
+  },
+  "approvalStatus": {
+    "ownerExactBankAcceptance": false,
+    "individualManualReviewWaived": false,
+    "materialsAccepted": false,
+    "modelAccepted": false,
+    "publicationApproved": false,
+    "sourcePushApproved": false,
+    "humanSmeApproved": false,
+    "specificLivePublicationApproved": false,
+    "productionWritesApproved": false
+  },
+  "limits": [
+    "Fictional accounts on actual disposable local backend/browser, not production acceptance.",
+    "No formal Mastery/Review, school marks, recordings, complete productive attainment, empirical calibration or human specialist validation.",
+    "Temporary test services removed; private useful evidence retained."
+  ]
+}
