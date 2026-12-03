@@ -1,0 +1,590 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit2-bounded-publication-review-v1",
+  "unit": "ARM7-U02",
+  "titleHy": "Գոյական",
+  "preparedAtUtc": "2026-12-03T14:07:42.529290+00:00",
+  "status": "review-packet-only; candidate model and unreleased Unit2",
+  "sourceCommit": "fce74e35b3a6ff0687510806dbf957caa1abc51b",
+  "counts": {
+    "questions": 69,
+    "startingSnapshot": 10,
+    "practice": 59,
+    "singleChoice": 63,
+    "typedFields": 6,
+    "guides": 10,
+    "privateFeedbackTeacherTemplates": 2,
+    "editorialComponents": 10
+  },
+  "curriculum": {
+    "subject": "1207f317-7205-5036-bfb6-249ab46b86af",
+    "programme": "04e08cfb-0256-52a0-b3ca-24cb5ce8c897",
+    "unit": "f7d6bab2-abfb-53f2-acd5-0641023b89f6",
+    "release": "e0927b9d-1da5-5713-a883-822c1a9ccdf3",
+    "existingUnit1Release": "87c34c7c-598a-5c70-94d0-f5e65129c814",
+    "existingUnit1Unit": "7b958bec-6486-5c4b-917a-5e071507c088",
+    "model": "ce1f21cb-9b1c-52b3-936b-d01479f4b564",
+    "runtime": "dedd5829-51f9-5fc1-a9ca-c109218d644a"
+  },
+  "registrationSha256": "1251829c598b9886cbd95e7a6434aea15ac64fc45110135c8293fd4f95bfbdca",
+  "configurationProposalSha256": "a98af426364200010db8ab6a8ee3cf070341c15114cb304846b0baebba986b70",
+  "frozenInputsSha256": "47aef078f2b560bcd701c444bbdd4df9388a6237d890596b7646b4e0de6cc4d4",
+  "sourceMapSha256": "799334818e31ee70d61a77a005bcddf8d6f763c0ecddffca59bcc128019e849c",
+  "candidateFilesSha256": {
+    "question-candidates.json": "6f9082a96d6841271e19358771d974af66b267685707c0a4e219af71107620a3",
+    "authored-materials.json": "ca8760821d1734f097f03ff95be63c729268ad5dd27f8955e4d6d6c888fd0139",
+    "allocation-proposal.json": "6d7fecc900ba8851ddc8b3c530c4078bae5e2bec563e5a334081c632c3384956",
+    "author-comparison.json": "7b4f9487511c5abce14f3d7f2db8757f2f69f1e6467ac228f48c8519e185d4e6",
+    "local-rehearsal-authority.json": "33eb38fedc569025f74ba643042330e75ddeea785c29de17f32809a8bd524c6f",
+    "local-runtime-proof.json": "0223adb4d2d93565335637545aaedb483e37f68306b18aea261abc6800e064a4",
+    "model-source-metadata.json": "01b5a9e2dc7f6428acaf12f9d5d5ae9cae272c0e3365f49799c11ccdfe636773",
+    "typed-controls.json": "f1052b73ea376b46f34c78178ba65457a2b587d7d46ca0a5699da1386a8a384a",
+    "content-check.json": "d42e418b198824c0a407cf475c2bf400572ed59c0587fd096eeeee1ff1d624cb",
+    "catalogue-snapshot.json": "aa47674d849eb9892d4d32f2d9c4e8431b442ce17d30f21c96d53304f683c95c",
+    "previous-bank-currentness.json": "37a6010a2645c09262977dbe7cfdcfcb8e8fbd218537412da1c37df5a73a9d3d",
+    "previous-bank-expected-fingerprints.json": "32f7928875262f591ade20320add90032b94385ceb04aef18e869714edb1df71",
+    "within-batch-pair-review.json": "154a7ecef7878d99533888016d9cba53983725619917d081101b38dc4c7b35d0",
+    "previous-bank-pair-review.json": "cb3cc5a49d7b9432a0fe0372dc32dbe3f0a3b1b70e6a17622bb75baf7b9580b8",
+    "question-prompts-review.json": "2229e79df2b3b2114364fd73aaa6897214f803ed847ef9c6f09bae5ae4f4fa09",
+    "source-review/prompt-first-solutions.json": "538419917d755f6f6d8059afb96b23b63e02cdb2243099a840b2319adefeb1a1",
+    "source-review/prompt-first-wording-followup.json": "9fbe39abd16f0ea6534f680d97a7d05d2f35b1dad4abeb9664cc9fc674f8e88f",
+    "source-review/fresh-currentness.json": "52d38058017071f27324d35e7cdbaeb6bbd6b0c97ed95fa2f7426994972d201e",
+    "runtime-currentness.json": "48853b621fd33bf65833a90437dcd09daf1e8391365ba2f08d76a1b85d12e4b0"
+  },
+  "focusedLocalEvidenceSha256": {
+    "integration/qa-input.json": "803e43d02ff190d42c66b6ee1414d3dd678be3bc8e3b1e58ca702be30e91afeb",
+    "integration/qa-results.json": "602dd0463f1003057dcb173582f2e20d866fdb2ce24f9c24a25790da85271608",
+    "integration/reference-journey-result.json": "14cf86bfcee3164e0a0fb3e1d2c6c1e501c138a819697d22e1fee54143d1b00e",
+    "integration/journey-result.json": "f79458b908893ee3d3515572da0b0481a6ac3657696f485b85767ce9f18a47a9",
+    "integration/actual-browser-result.json": "1ef8ec11b390b5c8f5ec69193d24e673c3fb1c4c596d4437ad028bdeea98cbfb",
+    "integration/sql-typed-controls.json": "d5f78c94ff497f3784876b83edbc1e99f1709e2697c781fae45920f00e5bdcd9",
+    "integration/sql-verification.json": "e3a49bc56451d18607b7565131de304f98a4f0f300c5cc0a91836a575387b758",
+    "integration/sql-independent-readback.json": "94b01f4cebd7621533987ac5fee0f1fceaab68eb2da30f0e4b7a842345f20f49",
+    "integration/local-guard-refusal.json": "e00f2839d48e597808cd28ae52810dd2058bec7983db1211a27e5869b62c84b8",
+    "integration/preservation-runtime-fence-exceptions.json": "fe14ca92f5c9d834ac25e33b33600259f501e09ac6c9efead7ea9323b96dd072",
+    "integration/cleanup.json": "1d1bf8fdebbbcd7d372c61fd7749809d7ce0113c9303c52d7822a7dff02a0954",
+    "integration/source-reuse-proof.json": "4c61bb0bdf8dfc5430639168d993e6cfb9107d6994b778b6480b9a9d556ad94a",
+    "source-review/material-final-followup.json": "c8f1ccc6625571d198e272ae1ebb027fe2e9e49f299645627f6fcc176f600c63",
+    "runtime-currentness.json": "48853b621fd33bf65833a90437dcd09daf1e8391365ba2f08d76a1b85d12e4b0",
+    "content-check.json": "d42e418b198824c0a407cf475c2bf400572ed59c0587fd096eeeee1ff1d624cb"
+  },
+  "itemVersions": [
+    {
+      "itemId": "1f2fcc66-ae5c-5d6f-ba07-4e1ca206df6d",
+      "versionId": "19ecfcea-0b32-5243-b44b-9d3ddeef49c7",
+      "versionNo": 1,
+      "snapshotSha256": "8c0a703cf87cb3ffb9ba806dd6505843abde2995a82410d89fb38baaabcb7695"
+    },
+    {
+      "itemId": "5d9e261d-cf02-5608-8c5e-340ab4b5f96e",
+      "versionId": "04b1493e-6483-590d-a9b0-6b7d99d8af62",
+      "versionNo": 1,
+      "snapshotSha256": "8466e137eb64d82176d70a6ffc1216074e70f3803b6ff68b9c99b004bf56ed32"
+    },
+    {
+      "itemId": "e3144589-733e-5272-83c3-a2524bdb4142",
+      "versionId": "47637a4f-01fd-5ff7-a206-be30f27038e0",
+      "versionNo": 1,
+      "snapshotSha256": "996aa4993424e1a76eb7014a90a9da60440a875325b79a69f8431299ad429332"
+    },
+    {
+      "itemId": "98d39e41-9f0d-53fd-ae87-acbff8907b17",
+      "versionId": "5d0c23dd-8525-5b41-8a6b-2c5f20e145a8",
+      "versionNo": 1,
+      "snapshotSha256": "de2cf7cb1305b491af34c0b3e7f19083502c81d74824444188d796abb073d995"
+    },
+    {
+      "itemId": "1be3f10c-81d2-5f6a-85dc-6a832dd7970a",
+      "versionId": "6c35f145-56cc-5b51-954f-bb7e5527e042",
+      "versionNo": 1,
+      "snapshotSha256": "65be8c6dc344df88e1e91fa266ae5109ff7f46ea3d8b318195f24c5bace83ed8"
+    },
+    {
+      "itemId": "7097145b-2531-524b-8a43-c638599417f8",
+      "versionId": "4c773f78-ffb7-57ab-b2fc-7ec4ee980d62",
+      "versionNo": 1,
+      "snapshotSha256": "7828a62dd9422fc988d79091c9dca02f0810482415d18ef3933299cba795dd7d"
+    },
+    {
+      "itemId": "0c6a09ef-fccf-5e38-9c0c-d1eeb17cffa1",
+      "versionId": "852c9076-0438-5d1a-a177-e7813e206f35",
+      "versionNo": 1,
+      "snapshotSha256": "6ce30fd29d637469e108e14f4d71942ea78de749052d0d09880ca51a669635e9"
+    },
+    {
+      "itemId": "c0381b50-4c78-547c-bcaa-0123d9afe810",
+      "versionId": "57464520-276e-5831-867d-344c8993cf38",
+      "versionNo": 1,
+      "snapshotSha256": "e268d111798885cf47f9a10159fb81a2c1d2c9121641845a4daa5482f44205fd"
+    },
+    {
+      "itemId": "5f497479-4bc7-5013-8b0d-aa7b3fb304d1",
+      "versionId": "8b9401cb-e431-54f8-b1ba-fd6fe26b5835",
+      "versionNo": 1,
+      "snapshotSha256": "d6ca0137b8113b1c1aa934494991a8192d802a30564f41419f626feb5e47f578"
+    },
+    {
+      "itemId": "f26b7c44-77ac-50be-b142-870973602276",
+      "versionId": "83eca433-033c-5a04-b796-bf9e8c07a7f4",
+      "versionNo": 1,
+      "snapshotSha256": "b6e79bd9694354093114273c0e3336c7137427e2388ff108c61139741a5b175d"
+    },
+    {
+      "itemId": "26842f9c-a4e0-54f0-8652-338a7ef5f737",
+      "versionId": "3b0cd40f-0330-5804-b895-ea4992f10464",
+      "versionNo": 1,
+      "snapshotSha256": "cca1b1c3a02386cf043d9d65be425c7229257d3cf0ac0066466ee30982eded70"
+    },
+    {
+      "itemId": "6b21c2ef-37a9-54ff-a106-c496c5029dba",
+      "versionId": "3397b92d-f033-5e75-a8e5-5ae5932a3af5",
+      "versionNo": 1,
+      "snapshotSha256": "7a74a738ac7bd18b44ca677efdfc5e1f9adf829c7d7892361dfc5909b6f307ba"
+    },
+    {
+      "itemId": "3d6b4177-8c30-5c96-b633-3bca604534a2",
+      "versionId": "43ae1d74-216a-5b63-bc4d-c417bfb5785b",
+      "versionNo": 1,
+      "snapshotSha256": "d602646eb28f2d08f7b43bca81e4513b5e4e0dcf97632a5fb87e8eaf8fb8a831"
+    },
+    {
+      "itemId": "834a8b1a-816c-5519-a836-2a34b19ef72c",
+      "versionId": "b503eca4-54bb-5925-8314-9200b07c947f",
+      "versionNo": 1,
+      "snapshotSha256": "33684e14909e0b064dd1d4374880d80207ddfc5c759e4e857d065a4c0b5d69dc"
+    },
+    {
+      "itemId": "e4d2555b-81de-5daa-8830-ba36e3833c2b",
+      "versionId": "d47fb4f0-b0c2-58bd-9c89-2e61091e8c35",
+      "versionNo": 1,
+      "snapshotSha256": "3988a10b94a132cf4afedf895c5794d3280175f54887ebc549d77c527e83bb0a"
+    },
+    {
+      "itemId": "f6086fc3-984f-552b-8471-1399c562560a",
+      "versionId": "78ad02b0-04fc-5b98-871e-ae29eec3d0d1",
+      "versionNo": 1,
+      "snapshotSha256": "eb21d88705d492681e635d9b37b81c675a47268d3d74c50972b91d3a0f514a61"
+    },
+    {
+      "itemId": "2000cc6f-49dc-5f13-99ee-93bdcbbda6ff",
+      "versionId": "95c8a7fe-4ec7-5d3c-8151-079305dfd111",
+      "versionNo": 1,
+      "snapshotSha256": "18488670ceaf8a040442a72554332b3a9ad6429393509eeab72e0bb5facd4a99"
+    },
+    {
+      "itemId": "86d2c831-b981-5852-a17a-b9b68085d0cc",
+      "versionId": "fb65deb9-ccee-5575-8e72-a23ca0b650fc",
+      "versionNo": 1,
+      "snapshotSha256": "98baa353e85a4aa4b282cbab46c4dd9fd13f8fe9eac8c67a348cf908f3bd4e45"
+    },
+    {
+      "itemId": "2d5aa809-bc14-5eec-8920-e6c654880e6f",
+      "versionId": "f7f42a3c-c07b-5ae7-91be-b74680ed5fe1",
+      "versionNo": 1,
+      "snapshotSha256": "14ec9d75af74edc48918cf8be561dbec10afb35e37e6a4e676538834692270f0"
+    },
+    {
+      "itemId": "eda0ce4d-b74e-5300-8a32-d44cc78fcddc",
+      "versionId": "31a45ae3-4bec-5693-845e-a26801528d0a",
+      "versionNo": 1,
+      "snapshotSha256": "81ae4c2033646bee914489a3cb2254193be6e50b50bfb706109655024e9e7b28"
+    },
+    {
+      "itemId": "0802482d-04ce-52b0-856a-c72b9f8dbf71",
+      "versionId": "52705040-4c19-591d-bfd3-d08a352b3a4a",
+      "versionNo": 1,
+      "snapshotSha256": "93623ca5761035f6bfbaf2571d672ae712b5319eee7bc2e4ec6e33368ed87997"
+    },
+    {
+      "itemId": "5229e76a-588d-5862-8f9c-6513ad4314c5",
+      "versionId": "1052707a-705a-5c38-a128-8cd8d08427fe",
+      "versionNo": 1,
+      "snapshotSha256": "15cbbff953a1830be7927a5d6b05972a952bc709f15a66676d250d67fc2c994c"
+    },
+    {
+      "itemId": "18f630e7-020a-5a3b-9823-c7e3acaa1ea0",
+      "versionId": "f94e2831-54f7-5c39-9ac5-997aebe5cb04",
+      "versionNo": 1,
+      "snapshotSha256": "2c4078fa1053fd939e1a2e82bdec820fdb0ed451de652b97c79d913597e4fb95"
+    },
+    {
+      "itemId": "0521e6da-9814-546c-9b9c-5a43f868ee57",
+      "versionId": "d5dc6684-9741-5c78-a34b-386af291e6bd",
+      "versionNo": 1,
+      "snapshotSha256": "435c16b5661a3698eaaad0450113e03ca11c4196e69d8c6e3d1af6e65d88632d"
+    },
+    {
+      "itemId": "ef679f82-b5c2-5b94-a08c-c27305228f5a",
+      "versionId": "af57cecb-2a7c-5269-9b03-f511bb7dc697",
+      "versionNo": 1,
+      "snapshotSha256": "0bd6f6fbb71f1d096bf0bc1f1d7e76c9462c0a9243ae11e2f1270e68698e9863"
+    },
+    {
+      "itemId": "b826086c-3644-5502-b2b6-3bf84fcbacf9",
+      "versionId": "1b5f1dd7-eb80-5d85-bf33-92e2f26344f3",
+      "versionNo": 1,
+      "snapshotSha256": "012ef187dc8b0411add508e13e3769fb08bcacab12d9ffe59455b26d9c879dd8"
+    },
+    {
+      "itemId": "7a0abcf5-a152-5742-9f21-f5952af45e76",
+      "versionId": "05739d78-4c6f-52b8-ba43-06961edcb5e7",
+      "versionNo": 1,
+      "snapshotSha256": "5b9662e47e00d063c96021f88a76b5094c2ab74a58daf373c9c6e4df100b9049"
+    },
+    {
+      "itemId": "5fe5415d-7c14-5b99-af13-7f9bab39c69c",
+      "versionId": "423751b3-360b-5084-8581-640f2d74e5ec",
+      "versionNo": 1,
+      "snapshotSha256": "0c94d5eb4851b0ab123ca8a6d0ebbbb6cd1350ee677ea25d1cbc7ab95aa4e45a"
+    },
+    {
+      "itemId": "30e307ff-f134-500e-b323-2c463a28242c",
+      "versionId": "8184f88b-5a4d-564a-861e-5b20e7f30715",
+      "versionNo": 1,
+      "snapshotSha256": "0a76b2d0c97647acbd1fd45c42021cf5bb58dcac9de3f7eb1d99d951362cc9c0"
+    },
+    {
+      "itemId": "3e37bc9c-2e54-592d-8e88-2ea57aeb7a87",
+      "versionId": "3e5b2889-5c5f-5c54-9fdf-9a624c548a35",
+      "versionNo": 1,
+      "snapshotSha256": "02fe3610169523f1cb9cb7d995c083a1dded49c095db1b3c350aa0fc87dff77d"
+    },
+    {
+      "itemId": "cf73ac13-02b4-5ff0-a7b4-571f6cd778cd",
+      "versionId": "317ceccb-6da4-5d95-aafd-0c8146599a9b",
+      "versionNo": 1,
+      "snapshotSha256": "c8e5fa949e9171d411571ad5d94266cb9c779b190ed39ac03776b116c86e639e"
+    },
+    {
+      "itemId": "86bb0f0b-665b-5fbb-9ba0-97f695c3b1b0",
+      "versionId": "3e9c801e-fcba-5670-9eca-aaf4a00addce",
+      "versionNo": 1,
+      "snapshotSha256": "600110f48129b6b1c1e917103fb4b601d15f3750fd5211e2f17a2773d19ca32c"
+    },
+    {
+      "itemId": "0d689e94-4a60-50b0-9dfb-f6d5791ac704",
+      "versionId": "a035c395-1078-5d41-b2af-eefd0d437ef1",
+      "versionNo": 1,
+      "snapshotSha256": "74b008add2442e28ad7819875c0fd86f450cee8c372ecc2b778a42a32b3aa2cb"
+    },
+    {
+      "itemId": "33e883c3-3195-5049-806e-fadabbfcefe7",
+      "versionId": "59870bfc-ecb5-5c1f-91e8-1e9aee74a24e",
+      "versionNo": 1,
+      "snapshotSha256": "52acec48a300fc7cd7e2147e5f17e45e4bb891eea6f13bf10a736a0154aa3e1b"
+    },
+    {
+      "itemId": "0c370e34-15cf-53b0-8255-78eae0c6fef1",
+      "versionId": "b5ae40fa-6d76-51df-bb48-51d4406354b1",
+      "versionNo": 1,
+      "snapshotSha256": "c6233d9a173dd2d2621ecdcb9c628fbedd3587c903a039b3a3aae6c66d0ba046"
+    },
+    {
+      "itemId": "53373029-dd2a-5e95-a244-dd05331dcab4",
+      "versionId": "4872d4e2-14f7-5406-ba1f-bbc5485f1471",
+      "versionNo": 1,
+      "snapshotSha256": "1aaf70e021ff623e2f614c10b8829c13fc49b806690ae068e653d43f457b1df0"
+    },
+    {
+      "itemId": "a6e0977b-e1ff-53be-97ba-8860ef524669",
+      "versionId": "15316f46-16a0-511d-a446-69851cc45026",
+      "versionNo": 1,
+      "snapshotSha256": "44466fea8aba73aff59b6cf21ccc9903623a602145e49d79d3c9b4add1cfb35d"
+    },
+    {
+      "itemId": "9acc8e7b-740a-506b-b78e-6e1f99752506",
+      "versionId": "493deef0-c2b8-5cf3-b3f2-9ad35db7226a",
+      "versionNo": 1,
+      "snapshotSha256": "b496f65eb96147398e6f497a5ddbf37b925a3f5a4b848ac16f581b5886be914e"
+    },
+    {
+      "itemId": "e56eaf16-c2ea-54c7-b156-0dafadf7fe31",
+      "versionId": "f5e24559-7be7-5de2-ac38-81249f90a727",
+      "versionNo": 1,
+      "snapshotSha256": "cac0665ec14fb40ec0f97e2cea51abf1295d1985c440f2190fe5a2b3c8da4ea9"
+    },
+    {
+      "itemId": "b8de1be4-9f0d-5dd9-9919-124e982bfca8",
+      "versionId": "8ae3c067-22b5-5411-bdae-e5eb6aee40ff",
+      "versionNo": 1,
+      "snapshotSha256": "1d9f8c5b8710c6dfa10e027341c6df8cefb79793e41076e00d788d7131212755"
+    },
+    {
+      "itemId": "61b6f40c-2bed-5714-9f47-cd1f1f0bf2d8",
+      "versionId": "1c27ebf9-8f1c-57de-8a1d-9d6f3c97180f",
+      "versionNo": 1,
+      "snapshotSha256": "dbd8ae5e73b247f6db2266c36789cf502a9aaf8d0072875001dd50fff10c3a15"
+    },
+    {
+      "itemId": "ef408398-5236-55da-a949-15f0c3996f8b",
+      "versionId": "d35cdeee-a047-5616-b2db-0878a8843f97",
+      "versionNo": 1,
+      "snapshotSha256": "bb56a12977cf598140b78abacf51ea9fdd2cf59acc5173dec5df99ccdb1ec4c7"
+    },
+    {
+      "itemId": "f0a25de9-4e4b-527f-a45c-1a803cd7a979",
+      "versionId": "6734cba9-e59f-5b5f-b23c-a613790da362",
+      "versionNo": 1,
+      "snapshotSha256": "f3b8c170c3c92fef14a79516b3057ecd561e8aa12e9a20351f48ce0478f1d634"
+    },
+    {
+      "itemId": "e89610cc-f66d-5072-9248-57ae206e3ebc",
+      "versionId": "2b14e6b3-c26a-5b6d-bb4b-a461e5d58c10",
+      "versionNo": 1,
+      "snapshotSha256": "c9a3a72aa31200fc2dcf230e491f1722b2e45688b812ce08a8ac7af44677baba"
+    },
+    {
+      "itemId": "5f7628b7-8b08-5c33-b3ba-5091ae9b9bec",
+      "versionId": "1075f00e-22a6-504f-a616-04d5a36a45ce",
+      "versionNo": 1,
+      "snapshotSha256": "f453bdd06498cd1b857ad7048742d431b4cf269293ff36d533ffb547dd7c8c7d"
+    },
+    {
+      "itemId": "e69a2ad6-bcfe-5739-8b6a-b092bff2ea6d",
+      "versionId": "14d3f265-c783-5f90-b92b-da2a7782b4ab",
+      "versionNo": 1,
+      "snapshotSha256": "953a9ee56be9bef3ff257f57c4f5058739737f7c92088b760deb5d43f295e99b"
+    },
+    {
+      "itemId": "2c56102b-a88d-50ea-b74e-eb63d4ce62f4",
+      "versionId": "ac60115f-4740-519e-9c0a-d4bdfd8a7625",
+      "versionNo": 1,
+      "snapshotSha256": "d61d7675d1565af4a0964a6f4a1cc8770306bd74273d50ed608bc98759d27601"
+    },
+    {
+      "itemId": "e9042346-ee72-53ce-9ff8-442bf9e1322b",
+      "versionId": "1423f1db-f6ad-58e3-8b78-2f4dba225fbe",
+      "versionNo": 1,
+      "snapshotSha256": "5b751a6c384ed7dc746a918610090e564f47975a376fdd99f752cabd479c4393"
+    },
+    {
+      "itemId": "b03e6bc1-8c9e-5bc3-8257-b400d0ad4303",
+      "versionId": "cf39b4e8-85d5-516d-b987-e16f0f113700",
+      "versionNo": 1,
+      "snapshotSha256": "b8d3f6e03e50ee5921c2c5320a02833a7da07ad3a9761573d520f3bfe901e38d"
+    },
+    {
+      "itemId": "1ff00855-5f62-5bf9-9cd3-30bcb157e298",
+      "versionId": "b97d4c7d-98e9-5421-b2c5-be9f1bf85c2f",
+      "versionNo": 1,
+      "snapshotSha256": "4b9ac921b55962b30d3feb8cdc0be584395b6be009fb6eabd0c561ce35bdefaa"
+    },
+    {
+      "itemId": "04443bf4-1094-50b8-aed1-0b6985fb3dc5",
+      "versionId": "a6e740ad-301c-5c0a-a22a-6194d5ca8be9",
+      "versionNo": 1,
+      "snapshotSha256": "d7a4d14447847d1899b8485e6ead5af38d0fcbb540a54e92119f9bbb775f886a"
+    },
+    {
+      "itemId": "dee08dfc-df59-5e08-9e86-99d1a3a9ccee",
+      "versionId": "d7de3013-f843-5f54-9478-8fbd5d013eab",
+      "versionNo": 1,
+      "snapshotSha256": "ad3c9cef038038741b8c3bceda5808ad398027584cc87fd60318dd47eca88861"
+    },
+    {
+      "itemId": "c8fce125-1429-5db8-af1e-173711192c09",
+      "versionId": "7c7a62b1-e6b9-548f-8d09-1e6ac54583f3",
+      "versionNo": 1,
+      "snapshotSha256": "573e73cb3f41a86734738e81a587b32f506cd46b8fc5627ed375a5563bf4ff0f"
+    },
+    {
+      "itemId": "1cdd0ee2-333d-59b7-89fd-d21c1d271ee3",
+      "versionId": "b20a81bc-51b1-5191-be0d-a60cf190d004",
+      "versionNo": 1,
+      "snapshotSha256": "fec26779a4557256e4cff501f7df3981b9af538800e67d5e3a1e214249ea5d19"
+    },
+    {
+      "itemId": "320ecf01-e159-5fb0-bbda-50fa82bd5e84",
+      "versionId": "f78f22a4-dc7c-58ba-bd08-bd561440aa62",
+      "versionNo": 1,
+      "snapshotSha256": "904443364fc3e99d8a4e186e4ed1e9cf44f24f08330794591236b35ffd0572b4"
+    },
+    {
+      "itemId": "fcca21d0-7715-595a-be77-b798efb517b2",
+      "versionId": "60f515a4-81d8-5a36-90d0-2060b2282d98",
+      "versionNo": 1,
+      "snapshotSha256": "2668e69e69c0506dbe81d5e282c2c814dc5a4faf357c8025d5ea989cd111f105"
+    },
+    {
+      "itemId": "57b27716-7402-5f2d-954d-b9583f19ad4d",
+      "versionId": "fb7ef8bf-ee8c-5103-834f-602e90364e82",
+      "versionNo": 1,
+      "snapshotSha256": "d846e339f93ccefbe7825dc6563370d00549ae5f2f9876c96f46c6b0d47701c6"
+    },
+    {
+      "itemId": "899a7768-8156-5eb0-891d-a5aa60620d71",
+      "versionId": "e7116ec0-eccc-55dc-a2d9-35789cb4339f",
+      "versionNo": 1,
+      "snapshotSha256": "3b945a422c1e3e3bcea8f0626026f2c4be47b833964e408ec1101ab4d1ad5e94"
+    },
+    {
+      "itemId": "4129055a-df3f-5933-961e-5c02cdc04d8b",
+      "versionId": "ae1ea588-e9f8-541a-995d-b8b4af477c0a",
+      "versionNo": 1,
+      "snapshotSha256": "c595efd6ca9ef8666e77f6330c30a7ee2aee72e8581071f4e50ccd22d3a25f7a"
+    },
+    {
+      "itemId": "9099ec8f-65dd-55bf-b76b-af520799008e",
+      "versionId": "c422f841-25a2-53f7-97ae-25d6620479a6",
+      "versionNo": 1,
+      "snapshotSha256": "d840e9db8e3cdbe9cb933c89c38137c8c7954048c68659c7dc9c70f665407e6b"
+    },
+    {
+      "itemId": "519665a3-13c0-5f1b-82a5-7cf0cdc61a5e",
+      "versionId": "583e88a4-b760-5674-b1c2-dbadb735b1ba",
+      "versionNo": 1,
+      "snapshotSha256": "7f984c9d095d2a7f4b4ff633b9ecdfeb131837cf5642fddd82e1a2700581047e"
+    },
+    {
+      "itemId": "dfcbfa3c-725a-50b3-8516-fb6b54b91330",
+      "versionId": "2426126c-6af1-5d6c-a5e8-0d95dcae4f17",
+      "versionNo": 1,
+      "snapshotSha256": "7567c86e3330845d21459754518e2ff44a6cf547b818d7c2c21e23afc37b8dd3"
+    },
+    {
+      "itemId": "f0c0cc4e-30ca-5cef-805d-f36ec5a3e357",
+      "versionId": "9994ce8b-b604-5056-b290-471c6b2bd77a",
+      "versionNo": 1,
+      "snapshotSha256": "65e94b976128f055aac535efaf6ba5d111f76ba3aadd19be1e55ced373781ee5"
+    },
+    {
+      "itemId": "a1ed700c-0fad-593e-a1e1-7d8de306327d",
+      "versionId": "90ea202c-eaa6-566e-9b4f-bc2e15bfce18",
+      "versionNo": 1,
+      "snapshotSha256": "be2571025fa8832141cab2085734114f4fffdbc48bb4d1ea4ee7be2ab314ccee"
+    },
+    {
+      "itemId": "b5ddc134-1f19-5a2d-9db2-e0e27c592b00",
+      "versionId": "eb6f50bd-cadb-5c6d-909a-2119f073d953",
+      "versionNo": 1,
+      "snapshotSha256": "299203412320cd8c660e1093f65e00a5a8d952a17e00f9defb8730836577caaf"
+    },
+    {
+      "itemId": "23a8d2df-73f8-5b7a-a2c3-d474c42d9e2c",
+      "versionId": "d0ff99a4-f4e7-5993-b7fa-64714be858da",
+      "versionNo": 1,
+      "snapshotSha256": "b8f401fd08e56168475cec43974d41532f67f5e72c395365d9bfde0d92669c15"
+    },
+    {
+      "itemId": "71324ef3-9965-5d15-8b6c-db7bd9936303",
+      "versionId": "75fc578f-d7e8-5303-993c-67f48f56fa45",
+      "versionNo": 1,
+      "snapshotSha256": "2d80bbed871d8fb03160693e8ee5e0db5c71897ab004ba9a339e664322feeac6"
+    },
+    {
+      "itemId": "913a5590-ce77-59b8-b5d9-cbba62dfab65",
+      "versionId": "5ad49295-6d2c-5fde-9ee8-6506302adbed",
+      "versionNo": 1,
+      "snapshotSha256": "f1ecea786d409dbdb74d5412045dace96d9261ef34ad9dd1f159825cdadb54cb"
+    },
+    {
+      "itemId": "7c3f1708-ed50-5a9e-b043-09165bb0d3b4",
+      "versionId": "ca85341e-ef65-596d-96ad-61a69c22af77",
+      "versionNo": 1,
+      "snapshotSha256": "ad12dcfce343a1645baf1546e451ee7509b5c993c0f43dd1ac7c93a221362011"
+    }
+  ],
+  "guideVersions": [
+    {
+      "id": "575d4515-54f4-5cdd-9bbf-2358a86e40b2",
+      "versionNo": 1,
+      "fingerprint": "741085e5ea4bd0ce432c978798aa7f9cc0c6f8ca01e98b57c904440b1fac6e83"
+    },
+    {
+      "id": "4de4de8a-aa48-5863-8576-cd2572b0fb54",
+      "versionNo": 1,
+      "fingerprint": "d85d4af3bcc5816247c2c70733e19a648c1449d7fe01de10d885827ab58d1d3a"
+    },
+    {
+      "id": "8d8b280d-828e-50d3-9598-40cf41a24126",
+      "versionNo": 1,
+      "fingerprint": "c33a93682f4eb2d2fe32087aa009e2a1343a2e76bbf6129771f741be6b86292e"
+    },
+    {
+      "id": "8725424d-d4bf-51f9-a20c-d2980cbbc335",
+      "versionNo": 1,
+      "fingerprint": "9a3565096abed1430e3e6fa0742c81153a2ac6572e6a109629be2b03fd60735d"
+    },
+    {
+      "id": "87099e48-f631-5cf1-8877-0be3407333c2",
+      "versionNo": 1,
+      "fingerprint": "a15ea22ab41f4c1700022b4adbeb40c14f84d3ef4c1904d85d2c1647bf562652"
+    },
+    {
+      "id": "d1aa5eff-6508-53c7-a791-6731def02f34",
+      "versionNo": 1,
+      "fingerprint": "db723d7bd56843f738f8e853082fb7bc03c68172aab3410705284ee07084f25e"
+    },
+    {
+      "id": "b18c3491-75be-515f-a2d8-92ae9d9ce7bf",
+      "versionNo": 1,
+      "fingerprint": "45e4f6fae81d242942790b9049eee3a604940c7010ea4d64a4ad97efe5a4a608"
+    },
+    {
+      "id": "38806aaf-67b5-5d79-8023-da4b9fef2ae6",
+      "versionNo": 1,
+      "fingerprint": "7e79c3ff36858f6244dde07a311fe571801c0946cae2f2a7451b3577cdb586e0"
+    },
+    {
+      "id": "9273d13f-d30d-552d-b133-3d486661999b",
+      "versionNo": 1,
+      "fingerprint": "f75922bb63b9ae9ab9ab4b3ddbb79b5c5143254496e1de157a705c1d51d5a681"
+    },
+    {
+      "id": "43a93692-09f5-5276-a50f-522b01c052d2",
+      "versionNo": 1,
+      "fingerprint": "777f1806119321d7e2ac7902dc8736d48fc6a9949633077a40e0a300aa47e285"
+    }
+  ],
+  "learningContract": {
+    "familiarStartingQuestions": 10,
+    "opensGuidesAndPracticeAtAnyScore": true,
+    "practiceMaximum": 8,
+    "help": "Practice only; existing estimate/recovery/recommendation rules unchanged",
+    "masteryConfigured": false,
+    "chapterReviewConfigured": false,
+    "officialSchoolMarks": false,
+    "recordings": "deferred",
+    "teacherTemplatesRemainPrivateUnassigned": true
+  },
+  "runtime": {
+    "unchangedFunctions": 15,
+    "unchangedSourceFiles": 44,
+    "newDeployRequiredByCurrentProof": false,
+    "sourceReadbacks": "fresh provider metadata plus retained same-version bundle readbacks; not fresh signed-in production QA"
+  },
+  "preservation": {
+    "localApplicationTables": 152,
+    "oldContentProgrammeSourcesUnit1AndLearnerRecordsRetained": true,
+    "ownedLearnerFenceGenerationExceptions": 1,
+    "exception": "Only monotonically increasing coordination generations for owned fictional learners; no prior answer/session edits. Local proof, not a production preservation claim.",
+    "supersessionOrReset": false
+  },
+  "approvals": {
+    "ownerExactBankAcceptance": false,
+    "materialsAccepted": false,
+    "modelAccepted": false,
+    "publicationApproved": false,
+    "sourcePushApproved": false,
+    "humanSmeApproved": false,
+    "productionWritesApproved": false
+  },
+  "production": {
+    "writesPerformed": false,
+    "published": false,
+    "qa": "not run (paused by owner)",
+    "executableSqlOrExecutionModeIncluded": false
+  },
+  "futurePublicationSequence": [
+    "Obtain explicit version-bound acceptance of this bank, materials/model and specific publication writes; separate source publication approval.",
+    "Recheck current production programme/source/runtime identities and whole-bank freshness; retain Unit1 and every preexisting record.",
+    "Prepare separately reviewed inactive Unit2 imports/configuration with current guards; this local guarded SQL is not production SQL.",
+    "Only after specific approval, perform current exact-version QA/normal approvals, activate the new Unit2 release and read back preservation; no old release edits or reset.",
+    "Record the actual release and align project/roadmap/Notion; production QA remains paused unless requested."
+  ],
+  "limits": [
+    "Synthetic fictional users on owned local PostgreSQL/Auth/Edge and Chromium only; no production learner journey, Safari or screen-reader claim.",
+    "Source/meaning and prompt-first automated checks are not independent human SME review or empirical calibration.",
+    "Ten editorial components and finite familiar questions do not establish complete official outcome attainment."
+  ],
+  "manifestSha256": "73db250ae8faec7945111bd9376883ffb6283cc2e635ec844f363418d7ff0230"
+}

@@ -1,0 +1,2058 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit2-independent-source-map-v1",
+  "reviewedAtUtc": "2026-12-03T13:43:47.621074+00:00",
+  "actualBlockers": [],
+  "scope": {
+    "unit": "ARM7-U02",
+    "titleHy": "Գոյական անուն",
+    "textbookPrintedPages": [
+      15,
+      54
+    ],
+    "textbookPagesCount": 40,
+    "preparationOnly": true,
+    "networkPerformed": false,
+    "questionBankOrFutureKeysRead": false,
+    "trackedFilesModified": false,
+    "liveWritesOrQaPerformed": false,
+    "sourceCurrentnessFreshFetchOwnedByRoot": true
+  },
+  "indexConvention": "DOCX direct body tables/rows/cells/paragraphs zero-based; printed/PDF pages one-based and coincide. Official whitespace preserved.",
+  "sources": {
+    "textbook": {
+      "sha256": "a07df2d05b2ce157a138b21f37d5048e800813af6f3f531d1367cecfbaabba8a",
+      "year": 2023,
+      "isbn": "9789939990385",
+      "publisher": "Zangak",
+      "authors": [
+        "Հովհաննես Զաքարյան",
+        "Յուրի Ավետիսյան",
+        "Գայանե Մկրտչյան",
+        "Լիլիթ Գրիգորյան"
+      ],
+      "pdfPages": 176,
+      "printedPageToPdfPage": "Printed15–54 correspond to PDF pages15–54; visible selected tables and chapter boundaries checked.",
+      "historicalForeword": "Printed3 cites a2020 framework and2021–2022 trials. These are historical textbook provenance, not the current legal authority."
+    },
+    "programme": {
+      "currentActUrl": "https://www.arlis.am/hy/acts/229509",
+      "baseAct": {
+        "number": "37-Ն",
+        "adopted": "2024-05-07",
+        "published": "2024-05-14",
+        "originalEffective": "2024-05-15"
+      },
+      "replacementActUrl": "https://www.arlis.am/hy/acts/229313",
+      "replacementAct": {
+        "number": "51-Ն",
+        "adopted": "2026-07-28",
+        "published": "2026-08-13",
+        "effective": "2026-08-14"
+      },
+      "currentStatusVerbatim": "Գործում է (14.08.2026-մինչ օրս)",
+      "annexUrl": "https://www.arlis.am/acts/files/366259/d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+      "annexFile": "programme-current.docx",
+      "annexBytes": 8061392,
+      "annexSha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+      "currentActHtmlSha256": "ff1f7ad2dd331dd3b803957ac5cc5e8442880c81a047062904961aea3604c552",
+      "repealedProgrammeActs": [
+        "65-Ն,2022-11-24",
+        "80-Ն,2023-07-03"
+      ],
+      "qualifiedPriorCurrentnessBasis": "Fresh official consolidated page and amendment page show active incorporation, complete annex replacement and repeals; both link the same measured annex hash.",
+      "currentnessBasis": "Fresh official latest/consolidatedHTML checked2026-12-03; unchanged official annex linkhash and retainedDOCX bytes independently matched."
+    },
+    "subjectStandard": {
+      "currentActUrl": "https://www.arlis.am/hy/acts/229461",
+      "latestBaseEndpoint": "https://www.arlis.am/hy/acts/176068/latest",
+      "baseAct": {
+        "number": "44-Ն",
+        "adopted": "2023-03-30",
+        "published": "2023-04-03",
+        "originalEffective": "2023-04-04"
+      },
+      "replacementActUrl": "https://www.arlis.am/hy/acts/229314",
+      "replacementAct": {
+        "number": "52-Ն",
+        "adopted": "2026-07-28",
+        "published": "2026-08-13",
+        "effective": "2026-08-14"
+      },
+      "currentStatusVerbatim": "Գործում է (14.08.2026-մինչ օրս)",
+      "annexUrl": "https://www.arlis.am/acts/files/366263/0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+      "annexFile": "standard-current.docx",
+      "annexBytes": 4823834,
+      "annexSha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+      "currentActHtmlSha256": "f9dbab4fbe36cc45c0519f30c7af59af40892f7ef75a3355e9e8476a5a6e7d16",
+      "latestEndpointSameHtmlBytes": true,
+      "qualifiedPriorCurrentnessBasis": "Fresh consolidated and original/latest endpoint show replacement by52-Ն and link the measured current annex.",
+      "currentnessBasis": "Fresh official latest/consolidatedHTML checked2026-12-03; unchanged official annex linkhash and retainedDOCX bytes independently matched."
+    },
+    "nationalFramework": {
+      "currentActUrl": "https://www.arlis.am/hy/acts/225446",
+      "latestEndpoint": "https://www.arlis.am/hy/acts/225446/latest",
+      "baseAct": {
+        "number": "439-Ն",
+        "adopted": "2010-04-08",
+        "published": "2010-05-06",
+        "originalEffective": "2010-05-07"
+      },
+      "annex2FrameworkReplacement": "136-Ն,2021-02-04",
+      "lastVisibleAmendment": {
+        "number": "699-Ն",
+        "adopted": "2026-05-21",
+        "currentIncorporationEffective": "2026-05-22"
+      },
+      "currentStatusVerbatim": "Գործում է (22.05.2026-մինչ օրս)",
+      "officialInlineHtmlSha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+      "latestEndpointSameHtmlBytes": true,
+      "standaloneOfficialAppendixFile": null,
+      "derivedAnnex2TextFile": "framework-annex2-derived.txt",
+      "derivedAnnex2TextSha256": "7bdad9e74893a5562f8d3a49fd2d5c4b64dbbaa49b4faa659af061df9981c9c7",
+      "hashLimit": "Annex2 is inline official HTML; the derived text hash is an extraction hash, not an official standalone annex-file hash.",
+      "laterVisibleAmendmentsRetained": [
+        "1461-Ն,2023-08-31",
+        "1071-Ն,2024-07-11",
+        "699-Ն,2026-05-21"
+      ],
+      "subjectSeparation": "Annex2 §43(4) separates Armenian Language and Literature inGrades7–9. Literature-standard table5 is not Armenian-Language table2.",
+      "reuseBasis": "Fresh latestHTML bytes match the independently retained officialHTML; Annex2inline source exact."
+    }
+  },
+  "subjectStandardAlignment": {
+    "gradeColumn": {
+      "table": 2,
+      "cell": 2,
+      "verbatim": "7-րդ դասարան"
+    },
+    "primaryRows": [
+      19,
+      20,
+      22
+    ],
+    "anchors": [
+      {
+        "locator": {
+          "table": 2,
+          "row": 19,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "1.Ճանաչի գոյականի, ածականի, թվականի, դերանվան, բայի քերականական հատկանիշները, տարբերակի և կիրառի խոսքում:",
+        "semanticConnection": "Primary noun properties/recognition",
+        "limit": "Annual Grade7 Armenian Language outcome, not a new Theme2 outcome or automatic attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 20,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "2.Ձևափոխի (հոլով, հոլովում, առում, թիվ, խոնարհում) խոսքի մասերը կանոններին համապատասխան և ըստ անհրաժեշտության և ճիշտ ձևափոխություններով կիրառի խոսքում։",
+        "semanticConnection": "Primary inflection:case,declension,definiteness,number; conjugation part outside noun unit",
+        "limit": "Annual Grade7 Armenian Language outcome, not a new Theme2 outcome or automatic attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 22,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "4. Կատարի ձևաբանական վերլուծություն և կազմի գրագետ խոսք:",
+        "semanticConnection": "Morphological analysis and correct speech; full explanation/production human",
+        "limit": "Annual Grade7 Armenian Language outcome, not a new Theme2 outcome or automatic attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 14,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "2.Գրի ուղղագրական կանոննե րին համապատասխան։",
+        "semanticConnection": "Proper-name spelling/orthography",
+        "limit": "Annual Grade7 Armenian Language outcome, not a new Theme2 outcome or automatic attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 6,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "1.Գրավոր խոսքի տարբեր տեսակներ կիրառի տարբեր նպատակների և լսարանների համար՝ պահպանելով գրագետ շարադրանքի (ուղղագրություն և կետադրություն, բառագործածություն, քերականություն) կանոնները, գրի հակիրճ շարադրանք և երկխոսություն։",
+        "semanticConnection": "Purposeful written production; finite answers partial",
+        "limit": "Annual Grade7 Armenian Language outcome, not a new Theme2 outcome or automatic attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 5,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "4.Կարծիք հայտնի, պաշտպանի սեփական տեսակետն ու դիրքորոշումը՝ հիմնավորելով այն:",
+        "semanticConnection": "MANDATORY p1 viewpoint/justification",
+        "limit": "Annual Grade7 Armenian Language outcome, not a new Theme2 outcome or automatic attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 2,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "1. Ուշադիր լսի մարդկանց ելույթը, հնչող խոսքը, ապա պատմի լսածի, տեսածի, զգացածի մասին, նկարագրի մարդկանց, երևույթներ, առարկաներ, դեպքեր, իրադարձություններ։",
+        "semanticConnection": "MANDATORY p2 listening/recounting; unassessed while deferred",
+        "limit": "Annual Grade7 Armenian Language outcome, not a new Theme2 outcome or automatic attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 3,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "2․ Նախ լսի գրագետ ընթերցում, ապա ընթերցի տեքստը պահանջվող հնչերանգով, հարցեր առաջադրի, պատասխանի առաջադրված հարցերին, մեկնաբանի, փոխանցի զգացողություններ, դուրս բերի հիմնական և թաքնված գաղափարը:",
+        "semanticConnection": "Listening/reading/questions/interpretation; text is not listening evidence",
+        "limit": "Annual Grade7 Armenian Language outcome, not a new Theme2 outcome or automatic attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 4,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "3.Գրագետ ելույթ ունենա լսարանի առջև առաջադրված թեմայի շուրջ, կարճ հարցազրույց վարի հետաքրքրող թեմայի շուրջ:",
+        "semanticConnection": "Oral talk/interview, teacher evidence",
+        "limit": "Annual Grade7 Armenian Language outcome, not a new Theme2 outcome or automatic attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 23,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "Տարբերի խոսքի ոճերը, կիրառի կամ փոփոխի համապատաս խան բառապաշար:",
+        "semanticConnection": "ADDITIONAL p7 style comparison/change",
+        "limit": "Annual Grade7 Armenian Language outcome, not a new Theme2 outcome or automatic attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 9,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "4.Փոխադրի լսածը կամ կարդացածը առանց դեպքերի հաջորդականության խախտ ման, հարազատ մնալով բնագ րին, գրագետ հայերենով հաղորդակցվի նաև ժամանակի և տարածության մեջ /էլեկտրոնային տեքստեր/։",
+        "semanticConnection": "ADDITIONAL p7 faithful paraphrase",
+        "limit": "Annual Grade7 Armenian Language outcome, not a new Theme2 outcome or automatic attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 12,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "3. Կազմի, բացատրի ցուցադրի գրաֆիկներ, և աղյուսակներ, տրամագրեր, խորհրդանշաններ: ",
+        "semanticConnection": "Optional table/diagram construction p18ex14/p49ex12",
+        "limit": "Annual Grade7 Armenian Language outcome, not a new Theme2 outcome or automatic attainment."
+      }
+    ],
+    "notLiteratureTable5": true
+  },
+  "nationalAlignment": {
+    "kind": "Semantic partial links, not printed programmeH-code correspondence",
+    "anchors": [
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 1
+        },
+        "printedIdentifier": "1)",
+        "verbatim": "կարդալու և լսելու միջոցով վերլուծի և ընկալի գեղարվեստական և ոչ գեղարվեստական տարբեր բնույթի տեքստեր, հասկանա դրանց հիմնական գաղափարը և վերարտադրի բովանդակությունը՝ տարբերակելով փաստերը կարծիքներից (ազգային փոքրամասնությունների դպրոցների պարագայում կարող է նաև իր մայրենի լեզվով, իսկ կրթության առանձնահատուկ պայմանների կարիքի դեպքում՝ համապատասխան այլընտրանքային հաղորդակցման միջոցով).",
+        "semanticConnection": "Mandatory p2 reception/additional p7 text comparison; listening deferred.",
+        "limit": "Basic-school graduation outcome, not a stand-alone Grade7 topic code or automatically certified attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 2
+        },
+        "printedIdentifier": "2)",
+        "verbatim": "հայերեն ազատ զրուցի իրեն հետաքրքրող թեմաների մասին, կառուցի ընտրված նպատակին, խնդիրներին, լսարանին և իրադրությանը համապատասխան գրագետ բանավոր և գրավոր խոսք, լսի և ըմբռնի հրապարակային խոսքի, զեկույցի կամ քննարկման հիմնական իմաստը և արձագանքի դրանցում հնչած առանցքային մտքերին, կիրառի ոչ վերբալ հաղորդակցման տարատեսակ միջոցներ (ազգային փոքրամասնությունների դպրոցների պարագայում կարող է նաև իր մայրենի լեզվով, իսկ կրթության առանձնահատուկ պայմանների կարիքի դեպքում՝ համապատասխան այլընտրանքային հաղորդակցման միջոցով).",
+        "semanticConnection": "Mandatory p1–p3 appropriate oral/written use; finite tasks partial.",
+        "limit": "Basic-school graduation outcome, not a stand-alone Grade7 topic code or automatically certified attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 9
+        },
+        "printedIdentifier": "9)",
+        "verbatim": "վերլուծի, գնահատի և առաջարկի դասակարգման, տարբերակման կամ խմբավորման չափանիշներ՝ ելնելով խնդրի պահանջից.",
+        "semanticConnection": "Classification objectives and mandatory p1/p4.",
+        "limit": "Basic-school graduation outcome, not a stand-alone Grade7 topic code or automatically certified attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 32
+        },
+        "printedIdentifier": "32)",
+        "verbatim": "արտահայտի, հիմնավորի և պաշտպանի սեփական տեսակետը և դիրքորոշումը.",
+        "semanticConnection": "MANDATORY p1 viewpoint and justification, requiring actual performance evidence.",
+        "limit": "Basic-school graduation outcome, not a stand-alone Grade7 topic code or automatically certified attainment."
+      }
+    ],
+    "noNationalGraduationAttainmentClaimFromOneUnit": true,
+    "noHCodeRenumbering": "Theme2 prints no H codes; Annex2§10 items are semantic basic-school-graduation links only."
+  },
+  "textbookMapping": {
+    "literalUnitTitle": "ԳՈՅԱԿԱՆ ԱՆՈՒՆ",
+    "printedPages": [
+      15,
+      54
+    ],
+    "pdfPages": [
+      15,
+      54
+    ],
+    "tableOfContentsPrintedPage": 175,
+    "literalTeachingBlocks": 8,
+    "numberedExerciseLabelsAcrossBlocks": 149,
+    "exerciseNumberingResetsPerBlock": true,
+    "blocks": [
+      {
+        "section": "book-noun-meaning",
+        "titleHy": "Ինչ է գոյականը",
+        "headings": [
+          {
+            "verbatim": "Ինչ է գոյականը",
+            "printedPage": 15
+          }
+        ],
+        "printedPages": [
+          15,
+          19
+        ],
+        "exerciseNumbers": [
+          1,
+          20
+        ],
+        "exerciseStartPages": [
+          {
+            "number": 1,
+            "printedPage": 15
+          },
+          {
+            "number": 2,
+            "printedPage": 16
+          },
+          {
+            "number": 3,
+            "printedPage": 16
+          },
+          {
+            "number": 4,
+            "printedPage": 16
+          },
+          {
+            "number": 5,
+            "printedPage": 16
+          },
+          {
+            "number": 6,
+            "printedPage": 17
+          },
+          {
+            "number": 7,
+            "printedPage": 17
+          },
+          {
+            "number": 8,
+            "printedPage": 17
+          },
+          {
+            "number": 9,
+            "printedPage": 17
+          },
+          {
+            "number": 10,
+            "printedPage": 17
+          },
+          {
+            "number": 11,
+            "printedPage": 18
+          },
+          {
+            "number": 12,
+            "printedPage": 18
+          },
+          {
+            "number": 13,
+            "printedPage": 18
+          },
+          {
+            "number": 14,
+            "printedPage": 18
+          },
+          {
+            "number": 15,
+            "printedPage": 18
+          },
+          {
+            "number": 16,
+            "printedPage": 18
+          },
+          {
+            "number": 17,
+            "printedPage": 19
+          },
+          {
+            "number": 18,
+            "printedPage": 19
+          },
+          {
+            "number": 19,
+            "printedPage": 19
+          },
+          {
+            "number": 20,
+            "printedPage": 19
+          }
+        ],
+        "rulesAndConventions": [
+          "p15–19: broad school-grammar object meaning; ով/ինչ and inflected questions; person/non-person, with animals/abstracts/human collectives potentially non-personal.",
+          "p15: simple/derived/compound/compound-derived and noun-forming affixes; transparent textbook composition support, not a separate printed outcome."
+        ],
+        "notOfficialLessonOrOutcomeNumber": true
+      },
+      {
+        "section": "book-common-proper",
+        "titleHy": "Հասարակ և հատուկ անուններ",
+        "headings": [
+          {
+            "verbatim": "Հասարակ և հատուկ անուններ",
+            "printedPage": 20
+          }
+        ],
+        "printedPages": [
+          20,
+          24
+        ],
+        "exerciseNumbers": [
+          1,
+          17
+        ],
+        "exerciseStartPages": [
+          {
+            "number": 1,
+            "printedPage": 21
+          },
+          {
+            "number": 2,
+            "printedPage": 21
+          },
+          {
+            "number": 3,
+            "printedPage": 21
+          },
+          {
+            "number": 4,
+            "printedPage": 21
+          },
+          {
+            "number": 5,
+            "printedPage": 22
+          },
+          {
+            "number": 6,
+            "printedPage": 22
+          },
+          {
+            "number": 7,
+            "printedPage": 23
+          },
+          {
+            "number": 8,
+            "printedPage": 23
+          },
+          {
+            "number": 9,
+            "printedPage": 23
+          },
+          {
+            "number": 10,
+            "printedPage": 24
+          },
+          {
+            "number": 11,
+            "printedPage": 24
+          },
+          {
+            "number": 12,
+            "printedPage": 24
+          },
+          {
+            "number": 13,
+            "printedPage": 24
+          },
+          {
+            "number": 14,
+            "printedPage": 24
+          },
+          {
+            "number": 15,
+            "printedPage": 24
+          },
+          {
+            "number": 16,
+            "printedPage": 24
+          },
+          {
+            "number": 17,
+            "printedPage": 24
+          }
+        ],
+        "rulesAndConventions": [
+          "p20–21: common/proper; compound proper-name capitalization general rule and exceptions. State official names capitalize components except conjunctions; foreign transliteration rule requires the stated original-language condition.",
+          "p22: common/proper depends on context and meaning; whole multiword entity and its individual components must be distinguished."
+        ],
+        "notOfficialLessonOrOutcomeNumber": true
+      },
+      {
+        "section": "book-noun-number",
+        "titleHy": "Գոյականի թիվը",
+        "headings": [
+          {
+            "verbatim": "Գոյականի թիվը",
+            "printedPage": 25
+          }
+        ],
+        "printedPages": [
+          25,
+          29
+        ],
+        "exerciseNumbers": [
+          1,
+          17
+        ],
+        "exerciseStartPages": [
+          {
+            "number": 1,
+            "printedPage": 26
+          },
+          {
+            "number": 2,
+            "printedPage": 26
+          },
+          {
+            "number": 3,
+            "printedPage": 26
+          },
+          {
+            "number": 4,
+            "printedPage": 26
+          },
+          {
+            "number": 5,
+            "printedPage": 26
+          },
+          {
+            "number": 6,
+            "printedPage": 26
+          },
+          {
+            "number": 7,
+            "printedPage": 27
+          },
+          {
+            "number": 8,
+            "printedPage": 27
+          },
+          {
+            "number": 9,
+            "printedPage": 28
+          },
+          {
+            "number": 10,
+            "printedPage": 28
+          },
+          {
+            "number": 11,
+            "printedPage": 28
+          },
+          {
+            "number": 12,
+            "printedPage": 28
+          },
+          {
+            "number": 13,
+            "printedPage": 28
+          },
+          {
+            "number": 14,
+            "printedPage": 29
+          },
+          {
+            "number": 15,
+            "printedPage": 29
+          },
+          {
+            "number": 16,
+            "printedPage": 29
+          },
+          {
+            "number": 17,
+            "printedPage": 29
+          }
+        ],
+        "rulesAndConventions": [
+          "p25–29: singular/plural, rare-plural/noncount/abstract/collective/unique readings; անհոգնական is not an absolute never-plural rule.",
+          "p25–29: plural can mean types,abundance,duration/repetition/metonymy; proper-name plurals can remain proper or become figurative common nouns. Singular can mean one,an indefinite collection,or a generic type."
+        ],
+        "notOfficialLessonOrOutcomeNumber": true
+      },
+      {
+        "section": "book-plural-formation",
+        "titleHy": "Գոյականի հոգնակիի կազմությունը",
+        "headings": [
+          {
+            "verbatim": "Գոյականի հոգնակիի կազմությունը",
+            "printedPage": 30
+          }
+        ],
+        "printedPages": [
+          30,
+          34
+        ],
+        "exerciseNumbers": [
+          1,
+          18
+        ],
+        "exerciseStartPages": [
+          {
+            "number": 1,
+            "printedPage": 31
+          },
+          {
+            "number": 2,
+            "printedPage": 31
+          },
+          {
+            "number": 3,
+            "printedPage": 31
+          },
+          {
+            "number": 4,
+            "printedPage": 31
+          },
+          {
+            "number": 5,
+            "printedPage": 31
+          },
+          {
+            "number": 6,
+            "printedPage": 32
+          },
+          {
+            "number": 7,
+            "printedPage": 32
+          },
+          {
+            "number": 8,
+            "printedPage": 32
+          },
+          {
+            "number": 9,
+            "printedPage": 33
+          },
+          {
+            "number": 10,
+            "printedPage": 33
+          },
+          {
+            "number": 11,
+            "printedPage": 33
+          },
+          {
+            "number": 12,
+            "printedPage": 33
+          },
+          {
+            "number": 13,
+            "printedPage": 33
+          },
+          {
+            "number": 14,
+            "printedPage": 34
+          },
+          {
+            "number": 15,
+            "printedPage": 34
+          },
+          {
+            "number": 16,
+            "printedPage": 34
+          },
+          {
+            "number": 17,
+            "printedPage": 34
+          },
+          {
+            "number": 18,
+            "printedPage": 34
+          }
+        ],
+        "rulesAndConventions": [
+          "p30: -եր/-ներ, syllables/hidden vowels and printed exceptions. մարդ→մարդիկ,կին→կանայք; տիկին/պարոն/անձ have regular/irregular alternatives.",
+          "p30–31: noun final component retaining noun-head/coordinated meaning can take-եր; other compounds take-ներ. Semantic structure,not character count,controls the taught contrast."
+        ],
+        "notOfficialLessonOrOutcomeNumber": true
+      },
+      {
+        "section": "book-collective-special-number",
+        "titleHy": "Հավաքական գոյականներ / Անեզական գոյականներ / Հոգնակերպ գոյականներ",
+        "headings": [
+          {
+            "verbatim": "Հավաքական գոյականներ",
+            "printedPage": 35
+          },
+          {
+            "verbatim": "Անեզական գոյականներ",
+            "printedPage": 35
+          },
+          {
+            "verbatim": "Հոգնակերպ գոյականներ",
+            "printedPage": 35
+          }
+        ],
+        "printedPages": [
+          35,
+          39
+        ],
+        "exerciseNumbers": [
+          1,
+          22
+        ],
+        "exerciseStartPages": [
+          {
+            "number": 1,
+            "printedPage": 35
+          },
+          {
+            "number": 2,
+            "printedPage": 36
+          },
+          {
+            "number": 3,
+            "printedPage": 36
+          },
+          {
+            "number": 4,
+            "printedPage": 36
+          },
+          {
+            "number": 5,
+            "printedPage": 36
+          },
+          {
+            "number": 6,
+            "printedPage": 36
+          },
+          {
+            "number": 7,
+            "printedPage": 37
+          },
+          {
+            "number": 8,
+            "printedPage": 37
+          },
+          {
+            "number": 9,
+            "printedPage": 37
+          },
+          {
+            "number": 10,
+            "printedPage": 37
+          },
+          {
+            "number": 11,
+            "printedPage": 38
+          },
+          {
+            "number": 12,
+            "printedPage": 38
+          },
+          {
+            "number": 13,
+            "printedPage": 38
+          },
+          {
+            "number": 14,
+            "printedPage": 38
+          },
+          {
+            "number": 15,
+            "printedPage": 38
+          },
+          {
+            "number": 16,
+            "printedPage": 38
+          },
+          {
+            "number": 17,
+            "printedPage": 38
+          },
+          {
+            "number": 18,
+            "printedPage": 38
+          },
+          {
+            "number": 19,
+            "printedPage": 38
+          },
+          {
+            "number": 20,
+            "printedPage": 39
+          },
+          {
+            "number": 21,
+            "printedPage": 39
+          },
+          {
+            "number": 22,
+            "printedPage": 39
+          }
+        ],
+        "rulesAndConventions": [
+          "p35: collectives are formally singular and often can themselves pluralize; some normally do not. Անեզական forms can be plural without-եր/-ներ; հոգնակերպ names may mean a singular whole.",
+          "p39ex22: mountain-range agreement can be singular or plural by intended whole-range/mountains meaning; do not create a context-free single-choice error."
+        ],
+        "notOfficialLessonOrOutcomeNumber": true
+      },
+      {
+        "section": "book-definiteness",
+        "titleHy": "Գոյականի որոշյալ և անորոշ առումներ",
+        "headings": [
+          {
+            "verbatim": "Գոյականի որոշյալ և անորոշ առումներ",
+            "printedPage": 40
+          }
+        ],
+        "printedPages": [
+          40,
+          44
+        ],
+        "exerciseNumbers": [
+          1,
+          21
+        ],
+        "exerciseStartPages": [
+          {
+            "number": 1,
+            "printedPage": 41
+          },
+          {
+            "number": 2,
+            "printedPage": 41
+          },
+          {
+            "number": 3,
+            "printedPage": 41
+          },
+          {
+            "number": 4,
+            "printedPage": 41
+          },
+          {
+            "number": 5,
+            "printedPage": 41
+          },
+          {
+            "number": 6,
+            "printedPage": 42
+          },
+          {
+            "number": 7,
+            "printedPage": 42
+          },
+          {
+            "number": 8,
+            "printedPage": 42
+          },
+          {
+            "number": 9,
+            "printedPage": 43
+          },
+          {
+            "number": 10,
+            "printedPage": 43
+          },
+          {
+            "number": 11,
+            "printedPage": 43
+          },
+          {
+            "number": 12,
+            "printedPage": 43
+          },
+          {
+            "number": 13,
+            "printedPage": 43
+          },
+          {
+            "number": 14,
+            "printedPage": 43
+          },
+          {
+            "number": 15,
+            "printedPage": 43
+          },
+          {
+            "number": 16,
+            "printedPage": 44
+          },
+          {
+            "number": 17,
+            "printedPage": 44
+          },
+          {
+            "number": 18,
+            "printedPage": 44
+          },
+          {
+            "number": 19,
+            "printedPage": 44
+          },
+          {
+            "number": 20,
+            "printedPage": 44
+          },
+          {
+            "number": 21,
+            "printedPage": 44
+          }
+        ],
+        "rulesAndConventions": [
+          "p40: ը/ն positional variants; explicitly BOTH աղջիկը ասաց/աղջիկն ասաց and Հասմիկը սպասում է/Հասմիկն սպասում է are allowed. Auxiliary/էլ rule differs; vowel-final nouns take-ն.",
+          "p41: ս/դ previewed, detailed treatment deferred to pronouns. p42ex6: absence of article need not mean indefinite. p44ex21: pause/punctuation can change replacement."
+        ],
+        "notOfficialLessonOrOutcomeNumber": true
+      },
+      {
+        "section": "book-five-cases",
+        "titleHy": "Հոլով և հոլովում",
+        "headings": [
+          {
+            "verbatim": "Հոլով և հոլովում",
+            "printedPage": 45
+          }
+        ],
+        "printedPages": [
+          45,
+          49
+        ],
+        "exerciseNumbers": [
+          1,
+          16
+        ],
+        "exerciseStartPages": [
+          {
+            "number": 1,
+            "printedPage": 46
+          },
+          {
+            "number": 2,
+            "printedPage": 46
+          },
+          {
+            "number": 3,
+            "printedPage": 46
+          },
+          {
+            "number": 4,
+            "printedPage": 46
+          },
+          {
+            "number": 5,
+            "printedPage": 47
+          },
+          {
+            "number": 6,
+            "printedPage": 47
+          },
+          {
+            "number": 7,
+            "printedPage": 47
+          },
+          {
+            "number": 8,
+            "printedPage": 47
+          },
+          {
+            "number": 9,
+            "printedPage": 48
+          },
+          {
+            "number": 10,
+            "printedPage": 48
+          },
+          {
+            "number": 11,
+            "printedPage": 48
+          },
+          {
+            "number": 12,
+            "printedPage": 49
+          },
+          {
+            "number": 13,
+            "printedPage": 49
+          },
+          {
+            "number": 14,
+            "printedPage": 49
+          },
+          {
+            "number": 15,
+            "printedPage": 49
+          },
+          {
+            "number": 16,
+            "printedPage": 49
+          }
+        ],
+        "rulesAndConventions": [
+          "p45–46: FIVE formal cases, ուղղական/սեռական-տրական/բացառական/գործիական/ներգոյական. Attribute this textbook system; do not silently grade with seven-case labels.",
+          "p45: external ի/ու/ան/ոջ/վա/ց, internal ա(ու/ա),ո(այ/ո); ablative-ից/-ուց,instrumental-ով/-բ,locative-ում.",
+          "p46ex1 explicitly asks2cells for homonymous forms; endings can be lexical. p49ex16: not every noun normally has a locative form; մեջ/time constructions can convey location/time."
+        ],
+        "notOfficialLessonOrOutcomeNumber": true
+      },
+      {
+        "section": "book-declensions",
+        "titleHy": "Գոյականի հոլովումները (հոլովման տիպերը)",
+        "headings": [
+          {
+            "verbatim": "Գոյականի հոլովումները (հոլովման տիպերը)",
+            "printedPage": 50
+          }
+        ],
+        "printedPages": [
+          50,
+          54
+        ],
+        "exerciseNumbers": [
+          1,
+          18
+        ],
+        "exerciseStartPages": [
+          {
+            "number": 1,
+            "printedPage": 51
+          },
+          {
+            "number": 2,
+            "printedPage": 51
+          },
+          {
+            "number": 3,
+            "printedPage": 51
+          },
+          {
+            "number": 4,
+            "printedPage": 51
+          },
+          {
+            "number": 5,
+            "printedPage": 52
+          },
+          {
+            "number": 6,
+            "printedPage": 52
+          },
+          {
+            "number": 7,
+            "printedPage": 53
+          },
+          {
+            "number": 8,
+            "printedPage": 53
+          },
+          {
+            "number": 9,
+            "printedPage": 53
+          },
+          {
+            "number": 10,
+            "printedPage": 54
+          },
+          {
+            "number": 11,
+            "printedPage": 54
+          },
+          {
+            "number": 12,
+            "printedPage": 54
+          },
+          {
+            "number": 13,
+            "printedPage": 54
+          },
+          {
+            "number": 14,
+            "printedPage": 54
+          },
+          {
+            "number": 15,
+            "printedPage": 54
+          },
+          {
+            "number": 16,
+            "printedPage": 54
+          },
+          {
+            "number": 17,
+            "printedPage": 54
+          },
+          {
+            "number": 18,
+            "printedPage": 54
+          }
+        ],
+        "rulesAndConventions": [
+          "p50: EIGHT regular declensions, external ի/ու/վա/ան/ոջ/ց and internal ա/ո, identified by singular genitive-dative; irregular types exist.",
+          "p50: բեռի//բեռան,կայսրի//կայսեր,օրի//օրվա,սկեսուրի//սկեսրոջ,Լոռիի//Լոռու//Լոռվա are printed variants; do not mark another valid form wrong without a constraint.",
+          "p50–51: տնից//տանից,ձմեռով//ձմռանով,այգում//այգիում are printed stem variants; p54ex18 allows register differences. Referenced appendices1–4 were not fetched or inferred."
+        ],
+        "notOfficialLessonOrOutcomeNumber": true
+      }
+    ],
+    "nextUnit": {
+      "titleHy": "Ածական անուն",
+      "printedPage": 55,
+      "outsideScope": true
+    }
+  },
+  "editorialComponents": [
+    {
+      "componentCode": "ARM7-U02-S01",
+      "editorial": true,
+      "titleHy": "Գոյականի իմաստը և իմաստային տեսակները",
+      "printedPages": [
+        15,
+        19
+      ],
+      "bookSection": "book-noun-meaning",
+      "programmeTrace": [
+        {
+          "table": 22,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 1,
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        }
+      ],
+      "outcomeIds": [
+        "programme-t22-r5-c0-p1"
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 1
+        }
+      ],
+      "automaticEvidence": "Explicit-context finite recognition/classification or stored approved forms only; no general Armenian parser or whole-outcome qualification.",
+      "teacherEvidence": "Original speech/writing,defended explanations,transformations,paradigm/table construction require actual teacher evidence; selected/typed answers do not establish oral/listening performance.",
+      "scopeNote": "Mandatory p1 specifically requires classification by domains/fields(ըստ ոլորտների). Person/non-person recognition alone is partial; add explicit bounded domain grouping/use or appropriate teacher evidence within existing components."
+    },
+    {
+      "componentCode": "ARM7-U02-S02",
+      "editorial": true,
+      "titleHy": "Գոյականի կազմությունը և գոյականակերտ ածանցները",
+      "printedPages": [
+        15,
+        19
+      ],
+      "bookSection": "book-noun-meaning",
+      "programmeTrace": [
+        {
+          "table": 22,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 1,
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        }
+      ],
+      "outcomeIds": [
+        "programme-t22-r5-c0-p1"
+      ],
+      "mandatoryContentTrace": [],
+      "automaticEvidence": "Explicit-context finite recognition/classification or stored approved forms only; no general Armenian parser or whole-outcome qualification.",
+      "teacherEvidence": "Original speech/writing,defended explanations,transformations,paradigm/table construction require actual teacher evidence; selected/typed answers do not establish oral/listening performance.",
+      "scopeNote": "Explicit textbook support/objective/vocabulary component; no separate mandatory composition outcome invented."
+    },
+    {
+      "componentCode": "ARM7-U02-S03",
+      "editorial": true,
+      "titleHy": "Հասարակ և հատուկ անուններ․ գրություն",
+      "printedPages": [
+        20,
+        24
+      ],
+      "bookSection": "book-common-proper",
+      "programmeTrace": [
+        {
+          "table": 22,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 1,
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        }
+      ],
+      "outcomeIds": [
+        "programme-t22-r5-c0-p1"
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 2
+        }
+      ],
+      "automaticEvidence": "Explicit-context finite recognition/classification or stored approved forms only; no general Armenian parser or whole-outcome qualification.",
+      "teacherEvidence": "Original speech/writing,defended explanations,transformations,paradigm/table construction require actual teacher evidence; selected/typed answers do not establish oral/listening performance."
+    },
+    {
+      "componentCode": "ARM7-U02-S04",
+      "editorial": true,
+      "titleHy": "Գոյականի թիվը և իմաստային կիրառությունները",
+      "printedPages": [
+        25,
+        29
+      ],
+      "bookSection": "book-noun-number",
+      "programmeTrace": [
+        {
+          "table": 22,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 3,
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        }
+      ],
+      "outcomeIds": [
+        "programme-t22-r5-c0-p3"
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        }
+      ],
+      "automaticEvidence": "Explicit-context finite recognition/classification or stored approved forms only; no general Armenian parser or whole-outcome qualification.",
+      "teacherEvidence": "Original speech/writing,defended explanations,transformations,paradigm/table construction require actual teacher evidence; selected/typed answers do not establish oral/listening performance."
+    },
+    {
+      "componentCode": "ARM7-U02-S05",
+      "editorial": true,
+      "titleHy": "Հոգնակիի ընդհանուր և անկանոն կազմություն",
+      "printedPages": [
+        30,
+        34
+      ],
+      "bookSection": "book-plural-formation",
+      "programmeTrace": [
+        {
+          "table": 22,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 3,
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        }
+      ],
+      "outcomeIds": [
+        "programme-t22-r5-c0-p3"
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        }
+      ],
+      "automaticEvidence": "Explicit-context finite recognition/classification or stored approved forms only; no general Armenian parser or whole-outcome qualification.",
+      "teacherEvidence": "Original speech/writing,defended explanations,transformations,paradigm/table construction require actual teacher evidence; selected/typed answers do not establish oral/listening performance."
+    },
+    {
+      "componentCode": "ARM7-U02-S06",
+      "editorial": true,
+      "titleHy": "Բարդ գոյականների հոգնակիի կազմություն",
+      "printedPages": [
+        30,
+        34
+      ],
+      "bookSection": "book-plural-formation",
+      "programmeTrace": [
+        {
+          "table": 22,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 3,
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        }
+      ],
+      "outcomeIds": [
+        "programme-t22-r5-c0-p3"
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        }
+      ],
+      "automaticEvidence": "Explicit-context finite recognition/classification or stored approved forms only; no general Armenian parser or whole-outcome qualification.",
+      "teacherEvidence": "Original speech/writing,defended explanations,transformations,paradigm/table construction require actual teacher evidence; selected/typed answers do not establish oral/listening performance."
+    },
+    {
+      "componentCode": "ARM7-U02-S07",
+      "editorial": true,
+      "titleHy": "Հավաքական և հատուկ թվային կիրառություններ",
+      "printedPages": [
+        35,
+        39
+      ],
+      "bookSection": "book-collective-special-number",
+      "programmeTrace": [
+        {
+          "table": 22,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 4,
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        }
+      ],
+      "outcomeIds": [
+        "programme-t22-r5-c0-p4"
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        }
+      ],
+      "automaticEvidence": "Explicit-context finite recognition/classification or stored approved forms only; no general Armenian parser or whole-outcome qualification.",
+      "teacherEvidence": "Original speech/writing,defended explanations,transformations,paradigm/table construction require actual teacher evidence; selected/typed answers do not establish oral/listening performance.",
+      "scopeNote": "Basic collective-vs-plural distinction REQUIRED by mandatory p4. Additional content r7p8 extends collective/անեզական/անհոգնական; book also teaches հոգնակերպ. Do not mark entire component optional or identify exceptional-number recognition with additional outcome p7.",
+      "additionalContentTrace": [
+        {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 8
+        }
+      ]
+    },
+    {
+      "componentCode": "ARM7-U02-S08",
+      "editorial": true,
+      "titleHy": "Որոշյալ և անորոշ առումներ․ հոդի ընտրություն",
+      "printedPages": [
+        40,
+        44
+      ],
+      "bookSection": "book-definiteness",
+      "programmeTrace": [
+        {
+          "table": 22,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 5,
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        }
+      ],
+      "outcomeIds": [
+        "programme-t22-r5-c0-p5"
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 4
+        }
+      ],
+      "automaticEvidence": "Explicit-context finite recognition/classification or stored approved forms only; no general Armenian parser or whole-outcome qualification.",
+      "teacherEvidence": "Original speech/writing,defended explanations,transformations,paradigm/table construction require actual teacher evidence; selected/typed answers do not establish oral/listening performance.",
+      "scopeNote": "Definite ը/ն is partial support for broad p5; p41 explicitly defers detailed ս/դ treatment to pronouns."
+    },
+    {
+      "componentCode": "ARM7-U02-S09",
+      "editorial": true,
+      "titleHy": "Դասագրքի հինգ հոլովները և հոլովաձևերը",
+      "printedPages": [
+        45,
+        49
+      ],
+      "bookSection": "book-five-cases",
+      "programmeTrace": [
+        {
+          "table": 22,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 2,
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        }
+      ],
+      "outcomeIds": [
+        "programme-t22-r5-c0-p2"
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 5
+        }
+      ],
+      "automaticEvidence": "Explicit-context finite recognition/classification or stored approved forms only; no general Armenian parser or whole-outcome qualification.",
+      "teacherEvidence": "Original speech/writing,defended explanations,transformations,paradigm/table construction require actual teacher evidence; selected/typed answers do not establish oral/listening performance.",
+      "scopeNote": "Attribute five formal cases to supplied textbook, not an invented normative case-count requirement."
+    },
+    {
+      "componentCode": "ARM7-U02-S10",
+      "editorial": true,
+      "titleHy": "Հոլովման տիպեր և զուգաձևություններ",
+      "printedPages": [
+        50,
+        54
+      ],
+      "bookSection": "book-declensions",
+      "programmeTrace": [
+        {
+          "table": 22,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 2,
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        }
+      ],
+      "outcomeIds": [
+        "programme-t22-r5-c0-p2"
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 6
+        }
+      ],
+      "automaticEvidence": "Explicit-context finite recognition/classification or stored approved forms only; no general Armenian parser or whole-outcome qualification.",
+      "teacherEvidence": "Original speech/writing,defended explanations,transformations,paradigm/table construction require actual teacher evidence; selected/typed answers do not establish oral/listening performance.",
+      "scopeNote": "Use printed pairs/variants; external appendix lexicon is not a generated key source."
+    }
+  ],
+  "editorialComponentsAreNotOfficialLessonsOrOutcomes": true,
+  "coverageAudit": {
+    "mandatoryOutcomeParagraphs": 5,
+    "additionalOutcomeParagraphs": 1,
+    "mandatoryContentLines": 6,
+    "additionalContentLines": 1,
+    "domainClassification": "Mandatory p1 says ըստ ոլորտների; noun-category recognition alone does not cover domain grouping/use. Include explicit bounded examples or actual teacher evidence without inventing another skill/quota.",
+    "collectiveConflictDecision": "Mandatory p4 requires basic collective-vs-plural coverage despite additional content line r7p8.",
+    "additionalOutcomeP7": "Style comparison,noun selection,required paraphrase; not merely the exceptional-number content line.",
+    "fiveCaseConvention": "Supplied textbook system; programme does not specify five versus seven.",
+    "articleLimit": "p41previews ս/դ and defers full treatment to pronouns; ը/ն tasks cannot claim all of broad p5.",
+    "automaticModes": [
+      "single_choice",
+      "typed_fields finite stored approved forms"
+    ],
+    "newParserOrRuntimeRequired": false,
+    "fullConstructedPerformance": "Human-reviewed original writing,explanations,paradigm/table/graph construction,style comparison and oral/listening remain separate."
+  },
+  "sourceAndAuthoringPitfalls": [
+    {
+      "printedPages": [
+        21,
+        21
+      ],
+      "exercise": 1,
+      "kind": "verified_printed_table_reference",
+      "finding": "Says table2; intended visible proper-capitalization grid is captioned table1.",
+      "handling": "Name the actual capitalization grid explicitly.",
+      "visuallyVerified": true
+    },
+    {
+      "printedPages": [
+        24,
+        24
+      ],
+      "exercise": 10,
+      "kind": "verified_printed_table_reference",
+      "finding": "Calls common/proper classification table1, while p21common/proper grid is table2.",
+      "handling": "Use the named grid,not the inconsistent number.",
+      "visuallyVerified": true
+    },
+    {
+      "printedPages": [
+        16,
+        16
+      ],
+      "exercise": 5,
+      "kind": "verified_missing_subitem",
+      "finding": "Printed subitems start at բ), four gaps/five supplied words.",
+      "handling": "Do not copy as a complete one-to-one automatic bank task.",
+      "visuallyVerified": true
+    },
+    {
+      "printedPages": [
+        40,
+        40
+      ],
+      "kind": "verified_agreement_typo",
+      "verbatimProblem": "Սրանք իմ քույրերն է։",
+      "handling": "Use a clean original example; do not reproduce.",
+      "visuallyVerified": true
+    },
+    {
+      "printedPages": [
+        47,
+        47
+      ],
+      "exercise": 5,
+      "subitem": "ե",
+      "kind": "verified_inconsistent_internal_alternation",
+      "verbatimProblem": "ա/ո կամ ու/ա",
+      "comparison": "p45/p50 give internal ո as այ/ո,alongside ու/ա.",
+      "handling": "Use consistent printed rule-table pairs.",
+      "visuallyVerified": true
+    },
+    {
+      "printedPages": [
+        47,
+        47
+      ],
+      "kind": "extraction_limit",
+      "finding": "Extracted word-bank հոլովակերտ/հոլովաձև are corrupted; visible PDF words are correct.",
+      "handling": "Do not label OCR artifacts printed defects.",
+      "visuallyVerified": true
+    }
+  ],
+  "finiteAnswerSafety": [
+    {
+      "case": "Bare word/homonym classification",
+      "anchors": [
+        "p22ex5",
+        "p41ex1",
+        "p46ex1"
+      ],
+      "constraint": "Give lemma+exact span+sentence; accept two real classifications if source requires. Suffix-looking letters are not proof of article/case."
+    },
+    {
+      "case": "Plural/declensional/stem variants",
+      "anchors": [
+        "p30",
+        "p50–51",
+        "p54ex10/ex18"
+      ],
+      "constraint": "Accept relevant valid forms or state a required suffix/declension/register. Finite keys need explicit curation; no broad stem generator."
+    },
+    {
+      "case": "Article alternatives and pause",
+      "anchors": [
+        "p40rules3–4",
+        "p44ex21"
+      ],
+      "constraint": "Both ը/ն can be valid; auxiliary/էլ/pause context matters. Do not case-fold proper-name spelling."
+    },
+    {
+      "case": "Collective/plural-looking agreement",
+      "anchors": [
+        "p35",
+        "p38ex13",
+        "p39ex22"
+      ],
+      "constraint": "State whole-group/range vs members reading; geography names do not produce a universal singular/plural key."
+    },
+    {
+      "case": "Case/function and unavailable paradigms",
+      "anchors": [
+        "p45–46",
+        "p49ex16",
+        "p50–51appendices"
+      ],
+      "constraint": "Attribute five-case formal system. Do not import seven-case labels or force all nouns into invented five-slot tables."
+    },
+    {
+      "case": "Full extraction/frequency/graphs",
+      "anchors": [
+        "p18ex14",
+        "p49ex12"
+      ],
+      "constraint": "Define token/span/counting rules. Finite supplied-data counts are partial; full text analysis,construction and explanation need teacher review."
+    },
+    {
+      "case": "Writing/style/viewpoint/oral/listening",
+      "anchors": [
+        "programme22r5p1/p2/p3/p7"
+      ],
+      "constraint": "Selected/typed recognition is partial. Full writing,paraphrase,argumentation and oral/listening require actual appropriate human/audio evidence."
+    }
+  ],
+  "tablesAndIllustrations": {
+    "sourceTables": [
+      "p15semantic/structure",
+      "p16tables1structure/2semantictypes",
+      "p21tables1capitalization/2common-proper",
+      "p26number",
+      "p31pluralformation",
+      "p36collective/specialnumber",
+      "p41definiteness",
+      "p46fivecases",
+      "p51declensions"
+    ],
+    "teacherConstruction": [
+      "p18ex14frequencydiagram",
+      "p33ex13crossword",
+      "p49ex12casefrequencydiagram",
+      "p54ex16declension/variantpresentation"
+    ],
+    "newAuthoredImagesRequired": false,
+    "limit": "No image quota. Current text/finite formats can support components; optional PDF/DOCX construction is teacher evidence,not automatic qualification."
+  },
+  "gradingAndEvidence": {
+    "automaticEvidenceIsPartial": true,
+    "humanSpecialistAcceptance": false,
+    "recordings": "deferred",
+    "oralListeningPerformanceAssessed": false,
+    "unseenOrIndependentNewReasoningQualification": false,
+    "formEquivalenceClaimed": false,
+    "MasteryReviewQualification": false,
+    "schoolMarksAreNotPlatformThresholds": true,
+    "nationalGradingReference": {
+      "frameworkUrl": "https://www.arlis.am/hy/acts/225446",
+      "annex": 2,
+      "paragraphs": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        56
+      ],
+      "decision": "Reuse qualified school-grading/platform-threshold distinction. No invented conversion/pass mark/full-outcome certificate."
+    }
+  },
+  "limits": [
+    "Independent AI source review,not human specialist acceptance.",
+    "No new candidate questions/keys read; future blind solving/applicable-bank review separate.",
+    "Published Unit1 remains separate; reuse its subject/programme/source identities and preserve history. Source mapping itself is not publication/model approval.",
+    "Source bytes rehashed; fresh official endpoint confirmation root-owned.",
+    "Referenced appendices/QR/audio/full lexical variant lists not fetched or inferred."
+  ],
+  "evidenceFiles": {
+    "programmeDocx": {
+      "sha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+      "retention": "Private source/evidence retention; no raw textbook or bank in repository."
+    },
+    "standardDocx": {
+      "sha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+      "retention": "Private source/evidence retention; no raw textbook or bank in repository."
+    },
+    "nationalOfficialHtml": {
+      "sha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+      "retention": "Private source/evidence retention; no raw textbook or bank in repository."
+    },
+    "textbookPdf": {
+      "sha256": "a07df2d05b2ce157a138b21f37d5048e800813af6f3f531d1367cecfbaabba8a",
+      "retention": "Private source/evidence retention; no raw textbook or bank in repository."
+    },
+    "textbookLayout": {
+      "sha256": "0fab74911ab93698001c205da5684e99825316524832c46e596ed76020d917ef",
+      "retention": "Private source/evidence retention; no raw textbook or bank in repository."
+    },
+    "priorQualifiedReview": {
+      "sha256": "5a30d6d0dd1326f06c6352415c98d1bcf118ab48e88a1e9bb815e0b1f61c48b9",
+      "retention": "Private source/evidence retention; no raw textbook or bank in repository."
+    },
+    "closedUnit1Record": {
+      "sha256": "2e41a4adb1a33edba274df34e4b63777e24f3776e87455a7e8daff661ad41cfd",
+      "retention": "Private source/evidence retention; no raw textbook or bank in repository."
+    }
+  },
+  "officialTopic": {
+    "gradeContextVerbatim": [
+      "7-ՐԴ ԴԱՍԱՐԱՆ",
+      "ՀԱՅՈՑ ԼԵԶՈՒ"
+    ],
+    "table": 22,
+    "themeLabel": {
+      "locator": {
+        "table": 22,
+        "row": 0,
+        "cell": 0
+      },
+      "verbatim": "ԹԵՄԱ 2"
+    },
+    "title": {
+      "locator": {
+        "table": 22,
+        "row": 1,
+        "cell": 0
+      },
+      "verbatim": "ԳՈՅԱԿԱՆ ԱՆՈՒՆ "
+    },
+    "objective": {
+      "locator": {
+        "table": 22,
+        "row": 3,
+        "cell": 0
+      },
+      "verbatim": "1․ Ձևավորել բառերն ըստ ընդհանուր հատկանիշների դասակարգելու կարողություն և խոսք կազմելու հմտություններ:\n2․ Ընդլայնել սովորողի իմացության շրջանակը:\n3․ Հարստացնել սովորողների բառապաշարը։"
+    },
+    "objectives": [
+      {
+        "locator": {
+          "table": 22,
+          "row": 3,
+          "cell": 0,
+          "paragraphIndex": 0
+        },
+        "verbatim": "1․ Ձևավորել բառերն ըստ ընդհանուր հատկանիշների դասակարգելու կարողություն և խոսք կազմելու հմտություններ:"
+      },
+      {
+        "locator": {
+          "table": 22,
+          "row": 3,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        "verbatim": "2․ Ընդլայնել սովորողի իմացության շրջանակը:"
+      },
+      {
+        "locator": {
+          "table": 22,
+          "row": 3,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        "verbatim": "3․ Հարստացնել սովորողների բառապաշարը։"
+      }
+    ],
+    "content": {
+      "locator": {
+        "table": 22,
+        "row": 7,
+        "cell": 0
+      },
+      "verbatim": "Պարտադիր\nՏեսակները՝ անձնանիշ, իրանիշ, հատուկ և հասարակ\nԲաղադրյալ հատուկ անունների ուղղագրությունը \nԳոյականի թիվը՝ եզակի և հոգնակի: \nԳոյականի որոշյալ և անորոշ առումները\nԳոյականի հոլովները \nՀոլովում-արտաքին, ներքին, այլաձև, զուգաձև \nԼրացուցիչ\n1․ Հավաքական, անեզական և անհոգնական գոյականներ: "
+    },
+    "mandatoryContent": [
+      {
+        "locator": {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        "verbatim": "Տեսակները՝ անձնանիշ, իրանիշ, հատուկ և հասարակ"
+      },
+      {
+        "locator": {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        "verbatim": "Բաղադրյալ հատուկ անունների ուղղագրությունը "
+      },
+      {
+        "locator": {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        },
+        "verbatim": "Գոյականի թիվը՝ եզակի և հոգնակի: "
+      },
+      {
+        "locator": {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 4
+        },
+        "verbatim": "Գոյականի որոշյալ և անորոշ առումները"
+      },
+      {
+        "locator": {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 5
+        },
+        "verbatim": "Գոյականի հոլովները "
+      },
+      {
+        "locator": {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 6
+        },
+        "verbatim": "Հոլովում-արտաքին, ներքին, այլաձև, զուգաձև "
+      }
+    ],
+    "additionalContent": [
+      {
+        "locator": {
+          "table": 22,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 8
+        },
+        "verbatim": "1․ Հավաքական, անեզական և անհոգնական գոյականներ: "
+      }
+    ],
+    "mandatoryMarker": {
+      "paragraphIndex": 0,
+      "verbatim": "Պարտադիր"
+    },
+    "mandatoryOutcomes": [
+      {
+        "locator": {
+          "table": 22,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        "printedIdentifier": "1․",
+        "verbatim": "1․ Դասակարգի գոյականներն ըստ ոլորտների և կիրառի խոսքում՝ հիմնավորելով և պաշտպանելով սեփական տեսակետը և դիրքորոշումը։",
+        "currentNationalFrameworkReferences": [
+          "Annex2.paragraph10(9)",
+          "Annex2.paragraph10(32)",
+          "Annex2.paragraph10(2)"
+        ],
+        "subjectStandardReferences": [
+          "DOCX.body.table[2].row[19].cell[2]",
+          "DOCX.body.table[2].row[5].cell[2]",
+          "DOCX.body.table[2].row[6].cell[2]"
+        ],
+        "semanticAlignmentLimit": "Domain grouping; viewpoint/justification; appropriate noun use in written/oral production. Selected recognition remains partial."
+      },
+      {
+        "locator": {
+          "table": 22,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        "printedIdentifier": "2․",
+        "verbatim": "2․ Տարբերակի գոյականի ձևափոխություններն ըստ հոլովների և ճիշտ կիրառի հոլովումները, լսի իրեն հետաքրքրող թեմաներ, հայերեն ազատ զրուցի դրանց մասին, կառուցի ընտրված նպատակին, խնդիրներին համապատասխան գրագետ բանավոր և գրավոր խոսք: ",
+        "currentNationalFrameworkReferences": [
+          "Annex2.paragraph10(2)"
+        ],
+        "subjectStandardReferences": [
+          "DOCX.body.table[2].row[20].cell[2]",
+          "DOCX.body.table[2].row[2].cell[2]",
+          "DOCX.body.table[2].row[4].cell[2]",
+          "DOCX.body.table[2].row[6].cell[2]"
+        ],
+        "semanticAlignmentLimit": "Noun case/declension plus explicitly required listening,free topic conversation and appropriate written speech; no listening/oral attainment from text tasks."
+      },
+      {
+        "locator": {
+          "table": 22,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 3
+        },
+        "printedIdentifier": "3․",
+        "verbatim": "3․ Կազմի եզակի թվով դրված համագործածական բառերի հոգնակի թիվը, ներկայացնի հոգնակիում ստացած վերջավորությունները, փոխարինի հոգնակիի կազմության հոմանիշ ձևերն իրարով, ճիշտ կիրառի գրավոր և բանավոր խոսքում: ",
+        "currentNationalFrameworkReferences": [
+          "Annex2.paragraph10(2)"
+        ],
+        "subjectStandardReferences": [
+          "DOCX.body.table[2].row[20].cell[2]",
+          "DOCX.body.table[2].row[6].cell[2]"
+        ],
+        "semanticAlignmentLimit": "Plural transformations/valid alternatives and accurate production. Rule recognition alone does not establish correct use in coherent speech."
+      },
+      {
+        "locator": {
+          "table": 22,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 4
+        },
+        "printedIdentifier": "4․",
+        "verbatim": "4․ Խմբավորի հավաքական և հոգնակի թվով գոյականները, թվարկի նրանց տարբերությունները, բերի օրինակներ:",
+        "currentNationalFrameworkReferences": [
+          "Annex2.paragraph10(9)"
+        ],
+        "subjectStandardReferences": [
+          "DOCX.body.table[2].row[19].cell[2]"
+        ],
+        "semanticAlignmentLimit": "Collective-vs-plural grouping and differences/examples; no unrelated viewpoint,reading or self-organization link added."
+      },
+      {
+        "locator": {
+          "table": 22,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 5
+        },
+        "printedIdentifier": "5․",
+        "verbatim": "5․ Տարբերակի հոդերը և ճիշտ կիրառի խոսքում:",
+        "currentNationalFrameworkReferences": [
+          "Annex2.paragraph10(2)"
+        ],
+        "subjectStandardReferences": [
+          "DOCX.body.table[2].row[20].cell[2]",
+          "DOCX.body.table[2].row[6].cell[2]"
+        ],
+        "semanticAlignmentLimit": "Article/definiteness forms and correct language use; broad speech framework is semantic support,not a full-outcome certificate."
+      }
+    ],
+    "additionalMarker": {
+      "paragraphIndex": 6,
+      "verbatim": "Լրացուցիչ"
+    },
+    "additionalOutcomes": [
+      {
+        "locator": {
+          "table": 22,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 7
+        },
+        "printedIdentifier": "1․",
+        "verbatim": "1․ Համեմատի տարբեր ոճերի տեքստերը՝ առանձնացնելով կիրառված գոյականները, Փոխադրի պարբերություններ, հատվածներ՝ ըստ տրված պահանջի։ ",
+        "currentNationalFrameworkReferences": [
+          "Annex2.paragraph10(1)"
+        ],
+        "subjectStandardReferences": [
+          "DOCX.body.table[2].row[23].cell[2]",
+          "DOCX.body.table[2].row[9].cell[2]",
+          "DOCX.body.table[2].row[19].cell[2]"
+        ],
+        "semanticAlignmentLimit": "Different-style text comparison,noun identification and required paraphrase; not exceptional-number recognition."
+      }
+    ],
+    "suggestedActivities": {
+      "locator": {
+        "table": 22,
+        "row": 9,
+        "cell": 0
+      },
+      "verbatim": "Խաչբառներ կազմել և խաղ քարտեզով: \nԵրևակայությամբ ուղևորվել տարբեր երկրներ, ստեղծած պատմությունից դուրս բերել աշխարհագրական անվանումների գրության օրինաչափությունները: \nՀաղորդել հետաքրքիր տեղեկություններ նշանավոր մարդկանց մասին, գտնել և ցույց տալ բաղադրյալ հատուկ անունների գրության օրինաչափությունները տրված տեքստում:\nԿազմել բաղադրյալ հատուկ անուններ ընդգրկող վիկտորինաներ, ցույց տալ գրության օրինաչափությունները:\nՏրված տեքստում եզակի թվով բառերը վերածել հոգնակիի և վերաշարադրել տեքստը:\nԲացահայտել անեզական և անհոգնական գոյականների գործածության ոլորտները, կազմել իրադրական խոսք: \nՔերականորեն վերլուծել տարբեր տեքստեր: \nԳրել երկխոսություն, պատմություն տրված կամ ինքնուրույնաբար ընտրած թեմայով:\nՍտեղծել շարադրանք՝ կիրառելով տարբեր ոլորտներ ներկայացնող գոյականներ:\nԳտնել, բացատրել հոլովական զուգաձևությունները՝ ցույց տալով դրանց կիրառության ոլորտները:\nԳտնել թեմային համապատասխան ասույթներ, առած-ասացվածքներ, դրանք կիրառել խոսքի մեջ:\nՓոխադրել տեքստեր՝ ընդգծելով գոյականները: \nԵրկխոսություն վարել որևէ թեմայով, վերաբերմունք դրսևորել իրադրության, անհատի նկատմամբ:\nԴերախաղ (մնջախաղ)՝ «Խանութում գնումներ կատարելիս»:\n15․ Կազմել խոսք՝ կիրառելով տարբեր հոլովումների ենթարկվող բառեր:",
+      "status": "Suggested forms, not extra mandatory outcomes."
+    },
+    "crosscuttingConcepts": {
+      "locator": {
+        "table": 22,
+        "row": 9,
+        "cell": 1
+      },
+      "verbatim": "Օրինաչափություն \nԳոյականի հոգնակի թվի ձևավորման օրինաչափությունները:\n\nԿառուցվածք և գործառույթ\nԲառը՝ որպես կառուցվածք: Նրա գործառույթը խոսքում:\n\nԿայունություն և փոփոխություն\nՀոլովական և հոգնակիակերտ վերջավորությունների կայունությունն ու ներքին փոփոխությունների հնարավորությունը:\n \n"
+    },
+    "interdisciplinaryLinks": {
+      "locator": {
+        "table": 23,
+        "row": 1,
+        "cell": 0
+      },
+      "verbatim": "Պատմություն, աշխարհագրություն: Աշխարհագրական, պատմական անվանումների ճիշտ գործածում, ոլորտային բառերով խոսքի կազմում, պատմական և աշխարհագրական իրողություններն արտահայտող բառերի դուրսգրում, խաչբառների և այլ խաղերի հորինում՝ բառերի բացատրությունը յուրացնելու նպատակով։\nԳրականություն, արվեստ: Գրողների, այլ նշանավոր անձանց, նրանց ստեղծագործությունների անվանումների ճանաչում և անսխալ գործածում, դրանց հոմանիշների ու հականիշների կազմում, պատմության պատկերազարդում և ներկայացում» \nՀասարակագիտություն: Արվեստ: Անհատի, նրա իրավունքների ու պարտականությունների, նախասիրությունների ճիշտ հոլովաձևերով և թվով ներկայացում, հարցերի առաջադրում կոնկրետ թեմաների շուրջ, հարցազրույցների վարում։",
+      "continuationTable": true
+    },
+    "printedNationalHReferences": null,
+    "printedOutcomeCodes": null,
+    "identifierConvention": "Unlike Theme1, Theme2 prints1․–5․/1․. Preserve these theme-local numbers; internal locator IDs are not official global codes.",
+    "nextTopicBoundary": {
+      "locator": {
+        "table": 24,
+        "row": 1,
+        "cell": 0
+      },
+      "themeNumber": 3,
+      "verbatim": "ԱԾԱԿԱՆ ԱՆՈՒՆ",
+      "textbookPrintedPage": 55
+    }
+  },
+  "freshCurrentness": {
+    "passed": true,
+    "checkedAt": "2026-12-03T13:54:17.204505+00:00",
+    "sources": [
+      {
+        "source": "programme",
+        "url": "https://www.arlis.am/hy/acts/229509",
+        "finalUrl": "https://www.arlis.am/hy/acts/229509",
+        "sha256": "ff1f7ad2dd331dd3b803957ac5cc5e8442880c81a047062904961aea3604c552",
+        "bytes": 48831,
+        "currentAnnexHashLinked": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+        "retainedAnnexRehashed": true,
+        "activeTextPresent": true
+      },
+      {
+        "source": "subjectStandard",
+        "url": "https://www.arlis.am/hy/acts/176068/latest",
+        "finalUrl": "https://www.arlis.am/hy/acts/176068/latest",
+        "sha256": "f9dbab4fbe36cc45c0519f30c7af59af40892f7ef75a3355e9e8476a5a6e7d16",
+        "bytes": 49103,
+        "currentAnnexHashLinked": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+        "retainedAnnexRehashed": true,
+        "activeTextPresent": true
+      },
+      {
+        "source": "nationalFramework",
+        "url": "https://www.arlis.am/hy/acts/225446/latest",
+        "finalUrl": "https://www.arlis.am/hy/acts/225446/latest",
+        "sha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+        "bytes": 191079,
+        "currentAnnexHashLinked": null,
+        "retainedAnnexRehashed": false,
+        "activeTextPresent": true
+      }
+    ],
+    "method": "Fresh official latest/consolidatedHTML; unchanged officialDOCX link contenthash plus retained actualDOCX bytehash; no redundant8/4MBdownload."
+  },
+  "sourceMapSha256": "40ac2b84a685ee94584d75715ad4446ac35a20ff1720e425a6dcff31102bac87"
+}
