@@ -1,0 +1,441 @@
+{
+  "schemaVersion": "haiedu-armenian7-publication-preparation-evidence-v1",
+  "date": "2026-12-03",
+  "timezone": "Asia/Yerevan",
+  "sourceRuntimeCommit": "10d05cc8d6c475863744bda26d2d24808cbbb0a2",
+  "retainedIntegrationSourceCommit": "503f5fca3adee3c09674154a5c01f96d7ac34a6d",
+  "status": "publication_packet_prepared_and_technically_reviewed_no_publication_approval",
+  "manifestSha256": "5fa6abf0fb5016fa9f75041bbfbe7e5a9a82b2f1200bca8dccb2c194b28a75d5",
+  "counts": {
+    "questions": 28,
+    "singleChoice": 27,
+    "typedFields": 1,
+    "choiceCases": 81,
+    "practiceQuestions": 22,
+    "startingQuestions": 6,
+    "startingForms": 1,
+    "questionsPerForm": 6,
+    "guides": 6,
+    "optionalTeacherTaskDefinitions": 2,
+    "editorialComponents": 6,
+    "mandatoryProgrammeParagraphs": 3,
+    "additionalProgrammeParagraphs": 1,
+    "authoredStaticAssets": 0
+  },
+  "currentProduction": {
+    "capturedAt": "2026-12-03T09:18:55.027193+00:00",
+    "applicationTables": 152,
+    "learnerSessions": 37,
+    "learnerAnswers": 332,
+    "registeredArmenianSubjectOrBank": false,
+    "comparedSkillMetadata": 189,
+    "comparedOutcomeMetadata": 141,
+    "directMappingLinks": 211,
+    "reconciledMappingLinks": 257,
+    "allEarlierMappingMetadataUnchanged": true,
+    "existingReleasesPinned": 19,
+    "wholeCorpusSqlFingerprints": 5,
+    "wholeCorpusSqlFingerprintVerifiedAt": "2026-12-03T09:38:30.699456+00:00",
+    "protectedQuestionKeysOrLearnerRowsExported": false
+  },
+  "currentSourceVerification": {
+    "currentOfficialHtmlSnapshotsExactlyUnchanged": 3,
+    "programmeAndStandardAppendixLinksUnchanged": 2,
+    "retainedActualAppendixBytesRehashed": true,
+    "freshAppendixBytesDownloaded": 0,
+    "sourceOutcomeQuotesUnchanged": 4,
+    "functionsVerified": 15,
+    "freshFunctionSourceReads": 3,
+    "qualifiedImmutableBundleReadbacksReused": 12,
+    "uniqueDeployedSourceFilesMatch": 44,
+    "newRuntimeDeploymentsNeeded": 0,
+    "typedSqlBodiesAndExecutionAttributesMatch": 5,
+    "qaApprovalSqlHelperHashesUnchanged": 3,
+    "publicAddressesSourceMetadataVerified": 3,
+    "sourceCommit": "10d05cc8d6c475863744bda26d2d24808cbbb0a2",
+    "browserBuildId": "25e7306bf9d71afea2307d2e7a50a614748887c3fc148639bd468af11ac7690c",
+    "browserBuildOrReportingRegistrationNeeded": false,
+    "actualSignedInProductionQa": "not run"
+  },
+  "localProductionCorrespondence": {
+    "unchangedQuestionVersions": 28,
+    "unchangedGuides": 6,
+    "unchangedPrivateTeacherTemplates": 2,
+    "unchangedIds": true,
+    "unchangedPoliciesAndModelBody": true,
+    "enumeratedCurriculumTableProvenanceDeltaPaths": [
+      "/curriculum_reconciliation_runs/0/notes",
+      "/curriculum_reconciliation_runs/0/source_snapshot/compilationMode",
+      "/curriculum_reconciliation_runs/0/source_snapshot/localOnly",
+      "/curriculum_reconciliation_runs/0/source_snapshot/productionPreflightSha256",
+      "/curriculum_releases/0/notes",
+      "/curriculum_releases/0/source_snapshot/compilationMode",
+      "/curriculum_releases/0/source_snapshot/localOnly",
+      "/curriculum_releases/0/source_snapshot/productionPreflightSha256",
+      "/subject_program_source_bindings/0/notes"
+    ],
+    "enumeratedConfigurationProvenanceDeltaPaths": [
+      "/authority/ownerLocalAcceptanceSha256",
+      "/authority/ownerPublicationAcceptance",
+      "/authority/scope",
+      "/localOnly",
+      "/preparationMode",
+      "/proposalSha256",
+      "/runtimeReference/actualRuntimeFingerprint",
+      "/runtimeReference/currentRuntimeManifest",
+      "/runtimeReference/deployedSourceCommit",
+      "/runtimeReference/freshProductionEquivalenceClaimed",
+      "/runtimeReference/localSourceContractsMatched",
+      "/runtimeReference/scope",
+      "/runtimeReference/sourceCommit",
+      "/runtimeReference/sqlGradingVerified",
+      "/runtimeReference/verifiedAt",
+      "/tables/learning_model_configurations/0/deployment_manifest/authority/ownerLocalAcceptanceSha256",
+      "/tables/learning_model_configurations/0/deployment_manifest/authority/ownerPublicationAcceptance",
+      "/tables/learning_model_configurations/0/deployment_manifest/authority/scope",
+      "/tables/learning_model_configurations/0/deployment_manifest/localOnly",
+      "/tables/learning_model_configurations/0/deployment_manifest/publicationPreparation",
+      "/tables/learning_model_configurations/0/notes",
+      "/tables/learning_model_runtime_bindings/0/notes"
+    ],
+    "sixGuideFingerprintEncoderMatchesActualLocalSql": true,
+    "firstInsertApprovedModelAfterAcceptance": "Administrative receipt/provenance only; no immutable candidate promotion or model-body change.",
+    "actualNewProductionFingerprintAndQaPass": "pending after specifically approved inactive import"
+  },
+  "offlineVerification": {
+    "passed": true,
+    "technicalReviewer": "Codex root; helper authored by another automated agent; no human SME or independent content-author claim",
+    "manifestSha256": "5fa6abf0fb5016fa9f75041bbfbe7e5a9a82b2f1200bca8dccb2c194b28a75d5",
+    "sqlFiles": 10,
+    "mutatingFiles": 7,
+    "sqlAndPlpgsqlChecks": [
+      {
+        "name": "001-curriculum-skeleton",
+        "sqlAndPlpgsqlParse": true,
+        "mutating": true,
+        "fivePinnedCorpusGuards": true
+      },
+      {
+        "name": "010-items-01",
+        "sqlAndPlpgsqlParse": true,
+        "mutating": true,
+        "fivePinnedCorpusGuards": true
+      },
+      {
+        "name": "010-items-02",
+        "sqlAndPlpgsqlParse": true,
+        "mutating": true,
+        "fivePinnedCorpusGuards": true
+      },
+      {
+        "name": "010-items-03",
+        "sqlAndPlpgsqlParse": true,
+        "mutating": true,
+        "fivePinnedCorpusGuards": true
+      },
+      {
+        "name": "011-starting-check-01",
+        "sqlAndPlpgsqlParse": true,
+        "mutating": true,
+        "fivePinnedCorpusGuards": true
+      },
+      {
+        "name": "020-guides",
+        "sqlAndPlpgsqlParse": true,
+        "mutating": true,
+        "fivePinnedCorpusGuards": true
+      },
+      {
+        "name": "025-exact-draft-check",
+        "sqlAndPlpgsqlParse": true,
+        "mutating": false,
+        "fivePinnedCorpusGuards": true
+      },
+      {
+        "name": "030-configuration-import",
+        "sqlAndPlpgsqlParse": true,
+        "mutating": true,
+        "fivePinnedCorpusGuards": true
+      },
+      {
+        "name": "040-inactive-readback",
+        "sqlAndPlpgsqlParse": true,
+        "mutating": false,
+        "fivePinnedCorpusGuards": true
+      },
+      {
+        "name": "051-current-fingerprint-proof",
+        "sqlAndPlpgsqlParse": true,
+        "mutating": false,
+        "fivePinnedCorpusGuards": true
+      }
+    ],
+    "negativeControls": [
+      {
+        "case": "no_owner_receipt",
+        "refused": true,
+        "exitCode": 1,
+        "executableSqlCreated": false
+      },
+      {
+        "case": "false_owner_receipt",
+        "refused": true,
+        "exitCode": 1,
+        "executableSqlCreated": false
+      }
+    ],
+    "explicitUtcSerialization": true,
+    "fiveActualSqlCorpusHashesMatchComparedSnapshot": true,
+    "newArmenianIdsExcludedOnlyAfterTheirOwnAppend": true,
+    "noQuestionGuidePolicyModelBodyChange": true,
+    "actualCurrentProductionQaPassed": false,
+    "productionWrites": false,
+    "noPushPrOrHostedActions": true
+  },
+  "sqlFiles": [
+    {
+      "name": "001-curriculum-skeleton",
+      "sha256": "f78a70771d145636ddd37cfa1be79576911122c7144037346df77981f03d6818",
+      "mutating": true,
+      "reviewOnly": true,
+      "executed": false
+    },
+    {
+      "name": "010-items-01",
+      "sha256": "d963a5c72146daaffced0930a7a9a9f71762d0d94bd59e1a59060cffe9d1edcc",
+      "mutating": true,
+      "reviewOnly": true,
+      "executed": false
+    },
+    {
+      "name": "010-items-02",
+      "sha256": "f58c31b994fb19a583ba59890519f769df4f32cfa330d86d7c9366aa53685189",
+      "mutating": true,
+      "reviewOnly": true,
+      "executed": false
+    },
+    {
+      "name": "010-items-03",
+      "sha256": "1809eaa0705b73ce238b358671fbaa8d4cab7e117ba700b2f5e50c5eb332b0af",
+      "mutating": true,
+      "reviewOnly": true,
+      "executed": false
+    },
+    {
+      "name": "011-starting-check-01",
+      "sha256": "de88e56ca270c98c1009c44bf2024e1d14761afd15958756c84d922fd49d14e1",
+      "mutating": true,
+      "reviewOnly": true,
+      "executed": false
+    },
+    {
+      "name": "020-guides",
+      "sha256": "de3a709697522f048d26fd5d31b913094975f6932db5a02f6e72b5a74d5b19b0",
+      "mutating": true,
+      "reviewOnly": true,
+      "executed": false
+    },
+    {
+      "name": "025-exact-draft-check",
+      "sha256": "ae0b164d84992070032e26083621178dd4e1f4d17174075bbb0d19ab8352aec4",
+      "mutating": false,
+      "reviewOnly": true,
+      "executed": false
+    },
+    {
+      "name": "030-configuration-import",
+      "sha256": "65f7b34f852b7398c25a336624259a37cc4716bb0a4bce6171de840e1348ae46",
+      "mutating": true,
+      "reviewOnly": true,
+      "executed": false
+    },
+    {
+      "name": "040-inactive-readback",
+      "sha256": "5096a6c3492b8fe7805d8891dea8e902ad636310da3d514cf5008dda91b65ca4",
+      "mutating": false,
+      "reviewOnly": true,
+      "executed": false
+    },
+    {
+      "name": "051-current-fingerprint-proof",
+      "sha256": "714076ab1e63acb6e4363a788ce55f84f42ca530b24c1f191cf1ea9113e99998",
+      "mutating": false,
+      "reviewOnly": true,
+      "executed": false
+    }
+  ],
+  "preservation": {
+    "applicationTables": 152,
+    "allExistingReleases": [
+      {
+        "id": "05cb99d3-eb1e-5057-bfd7-909c65b38d7d",
+        "release_key": "algebra7_chapter05_candidate_v1",
+        "subject_program_id": "6a0103b3-2eb9-5e89-8aaa-fd60469e7d37",
+        "status": "pilot"
+      },
+      {
+        "id": "0d655856-11a6-58bd-8642-26deeada25ef",
+        "release_key": "algebra7_chapter04_candidate_v1",
+        "subject_program_id": "6a0103b3-2eb9-5e89-8aaa-fd60469e7d37",
+        "status": "pilot"
+      },
+      {
+        "id": "0f2274fa-70ad-583d-a441-4adb68434781",
+        "release_key": "english7_u04_nonaudio_pilot_v1",
+        "subject_program_id": "a88ac34c-3b29-5c9d-a5c4-95339b71c067",
+        "status": "pilot"
+      },
+      {
+        "id": "18eb78e8-79f7-5307-bef2-38c4baa1d809",
+        "release_key": "physics7_u04_2026_08_14_pilot_r4",
+        "subject_program_id": "258955e9-30e7-43ef-95c5-324a53143270",
+        "status": "pilot"
+      },
+      {
+        "id": "44e5e99a-43bc-5937-8793-b2c614e38700",
+        "release_key": "physics7_u06_2026_08_14_pilot_r6",
+        "subject_program_id": "258955e9-30e7-43ef-95c5-324a53143270",
+        "status": "pilot"
+      },
+      {
+        "id": "550c022d-c80d-53cc-bd07-b9cf7209c1bd",
+        "release_key": "english7_u05_nonaudio_pilot_v1",
+        "subject_program_id": "a88ac34c-3b29-5c9d-a5c4-95339b71c067",
+        "status": "pilot"
+      },
+      {
+        "id": "633ef1f7-080b-5500-9be0-9a53dadfcbf4",
+        "release_key": "english7_u02_review_r1",
+        "subject_program_id": "a88ac34c-3b29-5c9d-a5c4-95339b71c067",
+        "status": "pilot"
+      },
+      {
+        "id": "694b9fcc-c637-566e-8af7-2932baf32c78",
+        "release_key": "algebra7_chapter06_candidate_v1",
+        "subject_program_id": "6a0103b3-2eb9-5e89-8aaa-fd60469e7d37",
+        "status": "pilot"
+      },
+      {
+        "id": "6cd45dec-9a53-5c3f-a7f3-77e5e12cdc7e",
+        "release_key": "algebra7_chapter03_candidate_v1",
+        "subject_program_id": "6a0103b3-2eb9-5e89-8aaa-fd60469e7d37",
+        "status": "pilot"
+      },
+      {
+        "id": "80bbe575-ad49-4a7f-881a-e55726b1eaeb",
+        "release_key": "physics7_u01_2026_08_14_pilot_r1",
+        "subject_program_id": "258955e9-30e7-43ef-95c5-324a53143270",
+        "status": "pilot"
+      },
+      {
+        "id": "91e7c736-c544-527c-9957-54f220b8bf74",
+        "release_key": "english7_u06_nonaudio_candidate_v1",
+        "subject_program_id": "a88ac34c-3b29-5c9d-a5c4-95339b71c067",
+        "status": "pilot"
+      },
+      {
+        "id": "9f93b58d-e1a2-49ba-ba96-89e76c697884",
+        "release_key": "physics7_u01_legacy_pre_11k",
+        "subject_program_id": "258955e9-30e7-43ef-95c5-324a53143270",
+        "status": "legacy"
+      },
+      {
+        "id": "a2d0c2da-c04f-5900-a45d-dd325fe24324",
+        "release_key": "physics7_u05_2026_08_14_pilot_r5",
+        "subject_program_id": "258955e9-30e7-43ef-95c5-324a53143270",
+        "status": "pilot"
+      },
+      {
+        "id": "a46a5e6f-dc26-5551-8439-856cbccd2de3",
+        "release_key": "algebra7_chapter02_candidate_v1",
+        "subject_program_id": "6a0103b3-2eb9-5e89-8aaa-fd60469e7d37",
+        "status": "pilot"
+      },
+      {
+        "id": "b626705a-a355-5937-b20b-38550dc5b0fe",
+        "release_key": "physics7_u03_2026_08_14_pilot_r3",
+        "subject_program_id": "258955e9-30e7-43ef-95c5-324a53143270",
+        "status": "pilot"
+      },
+      {
+        "id": "b83dc4a4-f5c2-486a-82a6-d7489e7e6407",
+        "release_key": "physics7_u02_2026_08_14_pilot_r2",
+        "subject_program_id": "258955e9-30e7-43ef-95c5-324a53143270",
+        "status": "pilot"
+      },
+      {
+        "id": "e17ab807-a531-5099-aeb7-d10206c26de4",
+        "release_key": "english7_u03_review_r1",
+        "subject_program_id": "a88ac34c-3b29-5c9d-a5c4-95339b71c067",
+        "status": "pilot"
+      },
+      {
+        "id": "e40991ee-ca0b-5666-a9f2-a3453de8fccb",
+        "release_key": "english7_u01_review_r1",
+        "subject_program_id": "a88ac34c-3b29-5c9d-a5c4-95339b71c067",
+        "status": "pilot"
+      },
+      {
+        "id": "f4820e1d-db8e-56d5-896d-954edf14a3f4",
+        "release_key": "algebra7_chapter01_candidate_v1",
+        "subject_program_id": "6a0103b3-2eb9-5e89-8aaa-fd60469e7d37",
+        "status": "pilot"
+      }
+    ],
+    "existingLearnerSessions": 37,
+    "existingLearnerAnswers": 332,
+    "learnerReset": false,
+    "newRuntimeBuilds": 0,
+    "schemaChanges": 0,
+    "browserChanges": 0,
+    "teacherAssignmentsCreated": 0
+  },
+  "recordsNotCreated": [
+    "real account",
+    "class",
+    "teacher subject grant",
+    "enrollment",
+    "teacher task",
+    "learner session",
+    "learner response",
+    "content approval",
+    "QA result",
+    "production owner receipt"
+  ],
+  "sourceAndCi": {
+    "pushed": false,
+    "prOpened": false,
+    "hostedActionsStarted": false,
+    "merged": false,
+    "deployed": false,
+    "qaDependencyGuard": "passed",
+    "affectedProductionQa": "none",
+    "scopeAudit": "No shared/browser/fixture/selector change or fixed global-subject catalogue cardinality dependency found in the relevant active acceptance scripts; existing assigned programmes/class data stay unchanged.",
+    "productionBrowserQa": "not run (paused by owner)"
+  },
+  "visibility": "Publication exposes this registered subject/programme for authorized school/class use; it creates no teacher authorization or enrollment. Existing accounts see it only through their authorized class context.",
+  "publicationDecisionPending": "Accept this exact28-version bank,6guides,2private feedback document-task templates and unchanged learning-only model/policies; authorize bounded MVP manual-review waiver, human specialist/exposure and recording deferrals, then normal reviewed source delivery and guarded production content publication.",
+  "humanSpecialistOrExposureApproval": false,
+  "independentContentAuthorOrHumanSmeReviewClaimed": false,
+  "ownerUsabilityAcceptance": "not given",
+  "privateEvidenceHashes": {
+    "bounded-review-manifest.json": "8f5f92d8fda043f1683d495f2b6b8aff28c4cfcd2f4a24224eaa9e930b7f02ff",
+    "curriculum/registration.json": "5a365c1cb725e5c8cc9afac7f042bfce32ddf94091956e17b82e73d7a1c544d3",
+    "configuration-proposal.json": "586fbbbde9fe7eeb730d9eff1e00532ad4c68d2d928312e3cc5cf84cfa761e88",
+    "fingerprint-private-packet.json": "683eb27ec075b7d4ab36a6120c7e109cbb2b2d0dc6a4269c389ada160f719001",
+    "local-production-equivalence.json": "83696843d99eb36326753869a13cc0c52e859da93f95376c5e31bb3cd3f0beff",
+    "compiler-preparation-review.json": "e9531b670b6a62fd8d1e3b78248ce99d48adb08831b29567b6c1e3ba0d2b286b",
+    "publication-plan.json": "c99712dcae7504454f818e005ff3f4494756f0c106d75c59f69139a8a3a161db",
+    "draft-qa-plan.json": "662d9f5632f1141d6924c6efd0784d700a8b5589ac9ee1c671cffba255be6ad5",
+    "production/preflight.json": "07a0c5db0eb25b7c91c15e77a2de67135bfd7d4ef4e67cdccdab6ca87a4c5180",
+    "production/preflight-readback.json": "6da6533c26916a0618b838a040074c62583247c0d088b3acbbdbbd9d24c97dfe",
+    "production/edge-source-verification.json": "380cc5047e08abffe6cbd579b2f9d0634bf05b0854e9ac6781634e705482a73e",
+    "production/sql-source-verification.json": "33466a28d727bd9cfdfc8bfc9248c68bcb65bb55fc930f87c22101b4ecf901eb",
+    "production/public-browser-source-proof.json": "ec2b0afd81b907759ac20616c7fc90c86207313c64dd302e9ec71e4b6e24a8a9",
+    "production/bank-mapping-fingerprints.json": "faa95bed23228a848efe3ee3bc5e7b12abf22defa7484c78f11d83d48e4452b0",
+    "production/root-offline-package-review.json": "4f28a64b758c8b13d20225c0b4aabfa57e5e9c4f986b8a31355261650032f74e",
+    "current-bank-proof.json": "e84261e9335b507320a8d5f3d8688fde907881ffd181688dd81d2d5a0742507a",
+    "source-currency/source-currency.json": "8f152a92cb9cff297328f1eb6d73715e2e673997969c0d33ea46f8f645bd57eb"
+  },
+  "boundary": "Read-only current metadata/source checks and offline preparation only. Retained actual local integration is not fresh production acceptance. All seven mutation files unconditionally refuse by default. No schema/Edge/browser changes or learner reset."
+}

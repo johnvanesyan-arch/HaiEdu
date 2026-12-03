@@ -47,4 +47,6 @@ The owned containers and network were removed, and independent readback confirms
 
 ## Next boundary
 
-The accepted learning-only setup and local integration are complete. Publication still needs its own concrete production-intent packet: current catalogue/source/runtime checks, a refreshed applicable-bank guard, exact production row/readback/preservation guards, current-version QA/approval steps and a specific publication decision. The local-only SQL is not a production installer and its session marker must not be set on production. This rehearsal grants no production write or source-publication approval. Notion should be synchronized to the eventual merged source record, not presented as a merged release now.
+The subsequent [publication packet](armenian-7-unit-01-publication-review-20261203.md) is now prepared and technically reviewed; publication itself remains unapproved.
+
+The accepted learning-only setup and local integration are complete. The separate packet now supplies current catalogue/source/runtime checks, refreshed applicable-bank and preservation guards, and the proposed QA/approval sequence. Specific publication acceptance and actual production import, current-version QA, approval and activation remain pending. The local-only SQL is not a production installer and its session marker must not be set on production. This rehearsal grants no production write or source-publication approval. Notion should be synchronized to the eventual merged source record, not presented as a merged release now.
