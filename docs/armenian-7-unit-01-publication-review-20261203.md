@@ -1,4 +1,6 @@
-# Armenian Language 7 Unit 1 — publication packet
+# Armenian Language 7 Unit 1 — publication packet (historical prepublication checkpoint)
+
+The accepted packet has since been [published and independently read back](armenian-7-unit-01-publication-20261203.md). The checkpoint below records preparation and acceptance before execution.
 
 3 December 2026, Asia/Yerevan. **The owner accepted the exact reviewed publication packet, bounded MVP manual-review waiver and independent-specialist/exposure deferral. Guarded execution is pending; the unit is not live.** [Exact bounded manifest](content/armenian-7-unit-01-publication-manifest-20261203.json) · [Preparation evidence](evidence/armenian-7-unit-01-publication-preparation-20261203.json) · [Passed local learner–teacher check](armenian-7-unit-01-integration-20261203.md) · [Textbook/current-source map](content/armenian-7-unit-01-source-map-20261203.json).
 

@@ -47,6 +47,6 @@ The owned containers and network were removed, and independent readback confirms
 
 ## Next boundary
 
-The subsequent [publication packet](armenian-7-unit-01-publication-review-20261203.md) is now prepared and technically reviewed; publication itself remains unapproved.
+The subsequent exact [publication](armenian-7-unit-01-publication-20261203.md) is complete and independently read back. The local evidence and original rehearsal boundary below are historical.
 
 The accepted learning-only setup and local integration are complete. The separate packet now supplies current catalogue/source/runtime checks, refreshed applicable-bank and preservation guards, and the proposed QA/approval sequence. Specific publication acceptance and actual production import, current-version QA, approval and activation remain pending. The local-only SQL is not a production installer and its session marker must not be set on production. This rehearsal grants no production write or source-publication approval. Notion should be synchronized to the eventual merged source record, not presented as a merged release now.
