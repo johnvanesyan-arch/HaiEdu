@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit2-preparation-evidence-v1",
+  "date": "2026-12-03",
+  "unit": "ARM7-U02",
+  "status": "prepared_and_locally_verified_not_published",
+  "sourceCommitChecked": "fce74e35b3a6ff0687510806dbf957caa1abc51b",
+  "reviewManifestSha256": "73db250ae8faec7945111bd9376883ffb6283cc2e635ec844f363418d7ff0230",
+  "sourceMapFileSha256": "799334818e31ee70d61a77a005bcddf8d6f763c0ecddffca59bcc128019e849c",
+  "counts": {
+    "questions": 69,
+    "startingSnapshot": 10,
+    "practice": 59,
+    "singleChoice": 63,
+    "typedFields": 6,
+    "guides": 10,
+    "privateFeedbackTeacherTemplates": 2,
+    "editorialComponents": 10
+  },
+  "contentReview": {
+    "actualCurrentOfficialSources": 3,
+    "mandatoryOutcomes": 5,
+    "additionalOutcomes": 1,
+    "textbookPrintedPages": [
+      15,
+      54
+    ],
+    "literalTeachingBlocks": 8,
+    "editorialComponents": 10,
+    "promptFirstSolutions": 69,
+    "typedVariantSets": 6,
+    "targetedPromptCorrections": 8,
+    "preFreezeAmbiguityResolved": true,
+    "targetedMaterialRefinements": 4,
+    "priorImmutableVersionsCompared": 28,
+    "withinBatchPairs": 2346,
+    "priorBankPairs": 1932,
+    "wholeOutcomeOrHumanSmeQualification": false
+  },
+  "actualLocalChecks": {
+    "questionQaPasses": 69,
+    "singleChoiceCases": 189,
+    "typedSqlCases": 57,
+    "guideSqlQaPasses": 10,
+    "startingAnswers": 10,
+    "startingCorrect": 0,
+    "startingCompletionOpensLearning": true,
+    "practiceAnswers": 3,
+    "typedPracticeAnswers": 1,
+    "helpRequestsRecorded": 1,
+    "guides": 10,
+    "teacherAnswersVisible": 13,
+    "nativeChromiumActualBackend": true,
+    "nativeGuideWidthTextCases": [
+      [
+        1280,
+        100
+      ],
+      [
+        390,
+        200
+      ]
+    ],
+    "savedPendingQuestion": 4,
+    "savedSessionPlanned": 8,
+    "twoArmenianUnitContexts": true,
+    "unit1SelectedProgressAndTeacherDetailExact": true,
+    "preexistingLocalApplicationTables": 152,
+    "wrongSubjectForeignSchoolAndSessionRefused": true,
+    "ownedStackCleanupIndependentlyChecked": true
+  },
+  "sourceReuse": {
+    "currentFunctions": 15,
+    "currentSourceFiles": 44,
+    "localUnchangedServices": 39,
+    "newRuntimeDeploymentRequired": false,
+    "broadUnchangedJourneysRerun": false
+  },
+  "privateArtifactSha256": {
+    "content-check.json": "d42e418b198824c0a407cf475c2bf400572ed59c0587fd096eeeee1ff1d624cb",
+    "prompt-first-key-comparison.json": "c6a0a8fcbf2e2c2f5a846234978bb15fa83ce0e927a67f914541308762c581b9",
+    "source-review/prompt-first-solutions.json": "538419917d755f6f6d8059afb96b23b63e02cdb2243099a840b2319adefeb1a1",
+    "source-review/prompt-first-wording-followup.json": "9fbe39abd16f0ea6534f680d97a7d05d2f35b1dad4abeb9664cc9fc674f8e88f",
+    "source-review/material-final-followup.json": "c8f1ccc6625571d198e272ae1ebb027fe2e9e49f299645627f6fcc176f600c63",
+    "source-review/fresh-currentness.json": "52d38058017071f27324d35e7cdbaeb6bbd6b0c97ed95fa2f7426994972d201e",
+    "previous-bank-currentness.json": "37a6010a2645c09262977dbe7cfdcfcb8e8fbd218537412da1c37df5a73a9d3d",
+    "runtime-currentness.json": "48853b621fd33bf65833a90437dcd09daf1e8391365ba2f08d76a1b85d12e4b0",
+    "integration/qa-input.json": "803e43d02ff190d42c66b6ee1414d3dd678be3bc8e3b1e58ca702be30e91afeb",
+    "integration/qa-results.json": "602dd0463f1003057dcb173582f2e20d866fdb2ce24f9c24a25790da85271608",
+    "integration/journey-result.json": "f79458b908893ee3d3515572da0b0481a6ac3657696f485b85767ce9f18a47a9",
+    "integration/reference-journey-result.json": "14cf86bfcee3164e0a0fb3e1d2c6c1e501c138a819697d22e1fee54143d1b00e",
+    "integration/actual-browser-result.json": "1ef8ec11b390b5c8f5ec69193d24e673c3fb1c4c596d4437ad028bdeea98cbfb",
+    "integration/sql-typed-controls.json": "d5f78c94ff497f3784876b83edbc1e99f1709e2697c781fae45920f00e5bdcd9",
+    "integration/sql-verification.json": "e3a49bc56451d18607b7565131de304f98a4f0f300c5cc0a91836a575387b758",
+    "integration/local-guard-refusal.json": "e00f2839d48e597808cd28ae52810dd2058bec7983db1211a27e5869b62c84b8",
+    "integration/default-compiler-refusal.json": "71ecd3aea73fed5b3dfe69f7e759bdbe05b9ce137ec7ef3756a6cde9339ff50f",
+    "integration/source-reuse-proof.json": "4c61bb0bdf8dfc5430639168d993e6cfb9107d6994b778b6480b9a9d556ad94a",
+    "integration/owned-cleanup-independent.json": "491ca67e386c324bd36e4a25d119502caa821d05aa94f425fe145e3e727c1914"
+  },
+  "boundaries": {
+    "users": "Fictional owned-local Auth accounts; no production sign-in.",
+    "bank": "Raw bank/keys and actual local activity stay outside Git.",
+    "preservation": "152-table proof is owned local; only fictional learner coordination generations may advance. No previous session/answer edits.",
+    "productionQa": "not run (paused by owner)",
+    "affectedProductionQa": "none",
+    "hostedCiRun": false,
+    "productionWrites": false,
+    "publicationApproved": false,
+    "humanSmeApproved": false,
+    "sourcePushOrMergePerformed": false,
+    "recordings": "deferred"
+  },
+  "evidenceSha256": "d14a9f847989fb67f3988b58839e4ad6d665414931c3ccd5ce9f8d93f2f665fd"
+}
