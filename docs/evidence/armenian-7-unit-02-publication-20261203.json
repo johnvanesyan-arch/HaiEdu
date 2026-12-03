@@ -1,0 +1,226 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit2-publication-evidence-v1",
+  "date": "2026-12-03",
+  "timezone": "Asia/Yerevan",
+  "status": "published_learning_only_pilot",
+  "generatedAtUtc": "2026-12-03T16:24:58.885051+00:00",
+  "manifestSha256": "73db250ae8faec7945111bd9376883ffb6283cc2e635ec844f363418d7ff0230",
+  "sourcePr": 572,
+  "sourceCommit": "c77c8dce29c1f65c9037c77f13844b7e154e4d19",
+  "publication": {
+    "capturedAt": "2026-12-03T16:24:42.553933+00:00",
+    "subject": "armenian",
+    "releaseStatus": "pilot",
+    "approvedVersions": 69,
+    "currentQaVersions": 69,
+    "contentReviews": 69,
+    "guides": 10,
+    "startingForms": 1,
+    "questionsPerForm": 10,
+    "practiceItems": 59,
+    "templateHelpPublishedAtVersion2": 59,
+    "derivedDraftSnapshots": 59,
+    "derivedPublishedSnapshots": 59,
+    "configuredModes": [
+      "diagnostic",
+      "practice"
+    ],
+    "MasteryReviewBindings": 0,
+    "newLearnerSessions": 0,
+    "humanSpecialistReview": "pending",
+    "teacherTasksCreatedByPublication": 0,
+    "applicationTables": 152,
+    "learnerSessions": 37,
+    "learnerAnswers": 332
+  },
+  "learningContract": {
+    "editorialComponents": 10,
+    "startingCompletionOpensLearningAtAnyScore": true,
+    "practiceMaximum": 8,
+    "privateUnassignedFeedbackTemplates": 2,
+    "publishedTeacherTasks": 0,
+    "MasteryReviewConfigured": false,
+    "schoolMarkConversion": false,
+    "recordings": "deferred",
+    "independentUnseenEquivalentEvidenceClaimed": false,
+    "fullOfficialOutcomeAttainmentClaimed": false
+  },
+  "currentContentQa": {
+    "passed": true,
+    "versions": 69,
+    "choiceOptionCases": 189,
+    "typedItems": 6,
+    "actualSavedKeySqlTypedCases": 57,
+    "sqlGuidePasses": 10,
+    "privatePacketAndActualProductionFingerprintsMatched": true,
+    "protectedProductionQuestionKeyExport": false
+  },
+  "preservation": {
+    "tables": 152,
+    "allPreexistingFilteredRowInventoriesExactlyMatch": true,
+    "baselineReceiptSha256": "69c638cd248365f7ea561f49e80ae25a109faaec95f80a53d9784ac22e0b1f04",
+    "unit1AndExistingProgrammeSourceBookAndHistoryPreserved": true,
+    "learnerSessions": 37,
+    "learnerAnswers": 332,
+    "learnerReset": false,
+    "oldLearnerOrInstitutionalRowsExcluded": false
+  },
+  "verification": {
+    "normalVersionSpecificApprovalServiceUsed": true,
+    "rollbackRehearsalPassed": true,
+    "independentRollbackRestorationPassed": true,
+    "commitPassed": true,
+    "independentPublished080ReadbackPassed": true,
+    "reviewedHeadCi": {
+      "passed": true,
+      "commit": "374a7da1bccac9de790b20a56fb326290dcea303",
+      "runId": 47127361155,
+      "attempt": 1,
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/47127361155",
+      "verifiedAt": "2026-12-03T14:59:43.876354+00:00",
+      "verifiedLatestJobExecutionByName": true,
+      "jobs": [
+        {
+          "id": 144327351705,
+          "name": "phase3-postgres-17",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144327352109,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144327352352,
+          "name": "institutional-concurrency",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144327352996,
+          "name": "role-layout-browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144346700526,
+          "name": "Platform release checks",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "mergedMainCi": {
+      "passed": true,
+      "commit": "c77c8dce29c1f65c9037c77f13844b7e154e4d19",
+      "runId": 47133253289,
+      "attempt": 1,
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/47133253289",
+      "verifiedAt": "2026-12-03T15:27:22.021240+00:00",
+      "verifiedLatestJobExecutionByName": true,
+      "jobs": [
+        {
+          "id": 144348397026,
+          "name": "institutional-concurrency",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144348397500,
+          "name": "phase3-postgres-17",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144348397554,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144348397711,
+          "name": "role-layout-browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144366753553,
+          "name": "Platform release checks",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "uniquePublicAddresses": 3,
+    "sourceDeliveryVerifiedAt": "2026-12-03T15:27:28.331847+00:00",
+    "browserAndRuntimeSourceUnchanged": true,
+    "productionBrowserQa": "not run (paused by owner)",
+    "affectedProductionQa": "none"
+  },
+  "executionCorrections": {
+    "automaticApprovalPauseAtDraftItems": 20,
+    "newExplicitLiveOwnerApprovalResolvedPause": true,
+    "originalReviewedQueryResumedWithoutWorkaround": true,
+    "losslessPrivateSqlTransportAdaptation": "Factored constant JSON literals; exact original SQL reconstructed byte for byte, with comparisons and guards unchanged.",
+    "privateQaAdapterSourceMapFix": "Read actual hash-bound Edge/source metadata; core grader bound to accepted local QA and exact Git source. Shared grading code unchanged.",
+    "offlineActivationCheckCorrections": [
+      "Use actual md5(pg_get_functiondef) trigger-body convention.",
+      "Exclude trigger-populated activated_at from exact release-row projection while retaining separate non-null timestamp, actor and pilot-status guards."
+    ],
+    "acceptedQuestionsGuidesKeysIdsAndModelBodyChanged": false,
+    "productSchemaRuntimeBrowserOrGradingRuleChange": false,
+    "firstLargeRehearsalResultVerified": false,
+    "independentDraftReadbackAfterInterruption": {
+      "capturedAt": "2026-12-03T16:00:02.927118+00:00",
+      "draftItems": 69,
+      "qaVersions": 69,
+      "approvedItems": 0,
+      "releaseStatus": "draft",
+      "policyBindings": 0,
+      "newLearnerSessions": 0
+    },
+    "freshQualifiedRehearsalRequiredAndPassed": true,
+    "activationEnvelope": "070/071 execute the exact original single anonymous DO from pure constant text after an expected-DO MD5 check; original transaction/SET/receipt/end preserved, full compiled source recovered byte for byte, serialized envelope below 1 MB. Seven already committed QA batches and 080 retain their original literal transport."
+  },
+  "reviewDisposition": {
+    "individualManualReviewWaivedByExactOwnerAcceptance": true,
+    "independentHumanSpecialistReview": "pending under explicit learning-only deferral; not passed",
+    "ownerUsabilityAcceptance": "not given",
+    "oralListeningEvidence": "unassessed; recordings deferred",
+    "thirdPartyPlatformGuarantees": "none"
+  },
+  "privateEvidenceSha256": {
+    "../owner-publication-acceptance.json": "2535da7c1060700035378981856cb8f52d28ab4b281621b5376b641be4665889",
+    "../owner-live-publication-approval.json": "44efe10d719e2623cb56dbd32ca5a040851b11c9336bea4eeb5ea31901fa7122",
+    "automatic-approval-rejection.json": "e5d07626cff0e7696a15154663ba51a79ba4fdaa21eee4d09a342dd221a7da21",
+    "automatic-approval-resolution.json": "acbb2a38daa03935a422ad0b7132c14426490a8217758219377764bbb2484ae4",
+    "../transport/transport-review.json": "de6a978e5835832a0a76f2c507d39bc4a03605b1d9afc26347d9f678c733bd22",
+    "activation-preparation/builder-finalguard-corrections.json": "2de24cca57b6414bc3ea1688ba022ca26966dea91d1509e55c57dbd102c31252",
+    "current-fingerprint-proof.json": "dd79949145f5e76f2a916c9c86ca0905c4529264080089a888af26bd12608089",
+    "fingerprint-execution-binding.json": "935d0e90abb414b20552a0201df7f8ca39c459dcd3d53342105353784a4b702e",
+    "typed-sql-controls.json": "4e3b557b9f3db34d55b441ef75b261154aa66edf5e6bcc18ae854a05a87dd196",
+    "production-qa-input.json": "958b123cc0f7e2c95f0ef36beffdc295e51a368ce8c7b53789e2d646db22b5a6",
+    "production-qa-results.json": "9cfcbe7514f1f57e74801a91b9c5c1df7bb17d59dfb6602ab1791765ddec068d",
+    "source-delivery-proof.json": "29a2007b0d68f139493949e49cb0ff8fd6e3287732c2bb8556dfb12eb513c1ed",
+    "activation-transport-interruption.json": "74c4ecea4de3a59fa799ba523e6f0e2cfd68421a5149d5766d5b261957f097d4",
+    "../transport-activation-envelope/envelope-review.json": "a5211d4e1f3b3cb93d193b3c580f5a14bd0467c01fb7ba2ee4c9ec15a626fdde",
+    "rollback-rehearsal-result.json": "136e31165d2ec2592e607b5215b9d94aab6cadeb573bf34de4dcbc251d95c0d5",
+    "rollback-independent-readback.json": "9363c1391a28454aa90c04c739620bad0cde187033075d7d55321a0e6599618b",
+    "activation-commit-result.json": "c29dc92bbbb1e24b562340fe991c5863512cda1acf432e02930466379214de6a",
+    "execution-journal-activation.json": "51002c00c66ee8f005087bf7643bf1159c00150184319a5df23bc86985d03089",
+    "activation-preparation/compile-provenance.json": "e96c9533eb8df1a25921f20b24c8f89983497732d55bf0f652f4e8ea9b35832e",
+    "independent-publication-readback.json": "ab80893818d033114cb1a9dd4f4a1280581efcc212e707b15425f23fb8fe0562",
+    "publication-completed.json": "66554f19b1bbb7c122d7e452c38bf570c6901fb63d935087a09ba85fc1fbad12",
+    "../transport-activation/transport-review.json": "3a3cc2c155649bfc432015709c1dba0c4413a77cdeb5d5a4465af675a3b4b5c4"
+  },
+  "canonicalRecordClosure": {
+    "recordPr": "pending",
+    "recordReviewedHeadCi": "pending",
+    "recordCoordinatedMerge": "pending",
+    "recordMergedMainCiAndPublicSource": "pending",
+    "sourceVerifiedNotionSync": "pending",
+    "separateFromActualProductPublication": true
+  }
+}
