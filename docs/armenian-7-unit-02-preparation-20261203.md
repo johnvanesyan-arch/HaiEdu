@@ -2,6 +2,8 @@
 
 3 December 2026. **Content preparation and focused local integration complete; publication review packet prepared. Unit 2 is not live.**
 
+Subsequent owner decision: the bounded packet is now accepted for publication; see the [acceptance and execution record](armenian-7-unit-02-publication-review-20261203.md). The original candidate manifest remains unchanged as a historical review artifact.
+
 This is a subject-content addition using the existing Armenian programme and the unchanged subject-neutral runtime. No schema, API, browser, grading, readiness or recommendation code changed. Unit 1 remains the live reference for the existing programme. Recordings remain deferred.
 
 ## Content and alignment
