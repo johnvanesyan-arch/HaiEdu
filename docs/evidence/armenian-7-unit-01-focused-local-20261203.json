@@ -1,0 +1,399 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit1-focused-local-evidence-v1",
+  "date": "2026-12-03",
+  "timezone": "Asia/Yerevan",
+  "sourceCommit": "10d05cc8d6c475863744bda26d2d24808cbbb0a2",
+  "status": "owner_accepted_learning_only_setup_owned_local_integration_passed_unpublished",
+  "ownerAcceptance": {
+    "quote": "I accept the the proposed learning-only setup, then backend integration and the focused learner–teacher check",
+    "scope": "Exact28candidate/6guide/2feedback-template packet;6initial/22Practice learning-only setup and focused local integration",
+    "publicationApproved": false,
+    "productionWritesApproved": false,
+    "humanSmeApproved": false,
+    "individualManualReviewClaimed": false
+  },
+  "sourceMapSha256": "d55a3f3e39bfec46c910e6e91a3a5bc27bbb785ef0e134c7146659444c75630d",
+  "acceptedContent": {
+    "questionPacketSha256": "bc49640117c3220a11d72021e8509cf103d4971c7804d71ac64787420e467fef",
+    "materialPacketSha256": "186c94701af45f81e324084308801965c5c6fe86a10cace91787b3d603b12b36",
+    "allocationProposalSha256": "588bf56d17ccf8284641091b5ff8e65f038b82073a50ca314cd6532ac67a3e06",
+    "questions": 28,
+    "startingItems": 6,
+    "practiceItems": 22,
+    "guides": 6,
+    "privateTeacherTaskTemplates": 2,
+    "forms": 1,
+    "coreResponseTypes": [
+      "single_choice",
+      "typed_fields"
+    ],
+    "programmeOutcomes": {
+      "mandatoryUnnumbered": 3,
+      "additional": 1,
+      "officialCodesInvented": false
+    },
+    "editorialComponents": 6,
+    "recordings": "deferred"
+  },
+  "compiledLocalBundle": {
+    "compiler": "scripts/content/prepare-armenian-7-unit-01-local.py",
+    "compilerSha256": "42e6dbe5a087c21a5489b358f0151d6f2a94819e0dca51ce9a2e5a3fe0e1f6dc",
+    "registrationFileSha256": "00032cdb2d335479e7158b4db39ba4ae6922935949871cd5f76111f1b0a91c56",
+    "registrationCanonicalSha256": "c76d10a5167aa06ab6ffe3c5ec2e1ae3a9cce690485d736419ebc77285dc8980",
+    "configurationFileSha256": "b0a4a40279fd23ebf50c696a90e6f2ff02aef418fafe29fc417e6df11826faf5",
+    "configurationCanonicalSha256": "0e4ca7f68e4d8372f7179e51b8c56fedd83aa32d25b6766ac38a02543c2c7478",
+    "tables": {
+      "subjects": 1,
+      "curriculum_source_documents": 2,
+      "subject_programs": 1,
+      "subject_program_source_bindings": 1,
+      "textbooks": 1,
+      "units": 1,
+      "topics": 1,
+      "curriculum_reconciliation_runs": 1,
+      "curriculum_releases": 1,
+      "curriculum_release_units": 1,
+      "curriculum_release_reconciliations": 1,
+      "learning_outcomes": 4,
+      "learning_outcome_normative_mappings": 4,
+      "curriculum_release_outcomes": 4,
+      "skills": 6,
+      "curriculum_release_skills": 6,
+      "skill_curriculum_reconciliations": 6,
+      "skill_outcome_curriculum_mappings": 14,
+      "skill_outcomes": 14,
+      "textbook_mappings": 5,
+      "item_families": 28,
+      "item_templates": 28,
+      "item_family_curriculum_reconciliations": 28,
+      "curriculum_release_item_families": 28,
+      "items": 28,
+      "item_options": 81,
+      "item_answer_keys": 28,
+      "item_curriculum_scopes": 28,
+      "item_template_remediation_guides": 22,
+      "unit_material_versions": 6
+    },
+    "onlyLocalMode": true,
+    "externalOwnedSessionFenceRequired": true,
+    "compilerSetsOwnMarker": false,
+    "sqlBatchesParsed": 7,
+    "defaultWithoutLocalFlagRefusedBeforeOutput": true,
+    "actualUnsetSessionMarkerRefusedWithoutRowChanges": true,
+    "configurationProposal": "candidate/inactive; separately seeded approved synthetic local first insert only; no production approval or activationSQL"
+  },
+  "verification": {
+    "sourceEquivalentCompiledServicesReused": 39,
+    "sourceFilesUnchanged": {
+      "supabase/functions/_shared/assessment-policy.mjs": "d3f6b18280617811dfa8a2d5810d2b3a7c305dbdb90ec5ee81356b3f11a193d7",
+      "supabase/functions/_shared/governed-learning-runtime.mjs": "c3df4ad6c7df6142b1b7772b662a66cc5ce51f70cccbd95c82aa76fd0ca09216",
+      "supabase/functions/_shared/typed-fields.mjs": "4b8a90c112914e5f878d6545ad8870ebca1b7e22d2889215667a3aa675eb2cbc",
+      "supabase/functions/_shared/analytics-evidence.mjs": "b9f395e9ebde18970effd0ef3aa649d88d15911c623b6b250b972b64f7b11d6f",
+      "supabase/migrations/20261020140928_sprint_16_1b_typed_fields.sql": "4802ec7ec42abf6fc0c809c5a5ebc1663d12b17099061ab16af3164fd4f72b15",
+      "supabase/updates/sql/20261201180239_practice_skill_selection.sql": "a8c772aa29868dfd4d8c7241e415abbd20bb48ffb913581cc0c7e51a53605db0",
+      "supabase/functions/start-learning-session/index.ts": "4082fc237651e9a2cb2e210463c28760a248d103d38eb552c578882e48b160b5",
+      "supabase/functions/get-session-item/index.ts": "31f7cebd016ab8db3b317d0bac79dce6714003886f51221f72390f188d125860",
+      "supabase/functions/submit-answer/index.ts": "baf03228c1eb14d65a56066f4999ab7f12f746ad0d0db6428d3c120038a084dd",
+      "supabase/functions/get-remediation-help/index.ts": "59bdde983856f355d36a4ae85119d1ffba3514849decaaad9b3645f316c44061",
+      "supabase/functions/get-student-dashboard/index.ts": "cbfc3b86bf51606f781f1ce1af820ad309bd3757a66745b9fe6c94762c616b97",
+      "supabase/functions/get-unit-guides/index.ts": "195a59869209a0a33fcb6770c2b60b77764f1b410dc53b3194f9a04908c3cbdf",
+      "supabase/functions/get-teacher-dashboard/index.ts": "c29558de79496c71dafb285f5183b852bbb95450552f37bd71b7f1b8289a1320",
+      "supabase/functions/get-teacher-student/index.ts": "d584cde00154ee67e0b3d050f487cf7de4346ba2611b4245e1c71ab97d979506",
+      "supabase/functions/get-learning-context/index.ts": "2e3280fefd8ae4c5aa6e0d30bbf6d5eaae992e266b02c34b63a8aa8716bb3a39",
+      "supabase/functions/get-student-classes/index.ts": "6066f9eb356fde0b627266741bf652951cd2674edb7ac91f9d4075ab79efd357",
+      "supabase/functions/manage-content-quality/index.ts": "eee745790ed389c58c39eac049da67624e756d657851fa45fd3bda29bb2d0c6e"
+    },
+    "actualCurrentContentQaEligiblePassed": 28,
+    "actualRowsChoiceCoreGraderCases": 81,
+    "typedDefinitionValidated": 1,
+    "actualSqlTypedGradingCases": 7,
+    "actualSqlGuideChecksPassed": 6,
+    "actualAuthEdgeJourney": {
+      "passed": true,
+      "runId": "099b1a172ca0cf13de1f1ca7",
+      "sourceCommit": "10d05cc8d6c475863744bda26d2d24808cbbb0a2",
+      "checks": [
+        "Armenian context discovered beside original subject; starting gate enforced; Mastery and Review unavailable",
+        "Actual six-question initial snapshot completes at0/6 and unlocks all six exact guides and Practice",
+        "Actual choice and Armenian typed answers grade correctly; help is recorded; same session resumes with two saved answers",
+        "Own-class teacher sees all eight attempts; foreign school/session and wrong-subject student/teacher contexts are refused"
+      ],
+      "method": "Actual owned-local PostgreSQL/Auth/PostgREST/unchanged Edge APIs; exact Armenian learning-only unit; synthetic fictional users; no production QA",
+      "diagnosticAnswers": 6,
+      "baselineCorrect": 0,
+      "practiceAnswers": 2,
+      "typedPracticeAnswers": 1,
+      "hintedChoicePracticeAnswers": 1,
+      "guideCount": 6,
+      "practiceStillActive": true,
+      "oldSubjectsPreserved": true,
+      "productionTouched": false,
+      "productionApproval": false
+    },
+    "actualPages": {
+      "passed": true,
+      "runId": "099b1a172ca0cf13de1f1ca7",
+      "sourceCommit": "10d05cc8d6c475863744bda26d2d24808cbbb0a2",
+      "localBuildId": "ab8ed976a1eac2fc1b1316d0d0916a70ed244191f5acd0b56c07cd7feca5b8bd",
+      "checks": [
+        "Actual student Home discovers Armenian; all six actual-backend guides render, embedded texts are present, Practice resumes at saved answer3/8 after reload; no further answers submitted",
+        "Actual teacher class list discovers Armenian; correct class roster and server-backed student panel open without foreign learner data"
+      ],
+      "scriptErrors": [],
+      "unexpectedServiceErrors": [],
+      "actualBackendResponses": true,
+      "syntheticResponseData": false,
+      "productionTouched": false,
+      "boundary": "Two actual local signed-in pages with synthetic accounts; student guide widths1280/100% and390/200%; saved Practice resume and teacher visibility. Not production QA, Safari, screen-reader or a full platform suite."
+    },
+    "independentSql": {
+      "passed": true,
+      "oldFixtureRowsPreserved": true,
+      "preservedExistingTables": 152,
+      "actualSessions": 2,
+      "actualAttempts": 8,
+      "actualImportedItems": 28,
+      "guides": 6,
+      "policyBindings": 2,
+      "masteryReviewBindings": 0,
+      "actualTeacherTasksCreated": 0,
+      "productionTouched": false
+    },
+    "studentRefusals": {
+      "passed": true,
+      "differentSubject": 403,
+      "foreignSchool": 403,
+      "foreignSession": 403,
+      "productionTouched": false
+    },
+    "teacherRefusals": {
+      "passed": true,
+      "differentSubject": 403,
+      "foreignSchool": 403,
+      "productionTouched": false
+    },
+    "preservation": {
+      "preexistingApplicationTables": 152,
+      "allPreexistingRowsUnchanged": true,
+      "coordinationFenceExceptionsActuallyNeeded": 0
+    },
+    "guardedCleanup": {
+      "passed": true,
+      "ownedContainersAbsent": true,
+      "ownedNetworkAbsent": true,
+      "evidenceRetained": true,
+      "productionTouched": false
+    }
+  },
+  "practiceExposureLimit": "Current unchanged runtime cycles the selected skill finite bank to fill max8. S01/S04 each have one Practice candidate; repeated presentation is familiar practice, not new independent evidence. No quota padding.",
+  "failuresRetained": [
+    {
+      "stage": "First draft compiler import",
+      "type": "UniqueViolation",
+      "reason": "14editorial component textbook links repeated actual textbook/outcome/section unique keys",
+      "resolution": "Aggregate to5actual block/outcome mappings, with contributing codes/pages in notes. Whole failed draft rolled back; no question/guide/key/model change.",
+      "evidenceFile": "integration/01-initial-source-mapping-failure.txt"
+    },
+    {
+      "stage": "Second draft root harness import",
+      "type": "DatatypeMismatch",
+      "reason": "Generic root insert adapter treated academic-policy smallint[] as JSONB",
+      "resolution": "Reuse typed jsonb_populate_record insertion shape for arrays/enums/JSON; whole failed draft rolled back; no compiler/content change.",
+      "evidenceFile": "integration/02-root-insert-array-adapter-failure.txt"
+    }
+  ],
+  "reusedEarlierEvidence": [
+    "Current official source/book verification and exact outcome mapping",
+    "Prompt-first28/28answer review and within-batch378pair comparison",
+    "Existing automatic Practice selection/all-ready qualification; no new selection formula or exhaustive bank run",
+    "Earlier six current-guide-renderer cases; actual local pages additionally checked here"
+  ],
+  "notRun": [
+    "production browser QA (paused by owner)",
+    "production SQL or source registration",
+    "unrelated full npm/browser suites",
+    "hosted Actions",
+    "optional teacher writing submission/review journey (existing contract unchanged)",
+    "Safari/screen reader/real learner calibration",
+    "publication/merge/deployment"
+  ],
+  "affectedProductionQa": "none; only new offline local compiler/documentation, existing fixtures and all shared/runtime/browser source unchanged",
+  "privateArtifactHashes": [
+    {
+      "path": "owner-local-integration-acceptance.json",
+      "sha256": "3b55f457cf7814d077618cd89d89d941926210f2c0d2a54a157e18f0f4055e58",
+      "bytes": 1180
+    },
+    {
+      "path": "local-runtime-proof.json",
+      "sha256": "a3a8e00334c0cdb3006933a4d1e7250ad9cc404939b93ad6df464e27fa43f872",
+      "bytes": 2895
+    },
+    {
+      "path": "local-prerequisites.json",
+      "sha256": "ea2e15d570dbcc1e273d6ff5151b5f77029725764a30b4c0c95f6f3e164bf84d",
+      "bytes": 3467
+    },
+    {
+      "path": "supabase-doc-currency.json",
+      "sha256": "a5ee6782c0cf097b641c485167bf19c34096cdd976a9a161abb75d6a6e0192fa",
+      "bytes": 774
+    },
+    {
+      "path": "integration-preparation/registration.json",
+      "sha256": "00032cdb2d335479e7158b4db39ba4ae6922935949871cd5f76111f1b0a91c56",
+      "bytes": 473790
+    },
+    {
+      "path": "integration-preparation/configuration-proposal.json",
+      "sha256": "b0a4a40279fd23ebf50c696a90e6f2ff02aef418fafe29fc417e6df11826faf5",
+      "bytes": 64333
+    },
+    {
+      "path": "integration-preparation/identity-plan.json",
+      "sha256": "e40b5a19e3e7fe47d572c5aabf79ffc2b663e402e3b7c3ff012826d47e280ecb",
+      "bytes": 12538
+    },
+    {
+      "path": "integration-preparation/sql-index.json",
+      "sha256": "09592002848be9c797781d70d9fb8f799d0b44fdb0f435ba4b211a190db3d432",
+      "bytes": 1003
+    },
+    {
+      "path": "integration-preparation/optional-teacher-task-definitions.json",
+      "sha256": "a4264376126a2f25b25a410efeab3da7218e1706826d1327df19bd81c7c91656",
+      "bytes": 12841
+    },
+    {
+      "path": "integration-preparation/offline-compiler-audit.json",
+      "sha256": "15a25cbef01457b10a2f84676656db62194761fd9d64147a7b969277c7693070",
+      "bytes": 6661
+    },
+    {
+      "path": "integration-preparation/textbook-mapping-correction-proof.json",
+      "sha256": "a7e1b88f9b5f68b91b5c71a746151c1aca640cf6c177ea03b8aff39a581b02a8",
+      "bytes": 798
+    },
+    {
+      "path": "integration/input-freeze.json",
+      "sha256": "0c51cf8d4cfbe7c9fc9f4384fa9fa123a4fa3b725c807dc7d842c71cd6c968e1",
+      "bytes": 2332
+    },
+    {
+      "path": "integration/source-reuse-proof.json",
+      "sha256": "e58a04c2e62cfcaf53b043bcec60b07998a227897114b149c5e95c1ad4a0d325",
+      "bytes": 269
+    },
+    {
+      "path": "integration/local-guard-refusal.json",
+      "sha256": "e00f2839d48e597808cd28ae52810dd2058bec7983db1211a27e5869b62c84b8",
+      "bytes": 117
+    },
+    {
+      "path": "integration/qa-input.json",
+      "sha256": "ebc7259e320100a87f21cb523eb28b78ec0f56a5db2eb740620bfe1ca7f3fc99",
+      "bytes": 371389
+    },
+    {
+      "path": "integration/qa-results.json",
+      "sha256": "fc2d2b8354c2a5689fb91e8b25999576d0d7059c661b57124585401ddb6e8e7f",
+      "bytes": 60308
+    },
+    {
+      "path": "integration/sql-typed-controls.json",
+      "sha256": "c63d901b488a1cd0249cb3e55eef7f89d051775284fc93434c878d9978892124",
+      "bytes": 5221
+    },
+    {
+      "path": "integration/baseline-result.json",
+      "sha256": "b7cfc6bc406bbe5ac853829cb939b79487a0b1556ce79e9bd2ab68a91067e2b9",
+      "bytes": 33840
+    },
+    {
+      "path": "integration/practice-result.json",
+      "sha256": "afc62d810935b1f8322285ddf4b51b08ac8cae8396e264d05120c2428f01749d",
+      "bytes": 235
+    },
+    {
+      "path": "integration/saved-student-progress.json",
+      "sha256": "7967a55a63d99fc133be547fcb6b3fade50b6f8ff32cc27540ffaa651e046809",
+      "bytes": 11391
+    },
+    {
+      "path": "integration/class-scoped-teacher.json",
+      "sha256": "c16db17d41001c81685081aa2863b7614f2320e2e7cf607edeae0f001ac39851",
+      "bytes": 77090
+    },
+    {
+      "path": "integration/student-access-refusals.json",
+      "sha256": "fcef0592556727114976e65751b75cb30da4acde6afba41876a76c8864d9968c",
+      "bytes": 127
+    },
+    {
+      "path": "integration/teacher-access-refusals.json",
+      "sha256": "7879d1bf198b0e718b048787c3901f01b3d880ab40a4cd465d6e077492587970",
+      "bytes": 102
+    },
+    {
+      "path": "integration/journey-result.json",
+      "sha256": "7776bccccef2ad80ca41d00b894960a63ffa4894640cd540d219ff5578a6a551",
+      "bytes": 1058
+    },
+    {
+      "path": "integration/actual-browser-result.json",
+      "sha256": "be312f55b788e1d151be203c74b56e16520fbd11409c1019b0232b7140e73475",
+      "bytes": 942
+    },
+    {
+      "path": "integration/sql-verification.json",
+      "sha256": "429edea556d143cf41e9ec39691ffd68548b2677c62eb7eab03f06e19fe2689c",
+      "bytes": 297
+    },
+    {
+      "path": "integration/preservation-runtime-fence-exceptions.json",
+      "sha256": "65401b8631cc5d0f4023074aba800389a4a8e5dda027c1001dcb4323ce272e90",
+      "bytes": 247
+    },
+    {
+      "path": "integration/cleanup.json",
+      "sha256": "1d1bf8fdebbbcd7d372c61fd7749809d7ce0113c9303c52d7822a7dff02a0954",
+      "bytes": 51
+    },
+    {
+      "path": "integration/owned-cleanup-independent.json",
+      "sha256": "22eff41f0a0c446b05dbea091c39c65a085a9a55b028f7213da49c4e541b50c7",
+      "bytes": 142
+    },
+    {
+      "path": "integration/local_seed.py",
+      "sha256": "9a583b1dba5f7b3093cff82a72a4c80b6206fa409ada75f4995a019e2944a3ce",
+      "bytes": 16714
+    },
+    {
+      "path": "integration/run_stack.py",
+      "sha256": "0093254550a5939877bb90208f44128036513dc0359a54bdc85ee5fa532e1e83",
+      "bytes": 4741
+    },
+    {
+      "path": "integration/evaluate.mjs",
+      "sha256": "a4db6162db731cc0787f591be8ca0a793bf703ec5966e66951c3b2801551e1e1",
+      "bytes": 5575
+    },
+    {
+      "path": "integration/journey.mjs",
+      "sha256": "2c7a378d19d5b1eaf598bfb8219a7b0b643650384c4e3aa92c3bffb0578a5b29",
+      "bytes": 11000
+    },
+    {
+      "path": "integration/browser-check.mjs",
+      "sha256": "7f5ef10aeec0db0526513979f1fcf8e45a4578f242b909b41a1f4ba14a817dae",
+      "bytes": 8270
+    },
+    {
+      "path": "integration/command.mjs",
+      "sha256": "85f18643bf824fddcbf0f36c60d24262e0feb5e33846ed0997073292dde81005",
+      "bytes": 1377
+    }
+  ],
+  "boundary": "Actual new unit local Auth/SQL/Edge/API/page verification with fictional accounts, not production acceptance, full official-outcome attainment or human specialist approval. No learners or teachers in the live project changed."
+}

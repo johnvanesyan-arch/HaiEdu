@@ -1,0 +1,659 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit1-authoring-evidence-v1",
+  "date": "2026-12-03",
+  "timezone": "Asia/Yerevan",
+  "baseCommit": "10d05cc8d6c475863744bda26d2d24808cbbb0a2",
+  "status": "private_authored_reviewed_candidates_unregistered_unpublished",
+  "sourceMap": "docs/content/armenian-7-unit-01-source-map-20261203.json",
+  "sourceMapSha256": "d55a3f3e39bfec46c910e6e91a3a5bc27bbb785ef0e134c7146659444c75630d",
+  "counts": {
+    "guides": 6,
+    "teacherTaskTemplates": 2,
+    "questions": 28,
+    "singleChoice": 27,
+    "typedFields": 1,
+    "questionCountsByEditorialComponent": {
+      "ARM7-U01-S01": 2,
+      "ARM7-U01-S02": 3,
+      "ARM7-U01-S03": 3,
+      "ARM7-U01-S04": 2,
+      "ARM7-U01-S05": 13,
+      "ARM7-U01-S06": 5
+    },
+    "guideOriginalTexts": 2,
+    "practiceOriginalPassages": 2,
+    "boundedCountingMicrotext": 1,
+    "withinBatchPairs": 378,
+    "newCoverageCandidateDispositions": 12,
+    "intentionalPracticeVariants": 16
+  },
+  "privateArtifacts": [
+    {
+      "file": "question-candidates.json",
+      "sha256": "bc49640117c3220a11d72021e8509cf103d4971c7804d71ac64787420e467fef",
+      "bytes": 65719
+    },
+    {
+      "file": "authored-materials.json",
+      "sha256": "186c94701af45f81e324084308801965c5c6fe86a10cace91787b3d603b12b36",
+      "bytes": 39459
+    },
+    {
+      "file": "author-comparison.json",
+      "sha256": "54ddf4457971d641bf1f554d814fa301a3fca5af9641815cad4b9ced8063edb1",
+      "bytes": 213388
+    },
+    {
+      "file": "candidate-check.json",
+      "sha256": "af0dcc8b100ac571c48bb532f6242a942235909f258bf0ef5e0f72e9598c6758",
+      "bytes": 3629
+    },
+    {
+      "file": "material-check.json",
+      "sha256": "448586ae354bbab81c5399e0a70ad61c56b6f889aefbc856ddaa36918ff46c08",
+      "bytes": 1034
+    },
+    {
+      "file": "guide-renderer-check.json",
+      "sha256": "3f67e3f1f27da072d1c0434951aa8c1fd0955034b3d859395b3b835592049c2a",
+      "bytes": 1436
+    },
+    {
+      "file": "prompt-first-review.json",
+      "sha256": "ee4c311ff958075255696cdcf2aa49ac10d3aeda0ec197bf577163501fdacbe4",
+      "bytes": 12554
+    },
+    {
+      "file": "key-cross-check.json",
+      "sha256": "db38fa2abd3e5a773ac3e6bccafdefdf480c5eede58391011d37688e011e431f",
+      "bytes": 2601
+    },
+    {
+      "file": "catalogue-snapshot.json",
+      "sha256": "4aa7551d9ac1c04437ef7ac3c547a24fab4d7bd165fa073235396492a0eca04e",
+      "bytes": 36051
+    },
+    {
+      "file": "mapping-inventory.json",
+      "sha256": "bade80373491d82b0a20eabfc462931900ce29c4242add1a70682fcaa07844bf",
+      "bytes": 242205
+    },
+    {
+      "file": "allocation-proposal.json",
+      "sha256": "588bf56d17ccf8284641091b5ff8e65f038b82073a50ca314cd6532ac67a3e06",
+      "bytes": 2700
+    },
+    {
+      "file": "armenian-7-unit1-owner-review.html",
+      "sha256": "b86234ae9a14d4a5625e50376cc53451ec4feed8e5b63bcc66c4e46745730461",
+      "bytes": 45166
+    }
+  ],
+  "candidateManifest": [
+    {
+      "code": "ARM7-U01-S01-P01",
+      "version": 1,
+      "component": "ARM7-U01-S01",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        5
+      ],
+      "disposition": "new_reasoning_coverage",
+      "nearestWithinBatch": null,
+      "candidateSha256": "83c5556d8f8493b835ef22fa4a0e8f843caff9d0b58b367ed1916246443d579b"
+    },
+    {
+      "code": "ARM7-U01-S01-P02",
+      "version": 1,
+      "component": "ARM7-U01-S01",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        5
+      ],
+      "disposition": "intentional_practice_variant",
+      "nearestWithinBatch": "ARM7-U01-S01-P01",
+      "candidateSha256": "437230a698d3035717d1ef93c4933bf24771e4f910b86ed7a0913b734136cc8c"
+    },
+    {
+      "code": "ARM7-U01-S02-P01",
+      "version": 1,
+      "component": "ARM7-U01-S02",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        5,
+        6
+      ],
+      "disposition": "new_reasoning_coverage",
+      "nearestWithinBatch": null,
+      "candidateSha256": "d62ed41a1510bbf62465656a587a45be07438db6e6ae2d73a7f299ab4688127c"
+    },
+    {
+      "code": "ARM7-U01-S02-P02",
+      "version": 1,
+      "component": "ARM7-U01-S02",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        5
+      ],
+      "disposition": "new_reasoning_coverage",
+      "nearestWithinBatch": null,
+      "candidateSha256": "6e52e9f4a43994dbf9306c3778336cd44d8162db3aa99e42c6711a12e8369183"
+    },
+    {
+      "code": "ARM7-U01-S02-P03",
+      "version": 1,
+      "component": "ARM7-U01-S02",
+      "responseType": "typed_fields",
+      "sourcePrintedPages": [
+        5,
+        6
+      ],
+      "disposition": "intentional_practice_variant",
+      "nearestWithinBatch": "ARM7-U01-S02-P01",
+      "candidateSha256": "31e9198c1ceee7297895f3e804e5aade0da8b8aafb10da9bc710d41f5fab2c06"
+    },
+    {
+      "code": "ARM7-U01-S03-P01",
+      "version": 1,
+      "component": "ARM7-U01-S03",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        5,
+        6,
+        7
+      ],
+      "disposition": "new_reasoning_coverage",
+      "nearestWithinBatch": null,
+      "candidateSha256": "ae1069e43144c6bbd0e84cbeb3b4175508a3c6dd7fd4bc17bbecc0ff1a36a3ea"
+    },
+    {
+      "code": "ARM7-U01-S03-P02",
+      "version": 1,
+      "component": "ARM7-U01-S03",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        7
+      ],
+      "disposition": "intentional_practice_variant",
+      "nearestWithinBatch": "ARM7-U01-S03-P01",
+      "candidateSha256": "91ca7a2a316bf44e891e9fe7015b700ae5e9f0860f86fa9d7bc481e0b676189e"
+    },
+    {
+      "code": "ARM7-U01-S03-P03",
+      "version": 1,
+      "component": "ARM7-U01-S03",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        5
+      ],
+      "disposition": "new_reasoning_coverage",
+      "nearestWithinBatch": null,
+      "candidateSha256": "716dd1c73b2971b355a36ee526068f7ca7ac758b750bc3991d111e0a79ea30ee"
+    },
+    {
+      "code": "ARM7-U01-S04-P01",
+      "version": 1,
+      "component": "ARM7-U01-S04",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        10
+      ],
+      "disposition": "new_reasoning_coverage",
+      "nearestWithinBatch": null,
+      "candidateSha256": "5d66e4f1eeeedc1b9307de47a586c3ab31125cf1d7865bf0d4c614484be01fcb"
+    },
+    {
+      "code": "ARM7-U01-S04-P02",
+      "version": 1,
+      "component": "ARM7-U01-S04",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        10
+      ],
+      "disposition": "new_reasoning_coverage",
+      "nearestWithinBatch": null,
+      "candidateSha256": "c32240eac382f5990f63f2e49d0c925d818065d853e04de0a5f2e5607111aabb"
+    },
+    {
+      "code": "ARM7-U01-S05-P01",
+      "version": 1,
+      "component": "ARM7-U01-S05",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "intentional_practice_variant",
+      "nearestWithinBatch": "ARM7-U01-S04-P02",
+      "candidateSha256": "bfef46acbf8e0debf2f868a4f9240413ec8fa46daef0ee936284cf3272fa8578"
+    },
+    {
+      "code": "ARM7-U01-S05-P02",
+      "version": 1,
+      "component": "ARM7-U01-S05",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "intentional_practice_variant",
+      "nearestWithinBatch": "ARM7-U01-S04-P02",
+      "candidateSha256": "d9508123257e4c7388fa57c9e6b748399538d94fa06ca6416d4cd86609257b28"
+    },
+    {
+      "code": "ARM7-U01-S05-P03",
+      "version": 1,
+      "component": "ARM7-U01-S05",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "intentional_practice_variant",
+      "nearestWithinBatch": "ARM7-U01-S04-P02",
+      "candidateSha256": "a26593cd0e3f2db87c95265466084cfaebffcb55d1e0c9fad2fbc453393f54c4"
+    },
+    {
+      "code": "ARM7-U01-S05-P04",
+      "version": 1,
+      "component": "ARM7-U01-S05",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "intentional_practice_variant",
+      "nearestWithinBatch": "ARM7-U01-S04-P02",
+      "candidateSha256": "b918c413456de13f77e58f13c97e2bf017ae5f192d6c13d48c6838c6968c28cc"
+    },
+    {
+      "code": "ARM7-U01-S05-P05",
+      "version": 1,
+      "component": "ARM7-U01-S05",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "intentional_practice_variant",
+      "nearestWithinBatch": "ARM7-U01-S04-P02",
+      "candidateSha256": "5971f08ceac823b1cd614f800b9426a7089cb01e7c35c8bb73a121959ede554a"
+    },
+    {
+      "code": "ARM7-U01-S05-P06",
+      "version": 1,
+      "component": "ARM7-U01-S05",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "intentional_practice_variant",
+      "nearestWithinBatch": "ARM7-U01-S04-P02",
+      "candidateSha256": "f03a87c0066a4d9b2f6b022dad6e57dfb48d5812a3e681fb369c9526a8ab64e8"
+    },
+    {
+      "code": "ARM7-U01-S05-P07",
+      "version": 1,
+      "component": "ARM7-U01-S05",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "intentional_practice_variant",
+      "nearestWithinBatch": "ARM7-U01-S04-P02",
+      "candidateSha256": "423645447e99eca98b2cb133569972f77b406086061e170612aaef178de4c320"
+    },
+    {
+      "code": "ARM7-U01-S05-P08",
+      "version": 1,
+      "component": "ARM7-U01-S05",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "intentional_practice_variant",
+      "nearestWithinBatch": "ARM7-U01-S04-P02",
+      "candidateSha256": "2cbb1d5ade6f75137b4aaf190a0d93b9c4fd274048083fb9f2e55d00964c2356"
+    },
+    {
+      "code": "ARM7-U01-S05-P09",
+      "version": 1,
+      "component": "ARM7-U01-S05",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "intentional_practice_variant",
+      "nearestWithinBatch": "ARM7-U01-S04-P02",
+      "candidateSha256": "32f480773270c7b1e4b1bb724bf06d800468f5208a8893ebed4cab3b2b27944d"
+    },
+    {
+      "code": "ARM7-U01-S05-P10",
+      "version": 1,
+      "component": "ARM7-U01-S05",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "intentional_practice_variant",
+      "nearestWithinBatch": "ARM7-U01-S04-P02",
+      "candidateSha256": "a9f4b97a633d8da77e55341d6118fcf38bf5283bfd70875e93f2c70d11b3c6ac"
+    },
+    {
+      "code": "ARM7-U01-S05-P11",
+      "version": 1,
+      "component": "ARM7-U01-S05",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        10
+      ],
+      "disposition": "intentional_practice_variant",
+      "nearestWithinBatch": "ARM7-U01-S05-P01",
+      "candidateSha256": "1e24dbb328da5780b04030f7c634e7d52d53f1f279fdf2947167e17f9e65ca26"
+    },
+    {
+      "code": "ARM7-U01-S05-P12",
+      "version": 1,
+      "component": "ARM7-U01-S05",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "new_reasoning_coverage",
+      "nearestWithinBatch": null,
+      "candidateSha256": "71536bc56504be10a1aff591d57442ab1c9c690acfcf9fac3600be2bee850f85"
+    },
+    {
+      "code": "ARM7-U01-S05-P13",
+      "version": 1,
+      "component": "ARM7-U01-S05",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "intentional_practice_variant",
+      "nearestWithinBatch": "ARM7-U01-S05-P02",
+      "candidateSha256": "70d656ff001de5fdd6ae58eb5aa6629e37f0f48f86c99c9de7bdc991ee158691"
+    },
+    {
+      "code": "ARM7-U01-S06-P01",
+      "version": 1,
+      "component": "ARM7-U01-S06",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "new_reasoning_coverage",
+      "nearestWithinBatch": null,
+      "candidateSha256": "f9d9c70625e1460d02502f5c830db4826f54779e1e83feba85391a3cb4900dd3"
+    },
+    {
+      "code": "ARM7-U01-S06-P02",
+      "version": 1,
+      "component": "ARM7-U01-S06",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "new_reasoning_coverage",
+      "nearestWithinBatch": null,
+      "candidateSha256": "9ad260f66aaef72b8dc96e77e51b0126f536702cbebd6e2b1e3009725dbfb262"
+    },
+    {
+      "code": "ARM7-U01-S06-P03",
+      "version": 1,
+      "component": "ARM7-U01-S06",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "new_reasoning_coverage",
+      "nearestWithinBatch": null,
+      "candidateSha256": "9d35cc3951e2f08e88d8d6360ec3bc5563eefa51e3b2ae2f4470dbda967e3250"
+    },
+    {
+      "code": "ARM7-U01-S06-P04",
+      "version": 1,
+      "component": "ARM7-U01-S06",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "new_reasoning_coverage",
+      "nearestWithinBatch": null,
+      "candidateSha256": "799c61730d5743935fc107c62fb4cb284a044b18b3219f589015f03cbeab55a3"
+    },
+    {
+      "code": "ARM7-U01-S06-P05",
+      "version": 1,
+      "component": "ARM7-U01-S06",
+      "responseType": "single_choice",
+      "sourcePrintedPages": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "disposition": "intentional_practice_variant",
+      "nearestWithinBatch": "ARM7-U01-S04-P02",
+      "candidateSha256": "71012ffaa8fb3b419c18cde0b664c2410b1d928e6502248e9e91a5a089b8c228"
+    }
+  ],
+  "priorBank": {
+    "metadataOnly": true,
+    "observedAt": "2026-12-03T07:44:15.573079+00:00",
+    "subjects": [
+      {
+        "code": "physics",
+        "skills": 67,
+        "items": 1251,
+        "immutableVersions": 1320
+      },
+      {
+        "code": "mathematics",
+        "skills": 0,
+        "items": 0,
+        "immutableVersions": 0
+      },
+      {
+        "code": "english",
+        "skills": 75,
+        "items": 928,
+        "immutableVersions": 1120
+      },
+      {
+        "code": "algebra",
+        "skills": 47,
+        "items": 396,
+        "immutableVersions": 396
+      }
+    ],
+    "registeredArmenianSubjectProgrammesSkillsItemsVersions": 0,
+    "allSkillMetadataCount": 189,
+    "allOutcomeMetadataCount": 141,
+    "directLinks": 211,
+    "reconciledLinks": 257,
+    "unlinkedOutcomes": 22,
+    "crossSubjectOutcomeLinks": 0,
+    "relatedEquivalentArmenianMappingsFound": false,
+    "otherSubjectsProtectedContentRead": false,
+    "releaseCorpusRefreshRequired": true
+  },
+  "checks": {
+    "candidateStructuralAndFiniteAnswerChecks": {
+      "passed": true,
+      "cases": 89,
+      "boundary": "Offline authoring/definition/key/normalization checks only. No actual SQL grading, registered QA, learner journey, statistical calibration, human approval, protected or equivalent form qualification."
+    },
+    "currentTeacherTaskDefinitionValidator": {
+      "templates": 2,
+      "passed": true,
+      "actualAssignments": 0
+    },
+    "guideDefinitions": {
+      "count": 6,
+      "fieldLimitsPassed": true,
+      "referencedOriginalTextsActuallyEmbedded": true,
+      "databaseQa": "not run"
+    },
+    "secondAutomatedPromptFirstReview": {
+      "answers": 28,
+      "matches": 28,
+      "keyBeforeSolveSeen": false,
+      "reviewerPreviouslyKnewTextbookAndGuides": true,
+      "humanSme": false
+    },
+    "currentNativeGuideRenderer": {
+      "checkedAt": "2026-12-03T07:55:41.051Z",
+      "passed": true,
+      "cases": [
+        {
+          "width": 390,
+          "textScale": "100%",
+          "fontSize": "16px",
+          "guideCount": 6,
+          "overflow": false,
+          "browserErrors": 0,
+          "passed": true
+        },
+        {
+          "width": 390,
+          "textScale": "200%",
+          "fontSize": "32px",
+          "guideCount": 6,
+          "overflow": false,
+          "browserErrors": 0,
+          "passed": true
+        },
+        {
+          "width": 768,
+          "textScale": "100%",
+          "fontSize": "16px",
+          "guideCount": 6,
+          "overflow": false,
+          "browserErrors": 0,
+          "passed": true
+        },
+        {
+          "width": 768,
+          "textScale": "200%",
+          "fontSize": "32px",
+          "guideCount": 6,
+          "overflow": false,
+          "browserErrors": 0,
+          "passed": true
+        },
+        {
+          "width": 1280,
+          "textScale": "100%",
+          "fontSize": "16px",
+          "guideCount": 6,
+          "overflow": false,
+          "browserErrors": 0,
+          "passed": true
+        },
+        {
+          "width": 1280,
+          "textScale": "200%",
+          "fontSize": "32px",
+          "guideCount": 6,
+          "overflow": false,
+          "browserErrors": 0,
+          "passed": true
+        }
+      ],
+      "boundary": "Fresh Chromium native rendering of six new guide definitions through unchanged unit-guides.mjs and current CSS, with a synthetic read response. No signed-in/backend/learner/teacher journey, actual SQL grading, Safari, screen reader or production QA."
+    },
+    "intakeEightNormalizerProbes": "unchanged reused earlier evidence, not repeated current server grading"
+  },
+  "corrections": [
+    "G06 embeds both referenced original passages in its delivered text",
+    "G03 cites actual p7 contrast alongside5–6",
+    "G04 target labels preserve their sentence-initial case",
+    "S05P01–P10 duplicate sentence punctuation removed",
+    "S05P13 natural ինչպիսի՞ գիրք phrasing",
+    "Typed base accepts lower/title/uppercase explicitly; substantive wrong bases remain wrong; no global case fold"
+  ],
+  "retainedTestFailure": {
+    "kind": "synthetic harness missing current authenticated-shell class",
+    "effect": "768px/200% scaffold incorrectly retained desktop gutter and collapsed its guide content",
+    "fix": "Added actual amp-student-shell-active scaffold and real topbar; no product CSS changed",
+    "subsequentSixCasesPassed": true
+  },
+  "production": {
+    "metadataLookups": 2,
+    "writes": 0,
+    "learnerActions": 0,
+    "authSignIns": 0,
+    "browserQa": "not run (paused by owner)",
+    "registeredQa": "not run",
+    "push": false,
+    "pr": false,
+    "hostedCi": false,
+    "deployment": false
+  },
+  "approvals": {
+    "authoringAuthorized": true,
+    "exactBankMaterialsModelAcceptance": "pending",
+    "publication": "not given for this packet",
+    "humanSme": "not claimed",
+    "ownerUsabilityAcceptance": "not given"
+  },
+  "boundary": "This is content authoring and bounded local rendering/contract evidence only. No actual new subject SQL grading, registered item/material QA, learner–teacher journey, school grade, complete outcome, calibration or production acceptance."
+}

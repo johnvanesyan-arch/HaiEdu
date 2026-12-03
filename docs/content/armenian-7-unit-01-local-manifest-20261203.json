@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit1-local-manifest-v1",
+  "date": "2026-12-03",
+  "scope": "Owner-accepted learning-only Unit1, owned-local rehearsal only",
+  "sourceCommit": "10d05cc8d6c475863744bda26d2d24808cbbb0a2",
+  "identityPlan": {
+    "namespace": "https://www.haiedu.am/armenian7/unit01/local/20261203/",
+    "subject": "1207f317-7205-5036-bfb6-249ab46b86af",
+    "programme": "04e08cfb-0256-52a0-b3ca-24cb5ce8c897",
+    "grade": "7c8e33b7-0927-4820-83ca-59d88603ccc7",
+    "framework": "45adf723-7e0f-44e7-9000-be9820b92509",
+    "unit": "7b958bec-6486-5c4b-917a-5e071507c088",
+    "release": "87c34c7c-598a-5c70-94d0-f5e65129c814",
+    "reconciliation": "d37836b2-02fc-5110-81ca-0ba5089b94bc",
+    "textbook": "962d7587-c908-5b45-9de3-fb2f5ce27251",
+    "sourceDocuments": {
+      "framework": "9ad48ba8-7541-408b-ba27-401efdaa6eef",
+      "standard": "9a8be3a7-3012-51dc-aa25-de07345f0404",
+      "programme": "c7d5876b-c5d9-5e99-84d1-342cd4437a49"
+    },
+    "skills": {
+      "ARM7-U01-S01": "2b39e854-504e-5a2d-9daf-d5ac2cd4e289",
+      "ARM7-U01-S02": "0a6acb40-6769-5828-b83c-f430d8128bd0",
+      "ARM7-U01-S03": "7fd91fbe-20f2-5d00-aa38-7507ac4ce4bf",
+      "ARM7-U01-S04": "1a65c500-f07a-52dc-9879-1b677ea6c08b",
+      "ARM7-U01-S05": "3ae4f7fd-be66-527b-b051-e99aae05a291",
+      "ARM7-U01-S06": "60bb33d2-5578-5159-b8c7-ac6911b71f5b"
+    },
+    "forms": {
+      "DA": "6746f69c-1146-589c-b6fe-b2638b859cbb"
+    },
+    "pools": {
+      "diagnostic": "5301d25c-f15d-5c73-9bc1-fea1b86401f9",
+      "practice": "afd367aa-ab28-5a96-885e-9a7d1fd6a2aa"
+    },
+    "blueprints": {
+      "diagnostic": "1aea71a0-7824-5dfb-91e3-bcc2fc59ab51",
+      "practice": "8d84c510-3fe8-5bc7-8882-1f2c8203094b"
+    },
+    "model": "01b2c098-4446-519d-b55f-d3894cf7e6c4",
+    "runtime": "dedd5829-51f9-5fc1-a9ca-c109218d644a",
+    "runtimeBinding": "ebf3c562-49cf-57e5-a4ca-330bda5823aa",
+    "unconfiguredMastery": {
+      "pool": "1608cc4c-8987-57ec-82c3-9bf5378f942c",
+      "blueprint": "598a2a34-2df5-502f-856c-6df99d08812b"
+    },
+    "outcomes": {
+      "programme-t21-r5-c0-p1": "24ba40b0-f5eb-5e7a-bcc0-aadb53c8fa6b",
+      "programme-t21-r5-c0-p2": "89d1a2bd-592b-59d3-a184-ba6896c16634",
+      "programme-t21-r5-c0-p3": "b84918e6-8b66-5928-972c-cc4676e27d6d",
+      "programme-t21-r5-c0-p5": "f20adead-d90b-5bce-9cb3-53aa5cb0d9df"
+    },
+    "materials": {
+      "ARM7-U01-G01": "d5c61dde-d7f7-5ec8-a4e1-fa4f8dcb843b",
+      "ARM7-U01-G02": "2a96d17f-28cb-5a4e-aa1d-34cf377004b4",
+      "ARM7-U01-G03": "adb60530-d135-535e-b106-66bc8c12829a",
+      "ARM7-U01-G04": "e515c070-884c-5a73-a8ff-69a5cae94d7f",
+      "ARM7-U01-G05": "1755bff8-6cdb-508c-9cb8-38a9dd34bd1c",
+      "ARM7-U01-G06": "4dd55b6d-00c5-5ac7-9694-7cb20e966f4e"
+    }
+  },
+  "acceptedContent": {
+    "questionPacketSha256": "bc49640117c3220a11d72021e8509cf103d4971c7804d71ac64787420e467fef",
+    "materialPacketSha256": "186c94701af45f81e324084308801965c5c6fe86a10cace91787b3d603b12b36",
+    "allocationProposalSha256": "588bf56d17ccf8284641091b5ff8e65f038b82073a50ca314cd6532ac67a3e06",
+    "questions": 28,
+    "startingItems": 6,
+    "practiceItems": 22,
+    "guides": 6,
+    "privateTeacherTaskTemplates": 2,
+    "forms": 1,
+    "coreResponseTypes": [
+      "single_choice",
+      "typed_fields"
+    ],
+    "programmeOutcomes": {
+      "mandatoryUnnumbered": 3,
+      "additional": 1,
+      "officialCodesInvented": false
+    },
+    "editorialComponents": 6,
+    "recordings": "deferred"
+  },
+  "registrationCanonicalSha256": "c76d10a5167aa06ab6ffe3c5ec2e1ae3a9cce690485d736419ebc77285dc8980",
+  "configurationCanonicalSha256": "0e4ca7f68e4d8372f7179e51b8c56fedd83aa32d25b6766ac38a02543c2c7478",
+  "compilerSha256": "42e6dbe5a087c21a5489b358f0151d6f2a94819e0dca51ce9a2e5a3fe0e1f6dc",
+  "approvalOrActivationSqlIncluded": false,
+  "productionAuthorized": false,
+  "learnerJourneyPassed": true,
+  "evidence": "docs/evidence/armenian-7-unit-01-focused-local-20261203.json",
+  "privateRawContentInGit": false
+}

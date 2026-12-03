@@ -1,0 +1,513 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit1-source-intake-v1",
+  "date": "2026-12-03",
+  "timezone": "Asia/Yerevan",
+  "scope": "Preparation only; no bank, model or release registered.",
+  "indexConvention": "Zero-based direct top-level DOCX body w:tbl index; direct w:tr and w:tc indices; paragraphIndex is zero-based direct w:p within the specified cell. Verbatim strings retain source spelling/spacing. No invented official outcome codes.",
+  "sources": {
+    "textbook": {
+      "sha256": "a07df2d05b2ce157a138b21f37d5048e800813af6f3f531d1367cecfbaabba8a",
+      "year": 2023,
+      "isbn": "9789939990385",
+      "publisher": "Zangak",
+      "authors": [
+        "Հովհաննես Զաքարյան",
+        "Յուրի Ավետիսյան",
+        "Գայանե Մկրտչյան",
+        "Լիլիթ Գրիգորյան"
+      ],
+      "pdfPages": 176,
+      "printedPageToPdfPage": "Printed5/10/15 correspond to PDF page5/10/15; extracted text page breaks and visible printed11 checked.",
+      "historicalForeword": "Printed3 cites a2020 framework and2021–2022 trials. These are historical textbook provenance, not the current legal authority."
+    },
+    "programme": {
+      "currentActUrl": "https://www.arlis.am/hy/acts/229509",
+      "baseAct": {
+        "number": "37-Ն",
+        "adopted": "2024-05-07",
+        "published": "2024-05-14",
+        "originalEffective": "2024-05-15"
+      },
+      "replacementActUrl": "https://www.arlis.am/hy/acts/229313",
+      "replacementAct": {
+        "number": "51-Ն",
+        "adopted": "2026-07-28",
+        "published": "2026-08-13",
+        "effective": "2026-08-14"
+      },
+      "currentStatusVerbatim": "Գործում է (14.08.2026-մինչ օրս)",
+      "annexUrl": "https://www.arlis.am/acts/files/366259/d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+      "annexFile": "programme-current.docx",
+      "annexBytes": 8061392,
+      "annexSha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+      "currentActHtmlSha256": "ff1f7ad2dd331dd3b803957ac5cc5e8442880c81a047062904961aea3604c552",
+      "repealedProgrammeActs": [
+        "65-Ն,2022-11-24",
+        "80-Ն,2023-07-03"
+      ],
+      "currentnessBasis": "Fresh official consolidated page and amendment page show active incorporation, complete annex replacement and repeals; both link the same measured annex hash."
+    },
+    "subjectStandard": {
+      "currentActUrl": "https://www.arlis.am/hy/acts/229461",
+      "latestBaseEndpoint": "https://www.arlis.am/hy/acts/176068/latest",
+      "baseAct": {
+        "number": "44-Ն",
+        "adopted": "2023-03-30",
+        "published": "2023-04-03",
+        "originalEffective": "2023-04-04"
+      },
+      "replacementActUrl": "https://www.arlis.am/hy/acts/229314",
+      "replacementAct": {
+        "number": "52-Ն",
+        "adopted": "2026-07-28",
+        "published": "2026-08-13",
+        "effective": "2026-08-14"
+      },
+      "currentStatusVerbatim": "Գործում է (14.08.2026-մինչ օրս)",
+      "annexUrl": "https://www.arlis.am/acts/files/366263/0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+      "annexFile": "standard-current.docx",
+      "annexBytes": 4823834,
+      "annexSha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+      "currentActHtmlSha256": "f9dbab4fbe36cc45c0519f30c7af59af40892f7ef75a3355e9e8476a5a6e7d16",
+      "latestEndpointSameHtmlBytes": true,
+      "currentnessBasis": "Fresh consolidated and original/latest endpoint show replacement by52-Ն and link the measured current annex."
+    },
+    "nationalFramework": {
+      "currentActUrl": "https://www.arlis.am/hy/acts/225446",
+      "latestEndpoint": "https://www.arlis.am/hy/acts/225446/latest",
+      "baseAct": {
+        "number": "439-Ն",
+        "adopted": "2010-04-08",
+        "published": "2010-05-06",
+        "originalEffective": "2010-05-07"
+      },
+      "annex2FrameworkReplacement": "136-Ն,2021-02-04",
+      "lastVisibleAmendment": {
+        "number": "699-Ն",
+        "adopted": "2026-05-21",
+        "currentIncorporationEffective": "2026-05-22"
+      },
+      "currentStatusVerbatim": "Գործում է (22.05.2026-մինչ օրս)",
+      "officialInlineHtmlSha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+      "latestEndpointSameHtmlBytes": true,
+      "standaloneOfficialAppendixFile": null,
+      "derivedAnnex2TextFile": "framework-annex2-derived.txt",
+      "derivedAnnex2TextSha256": "7bdad9e74893a5562f8d3a49fd2d5c4b64dbbaa49b4faa659af061df9981c9c7",
+      "hashLimit": "Annex2 is inline official HTML; the derived text hash is an extraction hash, not an official standalone annex-file hash.",
+      "laterVisibleAmendmentsRetained": [
+        "1461-Ն,2023-08-31",
+        "1071-Ն,2024-07-11",
+        "699-Ն,2026-05-21"
+      ],
+      "subjectSeparation": "Annex2 §43(4) separates Armenian Language and Literature inGrades7–9. Literature-standard table5 is not Armenian-Language table2."
+    }
+  },
+  "bookStructure": [
+    {
+      "titleHy": "Քերականություն",
+      "pages": [
+        5,
+        9
+      ],
+      "role": "introductory support; not a separately named current official programme theme"
+    },
+    {
+      "titleHy": "Խոսքի մասեր",
+      "pages": [
+        10,
+        14
+      ],
+      "role": "current official Grade7 Theme1, exact official mapping pending source-review packet"
+    },
+    {
+      "titleHy": "Գոյական անուն",
+      "pages": [
+        15,
+        54
+      ],
+      "role": "following current official Grade7 Theme2; not the first publication unit"
+    },
+    {
+      "titleHy": "Ածական անուն",
+      "pages": [
+        55,
+        74
+      ]
+    },
+    {
+      "titleHy": "Թվական անուն",
+      "pages": [
+        75,
+        94
+      ]
+    },
+    {
+      "titleHy": "Դերանուն",
+      "pages": [
+        95,
+        124
+      ]
+    },
+    {
+      "titleHy": "Բայ",
+      "pages": [
+        125,
+        174
+      ]
+    }
+  ],
+  "firstOfficialTopic": {
+    "gradeContextVerbatim": [
+      "7-ՐԴ ԴԱՍԱՐԱՆ",
+      "ՀԱՅՈՑ ԼԵԶՈՒ"
+    ],
+    "table": 21,
+    "themeLabel": {
+      "locator": {
+        "table": 21,
+        "row": 0,
+        "cell": 0
+      },
+      "verbatim": "ԹԵՄԱ 1"
+    },
+    "title": {
+      "locator": {
+        "table": 21,
+        "row": 1,
+        "cell": 0
+      },
+      "verbatim": "ԽՈՍՔԻ ՄԱՍԵՐ "
+    },
+    "objective": {
+      "locator": {
+        "table": 21,
+        "row": 3,
+        "cell": 0
+      },
+      "verbatim": "Ձևավորել համակարգային մտածողություն, դասակարգելու, տարբերակելու կարողություն:"
+    },
+    "content": {
+      "locator": {
+        "table": 21,
+        "row": 7,
+        "cell": 0
+      },
+      "verbatim": "Խոսքի մասեր"
+    },
+    "mandatoryMarker": {
+      "paragraphIndex": 0,
+      "verbatim": "Պարտադիր"
+    },
+    "mandatoryOutcomes": [
+      {
+        "locator": {
+          "table": 21,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        "printedIdentifier": null,
+        "verbatim": "Լսի, ընկալի և վերլուծի տարբեր բնույթի գրական հայերեն տեքստեր և հասկանա դրանց հիմնական գաղափարը, տարբերակի ընդհանուր հատկանիշներ ունեցող բառերը:"
+      },
+      {
+        "locator": {
+          "table": 21,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        "printedIdentifier": null,
+        "verbatim": "Դասակարգի բառերն ըստ գործածության հաճախականության, ըստ տրված հարցերի, կառուցի ընտրված նպատակին, խնդիրներին և լսարանին համապատասխան գրագետ բանավոր և գրավոր խոսք:"
+      },
+      {
+        "locator": {
+          "table": 21,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 3
+        },
+        "printedIdentifier": null,
+        "verbatim": "Զանազանի նրանց գործածության շրջանակները, բերի օրինակներ: Արդյունավետ կազմակերպի իր ուսումնական գործընթացը և ավարտի աշխատանքներն առանց անմիջական վերահսկողության, կիրառի ինքնակրթության որոշ մեթոդներ։"
+      }
+    ],
+    "additionalMarker": {
+      "paragraphIndex": 4,
+      "verbatim": "Լրացուցիչ"
+    },
+    "additionalOutcomes": [
+      {
+        "locator": {
+          "table": 21,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 5
+        },
+        "printedIdentifier": "1․",
+        "verbatim": "1․ Ստեղծի երկխոսություն, պատմություն՝ տրված բառաշարքով: Արտահայտի, հիմնավորի և պաշտպանի սեփական տեսակետը և դիրքորոշումը։     "
+      }
+    ],
+    "suggestedActivities": {
+      "locator": {
+        "table": 21,
+        "row": 9,
+        "cell": 0
+      },
+      "verbatim": "Ստեղծել խոսքի մասերի տնակներ: \nՏարբեր իրադրություններին և սոցիալական վիճակներին համապատասխան երկխոսություն վարել, նկարել և ցուցադրել:\nՏրված բառերը դասակարգել ըստ ընդհանուր հատկանիշների և ըստ ոլորտների:\nՍտեղծել իրավիճակներ, դրանց համապատասխան խոսք կազմել ՝ կիրառելով առանձնացրած բառերը:\nԳտնել տրված բառերի հոմանիշներն ու հականիշները, բառակազմական վերլուծության ենթարկել, արմատներով կազմել նոր բառեր:\nԽոսք կազմել տրված բառերով (դերախաղ, մնջախաղ):\nՏրված բառերով բնութագրել մարդկանց կամ իրադրությունը, դիրքորոշում արտահայտել:\nՏրված նկարները համապատասխանեցնել բառերին և հակառակը, պատմություն ստեղծել:\nՏեսանյութ պատրաստել:",
+      "status": "Suggested activity forms, distinct from mandatory outcomes."
+    },
+    "crosscuttingConcepts": {
+      "locator": {
+        "table": 21,
+        "row": 9,
+        "cell": 1
+      },
+      "verbatim": "Օրինաչափություն\nԽոսքի մասերի դասակարգումն ըստ օրինաչափությունների:\n\nԿառուցվածք և գործառույթ\nԲառը՝ որպես կառուցվածք: Նրա գործառույթը խոսքում: \n"
+    },
+    "interdisciplinaryLinks": {
+      "locator": {
+        "table": 21,
+        "row": 11,
+        "cell": 0
+      },
+      "verbatim": "Մաթեմատիկա, ֆիզիկա: Գրագետ հաղորդակցում, խոսքի հարստացում մասնագիտական բառերով, մասնագիտական բառերի հասկանալով կիրառություն:\nՊատմություն։ Պատմական այս կամ այն դեպքերն ուսումնասիրելիս հարցերի առաջադրում, տրված բառերի դասակարգում՝ ըստ պատմական ժամանակաշրջանի: \nԳրականություն, արվեստ: Տեքստերում հանդիպած բառերի առանձնացում ըստ իմաստի և ձևի: Արվեստին բնորոշ բառերի, բառ-պատկերների կիրառություն խոսքում, նկարազարդում:"
+    },
+    "printedNationalHReferences": null,
+    "printedOutcomeCodes": null,
+    "scopeDecision": "Parts of Speech is explicitly official Theme1. Introductory Grammar is textbook prerequisite/support, not a separately named official theme and not a reason to skip Theme1 for Noun.",
+    "nextTopicBoundary": {
+      "locator": {
+        "table": 22,
+        "row": 1,
+        "cell": 0
+      },
+      "themeNumber": 2,
+      "verbatim": "ԳՈՅԱԿԱՆ ԱՆՈՒՆ ",
+      "notMappedAsThisFirstUnit": true
+    }
+  },
+  "subjectStandardAlignment": {
+    "context": "ՀԱՅՈՑ ԼԵԶՎԻ ՎԵՐՋՆԱՐԴՅՈՒՆՔՆԵՐ;7-9-ՐԴ ԴԱՍԱՐԱՆՆԵՐ; Grade7 header t2r1c2",
+    "selectedGrade7Cells": [
+      {
+        "locator": {
+          "table": 2,
+          "row": 19,
+          "cell": 2
+        },
+        "gradeColumn": "7-րդ դասարան",
+        "verbatim": "1.Ճանաչի գոյականի, ածականի, թվականի, դերանվան, բայի քերականական հատկանիշները, տարբերակի և կիրառի խոսքում:",
+        "alignmentLimit": "Primary partial recognition/application anchor; Grade7 annual standard, not automatic proof of all five classes and their grammar."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 20,
+          "cell": 2
+        },
+        "gradeColumn": "7-րդ դասարան",
+        "verbatim": "2.Ձևափոխի (հոլով, հոլովում, առում, թիվ, խոնարհում) խոսքի մասերը կանոններին համապատասխան և ըստ անհրաժեշտության և ճիշտ ձևափոխություններով կիրառի խոսքում։",
+        "alignmentLimit": "Grammar prerequisite support only; full inflection/case/conjugation belongs to later detailed units."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 22,
+          "cell": 2
+        },
+        "gradeColumn": "7-րդ դասարան",
+        "verbatim": "4. Կատարի ձևաբանական վերլուծություն և կազմի գրագետ խոսք:",
+        "alignmentLimit": "Morphological analysis and coherent production need constructed human-reviewed work."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 6,
+          "cell": 2
+        },
+        "gradeColumn": "7-րդ դասարան",
+        "verbatim": "1.Գրավոր խոսքի տարբեր տեսակներ կիրառի տարբեր նպատակների և լսարանների համար՝ պահպանելով գրագետ շարադրանքի (ուղղագրություն և կետադրություն, բառագործածություն, քերականություն) կանոնները, գրի հակիրճ շարադրանք և երկխոսություն։\n",
+        "alignmentLimit": "Written production/orthography/grammar component; teacher-reviewed text evidence."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 3,
+          "cell": 2
+        },
+        "gradeColumn": "7-րդ դասարան",
+        "verbatim": "2․ Նախ լսի գրագետ ընթերցում, ապա ընթերցի տեքստը պահանջվող հնչերանգով, հարցեր առաջադրի, պատասխանի առաջադրված հարցերին, մեկնաբանի, փոխանցի զգացողություններ, դուրս բերի հիմնական և թաքնված գաղափարը:\n",
+        "alignmentLimit": "Listening/reading and main/hidden-idea component; recordings/listening remain unassessed if deferred."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 5,
+          "cell": 2
+        },
+        "gradeColumn": "7-րդ դասարան",
+        "verbatim": "4.Կարծիք հայտնի, պաշտպանի սեփական տեսակետն ու դիրքորոշումը՝ հիմնավորելով այն:",
+        "alignmentLimit": "Argumentation/position support for the additional programme outcome."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 25,
+          "cell": 2
+        },
+        "gradeColumn": "7-րդ դասարան",
+        "verbatim": "2.Ստեղծի բանավոր և գրավոր պատկերավոր խոսք, արձակ և չափածո պատմություններ, երկխոսություն:",
+        "alignmentLimit": "Creative dialogue/story support for additional programme outcome; not a recognition score."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 33,
+          "cell": 2
+        },
+        "gradeColumn": "7-րդ դասարան",
+        "verbatim": "2․ Ուշադիր լսի ընկերների կար ծիքը, համագործակցի նրանց հետ՝ փաստարկված խոսքով պաշտպանելով սեփական տեսակետն ու դիրքորոշու մը։ ",
+        "alignmentLimit": "Collaboration/listening/viewpoint support; classroom/human evidence."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 12,
+          "cell": 2
+        },
+        "gradeColumn": "7-րդ դասարան",
+        "verbatim": "3. Կազմի, բացատրի ցուցադրի գրաֆիկներ, և աղյուսակներ, տրամագրեր, խորհրդանշաններ: ",
+        "alignmentLimit": "Table/chart construction support for the textbook frequency activity; selecting a value is partial evidence."
+      }
+    ],
+    "scopeLimit": "Grade7 detailed grammar anchor names noun/adjective/numeral/pronoun/verb. BookTheme1 overview of all10 parts does not authorize importing later-grade detailed units for the other five classes."
+  },
+  "nationalAlignment": {
+    "kind": "Semantic partial links, not printed programmeH-code correspondence",
+    "anchors": [
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 1
+        },
+        "printedIdentifier": "1)",
+        "verbatim": "կարդալու և լսելու միջոցով վերլուծի և ընկալի գեղարվեստական և ոչ գեղարվեստական տարբեր բնույթի տեքստեր, հասկանա դրանց հիմնական գաղափարը և վերարտադրի բովանդակությունը՝ տարբերակելով փաստերը կարծիքներից (ազգային փոքրամասնությունների դպրոցների պարագայում կարող է նաև իր մայրենի լեզվով, իսկ կրթության առանձնահատուկ պայմանների կարիքի դեպքում՝ համապատասխան այլընտրանքային հաղորդակցման միջոցով).",
+        "semanticConnection": "mandatory paragraph1 text reception",
+        "limit": "Basic-school graduation outcome, not a stand-alone Grade7 topic code or automatically certified attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 2
+        },
+        "printedIdentifier": "2)",
+        "verbatim": "հայերեն ազատ զրուցի իրեն հետաքրքրող թեմաների մասին, կառուցի ընտրված նպատակին, խնդիրներին, լսարանին և իրադրությանը համապատասխան գրագետ բանավոր և գրավոր խոսք, լսի և ըմբռնի հրապարակային խոսքի, զեկույցի կամ քննարկման հիմնական իմաստը և արձագանքի դրանցում հնչած առանցքային մտքերին, կիրառի ոչ վերբալ հաղորդակցման տարատեսակ միջոցներ (ազգային փոքրամասնությունների դպրոցների պարագայում կարող է նաև իր մայրենի լեզվով, իսկ կրթության առանձնահատուկ պայմանների կարիքի դեպքում՝ համապատասխան այլընտրանքային հաղորդակցման միջոցով).",
+        "semanticConnection": "mandatory paragraph2 oral/written production",
+        "limit": "Basic-school graduation outcome, not a stand-alone Grade7 topic code or automatically certified attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 9
+        },
+        "printedIdentifier": "9)",
+        "verbatim": "վերլուծի, գնահատի և առաջարկի դասակարգման, տարբերակման կամ խմբավորման չափանիշներ՝ ելնելով խնդրի պահանջից.",
+        "semanticConnection": "classification objective/components",
+        "limit": "Basic-school graduation outcome, not a stand-alone Grade7 topic code or automatically certified attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 33
+        },
+        "printedIdentifier": "33)",
+        "verbatim": "արդյունավետ կազմակերպի իր ուսումնական գործընթացը և ավարտի աշխատանքներն առանց անմիջական վերահսկողության, կիրառի ինքնակրթության որոշ մեթոդներ.",
+        "semanticConnection": "mandatory paragraph3 self-organization",
+        "limit": "Basic-school graduation outcome, not a stand-alone Grade7 topic code or automatically certified attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 32
+        },
+        "printedIdentifier": "32)",
+        "verbatim": "արտահայտի, հիմնավորի և պաշտպանի սեփական տեսակետը և դիրքորոշումը.",
+        "semanticConnection": "additional paragraph5 viewpoint/argumentation",
+        "limit": "Basic-school graduation outcome, not a stand-alone Grade7 topic code or automatically certified attainment."
+      }
+    ],
+    "noNationalGraduationAttainmentClaimFromOneUnit": true
+  },
+  "evidenceAndGradingBoundaries": {
+    "noThemeSpecificNumericalRule": "Theme1table21 prescribes no platform pass percentage,hint penalty,form/question count,weight,attempt budget orautomatic outcome certification.",
+    "nationalAssessmentRules": {
+      "annex": 2,
+      "paragraphs": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        56,
+        62
+      ],
+      "summary": "Diagnostic/formative/summative assessment; diagnostic at beginning,formative during,summative at end. School quantitative marks use10points with no insufficient mark; institution chooses methods/forms and may map another system to10points. Marks startGrade5secondterm; reasonable accommodations/individual plans retained. These are not an imported HaiEduPractice pass rule."
+    },
+    "automaticEvidence": "Selected/structured responses may support word/common-feature recognition,contextual classification,grammar-vswordformation distinctions and explicit frequency/table components. Recognition or choosing a sentence is partial evidence.",
+    "humanEvidence": "Learner-authored coherent writing/dialogue/story,examples with explanation,fullclassification criteria/table/chart creation,argumentation,collaboration andindependent-work observations need teacher/classroom evidence; optional file feedback is not automatic attainment.",
+    "recordingsDeferred": "BookGrammarp6exercise2 andPartsofSpeechp11exercise2 require listening. Listening,oral communication andrecordedroleplay/video activities are not passed by replacing them with text. Keep unassessed/deferred dimensions explicit.",
+    "optionalAdditionalOutcome": "The one printed Լրացուցիչ outcome remains additional; do not silently promote its story/dialogue/argumentation workload into a mandatory automatic threshold.",
+    "noUnseenEquivalenceSmeOrMasteryReviewQualification": true
+  },
+  "authoringPitfalls": [
+    {
+      "kind": "Context ambiguity",
+      "handling": "Use full sentences when classifying polyfunctional forms; isolatedbookexamples such asհեռու/կարծես can have context-dependent uses. Inflectional forms andmultiwordverb forms need explicit units ofanalysis."
+    },
+    {
+      "kind": "Frequency/table convention",
+      "handling": "State the bounded passage,word/token counting rule andmultiword-form handling. Comparing given counts is partial support; fulllearnerconstructedfrequencytable/chart/explanation is constructed evidence."
+    },
+    {
+      "kind": "Real book cross-reference defect",
+      "printedPage": 11,
+      "exercise": 3,
+      "verifiedBy": "book-page11.png visualinspection",
+      "finding": "Exercise3 refers to աղյուսակ1; the visible partsof-speech grid is captioned Աղյուսակ2. Later first-topicreferencesalso refer totable1. Name/recreate the grid explicitly rather than copying inconsistent numbering.",
+      "imageSha256": "647313aaa8939ee0ceed7a778aa756bc854c863a33c81bcdb8956d2e3e86ed7a"
+    },
+    {
+      "kind": "Extraction convention",
+      "handling": "Textbooksoft hyphens,linewrapping andshapedArmenianspacing are extraction artifacts. Do not treat them as spelling errors or accepted-answer distinctions. Preserve sourcewording while using natural Armenian in original materials."
+    },
+    {
+      "kind": "Scope",
+      "handling": "Physicalobjects are not the only noun referents; the booktablealso lists abstractexamples. Number/unit meanings are not by themselves proof of numeralclass. Teach wordfunction incontext, not topic association."
+    },
+    {
+      "kind": "Source interpretation",
+      "handling": "Preserve mandatory/additional paragraph boundaries andschoolstage/grade distinction. Subjectstandard labels andgraduationitems are not newlyinventedfirst-topicoutcomecodes."
+    }
+  ],
+  "localComponentLabelsAreNotOfficialCodes": true,
+  "textbookAudioQrMediaFetched": false,
+  "recordings": "deferred",
+  "rootVerifiedOfficialAppendicesAndOutcomeQuotes": true,
+  "rootVisualPages": [
+    5,
+    10,
+    11
+  ],
+  "candidateQuestionCount": null,
+  "startingFormCount": null,
+  "numericalPolicyAdopted": false,
+  "newCoreGradingImplemented": false,
+  "ownerBankOrPublicationAcceptance": false,
+  "published": false,
+  "rawSourceBookOrQuestionKeysInRepo": false,
+  "sourceMapSha256": "d55a3f3e39bfec46c910e6e91a3a5bc27bbb785ef0e134c7146659444c75630d"
+}
