@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit1-publication-evidence-v1",
+  "date": "2026-12-03",
+  "timezone": "Asia/Yerevan",
+  "status": "published_learning_only_pilot",
+  "manifestSha256": "5fa6abf0fb5016fa9f75041bbfbe7e5a9a82b2f1200bca8dccb2c194b28a75d5",
+  "sourceCommit": "7fcdc8a3d43e7b7777842e1d1153a25b2c1f6d72",
+  "sourcePr": 569,
+  "publication": {
+    "guides": 6,
+    "subject": "armenian",
+    "capturedAt": "2026-12-03T11:43:52.8793+00:00",
+    "practiceItems": 22,
+    "releaseStatus": "pilot",
+    "startingForms": 1,
+    "contentReviews": 28,
+    "learnerAnswers": 332,
+    "manifestSha256": "5fa6abf0fb5016fa9f75041bbfbe7e5a9a82b2f1200bca8dccb2c194b28a75d5",
+    "configuredModes": [
+      "diagnostic",
+      "practice"
+    ],
+    "learnerSessions": 37,
+    "approvedVersions": 28,
+    "questionsPerForm": 6,
+    "applicationTables": 152,
+    "currentQaVersions": 28,
+    "newLearnerSessions": 0,
+    "MasteryReviewBindings": 0,
+    "derivedDraftSnapshots": 22,
+    "humanSpecialistReview": "pending",
+    "derivedPublishedSnapshots": 22,
+    "templateHelpPublishedAtVersion2": 22,
+    "teacherTasksCreatedByPublication": 0
+  },
+  "currentContentQa": {
+    "passed": true,
+    "versions": 28,
+    "choiceOptionCases": 81,
+    "typedItems": 1,
+    "actualReadOnlySqlTypedCases": 7,
+    "sqlGuidePasses": 6,
+    "privatePacketAndActualProductionFingerprintsMatched": true,
+    "protectedProductionQuestionKeyExport": false
+  },
+  "preservation": {
+    "tables": 152,
+    "allPreexistingFilteredRowInventoriesExactlyMatch": true,
+    "learnerSessions": 37,
+    "learnerAnswers": 332,
+    "oldLearnerOrInstitutionalRowsExcluded": false,
+    "learnerReset": false
+  },
+  "verification": {
+    "rollbackRehearsalPassed": true,
+    "independentRollbackReadbackPassed": true,
+    "commitPassed": true,
+    "independentPublishedReadbackPassed": true,
+    "reviewedHeadCi": {
+      "passed": true,
+      "commit": "f7f0f5e27a5f53cff3dbf3ff8ca0684f451721f8",
+      "runId": 47082760995,
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/47082760995",
+      "verifiedAt": "2026-12-03T10:33:13.318516+00:00",
+      "jobs": [
+        {
+          "id": 144170711396,
+          "name": "phase3-postgres-17",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144170711930,
+          "name": "institutional-concurrency",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144170711950,
+          "name": "role-layout-browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144170712035,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144185662741,
+          "name": "Platform release checks",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "mergedMainCi": {
+      "passed": true,
+      "commit": "7fcdc8a3d43e7b7777842e1d1153a25b2c1f6d72",
+      "runId": 47087217182,
+      "attempt": 2,
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/47087217182",
+      "verifiedAt": "2026-12-03T11:18:56.549830+00:00",
+      "verifiedLatestJobExecutionByName": true,
+      "jobs": [
+        {
+          "id": 144198025858,
+          "name": "phase3-postgres-17",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144198029237,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144198082242,
+          "name": "institutional-concurrency",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144198110980,
+          "name": "role-layout-browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144212156968,
+          "name": "Platform release checks",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "uniquePublicAddresses": 3,
+    "browserBuildUnchanged": true,
+    "mergedMainAttempt": 2,
+    "targetedRetryCause": "Original teacher companion browser-tab close timeout after access assertions; only failed PostgreSQL job/dependent gate retried on unchanged source",
+    "productionBrowserQa": "not run (paused by owner)",
+    "affectedProductionQa": "none"
+  },
+  "executionCorrection": {
+    "originalReadOnlyCheckTimedOut": true,
+    "cause": "Full JSON row comparisons evaluated against unrelated records",
+    "correction": "Added exact-ID prefilters; every full-field comparison and source/runtime/preservation guard remains byte-equivalent after removing the predicates",
+    "identityPrefiltersAdded": 1642,
+    "acceptedManifestContentGuidesKeysIdsModelBodyChanged": false,
+    "newSchemaOrCoreFix": false,
+    "firstQaReceiptTransactionRolledBackBeforeInsert": true,
+    "plpgsqlVariableAliasCollisionFixed": "Preservation-loop record renamed from t to inventory_table; SQL template alias and all comparisons unchanged",
+    "normalTemplateHelpCounterCorrection": "Expected automatic draft-v1 to published-v2 lifecycle; exact22draft/22published snapshots verified; content unchanged"
+  },
+  "reviewDisposition": {
+    "individualManualReviewWaivedByExactOwnerAcceptance": true,
+    "independentHumanSpecialistOrExposureReview": "deferred; not passed",
+    "ownerUsabilityAcceptance": "not given",
+    "recordings": "deferred",
+    "masteryReview": "unconfigured",
+    "schoolMarkConversion": "none",
+    "fullOutcomeAttainmentClaimed": false
+  },
+  "privateEvidenceSha256": {
+    "owner-publication-acceptance.json": "bbc145c3ff8501ea10539da98af35ffbde43f2e60c9f5297d91e1f274aed8cd4",
+    "execution-journal-imports.json": "9481481434a9a08792cbd8641c014cf2add33d2f90fc7e3516b4d748eac7c189",
+    "indexed-exact-check-review.json": "8cd6e5778764ef6c37e7637e0f92ad6c55da01af0261d0dde6d2080e7ec8e5bd",
+    "current-fingerprint-proof.json": "ccb94f2191c38b9d7e96c01eaea4aff21975d441e841362aaeba91cd6223864a",
+    "fingerprint-execution-binding.json": "9777891894dca785b132043c0212e643f10c7e6731ee7ae25d7a58e5e42af108",
+    "typed-sql-controls.json": "7ffeafe3a4c8e6df07d461a2f5ccd89320c71529da2a5dae94c8fce3a118f0d7",
+    "production-qa-input.json": "531db696fa7da101e539e3bdae1479c5ddd01ffdbd662c70f740144215f5130a",
+    "production-qa-results.json": "dc61ee8d2e272cc5620a9b62af03c092644bbd4381527352b7370130acb3fa6c",
+    "source-delivery-proof.json": "e5894a099750bffa06c16cd462629caafb7d7429379c19e38d5ffdd2d2a563e2",
+    "rollback-independent-readback.json": "4c4c3ea14fc853c05c0318b20d197910e264cffd4640b9adc481d73f28b00fc5",
+    "independent-publication-readback.json": "0cbff426048e97883f898740b0eabb96aa6270359a96c239117862effd00622c",
+    "publication-completed.json": "3c82ddffbdc003822494598859cbb1fc5303cb4b0f2c6f5e9e3daeae54e6004b",
+    "activation-independent-review.json": "84ce32b3e96ec33660ccb89a92810a8c3f8ab5c6626378739bc3901814729140",
+    "activation-preparation/compile-provenance.json": "a6c734cbf2dcad07c06b7dccc5fdca3f1f1ec8e484e0673047c40dd4666c79c8",
+    "activation-preparation/scope-variable-rename-review.json": "d6cbfbb644bfe3d06828779208ba5ef9861b8ae7cdc0af3183cb6a561675fe1b",
+    "activation-preparation/template-help-lifecycle-fix-review.json": "2c3bc73c8c65dd2fb3f3c2b4c4db440b668cf5135d3137ddd4599ee53e1ea441",
+    "source-main-first-failure-review.json": "f2a24d7d8b6e213a021d323cd68883b27e96365d840b3062c0d7f1564e5306e7",
+    "source-main-retry-job-scope.json": "566328ffe3401d1e01912d334582000255fb906bf74939f1cd309b44dcd5ea78"
+  },
+  "sourceRecordClosure": "This publication record requires its own reviewed CI, coordinated merge and final public-source/Notion closure; those are separate from the verified content activation."
+}
