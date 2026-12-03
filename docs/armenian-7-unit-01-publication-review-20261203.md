@@ -1,6 +1,6 @@
 # Armenian Language 7 Unit 1 — publication packet
 
-3 December 2026, Asia/Yerevan. **The publication packet is prepared and technically reviewed. Publication approval and execution remain pending; the unit is not live.** [Exact bounded manifest](content/armenian-7-unit-01-publication-manifest-20261203.json) · [Preparation evidence](evidence/armenian-7-unit-01-publication-preparation-20261203.json) · [Passed local learner–teacher check](armenian-7-unit-01-integration-20261203.md) · [Textbook/current-source map](content/armenian-7-unit-01-source-map-20261203.json).
+3 December 2026, Asia/Yerevan. **The owner accepted the exact reviewed publication packet, bounded MVP manual-review waiver and independent-specialist/exposure deferral. Guarded execution is pending; the unit is not live.** [Exact bounded manifest](content/armenian-7-unit-01-publication-manifest-20261203.json) · [Preparation evidence](evidence/armenian-7-unit-01-publication-preparation-20261203.json) · [Passed local learner–teacher check](armenian-7-unit-01-integration-20261203.md) · [Textbook/current-source map](content/armenian-7-unit-01-source-map-20261203.json).
 
 ## What the release would provide
 
@@ -44,9 +44,9 @@ After the owner's specific release decision:
 5. Through the existing approval services, record version-specific current QA and bounded MVP content acceptance, explicitly noting the individual manual-review waiver and human specialist/exposure deferral. Prepare and review the activation transaction against those actual receipts, rehearse it with rollback, then commit only the exact approved pilot activation and D/P bindings. No specialist gate is marked passed by technical evidence.
 6. Independently verify the new subject/programme/pilot, 28 approved versions, six guides, one six-item form, only Diagnostic/Practice bindings, zero new learner sessions/tasks and preservation of earlier releases and activity. Finish the release records and source-verified Notion update after the approved merge/publication.
 
-## Remaining owner decision
+## Owner decision and execution boundary
 
-Your acceptance of the learning-only setup and local integration is recorded. The remaining decision is this **specific production publication and normal source release**, using the existing bounded MVP individual manual-review waiver and explicitly deferring independent human specialist/exposure review for this exact manifest. Technical review does not supply those human approvals.
+The owner replied **“I do approve”** to the concrete publication request. [The exact acceptance](evidence/armenian-7-unit-01-owner-acceptance-20261203.json) covers this specific production publication and normal source release, the bounded MVP individual manual-review waiver and explicit independent human specialist/exposure deferral. Those deferred reviews remain unpassed. Required source CI, fresh per-merge coordination, guarded inactive imports/current QA, normal approval and activation still require actual execution and evidence. Technical review does not supply independent human approval.
 
 The manifest is **`5fa6abf0fb5016fa9f75041bbfbe7e5a9a82b2f1200bca8dccb2c194b28a75d5`**. Its release scope is the unchanged 28-version bank, six guides, two private optional feedback templates and the learning-only model/sequence above. Recordings, formal Mastery/Review and school-mark conversion remain deferred or unconfigured.
 
