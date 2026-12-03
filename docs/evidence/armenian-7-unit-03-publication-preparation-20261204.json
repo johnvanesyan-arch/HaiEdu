@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit3-publication-preparation-evidence-v1",
+  "date": "2026-12-04",
+  "unit": "ARM7-U03",
+  "status": "exact_packet_accepted_guarded_publication_pending",
+  "reviewManifestSha256": "6a745ee8aa93cb226c96a145de7287563ff3c22608ecf3d1aa65e2267a93b871",
+  "acceptanceSha256": "d64c0e47fd5e3854a7111489c356a083aef0f86a8b3847d8d168c7cc3482ecd5",
+  "counts": {
+    "questions": 34,
+    "startingSnapshot": 3,
+    "practice": 31,
+    "singleChoice": 31,
+    "typedFields": 3,
+    "guides": 6,
+    "privateFeedbackTeacherTemplates": 2,
+    "editorialComponents": 6,
+    "literalMandatoryOutcomes": 2,
+    "literalAdditionalOutcomes": 2
+  },
+  "productionReadOnlyCurrentness": {
+    "capturedAt": "2026-12-03T20:35:52.56952+00:00",
+    "applicableEarlierArmenianVersions": 97,
+    "existingUnitsPreserved": [
+      1,
+      2
+    ],
+    "applicationTables": 152,
+    "learnerSessions": 37,
+    "learnerAnswers": 332,
+    "questionOrAnswerKeyExported": false,
+    "sqlSourceUnchanged": true,
+    "qualifiedRuntimeFunctions": 15,
+    "qualifiedRuntimeSourceFiles": 44,
+    "unit3Present": false,
+    "officialSourcesUnchanged": true
+  },
+  "retainedLocalEvidence": "docs/evidence/armenian-7-unit-03-preparation-20261203.json",
+  "freshProofSha256": {
+    "production-preflight.json": "891fc80fab1316ca5a104cf0847f614db977a9f9325a9ed0346bcb5e3fbcc9bd",
+    "current-bank-proof.json": "f47703629fe5eaed0fb9dab6725d8563a765590ddad0549d56e7eaff4d356858",
+    "production/preflight-readback.json": "7358d8fb763a96fbc20f7b3cc72edb673124ba56d1f6de4d7692af9394fc16ee",
+    "production/sql-source-verification.json": "b6d7121f7d09596a282903c6c4a5440e88b6590d651c34414e3032848ab74663",
+    "production/edge-source-verification.json": "cba1a818c1fe6c30add5aeb5931097194cfbb38af4488efe488a5d8b8b4b8cf7",
+    "source-currentness/fresh-currentness.json": "6129906dfa7652949a3d21d39e9e67017ccfa05357efa7c0dcbb8c91ee937522"
+  },
+  "gates": {
+    "ownerBankMaterialsModelAndLivePublicationAccepted": true,
+    "boundedIndividualManualQuestionReviewWaived": true,
+    "humanSmeValidation": false,
+    "specialistReviewDeferred": true,
+    "sourceCiAndMerge": "pending",
+    "inactiveImport": "pending",
+    "currentProductionQaAndNormalVersionApprovals": "pending",
+    "activationRollbackAndIndependentRestoration": "pending",
+    "commitAndIndependentLiveReadback": "pending",
+    "sourceVerifiedNotion": "pending"
+  },
+  "productionWrites": false,
+  "resetOrNewSchemaRuntimeBrowserCode": false,
+  "productionBrowserQa": "not run (paused by owner)",
+  "affectedProductionQa": [],
+  "offlineGuardedCompilation": {
+    "passed": true,
+    "compilationSha256": "ba9a65f83b6e80f5e680702d872e1e88db8290cad68957227c3bef5563b3bd41",
+    "registrationSha256": "0907384faef5b5cf1444f17651efc96ff0b0df6a1e324290959166e311700933",
+    "configurationProposalSha256": "527f3dc6e9a6e4a55df56d4530d716c2a8efcabdecc99b0699643f4dd2900506",
+    "publisherSha256": "7df59a42acc1ae92d897dea916f0410e6fbeb1797a86028ebabdde497b8dadbf",
+    "activationAdapterSha256": "32bf86c2dcdad46954f18d50ace94368f50ee311269e36ee4021c0c90b21fdbc",
+    "sqlFilesParsed": 11,
+    "rollbackTwinsParsed": 8,
+    "canonicalAndSnapshotNullMandatoryCodesRetained": true,
+    "contentIdsGuideFingerprintsModelBodyPoliciesUnchanged": true,
+    "sharedRegistryNotReseeded": true,
+    "all152TablesBothEarlierUnitsAndHistoryGuarded": true,
+    "rootReviewSha256": "3506d5fbea22f4f46290b0d260710cabf25ffe1905f317283cc6356b4f1bd28a",
+    "transportWrapperCount": 11,
+    "transportReviewSha256": "60197f75399de96e2057c5a0db7f54a528da36c106098fdbddc313eb6a3fc164",
+    "transportAdapterSha256": "67f419797d645868c3363dce0358b578a53b462bb1159d4d6926c74b0e97a582",
+    "transportOriginalBytesReconstructed": true,
+    "largestSerializedTransportBytes": 578109,
+    "actualExecutionClaimed": false
+  }
+}
