@@ -1,6 +1,8 @@
 # Armenian Language 7 Unit 3 — accepted publication packet
 
-4 December 2026, Asia/Yerevan. **The exact Unit 3 «Ածական» packet is accepted for publication; guarded execution is pending. Unit 3 is not live.**
+**Publication completed on 4 December 2026.** Unit 3 is live; see the [verified publication record](armenian-7-unit-03-publication-20261204.md). The acceptance and pending gates below describe the earlier historical review checkpoint.
+
+Historical review checkpoint — 4 December 2026, Asia/Yerevan. **The exact Unit 3 «Ածական» packet is accepted for publication; guarded execution is pending. Unit 3 is not live.**
 
 [Owner acceptance](evidence/armenian-7-unit-03-owner-acceptance-20261204.json) · [Fresh preparation evidence](evidence/armenian-7-unit-03-publication-preparation-20261204.json) · [Accepted manifest](content/armenian-7-unit-03-publication-manifest-20261203.json) · [Content/local verification](armenian-7-unit-03-preparation-20261203.md). The immutable accepted review digest is `6a745ee8aa93cb226c96a145de7287563ff3c22608ecf3d1aa65e2267a93b871`. Its original false approval flags describe the preparation checkpoint; this separate actual acceptance receipt records the later decision.
 
