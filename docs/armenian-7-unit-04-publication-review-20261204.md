@@ -1,5 +1,7 @@
 # Armenian Language 7 Unit 4 — accepted publication scope
 
+**Subsequent verified outcome:** Unit 4 is now live; see the [actual publication record](armenian-7-unit-04-publication-20261204.md). This document preserves its earlier preparation/acceptance checkpoint.
+
 **4 December 2026: the owner accepts the exact reviewed learning-only packet and authorizes publication. Guarded execution is pending; Unit 4 is not yet live.**
 
 [Original preparation](armenian-7-unit-04-preparation-20261204.md) · [Immutable review manifest](content/armenian-7-unit-04-publication-manifest-20261204.json) · [Acceptance and currentness evidence](evidence/armenian-7-unit-04-publication-review-20261204.json).
