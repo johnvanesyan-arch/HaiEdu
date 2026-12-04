@@ -4,6 +4,8 @@
 
 [Exact review manifest](content/armenian-7-unit-04-publication-manifest-20261204.json) · [Sanitized evidence](evidence/armenian-7-unit-04-preparation-20261204.json). Review digest: `a65b681333dd6a4a5c1f56385c423580283028ba4b42ce78945e3df2e8f20488`.
 
+Subsequent owner decision: the exact packet is accepted for publication; see the [separate acceptance/execution record](armenian-7-unit-04-publication-review-20261204.md). The preparation manifest remains an immutable historical checkpoint.
+
 The unit uses the supplied textbook, printed/PDF pp.75–94, and the current Armenian programme, subject standard and national framework. Units 1–3 remain live. This subject-aware content extension changes no schema, runtime, browser, grading, readiness or recommendation code. Recordings remain deferred.
 
 ## Sources and teaching scope

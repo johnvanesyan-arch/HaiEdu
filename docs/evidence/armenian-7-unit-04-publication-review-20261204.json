@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit4-publication-acceptance-evidence-v1",
+  "date": "2026-12-04",
+  "unit": "ARM7-U04",
+  "status": "Exact packet accepted; guarded execution pending; not live.",
+  "manifestSha256": "a65b681333dd6a4a5c1f56385c423580283028ba4b42ce78945e3df2e8f20488",
+  "ownerAcceptanceSha256": "7eadbaf08fac9c6a09afb328d27611d047b1988116373d240b450ee77ce4dffc",
+  "acceptedCounts": {
+    "questions": 40,
+    "startingSnapshot": 6,
+    "practice": 34,
+    "singleChoice": 34,
+    "typedFields": 6,
+    "guides": 7,
+    "privateFeedbackTeacherTemplates": 2,
+    "editorialComponents": 7,
+    "literalMandatoryOutcomes": 4,
+    "literalAdditionalOutcomes": 2
+  },
+  "reviewedPreparationCommit": "590f7d7e43a100c2306ee6af2e042f8e7abeeb64",
+  "production": {
+    "mutationsPerformed": false,
+    "published": false,
+    "sourcePushed": false,
+    "requiredCiPassed": false,
+    "activationVerified": false,
+    "qa": "not run (paused by owner)",
+    "affectedQA": "none"
+  },
+  "currentness": {
+    "capturedAt": "2026-12-04T09:18:14.549372+00:00",
+    "previousArmenianVersions": 131,
+    "applicationTables": 152,
+    "oldLearnerSessions": 37,
+    "oldLearnerAnswers": 332,
+    "oldThreeUnitsActive": true,
+    "newUnit4Absent": true,
+    "allComparisonArraysUnchanged": true,
+    "relevantFunctions": 15,
+    "sourceFiles": 44,
+    "largeAnnexDownloads": 0
+  },
+  "acceptance": {
+    "exactBank": true,
+    "materialsAndLearningContract": true,
+    "configuration": true,
+    "boundedIndividualManualReviewWaiver": true,
+    "humanSpecialistReviewDeferred": true,
+    "independentHumanSmePassed": false,
+    "normalVersionSpecificApprovals": true,
+    "sourcePublicationAndMergeAfterRequiredCi": true,
+    "liveSaveAndDiagnosticPracticeActivation": true,
+    "boundedActivationRollbackRehearsal": true,
+    "privateTeacherTemplatesRemainUnassigned": true,
+    "recordingsDeferred": true,
+    "learnerReset": false,
+    "schemaRuntimeBrowserOrGradingRuleChange": false
+  },
+  "privateEvidenceSha256": {
+    "owner-publication-acceptance.json": "6ae613c1873cce77d37e60fbebf70eb69de7f9bbf1faf752d7d07374ce4aa488",
+    "production/preflight-readback.json": "44eb07b554c3714519f7d8991ff6272b0bdf823a38cf795efd554c80bad92eee",
+    "production/preflight-execution-binding.json": "187dc196d10793571058580fcb103b676e44ea7a080272f84dbf88048ae5af1a",
+    "production-preflight.json": "f57f9f87adc7504ba8daf9682cbbf80fed9b2f962ea9e4c354c8e4d9cbb5bae7",
+    "current-bank-proof.json": "05c069e2ebcd8de25533bd5679706f1ffa7c1ac4470102f7386c9ae4697bd066",
+    "production/edge-source-verification.json": "3b90db757a1e38fe9d44b245fe932057fb8396f509bbdc02eab4d4f02b8f844f",
+    "production/sql-source-verification.json": "84bd1874daa5ecf66f9cad80d00de46a02384dc7e7f7e81da6b6342e1a5dd6a9",
+    "source-currentness/fresh-currentness.json": "10015f52d2220b6b277f7fb0179136aeb1b19eca34040c611e12fe305f228213"
+  },
+  "reviewedPreparation": {
+    "publisherSha256": "87ecd5a27316f1093f86036b198fe8811df4b5c8480f311b029ece4e49d291d0",
+    "activationSha256": "202c7fd17e2c4be55745c165d55b1752fb74c3e386d886492ed3ef88aa69ff38",
+    "independentPublicationReviewSha256": "40f169e17b089bd309f26696c79000a05e43fee57c961a13f7ed2f88481fafcc",
+    "independentActivationSourceReviewSha256": "2f6aa5922c8bdc110506308f8327455318bf314f6c4e13c0d1fb98c47e035341",
+    "publicationPlanSha256": "b4e4ce63440f6c97eed2a266b60b98175384d42237d54b6027647432fafc9353",
+    "transportReviewSha256": "4f626680cbb25a47ad0807dbe527534e186bf187fb6814e6ed2da0451a3dd6b7",
+    "parsedImportAndRollbackQueries": 20,
+    "maximumTransportBytes": 725229,
+    "sameQuestionSnapshotsGuidesModelAndPolicies": true,
+    "actualProductionMutation": false
+  },
+  "evidenceSha256": "202c06feab561fb3cef59582f06924fe978af798805269612429b310c54d7d07"
+}
