@@ -1,0 +1,2792 @@
+{
+  "schemaVersion": "armenian7-unit5-source-map-v2",
+  "reviewedAtUtc": "2026-12-04T13:07:08.883686+00:00",
+  "scope": {
+    "course": "Armenian Language",
+    "grade": 7,
+    "unitNumber": 5,
+    "titleHy": "Դերանուն",
+    "sourceReviewOnly": true,
+    "learnerRecordings": "deferred",
+    "productionWrites": false,
+    "questionBankOrMaterialsAuthored": false,
+    "humanSmeApproved": false,
+    "bankComparisonOwnedByRoot": true
+  },
+  "indexConvention": "All DOCX table,row,cell,paragraph indexes zero-based. Raw verbatim text preserves final spaces/NBSP/punctuation. Printed identifiers are literal, or actualnull if absent. Editorial M/A aliases/components are never official codes.",
+  "sources": {
+    "textbook": {
+      "path": "/workspace/attachments/95bc4502-54c7-4d4c-8953-848387580499/hayoc lezu.pdf",
+      "sha256": "a07df2d05b2ce157a138b21f37d5048e800813af6f3f531d1367cecfbaabba8a",
+      "year": 2023,
+      "isbn": "9789939990385",
+      "publisher": "Zangak",
+      "authors": [
+        "Հովհաննես Զաքարյան",
+        "Յուրի Ավետիսյան",
+        "Գայանե Մկրտչյան",
+        "Լիլիթ Գրիգորյան"
+      ],
+      "pdfPages": 176,
+      "printedPageToPdfPage": "Printed95–124 correspond exactly to PDF pages95–124. Visible95/100/105/110/115/120/124, next topic125, and contents175 independently inspected.",
+      "historicalForeword": "Printed3 cites a2020 framework and2021–2022 trials. These are historical textbook provenance, not the current legal authority."
+    },
+    "programme": {
+      "currentActUrl": "https://www.arlis.am/hy/acts/229509",
+      "baseAct": {
+        "number": "37-Ն",
+        "adopted": "2024-05-07",
+        "published": "2024-05-14",
+        "originalEffective": "2024-05-15"
+      },
+      "replacementActUrl": "https://www.arlis.am/hy/acts/229313",
+      "replacementAct": {
+        "number": "51-Ն",
+        "adopted": "2026-07-28",
+        "published": "2026-08-13",
+        "effective": "2026-08-14"
+      },
+      "currentStatusVerbatim": "Գործում է (14.08.2026-մինչ օրս)",
+      "annexUrl": "https://www.arlis.am/acts/files/366259/d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+      "annexFile": "programme-current.docx",
+      "annexBytes": 8061392,
+      "annexSha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+      "currentActHtmlSha256": "ff1f7ad2dd331dd3b803957ac5cc5e8442880c81a047062904961aea3604c552",
+      "repealedProgrammeActs": [
+        "65-Ն,2022-11-24",
+        "80-Ն,2023-07-03"
+      ],
+      "qualifiedPriorCurrentnessBasis": "Fresh official consolidated page and amendment page show active incorporation, complete annex replacement and repeals; both link the same measured annex hash.",
+      "currentnessBasis": "Fresh2026-12-04 official HTML checked by root for Unit5; reviewer independently rehashed actual retained HTML and unchanged linked primary DOCX. No reviewer network requests or duplicate annex downloads.",
+      "reusedLocalPath": "/workspace/armenian-7-chapter-01-private-20261203/source-review/programme-current.docx"
+    },
+    "subjectStandard": {
+      "currentActUrl": "https://www.arlis.am/hy/acts/229461",
+      "latestBaseEndpoint": "https://www.arlis.am/hy/acts/176068/latest",
+      "baseAct": {
+        "number": "44-Ն",
+        "adopted": "2023-03-30",
+        "published": "2023-04-03",
+        "originalEffective": "2023-04-04"
+      },
+      "replacementActUrl": "https://www.arlis.am/hy/acts/229314",
+      "replacementAct": {
+        "number": "52-Ն",
+        "adopted": "2026-07-28",
+        "published": "2026-08-13",
+        "effective": "2026-08-14"
+      },
+      "currentStatusVerbatim": "Գործում է (14.08.2026-մինչ օրս)",
+      "annexUrl": "https://www.arlis.am/acts/files/366263/0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+      "annexFile": "standard-current.docx",
+      "annexBytes": 4823834,
+      "annexSha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+      "currentActHtmlSha256": "f9dbab4fbe36cc45c0519f30c7af59af40892f7ef75a3355e9e8476a5a6e7d16",
+      "latestEndpointSameHtmlBytes": true,
+      "qualifiedPriorCurrentnessBasis": "Fresh consolidated and original/latest endpoint show replacement by52-Ն and link the measured current annex.",
+      "currentnessBasis": "Fresh2026-12-04 official HTML checked by root for Unit5; reviewer independently rehashed actual retained HTML and unchanged linked primary DOCX. No reviewer network requests or duplicate annex downloads.",
+      "reusedLocalPath": "/workspace/armenian-7-chapter-01-private-20261203/source-review/standard-current.docx"
+    },
+    "nationalFramework": {
+      "currentActUrl": "https://www.arlis.am/hy/acts/225446",
+      "latestEndpoint": "https://www.arlis.am/hy/acts/225446/latest",
+      "baseAct": {
+        "number": "439-Ն",
+        "adopted": "2010-04-08",
+        "published": "2010-05-06",
+        "originalEffective": "2010-05-07"
+      },
+      "annex2FrameworkReplacement": "136-Ն,2021-02-04",
+      "lastVisibleAmendment": {
+        "number": "699-Ն",
+        "adopted": "2026-05-21",
+        "currentIncorporationEffective": "2026-05-22"
+      },
+      "currentStatusVerbatim": "Գործում է (22.05.2026-մինչ օրս)",
+      "officialInlineHtmlSha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+      "latestEndpointSameHtmlBytes": true,
+      "standaloneOfficialAppendixFile": null,
+      "derivedAnnex2TextFile": "framework-annex2-derived.txt",
+      "derivedAnnex2TextSha256": "7bdad9e74893a5562f8d3a49fd2d5c4b64dbbaa49b4faa659af061df9981c9c7",
+      "hashLimit": "Annex2 is inline official HTML; the derived text hash is an extraction hash, not an official standalone annex-file hash.",
+      "laterVisibleAmendmentsRetained": [
+        "1461-Ն,2023-08-31",
+        "1071-Ն,2024-07-11",
+        "699-Ն,2026-05-21"
+      ],
+      "subjectSeparation": "Annex2 §43(4) separates Armenian Language and Literature inGrades7–9. Literature-standard table5 is not Armenian-Language table2.",
+      "currentnessReuseBasis": "Root fresh Unit5 official latest HTML receipt and reviewer retained-byte verification; unchanged inline Annex2. Derived extraction is not an official standalone annex file."
+    }
+  },
+  "primarySourceRehashes": [
+    {
+      "path": "/workspace/armenian-7-chapter-01-private-20261203/source-review/programme-current.docx",
+      "bytes": 8061392,
+      "sha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e"
+    },
+    {
+      "path": "/workspace/armenian-7-chapter-01-private-20261203/source-review/standard-current.docx",
+      "bytes": 4823834,
+      "sha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6"
+    },
+    {
+      "path": "/workspace/attachments/95bc4502-54c7-4d4c-8953-848387580499/hayoc lezu.pdf",
+      "bytes": 15796494,
+      "sha256": "a07df2d05b2ce157a138b21f37d5048e800813af6f3f531d1367cecfbaabba8a"
+    }
+  ],
+  "currentness": {
+    "receipt": {
+      "path": "/workspace/armenian-7-unit-05-private-20261204/source-currentness/fresh-currentness.json",
+      "bytes": 4229,
+      "sha256": "9021f4a47bff32ecbee1faacecac2cbb90a3032d0220e31a6231ae564ab7ccaf"
+    },
+    "rootFreshOfficialHtmlGets": 3,
+    "rootHtmlBytes": 289013,
+    "reviewerNetworkRequests": 0,
+    "retainedDocxRehashes": 2,
+    "reviewerVerifiedRetainedOfficialBytes": true,
+    "noAnnexDownloads": true,
+    "notBankAcceptanceOrSmeApproval": true
+  },
+  "firstOfficialTopic": {
+    "gradeContextVerbatim": [
+      "7-ՐԴ ԴԱՍԱՐԱՆ",
+      "ՀԱՅՈՑ ԼԵԶՈՒ"
+    ],
+    "gradeContextLocators": [
+      {
+        "bodyChildIndex": 93,
+        "element": "w:p",
+        "verbatim": "7-ՐԴ ԴԱՍԱՐԱՆ"
+      },
+      {
+        "bodyChildIndex": 94,
+        "element": "w:p",
+        "verbatim": "ՀԱՅՈՑ ԼԵԶՈՒ"
+      }
+    ],
+    "table": 28,
+    "tables": [
+      28,
+      29,
+      30
+    ],
+    "themeLabel": {
+      "locator": {
+        "table": 28,
+        "row": 0,
+        "cell": 0,
+        "paragraphIndex": 0
+      },
+      "verbatim": "ԹԵՄԱ 5",
+      "printedIdentifier": null,
+      "internalLocatorId": "programme-t28-r0-c0-p0"
+    },
+    "title": {
+      "locator": {
+        "table": 28,
+        "row": 1,
+        "cell": 0,
+        "paragraphIndex": 0
+      },
+      "verbatim": "ԴԵՐԱՆՈՒՆ ",
+      "printedIdentifier": null,
+      "internalLocatorId": "programme-t28-r1-c0-p0"
+    },
+    "objectives": [
+      {
+        "locator": {
+          "table": 28,
+          "row": 3,
+          "cell": 0,
+          "paragraphIndex": 0
+        },
+        "verbatim": "1․ Ձևավորել դերանունների դերն ընկալելու, տեսակների դերը կարևորելու, ուղղակի և անուղղակի խոսքում ճիշտ կիրառելու հմտություններ:",
+        "printedIdentifier": "1․",
+        "internalLocatorId": "programme-t28-r3-c0-p0"
+      }
+    ],
+    "mandatoryMarker": {
+      "locator": {
+        "table": 28,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 0
+      },
+      "verbatim": "Պարտադիր",
+      "printedIdentifier": null,
+      "internalLocatorId": "programme-t28-r5-c0-p0"
+    },
+    "mandatoryOutcomes": [
+      {
+        "locator": {
+          "table": 28,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        "verbatim": "Ճանաչի դերանունները:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t28-r5-c0-p1",
+        "currentNationalFrameworkReferences": [
+          "Annex2.paragraph10(9)"
+        ],
+        "subjectStandardReferences": [
+          "DOCX.body.table[2].row[19].cell[2].paragraph[0]"
+        ],
+        "editorialNormativeAlignment": {
+          "relationship": "editorial_semantic_partial",
+          "notPrintedInProgramme": true,
+          "basis": "Pronoun recognition supports the pronoun-feature subset of annual Language t2r19 and a bounded part of classification/differentiation under Annex2§10 item9.",
+          "limits": "Recognition/classification support only; no claim to proposing or evaluating every classification criterion, all annual morphology, full national attainment, or performed learner success.",
+          "sourceProvenance": {
+            "programmeAnnexSha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+            "programmeDocumentXmlSha256": "d2cfdd93a85d0208eba2d81fa6dc114d86dc12e8d0e16c398799177a460c8b96",
+            "subjectStandardAnnexSha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+            "subjectStandardDocumentXmlSha256": "834f38def572004e41693a2d32e9bb2e264a7ae455147aa47d6fdb11c46a35fe",
+            "nationalOfficialInlineHtmlSha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+            "nationalDerivedAnnex2TextSha256": "7bdad9e74893a5562f8d3a49fd2d5c4b64dbbaa49b4faa659af061df9981c9c7",
+            "nationalDerivedTextIsNotAnOfficialStandaloneAnnexFile": true,
+            "exactOfficialExcerptsFileSha256": "e1c948cb421bdc6fbfcac441108800681a1bd83a010c58e504276a774d8d72b8",
+            "unit5FreshCurrentnessReceiptSha256": "9021f4a47bff32ecbee1faacecac2cbb90a3032d0220e31a6231ae564ab7ccaf",
+            "sourceMapV1FileSha256": "6893313a5a52982a2ec964ee3c0f2b8677b2d1dc89497af5186a4c7daa7ba62b",
+            "sourceMapV1SelfSha256": "621f75505777ddcd3f981af9c998de60f9512d173451a931ce3d19b47233fb72"
+          },
+          "notOfficialTopicCode": true,
+          "fullAttainmentClaimed": false
+        }
+      },
+      {
+        "locator": {
+          "table": 28,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        "verbatim": "Ձևափոխի և կիրառի դերանվան տարբեր տեսակներն ըստ անհրաժեշտության, հայերեն ազատ զրուցի իրեն հետաքրքրող թեմաների մասին:      ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t28-r5-c0-p2",
+        "currentNationalFrameworkReferences": [
+          "Annex2.paragraph10(2)"
+        ],
+        "subjectStandardReferences": [
+          "DOCX.body.table[2].row[20].cell[2].paragraph[0]",
+          "DOCX.body.table[2].row[4].cell[2].paragraph[0]"
+        ],
+        "editorialNormativeAlignment": {
+          "relationship": "editorial_semantic_partial",
+          "notPrintedInProgramme": true,
+          "basis": "Pronoun transformation/contextual use aligns with annual Language t2r20; free Armenian conversation aligns with the oral/interview subset of t2r4 and Annex2§10 item2.",
+          "limits": "Finite written form/use work is partial. Free conversation, pronunciation and original oral performance remain unassessed; the full annual and graduation outcomes are not attained by this unit.",
+          "sourceProvenance": {
+            "programmeAnnexSha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+            "programmeDocumentXmlSha256": "d2cfdd93a85d0208eba2d81fa6dc114d86dc12e8d0e16c398799177a460c8b96",
+            "subjectStandardAnnexSha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+            "subjectStandardDocumentXmlSha256": "834f38def572004e41693a2d32e9bb2e264a7ae455147aa47d6fdb11c46a35fe",
+            "nationalOfficialInlineHtmlSha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+            "nationalDerivedAnnex2TextSha256": "7bdad9e74893a5562f8d3a49fd2d5c4b64dbbaa49b4faa659af061df9981c9c7",
+            "nationalDerivedTextIsNotAnOfficialStandaloneAnnexFile": true,
+            "exactOfficialExcerptsFileSha256": "e1c948cb421bdc6fbfcac441108800681a1bd83a010c58e504276a774d8d72b8",
+            "unit5FreshCurrentnessReceiptSha256": "9021f4a47bff32ecbee1faacecac2cbb90a3032d0220e31a6231ae564ab7ccaf",
+            "sourceMapV1FileSha256": "6893313a5a52982a2ec964ee3c0f2b8677b2d1dc89497af5186a4c7daa7ba62b",
+            "sourceMapV1SelfSha256": "621f75505777ddcd3f981af9c998de60f9512d173451a931ce3d19b47233fb72"
+          },
+          "notOfficialTopicCode": true,
+          "fullAttainmentClaimed": false
+        }
+      },
+      {
+        "locator": {
+          "table": 28,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 3
+        },
+        "verbatim": "Դերանունների հոմանիշ և հականիշ զույգերը ճիշտ կիրառի գրավոր և բանավոր խոսքում, ընկերակցի, դրսևորի բաց և դրական վերաբերմունք այլոց հանդեպ, համագործակցի և հաղորդակցվի տարբեր ձևաչափերով, ակտիվորեն լսի և հարգանքով վերաբերվի այլ մարդկանց տեսակետներին և գաղափարներին։      ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t28-r5-c0-p3",
+        "currentNationalFrameworkReferences": [
+          "Annex2.paragraph10(2)",
+          "Annex2.paragraph10(35)"
+        ],
+        "subjectStandardReferences": [
+          "DOCX.body.table[2].row[6].cell[2].paragraph[0]",
+          "DOCX.body.table[2].row[4].cell[2].paragraph[0]",
+          "DOCX.body.table[2].row[2].cell[2].paragraph[0]"
+        ],
+        "editorialNormativeAlignment": {
+          "relationship": "editorial_semantic_partial",
+          "notPrintedInProgramme": true,
+          "basis": "Correct written/oral pronoun-pair use aligns with annual written word-use/grammar t2r6 and oral/listening t2r4/r2 plus Annex2§10 item2. Annex2§10 item35 is the literal semantic source of the cooperation, positive attitude, communication, active listening and respect clause.",
+          "limits": "Only actually qualified contextual pair tasks supply finite partial evidence. Original whole writing, actual oral conversation, cooperation, active listening and social behaviour remain unassessed; no whole M3, annual or national attainment is claimed.",
+          "sourceProvenance": {
+            "programmeAnnexSha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+            "programmeDocumentXmlSha256": "d2cfdd93a85d0208eba2d81fa6dc114d86dc12e8d0e16c398799177a460c8b96",
+            "subjectStandardAnnexSha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+            "subjectStandardDocumentXmlSha256": "834f38def572004e41693a2d32e9bb2e264a7ae455147aa47d6fdb11c46a35fe",
+            "nationalOfficialInlineHtmlSha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+            "nationalDerivedAnnex2TextSha256": "7bdad9e74893a5562f8d3a49fd2d5c4b64dbbaa49b4faa659af061df9981c9c7",
+            "nationalDerivedTextIsNotAnOfficialStandaloneAnnexFile": true,
+            "exactOfficialExcerptsFileSha256": "e1c948cb421bdc6fbfcac441108800681a1bd83a010c58e504276a774d8d72b8",
+            "unit5FreshCurrentnessReceiptSha256": "9021f4a47bff32ecbee1faacecac2cbb90a3032d0220e31a6231ae564ab7ccaf",
+            "sourceMapV1FileSha256": "6893313a5a52982a2ec964ee3c0f2b8677b2d1dc89497af5186a4c7daa7ba62b",
+            "sourceMapV1SelfSha256": "621f75505777ddcd3f981af9c998de60f9512d173451a931ce3d19b47233fb72"
+          },
+          "notOfficialTopicCode": true,
+          "fullAttainmentClaimed": false
+        }
+      }
+    ],
+    "additionalMarker": {
+      "locator": {
+        "table": 28,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 4
+      },
+      "verbatim": "Լրացուցիչ",
+      "printedIdentifier": null,
+      "internalLocatorId": "programme-t28-r5-c0-p4"
+    },
+    "additionalOutcomes": [
+      {
+        "locator": {
+          "table": 28,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 5
+        },
+        "verbatim": "1․ Կառուցի խոսք՝ դերանվան տարբեր տեսակների և հոդերի ճիշտ կիրառությամբ:",
+        "printedIdentifier": "1․",
+        "internalLocatorId": "programme-t28-r5-c0-p5",
+        "currentNationalFrameworkReferences": [
+          "Annex2.paragraph10(2)"
+        ],
+        "subjectStandardReferences": [
+          "DOCX.body.table[2].row[6].cell[2].paragraph[0]",
+          "DOCX.body.table[2].row[22].cell[2].paragraph[0]"
+        ],
+        "editorialNormativeAlignment": {
+          "relationship": "editorial_semantic_partial",
+          "notPrintedInProgramme": true,
+          "basis": "Constructing grammatically appropriate speech with pronouns/articles supplies partial support to annual written grammar/word-use t2r6 and correct-speech part of morphology t2r22, and to Annex2§10 item2.",
+          "limits": "Additional outcome remains additional. Sentence-level choices or guide reading do not establish original speech construction, complete morphological analysis, full annual communication or national attainment.",
+          "sourceProvenance": {
+            "programmeAnnexSha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+            "programmeDocumentXmlSha256": "d2cfdd93a85d0208eba2d81fa6dc114d86dc12e8d0e16c398799177a460c8b96",
+            "subjectStandardAnnexSha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+            "subjectStandardDocumentXmlSha256": "834f38def572004e41693a2d32e9bb2e264a7ae455147aa47d6fdb11c46a35fe",
+            "nationalOfficialInlineHtmlSha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+            "nationalDerivedAnnex2TextSha256": "7bdad9e74893a5562f8d3a49fd2d5c4b64dbbaa49b4faa659af061df9981c9c7",
+            "nationalDerivedTextIsNotAnOfficialStandaloneAnnexFile": true,
+            "exactOfficialExcerptsFileSha256": "e1c948cb421bdc6fbfcac441108800681a1bd83a010c58e504276a774d8d72b8",
+            "unit5FreshCurrentnessReceiptSha256": "9021f4a47bff32ecbee1faacecac2cbb90a3032d0220e31a6231ae564ab7ccaf",
+            "sourceMapV1FileSha256": "6893313a5a52982a2ec964ee3c0f2b8677b2d1dc89497af5186a4c7daa7ba62b",
+            "sourceMapV1SelfSha256": "621f75505777ddcd3f981af9c998de60f9512d173451a931ce3d19b47233fb72"
+          },
+          "notOfficialTopicCode": true,
+          "fullAttainmentClaimed": false
+        }
+      },
+      {
+        "locator": {
+          "table": 28,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 6
+        },
+        "verbatim": "2․ Հոդերը փոխարինի դերանուններով և հակառակը:",
+        "printedIdentifier": "2․",
+        "internalLocatorId": "programme-t28-r5-c0-p6",
+        "currentNationalFrameworkReferences": [
+          "Annex2.paragraph10(2)"
+        ],
+        "subjectStandardReferences": [
+          "DOCX.body.table[2].row[20].cell[2].paragraph[0]",
+          "DOCX.body.table[2].row[19].cell[2].paragraph[0]"
+        ],
+        "editorialNormativeAlignment": {
+          "relationship": "editorial_semantic_partial",
+          "notPrintedInProgramme": true,
+          "basis": "Contextual grammatical correspondence between a pronoun expression and a pronominal article supports correct grammatical form/use in annual t2r20/r19 and the correct-communication subset of Annex2§10 item2.",
+          "limits": "This is an editorial local grammar/communication link, not a printed national article-substitution outcome. Replacement is limited to contexts preserving the intended meaning; no universal substitution algorithm, full form-transformation ability or whole attainment is claimed.",
+          "sourceProvenance": {
+            "programmeAnnexSha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+            "programmeDocumentXmlSha256": "d2cfdd93a85d0208eba2d81fa6dc114d86dc12e8d0e16c398799177a460c8b96",
+            "subjectStandardAnnexSha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+            "subjectStandardDocumentXmlSha256": "834f38def572004e41693a2d32e9bb2e264a7ae455147aa47d6fdb11c46a35fe",
+            "nationalOfficialInlineHtmlSha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+            "nationalDerivedAnnex2TextSha256": "7bdad9e74893a5562f8d3a49fd2d5c4b64dbbaa49b4faa659af061df9981c9c7",
+            "nationalDerivedTextIsNotAnOfficialStandaloneAnnexFile": true,
+            "exactOfficialExcerptsFileSha256": "e1c948cb421bdc6fbfcac441108800681a1bd83a010c58e504276a774d8d72b8",
+            "unit5FreshCurrentnessReceiptSha256": "9021f4a47bff32ecbee1faacecac2cbb90a3032d0220e31a6231ae564ab7ccaf",
+            "sourceMapV1FileSha256": "6893313a5a52982a2ec964ee3c0f2b8677b2d1dc89497af5186a4c7daa7ba62b",
+            "sourceMapV1SelfSha256": "621f75505777ddcd3f981af9c998de60f9512d173451a931ce3d19b47233fb72"
+          },
+          "notOfficialTopicCode": true,
+          "fullAttainmentClaimed": false
+        }
+      },
+      {
+        "locator": {
+          "table": 28,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 7
+        },
+        "verbatim": "3․ Փոփոխի և ստեղծի տեքստեր՝ կիրառելով դերանուններ։",
+        "printedIdentifier": "3․",
+        "internalLocatorId": "programme-t28-r5-c0-p7",
+        "currentNationalFrameworkReferences": [
+          "Annex2.paragraph10(2)"
+        ],
+        "subjectStandardReferences": [
+          "DOCX.body.table[2].row[6].cell[2].paragraph[0]",
+          "DOCX.body.table[2].row[9].cell[2].paragraph[0]"
+        ],
+        "editorialNormativeAlignment": {
+          "relationship": "editorial_semantic_partial",
+          "notPrintedInProgramme": true,
+          "basis": "Meaningful original text creation and revision support annual purposeful writing t2r6; source-preserving rewriting/retelling supports the applicable subset of t2r9 and Annex2§10 item2.",
+          "limits": "Additional outcome remains additional. Retelling alignment applies only where source meaning/order should be retained. Actual learner writing/revision is required; saved templates, guide reading and finite substitutions do not establish completed productive, annual or national attainment.",
+          "sourceProvenance": {
+            "programmeAnnexSha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+            "programmeDocumentXmlSha256": "d2cfdd93a85d0208eba2d81fa6dc114d86dc12e8d0e16c398799177a460c8b96",
+            "subjectStandardAnnexSha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+            "subjectStandardDocumentXmlSha256": "834f38def572004e41693a2d32e9bb2e264a7ae455147aa47d6fdb11c46a35fe",
+            "nationalOfficialInlineHtmlSha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+            "nationalDerivedAnnex2TextSha256": "7bdad9e74893a5562f8d3a49fd2d5c4b64dbbaa49b4faa659af061df9981c9c7",
+            "nationalDerivedTextIsNotAnOfficialStandaloneAnnexFile": true,
+            "exactOfficialExcerptsFileSha256": "e1c948cb421bdc6fbfcac441108800681a1bd83a010c58e504276a774d8d72b8",
+            "unit5FreshCurrentnessReceiptSha256": "9021f4a47bff32ecbee1faacecac2cbb90a3032d0220e31a6231ae564ab7ccaf",
+            "sourceMapV1FileSha256": "6893313a5a52982a2ec964ee3c0f2b8677b2d1dc89497af5186a4c7daa7ba62b",
+            "sourceMapV1SelfSha256": "621f75505777ddcd3f981af9c998de60f9512d173451a931ce3d19b47233fb72"
+          },
+          "notOfficialTopicCode": true,
+          "fullAttainmentClaimed": false
+        }
+      }
+    ],
+    "contentMandatoryMarker": {
+      "locator": {
+        "table": 28,
+        "row": 7,
+        "cell": 0,
+        "paragraphIndex": 0
+      },
+      "verbatim": "Պարտադիր",
+      "printedIdentifier": null,
+      "internalLocatorId": "programme-t28-r7-c0-p0"
+    },
+    "mandatoryContent": [
+      {
+        "locator": {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        "verbatim": "Դերանուն      ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t28-r7-c0-p1"
+      },
+      {
+        "locator": {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        "verbatim": "Դերանվան տեսակները (անձնական, ցուցական, փոխադարձ, հարցական/հարաբերական, որոշյալ, անորոշ, ժխտական):",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t28-r7-c0-p2"
+      },
+      {
+        "locator": {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        },
+        "verbatim": "Դերանունների հոլովումը     ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t28-r7-c0-p3"
+      },
+      {
+        "locator": {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 4
+        },
+        "verbatim": "Հոդեր     ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t28-r7-c0-p4"
+      }
+    ],
+    "contentAdditionalMarker": {
+      "locator": {
+        "table": 28,
+        "row": 7,
+        "cell": 0,
+        "paragraphIndex": 5
+      },
+      "verbatim": "Լրացուցիչ",
+      "printedIdentifier": null,
+      "internalLocatorId": "programme-t28-r7-c0-p5"
+    },
+    "additionalContent": [
+      {
+        "locator": {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 6
+        },
+        "verbatim": "1․ Հոդերի տեսակները:",
+        "printedIdentifier": "1․",
+        "internalLocatorId": "programme-t28-r7-c0-p6"
+      }
+    ],
+    "suggestedActivities": [
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 0
+        },
+        "verbatim": "Տրված տեքստի տարբեր խոսքի մասերը փոխարինել համապատասխան դերանուններով: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c0-p0"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        "verbatim": "Դերանունները կիրառել տարբեր ոճի տեքստերում և բացատրել տվյալ ոճով պայմանավորված կիրառության հաճախությունը: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c0-p1"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        "verbatim": "Քերականորեն վերլուծել գրական և հասարակագիտական տեքստեր, ցույց տալ դերանունների կիրառությունը խոսքի մեջ: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c0-p2"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 3
+        },
+        "verbatim": "Տարբեր ոճերի տեքստերում լրացնել, ավարտել, փոխարինել, կիրառել համապատասխան դերանուններ:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c0-p3"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 4
+        },
+        "verbatim": "Տրված տեքստում հոդերի փոխարեն կիրառել դերանուններ և հակառակը: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c0-p4"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 5
+        },
+        "verbatim": "Տեքստում ցույց տալ եզակի և հոգնակի թվով դերանունների կիրառությունը, տեքստը վերաշարադրել՝ փոփոխելով դերանունների թիվը, դեմքը, հոլովը: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c0-p5"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 6
+        },
+        "verbatim": "Ուղղակի խոսքը ներկայացնել պատմողաբար:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c0-p6"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 7
+        },
+        "verbatim": "Կազմել մտացածին երկխոսություններ տարբեր թեմաներով, տարբեր տարիքի մարդկանց միջև:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c0-p7"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 8
+        },
+        "verbatim": "Լսել, ձայնագրել շրջապատողների, հեռուստահաղորդումների ժամանակ հնչող խոսքը, ցույց տալ դերանունների կիրառության հաճախությունը, լեզվական սայթաքումները:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c0-p8"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 9
+        },
+        "verbatim": "Գրել, խմբագրել հաղորդագրություններ, նամակ:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c0-p9"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 10
+        },
+        "verbatim": "Ժամանակակից թեմաներով մշակել և անցկացնել հարցազրույցներ դպրոցում և դպրոցից դուրս, անցորդների, հասակակիցների, նշանավոր մարդկանց հետ, արդյունքները ամփոփել և ներկայացնել լսարանին: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c0-p10"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 11
+        },
+        "verbatim": "Գրել դերախաղերի սցենարներ, բեմադրել և ներկայացնել դասարանում:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c0-p11"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 12
+        },
+        "verbatim": "Փոխադրել տեքստեր՝ երկխոսությունները վերարտադրելով պատմողաբար:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c0-p12"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 13
+        },
+        "verbatim": "Ելույթ ունենալ լսարանի առջև առաջադրված թեմայով: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c0-p13"
+      }
+    ],
+    "crosscuttingConcepts": [
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 1,
+          "paragraphIndex": 0
+        },
+        "verbatim": "Օրինաչափություն",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c1-p0"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 1,
+          "paragraphIndex": 1
+        },
+        "verbatim": "Դերանունների դասակարգման օրինաչափությունը: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c1-p1"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 1,
+          "paragraphIndex": 3
+        },
+        "verbatim": "Կայունություն և փոփոխություն",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c1-p3"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 1,
+          "paragraphIndex": 4
+        },
+        "verbatim": " Դրանց պարբերականությունը դերանունների տեսակների և հոլովառության ուսուցման մեջ: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c1-p4"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 1,
+          "paragraphIndex": 6
+        },
+        "verbatim": "Անհատ և հարաբերություններ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c1-p6"
+      },
+      {
+        "locator": {
+          "table": 29,
+          "row": 1,
+          "cell": 1,
+          "paragraphIndex": 7
+        },
+        "verbatim": "Դերանունների միջոցով անհատների և հասարակությունների արժեհամակարգերի ներկայացում, վերաբերմունքի դրսևորում: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t29-r1-c1-p7"
+      }
+    ],
+    "interdisciplinaryLinks": [
+      {
+        "locator": {
+          "table": 30,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 0
+        },
+        "verbatim": "Գրականություն: Գրական ստեղծագործություններում դերանունների կիրառության օրինաչափությունների բացահայտում, դրանց համաձայնությունը բայերի հետ, օրինաչափությունների հաստատման համար օրինակների դուրսբերում գրականությունից:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t30-r1-c0-p0"
+      },
+      {
+        "locator": {
+          "table": 30,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        "verbatim": "Հասարակագիտական առարկաներ: Դերանունների ճիշտ կիրառություն, տեսակետների հավաքագրում՝ կիրառելով համապատասխան դերանուններ (ճիշտ թվով), հասարակական թեմաներով հարցազրույցների վարում՝ կիրառելով հարգալից խոսքի կանոններ:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t30-r1-c0-p1"
+      }
+    ],
+    "printedOutcomeCodes": null,
+    "printedNationalHReferences": null,
+    "identifierConvention": "All3 mandatory outcome paragraphs are unnumbered: official_code stays actualNULL. Additional outcome paragraphs print literal1․/2․/3․. Additional content has its own separate1․. M1/M2/M3 and A1/A2/A3 below are internal editorial locator aliases, never official outcome codes.",
+    "sourceAmbiguity": "No unfinished additional outcome was found in Theme5. Preserve all wording, punctuation, NBSPs and trailing spaces exactly; do not carry over the Unit4 incomplete additional sentence.",
+    "activityStatus": "Suggested activities, crosscutting concepts and interdisciplinary links are not new mandatory outcomes or item quotas.",
+    "nextTopicBoundary": {
+      "table": 31,
+      "themeLabelVerbatim": "ԹԵՄԱ 6",
+      "titleVerbatim": "ԲԱՅ ",
+      "textbookPrintedPage": 125,
+      "outsideScope": true
+    }
+  },
+  "subjectStandardAlignment": {
+    "subjectContextLocators": [
+      {
+        "bodyChildIndex": 99,
+        "element": "w:p",
+        "verbatim": "ՀԱՅՈՑ ԼԵԶՎԻ ՎԵՐՋՆԱՐԴՅՈՒՆՔՆԵՐ"
+      },
+      {
+        "bodyChildIndex": 100,
+        "element": "w:p",
+        "verbatim": "7-9-ՐԴ ԴԱՍԱՐԱՆՆԵՐ"
+      }
+    ],
+    "gradeColumn": {
+      "table": 2,
+      "row": 1,
+      "cell": 2,
+      "paragraphIndex": 0,
+      "verbatim": "7-րդ դասարան"
+    },
+    "primaryRows": [
+      19,
+      20,
+      22,
+      6,
+      4,
+      2
+    ],
+    "anchors": [
+      {
+        "locator": {
+          "table": 2,
+          "row": 19,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "1.Ճանաչի գոյականի, ածականի, թվականի, դերանվան, բայի քերականական հատկանիշները, տարբերակի և կիրառի խոսքում:",
+        "printedIdentifier": "1.",
+        "internalLocatorId": "standard-t2-r19-c2-p0",
+        "semanticConnection": "Pronoun grammatical-feature recognition and contextual use: partial support only.",
+        "limit": "Annual Grade7 Armenian Language outcome; Unit5 supplies partial support and cannot certify annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 20,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "2.Ձևափոխի (հոլով, հոլովում, առում, թիվ, խոնարհում) խոսքի մասերը կանոններին համապատասխան և ըստ անհրաժեշտության և ճիշտ ձևափոխություններով կիրառի խոսքում։",
+        "printedIdentifier": "2.",
+        "internalLocatorId": "standard-t2-r20-c2-p0",
+        "semanticConnection": "Inflection/number/person/case transformations in context: finite examples do not meet full annual use.",
+        "limit": "Annual Grade7 Armenian Language outcome; Unit5 supplies partial support and cannot certify annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 22,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "4. Կատարի ձևաբանական վերլուծություն և կազմի գրագետ խոսք:",
+        "printedIdentifier": "4.",
+        "internalLocatorId": "standard-t2-r22-c2-p0",
+        "semanticConnection": "Bounded morphological analysis plus separately performed correct speech.",
+        "limit": "Annual Grade7 Armenian Language outcome; Unit5 supplies partial support and cannot certify annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 14,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "2.Գրի ուղղագրական կանոննե րին համապատասխան։",
+        "printedIdentifier": "2.",
+        "internalLocatorId": "standard-t2-r14-c2-p0",
+        "semanticConnection": "Constrained pronoun/article spelling and word boundaries; not complete annual spelling competence.",
+        "limit": "Annual Grade7 Armenian Language outcome; Unit5 supplies partial support and cannot certify annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 6,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "1.Գրավոր խոսքի տարբեր տեսակներ կիրառի տարբեր նպատակների և լսարանների համար՝ պահպանելով գրագետ շարադրանքի (ուղղագրություն և կետադրություն, բառագործածություն, քերականություն) կանոնները, գրի հակիրճ շարադրանք և երկխոսություն։",
+        "printedIdentifier": "1.",
+        "internalLocatorId": "standard-t2-r6-c2-p0",
+        "semanticConnection": "Purposeful written production/dialogue is retained as mandatory M2/M3 evidence beyond finite items.",
+        "limit": "Annual Grade7 Armenian Language outcome; Unit5 supplies partial support and cannot certify annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 4,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "3.Գրագետ ելույթ ունենա լսարանի առջև առաջադրված թեմայի շուրջ, կարճ հարցազրույց վարի հետաքրքրող թեմայի շուրջ:",
+        "printedIdentifier": "3.",
+        "internalLocatorId": "standard-t2-r4-c2-p0",
+        "semanticConnection": "Presentations/interviews require performed oral evidence; not assessed while recordings are deferred.",
+        "limit": "Annual Grade7 Armenian Language outcome; Unit5 supplies partial support and cannot certify annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 2,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "1. Ուշադիր լսի մարդկանց ելույթը, հնչող խոսքը, ապա պատմի լսածի, տեսածի, զգացածի մասին, նկարագրի մարդկանց, երևույթներ, առարկաներ, դեպքեր, իրադարձություններ։",
+        "printedIdentifier": "1.",
+        "internalLocatorId": "standard-t2-r2-c2-p0",
+        "semanticConnection": "Listening and retelling require actual listening evidence; not inferred from reading.",
+        "limit": "Annual Grade7 Armenian Language outcome; Unit5 supplies partial support and cannot certify annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 3,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "2․ Նախ լսի գրագետ ընթերցում, ապա ընթերցի տեքստը պահանջվող հնչերանգով, հարցեր առաջադրի, պատասխանի առաջադրված հարցերին, մեկնաբանի, փոխանցի զգացողություններ, դուրս բերի հիմնական և թաքնված գաղափարը:",
+        "printedIdentifier": "2․",
+        "internalLocatorId": "standard-t2-r3-c2-p0",
+        "semanticConnection": "Intonation, questions and discussion require actual oral/text evidence; punctuation alone is insufficient.",
+        "limit": "Annual Grade7 Armenian Language outcome; Unit5 supplies partial support and cannot certify annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 5,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "4.Կարծիք հայտնի, պաշտպանի սեփական տեսակետն ու դիրքորոշումը՝ հիմնավորելով այն:",
+        "printedIdentifier": "4.",
+        "internalLocatorId": "standard-t2-r5-c2-p0",
+        "semanticConnection": "Justified position and respectful discussion require human-observed work.",
+        "limit": "Annual Grade7 Armenian Language outcome; Unit5 supplies partial support and cannot certify annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 8,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "3.Գրավոր պատասխանի հարցերին՝ կատարելով անհրա ժեշտ մեկնաբանություններ։",
+        "printedIdentifier": "3.",
+        "internalLocatorId": "standard-t2-r8-c2-p0",
+        "semanticConnection": "Written explanations support bounded grammatical reasoning, not arbitrary essay autograding.",
+        "limit": "Annual Grade7 Armenian Language outcome; Unit5 supplies partial support and cannot certify annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 9,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "4.Փոխադրի լսածը կամ կարդացածը առանց դեպքերի հաջորդականության խախտ ման, հարազատ մնալով բնագ րին, գրագետ հայերենով հաղորդակցվի նաև ժամանակի և տարածության մեջ /էլեկտրոնային տեքստեր/։",
+        "printedIdentifier": "4.",
+        "internalLocatorId": "standard-t2-r9-c2-p0",
+        "semanticConnection": "Retelling/direct-to-indirect speech rewriting requires original text-level evidence.",
+        "limit": "Annual Grade7 Armenian Language outcome; Unit5 supplies partial support and cannot certify annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 13,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "1.Ուշադիր լսի, ապա հետևի և կարդա հայերենի  ուղղախո սական կանոններին համապա տասխան։",
+        "printedIdentifier": "1.",
+        "internalLocatorId": "standard-t2-r13-c2-p0",
+        "semanticConnection": "Oral reading/pronunciation remains separate and unassessed by silent choices.",
+        "limit": "Annual Grade7 Armenian Language outcome; Unit5 supplies partial support and cannot certify annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 15,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "3.Ուշադիր լսի ուրիշներին, ապա արտահայտվի՝ պահպանե լով հայերենի  ուղղախոսական կանոննեը։",
+        "printedIdentifier": "3.",
+        "internalLocatorId": "standard-t2-r15-c2-p0",
+        "semanticConnection": "Listening then correct oral response remains unassessed by finite written answers.",
+        "limit": "Annual Grade7 Armenian Language outcome; Unit5 supplies partial support and cannot certify annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 23,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "Տարբերի խոսքի ոճերը, կիրառի կամ փոփոխի համապատաս խան բառապաշար:",
+        "printedIdentifier": null,
+        "internalLocatorId": "standard-t2-r23-c2-p0",
+        "semanticConnection": "Style-sensitive pronoun choices belong to contextual activities and teacher review.",
+        "limit": "Annual Grade7 Armenian Language outcome; Unit5 supplies partial support and cannot certify annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 27,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "4. Ստեղծի տարաբնույթ ուսում նական (ցուցադրական նյութեր՝ պաստառ, գրքույկ, ուղեցույց, սահիկաշար, անիմացիա, տեսա նյութ) և այլն, փաստարկված մեկնաբանություններով ներկա յացնի։",
+        "printedIdentifier": "4.",
+        "internalLocatorId": "standard-t2-r27-c2-p0",
+        "semanticConnection": "Slides/presentations are suggested purposeful products, not automatically completed by saved templates.",
+        "limit": "Annual Grade7 Armenian Language outcome; Unit5 supplies partial support and cannot certify annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 28,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "1․Ձևակերպի հետազոտական հարց դրույթի վերաբերյալ: ",
+        "printedIdentifier": "1․",
+        "internalLocatorId": "standard-t2-r28-c2-p0",
+        "semanticConnection": "Research questions concern suggested investigations; they are not a new mandatory Unit5 gate.",
+        "limit": "Annual Grade7 Armenian Language outcome; Unit5 supplies partial support and cannot certify annual attainment."
+      }
+    ],
+    "notLiteratureTable5": true,
+    "literatureBoundary": {
+      "bodyChildIndex": 121,
+      "verbatim": "ԳՐԱԿԱՆՈՒԹՅՈՒՆ. ՎԵՐՋՆԱՐԴՅՈՒՆՔՆԵՐ ",
+      "table": 5,
+      "outsideScope": true
+    },
+    "printedIdentifierCollisionLimit": "Repeated local1./2./3./4. labels remain literal and are disambiguated by table/row/cell/paragraph locators. Do not invent annual outcome codes."
+  },
+  "nationalAlignment": {
+    "kind": "Semantic partial links, not printed Theme5 H-code correspondence",
+    "anchors": [
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 1,
+          "derivedTextLine": 62
+        },
+        "printedIdentifier": "1)",
+        "verbatim": "կարդալու և լսելու միջոցով վերլուծի և ընկալի գեղարվեստական և ոչ գեղարվեստական տարբեր բնույթի տեքստեր, հասկանա դրանց հիմնական գաղափարը և վերարտադրի բովանդակությունը՝ տարբերակելով փաստերը կարծիքներից (ազգային փոքրամասնությունների դպրոցների պարագայում կարող է նաև իր մայրենի լեզվով, իսկ կրթության առանձնահատուկ պայմանների կարիքի դեպքում՝ համապատասխան այլընտրանքային հաղորդակցման միջոցով).",
+        "semanticConnection": "Contextual reading comprehension supports pronoun reference; no listening attainment from written substitutes.",
+        "limit": "Basic-school graduation outcome; semantic partial link only, not a Grade7 topic code or certified national attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 2,
+          "derivedTextLine": 63
+        },
+        "printedIdentifier": "2)",
+        "verbatim": "հայերեն ազատ զրուցի իրեն հետաքրքրող թեմաների մասին, կառուցի ընտրված նպատակին, խնդիրներին, լսարանին և իրադրությանը համապատասխան գրագետ բանավոր և գրավոր խոսք, լսի և ըմբռնի հրապարակային խոսքի, զեկույցի կամ քննարկման հիմնական իմաստը և արձագանքի դրանցում հնչած առանցքային մտքերին, կիրառի ոչ վերբալ հաղորդակցման տարատեսակ միջոցներ (ազգային փոքրամասնությունների դպրոցների պարագայում կարող է նաև իր մայրենի լեզվով, իսկ կրթության առանձնահատուկ պայմանների կարիքի դեպքում՝ համապատասխան այլընտրանքային հաղորդակցման միջոցով).",
+        "semanticConnection": "Direct semantic connection to M2 free Armenian conversation and M3 correct written/oral use; actual productive/oral evidence needed.",
+        "limit": "Basic-school graduation outcome; semantic partial link only, not a Grade7 topic code or certified national attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 3,
+          "derivedTextLine": 64
+        },
+        "printedIdentifier": "3)",
+        "verbatim": "օգտվի տեսողական և թվային օժանդակ նյութերից (աղյուսակներ, գրաֆիկներ, պատկերներ)՝ համադրելով լեզվական միջոցները տեսողական, ձայնային և թվային նյութերի հետ՝ հաղորդակցությունը ավելի ընկալելի դարձնելու համար.",
+        "semanticConnection": "Suggested tables/slides support clear communication; table completion is a partial technical skill.",
+        "limit": "Basic-school graduation outcome; semantic partial link only, not a Grade7 topic code or certified national attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 9,
+          "derivedTextLine": 70
+        },
+        "printedIdentifier": "9)",
+        "verbatim": "վերլուծի, գնահատի և առաջարկի դասակարգման, տարբերակման կամ խմբավորման չափանիշներ՝ ելնելով խնդրի պահանջից.",
+        "semanticConnection": "Classification by semantic and word-class relations; supplied rules do not certify all classification ability.",
+        "limit": "Basic-school graduation outcome; semantic partial link only, not a Grade7 topic code or certified national attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 26,
+          "derivedTextLine": 87
+        },
+        "printedIdentifier": "26)",
+        "verbatim": "գնահատի իր և ուրիշների կարծիքն ու փաստարկները, վերլուծի պատճառահետևանքային կապերը և կայացնի որոշումներ.",
+        "semanticConnection": "Explaining/reviewing interpretations requires actual reasoned work.",
+        "limit": "Basic-school graduation outcome; semantic partial link only, not a Grade7 topic code or certified national attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 29,
+          "derivedTextLine": 90
+        },
+        "printedIdentifier": "29)",
+        "verbatim": "դրսևորի հետազոտելու, փորձարկելու, տարբեր գործիքակազմեր համադրելու կարողություն, ուրիշների հետ համատեղ կամ ինքնուրույն մշակի և իրականացնի նախագծեր.",
+        "semanticConnection": "Suggested collaborative research/presentation products need actual learner participation.",
+        "limit": "Basic-school graduation outcome; semantic partial link only, not a Grade7 topic code or certified national attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 31,
+          "derivedTextLine": 92
+        },
+        "printedIdentifier": "31)",
+        "verbatim": "գտնի և օգտագործի տեղեկույթ տարբեր աղբյուրներից, որոշի և բնութագրի աղբյուրի արժանահավատությունը և այն օգտագործելիս կատարի հղումներ.",
+        "semanticConnection": "Source investigation and justified source use are suggested activities, not a licence to invent factual references.",
+        "limit": "Basic-school graduation outcome; semantic partial link only, not a Grade7 topic code or certified national attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 32,
+          "derivedTextLine": 93
+        },
+        "printedIdentifier": "32)",
+        "verbatim": "արտահայտի, հիմնավորի և պաշտպանի սեփական տեսակետը և դիրքորոշումը.",
+        "semanticConnection": "Reasoned opinion and defense in source activities requires human-reviewed explanation.",
+        "limit": "Basic-school graduation outcome; semantic partial link only, not a Grade7 topic code or certified national attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 35,
+          "derivedTextLine": 96
+        },
+        "printedIdentifier": "35)",
+        "verbatim": "ընկերակցի, դրսևորի բաց և դրական վերաբերմունք այլոց հանդեպ, համագործակցի և հաղորդակցվի տարբեր ձևաչափերով, ակտիվորեն լսի և հարգանքով վերաբերվի այլ մարդկանց տեսակետներին և գաղափարներին.",
+        "semanticConnection": "M3 repeats social collaboration/listening/respect requirements: finite grammar responses cannot certify these.",
+        "limit": "Basic-school graduation outcome; semantic partial link only, not a Grade7 topic code or certified national attainment."
+      }
+    ],
+    "noNationalGraduationAttainmentClaimFromOneUnit": true,
+    "noHCodeRenumbering": "Theme5 prints no H-codes. Annex2§10 item numbers stay literal graduation-outcome numbers; never relabel them H1/H2/H35.",
+    "subjectSeparation": {
+      "locator": {
+        "annex": 2,
+        "paragraph": 43,
+        "item": 4,
+        "derivedTextLine": 284
+      },
+      "verbatim": "4) «Հայոց լեզու և գրականություն» բնագավառը հանրակրթական ընդհանուր պետական ծրագրի 1-6-րդ դասարաններում ներկայացվում է հայոց լեզուն և գրականությունը ներկայացնող մեկ ինտեգրված առարկայով, 7-9-րդ դասարաններում՝ հայոց լեզուն և գրականությունն ուսումնասիրող առանձին առարկաներով, 10-12-րդ դասարաններում՝ հայոց լեզուն և գրականությունն ուսումնասիրող առանձին առարկայի նպատակային ծրագրով կամ ինտեգրված առարկայի հիմնական ծրագրով․"
+    }
+  },
+  "textbookMapping": [
+    {
+      "id": "book-pronoun-common",
+      "titleHy": "Դերանուն․ ճանաչում, տեսակներ և կազմություն",
+      "printedPages": [
+        95,
+        99
+      ],
+      "corePages": [
+        95,
+        96
+      ],
+      "coverage": [
+        "Pronouns point to referents/features instead of naming them; meaning is contextual.",
+        "Four word-class relations (nominal/adjectival/numeral/adverbial); eight book semantic types, with programme grouping interrogative/relative together.",
+        "Simple/derived/compound/compound-derived forms and suppletion; finite source classification only."
+      ],
+      "activityAnchors": [
+        "p96ex1–4",
+        "p97ex5–6",
+        "p98ex8–12",
+        "p99ex13–20"
+      ],
+      "programmeContent": [
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 2
+        }
+      ],
+      "limits": [
+        "Audio p96ex2,p98ex12 deferred.",
+        "Original slides/persuasive speech/research on p99 are not completed by choices."
+      ]
+    },
+    {
+      "id": "book-personal",
+      "titleHy": "Անձնական դերանուն",
+      "printedPages": [
+        100,
+        104
+      ],
+      "corePages": [
+        100,
+        101
+      ],
+      "coverage": [
+        "Communicative person, number and case; personal pronouns include intensifying ինքս/ինքդ/ինքը.",
+        "Suppletive forms; six personal case forms, with genitive/dative distinctions in most paradigms.",
+        "Direct-to-indirect narration and polite plural require context and preserved reference."
+      ],
+      "activityAnchors": [
+        "p101ex1–4",
+        "p102ex10",
+        "p103ex11–16",
+        "p104ex17–22"
+      ],
+      "programmeContent": [
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        }
+      ],
+      "limits": [
+        "Visible p100 table typo repeats երկրորդ for nonparticipants նա/նրանք; correct third-person concept anchored by p104 correct table and p100 definition.",
+        "Appendix9 is external QR content, not present/reviewed in the176-page PDF.",
+        "Personal oral use, narrative rewriting and politeness explanations require performed/human-reviewed evidence."
+      ]
+    },
+    {
+      "id": "book-demonstrative",
+      "titleHy": "Ցուցական դերանուն",
+      "printedPages": [
+        105,
+        109
+      ],
+      "corePages": [
+        105,
+        106
+      ],
+      "coverage": [
+        "Nominal/adjectival/numeral/adverbial relations; near speaker/near addressee/far and previous-reference series.",
+        "սույն=this synonym, միևնույն intensifies նույն; quantity/measure pronouns may substitute in context.",
+        "Many forms inflect; explicit non-inflecting list; մյուս takes -ներ despite monosyllabic form."
+      ],
+      "activityAnchors": [
+        "p106ex1–2/5",
+        "p107ex7–9",
+        "p108ex11–18",
+        "p109ex20–24"
+      ],
+      "programmeContent": [
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        }
+      ],
+      "limits": [
+        "նա personal versus demonstrative requires an actual referent/context (p107discussion,p108ex12).",
+        "Appendix10 external QR not reviewed; source refers inflection paradigms there.",
+        "Near/far/contextual contrasts are not universal dictionary antonym claims."
+      ]
+    },
+    {
+      "id": "book-reciprocal",
+      "titleHy": "Փոխադարձ դերանուն",
+      "printedPages": [
+        106,
+        109
+      ],
+      "corePages": [
+        106
+      ],
+      "coverage": [
+        "իրար, միմյանց, մեկմեկու(մեկմեկի) express reciprocal relations; nominal correlation.",
+        "No singular/nominative; locative described as almost unused, not impossible."
+      ],
+      "activityAnchors": [
+        "p106ex3–5",
+        "p107ex7ե",
+        "p108ex15–19",
+        "p109ex20/22–23"
+      ],
+      "programmeContent": [
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        }
+      ],
+      "limits": [
+        "Appendix11 external QR not reviewed; do not invent full reciprocal paradigm.",
+        "Reciprocity needs two-or-more logically related participants and an appropriate predicate."
+      ]
+    },
+    {
+      "id": "book-interrogative-relative",
+      "titleHy": "Հարցական և հարաբերական դերանուններ",
+      "printedPages": [
+        110,
+        114
+      ],
+      "corePages": [
+        110,
+        111
+      ],
+      "coverage": [
+        "Four relation classes; ով personal referent, ինչ object referent or adjective-like use.",
+        "Interrogative function may lack question intonation after թե or in derived headings; connecting use is relative and remains a sentence member.",
+        "ինչու is adverbial and non-inflecting; functions and forms require sentence context."
+      ],
+      "activityAnchors": [
+        "p111ex1–6",
+        "p112ex7–8",
+        "p113ex10–18",
+        "p114ex19–22"
+      ],
+      "programmeContent": [
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        }
+      ],
+      "limits": [
+        "Absence of ՞ does not establish relative status.",
+        "Appendix12 external QR not reviewed; questionmark placement is not an inflection oracle.",
+        "p111ex6 asks why ինչու համար is wrong but does not print an authoritative closed correction key."
+      ]
+    },
+    {
+      "id": "book-definite-indefinite-negative",
+      "titleHy": "Որոշյալ, անորոշ և ժխտական դերանուններ",
+      "printedPages": [
+        115,
+        119
+      ],
+      "corePages": [
+        115,
+        116,
+        119
+      ],
+      "coverage": [
+        "Definite whole/member reference; indefinite referents/features across four relation classes; negative exclusion.",
+        "Inflection restrictions, nominal uses, singular negative pronouns.",
+        "Eastern Armenian negative-predicate concord contrasted explicitly with Western Armenian usage."
+      ],
+      "activityAnchors": [
+        "p116ex1–5",
+        "p117ex6–7",
+        "p118ex8–14",
+        "p119ex15–22"
+      ],
+      "programmeContent": [
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        }
+      ],
+      "limits": [
+        "Declare Eastern Armenian register when evaluating negation; do not call quoted Western Armenian forms globally ungrammatical.",
+        "p119ex17 flags այլոք but leaves correction to research; no closed answer supplied in this section.",
+        "Audio and performed group video presentations are not assessed by silent classification."
+      ]
+    },
+    {
+      "id": "book-articles",
+      "titleHy": "Հոդ",
+      "printedPages": [
+        120,
+        124
+      ],
+      "corePages": [
+        120,
+        121,
+        124
+      ],
+      "coverage": [
+        "Pronominal suffixes ս/դ/ն(ը), article-bearing nouns and nominalized words.",
+        "Possessive, person-identifying, demonstrative and definite article functions; context-dependent suffix meanings.",
+        "Possessive personal-genitive substitution; allowed person-identifying coexistence; Eastern/Western distinctions.",
+        "Definite article has no equivalent definite pronoun; replacing with մի/ինչ-որ changes definiteness.",
+        "Possessive distributive plural p124 is an optional research/context-sensitive detail."
+      ],
+      "activityAnchors": [
+        "p121ex1–4",
+        "p122ex5–7",
+        "p123ex9–15",
+        "p124ex16–19"
+      ],
+      "programmeContent": [
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 4
+        },
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 6
+        }
+      ],
+      "limits": [
+        "Basic articles are mandatory CONTENT, while four-type taxonomy is explicitly additional CONTENT.",
+        "Article/pronoun sentence use and replacement have literal additional outcomes A1/A2.",
+        "Suffix detection alone is insufficient for direct partial A1 correct-use evidence; refine to meaningful sentence use.",
+        "Not every final ս/դ/ն is an article. A definite article cannot always be replaced while preserving meaning."
+      ]
+    }
+  ],
+  "editorialComponents": [
+    {
+      "componentCode": "ARM7-U05-S01",
+      "editorial": true,
+      "titleHy": "Դերանվան ճանաչում և կազմություն",
+      "printedPages": [
+        95,
+        99
+      ],
+      "bookSections": [
+        "book-pronoun-common"
+      ],
+      "programmeTrace": [
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 1
+          },
+          "requirement": "mandatory",
+          "coverage": "direct_partial",
+          "evidenceCondition": "Contextual recognition only."
+        },
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 2
+          },
+          "requirement": "mandatory",
+          "coverage": "direct_partial",
+          "evidenceCondition": "Bounded transformation/contextual use only; conversation remains unassessed."
+        }
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 2
+        }
+      ],
+      "additionalContentTrace": [],
+      "contentSourceLevel": "mandatory",
+      "outcomeSourceLevel": "mandatory-partial",
+      "initialGateEligible": true,
+      "recommendedPrimaryOutcomeLocator": {
+        "table": 28,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 1
+      },
+      "recommendedPrimaryOutcomePrintedCode": null,
+      "primaryFamilyCondition": "M1 direct_partial contextual recognition of pronouns/forms. Family items must actually support that recognition. Retain M2 secondary direct_partial only for real finite transformation/use evidence; M3 only for a specifically qualified semantic-pair use task. No whole M2/M3 productive/oral/social claim.",
+      "scopeNote": "Mandatory partial recognition/transformation use, not full paragraph attainment.",
+      "automaticEvidence": "Finite explicit-context selected response or source-supported typed forms under existing versioned response contracts only. No new Armenian parser, universal inflector, essay/oral grading or grading rule.",
+      "teacherEvidence": "Actual purposeful writing, original narration/dialogue, oral conversation, active listening and social collaboration require suitable performed evidence/human review; recorded prompts/templates are not completed evidence."
+    },
+    {
+      "componentCode": "ARM7-U05-S02",
+      "editorial": true,
+      "titleHy": "Անձնական դերանուններ",
+      "printedPages": [
+        100,
+        104
+      ],
+      "bookSections": [
+        "book-personal"
+      ],
+      "programmeTrace": [
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 1
+          },
+          "requirement": "mandatory",
+          "coverage": "direct_partial",
+          "evidenceCondition": "Contextual recognition only."
+        },
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 2
+          },
+          "requirement": "mandatory",
+          "coverage": "direct_partial",
+          "evidenceCondition": "Bounded transformation/contextual use only; conversation remains unassessed."
+        }
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        }
+      ],
+      "additionalContentTrace": [],
+      "contentSourceLevel": "mandatory",
+      "outcomeSourceLevel": "mandatory-partial",
+      "initialGateEligible": true,
+      "recommendedPrimaryOutcomeLocator": {
+        "table": 28,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 1
+      },
+      "recommendedPrimaryOutcomePrintedCode": null,
+      "primaryFamilyCondition": "M1 direct_partial contextual recognition of pronouns/forms. Family items must actually support that recognition. Retain M2 secondary direct_partial only for real finite transformation/use evidence; M3 only for a specifically qualified semantic-pair use task. No whole M2/M3 productive/oral/social claim.",
+      "scopeNote": "Mandatory partial recognition/transformation use, not full paragraph attainment.",
+      "automaticEvidence": "Finite explicit-context selected response or source-supported typed forms under existing versioned response contracts only. No new Armenian parser, universal inflector, essay/oral grading or grading rule.",
+      "teacherEvidence": "Actual purposeful writing, original narration/dialogue, oral conversation, active listening and social collaboration require suitable performed evidence/human review; recorded prompts/templates are not completed evidence."
+    },
+    {
+      "componentCode": "ARM7-U05-S03",
+      "editorial": true,
+      "titleHy": "Ցուցական դերանուններ",
+      "printedPages": [
+        105,
+        109
+      ],
+      "bookSections": [
+        "book-demonstrative"
+      ],
+      "programmeTrace": [
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 1
+          },
+          "requirement": "mandatory",
+          "coverage": "direct_partial",
+          "evidenceCondition": "Contextual recognition only."
+        },
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 2
+          },
+          "requirement": "mandatory",
+          "coverage": "direct_partial",
+          "evidenceCondition": "Bounded transformation/contextual use only; conversation remains unassessed."
+        }
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        }
+      ],
+      "additionalContentTrace": [],
+      "contentSourceLevel": "mandatory",
+      "outcomeSourceLevel": "mandatory-partial",
+      "initialGateEligible": true,
+      "recommendedPrimaryOutcomeLocator": {
+        "table": 28,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 1
+      },
+      "recommendedPrimaryOutcomePrintedCode": null,
+      "primaryFamilyCondition": "M1 direct_partial contextual recognition of pronouns/forms. Family items must actually support that recognition. Retain M2 secondary direct_partial only for real finite transformation/use evidence; M3 only for a specifically qualified semantic-pair use task. No whole M2/M3 productive/oral/social claim.",
+      "scopeNote": "Mandatory partial recognition/transformation use, not full paragraph attainment.",
+      "automaticEvidence": "Finite explicit-context selected response or source-supported typed forms under existing versioned response contracts only. No new Armenian parser, universal inflector, essay/oral grading or grading rule.",
+      "teacherEvidence": "Actual purposeful writing, original narration/dialogue, oral conversation, active listening and social collaboration require suitable performed evidence/human review; recorded prompts/templates are not completed evidence."
+    },
+    {
+      "componentCode": "ARM7-U05-S04",
+      "editorial": true,
+      "titleHy": "Փոխադարձ դերանուններ",
+      "printedPages": [
+        106,
+        109
+      ],
+      "bookSections": [
+        "book-reciprocal"
+      ],
+      "programmeTrace": [
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 1
+          },
+          "requirement": "mandatory",
+          "coverage": "direct_partial",
+          "evidenceCondition": "Contextual recognition only."
+        },
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 2
+          },
+          "requirement": "mandatory",
+          "coverage": "direct_partial",
+          "evidenceCondition": "Bounded transformation/contextual use only; conversation remains unassessed."
+        }
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        }
+      ],
+      "additionalContentTrace": [],
+      "contentSourceLevel": "mandatory",
+      "outcomeSourceLevel": "mandatory-partial",
+      "initialGateEligible": true,
+      "recommendedPrimaryOutcomeLocator": {
+        "table": 28,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 1
+      },
+      "recommendedPrimaryOutcomePrintedCode": null,
+      "primaryFamilyCondition": "M1 direct_partial contextual recognition of pronouns/forms. Family items must actually support that recognition. Retain M2 secondary direct_partial only for real finite transformation/use evidence; M3 only for a specifically qualified semantic-pair use task. No whole M2/M3 productive/oral/social claim.",
+      "scopeNote": "Mandatory partial recognition/transformation use, not full paragraph attainment.",
+      "automaticEvidence": "Finite explicit-context selected response or source-supported typed forms under existing versioned response contracts only. No new Armenian parser, universal inflector, essay/oral grading or grading rule.",
+      "teacherEvidence": "Actual purposeful writing, original narration/dialogue, oral conversation, active listening and social collaboration require suitable performed evidence/human review; recorded prompts/templates are not completed evidence."
+    },
+    {
+      "componentCode": "ARM7-U05-S05",
+      "editorial": true,
+      "titleHy": "Հարցական և հարաբերական դերանուններ",
+      "printedPages": [
+        110,
+        114
+      ],
+      "bookSections": [
+        "book-interrogative-relative"
+      ],
+      "programmeTrace": [
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 1
+          },
+          "requirement": "mandatory",
+          "coverage": "direct_partial",
+          "evidenceCondition": "Contextual recognition only."
+        },
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 2
+          },
+          "requirement": "mandatory",
+          "coverage": "direct_partial",
+          "evidenceCondition": "Bounded transformation/contextual use only; conversation remains unassessed."
+        }
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        }
+      ],
+      "additionalContentTrace": [],
+      "contentSourceLevel": "mandatory",
+      "outcomeSourceLevel": "mandatory-partial",
+      "initialGateEligible": true,
+      "recommendedPrimaryOutcomeLocator": {
+        "table": 28,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 1
+      },
+      "recommendedPrimaryOutcomePrintedCode": null,
+      "primaryFamilyCondition": "M1 direct_partial contextual recognition of pronouns/forms. Family items must actually support that recognition. Retain M2 secondary direct_partial only for real finite transformation/use evidence; M3 only for a specifically qualified semantic-pair use task. No whole M2/M3 productive/oral/social claim.",
+      "scopeNote": "Mandatory partial recognition/transformation use, not full paragraph attainment.",
+      "automaticEvidence": "Finite explicit-context selected response or source-supported typed forms under existing versioned response contracts only. No new Armenian parser, universal inflector, essay/oral grading or grading rule.",
+      "teacherEvidence": "Actual purposeful writing, original narration/dialogue, oral conversation, active listening and social collaboration require suitable performed evidence/human review; recorded prompts/templates are not completed evidence."
+    },
+    {
+      "componentCode": "ARM7-U05-S06",
+      "editorial": true,
+      "titleHy": "Որոշյալ և անորոշ դերանուններ",
+      "printedPages": [
+        115,
+        119
+      ],
+      "bookSections": [
+        "book-definite-indefinite-negative"
+      ],
+      "programmeTrace": [
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 1
+          },
+          "requirement": "mandatory",
+          "coverage": "direct_partial",
+          "evidenceCondition": "Contextual recognition only."
+        },
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 2
+          },
+          "requirement": "mandatory",
+          "coverage": "direct_partial",
+          "evidenceCondition": "Bounded transformation/contextual use only; conversation remains unassessed."
+        }
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        }
+      ],
+      "additionalContentTrace": [],
+      "contentSourceLevel": "mandatory",
+      "outcomeSourceLevel": "mandatory-partial",
+      "initialGateEligible": true,
+      "recommendedPrimaryOutcomeLocator": {
+        "table": 28,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 1
+      },
+      "recommendedPrimaryOutcomePrintedCode": null,
+      "primaryFamilyCondition": "M1 direct_partial contextual recognition of pronouns/forms. Family items must actually support that recognition. Retain M2 secondary direct_partial only for real finite transformation/use evidence; M3 only for a specifically qualified semantic-pair use task. No whole M2/M3 productive/oral/social claim.",
+      "scopeNote": "Mandatory partial recognition/transformation use, not full paragraph attainment.",
+      "automaticEvidence": "Finite explicit-context selected response or source-supported typed forms under existing versioned response contracts only. No new Armenian parser, universal inflector, essay/oral grading or grading rule.",
+      "teacherEvidence": "Actual purposeful writing, original narration/dialogue, oral conversation, active listening and social collaboration require suitable performed evidence/human review; recorded prompts/templates are not completed evidence."
+    },
+    {
+      "componentCode": "ARM7-U05-S07",
+      "editorial": true,
+      "titleHy": "Ժխտական դերանուններ",
+      "printedPages": [
+        115,
+        119
+      ],
+      "bookSections": [
+        "book-definite-indefinite-negative"
+      ],
+      "programmeTrace": [
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 1
+          },
+          "requirement": "mandatory",
+          "coverage": "direct_partial",
+          "evidenceCondition": "Contextual recognition only."
+        },
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 2
+          },
+          "requirement": "mandatory",
+          "coverage": "direct_partial",
+          "evidenceCondition": "Bounded transformation/contextual use only; conversation remains unassessed."
+        }
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 3
+        }
+      ],
+      "additionalContentTrace": [],
+      "contentSourceLevel": "mandatory",
+      "outcomeSourceLevel": "mandatory-partial",
+      "initialGateEligible": true,
+      "recommendedPrimaryOutcomeLocator": {
+        "table": 28,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 1
+      },
+      "recommendedPrimaryOutcomePrintedCode": null,
+      "primaryFamilyCondition": "M1 direct_partial contextual recognition of pronouns/forms. Family items must actually support that recognition. Retain M2 secondary direct_partial only for real finite transformation/use evidence; M3 only for a specifically qualified semantic-pair use task. No whole M2/M3 productive/oral/social claim.",
+      "scopeNote": "Mandatory partial recognition/transformation use, not full paragraph attainment.",
+      "automaticEvidence": "Finite explicit-context selected response or source-supported typed forms under existing versioned response contracts only. No new Armenian parser, universal inflector, essay/oral grading or grading rule.",
+      "teacherEvidence": "Actual purposeful writing, original narration/dialogue, oral conversation, active listening and social collaboration require suitable performed evidence/human review; recorded prompts/templates are not completed evidence."
+    },
+    {
+      "componentCode": "ARM7-U05-S08",
+      "editorial": true,
+      "titleHy": "Հոդերի ճիշտ կիրառությունը խոսքում",
+      "printedPages": [
+        120,
+        124
+      ],
+      "bookSections": [
+        "book-articles"
+      ],
+      "programmeTrace": [
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 5
+          },
+          "requirement": "additional",
+          "coverage": "direct_partial",
+          "evidenceCondition": "DIRECT PARTIAL A1 only when the evidence selects/reconstructs correct article use in a meaningful sentence containing the needed pronoun/reference context. Pure isolated suffix recognition is not direct A1 use evidence."
+        }
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 4
+        }
+      ],
+      "additionalContentTrace": [],
+      "contentSourceLevel": "mandatory",
+      "outcomeSourceLevel": "additional-direct-partial",
+      "initialGateEligible": false,
+      "recommendedPrimaryOutcomeLocator": {
+        "table": 28,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 5
+      },
+      "recommendedPrimaryOutcomePrintedCode": "1․",
+      "primaryFamilyCondition": "DIRECT PARTIAL A1 only when the evidence selects/reconstructs correct article use in a meaningful sentence containing the needed pronoun/reference context. Pure isolated suffix recognition is not direct A1 use evidence.",
+      "scopeNote": "S08 mandatory CONTENT is deliberately mapped to literal additional A1 correct-use outcome; content is not relabeled additional and no invented mandatory article outcome is introduced.",
+      "automaticEvidence": "Finite explicit-context selected response or source-supported typed forms under existing versioned response contracts only. No new Armenian parser, universal inflector, essay/oral grading or grading rule.",
+      "teacherEvidence": "Actual purposeful writing, original narration/dialogue, oral conversation, active listening and social collaboration require suitable performed evidence/human review; recorded prompts/templates are not completed evidence."
+    },
+    {
+      "componentCode": "ARM7-U05-S09",
+      "editorial": true,
+      "titleHy": "Հոդի տեսակները և դերանունով փոխարինումը",
+      "printedPages": [
+        120,
+        124
+      ],
+      "bookSections": [
+        "book-articles"
+      ],
+      "programmeTrace": [
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 6
+          },
+          "requirement": "additional",
+          "coverage": "direct_partial",
+          "evidenceCondition": "Explicit closed contextual article/pronoun replacement where grammar and intended reference are preserved."
+        },
+        {
+          "locator": {
+            "table": 28,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 5
+          },
+          "requirement": "additional",
+          "coverage": "direct_partial",
+          "evidenceCondition": "Contextual article function/use can support A1; meaning-preserving article/pronoun substitution directly supports A2 only where possible. Genuine original text revision/creation can support A3; finite choice does not certify it."
+        }
+      ],
+      "mandatoryContentTrace": [],
+      "additionalContentTrace": [
+        {
+          "table": 28,
+          "row": 7,
+          "cell": 0,
+          "paragraphIndex": 6
+        }
+      ],
+      "contentSourceLevel": "additional",
+      "outcomeSourceLevel": "additional-direct-partial",
+      "initialGateEligible": false,
+      "recommendedPrimaryOutcomeLocator": {
+        "table": 28,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 6
+      },
+      "recommendedPrimaryOutcomePrintedCode": "2․",
+      "primaryFamilyCondition": "A2 direct_partial requires each family item to perform an actual contextual article/pronoun replacement or select a genuinely equivalent replacement where possible. Pure taxonomy identification does not directly support A2. A1 correct-use evidence remains secondary; A3 requires actual original text revision/creation.",
+      "scopeNote": "Additional taxonomy/replacement; never an initial gate.",
+      "automaticEvidence": "Finite explicit-context selected response or source-supported typed forms under existing versioned response contracts only. No new Armenian parser, universal inflector, essay/oral grading or grading rule.",
+      "teacherEvidence": "Actual purposeful writing, original narration/dialogue, oral conversation, active listening and social collaboration require suitable performed evidence/human review; recorded prompts/templates are not completed evidence."
+    }
+  ],
+  "editorialComponentsAreNotOfficialLessonsOrOutcomes": true,
+  "mandatoryM3PairAndSocialEvidence": {
+    "locator": {
+      "table": 28,
+      "row": 5,
+      "cell": 0,
+      "paragraphIndex": 3
+    },
+    "status": "mandatory; whole paragraph remains unassessed by finite bank",
+    "finitePartialOnly": "A finite contextual selection can provide partial evidence of correct use of a specifically source-qualified synonymous/opposed pair. It must actually test pair meaning/use; merely classifying a pronoun or changing case is not M3 evidence.",
+    "explicitBookPairSupport": [
+      {
+        "printedPage": 105,
+        "text": "Սույն–ը այս–ի հոմանիշն է։",
+        "scope": "Printed explicit synonym connection; context must permit substitution."
+      },
+      {
+        "printedPage": 105,
+        "text": "Միևնույն–ը նույն–ի սաստկականն է։",
+        "scope": "Printed intensifier relationship; do not silently equate every intensifier with unrestricted synonymy."
+      },
+      {
+        "printedPage": 119,
+        "exercise": 16,
+        "scope": "Meaning-related pairs/series activity; it does not print an exhaustive answer list of synonym/antonym pairs."
+      }
+    ],
+    "notAssessed": [
+      "Original written and oral correct pair use",
+      "Free conversation",
+      "Cooperation and positive attitude",
+      "Communication across formats",
+      "Active listening",
+      "Respect for others’ viewpoints"
+    ],
+    "humanEvidenceNeeded": true
+  },
+  "mandatoryPurposefulProduction": {
+    "M2": {
+      "locator": {
+        "table": 28,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 2
+      },
+      "finiteCoverage": "Explicitcase/person/number/contextualuse partial only",
+      "unassessed": "Freeconversation and unprompted correctuse inactualspeech"
+    },
+    "M3": {
+      "locator": {
+        "table": 28,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 3
+      },
+      "finiteCoverage": "Only specificallyqualifiedsemanticpair use partial where actually tested",
+      "unassessed": "Originalwritten/oralpairuse,positivecollaboration,communication,activelistening,respect"
+    },
+    "teacherFeedbackDeliveryStatus": "No tasks authored here. Future private feedback templates may remain unassigned/optional delivery; that does not make mandatory productive evidence optional or completed.",
+    "additionalOriginalProduction": {
+      "A1": {
+        "table": 28,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 5
+      },
+      "A3": {
+        "table": 28,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 7
+      },
+      "status": "Only actuallearnerproducedwork can substantiate completeconstruction/revision/creation; finite substitutions are partial."
+    }
+  },
+  "coverageAudit": {
+    "mandatoryOutcomeParagraphs": 3,
+    "additionalOutcomeParagraphs": 3,
+    "mandatoryContentLines": 4,
+    "additionalContentLines": 1,
+    "recommendedEditorialComponents": 9,
+    "rootProvisionalLearningPlan": {
+      "startingComponents": [
+        "ARM7-U05-S01",
+        "ARM7-U05-S02",
+        "ARM7-U05-S03",
+        "ARM7-U05-S04",
+        "ARM7-U05-S05",
+        "ARM7-U05-S06",
+        "ARM7-U05-S07"
+      ],
+      "familiarStartingQuestions": 7,
+      "baselineRule": "Initialcompletion at anyscore only; no minimumpercentage or fulloutcomeclaim.",
+      "unlocks": "All9guides/components plusPractice inrootprovisionalplan",
+      "notInitialGates": [
+        "ARM7-U05-S08",
+        "ARM7-U05-S09"
+      ],
+      "status": "Rootplanningdecision duringpreparation, not printedsourcecriterion or owneracceptanceofafinalbank."
+    },
+    "mixedSourceLevels": {
+      "S08": "CONTENTmandatory.Honestsentence-levelcorrectuse anchorsliteralADDITIONALA1directpartial.NoM1fabrication.",
+      "S09": "CONTENTadditionaltaxonomy;OUTCOMESadditionalA1/A2partial;A3onlywithactualoriginalrevision/creation."
+    },
+    "notAutomaticWholeOutcomeAttainment": true,
+    "sourceDefinesNoBankGuideQuotaOrReadinessFormula": true,
+    "publicationRequiresFreshExactOwnerAcceptance": true,
+    "rootAdoptedPrimaryFamilyAnchors": {
+      "S01-S07": "M1contextualrecognitiondirect_partial;M2/M3onlyactualitem-specificpartialtraces",
+      "S08": "A1sentence-levelcorrectusedirect_partial;CONTENTmandatory",
+      "S09": "A2actualreplacementdirect_partial+A1secondary;CONTENTtaxonomyadditional",
+      "notNewOwnerBankAcceptance": true
+    }
+  },
+  "sourcePitfalls": [
+    {
+      "id": "book-p100-person-row",
+      "printedPage": 100,
+      "visuallyConfirmed": true,
+      "sourceVerbatim": "երկրորդ",
+      "sourceLocation": "Personal-pronoun table, last row (nonparticipants), examples նա, նրանք",
+      "intendedReading": "երրորդ",
+      "supportingEvidence": [
+        "Same row defines people not participating in conversation and gives նա/նրանք.",
+        "Printed104 table explicitly has 1-ին/2-րդ/3-րդ դեմք headers."
+      ],
+      "teacherVisibleNoteHy": "Նշում․ դասագրքի 100-րդ էջի աղյուսակի վերջին տողը պետք է նշի երրորդ դեմքը՝ «նա, նրանք»։",
+      "rawSourceRetainedUncorrected": true,
+      "scope": "Editorial clarification of a visible typographic error; not human SME approval or permission to alter official outcome wording."
+    },
+    {
+      "id": "source-levels",
+      "pages": [
+        120,
+        124
+      ],
+      "issue": "Basic Հոդեր mandatory content versus additional Հոդերի տեսակները/A1/A2/A3 outcomes.",
+      "handling": "Keep contentSourceLevel and outcomeSourceLevel separate. Root provisional D7 includes onlyS01–S07; all9 learning components remain available after initial completion. No content downgrade or new mandatory outcome."
+    },
+    {
+      "id": "semantic-types",
+      "pages": [
+        95,
+        110
+      ],
+      "issue": "Book counts8 semantic groups; programme lists7labels by combining հարցական/հարաբերական.",
+      "handling": "Record both exact classifications; do not invent an extra official topic/outcome or score equivalent grouping as wrong."
+    },
+    {
+      "id": "case-form-context",
+      "pages": [
+        95,
+        101,
+        105,
+        106,
+        110,
+        115
+      ],
+      "issue": "Bare forms may be syncretic or have multiple relation/type functions (նա,ինչ,forms with -ս).",
+      "handling": "Supply a referent and grammatical frame; do not force an isolated word to have one permanent type/case/function."
+    },
+    {
+      "id": "interrogative-relative-context",
+      "pages": [
+        110,
+        114
+      ],
+      "issue": "Interrogatives can lack question intonation after թե; connecting function defines relative use.",
+      "handling": "No rule equating absence of ՞ with relative status; correct interpretation depends on sentence function."
+    },
+    {
+      "id": "external-paradigms",
+      "pages": [
+        101,
+        106,
+        111
+      ],
+      "issue": "Appendices9,10,11,12 and Ձևաբանություն companion are QR resources outside this176-page PDF. No embedded URL annotations; resources not retrieved/read.",
+      "handling": "Do not claim full paradigms reviewed. Select finite forms explicitly shown in retained theory/text/examples, or qualify companion source before using unseen/ambiguous forms."
+    },
+    {
+      "id": "eastern-western",
+      "pages": [
+        119,
+        120,
+        122
+      ],
+      "issue": "Negative-predicate concord and simultaneous possessive pronoun/article use differ by Eastern/Western Armenian.",
+      "handling": "Declare the target register; quoted Western forms are not globally false Armenian. Teacher discussion of stylistic preference has no single objective automatic answer."
+    },
+    {
+      "id": "article-function",
+      "pages": [
+        120,
+        124
+      ],
+      "issue": "Finalս/դ/ն may be root material or different article functions; suffix alone does not identify function.",
+      "handling": "Use a complete contextual sentence and meaning/reference; never globally strip final letters or accept all suffixes."
+    },
+    {
+      "id": "definite-substitution",
+      "pages": [
+        121,
+        122
+      ],
+      "issue": "Definite article has no replacing definite pronoun; մի/ինչ-որ changes definiteness.",
+      "handling": "Honor p122ex7 երբ հնարավոր է. A2 is not a universal meaning-preserving replacement algorithm."
+    },
+    {
+      "id": "unprinted-exercise-keys",
+      "pages": [
+        111,
+        117,
+        119
+      ],
+      "issue": "Questions about ինչու համար,ոչ մեկ,այլոք ask learners to investigate; correct complete keys are not printed in the local theory.",
+      "handling": "Avoid claiming source-verified closed corrections solely from these question prompts; independently qualify the exact intended form/context first."
+    },
+    {
+      "id": "source-passages",
+      "pages": [
+        97,
+        98,
+        102,
+        103,
+        107,
+        108,
+        112,
+        113,
+        117,
+        118,
+        122,
+        123
+      ],
+      "issue": "Literary/history/geography/letter passages supply language context, not independent proof of all factual/authorship claims.",
+      "handling": "Do not turn incidental biographies/geography or the book’s Chaplin attribution into stand-alone language evidence; reference them as supplied textbook passages only."
+    },
+    {
+      "id": "human-production",
+      "pages": [
+        99,
+        104,
+        109,
+        114,
+        119,
+        124
+      ],
+      "issue": "Slides, persuasive speeches, interviews, dialogues, collaborative video and research are performed products.",
+      "handling": "Their saved prompts are not completed evidence. Teacher feedback delivery may be optional while mandatory M2/M3 productive/oral/social coverage remains unfulfilled."
+    }
+  ],
+  "automaticGradingLimits": {
+    "allowed": "Existingversionedfiniteclosed-contextselection or typedfields withreviewedacceptedformsets.",
+    "notAllowed": [
+      "NewArmeniangrammarparser/inflector or globalsubjectrule",
+      "AutomaticfullM2/M3/oral/social/annual/nationalattainment",
+      "UnqualifiedclosedkeyfromanexercisequestionorunreadQRappendix",
+      "Onepermanentclass/case/hodfunctionfromanisolatedambiguoussurfaceform",
+      "Globalrejectionofrare/Western/legitimatevariantsoutsideanexplicitregister",
+      "Universalarticle-to-pronounequivalence"
+    ],
+    "typedVariants": [
+      {
+        "printedPages": [
+          100,
+          101
+        ],
+        "sourceForms": [
+          "ես–իմ–ինձ",
+          "դու–քո–քեզ",
+          "մեր–մեզ",
+          "ձեր–ձեզ",
+          "իր–իրեն",
+          "ինքներս",
+          "ինքներդ",
+          "իրենք",
+          "ինքները (հզվ.)"
+        ],
+        "limit": "Only these explicitly shown source forms are qualified here; do not infer all full paradigms. Rare ինքները must not be globally marked impossible unless the instruction explicitly requests the usual form/register."
+      },
+      {
+        "printedPages": [
+          105,
+          106
+        ],
+        "sourceForms": [
+          "սույն / այս",
+          "միևնույն / նույն (intensifying relation)",
+          "մյուսները",
+          "մյուսների",
+          "մեկմեկու (մեկմեկի)",
+          "իրարից",
+          "իրարով",
+          "միմյանցով"
+        ],
+        "limit": "Synonymous/intensifying/case alternatives are context- and instruction-dependent, not universal interchangeable accepted sets. Reciprocal locative is almost unused, not universally forbidden."
+      },
+      {
+        "printedPages": [
+          115,
+          116
+        ],
+        "sourceForms": [
+          "երբևէ / երբևիցե",
+          "ուրևէ / ուրևիցե",
+          "որևէ / որևիցե",
+          "ովևէ / ովևիցե",
+          "ոչ ոք",
+          "ոչ մեկը",
+          "ոչինչ",
+          "ամեն մի",
+          "մի քանի",
+          "ինչ–որ / ինչ-որ",
+          "ինչ–ինչ / ինչ-ինչ"
+        ],
+        "limit": "Record reviewed variants explicitly where the requested answer permits. Preserve word boundaries; do not treat ոչոք as ոչ ոք or split ոչինչ. Typed equivalence must stay under existing bounded response definitions, not a new global normalization rule."
+      },
+      {
+        "printedPages": [
+          110,
+          111
+        ],
+        "sourceForms": [
+          "ո՞վ",
+          "ի՞նչ",
+          "ո՞ր",
+          "ինչպիսի՞",
+          "որպիսի՞",
+          "որքա՞ն",
+          "ինչքա՞ն",
+          "քանի՞",
+          "քանի՞երորդ",
+          "ո՞րերորդ",
+          "որտե՞ղ",
+          "ո՞ւր",
+          "ե՞րբ",
+          "ինչո՞ւ"
+        ],
+        "limit": "Decide whether punctuation/intonation is part of the target before authoring; accept only explicit reviewed spelling variants, not blanket punctuation removal."
+      }
+    ],
+    "humanSpecialistStatus": "pending, not provided by this technical source review"
+  },
+  "visualInspection": {
+    "method": "Directviewof15renderedPDFpages;30Unit5pagesfullyreadfromretainedlayout; noimageediting ornetworkfetch.",
+    "pages": [
+      {
+        "printedPage": 95,
+        "image": {
+          "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/book-printed-95.png",
+          "bytes": 224301,
+          "sha256": "ea2176f10a3855086edb41de1b1e64675d24337535ea43cec9bbc66266da9f68"
+        },
+        "finding": "Unitstart,definition,fourrelation/eightsemanticclass text and printed95footer."
+      },
+      {
+        "printedPage": 96,
+        "image": {
+          "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/book-printed-96.png",
+          "bytes": 197758,
+          "sha256": "5f8d68d9ddc3d85084048912b04fa934f79b70b1460c36c5621dd5ea376c70ef"
+        },
+        "finding": "Fourformation table and relation-class table; QR/audio distinction."
+      },
+      {
+        "printedPage": 100,
+        "image": {
+          "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/book-printed-100.png",
+          "bytes": 206993,
+          "sha256": "f364a3a6ac01cfa57e0dfaee138cf5522de31c3ff58a51f39e3b018c1b728e98"
+        },
+        "finding": "Personaldefinition/personnumber/suppletion and real repeatedերկրորդ typo in last table row."
+      },
+      {
+        "printedPage": 101,
+        "image": {
+          "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/book-printed-101.png",
+          "bytes": 224113,
+          "sha256": "a370d45fb41246d855e7d61b1c8d26ef1d4a6b09e3a4eaa8401850e699a40db6"
+        },
+        "finding": "Sixpersonalcaseforms; genitive/dativepairs; Appendix9 QRreference."
+      },
+      {
+        "printedPage": 105,
+        "image": {
+          "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/book-printed-105.png",
+          "bytes": 208639,
+          "sha256": "e6f787691a882b097266094bcb8f209ef0dab9ff3638230310d6955778fbd414"
+        },
+        "finding": "Demonstrative relation/nearfar table; printed synonymous/intensifying statements; noinflectionlist."
+      },
+      {
+        "printedPage": 106,
+        "image": {
+          "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/book-printed-106.png",
+          "bytes": 218927,
+          "sha256": "c4c7a048fa2eba7d6cadf36b065ab1d6fde6e3cf9402b8647e53ea9d13d05fe3"
+        },
+        "finding": "Reciprocal restriction and explicit variants; Appendix10/11 QRreferences."
+      },
+      {
+        "printedPage": 110,
+        "image": {
+          "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/book-printed-110.png",
+          "bytes": 196476,
+          "sha256": "b84102d981d58ebfb3b124b4572b8112febd978bc21ce915b7c2346bec115ede"
+        },
+        "finding": "Interrogative relationtable; nonquestionintonation and relativefunction."
+      },
+      {
+        "printedPage": 111,
+        "image": {
+          "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/book-printed-111.png",
+          "bytes": 204392,
+          "sha256": "2909aaa011970c5043cf6e6e202c4026ff01725b896bb29c2ad526537492bff0"
+        },
+        "finding": "Appendix12 QRreference and source exercisequestion versus closedkey distinction."
+      },
+      {
+        "printedPage": 115,
+        "image": {
+          "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/book-printed-115.png",
+          "bytes": 167748,
+          "sha256": "a91c1415d0be120b82f9978ba3906ed09a36720d8e5deed26bdb3249a22b2f35"
+        },
+        "finding": "Definite/indefinite/negative tables and supported lexical/spelling variants."
+      },
+      {
+        "printedPage": 119,
+        "image": {
+          "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/book-printed-119.png",
+          "bytes": 264396,
+          "sha256": "5d88c09954b13895c48538e4f882c9821db0ab6422fc06f97d7403fb1105edde"
+        },
+        "finding": "ExplicitEastern/Westernnegation distinction and humanperformed groupproject."
+      },
+      {
+        "printedPage": 120,
+        "image": {
+          "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/book-printed-120.png",
+          "bytes": 223308,
+          "sha256": "619a310d8200c9df81dfcb28ee309219fd56afbe144d76ab69ee9bacb0e607a0"
+        },
+        "finding": "Basicarticledefinition and possessive/personidentifying functions; mandatorycontent versus additionaltaxonomy boundary."
+      },
+      {
+        "printedPage": 121,
+        "image": {
+          "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/book-printed-121.png",
+          "bytes": 220274,
+          "sha256": "3ff80a1d66267cfb8b5c03b47bff9a08d8a415d78ba383d71f8029cb83614cdf"
+        },
+        "finding": "Demonstrative/definitefunctions, impossible universal substitution, rootfinalletters versus articles."
+      },
+      {
+        "printedPage": 124,
+        "image": {
+          "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/book-printed-124.png",
+          "bytes": 217642,
+          "sha256": "6bcd4d1f1c77d289a81cf306e9d45e187126de7630a5928a3cf688a8aa67fb5e"
+        },
+        "finding": "Possessiveplural researchscope and selfassessment; endofUnit5."
+      },
+      {
+        "printedPage": 125,
+        "image": {
+          "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/book-printed-125.png",
+          "bytes": 224659,
+          "sha256": "c4fbe724e302a26f1ffd2eec06337109116ca13ea6073c991e7cf764a0d0ebba"
+        },
+        "finding": "NexttopicԲԱՅbegins; outsideUnit5."
+      },
+      {
+        "printedPage": 175,
+        "image": {
+          "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/book-printed-175.png",
+          "bytes": 178911,
+          "sha256": "e2be42d4cbe933c3ddb663501e8195b304d9d32e37ce45ac74618bc1da36b1ae"
+        },
+        "finding": "TOC confirmsԴԵՐԱՆՈՒՆ95, six subsectionstarts, nextԲԱՅ125; noembedded appendices atbookend."
+      }
+    ]
+  },
+  "pageReadingEvidence": {
+    "fullRange": [
+      95,
+      124
+    ],
+    "pagesRead": 30,
+    "extract": {
+      "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/textbook-pp095-124-source-extract.txt",
+      "bytes": 103341,
+      "sha256": "c1b2ed1f5ff85c34d5955941447255dd640bf2ee06490f50c0de110d7caa002e"
+    },
+    "rawSoftHyphensRetainedInExtract": true,
+    "notes": [
+      {
+        "printedPage": 95,
+        "pageLayoutSha256": "98768e1a1f226e9a5010324ab7c1bafc2c492380e8dfc75e9d684ca0f8801d63",
+        "read": true,
+        "scope": "Pronoundefinition/types/suppletion"
+      },
+      {
+        "printedPage": 96,
+        "pageLayoutSha256": "55d5165daebfa88b055c82e481ecd1b46a892f51de58b6e6af9ccae2bb39814c",
+        "read": true,
+        "scope": "Formation/relationtables and ex1–4"
+      },
+      {
+        "printedPage": 97,
+        "pageLayoutSha256": "fb22272a75b1eb9453e2c908d6222d8aa6688ebd2dd6803e049bdcb19a8665d9",
+        "read": true,
+        "scope": "Comparison/discussion and literarypassagestart"
+      },
+      {
+        "printedPage": 98,
+        "pageLayoutSha256": "7c6311182e8e9a1a9a7de0d8eb6925f57208bc7d82dd9f2663aab3efd36d9523",
+        "read": true,
+        "scope": "Passage/ex7–12 and transformationactivities"
+      },
+      {
+        "printedPage": 99,
+        "pageLayoutSha256": "58fd56feff0a906860f7d24e8187694f778f9f0e2b42d1fb8ae7480805126ac9",
+        "read": true,
+        "scope": "Reference/context/value/purposefulspeech/research"
+      },
+      {
+        "printedPage": 100,
+        "pageLayoutSha256": "7ab389ddbe7183a21a1be82b29e29d336dcf3e9242ec11e8d4310769001b6b26",
+        "read": true,
+        "scope": "Personaltheory/person/number/suppletion"
+      },
+      {
+        "printedPage": 101,
+        "pageLayoutSha256": "11c7e67e4ee9368bd12bd3747f82c32ffd09ab8b213849e277625c1b8c29c112",
+        "read": true,
+        "scope": "Personalcaseforms and ex1–7"
+      },
+      {
+        "printedPage": 102,
+        "pageLayoutSha256": "cc8e8ad5346710e4455ecc5f678792845c73d0322cbc6f7265ab2227dabd048c",
+        "read": true,
+        "scope": "Narrativepassage/personcaseactivities"
+      },
+      {
+        "printedPage": 103,
+        "pageLayoutSha256": "dd1307e83d0ac53769ba6600132e1826fee7dbdf48e511c9a12cd7ab1957674f",
+        "read": true,
+        "scope": "Narration/directindirect/reflection/listeningactivities"
+      },
+      {
+        "printedPage": 104,
+        "pageLayoutSha256": "f03fabac85c5873fce0cdffc80f6b052c6c51022758abc6ffcb0a7c22d747352",
+        "read": true,
+        "scope": "Persontable/politeplural/purposefulspeech/research"
+      },
+      {
+        "printedPage": 105,
+        "pageLayoutSha256": "05f3d95c8f308e3e8d395ceedc3e07bba73be90c67239fae2db55f25d33b395c",
+        "read": true,
+        "scope": "Demonstrativetheory/table/context"
+      },
+      {
+        "printedPage": 106,
+        "pageLayoutSha256": "1c5ce83816ff735b9fac79a157bf5d2f28eaddf928816ebb2bbac301ce7c32d7",
+        "read": true,
+        "scope": "Demonstrativeinflection/reciprocaltheory/ex1–5"
+      },
+      {
+        "printedPage": 107,
+        "pageLayoutSha256": "d2f31b616ab91afc986091df4a2c581d6bbab7f7fbda3fc43dac67e7746d9747",
+        "read": true,
+        "scope": "Substitution/contextualնա/passagestart"
+      },
+      {
+        "printedPage": 108,
+        "pageLayoutSha256": "eb0625d64b88e7bcc3d2669cfdd412564b2cf40613c3bf05635815e5d57bcfbb",
+        "read": true,
+        "scope": "Passage,thirdpersonrewrite,functionalcomparisons"
+      },
+      {
+        "printedPage": 109,
+        "pageLayoutSha256": "a29ec2cb4d3cffc200987550fe7d1203572edf5186fa57bd416e1a04d04f7833",
+        "read": true,
+        "scope": "Purposefulpresentation/research/selfassessment"
+      },
+      {
+        "printedPage": 110,
+        "pageLayoutSha256": "2ea1b806ed88387927e37b2937e67fb3627a6e369fd7e10946916f15a4c4e3d6",
+        "read": true,
+        "scope": "Interrogative/relativetheory"
+      },
+      {
+        "printedPage": 111,
+        "pageLayoutSha256": "fd77b53fa609291c7cccb26928e8d7a277636500bd9891caa525f8ac172573d6",
+        "read": true,
+        "scope": "QRparadigmreference/ex1–6"
+      },
+      {
+        "printedPage": 112,
+        "pageLayoutSha256": "7b36c9d98001bfcec30f4e2e664400ae4b20a57f120da1bfc26ce162216f240b",
+        "read": true,
+        "scope": "Interrogativecause/purpose and providedriverpassage"
+      },
+      {
+        "printedPage": 113,
+        "pageLayoutSha256": "4fcdabbf4884b121dcb24528476554f29ac7d4b0512eb7f9e1ea64c07b3e882f",
+        "read": true,
+        "scope": "Reference/type/case/function/context/ex10–18"
+      },
+      {
+        "printedPage": 114,
+        "pageLayoutSha256": "650ec3f6269d8ae86aa6f8ab92e9f2a8034d921448aa7787b006ac61810d650f",
+        "read": true,
+        "scope": "Purposefulreport/interview/adverbialինչու/selfassessment"
+      },
+      {
+        "printedPage": 115,
+        "pageLayoutSha256": "bb0d0b4df604265b1801eb5fe87354af128a7250d80671409f5cd19e239df463",
+        "read": true,
+        "scope": "Definite/indefinite/negativetheorytables"
+      },
+      {
+        "printedPage": 116,
+        "pageLayoutSha256": "25df30a4e796c7b37db9909adc22d04d7d108c35fc77af3a533379908642e6c9",
+        "read": true,
+        "scope": "Inflectionqualification/classification/audio/ex1–5"
+      },
+      {
+        "printedPage": 117,
+        "pageLayoutSha256": "391c7f88dbeba16e98ce9d6d6a825a44ce9f073f24f290ec3ba13aec00fcfc58",
+        "read": true,
+        "scope": "Variantinvestigation/historypassage/ex6–7"
+      },
+      {
+        "printedPage": 118,
+        "pageLayoutSha256": "1612060d5d37832c257245e543606e2434d557788f21609f376737a8911537ec",
+        "read": true,
+        "scope": "Passage/referent/type/caseanalysis/ex8–14"
+      },
+      {
+        "printedPage": 119,
+        "pageLayoutSha256": "aa235b50034875bb458dc82f1c9d3579bf90be17ab698b728d38d6c24da631bb",
+        "read": true,
+        "scope": "Pairseries/negation/otherlanguages/purposefulgroupwork"
+      },
+      {
+        "printedPage": 120,
+        "pageLayoutSha256": "f3be09f8c079b5d16f56b7885787ec1d943f0227a0394539f629a90962cf437a",
+        "read": true,
+        "scope": "Articledefinition/possessive/personidentifying"
+      },
+      {
+        "printedPage": 121,
+        "pageLayoutSha256": "7316784c89a05a8bbec6fdd00eb04e520d94bbd941684cabb2f63e475af53ea9",
+        "read": true,
+        "scope": "Demonstrative/definitearticles/ex1–4"
+      },
+      {
+        "printedPage": 122,
+        "pageLayoutSha256": "6045c9c342ffe78072508da11e0d99ae138178d9174d07b2085067b4f9e396df",
+        "read": true,
+        "scope": "EasternWesterncomparison/providedletter/articletransformation"
+      },
+      {
+        "printedPage": 123,
+        "pageLayoutSha256": "ce762fbc118e8a8a96529d7bfd73ebeb35c3f7ce0fa764228cc77f0e5c235870",
+        "read": true,
+        "scope": "Passagepronouns/articlecompletion/ex8–15"
+      },
+      {
+        "printedPage": 124,
+        "pageLayoutSha256": "cbc918b2819247077021b60af1eef71755296a07dcaafea39f3d298dc1df88dc",
+        "read": true,
+        "scope": "Value/purposefulspeech/possessiveplural/selfassessment"
+      }
+    ]
+  },
+  "provenance": {
+    "priorSameByteLegalQualification": {
+      "path": "/workspace/armenian-7-unit-04-private-20261204/source-review/unit4-source-map.json",
+      "bytes": 79328,
+      "sha256": "e2c7141a9af02444571fcde5f046edab18dbbdaac659eee9ca44f0ceba24602b"
+    },
+    "layout": {
+      "path": "/workspace/armenian-7-chapter-01-private-20261203/source/textbook-layout.txt",
+      "bytes": 602292,
+      "sha256": "0fab74911ab93698001c205da5684e99825316524832c46e596ed76020d917ef"
+    },
+    "exactOfficialExcerpts": {
+      "path": "/workspace/armenian-7-unit-05-private-20261204/source-review/official-unit5-exact-excerpts.json",
+      "bytes": 34037,
+      "sha256": "e1c948cb421bdc6fbfcac441108800681a1bd83a010c58e504276a774d8d72b8"
+    },
+    "programmeDocumentXmlSha256": "d2cfdd93a85d0208eba2d81fa6dc114d86dc12e8d0e16c398799177a460c8b96",
+    "standardDocumentXmlSha256": "834f38def572004e41693a2d32e9bb2e264a7ae455147aa47d6fdb11c46a35fe",
+    "nationalDerivedAnnex2": {
+      "path": "/workspace/armenian-7-chapter-01-private-20261203/source-review/framework-annex2-derived.txt",
+      "bytes": 113246,
+      "sha256": "7bdad9e74893a5562f8d3a49fd2d5c4b64dbbaa49b4faa659af061df9981c9c7"
+    }
+  },
+  "naturalArmenianTerminology": [
+    "դերանուն",
+    "գոյականական",
+    "ածականական",
+    "թվականական",
+    "մակբայական",
+    "անձնական",
+    "ցուցական",
+    "փոխադարձ",
+    "հարցական",
+    "հարաբերական",
+    "որոշյալ",
+    "անորոշ",
+    "ժխտական",
+    "տարարմատություն",
+    "սաստկական",
+    "հոդ",
+    "ստացական",
+    "դիմորոշ",
+    "որոշիչ"
+  ],
+  "limits": [
+    "Authoritative source/coverage review only; no questionbank/materialapproval, publication, delivery, runtime or actuallearnerattainment.",
+    "No completeprotectedbankread/comparison wasperformedbythisreviewer; rootownswholebankcomparison.",
+    "IndependenthumanSME andproductive/oral/socialvalidationremainpending; recordingsdeferred.",
+    "Theexactnewbank/material/modelmanifestneedsfreshowneracceptancebeforepublication."
+  ],
+  "sourceMapSha256": "975bd3958c8a566ba7ae19fe6091f531cb37aa56499fb788581387333d296d58",
+  "versionLineage": {
+    "previousSourceMapPath": "/workspace/armenian-7-unit-05-private-20261204/source-review/unit5-source-map.v1.json",
+    "previousSourceMapSelfSha256": "621f75505777ddcd3f981af9c998de60f9512d173451a931ce3d19b47233fb72",
+    "previousSourceMapFileSha256": "6893313a5a52982a2ec964ee3c0f2b8677b2d1dc89497af5186a4c7daa7ba62b",
+    "originalSourceReviewPath": "/workspace/armenian-7-unit-05-private-20261204/source-review/source-review.v1.md",
+    "originalSourceReviewFileSha256": "7d632277aa262e75f127e726ff19ae061a3f03eb220e0f9138ad82863791b268",
+    "changeScope": "Only six per-outcome derived normative-reference arrays and explicit editorial basis/limits/provenance; all official bytes, codes, locators, source levels, nine editorial components, primary anchors and initial gates remain unchanged.",
+    "rootApprovedForPreparation": true,
+    "officialProgrammePrintsTheseCrossReferences": false,
+    "humanSmeApproved": false,
+    "componentTraceAmendmentSeparate": {
+      "path": "/workspace/armenian-7-unit-05-private-20261204/component-trace-adoption.json",
+      "sha256": "4cd914fdeb5ecb76c942b4eee391d28e7c4d07bbfc2f9edcfe58fabb1a0a0cd1",
+      "notMergedIntoEditorialComponents": true
+    },
+    "oldSourceBuilderNote": "The retained build-source-map.py produced V1. Do not rerun it over the V2 current map; this targeted V2 lineage/proof records the approved amendment."
+  }
+}

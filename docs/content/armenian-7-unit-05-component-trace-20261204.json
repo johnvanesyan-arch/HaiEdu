@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit5-root-component-trace-amendment-v1",
+  "rootAdopted": true,
+  "adoptedAt": "2026-12-04T13:10:10.770439+00:00",
+  "sourceMapSha256": "975bd3958c8a566ba7ae19fe6091f531cb37aa56499fb788581387333d296d58",
+  "sourceMapFileSha256": "451c06fb63b8152ef8db80dc2db34c6674805106fcc0f9acf1e6c81460357472",
+  "officialSourceBytesChanged": false,
+  "primaryOutcomesUnchanged": true,
+  "initialGateUnchanged": true,
+  "skillMappingType": "derived_supporting",
+  "additions": [
+    {
+      "componentCode": "ARM7-U05-S03",
+      "outcome": {
+        "locator": {
+          "table": 28,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 3
+        },
+        "verbatim": "Դերանունների հոմանիշ և հականիշ զույգերը ճիշտ կիրառի գրավոր և բանավոր խոսքում, ընկերակցի, դրսևորի բաց և դրական վերաբերմունք այլոց հանդեպ, համագործակցի և հաղորդակցվի տարբեր ձևաչափերով, ակտիվորեն լսի և հարգանքով վերաբերվի այլ մարդկանց տեսակետներին և գաղափարներին։      ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t28-r5-c0-p3",
+        "currentNationalFrameworkReferences": [
+          "Annex2.paragraph10(2)",
+          "Annex2.paragraph10(35)"
+        ],
+        "subjectStandardReferences": [
+          "DOCX.body.table[2].row[6].cell[2].paragraph[0]",
+          "DOCX.body.table[2].row[4].cell[2].paragraph[0]",
+          "DOCX.body.table[2].row[2].cell[2].paragraph[0]"
+        ],
+        "editorialNormativeAlignment": {
+          "relationship": "editorial_semantic_partial",
+          "notPrintedInProgramme": true,
+          "basis": "Correct written/oral pronoun-pair use aligns with annual written word-use/grammar t2r6 and oral/listening t2r4/r2 plus Annex2§10 item2. Annex2§10 item35 is the literal semantic source of the cooperation, positive attitude, communication, active listening and respect clause.",
+          "limits": "Only actually qualified contextual pair tasks supply finite partial evidence. Original whole writing, actual oral conversation, cooperation, active listening and social behaviour remain unassessed; no whole M3, annual or national attainment is claimed.",
+          "sourceProvenance": {
+            "programmeAnnexSha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+            "programmeDocumentXmlSha256": "d2cfdd93a85d0208eba2d81fa6dc114d86dc12e8d0e16c398799177a460c8b96",
+            "subjectStandardAnnexSha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+            "subjectStandardDocumentXmlSha256": "834f38def572004e41693a2d32e9bb2e264a7ae455147aa47d6fdb11c46a35fe",
+            "nationalOfficialInlineHtmlSha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+            "nationalDerivedAnnex2TextSha256": "7bdad9e74893a5562f8d3a49fd2d5c4b64dbbaa49b4faa659af061df9981c9c7",
+            "nationalDerivedTextIsNotAnOfficialStandaloneAnnexFile": true,
+            "exactOfficialExcerptsFileSha256": "e1c948cb421bdc6fbfcac441108800681a1bd83a010c58e504276a774d8d72b8",
+            "unit5FreshCurrentnessReceiptSha256": "9021f4a47bff32ecbee1faacecac2cbb90a3032d0220e31a6231ae564ab7ccaf",
+            "sourceMapV1FileSha256": "6893313a5a52982a2ec964ee3c0f2b8677b2d1dc89497af5186a4c7daa7ba62b",
+            "sourceMapV1SelfSha256": "621f75505777ddcd3f981af9c998de60f9512d173451a931ce3d19b47233fb72"
+          },
+          "notOfficialTopicCode": true,
+          "fullAttainmentClaimed": false
+        }
+      },
+      "basis": "սույն/այս in the same notice and context-qualified quantity/measure substitution",
+      "coverage": "Only actual finite contextual semantic-pair choice/use provides partial support; original full writing, oral speech, cooperation, active listening and social performance are not automatically certified."
+    },
+    {
+      "componentCode": "ARM7-U05-S06",
+      "outcome": {
+        "locator": {
+          "table": 28,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 3
+        },
+        "verbatim": "Դերանունների հոմանիշ և հականիշ զույգերը ճիշտ կիրառի գրավոր և բանավոր խոսքում, ընկերակցի, դրսևորի բաց և դրական վերաբերմունք այլոց հանդեպ, համագործակցի և հաղորդակցվի տարբեր ձևաչափերով, ակտիվորեն լսի և հարգանքով վերաբերվի այլ մարդկանց տեսակետներին և գաղափարներին։      ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t28-r5-c0-p3",
+        "currentNationalFrameworkReferences": [
+          "Annex2.paragraph10(2)",
+          "Annex2.paragraph10(35)"
+        ],
+        "subjectStandardReferences": [
+          "DOCX.body.table[2].row[6].cell[2].paragraph[0]",
+          "DOCX.body.table[2].row[4].cell[2].paragraph[0]",
+          "DOCX.body.table[2].row[2].cell[2].paragraph[0]"
+        ],
+        "editorialNormativeAlignment": {
+          "relationship": "editorial_semantic_partial",
+          "notPrintedInProgramme": true,
+          "basis": "Correct written/oral pronoun-pair use aligns with annual written word-use/grammar t2r6 and oral/listening t2r4/r2 plus Annex2§10 item2. Annex2§10 item35 is the literal semantic source of the cooperation, positive attitude, communication, active listening and respect clause.",
+          "limits": "Only actually qualified contextual pair tasks supply finite partial evidence. Original whole writing, actual oral conversation, cooperation, active listening and social behaviour remain unassessed; no whole M3, annual or national attainment is claimed.",
+          "sourceProvenance": {
+            "programmeAnnexSha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+            "programmeDocumentXmlSha256": "d2cfdd93a85d0208eba2d81fa6dc114d86dc12e8d0e16c398799177a460c8b96",
+            "subjectStandardAnnexSha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+            "subjectStandardDocumentXmlSha256": "834f38def572004e41693a2d32e9bb2e264a7ae455147aa47d6fdb11c46a35fe",
+            "nationalOfficialInlineHtmlSha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+            "nationalDerivedAnnex2TextSha256": "7bdad9e74893a5562f8d3a49fd2d5c4b64dbbaa49b4faa659af061df9981c9c7",
+            "nationalDerivedTextIsNotAnOfficialStandaloneAnnexFile": true,
+            "exactOfficialExcerptsFileSha256": "e1c948cb421bdc6fbfcac441108800681a1bd83a010c58e504276a774d8d72b8",
+            "unit5FreshCurrentnessReceiptSha256": "9021f4a47bff32ecbee1faacecac2cbb90a3032d0220e31a6231ae564ab7ccaf",
+            "sourceMapV1FileSha256": "6893313a5a52982a2ec964ee3c0f2b8677b2d1dc89497af5186a4c7daa7ba62b",
+            "sourceMapV1SelfSha256": "621f75505777ddcd3f981af9c998de60f9512d173451a931ce3d19b47233fb72"
+          },
+          "notOfficialTopicCode": true,
+          "fullAttainmentClaimed": false
+        }
+      },
+      "basis": "այլ/ուրիշ in the same sentence",
+      "coverage": "Only actual finite contextual semantic-pair choice/use provides partial support; original full writing, oral speech, cooperation, active listening and social performance are not automatically certified."
+    },
+    {
+      "componentCode": "ARM7-U05-S07",
+      "outcome": {
+        "locator": {
+          "table": 28,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 3
+        },
+        "verbatim": "Դերանունների հոմանիշ և հականիշ զույգերը ճիշտ կիրառի գրավոր և բանավոր խոսքում, ընկերակցի, դրսևորի բաց և դրական վերաբերմունք այլոց հանդեպ, համագործակցի և հաղորդակցվի տարբեր ձևաչափերով, ակտիվորեն լսի և հարգանքով վերաբերվի այլ մարդկանց տեսակետներին և գաղափարներին։      ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t28-r5-c0-p3",
+        "currentNationalFrameworkReferences": [
+          "Annex2.paragraph10(2)",
+          "Annex2.paragraph10(35)"
+        ],
+        "subjectStandardReferences": [
+          "DOCX.body.table[2].row[6].cell[2].paragraph[0]",
+          "DOCX.body.table[2].row[4].cell[2].paragraph[0]",
+          "DOCX.body.table[2].row[2].cell[2].paragraph[0]"
+        ],
+        "editorialNormativeAlignment": {
+          "relationship": "editorial_semantic_partial",
+          "notPrintedInProgramme": true,
+          "basis": "Correct written/oral pronoun-pair use aligns with annual written word-use/grammar t2r6 and oral/listening t2r4/r2 plus Annex2§10 item2. Annex2§10 item35 is the literal semantic source of the cooperation, positive attitude, communication, active listening and respect clause.",
+          "limits": "Only actually qualified contextual pair tasks supply finite partial evidence. Original whole writing, actual oral conversation, cooperation, active listening and social behaviour remain unassessed; no whole M3, annual or national attainment is claimed.",
+          "sourceProvenance": {
+            "programmeAnnexSha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+            "programmeDocumentXmlSha256": "d2cfdd93a85d0208eba2d81fa6dc114d86dc12e8d0e16c398799177a460c8b96",
+            "subjectStandardAnnexSha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+            "subjectStandardDocumentXmlSha256": "834f38def572004e41693a2d32e9bb2e264a7ae455147aa47d6fdb11c46a35fe",
+            "nationalOfficialInlineHtmlSha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+            "nationalDerivedAnnex2TextSha256": "7bdad9e74893a5562f8d3a49fd2d5c4b64dbbaa49b4faa659af061df9981c9c7",
+            "nationalDerivedTextIsNotAnOfficialStandaloneAnnexFile": true,
+            "exactOfficialExcerptsFileSha256": "e1c948cb421bdc6fbfcac441108800681a1bd83a010c58e504276a774d8d72b8",
+            "unit5FreshCurrentnessReceiptSha256": "9021f4a47bff32ecbee1faacecac2cbb90a3032d0220e31a6231ae564ab7ccaf",
+            "sourceMapV1FileSha256": "6893313a5a52982a2ec964ee3c0f2b8677b2d1dc89497af5186a4c7daa7ba62b",
+            "sourceMapV1SelfSha256": "621f75505777ddcd3f981af9c998de60f9512d173451a931ce3d19b47233fb72"
+          },
+          "notOfficialTopicCode": true,
+          "fullAttainmentClaimed": false
+        }
+      },
+      "basis": "բոլորը/ոչ ոք with the required predicate polarity in an explicitly contrasted complete statement",
+      "coverage": "Only actual finite contextual semantic-pair choice/use provides partial support; original full writing, oral speech, cooperation, active listening and social performance are not automatically certified."
+    }
+  ],
+  "materialTraceRequirement": "Only these three guides may add M3; all other existing component links remain literal and unchanged. Item-level M3 provenance requires the actual pair operation, not classification alone.",
+  "publicationOrHumanSmeAcceptance": false,
+  "priorComponentTraceAdoptionSha256": "4cd914fdeb5ecb76c942b4eee391d28e7c4d07bbfc2f9edcfe58fabb1a0a0cd1",
+  "adoptionSha256": "93dd79ce545bec84902cea5dc6c3a618acd97743665e99edbd4f305dfb02cff1"
+}
