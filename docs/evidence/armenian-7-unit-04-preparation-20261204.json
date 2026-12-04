@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit4-preparation-evidence-v1",
+  "status": "Actual focused owned-local verification complete; review only; Unit4 not published.",
+  "date": "2026-12-04",
+  "sourceCommit": "ba4fd24d311ddf8ea183eb63fbce5972905a7d2b",
+  "manifestSha256": "a65b681333dd6a4a5c1f56385c423580283028ba4b42ce78945e3df2e8f20488",
+  "privateConsolidatedReceiptSha256": "35d1232593357fd794c3dccd234f6dc5d8aadae818f1d33af14a2b6a861b8ea8",
+  "privateConsolidatedArtifactsVerified": 42,
+  "firstAttemptCleanPass": false,
+  "singleOwnedStack": true,
+  "bankQa": {
+    "exactOwnedSqlItems": 40,
+    "actualCoreChoiceCases": 102,
+    "typedStructures": 6,
+    "actualSqlGuideValidations": 7
+  },
+  "typedControls": {
+    "sqlCalls": 56,
+    "gradedCases": 55,
+    "validationRefusals": 1,
+    "refusalCaseIndex": 47,
+    "sourceControlsSha256": "635a1156ed154e6e71c79ab09449ce52dfae9f6407a633fee452759829ae06da",
+    "all56CaseIndicesAndCanonicalInputHashesReverified": true,
+    "priorFailedPartialAttemptPreserved": true,
+    "priorPartialCaseResultsRetained": false
+  },
+  "learnerTeacher": {
+    "diagnosticAnswered": 6,
+    "diagnosticCorrect": 0,
+    "allSevenExactGuidesAvailable": true,
+    "additionalS07UnansweredAtUnlock": true,
+    "practiceAnswered": 6,
+    "acceptedTypedVariantAnswers": 1,
+    "totalUnit4Submissions": 12,
+    "sessions": [
+      {
+        "mode": "diagnostic",
+        "status": "completed",
+        "answered": 6,
+        "completionReason": null
+      },
+      {
+        "mode": "practice",
+        "status": "completed",
+        "answered": 5,
+        "completionReason": "independent_recovery"
+      },
+      {
+        "mode": "practice",
+        "status": "active",
+        "answered": 1,
+        "completionReason": null
+      }
+    ],
+    "pendingPracticePosition": 2,
+    "pendingPracticeHeaderMaximum": 8,
+    "samePendingItemSavedAndResumed": true,
+    "ownTeacherAnswerCount": 12,
+    "foreignSchoolAndDifferentSubjectTeacherSelectionsDenied": true,
+    "masteryReviewBindings": 0,
+    "privateUnassignedTeacherTemplateDefinitions": 2,
+    "actualTeacherTaskRowsCreated": 0
+  },
+  "localPreservation": {
+    "retainedActualUnit1Unit2Sessions": 4,
+    "retainedActualUnit1Unit2Attempts": 21,
+    "freshUnit3BaselineSubmissions": 4,
+    "selectedDashboardsExact": 3,
+    "wholeSelectedTeacherDetailsExact": 3,
+    "pendingItemsExact": 3,
+    "preexistingApplicationTablesPreserved": 152,
+    "onlyExistingRowExceptions": [
+      {
+        "kind": "owned synthetic learner coordination generation",
+        "before": 39,
+        "after": 78
+      }
+    ],
+    "oldAnswersOrSessionsChanged": false,
+    "productionPreservationClaimed": false
+  },
+  "nativePages": {
+    "passed": true,
+    "actualBackend": true,
+    "guideViewports": [
+      "1280px/100%",
+      "390px/200%"
+    ],
+    "allSevenGuides": true,
+    "savedPracticeReload": true,
+    "teacherFourUnitSelectionAndStudentPanel": true,
+    "scriptErrors": 0,
+    "unexpectedServiceErrors": 0,
+    "readOnlyVisualObservation": "Retained screenshots show readable Armenian guide text without visible horizontal clipping; phone text wraps into short lines on a long page. Teacher capture visibly selects Unit4. Existing green skip link overlaps some guide7 text in full-page captures; persistence cannot be established from images alone.",
+    "ownerUsabilityAcceptance": "not given"
+  },
+  "cleanup": {
+    "passed": true,
+    "ownedFixtureContainersRemaining": 0,
+    "ownedGatewayContainersRemaining": 0,
+    "ownedNetworkRemoved": true,
+    "noOtherResourcesChangedByThisCheck": true,
+    "productionTouched": false
+  },
+  "runnerExitCode": 0,
+  "documentedHarnessCorrections": [
+    "Old synthetic policy-binding UUIDs refused restoration; transaction rolled back before Unit4 import. Four replacement identities qualified against nine immutable projections each, then mapped in the same owned fixture.",
+    "One deliberately oversized negative typed control is a validation refusal. Explicit case/P0001 savepoint handling reports55graded+1refused; original partial failure is retained, not claimed passed.",
+    "Browser dependency resolution initially lacked esbuild. Existing node_modules was linked locally; no install or source change; subsequent actual native-page run passes."
+  ],
+  "reviewEvidence": {
+    "frozenInputFiles": 24,
+    "parsedSqlFiles": 7,
+    "independentEmissionReviewSha256": "0badb0dd2dac0b60112662bb3ec5546c4f7e33a3283976423c37308e6d2f8cc6",
+    "reviewHelperStaticSha256": "d6a1100696e1dd4d6b748867dd2b79bfb3c0e14e7bb6bba8d7954a0c736c84b3",
+    "reviewHelperSha256": "2585cdb4e87ed54de09d32c3c5e403fd047fc512ab4d2aa20014137b40d0e64a",
+    "rootHelperPositiveExitCode": 0,
+    "sourceMapFileSha256": "e2c7141a9af02444571fcde5f046edab18dbbdaac659eee9ca44f0ceba24602b"
+  },
+  "reusedUnchangedEvidence": {
+    "serviceBundles": 39,
+    "webSourceFiles": 286,
+    "browserBuildHelpers": 5,
+    "historicalUnit3ActualJourneyReusedByHash": true,
+    "historicalUnit3RawRuntimeRestoreClaimed": false
+  },
+  "sourceAndRuntime": {
+    "freshOfficialHtmlResponses": 3,
+    "unchangedRelevantFunctions": 15,
+    "sourceFiles": 44,
+    "deployedFunctionOrSchemaChange": false
+  },
+  "approvals": {
+    "ownerExactBankAcceptance": false,
+    "individualManualReviewWaived": false,
+    "materialsAccepted": false,
+    "modelAccepted": false,
+    "publicationApproved": false,
+    "sourcePushApproved": false,
+    "humanSmeApproved": false,
+    "specificLivePublicationApproved": false,
+    "productionWritesApproved": false
+  },
+  "production": {
+    "published": false,
+    "writesPerformed": false,
+    "qa": "not run (paused by owner)",
+    "affectedQA": "none",
+    "activationSqlIncluded": false
+  },
+  "limits": [
+    "Seven editorial components are not seven official outcomes. Four mandatory paragraphs are unnumbered; two additional literal paragraphs remain unchanged, including one incomplete printed sentence.",
+    "S07 nominal-use recognition is optional additional content; derived partial recognition support does not convert it into an official mandatory outcome.",
+    "Familiar finite practice does not establish independent/unseen/equivalent assessment, full productive/oral attainment, human SME review or empirical calibration.",
+    "Fresh focused owned-local PostgreSQL/Auth/Edge/Chromium with fictional accounts; unchanged prior browser/writing evidence reused by exact source hashes. No signed-in production, Safari or screen-reader claim."
+  ],
+  "evidenceSha256": "51c1d3396bbdf3396befad395459eb80e2534a334af8805b0c110bb99304ff9f"
+}

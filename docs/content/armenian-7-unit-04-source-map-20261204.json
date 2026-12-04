@@ -1,0 +1,1831 @@
+{
+  "schemaVersion": "armenian7-unit4-source-map-v1",
+  "reviewedAtUtc": "2026-12-04T07:55:15.777072+00:00",
+  "scope": {
+    "course": "Armenian Language",
+    "grade": 7,
+    "unitNumber": 4,
+    "titleHy": "Թվական անուն",
+    "sourceReviewOnly": true,
+    "learnerRecordings": "deferred",
+    "productionWrites": false,
+    "bankComparisonOwnedByRoot": true
+  },
+  "indexConvention": "All DOCX table,row,cell,paragraph indexes are zero-based. Printed identifiers are literal,or null when absent. Internal IDs and editorial components are not official outcome codes.",
+  "sources": {
+    "textbook": {
+      "path": "/workspace/attachments/95bc4502-54c7-4d4c-8953-848387580499/hayoc lezu.pdf",
+      "sha256": "a07df2d05b2ce157a138b21f37d5048e800813af6f3f531d1367cecfbaabba8a",
+      "year": 2023,
+      "isbn": "9789939990385",
+      "publisher": "Zangak",
+      "authors": [
+        "Հովհաննես Զաքարյան",
+        "Յուրի Ավետիսյան",
+        "Գայանե Մկրտչյան",
+        "Լիլիթ Գրիգորյան"
+      ],
+      "pdfPages": 176,
+      "printedPageToPdfPage": "Printed75–94 correspond to PDF pages75–94; visible75/80/85/90/94/175 and contents confirm the boundary.",
+      "historicalForeword": "Printed3 cites a2020 framework and2021–2022 trials. These are historical textbook provenance, not the current legal authority."
+    },
+    "programme": {
+      "currentActUrl": "https://www.arlis.am/hy/acts/229509",
+      "baseAct": {
+        "number": "37-Ն",
+        "adopted": "2024-05-07",
+        "published": "2024-05-14",
+        "originalEffective": "2024-05-15"
+      },
+      "replacementActUrl": "https://www.arlis.am/hy/acts/229313",
+      "replacementAct": {
+        "number": "51-Ն",
+        "adopted": "2026-07-28",
+        "published": "2026-08-13",
+        "effective": "2026-08-14"
+      },
+      "currentStatusVerbatim": "Գործում է (14.08.2026-մինչ օրս)",
+      "annexUrl": "https://www.arlis.am/acts/files/366259/d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+      "annexFile": "programme-current.docx",
+      "annexBytes": 8061392,
+      "annexSha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+      "currentActHtmlSha256": "ff1f7ad2dd331dd3b803957ac5cc5e8442880c81a047062904961aea3604c552",
+      "repealedProgrammeActs": [
+        "65-Ն,2022-11-24",
+        "80-Ն,2023-07-03"
+      ],
+      "qualifiedPriorCurrentnessBasis": "Fresh official consolidated page and amendment page show active incorporation, complete annex replacement and repeals; both link the same measured annex hash.",
+      "currentnessBasis": "Fresh2026-12-04 official HTML checked by root; reviewer independently validated receipt/retained HTML bytehash and unchanged linked primary DOCX bytehash. No duplicate annex download or reviewer network fetch.",
+      "reusedLocalPath": "/workspace/armenian-7-chapter-01-private-20261203/source-review/programme-current.docx"
+    },
+    "subjectStandard": {
+      "currentActUrl": "https://www.arlis.am/hy/acts/229461",
+      "latestBaseEndpoint": "https://www.arlis.am/hy/acts/176068/latest",
+      "baseAct": {
+        "number": "44-Ն",
+        "adopted": "2023-03-30",
+        "published": "2023-04-03",
+        "originalEffective": "2023-04-04"
+      },
+      "replacementActUrl": "https://www.arlis.am/hy/acts/229314",
+      "replacementAct": {
+        "number": "52-Ն",
+        "adopted": "2026-07-28",
+        "published": "2026-08-13",
+        "effective": "2026-08-14"
+      },
+      "currentStatusVerbatim": "Գործում է (14.08.2026-մինչ օրս)",
+      "annexUrl": "https://www.arlis.am/acts/files/366263/0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+      "annexFile": "standard-current.docx",
+      "annexBytes": 4823834,
+      "annexSha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+      "currentActHtmlSha256": "f9dbab4fbe36cc45c0519f30c7af59af40892f7ef75a3355e9e8476a5a6e7d16",
+      "latestEndpointSameHtmlBytes": true,
+      "qualifiedPriorCurrentnessBasis": "Fresh consolidated and original/latest endpoint show replacement by52-Ն and link the measured current annex.",
+      "currentnessBasis": "Fresh2026-12-04 official HTML checked by root; reviewer independently validated receipt/retained HTML bytehash and unchanged linked primary DOCX bytehash. No duplicate annex download or reviewer network fetch.",
+      "reusedLocalPath": "/workspace/armenian-7-chapter-01-private-20261203/source-review/standard-current.docx"
+    },
+    "nationalFramework": {
+      "currentActUrl": "https://www.arlis.am/hy/acts/225446",
+      "latestEndpoint": "https://www.arlis.am/hy/acts/225446/latest",
+      "baseAct": {
+        "number": "439-Ն",
+        "adopted": "2010-04-08",
+        "published": "2010-05-06",
+        "originalEffective": "2010-05-07"
+      },
+      "annex2FrameworkReplacement": "136-Ն,2021-02-04",
+      "lastVisibleAmendment": {
+        "number": "699-Ն",
+        "adopted": "2026-05-21",
+        "currentIncorporationEffective": "2026-05-22"
+      },
+      "currentStatusVerbatim": "Գործում է (22.05.2026-մինչ օրս)",
+      "officialInlineHtmlSha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+      "latestEndpointSameHtmlBytes": true,
+      "standaloneOfficialAppendixFile": null,
+      "derivedAnnex2TextFile": "framework-annex2-derived.txt",
+      "derivedAnnex2TextSha256": "7bdad9e74893a5562f8d3a49fd2d5c4b64dbbaa49b4faa659af061df9981c9c7",
+      "hashLimit": "Annex2 is inline official HTML; the derived text hash is an extraction hash, not an official standalone annex-file hash.",
+      "laterVisibleAmendmentsRetained": [
+        "1461-Ն,2023-08-31",
+        "1071-Ն,2024-07-11",
+        "699-Ն,2026-05-21"
+      ],
+      "subjectSeparation": "Annex2 §43(4) separates Armenian Language and Literature inGrades7–9. Literature-standard table5 is not Armenian-Language table2.",
+      "currentnessReuseBasis": "Fresh2026-12-04 official latest HTML checked by root; reviewer independently validated receipt and actual retained HTML bytehash. Inline Annex2 is unchanged. No reviewer network fetch."
+    }
+  },
+  "primarySourceRehashes": [
+    {
+      "path": "/workspace/attachments/95bc4502-54c7-4d4c-8953-848387580499/hayoc lezu.pdf",
+      "bytes": 15796494,
+      "sha256": "a07df2d05b2ce157a138b21f37d5048e800813af6f3f531d1367cecfbaabba8a",
+      "source": "textbook",
+      "matchesPriorQualifiedSnapshot": true
+    },
+    {
+      "path": "/workspace/armenian-7-chapter-01-private-20261203/source-review/programme-current.docx",
+      "bytes": 8061392,
+      "sha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+      "source": "programme",
+      "matchesPriorQualifiedSnapshot": true
+    },
+    {
+      "path": "/workspace/armenian-7-chapter-01-private-20261203/source-review/standard-current.docx",
+      "bytes": 4823834,
+      "sha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+      "source": "subjectStandard",
+      "matchesPriorQualifiedSnapshot": true
+    },
+    {
+      "path": "/workspace/armenian-7-chapter-01-private-20261203/source-review/framework-current.html",
+      "bytes": 191079,
+      "sha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+      "source": "nationalFramework",
+      "matchesPriorQualifiedSnapshot": true
+    }
+  ],
+  "currentness": {
+    "status": "Fresh official-source qualification passed2026-12-04; actual retained receipt/HTML/DOCX hashes validated by source reviewer.",
+    "qualifiedAtUtc": "2026-12-04T07:53:09.987292+00:00",
+    "networkPerformedByThisReviewer": false,
+    "freshCheckPerformedBy": "root",
+    "freshRootReceipt": {
+      "path": "/workspace/armenian-7-unit-04-private-20261204/source-currentness/fresh-currentness.json",
+      "bytes": 4229,
+      "sha256": "2801fe8d290d3ef78be1e2df4a8a3f4ede7cf84ca5f5dec56bc025bb3363ec32"
+    },
+    "sourceReceipt": {
+      "schemaVersion": "haiedu-armenian7-unit4-source-currentness-v1",
+      "unit": "ARM7-U04",
+      "checkedAtUtc": "2026-12-04T07:53:09.987292+00:00",
+      "checkedAtAsiaYerevan": "2026-12-04T11:53:09.987292+04:00",
+      "passed": true,
+      "sources": [
+        {
+          "source": "programme",
+          "url": "https://www.arlis.am/hy/acts/229509",
+          "finalUrl": "https://www.arlis.am/hy/acts/229509",
+          "httpStatus": 200,
+          "bytes": 48831,
+          "sha256": "ff1f7ad2dd331dd3b803957ac5cc5e8442880c81a047062904961aea3604c552",
+          "expectedQualifiedSha256": "ff1f7ad2dd331dd3b803957ac5cc5e8442880c81a047062904961aea3604c552",
+          "htmlRetained": "programme-current-fresh.html",
+          "checkedAt": "2026-12-04T07:53:07.822025+00:00",
+          "activeTextPresent": true,
+          "qualifiedStatus": "Գործում է (14.08.2026-մինչ օրս)",
+          "legalActNumbers": [
+            37,
+            51
+          ],
+          "legalActMarkersPresent": true,
+          "sameQualifiedHtmlBytes": true,
+          "annex": {
+            "retainedPath": "/workspace/armenian-7-chapter-01-private-20261203/source-review/programme-current.docx",
+            "retainedBytes": 8061392,
+            "retainedSha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+            "expectedSha256": "d68953b49525de7017c6423a58620725902b31f3d052b55c08af74833e1c5c4e",
+            "exactCurrentContentAddressedLinkPresent": true,
+            "downloaded": false
+          },
+          "passed": true
+        },
+        {
+          "source": "subjectStandard",
+          "url": "https://www.arlis.am/hy/acts/176068/latest",
+          "finalUrl": "https://www.arlis.am/hy/acts/176068/latest",
+          "httpStatus": 200,
+          "bytes": 49103,
+          "sha256": "f9dbab4fbe36cc45c0519f30c7af59af40892f7ef75a3355e9e8476a5a6e7d16",
+          "expectedQualifiedSha256": "f9dbab4fbe36cc45c0519f30c7af59af40892f7ef75a3355e9e8476a5a6e7d16",
+          "htmlRetained": "subjectStandard-current-fresh.html",
+          "checkedAt": "2026-12-04T07:53:07.822732+00:00",
+          "activeTextPresent": true,
+          "qualifiedStatus": "Գործում է (14.08.2026-մինչ օրս)",
+          "legalActNumbers": [
+            44,
+            52
+          ],
+          "legalActMarkersPresent": true,
+          "sameQualifiedHtmlBytes": true,
+          "annex": {
+            "retainedPath": "/workspace/armenian-7-chapter-01-private-20261203/source-review/standard-current.docx",
+            "retainedBytes": 4823834,
+            "retainedSha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+            "expectedSha256": "0ff7e12d8043a82e0eaacfd18a3a15ee0f21f21810a29c1e207dbfb39ea1bee6",
+            "exactCurrentContentAddressedLinkPresent": true,
+            "downloaded": false
+          },
+          "passed": true
+        },
+        {
+          "source": "nationalFramework",
+          "url": "https://www.arlis.am/hy/acts/225446/latest",
+          "finalUrl": "https://www.arlis.am/hy/acts/225446/latest",
+          "httpStatus": 200,
+          "bytes": 191079,
+          "sha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+          "expectedQualifiedSha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178",
+          "htmlRetained": "nationalFramework-current-fresh.html",
+          "checkedAt": "2026-12-04T07:53:07.823266+00:00",
+          "activeTextPresent": true,
+          "qualifiedStatus": "Գործում է (22.05.2026-մինչ օրս)",
+          "legalActNumbers": [
+            439,
+            136,
+            699
+          ],
+          "legalActMarkersPresent": true,
+          "sameQualifiedHtmlBytes": true,
+          "annex": null,
+          "passed": true
+        }
+      ],
+      "textbookBytesRehashedAndUnchanged": true,
+      "priorQualificationPath": "/workspace/armenian-7-unit-03-private-20261203/source-review/armenian7-unit3-source-map.json",
+      "priorQualificationSha256": "68e97f817eb7b9e64a0ea5f0eb2aab2c03a5e7e539e05459b4c2cfa22490bc76",
+      "priorFreshCurrentnessSha256": "6129906dfa7652949a3d21d39e9e67017ccfa05357efa7c0dcbb8c91ee937522",
+      "counts": {
+        "officialHtmlGets": 3,
+        "htmlBytes": 289013,
+        "retainedDocxRehashes": 2,
+        "annexDownloads": 0,
+        "bookDownloads": 0
+      },
+      "productionWrites": false,
+      "unit4LiteralOutcomeReview": "Separate source-review map/excerpts; this receipt establishes shared authoritative-source currentness, not bank acceptance or specialist validation."
+    },
+    "retainedFreshHtmlValidation": [
+      {
+        "source": "programme",
+        "path": "/workspace/armenian-7-unit-04-private-20261204/source-currentness/programme-current-fresh.html",
+        "bytes": 48831,
+        "sha256": "ff1f7ad2dd331dd3b803957ac5cc5e8442880c81a047062904961aea3604c552"
+      },
+      {
+        "source": "subjectStandard",
+        "path": "/workspace/armenian-7-unit-04-private-20261204/source-currentness/subjectStandard-current-fresh.html",
+        "bytes": 49103,
+        "sha256": "f9dbab4fbe36cc45c0519f30c7af59af40892f7ef75a3355e9e8476a5a6e7d16"
+      },
+      {
+        "source": "nationalFramework",
+        "path": "/workspace/armenian-7-unit-04-private-20261204/source-currentness/nationalFramework-current-fresh.html",
+        "bytes": 191079,
+        "sha256": "f03f48abc545ef6c946ecd951965b79792fb7a428043be8c44247d33bf46d178"
+      }
+    ],
+    "limits": "Fresh currentness/source fidelity is not candidate-bank acceptance,human specialist validation or publication authorization."
+  },
+  "firstOfficialTopic": {
+    "gradeContextVerbatim": [
+      "7-ՐԴ ԴԱՍԱՐԱՆ",
+      "ՀԱՅՈՑ ԼԵԶՈՒ"
+    ],
+    "gradeContextLocators": [
+      {
+        "bodyChildIndex": 93,
+        "element": "w:p",
+        "verbatim": "7-ՐԴ ԴԱՍԱՐԱՆ"
+      },
+      {
+        "bodyChildIndex": 94,
+        "element": "w:p",
+        "verbatim": "ՀԱՅՈՑ ԼԵԶՈՒ"
+      }
+    ],
+    "table": 25,
+    "tables": [
+      25,
+      26,
+      27
+    ],
+    "themeLabel": {
+      "locator": {
+        "table": 25,
+        "row": 0,
+        "cell": 0,
+        "paragraphIndex": 0
+      },
+      "verbatim": "ԹԵՄԱ 4",
+      "printedIdentifier": null,
+      "internalLocatorId": "programme-t25-r0-c0-p0"
+    },
+    "title": {
+      "locator": {
+        "table": 25,
+        "row": 1,
+        "cell": 0,
+        "paragraphIndex": 0
+      },
+      "verbatim": "ԹՎԱԿԱՆ ԱՆՈՒՆ",
+      "printedIdentifier": null,
+      "internalLocatorId": "programme-t25-r1-c0-p0"
+    },
+    "objectives": [
+      {
+        "locator": {
+          "table": 25,
+          "row": 3,
+          "cell": 0,
+          "paragraphIndex": 0
+        },
+        "verbatim": "1․ Ձևավորել թվականի տեսակները խոսքում ճիշտ կիրառելու կարողություններ:",
+        "printedIdentifier": "1․",
+        "internalLocatorId": "programme-t25-r3-c0-p0"
+      },
+      {
+        "locator": {
+          "table": 25,
+          "row": 3,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        "verbatim": "2․ Նպաստել փաստարկված խոսք կազմելու մեջ թվականների արժևորմանը:",
+        "printedIdentifier": "2․",
+        "internalLocatorId": "programme-t25-r3-c0-p1"
+      }
+    ],
+    "mandatoryMarker": {
+      "locator": {
+        "table": 25,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 0
+      },
+      "verbatim": "Պարտադիր",
+      "printedIdentifier": null,
+      "internalLocatorId": "programme-t25-r5-c0-p0"
+    },
+    "mandatoryOutcomes": [
+      {
+        "locator": {
+          "table": 25,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        "verbatim": "Ճանաչի թվականները:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t25-r5-c0-p1",
+        "currentNationalFrameworkReferences": [],
+        "subjectStandardReferences": []
+      },
+      {
+        "locator": {
+          "table": 25,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        "verbatim": "Լսի, անսխալ գրի և արտասանի թվականները:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t25-r5-c0-p2",
+        "currentNationalFrameworkReferences": [],
+        "subjectStandardReferences": []
+      },
+      {
+        "locator": {
+          "table": 25,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 3
+        },
+        "verbatim": "Ճիշտ կարդա տառակապակցությունների թվային արժեքները: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t25-r5-c0-p3",
+        "currentNationalFrameworkReferences": [],
+        "subjectStandardReferences": []
+      },
+      {
+        "locator": {
+          "table": 25,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 4
+        },
+        "verbatim": "Տարբերակի թիվ, թվային կարգ, քանակ, թվանշան հասկացությունները, հայերեն ազատ զրուցի իրեն հետաքրքրող թեմաների մասին, կառուցի ընտրված նպատակին, խնդիրներին և լսարանին համապատասխան գրագետ բանավոր և գրավոր խոսք:     ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t25-r5-c0-p4",
+        "currentNationalFrameworkReferences": [],
+        "subjectStandardReferences": []
+      }
+    ],
+    "additionalMarker": {
+      "locator": {
+        "table": 25,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 5
+      },
+      "verbatim": "Լրացուցիչ ",
+      "printedIdentifier": null,
+      "internalLocatorId": "programme-t25-r5-c0-p5"
+    },
+    "additionalOutcomes": [
+      {
+        "locator": {
+          "table": 25,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 6
+        },
+        "verbatim": "1․ Ստեղծի տեքստ, պատմություն՝ ",
+        "printedIdentifier": "1․",
+        "internalLocatorId": "programme-t25-r5-c0-p6",
+        "currentNationalFrameworkReferences": [],
+        "subjectStandardReferences": []
+      },
+      {
+        "locator": {
+          "table": 25,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 7
+        },
+        "verbatim": "2․ Գնահատի թվերի կիրառության հաճախականությունը տարբեր ոճերում։",
+        "printedIdentifier": "2․",
+        "internalLocatorId": "programme-t25-r5-c0-p7",
+        "currentNationalFrameworkReferences": [],
+        "subjectStandardReferences": []
+      }
+    ],
+    "contentMandatoryMarker": {
+      "locator": {
+        "table": 26,
+        "row": 1,
+        "cell": 0,
+        "paragraphIndex": 0
+      },
+      "verbatim": "Պարտադիր",
+      "printedIdentifier": null,
+      "internalLocatorId": "programme-t26-r1-c0-p0"
+    },
+    "mandatoryContent": [
+      {
+        "locator": {
+          "table": 26,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        "verbatim": "1․ Թվականի տեսակները ",
+        "printedIdentifier": "1․",
+        "internalLocatorId": "programme-t26-r1-c0-p1"
+      },
+      {
+        "locator": {
+          "table": 26,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        "verbatim": "2․Թվականի կազմությունը և ուղղագրությունը      ",
+        "printedIdentifier": "2․",
+        "internalLocatorId": "programme-t26-r1-c0-p2"
+      },
+      {
+        "locator": {
+          "table": 26,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 3
+        },
+        "verbatim": "3․ Թվականի համաձայնության և անհամաձայնության դեպքերը ",
+        "printedIdentifier": "3․",
+        "internalLocatorId": "programme-t26-r1-c0-p3"
+      },
+      {
+        "locator": {
+          "table": 26,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 4
+        },
+        "verbatim": "4․ Թվարկման գրավոր արտահայտության ձևերը",
+        "printedIdentifier": "4․",
+        "internalLocatorId": "programme-t26-r1-c0-p4"
+      }
+    ],
+    "contentAdditionalMarker": {
+      "locator": {
+        "table": 26,
+        "row": 1,
+        "cell": 0,
+        "paragraphIndex": 5
+      },
+      "verbatim": " Լրացուցիչ ",
+      "printedIdentifier": null,
+      "internalLocatorId": "programme-t26-r1-c0-p5"
+    },
+    "additionalContent": [
+      {
+        "locator": {
+          "table": 26,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 6
+        },
+        "verbatim": "1․ Թվականների բուն և փոխանվանական կիրառությունները",
+        "printedIdentifier": "1․",
+        "internalLocatorId": "programme-t26-r1-c0-p6"
+      }
+    ],
+    "suggestedActivities": [
+      {
+        "locator": {
+          "table": 26,
+          "row": 3,
+          "cell": 0,
+          "paragraphIndex": 0
+        },
+        "verbatim": "Քերականորեն վերլուծել թվականներով հարուստ տարբեր ոճերի տեքստեր: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t26-r3-c0-p0"
+      },
+      {
+        "locator": {
+          "table": 26,
+          "row": 3,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        "verbatim": "Խաղեր, վիկտորինաներ կազմակերպել թվերով, լրացնել նշանավոր իրադարձությունների թվականները, քննել տարբեր բանաստեղծությունների վանկերի թիվը:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t26-r3-c0-p1"
+      },
+      {
+        "locator": {
+          "table": 26,
+          "row": 3,
+          "cell": 0,
+          "paragraphIndex": 2
+        },
+        "verbatim": "Տառակապակցությունները փոխարինել թվային արժեքով և հակառակը (շինությունների գրություններ, ստեղծագործությունների գլուխներ):",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t26-r3-c0-p2"
+      },
+      {
+        "locator": {
+          "table": 26,
+          "row": 3,
+          "cell": 0,
+          "paragraphIndex": 3
+        },
+        "verbatim": "Կատարել տեղանքի մաթեմատիկական չափումներ, ամփոփել, կազմել տեղեկատվություն պարունակող խոսք և ներկայացնել լսարանին:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t26-r3-c0-p3"
+      },
+      {
+        "locator": {
+          "table": 26,
+          "row": 3,
+          "cell": 0,
+          "paragraphIndex": 4
+        },
+        "verbatim": "Ուսումնասիրել պատմական և աշխարհագրական թեմաներով տեքստերը, կազմել աղյուսակներ թվային տեղեկությունները կանոնակարգելու և տեսանելի դարձնելու համար: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t26-r3-c0-p4"
+      },
+      {
+        "locator": {
+          "table": 26,
+          "row": 3,
+          "cell": 0,
+          "paragraphIndex": 5
+        },
+        "verbatim": "Քերականորեն վերլուծել չափածո ստեղծագործություններ, ցույց տալ դրանց և արձակ կամ առօրյա-խոսակցական խոսքի նմանությունները և տարբերությունները:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t26-r3-c0-p5"
+      },
+      {
+        "locator": {
+          "table": 26,
+          "row": 3,
+          "cell": 0,
+          "paragraphIndex": 6
+        },
+        "verbatim": "Գնահատել և կարծիք հայտնել դասընկերոջ կազմած տեքստի մասին և քերականորեն հիմնավորել սեփական տեսակետը: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t26-r3-c0-p6"
+      },
+      {
+        "locator": {
+          "table": 26,
+          "row": 3,
+          "cell": 0,
+          "paragraphIndex": 7
+        },
+        "verbatim": "Ելույթ ունենալ լսարանի առջև, հաղորդել հավաստի (նաև թվեր պարունակող) տեղեկություններ:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t26-r3-c0-p7"
+      },
+      {
+        "locator": {
+          "table": 26,
+          "row": 3,
+          "cell": 0,
+          "paragraphIndex": 8
+        },
+        "verbatim": "Տրված տեքստերում գտնել թվականի համաձայնության և անհամաձայնության դեպքերը:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t26-r3-c0-p8"
+      },
+      {
+        "locator": {
+          "table": 26,
+          "row": 3,
+          "cell": 0,
+          "paragraphIndex": 9
+        },
+        "verbatim": "Ստեղծել դերային խաղերի սցենարներ, կազմակերպել և մասնակցել դրանց:",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t26-r3-c0-p9"
+      }
+    ],
+    "crosscuttingConcepts": [
+      {
+        "locator": {
+          "table": 26,
+          "row": 3,
+          "cell": 1,
+          "paragraphIndex": 1
+        },
+        "verbatim": "Կառուցվածք և գործառույթ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t26-r3-c1-p1"
+      },
+      {
+        "locator": {
+          "table": 26,
+          "row": 3,
+          "cell": 1,
+          "paragraphIndex": 2
+        },
+        "verbatim": "Թվականների տեսակների կառուցվածքը և նրանց գործառույթը խոսքում: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t26-r3-c1-p2"
+      },
+      {
+        "locator": {
+          "table": 26,
+          "row": 3,
+          "cell": 1,
+          "paragraphIndex": 4
+        },
+        "verbatim": "Կայունություն և փոփոխություն",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t26-r3-c1-p4"
+      },
+      {
+        "locator": {
+          "table": 26,
+          "row": 3,
+          "cell": 1,
+          "paragraphIndex": 5
+        },
+        "verbatim": "Կայունությունն ու փոփոխությունը թվականների կազմության մեջ: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t26-r3-c1-p5"
+      }
+    ],
+    "interdisciplinaryLinks": [
+      {
+        "locator": {
+          "table": 27,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 0
+        },
+        "verbatim": "Գրականություն: Չափածո ստեղծագործությունների ուսուցում (բանաստեղծական ռիթմը, չափը, վանկերի, տողերի, տների քանակը), մեկնաբանություններում թվականների տեսակների ճիշտ կիրառություն: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t27-r1-c0-p0"
+      },
+      {
+        "locator": {
+          "table": 27,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        "verbatim": "Պատմություն, Հանրահաշիվ, Բնագիտություն: Թվականների ճիշտ գրություն և արտասանություն: ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t27-r1-c0-p1"
+      }
+    ],
+    "printedOutcomeCodes": null,
+    "printedNationalHReferences": null,
+    "identifierConvention": "Four mandatory paragraphs are unnumbered. Additional outcomes print local1․/2․; content lines have separate local1․–4․/1․. Internal locator IDs and editorial components are not official outcome codes.",
+    "sourceAmbiguity": "Additional outcome local1․ literally ends Ստեղծի տեքստ, պատմություն՝ followed by a space. The primary DOCX has no continuation in that paragraph or a hidden adjacent paragraph. Do not complete the missing condition, or use this incomplete additional line to make mandatory purposeful speech optional.",
+    "activityStatus": "Suggested activities and crosscutting/interdisciplinary links do not create mandatory outcomes or prescribe fixed numbers of items.",
+    "nextTopicBoundary": {
+      "label": {
+        "locator": {
+          "table": 28,
+          "row": 0,
+          "cell": 0,
+          "paragraphIndex": 0
+        },
+        "verbatim": "ԹԵՄԱ 5",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t28-r0-c0-p0"
+      },
+      "title": {
+        "locator": {
+          "table": 28,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 0
+        },
+        "verbatim": "ԴԵՐԱՆՈՒՆ ",
+        "printedIdentifier": null,
+        "internalLocatorId": "programme-t28-r1-c0-p0"
+      },
+      "textbookPrintedPage": 95,
+      "outsideScope": true
+    }
+  },
+  "subjectStandardAlignment": {
+    "gradeColumn": {
+      "table": 2,
+      "row": 1,
+      "cell": 2,
+      "verbatim": "7-րդ դասարան"
+    },
+    "primaryRows": [
+      19,
+      14,
+      13,
+      15,
+      10,
+      22,
+      6
+    ],
+    "anchors": [
+      {
+        "locator": {
+          "table": 2,
+          "row": 19,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "1.Ճանաչի գոյականի, ածականի, թվականի, դերանվան, բայի քերականական հատկանիշները, տարբերակի և կիրառի խոսքում:",
+        "printedIdentifier": "1.",
+        "internalLocatorId": "standard-t2-r19-c2-p0",
+        "semanticConnection": "Recognition and use of numeral grammatical features; other listed word classes lie outside Unit4.",
+        "limit": "Annual Grade7 Armenian Language outcome: this unit supplies partial support, not certified annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 14,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "2.Գրի ուղղագրական կանոննե րին համապատասխան։",
+        "printedIdentifier": "2.",
+        "internalLocatorId": "standard-t2-r14-c2-p0",
+        "semanticConnection": "Written numeral spelling, hyphenated suffixes and conventions; constrained written answers cover only selected forms.",
+        "limit": "Annual Grade7 Armenian Language outcome: this unit supplies partial support, not certified annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 13,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "1.Ուշադիր լսի, ապա հետևի և կարդա հայերենի  ուղղախո սական կանոններին համապա տասխան։",
+        "printedIdentifier": "1.",
+        "internalLocatorId": "standard-t2-r13-c2-p0",
+        "semanticConnection": "Correct oral reading supports mandatory listening/pronunciation and letter-numeral reading; written selections do not establish it.",
+        "limit": "Annual Grade7 Armenian Language outcome: this unit supplies partial support, not certified annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 15,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "3.Ուշադիր լսի ուրիշներին, ապա արտահայտվի՝ պահպանե լով հայերենի  ուղղախոսական կանոննեը։",
+        "printedIdentifier": "3.",
+        "internalLocatorId": "standard-t2-r15-c2-p0",
+        "semanticConnection": "Oral pronunciation after listening requires actual oral/audio evidence; recordings remain deferred.",
+        "limit": "Annual Grade7 Armenian Language outcome: this unit supplies partial support, not certified annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 10,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "1.Մեկնաբանի տարաբնույթ նշանները, համադրի, փոփոխի։",
+        "printedIdentifier": "1.",
+        "internalLocatorId": "standard-t2-r10-c2-p0",
+        "semanticConnection": "Interpretation and conversion of numeral signs in explicit contexts; not every sign system is taught by this unit.",
+        "limit": "Annual Grade7 Armenian Language outcome: this unit supplies partial support, not certified annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 22,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "4. Կատարի ձևաբանական վերլուծություն և կազմի գրագետ խոսք:",
+        "printedIdentifier": "4.",
+        "internalLocatorId": "standard-t2-r22-c2-p0",
+        "semanticConnection": "Morphological analysis and correct speech; finite analysis is partial evidence.",
+        "limit": "Annual Grade7 Armenian Language outcome: this unit supplies partial support, not certified annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 6,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "1.Գրավոր խոսքի տարբեր տեսակներ կիրառի տարբեր նպատակների և լսարանների համար՝ պահպանելով գրագետ շարադրանքի (ուղղագրություն և կետադրություն, բառագործածություն, քերականություն) կանոնները, գրի հակիրճ շարադրանք և երկխոսություն։",
+        "printedIdentifier": "1.",
+        "internalLocatorId": "standard-t2-r6-c2-p0",
+        "semanticConnection": "Mandatory purposeful written speech must be produced and reviewed, not inferred from multiple-choice success.",
+        "limit": "Annual Grade7 Armenian Language outcome: this unit supplies partial support, not certified annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 4,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "3.Գրագետ ելույթ ունենա լսարանի առջև առաջադրված թեմայի շուրջ, կարճ հարցազրույց վարի հետաքրքրող թեմայի շուրջ:",
+        "printedIdentifier": "3.",
+        "internalLocatorId": "standard-t2-r4-c2-p0",
+        "semanticConnection": "Mandatory oral communication and presentation require actual human-observed oral evidence.",
+        "limit": "Annual Grade7 Armenian Language outcome: this unit supplies partial support, not certified annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 2,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "1. Ուշադիր լսի մարդկանց ելույթը, հնչող խոսքը, ապա պատմի լսածի, տեսածի, զգացածի մասին, նկարագրի մարդկանց, երևույթներ, առարկաներ, դեպքեր, իրադարձություններ։",
+        "printedIdentifier": "1.",
+        "internalLocatorId": "standard-t2-r2-c2-p0",
+        "semanticConnection": "Listening is explicit in Theme4 and remains unassessed while recordings are deferred.",
+        "limit": "Annual Grade7 Armenian Language outcome: this unit supplies partial support, not certified annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 12,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "3. Կազմի, բացատրի ցուցադրի գրաֆիկներ, և աղյուսակներ, տրամագրեր, խորհրդանշաններ: ",
+        "printedIdentifier": "3.",
+        "internalLocatorId": "standard-t2-r12-c2-p0",
+        "semanticConnection": "Source classification tables and numerical information displays provide partial support.",
+        "limit": "Annual Grade7 Armenian Language outcome: this unit supplies partial support, not certified annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 20,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "2.Ձևափոխի (հոլով, հոլովում, առում, թիվ, խոնարհում) խոսքի մասերը կանոններին համապատասխան և ըստ անհրաժեշտության և ճիշտ ձևափոխություններով կիրառի խոսքում։",
+        "printedIdentifier": "2.",
+        "internalLocatorId": "standard-t2-r20-c2-p0",
+        "semanticConnection": "Nominal numeral inflection supports the separately labeled additional content; not the entire annual transformation outcome.",
+        "limit": "Annual Grade7 Armenian Language outcome: this unit supplies partial support, not certified annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 23,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "Տարբերի խոսքի ոճերը, կիրառի կամ փոփոխի համապատաս խան բառապաշար:",
+        "printedIdentifier": null,
+        "internalLocatorId": "standard-t2-r23-c2-p0",
+        "semanticConnection": "Additional comparison of numerical frequency in styles; requires text-level teacher review for the broader demand.",
+        "limit": "Annual Grade7 Armenian Language outcome: this unit supplies partial support, not certified annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 5,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "4.Կարծիք հայտնի, պաշտպանի սեփական տեսակետն ու դիրքորոշումը՝ հիմնավորելով այն:",
+        "printedIdentifier": "4.",
+        "internalLocatorId": "standard-t2-r5-c2-p0",
+        "semanticConnection": "Reasoned evaluation of numeral choices in source activities; contextual teacher-reviewed explanation is needed.",
+        "limit": "Annual Grade7 Armenian Language outcome: this unit supplies partial support, not certified annual attainment."
+      },
+      {
+        "locator": {
+          "table": 2,
+          "row": 27,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        "verbatim": "4. Ստեղծի տարաբնույթ ուսում նական (ցուցադրական նյութեր՝ պաստառ, գրքույկ, ուղեցույց, սահիկաշար, անիմացիա, տեսա նյութ) և այլն, փաստարկված մեկնաբանություններով ներկա յացնի։",
+        "printedIdentifier": "4.",
+        "internalLocatorId": "standard-t2-r27-c2-p0",
+        "semanticConnection": "Book slide/video products support annual purposeful presentation; a saved prompt is not performed evidence.",
+        "limit": "Annual Grade7 Armenian Language outcome: this unit supplies partial support, not certified annual attainment."
+      }
+    ],
+    "notLiteratureTable5": true
+  },
+  "nationalAlignment": {
+    "kind": "Semantic partial links,not printed programmeH-code correspondence",
+    "anchors": [
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 1,
+          "derivedTextLine": 62
+        },
+        "printedIdentifier": "1)",
+        "verbatim": "կարդալու և լսելու միջոցով վերլուծի և ընկալի գեղարվեստական և ոչ գեղարվեստական տարբեր բնույթի տեքստեր, հասկանա դրանց հիմնական գաղափարը և վերարտադրի բովանդակությունը՝ տարբերակելով փաստերը կարծիքներից (ազգային փոքրամասնությունների դպրոցների պարագայում կարող է նաև իր մայրենի լեզվով, իսկ կրթության առանձնահատուկ պայմանների կարիքի դեպքում՝ համապատասխան այլընտրանքային հաղորդակցման միջոցով).",
+        "semanticConnection": "Reading source texts supports contextual numeral interpretation. No listening attainment follows from written substitutes.",
+        "limit": "Basic-school graduation outcome, not a Grade7 topic code or automatic national-outcome attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 2,
+          "derivedTextLine": 63
+        },
+        "printedIdentifier": "2)",
+        "verbatim": "հայերեն ազատ զրուցի իրեն հետաքրքրող թեմաների մասին, կառուցի ընտրված նպատակին, խնդիրներին, լսարանին և իրադրությանը համապատասխան գրագետ բանավոր և գրավոր խոսք, լսի և ըմբռնի հրապարակային խոսքի, զեկույցի կամ քննարկման հիմնական իմաստը և արձագանքի դրանցում հնչած առանցքային մտքերին, կիրառի ոչ վերբալ հաղորդակցման տարատեսակ միջոցներ (ազգային փոքրամասնությունների դպրոցների պարագայում կարող է նաև իր մայրենի լեզվով, իսկ կրթության առանձնահատուկ պայմանների կարիքի դեպքում՝ համապատասխան այլընտրանքային հաղորդակցման միջոցով).",
+        "semanticConnection": "Direct semantic connection to Theme4 mandatory purposeful oral/written speech. Actual production and oral evidence remain required.",
+        "limit": "Basic-school graduation outcome, not a Grade7 topic code or automatic national-outcome attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 3,
+          "derivedTextLine": 64
+        },
+        "printedIdentifier": "3)",
+        "verbatim": "օգտվի տեսողական և թվային օժանդակ նյութերից (աղյուսակներ, գրաֆիկներ, պատկերներ)՝ համադրելով լեզվական միջոցները տեսողական, ձայնային և թվային նյութերի հետ՝ հաղորդակցությունը ավելի ընկալելի դարձնելու համար.",
+        "semanticConnection": "Suggested classification tables and numerical-information displays; bounded finite tasks cover only part.",
+        "limit": "Basic-school graduation outcome, not a Grade7 topic code or automatic national-outcome attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 9,
+          "derivedTextLine": 70
+        },
+        "printedIdentifier": "9)",
+        "verbatim": "վերլուծի, գնահատի և առաջարկի դասակարգման, տարբերակման կամ խմբավորման չափանիշներ՝ ելնելով խնդրի պահանջից.",
+        "semanticConnection": "Classification of numeral types/formation/notation; supplied criteria cover only a bounded part.",
+        "limit": "Basic-school graduation outcome, not a Grade7 topic code or automatic national-outcome attainment."
+      },
+      {
+        "locator": {
+          "annex": 2,
+          "paragraph": 10,
+          "item": 32,
+          "derivedTextLine": 93
+        },
+        "printedIdentifier": "32)",
+        "verbatim": "արտահայտի, հիմնավորի և պաշտպանի սեփական տեսակետը և դիրքորոշումը.",
+        "semanticConnection": "Source defended explanations and evaluation of numeral usage; not a new mandatory Unit4 outcome.",
+        "limit": "Basic-school graduation outcome, not a Grade7 topic code or automatic national-outcome attainment."
+      }
+    ],
+    "noNationalGraduationAttainmentClaimFromOneUnit": true,
+    "noHCodeRenumbering": "Theme4 prints no H-codes; Annex2§10 item numbers remain basic-school-graduation semantic links.",
+    "subjectSeparation": {
+      "locator": {
+        "annex": 2,
+        "paragraph": 43,
+        "item": 4,
+        "derivedTextLine": 284
+      },
+      "verbatim": "4) «Հայոց լեզու և գրականություն» բնագավառը հանրակրթական ընդհանուր պետական ծրագրի 1-6-րդ դասարաններում ներկայացվում է հայոց լեզուն և գրականությունը ներկայացնող մեկ ինտեգրված առարկայով, 7-9-րդ դասարաններում՝ հայոց լեզուն և գրականությունն ուսումնասիրող առանձին առարկաներով, 10-12-րդ դասարաններում՝ հայոց լեզուն և գրականությունն ուսումնասիրող առանձին առարկայի նպատակային ծրագրով կամ ինտեգրված առարկայի հիմնական ծրագրով․"
+    }
+  },
+  "textbookMapping": [
+    {
+      "id": "book-numeral-definition-types",
+      "titleHy": "Ի՞նչ է թվականը",
+      "printedPages": [
+        75,
+        79
+      ],
+      "corePages": [
+        75,
+        76
+      ],
+      "coverage": [
+        "Meaning: number, numerical order, equal distribution; questions depend on context.",
+        "Three semantic classes: quantitative (whole/fraction), ordinal, distributive.",
+        "Simple/derived/compound/compound-derived formation; -(ե)րորդ,-սուն,-ական; first/compound endings and irregular bases."
+      ],
+      "activityAnchors": [
+        "p76ex1–3",
+        "p77ex5",
+        "p78ex8",
+        "p79ex10–14"
+      ],
+      "programmeContent": [
+        "programme-t26-r1-c0-p1",
+        "programme-t26-r1-c0-p2"
+      ],
+      "limits": [
+        "p79ex10 inflection is nominal-use additional content.",
+        "p76ex2,p79ex11 audio deferred.",
+        "Questions or suffixes alone are not a universal word-class classifier; e.g. -ական also marks fraction denominators."
+      ]
+    },
+    {
+      "id": "book-numeral-spelling",
+      "titleHy": "Թվականի ուղղագրությունը",
+      "printedPages": [
+        80,
+        84
+      ],
+      "corePages": [
+        80,
+        81
+      ],
+      "coverage": [
+        "Cardinals0–100 are single words;101+ separated constituent expressions except higher-unit words.",
+        "Fraction writing with quarter/half and half-compounds; denominator variants with/without -ական;10 denominator has three explicit accepted variants.",
+        "Distributive repetition uses a joining hyphen.",
+        "Ordinal word joining differs from cardinal separation; use exact taught cases and explicit scope.",
+        "Nine/ten spelling, two noun-use base, Arabic-number suffix/hyphen conventions."
+      ],
+      "activityAnchors": [
+        "p81ex2",
+        "p82ex5",
+        "p83ex7/9/10",
+        "p84ex13–15"
+      ],
+      "programmeContent": [
+        "programme-t26-r1-c0-p2"
+      ],
+      "limits": [
+        "Nominal use from p81 is additional; bound any such exercises explicitly.",
+        "p81ex1,p83ex11 audio deferred.",
+        "p80 natural-number parenthesis is grammar terminology here, not a new mathematics assertion about whether zero is natural."
+      ]
+    },
+    {
+      "id": "book-numeral-uses",
+      "titleHy": "Թվականի կիրառությունները",
+      "printedPages": [
+        81,
+        84
+      ],
+      "corePages": [
+        81
+      ],
+      "coverage": [
+        "Noun modifier; distributive numeral as verb modifier; nominal uses as subject,predicate part and other sentence members."
+      ],
+      "activityAnchors": [
+        "p79ex10",
+        "p83ex10",
+        "p84selfassessment"
+      ],
+      "programmeContent": [
+        "programme-t26-r1-c0-p6"
+      ],
+      "limits": [
+        "Explicitly additional programme content. Do not make optional noun-use paradigms a hidden mandatory access gate.",
+        "No unrestricted Armenian case generator or context-free permanent word-class relabeling."
+      ]
+    },
+    {
+      "id": "book-numeral-notation",
+      "titleHy": "Թվականի գրառման ձևերը",
+      "printedPages": [
+        85,
+        89
+      ],
+      "corePages": [
+        85,
+        86
+      ],
+      "coverage": [
+        "Words,Arabic digits,Armenian letter numerals,Roman numerals and mixed notation.",
+        "Arabic -ական/-ին/-րդ attached by a hyphen; enumerations may use dot/right parenthesis and letters.",
+        "Armenian uppercase usually cardinal,lowercase ordinal; uppercase with dot can be ordinal. Context and punctuation matter.",
+        "Roman uppercase examples I–M represent ordinal use in this Armenian grammar section; do not append -րդ.",
+        "Armenian10000+ repeats letters with a special overbar; prior-grade complete value table is linked externally by QR."
+      ],
+      "activityAnchors": [
+        "p86ex2–6",
+        "p87ex9",
+        "p88ex10–11",
+        "p89ex14–19"
+      ],
+      "programmeContent": [
+        "programme-t26-r1-c0-p4"
+      ],
+      "limits": [
+        "p86ex1,p88ex12 audio deferred.",
+        "No full Armenian numeral value table or generalized overbar algorithm was fetched. Restrict automatic conversions to explicitly supplied/reviewed values and unambiguous source-supported examples.",
+        "Do not teach Roman numerals as globally always ordinal outside the stated Armenian notation context.",
+        "Appendix8 game tile scores are not an Armenian historical numeral-value table."
+      ]
+    },
+    {
+      "id": "book-numeral-agreement",
+      "titleHy": "Թվականի համաձայնությունը",
+      "printedPages": [
+        90,
+        94
+      ],
+      "corePages": [
+        90,
+        91
+      ],
+      "coverage": [
+        "One/մի has singular complement.",
+        "Above one: singular/plural complement depends on measurement,quantity focus,fraction,definiteness,individual referents and intervening modifiers.",
+        "Plural subject requires plural predicate; singular subject with numeral modifier may take singular OR plural predicate.",
+        "Nominal numeral subject usually plural for integers>1,singular for fractions."
+      ],
+      "activityAnchors": [
+        "p91ex1/3",
+        "p93ex9/11/15/16",
+        "p94ex18–20"
+      ],
+      "programmeContent": [
+        "programme-t26-r1-c0-p3"
+      ],
+      "limits": [
+        "p90 uses սովորաբար for complement selection; p91 uses սովորաբար for nominal-subject agreement. Do not turn tendencies or accepted doublets into universal one-answer prohibitions.",
+        "p91ex2 audio deferred.",
+        "p94ex20 explicitly examines grammatical/semantic principles and accepted double forms."
+      ]
+    }
+  ],
+  "editorialComponents": [
+    {
+      "componentCode": "ARM7-U04-S01",
+      "editorial": true,
+      "titleHy": "Թվականի իմաստը և տեսակները",
+      "printedPages": [
+        75,
+        79
+      ],
+      "bookSections": [
+        "book-numeral-definition-types"
+      ],
+      "programmeTrace": [
+        {
+          "locator": {
+            "table": 25,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 1
+          },
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        },
+        {
+          "locator": {
+            "table": 25,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 4
+          },
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        }
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 26,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 1
+        }
+      ],
+      "additionalContentTrace": [],
+      "scopeNote": "Mandatory numeral recognition,number/order/quantity/digit distinction and semantic types. Written recognition covers bounded parts; terms must be distinguished,not treated as synonyms.",
+      "automaticEvidence": "Only finite explicit-context recognition,classification,reviewed accepted spelling or bounded notation conversions. No free Armenian parser,automatic essay/oral grade or whole-outcome qualification.",
+      "teacherEvidence": "Original purposeful written speech,explanation,style evaluation and oral reading/pronunciation/listening require actual appropriate learner evidence. No human specialist approval is claimed.",
+      "sourceOutcomeLevel": "mandatory-partial"
+    },
+    {
+      "componentCode": "ARM7-U04-S02",
+      "editorial": true,
+      "titleHy": "Թվականի կազմությունը և թվականակերտ ածանցները",
+      "printedPages": [
+        75,
+        79
+      ],
+      "bookSections": [
+        "book-numeral-definition-types"
+      ],
+      "programmeTrace": [
+        {
+          "locator": {
+            "table": 25,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 1
+          },
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        },
+        {
+          "locator": {
+            "table": 25,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 2
+          },
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        }
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 26,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 2
+        }
+      ],
+      "additionalContentTrace": [],
+      "scopeNote": "Mandatory formation with first/compound ordinal endings and fractional/distributive -ական distinction. Suffix recognition alone is insufficient.",
+      "automaticEvidence": "Only finite explicit-context recognition,classification,reviewed accepted spelling or bounded notation conversions. No free Armenian parser,automatic essay/oral grade or whole-outcome qualification.",
+      "teacherEvidence": "Original purposeful written speech,explanation,style evaluation and oral reading/pronunciation/listening require actual appropriate learner evidence. No human specialist approval is claimed.",
+      "sourceOutcomeLevel": "mandatory-partial"
+    },
+    {
+      "componentCode": "ARM7-U04-S03",
+      "editorial": true,
+      "titleHy": "Թվականի ուղղագրությունը և զուգաձևությունները",
+      "printedPages": [
+        80,
+        84
+      ],
+      "bookSections": [
+        "book-numeral-spelling"
+      ],
+      "programmeTrace": [
+        {
+          "locator": {
+            "table": 25,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 2
+          },
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        }
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 26,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 2
+        }
+      ],
+      "additionalContentTrace": [],
+      "scopeNote": "Mandatory written spelling support. Preserve fractional denominator variants and source joining rules. Listening/pronunciation portions remain unassessed.",
+      "automaticEvidence": "Only finite explicit-context recognition,classification,reviewed accepted spelling or bounded notation conversions. No free Armenian parser,automatic essay/oral grade or whole-outcome qualification.",
+      "teacherEvidence": "Original purposeful written speech,explanation,style evaluation and oral reading/pronunciation/listening require actual appropriate learner evidence. No human specialist approval is claimed.",
+      "sourceOutcomeLevel": "mandatory-partial"
+    },
+    {
+      "componentCode": "ARM7-U04-S04",
+      "editorial": true,
+      "titleHy": "Թվականի գրառման ձևերը",
+      "printedPages": [
+        85,
+        89
+      ],
+      "bookSections": [
+        "book-numeral-notation"
+      ],
+      "programmeTrace": [
+        {
+          "locator": {
+            "table": 25,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 2
+          },
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        },
+        {
+          "locator": {
+            "table": 25,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 3
+          },
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        },
+        {
+          "locator": {
+            "table": 25,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 4
+          },
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        }
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 26,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 4
+        }
+      ],
+      "additionalContentTrace": [],
+      "scopeNote": "Mandatory notation and bounded letter-values. Constrained written conversion is partial support for ճիշտ կարդա; oral performance is separate. Only explicitly supplied/reviewed value range; overbars not an unrestricted automatic target.",
+      "automaticEvidence": "Only finite explicit-context recognition,classification,reviewed accepted spelling or bounded notation conversions. No free Armenian parser,automatic essay/oral grade or whole-outcome qualification.",
+      "teacherEvidence": "Original purposeful written speech,explanation,style evaluation and oral reading/pronunciation/listening require actual appropriate learner evidence. No human specialist approval is claimed.",
+      "sourceOutcomeLevel": "mandatory-partial"
+    },
+    {
+      "componentCode": "ARM7-U04-S05",
+      "editorial": true,
+      "titleHy": "Թվարկում և համարակալում",
+      "printedPages": [
+        85,
+        89
+      ],
+      "bookSections": [
+        "book-numeral-notation"
+      ],
+      "programmeTrace": [
+        {
+          "locator": {
+            "table": 25,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 2
+          },
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        },
+        {
+          "locator": {
+            "table": 25,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 4
+          },
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        }
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 26,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 4
+        }
+      ],
+      "additionalContentTrace": [],
+      "scopeNote": "Mandatory written ordered-list expression using numbers or letters with dot/right parenthesis,distinguished from numeral-value conversion. Original organization of a short explicit list and explanation need teacher review for full purposeful use.",
+      "automaticEvidence": "Only finite explicit-context recognition,classification,reviewed accepted spelling or bounded notation conversions. No free Armenian parser,automatic essay/oral grade or whole-outcome qualification.",
+      "teacherEvidence": "Original purposeful written speech,explanation,style evaluation and oral reading/pronunciation/listening require actual appropriate learner evidence. No human specialist approval is claimed.",
+      "sourceOutcomeLevel": "mandatory-partial"
+    },
+    {
+      "componentCode": "ARM7-U04-S06",
+      "editorial": true,
+      "titleHy": "Թվականի և լրացյալի համաձայնությունը",
+      "printedPages": [
+        90,
+        94
+      ],
+      "bookSections": [
+        "book-numeral-agreement"
+      ],
+      "programmeTrace": [
+        {
+          "locator": {
+            "table": 25,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 1
+          },
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        },
+        {
+          "locator": {
+            "table": 25,
+            "row": 5,
+            "cell": 0,
+            "paragraphIndex": 4
+          },
+          "requirement": "mandatory",
+          "coverage": "partial supporting component"
+        }
+      ],
+      "mandatoryContentTrace": [
+        {
+          "table": 26,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 3
+        }
+      ],
+      "additionalContentTrace": [],
+      "scopeNote": "Mandatory complement and predicate agreement with explicit context. Ordinary tendencies/semantic focus need cautious keys. Both predicate numbers are permitted for singular numeral-modified subjects. Additional nominal-subject variants can be labeled separately rather than silently required.",
+      "automaticEvidence": "Only finite explicit-context recognition,classification,reviewed accepted spelling or bounded notation conversions. No free Armenian parser,automatic essay/oral grade or whole-outcome qualification.",
+      "teacherEvidence": "Original purposeful written speech,explanation,style evaluation and oral reading/pronunciation/listening require actual appropriate learner evidence. No human specialist approval is claimed.",
+      "sourceOutcomeLevel": "mandatory-partial"
+    },
+    {
+      "componentCode": "ARM7-U04-S07",
+      "editorial": true,
+      "titleHy": "Թվականի բուն և փոխանուն կիրառությունները",
+      "printedPages": [
+        81,
+        84
+      ],
+      "bookSections": [
+        "book-numeral-uses"
+      ],
+      "programmeTrace": [],
+      "mandatoryContentTrace": [],
+      "additionalContentTrace": [
+        {
+          "table": 26,
+          "row": 1,
+          "cell": 0,
+          "paragraphIndex": 6
+        }
+      ],
+      "scopeNote": "Programme labels this content additional. Optional component; bounded two/nine/ten nominal forms and sentence-level role recognition; preserve indefinite երկու(ս) variation.",
+      "automaticEvidence": "Only finite explicit-context recognition,classification,reviewed accepted spelling or bounded notation conversions. No free Armenian parser,automatic essay/oral grade or whole-outcome qualification.",
+      "teacherEvidence": "Original purposeful written speech,explanation,style evaluation and oral reading/pronunciation/listening require actual appropriate learner evidence. No human specialist approval is claimed.",
+      "permittedSupportingOutcomeLink": {
+        "locator": {
+          "table": 25,
+          "row": 5,
+          "cell": 0,
+          "paragraphIndex": 1
+        },
+        "coverage": "derived_supporting",
+        "requirementStatus": "additional content remains optional",
+        "condition": "Only finite contextual recognition:identify a numeral in nominal context or recognize its contextual use. Root accepted this narrow derived_supporting mapping on2026-12-04; content remains additional,no initial gate. It is editorial,not a printed nominal-use outcome. No pure inflection-generation family is authorized."
+      },
+      "subjectStandardTrace": [
+        {
+          "table": 2,
+          "row": 19,
+          "cell": 2,
+          "paragraphIndex": 0
+        },
+        {
+          "table": 2,
+          "row": 20,
+          "cell": 2,
+          "paragraphIndex": 0
+        }
+      ],
+      "prohibitedAutomaticFamily": "No pure inflection-generation family; recognition only under the narrow supportingM1 link.",
+      "sourceOutcomeLevel": "additional-content"
+    }
+  ],
+  "editorialComponentsAreNotOfficialLessonsOrOutcomes": true,
+  "mandatoryPurposefulProduction": {
+    "editorial": true,
+    "mandatoryProgrammeLocator": {
+      "table": 25,
+      "row": 5,
+      "cell": 0,
+      "paragraphIndex": 4
+    },
+    "editorialTaskScope": "A short original purposeful text containing numerals,an identified purpose/audience,and teacher feedback on numeral meaning,spelling,notation and agreement; an oral presentation/reading channel needs actual teacher-observed evidence.",
+    "bookAnchors": [
+      "p79ex13",
+      "p83ex9",
+      "p84ex15",
+      "p88ex11",
+      "p94ex19"
+    ],
+    "status": "Required evidence need,not a completed learner task. No performance credit from a prompt,checkbox or finite quiz.",
+    "additionalProduction": "Additional local1․ remains literally incomplete; optional story can be offered without claiming its missing condition. Additional local2․ numerical frequency across styles needs real text comparison."
+  },
+  "coverageAudit": {
+    "mandatoryOutcomeParagraphs": 4,
+    "additionalOutcomeParagraphs": 2,
+    "mandatoryContentLines": 4,
+    "additionalContentLines": 1,
+    "learningOnlyModel": "No pass percentage,item quota,readiness formula,school-mark conversion or automatic whole-outcome attainment is prescribed by these sources. Additional work must not be a hidden mandatory access gate.",
+    "mandatoryListeningPronunciationReadingAndSpeech": "All explicitly retained as evidence needs; deferred audio and absent performed evidence are limitations,not met outcomes.",
+    "componentCountRationale": "Seven possible editorial components distinguish source-supported demands. This is a coverage recommendation,not a quota or a commitment to seven runtime skills. Root may combine sections if their distinct coverage and optionality survive."
+  },
+  "sourcePitfalls": [
+    {
+      "source": "programme",
+      "locator": {
+        "table": 25,
+        "row": 5,
+        "cell": 0,
+        "paragraphIndex": 6
+      },
+      "kind": "incomplete_printed_additional_outcome",
+      "verbatim": "1․ Ստեղծի տեքստ, պատմություն՝ ",
+      "finding": "Literally ends with Armenian colon and space; no missing condition inferred.",
+      "handling": "Preserve literal quote; label additional and source ambiguity. Mandatory speech remains governed by paragraph4."
+    },
+    {
+      "source": "textbook",
+      "printedPage": 85,
+      "kind": "linked_reference_not_read",
+      "finding": "Complete Armenian letter-value chart is QR-linked prior knowledge;10000+ overbar is mentioned only briefly.",
+      "handling": "No linked/audio material fetched. Supply explicitly reviewed finite values or reserve expanded notation for later reference verification.",
+      "visuallyVerified": true
+    },
+    {
+      "source": "textbook",
+      "printedPage": 80,
+      "kind": "grammar_versus_math_terminology",
+      "finding": "Source groups zero through100 under whole(natural) numerals.",
+      "handling": "Use whole/cardinal grammatical terminology without turning this parenthesis into a new mathematical convention."
+    }
+  ],
+  "automaticGradingLimits": [
+    {
+      "case": "One-answer fraction spelling",
+      "anchors": [
+        "p80"
+      ],
+      "constraint": "Accept denominator forms with/without -ական; for10 accept տասներորդ,տասներորդական,տասնորդական in permitted contexts. կես/մեկ երկրորդ and քառորդ/մեկ քառորդ are supported synonyms; demand a stated representation if only one format is required."
+    },
+    {
+      "case": "Ordinal versus fractional and distributive suffixes",
+      "anchors": [
+        "p75–76",
+        "p80"
+      ],
+      "constraint": "չորրորդ ordinal differs քառորդ fraction; առաջին is the standalone1st form,while compounds ending one use -երորդ. -ական can be distributive or fraction-denominator marking; use complete target expression/context."
+    },
+    {
+      "case": "Mechanical numeral spelling/inflection",
+      "anchors": [
+        "p80–81"
+      ],
+      "constraint": "Cardinal and ordinal constituent joining differs. Bound each accepted form to source examples/rule. տաս/տասը and երկու/երկուս variants depend on exact use; do not mark one globally wrong."
+    },
+    {
+      "case": "Armenian numeral converter and typography",
+      "anchors": [
+        "p85–86"
+      ],
+      "constraint": "Full prior-grade value chart is externally linked,not fetched. Use supplied/reviewed finite values and punctuation/case context. Treat10000+ overbar as a source note without claiming an implemented/reviewed arbitrary converter. Do not confuse Armenian historical letter values with Appendix8 game scores."
+    },
+    {
+      "case": "Roman numeral generalization",
+      "anchors": [
+        "p85",
+        "p86ex2"
+      ],
+      "constraint": "Use taught uppercase examples/finite range and do not append -րդ. Section describes their ordinal grammatical use here,not a universal prohibition on all cardinal Roman notation. No unsupported zero,negative,fraction,large-overbar or arbitrary permissive parsing."
+    },
+    {
+      "case": "Agreement auto-grading",
+      "anchors": [
+        "p90–91",
+        "p94ex20"
+      ],
+      "constraint": "Above-one complement rules are normally-based/context-sensitive. Plural subject→plural predicate; singular numeral-modified subject may have either predicate number. Nominal numeral subjects use usually-based integer/fraction rules. Give explicit context and accept source-permitted alternatives; broad repairs/explanations require teacher review."
+    },
+    {
+      "case": "Mandatory oral/listening outcomes",
+      "anchors": [
+        "programme-t25-r5-c0-p2",
+        "programme-t25-r5-c0-p3",
+        "programme-t25-r5-c0-p4",
+        "p76ex2",
+        "p79ex11",
+        "p81ex1",
+        "p83ex11",
+        "p86ex1",
+        "p88ex12",
+        "p91ex2"
+      ],
+      "constraint": "Recordings remain deferred; no audio or linked outside stimuli were fetched. Written recognition/spelling/letter conversion cannot establish listening,pronunciation,fluent reading or oral purposeful speech."
+    },
+    {
+      "case": "Style frequency,original production and referenced texts",
+      "anchors": [
+        "programme-t25-r5-c0-p6",
+        "programme-t25-r5-c0-p7",
+        "p79ex13",
+        "p83ex9",
+        "p89ex17–19",
+        "p94ex19"
+      ],
+      "constraint": "Additional story line has incomplete source wording. Open lexical/text generation,style frequency,slides,video,measurements and oral presentation need actual appropriate human evidence. Historical/geographical facts are reading context,not extra Armenian grammar outcomes or assumed current facts."
+    }
+  ],
+  "visualInspection": {
+    "method": "Rendered supplied textbook PDF primary pages withPyMuPDF; actually inspected returned images. No simulation,external screenshot or learner evidence.",
+    "pages": [
+      75,
+      76,
+      80,
+      81,
+      85,
+      86,
+      90,
+      91,
+      94,
+      175
+    ],
+    "files": [
+      {
+        "path": "/workspace/armenian-7-unit-04-private-20261204/source-review/book-printed-075.png",
+        "bytes": 124863,
+        "sha256": "f0c39f398993c22cd8425874a73fb14e8f270c356e9d959ce6e05b30ec691f4d",
+        "printedPage": 75,
+        "observation": "Confirmed definition/features,three semantic groups and formation grid; quantitative fractions remain within quantitative numerals.",
+        "actuallyVisuallyInspected": true
+      },
+      {
+        "path": "/workspace/armenian-7-unit-04-private-20261204/source-review/book-printed-076.png",
+        "bytes": 158108,
+        "sha256": "c749f8463017f1b39defb5f63ea393aa0dd89900f7a67a170c2236b4580309da",
+        "printedPage": 76,
+        "observation": "Confirmed fourth formation row,suffix rules,first exception and compound21/32/93/104 endings; complete tables1–3 refer to learner-made copies.",
+        "actuallyVisuallyInspected": true
+      },
+      {
+        "path": "/workspace/armenian-7-unit-04-private-20261204/source-review/book-printed-080.png",
+        "bytes": 159323,
+        "sha256": "49b749c604194645130fe1d545a4fc50b7384e45ce9cee0ad3817c0a31032acf",
+        "printedPage": 80,
+        "observation": "Confirmed spacing/joining rules and legitimate fraction denominator variants,including three variants for denominator10.",
+        "actuallyVisuallyInspected": true
+      },
+      {
+        "path": "/workspace/armenian-7-unit-04-private-20261204/source-review/book-printed-081.png",
+        "bytes": 164563,
+        "sha256": "19d18bb8e684fffb47f9579c5d788c71edb992eba2084d92f1f3c63e3f55c096",
+        "printedPage": 81,
+        "observation": "Confirmed two noun-use base and indefinite երկու(ս) variation; suffix-hyphen rule and nominal/distributive sentence uses.",
+        "actuallyVisuallyInspected": true
+      },
+      {
+        "path": "/workspace/armenian-7-unit-04-private-20261204/source-review/book-printed-085.png",
+        "bytes": 155215,
+        "sha256": "76562805f19c5d24d807fac16d2674ae988df55d216b6354a95a1f6f34af1f1b",
+        "printedPage": 85,
+        "observation": "Confirmed numeral-notation rules,Roman examples without -րդ,usually uppercase/lowercase Armenian distinction,external QR value table and10000+ overbar note.",
+        "actuallyVisuallyInspected": true
+      },
+      {
+        "path": "/workspace/armenian-7-unit-04-private-20261204/source-review/book-printed-086.png",
+        "bytes": 135362,
+        "sha256": "3bf9072cd7948a3107b0af4b87034320d6a6e26e42788c1f8fb0189a1e3005e6",
+        "printedPage": 86,
+        "observation": "Confirmed five-column notation table,finite examples including lowercase ճժա and mixed notation; no inline full numeral-value table.",
+        "actuallyVisuallyInspected": true
+      },
+      {
+        "path": "/workspace/armenian-7-unit-04-private-20261204/source-review/book-printed-090.png",
+        "bytes": 140774,
+        "sha256": "2211fa37c2ad5ffa8fce06becbaf369d9f2f2450a6c3516b9b3b2d75f9970738",
+        "printedPage": 90,
+        "observation": "Confirmed սովորաբար complement rules and explicit singular/plural predicate alternatives with singular subject.",
+        "actuallyVisuallyInspected": true
+      },
+      {
+        "path": "/workspace/armenian-7-unit-04-private-20261204/source-review/book-printed-091.png",
+        "bytes": 138834,
+        "sha256": "4d964c740a4525200ab6cc551744f92bd1f46646baa5c289284d3b8f2631ce0a",
+        "printedPage": 91,
+        "observation": "Confirmed usually-based nominal-subject agreement rule and deferred QR listening task.",
+        "actuallyVisuallyInspected": true
+      },
+      {
+        "path": "/workspace/armenian-7-unit-04-private-20261204/source-review/book-printed-094.png",
+        "bytes": 127193,
+        "sha256": "8db4f2df5236da89b4f7167bcefbc1d2a596862f665b9701b31533215cc0a488",
+        "printedPage": 94,
+        "observation": "Confirmed meaningful/grammatical principles and զուգաձևություններ,teacher presentation task and self-assessment table.",
+        "actuallyVisuallyInspected": true
+      },
+      {
+        "path": "/workspace/armenian-7-unit-04-private-20261204/source-review/book-printed-175.png",
+        "bytes": 110301,
+        "sha256": "b03ac551bc1fa7667d3c6c5c60207fc47a30b4027f7fb8bf6bc4b7a836c89c33",
+        "printedPage": 175,
+        "observation": "Confirmed numeral chapter75,spelling80,uses81,notation85,agreement90,next pronoun chapter95.",
+        "actuallyVisuallyInspected": true
+      }
+    ]
+  },
+  "pageReadingEvidence": {
+    "readAllPrintedPages": [
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94
+    ],
+    "method": "Complete retained pdftotext-layout extraction read in four consecutive source blocks; critical tables/pages also visually inspected.",
+    "rawExtract": {
+      "path": "/workspace/armenian-7-unit-04-private-20261204/source-review/textbook-pp075-094-source-extract.txt",
+      "bytes": 70279,
+      "sha256": "5b99ec83ce8769ea600db7e38df01d55c2b1ddbd409bf040f45328cab57f7901"
+    },
+    "rawExtractLimit": "Preserves layout/soft-hyphen artifacts; quoted source is private provenance,not learner copy."
+  },
+  "provenance": {
+    "priorSourceMap": {
+      "path": "/workspace/armenian-7-unit-03-private-20261203/source-review/armenian7-unit3-source-map.json",
+      "bytes": 62853,
+      "sha256": "68e97f817eb7b9e64a0ea5f0eb2aab2c03a5e7e539e05459b4c2cfa22490bc76"
+    },
+    "layout": {
+      "path": "/workspace/armenian-7-chapter-01-private-20261203/source/textbook-layout.txt",
+      "bytes": 602292,
+      "sha256": "0fab74911ab93698001c205da5684e99825316524832c46e596ed76020d917ef"
+    },
+    "exactOfficialExcerpts": {
+      "path": "/workspace/armenian-7-unit-04-private-20261204/source-review/official-unit4-exact-excerpts.json",
+      "bytes": 19536,
+      "sha256": "1884c273d11b40296b71ad85bc554800ca8ac56b8757a4771a6852267930fa88"
+    },
+    "programmeDocumentXmlSha256": "d2cfdd93a85d0208eba2d81fa6dc114d86dc12e8d0e16c398799177a460c8b96",
+    "standardDocumentXmlSha256": "834f38def572004e41693a2d32e9bb2e264a7ae455147aa47d6fdb11c46a35fe",
+    "nationalDerivedAnnex2": {
+      "path": "/workspace/armenian-7-chapter-01-private-20261203/source-review/framework-annex2-derived.txt",
+      "bytes": 113246,
+      "sha256": "7bdad9e74893a5562f8d3a49fd2d5c4b64dbbaa49b4faa659af061df9981c9c7"
+    }
+  },
+  "naturalArmenianTerminology": [
+    "թվական անուն",
+    "քանակական թվական",
+    "դասական թվական",
+    "բաշխական թվական",
+    "կոտորակային թվական",
+    "թվային կարգ",
+    "թվանշան",
+    "թվականակերտ ածանց",
+    "համադրական",
+    "հարադրական",
+    "թվարկում",
+    "գրավոր արտահայտություն",
+    "համաձայնություն",
+    "լրացյալ",
+    "փոխանուն կիրառություն"
+  ],
+  "limits": [
+    "No human specialist signoff,owner acceptance,empirical calibration or production release is claimed.",
+    "No candidate bank,protected keys or DB/Git/runtime state was read or changed by this reviewer. Whole-bank comparison and runtime checks are root-owned.",
+    "Referenced QR recordings,external numeral chart,ձևաբանություն manual and audiovisual materials were not fetched or inferred.",
+    "All learner examples should be original,not copied reading passages; this private source evidence is not learner-facing content."
+  ],
+  "sourceMapSha256": "574ceee6fb88c3d94fed1e0adf4e5f2f390564333f1ea08833996396ab7ec532"
+}
