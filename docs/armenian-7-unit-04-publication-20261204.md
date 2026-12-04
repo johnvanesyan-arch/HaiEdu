@@ -1,0 +1,17 @@
+# Armenian Language 7 Unit 4 — verified publication
+
+**Unit 4 «Թվական անուն» is live.** The owner-accepted seven-guide/40-question learning-only packet is published and independently read back. [Evidence](evidence/armenian-7-unit-04-publication-20261204.json) · [Accepted scope](armenian-7-unit-04-publication-review-20261204.md) · [Immutable review manifest](content/armenian-7-unit-04-publication-manifest-20261204.json).
+
+Six familiar starting questions cover S01–S06. Completion at any score opens all seven guides and 34 Practice items; additional S07 remains outside the initial gate. Normal current-QA/version approvals and guide checks pass. Existing help, grading, estimates, recovery and automatic selection are unchanged. Mastery/Review and school marks remain unconfigured. Two teacher-feedback definitions remain private and unassigned; recordings stay deferred.
+
+The four unnumbered mandatory outcomes retain actual NULL official codes. Both literal additional paragraphs remain exact, including the unfinished colon/trailing space. S07 nominal use remains additional content with derived partial recognition support; it is not a new mandatory outcome. Written choices do not certify listening, pronunciation or complete purposeful production. The owner waived individual manual question review for these exact versions; independent human specialist validation remains pending.
+
+Current technical QA passes 40 versions, 102 choice-option cases, six typed structures and seven actual guide SQL checks. All 56 saved-key response controls pass: 55 grade normally, while one deliberately oversized response receives the exact existing validation refusal with null correctness/score. It is not reported as a graded wrong answer.
+
+Normal approvals and activation were rehearsed inside a rollback transaction. Independent reads then proved the draft/inactive state and exact restoration of every old application row. Only after those receipts were bound did the sealed helper release the original paired activation commit. Independent final readback confirms 40 approved/current-QA/content-review versions, seven guides, one six-question starting form, 34 Practice items, exactly Diagnostic/Practice bindings, 34 normal version-two help guides and their retained draft/published snapshots. Human specialist review stays pending.
+
+All 152 pre-existing application-table row counts and hashes remain exact, including the earlier three Armenian units and **37 sessions/332 answers**. Publication creates no learner session, class, task or recipient and resets no history. No schema, runtime, browser or grading-rule change occurred.
+
+The source is delivered through **[PR576](https://github.com/johnvanesyan-arch/HaiEdu/pull/576)** at `01e585893a2295e2b4d01b59a2f1e861fe79c27b`. All five required jobs passed on both reviewed and merged source; all three public addresses serve that source and the unchanged browser build. The canonical documentation record follows the same required CI/merge/domain checks; its actual completion is recorded separately in the closure receipts and source-verified Notion summary.
+
+The focused learner/teacher/save-resume/native-page checks remain the earlier fictional owned-local evidence. Production browser QA not run (paused by owner); affected production QA: **none**. No production account sign-in, extra broad local QA run or settings change occurred; no new paid resource was created.

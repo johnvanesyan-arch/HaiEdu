@@ -1,5 +1,7 @@
 # Armenian Language 7, Unit 4 — Թվական անուն
 
+**Subsequent verified outcome:** Unit 4 is now live; see the [actual publication record](armenian-7-unit-04-publication-20261204.md). This document preserves its earlier preparation/acceptance checkpoint.
+
 **Content preparation and focused local backend verification complete; Unit 4 is not published.** This is the 4 December 2026 preparation record.
 
 [Exact review manifest](content/armenian-7-unit-04-publication-manifest-20261204.json) · [Sanitized evidence](evidence/armenian-7-unit-04-preparation-20261204.json). Review digest: `a65b681333dd6a4a5c1f56385c423580283028ba4b42ce78945e3df2e8f20488`.

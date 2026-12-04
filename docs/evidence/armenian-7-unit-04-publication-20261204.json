@@ -1,0 +1,262 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit4-actual-publication-evidence-v1",
+  "date": "2026-12-04",
+  "unit": "ARM7-U04",
+  "status": "live; exact independent final readback passed",
+  "manifestSha256": "a65b681333dd6a4a5c1f56385c423580283028ba4b42ce78945e3df2e8f20488",
+  "ownerAcceptanceSha256": "7eadbaf08fac9c6a09afb328d27611d047b1988116373d240b450ee77ce4dffc",
+  "source": {
+    "pullRequest": 576,
+    "url": "https://github.com/johnvanesyan-arch/HaiEdu/pull/576",
+    "commit": "01e585893a2295e2b4d01b59a2f1e861fe79c27b",
+    "reviewedHead": "275f87262af8bdce3fd19ca669c24fd95614a8b9",
+    "reviewedCi": {
+      "passed": true,
+      "commit": "275f87262af8bdce3fd19ca669c24fd95614a8b9",
+      "runId": 47308835548,
+      "attempt": 1,
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/47308835548",
+      "verifiedAt": "2026-12-04T10:06:22.920Z",
+      "verifiedLatestJobExecutionByName": true,
+      "jobs": [
+        {
+          "id": 144958649630,
+          "name": "phase3-postgres-17",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144958650117,
+          "name": "role-layout-browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144958650163,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144958650221,
+          "name": "institutional-concurrency",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144970101900,
+          "name": "Platform release checks",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "mergedMainCi": {
+      "passed": true,
+      "commit": "01e585893a2295e2b4d01b59a2f1e861fe79c27b",
+      "runId": 47317387677,
+      "attempt": 1,
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/47317387677",
+      "verifiedAt": "2026-12-04T11:01:12.408Z",
+      "verifiedLatestJobExecutionByName": true,
+      "jobs": [
+        {
+          "id": 144987788763,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144987789063,
+          "name": "institutional-concurrency",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144987789177,
+          "name": "phase3-postgres-17",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144987789217,
+          "name": "role-layout-browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145000416745,
+          "name": "Platform release checks",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "domains": [
+      {
+        "host": "https://www.haiedu.am",
+        "httpStatus": 200,
+        "sourceCommit": "01e585893a2295e2b4d01b59a2f1e861fe79c27b",
+        "passed": true,
+        "reads": [
+          {
+            "path": "release.json",
+            "status": 200,
+            "finalOrigin": "https://www.haiedu.am"
+          },
+          {
+            "path": "asset-manifest.json",
+            "status": 200,
+            "finalOrigin": "https://www.haiedu.am"
+          },
+          {
+            "path": "_assets/app-BTTPWKF4.js",
+            "status": 200,
+            "finalOrigin": "https://www.haiedu.am"
+          },
+          {
+            "path": "release.json",
+            "status": 200,
+            "finalOrigin": "https://www.haiedu.am"
+          }
+        ]
+      },
+      {
+        "host": "https://haiedu.am",
+        "httpStatus": 200,
+        "sourceCommit": "01e585893a2295e2b4d01b59a2f1e861fe79c27b",
+        "passed": true,
+        "reads": [
+          {
+            "path": "release.json",
+            "status": 200,
+            "finalOrigin": "https://www.haiedu.am"
+          },
+          {
+            "path": "asset-manifest.json",
+            "status": 200,
+            "finalOrigin": "https://www.haiedu.am"
+          },
+          {
+            "path": "_assets/app-BTTPWKF4.js",
+            "status": 200,
+            "finalOrigin": "https://www.haiedu.am"
+          },
+          {
+            "path": "release.json",
+            "status": 200,
+            "finalOrigin": "https://www.haiedu.am"
+          }
+        ]
+      },
+      {
+        "host": "https://armenian-mastery-platform.vercel.app",
+        "httpStatus": 200,
+        "sourceCommit": "01e585893a2295e2b4d01b59a2f1e861fe79c27b",
+        "passed": true,
+        "reads": [
+          {
+            "path": "release.json",
+            "status": 200,
+            "finalOrigin": "https://armenian-mastery-platform.vercel.app"
+          },
+          {
+            "path": "asset-manifest.json",
+            "status": 200,
+            "finalOrigin": "https://armenian-mastery-platform.vercel.app"
+          },
+          {
+            "path": "_assets/app-BTTPWKF4.js",
+            "status": 200,
+            "finalOrigin": "https://armenian-mastery-platform.vercel.app"
+          },
+          {
+            "path": "release.json",
+            "status": 200,
+            "finalOrigin": "https://armenian-mastery-platform.vercel.app"
+          }
+        ]
+      }
+    ],
+    "unchangedBrowserBuild": "25e7306bf9d71afea2307d2e7a50a614748887c3fc148639bd468af11ac7690c"
+  },
+  "published": {
+    "questionVersions": 40,
+    "singleChoice": 34,
+    "typedFields": 6,
+    "guides": 7,
+    "startingForms": 1,
+    "startingQuestions": 6,
+    "practiceItems": 34,
+    "currentQaVersions": 40,
+    "normalContentReviews": 40,
+    "configuredModes": [
+      "diagnostic",
+      "practice"
+    ],
+    "masteryReviewBindings": 0,
+    "templateHelpPublishedAtVersion2": 34,
+    "derivedDraftSnapshots": 34,
+    "derivedPublishedSnapshots": 34
+  },
+  "currentQa": {
+    "eligible": 40,
+    "choiceCases": 102,
+    "typedStructures": 6,
+    "actualSqlResponseControls": 56,
+    "gradedResponses": 55,
+    "explicitOversizedInputRefusals": 1,
+    "actualGuideChecks": 7
+  },
+  "preservation": {
+    "oldApplicationTables": 152,
+    "everyOldRowCountAndHashExact": true,
+    "oldLearnerSessions": 37,
+    "oldLearnerAnswers": 332,
+    "olderArmenianReleasesExact": 3,
+    "newLearnerSessions": 0,
+    "teacherTasksCreated": 0,
+    "resetOrSupersession": false
+  },
+  "authority": {
+    "exactOwnerAcceptance": true,
+    "boundedIndividualManualReviewWaived": true,
+    "independentHumanSpecialistReview": "owner deferred; pending",
+    "schoolMarks": false,
+    "recordings": "deferred",
+    "privateTeacherTemplatesUnassigned": 2
+  },
+  "execution": {
+    "allJournalStagesSuccess": true,
+    "journalStages": 23,
+    "rollbackAndIndependentRestorationVerified": true,
+    "originalCommitReleasedAfterRestoration": true,
+    "schemaRuntimeBrowserGradingChanges": false,
+    "productionBrowserQA": "not run (paused by owner)",
+    "affectedProductionQA": "none"
+  },
+  "receiptFilesSha256": {
+    "owner-publication-acceptance.json": "6ae613c1873cce77d37e60fbebf70eb69de7f9bbf1faf752d7d07374ce4aa488",
+    "production/source-delivery-proof.json": "eedab1a21296d4004c4cc09b7665f4025486182b58ad0c4ea5d7bb3512697ec7",
+    "production/source-merge.json": "0008dc5665942c30184d5095e79e83e0f91f2edf91c91e1647fbb8903a4b3ebb",
+    "production/execution-journal.json": "7c3f9b89448ffd9cbe9595bb9a7d3fc411ec24f5236a145621bdb4f41d69f9ed",
+    "production/rollback-rehearsal-result.json": "ef0668c66f0e451d1c36e1f62f32aac3a419412c84d3c5e3e2a76e5fbd0357e7",
+    "production/rollback-execution-binding.json": "bec11355a483f066f6d7a1b63ac2e10d8358b52c09a6636f07f9628196892147",
+    "production/rollback-independent-readback.json": "e16efdbd73e7a6c373fca3f908a93c0dcb7333d44aa81c09910d274ce3ba4bb6",
+    "production/activation-commit-result.json": "c924d71473f294d0cd4271982896e66b295575305376c9814ec14d937f0c0ed8",
+    "production/activation-commit-execution-binding.json": "79d1fe14fbd101899ec23b11a1bb72773de53ec1a62c42566b02bc3269281e1c",
+    "production/final-readback.json": "bbaf4d3c2f67317375f3af740c30c709fa19fe830a480a92bde0b9c35e29b672",
+    "production/final-readback-execution-binding.json": "852d0ca563c3f844c24c262db0b90cf79b9546c69a15d7fb0636ea07fa92230b",
+    "activation-adapter-notes/commit-release-proof.json": "fe39f1ef43af02f4594ca66260a96e6d27eeff559205b9df83ba6aac9a2501ef",
+    "activation-adapter-notes/final-verification.json": "b234204bcef8a0412f53daddcd9a6744fc37c2d5ddd0fc3aa258ad2187bd46da",
+    "activation-adapter-notes/production-qa-results.json": "e63d8cb01ada79cc45fa960c1bdd6afb724b0b2f42c307b2ece7a0e13f699eb9",
+    "production/typed-sql-controls-sql-receipt.json": "d8180dcc4c3fabe6534e1204c7ba8302cce194ace76c5865879c9eac7fdcc07d",
+    "production/typed-controls-execution-binding.json": "d3aa32a4ead9c68852c744e2b7dd84166d49569a7f6b89725e6b9e83aed1fa41"
+  },
+  "limits": [
+    "Actual production configuration/content/approval/readback proof; not a fresh signed-in production learner or teacher journey.",
+    "Focused fictional owned-local learning/teacher/native-page results remain separately qualified by exact frozen hashes.",
+    "No independent human SME validation, empirical calibration, unseen/form equivalence or full oral/productive attainment claim."
+  ],
+  "evidenceSha256": "ad6c11abdafcb089b69307ba6dbcb6416e950efc084340724a0a4d2c97c455be"
+}
