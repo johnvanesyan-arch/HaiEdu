@@ -1,5 +1,7 @@
 # Armenian Language 7 Unit 5 — preparation
 
+**Subsequent verified Unit5 outcome:** Unit 5 is live; see the [actual publication record](armenian-7-unit-05-publication-20261205.md). This document preserves the earlier preparation/acceptance checkpoint.
+
 **Subsequent owner decision:** the exact packet is accepted for publication; see the [separate acceptance and execution record](armenian-7-unit-05-publication-review-20261205.md). This document preserves its preparation checkpoint.
 
 **Content preparation and focused local backend verification complete; Unit 5 is not published.** Textbook pages 95–124 cover «Դերանուն». The proposed packet has nine guides, 55 questions (41 single-choice and 14 finite typed responses) and two private feedback-only teacher templates. Recordings are deferred. Exact owner acceptance and publication remain pending.

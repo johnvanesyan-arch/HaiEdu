@@ -1,5 +1,7 @@
 # Armenian Language 7 Unit 5 — accepted publication scope
 
+**Subsequent verified Unit5 outcome:** Unit 5 is live; see the [actual publication record](armenian-7-unit-05-publication-20261205.md). This document preserves the earlier preparation/acceptance checkpoint.
+
 **5 December 2026: the owner accepts the exact reviewed learning-only packet and instructs publication and activation. Guarded execution is pending; Unit 5 is not yet live.**
 
 [Original preparation](armenian-7-unit-05-preparation-20261204.md) · [Immutable accepted manifest](content/armenian-7-unit-05-publication-manifest-20261204.json) · [Acceptance and currentness evidence](evidence/armenian-7-unit-05-publication-review-20261205.json).
