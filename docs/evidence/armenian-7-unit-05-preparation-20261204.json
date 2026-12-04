@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit5-sanitized-preparation-evidence-v1",
+  "status": "prepared and locally verified; not published",
+  "date": "2026-12-04",
+  "sourceCommit": "3a2a8e6178270fa9825d241fa3b8cc0701f49b64",
+  "manifestSha256": "eeb2c38843d8ae8efc07fc584db07b72a87a8efd2f9d5b915683a39df5a35f0a",
+  "privateConsolidatedReceiptSha256": "2a8cb4b5ebf638a4158fb3ef8de8a8657d965a0fec9cc22333e5c32a2316d8cf",
+  "privateConsolidatedArtifactsVerified": 48,
+  "firstAttemptCleanPass": false,
+  "singleOwnedStack": true,
+  "bankQa": {
+    "passed": true,
+    "eligiblePassed": 55,
+    "choiceCases": 164,
+    "typedStructures": 14,
+    "guidesPassed": 9,
+    "advisoryWarnings": {
+      "misconception_mapping_missing": 55
+    },
+    "warningMeaning": "Optional misconception-category links are absent; current QA treats this as advisory, not an eligibility failure. No fabricated diagnostic category is introduced."
+  },
+  "typedControls": {
+    "sqlCalls": 93,
+    "gradedCases": 93,
+    "positiveCorrect": 37,
+    "negativeIncorrect": 56,
+    "validationRefusalsInCorrectedBatch": 0,
+    "allOriginalInputAndExecutedResponseHashesVerified": true,
+    "originalFieldsPreserved": true,
+    "unchangedEngineNegativeValidatorQualification": "reused separately by hashes, not rerun"
+  },
+  "learnerTeacher": {
+    "diagnosticAnswers": 7,
+    "diagnosticCorrect": 0,
+    "practiceAnswers": 9,
+    "typedPracticeAnswers": 1,
+    "acceptedAlternateVariantActuallyExercised": false,
+    "actualSubmissions": 16,
+    "actualSessions": 3,
+    "explicitPendingResume": true,
+    "savedKeySqlControls": 93,
+    "gradedTypedControls": 93,
+    "validationRefusals": 0,
+    "productionQA": false,
+    "guideCount": 9,
+    "practiceBankItems": 48,
+    "ownTeacherNewAnswers": 16,
+    "differentSubjectDenied": 403,
+    "foreignSchoolDenied": 403,
+    "practicePendingPosition": 5,
+    "practicePlannedPositionTotal": 8,
+    "onlyConfiguredModes": [
+      "diagnostic",
+      "practice"
+    ],
+    "teacherTasksCreated": 0
+  },
+  "localPreservation": {
+    "existingLocalApplicationTables": 152,
+    "earlierSelectedUnitsExactlyPreserved": 4,
+    "priorImmutableVersions": 171,
+    "unit1Unit2Fixture": "4 retained synthetic sessions,23 session items,21 answers mapped to fresh fictional identities and current Auth; actual APIs compared",
+    "unit3Unit4Fixture": "NEW minimal D3+one Practice and D6+one Practice baselines; historical full journeys separately reused by exact hashes",
+    "oldRowsPreservedExceptSyntheticCoordinationGeneration": true,
+    "ownedCoordinationChanges": [
+      {
+        "beforeGeneration": 57,
+        "afterGeneration": 106
+      }
+    ],
+    "resetOrSupersession": false,
+    "finalInventoryScope": "Final original-row comparison executed by the same owned SQL verifier; original and after-activation inventories archived. Final complete inventory was not exported. Only the disclosed fictional coordination generation changed."
+  },
+  "nativePages": {
+    "passed": true,
+    "actualBackendResponses": true,
+    "syntheticResponseData": false,
+    "viewports": [
+      {
+        "width": 1280,
+        "textPercent": 100
+      },
+      {
+        "width": 390,
+        "textPercent": 200
+      }
+    ],
+    "serverBackedGuides": 9,
+    "studentHomeDiscovery": true,
+    "savedPendingReload": true,
+    "newUnitTeacherPanel": true,
+    "scriptErrors": [],
+    "unexpectedServiceErrors": []
+  },
+  "cleanup": {
+    "passed": true,
+    "ownedFixtureContainersRemaining": 0,
+    "ownedGatewayContainersRemaining": 0,
+    "ownedNetworkRemoved": true,
+    "noOtherResourcesChangedByThisCheck": true,
+    "productionTouched": false
+  },
+  "runnerExitCode": 0,
+  "documentedHarnessCorrections": [
+    {
+      "kind": "same-owned-run typed transport-envelope adapter",
+      "initialTypedControlAttemptPassed": false,
+      "initialErrorCode": "typed_fields_response_invalid",
+      "initialFailedSqlCalls": 1,
+      "controlsGradedBeforeInitialFailure": 0,
+      "cause": "Local harness omitted the required response schema envelope; authored vectors, keys, criteria and application/runtime source stayed unchanged.",
+      "rootContinuationSha256": "bfa002a68acbea06b5bba2ccc77e686fcb405e0ba1fadaec36fb163c4ecd6893",
+      "originalSeedSha256": "295684cc559ba11268672bb249c9177e159a45a2642822195d216b947a819a9c",
+      "correctedSeedSha256": "bd2d9a0a589b9827f12ddfbe57125195ddb0e1e91418e4f324ca46bf9d4616df",
+      "originalFailureEvidenceSha256": {
+        "failure-typed-controls/command-error.txt": "d2bbda3d3e15fbaedc8e1db87032a7d9ce4288d5223073f8e5a704e46fa09fa4",
+        "failure-typed-controls/command-result.json": "71f790b92eb3055010210d3057cba6d73802339aecbca36e02155b7baf48b128",
+        "failure-typed-controls/frozen-response-shape-diagnosis.json": "df12872b05f8b7c4b0be64d22dfbce7c10ce10930069c4a7de9693dac5748c42"
+      },
+      "sameOwnedStack": true,
+      "stackRecreated": false,
+      "firstTrySuccessClaimed": false,
+      "originalAndExecutedResponseHashesSeparatelyVerified": true,
+      "finalGradedControlCalls": 93,
+      "additionalControlValidationRefusals": 0
+    }
+  ],
+  "reviewEvidence": {
+    "sourceAndLanguageReview": "Automated; first27 items not key-blind, remaining28 solved key-blind before comparison. Human specialist acceptance not claimed.",
+    "sourceMapVersion": 2,
+    "wholeBankComparison": {
+      "priorVersions": 171,
+      "withinPairsEnumerated": 1485,
+      "priorPairsEnumerated": 9405,
+      "allNewDemandsRead": true,
+      "nearestSemanticClustersReviewed": true,
+      "allPairsDeepManualReviewClaimed": false,
+      "independentUnseenAssessmentCoverageClaimed": false
+    },
+    "independentEmissionReview": "pass; all eight actual SQL and PL/pgSQL files parse and emitted payloads match frozen content",
+    "independentFinalEvidenceReview": "pass; no blockers; existing receipt consistency checked without rerunning services or tests",
+    "independentFinalEvidenceReviewSha256": "46594174dd1226665f3add2c65c06c933b016ed40b9f903501c15cb1c59879dd"
+  },
+  "reusedUnchangedEvidence": {
+    "localServiceBundles": 39,
+    "unchangedWebAndBrowserHelperFiles": 291,
+    "priorFullUnit3Unit4Journeys": "retained by exact hashes; not replayed",
+    "fullPlatformWritingAudioPdfWordJourneys": "not rerun",
+    "declaredServiceSourceDependencyFilesQualified": 185,
+    "additionalSourceFilesRehashed": 11
+  },
+  "sourceAndRuntime": {
+    "currentDeployedFunctionIdentitiesMatched": 15,
+    "relevantRepositorySourceFilesUnchanged": 44,
+    "freshOfficialHtmlRequests": 3,
+    "retainedOfficialDocxFilesRehashed": 2,
+    "suppliedBookRehashed": true,
+    "largeUnchangedBookOrAnnexDownloadsRepeated": false,
+    "schemaRuntimeGradingOrBrowserChange": false
+  },
+  "approvals": {
+    "ownerExactBankAcceptance": false,
+    "individualManualReviewWaived": false,
+    "materialsAccepted": false,
+    "modelAccepted": false,
+    "publicationApproved": false,
+    "sourcePushApproved": false,
+    "humanSmeApproved": false,
+    "specificLivePublicationApproved": false,
+    "productionWritesApproved": false
+  },
+  "production": {
+    "published": false,
+    "writesPerformed": false,
+    "qa": "not run (paused by owner)",
+    "affectedQA": "none",
+    "activationSqlIncluded": false
+  },
+  "limits": [
+    "Nine finite editorial components are not nine official outcomes. The six exact programme paragraphs keep their original bytes and NULL/local printed identifiers.",
+    "Normative links are explicit derived partial semantic alignments, not printed topic codes or full national/annual attainment.",
+    "S08 basic article use is mandatory content but partially supports additional A1; S09 article taxonomy/replacement is additional content with partial A2/A1 support. Neither gates initial entry.",
+    "M3 secondary semantic-pair support is bounded to S03/S06/S07; speech, social performance, autonomous writing and full productive attainment remain unassessed.",
+    "Familiar finite Practice, intentional variants and enumerated comparison pairs do not establish independent/unseen/equivalent assessment, human SME review or empirical calibration.",
+    "Fresh focused owned-local PostgreSQL/Auth/Edge/Chromium with fictional accounts; unchanged historical runtime/browser evidence reused by exact hashes. No production, Safari, screen-reader or full-platform claim."
+  ],
+  "evidenceSha256": {
+    "comparison-review/whole-bank-review.final.json": "e9101cdec2569a5a6f0421ec1053acd39e8bc9a936a9161dd042ff6c844e7d45",
+    "compiler-notes/independent-emission-review.json": "e061fb2b1bd8406285872ffd9893dbdfeeef7e7b82d45ece2adbe1b3e10c8ccc",
+    "compiler-notes/root-preparation-review.json": "9260fb283671d84a3a5032e21afe283820bb5366958e3021023c95704d60640c",
+    "compiler-notes/sql-index.json": "c869f05c6ecaa01109fc918a0847009c02af548bc137951b90b877a1d5c084fa",
+    "integration/actual-browser-result.json": "6fb16021514974e660682ec41b2d6ef7a85efbc007027c6a7ff37598d5019f96",
+    "integration/answered-private.json": "bb71d47233f84dfbe1070081262f35971992e9951a3beb95d342f42c1189452a",
+    "integration/cleanup.json": "1d1bf8fdebbbcd7d372c61fd7749809d7ce0113c9303c52d7822a7dff02a0954",
+    "integration/command-error.txt": "d2bbda3d3e15fbaedc8e1db87032a7d9ce4288d5223073f8e5a704e46fa09fa4",
+    "integration/failure-typed-controls/command-error.txt": "d2bbda3d3e15fbaedc8e1db87032a7d9ce4288d5223073f8e5a704e46fa09fa4",
+    "integration/failure-typed-controls/command-result.json": "71f790b92eb3055010210d3057cba6d73802339aecbca36e02155b7baf48b128",
+    "integration/failure-typed-controls/frozen-response-shape-diagnosis.json": "df12872b05f8b7c4b0be64d22dfbce7c10ce10930069c4a7de9693dac5748c42",
+    "integration/failure-typed-controls/local_seed.original.py": "295684cc559ba11268672bb249c9177e159a45a2642822195d216b947a819a9c",
+    "integration/failure-typed-controls/typed-adapter-proposed.diff": "38f2c13f80917c81e4cd6cbc3b75d9c8a71be6fbd44b8e6a6cc1f95d983bb7d7",
+    "integration/first-pending-save-resume.json": "83ddbae21c37a7d3bf36392bb4be79c4e5a82e7553df89c5cdf6439fc6fce6aa",
+    "integration/fixture.json": "47dc05d6138c261e483193af4d7a5a51dda6224580d433c75a1afc8f33cff637",
+    "integration/journey-result.json": "68c2e10ffe4e6563df984d59aedad29eb9d92128991590ba3c4361d2d31955e7",
+    "integration/local-guard-refusal.json": "c76789f201a24fd1ec576b0b88ad515416ae178d3b58da6bb134676dbd4ccd88",
+    "integration/owned-cleanup-independent.json": "308a0aab57d4ed709b44ecfd5cc661cfe4b13d9bb67d83af8fd4c1933d9815ab",
+    "integration/owned-import-identity-checks.json": "decc275fb0679c7298f0099f329092facd8b973f6a7caeab005a0855cf2a1797",
+    "integration/owned-resource-identity.json": "62ba41eea8d5d1cb68d05302bf75398d1268b1c4f46973a22538c877d0dbedf0",
+    "integration/owned-run-start.json": "ab3a9fcc15a57a3755d60c1e4b93e9765177441c3837f7de64817cd4fb5ad0ac",
+    "integration/practice-result.json": "11e02a78a294829a543a5b6dcd3c289b56e4bca4c9263bad4750972ed3267e33",
+    "integration/preservation-runtime-fence-exceptions.json": "93521831b5b71b3f52deed0ab7076cc143bcfd960dd883428955523555307238",
+    "integration/qa-input.json": "cb635f011b603a2e4dad6dc8cc430cbf1c65767db2a406fa8b93810415e6e7eb",
+    "integration/qa-results.json": "e952e56312611f1f78e5cccd62c4efe570a8116f8b500be76cb3d3dab8e6d5fa",
+    "integration/reference-baseline-api.json": "52452e8352e3890d0ad04907e546ba97d85804872f298285a0eb7c862d43e3f0",
+    "integration/reference-evidence.json": "b42cd999142f98ee4c7f2d5ce7846b55ea5b240496334265db826639c8a9c132",
+    "integration/reference-learning-fixture.json": "94924506d68b445803ea5e1421290178b611f3ea6354fe0f35fe74ad8cbe4ebd",
+    "integration/restore-reference-binding-map-comparisons.json": "631e4cf0c8c443107f40c3f3abd6ce303f48f85b9bc1935e8a864d6d4a90d55c",
+    "integration/rootcontinuation-typed-adapter.json": "bfa002a68acbea06b5bba2ccc77e686fcb405e0ba1fadaec36fb163c4ecd6893",
+    "integration/run-exit.json": "347251fd90977d0c655740557147e4d135f27801098a14bc3b0a0b77125ffece",
+    "integration/source-reuse-proof.json": "934fb23946a60340bd9fb2443323aac1d24b39a0143e3fd73c64f4c15bf72e96",
+    "integration/sql-independent-readback.json": "9c6282fd60642993ffcd535cc90bdc6ad4bd5361a57d5fee21b43582b87d7520",
+    "integration/sql-typed-controls.json": "4b69606b310f140fdbfe801d52210363f72e781338c289084e86a8c2a1b15b43",
+    "integration/sql-verification.json": "1b8214ec9491a7eec61e3a7d65bdcde8b01a42b553687e088aa4cf041ccca705",
+    "integration/start-authorization.json": "24727ed7f0b7a31f3bb7df33418261939afcd41cdc0d9d44325c4538f4a018e7",
+    "integration/teacher-access-refusals.json": "7879d1bf198b0e718b048787c3901f01b3d880ab40a4cd465d6e077492587970",
+    "integration/unit1-progress-after-unit5-learning.json": "98eeb3cd8504d8f5deb3c89b2f7560c83256bce4f02a4a760817968207f66fdd",
+    "integration/unit1-teacher-detail-after-unit5-learning.json": "eb68d9f028dea62f61c1b9751d1d9cb03e264184bc934ead32ea2b53e322a357",
+    "integration/unit2-progress-after-unit5-learning.json": "74a626de4c6bf1f61dcff094b0e3e80efd6c2269bb5f77c495c174d53f178910",
+    "integration/unit2-teacher-detail-after-unit5-learning.json": "e476b987d56873aa01eb313a0e12664f9077651cfab9e9ba28d9c5458e79cf9d",
+    "integration/unit3-fresh-fixture-setup.json": "e8164b75fcd2e5083793e54af4a58c6627c3844f2a8fe88cceda82ac641b1435",
+    "integration/unit3-progress-after-unit5-learning.json": "4c6494c2929bb2f1a06f6095f0c664a220dcd3ba4cac96e90a7cb6b1caf2e82b",
+    "integration/unit3-teacher-detail-after-unit5-learning.json": "1264687cf7eb9030e10b3a0b25cd9c3fded823d23821f614edc5caf082cf350d",
+    "integration/unit4-fresh-fixture-setup.json": "24af60a4941dd5c1b04af1c7814308ed0707e26bac62747f20b99f227196a1a2",
+    "integration/unit4-progress-after-unit5-learning.json": "c6b1b6acdff51c734284c7dd6911d3e8c821e9b12bbaf996d224dd281808bd48",
+    "integration/unit4-teacher-detail-after-unit5-learning.json": "fa1c274092aafd31ec7bfba91bc30c21a8606e3f4d3d95d7b51d31f53ffd20d6",
+    "runtime-currentness.json": "b37c9f2697e5a59c98ba92d48bf33208119930c82d5580f59ebed8d0bef23790",
+    "integration/bounded-run-summary.json": "ad547739e3b12747ccd63a893352422cc8bb4216385c607f59c6925edd2d8346",
+    "compiler-notes/independent-final-evidence-review.json": "46594174dd1226665f3add2c65c06c933b016ed40b9f903501c15cb1c59879dd",
+    "source-review/normative-alignment-v2-review.json": "b3862f11cb3fb0c65ac3aad067087529112d866217be8f2f21a25df61b2c99bd",
+    "source-review/final-adoption-targeted-review.json": "436536866f46d0733ef24fa25f28754941dbbfa40fe41a01a7477c7b61481c10",
+    "source-review/materials-source-review.json": "c84aa8def2ebcfefa77eb8b63e4e58913264300d4255418887c30bb3026e292a",
+    "source-currentness/fresh-currentness.json": "9021f4a47bff32ecbee1faacecac2cbb90a3032d0220e31a6231ae564ab7ccaf",
+    "previous-bank-currentness.json": "38eedca7da7d4c210e6d03ec7b1844b8cda1d492ef76aeae289b15d449fe7d09"
+  }
+}

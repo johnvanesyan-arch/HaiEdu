@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit5-sanitized-publication-review-v1",
+  "status": "exact packet accepted; source delivery and guarded live execution pending",
+  "clientDate": "2026-12-05",
+  "clientTimezone": "Asia/Yerevan",
+  "reviewedPreparationCommit": "70581aa7b8de89f6a7326dad4e7fa68bb1e3d749",
+  "observedMainCommit": "3a2a8e6178270fa9825d241fa3b8cc0701f49b64",
+  "acceptedManifestSha256": "eeb2c38843d8ae8efc07fc584db07b72a87a8efd2f9d5b915683a39df5a35f0a",
+  "acceptedManifestFileSha256": "b51a8d0f388c18a04d4c7729095879202ff448c1798ecdadbf96843cd55924f5",
+  "ownerAcceptanceSha256": "7ec47ad85a174cd122b2a3bfddd6aae11caf44eec474831f2966ea70f2427024",
+  "acceptedCounts": {
+    "questions": 55,
+    "startingSnapshot": 7,
+    "practice": 48,
+    "guides": 9,
+    "optionalFeedbackTeacherTemplates": 2,
+    "singleChoice": 41,
+    "typedFields": 14,
+    "editorialComponents": 9,
+    "literalMandatoryOutcomes": 3,
+    "literalAdditionalOutcomes": 3
+  },
+  "ownerDecision": "Owner stops file-transfer work, instructs Just do this, and repeats the exact publish/activate request with bounded MVP manual-review waiver and specialist review deferred.",
+  "coordination": {
+    "confirmed": true,
+    "scope": "During this Unit5 release and its final documentation record"
+  },
+  "acceptedAuthority": {
+    "specificProductionContentChangesApproved": true,
+    "specificLiveSaveAndActivateApproved": true,
+    "normalVersionSpecificApprovalsApproved": true,
+    "materialsAndLearningContractAccepted": true,
+    "modelConfigurationAccepted": true,
+    "individualManualReviewWaived": true,
+    "humanSpecialistReviewDeferred": true,
+    "sourcePublicationApproved": true,
+    "sourceMergeAfterRequiredCiApproved": true,
+    "boundedActivationRollbackRehearsalApproved": true
+  },
+  "scopeLimits": {
+    "independentHumanSmeApproved": false,
+    "recordingsDeferred": true,
+    "privateFeedbackTemplatesUnassigned": true,
+    "additionalArticleComponentsNotInitialGate": true,
+    "learnerReset": false,
+    "newSchemaRuntimeBrowserOrGradingChange": false,
+    "historicalUnit4MetadataChange": false,
+    "masteryReviewAndSchoolMarksConfigured": false
+  },
+  "freshProductionReadOnlyPreflight": {
+    "capturedAt": "2026-12-04T20:45:17.469599+00:00",
+    "earlierQuestionVersionsMatched": 171,
+    "existingActiveArmenianUnits": 4,
+    "unit5Absent": true,
+    "applicationTables": 152,
+    "learnerSessions": 37,
+    "learnerAnswers": 332,
+    "allAuthoringCatalogueArraysExactlyUnchanged": true,
+    "relevantEdgeFunctionIdentitiesMatched": 15,
+    "repositoryRuntimeFilesUnchanged": 44,
+    "typedSqlBodiesAttributesGrantsAndGuideVersionTriggerUnchanged": true,
+    "academicBaselineAndRuntimeUnchanged": true,
+    "protectedProductionPromptsKeysOrLearnerRowsExported": false
+  },
+  "currentOfficialSources": {
+    "passed": true,
+    "officialHtmlRequests": 3,
+    "htmlBytes": 289013,
+    "retainedDocxRehashes": 2,
+    "bookRehashed": true,
+    "largeSourcesRedownloaded": false,
+    "supabaseChangelogIndexRead": true
+  },
+  "localEvidence": "Reused exactly from the completed owned-local preparation; no new learner/teacher/browser/writing/audio test run. Original harness transport failure and correction remain disclosed.",
+  "offlinePublicationPreparation": {
+    "approvedFirstInsertOnlyModel": true,
+    "runtimeBindingInactive": true,
+    "compilationSha256": "eb8ebd946c1093a0b5b7ba038907d40d83386593682e8a5df283cf2415cd019f",
+    "indexedSqlFiles": 13,
+    "rollbackTwins": 9,
+    "transportQueries": 22,
+    "maximumSerializedRequestBytes": 1007893,
+    "conservativeRequestCapBytes": 1800000,
+    "providerApproximateLimitBytes": 2000000,
+    "allOriginalBytesReconstructedAndSqlPlpgsqlParsed": true,
+    "independentPayloadReviewPassed": true,
+    "independentPayloadChecks": 764,
+    "atomicTransactionsPreserved": true,
+    "normalApprovalAndActivationSqlStillRequireActualCurrentQaReceipts": true
+  },
+  "offlineTransportAdjustment": {
+    "initialAttemptStoppedBeforeAnyProductionWrite": true,
+    "initialCause": "Inherited conservative1MB request ceiling; exact configuration request measured1007891bytes.",
+    "resolution": "Only connector serialization budgets/labels changed to1.8MB in the new publication and activation adapters, below the approximately2MB provider limit. Exact SQL reconstruction, integrity guards and transaction atomicity remain unchanged.",
+    "bankModelCriteriaOrProductCodeChanged": false,
+    "originalSourceFailureAndPlanRetained": true
+  },
+  "helperSourcesSha256": {
+    "scripts/content/prepare-armenian-7-unit-05-publication.py": "122e76fcd879980982038157af25fa8f94394daf765a4e769c47eae12906279f",
+    "scripts/content/prepare-armenian-7-unit-05-activation.py": "f390f5a70772110b324b02b0f77d3be2ff00480c75176e113bba51ecd651faf6"
+  },
+  "production": {
+    "unit5Published": false,
+    "unit5WritesExecuted": false,
+    "normalApprovalsExecuted": false,
+    "activationExecuted": false,
+    "productionBrowserQa": "not run (paused by owner)",
+    "affectedProductionQa": "none"
+  },
+  "evidenceSha256": {
+    "owner-publication-acceptance.json": "2b9fbfe4414d13faadaeadb168f528b183b21e17a5d6052ee24b61c60ca23043",
+    "production-preflight.json": "f44917779c5a069eac519677f04df6de20e6f226a9e176c1d9abc5cc6af984da",
+    "current-bank-proof.json": "0e8c0f50fd3a1542b195307f9e0f7e43f4ed8c7e6eac38e0f0fabb7db43686a7",
+    "source-currentness/fresh-currentness.json": "ce14d8adc55d37886b028f389b3e57927d6cbee399552294fbe18e1eb0c7560d",
+    "production/preflight-readback.json": "02f3b2c96c1c2042c15a07d7d27ffe06835af727d19b433a19b7698d19ba0f93",
+    "production/preflight-execution-binding.json": "92444a8860e90d81f504c547dbb649b3160c2ea146be67326ed15fd4c81c32ff",
+    "production/edge-source-verification.json": "cda5f681cb7de8d30fe2212ac932e3d3cedc1d3e00ca175d79f2c5061a5c1299",
+    "production/sql-source-verification.json": "23ae4f147430f66da31c3497ec3aacbe3f45ed4563c9bf909cf54ccc676218c2",
+    "publication-plan.json": "928b4c618daa0397e4cd90e5d9fc68845e3a3aed641584098018695b4407ae6d",
+    "transport-imports/transport-review.json": "c39d49c131958aee26e028785f870bfb9d00a40ce74ba1daa116e5cb6508c378",
+    "release-review/independent-publication-review.json": "4db09eb803e922e48c051db3da889e0dc8491148bf7f8aea4c7858e4700b0771",
+    "release-review/independent-authority-receipt-review.json": "bdc494c28664eec8da5cd6a3186fdf51d98196c2375dd339c24fafa59b5fbd33",
+    "release-review/transport-first-attempt.json": "c2b0b5de5dd464beb9bf1445c60ec3a45291816363b6a947ef2cf443fb68ae01",
+    "release-review/independent-activation-source-review.json": "735dc48c993e2960e92c03f3a7e5a155e53fc655670c53557549aa3a79dc3648",
+    "release-review/independent-activation-cap-delta-review.json": "618613bdb8b95ed4167e8c481c02592e7f044ddeb8f93681a5f86572299983ae"
+  }
+}
