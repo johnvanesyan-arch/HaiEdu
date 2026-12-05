@@ -1,0 +1,3571 @@
+{
+  "schemaVersion": "haiedu-unit-preparation-manifest-v1",
+  "unit": {
+    "id": "SYNTHETIC-UNIT-NOT-REAL",
+    "subject": "fixture",
+    "grade": "fixture",
+    "title": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+    "profile": "learning_only"
+  },
+  "contract": {
+    "configuredModes": [
+      "practice"
+    ],
+    "deferred": [
+      "recordings"
+    ],
+    "unassessedOutcomes": [
+      "SYNTHETIC-O1",
+      "SYNTHETIC-O2"
+    ],
+    "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence."
+  },
+  "artifacts": {
+    "textbook": {
+      "role": "textbook",
+      "path": "textbook.json",
+      "sha256": "c70bbe66aae8f9aace64fc75b4237284615bf39a3ae05f66cae3199e52327d49"
+    },
+    "programme": {
+      "role": "programme",
+      "path": "programme.json",
+      "sha256": "3588cfa82439f25c6a8dacebebc2650e046b1d58d6339604c02c25c28bca18b5"
+    },
+    "national_framework": {
+      "role": "national_framework",
+      "path": "national_framework.json",
+      "sha256": "f761ae43791a8d85e6a188c0c2c383d38b627504a2fa8c3627cf62be1be23fbd"
+    },
+    "subject_standard": {
+      "role": "subject_standard",
+      "path": "subject_standard.json",
+      "sha256": "b0872231018913160d25150042d9068ca56e7b88f49c3dd8f2f0747af5de3030"
+    },
+    "source_currentness": {
+      "role": "source_currentness",
+      "path": "source_currentness.json",
+      "sha256": "d1682e9e7302cfc28ce912a53a1d4a4d11560118d26eb08eda9fe4fb683c222f"
+    },
+    "source_map": {
+      "role": "source_map",
+      "path": "source_map.json",
+      "sha256": "30cec8a35a071ca65ddb840697d26873b7cc52cda7d05519d106a8d0936a2c5a"
+    },
+    "configuration": {
+      "role": "configuration",
+      "path": "configuration.json",
+      "sha256": "98188111da61a7a354e0926eeb795001a24fdd82daae551c919341c925e794a4"
+    },
+    "runtime": {
+      "role": "runtime",
+      "path": "runtime.json",
+      "sha256": "54ed985fbdff738e878f0a531b6f6f605f406252b52d42b1acc9edc5f6986df9"
+    },
+    "bank_snapshot": {
+      "role": "bank_snapshot",
+      "path": "bank_snapshot.json",
+      "sha256": "2f1300762e401e3ab1d1e4eabcea3e29083efb484affc4c93047ab454f881477"
+    },
+    "local_run": {
+      "role": "local_run",
+      "path": "local_run.json",
+      "sha256": "d0b8d0ed553bc16e302ae0aed9940212a758182f2908258e9f242fea69b0dc9c"
+    },
+    "source_release": {
+      "role": "source_release",
+      "path": "source_release.json",
+      "sha256": "397f854cbfc1fa9ccbca733f20b6609f56cf0480a6164bba0b1cd1b6e27d3c4a"
+    },
+    "production": {
+      "role": "production",
+      "path": "production.json",
+      "sha256": "a6b2d27d0bae554db19bd4e0db90c649225732f240c0baec763547fe1359a66a"
+    },
+    "documentation": {
+      "role": "documentation",
+      "path": "documentation.json",
+      "sha256": "89112fb6a82718cc9b3d0e84c128405239f6ba6a5af1aefe58fc7f6803e0eefb"
+    },
+    "authority": {
+      "role": "authority",
+      "path": "authority.json",
+      "sha256": "6810afac00046bc185b5f12670b274bafc5ae5a2dad0f781378eb4da4583b6dc"
+    },
+    "review": {
+      "role": "review",
+      "path": "review.json",
+      "sha256": "8af9c0564526149be5b33d16d0aa91feb4fd6e4a7460cacd59cede40f0a58e8c"
+    },
+    "content": {
+      "role": "content",
+      "path": "content.json",
+      "sha256": "30f6c876119ff8608478eb4d743ac0267e13ac1b9af20b7248c8c801781bed9e"
+    }
+  },
+  "inventory": {
+    "questions": [
+      {
+        "id": "Q-CHOICE",
+        "version": 1,
+        "sha256": "15e709d676dc91e94b234de241a13816d8d2d5a5d9ebb1bdac7c3d5aae03656b",
+        "identityPointer": "/id",
+        "content": {
+          "artifact": "content",
+          "pointer": "/questions/0"
+        },
+        "grading": "option",
+        "requiresControls": false
+      },
+      {
+        "id": "Q-FINITE",
+        "version": 1,
+        "sha256": "63e2af64db67982d029b12e002dac505cd5d1dab9aaa0cbf5c8bed833ca0f1be",
+        "identityPointer": "/id",
+        "content": {
+          "artifact": "content",
+          "pointer": "/questions/1"
+        },
+        "grading": "finite",
+        "requiresControls": true
+      },
+      {
+        "id": "Q-FINITE",
+        "version": 2,
+        "sha256": "bd230416b8bcb241308e4db7aba84b30423389577b8b1be201b69e5682d53a05",
+        "identityPointer": "/id",
+        "content": {
+          "artifact": "content",
+          "pointer": "/questions/2"
+        },
+        "grading": "finite",
+        "requiresControls": true
+      },
+      {
+        "id": "Q-HUMAN",
+        "version": 1,
+        "sha256": "a5ec3e990035b2894d19ed3c4483e72eb676d9f43a6e7598dc793d3e686380ff",
+        "identityPointer": "/id",
+        "content": {
+          "artifact": "content",
+          "pointer": "/questions/3"
+        },
+        "grading": "human",
+        "requiresControls": false
+      },
+      {
+        "id": "Q-UNGRADED",
+        "version": 1,
+        "sha256": "c3f18f9bff18454b58fb7fa5dde195117d3ac1621b3a37c5a8dc1dc2f80e83e2",
+        "identityPointer": "/id",
+        "content": {
+          "artifact": "content",
+          "pointer": "/questions/4"
+        },
+        "grading": "ungraded",
+        "requiresControls": false
+      }
+    ],
+    "guides": [
+      {
+        "id": "G1",
+        "version": 1,
+        "sha256": "7c3c173b276c83f4a7636f37bc24da8a4ae6f6b32ec77004c3623bea9fb82d9a",
+        "identityPointer": "/id",
+        "content": {
+          "artifact": "content",
+          "pointer": "/guides/0"
+        }
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "SYNTHETIC-O1",
+        "version": 1,
+        "sha256": "2e8dd269b061728344fe353534a8336d1b79c0f1a54790392f74661c5e912638",
+        "identityPointer": "/id",
+        "content": {
+          "artifact": "content",
+          "pointer": "/outcomes/0"
+        }
+      },
+      {
+        "id": "SYNTHETIC-O2",
+        "version": 1,
+        "sha256": "f52b2ec696329666f8fa32ee193d362590a3ff627c8362edfc059f049d5163e8",
+        "identityPointer": "/id",
+        "content": {
+          "artifact": "content",
+          "pointer": "/outcomes/1"
+        }
+      }
+    ],
+    "components": [
+      {
+        "id": "C1",
+        "version": 1,
+        "sha256": "0ffbab0193707bac6546f182a6e455b6d7dafadbd9a88340fb6c42bd8b8a5536",
+        "identityPointer": "/id",
+        "content": {
+          "artifact": "content",
+          "pointer": "/components/0"
+        }
+      }
+    ],
+    "templates": [
+      {
+        "id": "T1",
+        "version": 1,
+        "sha256": "cc46b94bd39c3e5f244ae6d3fb1438644c0ccb89e0c1490b6d0410ae6c9b0b8b",
+        "identityPointer": "/id",
+        "content": {
+          "artifact": "content",
+          "pointer": "/templates/0"
+        }
+      }
+    ],
+    "texts": [
+      {
+        "id": "TXT1",
+        "version": 1,
+        "sha256": "c3f365d9e9a148b403497dae120a934a113111742d1f09c2a653096fc62363c9",
+        "identityPointer": "/id",
+        "content": {
+          "artifact": "content",
+          "pointer": "/texts/0"
+        }
+      }
+    ],
+    "controls": [
+      {
+        "id": "CTRL-1-positive",
+        "version": 1,
+        "sha256": "6a892a2296f7732ce96209a944103c06f1baf3230ff32f0f132e6933d8a9cc76",
+        "identityPointer": "/id",
+        "content": {
+          "artifact": "content",
+          "pointer": "/controls/0"
+        },
+        "questionId": "Q-FINITE",
+        "questionVersion": 1,
+        "questionSha256": "63e2af64db67982d029b12e002dac505cd5d1dab9aaa0cbf5c8bed833ca0f1be",
+        "category": "positive",
+        "expectedCorrect": true,
+        "expectedScore": 1,
+        "expectedSchemaVersion": "synthetic-answer-v1",
+        "inputContent": {
+          "artifact": "content",
+          "pointer": "/controls/0/input"
+        },
+        "inputSha256": "7dd538f11c593ab3a5e9cc6975c26d9cbecc043c5c7665680dc5b829a438f2a1",
+        "executedContent": {
+          "artifact": "content",
+          "pointer": "/controls/0/executed"
+        },
+        "executedSha256": "fe2d1f0c894254c4211933319f591e3afd7880d32ddba6eb8014b204691cbf39"
+      },
+      {
+        "id": "CTRL-1-negative",
+        "version": 1,
+        "sha256": "10f9ee5997d9c1e6ff79bab6504a3d695fa1283a54b57a32fd859bdfb9acf8bc",
+        "identityPointer": "/id",
+        "content": {
+          "artifact": "content",
+          "pointer": "/controls/1"
+        },
+        "questionId": "Q-FINITE",
+        "questionVersion": 1,
+        "questionSha256": "63e2af64db67982d029b12e002dac505cd5d1dab9aaa0cbf5c8bed833ca0f1be",
+        "category": "negative",
+        "expectedCorrect": false,
+        "expectedScore": 0,
+        "expectedSchemaVersion": "synthetic-answer-v1",
+        "inputContent": {
+          "artifact": "content",
+          "pointer": "/controls/1/input"
+        },
+        "inputSha256": "3def48e0de23105af0aab5973a5e2a1eb3d86886f556c58f1020ac9ccdbd0911",
+        "executedContent": {
+          "artifact": "content",
+          "pointer": "/controls/1/executed"
+        },
+        "executedSha256": "262665b548694ee59617652af36d18f537b0eff465999c95bb4b5004525bee6c"
+      },
+      {
+        "id": "CTRL-2-positive",
+        "version": 1,
+        "sha256": "0ef662f0b245259f691a6f10bd217e17eff96f823c29309e5fb710318aad9ee9",
+        "identityPointer": "/id",
+        "content": {
+          "artifact": "content",
+          "pointer": "/controls/2"
+        },
+        "questionId": "Q-FINITE",
+        "questionVersion": 2,
+        "questionSha256": "bd230416b8bcb241308e4db7aba84b30423389577b8b1be201b69e5682d53a05",
+        "category": "positive",
+        "expectedCorrect": true,
+        "expectedScore": 1,
+        "expectedSchemaVersion": "synthetic-answer-v1",
+        "inputContent": {
+          "artifact": "content",
+          "pointer": "/controls/2/input"
+        },
+        "inputSha256": "57a004a5ef28ab2ee687b90172d96dcacb2c3391d171b7757d8a77226204d6e7",
+        "executedContent": {
+          "artifact": "content",
+          "pointer": "/controls/2/executed"
+        },
+        "executedSha256": "b67672c44f5db266d56229eb8519420e522551ab69b14645bf244b7711527ef1"
+      },
+      {
+        "id": "CTRL-2-negative",
+        "version": 1,
+        "sha256": "616d226a8ccac25a873c19565ead3a7ee98a985ee81c6421ba5ee6b1c0d5f44a",
+        "identityPointer": "/id",
+        "content": {
+          "artifact": "content",
+          "pointer": "/controls/3"
+        },
+        "questionId": "Q-FINITE",
+        "questionVersion": 2,
+        "questionSha256": "bd230416b8bcb241308e4db7aba84b30423389577b8b1be201b69e5682d53a05",
+        "category": "negative",
+        "expectedCorrect": false,
+        "expectedScore": 0,
+        "expectedSchemaVersion": "synthetic-answer-v1",
+        "inputContent": {
+          "artifact": "content",
+          "pointer": "/controls/3/input"
+        },
+        "inputSha256": "3def48e0de23105af0aab5973a5e2a1eb3d86886f556c58f1020ac9ccdbd0911",
+        "executedContent": {
+          "artifact": "content",
+          "pointer": "/controls/3/executed"
+        },
+        "executedSha256": "262665b548694ee59617652af36d18f537b0eff465999c95bb4b5004525bee6c"
+      }
+    ]
+  },
+  "inventoryBindings": {
+    "questions": {
+      "artifact": "content",
+      "pointer": "/questions",
+      "idPointer": "/id",
+      "versionPointer": "/version"
+    },
+    "guides": {
+      "artifact": "content",
+      "pointer": "/guides",
+      "idPointer": "/id",
+      "versionPointer": "/version"
+    },
+    "outcomes": {
+      "artifact": "content",
+      "pointer": "/outcomes",
+      "idPointer": "/id",
+      "versionPointer": "/version"
+    },
+    "components": {
+      "artifact": "content",
+      "pointer": "/components",
+      "idPointer": "/id",
+      "versionPointer": "/version"
+    },
+    "templates": {
+      "artifact": "content",
+      "pointer": "/templates",
+      "idPointer": "/id",
+      "versionPointer": "/version"
+    },
+    "texts": {
+      "artifact": "content",
+      "pointer": "/texts",
+      "idPointer": "/id",
+      "versionPointer": "/version"
+    },
+    "controls": {
+      "artifact": "content",
+      "pointer": "/controls",
+      "idPointer": "/id",
+      "versionPointer": "/version"
+    }
+  },
+  "gates": {
+    "S01": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc"
+      },
+      "covers": {},
+      "checks": {
+        "current_status": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S01/current_status",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S01",
+              "check": "current_status",
+              "observed": "Fictional fixed observation for current_status"
+            }
+          }
+        ],
+        "owner_request": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S01/owner_request",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S01",
+              "check": "owner_request",
+              "observed": "Fictional fixed observation for owner_request"
+            }
+          }
+        ],
+        "core_or_extension": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S01/core_or_extension",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S01",
+              "check": "core_or_extension",
+              "observed": "Fictional fixed observation for core_or_extension"
+            }
+          }
+        ],
+        "no_implicit_release": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S01/no_implicit_release",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S01",
+              "check": "no_implicit_release",
+              "observed": "Fictional fixed observation for no_implicit_release"
+            }
+          }
+        ]
+      }
+    },
+    "S02": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674"
+      },
+      "covers": {},
+      "checks": {
+        "edition_and_hash": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S02/edition_and_hash",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S02",
+              "check": "edition_and_hash",
+              "observed": "Fictional fixed observation for edition_and_hash"
+            }
+          }
+        ],
+        "full_span_read": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S02/full_span_read",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S02",
+              "check": "full_span_read",
+              "observed": "Fictional fixed observation for full_span_read"
+            }
+          }
+        ],
+        "critical_visual_pages": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S02/critical_visual_pages",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S02",
+              "check": "critical_visual_pages",
+              "observed": "Fictional fixed observation for critical_visual_pages"
+            }
+          }
+        ],
+        "source_locators": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S02/source_locators",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S02",
+              "check": "source_locators",
+              "observed": "Fictional fixed observation for source_locators"
+            }
+          }
+        ]
+      }
+    },
+    "S03": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674"
+      },
+      "covers": {},
+      "checks": {
+        "official_version": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S03/official_version",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S03",
+              "check": "official_version",
+              "observed": "Fictional fixed observation for official_version"
+            }
+          }
+        ],
+        "annex_verified": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S03/annex_verified",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S03",
+              "check": "annex_verified",
+              "observed": "Fictional fixed observation for annex_verified"
+            }
+          }
+        ],
+        "correct_grade_theme": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S03/correct_grade_theme",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S03",
+              "check": "correct_grade_theme",
+              "observed": "Fictional fixed observation for correct_grade_theme"
+            }
+          }
+        ],
+        "currentness_or_qualified_reuse": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S03/currentness_or_qualified_reuse",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S03",
+              "check": "currentness_or_qualified_reuse",
+              "observed": "Fictional fixed observation for currentness_or_qualified_reuse"
+            }
+          }
+        ]
+      }
+    },
+    "S04": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674"
+      },
+      "covers": {},
+      "checks": {
+        "national_version": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S04/national_version",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S04",
+              "check": "national_version",
+              "observed": "Fictional fixed observation for national_version"
+            }
+          }
+        ],
+        "subject_standard_version": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S04/subject_standard_version",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S04",
+              "check": "subject_standard_version",
+              "observed": "Fictional fixed observation for subject_standard_version"
+            }
+          }
+        ],
+        "legal_locators": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S04/legal_locators",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S04",
+              "check": "legal_locators",
+              "observed": "Fictional fixed observation for legal_locators"
+            }
+          }
+        ],
+        "conflicts_resolved_or_recorded": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S04/conflicts_resolved_or_recorded",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S04",
+              "check": "conflicts_resolved_or_recorded",
+              "observed": "Fictional fixed observation for conflicts_resolved_or_recorded"
+            }
+          }
+        ]
+      }
+    },
+    "S05": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674",
+        "outcomes": "f05ae3141574c8c9bf71e1192d83a6c96c27dddc1d44ec0eeef46f9fc2f3454d"
+      },
+      "covers": {
+        "outcomes:SYNTHETIC-O1@1": "63250b619dcb54e5a4c6f0a65b2b6709e25cc7a4018b7b5b3c018726e63c181a",
+        "outcomes:SYNTHETIC-O2@1": "3fb3079b4ea0201fa6735497c11377639425216f6a9e8f66e42f52337ed10148"
+      },
+      "checks": {
+        "literal_codes_preserved": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S05/literal_codes_preserved",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S05",
+              "check": "literal_codes_preserved",
+              "observed": "Fictional fixed observation for literal_codes_preserved"
+            }
+          }
+        ],
+        "mandatory_additional_distinguished": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S05/mandatory_additional_distinguished",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S05",
+              "check": "mandatory_additional_distinguished",
+              "observed": "Fictional fixed observation for mandatory_additional_distinguished"
+            }
+          }
+        ],
+        "per_outcome_national_links": [
+          {
+            "artifact": "content",
+            "pointer": "/outcomes",
+            "op": "outcome_links",
+            "versionPointer": "/version"
+          }
+        ],
+        "per_outcome_subject_links": [
+          {
+            "artifact": "content",
+            "pointer": "/outcomes",
+            "op": "outcome_links",
+            "versionPointer": "/version"
+          }
+        ],
+        "editorial_partial_limits": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S05/editorial_partial_limits",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S05",
+              "check": "editorial_partial_limits",
+              "observed": "Fictional fixed observation for editorial_partial_limits"
+            }
+          }
+        ]
+      }
+    },
+    "S06": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674"
+      },
+      "covers": {},
+      "checks": {
+        "errata_corroboration": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S06/errata_corroboration",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S06",
+              "check": "errata_corroboration",
+              "observed": "Fictional fixed observation for errata_corroboration"
+            }
+          }
+        ],
+        "explicit_assumptions": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S06/explicit_assumptions",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S06",
+              "check": "explicit_assumptions",
+              "observed": "Fictional fixed observation for explicit_assumptions"
+            }
+          }
+        ],
+        "missing_qr_limits": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S06/missing_qr_limits",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S06",
+              "check": "missing_qr_limits",
+              "observed": "Fictional fixed observation for missing_qr_limits"
+            }
+          }
+        ],
+        "no_invented_sources": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/S06/no_invented_sources",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "S06",
+              "check": "no_invented_sources",
+              "observed": "Fictional fixed observation for no_invented_sources"
+            }
+          }
+        ]
+      }
+    },
+    "D01": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674",
+        "outcomes": "f05ae3141574c8c9bf71e1192d83a6c96c27dddc1d44ec0eeef46f9fc2f3454d",
+        "configuration": "31487daca0ac419faa32b00917bf3d4c404660686a152c7be8c274864968fc93"
+      },
+      "covers": {
+        "outcomes:SYNTHETIC-O1@1": "63250b619dcb54e5a4c6f0a65b2b6709e25cc7a4018b7b5b3c018726e63c181a",
+        "outcomes:SYNTHETIC-O2@1": "3fb3079b4ea0201fa6735497c11377639425216f6a9e8f66e42f52337ed10148",
+        "components:C1@1": "d06c9f9dbe52ece4a6dc4f1120f5a4162ac1adb53af46796d0994a08ab2c4ba5"
+      },
+      "checks": {
+        "all_mandatory_scope": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D01/all_mandatory_scope",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D01",
+              "check": "all_mandatory_scope",
+              "observed": "Fictional fixed observation for all_mandatory_scope"
+            }
+          }
+        ],
+        "traced_components": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D01/traced_components",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D01",
+              "check": "traced_components",
+              "observed": "Fictional fixed observation for traced_components"
+            }
+          }
+        ],
+        "partial_automatic_coverage": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D01/partial_automatic_coverage",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D01",
+              "check": "partial_automatic_coverage",
+              "observed": "Fictional fixed observation for partial_automatic_coverage"
+            }
+          }
+        ],
+        "unassessed_outcomes_visible": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D01/unassessed_outcomes_visible",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D01",
+              "check": "unassessed_outcomes_visible",
+              "observed": "Fictional fixed observation for unassessed_outcomes_visible"
+            }
+          }
+        ]
+      }
+    },
+    "D02": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "configuration": "31487daca0ac419faa32b00917bf3d4c404660686a152c7be8c274864968fc93",
+        "runtime": "4004dd6228d5f47d11c04c0e0139b6efeb5401bf08c0d393bd779fa4f8fcd162"
+      },
+      "covers": {
+        "components:C1@1": "d06c9f9dbe52ece4a6dc4f1120f5a4162ac1adb53af46796d0994a08ab2c4ba5"
+      },
+      "checks": {
+        "real_response_contracts": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D02/real_response_contracts",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D02",
+              "check": "real_response_contracts",
+              "observed": "Fictional fixed observation for real_response_contracts"
+            }
+          }
+        ],
+        "normalization_limits": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D02/normalization_limits",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D02",
+              "check": "normalization_limits",
+              "observed": "Fictional fixed observation for normalization_limits"
+            }
+          }
+        ],
+        "no_unsupported_autograding": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D02/no_unsupported_autograding",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D02",
+              "check": "no_unsupported_autograding",
+              "observed": "Fictional fixed observation for no_unsupported_autograding"
+            }
+          }
+        ],
+        "no_subject_core_coupling": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D02/no_subject_core_coupling",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D02",
+              "check": "no_subject_core_coupling",
+              "observed": "Fictional fixed observation for no_subject_core_coupling"
+            }
+          }
+        ]
+      }
+    },
+    "D03": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674",
+        "outcomes": "f05ae3141574c8c9bf71e1192d83a6c96c27dddc1d44ec0eeef46f9fc2f3454d",
+        "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff"
+      },
+      "covers": {
+        "components:C1@1": "d06c9f9dbe52ece4a6dc4f1120f5a4162ac1adb53af46796d0994a08ab2c4ba5",
+        "guides:G1@1": "0b8c27ea9b1387882d25420c237adbb1a59add23c2073aff1be1d4b65f363942"
+      },
+      "checks": {
+        "all_taught_content": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D03/all_taught_content",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D03",
+              "check": "all_taught_content",
+              "observed": "Fictional fixed observation for all_taught_content"
+            }
+          }
+        ],
+        "worked_examples": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D03/worked_examples",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D03",
+              "check": "worked_examples",
+              "observed": "Fictional fixed observation for worked_examples"
+            }
+          }
+        ],
+        "practice_support": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D03/practice_support",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D03",
+              "check": "practice_support",
+              "observed": "Fictional fixed observation for practice_support"
+            }
+          }
+        ],
+        "age_and_workload": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D03/age_and_workload",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D03",
+              "check": "age_and_workload",
+              "observed": "Fictional fixed observation for age_and_workload"
+            }
+          }
+        ],
+        "deferred_recordings_explicit": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D03/deferred_recordings_explicit",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D03",
+              "check": "deferred_recordings_explicit",
+              "observed": "Fictional fixed observation for deferred_recordings_explicit"
+            }
+          }
+        ]
+      }
+    },
+    "D04": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "configuration": "31487daca0ac419faa32b00917bf3d4c404660686a152c7be8c274864968fc93",
+        "outcomes": "f05ae3141574c8c9bf71e1192d83a6c96c27dddc1d44ec0eeef46f9fc2f3454d",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d"
+      },
+      "covers": {
+        "components:C1@1": "d06c9f9dbe52ece4a6dc4f1120f5a4162ac1adb53af46796d0994a08ab2c4ba5",
+        "questions:Q-CHOICE@1": "4a9fb787a8a331903a33fbfbc1fc49ebe30f923d5fb3caa3b54a0ef2854b21cc",
+        "questions:Q-FINITE@1": "b1f8fa1c28dd99166f56c6cf0e17dd57201dbfd0da1da0f5b264cdf369179f94",
+        "questions:Q-FINITE@2": "44bfa702d5ebe0471b2e507e404ef8b165f86e940aefecc8c858b5aca3a1a1fc",
+        "questions:Q-HUMAN@1": "59900b96184e3bab8fab3acab0a5355f0eb8ddf9b3e1959b9ad6cb0a28b6ea16",
+        "questions:Q-UNGRADED@1": "09be755024f291841080b7b997a06428c652f813d0aff60e4c47bdf4a684b2ce"
+      },
+      "checks": {
+        "mode_bindings": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D04/mode_bindings",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D04",
+              "check": "mode_bindings",
+              "observed": "Fictional fixed observation for mode_bindings"
+            }
+          }
+        ],
+        "unlock_rule": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D04/unlock_rule",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D04",
+              "check": "unlock_rule",
+              "observed": "Fictional fixed observation for unlock_rule"
+            }
+          }
+        ],
+        "noninitial_components": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D04/noninitial_components",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D04",
+              "check": "noninitial_components",
+              "observed": "Fictional fixed observation for noninitial_components"
+            }
+          }
+        ],
+        "session_size_and_recovery": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D04/session_size_and_recovery",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D04",
+              "check": "session_size_and_recovery",
+              "observed": "Fictional fixed observation for session_size_and_recovery"
+            }
+          }
+        ],
+        "assessment_or_learning_only_boundary": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/D04/assessment_or_learning_only_boundary",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "D04",
+              "check": "assessment_or_learning_only_boundary",
+              "observed": "Fictional fixed observation for assessment_or_learning_only_boundary"
+            }
+          }
+        ]
+      }
+    },
+    "A01": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674",
+        "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff"
+      },
+      "covers": {
+        "guides:G1@1": "0b8c27ea9b1387882d25420c237adbb1a59add23c2073aff1be1d4b65f363942"
+      },
+      "checks": {
+        "source_fidelity": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A01/source_fidelity",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A01",
+              "check": "source_fidelity",
+              "observed": "Fictional fixed observation for source_fidelity"
+            }
+          }
+        ],
+        "explanations_and_examples": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A01/explanations_and_examples",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A01",
+              "check": "explanations_and_examples",
+              "observed": "Fictional fixed observation for explanations_and_examples"
+            }
+          }
+        ],
+        "independent_of_test_keys": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A01/independent_of_test_keys",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A01",
+              "check": "independent_of_test_keys",
+              "observed": "Fictional fixed observation for independent_of_test_keys"
+            }
+          }
+        ],
+        "complete_order_and_links": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A01/complete_order_and_links",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A01",
+              "check": "complete_order_and_links",
+              "observed": "Fictional fixed observation for complete_order_and_links"
+            }
+          }
+        ]
+      }
+    },
+    "A02": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d"
+      },
+      "covers": {
+        "questions:Q-CHOICE@1": "4a9fb787a8a331903a33fbfbc1fc49ebe30f923d5fb3caa3b54a0ef2854b21cc",
+        "questions:Q-FINITE@1": "b1f8fa1c28dd99166f56c6cf0e17dd57201dbfd0da1da0f5b264cdf369179f94",
+        "questions:Q-FINITE@2": "44bfa702d5ebe0471b2e507e404ef8b165f86e940aefecc8c858b5aca3a1a1fc",
+        "questions:Q-HUMAN@1": "59900b96184e3bab8fab3acab0a5355f0eb8ddf9b3e1959b9ad6cb0a28b6ea16",
+        "questions:Q-UNGRADED@1": "09be755024f291841080b7b997a06428c652f813d0aff60e4c47bdf4a684b2ce"
+      },
+      "checks": {
+        "source_and_outcome": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A02/source_and_outcome",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A02",
+              "check": "source_and_outcome",
+              "observed": "Fictional fixed observation for source_and_outcome"
+            }
+          }
+        ],
+        "unambiguous_demand": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A02/unambiguous_demand",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A02",
+              "check": "unambiguous_demand",
+              "observed": "Fictional fixed observation for unambiguous_demand"
+            }
+          }
+        ],
+        "valid_keys": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A02/valid_keys",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A02",
+              "check": "valid_keys",
+              "observed": "Fictional fixed observation for valid_keys"
+            }
+          }
+        ],
+        "plausible_distractors_and_feedback": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A02/plausible_distractors_and_feedback",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A02",
+              "check": "plausible_distractors_and_feedback",
+              "observed": "Fictional fixed observation for plausible_distractors_and_feedback"
+            }
+          }
+        ],
+        "help_and_response_shape": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A02/help_and_response_shape",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A02",
+              "check": "help_and_response_shape",
+              "observed": "Fictional fixed observation for help_and_response_shape"
+            }
+          }
+        ]
+      }
+    },
+    "A03": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence. Condition: supplementary",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674",
+        "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff"
+      },
+      "covers": {
+        "templates:T1@1": "6d39219033a17dd8782dcf0702910a7209b36173203d7058991bb3a8e1000f6b",
+        "texts:TXT1@1": "162dea9f4b558e11b9f7022c1be969052b939e15170341ca0df5a6310032203d"
+      },
+      "checks": {
+        "sourced_or_original_texts": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A03/sourced_or_original_texts",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A03",
+              "check": "sourced_or_original_texts",
+              "observed": "Fictional fixed observation for sourced_or_original_texts"
+            }
+          }
+        ],
+        "reviewed_templates": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A03/reviewed_templates",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A03",
+              "check": "reviewed_templates",
+              "observed": "Fictional fixed observation for reviewed_templates"
+            }
+          }
+        ],
+        "feedback_scope": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A03/feedback_scope",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A03",
+              "check": "feedback_scope",
+              "observed": "Fictional fixed observation for feedback_scope"
+            }
+          }
+        ],
+        "no_unapproved_recipients": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A03/no_unapproved_recipients",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A03",
+              "check": "no_unapproved_recipients",
+              "observed": "Fictional fixed observation for no_unapproved_recipients"
+            }
+          }
+        ]
+      }
+    },
+    "A04": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d",
+        "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff"
+      },
+      "covers": {
+        "questions:Q-CHOICE@1": "4a9fb787a8a331903a33fbfbc1fc49ebe30f923d5fb3caa3b54a0ef2854b21cc",
+        "questions:Q-FINITE@1": "b1f8fa1c28dd99166f56c6cf0e17dd57201dbfd0da1da0f5b264cdf369179f94",
+        "questions:Q-FINITE@2": "44bfa702d5ebe0471b2e507e404ef8b165f86e940aefecc8c858b5aca3a1a1fc",
+        "questions:Q-HUMAN@1": "59900b96184e3bab8fab3acab0a5355f0eb8ddf9b3e1959b9ad6cb0a28b6ea16",
+        "questions:Q-UNGRADED@1": "09be755024f291841080b7b997a06428c652f813d0aff60e4c47bdf4a684b2ce",
+        "guides:G1@1": "0b8c27ea9b1387882d25420c237adbb1a59add23c2073aff1be1d4b65f363942"
+      },
+      "checks": {
+        "illustration_or_no_image_rationale": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A04/illustration_or_no_image_rationale",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A04",
+              "check": "illustration_or_no_image_rationale",
+              "observed": "Fictional fixed observation for illustration_or_no_image_rationale"
+            }
+          }
+        ],
+        "accurate_labels_units": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A04/accurate_labels_units",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A04",
+              "check": "accurate_labels_units",
+              "observed": "Fictional fixed observation for accurate_labels_units"
+            }
+          }
+        ],
+        "accessible_equivalent": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A04/accessible_equivalent",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A04",
+              "check": "accessible_equivalent",
+              "observed": "Fictional fixed observation for accessible_equivalent"
+            }
+          }
+        ],
+        "no_protected_answer_leakage": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/A04/no_protected_answer_leakage",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "A04",
+              "check": "no_protected_answer_leakage",
+              "observed": "Fictional fixed observation for no_protected_answer_leakage"
+            }
+          }
+        ]
+      }
+    },
+    "R01": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d",
+        "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff"
+      },
+      "covers": {
+        "questions:Q-CHOICE@1": "4a9fb787a8a331903a33fbfbc1fc49ebe30f923d5fb3caa3b54a0ef2854b21cc",
+        "questions:Q-FINITE@1": "b1f8fa1c28dd99166f56c6cf0e17dd57201dbfd0da1da0f5b264cdf369179f94",
+        "questions:Q-FINITE@2": "44bfa702d5ebe0471b2e507e404ef8b165f86e940aefecc8c858b5aca3a1a1fc",
+        "questions:Q-HUMAN@1": "59900b96184e3bab8fab3acab0a5355f0eb8ddf9b3e1959b9ad6cb0a28b6ea16",
+        "questions:Q-UNGRADED@1": "09be755024f291841080b7b997a06428c652f813d0aff60e4c47bdf4a684b2ce",
+        "guides:G1@1": "0b8c27ea9b1387882d25420c237adbb1a59add23c2073aff1be1d4b65f363942",
+        "templates:T1@1": "6d39219033a17dd8782dcf0702910a7209b36173203d7058991bb3a8e1000f6b",
+        "texts:TXT1@1": "162dea9f4b558e11b9f7022c1be969052b939e15170341ca0df5a6310032203d"
+      },
+      "checks": {
+        "every_asset_reviewed": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R01/every_asset_reviewed",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R01",
+              "check": "every_asset_reviewed",
+              "observed": "Fictional fixed observation for every_asset_reviewed"
+            }
+          }
+        ],
+        "independent_solution_check": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R01/independent_solution_check",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R01",
+              "check": "independent_solution_check",
+              "observed": "Fictional fixed observation for independent_solution_check"
+            }
+          }
+        ],
+        "assumptions_and_exceptions": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R01/assumptions_and_exceptions",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R01",
+              "check": "assumptions_and_exceptions",
+              "observed": "Fictional fixed observation for assumptions_and_exceptions"
+            }
+          }
+        ],
+        "corrections_reversioned": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R01/corrections_reversioned",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R01",
+              "check": "corrections_reversioned",
+              "observed": "Fictional fixed observation for corrections_reversioned"
+            }
+          }
+        ]
+      },
+      "reviewer": {
+        "kind": "automated",
+        "identity": "synthetic fixture generator",
+        "method": "Fictional deterministic fixture construction; no SME review",
+        "keyAccess": "visible",
+        "limitations": [
+          "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+          "No real judgments"
+        ]
+      }
+    },
+    "R02": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d",
+        "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff"
+      },
+      "covers": {
+        "questions:Q-CHOICE@1": "4a9fb787a8a331903a33fbfbc1fc49ebe30f923d5fb3caa3b54a0ef2854b21cc",
+        "questions:Q-FINITE@1": "b1f8fa1c28dd99166f56c6cf0e17dd57201dbfd0da1da0f5b264cdf369179f94",
+        "questions:Q-FINITE@2": "44bfa702d5ebe0471b2e507e404ef8b165f86e940aefecc8c858b5aca3a1a1fc",
+        "questions:Q-HUMAN@1": "59900b96184e3bab8fab3acab0a5355f0eb8ddf9b3e1959b9ad6cb0a28b6ea16",
+        "questions:Q-UNGRADED@1": "09be755024f291841080b7b997a06428c652f813d0aff60e4c47bdf4a684b2ce",
+        "guides:G1@1": "0b8c27ea9b1387882d25420c237adbb1a59add23c2073aff1be1d4b65f363942",
+        "templates:T1@1": "6d39219033a17dd8782dcf0702910a7209b36173203d7058991bb3a8e1000f6b",
+        "texts:TXT1@1": "162dea9f4b558e11b9f7022c1be969052b939e15170341ca0df5a6310032203d"
+      },
+      "checks": {
+        "every_asset_reviewed": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R02/every_asset_reviewed",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R02",
+              "check": "every_asset_reviewed",
+              "observed": "Fictional fixed observation for every_asset_reviewed"
+            }
+          }
+        ],
+        "natural_age_appropriate": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R02/natural_age_appropriate",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R02",
+              "check": "natural_age_appropriate",
+              "observed": "Fictional fixed observation for natural_age_appropriate"
+            }
+          }
+        ],
+        "terminology_and_mixed_script": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R02/terminology_and_mixed_script",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R02",
+              "check": "terminology_and_mixed_script",
+              "observed": "Fictional fixed observation for terminology_and_mixed_script"
+            }
+          }
+        ],
+        "directions_options_feedback": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R02/directions_options_feedback",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R02",
+              "check": "directions_options_feedback",
+              "observed": "Fictional fixed observation for directions_options_feedback"
+            }
+          }
+        ]
+      },
+      "reviewer": {
+        "kind": "automated",
+        "identity": "synthetic fixture generator",
+        "method": "Fictional deterministic fixture construction; no SME review",
+        "keyAccess": "visible",
+        "limitations": [
+          "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+          "No real judgments"
+        ]
+      }
+    },
+    "R03": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674",
+        "bank": "7a2031e03b3122a41902b7165bd9cbbbcbae533f06fdbe4ab50fb136cb2df0ff",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d"
+      },
+      "covers": {
+        "questions:Q-CHOICE@1": "4a9fb787a8a331903a33fbfbc1fc49ebe30f923d5fb3caa3b54a0ef2854b21cc",
+        "questions:Q-FINITE@1": "b1f8fa1c28dd99166f56c6cf0e17dd57201dbfd0da1da0f5b264cdf369179f94",
+        "questions:Q-FINITE@2": "44bfa702d5ebe0471b2e507e404ef8b165f86e940aefecc8c858b5aca3a1a1fc",
+        "questions:Q-HUMAN@1": "59900b96184e3bab8fab3acab0a5355f0eb8ddf9b3e1959b9ad6cb0a28b6ea16",
+        "questions:Q-UNGRADED@1": "09be755024f291841080b7b997a06428c652f813d0aff60e4c47bdf4a684b2ce"
+      },
+      "checks": {
+        "draft_reviewed_retired_history": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R03/draft_reviewed_retired_history",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R03",
+              "check": "draft_reviewed_retired_history",
+              "observed": "Fictional fixed observation for draft_reviewed_retired_history"
+            }
+          }
+        ],
+        "related_equivalent_skills": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R03/related_equivalent_skills",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R03",
+              "check": "related_equivalent_skills",
+              "observed": "Fictional fixed observation for related_equivalent_skills"
+            }
+          }
+        ],
+        "all_purposes_and_releases": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R03/all_purposes_and_releases",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R03",
+              "check": "all_purposes_and_releases",
+              "observed": "Fictional fixed observation for all_purposes_and_releases"
+            }
+          }
+        ],
+        "current_inventory_guard": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R03/current_inventory_guard",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R03",
+              "check": "current_inventory_guard",
+              "observed": "Fictional fixed observation for current_inventory_guard"
+            }
+          }
+        ],
+        "protected_access_or_blocker": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R03/protected_access_or_blocker",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R03",
+              "check": "protected_access_or_blocker",
+              "observed": "Fictional fixed observation for protected_access_or_blocker"
+            }
+          }
+        ]
+      }
+    },
+    "R04": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674",
+        "bank": "7a2031e03b3122a41902b7165bd9cbbbcbae533f06fdbe4ab50fb136cb2df0ff",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d"
+      },
+      "covers": {
+        "questions:Q-CHOICE@1": "4a9fb787a8a331903a33fbfbc1fc49ebe30f923d5fb3caa3b54a0ef2854b21cc",
+        "questions:Q-FINITE@1": "b1f8fa1c28dd99166f56c6cf0e17dd57201dbfd0da1da0f5b264cdf369179f94",
+        "questions:Q-FINITE@2": "44bfa702d5ebe0471b2e507e404ef8b165f86e940aefecc8c858b5aca3a1a1fc",
+        "questions:Q-HUMAN@1": "59900b96184e3bab8fab3acab0a5355f0eb8ddf9b3e1959b9ad6cb0a28b6ea16",
+        "questions:Q-UNGRADED@1": "09be755024f291841080b7b997a06428c652f813d0aff60e4c47bdf4a684b2ce"
+      },
+      "checks": {
+        "scenario_solution_inference": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R04/scenario_solution_inference",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R04",
+              "check": "scenario_solution_inference",
+              "observed": "Fictional fixed observation for scenario_solution_inference"
+            }
+          }
+        ],
+        "nearest_matches": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R04/nearest_matches",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R04",
+              "check": "nearest_matches",
+              "observed": "Fictional fixed observation for nearest_matches"
+            }
+          }
+        ],
+        "meaningful_disposition": [
+          {
+            "artifact": "local_run",
+            "pointer": "/SemanticDispositions",
+            "op": "semantic_dispositions"
+          }
+        ],
+        "variants_not_new_reasoning": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R04/variants_not_new_reasoning",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R04",
+              "check": "variants_not_new_reasoning",
+              "observed": "Fictional fixed observation for variants_not_new_reasoning"
+            }
+          }
+        ],
+        "defensible_shortfall_no_padding": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R04/defensible_shortfall_no_padding",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R04",
+              "check": "defensible_shortfall_no_padding",
+              "observed": "Fictional fixed observation for defensible_shortfall_no_padding"
+            }
+          }
+        ]
+      },
+      "reviewer": {
+        "kind": "automated",
+        "identity": "synthetic fixture generator",
+        "method": "Fictional deterministic fixture construction; no SME review",
+        "keyAccess": "visible",
+        "limitations": [
+          "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+          "No real judgments"
+        ]
+      }
+    },
+    "R05": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "configuration": "31487daca0ac419faa32b00917bf3d4c404660686a152c7be8c274864968fc93",
+        "bank": "7a2031e03b3122a41902b7165bd9cbbbcbae533f06fdbe4ab50fb136cb2df0ff",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d"
+      },
+      "covers": {
+        "questions:Q-CHOICE@1": "4a9fb787a8a331903a33fbfbc1fc49ebe30f923d5fb3caa3b54a0ef2854b21cc",
+        "questions:Q-FINITE@1": "b1f8fa1c28dd99166f56c6cf0e17dd57201dbfd0da1da0f5b264cdf369179f94",
+        "questions:Q-FINITE@2": "44bfa702d5ebe0471b2e507e404ef8b165f86e940aefecc8c858b5aca3a1a1fc",
+        "questions:Q-HUMAN@1": "59900b96184e3bab8fab3acab0a5355f0eb8ddf9b3e1959b9ad6cb0a28b6ea16",
+        "questions:Q-UNGRADED@1": "09be755024f291841080b7b997a06428c652f813d0aff60e4c47bdf4a684b2ce"
+      },
+      "checks": {
+        "pool_and_form_separation": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R05/pool_and_form_separation",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R05",
+              "check": "pool_and_form_separation",
+              "observed": "Fictional fixed observation for pool_and_form_separation"
+            }
+          }
+        ],
+        "exposure_and_equivalence": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R05/exposure_and_equivalence",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R05",
+              "check": "exposure_and_equivalence",
+              "observed": "Fictional fixed observation for exposure_and_equivalence"
+            }
+          }
+        ],
+        "familiar_vs_unseen_honesty": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R05/familiar_vs_unseen_honesty",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R05",
+              "check": "familiar_vs_unseen_honesty",
+              "observed": "Fictional fixed observation for familiar_vs_unseen_honesty"
+            }
+          }
+        ],
+        "protected_details_private": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R05/protected_details_private",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R05",
+              "check": "protected_details_private",
+              "observed": "Fictional fixed observation for protected_details_private"
+            }
+          }
+        ]
+      }
+    },
+    "R06": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d",
+        "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff"
+      },
+      "covers": {
+        "questions:Q-CHOICE@1": "4a9fb787a8a331903a33fbfbc1fc49ebe30f923d5fb3caa3b54a0ef2854b21cc",
+        "questions:Q-FINITE@1": "b1f8fa1c28dd99166f56c6cf0e17dd57201dbfd0da1da0f5b264cdf369179f94",
+        "questions:Q-FINITE@2": "44bfa702d5ebe0471b2e507e404ef8b165f86e940aefecc8c858b5aca3a1a1fc",
+        "questions:Q-HUMAN@1": "59900b96184e3bab8fab3acab0a5355f0eb8ddf9b3e1959b9ad6cb0a28b6ea16",
+        "questions:Q-UNGRADED@1": "09be755024f291841080b7b997a06428c652f813d0aff60e4c47bdf4a684b2ce",
+        "guides:G1@1": "0b8c27ea9b1387882d25420c237adbb1a59add23c2073aff1be1d4b65f363942",
+        "templates:T1@1": "6d39219033a17dd8782dcf0702910a7209b36173203d7058991bb3a8e1000f6b",
+        "texts:TXT1@1": "162dea9f4b558e11b9f7022c1be969052b939e15170341ca0df5a6310032203d"
+      },
+      "checks": {
+        "author_reviewer_provenance": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R06/author_reviewer_provenance",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R06",
+              "check": "author_reviewer_provenance",
+              "observed": "Fictional fixed observation for author_reviewer_provenance"
+            }
+          }
+        ],
+        "key_visibility_and_blind_subset": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R06/key_visibility_and_blind_subset",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R06",
+              "check": "key_visibility_and_blind_subset",
+              "observed": "Fictional fixed observation for key_visibility_and_blind_subset"
+            }
+          }
+        ],
+        "automation_not_human_sme": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R06/automation_not_human_sme",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R06",
+              "check": "automation_not_human_sme",
+              "observed": "Fictional fixed observation for automation_not_human_sme"
+            }
+          }
+        ],
+        "limitations_retained": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/R06/limitations_retained",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "R06",
+              "check": "limitations_retained",
+              "observed": "Fictional fixed observation for limitations_retained"
+            }
+          }
+        ]
+      },
+      "reviewer": {
+        "kind": "automated",
+        "identity": "synthetic fixture generator",
+        "method": "Fictional deterministic fixture construction; no SME review",
+        "keyAccess": "visible",
+        "limitations": [
+          "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+          "No real judgments"
+        ]
+      }
+    },
+    "I01": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674",
+        "outcomes": "f05ae3141574c8c9bf71e1192d83a6c96c27dddc1d44ec0eeef46f9fc2f3454d",
+        "configuration": "31487daca0ac419faa32b00917bf3d4c404660686a152c7be8c274864968fc93",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d",
+        "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff",
+        "runtime": "4004dd6228d5f47d11c04c0e0139b6efeb5401bf08c0d393bd779fa4f8fcd162"
+      },
+      "covers": {},
+      "checks": {
+        "exact_frozen_inputs": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I01/exact_frozen_inputs",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I01",
+              "check": "exact_frozen_inputs",
+              "observed": "Fictional fixed observation for exact_frozen_inputs"
+            }
+          }
+        ],
+        "emitted_sql_review": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I01/emitted_sql_review",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I01",
+              "check": "emitted_sql_review",
+              "observed": "Fictional fixed observation for emitted_sql_review"
+            }
+          }
+        ],
+        "insert_only_inactive": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I01/insert_only_inactive",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I01",
+              "check": "insert_only_inactive",
+              "observed": "Fictional fixed observation for insert_only_inactive"
+            }
+          }
+        ],
+        "local_only_authority": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I01/local_only_authority",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I01",
+              "check": "local_only_authority",
+              "observed": "Fictional fixed observation for local_only_authority"
+            }
+          }
+        ],
+        "unchanged_runtime_or_scoped_changes": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I01/unchanged_runtime_or_scoped_changes",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I01",
+              "check": "unchanged_runtime_or_scoped_changes",
+              "observed": "Fictional fixed observation for unchanged_runtime_or_scoped_changes"
+            }
+          }
+        ]
+      }
+    },
+    "I02": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d",
+        "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff",
+        "runtime": "4004dd6228d5f47d11c04c0e0139b6efeb5401bf08c0d393bd779fa4f8fcd162"
+      },
+      "covers": {
+        "questions:Q-CHOICE@1": "4a9fb787a8a331903a33fbfbc1fc49ebe30f923d5fb3caa3b54a0ef2854b21cc",
+        "questions:Q-FINITE@1": "b1f8fa1c28dd99166f56c6cf0e17dd57201dbfd0da1da0f5b264cdf369179f94",
+        "questions:Q-FINITE@2": "44bfa702d5ebe0471b2e507e404ef8b165f86e940aefecc8c858b5aca3a1a1fc",
+        "questions:Q-HUMAN@1": "59900b96184e3bab8fab3acab0a5355f0eb8ddf9b3e1959b9ad6cb0a28b6ea16",
+        "questions:Q-UNGRADED@1": "09be755024f291841080b7b997a06428c652f813d0aff60e4c47bdf4a684b2ce",
+        "guides:G1@1": "0b8c27ea9b1387882d25420c237adbb1a59add23c2073aff1be1d4b65f363942"
+      },
+      "checks": {
+        "item_versions": [
+          {
+            "artifact": "local_run",
+            "pointer": "/questionsQA",
+            "op": "inventory_ids",
+            "kind": "questions",
+            "hashPointer": "/fingerprint"
+          }
+        ],
+        "guide_versions": [
+          {
+            "artifact": "local_run",
+            "pointer": "/guidesQA",
+            "op": "inventory_ids",
+            "kind": "guides",
+            "hashPointer": "/fingerprint"
+          }
+        ],
+        "every_choice_option": [
+          {
+            "artifact": "local_run",
+            "pointer": "/optionCases",
+            "op": "option_cases"
+          }
+        ],
+        "typed_structures": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I02/typed_structures",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I02",
+              "check": "typed_structures",
+              "observed": "Fictional fixed observation for typed_structures"
+            }
+          }
+        ],
+        "current_fingerprints": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I02/current_fingerprints",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I02",
+              "check": "current_fingerprints",
+              "observed": "Fictional fixed observation for current_fingerprints"
+            }
+          }
+        ],
+        "advisory_vs_failure": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I02/advisory_vs_failure",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I02",
+              "check": "advisory_vs_failure",
+              "observed": "Fictional fixed observation for advisory_vs_failure"
+            }
+          }
+        ]
+      }
+    },
+    "I03": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence. Condition: typed",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d",
+        "controls": "92d42980281ea27cd7a737bf177e589662c06d3ddd8943876136d9e81d17949b",
+        "runtime": "4004dd6228d5f47d11c04c0e0139b6efeb5401bf08c0d393bd779fa4f8fcd162"
+      },
+      "covers": {
+        "controls:CTRL-1-positive@1": "63e8064a07decd63b25967657c6a3ce53e676413549df07205ed5e72eb204e58",
+        "controls:CTRL-1-negative@1": "866a1ecc5bb46b6094aa57e23ae1c40a53d8a5542d13eeac1b590486954a2fbe",
+        "controls:CTRL-2-positive@1": "adf427b9dbf39c063866ccb1fb06674bb2540b11845a70eb7ca0056003208f45",
+        "controls:CTRL-2-negative@1": "d65388d07662e10d71949f0557baf114e5c22c8c88683c49cd45f6af05f629f8"
+      },
+      "checks": {
+        "control_ids": [
+          {
+            "artifact": "local_run",
+            "pointer": "/controlsQA",
+            "op": "inventory_ids",
+            "kind": "controls",
+            "hashPointer": "/fingerprint"
+          }
+        ],
+        "positive_and_negative_each_question": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I03/positive_and_negative_each_question",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I03",
+              "check": "positive_and_negative_each_question",
+              "observed": "Fictional fixed observation for positive_and_negative_each_question"
+            }
+          }
+        ],
+        "actual_response_envelope": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I03/actual_response_envelope",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I03",
+              "check": "actual_response_envelope",
+              "observed": "Fictional fixed observation for actual_response_envelope"
+            }
+          }
+        ],
+        "input_and_executed_hashes": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I03/input_and_executed_hashes",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I03",
+              "check": "input_and_executed_hashes",
+              "observed": "Fictional fixed observation for input_and_executed_hashes"
+            }
+          }
+        ],
+        "actual_grades_vs_expected": [
+          {
+            "artifact": "local_run",
+            "pointer": "/gradedControls",
+            "op": "graded_controls"
+          }
+        ],
+        "no_unexplained_refusals": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I03/no_unexplained_refusals",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I03",
+              "check": "no_unexplained_refusals",
+              "observed": "Fictional fixed observation for no_unexplained_refusals"
+            }
+          }
+        ],
+        "boundary_cases_and_reused_engine_controls": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I03/boundary_cases_and_reused_engine_controls",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I03",
+              "check": "boundary_cases_and_reused_engine_controls",
+              "observed": "Fictional fixed observation for boundary_cases_and_reused_engine_controls"
+            }
+          }
+        ]
+      }
+    },
+    "I04": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "configuration": "31487daca0ac419faa32b00917bf3d4c404660686a152c7be8c274864968fc93",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d",
+        "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff",
+        "runtime": "4004dd6228d5f47d11c04c0e0139b6efeb5401bf08c0d393bd779fa4f8fcd162",
+        "local": "cbbdfd3a904cb06b97c284f7031d58e26b542943d2e6a0d298145911f31ef1bf"
+      },
+      "covers": {},
+      "checks": {
+        "intended_start_result": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I04/intended_start_result",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I04",
+              "check": "intended_start_result",
+              "observed": "Fictional fixed observation for intended_start_result"
+            }
+          }
+        ],
+        "actual_unlock_scope": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I04/actual_unlock_scope",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I04",
+              "check": "actual_unlock_scope",
+              "observed": "Fictional fixed observation for actual_unlock_scope"
+            }
+          }
+        ],
+        "actual_typed_when_applicable": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I04/actual_typed_when_applicable",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I04",
+              "check": "actual_typed_when_applicable",
+              "observed": "Fictional fixed observation for actual_typed_when_applicable"
+            }
+          }
+        ],
+        "generic_selection": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I04/generic_selection",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I04",
+              "check": "generic_selection",
+              "observed": "Fictional fixed observation for generic_selection"
+            }
+          }
+        ],
+        "exact_pending_resume": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I04/exact_pending_resume",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I04",
+              "check": "exact_pending_resume",
+              "observed": "Fictional fixed observation for exact_pending_resume"
+            }
+          }
+        ],
+        "actual_saved_answers_vs_sql_controls": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I04/actual_saved_answers_vs_sql_controls",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I04",
+              "check": "actual_saved_answers_vs_sql_controls",
+              "observed": "Fictional fixed observation for actual_saved_answers_vs_sql_controls"
+            }
+          }
+        ]
+      }
+    },
+    "I05": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "configuration": "31487daca0ac419faa32b00917bf3d4c404660686a152c7be8c274864968fc93",
+        "runtime": "4004dd6228d5f47d11c04c0e0139b6efeb5401bf08c0d393bd779fa4f8fcd162",
+        "local": "cbbdfd3a904cb06b97c284f7031d58e26b542943d2e6a0d298145911f31ef1bf"
+      },
+      "covers": {},
+      "checks": {
+        "own_teacher_exact_evidence": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I05/own_teacher_exact_evidence",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I05",
+              "check": "own_teacher_exact_evidence",
+              "observed": "Fictional fixed observation for own_teacher_exact_evidence"
+            }
+          }
+        ],
+        "wrong_subject_denied": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I05/wrong_subject_denied",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I05",
+              "check": "wrong_subject_denied",
+              "observed": "Fictional fixed observation for wrong_subject_denied"
+            }
+          }
+        ],
+        "foreign_tenant_denied": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I05/foreign_tenant_denied",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I05",
+              "check": "foreign_tenant_denied",
+              "observed": "Fictional fixed observation for foreign_tenant_denied"
+            }
+          }
+        ],
+        "context_and_account_scope": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I05/context_and_account_scope",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I05",
+              "check": "context_and_account_scope",
+              "observed": "Fictional fixed observation for context_and_account_scope"
+            }
+          }
+        ]
+      }
+    },
+    "I06": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "configuration": "31487daca0ac419faa32b00917bf3d4c404660686a152c7be8c274864968fc93",
+        "runtime": "4004dd6228d5f47d11c04c0e0139b6efeb5401bf08c0d393bd779fa4f8fcd162",
+        "local": "cbbdfd3a904cb06b97c284f7031d58e26b542943d2e6a0d298145911f31ef1bf"
+      },
+      "covers": {},
+      "checks": {
+        "all_prior_rows_guarded": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I06/all_prior_rows_guarded",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I06",
+              "check": "all_prior_rows_guarded",
+              "observed": "Fictional fixed observation for all_prior_rows_guarded"
+            }
+          }
+        ],
+        "prior_release_and_pending_views": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I06/prior_release_and_pending_views",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I06",
+              "check": "prior_release_and_pending_views",
+              "observed": "Fictional fixed observation for prior_release_and_pending_views"
+            }
+          }
+        ],
+        "exact_bounded_synthetic_exceptions": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I06/exact_bounded_synthetic_exceptions",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I06",
+              "check": "exact_bounded_synthetic_exceptions",
+              "observed": "Fictional fixed observation for exact_bounded_synthetic_exceptions"
+            }
+          }
+        ],
+        "historical_restore_vs_minimal_baseline": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I06/historical_restore_vs_minimal_baseline",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I06",
+              "check": "historical_restore_vs_minimal_baseline",
+              "observed": "Fictional fixed observation for historical_restore_vs_minimal_baseline"
+            }
+          }
+        ]
+      }
+    },
+    "I07": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d",
+        "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff",
+        "runtime": "4004dd6228d5f47d11c04c0e0139b6efeb5401bf08c0d393bd779fa4f8fcd162",
+        "local": "cbbdfd3a904cb06b97c284f7031d58e26b542943d2e6a0d298145911f31ef1bf"
+      },
+      "covers": {
+        "guides:G1@1": "0b8c27ea9b1387882d25420c237adbb1a59add23c2073aff1be1d4b65f363942"
+      },
+      "checks": {
+        "actual_new_guides_and_teacher_view": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I07/actual_new_guides_and_teacher_view",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I07",
+              "check": "actual_new_guides_and_teacher_view",
+              "observed": "Fictional fixed observation for actual_new_guides_and_teacher_view"
+            }
+          }
+        ],
+        "phone_and_desktop": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I07/phone_and_desktop",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I07",
+              "check": "phone_and_desktop",
+              "observed": "Fictional fixed observation for phone_and_desktop"
+            }
+          }
+        ],
+        "enlarged_text_no_obstruction": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I07/enlarged_text_no_obstruction",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I07",
+              "check": "enlarged_text_no_obstruction",
+              "observed": "Fictional fixed observation for enlarged_text_no_obstruction"
+            }
+          }
+        ],
+        "browser_and_service_errors": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I07/browser_and_service_errors",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I07",
+              "check": "browser_and_service_errors",
+              "observed": "Fictional fixed observation for browser_and_service_errors"
+            }
+          }
+        ],
+        "honest_device_limits": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I07/honest_device_limits",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I07",
+              "check": "honest_device_limits",
+              "observed": "Fictional fixed observation for honest_device_limits"
+            }
+          }
+        ]
+      }
+    },
+    "I08": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "runtime": "4004dd6228d5f47d11c04c0e0139b6efeb5401bf08c0d393bd779fa4f8fcd162",
+        "local": "cbbdfd3a904cb06b97c284f7031d58e26b542943d2e6a0d298145911f31ef1bf"
+      },
+      "covers": {},
+      "checks": {
+        "run_completed": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I08/run_completed",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I08",
+              "check": "run_completed",
+              "observed": "Fictional fixed observation for run_completed"
+            }
+          }
+        ],
+        "original_failures_preserved": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I08/original_failures_preserved",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I08",
+              "check": "original_failures_preserved",
+              "observed": "Fictional fixed observation for original_failures_preserved"
+            }
+          }
+        ],
+        "precise_same_run_corrections": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I08/precise_same_run_corrections",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I08",
+              "check": "precise_same_run_corrections",
+              "observed": "Fictional fixed observation for precise_same_run_corrections"
+            }
+          }
+        ],
+        "no_successful_stage_replay": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I08/no_successful_stage_replay",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I08",
+              "check": "no_successful_stage_replay",
+              "observed": "Fictional fixed observation for no_successful_stage_replay"
+            }
+          }
+        ],
+        "independent_owned_cleanup": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/I08/independent_owned_cleanup",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "I08",
+              "check": "independent_owned_cleanup",
+              "observed": "Fictional fixed observation for independent_owned_cleanup"
+            }
+          }
+        ]
+      }
+    },
+    "P01": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674",
+        "outcomes": "f05ae3141574c8c9bf71e1192d83a6c96c27dddc1d44ec0eeef46f9fc2f3454d",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d",
+        "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff",
+        "configuration": "31487daca0ac419faa32b00917bf3d4c404660686a152c7be8c274864968fc93",
+        "runtime": "4004dd6228d5f47d11c04c0e0139b6efeb5401bf08c0d393bd779fa4f8fcd162",
+        "bank": "7a2031e03b3122a41902b7165bd9cbbbcbae533f06fdbe4ab50fb136cb2df0ff",
+        "local": "cbbdfd3a904cb06b97c284f7031d58e26b542943d2e6a0d298145911f31ef1bf"
+      },
+      "covers": {
+        "questions:Q-CHOICE@1": "4a9fb787a8a331903a33fbfbc1fc49ebe30f923d5fb3caa3b54a0ef2854b21cc",
+        "questions:Q-FINITE@1": "b1f8fa1c28dd99166f56c6cf0e17dd57201dbfd0da1da0f5b264cdf369179f94",
+        "questions:Q-FINITE@2": "44bfa702d5ebe0471b2e507e404ef8b165f86e940aefecc8c858b5aca3a1a1fc",
+        "questions:Q-HUMAN@1": "59900b96184e3bab8fab3acab0a5355f0eb8ddf9b3e1959b9ad6cb0a28b6ea16",
+        "questions:Q-UNGRADED@1": "09be755024f291841080b7b997a06428c652f813d0aff60e4c47bdf4a684b2ce",
+        "guides:G1@1": "0b8c27ea9b1387882d25420c237adbb1a59add23c2073aff1be1d4b65f363942",
+        "components:C1@1": "d06c9f9dbe52ece4a6dc4f1120f5a4162ac1adb53af46796d0994a08ab2c4ba5",
+        "outcomes:SYNTHETIC-O1@1": "63250b619dcb54e5a4c6f0a65b2b6709e25cc7a4018b7b5b3c018726e63c181a",
+        "outcomes:SYNTHETIC-O2@1": "3fb3079b4ea0201fa6735497c11377639425216f6a9e8f66e42f52337ed10148",
+        "templates:T1@1": "6d39219033a17dd8782dcf0702910a7209b36173203d7058991bb3a8e1000f6b",
+        "texts:TXT1@1": "162dea9f4b558e11b9f7022c1be969052b939e15170341ca0df5a6310032203d",
+        "controls:CTRL-1-positive@1": "63e8064a07decd63b25967657c6a3ce53e676413549df07205ed5e72eb204e58",
+        "controls:CTRL-1-negative@1": "866a1ecc5bb46b6094aa57e23ae1c40a53d8a5542d13eeac1b590486954a2fbe",
+        "controls:CTRL-2-positive@1": "adf427b9dbf39c063866ccb1fb06674bb2540b11845a70eb7ca0056003208f45",
+        "controls:CTRL-2-negative@1": "d65388d07662e10d71949f0557baf114e5c22c8c88683c49cd45f6af05f629f8"
+      },
+      "checks": {
+        "manifest_self_hash": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P01/manifest_self_hash",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P01",
+              "check": "manifest_self_hash",
+              "observed": "Fictional fixed observation for manifest_self_hash"
+            }
+          }
+        ],
+        "all_assets_and_receipts_bound": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P01/all_assets_and_receipts_bound",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P01",
+              "check": "all_assets_and_receipts_bound",
+              "observed": "Fictional fixed observation for all_assets_and_receipts_bound"
+            }
+          }
+        ],
+        "identity_and_counts_match": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P01/identity_and_counts_match",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P01",
+              "check": "identity_and_counts_match",
+              "observed": "Fictional fixed observation for identity_and_counts_match"
+            }
+          }
+        ],
+        "immutable_originals": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P01/immutable_originals",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P01",
+              "check": "immutable_originals",
+              "observed": "Fictional fixed observation for immutable_originals"
+            }
+          }
+        ]
+      }
+    },
+    "P02": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674",
+        "outcomes": "f05ae3141574c8c9bf71e1192d83a6c96c27dddc1d44ec0eeef46f9fc2f3454d",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d",
+        "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff",
+        "configuration": "31487daca0ac419faa32b00917bf3d4c404660686a152c7be8c274864968fc93",
+        "runtime": "4004dd6228d5f47d11c04c0e0139b6efeb5401bf08c0d393bd779fa4f8fcd162",
+        "bank": "7a2031e03b3122a41902b7165bd9cbbbcbae533f06fdbe4ab50fb136cb2df0ff",
+        "local": "cbbdfd3a904cb06b97c284f7031d58e26b542943d2e6a0d298145911f31ef1bf"
+      },
+      "covers": {},
+      "checks": {
+        "actual_receipts_consistent": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P02/actual_receipts_consistent",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P02",
+              "check": "actual_receipts_consistent",
+              "observed": "Fictional fixed observation for actual_receipts_consistent"
+            }
+          }
+        ],
+        "emitted_and_observed_match": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P02/emitted_and_observed_match",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P02",
+              "check": "emitted_and_observed_match",
+              "observed": "Fictional fixed observation for emitted_and_observed_match"
+            }
+          }
+        ],
+        "no_aggregate_only_claim": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P02/no_aggregate_only_claim",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P02",
+              "check": "no_aggregate_only_claim",
+              "observed": "Fictional fixed observation for no_aggregate_only_claim"
+            }
+          }
+        ],
+        "reviewer_provenance_and_limits": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P02/reviewer_provenance_and_limits",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P02",
+              "check": "reviewer_provenance_and_limits",
+              "observed": "Fictional fixed observation for reviewer_provenance_and_limits"
+            }
+          }
+        ]
+      },
+      "reviewer": {
+        "kind": "automated",
+        "identity": "synthetic fixture generator",
+        "method": "Fictional deterministic fixture construction; no SME review",
+        "keyAccess": "visible",
+        "limitations": [
+          "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+          "No real judgments"
+        ]
+      }
+    },
+    "P03": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "docs": "e74c5310be33321f57ca138c19190fdf78e337cea1959463b4c96b27520d98c7"
+      },
+      "covers": {},
+      "checks": {
+        "current_preparation_status": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P03/current_preparation_status",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P03",
+              "check": "current_preparation_status",
+              "observed": "Fictional fixed observation for current_preparation_status"
+            }
+          }
+        ],
+        "sources_counts_and_modes": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P03/sources_counts_and_modes",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P03",
+              "check": "sources_counts_and_modes",
+              "observed": "Fictional fixed observation for sources_counts_and_modes"
+            }
+          }
+        ],
+        "truthful_test_coverage": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P03/truthful_test_coverage",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P03",
+              "check": "truthful_test_coverage",
+              "observed": "Fictional fixed observation for truthful_test_coverage"
+            }
+          }
+        ],
+        "owner_acceptance_vs_sme": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P03/owner_acceptance_vs_sme",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P03",
+              "check": "owner_acceptance_vs_sme",
+              "observed": "Fictional fixed observation for owner_acceptance_vs_sme"
+            }
+          }
+        ],
+        "separate_publication_boundary": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P03/separate_publication_boundary",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P03",
+              "check": "separate_publication_boundary",
+              "observed": "Fictional fixed observation for separate_publication_boundary"
+            }
+          }
+        ]
+      }
+    },
+    "P04": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "docs": "e74c5310be33321f57ca138c19190fdf78e337cea1959463b4c96b27520d98c7",
+        "local": "cbbdfd3a904cb06b97c284f7031d58e26b542943d2e6a0d298145911f31ef1bf"
+      },
+      "covers": {},
+      "checks": {
+        "private_keys_not_published": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P04/private_keys_not_published",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P04",
+              "check": "private_keys_not_published",
+              "observed": "Fictional fixed observation for private_keys_not_published"
+            }
+          }
+        ],
+        "checksums_and_recovery": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P04/checksums_and_recovery",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P04",
+              "check": "checksums_and_recovery",
+              "observed": "Fictional fixed observation for checksums_and_recovery"
+            }
+          }
+        ],
+        "no_missing_checkout_assumption": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P04/no_missing_checkout_assumption",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P04",
+              "check": "no_missing_checkout_assumption",
+              "observed": "Fictional fixed observation for no_missing_checkout_assumption"
+            }
+          }
+        ],
+        "no_repeated_completed_checks": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P04/no_repeated_completed_checks",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P04",
+              "check": "no_repeated_completed_checks",
+              "observed": "Fictional fixed observation for no_repeated_completed_checks"
+            }
+          }
+        ],
+        "remaining_work_explicit": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/P04/remaining_work_explicit",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "P04",
+              "check": "remaining_work_explicit",
+              "observed": "Fictional fixed observation for remaining_work_explicit"
+            }
+          }
+        ]
+      }
+    },
+    "F01": {
+      "status": "not_applicable",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence. Condition: assessed",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "outcomes": "f05ae3141574c8c9bf71e1192d83a6c96c27dddc1d44ec0eeef46f9fc2f3454d",
+        "configuration": "31487daca0ac419faa32b00917bf3d4c404660686a152c7be8c274864968fc93",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d",
+        "bank": "7a2031e03b3122a41902b7165bd9cbbbcbae533f06fdbe4ab50fb136cb2df0ff",
+        "runtime": "4004dd6228d5f47d11c04c0e0139b6efeb5401bf08c0d393bd779fa4f8fcd162"
+      },
+      "covers": {
+        "questions:Q-CHOICE@1": "4a9fb787a8a331903a33fbfbc1fc49ebe30f923d5fb3caa3b54a0ef2854b21cc",
+        "questions:Q-FINITE@1": "b1f8fa1c28dd99166f56c6cf0e17dd57201dbfd0da1da0f5b264cdf369179f94",
+        "questions:Q-FINITE@2": "44bfa702d5ebe0471b2e507e404ef8b165f86e940aefecc8c858b5aca3a1a1fc",
+        "questions:Q-HUMAN@1": "59900b96184e3bab8fab3acab0a5355f0eb8ddf9b3e1959b9ad6cb0a28b6ea16",
+        "questions:Q-UNGRADED@1": "09be755024f291841080b7b997a06428c652f813d0aff60e4c47bdf4a684b2ce"
+      },
+      "checks": {
+        "explicit_pass_rule_and_denominator": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/F01/explicit_pass_rule_and_denominator",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "F01",
+              "check": "explicit_pass_rule_and_denominator",
+              "observed": "Fictional fixed observation for explicit_pass_rule_and_denominator"
+            }
+          }
+        ],
+        "qualified_forms_and_capacity": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/F01/qualified_forms_and_capacity",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "F01",
+              "check": "qualified_forms_and_capacity",
+              "observed": "Fictional fixed observation for qualified_forms_and_capacity"
+            }
+          }
+        ],
+        "unseen_exposure_rules": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/F01/unseen_exposure_rules",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "F01",
+              "check": "unseen_exposure_rules",
+              "observed": "Fictional fixed observation for unseen_exposure_rules"
+            }
+          }
+        ],
+        "retry_and_required_review": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/F01/retry_and_required_review",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "F01",
+              "check": "retry_and_required_review",
+              "observed": "Fictional fixed observation for retry_and_required_review"
+            }
+          }
+        ],
+        "transition_rule_per_attempt": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/F01/transition_rule_per_attempt",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "F01",
+              "check": "transition_rule_per_attempt",
+              "observed": "Fictional fixed observation for transition_rule_per_attempt"
+            }
+          }
+        ]
+      }
+    },
+    "U01": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d",
+        "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff",
+        "configuration": "31487daca0ac419faa32b00917bf3d4c404660686a152c7be8c274864968fc93",
+        "authority": "91a53a4800b6221f5b01603fe7e35f97cdc575486212b65420418b47cdd597e5"
+      },
+      "covers": {},
+      "checks": {
+        "exact_bank_acceptance": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U01/exact_bank_acceptance",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U01",
+              "check": "exact_bank_acceptance",
+              "observed": "Fictional fixed observation for exact_bank_acceptance"
+            }
+          }
+        ],
+        "material_acceptance": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U01/material_acceptance",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U01",
+              "check": "material_acceptance",
+              "observed": "Fictional fixed observation for material_acceptance"
+            }
+          }
+        ],
+        "model_contract_acceptance": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U01/model_contract_acceptance",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U01",
+              "check": "model_contract_acceptance",
+              "observed": "Fictional fixed observation for model_contract_acceptance"
+            }
+          }
+        ],
+        "bounded_manual_waiver_if_used": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U01/bounded_manual_waiver_if_used",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U01",
+              "check": "bounded_manual_waiver_if_used",
+              "observed": "Fictional fixed observation for bounded_manual_waiver_if_used"
+            }
+          }
+        ],
+        "specialist_status_honest": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U01/specialist_status_honest",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U01",
+              "check": "specialist_status_honest",
+              "observed": "Fictional fixed observation for specialist_status_honest"
+            }
+          }
+        ],
+        "specific_production_writes_approved": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U01/specific_production_writes_approved",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U01",
+              "check": "specific_production_writes_approved",
+              "observed": "Fictional fixed observation for specific_production_writes_approved"
+            }
+          }
+        ]
+      }
+    },
+    "U02": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d",
+        "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff",
+        "configuration": "31487daca0ac419faa32b00917bf3d4c404660686a152c7be8c274864968fc93",
+        "runtime": "4004dd6228d5f47d11c04c0e0139b6efeb5401bf08c0d393bd779fa4f8fcd162",
+        "production": "bd18a6ea158eb0f0d3dfa0b8f5b3114b46e26b2ecedf048d377896582f678a99"
+      },
+      "covers": {},
+      "checks": {
+        "not_local_sql": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U02/not_local_sql",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U02",
+              "check": "not_local_sql",
+              "observed": "Fictional fixed observation for not_local_sql"
+            }
+          }
+        ],
+        "atomic_inactive_imports": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U02/atomic_inactive_imports",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U02",
+              "check": "atomic_inactive_imports",
+              "observed": "Fictional fixed observation for atomic_inactive_imports"
+            }
+          }
+        ],
+        "no_old_content_overwrite": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U02/no_old_content_overwrite",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U02",
+              "check": "no_old_content_overwrite",
+              "observed": "Fictional fixed observation for no_old_content_overwrite"
+            }
+          }
+        ],
+        "normal_qa_and_approval_plan": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U02/normal_qa_and_approval_plan",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U02",
+              "check": "normal_qa_and_approval_plan",
+              "observed": "Fictional fixed observation for normal_qa_and_approval_plan"
+            }
+          }
+        ],
+        "rollback_and_preservation_plan": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U02/rollback_and_preservation_plan",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U02",
+              "check": "rollback_and_preservation_plan",
+              "observed": "Fictional fixed observation for rollback_and_preservation_plan"
+            }
+          }
+        ]
+      }
+    },
+    "U03": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674",
+        "bank": "7a2031e03b3122a41902b7165bd9cbbbcbae533f06fdbe4ab50fb136cb2df0ff",
+        "runtime": "4004dd6228d5f47d11c04c0e0139b6efeb5401bf08c0d393bd779fa4f8fcd162",
+        "production": "bd18a6ea158eb0f0d3dfa0b8f5b3114b46e26b2ecedf048d377896582f678a99"
+      },
+      "covers": {},
+      "checks": {
+        "current_source_guard": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U03/current_source_guard",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U03",
+              "check": "current_source_guard",
+              "observed": "Fictional fixed observation for current_source_guard"
+            }
+          }
+        ],
+        "current_bank_guard": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U03/current_bank_guard",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U03",
+              "check": "current_bank_guard",
+              "observed": "Fictional fixed observation for current_bank_guard"
+            }
+          }
+        ],
+        "deployed_dependencies_bound": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U03/deployed_dependencies_bound",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U03",
+              "check": "deployed_dependencies_bound",
+              "observed": "Fictional fixed observation for deployed_dependencies_bound"
+            }
+          }
+        ],
+        "prior_state_inventory": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U03/prior_state_inventory",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U03",
+              "check": "prior_state_inventory",
+              "observed": "Fictional fixed observation for prior_state_inventory"
+            }
+          }
+        ],
+        "no_unknown_started_stage": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U03/no_unknown_started_stage",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U03",
+              "check": "no_unknown_started_stage",
+              "observed": "Fictional fixed observation for no_unknown_started_stage"
+            }
+          }
+        ]
+      }
+    },
+    "U04": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "source_release": "3d37e6c926dd4588593228c86cde9db59ab2eececee51f2998073e068572f4ce",
+        "authority": "91a53a4800b6221f5b01603fe7e35f97cdc575486212b65420418b47cdd597e5"
+      },
+      "covers": {},
+      "checks": {
+        "exact_reviewed_commit_ci": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U04/exact_reviewed_commit_ci",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U04",
+              "check": "exact_reviewed_commit_ci",
+              "observed": "Fictional fixed observation for exact_reviewed_commit_ci"
+            }
+          }
+        ],
+        "merge_coordination": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U04/merge_coordination",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U04",
+              "check": "merge_coordination",
+              "observed": "Fictional fixed observation for merge_coordination"
+            }
+          }
+        ],
+        "main_clear_and_qa_state": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U04/main_clear_and_qa_state",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U04",
+              "check": "main_clear_and_qa_state",
+              "observed": "Fictional fixed observation for main_clear_and_qa_state"
+            }
+          }
+        ],
+        "approved_merge": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U04/approved_merge",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U04",
+              "check": "approved_merge",
+              "observed": "Fictional fixed observation for approved_merge"
+            }
+          }
+        ],
+        "exact_main_ci": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U04/exact_main_ci",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U04",
+              "check": "exact_main_ci",
+              "observed": "Fictional fixed observation for exact_main_ci"
+            }
+          }
+        ],
+        "served_source_and_dependency_equivalence": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/U04/served_source_and_dependency_equivalence",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "U04",
+              "check": "served_source_and_dependency_equivalence",
+              "observed": "Fictional fixed observation for served_source_and_dependency_equivalence"
+            }
+          }
+        ]
+      }
+    },
+    "L01": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d",
+        "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff",
+        "configuration": "31487daca0ac419faa32b00917bf3d4c404660686a152c7be8c274864968fc93",
+        "production": "bd18a6ea158eb0f0d3dfa0b8f5b3114b46e26b2ecedf048d377896582f678a99",
+        "controls": "92d42980281ea27cd7a737bf177e589662c06d3ddd8943876136d9e81d17949b"
+      },
+      "covers": {
+        "questions:Q-CHOICE@1": "4a9fb787a8a331903a33fbfbc1fc49ebe30f923d5fb3caa3b54a0ef2854b21cc",
+        "questions:Q-FINITE@1": "b1f8fa1c28dd99166f56c6cf0e17dd57201dbfd0da1da0f5b264cdf369179f94",
+        "questions:Q-FINITE@2": "44bfa702d5ebe0471b2e507e404ef8b165f86e940aefecc8c858b5aca3a1a1fc",
+        "questions:Q-HUMAN@1": "59900b96184e3bab8fab3acab0a5355f0eb8ddf9b3e1959b9ad6cb0a28b6ea16",
+        "questions:Q-UNGRADED@1": "09be755024f291841080b7b997a06428c652f813d0aff60e4c47bdf4a684b2ce",
+        "guides:G1@1": "0b8c27ea9b1387882d25420c237adbb1a59add23c2073aff1be1d4b65f363942"
+      },
+      "checks": {
+        "all_stages_recorded": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L01/all_stages_recorded",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L01",
+              "check": "all_stages_recorded",
+              "observed": "Fictional fixed observation for all_stages_recorded"
+            }
+          }
+        ],
+        "exact_current_qa": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L01/exact_current_qa",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L01",
+              "check": "exact_current_qa",
+              "observed": "Fictional fixed observation for exact_current_qa"
+            }
+          }
+        ],
+        "exact_normal_approvals": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L01/exact_normal_approvals",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L01",
+              "check": "exact_normal_approvals",
+              "observed": "Fictional fixed observation for exact_normal_approvals"
+            }
+          }
+        ],
+        "guides_published": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L01/guides_published",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L01",
+              "check": "guides_published",
+              "observed": "Fictional fixed observation for guides_published"
+            }
+          }
+        ],
+        "intended_inactive_state_before_activation": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L01/intended_inactive_state_before_activation",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L01",
+              "check": "intended_inactive_state_before_activation",
+              "observed": "Fictional fixed observation for intended_inactive_state_before_activation"
+            }
+          }
+        ],
+        "production_saved_key_controls": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L01/production_saved_key_controls",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L01",
+              "check": "production_saved_key_controls",
+              "observed": "Fictional fixed observation for production_saved_key_controls"
+            }
+          }
+        ]
+      }
+    },
+    "L02": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "production": "bd18a6ea158eb0f0d3dfa0b8f5b3114b46e26b2ecedf048d377896582f678a99"
+      },
+      "covers": {},
+      "checks": {
+        "rehearsal_executed": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L02/rehearsal_executed",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L02",
+              "check": "rehearsal_executed",
+              "observed": "Fictional fixed observation for rehearsal_executed"
+            }
+          }
+        ],
+        "independent_restoration": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L02/independent_restoration",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L02",
+              "check": "independent_restoration",
+              "observed": "Fictional fixed observation for independent_restoration"
+            }
+          }
+        ],
+        "all_original_inventories_restored": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L02/all_original_inventories_restored",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L02",
+              "check": "all_original_inventories_restored",
+              "observed": "Fictional fixed observation for all_original_inventories_restored"
+            }
+          }
+        ],
+        "paired_commit_bytes_unchanged": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L02/paired_commit_bytes_unchanged",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L02",
+              "check": "paired_commit_bytes_unchanged",
+              "observed": "Fictional fixed observation for paired_commit_bytes_unchanged"
+            }
+          }
+        ]
+      }
+    },
+    "L03": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "configuration": "31487daca0ac419faa32b00917bf3d4c404660686a152c7be8c274864968fc93",
+        "production": "bd18a6ea158eb0f0d3dfa0b8f5b3114b46e26b2ecedf048d377896582f678a99"
+      },
+      "covers": {},
+      "checks": {
+        "activation_commit_confirmed": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L03/activation_commit_confirmed",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L03",
+              "check": "activation_commit_confirmed",
+              "observed": "Fictional fixed observation for activation_commit_confirmed"
+            }
+          }
+        ],
+        "exact_packet_and_modes": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L03/exact_packet_and_modes",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L03",
+              "check": "exact_packet_and_modes",
+              "observed": "Fictional fixed observation for exact_packet_and_modes"
+            }
+          }
+        ],
+        "independent_final_read": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L03/independent_final_read",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L03",
+              "check": "independent_final_read",
+              "observed": "Fictional fixed observation for independent_final_read"
+            }
+          }
+        ],
+        "prior_state_preserved": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L03/prior_state_preserved",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L03",
+              "check": "prior_state_preserved",
+              "observed": "Fictional fixed observation for prior_state_preserved"
+            }
+          }
+        ],
+        "zero_unintended_tasks_or_sessions": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L03/zero_unintended_tasks_or_sessions",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L03",
+              "check": "zero_unintended_tasks_or_sessions",
+              "observed": "Fictional fixed observation for zero_unintended_tasks_or_sessions"
+            }
+          }
+        ]
+      }
+    },
+    "L04": {
+      "status": "complete",
+      "note": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+      "bindings": {
+        "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+        "source_release": "3d37e6c926dd4588593228c86cde9db59ab2eececee51f2998073e068572f4ce",
+        "docs": "e74c5310be33321f57ca138c19190fdf78e337cea1959463b4c96b27520d98c7",
+        "production": "bd18a6ea158eb0f0d3dfa0b8f5b3114b46e26b2ecedf048d377896582f678a99"
+      },
+      "covers": {},
+      "checks": {
+        "canonical_records_aligned": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L04/canonical_records_aligned",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L04",
+              "check": "canonical_records_aligned",
+              "observed": "Fictional fixed observation for canonical_records_aligned"
+            }
+          }
+        ],
+        "exact_record_main_ci": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L04/exact_record_main_ci",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L04",
+              "check": "exact_record_main_ci",
+              "observed": "Fictional fixed observation for exact_record_main_ci"
+            }
+          }
+        ],
+        "public_addresses_verified": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L04/public_addresses_verified",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L04",
+              "check": "public_addresses_verified",
+              "observed": "Fictional fixed observation for public_addresses_verified"
+            }
+          }
+        ],
+        "source_verified_notion_children": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L04/source_verified_notion_children",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L04",
+              "check": "source_verified_notion_children",
+              "observed": "Fictional fixed observation for source_verified_notion_children"
+            }
+          }
+        ],
+        "production_qa_paused_or_authorized_targeted_result": [
+          {
+            "artifact": "local_run",
+            "pointer": "/observations/L04/production_qa_paused_or_authorized_targeted_result",
+            "op": "equals",
+            "expected": {
+              "notice": "SYNTHETIC VALIDATOR TEST ONLY; this is not real unit evidence.",
+              "gate": "L04",
+              "check": "production_qa_paused_or_authorized_targeted_result",
+              "observed": "Fictional fixed observation for production_qa_paused_or_authorized_targeted_result"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

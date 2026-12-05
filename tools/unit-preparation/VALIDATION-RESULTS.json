@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "haiedu-unit-validator-shipping-checks-v1",
+  "checkedAt": "2026-12-05T06:53:11.523904+00:00",
+  "syntheticExamplePassed": true,
+  "syntheticExampleIsRealUnitEvidence": false,
+  "pendingUnit6StarterExitCode": 1,
+  "pendingUnit6StarterPassed": false,
+  "realUnit6WorkEvaluated": false,
+  "standaloneTests": {
+    "reportedBy": "/root/validator_tests",
+    "testCount": 49,
+    "failures": 0,
+    "elapsedSeconds": 0.582,
+    "rawReceipt": "TEST-OUTPUT.txt",
+    "fixtures": "Synthetic only; no project/network/database/browser/CI operations."
+  },
+  "sourceFilesSha256": {
+    "validate_unit_preparation.py": "3984eeebfa2166b88bf224edbb20721f57cdebfbde537e66a10f7aa11ed78f7d",
+    "gate-catalog.json": "660ca79623c6659e8327efc8d3182277babd034d769452804cb219eaefe6fe59",
+    "test_validator.py": "611780c7ff50a99fe3ba03faa7c16600f50eac00e537eef09df8aedfe9badd34"
+  },
+  "projectTestsOrProductionActionsExecuted": false
+}

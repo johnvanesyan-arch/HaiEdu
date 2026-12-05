@@ -1,0 +1,552 @@
+{
+  "schemaVersion": "haiedu-unit-preparation-manifest-v1",
+  "unit": {
+    "id": "ARM7-U06",
+    "subject": "Armenian Language",
+    "grade": 7,
+    "title": "Բայ",
+    "profile": "learning_only",
+    "decisionStatus": "Pending evidence; no bank, model or publication acceptance."
+  },
+  "contract": {
+    "configuredModes": [],
+    "deferred": [
+      "recordings"
+    ],
+    "unassessedOutcomes": []
+  },
+  "artifacts": {},
+  "inventory": {
+    "questions": [],
+    "guides": [],
+    "outcomes": [],
+    "components": [],
+    "templates": [],
+    "texts": [],
+    "controls": []
+  },
+  "inventoryBindings": {},
+  "gates": {
+    "S01": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "current_status": [],
+        "owner_request": [],
+        "core_or_extension": [],
+        "no_implicit_release": []
+      }
+    },
+    "S02": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "edition_and_hash": [],
+        "full_span_read": [],
+        "critical_visual_pages": [],
+        "source_locators": []
+      }
+    },
+    "S03": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "official_version": [],
+        "annex_verified": [],
+        "correct_grade_theme": [],
+        "currentness_or_qualified_reuse": []
+      }
+    },
+    "S04": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "national_version": [],
+        "subject_standard_version": [],
+        "legal_locators": [],
+        "conflicts_resolved_or_recorded": []
+      }
+    },
+    "S05": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "literal_codes_preserved": [],
+        "mandatory_additional_distinguished": [],
+        "per_outcome_national_links": [],
+        "per_outcome_subject_links": [],
+        "editorial_partial_limits": []
+      }
+    },
+    "S06": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "errata_corroboration": [],
+        "explicit_assumptions": [],
+        "missing_qr_limits": [],
+        "no_invented_sources": []
+      }
+    },
+    "D01": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "all_mandatory_scope": [],
+        "traced_components": [],
+        "partial_automatic_coverage": [],
+        "unassessed_outcomes_visible": []
+      }
+    },
+    "D02": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "real_response_contracts": [],
+        "normalization_limits": [],
+        "no_unsupported_autograding": [],
+        "no_subject_core_coupling": []
+      }
+    },
+    "D03": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "all_taught_content": [],
+        "worked_examples": [],
+        "practice_support": [],
+        "age_and_workload": [],
+        "deferred_recordings_explicit": []
+      }
+    },
+    "D04": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "mode_bindings": [],
+        "unlock_rule": [],
+        "noninitial_components": [],
+        "session_size_and_recovery": [],
+        "assessment_or_learning_only_boundary": []
+      }
+    },
+    "A01": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "source_fidelity": [],
+        "explanations_and_examples": [],
+        "independent_of_test_keys": [],
+        "complete_order_and_links": []
+      }
+    },
+    "A02": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "source_and_outcome": [],
+        "unambiguous_demand": [],
+        "valid_keys": [],
+        "plausible_distractors_and_feedback": [],
+        "help_and_response_shape": []
+      }
+    },
+    "A03": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "sourced_or_original_texts": [],
+        "reviewed_templates": [],
+        "feedback_scope": [],
+        "no_unapproved_recipients": []
+      }
+    },
+    "A04": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "illustration_or_no_image_rationale": [],
+        "accurate_labels_units": [],
+        "accessible_equivalent": [],
+        "no_protected_answer_leakage": []
+      }
+    },
+    "R01": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "every_asset_reviewed": [],
+        "independent_solution_check": [],
+        "assumptions_and_exceptions": [],
+        "corrections_reversioned": []
+      }
+    },
+    "R02": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "every_asset_reviewed": [],
+        "natural_age_appropriate": [],
+        "terminology_and_mixed_script": [],
+        "directions_options_feedback": []
+      }
+    },
+    "R03": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "draft_reviewed_retired_history": [],
+        "related_equivalent_skills": [],
+        "all_purposes_and_releases": [],
+        "current_inventory_guard": [],
+        "protected_access_or_blocker": []
+      }
+    },
+    "R04": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "scenario_solution_inference": [],
+        "nearest_matches": [],
+        "meaningful_disposition": [],
+        "variants_not_new_reasoning": [],
+        "defensible_shortfall_no_padding": []
+      }
+    },
+    "R05": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "pool_and_form_separation": [],
+        "exposure_and_equivalence": [],
+        "familiar_vs_unseen_honesty": [],
+        "protected_details_private": []
+      }
+    },
+    "R06": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "author_reviewer_provenance": [],
+        "key_visibility_and_blind_subset": [],
+        "automation_not_human_sme": [],
+        "limitations_retained": []
+      }
+    },
+    "I01": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "exact_frozen_inputs": [],
+        "emitted_sql_review": [],
+        "insert_only_inactive": [],
+        "local_only_authority": [],
+        "unchanged_runtime_or_scoped_changes": []
+      }
+    },
+    "I02": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "item_versions": [],
+        "guide_versions": [],
+        "every_choice_option": [],
+        "typed_structures": [],
+        "current_fingerprints": [],
+        "advisory_vs_failure": []
+      }
+    },
+    "I03": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "control_ids": [],
+        "positive_and_negative_each_question": [],
+        "actual_response_envelope": [],
+        "input_and_executed_hashes": [],
+        "actual_grades_vs_expected": [],
+        "no_unexplained_refusals": [],
+        "boundary_cases_and_reused_engine_controls": []
+      }
+    },
+    "I04": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "intended_start_result": [],
+        "actual_unlock_scope": [],
+        "actual_typed_when_applicable": [],
+        "generic_selection": [],
+        "exact_pending_resume": [],
+        "actual_saved_answers_vs_sql_controls": []
+      }
+    },
+    "I05": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "own_teacher_exact_evidence": [],
+        "wrong_subject_denied": [],
+        "foreign_tenant_denied": [],
+        "context_and_account_scope": []
+      }
+    },
+    "I06": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "all_prior_rows_guarded": [],
+        "prior_release_and_pending_views": [],
+        "exact_bounded_synthetic_exceptions": [],
+        "historical_restore_vs_minimal_baseline": []
+      }
+    },
+    "I07": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "actual_new_guides_and_teacher_view": [],
+        "phone_and_desktop": [],
+        "enlarged_text_no_obstruction": [],
+        "browser_and_service_errors": [],
+        "honest_device_limits": []
+      }
+    },
+    "I08": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "run_completed": [],
+        "original_failures_preserved": [],
+        "precise_same_run_corrections": [],
+        "no_successful_stage_replay": [],
+        "independent_owned_cleanup": []
+      }
+    },
+    "P01": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "manifest_self_hash": [],
+        "all_assets_and_receipts_bound": [],
+        "identity_and_counts_match": [],
+        "immutable_originals": []
+      }
+    },
+    "P02": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "actual_receipts_consistent": [],
+        "emitted_and_observed_match": [],
+        "no_aggregate_only_claim": [],
+        "reviewer_provenance_and_limits": []
+      }
+    },
+    "P03": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "current_preparation_status": [],
+        "sources_counts_and_modes": [],
+        "truthful_test_coverage": [],
+        "owner_acceptance_vs_sme": [],
+        "separate_publication_boundary": []
+      }
+    },
+    "P04": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "private_keys_not_published": [],
+        "checksums_and_recovery": [],
+        "no_missing_checkout_assumption": [],
+        "no_repeated_completed_checks": [],
+        "remaining_work_explicit": []
+      }
+    },
+    "F01": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "explicit_pass_rule_and_denominator": [],
+        "qualified_forms_and_capacity": [],
+        "unseen_exposure_rules": [],
+        "retry_and_required_review": [],
+        "transition_rule_per_attempt": []
+      }
+    },
+    "U01": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "exact_bank_acceptance": [],
+        "material_acceptance": [],
+        "model_contract_acceptance": [],
+        "bounded_manual_waiver_if_used": [],
+        "specialist_status_honest": [],
+        "specific_production_writes_approved": []
+      }
+    },
+    "U02": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "not_local_sql": [],
+        "atomic_inactive_imports": [],
+        "no_old_content_overwrite": [],
+        "normal_qa_and_approval_plan": [],
+        "rollback_and_preservation_plan": []
+      }
+    },
+    "U03": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "current_source_guard": [],
+        "current_bank_guard": [],
+        "deployed_dependencies_bound": [],
+        "prior_state_inventory": [],
+        "no_unknown_started_stage": []
+      }
+    },
+    "U04": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "exact_reviewed_commit_ci": [],
+        "merge_coordination": [],
+        "main_clear_and_qa_state": [],
+        "approved_merge": [],
+        "exact_main_ci": [],
+        "served_source_and_dependency_equivalence": []
+      }
+    },
+    "L01": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "all_stages_recorded": [],
+        "exact_current_qa": [],
+        "exact_normal_approvals": [],
+        "guides_published": [],
+        "intended_inactive_state_before_activation": [],
+        "production_saved_key_controls": []
+      }
+    },
+    "L02": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "rehearsal_executed": [],
+        "independent_restoration": [],
+        "all_original_inventories_restored": [],
+        "paired_commit_bytes_unchanged": []
+      }
+    },
+    "L03": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "activation_commit_confirmed": [],
+        "exact_packet_and_modes": [],
+        "independent_final_read": [],
+        "prior_state_preserved": [],
+        "zero_unintended_tasks_or_sessions": []
+      }
+    },
+    "L04": {
+      "status": "pending",
+      "note": "",
+      "bindings": {},
+      "covers": {},
+      "checks": {
+        "canonical_records_aligned": [],
+        "exact_record_main_ci": [],
+        "public_addresses_verified": [],
+        "source_verified_notion_children": [],
+        "production_qa_paused_or_authorized_targeted_result": []
+      }
+    }
+  }
+}

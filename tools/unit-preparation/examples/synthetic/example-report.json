@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "haiedu-unit-preparation-validation-report-v1",
+  "verifiedAt": "2026-12-05T06:53:11.519376+00:00",
+  "unit": "SYNTHETIC-UNIT-NOT-REAL",
+  "phase": "preparation",
+  "passed": true,
+  "meaning": "Evidence completeness and consistency only. Does not establish educational correctness, independent SME validation, empirical calibration or authority to publish.",
+  "blockers": [],
+  "gates": [
+    {
+      "id": "S01",
+      "phase": "sources",
+      "title": "Current repository, owner scope and change boundaries",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "S02",
+      "phase": "sources",
+      "title": "Textbook edition and complete unit span",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "S03",
+      "phase": "sources",
+      "title": "Current programme and exact grade/theme",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "S04",
+      "phase": "sources",
+      "title": "Current national framework and subject annual standard",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "S05",
+      "phase": "sources",
+      "title": "Literal outcomes and per-outcome alignment",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "S06",
+      "phase": "sources",
+      "title": "Errata, ambiguity and unavailable source treatment",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "D01",
+      "phase": "authoring",
+      "title": "Outcome to component to teaching to evidence trace",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "D02",
+      "phase": "authoring",
+      "title": "Existing grading and delivery capabilities",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "D03",
+      "phase": "authoring",
+      "title": "Lesson sequence, worked examples and workload",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "D04",
+      "phase": "authoring",
+      "title": "Learning and assessment allocation contract",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "A01",
+      "phase": "authoring",
+      "title": "Complete sourced teaching guides",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "A02",
+      "phase": "authoring",
+      "title": "Complete question definitions and answer reasoning",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "A03",
+      "phase": "authoring",
+      "title": "Original texts and optional teacher templates",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "A04",
+      "phase": "authoring",
+      "title": "Illustrations, accessibility and assessment leakage",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "R01",
+      "phase": "authoring",
+      "title": "Separate subject meaning review",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "R02",
+      "phase": "authoring",
+      "title": "Separate natural learner-language review",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "R03",
+      "phase": "authoring",
+      "title": "Complete frozen whole-bank comparison corpus",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "R04",
+      "phase": "authoring",
+      "title": "Per-item semantic comparison and dispositions",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "R05",
+      "phase": "authoring",
+      "title": "Practice and protected assessment separation",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "R06",
+      "phase": "authoring",
+      "title": "Review provenance and answer-key visibility",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "I01",
+      "phase": "preparation",
+      "title": "Frozen local import and unchanged dependency guards",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "I02",
+      "phase": "preparation",
+      "title": "Exact-version question and material technical QA",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "I03",
+      "phase": "preparation",
+      "title": "Actual saved-key typed grading controls",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "I04",
+      "phase": "preparation",
+      "title": "Actual focused learner flow and saved progress",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "I05",
+      "phase": "preparation",
+      "title": "Teacher visibility and authorization isolation",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "I06",
+      "phase": "preparation",
+      "title": "Earlier rows, releases and evidence preserved",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "I07",
+      "phase": "preparation",
+      "title": "Focused native rendering for new content",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "I08",
+      "phase": "preparation",
+      "title": "Completed owned run, correction trail and cleanup",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "P01",
+      "phase": "preparation",
+      "title": "Exact bounded packet and root hash verification",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "P02",
+      "phase": "preparation",
+      "title": "Independent review of actual final evidence",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "P03",
+      "phase": "preparation",
+      "title": "Preparation record and explicit remaining decisions",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "P04",
+      "phase": "preparation",
+      "title": "Private handoff and reproducible continuation",
+      "status": "COMPLETE",
+      "errors": []
+    },
+    {
+      "id": "F01",
+      "phase": "preparation",
+      "title": "Formal assessment contract and pool capacity",
+      "status": "NOT_APPLICABLE",
+      "errors": []
+    }
+  ],
+  "counts": {
+    "questions": 5,
+    "guides": 1,
+    "outcomes": 2,
+    "components": 1,
+    "templates": 1,
+    "texts": 1,
+    "controls": 4
+  },
+  "inputFingerprints": {
+    "scope": "754e1bf87681e78e092bf58b45af3c2f318f09838859ae5d21a9e28c716bcfcc",
+    "sources": "09095d826bb6e2a4e5b681c608e4dfeb16e4bc39556977d9e96f9bfb0d806674",
+    "configuration": "31487daca0ac419faa32b00917bf3d4c404660686a152c7be8c274864968fc93",
+    "runtime": "4004dd6228d5f47d11c04c0e0139b6efeb5401bf08c0d393bd779fa4f8fcd162",
+    "bank": "7a2031e03b3122a41902b7165bd9cbbbcbae533f06fdbe4ab50fb136cb2df0ff",
+    "local": "cbbdfd3a904cb06b97c284f7031d58e26b542943d2e6a0d298145911f31ef1bf",
+    "source_release": "3d37e6c926dd4588593228c86cde9db59ab2eececee51f2998073e068572f4ce",
+    "production": "bd18a6ea158eb0f0d3dfa0b8f5b3114b46e26b2ecedf048d377896582f678a99",
+    "docs": "e74c5310be33321f57ca138c19190fdf78e337cea1959463b4c96b27520d98c7",
+    "authority": "91a53a4800b6221f5b01603fe7e35f97cdc575486212b65420418b47cdd597e5",
+    "outcomes": "f05ae3141574c8c9bf71e1192d83a6c96c27dddc1d44ec0eeef46f9fc2f3454d",
+    "questions": "a5e4a0de4ef736eb2cfe6dbebb4b35bdc0c305ab6ff353ee49edbe941ce9c60d",
+    "materials": "bab2e482432083a354098602bea2be07a55f9c0568effb01d59529c580ae23ff",
+    "controls": "92d42980281ea27cd7a737bf177e589662c06d3ddd8943876136d9e81d17949b"
+  },
+  "validatorSha256": "3984eeebfa2166b88bf224edbb20721f57cdebfbde537e66a10f7aa11ed78f7d",
+  "catalogSha256": "660ca79623c6659e8327efc8d3182277babd034d769452804cb219eaefe6fe59",
+  "sourceManifestSha256": "34d829c30e9b7f81aaf4242644e5a8fae02687c8b672ca3c34858201e15cab79",
+  "sideEffects": {
+    "network": false,
+    "sql": false,
+    "projectTests": false,
+    "productionWrites": false,
+    "githubActions": false
+  },
+  "qualitativeReviewStillRequiresActualJudgment": true
+}

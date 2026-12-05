@@ -1,0 +1,397 @@
+{
+  "schemaVersion": "haiedu-unit-preparation-validation-report-v1",
+  "verifiedAt": "2026-12-05T06:53:11.523234+00:00",
+  "unit": "ARM7-U06",
+  "phase": "preparation",
+  "passed": false,
+  "meaning": "Evidence completeness and consistency only. Does not establish educational correctness, independent SME validation, empirical calibration or authority to publish.",
+  "blockers": [
+    "Required source artifact role missing: textbook",
+    "Required source artifact role missing: programme",
+    "Required source artifact role missing: national_framework",
+    "Required source artifact role missing: subject_standard",
+    "Required source artifact role missing: source_currentness",
+    "Required source artifact role missing: source_map",
+    "Sources need the actual nonempty outcome inventory",
+    "Full source inventory binding missing: questions; an actual empty array proves absence",
+    "Full source inventory binding missing: guides; an actual empty array proves absence",
+    "Full source inventory binding missing: outcomes; an actual empty array proves absence",
+    "Full source inventory binding missing: components; an actual empty array proves absence",
+    "Full source inventory binding missing: templates; an actual empty array proves absence",
+    "Full source inventory binding missing: texts; an actual empty array proves absence",
+    "Full source inventory binding missing: controls; an actual empty array proves absence",
+    "Explicit unique configured learning modes required",
+    "Required nonempty inventory missing: questions",
+    "Required nonempty inventory missing: guides",
+    "Required nonempty inventory missing: outcomes",
+    "Required nonempty inventory missing: components",
+    "S01: Missing, pending or blocked gate; no automatic waiver",
+    "S02: Missing, pending or blocked gate; no automatic waiver",
+    "S03: Missing, pending or blocked gate; no automatic waiver",
+    "S04: Missing, pending or blocked gate; no automatic waiver",
+    "S05: Missing, pending or blocked gate; no automatic waiver",
+    "S06: Missing, pending or blocked gate; no automatic waiver",
+    "D01: Missing, pending or blocked gate; no automatic waiver",
+    "D02: Missing, pending or blocked gate; no automatic waiver",
+    "D03: Missing, pending or blocked gate; no automatic waiver",
+    "D04: Missing, pending or blocked gate; no automatic waiver",
+    "A01: Missing, pending or blocked gate; no automatic waiver",
+    "A02: Missing, pending or blocked gate; no automatic waiver",
+    "A03: Record not_applicable and explain the genuine conditional omission",
+    "A04: Missing, pending or blocked gate; no automatic waiver",
+    "R01: Missing, pending or blocked gate; no automatic waiver",
+    "R02: Missing, pending or blocked gate; no automatic waiver",
+    "R03: Missing, pending or blocked gate; no automatic waiver",
+    "R04: Missing, pending or blocked gate; no automatic waiver",
+    "R05: Missing, pending or blocked gate; no automatic waiver",
+    "R06: Missing, pending or blocked gate; no automatic waiver",
+    "I01: Missing, pending or blocked gate; no automatic waiver",
+    "I02: Missing, pending or blocked gate; no automatic waiver",
+    "I03: Record not_applicable and explain the genuine conditional omission",
+    "I04: Missing, pending or blocked gate; no automatic waiver",
+    "I05: Missing, pending or blocked gate; no automatic waiver",
+    "I06: Missing, pending or blocked gate; no automatic waiver",
+    "I07: Missing, pending or blocked gate; no automatic waiver",
+    "I08: Missing, pending or blocked gate; no automatic waiver",
+    "P01: Missing, pending or blocked gate; no automatic waiver",
+    "P02: Missing, pending or blocked gate; no automatic waiver",
+    "P03: Missing, pending or blocked gate; no automatic waiver",
+    "P04: Missing, pending or blocked gate; no automatic waiver",
+    "F01: Record not_applicable and explain the genuine conditional omission"
+  ],
+  "gates": [
+    {
+      "id": "S01",
+      "phase": "sources",
+      "title": "Current repository, owner scope and change boundaries",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "S02",
+      "phase": "sources",
+      "title": "Textbook edition and complete unit span",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "S03",
+      "phase": "sources",
+      "title": "Current programme and exact grade/theme",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "S04",
+      "phase": "sources",
+      "title": "Current national framework and subject annual standard",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "S05",
+      "phase": "sources",
+      "title": "Literal outcomes and per-outcome alignment",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "S06",
+      "phase": "sources",
+      "title": "Errata, ambiguity and unavailable source treatment",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "D01",
+      "phase": "authoring",
+      "title": "Outcome to component to teaching to evidence trace",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "D02",
+      "phase": "authoring",
+      "title": "Existing grading and delivery capabilities",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "D03",
+      "phase": "authoring",
+      "title": "Lesson sequence, worked examples and workload",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "D04",
+      "phase": "authoring",
+      "title": "Learning and assessment allocation contract",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "A01",
+      "phase": "authoring",
+      "title": "Complete sourced teaching guides",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "A02",
+      "phase": "authoring",
+      "title": "Complete question definitions and answer reasoning",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "A03",
+      "phase": "authoring",
+      "title": "Original texts and optional teacher templates",
+      "status": "BLOCKED",
+      "errors": [
+        "Record not_applicable and explain the genuine conditional omission"
+      ]
+    },
+    {
+      "id": "A04",
+      "phase": "authoring",
+      "title": "Illustrations, accessibility and assessment leakage",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "R01",
+      "phase": "authoring",
+      "title": "Separate subject meaning review",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "R02",
+      "phase": "authoring",
+      "title": "Separate natural learner-language review",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "R03",
+      "phase": "authoring",
+      "title": "Complete frozen whole-bank comparison corpus",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "R04",
+      "phase": "authoring",
+      "title": "Per-item semantic comparison and dispositions",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "R05",
+      "phase": "authoring",
+      "title": "Practice and protected assessment separation",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "R06",
+      "phase": "authoring",
+      "title": "Review provenance and answer-key visibility",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "I01",
+      "phase": "preparation",
+      "title": "Frozen local import and unchanged dependency guards",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "I02",
+      "phase": "preparation",
+      "title": "Exact-version question and material technical QA",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "I03",
+      "phase": "preparation",
+      "title": "Actual saved-key typed grading controls",
+      "status": "BLOCKED",
+      "errors": [
+        "Record not_applicable and explain the genuine conditional omission"
+      ]
+    },
+    {
+      "id": "I04",
+      "phase": "preparation",
+      "title": "Actual focused learner flow and saved progress",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "I05",
+      "phase": "preparation",
+      "title": "Teacher visibility and authorization isolation",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "I06",
+      "phase": "preparation",
+      "title": "Earlier rows, releases and evidence preserved",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "I07",
+      "phase": "preparation",
+      "title": "Focused native rendering for new content",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "I08",
+      "phase": "preparation",
+      "title": "Completed owned run, correction trail and cleanup",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "P01",
+      "phase": "preparation",
+      "title": "Exact bounded packet and root hash verification",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "P02",
+      "phase": "preparation",
+      "title": "Independent review of actual final evidence",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "P03",
+      "phase": "preparation",
+      "title": "Preparation record and explicit remaining decisions",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "P04",
+      "phase": "preparation",
+      "title": "Private handoff and reproducible continuation",
+      "status": "BLOCKED",
+      "errors": [
+        "Missing, pending or blocked gate; no automatic waiver"
+      ]
+    },
+    {
+      "id": "F01",
+      "phase": "preparation",
+      "title": "Formal assessment contract and pool capacity",
+      "status": "BLOCKED",
+      "errors": [
+        "Record not_applicable and explain the genuine conditional omission"
+      ]
+    }
+  ],
+  "counts": {
+    "questions": 0,
+    "guides": 0,
+    "outcomes": 0,
+    "components": 0,
+    "templates": 0,
+    "texts": 0,
+    "controls": 0
+  },
+  "inputFingerprints": {
+    "scope": "fd1fefe1797920fdb8d2ab45bc090f2408c74a84987d6adfd174f35e7f8327f1",
+    "sources": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "configuration": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "runtime": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "bank": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "local": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "source_release": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "production": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "docs": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "authority": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "outcomes": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "questions": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "materials": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "controls": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "validatorSha256": "3984eeebfa2166b88bf224edbb20721f57cdebfbde537e66a10f7aa11ed78f7d",
+  "catalogSha256": "660ca79623c6659e8327efc8d3182277babd034d769452804cb219eaefe6fe59",
+  "sourceManifestSha256": "647fb594a5f74ff149803e0c2e55fe6ec21c0b1633518f7c7c42867d62f4a424",
+  "sideEffects": {
+    "network": false,
+    "sql": false,
+    "projectTests": false,
+    "productionWrites": false,
+    "githubActions": false
+  },
+  "qualitativeReviewStillRequiresActualJudgment": true
+}

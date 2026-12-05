@@ -1,0 +1,1 @@
+All documents in this directory are fictional software fixtures. No real textbook, question, teacher, learner, review or production action is verified here. This report demonstrates evidence-contract validation only and must never be substituted for an actual unit.

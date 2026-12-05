@@ -1,0 +1,87 @@
+BLOCKED        S01 Current repository, owner scope and change boundaries
+BLOCKED        S02 Textbook edition and complete unit span
+BLOCKED        S03 Current programme and exact grade/theme
+BLOCKED        S04 Current national framework and subject annual standard
+BLOCKED        S05 Literal outcomes and per-outcome alignment
+BLOCKED        S06 Errata, ambiguity and unavailable source treatment
+BLOCKED        D01 Outcome to component to teaching to evidence trace
+BLOCKED        D02 Existing grading and delivery capabilities
+BLOCKED        D03 Lesson sequence, worked examples and workload
+BLOCKED        D04 Learning and assessment allocation contract
+BLOCKED        A01 Complete sourced teaching guides
+BLOCKED        A02 Complete question definitions and answer reasoning
+BLOCKED        A03 Original texts and optional teacher templates
+BLOCKED        A04 Illustrations, accessibility and assessment leakage
+BLOCKED        R01 Separate subject meaning review
+BLOCKED        R02 Separate natural learner-language review
+BLOCKED        R03 Complete frozen whole-bank comparison corpus
+BLOCKED        R04 Per-item semantic comparison and dispositions
+BLOCKED        R05 Practice and protected assessment separation
+BLOCKED        R06 Review provenance and answer-key visibility
+BLOCKED        I01 Frozen local import and unchanged dependency guards
+BLOCKED        I02 Exact-version question and material technical QA
+BLOCKED        I03 Actual saved-key typed grading controls
+BLOCKED        I04 Actual focused learner flow and saved progress
+BLOCKED        I05 Teacher visibility and authorization isolation
+BLOCKED        I06 Earlier rows, releases and evidence preserved
+BLOCKED        I07 Focused native rendering for new content
+BLOCKED        I08 Completed owned run, correction trail and cleanup
+BLOCKED        P01 Exact bounded packet and root hash verification
+BLOCKED        P02 Independent review of actual final evidence
+BLOCKED        P03 Preparation record and explicit remaining decisions
+BLOCKED        P04 Private handoff and reproducible continuation
+BLOCKED        F01 Formal assessment contract and pool capacity
+BLOCKED: preparation; 52 blocker(s).
+ - Required source artifact role missing: textbook
+ - Required source artifact role missing: programme
+ - Required source artifact role missing: national_framework
+ - Required source artifact role missing: subject_standard
+ - Required source artifact role missing: source_currentness
+ - Required source artifact role missing: source_map
+ - Sources need the actual nonempty outcome inventory
+ - Full source inventory binding missing: questions; an actual empty array proves absence
+ - Full source inventory binding missing: guides; an actual empty array proves absence
+ - Full source inventory binding missing: outcomes; an actual empty array proves absence
+ - Full source inventory binding missing: components; an actual empty array proves absence
+ - Full source inventory binding missing: templates; an actual empty array proves absence
+ - Full source inventory binding missing: texts; an actual empty array proves absence
+ - Full source inventory binding missing: controls; an actual empty array proves absence
+ - Explicit unique configured learning modes required
+ - Required nonempty inventory missing: questions
+ - Required nonempty inventory missing: guides
+ - Required nonempty inventory missing: outcomes
+ - Required nonempty inventory missing: components
+ - S01: Missing, pending or blocked gate; no automatic waiver
+ - S02: Missing, pending or blocked gate; no automatic waiver
+ - S03: Missing, pending or blocked gate; no automatic waiver
+ - S04: Missing, pending or blocked gate; no automatic waiver
+ - S05: Missing, pending or blocked gate; no automatic waiver
+ - S06: Missing, pending or blocked gate; no automatic waiver
+ - D01: Missing, pending or blocked gate; no automatic waiver
+ - D02: Missing, pending or blocked gate; no automatic waiver
+ - D03: Missing, pending or blocked gate; no automatic waiver
+ - D04: Missing, pending or blocked gate; no automatic waiver
+ - A01: Missing, pending or blocked gate; no automatic waiver
+ - A02: Missing, pending or blocked gate; no automatic waiver
+ - A03: Record not_applicable and explain the genuine conditional omission
+ - A04: Missing, pending or blocked gate; no automatic waiver
+ - R01: Missing, pending or blocked gate; no automatic waiver
+ - R02: Missing, pending or blocked gate; no automatic waiver
+ - R03: Missing, pending or blocked gate; no automatic waiver
+ - R04: Missing, pending or blocked gate; no automatic waiver
+ - R05: Missing, pending or blocked gate; no automatic waiver
+ - R06: Missing, pending or blocked gate; no automatic waiver
+ - I01: Missing, pending or blocked gate; no automatic waiver
+ - I02: Missing, pending or blocked gate; no automatic waiver
+ - I03: Record not_applicable and explain the genuine conditional omission
+ - I04: Missing, pending or blocked gate; no automatic waiver
+ - I05: Missing, pending or blocked gate; no automatic waiver
+ - I06: Missing, pending or blocked gate; no automatic waiver
+ - I07: Missing, pending or blocked gate; no automatic waiver
+ - I08: Missing, pending or blocked gate; no automatic waiver
+ - P01: Missing, pending or blocked gate; no automatic waiver
+ - P02: Missing, pending or blocked gate; no automatic waiver
+ - P03: Missing, pending or blocked gate; no automatic waiver
+ - P04: Missing, pending or blocked gate; no automatic waiver
+ - F01: Record not_applicable and explain the genuine conditional omission
+Evidence completeness and consistency only. Does not establish educational correctness, independent SME validation, empirical calibration or authority to publish.
