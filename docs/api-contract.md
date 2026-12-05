@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- admin-query-io-20261205 -->
+**5 December 2026 — Admin guide-list optimization prepared; not deployed.** `manage-remediation-guides` action `list` returns academic/lifecycle summary fields and `content: { titleHy }`, using a service-only narrow view and 500-row database pages. Full runtime/draft/reference payloads remain on action `get`. Existing session/role/rate and lifecycle gates are retained. The complete summary catalogue is returned; a failed page fails the request. Hosted SQL/Edge release remains pending. [Contract, local checks and deployment sequence](admin-query-io-20261205.md).
+
 <!-- armenian-7-unit-05-publication-20261205 -->
 **2026-12-04 — Armenian Language 7 Unit 5 «Դերանուն» is live and independently verified.** Nine guides and 55 approved question versions include seven familiar starting questions across S01–S07 and 48 Practice items. Starting completion at any score opens learning; S08/S09 are outside the initial gate. Actual current QA, normal version approvals, rollback/restoration, activation and independent readback pass. All 152 original application-table inventories, 37 sessions/332 answers and Units 1–4 remain exact. Two feedback templates stay private/unassigned; specialist review remains pending and recordings, Mastery/Review and school marks remain deferred/unconfigured. No reset or runtime/schema/browser/grading change. Source [PR578](https://github.com/johnvanesyan-arch/HaiEdu/pull/578), commit `42dd5a5e35ac9365b303c9e397d2771a94d48e2e`, passes all five reviewed/main CI jobs and all three public-address checks. Production browser QA not run (paused by owner); affected production QA: none. [Publication and evidence](armenian-7-unit-05-publication-20261205.md).
 

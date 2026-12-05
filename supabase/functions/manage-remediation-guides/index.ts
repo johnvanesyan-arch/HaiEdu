@@ -110,6 +110,39 @@ function normalizeGuide(row: PlainObject) {
   };
 }
 
+// The list needs academic context, lifecycle and title only. Full content,
+// reference metadata and audit history are loaded for the selected guide.
+const guideListColumns = [
+  "guide_scope", "guide_source_id", "subject_id", "subject_code", "subject_name_hy",
+  "grade_id", "grade_number", "grade_label_hy", "programmes", "units",
+  "skill_id", "skill_code", "skill_name_hy", "item_template_id", "item_template_code",
+  "specialization_code", "runtime_version", "runtime_status", "authoring_version",
+  "lifecycle_status", "authoring_updated_at", "title_hy",
+].join(",");
+
+async function loadGuideList(admin: any) {
+  const pageSize = 500;
+  const guides: PlainObject[] = [];
+  for (let offset = 0; ; offset += pageSize) {
+    const { data, error } = await admin
+      .from("remediation_guide_authoring_list_v")
+      .select(guideListColumns)
+      .order("subject_code", { ascending: true })
+      .order("grade_number", { ascending: true })
+      .order("skill_code", { ascending: true })
+      .order("guide_scope", { ascending: true })
+      .order("item_template_code", { ascending: true, nullsFirst: true })
+      .order("guide_source_id", { ascending: true })
+      .range(offset, offset + pageSize - 1);
+    if (error) throw error;
+    const rows: PlainObject[] = data ?? [];
+    guides.push(...rows.map((row) => normalizeGuide({
+      ...row, authoring_content: { titleHy: row.title_hy },
+    })));
+    if (rows.length < pageSize) return guides;
+  }
+}
+
 async function loadGuide(admin: any, scope: GuideScope, sourceId: string) {
   const { data, error } = await admin
     .from("remediation_guide_authoring_catalog_v")
@@ -219,16 +252,11 @@ Deno.serve(async (req) => {
 
   try {
     if (action === "list") {
-      const { data, error } = await admin
-        .from("remediation_guide_authoring_catalog_v")
-        .select("*")
-        .order("subject_code", { ascending: true })
-        .order("grade_number", { ascending: true })
-        .order("skill_code", { ascending: true })
-        .order("guide_scope", { ascending: true })
-        .order("item_template_code", { ascending: true, nullsFirst: true });
-      if (error) return json({ error: "guide_catalog_failed", detail: error.message }, 500);
-      return json({ guides: (data ?? []).map((row: PlainObject) => normalizeGuide(row)), actor: { role, aal } });
+      try {
+        return json({ guides: await loadGuideList(admin), actor: { role, aal } });
+      } catch (error) {
+        return json({ error: "guide_catalog_failed", detail: (error as Error).message }, 500);
+      }
     }
 
     const scope = String(body.guideScope ?? "") as GuideScope;
