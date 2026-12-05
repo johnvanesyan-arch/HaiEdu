@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "haiedu-unit6-serialization-guard-recovery-review-v1",
+  "recordedOn": "2026-12-05",
+  "timezone": "Asia/Yerevan",
+  "unit": "ARM7-U06",
+  "status": "inactive; actual guard controls and prospective equivalence pass; independent emission review and corrected-source CI pending",
+  "acceptedPreparationPacketSha256": "5e26041f8f7e6d62574e70a6773d56ed9128c2c5635130343ef720750e5ee428",
+  "acceptedPublicationManifestSha256": "e71936714995eefde69fc17d1c35b08e33bb5ec8152351e75ea6ce994fb33354",
+  "originalSource": {
+    "pullRequest": 581,
+    "reviewedHead": "c6fdd2a913e1800a28785f2607d3ca6ec7f40cce",
+    "mergeCommit": "1b9a87f4ad7a26465dfaf70779508824d2a3d411"
+  },
+  "observedFailure": {
+    "stage": "025-exact-draft-check",
+    "readOnly": true,
+    "sqlState": "P0001",
+    "message": "exact_prepared_curriculum_reconciliation_runs_row_required",
+    "providerErrorBodyPublished": false,
+    "savedDraftImportCommitsBeforeFailure": 10,
+    "configurationImportStarted": false,
+    "activationPerformed": false
+  },
+  "actualReadOnlyDiagnosis": {
+    "capturedAt": "2026-12-05T10:42:50.314108+00:00",
+    "rowExists": true,
+    "expectedFieldCount": 12,
+    "rawMismatchFields": [
+      "completed_at"
+    ],
+    "typedMismatchFields": [],
+    "expectedCompletedAt": "2026-12-05T08:20:40.083170+00:00",
+    "actualCompletedAtJson": "2026-12-05T08:20:40.08317+00:00",
+    "sameTimestampInstant": true,
+    "unit6ReleaseStatus": "draft",
+    "contentExported": false,
+    "readOnlyExecuted": true,
+    "connector": "supabase.execute_sql",
+    "querySha256": "e27a44493497369e4d483aa398dcd3f81641a64f87f259aa3ef2137a91e025a9",
+    "resultFileSha256": "0ec9a346a435c556f4d1aea70bcdf72f20b269f4b487ff419e495949e1412f65"
+  },
+  "correction": {
+    "scope": "Reconciliation completion timestamp validation serialization only",
+    "schemaTypedExpectedProjection": true,
+    "allRequestedColumnsMustExist": true,
+    "nativeTextAndJsonValuesComparedExactly": true,
+    "acceptedContentConfigurationIdsUnchanged": true,
+    "alreadySuccessfulImportsMustNotBeReplayed": true,
+    "originalFailed025AndAllEarlierReceiptsPreserved": true,
+    "newSourceCiAndDeliveryRequired": true,
+    "publicHelperBeforeSha256": "2c1cadd591d47faa9df0883b8eb7e70b38d9f792cb37c76ad2207188303ef268",
+    "publicHelperAfterSha256": "37d950b7f8f6e799a4a59c68003678c0ef1f8bd9b2260b7c4a9b7e54aa2eb7c6",
+    "otherEstablishedRowGuardEmittersUnchanged": true
+  },
+  "pendingVerification": [
+    "Independent review of the corrected source, actual controls and prospective SQL/transport artifacts.",
+    "Required CI and source delivery for the corrective PR.",
+    "Reviewed promotion of only future025/030/040/051 guards and indexes; no replay of ten successful imports.",
+    "Corrected read-only025, first configuration import, current QA, normal approvals, activation and independent final preservation readback."
+  ],
+  "limits": {
+    "unitLive": false,
+    "newRuntimeSchemaBrowserGradingChange": false,
+    "learnerReset": false,
+    "humanSpecialistReview": "owner deferred; pending",
+    "recordings": "deferred",
+    "privateTeacherTemplatesUnassigned": 1,
+    "productionBrowserQa": "not run (paused by owner)",
+    "affectedProductionQa": "none",
+    "originalPreparationOrClosedLocalRunRepeated": false
+  },
+  "receiptFilesSha256": {
+    "originalArchiveIndex": "efe3c6dc5d81fd0c96ca8989cea2d6a32a72e0e8605b9c225d4e6612bae822fd",
+    "originalReadOnly025Error": "7ae885f5f081ee3ea6e3c4fa545c5c875d4d947d49e2e4733fc653ec14a01907",
+    "actualReadOnlyDiagnosis": "0ec9a346a435c556f4d1aea70bcdf72f20b269f4b487ff419e495949e1412f65",
+    "actualReadOnlyDiagnosisBinding": "f5dbbb8f5a80692c6dc3b0f25bbbe57c7e58f2ea6bc901285adb60ad2c0719dd",
+    "actualReadOnlyGuardControls": "c235f660efe896cec734299725693a4fde956515365ca608b89a9b06f3dccd81",
+    "actualReadOnlyGuardControlsBinding": "d596ed905e289feb0a7132af54c009d6a4f837459539852f2b79c7a2daea030b",
+    "actualReadOnlyGuardControlsRawResult": "804fcbeba6fbf34c19cffdb06ac5f71110c5e542cec64f40412f2112f37ebea2",
+    "actualOfflineProspectiveEquivalence": "254d1672635a82507aa06af7b17c3c6151d6818bf4b5145a94e01afdfc8a962f",
+    "actualOfflineTransportEquivalence": "d067d8aeb279146e96d950f2d67ebd9174d8acd6d339f25396add22e8f08785e"
+  },
+  "actualReadOnlyGuardControls": {
+    "capturedAt": "2026-12-05T10:52:44.593311+00:00",
+    "caseCount": 6,
+    "cases": [
+      {
+        "caseId": "accepted_six_digit_same_instant",
+        "expectedMatch": true,
+        "observedMatch": true,
+        "matchesExpected": true
+      },
+      {
+        "caseId": "native_five_digit_same_instant",
+        "expectedMatch": true,
+        "observedMatch": true,
+        "matchesExpected": true
+      },
+      {
+        "caseId": "nested_json_drift",
+        "expectedMatch": false,
+        "observedMatch": false,
+        "matchesExpected": true
+      },
+      {
+        "caseId": "text_notes_drift",
+        "expectedMatch": false,
+        "observedMatch": false,
+        "matchesExpected": true
+      },
+      {
+        "caseId": "timestamp_plus_one_microsecond",
+        "expectedMatch": false,
+        "observedMatch": false,
+        "matchesExpected": true
+      },
+      {
+        "caseId": "unknown_expected_column_null",
+        "expectedMatch": false,
+        "observedMatch": false,
+        "matchesExpected": true
+      }
+    ],
+    "allExpectedOutcomesObserved": true,
+    "sourceHelperSha256": "37d950b7f8f6e799a4a59c68003678c0ef1f8bd9b2260b7c4a9b7e54aa2eb7c6",
+    "sourcePredicateSha256": "936140b1e4a6295a8bb1e1598e6a763e4659a4f88c87245360465321a2003e81",
+    "unit6ReleaseStatus": "draft",
+    "contentExported": false,
+    "readOnlyExecuted": true,
+    "connector": "supabase.execute_sql",
+    "querySha256": "ac722d72d3966fe8d3f143840d19ac851e89411a33a8cabf483d9b16b44d73d8",
+    "resultFileSha256": "c235f660efe896cec734299725693a4fde956515365ca608b89a9b06f3dccd81"
+  },
+  "actualOfflineProspectiveComparison": {
+    "registrationConfigurationAndPrivatePacketExactlyUnchanged": true,
+    "allTenCommittedOriginalAndRollbackSqlBytesUnchanged": true,
+    "allTenCommittedForwardAndRollbackTransportBytesUnchanged": true,
+    "changedFutureFiles": [
+      "executable-imports/sql/025-exact-draft-check.sql",
+      "executable-imports/rollback/030-configuration-import.sql",
+      "executable-imports/sql/030-configuration-import.sql",
+      "executable-imports/sql/040-inactive-readback.sql",
+      "executable-imports/sql/051-current-fingerprint-proof.sql",
+      "executable-imports/sql-index.json"
+    ],
+    "transportQueries": 26,
+    "maximumSerializedPayloadBytes": 1448469,
+    "conservativeSerializedPayloadCapBytes": 1800000,
+    "standardEmissionsOverwritten": false,
+    "productionExecuted": false,
+    "independentEmissionReview": "pending"
+  },
+  "futureExecution": {
+    "correctedReadOnly025Executed": false,
+    "configurationImportStarted": false,
+    "normalApprovalsStarted": false,
+    "activationPerformed": false,
+    "correctedSourceCiPassed": false
+  }
+}
