@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit6-sanitized-publication-review-v1",
+  "unit": "ARM7-U06",
+  "recordedOn": "2026-12-05",
+  "timezone": "Asia/Yerevan",
+  "status": "owner-accepted; guarded production execution and source CI pending; not live",
+  "reviewedPreparationSourceCommit": "d1df0c77612431d98d7131cb9d7a31b25d133ca5",
+  "sourceBaseCommit": "db8e08758928058fd579489cf8ddc989e8c05829",
+  "counts": {
+    "questions": 69,
+    "startingSnapshot": 7,
+    "practice": 62,
+    "guides": 10,
+    "optionalFeedbackTeacherTemplates": 1,
+    "singleChoice": 60,
+    "typedFields": 9,
+    "editorialComponents": 10,
+    "literalMandatoryOutcomes": 5,
+    "literalAdditionalOutcomes": 3
+  },
+  "learningContract": {
+    "startingComponents": [
+      "S01",
+      "S02",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08"
+    ],
+    "startingCompletionAtAnyScoreOpensAllTenGuidesAndPractice": true,
+    "practiceComponents": 10,
+    "masteryOrRequiredReviewConfigured": false,
+    "schoolMarkClaimed": false,
+    "automaticFullOutcomeAttainmentClaimed": false,
+    "privateFeedbackTemplatesAssigned": 0
+  },
+  "ownerDecision": {
+    "approved": true,
+    "preparedPacketSha256": "5e26041f8f7e6d62574e70a6773d56ed9128c2c5635130343ef720750e5ee428",
+    "publicationManifestSha256": "e71936714995eefde69fc17d1c35b08e33bb5ec8152351e75ea6ce994fb33354",
+    "acceptanceSha256": "61e17e78ab4ae2ff41152358ba4eb02fabf7782d885e203323a6cc4f15a5d6ee",
+    "individualManualReviewWaived": true,
+    "humanSpecialistReviewDeferred": true,
+    "independentHumanSpecialistApprovalClaimed": false,
+    "recordingsDeferred": true,
+    "existingLearnerResetApproved": false,
+    "newRuntimeSchemaBrowserChangeIncluded": false
+  },
+  "qualifiedPreparation": {
+    "packetCanonicalSha256": "5e26041f8f7e6d62574e70a6773d56ed9128c2c5635130343ef720750e5ee428",
+    "validatorPhase": "preparation",
+    "finalValidatorPassed": true,
+    "evidenceReusedWithoutApplicationRetest": true,
+    "technicalClosureDoesNotImplyHumanSpecialistApproval": true
+  },
+  "actualReadOnlyPreflight": {
+    "capturedAt": "2026-12-05T09:24:38.641959+00:00",
+    "productionWrites": false,
+    "unit6IdentityPresent": false,
+    "previousUnitsPreserved": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "previousImmutableQuestionVersions": 226,
+    "previousGuides": 38,
+    "applicationTables": 152,
+    "learnerSessions": 37,
+    "learnerAnswers": 332,
+    "runtimeFunctionsCompared": 15,
+    "runtimeSourceFilesCompared": 44,
+    "typedImplementationsUnchanged": 5
+  },
+  "officialSourceCurrentness": {
+    "actualCheckedAtUtc": "2026-12-05T07:58:00.189998+00:00",
+    "actualCheckedAtAsiaYerevan": "2026-12-05T11:58:00.189998+04:00",
+    "officialHtmlGets": 3,
+    "retainedDocxRehashes": 2,
+    "annexDownloads": 0,
+    "bookDownloads": 0,
+    "sourceTimestampNotRefreshedByCopyingReceipt": true
+  },
+  "offlinePublicationCompilation": {
+    "compilationSha256": "3e32b706028fc9523d6d21f7f3914d7bb84951095c6feb04abf249db1a75b5af",
+    "productionRegistrationSha256": "1fa599828c9d648f0c08ff2e984242a25c1ff12ef7765f0d06f1d34f7cf7c3c0",
+    "productionConfigurationProposalSha256": "380c921fb972ea6eac0a4e8e0a1432d3099246e49ac813facc1222c5eb909137",
+    "sqlFiles": 15,
+    "mutatingImportBatches": 11,
+    "rollbackTwins": 11,
+    "transportQueries": 26,
+    "maximumSerializedPayloadBytes": 1447596,
+    "conservativeSerializedPayloadCapBytes": 1800000,
+    "losslessAsciiReconstructionAndSqlPlpgsqlParsingPassed": true,
+    "parser": "v7.23",
+    "productionWritesExecuted": false,
+    "activationSqlGenerated": false
+  },
+  "remainingGates": [
+    "Review and execute guarded inactive imports and rollback counterparts against fresh fences.",
+    "Qualify actual production draft fingerprints, current QA and finite typed/material controls.",
+    "Record normal version-specific approvals and activate only Diagnostic and Practice.",
+    "Obtain independent final preservation/activation readback.",
+    "Pass required CI on exact source commit, complete merge/release and public-address verification, then align final source and Notion records."
+  ],
+  "affectedProductionQa": [],
+  "productionBrowserQa": "not run (paused by owner)",
+  "runtimeSchemaBrowserQaChanges": false,
+  "protectedQuestionsKeysPromptsOrLearnerDataIncluded": false,
+  "artifacts": {
+    "acceptedPreparationPacket": {
+      "name": "frozen-preparation-packet.json",
+      "sha256": "640d9d6392f4395084a4716e5c6b0fd51d3ece27c33476c38b2f623cc095fa58"
+    },
+    "publicationReviewManifest": {
+      "name": "reviewed-publication-manifest.json",
+      "sha256": "f3d61932419a99b70d7c04d60f293be017703e71bd399dfe6466e6038e77c918"
+    },
+    "ownerAcceptanceReceipt": {
+      "name": "owner-publication-acceptance.json",
+      "sha256": "9313da712025700d736b5a469def82fde8e15ebf92b3132d76d3cc2bf704d23c"
+    },
+    "publicationCompiler": {
+      "name": "prepare-armenian-7-unit-06-publication.py",
+      "sha256": "2c1cadd591d47faa9df0883b8eb7e70b38d9f792cb37c76ad2207188303ef268"
+    },
+    "activationCompiler": {
+      "name": "prepare-armenian-7-unit-06-activation.py",
+      "sha256": "99f8a5d178485517058512c48dea50d5f20a0d0a76d9cbf37bdef11c58a99627"
+    },
+    "publicationCompilation": {
+      "name": "publication-plan.json",
+      "sha256": "2a37cc3a16e4c19efbe262d998b06b96db93933045372dccdada38642cf236f2"
+    },
+    "transportReview": {
+      "name": "transport-review.json",
+      "sha256": "d1cc6548b5adac6de8bd1a7b867fe2934b6694f480d9f2b6b3763a990b130dcf"
+    },
+    "productionPreflight": {
+      "name": "production-preflight.json",
+      "sha256": "da0700d985d700e059fc0840b69b513aa481d07ee4faa25c1cdd351dfbc945b3"
+    },
+    "productionPreflightQuery": {
+      "name": "preflight.sql",
+      "sha256": "c03fdb1bd148cce4cc26d5e14380d02ce9a3029336a4b93e0c7b52c1065b40d0"
+    },
+    "productionPreflightReadback": {
+      "name": "preflight-readback.json",
+      "sha256": "52f30e2a0524726c2f7018df97214faf121e57d5b9d7ee4a4d8db0bf41915379"
+    },
+    "productionPreflightExecutionBinding": {
+      "name": "preflight-execution-binding.json",
+      "sha256": "d2fc34816fd40bb7da75b5b2b0a4b207b151e45b529442f5573c773082453efb"
+    },
+    "officialSourceCurrentness": {
+      "name": "fresh-currentness.json",
+      "sha256": "6a77cf51eecbd042b4d7c45703f2656bbd5bee42fbcc44c0b1ca1890fc3ed279"
+    },
+    "preparationValidatorManifest": {
+      "name": "manifest-preparation-0008.json",
+      "sha256": "642eb5f01dbd6c907e520d4ffc8eae84c1b72992e868c0afd9eee22ee2290511"
+    },
+    "preparationValidatorReport": {
+      "name": "report-preparation-0008.json",
+      "sha256": "7982850ad891090fb79d146c97ce80f360e8f2b876bef16c872c7687e4e96b1c"
+    },
+    "independentPreparationReview": {
+      "name": "independent-final-evidence-review.json",
+      "sha256": "52e4cb961b1288b5676b2d231e6a861a5d1bcfa8a8721809b20210377c9c2baf"
+    },
+    "independentPreparationClosure": {
+      "name": "independent-final-evidence-review.closure-confirmation-0001.json",
+      "sha256": "59ff78e13971328ff0f4e28001341844d603c0b26cce339efc32f31db489b738"
+    }
+  }
+}
