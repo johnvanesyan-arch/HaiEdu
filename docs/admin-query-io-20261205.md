@@ -41,7 +41,7 @@ SQL, duplicate rows, changed rows, unrelated scopes, single-scan plans, NULLs an
 quoted literals. These tests use synthetic data, not production records.
 
 For 1,060 synthetic guides and a 1,000-row page with `work_mem=64kB`, the isolated
-comparison returned 15,478,564 versus 1,034,504 response bytes (about 93% smaller),
+comparison returned 15,478,564 versus 1,034,504 serialized SQL-result bytes (about 93% smaller),
 and wrote 3,648 versus 374 temporary blocks (about 90% fewer). One observed plan
 ran in approximately 62 versus 16 ms. These are fixture measurements, not a
 production latency or disk-credit recovery guarantee. At the observed project setting of 2,184 kB, the same isolated fixture wrote
@@ -51,10 +51,7 @@ measured after the authorized release.
 All 1,987 code tests passed with zero failures/skips; final focused handler/scope
 checks (8), current view checks (7), and existing isolated Chromium checks (2)
 also pass. Typecheck, SDK/teacher bundle parity, immutable web-asset/archive and
-QA-trigger checks pass. The first dependency install used an unavailable default
-cache path and the first archive check lacked a shallow parent; using a workspace
-cache and fetching the missing parent resolved those setup failures. The native
-checks used installed Chromium explicitly.
+QA-trigger checks pass. The native checks used installed Chromium explicitly.
 
 The real PostgreSQL 17.6 + Auth/Data API/Storage rehearsal changed only the new
 view catalogue entry, preserved 191 table inventories and all 174 existing

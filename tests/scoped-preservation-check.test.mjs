@@ -50,8 +50,14 @@ test("unscoped reads and invalid identifiers fail before any SQL is generated", 
   for (const manifest of [{}, { formatVersion: 1, scopes: [] },
     { formatVersion: 1, scopes: [scope] },
     { formatVersion: 1, scopes: [{ ...scope, schema: "auth", wholeTable: true }] },
-    { formatVersion: 1, scopes: [{ ...scope, table: "items;drop", wholeTable: true }] }]) {
+    { formatVersion: 1, scopes: [{ ...scope, table: "items;drop", wholeTable: true }] },
+    { formatVersion: 1, scopes: [{ ...scope, table: "a".repeat(64), wholeTable: true }] },
+    { formatVersion: 1, scopes: [{ ...scope, equals: { ["a".repeat(64)]: "value" } }] },
+    { formatVersion: 1, scopes: [{ ...scope, equals: { id: Number.MAX_SAFE_INTEGER + 1 } }] },
+    { formatVersion: 1, scopes: [{ ...scope, equals: { amount: 1.25 } }] }]) {
     assert.throws(() => buildScopedPreservationCheck(manifest));
   }
   assert.match(buildScopedPreservationCheck({ formatVersion: 1, scopes: [{ ...scope, wholeTable: true }] }), /WHERE TRUE/);
+  assert.match(buildScopedPreservationCheck({ formatVersion: 1, scopes: [{ ...scope,
+    equals: { id: "9007199254740993", amount: "1.25" } }] }), /9007199254740993/);
 });

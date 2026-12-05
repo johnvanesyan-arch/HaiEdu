@@ -4,13 +4,17 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const identifier = (value) => {
-  if (typeof value !== "string" || !/^[a-z_][a-z0-9_]*$/.test(value)) throw new Error("invalid_identifier");
+  if (typeof value !== "string" || value.length > 63 || !/^[a-z_][a-z0-9_]*$/.test(value)) {
+    throw new Error("invalid_identifier");
+  }
   return `"${value}"`;
 };
 const literal = (value) => {
   if (value === null) return "NULL";
   if (typeof value === "boolean") return value ? "TRUE" : "FALSE";
-  if (typeof value === "number" && Number.isFinite(value)) return String(value);
+  // Exact decimals and large integers belong in strings; JSON numbers may
+  // already have lost precision before they reach this generator.
+  if (typeof value === "number" && Number.isSafeInteger(value)) return String(value);
   if (typeof value === "string" && !value.includes("\0")) {
     return `E'${value.replaceAll("\\", "\\\\").replaceAll("'", "''")}'`;
   }

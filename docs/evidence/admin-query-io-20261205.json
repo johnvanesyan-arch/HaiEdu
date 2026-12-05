@@ -53,19 +53,19 @@
       "workMem": "64kB",
       "guides": 1060,
       "pageRows": 1000,
-      "beforeResponseBytes": 15478564,
-      "afterResponseBytes": 1034504,
       "beforeTempBlocks": 3648,
-      "afterTempBlocks": 374
+      "afterTempBlocks": 374,
+      "beforeSerializedResultBytes": 15478564,
+      "afterSerializedResultBytes": 1034504
     },
     {
       "workMem": "2184kB",
       "guides": 1060,
       "pageRows": 1000,
-      "beforeResponseBytes": 15478564,
-      "afterResponseBytes": 1034504,
       "beforeTempBlocks": 925,
-      "afterTempBlocks": 0
+      "afterTempBlocks": 0,
+      "beforeSerializedResultBytes": 15478564,
+      "afterSerializedResultBytes": 1034504
     }
   ],
   "verification": {

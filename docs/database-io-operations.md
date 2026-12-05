@@ -50,7 +50,9 @@ node scripts/build-scoped-preservation-check.mjs /path/to/reviewed-scopes.json
 ```
 
 No database connection or credentials are accepted. Predicates support equality
-to scalar values or SQL NULL. An explicit `"wholeTable": true` is required for
+to scalar values or SQL NULL. Use strings for exact decimals or integers outside
+JavaScript's safe integer range; identifiers must fit PostgreSQL's 63-byte limit.
+An explicit `"wholeTable": true` is required for
 a whole-table scope. Review the generated SQL before executing it through the
 usual authorized database tooling. Keep any sensitive scope identifiers private.
 
@@ -58,6 +60,8 @@ Release contracts that require preservation of every application table retain
 that requirement. Supply all required scopes for such a release; replacing
 required row checks with statistics, sampling or a smaller scope is not a valid
 optimization. Historical applied SQL and its recorded fingerprints are immutable.
+Provider/Auth/Storage preservation remains with the established runner; this
+generator deliberately accepts only application `public`/`private` scopes.
 
 ## Findings on 5 December 2026
 
