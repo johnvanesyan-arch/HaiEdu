@@ -107,8 +107,22 @@ def exact_rows(table, rows, omit=()):
         wanted = {k: v for k, v in row.items() if k not in omit}
         key = next((k for k in IDENTITY_KEYS if k in wanted), None)
         require(key is not None, 'Indexed identity required: ' + table)
-        projection = '(select jsonb_object_agg(f.key,to_jsonb(actual_row)->f.key) from jsonb_array_elements_text(' + jsql(list(wanted)) + ') f(key))'
-        result += fail_if('not exists(select 1 from public.' + table + ' actual_row where actual_row.' + key + '=' + lit(wanted[key]) + '::uuid and ' + projection + '=' + jsql(wanted) + ')', 'exact_prepared_' + table + '_row_required')
+        # Only reconciliation completion metadata needs typed timestamp
+        # serialization. Retain every other established guard byte-for-byte.
+        if table != 'curriculum_reconciliation_runs' or wanted.get('completed_at') is None:
+            projection = '(select jsonb_object_agg(f.key,to_jsonb(actual_row)->f.key) from jsonb_array_elements_text(' + jsql(list(wanted)) + ') f(key))'
+            result += fail_if('not exists(select 1 from public.' + table + ' actual_row where actual_row.' + key + '=' + lit(wanted[key]) + '::uuid and ' + projection + '=' + jsql(wanted) + ')', 'exact_prepared_' + table + '_row_required')
+            continue
+        keys, expected = jsql(list(wanted)), jsql(wanted)
+        projection = '(select jsonb_object_agg(f.key,to_jsonb(actual_row)->f.key) from jsonb_array_elements_text(' + keys + ') f(key))'
+        # Compare native values through the table type: timestamptz JSON may
+        # trim fractional zeros. Keep every requested field and raw text/JSON
+        # exact, so casts cannot hide absent columns or authored-content drift.
+        typed = 'to_jsonb(jsonb_populate_record(null::public.' + table + ',' + expected + '))'
+        expected_projection = '(select jsonb_object_agg(f.key,' + typed + '->f.key) from jsonb_array_elements_text(' + keys + ') f(key))'
+        present = 'to_jsonb(actual_row) ?& array(select jsonb_array_elements_text(' + keys + '))'
+        raw_exact = "not exists(select 1 from jsonb_each(" + expected + ") f(key,value) join pg_catalog.pg_attribute a on a.attrelid='public." + table + "'::regclass and a.attname=f.key and a.attnum>0 and not a.attisdropped join pg_catalog.pg_type t on t.oid=a.atttypid where (t.typcategory='S' or t.typname in('json','jsonb')) and to_jsonb(actual_row)->f.key is distinct from f.value)"
+        result += fail_if('not exists(select 1 from public.' + table + ' actual_row where actual_row.' + key + '=' + lit(wanted[key]) + '::uuid and ' + present + ' and ' + projection + '=' + expected_projection + ' and ' + raw_exact + ')', 'exact_prepared_' + table + '_row_required')
     return result
 
 
