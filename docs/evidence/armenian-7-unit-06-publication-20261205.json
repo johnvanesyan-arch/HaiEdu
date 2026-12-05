@@ -1,0 +1,439 @@
+{
+  "schemaVersion": "haiedu-armenian7-unit6-actual-publication-evidence-v1",
+  "date": "2026-12-05",
+  "dateTimezone": "Asia/Yerevan",
+  "recordFileDate": "2026-12-05",
+  "unit": "ARM7-U06",
+  "status": "live; exact independent final readback passed",
+  "manifestSha256": "e71936714995eefde69fc17d1c35b08e33bb5ec8152351e75ea6ce994fb33354",
+  "preparedPacketSha256": "5e26041f8f7e6d62574e70a6773d56ed9128c2c5635130343ef720750e5ee428",
+  "ownerAcceptanceSha256": "61e17e78ab4ae2ff41152358ba4eb02fabf7782d885e203323a6cc4f15a5d6ee",
+  "source": {
+    "pullRequest": 582,
+    "url": "https://github.com/johnvanesyan-arch/HaiEdu/pull/582",
+    "commit": "296b7a6012fa31a63b3d86f5672fcac51c42e079",
+    "reviewedHead": "0b8379b8b0a1eab81e1b8e731e8bba145c363fc1",
+    "reviewedCi": {
+      "passed": true,
+      "manifestSha256": "e71936714995eefde69fc17d1c35b08e33bb5ec8152351e75ea6ce994fb33354",
+      "preparedPacketSha256": "5e26041f8f7e6d62574e70a6773d56ed9128c2c5635130343ef720750e5ee428",
+      "ownerReceiptFileSha256": "9313da712025700d736b5a469def82fde8e15ebf92b3132d76d3cc2bf704d23c",
+      "commit": "0b8379b8b0a1eab81e1b8e731e8bba145c363fc1",
+      "runId": 47511763013,
+      "attempt": 1,
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/47511763013",
+      "event": "pull_request",
+      "branch": "codex/armenian-7-unit-06-serialization-fix-20261205",
+      "verifiedAt": "2026-12-05T11:23:53.586Z",
+      "verifiedLatestJobExecutionByName": true,
+      "jobs": [
+        {
+          "id": 145648426683,
+          "name": "role-layout-browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145648426822,
+          "name": "institutional-concurrency",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145648426863,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145648426865,
+          "name": "phase3-postgres-17",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145655998636,
+          "name": "Platform release checks",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "mergedMainCi": {
+      "passed": true,
+      "manifestSha256": "e71936714995eefde69fc17d1c35b08e33bb5ec8152351e75ea6ce994fb33354",
+      "preparedPacketSha256": "5e26041f8f7e6d62574e70a6773d56ed9128c2c5635130343ef720750e5ee428",
+      "ownerReceiptFileSha256": "9313da712025700d736b5a469def82fde8e15ebf92b3132d76d3cc2bf704d23c",
+      "commit": "296b7a6012fa31a63b3d86f5672fcac51c42e079",
+      "runId": 47514307210,
+      "attempt": 1,
+      "url": "https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/47514307210",
+      "event": "push",
+      "branch": "main",
+      "verifiedAt": "2026-12-05T11:53:00.045Z",
+      "verifiedLatestJobExecutionByName": true,
+      "jobs": [
+        {
+          "id": 145656296782,
+          "name": "institutional-concurrency",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145656297055,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145656297064,
+          "name": "role-layout-browser",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145656297076,
+          "name": "phase3-postgres-17",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 145663636116,
+          "name": "Platform release checks",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "domains": [
+      {
+        "host": "https://www.haiedu.am",
+        "httpStatus": 200,
+        "sourceCommit": "296b7a6012fa31a63b3d86f5672fcac51c42e079",
+        "passed": true,
+        "reads": [
+          {
+            "path": "release.json",
+            "status": 200,
+            "finalOrigin": "https://www.haiedu.am"
+          },
+          {
+            "path": "asset-manifest.json",
+            "status": 200,
+            "finalOrigin": "https://www.haiedu.am"
+          },
+          {
+            "path": "_assets/app-BTTPWKF4.js",
+            "status": 200,
+            "finalOrigin": "https://www.haiedu.am"
+          },
+          {
+            "path": "release.json",
+            "status": 200,
+            "finalOrigin": "https://www.haiedu.am"
+          }
+        ]
+      },
+      {
+        "host": "https://haiedu.am",
+        "httpStatus": 200,
+        "sourceCommit": "296b7a6012fa31a63b3d86f5672fcac51c42e079",
+        "passed": true,
+        "reads": [
+          {
+            "path": "release.json",
+            "status": 200,
+            "finalOrigin": "https://www.haiedu.am"
+          },
+          {
+            "path": "asset-manifest.json",
+            "status": 200,
+            "finalOrigin": "https://www.haiedu.am"
+          },
+          {
+            "path": "_assets/app-BTTPWKF4.js",
+            "status": 200,
+            "finalOrigin": "https://www.haiedu.am"
+          },
+          {
+            "path": "release.json",
+            "status": 200,
+            "finalOrigin": "https://www.haiedu.am"
+          }
+        ]
+      },
+      {
+        "host": "https://armenian-mastery-platform.vercel.app",
+        "httpStatus": 200,
+        "sourceCommit": "296b7a6012fa31a63b3d86f5672fcac51c42e079",
+        "passed": true,
+        "reads": [
+          {
+            "path": "release.json",
+            "status": 200,
+            "finalOrigin": "https://armenian-mastery-platform.vercel.app"
+          },
+          {
+            "path": "asset-manifest.json",
+            "status": 200,
+            "finalOrigin": "https://armenian-mastery-platform.vercel.app"
+          },
+          {
+            "path": "_assets/app-BTTPWKF4.js",
+            "status": 200,
+            "finalOrigin": "https://armenian-mastery-platform.vercel.app"
+          },
+          {
+            "path": "release.json",
+            "status": 200,
+            "finalOrigin": "https://armenian-mastery-platform.vercel.app"
+          }
+        ]
+      }
+    ],
+    "unchangedBrowserBuild": "25e7306bf9d71afea2307d2e7a50a614748887c3fc148639bd468af11ac7690c"
+  },
+  "published": {
+    "questionVersions": 69,
+    "singleChoice": 60,
+    "typedFields": 9,
+    "guides": 10,
+    "startingForms": 1,
+    "startingQuestions": 7,
+    "practiceItems": 62,
+    "currentQaVersions": 69,
+    "normalContentReviews": 69,
+    "configuredModes": [
+      "diagnostic",
+      "practice"
+    ],
+    "masteryReviewBindings": 0,
+    "templateHelpPublishedAtVersion2": 62,
+    "derivedDraftSnapshots": 62,
+    "derivedPublishedSnapshots": 62
+  },
+  "currentQa": {
+    "eligible": 69,
+    "choiceCases": 240,
+    "typedStructures": 9,
+    "actualSqlResponseControls": 92,
+    "gradedResponses": 92,
+    "validationRefusals": 0,
+    "originalResponseFieldsAndFullEnvelopeUnchanged": true,
+    "actualGuideChecks": 10,
+    "informationalWarnings": {
+      "misconception_mapping_missing": 69
+    },
+    "warningsAreNotHiddenErrors": true
+  },
+  "preservation": {
+    "oldApplicationTables": 152,
+    "everyOldRowCountAndHashExact": true,
+    "oldLearnerSessions": 37,
+    "oldLearnerAnswers": 332,
+    "olderArmenianReleasesExact": 5,
+    "earlierQuestionVersions": 226,
+    "earlierGuides": 38,
+    "newLearnerSessions": 0,
+    "teacherTasksCreated": 0,
+    "resetOrSupersession": false
+  },
+  "curriculum": {
+    "literalNullMandatoryOutcomeCodes": 5,
+    "literalPrintedAdditionalOutcomeCodes": [
+      "1․",
+      "2․",
+      "3․"
+    ],
+    "explicitPartialNormativeLinks": 8,
+    "editorialComponents": 10,
+    "initialComponents": [
+      "ARM7-U06-S01",
+      "ARM7-U06-S02",
+      "ARM7-U06-S04",
+      "ARM7-U06-S05",
+      "ARM7-U06-S06",
+      "ARM7-U06-S07",
+      "ARM7-U06-S08"
+    ],
+    "noninitialComponents": [
+      "ARM7-U06-S03",
+      "ARM7-U06-S09",
+      "ARM7-U06-S10"
+    ],
+    "mixedAndSupportingOnlyScopesPreserved": true,
+    "fullOutcomeAttainmentClaimed": false
+  },
+  "authority": {
+    "exactOwnerAcceptance": true,
+    "boundedIndividualManualReviewWaived": true,
+    "independentHumanSpecialistReview": "owner deferred; pending",
+    "schoolMarks": false,
+    "recordings": "deferred",
+    "privateTeacherTemplatesUnassigned": 1
+  },
+  "execution": {
+    "allRequiredSuccessfulContinuationStagesVerified": true,
+    "journalStages": 37,
+    "preparedTransportArtifacts": 26,
+    "preparedImportRollbackCounterparts": 11,
+    "importRollbackCounterpartsClaimedExecuted": false,
+    "actualForwardImportStages": 15,
+    "actualJournalStages": 37,
+    "actualReadOnlyPreflightAttempts": 3,
+    "actualQaBatches": 7,
+    "successfulJournalStages": 34,
+    "failedJournalStages": 3,
+    "unknownJournalStages": 0,
+    "failedStageNames": [
+      "025-exact-draft-check",
+      "071-activate-commit",
+      "071-expired-confirmation-state-reconciliation"
+    ],
+    "originalReadOnlyFailureRetained": true,
+    "connectorExpiredConfirmationRetainedAsFailed": true,
+    "expired071SqlForwardedClaimed": false,
+    "failedReadOnlyReconciliationRetained": true,
+    "genuineInactiveReconciliationBeforeFreshRetry": true,
+    "freshOwnerSupplementalConfirmationBound": true,
+    "ownerRecordedAtIsReceiptCaptureOnly": true,
+    "originalOwnerMessageTimestampInferred": false,
+    "freshNormalConnector071SameFrozenSql": true,
+    "allOtherStartedWritesActuallySucceeded": true,
+    "actualForensicArtifacts": 76,
+    "confirmationRefreshProofSha256": "9dca4cd2f81a282ca2e519c5602fadeacfe49e5c79c78d33ff6cdad0d7342e17",
+    "rollbackAndIndependentRestorationVerified": true,
+    "originalCommitReleasedAfterRestoration": true,
+    "schemaRuntimeBrowserGradingChanges": false,
+    "productionBrowserQA": "not run (paused by owner)",
+    "affectedProductionQA": "none"
+  },
+  "reusedPreparation": {
+    "completeGates": 32,
+    "assessedOnlyF01": "NOT_APPLICABLE",
+    "localRunRepeatedForPublication": false,
+    "localEvidenceLimits": "Reused closed fictional local evidence: seven starting answers at zero correct,23 Practice answers (four typed),30 total answers, all ten guides, teacher visibility, saved draft/resume and authorization. The original startup permission repair preserved source bytes. A remaining-only continuation preserved22 prior answers and added eight choice answers; no successful content/QA/baseline/help stage was replayed. The owned fictional coordination-counter exception (generation77 to164) is explicit. No distinct accepted-alternative typed answer existed. Local Chromium only; no fresh signed-in production learner/teacher journey, real-device, Safari or screen-reader claim."
+  },
+  "serializerRecovery": {
+    "historicalSourcePr": 581,
+    "historicalSourceCommit": "1b9a87f4ad7a26465dfaf70779508824d2a3d411",
+    "historicalReviewedHead": "c6fdd2a913e1800a28785f2607d3ca6ec7f40cce",
+    "originalArchiveFiles": 97,
+    "preservedCommittedSqlAndTwinAndWrapperFiles": 40,
+    "actualReadOnlyControls": 6,
+    "boundedReviewSha256": "46cb32ad33cc30a82d40b46d40e505820b88a2301e3400ed31768295e4b25e84",
+    "originalFailed025RawSha256": "7ae885f5f081ee3ea6e3c4fa545c5c875d4d947d49e2e4733fc653ec14a01907"
+  },
+  "receiptFilesSha256": {
+    "activation-adapter-notes/commit-release-proof.json": "5e8970d5a5b756f5e7362981ab052917d8c64ff85f1bf33e691ab9dfdd13491c",
+    "activation-adapter-notes/final-verification.json": "c8d23ace0a003824a8f57577cfa48f9f2f67d697d8189ed9a9b52d1981901e20",
+    "activation-adapter-notes/prepare-compact-activation-transport.py": "0dc5d38b4d9ae8a348d1390e9681b21091f22c5758840b9185f940290c0061c3",
+    "activation-adapter-notes/production-qa-results.json": "5c090b4f15abe4ea6ae01299c9e431d88d42063445cd97d43f0e12a07dc58ad7",
+    "activation-adapter-notes/sql-index.json": "23168164d70bf06eee40289918fb37072794964bddc7b55ceaa807eb2309f71f",
+    "activation-adapter-notes/sql/070-activate-rollback.sql": "25c9e3eac85617b06ac099f09fa9e3333437bd2c0c31672b1efed555c86f0d19",
+    "activation-adapter-notes/sql/071-activate-commit.sql": "a4a575ab8c8be1a34c4e36bd5e09c92ece48817ba4ae8c7c859f3f8b52ea42f8",
+    "activation-adapter-notes/transport/dictionaries/sql/071-activate-commit.json": "a8470c57f926ec0e0bbc9d0ee5e578808855b477d42af2ef07b0740dcfd0f6e1",
+    "activation-adapter-notes/transport/sql/071-activate-commit.sql": "6177c5271d9f34838f5755e6784764f83d98ea921665dab0e5c7f9d059b7e933",
+    "activation-adapter-notes/transport/sql/080-bounded-readback.sql": "4211e274e7113e8a7910400855c08f4a7acc7eec74268250c1721aa164ebe8ca",
+    "activation-adapter-notes/transport/transport-review.before-071.json": "ba31bd896c98fd2969f9421f61b63a0b2ed9754992d99754312bf21b86aeaec2",
+    "activation-adapter-notes/transport/transport-review.json": "378edc449a19cf5f12d84655d5523df27af064d2b765a1d80e7a7133cd705d6f",
+    "activation-adapter-notes/withheld/071-activate-commit.sql.pending": "a4a575ab8c8be1a34c4e36bd5e09c92ece48817ba4ae8c7c859f3f8b52ea42f8",
+    "owner-publication-acceptance.json": "9313da712025700d736b5a469def82fde8e15ebf92b3132d76d3cc2bf704d23c",
+    "production/001-curriculum-skeleton-result.json": "5239a7754876b9a70871c45e41f1bd9abbd91ed2de67af926c1cfcc9c9377d51",
+    "production/010-items-01-result.json": "5239a7754876b9a70871c45e41f1bd9abbd91ed2de67af926c1cfcc9c9377d51",
+    "production/010-items-02-result.json": "5239a7754876b9a70871c45e41f1bd9abbd91ed2de67af926c1cfcc9c9377d51",
+    "production/010-items-03-result.json": "5239a7754876b9a70871c45e41f1bd9abbd91ed2de67af926c1cfcc9c9377d51",
+    "production/010-items-04-result.json": "5239a7754876b9a70871c45e41f1bd9abbd91ed2de67af926c1cfcc9c9377d51",
+    "production/010-items-05-result.json": "5239a7754876b9a70871c45e41f1bd9abbd91ed2de67af926c1cfcc9c9377d51",
+    "production/010-items-06-result.json": "5239a7754876b9a70871c45e41f1bd9abbd91ed2de67af926c1cfcc9c9377d51",
+    "production/010-items-07-result.json": "5239a7754876b9a70871c45e41f1bd9abbd91ed2de67af926c1cfcc9c9377d51",
+    "production/011-starting-check-01-result.json": "5239a7754876b9a70871c45e41f1bd9abbd91ed2de67af926c1cfcc9c9377d51",
+    "production/020-guides-result.json": "5239a7754876b9a70871c45e41f1bd9abbd91ed2de67af926c1cfcc9c9377d51",
+    "production/025-corrected-draft-check-result.json": "8fee587ff7b53d3a955f1b6ed9dfba6f408d2f18826cf72963b1a72b72e052fe",
+    "production/025-exact-draft-check-raw-result.json": "7ae885f5f081ee3ea6e3c4fa545c5c875d4d947d49e2e4733fc653ec14a01907",
+    "production/025-native-guard-positive-negative-controls-binding.json": "d596ed905e289feb0a7132af54c009d6a4f837459539852f2b79c7a2daea030b",
+    "production/025-native-guard-positive-negative-controls.json": "c235f660efe896cec734299725693a4fde956515365ca608b89a9b06f3dccd81",
+    "production/025-reconciliation-serialization-diagnosis-binding.json": "f5dbbb8f5a80692c6dc3b0f25bbbe57c7e58f2ea6bc901285adb60ad2c0719dd",
+    "production/025-reconciliation-serialization-diagnosis.json": "0ec9a346a435c556f4d1aea70bcdf72f20b269f4b487ff419e495949e1412f65",
+    "production/030-configuration-import-result.json": "5239a7754876b9a70871c45e41f1bd9abbd91ed2de67af926c1cfcc9c9377d51",
+    "production/060-current-production-qa-01-result.json": "67d5be7a2914bc933f4d96f3a3637ecac38ab1149e7666909f873192a54402b1",
+    "production/060-current-production-qa-02-result.json": "458cd41ad987dda2a4602159261bbe1ab3a4a28944251765adf039f438301081",
+    "production/060-current-production-qa-03-result.json": "f15acecb68527415a62a609ab5482ca4f53509acf4843c7a88f75d003af57335",
+    "production/060-current-production-qa-04-result.json": "c4269ca610144cf064fb4c29cc40e2c58442c6a9fc34b09b9eafc33fbb4a17dd",
+    "production/060-current-production-qa-05-result.json": "e70e0a9e67113f11e83f4ae15fa93b0e3d180df9e554219bb784bd93f5eb8647",
+    "production/060-current-production-qa-06-result.json": "89199887c229ff9a5b86ff69dae8cbafc6613bc4b3be6ff2f6a750af7e307b04",
+    "production/060-current-production-qa-07-result.json": "49cb28aa494faba169f906969fa214816a71d10a26815f63462273ee0e2623bc",
+    "production/070-activate-rollback-raw-result.json": "058509f47ac02aa5ff7601ee3fccdf9861238fe58e637a8dc374bab29f51f643",
+    "production/071-activate-commit-confirmation-refresh-raw-result.json": "adfb374a2223d59a5ac40e288b2255a6395cf0ec5853607b699933549b7516b9",
+    "production/071-activate-commit-raw-result.json": "7be7e36694029a3cba377c08ba1903982c8b46ccc85b8c881a261feee02049f1",
+    "production/071-expired-confirmation-state-reconciliation-raw-result.json": "836340d9a2e24df0d52cb1e168d9043e1e58b4e18be9603d3070736cbd189d69",
+    "production/071-expired-confirmation-state-reconciliation-v2-binding.json": "9f8de91a2a6e2742a9f9409b2a2ccdbb965fe80f7d44fa84757019a63592897f",
+    "production/071-expired-confirmation-state-reconciliation-v2-raw-result.json": "6ae624d51f98b2435a015039ed60ac1c740ebeafaaec91381ace4c1f6e1b55d7",
+    "production/071-expired-confirmation-state-reconciliation-v2.json": "d76b4f182ef25e3853d05fd270c1d5e60bdd6bc3aacae1565b40d2a21f144db6",
+    "production/080-bounded-readback-raw-result.json": "3d40914e89980e5478af1dde1aad72ef4dd7034fa1a40b5b5afa28839b0b4ae3",
+    "production/activation-commit-execution-binding.json": "92cea195ba615b276e177485b02eb0d7126c2384e5973b0deed108266b9e7b83",
+    "production/activation-commit-result.json": "50739224f02b7288846773fa581f5c9894c1a4885799306aaf97baa03a1f0cac",
+    "production/before-import-old-rows-execution-binding.json": "52475f340304d4a5b96e20cdb8926b9ac67b48322062a57253692ee350557b4d",
+    "production/before-import-old-rows.json": "c8b71761d7d59691ccdb237e213bb8f62a8cfccaf535429145ed57f1eaff39bd",
+    "production/combine-rollback-restoration.py": "672ce37ce62875859de1aecb5147d1390aa9914def069a68d75763a12364020d",
+    "production/confirmation-refresh-final-verification-proof.json": "9dca4cd2f81a282ca2e519c5602fadeacfe49e5c79c78d33ff6cdad0d7342e17",
+    "production/current-fingerprint-proof.json": "dfff2cd02104b3b75d729ba76099eac75c8e44d5388ea4cdddafc9375af7abf8",
+    "production/execution-journal.json": "5eb2cccc6693156acbe1afd7a8f268be2e9165bbd6a17b9b4f258e2c0501d850",
+    "production/final-readback-execution-binding.json": "5d451de33e7a79a74ae938c79ada2b903c5c72ceaa82dc06be19373e3afb9a89",
+    "production/final-readback.json": "00382f3a1ab10d07ae617bc6f7c6e61d015b196ca3afe94d5f926d4cb68f8abc",
+    "production/inactive-readback.json": "2cde04c44e4d5f8f755e9dc291accc1e851a535e055a9b1f4ee99a23510f1cd4",
+    "production/old-rows-inventory.sql": "5f0205eedfccbcd955af8a4c237acf45f37945b363814adbbc1da69457ce0962",
+    "production/post-rollback-inactive-execution-binding.json": "4324dd128c25164db4011e575adba6fc54dc78f57e2b0ec262c2449844b6c276",
+    "production/post-rollback-inactive-raw-result.json": "561cf7396f4913308c84024eb41e3b2807c47fadb5adf968c91e0c3a088ce63f",
+    "production/post-rollback-inactive.json": "84a85f66468b1ff53782fd5eace33dd87c1a003a38a55ce1ae3fb48f752d1e34",
+    "production/post-rollback-old-rows-execution-binding.json": "39a5fdcf79872efe12f7f42df964e889f435f2767697d9e02a75d228dc339962",
+    "production/post-rollback-old-rows-raw-result.json": "12c9df71ad7264ef013fe136bcd0347ab121f9aa89fc7565dde9fbb44824e53e",
+    "production/post-rollback-old-rows.json": "d69635a377673e3dedd8dd64a03f0fa219b0c2f9d7e67a4328951c866ee4a797",
+    "production/preflight-readback.json": "52f30e2a0524726c2f7018df97214faf121e57d5b9d7ee4a4d8db0bf41915379",
+    "production/preflight-readback.json.before-fifth-unit-registry-fix": "0003627bfe0346d3090bc223ea60e0477289f2e10f6dcef6b130c0a80c84bde4",
+    "production/preflight-readback.json.initial-unit5-release-probe": "21524861a7764613fc11740cd899a8ff9388a1804bccdf8a7ab0ae60b664cf4a",
+    "production/reconcile-expired-commit-confirmation-v2.sql": "a32a59c57f7c19200d68a288758ad956d19371e11822a4600d11caf040ec1791",
+    "production/reconcile-expired-commit-confirmation.sql": "8aecbdf85f4f601d14c4c32a28e370896fd8b74105b74d2967bfc91ee92558b0",
+    "production/rollback-execution-binding.json": "622f984be444eddc30839944d86d11a2621ced1972928800e2cc18103b073fa7",
+    "production/rollback-independent-readback.json": "73041f366b1fa8219c84f40d820b5c6095b0ebf38813903ffcb06dc322857cf7",
+    "production/rollback-rehearsal-result.json": "a476bd4668e5cf352015b6ba5925361a6c15272a9288a4af4e595acc5dd06ef2",
+    "production/source-delivery-proof.json": "a4cc624bf8b600dc1f41f579ea8e671cee1bad8aa12f3e686a72b8aff3a5e929",
+    "production/source-merge.json": "d5320d14c458c0d0c697f4448f281e43874975fc4355fc2a35b374f98d48c638",
+    "production/supplemental-owner-confirmation.json": "345eea83356b25f3eb1262b36b2efd03c0c597d333bd914c76e009143f64ac0a",
+    "production/typed-controls-execution-binding.json": "bd73e6e228d5fcc72767dca44d0f6f6d3737d96e4afdfc5410397c7ad53c3095",
+    "production/typed-sql-controls-sql-receipt.json": "3fdc95066beed4f02ed47231e77b39edc822a8e014829abf4a36ae06a37c956b",
+    "production/typed-sql-controls.json": "fbec6bc26e71c47acbd739b26738cea8356fd8b818ed88fd7b26d8196a4ced8b",
+    "production/verify-final-confirmation-refresh.py": "16983a9d81e8fd0e19b2efa32652289cdd4b5614cea70e828206b16462527942",
+    "publication-plan.json": "88febfb533efd125c958dab7a673e0a7e37815cf590a8a3c24d40917c451ed6c",
+    "release-review/actual-released071-review.journal-at-review.json": "86511b30bcc60f6da403dd457d0b57f935c732c891bdc48acde618173ef640c0",
+    "release-review/actual-released071-review.json": "0a643f7a5545aba9d46ed463990a78010d8aa00d7ced6868ec5fc40ffa089c1a",
+    "release-review/final-activation-review.json": "739026e7e7f4784c9fee354eaf0357371897ee5d441b6e7b5eea60b1c2e388dd",
+    "release-review/final-activation-review.transport-at-review.json": "ba31bd896c98fd2969f9421f61b63a0b2ed9754992d99754312bf21b86aeaec2",
+    "release-review/independent-final-publication-review.json": "75a68c0420020994241701a964c151b88dd2ea79b77b3dcb582f201f74bef1e9",
+    "release-review/independent-forensic-final-verifier-review.json": "b60dade9e7c634a491cf213ae3b7b210278dc22f3dcd3839f31b22fb639190b4",
+    "release-review/serializer-recovery-0001/bounded-correction-review.json": "46cb32ad33cc30a82d40b46d40e505820b88a2301e3400ed31768295e4b25e84",
+    "release-review/serializer-recovery-0001/initial-source-raw/SHA256SUMS.json": "6a45de7189fb7c629209df5c89dbc00a46565a6022e2f0089d308532dbe0dcd1",
+    "release-review/serializer-recovery-0001/original/SHA256SUMS.json": "efe3c6dc5d81fd0c96ca8989cea2d6a32a72e0e8605b9c225d4e6612bae822fd",
+    "release-review/serializer-recovery-0001/original/production/source-delivery-proof.json": "212cb97a90ed75c2c7117a924ad5b400a237dee641b3631dcd7ee3a002478860",
+    "release-review/serializer-recovery-0001/original/production/source-merge.json": "7e657a028d830496d2450bb90558e8b6642926877cccb1c98ffb32df92236c71",
+    "release-review/serializer-recovery-0001/private-future-promotion.json": "6072c0c3c2c1350643d3f217b28b890a2c6a743de659df78521e9a772b10126f",
+    "release-review/serializer-recovery-0001/prospective/prospective-equivalence.json": "254d1672635a82507aa06af7b17c3c6151d6818bf4b5145a94e01afdfc8a962f",
+    "release-review/serializer-recovery-0001/prospective/transport-equivalence.json": "d067d8aeb279146e96d950f2d67ebd9174d8acd6d339f25396add22e8f08785e",
+    "reviewed-publication-manifest.json": "f3d61932419a99b70d7c04d60f293be017703e71bd399dfe6466e6038e77c918",
+    "transport-imports/sql/000-preservation-baseline.sql": "5f0205eedfccbcd955af8a4c237acf45f37945b363814adbbc1da69457ce0962",
+    "transport-imports/sql/040-inactive-readback.sql": "7cde5507d2fa5d6ae908ceb592bd99ac8efaf5f4898d55f5860bdaa0c87b27c5",
+    "transport-imports/transport-review.json": "6585b489664910a64ed348e68258eb4cc10c4cf2254305648925ae2760078758"
+  },
+  "laterDocumentationRecord": {
+    "merged": false,
+    "recordCiOrDomainVerificationClaimed": false,
+    "sourceVerifiedNotionSynchronization": "pending actual record delivery and separate Notion receipts"
+  },
+  "limits": [
+    "Actual production content/configuration/approval/readback evidence; no fresh signed-in production learner or teacher journey.",
+    "Reused closed fictional local evidence: seven starting answers at zero correct,23 Practice answers (four typed),30 total answers, all ten guides, teacher visibility, saved draft/resume and authorization. The original startup permission repair preserved source bytes. A remaining-only continuation preserved22 prior answers and added eight choice answers; no successful content/QA/baseline/help stage was replayed. The owned fictional coordination-counter exception (generation77 to164) is explicit. No distinct accepted-alternative typed answer existed. Local Chromium only; no fresh signed-in production learner/teacher journey, real-device, Safari or screen-reader claim.",
+    "All69 QA warnings concern missing misconception mappings and are informational; normal QA eligibility and every actual SQL response control passed.",
+    "No independent human specialist validation, empirical calibration, full productive/behavioural outcome attainment or school-mark claim."
+  ],
+  "evidenceSha256": "63442fb87baa69f024167ceef7dc5a8bbef72a2f6e95858f00a852c7907a1d53"
+}
