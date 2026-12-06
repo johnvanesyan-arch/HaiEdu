@@ -13,7 +13,7 @@ from psycopg import sql
 from psycopg.types.json import Jsonb
 
 
-def seed_navigation_curriculum(connection, school, *, assessment_files=False, mastery=False, pilot=False):
+def seed_navigation_curriculum(connection, school, *, assessment_files=False, mastery=False, pilot=False, learning_only=False):
     label = school['label']
     prefix = 'bf21_' + label.lower()
     title = 'Synthetic unit ' + label
@@ -84,7 +84,24 @@ def seed_navigation_curriculum(connection, school, *, assessment_files=False, ma
            mapping_type_snapshot='synthetic', rationale_snapshot='Synthetic fixture')
     if assessment_files or mastery or pilot:
         from staging_assessments import seed_assessments
-        seed_assessments(connection, school, ids, insert, now, mastery=mastery, pilot=pilot)
+        seed_assessments(connection, school, ids, insert, now, mastery=mastery, pilot=pilot, learning_only=learning_only)
+        if learning_only:
+            # The release gate requires a structural Mastery blueprint even
+            # when its policy/items/forms remain explicitly unconfigured.
+            # This mirrors the published learning-only shape, not activation.
+            pool = str(uuid.uuid4())
+            insert('assessment_pools', id=pool, code=prefix + '_mastery_check',
+                   unit_code=prefix.upper() + '_U1', purpose='mastery_check',
+                   name='Synthetic unconfigured Mastery', is_protected=True,
+                   status='draft', metadata=evidence)
+            insert('assessment_blueprints', id=str(uuid.uuid4()),
+                   blueprint_key=prefix + '_mastery_check',
+                   curriculum_release_id=ids['release'], unit_id=ids['unit'],
+                   assessment_pool_id=pool, purpose='mastery_check', version_number=1,
+                   status='pilot', selection_policy_version='synthetic-unconfigured-v1',
+                   configuration_snapshot=evidence,
+                   item_set_fingerprint=hashlib.sha256((prefix + '_unconfigured').encode()).hexdigest(),
+                   published_at=now)
     else:
         # Navigation has no questions, scoring policy or learning-model binding.
         # The UI must accurately show unavailable assessments, never start a session.

@@ -14,7 +14,7 @@ from psycopg.types.json import Jsonb
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def seed_assessments(connection, school, ids, insert, now, *, mastery=False, pilot=False):
+def seed_assessments(connection, school, ids, insert, now, *, mastery=False, pilot=False, learning_only=False):
     prefix = 'bf21_' + school['label'].lower()
     source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     model_id, runtime_id, mastery_id = [str(uuid.uuid4()) for _ in range(3)]
@@ -32,7 +32,8 @@ def seed_assessments(connection, school, ids, insert, now, *, mastery=False, pil
     insert('runtime_builds', id=runtime_id, build_key=prefix, source_commit=source,
            implementation_manifest=Jsonb(evidence), notes='Synthetic local runtime binding')
     policies = []
-    modes = ('diagnostic', 'practice', 'mastery_check', 'chapter_review') if mastery else ('diagnostic', 'practice', 'mastery_check')
+    assert not (learning_only and (mastery or pilot)), 'incompatible synthetic mode profiles'
+    modes = ('diagnostic', 'practice') if learning_only else ('diagnostic', 'practice', 'mastery_check', 'chapter_review') if mastery else ('diagnostic', 'practice', 'mastery_check')
     for mode in modes:
         policy = {'schemaVersion': 'haiedu-assessment-policy-v1', 'policyKey': prefix + '_' + mode,
                   'version': 1, 'mode': mode, 'subjectProgramId': school['programme'],
@@ -146,5 +147,8 @@ def seed_assessments(connection, school, ids, insert, now, *, mastery=False, pil
         connection.execute('SET CONSTRAINTS published_item_snapshot,published_option_snapshot,published_answer_snapshot DEFERRED')
         connection.execute("UPDATE assessment_blueprints SET status='pilot',published_at=%s WHERE id=%s", [now, blueprint])
     school['skill'] = ids['skill']
+    school['model'] = model_id
+    school['runtime'] = runtime_id
+    school['configuredModes'] = list(modes)
     # Required historical setup choices are explicit and local to this fixture.
     connection.execute("UPDATE private.assessment_presentation_configuration SET enabled=true WHERE config_key='mcq_option_order'")
