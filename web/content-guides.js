@@ -1,7 +1,8 @@
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
+import {errorTextHy,mappedErrorLabel,ownErrorLabel} from './interface-errors.hy.mjs';
 import {escapeHtml as esc} from './text-safety.mjs';
 import { signOutAccount } from './account-signout.mjs';
-import { createClient } from "./supabase-browser.bundle.mjs";
+import { createClient,createAccountMfaScope,accountSessionIdentity } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 
 const supabase = window.__haieduSupabaseClient ||= createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -13,7 +14,11 @@ let loadToken = 0;
 let catalogLoadToken = 0;
 let editorDirty = false;
 let currentActor = null;
-let pendingEnrollmentFactorId = null;
+let guideSessionSnapshot = null;
+let guideObservedUserId = null;
+let guideObservedSessionId = null;
+let guideMfaEpoch = 0;
+let guideMfaRun = null;
 let activeGuideTab = "content";
 let previewToken = 0;
 const workflowsInFlight = new Map();
@@ -74,11 +79,8 @@ const errorLabels = {
 
 
 function messageFor(error) {
-  const code = String(error?.code || error?.message || error || "");
-  for (const [key, label] of Object.entries(errorLabels)) {
-    if (code.includes(key)) return label;
-  }
-  return code || "Գործողությունը չհաջողվեց։";
+  return rateLimitMessage(error) ?? mappedErrorLabel(errorLabels,
+    [error?.code, error?.message, error], errorTextHy.operationFailed);
 }
 
 function setMessage(text, bad = false) {
@@ -316,7 +318,8 @@ function validationLabel(code) {
     hint_2_obvious_answer_leakage: "Երկրորդ հուշումը ակնհայտորեն հայտնում է պատասխանը։",
     misconception_code_required: "Հմտության ուղեցույցի սխալ պատկերացման կոդը պարտադիր է։",
   };
-  if (translations[code]) return translations[code];
+  const translated = ownErrorLabel(translations, code);
+  if (translated !== undefined) return translated;
   if (code.startsWith("missing_")) return "Պարտադիր դաշտը լրացված չէ։";
   if (code.startsWith("placeholder_not_allowed:")) return `Չթույլատրված տեղապահ՝ ${code.split(":")[1]}։`;
   if (code.startsWith("variant_parameter_missing:")) return `Ընտրված հարցում չկա ${code.split(":")[1]} պարամետրը։`;
@@ -947,29 +950,70 @@ async function previewGuide() {
   }
 }
 
-let resolveMfaDialog = null;
-
 function setMfaDialogMessage(text, bad = false) {
   $("mfaDialogMessage").textContent = text || "";
   $("mfaDialogMessage").classList.toggle("bad", Boolean(bad));
 }
 
-function openMfaDialog(title) {
+function guideMfaOwnerCurrent(run) {
+  return run.epoch === guideMfaEpoch && run.owner === guideObservedUserId
+    && run.owner === guideSessionUserId && Boolean(run.owner);
+}
+
+function guideMfaUiCurrent(run) {
+  return guideMfaRun === run && !run.closed && guideMfaOwnerCurrent(run);
+}
+
+function observeGuideSession(session, event) {
+  const identity = accountSessionIdentity(session);
+  const next = session?.user?.id ?? null, nextSession = identity?.sessionId ?? null;
+  const replaced = event === "SIGNED_OUT" || next !== guideObservedUserId || nextSession !== guideObservedSessionId;
+  if (replaced) {
+    if (next && next === guideObservedUserId) {
+      sessionCheck += 1; loadToken += 1; previewToken += 1; guideSessionLoading = false;
+      currentActor = null; renderAssurance();
+    }
+    guideMfaEpoch += 1;
+    guideObservedUserId = next;
+    guideObservedSessionId = nextSession;
+    if (guideMfaRun) void finishMfaDialog(false, guideMfaRun, false);
+  }
+  guideSessionSnapshot = session ?? null;
+  return replaced;
+}
+
+function openMfaDialog(title, run) {
+  if (!guideMfaUiCurrent(run)) return false;
   $("mfaDialogTitle").textContent = title;
   setMfaDialogMessage("");
   if (!$("mfaDialog").open) $("mfaDialog").showModal();
-  return new Promise((resolve) => { resolveMfaDialog = resolve; });
+  return true;
 }
 
-async function finishMfaDialog(result) {
-  if (!result && pendingEnrollmentFactorId) {
-    await supabase.auth.mfa.unenroll({ factorId: pendingEnrollmentFactorId }).catch(() => null);
+async function finishMfaDialog(result, run = guideMfaRun, cleanup = true) {
+  if (!run || run.closed) return;
+  const owned = guideMfaOwnerCurrent(run), verifying = run.verificationAttempted;
+  run.closed = true;
+  if (guideMfaRun === run) {
+    guideMfaRun = null;
+    if ($("mfaDialog").open) $("mfaDialog").close();
+    for (const id of ["mfaVerificationCode", "mfaEnrollmentCode", "mfaFactorSelect"]) {
+      const input = $(id); if (input) input.value = "";
+    }
+    const secret = $("mfaSecret"), qr = $("mfaQrImage");
+    if (secret) secret.textContent = "";
+    qr?.removeAttribute("src");
+    $("mfaDialogBody").replaceChildren();
+    setMfaDialogMessage("");
   }
-  pendingEnrollmentFactorId = null;
-  if ($("mfaDialog").open) $("mfaDialog").close();
-  const resolve = resolveMfaDialog;
-  resolveMfaDialog = null;
-  resolve?.(result);
+  run.resolve(Boolean(result && owned));
+  // A request already sent can still finish remotely. Never compensate a
+  // cancelled verification or a departed account using the shared client.
+  try {
+    if (!result && cleanup && !verifying && run.pendingFactor && owned) {
+      await run.scope?.cancelEnrollment(run.pendingFactor).catch(() => null);
+    }
+  } finally { run.scope?.dispose(); }
 }
 
 function markAal2() {
@@ -977,8 +1021,8 @@ function markAal2() {
   renderAssurance();
 }
 
-async function challengeVerifiedFactor(verifiedFactors) {
-  const pending = openMfaDialog("Հաստատեք բազմագործոն մուտքը");
+async function challengeVerifiedFactor(verifiedFactors, run) {
+  if (!openMfaDialog("Հաստատեք բազմագործոն մուտքը", run)) return;
   const body = $("mfaDialogBody");
   body.className = "mfa-dialog-body";
   body.innerHTML = `<p>Հրապարակելու կամ արխիվացնելու համար մուտքագրեք ձեր հաստատող հավելվածի ընթացիկ 6-նիշ կոդը։</p>
@@ -993,40 +1037,45 @@ async function challengeVerifiedFactor(verifiedFactors) {
     return option;
   }));
   $("verifyMfaBtn").addEventListener("click", async () => {
+    if (!guideMfaUiCurrent(run) || run.verifying) return;
     const code = $("mfaVerificationCode").value.trim();
     if (!/^\d{6,8}$/.test(code)) {
       setMfaDialogMessage("Մուտքագրեք հաստատող հավելվածում երևացող կոդը։", true);
       return;
     }
-    $("verifyMfaBtn").disabled = true;
+    const button = $("verifyMfaBtn"), factorId = select.value;
+    run.verifying = true;
+    run.verificationAttempted = true;
+    button.disabled = true;
     setMfaDialogMessage("Կոդը ստուգվում է…");
-    const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId: select.value, code });
-    if (error) {
-      $("verifyMfaBtn").disabled = false;
-      setMfaDialogMessage(messageFor({ code: "mfa_verification_failed" }), true);
-      return;
+    try {
+      await run.scope.verify({ factorId, code });
+      if (!guideMfaUiCurrent(run)) return;
+      markAal2();
+      await finishMfaDialog(true, run);
+    } catch (error) {
+      if (guideMfaUiCurrent(run) && error?.message !== "account_session_changed") {
+        setMfaDialogMessage(messageFor({ code: "mfa_verification_failed" }), true);
+      }
+    } finally {
+      if (guideMfaUiCurrent(run)) { run.verifying = false; button.disabled = false; }
     }
-    markAal2();
-    await finishMfaDialog(true);
   });
-  $("cancelMfaBtn").addEventListener("click", () => finishMfaDialog(false));
+  $("cancelMfaBtn").addEventListener("click", () => finishMfaDialog(false, run));
   $("mfaVerificationCode").focus();
-  return pending;
 }
 
-async function enrollTotpFactor(existingFactors) {
-  const stale = existingFactors.filter((factor) => factor.status !== "verified");
-  for (const factor of stale) {
-    await supabase.auth.mfa.unenroll({ factorId: factor.id }).catch(() => null);
-  }
-  const { data, error } = await supabase.auth.mfa.enroll({
+async function enrollTotpFactor(existingFactors, run) {
+  // Other unverified factors may belong to an interrupted operation. This
+  // capability may cancel only the enrollment it creates itself.
+  const data = await run.scope.enroll({
     factorType: "totp",
     friendlyName: "HaiEdu բովանդակության աշխատասեղան",
   });
-  if (error) throw error;
-  pendingEnrollmentFactorId = data.id;
+  if (!guideMfaUiCurrent(run)) return;
+  run.pendingFactor = data.id;
 
-  const pending = openMfaDialog("Կարգավորեք բազմագործոն մուտքը");
+  if (!openMfaDialog("Կարգավորեք բազմագործոն մուտքը", run)) return;
   const body = $("mfaDialogBody");
   body.className = "mfa-dialog-body";
   body.innerHTML = `<ol>
@@ -1044,48 +1093,72 @@ async function enrollTotpFactor(existingFactors) {
   else $("mfaQrImage").classList.add("hidden");
   $("mfaSecret").textContent = data.totp?.secret || "—";
   $("completeMfaEnrollmentBtn").addEventListener("click", async () => {
+    if (!guideMfaUiCurrent(run) || run.verifying) return;
     const code = $("mfaEnrollmentCode").value.trim();
     if (!/^\d{6,8}$/.test(code)) {
       setMfaDialogMessage("Մուտքագրեք հաստատող հավելվածում երևացող կոդը։", true);
       return;
     }
-    $("completeMfaEnrollmentBtn").disabled = true;
+    const button = $("completeMfaEnrollmentBtn");
+    run.verifying = true;
+    run.verificationAttempted = true;
+    button.disabled = true;
     setMfaDialogMessage("Կարգավորումը հաստատվում է…");
-    const { error: verifyError } = await supabase.auth.mfa.challengeAndVerify({ factorId: data.id, code });
-    if (verifyError) {
-      $("completeMfaEnrollmentBtn").disabled = false;
-      setMfaDialogMessage(messageFor({ code: "mfa_verification_failed" }), true);
-      return;
+    try {
+      await run.scope.verify({ factorId: data.id, code });
+      if (!guideMfaUiCurrent(run)) return;
+      run.pendingFactor = null;
+      markAal2();
+      await finishMfaDialog(true, run);
+    } catch (error) {
+      if (guideMfaUiCurrent(run) && error?.message !== "account_session_changed") {
+        setMfaDialogMessage(messageFor({ code: "mfa_verification_failed" }), true);
+      }
+    } finally {
+      if (guideMfaUiCurrent(run)) { run.verifying = false; button.disabled = false; }
     }
-    pendingEnrollmentFactorId = null;
-    markAal2();
-    await finishMfaDialog(true);
   });
-  $("cancelMfaBtn").addEventListener("click", () => finishMfaDialog(false));
+  $("cancelMfaBtn").addEventListener("click", () => finishMfaDialog(false, run));
   $("mfaEnrollmentCode").focus();
-  return pending;
 }
 
-async function ensureAal2() {
-  const { data: level, error: levelError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (levelError) throw levelError;
-  if (level?.currentLevel === "aal2") {
-    markAal2();
-    return true;
-  }
-  const { data: factors, error: factorError } = await supabase.auth.mfa.listFactors();
-  if (factorError) throw factorError;
-  const allFactors = factors?.all ?? [...(factors?.totp ?? []), ...(factors?.phone ?? [])];
-  const verified = allFactors.filter((factor) => factor.status === "verified");
-  return verified.length ? challengeVerifiedFactor(verified) : enrollTotpFactor(allFactors);
+function ensureAal2() {
+  if (guideMfaRun && guideMfaUiCurrent(guideMfaRun)) return guideMfaRun.promise;
+  const run = { owner: guideObservedUserId, epoch: guideMfaEpoch, scope: null,
+    closed: false, verifying: false, verificationAttempted: false, pendingFactor: null };
+  run.promise = new Promise(resolve => { run.resolve = resolve; });
+  guideMfaRun = run;
+  void (async () => {
+    try {
+      if (!guideMfaUiCurrent(run)) return void finishMfaDialog(false, run, false);
+      const scope = await createAccountMfaScope(supabase, guideSessionSnapshot,
+        { isCurrent: () => guideMfaOwnerCurrent(run) });
+      run.scope = scope;
+      if (!guideMfaUiCurrent(run)) { scope.dispose(); return; }
+      const state = await scope.state();
+      if (!guideMfaUiCurrent(run)) return;
+      if (state.aal?.currentLevel === "aal2") { markAal2(); return void finishMfaDialog(true, run); }
+      const allFactors = [...(state.factors?.totp ?? []), ...(state.factors?.phone ?? [])];
+      const verified = allFactors.filter(factor => factor.status === "verified");
+      if (verified.length) await challengeVerifiedFactor(verified, run);
+      else await enrollTotpFactor(allFactors, run);
+    } catch (error) {
+      if (guideMfaUiCurrent(run) && error?.message !== "account_session_changed") {
+        setMessage((rateLimitMessage(error) ?? messageFor(error)), true);
+      }
+      await finishMfaDialog(false, run, false);
+    }
+  })();
+  return run.promise;
 }
 
 async function configureMfa() {
+  const epoch = guideMfaEpoch;
   try {
     const completed = await ensureAal2();
-    if (completed) setMessage("Բազմագործոն մուտքը հաստատված է այս սեսիայի համար։");
+    if (completed && epoch === guideMfaEpoch) setMessage("Բազմագործոն մուտքը հաստատված է այս սեսիայի համար։");
   } catch (error) {
-    setMessage((rateLimitMessage(error) ?? (messageFor(error))), true);
+    if (epoch === guideMfaEpoch) setMessage((rateLimitMessage(error) ?? (messageFor(error))), true);
   }
 }
 
@@ -1155,7 +1228,8 @@ async function refreshCatalog(reselect = selectedId, { preserveDirtyEditor = fal
   if (selectionToken !== loadToken || (editorDirty && !editorWasDirty)) return;
   const requested = reselect || guideIdFromUrl();
   if (requested && catalog.some((g) => `${g.guideScope}:${g.guideSourceId}` === requested)) {
-    if (preserveDirtyEditor && editorDirty && requested === selectedId && detail) return;
+    if (preserveDirtyEditor && (editorDirty || workflowsInFlight.get(check) || guideMfaRun)
+      && requested === selectedId && detail) return;
     setWorkspaceMode("editor");
     updateGuideUrl(requested, true);
     await selectGuide(requested, true);
@@ -1176,13 +1250,13 @@ async function refreshCatalog(reselect = selectedId, { preserveDirtyEditor = fal
 let sessionCheck = 0;
 let guideSessionUserId = null;
 let guideSessionLoading = false;
-async function showForSession(session) {
+function prepareGuideSession(session) {
   const nextUserId = session?.user?.id ?? null;
   const sameUser = nextUserId !== null && nextUserId === guideSessionUserId;
-  if (sameUser && guideSessionLoading) return;
   const check = sameUser ? sessionCheck : ++sessionCheck;
   guideSessionUserId = nextUserId;
   if (!sameUser) {
+    guideSessionLoading = false;
     $("guideConsole").classList.add("hidden");
     loadToken += 1;
     previewToken += 1;
@@ -1195,6 +1269,13 @@ async function showForSession(session) {
     $("guideRows").innerHTML = "";
     $("guideMessage").textContent = "";
   }
+  return { nextUserId, sameUser, check };
+}
+
+async function showForSession(session) {
+  observeGuideSession(session);
+  const { nextUserId, sameUser, check } = prepareGuideSession(session);
+  if (sameUser && guideSessionLoading) return;
   if (!nextUserId) {
     guideSessionLoading = false;
     $("authPanel").classList.remove("hidden");
@@ -1265,12 +1346,17 @@ window.addEventListener("beforeunload", (event) => {
 });
 
 supabase.auth.onAuthStateChange((event, session) => {
+  const replaced = observeGuideSession(event === "SIGNED_OUT" ? null : session, event);
   if (event === "SIGNED_OUT") return void showForSession(null);
-  if (event === "SIGNED_IN") {
+  // Invalidate the old workspace synchronously. Defer its protected read so
+  // Auth callbacks never wait for another SDK operation while holding a lock.
+  const needsEntry = session?.user?.id && session.user.id !== guideSessionUserId;
+  if (needsEntry) prepareGuideSession(session);
+  if (event === "SIGNED_IN" || needsEntry || (replaced && session?.user?.id)) {
     const check = sessionCheck;
     setTimeout(() => { if (check === sessionCheck) void showForSession(session); }, 0);
   }
-  if (event === "MFA_CHALLENGE_VERIFIED") markAal2();
+  if (event === "MFA_CHALLENGE_VERIFIED" && session?.user?.id === guideSessionUserId) markAal2();
 });
 const initialSessionCheck = sessionCheck;
 const { data: { session } } = await supabase.auth.getSession();

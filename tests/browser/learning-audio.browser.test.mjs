@@ -47,7 +47,7 @@ async function setup(t,options={}){
     else{const routed=await routeGovernedLearning({admin:f.admin,studentId:id(10),token:token(),request,operation:{'start-learning-session':'start','get-mastery-check-status':'status','get-session-item':'item','submit-answer':'answer'}[name]});result=new Response(JSON.stringify(routed.body),{status:routed.status,headers:{'Content-Type':'application/json'}});}
     res.writeHead(result.status,Object.fromEntries(result.headers));res.end(Buffer.from(await result.arrayBuffer()));return;
    }
-   if(!/^\/[a-z0-9-]+\.mjs$/.test(url.pathname)){res.writeHead(404);res.end();return;}
+   if(!/^\/[a-z0-9-]+(?:\.hy)?\.mjs$/.test(url.pathname)){res.writeHead(404);res.end();return;}
    res.writeHead(200,{'Content-Type':'text/javascript'});res.end(await readFile('web'+url.pathname));
   }catch(error){res.writeHead(500,{'Content-Type':'application/json'});res.end(JSON.stringify({error:error.message}));}
  });

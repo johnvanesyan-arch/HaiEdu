@@ -1,0 +1,210 @@
+{
+  "baseline": {
+    "label": "evidence/baseline-manifest.json",
+    "paths": 5641,
+    "postpublicationByteExactPaths": 5635,
+    "prepublicationAllPreexistingPathsExact": true,
+    "sha256": "126e9e08d69cde7c450f9d5202cd6cf9209535bf13896239d95132d8a303ae39",
+    "summaryBaselineBytesReconstructed": true,
+    "summaryInsertionsOnly": 6
+  },
+  "constraints": {
+    "commitPushDeploySettingsChange": false,
+    "githubActionsTriggered": false,
+    "hostedAccess": false,
+    "humanReview": "deferred",
+    "ownerUsabilityAcceptance": "not given",
+    "productionQa": "paused",
+    "productionTouched": false,
+    "providerDbNetworkRunsByEvidenceAgent": false
+  },
+  "finalRawResult": {
+    "groups": 8,
+    "label": "provider/attempt-6/result.json",
+    "passed": true,
+    "qualificationComplete": true,
+    "sha256": "d6d148b1eb288312cb40fdd90781cb71a7a82247aae13c297fa7fbfae4bb81af"
+  },
+  "finalSourceDocumentManifest": {
+    "label": "evidence/final-source-and-document-manifest.json",
+    "ledgerExcludedFromSelfHash": true,
+    "sha256": "ee4930aa14c7a689b45ceeb5fab8c3d481b6ced9ed291412e116f6c149f0f9db"
+  },
+  "incompleteAttempts": {
+    "count": 5,
+    "notAggregated": true,
+    "prefixGroups": [
+      1,
+      0,
+      6,
+      3,
+      6
+    ],
+    "privateArchive": {
+      "label": "evidence/attempt-archive.json",
+      "sha256": "35e1d9f85c40d8dbb0f48e82bd886174ea6a4d48bf4bfcd8c927a8e3c46ee3f0"
+    }
+  },
+  "kind": "full-current-owned-local-recovery-source-evidence-ledger",
+  "limits": [
+    "Owned fictional PostgreSQL/filesystem Storage only; no hosted/S3/configuration/key inventory, retention policy or RPO/RTO/production recovery acceptance.",
+    "Two typed Practice/teacher-task text continuations and two existing uploaded PDFs only; not general mode/media/writing/upload or capacity qualification.",
+    "Only verified registry function_oid values and two stale nonpersonal cache tables may normalize after exact raw equality; no authority residue is silently removed.",
+    "No content/SME/owner-usability or rollout approval. Raw backups/credentials are private and removed after owned cleanup."
+  ],
+  "recordedAt": "2026-12-12T10:45:24.660266+00:00",
+  "recoveryStages": {
+    "allNegativeControlsAtomicRollback": true,
+    "authorizedNewWritesSeparateFromOriginalRows": true,
+    "freshNative": {
+      "freshMfaSession": true,
+      "gatewayClosed": true,
+      "mappingRowsExact": true,
+      "oldPracticeContinuations": 2,
+      "originalBaselines": 2,
+      "originalClosedRowsExact": true,
+      "originalNativeBaselinesResolveOnActiveTarget": true,
+      "privateDocumentReads": 2,
+      "realRestoredAuth": true,
+      "receiptKinds": [
+        "forward",
+        "first_activation",
+        "promotion"
+      ],
+      "reciprocalHistoryAndFileDenials": true,
+      "scope": "Two-school current-target typed Practice and teacher-task text continuation, two native private PDF drafts, original mapped starting results and three durable receipts. No general upload/media/mode/production recovery acceptance.",
+      "sourceJwtUsedForAuthorizedCalls": false,
+      "targetAuthSessionsClosed": true,
+      "teacherTaskTextContinuations": 2
+    },
+    "normalizationNegativeCases": [
+      "registry_hash",
+      "registry_membership",
+      "unsealed_marker",
+      "personal_authority_residue",
+      "definition",
+      "owner"
+    ],
+    "offlineNormalization": {
+      "allOtherRowsAndCatalogueExact": true,
+      "clearedRows": {
+        "private.ct_footprint_transactions": 3,
+        "private.ct_gate_registry": 26
+      },
+      "entriesAttested": 78,
+      "functionOidsRebound": 78,
+      "onlyFunctionOidAndTwoNonpersonalJournalsChanged": true,
+      "otherAuthorityTablesAlreadyEmpty": [
+        "private.ct_footprint_permits",
+        "private.ct_footprint_mapping_links",
+        "private.ct_learner_row_attestations",
+        "private.curriculum_transition_scopes",
+        "private.student_erasure_scopes",
+        "private.teacher_task_privacy_scopes"
+      ]
+    },
+    "ownedCleanupVerified": true,
+    "providerStartupNormalizedEqualityBeforeAuthorizedWrites": true,
+    "rawFirst": {
+      "allRowsSequencesCatalogueRolesExtensionsExact": true,
+      "catalogueObjects": {
+        "defaultPrivileges": 9,
+        "enums": 15,
+        "functions": 726,
+        "relations": 245,
+        "schemas": 8,
+        "triggers": 501
+      },
+      "rawPrivateFileTreeExact": true,
+      "rows": 1171,
+      "sequences": 6,
+      "tables": 210
+    },
+    "sourceJwtRefusal": {
+      "code": "bad_jwt",
+      "status": 403,
+      "usedAsAuthority": false
+    }
+  },
+  "reuse": {
+    "componentOnlyNotSubstituteForFreshFullRestore": true,
+    "oldOwnershipArchiveSourceExact": true,
+    "priorRecoveryReceipt": {
+      "path": "docs/evidence/sprint-18-local-recovery-20261207.json",
+      "sha256": "4359946856554fe9945716236ebaaf2bb1eec9c67d526d12c930f57a6c15d842"
+    },
+    "promotionProvider": {
+      "path": "docs/evidence/sprint-18-promotion-provider-20261212.json",
+      "sha256": "f1b6a944426071a22134421f7740b8dec1b43d48e5ab046d890c9c20ca793944",
+      "unchangedEdgeInputs": 197,
+      "unchangedRunnerInputs": 115
+    }
+  },
+  "schemaVersion": 1,
+  "selectedSourcePins": {
+    "scripts/local_recovery_archive.py": "6c8b551caabdc32f6a340dd1cda07b55c6d092b4874c78be6e8b73f6a4bab4a1",
+    "scripts/rehearse-local-recovery.py": "09d5022c37ce03697dbfc69962f0b70c185ae1192eba9016499812df345aef3a",
+    "scripts/rehearse-sprint18-recovery.py": "3dd636d174e2803b35532ebb0e2020851688facfc2e6696149a53d8141db286b",
+    "scripts/sprint18_recovery_contract.py": "80c47f83c9bc05271d6c2ab5497869301510e2fdadc207544ff4dd6d27f1f3c4",
+    "tests/fixtures/sprint18_recovery_state.py": "2aa86c944e41bc4e210e8297e94ab7003ee0ad0d96d70aa67e8bd901d83eb990",
+    "tests/local-recovery-archive-test.py": "b8901950300b77e2c95684deac29d9e437b50572aae2c7d34ba6c1cce96e9124",
+    "tests/local-recovery-runner-test.py": "e21c69cfbc9c25a933579ec20eed12f032c53d9712f2684bd36abd1eb1608d72",
+    "tests/sprint18-recovery-contract-test.py": "c6f2f0802891035a0f63bb341ec3f3cb2615f6d13e53edabe578ddf9a315f241"
+  },
+  "sourceBinding": {
+    "allCurrentAndExecutionArchivesExact": true,
+    "canonicalFiles": 16,
+    "edgeInputs": 197,
+    "newAdditiveFiles": 4,
+    "noFrontendBuildOrProductChange": true,
+    "oldProductProposalBrowserCanonicalAndEvidenceExact": true,
+    "priorSprint18ReportEvidenceArtifacts": 110,
+    "privateManifest": {
+      "label": "evidence/execution-source-manifest.json",
+      "sha256": "aa1f0c47bd226f90d0752b762597bf984aada0ef14e84eae09fe6bd1725a7cff"
+    },
+    "runnerInputs": 123
+  },
+  "unitEvidence": {
+    "archive": 23,
+    "finalLogs": {
+      "archive-tests.log": {
+        "passed": 23,
+        "sha256": "f387059d65507fec8c79bef113c6077346a443ca939ec982b11c0989bd8c5691"
+      },
+      "contract-tests-attempt6.log": {
+        "passed": 10,
+        "sha256": "f57339b7a7d63d6f5b8a7983eba151bcaa396c7b0094562568de4373bcbef161"
+      },
+      "original-runner-tests.log": {
+        "passed": 8,
+        "sha256": "608595a6be5f6f4e148a92372a3809e83e7eb2511eb69b9ab34d890b527b3933"
+      }
+    },
+    "newContractCli": 10,
+    "oldSubsetsNotAdded": true,
+    "ownershipDestruction": 8,
+    "qaDependencyGuardLogSha256": "87918f9105093307186710e92d01812f7d5f2999ac5ef2df43d06dd54b9b158e",
+    "uniqueCurrentGroups": 41
+  },
+  "unpublished": true,
+  "verification": {
+    "finalSourceFreeze": {
+      "label": "driver-freeze-attempt6.json",
+      "sha256": "c047850e415c06bfb91e53405f0a51653ad057f9ca816d54d492aabac267ffdf"
+    },
+    "implementationContract": {
+      "label": "implementation-contract.md",
+      "sha256": "dba43fc2cba3f4d0ae92adef0b7dd68ce93b184ee4aa2dce5d152f3fe43a0388"
+    },
+    "independentPrepublicationReadback": {
+      "label": "evidence/independent-final-readback.json",
+      "sha256": "bfb6014c0dd83b9d9eafe35fc8e2c5faeb4450b136b0d29fc8c20836ca7df04d"
+    },
+    "rootPrepublicationReadback": {
+      "label": "evidence/root-prepublication-readback.json",
+      "sha256": "d89cfb9b2bd8411f727d24bf042c3365b856742fb6be1d9871f4a8ac4ec79f01"
+    }
+  },
+  "verificationWorkflow": "Independent prepublication source/execution reviews exclude new documents. All public output bytes are prepared and privacy-checked before mutation; root postpublication review follows."
+}

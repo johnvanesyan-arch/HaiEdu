@@ -1,0 +1,430 @@
+{
+  "attemptArchive": {
+    "failedGroupsNotAdded": true,
+    "falseSeparateMode": true,
+    "label": "evidence/provider-attempt-archive.json",
+    "retainedFailedMainGroups": [
+      0,
+      1
+    ],
+    "sha256": "02156499caa9f4e48698da1ed94f24dad029a09fa35e50a9ecc44a4516129ba7"
+  },
+  "baseCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "baselineSnapshot": {
+    "currentExact": 904,
+    "declaredCurrentDeltas": {
+      "README.md": {
+        "currentSha256": "47fb77dfbdb875c1d00d86fab41d25b75ede364c963db4967f7c437b6d1ceae5",
+        "priorSha256": "4d75faf1afa48638b8a49cfadfd696e161c3c5ddf2dda74c506bd16bbbc74888"
+      },
+      "dist-web/account-access.html": {
+        "currentSha256": "ea31cb9e00693258b755fc51a6d7de178a4922891d76363c25082197c631fded",
+        "priorSha256": "6abead66a0eedd8e0314618ba94203723bff26a0cd1df667a3197add1fd34a9a"
+      },
+      "dist-web/admin-security.html": {
+        "currentSha256": "2c27cfe85b73826c52b6a57b38a4f1221dda5093e95a760f45b053f65f6cb171",
+        "priorSha256": "906c817cb0ba522846960f53eded4d30e0f839702899d533c9c91d55a083af0d"
+      },
+      "dist-web/admin.html": {
+        "currentSha256": "d31313ca4a6eafddd5a184940db1a53c8ddf2462e79be29e41154d1f7645c030",
+        "priorSha256": "90fe4c6ff144e74e0dc232b4361006daf818c545fc9225e04224e684c804f46b"
+      },
+      "dist-web/assessment.html": {
+        "currentSha256": "e0e8832d03eec989e6956db68a701ca9016b5b2d7f737222142ff8934779aee0",
+        "priorSha256": "7e9dfe754588a19e8ec5cf0e8535cba7d70d9b6d2fbec84508164de488cd6321"
+      },
+      "dist-web/content-bank.html": {
+        "currentSha256": "61228da27ad45b3831da33b3fcda07ad8ab45564d39de16dd30d5eff55003b3f",
+        "priorSha256": "df500c8e111ad0d01e4ba47faa09e97d284b13af590ae955026f1ee3aef42842"
+      },
+      "dist-web/content-curriculum.html": {
+        "currentSha256": "46e3920ad78105cce588ad87176b580c9bd997b6d957dbb0c31fee9d67557709",
+        "priorSha256": "080a205e34b553e8e83750c118a069b7cc568927dd46b9ea2a6cb0ebdfeb21f0"
+      },
+      "dist-web/content-evidence.html": {
+        "currentSha256": "159279b32c93ea44c934a6fb3e3f3700d16cbd75edddb74ad1051babbf01d2c6",
+        "priorSha256": "cfc7f02c31c285279112f02dfb0b5da9c2571f79c3d6588cf257489f70e6626e"
+      },
+      "dist-web/content-guides.html": {
+        "currentSha256": "8e4dc4053f76eb0656707f115f2f3bf47ddaef5682138e331f4f6ea4b6c3c975",
+        "priorSha256": "6f6668f90f5b6645d5357353eec5db9efbcfb4686cdc64a8399f3e3bcea197b8"
+      },
+      "dist-web/content-item.html": {
+        "currentSha256": "ad1574182d73b36fae82b08768a67bc73972b41b3fc06ce52aeed70cd4c98a53",
+        "priorSha256": "f576f833ffea82a967eefc5af12227e73eb29b569f418ebb9820adba7c611bd4"
+      },
+      "dist-web/content-materials.html": {
+        "currentSha256": "2cdee9f35220ed6e2b01823b4c019915939079092ad9e19950896dd86bcc2949",
+        "priorSha256": "edcd29e5e73fd7dcbbe02546f8d149cb5b8db0ae2405bdf2628afc9251bd4c1c"
+      },
+      "dist-web/content-misconceptions.html": {
+        "currentSha256": "8cd4d322e363c0ee13b52c2485f9db28a15575981f862101528a7b1ce83f1f54",
+        "priorSha256": "f550897b6e4af08506e6f912682b4a8272821f15d48967b34b4751aebf076111"
+      },
+      "dist-web/content-review.html": {
+        "currentSha256": "a65472aa95febaad640a6cc2c60ffc780c6075da17577bfdfb590cb4dddbcb3e",
+        "priorSha256": "ed3c023a9cfcf37cb64c75f8fee1db51c64c28cd30b6549749485d11b5522ba3"
+      },
+      "dist-web/content.html": {
+        "currentSha256": "9bfa5a75afd3c3f3bd0a8417ed105ceee2020aa5ff771c163d624520dcb83265",
+        "priorSha256": "1c8a169ecbde95aee7330cf74c45e442de3714823eb7d4128abd4bc92ed5f052"
+      },
+      "dist-web/course.html": {
+        "currentSha256": "12b17878607db9767c6997947cbc0d9d8dc5f39c564b344dba662aab5c7a630f",
+        "priorSha256": "3c4937c4ac02fcac50637043e5b41c13a38bd646505e9847db1d6ede37cbbb68"
+      },
+      "dist-web/curriculum-transition.html": {
+        "currentSha256": "50523ec364856fc56e8fda377badfa9bc4731b7587c36277ff6506eb848cd797",
+        "priorSha256": "fa8c3f34965e26ae24659be18d46e7b34536faa2390582e19f3734dabbbf0d43"
+      },
+      "dist-web/diagnostic.html": {
+        "currentSha256": "55f5302ace7729e76ceec707860df983da6f6b53e9eaa819b9e1af95cc29109d",
+        "priorSha256": "e4d5a64283fa3cd0b535ca9d949e58044d724ce1f75a55aa1a2432095842c5eb"
+      },
+      "dist-web/index.html": {
+        "currentSha256": "2c3e79c09693a088a8407e746c9ad7a5ae75a9cfb981bfafbf6be2c4b2d9747b",
+        "priorSha256": "1f7807bbc0ba84242f5fd9462b9b175e20a992fe4278edb1a47659fa252ab74c"
+      },
+      "dist-web/join.html": {
+        "currentSha256": "ad48c701ef6d598325dfdae5836a7baaedd1dcfa378f583e389e4cf4d05fcb17",
+        "priorSha256": "79b9ad862b65f5cfc00064bae09dd97be2a13f48aad4a2489fb245fc8c42eb05"
+      },
+      "dist-web/mastery.html": {
+        "currentSha256": "9516aa6a32e8f214a8bf9c6cf3851368c923d687733e8953c387d9ed1b54127c",
+        "priorSha256": "11bca55a9619ee7def2419bee43b2c8b4979c385c4bd52a61b348a2bc38f73f3"
+      },
+      "dist-web/materials.html": {
+        "currentSha256": "756251cf9e71e18da9df57cbca018017a17361427c9fe3364cf03d15841f5d32",
+        "priorSha256": "3381143e59211a583045697cbd61be5cf7a5004295d9994ca1fdd32e8f8e702d"
+      },
+      "dist-web/physics-7.html": {
+        "currentSha256": "1cf3415df60dd9341f9c9a9a551d99455088de997853a9f8209054561721c89e",
+        "priorSha256": "320985d3d6f41f222d36cee174a27a0f176c0107d2c5fc91e024e8ee71721705"
+      },
+      "dist-web/practice.html": {
+        "currentSha256": "6ace842b67ce4d24c44bbe823455e30ad82d72127afd09e2ccd0b0cd3a491a9f",
+        "priorSha256": "67f1c7c3abdaa1f6d319d07bf5e2771b0c8082e7eade1004899b8e9fd538603c"
+      },
+      "dist-web/privacy.html": {
+        "currentSha256": "720c0ef014871f513b8a87763f0a4e76ccb2c94fcd17de204407c483522b852d",
+        "priorSha256": "bca347a197cbff678cc143d1578bc8d128c317bcecef48814342d6dff269049d"
+      },
+      "dist-web/progress.html": {
+        "currentSha256": "703e4961c874881d39f134c0559991ae82e0bcbe494ef64434c72dc16c428e1d",
+        "priorSha256": "4ce1e14a7a2f3cdc0fd57e49c71c67d84ba4678d375df52db3fd64a02709894d"
+      },
+      "dist-web/resource-library.html": {
+        "currentSha256": "dea98acee42dc52c5bd90986de6680007f6006a932b27085b97ae1f9c7b41178",
+        "priorSha256": "17fdeb473a4556d1e4690c1a9ce23b30e90794514e8ff049f831d55250ab7abb"
+      },
+      "dist-web/school-admin.html": {
+        "currentSha256": "2b96b52db906924491a91786fb784547d0b141ad3b582bf7860f2d128a560628",
+        "priorSha256": "55ad85adb2f68bb341555ae0fdd6d2ac218977f22181e19d309316ec2c510b62"
+      },
+      "dist-web/school-teacher.html": {
+        "currentSha256": "2c854f8873f4247118a01024eac98096e859519f9cad891564464a5d953675f9",
+        "priorSha256": "08de4afcb8c9503de4cd7dfd5f01c66d08f1b6548c70f48b6abbdef4eeea62c8"
+      },
+      "dist-web/teacher-workflows.html": {
+        "currentSha256": "ca83745e8ba9ef0a817e37e209705c6707527bb1a194c12612820e8670e37026",
+        "priorSha256": "094fd5d5993675e63b085461cb154a522c1c148a825a365f3365d09f70b72152"
+      },
+      "dist-web/teacher-workspace-preview.html": {
+        "currentSha256": "4ac47a47f08111dd24a1026bbdce89f344b50484bc0e8121ea0fd9f02b870901",
+        "priorSha256": "0ef2c78e944ecb0f0ed4f3e597319c5c0b2fd17dd4c9255acdbd0bbb6262f17f"
+      },
+      "dist-web/teacher.html": {
+        "currentSha256": "8b6bd660f5bb3fd15459d21ea10b5806d552d62903992407b066b77e85821122",
+        "priorSha256": "c98886377656d958dc5d467ebe2120c33a0d166301baa304e6ca50939397251f"
+      },
+      "docs/api-contract.md": {
+        "currentSha256": "b1acca88dcf999d8f736b788b7e4efb9398607411f5270e667b3756952fbb89c",
+        "priorSha256": "b1259e4517c1e5dfa5cd947f9d22a5a250e1cea812c82d250cf1ae04d149ec1c"
+      },
+      "docs/backend-deployment-plan.md": {
+        "currentSha256": "8affcebfc495f2171986382fa863ca5551eb2b9ee0c58b847a4d8d318e74cde0",
+        "priorSha256": "18851b84c0e9cdbf92485375ff541d35278dcdf3a268351d06cca5b6fb13e7b9"
+      },
+      "docs/backlog.md": {
+        "currentSha256": "6a64b84390943dc21742e354c28d7a8b98fd05dd3d4275113843549978abfca4",
+        "priorSha256": "4006535d5ca3c2fc5dc5d64efeda46b58fd30b3e122daceb2b6a395671a480de"
+      },
+      "docs/project-status.md": {
+        "currentSha256": "5d1bdf0a1563914c9153223a921f207d2830618850263e94da8c322f52513a5f",
+        "priorSha256": "3b9b63f94ba7b4433e05328a45c3e4559999f917d9f77367db84725901bdc9de"
+      },
+      "docs/sprint-roadmap.md": {
+        "currentSha256": "29b13202320f3027dcf3030589466335adc73698ae72bac6339bd1e73537ff58",
+        "priorSha256": "c391da28f77ab07c8516da8de865228c0fe430007fbd37d80cf679c9ca881f81"
+      },
+      "supabase/functions/_shared/governed-learning-runtime.mjs": {
+        "currentSha256": "1c696455a771c8532330a5fb6fdb74acb6c2a67f395b305229031a1503421fca",
+        "priorSha256": "03dd3d83262853978ca8c6d733bbe297b8341147cf6c7ba11d202ec88731ba48"
+      },
+      "web-build/current.json": {
+        "currentSha256": "6bb919ef3bafdc7f1e38613ed30f489d8156d823bd1100e6e9c10f7fab2f8f3b",
+        "priorSha256": "f42f56d5ee45d810221b1074de2b921d0704a9f775e1f8b62c32e9e8ba258cb4"
+      },
+      "web/learning-player.mjs": {
+        "currentSha256": "994a195d4f1cbf1ee224a7919b73fdc5efd242c941deed6367943aa74e9b391b",
+        "priorSha256": "80d23349f11e9eefeb04c5584385c077da9675a1d67b110d0adc29cd9a1dd467"
+      }
+    },
+    "label": "evidence/baseline-manifest.json",
+    "paths": 943,
+    "sha256": "7740f9bdb069a508fb051b2189c76d1b677e6b9e20e33c7b36e8f0794a212007"
+  },
+  "browserBuild": {
+    "assets": 141,
+    "buildId": "aa705583c2e13c5141cac664d4c2910b0bde4e050346c6dc6633a0548fe03c5f",
+    "compiledPages": 30,
+    "immutableFilesCheck": 1051,
+    "inputs": 260,
+    "oldAssetsRetained": true,
+    "retainedReleasesCheck": 71,
+    "sourceAndOutputManifestLabel": "evidence/final-browser-build-manifest.json",
+    "sourceAndOutputManifestSha256": "f74cd53644e2fc96eb8cd8e397eebb8f89e945765a1165c616e6e51ebc506d2f",
+    "unchangedBrowserClaimed": false
+  },
+  "constraints": {
+    "githubActionsTriggered": false,
+    "hostedTargetTouched": false,
+    "humanReview": "deferred",
+    "operatingCapacityApproved": false,
+    "ownerUsabilityAcceptance": "not given",
+    "productionQa": "paused",
+    "productionTouched": false,
+    "pushCommitMergeDeploymentOrSettingsChange": false,
+    "smeAcceptance": "not given"
+  },
+  "finalSourceDocumentSnapshot": {
+    "label": "evidence/final-source-and-document-manifest.json",
+    "ledgerExcludedFromSelfHash": true,
+    "sha256": "7837a3e05f5d53ffdaf32be59a96b1dc4788797f70160526ef75375af886da27"
+  },
+  "immutableBaselineUpdateFiles": {
+    "supabase/baseline/README.md": "a4d22bdc8da0b1defd9ea81be6a72046500f5d4baccb041b0e7889557649d7e4",
+    "supabase/baseline/data-dispositions.md": "b7327b6ab4b5585d6262ef560d243af9bd06e99ce4cb9c1d1fc79fa86f6fe806",
+    "supabase/baseline/manifest.json": "a54b74a7470dcb65d7701b253866ed0d718adfde48cebd4de94e2318d9f45b37",
+    "supabase/baseline/schema.sql": "ebb4b64573def624858ddc2b132e6d8623f31248669fe1958e722afb2c4df38e",
+    "supabase/baseline/source-history-crosswalk.json": "fe7c15d49dc00e100538154d2acd8f8ed6bffc42679dff7d7bb5b5cd9c0b8706",
+    "supabase/baseline/technical-seed.sql": "4a3e08273685ad7fbf878c5a4743845da5f7a70f362fc596ab20e22c75760dc6",
+    "supabase/updates/README.md": "dc6d9da30739cef67ec2e2bbf17cb456fbee5b35eaddf405ced187b2af81f737",
+    "supabase/updates/activation/bf22_client_failure_retention.sql": "d01cfb3704eb6ef5fb90c61df29de5180bbd77c38fa86702287417f1b0661bb7",
+    "supabase/updates/fresh-data-requirements.json": "4419f41d0eea0ef74026188f7757ee45000f60ae8f0f4629b197a2ad4c6d2663",
+    "supabase/updates/historical-data-inventory.json": "d9a77c37d56beac5bbcd72051c41870772770cb5125bf3b6956ba12e8e7c4779",
+    "supabase/updates/historical-data-review.json": "771d3d6a589978b4375890eff5186e2bcaa7fc837247124fc5dbd55748cfefd6",
+    "supabase/updates/plan.json": "abe1b6068ac0c769b2085bb5f3efeb49f22f8791cc39701f9eecc823afe7908d",
+    "supabase/updates/sql/20261116201934_bf22_client_failure_reports.sql": "67d744beaff31a0e64fb488356569637863fde5fb15836ba3f04775c19833a0f",
+    "supabase/updates/sql/20261124212613_assignment_activity_summary.sql": "297cd8803eb34a30bb532a172316c7aa0367fe528fd0a8f9575c2151385468b0",
+    "supabase/updates/sql/20261128130813_exact_number.sql": "014bfd009ba75b68500ffa999e587f384f62710b1b2260005096eca401b5305b",
+    "supabase/updates/sql/20261201180239_practice_skill_selection.sql": "a8c772aa29868dfd4d8c7241e415abbd20bb48ffb913581cc0c7e51a53605db0"
+  },
+  "kind": "empty-draft-hints-source-evidence-ledger",
+  "layeredVerification": {
+    "apiMock": "21bfed6591c0e688285f2eac89e2cd7125f7f8b7ff88e85c3b0ece16399a0f0c",
+    "bf08Compatibility": "0f9ae0579d5e7557e9fecac453d878682d89b454d13d0a2641a05b9c4df78613",
+    "browserCurrent": "a2b4a05d6ffc4762ddaa8095878249930171c94788d0a2503f3a6c4d019cb99a",
+    "browserFailedHarness": "5195e1e133df5dbf40c871ea1e217c59cab9b6d5e05045cd6526e9bc33b53356",
+    "failedBrowserCounts": "8 passed/6 failed; tool-transcript summary, no raw stdout file. Test-only matcher/charset correction.",
+    "label": "evidence/layered-verification-archive.json",
+    "noAggregationAcrossModesOrAttempts": true,
+    "oldPlayerControlInterpretation": "93a9f683cf75ab9c0eadc1cf5f27d0ff1415c723a09fa884f434397bdb0619cb",
+    "oldPlayerControlRaw": "7bc3a6b0d129b4f051d6822962299f3a86990d1fac6231ce3155823c5ff6d214",
+    "sha256": "fd50063854d5af59fdea2ce4f8f6c3524b657a9bc5eb4b0112ef30b61d5163f8"
+  },
+  "limits": [
+    "False model native proof is representative typed only; missing/nontrue settings keep the unchanged source path.",
+    "Browser14 cases use API doubles; BF08 one case uses real handlers/fixture SQL. No single newly deployed browser journey is claimed.",
+    "Failed main0/1 groups and browser8/14 remain incomplete/failed, never added. Old-player wrapper false classification is corrected by separate immutable interpretation.",
+    "No autoerase, unsubmitted-radio enforcement, wider policy/media/legacy/shared scope, 600-tier, natural latency, classroom-scale capacity, SLO, UI/SME/usability, required CI or deployed verification."
+  ],
+  "preservedHistoricalArtifacts": {
+    "docs/evidence/sprint-18-apply-fence-duration-ledger-20261210.json": "422fed7d7cb5eb533bae742e533317c7aa603094c1bb78d144036217e0efc5d3",
+    "docs/evidence/sprint-18-baseline-compatibility-20261207.json": "2f66afe40688ebb626f9082280a5eecf8be5f80ec9e7d2d9c86dff14fe9878fa",
+    "docs/evidence/sprint-18-baseline-display-20261207.json": "ef8ae73129f504b19562b426bc7d7a5738b3bb2b42240bc3b5f63dc894ad3042",
+    "docs/evidence/sprint-18-curriculum-capacity-ledger-20261210.json": "d75dcbb4baf0e25392a9a3014746f73fd8790a4d1793fb0e4de5e8c705b290fd",
+    "docs/evidence/sprint-18-curriculum-commit-ledger-20261207.json": "8fd8abc32a9ed2d7037a7ac6c0dbb3b9a7fecef8fcd01117ecbd79b5d161d682",
+    "docs/evidence/sprint-18-curriculum-commit-provider-20261207.json": "8c76f5ceb6008d68653b367daf66205668b712964697fd1671820d1c2df889fb",
+    "docs/evidence/sprint-18-curriculum-commit-provider-attempt-1-20261207.json": "d9b988fee86522ed22bfe6c4cba617a0a4a925acc8bdd079c2b9a50a8b157da4",
+    "docs/evidence/sprint-18-curriculum-commit-provider-attempt-2-20261207.json": "da8a4be3dd106e83ede05fa656437864e642087ee1db467e6b023af98bc72944",
+    "docs/evidence/sprint-18-curriculum-operator-build-equivalence-20261210.json": "8320be1fc523ae7b4d25ab093695d56b8b4ab2598ce2c2dde810262832d6e34e",
+    "docs/evidence/sprint-18-curriculum-operator-preload-equivalence-20261210.json": "c9bebb0c141f8705d961574148a4d12d681b8c92b628bcdbdce4d7bade19dc8a",
+    "docs/evidence/sprint-18-curriculum-operator-ui-ledger-20261210.json": "ab6e8aac2d7ddeccfac6164cc28417a34146617ba2c5adcf1018c04e31ce112c",
+    "docs/evidence/sprint-18-curriculum-preflight-ledger-20261207.json": "ca8615913407103a4e8682ec77dd4f76a1ee4616b0737c542c9e0745d8fa0a4f",
+    "docs/evidence/sprint-18-curriculum-preflight-offline-20261207.json": "ef4cd272e01b73b716a176f790956fa9c7c147a4eabcb4d73ac46a54525c20f0",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-20261207.json": "b2c6424a4627920b469ad2935b4f09eabfb585d99da371215d7267a748185067",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-1-20261207.json": "d918d68f54073e8efa6701564fbf111a81eb044f670d979c4125f8a81fec4672",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-2-20261207.json": "9e8336549b6abf190814395caa613494909b81746ae98f76dee04a3fc4662bae",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-3-20261207.json": "7055a26d40544174cbbf9960c6e03d24e96a62a280c7a4f27272f7b0f131316e",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-4-20261207.json": "92437abf6e7429c498c0ce699825f7d4f538c86e16d2c1644fa96c840bffa2c4",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-5-20261207.json": "5c418489659fba53841f9a3cc1d78f51ad0fbc16d75d5c2f7dda81b63dbced88",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-6-20261207.json": "b424cd940e2ff8ffe94128b017a3f2ab1cab3bf3940e371d56ada83cf225496e",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-7-20261207.json": "8343f63ecf3e80340fa20d870fd4f8f5f9a78cb073e167c799182f7275991949",
+    "docs/evidence/sprint-18-curriculum-preflight-report-20261207.json": "228d4a4396ecc751b7387b4843be1d04a3583406af060646affdbc28135466d0",
+    "docs/evidence/sprint-18-curriculum-preflight-report-20261207.md": "93a228323adec215b857f89b6b9d2715c325d7c36bc7015ba74aabff0a6d322c",
+    "docs/evidence/sprint-18-curriculum-preflight-snapshot-20261207.json": "93680e947fdb15c144846a2279eea7ab16825551ed246ca4e89fa01e2a7719b8",
+    "docs/evidence/sprint-18-curriculum-reversal-20261207.json": "ded3335f0e9f3bab8bcb47bd17dd6d00c35b2f0d482fc22e6ade1ca77f206db6",
+    "docs/evidence/sprint-18-curriculum-transition-api-ledger-20261210.json": "4e7413e4b24ede06554bdd976274e2da1713ac399b90193cd40f799841308471",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210-attempt-1.json": "4187c494a3a0968099a78d2ab2a6c047edb5afeee6452715f45ec2cc41b61ca2",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210-attempt-2.json": "ea64a87851bd84a118ed55b807b2f0eb2bbc9d3ecf40fa1de189de3fabd4ee17",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210-attempt-3.json": "faca46cbaeab279ad95a7b692db6fd1e41a86cb4471aca2d9a372ebe983feb6d",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210-attempt-4.json": "93a47e32006a327d73c1f63db2736300731907ccb37fa167c745c979b59bc730",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210.json": "02ac43c2ccd7cb8d3c179736a411f2997859a7caa7f50da253aa4e5eb8d94369",
+    "docs/evidence/sprint-18-curriculum-transition-apply-baseline-20261210.json": "1ebbd83a820c385e141678898049534e7ff98b6ecad0b0601bc555fc96da0250",
+    "docs/evidence/sprint-18-curriculum-transition-apply-elevated-20261210.json": "1848bb4391faa6fa70c421f4bbcfb186c39edb9386e13c1da58a6a38040beb77",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-baseline-20261210.json": "3ef535eb7931e55dc39453c7438d14afa28dc8f5f58a35849f17ba7a40ad4e4b",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-elevated-20261210.json": "3297b3c1610bc2a1fb828728c7b4655e208b0a11a14a5261eabc8b0fe3dea312",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-moderate-20261210-attempt-1.json": "34ad9f4382f181d6dc9b3bcc245431e4aff404445b4b9cdf95b8ecf16241a71f",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-moderate-20261210.json": "eb65ef5b1f5967a1f5418418222f7ca5a0e4c8065ace20e6f4da2d294b6e8a37",
+    "docs/evidence/sprint-18-curriculum-transition-preview-baseline-20261210.json": "ffcbc382187942df9622f269865687a2df0a4fefe9b68745ee44167d2183afdb",
+    "docs/evidence/sprint-18-curriculum-transition-preview-elevated-20261210.json": "1bad3ac9e3f0501adfddea51f16e90ebafd77710fccf64ccc42396dea2f3b416",
+    "docs/evidence/sprint-18-curriculum-transition-preview-optimized-baseline-20261210.json": "68b5137b5f5ffd4853e1aa5620f66e81d84815a6a0ecf77441fb45bfe94ba572",
+    "docs/evidence/sprint-18-curriculum-transition-preview-optimized-elevated-20261210.json": "f4d2d6c8f24a38545cdb17b3da067a59889aad30aed7f970fdbd30f52de0e654",
+    "docs/evidence/sprint-18-curriculum-transition-ui-provider-20261210.json": "c41b11a334c47f64c4ffd55f42d64ea3b39ea591be3a4bd924e5afd526c2ff60",
+    "docs/evidence/sprint-18-erasure-file-checkpoint-20261207.json": "2300fceee000b8c3aafe79c6c4f645666856f66c87a91a267998444d808b13fe",
+    "docs/evidence/sprint-18-first-binding-ledger-20261211.json": "7bc0b34266d45ee9dab2a3f9a84bece0fc9919590591e535246c4659f90b50c5",
+    "docs/evidence/sprint-18-first-binding-provider-20261211.json": "113b187c2c175e78ca1698a1913dc21bfa41132eb4bbae2a2caef46917339e2b",
+    "docs/evidence/sprint-18-learner-history-provider-20261207.json": "646a1a0769da510c7b8bed570179b9e52ad3bc6e47a958f26dfa922389e5325c",
+    "docs/evidence/sprint-18-learner-history-ui-20261207.json": "b04a873e34831c4b727c0b7138d06a82b195be0afce567efc3aefaaab90cac53",
+    "docs/evidence/sprint-18-local-recovery-20261207.json": "4359946856554fe9945716236ebaaf2bb1eec9c67d526d12c930f57a6c15d842",
+    "docs/evidence/sprint-18-prepared-erasure-20261207.json": "428c4804a00924d8044703206e102ecd9924b130099c6bf8467f375d225dc865",
+    "docs/evidence/sprint-18-programme-fence-ledger-20261211.json": "aebfe3dc1de15ab66ba3058397c710cf39a21f6ab50bf1350b268f4450c80e04",
+    "docs/evidence/sprint-18-programme-fence-provider-20261211.json": "982aaac5239dd1a2cfb8ce4ec0521a2c676885bc4e56abaeef1b86f464e14bb3",
+    "docs/evidence/sprint-18-scoped-answers-ledger-20261211.json": "96f55b0c8062f3a3555e774ff5dbf157e46c94145471e0427256d8d7ed45c85c",
+    "docs/evidence/sprint-18-scoped-answers-provider-20261211.json": "de50932b48b3c95f0c16d77572cc865ccd030b9794b6abaeb0eade1d68f74976",
+    "docs/evidence/sprint-18-scoped-help-ledger-20261211.json": "9cfcc63f920837a9b947770198d2275c43b6041172d647c00a28ab8e8aa147e5",
+    "docs/evidence/sprint-18-scoped-help-provider-20261211.json": "d618af4eea74140a068d0c60cb955d4be2c6349600d0ceef0db5cf8ed5349bfa",
+    "docs/evidence/sprint-18-scoped-launch-ledger-20261211.json": "5a01896fc3fedcc1dfb48cc4c1a014ba9d29d80f77b012b6a9428f53441b7eb7",
+    "docs/evidence/sprint-18-scoped-launch-provider-20261211.json": "34be2ad3bd13549b87b3ab57429929be5e7a03fdb7e452742326bc3449b24053",
+    "docs/evidence/sprint-18-scoped-resume-ledger-20261211.json": "da1d766c2ff86548e792688ec6aa376a6bd4adddef8647d8655f4f226919bf74",
+    "docs/evidence/sprint-18-scoped-resume-provider-20261211.json": "345406a26304f74eb70b3404fc5176cc911391ea5fb691a7239a94a870131d86",
+    "docs/evidence/sprint-18-scoped-serving-ledger-20261211.json": "5a0fb7a78fa338d80efb9f6186bacf84ac2d2477f0bac29659aa0d0961e7dc72",
+    "docs/evidence/sprint-18-scoped-serving-provider-20261211.json": "055f58e341b01ddb9f19d7f042816591e843037993734e6bf48339d3dccea30a",
+    "docs/evidence/sprint-18-scoped-transition-preview-ledger-20261210.json": "8e33217e19704773f41983ccf143ebc9b920ba17d6d51fbbe7a124c8b5e7e866",
+    "docs/evidence/sprint-18-unfinished-work-provider-20261207.json": "a976c8a9e5910def19d5dea28a371faaa56ecb9c48d50073ed683acf10b85b0e",
+    "docs/evidence/sprint-18-unfinished-work-provider-attempt-1-20261207.json": "16e6a487140445f8a1324a7c99ff2afcc55cb24e1a634690d1b2a9154a960d60",
+    "docs/evidence/sprint-18-unfinished-work-provider-attempt-2-20261207.json": "b1e1cc62d0b358d48fffcb5fa1c0abd208fd3fccc62f1fa0e88fbb9683614556",
+    "docs/evidence/sprint-18-unfinished-work-provider-attempt-3-20261207.json": "c35f02003f99e6d212700151df81ddbbdd4bce01c471fe2b9967d0d834027c6a",
+    "docs/evidence/sprint-18-unfinished-work-ui-20261207.json": "3afba657e036b2bfb1a3f4b632d32d77fcb040b2fd95eacf6aef7b03c57d532f",
+    "docs/sprint-18-apply-fence-duration-20261210.md": "a1d3053c827ff4e53d0b8d8760f411573fa768cd3417e64fd0e20db052b72b3c",
+    "docs/sprint-18-baseline-compatibility-20261207.md": "bdef55d6e9f22046989273fb7b82b1ef977a80a1564d7d8aa85c844f045bde85",
+    "docs/sprint-18-baseline-display-erasure-20261207.md": "fa7775d773713b658f5294dd29fc9a77391faaf56937805028dc0cc491927d8a",
+    "docs/sprint-18-curriculum-capacity-20261210.md": "2536f9d993a4282f49bb2af86cd6a3cf672ec95c9530481dae86657813c4238b",
+    "docs/sprint-18-curriculum-commit-20261207.md": "2399c44c44adb0ed1b766f54be7be97ebcca2e6d1e128526139f725e7aa01c4b",
+    "docs/sprint-18-curriculum-operator-ui-20261210.md": "91d544cc2c86e405359ef7c37a926917db47aee89e2d5310093c24cc6d9c88c5",
+    "docs/sprint-18-curriculum-preflight-20261207.md": "9bbd302bfd6e37f5ae74b9f22a462616cbe653c4bbd3dd5a2d02e97f4fbc9595",
+    "docs/sprint-18-curriculum-reversal-20261207.md": "c5caa8b9208e25a737cfdecb84288506c9ff6e8f147f5cb2b7a55a41b67052a0",
+    "docs/sprint-18-curriculum-transition-api-20261210.md": "e7596d6adee9ff7cc0aa9b86751fa8ab0150d4c6c5593c7f3391cae2831e7853",
+    "docs/sprint-18-first-binding-20261211.md": "b61e868cc476b597e52a3fb06ba58675bca5bec576d4fcc5b32bba7da58e33fc",
+    "docs/sprint-18-learner-history-20261207.md": "b06f6184be9c9756c855cee7f887bd9a5e654443a3fd5238146b7b85833733c0",
+    "docs/sprint-18-programme-fence-20261211.md": "208dc1b3b6c551cf69cc8f04ace15b683942dea4f0c8edc7f8e524dcb6601d7d",
+    "docs/sprint-18-scoped-answers-20261211.md": "4a8487250b978efde227bdaf183bd99efad2ef4e93c4fad9bb6f8b51884267b0",
+    "docs/sprint-18-scoped-help-20261211.md": "545d7a572fc86b07513903c0f02cf5324046fa868ce1d4ca319a21fe299e2828",
+    "docs/sprint-18-scoped-launch-20261211.md": "bf57ade44bdb861f05e13fa2c4c3ab4d1068d7fdc8c669b07cdeed371d084205",
+    "docs/sprint-18-scoped-resume-20261211.md": "34b8c9a94af5bd913ae29078b71cd2e0fa2d112c79e330adbf35006d2b91a09e",
+    "docs/sprint-18-scoped-serving-20261211.md": "5aeae9cf3235d92c4c52c4ecffea8549788fdea15f712969c6405b0a95558eb8",
+    "docs/sprint-18-scoped-transition-preview-20261210.md": "b64666200d50466983546c83fb32272932a861665cf6180d711f273a3eab2036",
+    "docs/sprint-18-start-20261207.md": "eeaa5d8888a528c8d7f34fae7b6f072ddb5c08a9584d9808c14fa83ff020d9ad",
+    "docs/sprint-18-unfinished-work-20261207.md": "2827baaa0204f7f9944991bd7cfde0067d4a156b041013200cbd1b2e2af4b19e"
+  },
+  "productSourceBoundary": {
+    "currentFiles": 404,
+    "existingChanges": [
+      "supabase/functions/_shared/governed-learning-runtime.mjs",
+      "web/learning-player.mjs"
+    ],
+    "manifestLabel": "evidence/final-product-source-map.json",
+    "manifestSha256": "a9a50ab904e3284e05fd3fe08931f6cba3a768690618d326752ddadacdb40119",
+    "newServerFiles": [
+      "scripts/build-learning-help-empty-draft.py",
+      "supabase/proposals/learning-help/empty-draft.sql",
+      "supabase/proposals/learning-help/empty-draft.template.sql"
+    ],
+    "oldFilesExact": 399,
+    "priorFiles": 401
+  },
+  "providers": {
+    "falsePolicy": {
+      "path": "docs/evidence/sprint-18-empty-draft-hints-false-provider-20261211.json",
+      "rawSourceSha256": "0992765e042b8ae6e9b5cd7dc4ce9719beff23139c7695336f21ff65b2d2e723",
+      "scope": "Explicit-false representative populated typed draft; old executed driver retained separately.",
+      "sha256": "a45940f3c1752cbdc11763ebb285f54050cbd057dcf0644c57122e1768079580"
+    },
+    "main": {
+      "path": "docs/evidence/sprint-18-empty-draft-hints-provider-20261211.json",
+      "rawSourceSha256": "a149b648e235e2b6ca304f30674c85e89cfb7ee70cea8a57adf6b5efe07b7fc0",
+      "sha256": "004e34f1d90bb81e8b0faa7e07b44526d3c05a22baad0ab8307c1aa907c574e0"
+    }
+  },
+  "qualification": {
+    "apiOverlapsFailFast503": 2,
+    "countsNotCombined": true,
+    "currentBrowserCases": 14,
+    "existingBf08CompatibilityCases": 1,
+    "mainGroups": 4,
+    "mainQualificationComplete": true,
+    "mockApiGroups": 2,
+    "ownerCasesNotEndpointCrossProduct": true,
+    "ownerSqlPredicateCases": 58,
+    "postErrorFirstFormat": "exact_number",
+    "postErrorStartingHintLevel": 2,
+    "savedFormats": [
+      "typed_fields",
+      "matching",
+      "exact_number",
+      "ordering"
+    ],
+    "separateFalsePolicyGroups": 3,
+    "successfulPostErrorCharges": 1,
+    "transitionPairs": 5
+  },
+  "qualifiedSourceBindings": {
+    "currentMainRunnerInputs": 91,
+    "edgeInputs": 197,
+    "falseDriverDeltaDeclaredInSeparateProvider": true,
+    "fullMainMapsInProvider": true,
+    "sourceManifestLabel": "evidence/running-main-source-manifest.json",
+    "sourceManifestSha256": "8909c76d735c6c1f1144c2603cd6114b569b5dd8f04726504ee4e87ba51df84f"
+  },
+  "recordedAt": "2026-12-11T19:32:37.910909+00:00",
+  "schemaVersion": 1,
+  "serverRule": {
+    "exactOneGuardInsertion": true,
+    "modelCondition": "Exactly frozen model JSON true and pre-answer only; reads actual saved row FOR UPDATE, independent of request response/hintState.",
+    "newOwnerOnlyHelperBodySha256": "20608f3821c62b613c8f83378bf7910d9a2774ada0d18d404cb5e86d4daa75a2",
+    "newPrivateBusinessBodySha256": "4c5d030e199e9fae34af27ba8a674a0910dfaa939b0e0af5e127b3bd8639a572",
+    "oldPrivateBusinessBodySha256": "9c9846aee9ff4f988bd5b45e8f9b5bdbcbb3f3d13043f0f512503353bb0fbc6c",
+    "postErrorAndFalseCompatibilityRetained": true,
+    "priorHelpSourceOnlyGap": "Superseded only for these four saved response capabilities when this unregistered proposal is applied locally.",
+    "refusalMutatesNoHintEventExposureGenerationAttemptOrDraft": true,
+    "savedBlankClearUsesIncreasingRevision": true,
+    "singleChoiceTrueFalseNoPersistedDraftSupport": true,
+    "unsubmittedRadioRuleClaimed": false
+  },
+  "sourceAudit": {
+    "all16CanonicalBaselineUpdateFilesExact": true,
+    "all78GuardedBindingsAndEacTransitionByteExact": true,
+    "apiChangedInputs": 1,
+    "browserOld260InputsExact": 259,
+    "businessBodiesChanged": 1,
+    "label": "evidence/product-source-audit.json",
+    "newOwnerOnlyPredicate": 1,
+    "newProposalStatements": 5,
+    "newProposalStaticPlBodies": 3,
+    "otherEdgeInputsExact": 196,
+    "playerInputChanged": 1,
+    "repositoryEndpointSourceGraphsAffected": 10,
+    "sha256": "3a3af1237c4efab58d4b021e2011b1ad3c6f279547696f818baae3d2b759dced",
+    "thoseInLocalRegistry": 9
+  },
+  "unpublished": true,
+  "verification": {
+    "allCurrentMainAndEdgeBytesExact": true,
+    "independentFinalReadback": {
+      "label": "evidence/independent-final-readback.json",
+      "sha256": "f65974d0e47e367ff343271b95538d706ca1d523ee1dba6f3368ebf07cf64728"
+    },
+    "ownedCleanupVerified": true
+  }
+}

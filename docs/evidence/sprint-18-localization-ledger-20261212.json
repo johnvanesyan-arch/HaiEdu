@@ -1,0 +1,223 @@
+{
+  "baselineConservation": {
+    "beforeWebDocBlobs": 228,
+    "canonicalFilesExact": 16,
+    "declaredOldPathDeltas": 96,
+    "label": "evidence/baseline-manifest.json",
+    "paths": 5647,
+    "postpublicationByteExact": 5545,
+    "prepublicationByteExact": 5551,
+    "priorReportEvidenceArtifactsExact": 112,
+    "sha256": "8301d83fce8fe2a5798c90dbc9aa78edd6d18d810703d49156e1c621352e3296",
+    "summaryBaselineReconstructionRequired": true,
+    "summaryInsertionsOnly": 6
+  },
+  "build": {
+    "all141OldAssetFilesAndReleaseRetainedExact": true,
+    "assets": 143,
+    "id": "4e0fae21bc4fa452aebebae4f8ea722f23274add9458492dc977ceadaaa76e48",
+    "inputs": 261,
+    "newHelperInputs": 1,
+    "oldInputChanges": 20,
+    "pages": 30,
+    "priorAssetsExactInCurrent": 88,
+    "sdkCheckPassed": true,
+    "teacherBundlesRegenerated": 2
+  },
+  "buildStaticChecks": {
+    "browser-sdk": {
+      "exitCode": 0,
+      "logSha256": "c1426339550647ae2128ca3c9dd10a8acf98436e388ec78f7eee0c71c6a9a319"
+    },
+    "core-parity": {
+      "exitCode": 0,
+      "logSha256": "52926790104b75ec6e81c8ce0258eb9dd5c5104c928273e53e886ca1e6b6fecb"
+    },
+    "favicon": {
+      "exitCode": 0,
+      "logSha256": "ef3d3e1583c897a5c003c9c693d0c1a21a785b456cfd0566d1f330e0f0d9bae4"
+    },
+    "font": {
+      "exitCode": 0,
+      "logSha256": "8a8157fc81e53df27c014603acdcb0289575d985a564d82195caca83b81f3ed9"
+    },
+    "interface-copy": {
+      "exitCode": 0,
+      "logSha256": "7481deb5a5578a96d0580550de864451db94279be5f7d4ae7545c44cf2f7986b"
+    },
+    "qa-triggers": {
+      "exitCode": 0,
+      "logSha256": "c6cc6051a28d3aba6b96d5f42279f9e93ce17929469c9ea702fb764cd59aabd2"
+    },
+    "teacher-bundle": {
+      "exitCode": 0,
+      "logSha256": "08693a07f765209a79b8f7830329ded448d3f8685d4b3d0089467638126f39f2"
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "logSha256": "02492af91c11d59cb52bb7e31325c97a3d3521297fa4c794979152e4204f8a27"
+    },
+    "web-assets": {
+      "exitCode": 0,
+      "logSha256": "84891a4a6928e800d54e815f293aa2f52fe0f4422601f4769364d367804d1f9f"
+    }
+  },
+  "cases": {
+    "completeness": "AST gate checks referenced catalogue keys and aliases, not every UI string or human translation quality.",
+    "feedback": "Confirmed admin/privacy/content/Home raw fallbacks use existing contextual copy; internal codes/details remain for lifecycle decisions.",
+    "strictLookup": "Own data strings only; inherited/getter/function/object values cannot render or masquerade as known refusal.",
+    "technicalExceptions": "Expert QA diagnostics, user-authored content and technical identifiers intentionally retained.",
+    "uncertainty": "Inherited unknown responses retain exact pending packets; codes/status/rate/actor/retry/receipt behavior preserved in exercised cases."
+  },
+  "constraints": {
+    "commitPushDeploySettingsChange": false,
+    "githubActionsTriggered": false,
+    "hostedAccess": false,
+    "humanLanguageAcceptance": "not given",
+    "humanReview": "deferred",
+    "ownerUsabilityAcceptance": "not given",
+    "productionQa": "paused",
+    "productionTouched": false,
+    "testsBuildProvidersNetworkByEvidenceAgent": false
+  },
+  "copy": {
+    "contextualMfaReusesExistingCopy": true,
+    "exactArchivedSourceCopies": true,
+    "humanLanguageAcceptance": "not given",
+    "keys": 14,
+    "newArmenianProse": false,
+    "sixAuthActionOutputsPreserved": true,
+    "sourceFiles": 8
+  },
+  "finalSourceDocumentManifest": {
+    "label": "evidence/final-source-and-document-manifest.json",
+    "ledgerExcludedFromSelfHash": true,
+    "sha256": "86fce12d4b1fb408052a71ab951a4903f846c4aad938b4673fb76c3e7bfe7a5f"
+  },
+  "kind": "armenian-error-feedback-foundation-source-evidence-ledger",
+  "limits": [
+    "Narrow error-feedback foundation only; broad glossary/static/email/notification architecture and full localization stay open.",
+    "No new Armenian prose; exact reuse and technical visual inspection are not human language/SME/owner-usability approval.",
+    "Bounded initial MFA read-feedback guard/helper tests do not qualify the full signed-in MFA action/account-switch lifecycle.",
+    "No new providers/SQL/hosted/CI/release acceptance; controlled local fixture results only."
+  ],
+  "nativeEvidence": {
+    "adminPrivacy": 9,
+    "beforeAndOlderPrefixesNotAdded": true,
+    "compiled": 36,
+    "contentHome": 26,
+    "controlledLocalAuthHttpAndPgliteNotHostedAcceptance": true,
+    "distinctFinalCases": 133,
+    "ownMaps": 6,
+    "sharedAuthPrivacy": 56
+  },
+  "nodeEvidence": {
+    "afterFileSha256": "b4d81d4c59d28973a624c917db35501b09ff52dbec82d3b266d7c94375eaa98c",
+    "beforeFileSha256": "4d8896d954a96b4fc38ae595e312a34377a204f1c9fb47b44baeda4a10e568e4",
+    "correctedFile": "tests/content-reviewer-phase3-regressions.test.mjs",
+    "correctedFileRun": {
+      "cancelled": 0,
+      "fail": 0,
+      "pass": 7,
+      "sha256": "6d48fb3d6a64429c295354da358d53b478e93f3e5b7aaab698ba3f3670d02a14",
+      "skipped": 0,
+      "tests": 7,
+      "todo": 0
+    },
+    "fullRun": {
+      "cancelled": 0,
+      "fail": 1,
+      "pass": 2128,
+      "sha256": "4df8b82fa20c3f73910da4c6cb9e5332b73af5b1ca8425fb88f9e81ec28a1999",
+      "skipped": 0,
+      "tests": 2129,
+      "todo": 0
+    },
+    "fullRunCommand": "node --test --test-concurrency=4 tests/*.test.mjs",
+    "interpretation": "One stale expected-copy test changed after the full2129 run; only its7-case file reran. No second full-suite pass and no additive total claimed."
+  },
+  "recordedAt": "2026-12-12T12:07:13.978368+00:00",
+  "schemaVersion": 1,
+  "scope": "Confirmed user-facing error fallback and own-string lookup wiring only; no new Armenian prose or whole-localization claim.",
+  "selectedCurrentSourcePins": {
+    "scripts/check-interface-error-copy.mjs": "db1ff164ff85266a2a3f60d089c4dc6510bf144d8dcc585df5bf751dbdfe57cd",
+    "tests/content-reviewer-phase3-regressions.test.mjs": "b4d81d4c59d28973a624c917db35501b09ff52dbec82d3b266d7c94375eaa98c",
+    "web/auth-feedback.mjs": "25399fd83438b36c5538eee29577573bd0fdad0c000bb70a8b63642992ac41ae",
+    "web/interface-errors.hy.mjs": "14fde6a47b5be470585a697caedaa3460917f5404ea16b0dbd7fe4cd58b3114d"
+  },
+  "sourceDelta": {
+    "authoredCurrentRuntimeModules": 22,
+    "authoredOldRuntimeModules": 21,
+    "currentBuildManifest": 1,
+    "distCopiedModulesBundles": 23,
+    "distHtml": 30,
+    "distManifest": 1,
+    "generatedTeacherBundles": 2,
+    "newSharedRuntimeModule": 1,
+    "noApiSqlAuthzAssessmentQuestionEmailOrLayoutChange": true,
+    "oldFixturesChanged": 1,
+    "oldTestsChanged": 6,
+    "workflowEventsJobsPauseGatesOtherwiseUnchanged": true,
+    "workflowOnePathInsertions": 11
+  },
+  "unpublished": true,
+  "verification": {
+    "adminStream": {
+      "label": "client/admin/admin-localization-final.json",
+      "sha256": "490b92ca233071654742545d36c0d3d5ec062c5d6e8ece3999c4e18a7f6be83b"
+    },
+    "contentHomeStream": {
+      "label": "client/content/result.json",
+      "sha256": "c7edec5bfecd0bf6d4cb9b2fec9136c2eb2019995d14e928f3cc74899260527d"
+    },
+    "contentSourceFreeze": {
+      "label": "client/content/source-freeze.json",
+      "sha256": "73257ded8c4f6ab48d33582e12e3921f2070b08e0dfe14ed10d1764a9650ca34"
+    },
+    "currentConservation": {
+      "label": "evidence/conservation-readback.json",
+      "sha256": "6cd809b5dd633e11215991e1f72164c170ccfc3193c5a61f360116c9729050ce"
+    },
+    "dictionaryReuseProvenance": {
+      "label": "evidence/dictionary-reuse-provenance.json",
+      "sha256": "4df945cb992191c33720bb24162b3f6ca43a6ef614540ada4d3878e27b23b2a6"
+    },
+    "exactBeforeCopyReadback": {
+      "label": "evidence/copy-provenance-readback.json",
+      "sha256": "ea3353c054ba198256be80cb5e8fe3a5394482926ba2ffd34e85dfb6f7c37233"
+    },
+    "independentExecutionReview": {
+      "label": "evidence/final-execution-review.json",
+      "sha256": "f6fb69a56cd4e439fcc032a06916b8f732a79b62367798d56f116b6fd4d3dfcf"
+    },
+    "independentFinalSourceReview": {
+      "label": "evidence/independent-final-source-review.json",
+      "sha256": "81cab6e7b3725641a7e2eda7976c01c6150104b20bb93428ab633febe6c972a0"
+    },
+    "initialConservationPreserved": {
+      "label": "evidence/conservation-before-test-correction.json",
+      "sha256": "a893f5a1f7556d03f90eaa282eea4752a7e8f4dd6fd5f21a0de84d7dbb8015a9"
+    },
+    "ownMapStream": {
+      "label": "client/own-map/result.json",
+      "sha256": "8d3ffc652c679892f62b337ea77b2b56eb5d85315180f161a6a0c9fc17afb045"
+    },
+    "pausedQaCoverage": {
+      "label": "evidence/all-paused-qa-path-coverage-final.json",
+      "sha256": "c6f97d53d517327090f58d44bece016d7191fa4a27c2bfdc73229fb3684062c6"
+    },
+    "rootFinalExecution": {
+      "label": "evidence/root-final-execution.json",
+      "sha256": "804afe7245916f487dbf14101958704927a6d67c5badd9d487e2a734eef91722"
+    },
+    "rootTechnicalVisualInspection": {
+      "label": "evidence/root-visual-inspection.json",
+      "sha256": "e62f52b58af4763141631956d3e28a1929e502b98a5d6124ccfa04263540fed1"
+    },
+    "workflowPathOnlyProof": {
+      "label": "evidence/qa-path-insertions.json",
+      "sha256": "d8ed617dace8b44db21292fd8d744c09e198f3d5892855c7081249e96d79d61b"
+    }
+  },
+  "verificationWorkflow": "Prepublication reviews exclude new docs. Complete public bytes privacy-checked before any mutation; root postpublication hashes/links/readback follow."
+}

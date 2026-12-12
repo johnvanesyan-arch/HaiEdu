@@ -1,5 +1,7 @@
+import {ownErrorLabel} from './interface-errors.hy.mjs';
 import {rateLimitMessage} from './rate-budget-feedback.mjs';
 import { signOutAccount } from './account-signout.mjs';
+import {createAccountMfaScope,accountSessionIdentity} from './supabase-browser.bundle.mjs';
 import { $, esc, contentSupabase as supabase, invokeContent, clearContentDashboardCache } from './content-workspace.js';
 
 const endpoint = 'manage-misconception-reviews';
@@ -18,7 +20,10 @@ const errors = {
 };
 let userId = null, authEpoch = 0, listEpoch = 0, detailEpoch = 0, offset = 0, total = 0;
 let detail = null, selectedId = null, busy = false, stale = false, mfaEpoch = 0, mfaBusy = false;
-let enrollment = null;
+let enrollment = null, mfaVerificationAttempted = false;
+let misconceptionSession = null, activeMfaScope = null;
+let misconceptionSessionId = null;
+const closingMfaScopes = new Set();
 // Only IDs created by this workspace are retained, never QR codes or secrets.
 // A departed identity cannot clean up with another account's session; retry when
 // its own session returns. This also survives reloads during enrollment.
@@ -29,24 +34,28 @@ function persistFactors(){try{sessionStorage.setItem(pendingFactorKey,JSON.strin
 function rememberFactor(f){pendingFactors=pendingFactors.filter(x=>x.id!==f.id);pendingFactors.push(f);persistFactors();}
 function forgetFactor(id){pendingFactors=pendingFactors.filter(f=>f.id!==id);persistFactors();}
 async function cleanupFactors(owner){
-  if(!owner)return;
-  for(const factor of pendingFactors.filter(f=>f.userId===owner)){
-    const {data}=await supabase.auth.getSession();
-    if(data?.session?.user?.id!==owner || userId!==owner)return;
-    const {data:factors,error:factorError}=await supabase.auth.mfa.listFactors();
-    if(factorError || userId!==owner)return;
-    const existing=(factors?.all||factors?.totp||[]).find(f=>f.id===factor.id);
-    if(!existing || existing.status==='verified'){forgetFactor(factor.id);continue;}
-    const {error}=await supabase.auth.mfa.unenroll({factorId:factor.id});
-    if(!error)forgetFactor(factor.id);
-  }
+  const a=authEpoch,snapshot=misconceptionSession,currentOwner=()=>a===authEpoch&&owner===userId&&Boolean(owner);
+  if(!currentOwner()||!snapshot)return;
+  const owned=pendingFactors.filter(f=>f.userId===owner);if(!owned.length)return;
+  const scope=await createAccountMfaScope(supabase,snapshot,{isCurrent:currentOwner});
+  try{
+    const state=await scope.state();if(!currentOwner())return;
+    const factors=[...(state.factors?.totp??[]),...(state.factors?.phone??[])];
+    for(const factor of owned){
+      if(!currentOwner())return;
+      const existing=factors.find(f=>f.id===factor.id);
+      if(existing?.status==='verified'){forgetFactor(factor.id);continue;}
+      // A persisted ID is not this capability's newly created enrollment.
+      // Retain its known ownership rather than compensating an old outcome.
+    }
+  }finally{scope.dispose();}
 }
 const ids = ['mcSubject','mcGrade','mcUnit','mcSkill'];
 function message(text = '', bad = false) { $('mcMessage').textContent = text; $('mcMessage').classList.toggle('bad',bad); }
 function dirty() { return Boolean(detail && $('mcTitle') && ($('mcTitle').value !== detail.definition.title_hy || $('mcDescription').value !== (detail.definition.description_hy || ''))); }
 function discardOkay() { return !dirty() || window.confirm('Չպահպանված փոփոխությունները կկորչեն։ Շարունակե՞լ։'); }
 function current(a, d = detailEpoch) { return a === authEpoch && d === detailEpoch && Boolean(userId); }
-function reviewError(error) {if(rateLimitMessage(error))return rateLimitMessage(error); return errors[error.message] || 'Գործողությունը չհաջողվեց։ Ստուգեք կապը և կրկին փորձեք։'; }
+function reviewError(error) {if(rateLimitMessage(error))return rateLimitMessage(error); return ownErrorLabel(errors,error.message) || 'Գործողությունը չհաջողվեց։ Ստուգեք կապը և կրկին փորձեք։'; }
 function controls() {
   const editable = detail?.definition.status === 'draft' && !stale;
   for (const el of document.querySelectorAll('#mcFilters input,#mcFilters select,#mcFilters button,#mcList button,#mcPrev,#mcNext')) el.disabled = busy;
@@ -116,37 +125,50 @@ async function mutate(action) {
   busy=true;controls();message();
   try{
     if(action==='approve'){
-      const {data,error}=await supabase.auth.mfa.getAuthenticatorAssuranceLevel();if(error)throw error;
+      const scope=await createAccountMfaScope(supabase,misconceptionSession,{isCurrent:()=>current(a,d)});
+      let state;try{state=await scope.state();}finally{scope.dispose();}
       if(!current(a,d))return;
-      if(data?.currentLevel!=='aal2'){await showMfa(a);return;}
+      if(state.aal?.currentLevel!=='aal2'){await showMfa(a);return;}
     }
     const result=await invokeContent(endpoint,{action,id,expectedToken:detail.expectedToken,titleHy:$('mcTitle').value,descriptionHy:$('mcDescription').value,reason});
     if(!current(a,d))return;
     clearContentDashboardCache(userId);renderDetail(result);message(actionLabel[action]);await list();
-  }catch(error){if(current(a,d)){if(['stale_misconception_review','active_definition_read_only'].includes(error.message))stale=true;message((rateLimitMessage(error) ?? (reviewError(error))),true);}}
+  }catch(error){if(current(a,d)&&error?.message!=='account_session_changed'){if(['stale_misconception_review','active_definition_read_only'].includes(error.message))stale=true;message((rateLimitMessage(error) ?? (reviewError(error))),true);}}
   finally{if(a===authEpoch){busy=false;controls();}}
 }
 async function closeMfa(){
-  ++mfaEpoch;const pending=enrollment,verifying=mfaBusy;enrollment=null;mfaBusy=false;
+  const pending=enrollment,scope=activeMfaScope,a=authEpoch,canCancel=!mfaBusy&&!mfaVerificationAttempted&&pending?.userId===userId;
+  // Start only a same-owner cancellation while the capability is still live;
+  // incrementing mfaEpoch below prevents every subsequent stale completion.
+  if(canCancel&&scope)closingMfaScopes.add(scope);
+  const cancelled=canCancel?scope?.cancelEnrollment(pending.id).then(()=>{if(a===authEpoch&&pending.userId===userId)forgetFactor(pending.id);}).catch(()=>null):null;
+  ++mfaEpoch;enrollment=null;mfaBusy=false;mfaVerificationAttempted=false;
+  activeMfaScope=null;
+  for(const field of $('mcMfaBody').querySelectorAll('input,select'))field.value='';
+  for(const secret of $('mcMfaBody').querySelectorAll('code'))secret.textContent='';
+  for(const image of $('mcMfaBody').querySelectorAll('img'))image.removeAttribute('src');
   if($('mcMfa').open)$('mcMfa').close();$('mcMfaBody').replaceChildren();$('mcMfaMessage').textContent='';
-  if(!verifying && pending && pending.userId===userId)await cleanupFactors(pending.userId).catch(()=>null);
+  try{if(cancelled)await cancelled;}finally{scope?.dispose();closingMfaScopes.delete(scope);}
 }
 async function showMfa(a){
   const epoch=++mfaEpoch, owner=userId;
+  mfaVerificationAttempted=false;
+  const same=()=>a===authEpoch&&epoch===mfaEpoch&&owner===userId;
   $('mcMfaBody').textContent='Բեռնվում է…';$('mcMfaMessage').textContent='';$('mcMfa').showModal();
   try{
     await cleanupFactors(owner);
-    if(a!==authEpoch || epoch!==mfaEpoch)return;
-    const {data,error}=await supabase.auth.mfa.listFactors();if(error)throw error;
-    if(a!==authEpoch || epoch!==mfaEpoch)return;
-    const verified=(data?.totp||[]).filter(f=>f.status==='verified');
+    if(!same())return;
+    const scope=await createAccountMfaScope(supabase,misconceptionSession,{isCurrent:()=>a===authEpoch&&owner===userId});
+    if(!same()){scope.dispose();return;}activeMfaScope=scope;
+    const state=await scope.state();if(!same())return;
+    const verified=(state.factors?.totp||[]).filter(f=>f.status==='verified');
     $('mcMfaBody').innerHTML='<p>Հաստատեք մուտքը հաստատող հավելվածի կոդով։ Դրանից հետո կրկին սեղմեք «Հաստատել սահմանումը»։</p>';
     let factors=verified;
     if(!factors.length){
       // Enrol only a new factor owned by this operation; never remove other factors.
-      const {data:factor,error:enrollError}=await supabase.auth.mfa.enroll({factorType:'totp',friendlyName:'HaiEdu սահմանումների ստուգում'});if(enrollError)throw enrollError;
+      const factor=await scope.enroll({factorType:'totp',friendlyName:'HaiEdu սահմանումների ստուգում'});
+      if(!same())return;
       rememberFactor({id:factor.id,userId:owner});
-      if(a!==authEpoch || epoch!==mfaEpoch){if(owner===userId)await cleanupFactors(owner);return;}
       enrollment={id:factor.id,userId:owner};factors=[factor];
       const p=document.createElement('p');p.textContent='Սկանավորեք QR կոդը ձեր հաստատող հավելվածով կամ մուտքագրեք գաղտնի բանալին։';$('mcMfaBody').append(p);
       if(/^data:image\/(?:svg\+xml|png)(?:;[^,]+)?,/i.test(factor.totp?.qr_code||'')){const img=document.createElement('img');img.src=factor.totp.qr_code;img.alt='Բազմագործոն մուտքի QR կոդ';$('mcMfaBody').append(img);}
@@ -157,22 +179,26 @@ async function showMfa(a){
       event.preventDefault();if(mfaBusy || a!==authEpoch || epoch!==mfaEpoch)return;mfaBusy=true;form.querySelector('button').disabled=true;
       try{
         const factorId=$('mcFactor').value;
-        const {error:verifyError}=await supabase.auth.mfa.challengeAndVerify({factorId,code:$('mcMfaCode').value.trim()});if(verifyError)throw verifyError;
-        forgetFactor(factorId);
-        if(a!==authEpoch || epoch!==mfaEpoch)return;enrollment=null;await closeMfa();message('Մուտքը հաստատված է։ Այժմ կարող եք հաստատել ընտրված սահմանումը։');
-      }catch(rateError){if(a===authEpoch && epoch===mfaEpoch)$('mcMfaMessage').textContent=(rateLimitMessage(rateError) ?? ('Կոդը չընդունվեց։ Ստուգեք այն և կրկին փորձեք։'));}
+        mfaVerificationAttempted=true;
+        await scope.verify({factorId,code:$('mcMfaCode').value.trim()});
+        if(!same())return;forgetFactor(factorId);enrollment=null;await closeMfa();if(a===authEpoch&&owner===userId)message('Մուտքը հաստատված է։ Այժմ կարող եք հաստատել ընտրված սահմանումը։');
+      }catch(rateError){if(same()&&rateError?.message!=='account_session_changed')$('mcMfaMessage').textContent=(rateLimitMessage(rateError) ?? ('Կոդը չընդունվեց։ Ստուգեք այն և կրկին փորձեք։'));}
       finally{if(a===authEpoch && epoch===mfaEpoch){mfaBusy=false;form.querySelector('button').disabled=false;}}
     });$('mcMfaBody').append(form);$('mcMfaCode').focus();
-  }catch(rateError){if(a===authEpoch && epoch===mfaEpoch)$('mcMfaMessage').textContent=(rateLimitMessage(rateError) ?? ('Չհաջողվեց կարգավորել հաստատումը։ Փակեք պատուհանը և կրկին փորձեք։'));}
+  }catch(rateError){if(same()&&rateError?.message!=='account_session_changed')$('mcMfaMessage').textContent=(rateLimitMessage(rateError) ?? ('Չհաջողվեց կարգավորել հաստատումը։ Փակեք պատուհանը և կրկին փորձեք։'));}
 }
 function reset(){
   ++authEpoch;++listEpoch;++detailEpoch;userId=null;detail=null;selectedId=null;busy=false;stale=false;offset=0;total=0;
+  misconceptionSession=null;
+  misconceptionSessionId=null;
+  for(const scope of closingMfaScopes)scope.dispose();closingMfaScopes.clear();
   void closeMfa();$('signOutBtn').classList.add('hidden');$('console').classList.add('hidden');$('authPanel').classList.remove('hidden');$('mcList').replaceChildren();$('mcDetail').replaceChildren();$('mcStats').textContent='';message();
 }
 async function showSession(session,{force=false}={}){
   const next=session?.user?.id;if(!next){reset();return;}
-  if(next===userId&&!force)return;
-  reset();userId=next;const a=authEpoch;$('authMessage').textContent='Բեռնվում է…';
+  const sid=accountSessionIdentity(session)?.sessionId??null;
+  if(next===userId&&sid===misconceptionSessionId&&!force){misconceptionSession=session;return;}
+  reset();userId=next;misconceptionSession=session;misconceptionSessionId=sid;const a=authEpoch;$('authMessage').textContent='Բեռնվում է…';
   try{
     // Successful protected API authorization is required before revealing the workspace.
     const probe=await invokeContent(endpoint,{action:'list',filters:filters()});
@@ -194,7 +220,7 @@ $('mcMfa').addEventListener('cancel',event=>{event.preventDefault();void closeMf
 $('signOutBtn').addEventListener('click',async()=>{
   await signOutAccount(supabase,{canLeave:()=>!busy&&discardOkay(),prepare:async()=>{await closeMfa();await cleanupFactors(userId).catch(()=>null);}});
 });
-$('retryAuth').addEventListener('click',async()=>{const {data}=await supabase.auth.getSession();void showSession(data.session,{force:true});});
+$('retryAuth').addEventListener('click',async()=>{const a=authEpoch;const {data}=await supabase.auth.getSession();if(a===authEpoch)void showSession(data.session,{force:true});});
 window.addEventListener('beforeunload',event=>{if(dirty()){event.preventDefault();event.returnValue='';}});
-supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT')reset();else if(session?.user?.id && session.user.id!==userId)void showSession(session);});
+supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT')reset();else if(session?.user?.id)void showSession(session);});
 const initial=authEpoch;const {data}=await supabase.auth.getSession();if(initial===authEpoch)await showSession(data.session);

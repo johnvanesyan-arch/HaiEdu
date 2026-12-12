@@ -17,9 +17,13 @@ const studentTables = [
   "remediation_events",
 ];
 
-async function invokePrivacy(role) {
+async function invokePrivacy(role, {body = {}, compatibilityError = false, curriculumWorkError = false, curriculumTransitionError = false} = {}) {
   let handler;
   const reads = [];
+  const compatibilityCalls = [];
+  const curriculumWorkCalls = [];
+  const curriculumTransitionCalls = [];
+  const loggedErrors = [];
   const counts = {
     class_memberships: 2,
     institutional_class_enrollments: 1,
@@ -35,6 +39,30 @@ async function invokePrivacy(role) {
   };
   const client = {
     rpc: async (name, args) => {
+      if(name==='service_curriculum_transition_privacy_counts'){
+        assert.equal(args.p_user_id,'user-a');
+        assert.deepEqual(Object.keys(args),['p_user_id']);
+        curriculumTransitionCalls.push({...args});
+        return curriculumTransitionError ? {data:null,error:{message:'private transition participant diagnostic'}}
+          : {data:{participations:role==='student'?3:0,operationsAsActor:['content_admin','admin'].includes(role)?2:0},error:null};
+      }
+      if(name==='service_curriculum_work_privacy_counts'){
+        assert.equal(args.p_user_id,'user-a');
+        assert.deepEqual(Object.keys(args),['p_user_id']);
+        curriculumWorkCalls.push({...args});
+        return curriculumWorkError ? {data:null,error:{message:'private unfinished-work diagnostic'}}
+          : {data:{holds:role==='student'?2:0},error:null};
+      }
+      if(name==='service_baseline_compatibility_privacy_counts'){
+        assert.equal(args.p_user_id,'user-a');
+        assert.deepEqual(Object.keys(args),['p_user_id']);
+        compatibilityCalls.push({...args});
+        return compatibilityError
+          ? {data:null,error:{message:'private SQL diagnostic',details:'private mapping details'}}
+          : {data:{baselineCompatibilityMappings:role==='student'?1:0,
+            compatibilityVersionsAuthored:role==='content_admin'?2:0,
+            compatibilityDecisions:role==='content_admin'?3:0},error:null};
+      }
       if(name==='service_teacher_task_privacy_counts'){assert.equal(args.p_user_id,'user-a');return{data:{drafts:role==='teacher'?3:0,received:role==='student'?2:0},error:null};}
       if(name==='service_resource_assignment_privacy_counts'){assert.ok(['teacher','student'].includes(role));assert.equal(args.p_user_id,'user-a');return {data:{materialAssignmentsReceived:4,materialAssignmentsSent:2},error:null};}
       if(name==='service_teacher_feedback_privacy_counts'){assert.equal(role,'teacher');assert.equal(args.p_user,'user-a');return{data:{feedbackDrafts:1,feedbackSnippets:2,feedbackReceipts:3},error:null};}
@@ -76,14 +104,14 @@ async function invokePrivacy(role) {
     createClient: () => client,
     Deno: { env: { get: () => "configured" }, serve: (fn) => { handler = fn; } },
     Response,
-    console,
+    console: {...console,error:(...args)=>loggedErrors.push(args.map(value=>String(value)).join(' '))},
   },rateFeedbackBindings));
   const response = await handler(new Request("https://test.invalid", {
     method: "POST",
     headers: { Authorization: "Bearer test" },
-    body: "{}",
+    body: JSON.stringify(body),
   }));
-  return { status: response.status, payload: await response.json(), reads };
+  return { status: response.status, payload: await response.json(), reads, compatibilityCalls, curriculumWorkCalls, curriculumTransitionCalls, loggedErrors };
 }
 
 test("student privacy inventory includes learning data and both enrollment systems", async () => {
@@ -95,6 +123,14 @@ test("student privacy inventory includes learning data and both enrollment syste
   assert.equal(result.payload.dataInventory.materialAssignmentsSent,undefined);
   assert.equal(result.payload.dataInventory.classMemberships, 3);
   assert.equal(result.payload.dataInventory.invitationsReceived, 3);
+  assert.deepEqual(result.payload.dataInventory.baselineCompatibility,{
+    baselineCompatibilityMappings:1,compatibilityVersionsAuthored:0,compatibilityDecisions:0,
+  });
+  assert.deepEqual(result.compatibilityCalls,[{p_user_id:'user-a'}]);
+  assert.deepEqual(result.curriculumWorkCalls,[{p_user_id:'user-a'}]);
+  assert.deepEqual(result.payload.dataInventory.curriculumWork,{holds:2});
+  assert.deepEqual(result.curriculumTransitionCalls,[{p_user_id:'user-a'}]);
+  assert.deepEqual(result.payload.dataInventory.curriculumTransitions,{participations:3,operationsAsActor:0});
   assert.equal(result.reads.includes("security_audit_log"), false);
   assert.equal(result.reads.includes("teacher_assignments"), false);
 });
@@ -107,6 +143,15 @@ for (const role of ["teacher", "school_admin", "content_admin", "admin"]) {
       assert.equal(result.reads.includes(table), false, `${role} queried ${table}`);
     }
     assert.equal(result.payload.dataInventory.kind, role);
+    assert.deepEqual(result.compatibilityCalls,[{p_user_id:'user-a'}]);
+    assert.deepEqual(result.curriculumWorkCalls,[{p_user_id:'user-a'}]);
+    assert.deepEqual(result.payload.dataInventory.curriculumWork,{holds:0});
+    assert.deepEqual(result.curriculumTransitionCalls,[{p_user_id:'user-a'}]);
+    assert.deepEqual(result.payload.dataInventory.curriculumTransitions,{participations:0,operationsAsActor:['content_admin','admin'].includes(role)?2:0});
+    assert.deepEqual(result.payload.dataInventory.baselineCompatibility,{
+      baselineCompatibilityMappings:0,compatibilityVersionsAuthored:role==='content_admin'?2:0,
+      compatibilityDecisions:role==='content_admin'?3:0,
+    });
     assert.ok(result.reads.includes("security_audit_log"));
     if (["content_admin", "admin"].includes(role)) {
       assert.ok(result.reads.includes("written_task_versions"));
@@ -123,6 +168,9 @@ test("teacher inventory reports only teacher-owned institutional records", async
   assert.deepEqual(result.payload.dataInventory, {
     kind: "teacher",
     teacherTasks:{drafts:3,received:0},
+    baselineCompatibility:{baselineCompatibilityMappings:0,compatibilityVersionsAuthored:0,compatibilityDecisions:0},
+    curriculumWork:{holds:0},
+    curriculumTransitions:{participations:0,operationsAsActor:0},
     institutionalMemberships: 1,
     teachingAssignments: 8,
     materialAssignmentsSent: 2,
@@ -138,6 +186,42 @@ test("teacher inventory reports only teacher-owned institutional records", async
     "institutional_join_codes",
     "security_audit_log",
   ]) assert.ok(result.reads.includes(table), table);
+});
+
+test("compatibility privacy counts ignore client-supplied user and actor selectors for every role", async () => {
+  for(const role of ['student','teacher','school_admin','content_admin','admin']){
+    const result=await invokePrivacy(role,{body:{userId:'other-user',p_user_id:'other-user',actorId:'other-user'}});
+    assert.equal(result.status,200);
+    assert.equal(result.payload.account.id,'user-a');
+    assert.deepEqual(result.compatibilityCalls,[{p_user_id:'user-a'}]);
+    assert.deepEqual(result.curriculumWorkCalls,[{p_user_id:'user-a'}]);
+    assert.deepEqual(result.curriculumTransitionCalls,[{p_user_id:'user-a'}]);
+  }
+});
+
+test("transition privacy failure uses the verified actor and a fixed error without participant diagnostics", async () => {
+  const result=await invokePrivacy('student',{curriculumTransitionError:true,body:{userId:'other-user',actorId:'other-user'}});
+  assert.equal(result.status,500);
+  assert.deepEqual(result.payload,{error:'privacy_dashboard_failed',detail:'curriculum_transition_inventory_failed'});
+  assert.deepEqual(result.curriculumTransitionCalls,[{p_user_id:'user-a'}]);
+  assert.equal(JSON.stringify([result.payload,result.loggedErrors]).includes('private transition participant diagnostic'),false);
+});
+
+test("unfinished-work privacy counts are self-derived and hide private failures", async () => {
+  const result=await invokePrivacy('student',{curriculumWorkError:true,body:{userId:'other-user'}});
+  assert.equal(result.status,500);
+  assert.deepEqual(result.payload,{error:'privacy_dashboard_failed',detail:'curriculum_work_inventory_failed'});
+  assert.deepEqual(result.curriculumWorkCalls,[{p_user_id:'user-a'}]);
+  assert.equal(JSON.stringify([result.payload,result.loggedErrors]).includes('private unfinished-work diagnostic'),false);
+});
+
+test("compatibility count failures expose the fixed inventory label without SQL diagnostics", async () => {
+  const result=await invokePrivacy('student',{compatibilityError:true});
+  assert.equal(result.status,500);
+  assert.deepEqual(result.payload,{error:'privacy_dashboard_failed',detail:'compatibility_inventory_failed'});
+  assert.deepEqual(result.compatibilityCalls,[{p_user_id:'user-a'}]);
+  assert.equal(JSON.stringify([result.payload,result.loggedErrors]).includes('private SQL diagnostic'),false);
+  assert.equal(JSON.stringify([result.payload,result.loggedErrors]).includes('private mapping details'),false);
 });
 
 test("privacy interface has role-specific inventory copy and anchors", () => {

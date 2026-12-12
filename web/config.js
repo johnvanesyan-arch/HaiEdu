@@ -1,3 +1,4 @@
+import {ownErrorLabel} from './interface-errors.hy.mjs';
 export const SUPABASE_URL = "https://xzyjvwiiibuarpotppid.supabase.co";
 export const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LGAvf2LEm55ZSvSUnLK_rQ_LqXvZ8Vi";
 
@@ -8,7 +9,7 @@ const AUTH_ERROR_MESSAGES_HY = {
 function localizeAuthMessage(node) {
   const raw = node?.textContent?.trim();
   if (!raw) return;
-  const localized = AUTH_ERROR_MESSAGES_HY[raw.toLowerCase()];
+  const localized = ownErrorLabel(AUTH_ERROR_MESSAGES_HY,raw.toLowerCase());
   if (localized && node.textContent !== localized) node.textContent = localized;
 }
 

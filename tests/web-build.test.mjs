@@ -130,7 +130,23 @@ test('supplemental production parity uses compiled HTML, retains stable-file che
 
 test('all page dependencies are local hashed files; teacher startup and student startup exclude heavy teacher modules', async () => {
   const manifest = await buildWebAssets({ emit: false });
-  assert.equal(Object.keys(manifest.pages).length, 29);
+  assert.ok(manifest.inputs['scripts/patch-browser-auth.mjs'], 'SDK publication transform participates in release identity');
+  for(const input of ['web/locale.hy.mjs','web/static-interface.hy.mjs','web/interface-copy-inventory.json',
+    'scripts/interface-localization-html.mjs','scripts/check-interface-localization.mjs']) {
+    assert.ok(manifest.inputs[input], `${input} participates in localized release identity`);
+    assert.equal(manifest.inputs[input],digest(await readFile(path.join(projectRoot,input))));
+  }
+  const {hyText}=await import('../web/locale.hy.mjs');
+  const {compileInterfaceHtml}=await import('../scripts/interface-localization-html.mjs');
+  const source=await readFile(path.join(projectRoot,'web/index.html'),'utf8');
+  assert.ok(compileInterfaceHtml(source,{dictionary:hyText,filename:'index.html'}).references.length>0);
+  const drift={...hyText}; const firstKey=source.match(/data-ui-copy="([^"]+)"/)[1];
+  drift[firstKey]='drift';
+  assert.throws(()=>compileInterfaceHtml(source,{dictionary:drift,filename:'index.html'}),error=>error.code==='interface_localization_invalid'&&error.failures.some(f=>f.error==='fallback_drift'));
+  assert.ok(manifest.inputs['node_modules/@supabase/auth-js/src/GoTrueClient.ts'], 'compiled pages use the reviewed Auth source graph');
+  assert.ok(!manifest.inputs['node_modules/@supabase/auth-js/dist/module/GoTrueClient.js'], 'the unguarded distribution must not enter the compiled release');
+  assert.equal(Object.keys(manifest.pages).length, 30);
+  assert.ok(manifest.pages['curriculum-transition.html'], 'the approved operator page is part of the hashed build');
   for (const page of Object.values(manifest.pages)) for (const asset of page.assets) assert.ok(manifest.assets[asset.slice(1)], asset);
   function reachable(entries) {
     const files = new Set(), inputs = new Set();
@@ -141,6 +157,12 @@ test('all page dependencies are local hashed files; teacher startup and student 
   const early = reachable([manifest.entries['teacher-startup.bundle.mjs'].slice(1)]);
   assert.ok(!early.has('web/supabase-browser.mjs'));
   assert.ok(![...early].some(name => name.startsWith('node_modules/@supabase/')));
+  const chrome = reachable([manifest.entries['ux.js'].slice(1)]);
+  for(const name of ['admin-copy.hy.mjs','learning-copy.hy.mjs','learning-pages-copy.hy.mjs','learner-workspace-copy.hy.mjs']) {
+    assert.ok(manifest.inputs['web/'+name], `${name} is bound to the release`);
+    assert.ok(!chrome.has('web/'+name), `${name} must stay outside shared UX startup`);
+  }
+  assert.ok(!chrome.has('web/locale.hy.mjs'), 'the canonical aggregate is for build/server consumers');
   const heavy = ['web/teacher-review.mjs', 'web/teacher-today.mjs', 'web/writing-assignments.mjs', 'web/teacher-task-review.mjs'];
   const teacherInitial = reachable(manifest.pages['teacher.html'].assets.map(name => name.slice(1)));
   for (const module of ['web/teacher-assignment-workspace.mjs', 'web/teacher-sent-work.mjs']) {

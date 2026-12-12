@@ -1,3 +1,4 @@
+import {errorTextHy} from './interface-errors.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
@@ -168,10 +169,9 @@ async function startRequiredRemediation(skillId) {
     body: { mode: "practice", targetSkillId: skillId },
   });
   if (error || !data?.session) {
-    const message = error?.message ?? data?.messageHy ?? "Չհաջողվեց սկսել վարժանքը։";
     const messageEl = $("modeMessage");
     if (messageEl) {
-      messageEl.textContent = (rateLimitMessage(error) ?? (message));
+      messageEl.textContent = rateLimitMessage(error) ?? errorTextHy.remediationStartFailed;
       messageEl.style.color = "#8a3342";
     }
     return;

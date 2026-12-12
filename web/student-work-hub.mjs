@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
 // My work: one status filter and one refresh across the student's assigned-work
 // sources (teacher tasks, writing assignments, material assignments).
 // Presentation only. Each source keeps its own requests, authorization, paging,
@@ -9,7 +11,7 @@ const buckets = {
 };
 // Keep the existing route key: returned is the feedback destination, not a claim
 // that every item in it needs another submission. The source state stays intact.
-export const workFilters = [['todo', 'Կատարելու'], ['submitted', 'Ներկայացված'], ['returned', 'Ուսուցչի արձագանքը']];
+export const workFilters = [['todo', uiText("learn.workspace.student-work-hub._top_.334",undefined,learnerWorkspaceTextHy)], ['submitted', uiText("learn.workspace.student-work-hub._top_.335",undefined,learnerWorkspaceTextHy)], ['returned', uiText("learn.workspace.student-work-hub._top_.336",undefined,learnerWorkspaceTextHy)]];
 
 // Material assignments record no completion (opening a PDF is not completed work),
 // so they stay in "to do". Unknown states get no bucket and are never hidden.
@@ -45,7 +47,7 @@ export function writeWorkCount(node, text) {
   node.append(separator, text);
 }
 export function workToolbarMarkup() {
-  return `<section class="student-work-toolbar" aria-label="Աշխատանքների ցուցակի կառավարում"><div class="student-work-filter" role="group" aria-label="Ցույց տալ ըստ վիճակի">${workFilters.map(([key, label], index) => `<button type="button" data-work-filter="${key}" aria-pressed="${index === 0}"><span>${label}</span><span class="student-work-count" data-work-count="${key}"></span></button>`).join('')}</div><button type="button" class="ghost student-work-refresh" data-work-refresh>Թարմացնել</button></section>`;
+  return `<section class="student-work-toolbar" aria-label="${uiText("learn.workspace.student-work-hub.workToolbarMarkup.337",undefined,learnerWorkspaceTextHy)}"><div class="student-work-filter" role="group" aria-label="${uiText("learn.workspace.student-work-hub.workToolbarMarkup.338",undefined,learnerWorkspaceTextHy)}">${workFilters.map(([key, label], index) => `<button type="button" data-work-filter="${key}" aria-pressed="${index === 0}"><span>${label}</span><span class="student-work-count" data-work-count="${key}"></span></button>`).join('')}</div><button type="button" class="ghost student-work-refresh" data-work-refresh>${uiText("learn.workspace.student-work-hub.workToolbarMarkup.339",undefined,learnerWorkspaceTextHy)}</button></section>`;
 }
 
 // sources: number of sources that report; refresh(): asks every source to reload.
@@ -58,7 +60,7 @@ export function mountWorkHub({ toolbar, scope, sources, refresh }) {
     for (const list of scope.querySelectorAll('[data-work-list]')) {
       list.querySelector(':scope > .student-work-none')?.remove();
       const cards = [...list.querySelectorAll('[data-work-state]')];
-      if (cards.length && cards.every(card => card.hasAttribute('data-work-hidden'))) list.insertAdjacentHTML('beforeend', '<p class="student-work-none">Այս վիճակով աշխատանք այստեղ չկա։</p>');
+      if (cards.length && cards.every(card => card.hasAttribute('data-work-hidden'))) list.insertAdjacentHTML('beforeend', `<p class="student-work-none">${uiText("learn.workspace.student-work-hub.mountWorkHub.apply.340",undefined,learnerWorkspaceTextHy)}</p>`);
     }
     // Counts only when every source shows its full current list (not history, an open
     // item or an error); "+" marks pages that are not loaded yet.

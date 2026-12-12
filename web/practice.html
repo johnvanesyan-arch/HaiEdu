@@ -5,7 +5,7 @@
   <link rel="preload" href="./assets/fonts/noto-sans-armenian-ui-ded672ae8d54.woff2" as="font" type="font/woff2" crossorigin data-haiedu-forest-font="true" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
-  <title>Ֆիզիկա 7 — Հարմարվող վարժանք</title>
+  <title data-ui-copy="html.practice.title">Ֆիզիկա 7 — Հարմարվող վարժանք</title>
   <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./base.css" />
   <link rel="stylesheet" href="./styles.css" />
@@ -19,23 +19,23 @@
 <body data-learning-extension="legacy-physics7-u01-v1" data-student-page="physics" data-role-routing="pending" data-focused-task="true">
   <main class="shell practice-shell" id="mainContent">
     <header class="practice-topbar">
-      <a class="ghost button-link" href="./physics-7.html">← Ֆիզիկա 7</a>
+      <a class="ghost button-link" href="./physics-7.html" data-ui-copy="html.practice.a">← Ֆիզիկա 7</a>
       <div class="practice-topbar-copy">
-        <p id="practiceEyebrow" class="eyebrow">ՀԱՐՄԱՐՎՈՂ ՎԱՐԺԱՆՔ</p>
-        <h1 id="practiceHeading">Ֆիզիկա 7 · Գլուխ I</h1>
+        <p id="practiceEyebrow" class="eyebrow" data-ui-copy="html.practice.practiceEyebrow">ՀԱՐՄԱՐՎՈՂ ՎԱՐԺԱՆՔ</p>
+        <h1 id="practiceHeading" data-ui-copy-exempt="curriculum">Ֆիզիկա 7 · Գլուխ I</h1>
       </div>
-      <a class="ghost button-link" href="./index.html">Դուրս գալ դեպի Գլխավոր</a>
+      <a class="ghost button-link" href="./index.html" data-ui-copy="html.practice.a.2">Դուրս գալ դեպի Գլխավոր</a>
     </header>
 
-    <section class="notice practice-notice" aria-label="Վարժանքի կանոններ">
-      <strong id="practiceNoticeTitle">Ուսուցման ռեժիմ</strong>
-      <span id="practiceNoticeText">Մինչև 8 հարց · անմիջական արձագանք · հուշումներ հասանելի են · հարցերը հարմարեցվում են ձեր պատասխաններին։</span>
+    <section class="notice practice-notice" aria-label="Վարժանքի կանոններ" data-ui-copy-aria-label="html.practice.practiceNoticeTitle.aria_label">
+      <strong id="practiceNoticeTitle" data-ui-copy="html.practice.practiceNoticeTitle">Ուսուցման ռեժիմ</strong>
+      <span id="practiceNoticeText" data-ui-copy="html.practice.practiceNoticeText">Մինչև 8 հարց · անմիջական արձագանք · հուշումներ հասանելի են · հարցերը հարմարեցվում են ձեր պատասխաններին։</span>
     </section>
 
     <section id="practiceGate" class="card practice-gate" aria-live="polite">
       <div class="amp-loading-state">
-        <strong>Վարժանքը պատրաստվում է…</strong>
-        <p class="subtle">Ստուգվում է ընթացիկ սեսիան և առաջարկվող հմտությունը։</p>
+        <strong data-ui-copy="html.practice.strong">Վարժանքը պատրաստվում է…</strong>
+        <p class="subtle" data-ui-copy="html.practice.p">Ստուգվում է ընթացիկ սեսիան և առաջարկվող հմտությունը։</p>
       </div>
     </section>
 
@@ -43,51 +43,51 @@
       <div class="practice-context">
         <div class="practice-context-copy">
           <div class="skill-browser-meta">
-            <span id="skillCode" class="skill-code">—</span>
-            <span id="adaptiveBadge" class="status-badge info">Հարմարվող հարց</span>
+            <span id="skillCode" class="skill-code" data-ui-copy-exempt="runtime-data">—</span>
+            <span id="adaptiveBadge" class="status-badge info" data-ui-copy="html.practice.adaptiveBadge">Հարմարվող հարց</span>
           </div>
-          <h2 id="skillName">—</h2>
-          <p id="adaptiveNote" class="subtle">Հաջորդ հարցը ընտրվում է ձեր ընթացիկ աշխատանքի հիման վրա։</p>
+          <h2 id="skillName" data-ui-copy-exempt="runtime-data">—</h2>
+          <p id="adaptiveNote" class="subtle" data-ui-copy="html.practice.adaptiveNote">Հաջորդ հարցը ընտրվում է ձեր ընթացիկ աշխատանքի հիման վրա։</p>
         </div>
-        <div class="practice-progress-copy" aria-label="Սեսիայի առաջընթաց">
-          <span class="stat-label">Առաջընթաց</span>
-          <strong id="sessionProgress">—</strong>
+        <div class="practice-progress-copy" aria-label="Սեսիայի առաջընթաց" data-ui-copy-aria-label="html.practice.sessionProgress.aria_label">
+          <span class="stat-label" data-ui-copy="html.practice.span">Առաջընթաց</span>
+          <strong id="sessionProgress" data-ui-copy-exempt="runtime-data">—</strong>
         </div>
       </div>
 
-      <div class="session-progress-track practice-session-track" role="progressbar" aria-label="Վարժանքի առաջընթաց" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="session-progress-track practice-session-track" role="progressbar" aria-label="Վարժանքի առաջընթաց" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-ui-copy-aria-label="html.practice.sessionProgressBar.aria_label">
         <div id="sessionProgressBar" class="session-progress-bar" style="width:0%"></div>
       </div>
 
       <section class="card question-card practice-question-card">
         <div class="question-heading practice-question-heading">
           <div>
-            <span class="stat-label">Հարց</span>
-            <p id="itemCode" class="item-code">—</p>
+            <span class="stat-label" data-ui-copy="html.practice.span.2">Հարց</span>
+            <p id="itemCode" class="item-code" data-ui-copy-exempt="runtime-data">—</p>
           </div>
           <div class="question-actions">
-            <span id="difficulty" class="pill">—</span>
+            <span id="difficulty" class="pill" data-ui-copy-exempt="runtime-data">—</span>
           </div>
         </div>
 
         <div id="stimulus" class="stimulus hidden"></div>
-        <h2 id="prompt" tabindex="-1" class="practice-prompt" aria-live="polite">Հարցը բեռնվում է…</h2>
+        <h2 id="prompt" tabindex="-1" class="practice-prompt" aria-live="polite" data-ui-copy="html.practice.prompt">Հարցը բեռնվում է…</h2>
 
         <form id="answerForm" novalidate>
           <div id="answerArea"></div>
           <section id="helpPanel" class="help-panel hidden" tabindex="-1" aria-labelledby="helpTitle">
-            <span class="mode-kicker">Ուսուցման օգնություն</span>
-            <h3 id="helpTitle">Օգնություն</h3>
+            <span class="mode-kicker" data-ui-copy="html.practice.span.3">Ուսուցման օգնություն</span>
+            <h3 id="helpTitle" data-ui-copy="html.practice.helpTitle">Օգնություն</h3>
             <p id="helpStrategy" class="help-strategy"></p>
             <p id="helpContent" class="help-content"></p>
             <p id="helpNote" class="subtle small"></p>
           </section>
           <div class="practice-answer-actions">
             <div id="helpControls" class="help-controls hidden">
-              <button id="helpBtn" aria-controls="helpPanel" type="button" class="secondary">Հուշում</button>
-              <span class="subtle small">Հուշումները տրվում են քայլ առ քայլ՝ ուղղություն → ռազմավարություն → նման օրինակ։ Դրանք չեն լուծում ընթացիկ հարցը, իսկ հմտությունը հետագայում պետք է հաստատվի ինքնուրույն։</span>
+              <button id="helpBtn" aria-controls="helpPanel" type="button" class="secondary" data-ui-copy="html.practice.helpBtn">Հուշում</button>
+              <span class="subtle small" data-ui-copy="html.practice.span.4">Հուշումները տրվում են քայլ առ քայլ՝ ուղղություն → ռազմավարություն → նման օրինակ։ Դրանք չեն լուծում ընթացիկ հարցը, իսկ հմտությունը հետագայում պետք է հաստատվի ինքնուրույն։</span>
             </div>
-            <button id="submitBtn" type="submit" disabled>Ստուգել պատասխանը</button>
+            <button id="submitBtn" type="submit" disabled data-ui-copy="html.practice.submitBtn">Ստուգել պատասխանը</button>
           </div>
         </form>
 
@@ -95,53 +95,53 @@
         <div id="feedback" class="feedback hidden" aria-live="polite"></div>
 
         <div class="practice-next-row">
-          <span id="nextExplanation" class="subtle small">Պատասխանելուց հետո համակարգը կընտրի հաջորդ համապատասխան հարցը։</span>
-          <button id="nextBtn" class="ghost" type="button" disabled>Հաջորդ հարց</button>
+          <span id="nextExplanation" class="subtle small" data-ui-copy="html.practice.nextExplanation">Պատասխանելուց հետո համակարգը կընտրի հաջորդ համապատասխան հարցը։</span>
+          <button id="nextBtn" class="ghost" type="button" disabled data-ui-copy="control.nextQuestion">Հաջորդ հարց</button>
         </div>
       </section>
 
-      <aside id="masteryCard" class="card mastery-card practice-mastery-card" aria-label="Ընթացիկ հմտության յուրացման վիճակ">
+      <aside id="masteryCard" class="card mastery-card practice-mastery-card" aria-label="Ընթացիկ հմտության յուրացման վիճակ" data-ui-copy-aria-label="html.practice.masteryCard.aria_label">
         <div class="mastery-head">
           <div>
-            <span class="stat-label">Յուրացման ընթացիկ գնահատում</span>
-            <strong id="masteryText">Տվյալներ դեռ չկան</strong>
+            <span class="stat-label" data-ui-copy="html.practice.span.5">Յուրացման ընթացիկ գնահատում</span>
+            <strong id="masteryText" data-ui-copy="html.practice.masteryText">Տվյալներ դեռ չկան</strong>
           </div>
-          <span id="masteryStatus" class="pill">—</span>
+          <span id="masteryStatus" class="pill" data-ui-copy-exempt="runtime-data">—</span>
         </div>
-        <div class="progress-track" role="progressbar" aria-label="Յուրացման ընթացիկ գնահատում" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-track" role="progressbar" aria-label="Յուրացման ընթացիկ գնահատում" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-ui-copy-aria-label="html.practice.span.5">
           <div id="masteryBar" class="progress-bar" style="width:0%"></div>
         </div>
-        <p id="recommendation" class="subtle">Այս ցուցանիշը ուսուցման ընթացիկ ապացույցն է, ոչ վերջնական հաստատում։</p>
+        <p id="recommendation" class="subtle" data-ui-copy="html.practice.recommendation">Այս ցուցանիշը ուսուցման ընթացիկ ապացույցն է, ոչ վերջնական հաստատում։</p>
       </aside>
     </section>
 
     <section id="completionPanel" class="card practice-completion hidden" aria-labelledby="completionTitle">
-      <span class="mode-kicker">Սեսիան ավարտված է</span>
-      <h2 id="completionTitle">Վարժանքն ավարտվեց</h2>
-      <p id="completionText" class="subtle">Արդյունքը պահպանվել է ձեր ընդհանուր առաջընթացում։</p>
+      <span class="mode-kicker" data-ui-copy="html.practice.span.6">Սեսիան ավարտված է</span>
+      <h2 id="completionTitle" data-ui-copy="html.practice.completionTitle">Վարժանքն ավարտվեց</h2>
+      <p id="completionText" class="subtle" data-ui-copy="html.practice.completionText">Արդյունքը պահպանվել է ձեր ընդհանուր առաջընթացում։</p>
       <div class="practice-completion-stats">
         <div class="stat compact">
-          <span class="stat-label">Պատասխանված</span>
-          <strong id="completionAnswered">—</strong>
+          <span class="stat-label" data-ui-copy="html.practice.span.7">Պատասխանված</span>
+          <strong id="completionAnswered" data-ui-copy-exempt="runtime-data">—</strong>
         </div>
         <div class="stat compact">
-          <span class="stat-label">Ճիշտ</span>
-          <strong id="completionCorrect">—</strong>
+          <span class="stat-label" data-ui-copy="html.practice.span.8">Ճիշտ</span>
+          <strong id="completionCorrect" data-ui-copy-exempt="runtime-data">—</strong>
         </div>
         <div class="stat compact">
-          <span class="stat-label">Սեսիայի արդյունք</span>
-          <strong id="completionPercent">—</strong>
+          <span class="stat-label" data-ui-copy="html.practice.span.9">Սեսիայի արդյունք</span>
+          <strong id="completionPercent" data-ui-copy-exempt="runtime-data">—</strong>
         </div>
       </div>
       <p id="completionReason" class="subtle small"></p>
       <div class="row practice-completion-actions">
-        <a id="completionPrimaryAction" class="button-link" href="./index.html">Տեսնել հաջորդ քայլը</a>
-        <a id="completionSecondaryAction" class="ghost button-link" href="./physics-7.html">Վերադառնալ Ֆիզիկա 7</a>
+        <a id="completionPrimaryAction" class="button-link" href="./index.html" data-ui-copy="html.practice.completionPrimaryAction">Տեսնել հաջորդ քայլը</a>
+        <a id="completionSecondaryAction" class="ghost button-link" href="./physics-7.html" data-ui-copy="html.practice.completionSecondaryAction">Վերադառնալ Ֆիզիկա 7</a>
       </div>
     </section>
   </main>
 
-  <span id="sessionMode" class="hidden">Վարժանք</span>
+  <span id="sessionMode" class="hidden" data-ui-copy="html.practice.sessionMode">Վարժանք</span>
 
   <script type="module" src="./role-router.js"></script>
   <script type="module" src="./practice.js"></script>

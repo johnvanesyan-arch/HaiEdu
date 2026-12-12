@@ -1,0 +1,1353 @@
+{
+  "baseCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "candidateSha256": "109492e350154eed18acd7410616bcf941996f31fdc69d45668c14a10fc3b234",
+  "controls": {
+    "firstCompletion": "One naturally earned Practice completion has its original distinct first response; subsequent completed polls exact.",
+    "initial": "Full actual old4968 candidate installed for the initial rollback control.",
+    "media": "Controlled programme gate, overlapping blueprint/assigned audio-task-set predicates; not actual APPLY, media journey, or independent blueprint-only/historical-snapshot-only branch proof.",
+    "normalization": "Declared fresh UUIDs/new clocks, fresh random MCQ order by valid permutation/content/mapping, and new dynamic arrangement member order. Actual saved presentation and subsequent polls exact.",
+    "prefixCountInterpretation": "The reused catalogue helper reports seven answer-prefix changes from the earlier19f3-to4968 checkpoint. This serving change has zero additional prefix changes, verified by upgrade.changedEntryPrefixes and exact76 binding rows.",
+    "remaining": "Old4968 helper restored transaction-locally for later rollback controls; all other46 definitions, declarations, service bodies and guards exact."
+  },
+  "freshMedia": {
+    "evidence": {
+      "actualCurriculumTransitionExecuted": false,
+      "assignedAudioTaskSetMembers": 2,
+      "authSessionsRemoved": true,
+      "candidateSha256": "109492e350154eed18acd7410616bcf941996f31fdc69d45668c14a10fc3b234",
+      "catalogueUnchanged": true,
+      "controlledProgrammeGateOnly": true,
+      "fixture": "Existing intact staging pilot audio/task-set metadata",
+      "functionalNegativeOnly": true,
+      "learnerProofsCleared": true,
+      "mandatoryAlwaysGuards": 315,
+      "mediaDeliveryDuringGateHttpStatus": 503,
+      "mediaDeliveryError": "learning_context_service_unavailable",
+      "mediaJourneyQualified": false,
+      "mediaUploadPlaybackOrDownloadExecuted": false,
+      "newCandidateIncomingForeignKeyTriggers": 2,
+      "noStorageObjectOrPlaybackRowsCreated": true,
+      "normalLaunchOutsideControlledGate": true,
+      "original105TablesAndBusinessGuardsUnchanged": true,
+      "ownedCleanupVerified": true,
+      "passed": true,
+      "performanceSample": false,
+      "protectedApplicationRowsUnchanged": true,
+      "schemaVersion": 1,
+      "separateOwnedProvider": true,
+      "statusDuringGateHttpStatus": 200,
+      "validNativeSavedBindingAndSession": true
+    },
+    "focusedPassed": true,
+    "focusedQualificationComplete": true,
+    "rawSourceSha256": "36a33240eb6c880b8efde4cb82dad5025267261089fbefba2b30acb23af6ef84"
+  },
+  "freshWholeSuiteRun": false,
+  "githubActionsTriggered": false,
+  "hostedTargetTouched": false,
+  "humanReview": "deferred",
+  "kind": "programme-scoped-serving-composed-qualification",
+  "productionQa": "paused",
+  "productionTouched": false,
+  "qualificationComplete": true,
+  "qualificationMethod": "Four retained completed main-provider groups plus fresh separate media fallback/source/cleanup proof; original full attempts remain failed/incomplete.",
+  "recordedAt": "2026-12-11T11:43:17.090216+00:00",
+  "retainedMain": {
+    "deliveryCycles": 16,
+    "evidence": {
+      "checks": [
+        {
+          "name": "actual old4968 serving control rolls back; only operation helper upgrades with all76 entry bindings and application rows unchanged",
+          "passed": true
+        },
+        {
+          "name": "late serving failure rolls back option/exposure/generation rows and sealed own APPLY still denies delivery writes",
+          "passed": true
+        },
+        {
+          "name": "real held-A first/current/next/completed serving covers four native modes and six formats with stable actual presentation and original rollback-control effects",
+          "passed": true
+        },
+        {
+          "name": "naturally earned practice completion works on serve; completed zero-DML reads and same-programme/person/global fallback entries retain exclusion",
+          "passed": true
+        }
+      ],
+      "completionObservations": [
+        {
+          "complete": true,
+          "mode": "diagnostic"
+        },
+        {
+          "complete": true,
+          "mode": "practice"
+        },
+        {
+          "complete": true,
+          "mode": "mastery_check"
+        },
+        {
+          "complete": true,
+          "mode": "chapter_review"
+        },
+        {
+          "complete": true,
+          "mode": "mastery_check"
+        }
+      ],
+      "deliveries": [
+        {
+          "BCommittedWhileAOuterTransactionOpen": true,
+          "actualRepeatedResponseExact": true,
+          "complete": false,
+          "completedPollProtectedRowsUnchanged": false,
+          "dynamicArrangementComparison": "Only targets/segments array order for newly generated LSI may differ across controls; actual assignment definition and repeated response are exact.",
+          "forwardReceipt": {
+            "beforeStateSha256": "19adf2aa4e3259679f2996893042166572997cbf313f31cfe8dbf9aab2e4a6da",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:33:58.768611+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "c80b68f2-8f6d-4552-bf7d-d3fe339e0055",
+            "postStateSha256": "c19fde8da2ce71508f44079f31524197e0940a3ab49b5d0b250f2db75b81b837",
+            "requestId": "4112b02f-4204-4ae4-9720-b13c29a402f4",
+            "scope": {
+              "direction": "forward",
+              "fromReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "freshOptionComparison": "Content/permutation/position plus exact persisted canonical mapping; fresh RNG order not equated across rollback and actual.",
+          "fullOriginalControlResponseAndEffectsMatchWithDeclaredPresentationNormalizations": true,
+          "functionalHeldApplyOnly": true,
+          "generationMatchesOriginalNotClaimedReadOnly": true,
+          "label": "diagnostic-1",
+          "latencyOrConcurrencySloClaimed": false,
+          "mode": "diagnostic",
+          "originalAAndLatestBPreservedThroughForwardReverse": true,
+          "publicType": "single_choice",
+          "repeatedAssignmentExposureOptionsAndDraftRowsExact": true,
+          "reverseReceipt": {
+            "beforeStateSha256": "41ca04c043149ff87a57ad67db8994c959cb435e7b0e7d2d220fc688f118854a",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:00.06061+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "2d073bcc-d07f-49d4-953e-8a8a7c5e13e1",
+            "postStateSha256": "c91858be67e22cf0316167a470852748b2cc2dc6c7208818e8933a881f729ad1",
+            "requestId": "211f1a1f-c05b-4be9-b3a1-5a0c94e25cbb",
+            "scope": {
+              "direction": "rollback",
+              "fromReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "sealedOwnStatusAllowedWithoutMutation": true,
+          "serveDrivenCompletionHasOriginalDistinctFirstAndCompletedPollShapes": false,
+          "subsequentCompletedOrPendingPollResponsesExact": true
+        },
+        {
+          "BCommittedWhileAOuterTransactionOpen": true,
+          "actualRepeatedResponseExact": true,
+          "complete": false,
+          "completedPollProtectedRowsUnchanged": false,
+          "dynamicArrangementComparison": "Only targets/segments array order for newly generated LSI may differ across controls; actual assignment definition and repeated response are exact.",
+          "forwardReceipt": {
+            "beforeStateSha256": "40a60962ceec25ee2caf88e5ff11d656224f185ad51409cd7f32217194bcc547",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:01.97033+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "af3dd6db-2441-4d77-a0f0-f2e6b77f1a40",
+            "postStateSha256": "d76164a8955d91c3eaae21ec0b7554792ccc6f59b6bd7e5b02a13d2ed199d678",
+            "requestId": "18682b08-0a33-45a8-ad06-b4afc301bfbe",
+            "scope": {
+              "direction": "forward",
+              "fromReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "freshOptionComparison": "Content/permutation/position plus exact persisted canonical mapping; fresh RNG order not equated across rollback and actual.",
+          "fullOriginalControlResponseAndEffectsMatchWithDeclaredPresentationNormalizations": true,
+          "functionalHeldApplyOnly": true,
+          "generationMatchesOriginalNotClaimedReadOnly": true,
+          "label": "diagnostic-2",
+          "latencyOrConcurrencySloClaimed": false,
+          "mode": "diagnostic",
+          "originalAAndLatestBPreservedThroughForwardReverse": true,
+          "publicType": "single_choice",
+          "repeatedAssignmentExposureOptionsAndDraftRowsExact": true,
+          "reverseReceipt": {
+            "beforeStateSha256": "bd4bb2a3c729243b563ec558b6fa6c0c21e21ad8b76d377d847b90b13860704b",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:02.962502+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "fab5eb25-3012-4174-90a4-89934c54a735",
+            "postStateSha256": "7aa28e6435f22e5e434cec9191c037075f346b1b2fe5e1460c69d9cc0f29801d",
+            "requestId": "493e3247-0554-44a6-af30-68a92a25c162",
+            "scope": {
+              "direction": "rollback",
+              "fromReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "sealedOwnStatusAllowedWithoutMutation": false,
+          "serveDrivenCompletionHasOriginalDistinctFirstAndCompletedPollShapes": false,
+          "subsequentCompletedOrPendingPollResponsesExact": true
+        },
+        {
+          "BCommittedWhileAOuterTransactionOpen": true,
+          "actualRepeatedResponseExact": true,
+          "complete": true,
+          "completedPollProtectedRowsUnchanged": true,
+          "dynamicArrangementComparison": "Only targets/segments array order for newly generated LSI may differ across controls; actual assignment definition and repeated response are exact.",
+          "forwardReceipt": {
+            "beforeStateSha256": "67095a0a689ce592aed2dedf36c6137232052de6b0c42120516c424631f2d44b",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:04.997356+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "4169afc5-dd5e-4d6d-8d34-0b3296133ee7",
+            "postStateSha256": "db89ff3251947ea75a737e6d9f3c36a0e738fe84d5118d447c628f985fb76458",
+            "requestId": "a21c3186-b87c-4693-b0e9-4390065882bf",
+            "scope": {
+              "direction": "forward",
+              "fromReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "freshOptionComparison": "Content/permutation/position plus exact persisted canonical mapping; fresh RNG order not equated across rollback and actual.",
+          "fullOriginalControlResponseAndEffectsMatchWithDeclaredPresentationNormalizations": true,
+          "functionalHeldApplyOnly": true,
+          "generationMatchesOriginalNotClaimedReadOnly": false,
+          "label": "diagnostic-completed",
+          "latencyOrConcurrencySloClaimed": false,
+          "mode": "diagnostic",
+          "originalAAndLatestBPreservedThroughForwardReverse": true,
+          "publicType": null,
+          "repeatedAssignmentExposureOptionsAndDraftRowsExact": true,
+          "reverseReceipt": {
+            "beforeStateSha256": "a2a9b11ca06b178b38a7b26b204b406638045e943bf857ae9c352c68508ce1d3",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:05.812925+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "6c464518-339c-453e-b955-12f6b5936c7e",
+            "postStateSha256": "8e0dc8d96403cb2057ebff9dc0ed0620ab0183a6deb0ba037c980fe74116c813",
+            "requestId": "b1847f44-9fdd-49de-bad7-9996b03672bc",
+            "scope": {
+              "direction": "rollback",
+              "fromReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "sealedOwnStatusAllowedWithoutMutation": false,
+          "serveDrivenCompletionHasOriginalDistinctFirstAndCompletedPollShapes": false,
+          "subsequentCompletedOrPendingPollResponsesExact": true
+        },
+        {
+          "BCommittedWhileAOuterTransactionOpen": true,
+          "actualRepeatedResponseExact": true,
+          "complete": false,
+          "completedPollProtectedRowsUnchanged": false,
+          "dynamicArrangementComparison": "Only targets/segments array order for newly generated LSI may differ across controls; actual assignment definition and repeated response are exact.",
+          "forwardReceipt": {
+            "beforeStateSha256": "895305037ce2200a8df015dc23b184437038533059de454d6761579b1e17171b",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:12.754445+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "a0b11f87-f058-4bf5-94d2-a387e4f6d493",
+            "postStateSha256": "f0f44406c8debe473547f91bf164a58bc4468a39a6f87b76c296509abac95b4d",
+            "requestId": "98ac42c3-0e14-4178-8848-d97aa9bafe96",
+            "scope": {
+              "direction": "forward",
+              "fromReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "freshOptionComparison": "Content/permutation/position plus exact persisted canonical mapping; fresh RNG order not equated across rollback and actual.",
+          "fullOriginalControlResponseAndEffectsMatchWithDeclaredPresentationNormalizations": true,
+          "functionalHeldApplyOnly": true,
+          "generationMatchesOriginalNotClaimedReadOnly": true,
+          "label": "practice-1",
+          "latencyOrConcurrencySloClaimed": false,
+          "mode": "practice",
+          "originalAAndLatestBPreservedThroughForwardReverse": true,
+          "publicType": "typed_fields",
+          "repeatedAssignmentExposureOptionsAndDraftRowsExact": true,
+          "reverseReceipt": {
+            "beforeStateSha256": "c32ce992cc38052e8e23475b6f6d309fc63ff626087c5b2de9963d0533b16c0f",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:13.992666+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "00520d2d-4080-4a94-830d-804395d101f1",
+            "postStateSha256": "dd8e4fe3bf4b8d55b8068eaddfa7110263c5a5dbf6dc64435ea6b4c7589c9bef",
+            "requestId": "882bf1a4-3167-4efe-8df0-44dd89f14fdd",
+            "scope": {
+              "direction": "rollback",
+              "fromReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "sealedOwnStatusAllowedWithoutMutation": false,
+          "serveDrivenCompletionHasOriginalDistinctFirstAndCompletedPollShapes": false,
+          "subsequentCompletedOrPendingPollResponsesExact": true
+        },
+        {
+          "BCommittedWhileAOuterTransactionOpen": true,
+          "actualRepeatedResponseExact": true,
+          "complete": false,
+          "completedPollProtectedRowsUnchanged": false,
+          "dynamicArrangementComparison": "Only targets/segments array order for newly generated LSI may differ across controls; actual assignment definition and repeated response are exact.",
+          "forwardReceipt": {
+            "beforeStateSha256": "c8617b26d2844d4290a9500f6a9e6546fcbf39a8aac37df1d22e9a2b89fa7ede",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:16.107186+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "8ec1a502-81b0-4f9f-b1ea-6b5d7930b8f0",
+            "postStateSha256": "0ed56dab441df93712be3585d8c2c99173706233903edf4c78fa1700eafbfb19",
+            "requestId": "e63e6004-7039-4f70-b9c6-dffddb0e4989",
+            "scope": {
+              "direction": "forward",
+              "fromReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "freshOptionComparison": "Content/permutation/position plus exact persisted canonical mapping; fresh RNG order not equated across rollback and actual.",
+          "fullOriginalControlResponseAndEffectsMatchWithDeclaredPresentationNormalizations": true,
+          "functionalHeldApplyOnly": true,
+          "generationMatchesOriginalNotClaimedReadOnly": true,
+          "label": "practice-2",
+          "latencyOrConcurrencySloClaimed": false,
+          "mode": "practice",
+          "originalAAndLatestBPreservedThroughForwardReverse": true,
+          "publicType": "matching",
+          "repeatedAssignmentExposureOptionsAndDraftRowsExact": true,
+          "reverseReceipt": {
+            "beforeStateSha256": "a2ccb6fe3d9235ac5ecd4e11493bc37f4ac396f88903acd6e2bca3cace2789e9",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:17.09881+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "338f49f4-bcfe-417a-bc70-5a7be6b1c9e7",
+            "postStateSha256": "866eb844e62695974d73f222f2219a74474c0ff87cb9a95e22702cd263a98e75",
+            "requestId": "4627df40-f9df-415b-855e-5953476719a7",
+            "scope": {
+              "direction": "rollback",
+              "fromReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "sealedOwnStatusAllowedWithoutMutation": false,
+          "serveDrivenCompletionHasOriginalDistinctFirstAndCompletedPollShapes": false,
+          "subsequentCompletedOrPendingPollResponsesExact": true
+        },
+        {
+          "BCommittedWhileAOuterTransactionOpen": true,
+          "actualRepeatedResponseExact": true,
+          "complete": true,
+          "completedPollProtectedRowsUnchanged": true,
+          "dynamicArrangementComparison": "Only targets/segments array order for newly generated LSI may differ across controls; actual assignment definition and repeated response are exact.",
+          "forwardReceipt": {
+            "beforeStateSha256": "462be41610aeb80f0e0e7470d081e4de465c16b2d5acd827eaa8a08425818921",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:18.979446+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "5b31e6ee-a4af-4d85-b325-c5a63b69a986",
+            "postStateSha256": "57894ba700ecb2cbad4894c0891be967fbec7919b153bd7d4c97f488d1e4b87e",
+            "requestId": "8edc9297-08d0-407a-a9fb-91dfa45adb02",
+            "scope": {
+              "direction": "forward",
+              "fromReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "freshOptionComparison": "Content/permutation/position plus exact persisted canonical mapping; fresh RNG order not equated across rollback and actual.",
+          "fullOriginalControlResponseAndEffectsMatchWithDeclaredPresentationNormalizations": true,
+          "functionalHeldApplyOnly": true,
+          "generationMatchesOriginalNotClaimedReadOnly": false,
+          "label": "practice-completed",
+          "latencyOrConcurrencySloClaimed": false,
+          "mode": "practice",
+          "originalAAndLatestBPreservedThroughForwardReverse": true,
+          "publicType": null,
+          "repeatedAssignmentExposureOptionsAndDraftRowsExact": true,
+          "reverseReceipt": {
+            "beforeStateSha256": "a5820298ac67da857ef4bd692a1767ecd023ad7e6b58119fb8bb08bf88936066",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:19.815201+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "d623ac94-7186-4b3a-8461-5694dcec72b4",
+            "postStateSha256": "7ca2a04cb1d0a1b28738d253918fe85c05b7a909a9f5e33316b66f7582c25b81",
+            "requestId": "b386e209-5d1c-48d4-a430-4dea3f4a2107",
+            "scope": {
+              "direction": "rollback",
+              "fromReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "sealedOwnStatusAllowedWithoutMutation": false,
+          "serveDrivenCompletionHasOriginalDistinctFirstAndCompletedPollShapes": false,
+          "subsequentCompletedOrPendingPollResponsesExact": true
+        },
+        {
+          "BCommittedWhileAOuterTransactionOpen": true,
+          "actualRepeatedResponseExact": true,
+          "complete": false,
+          "completedPollProtectedRowsUnchanged": false,
+          "dynamicArrangementComparison": "Only targets/segments array order for newly generated LSI may differ across controls; actual assignment definition and repeated response are exact.",
+          "forwardReceipt": {
+            "beforeStateSha256": "3bd77ec0359eee4c63136d9f34a332fd4657d4aebb0a709294c4bb87642a027d",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:22.298709+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "ecf70d09-5fad-4d5f-b828-931fcb65bca5",
+            "postStateSha256": "0a5baeb6f2927aa21495853699698b4733e77048776abe8bcf1e955afcf4fdb3",
+            "requestId": "9c69ef81-7860-4cc2-99c3-ccaab90bea8e",
+            "scope": {
+              "direction": "forward",
+              "fromReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "freshOptionComparison": "Content/permutation/position plus exact persisted canonical mapping; fresh RNG order not equated across rollback and actual.",
+          "fullOriginalControlResponseAndEffectsMatchWithDeclaredPresentationNormalizations": true,
+          "functionalHeldApplyOnly": true,
+          "generationMatchesOriginalNotClaimedReadOnly": true,
+          "label": "mastery_check-1",
+          "latencyOrConcurrencySloClaimed": false,
+          "mode": "mastery_check",
+          "originalAAndLatestBPreservedThroughForwardReverse": true,
+          "publicType": "single_choice",
+          "repeatedAssignmentExposureOptionsAndDraftRowsExact": true,
+          "reverseReceipt": {
+            "beforeStateSha256": "2e634ec1989e4c77c2b6d5d852efa1fe68380fa71b8c7f8dc465f94f64aa92f1",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:24.019725+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "41505225-7b10-4a48-9848-8afedfa7fc24",
+            "postStateSha256": "34caa69bc536db3f544cfacd421ea6fffbab5cc6490bb780104dcf136c383844",
+            "requestId": "f64de646-dd81-403e-bd15-219dd8d2aa1a",
+            "scope": {
+              "direction": "rollback",
+              "fromReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "sealedOwnStatusAllowedWithoutMutation": false,
+          "serveDrivenCompletionHasOriginalDistinctFirstAndCompletedPollShapes": false,
+          "subsequentCompletedOrPendingPollResponsesExact": true
+        },
+        {
+          "BCommittedWhileAOuterTransactionOpen": true,
+          "actualRepeatedResponseExact": true,
+          "complete": false,
+          "completedPollProtectedRowsUnchanged": false,
+          "dynamicArrangementComparison": "Only targets/segments array order for newly generated LSI may differ across controls; actual assignment definition and repeated response are exact.",
+          "forwardReceipt": {
+            "beforeStateSha256": "283f4bb26d6648bd8544cc51c8859036a263e7a7b1721407b42f122421893acc",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:26.261984+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "25b8bf7c-8b1b-4c3a-b650-f5f31411ac65",
+            "postStateSha256": "1349f21235eaa05db86415cea2de13467946329d62f3fa513008a3a51ec92e28",
+            "requestId": "cb221394-7317-40a7-b7f2-a56928eb7623",
+            "scope": {
+              "direction": "forward",
+              "fromReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "freshOptionComparison": "Content/permutation/position plus exact persisted canonical mapping; fresh RNG order not equated across rollback and actual.",
+          "fullOriginalControlResponseAndEffectsMatchWithDeclaredPresentationNormalizations": true,
+          "functionalHeldApplyOnly": true,
+          "generationMatchesOriginalNotClaimedReadOnly": true,
+          "label": "mastery_check-2",
+          "latencyOrConcurrencySloClaimed": false,
+          "mode": "mastery_check",
+          "originalAAndLatestBPreservedThroughForwardReverse": true,
+          "publicType": "true_false",
+          "repeatedAssignmentExposureOptionsAndDraftRowsExact": true,
+          "reverseReceipt": {
+            "beforeStateSha256": "e23399c28a1991c8bf363442763d4ed713ec51c2c58c2a5ed30373a8aae5b148",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:27.294833+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "5a12538c-516f-4321-9821-2aae1f4249c3",
+            "postStateSha256": "f9e38849bf3939e8485640272046b4cc8cff5027731f5bced41780bed910b9d7",
+            "requestId": "a52e452a-68ef-42c2-9c9f-46ffd6e91aad",
+            "scope": {
+              "direction": "rollback",
+              "fromReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "sealedOwnStatusAllowedWithoutMutation": false,
+          "serveDrivenCompletionHasOriginalDistinctFirstAndCompletedPollShapes": false,
+          "subsequentCompletedOrPendingPollResponsesExact": true
+        },
+        {
+          "BCommittedWhileAOuterTransactionOpen": true,
+          "actualRepeatedResponseExact": true,
+          "complete": true,
+          "completedPollProtectedRowsUnchanged": true,
+          "dynamicArrangementComparison": "Only targets/segments array order for newly generated LSI may differ across controls; actual assignment definition and repeated response are exact.",
+          "forwardReceipt": {
+            "beforeStateSha256": "aceb724ed4fb93fa9992c3445b1c55f975f807702d9b8180c7eef8bac10f9f88",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:29.148186+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "28a06330-73d1-4b7d-a35f-6402683d9a2b",
+            "postStateSha256": "e5649ab0a17c05346b889d5ac738cbc08df4b48d47f1a87ed1f13b64ba40bb3f",
+            "requestId": "19d24d9a-c9e6-4456-b49a-15fcf6d9823b",
+            "scope": {
+              "direction": "forward",
+              "fromReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "freshOptionComparison": "Content/permutation/position plus exact persisted canonical mapping; fresh RNG order not equated across rollback and actual.",
+          "fullOriginalControlResponseAndEffectsMatchWithDeclaredPresentationNormalizations": true,
+          "functionalHeldApplyOnly": true,
+          "generationMatchesOriginalNotClaimedReadOnly": false,
+          "label": "mastery_check-completed",
+          "latencyOrConcurrencySloClaimed": false,
+          "mode": "mastery_check",
+          "originalAAndLatestBPreservedThroughForwardReverse": true,
+          "publicType": null,
+          "repeatedAssignmentExposureOptionsAndDraftRowsExact": true,
+          "reverseReceipt": {
+            "beforeStateSha256": "872871abd35796faec9353e49217ce41fd211c011c66fbf4307cb6e5a9891567",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:29.984969+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "9d93b37e-dbcf-4c2b-9f97-e4949c4cedca",
+            "postStateSha256": "d482a3f2695a652e3dcc82bf8f095c049105149f41084548aa0fd76cf21fb911",
+            "requestId": "ed8c80d7-ed82-437c-9862-cf6f4d206f7e",
+            "scope": {
+              "direction": "rollback",
+              "fromReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "sealedOwnStatusAllowedWithoutMutation": false,
+          "serveDrivenCompletionHasOriginalDistinctFirstAndCompletedPollShapes": false,
+          "subsequentCompletedOrPendingPollResponsesExact": true
+        },
+        {
+          "BCommittedWhileAOuterTransactionOpen": true,
+          "actualRepeatedResponseExact": true,
+          "complete": false,
+          "completedPollProtectedRowsUnchanged": false,
+          "dynamicArrangementComparison": "Only targets/segments array order for newly generated LSI may differ across controls; actual assignment definition and repeated response are exact.",
+          "forwardReceipt": {
+            "beforeStateSha256": "a9b9e2d64bf200dcad93160e0b8429e692346374af7221e4a650e30996b45a88",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:32.001407+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "96b68b17-01bb-4461-aedd-50fbeb1ebf64",
+            "postStateSha256": "ba74e8241ea27e5bc8eb5f1229aa5cacaff6314b5eefac08ec47d6d47ec24d05",
+            "requestId": "d46a7db9-d690-4aec-b203-0e7225f55e66",
+            "scope": {
+              "direction": "forward",
+              "fromReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "freshOptionComparison": "Content/permutation/position plus exact persisted canonical mapping; fresh RNG order not equated across rollback and actual.",
+          "fullOriginalControlResponseAndEffectsMatchWithDeclaredPresentationNormalizations": true,
+          "functionalHeldApplyOnly": true,
+          "generationMatchesOriginalNotClaimedReadOnly": true,
+          "label": "chapter_review-1",
+          "latencyOrConcurrencySloClaimed": false,
+          "mode": "chapter_review",
+          "originalAAndLatestBPreservedThroughForwardReverse": true,
+          "publicType": "exact_number",
+          "repeatedAssignmentExposureOptionsAndDraftRowsExact": true,
+          "reverseReceipt": {
+            "beforeStateSha256": "34431e8a157569f978b14356cb120a97e9c40e6d9837e5e5acc6f396c10245e6",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:33.433454+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "df9c78d2-8c16-4d35-a2c2-1bdaa95c9b6d",
+            "postStateSha256": "f1a9c4f8f22b1db68c68f383029ef1e6f1b7faa834070521659e91d618e9280e",
+            "requestId": "9663e916-1cc6-471e-b9e4-e2dd1b66415f",
+            "scope": {
+              "direction": "rollback",
+              "fromReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "sealedOwnStatusAllowedWithoutMutation": false,
+          "serveDrivenCompletionHasOriginalDistinctFirstAndCompletedPollShapes": false,
+          "subsequentCompletedOrPendingPollResponsesExact": true
+        },
+        {
+          "BCommittedWhileAOuterTransactionOpen": true,
+          "actualRepeatedResponseExact": true,
+          "complete": false,
+          "completedPollProtectedRowsUnchanged": false,
+          "dynamicArrangementComparison": "Only targets/segments array order for newly generated LSI may differ across controls; actual assignment definition and repeated response are exact.",
+          "forwardReceipt": {
+            "beforeStateSha256": "f0a70756a5974599e4147be8798b925d2d732a8268e32057b6952ac844e15d64",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:35.330613+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "7311ce68-0197-41bb-9a82-96d9688508fd",
+            "postStateSha256": "0d077b9df4fbe68a23932864838f0c203a68da9616d680d62aa439ec6dfc539b",
+            "requestId": "74905b07-64b4-4b75-bedc-85eee5058df9",
+            "scope": {
+              "direction": "forward",
+              "fromReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "freshOptionComparison": "Content/permutation/position plus exact persisted canonical mapping; fresh RNG order not equated across rollback and actual.",
+          "fullOriginalControlResponseAndEffectsMatchWithDeclaredPresentationNormalizations": true,
+          "functionalHeldApplyOnly": true,
+          "generationMatchesOriginalNotClaimedReadOnly": true,
+          "label": "chapter_review-2",
+          "latencyOrConcurrencySloClaimed": false,
+          "mode": "chapter_review",
+          "originalAAndLatestBPreservedThroughForwardReverse": true,
+          "publicType": "ordering",
+          "repeatedAssignmentExposureOptionsAndDraftRowsExact": true,
+          "reverseReceipt": {
+            "beforeStateSha256": "4b5b02d2b9a63a5fbc992896404be772d074ef056498e613231d8f9440ad3786",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:36.492821+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "a1f2b058-4ada-4a06-b6a5-c6de5be93773",
+            "postStateSha256": "2452bcc0e586fea016d28db4325bbded894b2b3f6763eee2674e728e235f8fa1",
+            "requestId": "1e76662e-9fe0-4d18-8c83-8f29425e8384",
+            "scope": {
+              "direction": "rollback",
+              "fromReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "sealedOwnStatusAllowedWithoutMutation": false,
+          "serveDrivenCompletionHasOriginalDistinctFirstAndCompletedPollShapes": false,
+          "subsequentCompletedOrPendingPollResponsesExact": true
+        },
+        {
+          "BCommittedWhileAOuterTransactionOpen": true,
+          "actualRepeatedResponseExact": true,
+          "complete": true,
+          "completedPollProtectedRowsUnchanged": true,
+          "dynamicArrangementComparison": "Only targets/segments array order for newly generated LSI may differ across controls; actual assignment definition and repeated response are exact.",
+          "forwardReceipt": {
+            "beforeStateSha256": "26884a2f074d0982160d1502cb1c1ae3e90587d0de86d93f4b2eaa9b5f84a66b",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:38.605104+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "f3796c47-7987-4be7-813b-13ab8d28581b",
+            "postStateSha256": "9a50383997a8d967e53a49e31976cfe644e38249e2ca6192621d20f8228c17d3",
+            "requestId": "1f301043-304d-4bdc-b8d1-14f5b11d89ed",
+            "scope": {
+              "direction": "forward",
+              "fromReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "freshOptionComparison": "Content/permutation/position plus exact persisted canonical mapping; fresh RNG order not equated across rollback and actual.",
+          "fullOriginalControlResponseAndEffectsMatchWithDeclaredPresentationNormalizations": true,
+          "functionalHeldApplyOnly": true,
+          "generationMatchesOriginalNotClaimedReadOnly": false,
+          "label": "chapter_review-completed",
+          "latencyOrConcurrencySloClaimed": false,
+          "mode": "chapter_review",
+          "originalAAndLatestBPreservedThroughForwardReverse": true,
+          "publicType": null,
+          "repeatedAssignmentExposureOptionsAndDraftRowsExact": true,
+          "reverseReceipt": {
+            "beforeStateSha256": "fcd2c99e5ab917912bc507492906248f8eda94e452f2636ab1b113f1b73c80d0",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:39.560969+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "1e5d30a4-d561-4bdb-aa08-d720dc0b07fc",
+            "postStateSha256": "8e52638dba3dca05c5662413c10ecb678586afc14e366e0db0c41a4059315df5",
+            "requestId": "badccffd-4022-4edd-ad15-b94c860e6f73",
+            "scope": {
+              "direction": "rollback",
+              "fromReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "sealedOwnStatusAllowedWithoutMutation": false,
+          "serveDrivenCompletionHasOriginalDistinctFirstAndCompletedPollShapes": false,
+          "subsequentCompletedOrPendingPollResponsesExact": true
+        },
+        {
+          "BCommittedWhileAOuterTransactionOpen": true,
+          "actualRepeatedResponseExact": true,
+          "complete": false,
+          "completedPollProtectedRowsUnchanged": false,
+          "dynamicArrangementComparison": "Only targets/segments array order for newly generated LSI may differ across controls; actual assignment definition and repeated response are exact.",
+          "forwardReceipt": {
+            "beforeStateSha256": "88bde8779380cca0a314f99bee194a7f108fd9a16f0ec6ccfcb9b6f252712465",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:41.587224+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "d85eda5d-6fdd-4ed8-8d0e-19c6ed0e42c6",
+            "postStateSha256": "013364b3d459c47f28846270a1f7977909319a736f6aa4bb9426b5c189ea01cb",
+            "requestId": "9ce1d6e0-30e4-4da2-8a11-dc4c3d8c72c9",
+            "scope": {
+              "direction": "forward",
+              "fromReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "freshOptionComparison": "Content/permutation/position plus exact persisted canonical mapping; fresh RNG order not equated across rollback and actual.",
+          "fullOriginalControlResponseAndEffectsMatchWithDeclaredPresentationNormalizations": true,
+          "functionalHeldApplyOnly": true,
+          "generationMatchesOriginalNotClaimedReadOnly": true,
+          "label": "mastery-retry-1",
+          "latencyOrConcurrencySloClaimed": false,
+          "mode": "mastery_check",
+          "originalAAndLatestBPreservedThroughForwardReverse": true,
+          "publicType": "single_choice",
+          "repeatedAssignmentExposureOptionsAndDraftRowsExact": true,
+          "reverseReceipt": {
+            "beforeStateSha256": "db54ffb4e2f3e56e25e590e98a79f266409c208d7cc673447701bdafd375da58",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:42.971981+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "d84624d7-ca79-4d71-b4f6-7cd453e72521",
+            "postStateSha256": "8b8878126682db9d9ddf5635a298377f170c17a28daea4861bfcd53b182432ef",
+            "requestId": "0bb96bf7-ea8f-4e73-abb7-b6868a7d64c1",
+            "scope": {
+              "direction": "rollback",
+              "fromReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "sealedOwnStatusAllowedWithoutMutation": false,
+          "serveDrivenCompletionHasOriginalDistinctFirstAndCompletedPollShapes": false,
+          "subsequentCompletedOrPendingPollResponsesExact": true
+        },
+        {
+          "BCommittedWhileAOuterTransactionOpen": true,
+          "actualRepeatedResponseExact": true,
+          "complete": false,
+          "completedPollProtectedRowsUnchanged": false,
+          "dynamicArrangementComparison": "Only targets/segments array order for newly generated LSI may differ across controls; actual assignment definition and repeated response are exact.",
+          "forwardReceipt": {
+            "beforeStateSha256": "ab6e60ad65f0e2daceb0c8c22a9526abc03e438ceff8ceeec246d69bb333df61",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:45.23641+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "c7f4bf26-58d8-43eb-a9fb-6dee06c2d6b1",
+            "postStateSha256": "effa5024ee56914a0cf9e99d6fda1542fee9ed45995c0a18989a1b991ecbf5ce",
+            "requestId": "8089bdc7-a53c-4cb6-bf28-c4de678a838b",
+            "scope": {
+              "direction": "forward",
+              "fromReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "freshOptionComparison": "Content/permutation/position plus exact persisted canonical mapping; fresh RNG order not equated across rollback and actual.",
+          "fullOriginalControlResponseAndEffectsMatchWithDeclaredPresentationNormalizations": true,
+          "functionalHeldApplyOnly": true,
+          "generationMatchesOriginalNotClaimedReadOnly": true,
+          "label": "mastery-retry-2",
+          "latencyOrConcurrencySloClaimed": false,
+          "mode": "mastery_check",
+          "originalAAndLatestBPreservedThroughForwardReverse": true,
+          "publicType": "true_false",
+          "repeatedAssignmentExposureOptionsAndDraftRowsExact": true,
+          "reverseReceipt": {
+            "beforeStateSha256": "1f1684f7c3689b2a8ecbaaecc7101c4022c6438f585cd4fa5b76dcbbb8ad8678",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:46.25173+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "a27a01e2-9caf-4e7a-bf88-b6261c2f5da9",
+            "postStateSha256": "2409be3b6361ae60cb54a19e4ae4ea69701502ff8c2a7524a4a3659ab6a9a470",
+            "requestId": "55a150c0-90d2-461b-ba43-f9f1991a65c9",
+            "scope": {
+              "direction": "rollback",
+              "fromReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "sealedOwnStatusAllowedWithoutMutation": false,
+          "serveDrivenCompletionHasOriginalDistinctFirstAndCompletedPollShapes": false,
+          "subsequentCompletedOrPendingPollResponsesExact": true
+        },
+        {
+          "BCommittedWhileAOuterTransactionOpen": true,
+          "actualRepeatedResponseExact": true,
+          "complete": true,
+          "completedPollProtectedRowsUnchanged": true,
+          "dynamicArrangementComparison": "Only targets/segments array order for newly generated LSI may differ across controls; actual assignment definition and repeated response are exact.",
+          "forwardReceipt": {
+            "beforeStateSha256": "056c9ba0060052661ac649b6e5d5e591ab1b3e3353b5896919738931db8807e6",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:48.124861+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "9bb90b1b-7538-4c68-a26b-f718e8f22be2",
+            "postStateSha256": "b361096884b1cb00d1b5796f82d3f0bf76fe9b6311897e97bbfbda9ca3565aaa",
+            "requestId": "61ca499a-f33c-4d18-8c86-adc9b834e5a0",
+            "scope": {
+              "direction": "forward",
+              "fromReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "freshOptionComparison": "Content/permutation/position plus exact persisted canonical mapping; fresh RNG order not equated across rollback and actual.",
+          "fullOriginalControlResponseAndEffectsMatchWithDeclaredPresentationNormalizations": true,
+          "functionalHeldApplyOnly": true,
+          "generationMatchesOriginalNotClaimedReadOnly": false,
+          "label": "mastery-retry-completed",
+          "latencyOrConcurrencySloClaimed": false,
+          "mode": "mastery_check",
+          "originalAAndLatestBPreservedThroughForwardReverse": true,
+          "publicType": null,
+          "repeatedAssignmentExposureOptionsAndDraftRowsExact": true,
+          "reverseReceipt": {
+            "beforeStateSha256": "d829f3b18087b3dc1f0018117a01f95ce71d0f2ae665c9cde783d00d50b0090e",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:49.001084+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "e8285c88-2912-453d-9cb5-816f92ee4a3a",
+            "postStateSha256": "c552b0203db514f6438a0f0943a77c64cbaf092c6e0bce9541677d9832e4030f",
+            "requestId": "64cef92d-ec83-4b86-a4ee-d4106130d15c",
+            "scope": {
+              "direction": "rollback",
+              "fromReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "sealedOwnStatusAllowedWithoutMutation": false,
+          "serveDrivenCompletionHasOriginalDistinctFirstAndCompletedPollShapes": false,
+          "subsequentCompletedOrPendingPollResponsesExact": true
+        },
+        {
+          "BCommittedWhileAOuterTransactionOpen": true,
+          "actualRepeatedResponseExact": false,
+          "complete": true,
+          "completedPollProtectedRowsUnchanged": false,
+          "dynamicArrangementComparison": "Only targets/segments array order for newly generated LSI may differ across controls; actual assignment definition and repeated response are exact.",
+          "forwardReceipt": {
+            "beforeStateSha256": "94c3788903f9268510bb6af0eb0c4827cf5a5e7c8200a3891f9ba8308daccb0e",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:50.998949+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "85b92688-49cb-4042-896c-d1089b19977e",
+            "postStateSha256": "9dc8f315fb5c3e4c7b42621cef140a0c2b54fef06677255727e19f15c6767619",
+            "requestId": "83c683d5-075b-4da9-b8f3-dfdd3ec457bf",
+            "scope": {
+              "direction": "forward",
+              "fromReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "freshOptionComparison": "Content/permutation/position plus exact persisted canonical mapping; fresh RNG order not equated across rollback and actual.",
+          "fullOriginalControlResponseAndEffectsMatchWithDeclaredPresentationNormalizations": true,
+          "functionalHeldApplyOnly": true,
+          "generationMatchesOriginalNotClaimedReadOnly": false,
+          "label": "practice-earned-mastery-terminal",
+          "latencyOrConcurrencySloClaimed": false,
+          "mode": "practice",
+          "originalAAndLatestBPreservedThroughForwardReverse": true,
+          "publicType": null,
+          "repeatedAssignmentExposureOptionsAndDraftRowsExact": true,
+          "reverseReceipt": {
+            "beforeStateSha256": "bc04763ccb731eba9aa0a83edab1e5ef7b39b2ed4ed5071e1adb14a4229ef4af",
+            "counts": {
+              "activeContexts": 2,
+              "historicalLearners": 2,
+              "plannedGrants": 0,
+              "unfinishedWork": 0
+            },
+            "createdAt": "2026-12-11T11:34:52.035802+00:00",
+            "historySha256": "30be63f5bc85791e8978e372ad034d655b7d46378efe33d3da23d0927ef93f9d",
+            "id": "b26c3f98-91a7-4d76-bcd1-07b5479ff35a",
+            "postStateSha256": "8d1eb0cf7f3140bbd351ab1159fe296d6b98ebe52acd6e72ed7285b01c88093b",
+            "requestId": "441d7879-6b9c-4013-9368-91ab7c4cfafe",
+            "scope": {
+              "direction": "rollback",
+              "fromReleaseId": "cac11c56-fff3-4cc2-8978-716114a589b2",
+              "subjectProgramId": "595028c6-8fe4-434f-bed9-af573483328a",
+              "targetStatus": "pilot",
+              "toReleaseId": "874f70a1-1e75-4040-b8ad-f2d381e734a3",
+              "unitIds": [
+                "1a95bac3-007c-4728-bdcd-c4ff286cd367"
+              ]
+            }
+          },
+          "sealedOwnStatusAllowedWithoutMutation": false,
+          "serveDrivenCompletionHasOriginalDistinctFirstAndCompletedPollShapes": true,
+          "subsequentCompletedOrPendingPollResponsesExact": true
+        }
+      ],
+      "excludedRoutes": {
+        "allApplicationRowsUnchanged": true,
+        "cases": [
+          {
+            "case": "sameProgramme",
+            "error": "learning_context_service_unavailable",
+            "status": 503
+          },
+          {
+            "case": "samePersonOtherProgramme",
+            "error": "learning_context_service_unavailable",
+            "status": 503
+          },
+          {
+            "case": "launchStillGlobal",
+            "error": "learning_context_service_unavailable",
+            "status": 503
+          },
+          {
+            "case": "helpStillGlobal",
+            "error": "learning_context_service_unavailable",
+            "status": 503
+          },
+          {
+            "case": "foreignStudent",
+            "error": "course_access_required",
+            "status": 403
+          },
+          {
+            "applicationRowsUnchanged": true,
+            "case": "missingSavedRoot",
+            "clientWallMs": 184.699,
+            "error": {
+              "message": "curriculum_transition_busy",
+              "sqlstate": "55P03"
+            }
+          }
+        ],
+        "completedAReadExcludedAApply": true,
+        "completedServeAndStatusEntryProtectedDml": 0,
+        "samePersonAvailabilityNotClaimed": true
+      },
+      "lateFailureAndOwnFirewall": {
+        "catalogueRestored": true,
+        "controlledAfterExposureInsertRefusal": true,
+        "existingGuardsDisabled": false,
+        "failedServeAllBRowsRolledBack": true,
+        "ownSealedApplyServeDeniedAfterImmediateFinalizer": {
+          "error": {
+            "message": "curriculum_transition_footprint_forbidden",
+            "sqlstate": "P0001"
+          },
+          "fullApplicationTransactionRolledBack": true,
+          "marker": {
+            "fullTransactionId": 1086,
+            "phase": "sealed",
+            "programmeId": "595028c6-8fe4-434f-bed9-af573483328a",
+            "remainingMappingLinks": 0,
+            "remainingPermits": 0
+          },
+          "rpcReturned": true,
+          "setConstraintsImmediateAfterRpc": true,
+          "setConstraintsImmediateBeforeRpc": false
+        }
+      },
+      "mandatoryCatalogue": {
+        "changedAnswerPrefixes": 7,
+        "newAlwaysLearnerGuards": 4,
+        "originalAlwaysGuards": 315,
+        "originalPublicEntries": 76,
+        "privateAttestationRls": true,
+        "privateAttestationRows": 0,
+        "protectedRelations": 105,
+        "runtimeTablePrivilegesAbsent": true
+      },
+      "nativeCoverage": {
+        "answersAreReusedOrdinaryProgressionNotNewAnswerQualification": true,
+        "formats": [
+          "exact_number",
+          "matching",
+          "ordering",
+          "single_choice",
+          "true_false",
+          "typed_fields"
+        ],
+        "fullCrossProductClaimed": false,
+        "modes": [
+          "chapter_review",
+          "diagnostic",
+          "mastery_check",
+          "practice"
+        ]
+      },
+      "oldApplyReceiptReplayExact": true,
+      "ownedUnservedPresentationReset": {
+        "originalGuardsEnabled": true,
+        "rngConfigurationChanged": false,
+        "rowsRemoved": 1
+      },
+      "practiceLateFailureAndOwnFirewall": {
+        "catalogueRestored": true,
+        "controlledAfterExposureInsertRefusal": true,
+        "existingGuardsDisabled": false,
+        "failedServeAllBRowsRolledBack": true,
+        "ownSealedApplyServeDeniedAfterImmediateFinalizer": {
+          "error": {
+            "message": "curriculum_transition_footprint_forbidden",
+            "sqlstate": "P0001"
+          },
+          "fullApplicationTransactionRolledBack": true,
+          "marker": {
+            "fullTransactionId": 1157,
+            "phase": "sealed",
+            "programmeId": "595028c6-8fe4-434f-bed9-af573483328a",
+            "remainingMappingLinks": 0,
+            "remainingPermits": 0
+          },
+          "rpcReturned": true,
+          "setConstraintsImmediateAfterRpc": true,
+          "setConstraintsImmediateBeforeRpc": false
+        }
+      },
+      "practiceServeDrivenCompletion": {
+        "complete": true,
+        "naturallyEarnedMasteryOnly": true,
+        "realExplicitTargetLaunchOutsideApply": true,
+        "reason": "mastery_reached"
+      },
+      "upgrade": {
+        "all76BindingRowsOidAclSettingsBodiesUnchanged": true,
+        "allApplicationRowsUnchanged": true,
+        "changedEntryPrefixes": 0,
+        "changedFunctions": [
+          "private.ct_existing_operation_entry"
+        ],
+        "helperOnlyUpgrade": true,
+        "oldSqlSha256": "4968b370a25b0d495aa8d0db5a9f9221fedc6108e68f250762d6334876be35d7"
+      }
+    },
+    "originalAttemptPassed": false,
+    "originalQualificationComplete": false,
+    "ownedCleanupVerified": true,
+    "rawSourceSha256": "25205530fe703f326742ce3efe58ca42cb3d756577e5fe8101209e7428c655f4",
+    "reusedPassedGroups": 4,
+    "serveHttp200IncludingCompletionPolls": 48,
+    "sessionStatusHttp200": 16
+  },
+  "sanitization": {
+    "omitted": [
+      "runId",
+      "ownedResourceIdentity",
+      "mediaFallback.ownedResourceIdentity",
+      "nativeFormatFixture.fixtureContracts",
+      "deliveries[*].response"
+    ],
+    "scope": "Raw payloads and ephemeral runtime identities remain private."
+  },
+  "schemaVersion": 1,
+  "scope": "Ordinary existing native sessions only: four modes/six formats, not full cross-product. No new-launch/help/selected-context-status/playback/legacy/600/SLO/rollout qualification.",
+  "sourceReuse": {
+    "boundary": "Media fixture imports/executes only after all main-provider checks and owned cleanup. Only its catalogue comparison and local gateway run-ID setup change.",
+    "changedInput": "tests/fixtures/curriculum_serving_media.py",
+    "focusedRunnerSha256": "9e54faa2f8c50dd4a72de6ac664ef5d199eef9dae9bdff902570b52f4dd5fd19",
+    "mainDriverAndOther68InputsExact": true
+  }
+}

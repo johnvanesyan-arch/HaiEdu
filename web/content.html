@@ -5,7 +5,7 @@
   <link rel="preload" href="./assets/fonts/noto-sans-armenian-ui-ded672ae8d54.woff2" as="font" type="font/woff2" crossorigin data-haiedu-forest-font="true" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
-  <title>Բովանդակության աշխատասեղան — HaiEdu</title>
+  <title data-ui-copy="html.content.title">Բովանդակության աշխատասեղան — HaiEdu</title>
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./content.css" />
   <link rel="stylesheet" href="./content-workspace.css" />
@@ -16,17 +16,17 @@
   <main class="content-shell" id="mainContent">
     <header class="content-topbar">
       <div>
-        <p class="eyebrow">ԲՈՎԱՆԴԱԿՈՒԹՅԱՆ ԹԻՄ</p>
-        <h1>Բովանդակության աշխատասեղան</h1>
-        <p class="subtle">Շարունակեք աշխատանքը կամ ընտրեք ստուգման հաջորդ հարցը։</p>
+        <p class="eyebrow" data-ui-copy="html.content.p">ԲՈՎԱՆԴԱԿՈՒԹՅԱՆ ԹԻՄ</p>
+        <h1 data-ui-copy="html.content.h1">Բովանդակության աշխատասեղան</h1>
+        <p class="subtle" data-ui-copy="html.content.p.2">Շարունակեք աշխատանքը կամ ընտրեք ստուգման հաջորդ հարցը։</p>
       </div>
-      <button id="signOutBtn" class="ghost hidden">Դուրս գալ</button>
+      <button id="signOutBtn" class="ghost hidden" data-ui-copy="control.signOut">Դուրս գալ</button>
     </header>
 
     <section id="authPanel" class="card content-auth hidden" aria-labelledby="contentLoginTitle">
-      <h2 id="contentLoginTitle">Պաշտպանված աշխատասեղան</h2>
-      <p class="subtle">Մուտք գործեք բովանդակության ստուգողի կամ հարթակի ադմինիստրատորի հաշվով։</p>
-      <a class="button-link" href="./account-access">Մուտք գործել</a>
+      <h2 id="contentLoginTitle" data-ui-copy="html.content.contentLoginTitle">Պաշտպանված աշխատասեղան</h2>
+      <p class="subtle" data-ui-copy="html.content.p.3">Մուտք գործեք բովանդակության ստուգողի կամ հարթակի ադմինիստրատորի հաշվով։</p>
+      <a class="button-link" href="./account-access" data-ui-copy="control.signIn">Մուտք գործել</a>
       <p id="authMessage" class="message" aria-live="polite"></p>
     </section>
 
@@ -35,28 +35,28 @@
 
       <div class="content-home-sections">
         <section class="card content-work-card content-resume-card" aria-labelledby="resumeTitle">
-          <span class="mode-kicker">ՎԵՐԱԴԱՐՁ ԱՇԽԱՏԱՆՔԻՆ</span>
-          <h2 id="resumeTitle">Շարունակել ստուգումը</h2>
+          <span class="mode-kicker" data-ui-copy="html.content.span">ՎԵՐԱԴԱՐՁ ԱՇԽԱՏԱՆՔԻՆ</span>
+          <h2 id="resumeTitle" data-ui-copy="html.content.resumeTitle">Շարունակել ստուգումը</h2>
           <div id="reviewResume" aria-live="polite"></div>
           <details class="content-bank-summary">
-            <summary>Բանկի ամփոփում</summary>
+            <summary data-ui-copy="html.content.summary">Բանկի ամփոփում</summary>
           <div class="immutable-summary" style="margin-top:18px">
-            <span><strong id="bankTotal">—</strong><br/>ընդհանուր հարց</span>
-            <span><strong id="bankApproved">—</strong><br/>հաստատված</span>
-            <span><strong id="bankPublished">—</strong><br/>հրապարակված</span>
+            <span data-ui-copy-text="html.content.bankTotal"><strong id="bankTotal" data-ui-copy-exempt="runtime-data">—</strong><br/>ընդհանուր հարց</span>
+            <span data-ui-copy-text="html.content.bankApproved"><strong id="bankApproved" data-ui-copy-exempt="runtime-data">—</strong><br/>հաստատված</span>
+            <span data-ui-copy-text="html.content.bankPublished"><strong id="bankPublished" data-ui-copy-exempt="runtime-data">—</strong><br/>հրապարակված</span>
           </div>
-          <p class="subtle small">Արխիվացված հարցեր՝ <strong id="bankRetired">—</strong></p>
+          <p class="subtle small" data-ui-copy-text="html.content.bankRetired">Արխիվացված հարցեր՝ <strong id="bankRetired" data-ui-copy-exempt="runtime-data">—</strong></p>
           </details>
         </section>
 
         <section class="card content-work-card" aria-labelledby="priorityTitle">
           <div class="section-heading">
             <div>
-              <span class="mode-kicker">ԱՌԱՋՆԱՀԵՐԹ</span>
-              <h2 id="priorityTitle">Ինչի վրա աշխատել հիմա</h2>
-              <p class="subtle">Փոփոխություն պահանջող, QA խնդիր ունեցող և ստուգման սպասող հարցերը առաջինն են։</p>
+              <span class="mode-kicker" data-ui-copy="html.content.span.2">ԱՌԱՋՆԱՀԵՐԹ</span>
+              <h2 id="priorityTitle" data-ui-copy="html.content.priorityTitle">Ինչի վրա աշխատել հիմա</h2>
+              <p class="subtle" data-ui-copy="html.content.p.4">Փոփոխություն պահանջող, QA խնդիր ունեցող և ստուգման սպասող հարցերը առաջինն են։</p>
             </div>
-            <a class="ghost button-link" href="./content-review.html">Բացել ամբողջ հերթը</a>
+            <a class="ghost button-link" href="./content-review.html" data-ui-copy="html.content.a">Բացել ամբողջ հերթը</a>
           </div>
           <div id="priorityList" class="content-priority-list"></div>
         </section>

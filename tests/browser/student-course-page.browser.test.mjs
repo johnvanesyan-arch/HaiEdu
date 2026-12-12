@@ -266,3 +266,41 @@ for(const width of [390,768,1280])for(const tab of ['course','writing'])test(`co
   assert.deepEqual(metrics.splitWords,[],JSON.stringify(metrics));
   assert.equal(await noLearningWrites(page),false);assert.deepEqual(errors,[]);
 });
+
+const recognizedDashboard=()=>({activeSession:null,baseline:{id:id(95),curriculumReleaseId:id(96),correct:12,answered:16,percent:75,assessmentResult:{schemaVersion:'haiedu-assessment-result-v2',passed:true,score:{correct:12,answered:16,percent:75},groups:[]}},baselineRecognition:{mappingId:id(93),compatibilityVersionId:id(94),sourceSessionId:id(95),sourceReleaseId:id(96),targetReleaseId:id(7),sourceEnrollmentId:id(6),targetEnrollmentId:id(6),scope:'baseline_prerequisite_only',carriesMastery:false}});
+for(const width of [390,1280])for(const scale of [100,200])for(const tab of ['course','assessment','progress'])test(`recognized baseline preserves its original score and origin on ${tab} ${width}px/${scale}%`,async t=>{
+ const {page,errors}=await course(t,{width,tab,active:false,baseTextSize:scale,dashboardState:recognizedDashboard()});
+ const result=page.locator(tab==='progress'?'.student-course-hero [data-baseline-origin=recognized]':'.course-overview [data-baseline-origin=recognized]');
+ await expect(result).toContainText('Նախորդ ծրագրի մեկնարկային արդյունքը');
+ await expect(result).toContainText('12/16 · 75%');
+ await expect(result).toContainText('Նոր գնահատում չի կատարվել');
+ await expect(result).toContainText('հմտությունների յուրացումը հաշվառվում է այս ծրագրում առանձին');
+ assert.equal(await result.locator('[data-assessment-scope]').count(),0);
+ if(tab!=='progress'){
+  const card=page.locator('.course-mode-card[data-baseline-origin=recognized]');
+  await expect(card).toContainText('Նախորդ ծրագրի արդյունքը ճանաչված է');
+  assert.doesNotMatch(await card.innerText(),/8 հարց|Ախտորոշիչն ավարտված է/);
+  assert.equal(await card.locator('a').count(),0);
+ }
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+ assert.doesNotMatch(await result.innerText(),/76000000/);
+ assert.equal(await noLearningWrites(page),false);assert.deepEqual(errors,[]);
+});
+
+test('explicit stale recognition hides attributed scores while native and legacy earlier results retain their original scores',async t=>{
+ const stale=recognizedDashboard();stale.baselineRecognition.sourceSessionId=id(99);
+ const bad=await course(t,{width:390,tab:'assessment',active:false,dashboardState:stale});
+ await expect(bad.page.locator('.course-overview')).toContainText('Թարմացրեք էջը');
+ assert.doesNotMatch(await bad.page.locator('.course-overview').innerText(),/75%|12\/16|ճանաչված/);
+ assert.equal(await bad.page.locator('.course-mode-card[data-baseline-origin=unavailable] a').count(),0);
+ for(const earlier of [false,true]){
+  const data=recognizedDashboard();data.baselineRecognition=null;if(!earlier)data.baseline.curriculumReleaseId=id(7);
+  const {page,errors}=await course(t,{width:390,tab:'assessment',active:false,dashboardState:data});
+  await expect(page.locator('.course-overview')).toContainText('12/16 · 75%');
+  await expect(page.locator('.course-mode-card').first()).toContainText('Ախտորոշիչն ավարտված է');
+  assert.doesNotMatch(await page.locator('.course-overview').innerText(),/ճանաչված/);
+  if(earlier)await expect(page.locator('.course-overview')).toContainText('Ծրագրի նախորդ տարբերակի արդյունք');
+  assert.deepEqual(errors,[]);
+ }
+ assert.deepEqual(bad.errors,[]);
+});

@@ -70,12 +70,13 @@ def wait_for(check, timeout=45, *, diagnostics=None):
 
 
 @contextmanager
-def component_stack(diagnostics, *, staging_gateway=False):
+def component_stack(diagnostics, *, staging_gateway=False, durable_storage=False):
     diagnostics.mkdir(parents=True, exist_ok=True)
     with cron_database() as db:
         docker = db['docker']
         diagnostics_report = db['diagnostics']
         names = []
+        storage_volume = None
         secret = secrets.token_urlsafe(40)
         auth_password = secrets.token_urlsafe(24)
         rest_password = secrets.token_urlsafe(24)
@@ -118,6 +119,28 @@ def component_stack(diagnostics, *, staging_gateway=False):
             with diagnostics_report.stage(kind, 'service-ready'):
                 wait_for(check, diagnostics=diagnostics_report)
 
+        def inspect_storage_volume(name):
+            result = docker('volume', 'inspect', name, check=False, return_result=True)
+            if result.returncode:
+                if 'no such volume' in (result.stderr + result.stdout).lower():
+                    return None
+                raise diagnostics_report.error(None, exit_code=result.returncode,
+                                               output=result.stderr + result.stdout)
+            try:
+                records = json.loads(result.stdout)
+                if not isinstance(records, list) or len(records) != 1 or not isinstance(records[0], dict):
+                    raise ValueError('Invalid volume inspection')
+                return records[0]
+            except (ValueError, TypeError):
+                raise diagnostics_report.error('invalid-inspection') from None
+
+        def require_storage_volume_owner(name, record):
+            if (record.get('Name') != name or record.get('Driver') != 'local'
+                    or record.get('Scope') != 'local' or record.get('Options') not in (None, {})
+                    or (record.get('Labels') or {}).get('haiedu.fixture') != 'bf20-baseline'
+                    or (record.get('Labels') or {}).get('haiedu.fixture-run') != diagnostics_report.run_id):
+                raise diagnostics_report.error('ownership-mismatch')
+
         try:
             # The underlying fixture proves ownership, PG17.6 identity and
             # loopback mapping before exposing its generated connection URI.
@@ -148,6 +171,26 @@ def component_stack(diagnostics, *, staging_gateway=False):
                 auth_options['GOTRUE_JWT_ISSUER'] = 'http://api:8080/auth/v1'
             _, auth = start('auth',auth_options,9999)
             ready('auth', auth, '/health')
+            storage_mount = ('--tmpfs', '/var/lib/storage')
+            if durable_storage:
+                with diagnostics_report.stage('storage', 'inspect'):
+                    if (not re.fullmatch(r'haiedu-bf16-maintenance-[a-f0-9]{12}', db['network'])
+                            or docker('network', 'inspect', '--format',
+                                      '{{index .Labels "haiedu.fixture-run"}}', db['network'])
+                            != diagnostics_report.run_id):
+                        raise diagnostics_report.error('ownership-mismatch')
+                    volume_name = db['network'] + '-bf20-storage-data'
+                    if inspect_storage_volume(volume_name) is not None:
+                        raise diagnostics_report.error('identity-mismatch')
+                    # Track before creation: a timed-out client may still leave
+                    # a newly created volume that this run must remove.
+                    storage_volume = volume_name
+                    docker('volume', 'create', '--driver', 'local', '--label', label,
+                           '--label', 'haiedu.fixture-run=' + diagnostics_report.run_id,
+                           storage_volume)
+                    require_storage_volume_owner(storage_volume, inspect_storage_volume(storage_volume) or {})
+                    storage_mount = ('--mount', 'type=volume,source=' + storage_volume
+                                     + ',target=/var/lib/storage')
             _, storage = start('storage', {
                 'SERVER_PORT':'5000','AUTH_JWT_SECRET':secret,'AUTH_JWT_ALGORITHM':'HS256',
                 'DATABASE_URL':uri,'DATABASE_POOL_URL':uri,'DB_INSTALL_ROLES':'true',
@@ -158,7 +201,7 @@ def component_stack(diagnostics, *, staging_gateway=False):
                 'TENANT_ID':'bf20-local','REGION':'local','GLOBAL_S3_BUCKET':'stub',
                 'ANON_KEY':token('anon'),'SERVICE_KEY':token('service_role'),
                 'ENABLE_IMAGE_TRANSFORMATION':'false','IMAGE_TRANSFORMATION_ENABLED':'false',
-            },5000,('--tmpfs','/var/lib/storage'))
+            },5000,storage_mount)
             ready('storage', storage, '/status')
             # Use the provider's actual schema grants. Its standalone setup
             # also grants postgres to authenticator; remove that development
@@ -175,7 +218,7 @@ def component_stack(diagnostics, *, staging_gateway=False):
             ready('rest', rest, '/')
             diagnostics_report.ready()
             yield {**db,'auth':auth,'storage':storage,'rest':rest,'serviceToken':token('service_role'),
-                   'anonToken':token('anon'),'images':IMAGES}
+                   'anonToken':token('anon'),'images':IMAGES,'storageVolume':storage_volume}
         finally:
             for kind, name in names:
                 try:
@@ -194,3 +237,19 @@ def component_stack(diagnostics, *, staging_gateway=False):
                     continue
             for kind, name in reversed(names):
                 diagnostics_report.cleanup(docker, kind, name)
+            if storage_volume is not None:
+                try:
+                    with diagnostics_report.stage('storage', 'cleanup-verify'):
+                        record = inspect_storage_volume(storage_volume)
+                        if record is not None:
+                            require_storage_volume_owner(storage_volume, record)
+                            # No force flag: an attached/unremoved container
+                            # must make cleanup fail rather than lose its data.
+                            docker('volume', 'rm', storage_volume)
+                            if inspect_storage_volume(storage_volume) is not None:
+                                raise diagnostics_report.error('operation-failed')
+                except Exception as error:
+                    safe = diagnostics_report.capture(error, cleanup=True)
+                    diagnostics_report.report['cleanup']['storage'] = (
+                        'refused' if safe.event['reason'] == 'ownership-mismatch' else 'failed')
+                    diagnostics_report.write()

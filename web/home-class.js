@@ -1,5 +1,7 @@
 import {rateLimitMessage} from './rate-budget-feedback.mjs';
 import {learnerAccess} from './learner-access.mjs';
+import {uiText} from './interface-locale.mjs';
+import {escapeHtml as esc} from './text-safety.mjs';
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 
@@ -19,12 +21,12 @@ function ensureCard() {
   card.setAttribute("aria-labelledby", "homeClassTitle");
   card.innerHTML = `
     <div class="home-class-copy">
-      <span class="mode-kicker">Դասարան</span>
-      <h3 id="homeClassTitle">Ուսուցչի դասարան</h3>
-      <p id="homeClassText" class="subtle">Դասարանի կարգավիճակը բեռնվում է…</p>
-      <div id="homeClassList" class="home-class-list hidden" aria-label="Իմ դասարանները"></div>
+      <span class="mode-kicker">${esc(uiText('home.class.kicker'))}</span>
+      <h3 id="homeClassTitle">${esc(uiText('home.class.title'))}</h3>
+      <p id="homeClassText" class="subtle">${esc(uiText('home.class.loading'))}</p>
+      <div id="homeClassList" class="home-class-list hidden" aria-label="${esc(uiText('home.class.listAria'))}"></div>
     </div>
-    <a id="homeClassAction" class="button-link secondary" href="./join.html">Միանալ դասարանին</a>`;
+    <a id="homeClassAction" class="button-link secondary" href="./join.html">${esc(uiText('home.class.join'))}</a>`;
 
   const browserCard = dashboard.querySelector(".home-browser-card");
   if (browserCard) dashboard.insertBefore(card, browserCard);
@@ -42,16 +44,16 @@ function renderClasses(classes) {
 
   list.innerHTML = "";
   if (!classes.length) {
-    title.textContent = "Միացեք ձեր ուսուցչի դասարանին";
-    text.textContent = "Ընդունեք ուսուցչի էլ. փոստով ուղարկած հրավերը կամ, եթե ստացել եք մեկանգամյա կոդ, մուտքագրեք այն այստեղ։";
+    title.textContent = uiText('home.class.emptyTitle');
+    text.textContent = uiText('home.class.emptyBody');
     list.classList.add("hidden");
-    action.textContent = "Միանալ դասարանին՝ կոդով";
+    action.textContent = uiText('nav.student.joinByCode');
     action.href = "./join.html";
     return;
   }
 
-  title.textContent = classes.length === 1 ? "Դուք միացված եք ուսուցչի դասարանին" : `Դուք միացված եք ${classes.length} դասարանի`;
-  text.textContent = "Ուսուցիչը կարող է հետևել ձեր դասընթացի առաջընթացին իր դասարանի վահանակից։";
+  title.textContent = classes.length === 1 ? uiText('home.class.joinedSingle') : uiText('home.class.joinedMultiple', {count: classes.length});
+  text.textContent = uiText('home.class.progressExplanation');
   list.classList.remove("hidden");
 
   for (const klass of classes) {
@@ -61,12 +63,12 @@ function renderClasses(classes) {
     strong.textContent = klass.name;
     const meta = document.createElement("span");
     meta.className = "subtle small";
-    meta.textContent = klass.academicYear || "Ուսումնական տարի նշված չէ";
+    meta.textContent = klass.academicYear || uiText('home.class.yearMissing');
     item.append(strong, meta);
     list.appendChild(item);
   }
 
-  action.textContent = "Միանալ այլ դասարանի՝ կոդով";
+  action.textContent = uiText('home.class.joinOtherByCode');
   action.href = "./join.html";
 }
 
@@ -83,8 +85,8 @@ async function refreshClasses() {
   if (error) {
     const title = document.getElementById("homeClassTitle");
     const text = document.getElementById("homeClassText");
-    if (title) title.textContent = "Ուսուցչի դասարան";
-    if (text) text.textContent = (rateLimitMessage(error) ?? ("Դասարանի կարգավիճակը հիմա հասանելի չէ։ Կարող եք միանալ կոդով։"));
+    if (title) title.textContent = uiText('home.class.title');
+    if (text) text.textContent = (rateLimitMessage(error) ?? uiText('home.class.unavailable'));
     return;
   }
 

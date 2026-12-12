@@ -1,24 +1,26 @@
+import {uiText} from './interface-locale.mjs';
+import {learningTextHy} from './learning-copy.hy.mjs';
 import {beginClientFailure} from './client-failure-reporter.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 // A timeout is an unknown write outcome, never permission to change the answer.
 export const learnerRequestTimeoutMs = 15000;
-const uncertainMessage = 'Պատասխանի գրանցումը դեռ հաստատված չէ։ Կրկին փորձեք՝ նույն պատասխանի արդյունքը ստանալու համար։';
+const uncertainMessage = uiText('learning.answer.uncertainMessage.literal.1', undefined, learningTextHy);
 const conflictCodes = new Set(['answer_response_conflict','answer_result_unavailable','session_item_already_answered']);
 
-const numericFormatHint = 'Տասնորդական մասից առաջ դրեք կետ կամ ստորակետ։ Հազարավորների խմբերը բաժանեք բացատով։';
+const numericFormatHint = uiText('learning.answer.numericFormatHint.literal.1', undefined, learningTextHy);
 const isNumericFormatRejection = error => error?.status === 422 && error?.code === 'invalid_numeric_format';
 
 export function numericAnswerInput(label) {
-  return `<label>${label}<input id="numericAnswer" inputmode="decimal" autocomplete="off" placeholder="Մուտքագրեք թիվը" aria-describedby="numericAnswerFormat"><small id="numericAnswerFormat">${numericFormatHint}</small></label>`;
+  return `<label>${label}<input id="numericAnswer" inputmode="decimal" autocomplete="off" placeholder="${uiText('learning.answer.numericAnswerInput.attribute.1', undefined, learningTextHy)}" aria-describedby="numericAnswerFormat"><small id="numericAnswerFormat">${numericFormatHint}</small></label>`;
 }
 
 export function studentErrorMessage(code, status, unknown=false) {
   if(unknown) return uncertainMessage;
-  if(isNumericFormatRejection({code,status})) return 'Ստուգեք թվի գրությունը։ Հարցը դեռ չի գնահատվել։';
-  if(conflictCodes.has(code)) return 'Այս հարցի պատասխանը կարող է արդեն գրանցված լինել։ Թարմացրեք էջը՝ ընթացիկ վիճակը տեսնելու համար։';
-  if(status===401||status===403) return 'Այս գործողությունն այլևս հասանելի չէ։ Ստուգեք մուտքն ու դասընթացի հասանելիությունը։';
+  if(isNumericFormatRejection({code,status})) return uiText('learning.answer.studentErrorMessage.literal.1', undefined, learningTextHy);
+  if(conflictCodes.has(code)) return uiText('learning.answer.studentErrorMessage.literal.2', undefined, learningTextHy);
+  if(status===401||status===403) return uiText('learning.answer.studentErrorMessage.literal.3', undefined, learningTextHy);
   if(status===429) return rateLimitMessage({status,code:'rate_limit_exceeded'});
-  return 'Գործողությունը չհաջողվեց։ Ձեր պատասխանը պահպանեք և կրկին փորձեք։';
+  return uiText('learning.answer.studentErrorMessage.literal.4', undefined, learningTextHy);
 }
 
 async function failure(result,write=false) {
@@ -28,7 +30,7 @@ async function failure(result,write=false) {
   const status=Number(context?.status??original?.status??0);
   if(!code&&typeof context?.clone==='function') code=await context.clone().json().then(x=>x.error).catch(()=>null);
   const unknown=!status||status>=500||status===408;
-  const error=Object.assign(new Error(rateLimitMessage(original) ?? (unknown&&!write?'Հարցման պատասխանը դեռ հասանելի չէ։ Կրկին փորձեք։':studentErrorMessage(code,status,unknown))),{
+  const error=Object.assign(new Error(rateLimitMessage(original) ?? (unknown&&!write?uiText('learning.answer.failure.literal.1', undefined, learningTextHy):studentErrorMessage(code,status,unknown))),{
     code,status,context,unknown,retryAfterSeconds:original?.retryAfterSeconds,retryable:!conflictCodes.has(code)&&status!==401&&status!==403,
   });
   return {...result,error};
@@ -44,7 +46,7 @@ export async function invokeLearnerFunction(supabase,name,options={}) {
   if(options.signal?.aborted)abort();
   const deadline=new Promise(resolve=>{timer=setTimeout(()=>{
     controller.abort();
-    resolve({data:null,error:Object.assign(new Error(write?uncertainMessage:'Հարցման պատասխանը դեռ հասանելի չէ։ Կրկին փորձեք։'),{
+    resolve({data:null,error:Object.assign(new Error(write?uncertainMessage:uiText('learning.answer.invokeLearnerFunction.error.literal.1', undefined, learningTextHy)),{
       code:'learner_request_timeout',unknown:true,retryable:true,status:0,
     })});
   },timeout);});
@@ -103,7 +105,7 @@ export function showAnswerRecovery(form,feedback,request,result) {
   if(submit){
     submit.dataset.answerLabel??=submit.textContent;
     submit.disabled=error?.retryable===false;
-    submit.textContent=locked?'Կրկին փորձել':submit.dataset.answerLabel;
+    submit.textContent=locked?uiText('learning.answer.showAnswerRecovery.literal.1', undefined, learningTextHy):submit.dataset.answerLabel;
   }
   feedback.replaceChildren();feedback.className='feedback bad';
   // Presentation: an unknown outcome is not a failure (the answer may be recorded),
@@ -111,7 +113,7 @@ export function showAnswerRecovery(form,feedback,request,result) {
   // clearAnswerRecovery removes the state when the result arrives.
   if(feedback.dataset){feedback.dataset.recovery=locked?'uncertain':'failed';recoveryFeedback.set(form,feedback);}
   if(locked&&error?.unknown&&!Number(error?.status)){
-    const title=document.createElement('p');title.className='answer-recovery-title';title.textContent='Կապը ընդհատվեց';feedback.appendChild(title);
+    const title=document.createElement('p');title.className='answer-recovery-title';title.textContent=uiText('learning.answer.showAnswerRecovery.literal.2', undefined, learningTextHy);feedback.appendChild(title);
   }
   const message=document.createElement('p');
   message.textContent=locked&&error?.retryable!==false?uncertainMessage:error?.message??studentErrorMessage(null,0,true);
@@ -119,10 +121,10 @@ export function showAnswerRecovery(form,feedback,request,result) {
   if(!locked&&isNumericFormatRejection(error)) form.querySelector('#numericAnswer')?.focus();
   if(locked){
     const kept=document.createElement('p');kept.className='answer-recovery-kept';
-    kept.textContent='Ձեր պատասխանը մնում է այս էջում՝ անփոփոխ։';feedback.appendChild(kept);
+    kept.textContent=uiText('learning.answer.showAnswerRecovery.literal.3', undefined, learningTextHy);feedback.appendChild(kept);
   }
   if(error?.retryable===false){
-    const reload=document.createElement('button');reload.type='button';reload.textContent='Թարմացնել էջը';
+    const reload=document.createElement('button');reload.type='button';reload.textContent=uiText('learning.answer.showAnswerRecovery.literal.4', undefined, learningTextHy);
     reload.onclick=()=>window.location.reload();feedback.appendChild(reload);
   }
   return locked;

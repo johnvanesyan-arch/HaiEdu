@@ -1,6 +1,7 @@
 import { groupLearningContexts, readLearningSelection, resolveNavigationContext, sameContext, sameCourse, contextHref, studentHomeHref, escapeHtml as esc } from './learning-navigation.mjs';
 import { resourceHref } from './resource-navigation.mjs';
 import { studentIcon } from './student-visuals.mjs';
+import {uiText} from './interface-locale.mjs';
 const page = document.body.dataset.studentPage;
 function renderChapterNavigation(detail, courses, selected) {
   // Compatibility pages describe one unit. Their chapter list must still come
@@ -19,8 +20,8 @@ function renderChapterNavigation(detail, courses, selected) {
   const units = course?.units ?? [];
   const tab = page === 'progress' ? 'progress' : page === 'assessment' ? 'assessment' : 'course';
   const markup = selected && units.length
-    ? `<p>Այս էջում՝ <strong>${esc(selected.unitTitleHy)}</strong></p><details class="student-unit-links"${page === 'physics' && document.body.dataset.focusedTask !== 'true' ? ' open' : ''}><summary>Դասընթացի բաժինները · ${units.length}</summary><nav class="amp-subject-class-list" aria-label="Դասընթացի գլուխներ">${units.map(unit => `<a href="${esc(contextHref(unit, tab))}"${sameContext(unit, selected) ? ' aria-current="page"' : ''}>${esc(unit.unitTitleHy)}</a>`).join('')}</nav></details>`
-    : `<p role="status">${detail.accessStatus === 'unavailable' ? 'Չհաջողվեց ստուգել բաժինների հասանելիությունը։' : detail.accessStatus === 'signed_out' ? 'Բաժինները տեսնելու համար մուտք գործեք ձեր հաշիվ։' : 'Ստուգում ենք բաժինների հասանելիությունը։'}</p>`;
+    ? `<p>${esc(uiText('shell.student.currentUnitLead'))} <strong>${esc(selected.unitTitleHy)}</strong></p><details class="student-unit-links"${page === 'physics' && document.body.dataset.focusedTask !== 'true' ? ' open' : ''}><summary>${esc(uiText('shell.student.chapterCount', {count:units.length}))}</summary><nav class="amp-subject-class-list" aria-label="${esc(uiText('shell.student.chaptersAria'))}">${units.map(unit => `<a href="${esc(contextHref(unit, tab))}"${sameContext(unit, selected) ? ' aria-current="page"' : ''}>${esc(unit.unitTitleHy)}</a>`).join('')}</nav></details>`
+    : `<p role="status">${esc(detail.accessStatus === 'unavailable' ? uiText('shell.student.accessUnavailable') : detail.accessStatus === 'signed_out' ? uiText('shell.student.accessSignedOut') : uiText('shell.student.accessChecking'))}</p>`;
   // Same-account refreshes must retain keyboard focus and disclosure state.
   if (root.dataset.navigationMarkup === markup) return;
   root.dataset.navigationMarkup = markup;
@@ -38,8 +39,8 @@ function render(detail = {}) {
   const view = page === 'materials' ? 'materials'
     : page === 'home' ? (['courses', 'work'].includes(requestedView) ? requestedView : 'home')
     : page === 'course' && params.get('tab') === 'writing' ? 'work' : 'courses';
-  const main = [['home','Գլխավոր','home'], ['courses','Դասընթացներ','courses'], ['work','Իմ աշխատանքները','work'], ['materials','Նյութերի գրադարան','courses']];
-  const link = ([key,label,icon], mobile = false) => `<a class="${mobile ? 'amp-mobile-link' : 'amp-nav-link'}" href="${esc(key === 'materials' ? resourceHref(selected) : studentHomeHref(key, selected))}"${key === 'materials' ? ' aria-label="Նյութերի գրադարան"' : ''}${key === view ? ' aria-current="page"' : ''}>${studentIcon(icon)}<span>${mobile && key === 'materials' ? 'Գրադարան' : label}</span></a>`;
+  const main = [['home',uiText('nav.student.home'),'home'], ['courses',uiText('nav.student.courses'),'courses'], ['work',uiText('nav.student.work'),'work'], ['materials',uiText('nav.student.materialsFull'),'courses']];
+  const link = ([key,label,icon], mobile = false) => `<a class="${mobile ? 'amp-mobile-link' : 'amp-nav-link'}" href="${esc(key === 'materials' ? resourceHref(selected) : studentHomeHref(key, selected))}"${key === 'materials' ? ` aria-label="${esc(uiText('nav.student.materialsFull'))}"` : ''}${key === view ? ' aria-current="page"' : ''}>${studentIcon(icon)}<span>${esc(mobile && key === 'materials' ? uiText('nav.student.materialsShort') : label)}</span></a>`;
   const items = main.map(item => link(item));
   const nav = document.querySelector('.amp-nav-list');
   if (nav) nav.innerHTML = items.join('');

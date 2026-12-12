@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {createBrowserAuthPublicationPlugin} from './patch-browser-auth.mjs';
+import {compileInterfaceHtml} from './interface-localization-html.mjs';
 
 export const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 export const digest = value => createHash('sha256').update(value).digest('hex');
@@ -59,9 +61,15 @@ export async function buildWebAssets({ root = projectRoot, outdir = path.join(ro
   }
   const web = path.join(root, 'web');
   const names = (await readdir(web, { recursive: true })).sort();
+  const localized = names.includes('locale.hy.mjs');
+  // Production assets compile canonical SDK sources directly, so they need
+  // the same pinned publication boundaries as the standalone SDK bundle.
+  const authPublication=names.includes('supabase-browser.mjs')
+    ? await createBrowserAuthPublicationPlugin({root}) : null;
   const pages = {}, dependencies = {}, scriptEntries = new Set(), styleEntries = new Set();
   for (const name of names.filter(name => name.endsWith('.html'))) {
-    pages[name] = await readFile(path.join(web, name), 'utf8');
+    const source = await readFile(path.join(web, name), 'utf8');
+    pages[name] = localized ? compileInterfaceHtml(source, {filename:name}).html : source;
     dependencies[name] = pageDependencies(name, pages[name]);
     for (const item of dependencies[name]) {
       if (item.kind === 'script') scriptEntries.add(item.source);
@@ -91,7 +99,7 @@ export async function buildWebAssets({ root = projectRoot, outdir = path.join(ro
   collectEntries(css);
   const js = await build({ ...common, format: 'esm', splitting: true,
     entryPoints: [...scriptEntries].sort().map(name => ({ in: `web/${canonical[name] ?? name}`, out: path.parse(name).name })),
-    plugins: [{ name: 'canonical-browser-sources', setup(plugin) {
+    plugins: [...(authPublication ? [authPublication] : []), { name: 'canonical-browser-sources', setup(plugin) {
       plugin.onResolve({ filter: /(?:teacher-(?:startup|dependencies)|supabase-browser)\.bundle\.mjs$/ }, args => {
         if (args.importer && (path.resolve(args.resolveDir).startsWith(web + path.sep) || args.resolveDir === web)) {
           return { path: path.join(web, canonical[path.basename(args.path)]) };
@@ -116,6 +124,12 @@ export async function buildWebAssets({ root = projectRoot, outdir = path.join(ro
   const assets = sorted(Object.fromEntries([...outputs].map(([name, bytes]) => [`_assets/${name}`, { sha256: digest(bytes), bytes: bytes.length }])));
   const inputNames = new Set([...Object.keys(css.metafile.inputs), ...Object.keys(js.metafile.inputs),
     ...Object.keys(pages).map(name => `web/${name}`), 'package.json', 'package-lock.json', 'scripts/build-web-assets.mjs']);
+  if(authPublication)inputNames.add('scripts/patch-browser-auth.mjs');
+  // Static copy is compiled out of the runtime graph. Keep its reviewed source,
+  // compiler and bounded inventory in the release identity as explicit inputs.
+  if(localized)for(const name of ['web/locale.hy.mjs','web/static-interface.hy.mjs',
+    'web/interface-copy-inventory.json','scripts/interface-localization-html.mjs',
+    'scripts/check-interface-localization.mjs'])inputNames.add(name);
   const inputs = {};
   for (const name of [...inputNames].sort()) {
     if (path.isAbsolute(name) || name.startsWith('../')) throw Error(`Non-portable build input: ${name}`);

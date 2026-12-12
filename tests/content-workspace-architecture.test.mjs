@@ -1,3 +1,4 @@
+import {uiText} from '../web/interface-locale.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -24,8 +25,9 @@ test("content reviewer uses dedicated task pages instead of one monolithic conso
 
 test("content sidebar exposes the streamlined task hierarchy", () => {
   const layout = read("web/role-layout.js");
-  for (const label of ["Գլխավոր","Ստուգման հերթ","Հարցերի բանկ","Ուսումնական ծրագիր","Փորձնական տվյալներ","Օգնության ուղեցույցներ"]) {
-    assert.match(layout, new RegExp(label));
+  for (const [key,label] of [['nav.home','Գլխավոր'],['nav.contentReviewQueue','Ստուգման հերթ'],['nav.itemBank','Հարցերի բանկ'],['nav.curriculum','Ուսումնական ծրագիր'],['nav.pilotEvidence','Փորձնական տվյալներ'],['nav.helpGuides','Օգնության ուղեցույցներ']]) {
+    assert.equal(uiText(key),label);
+    assert.ok(layout.includes(`uiText('${key}')`));
   }
   for (const workspace of ["contentReview","contentBank","contentItem","contentCurriculum","contentEvidence","contentGuides"]) {
     assert.match(layout, new RegExp(`${workspace}:\\s*\\{`));

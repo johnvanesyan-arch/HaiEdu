@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {learningPagesTextHy} from './learning-pages-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml} from './text-safety.mjs';
 import { signOutAccount, isTerminalAuthError, showSessionReadFailure } from './account-signout.mjs';
@@ -14,19 +16,19 @@ let loading = false;
 let visibleRecommendation = null;
 
 const layerLabels = {
-  knowledge: "Գիտելիք",
-  application: "Կիրառում",
-  reasoning: "Դատողություն",
-  transfer: "Փոխանցում",
+  knowledge: uiText("learn.pages.app._top_.001",undefined,learningPagesTextHy),
+  application: uiText("learn.pages.app._top_.002",undefined,learningPagesTextHy),
+  reasoning: uiText("learn.pages.app._top_.003",undefined,learningPagesTextHy),
+  transfer: uiText("learn.pages.app._top_.004",undefined,learningPagesTextHy),
 };
 
 const stateLabels = {
-  not_started: "Չսկսված",
-  needs_support: "Աջակցություն է պետք",
-  developing: "Զարգացող",
-  recovered: "Վերջին փորձերում կայուն",
-  secure: "Ամրապնդված",
-  verified: "Հաստատված",
+  not_started: uiText("learn.pages.progress._top_.001",undefined,learningPagesTextHy),
+  needs_support: uiText("learn.pages.app._top_.006",undefined,learningPagesTextHy),
+  developing: uiText("learn.pages.app._top_.007",undefined,learningPagesTextHy),
+  recovered: uiText("learn.pages.progress._top_.002",undefined,learningPagesTextHy),
+  secure: uiText("learn.pages.practice._top_.005",undefined,learningPagesTextHy),
+  verified: uiText("learn.pages.progress._top_.003",undefined,learningPagesTextHy),
 };
 
 const stateTones = {
@@ -39,10 +41,10 @@ const stateTones = {
 };
 
 const diagnosticLabels = {
-  strong: "Ուժեղ",
-  developing: "Զարգացող",
-  needs_support: "Աջակցություն է պետք",
-  not_assessed: "Չգնահատված",
+  strong: uiText("learn.pages.app._top_.009",undefined,learningPagesTextHy),
+  developing: uiText("learn.pages.app._top_.007",undefined,learningPagesTextHy),
+  needs_support: uiText("learn.pages.app._top_.006",undefined,learningPagesTextHy),
+  not_assessed: uiText("learn.pages.progress._top_.004",undefined,learningPagesTextHy),
 };
 
 
@@ -64,9 +66,9 @@ function skillState(skill) {
 
 function activeRoute(session) {
   if (!session) return null;
-  if (session.mode === "practice") return { href: "./practice.html", label: "Շարունակել վարժանքը" };
-  if (session.mode === "diagnostic") return { href: "./diagnostic.html", label: "Շարունակել ախտորոշիչը" };
-  if (session.mode === "mastery_check") return { href: "./mastery.html", label: "Շարունակել յուրացման ստուգումը" };
+  if (session.mode === "practice") return { href: "./practice.html", label: uiText("learn.pages.app.renderDashboard.028",undefined,learningPagesTextHy) };
+  if (session.mode === "diagnostic") return { href: "./diagnostic.html", label: uiText("learn.pages.app.renderDashboard.027",undefined,learningPagesTextHy) };
+  if (session.mode === "mastery_check") return { href: "./mastery.html", label: uiText("learn.pages.progress.activeRoute.005",undefined,learningPagesTextHy) };
   return null;
 }
 
@@ -77,54 +79,54 @@ function renderSummary() {
   bar.parentElement?.setAttribute("aria-valuenow", String(progress.percent ?? 0));
 
   if (masteryStatus?.unitComplete) {
-    $("chapterState").textContent = "Ստուգարքն անցած է";
-    $("chapterProgressMeta").textContent = "Գլուխ I-ի յուրացման ստուգարքն անցած է։";
+    $("chapterState").textContent = uiText("learn.pages.progress.renderSummary.006",undefined,learningPagesTextHy);
+    $("chapterProgressMeta").textContent = uiText("learn.pages.progress.renderSummary.007",undefined,learningPagesTextHy);
   } else {
-    $("chapterState").textContent = `${progress.completedSkills} / ${progress.totalSkills} ընթացիկ չափանիշը բավարարած`;
-    $("chapterProgressMeta").textContent = `${progress.percent}% հմտություն բավարարել է ընթացիկ առաջընթացի չափանիշը։`;
+    $("chapterState").textContent = uiText("learn.pages.progress.renderSummary.008",{completedSkills:`${progress.completedSkills}`,totalSkills:`${progress.totalSkills}`},learningPagesTextHy);
+    $("chapterProgressMeta").textContent = uiText("learn.pages.progress.renderSummary.009",{percent:`${progress.percent}`},learningPagesTextHy);
   }
 
   const diagnostic = dashboard?.latestDiagnostic;
   if (diagnostic) {
     $("diagnosticSummary").textContent = `${diagnostic.correct}/${diagnostic.answered} · ${diagnostic.percent}%`;
-    $("diagnosticSummaryMeta").textContent = "Գլուխ I-ի սկզբնական ախտորոշիչ · սա գնահատական կամ վերջնական յուրացման հաստատում չէ։";
+    $("diagnosticSummaryMeta").textContent = uiText("learn.pages.progress.renderSummary.010",undefined,learningPagesTextHy);
   } else {
-    $("diagnosticSummary").textContent = "Դեռ չկա";
-    $("diagnosticSummaryMeta").textContent = "Գլուխ I-ի հմտությունների սկզբնական քարտեզ դեռ չկա։";
+    $("diagnosticSummary").textContent = uiText("learn.pages.app.renderDashboard.016",undefined,learningPagesTextHy);
+    $("diagnosticSummaryMeta").textContent = uiText("learn.pages.progress.renderSummary.011",undefined,learningPagesTextHy);
   }
 
   const latestCheck = masteryStatus?.latestCheck;
   if (!masteryStatus) {
-    $("masterySummary").textContent = "Կարգավիճակը հասանելի չէ";
-    $("masterySummaryMeta").textContent = "Չհաջողվեց ստուգել յուրացման կարգավիճակը։ Թարմացրեք էջի տվյալները՝ կրկին փորձելու համար։";
+    $("masterySummary").textContent = uiText("learn.pages.progress.renderSummary.012",undefined,learningPagesTextHy);
+    $("masterySummaryMeta").textContent = uiText("learn.pages.progress.renderSummary.013",undefined,learningPagesTextHy);
   } else if (masteryStatus?.unitComplete) {
-    $("masterySummary").textContent = "Ստուգարքն անցած է";
+    $("masterySummary").textContent = uiText("learn.pages.progress.renderSummary.006",undefined,learningPagesTextHy);
     $("masterySummaryMeta").textContent = latestCheck?.percent != null
-      ? `Վերջին անկախ ստուգում՝ ${latestCheck.correct}/${latestCheck.answered} · ${latestCheck.percent}%`
-      : "Անկախ յուրացման ստուգումն անցած է։";
+      ? uiText("learn.pages.progress.renderSummary.014",{correct:`${latestCheck.correct}`,answered:`${latestCheck.answered}`,percent:`${latestCheck.percent}`},learningPagesTextHy)
+      : uiText("learn.pages.progress.renderSummary.015",undefined,learningPagesTextHy);
   } else if (masteryStatus?.activeSession?.mode === "mastery_check") {
-    $("masterySummary").textContent = "Ընթացքի մեջ";
-    $("masterySummaryMeta").textContent = `${masteryStatus.activeSession.answered_count ?? 0}/${masteryStatus.activeSession.planned_item_count ?? 20} հարց պատասխանված է։`;
+    $("masterySummary").textContent = uiText("learn.pages.mastery.prepare.001",undefined,learningPagesTextHy);
+    $("masterySummaryMeta").textContent = uiText("learn.pages.progress.renderSummary.016",{value1:`${masteryStatus.activeSession.answered_count ?? 0}`,value2:`${masteryStatus.activeSession.planned_item_count ?? 20}`},learningPagesTextHy);
   } else if (latestCheck?.result === "failed") {
-    $("masterySummary").textContent = "Դեռ չի հաստատվել";
-    $("masterySummaryMeta").textContent = `Վերջին փորձ՝ ${latestCheck.correct}/${latestCheck.answered} · ${latestCheck.percent ?? 0}%։ Պահանջվում է ամրապնդող վարժանք։`;
+    $("masterySummary").textContent = uiText("learn.pages.progress.renderSummary.017",undefined,learningPagesTextHy);
+    $("masterySummaryMeta").textContent = uiText("learn.pages.progress.renderSummary.018",{correct:`${latestCheck.correct}`,answered:`${latestCheck.answered}`,value3:`${latestCheck.percent ?? 0}`},learningPagesTextHy);
   } else if (masteryStatus?.eligible) {
-    $("masterySummary").textContent = "Պատրաստ է";
-    $("masterySummaryMeta").textContent = "Բոլոր ընթացիկ հմտությունները պատրաստ են անկախ ստուգման։";
+    $("masterySummary").textContent = uiText("learn.pages.mastery.prepare.012",undefined,learningPagesTextHy);
+    $("masterySummaryMeta").textContent = uiText("learn.pages.progress.renderSummary.019",undefined,learningPagesTextHy);
   } else {
-    $("masterySummary").textContent = "Դեռ փակ է";
-    $("masterySummaryMeta").textContent = masteryStatus?.messageHy ?? "Նախ ամրապնդեք անհրաժեշտ հմտությունները։";
+    $("masterySummary").textContent = uiText("learn.pages.mastery.prepare.009",undefined,learningPagesTextHy);
+    $("masterySummaryMeta").textContent = masteryStatus?.messageHy ?? uiText("learn.pages.progress.renderSummary.020",undefined,learningPagesTextHy);
   }
 }
 
 function recommendedAction() {
   if (masteryStatus?.unitComplete) {
     return {
-      title: "Գլուխ I-ը հաստատված է",
+      title: uiText("learn.pages.progress.recommendedAction.021",undefined,learningPagesTextHy),
       telemetryRecommendation: dashboard?.recommendation?.action === "unit_complete" ? dashboard.recommendation : null,
-      reason: "Անկախ յուրացման ստուգումը հաջողությամբ անցել եք։ Կարող եք դիտել արդյունքը կամ վերանայել հմտությունները։",
+      reason: uiText("learn.pages.progress.recommendedAction.022",undefined,learningPagesTextHy),
       href: "./mastery.html",
-      label: "Դիտել արդյունքը",
+      label: uiText("learn.pages.progress.recommendedAction.023",undefined,learningPagesTextHy),
     };
   }
 
@@ -133,20 +135,20 @@ function recommendedAction() {
   const activeDestination = activeRoute(active);
   if (activeDestination) {
     return {
-      title: active.mode === "practice" ? "Շարունակեք ընթացիկ վարժանքը" : active.mode === "diagnostic" ? "Շարունակեք Գլուխ I-ի ախտորոշիչը" : "Շարունակեք յուրացման ստուգումը",
+      title: active.mode === "practice" ? uiText("learn.pages.progress.recommendedAction.024",undefined,learningPagesTextHy) : active.mode === "diagnostic" ? uiText("learn.pages.progress.recommendedAction.025",undefined,learningPagesTextHy) : uiText("learn.pages.progress.recommendedAction.026",undefined,learningPagesTextHy),
       telemetryRecommendation: dashboard?.recommendation?.action === "resume_session" ? dashboard.recommendation : null,
-      reason: "Դուք ունեք չավարտված սեսիա։ Այս էջի հմտությունների ցանկը միայն ցույց է տալիս ապացույցները, իսկ ընթացիկ սեսիան շարունակվում է այստեղից մեկ ընդհանուր գործողությամբ։",
+      reason: uiText("learn.pages.progress.recommendedAction.027",undefined,learningPagesTextHy),
       ...activeDestination,
     };
   }
 
   if (!dashboard?.latestDiagnostic) {
     return {
-      title: "Սկսեք Գլուխ I-ի ախտորոշիչից",
+      title: uiText("learn.pages.progress.recommendedAction.028",undefined,learningPagesTextHy),
       telemetryRecommendation: dashboard?.recommendation?.action === "take_diagnostic" ? dashboard.recommendation : null,
-      reason: "Ախտորոշիչը կստեղծի 10 հմտությունների սկզբնական քարտեզ և կօգնի ընտրել առաջին վարժանքի հմտությունը։",
+      reason: uiText("learn.pages.progress.recommendedAction.029",undefined,learningPagesTextHy),
       href: "./diagnostic.html",
-      label: "Սկսել ախտորոշիչը",
+      label: uiText("learn.pages.app.renderDashboard.035",undefined,learningPagesTextHy),
     };
   }
 
@@ -154,18 +156,18 @@ function recommendedAction() {
     const skill = masteryStatus.requiredSkills[0];
     return {
       title: `${skill.code} — ${skill.nameHy}`,
-      reason: "Յուրացման ստուգման կրկնակի փորձից առաջ այս հմտության ամրապնդող վարժանքը պարտադիր է։",
+      reason: uiText("learn.pages.progress.recommendedAction.030",undefined,learningPagesTextHy),
       href: `./practice.html?skill=${encodeURIComponent(skill.id)}`,
-      label: "Սկսել ամրապնդումը",
+      label: uiText("learn.pages.progress.recommendedAction.031",undefined,learningPagesTextHy),
     };
   }
 
   if (masteryStatus?.eligible) {
     return {
-      title: "Պատրաստ եք անկախ յուրացման ստուգմանը",
-      reason: "Բոլոր ընթացիկ հմտությունները բավարարել են պատրաստվածության կանոնը։ Անցողիկ շեմը դեռ փորձնական է։",
+      title: uiText("learn.pages.progress.recommendedAction.032",undefined,learningPagesTextHy),
+      reason: uiText("learn.pages.progress.recommendedAction.033",undefined,learningPagesTextHy),
       href: "./mastery.html",
-      label: "Բացել ստուգումը",
+      label: uiText("learn.pages.progress.recommendedAction.034",undefined,learningPagesTextHy),
     };
   }
 
@@ -174,18 +176,18 @@ function recommendedAction() {
     return {
       title: `${skill.code} — ${skill.nameHy}`,
       telemetryRecommendation: dashboard.recommendation,
-      reason: dashboard.recommendation.reasonHy ?? "Սա ձեր հաջորդ առաջարկվող հմտությունն է։",
+      reason: dashboard.recommendation.reasonHy ?? uiText("learn.pages.progress.recommendedAction.035",undefined,learningPagesTextHy),
       href: `./practice.html?skill=${encodeURIComponent(skill.id)}`,
-      label: "Սկսել վարժանքը",
+      label: uiText("learn.pages.app.renderDashboard.032",undefined,learningPagesTextHy),
     };
   }
 
   return {
-    title: "Դիտեք Գլուխ I-ի հմտությունները",
+    title: uiText("learn.pages.progress.recommendedAction.036",undefined,learningPagesTextHy),
     telemetryRecommendation: dashboard?.recommendation ?? null,
-    reason: dashboard?.recommendation?.reasonHy ?? "Ընտրեք հաջորդ հասանելի ուսումնական քայլը։",
+    reason: dashboard?.recommendation?.reasonHy ?? uiText("learn.pages.progress.recommendedAction.037",undefined,learningPagesTextHy),
     href: "./physics-7.html",
-    label: "Բացել Ֆիզիկա 7-ը",
+    label: uiText("learn.pages.progress.recommendedAction.038",undefined,learningPagesTextHy),
   };
 }
 
@@ -216,21 +218,21 @@ function renderSkills() {
           <span class="skill-code">${escapeHtml(skill.code)}</span>
           <span class="status-badge neutral">${escapeHtml(layerLabels[skill.layer] ?? skill.layer)}</span>
           <span class="status-badge ${stateTones[state]}">${escapeHtml(stateLabels[state])}</span>
-          ${skill.id === recommendedId && !masteryStatus?.unitComplete ? '<span class="status-badge info">Առաջարկվող քայլ</span>' : ""}
+          ${skill.id === recommendedId && !masteryStatus?.unitComplete ? `<span class="status-badge info">${escapeHtml(uiText("learn.pages.progress.renderSkills.043",undefined,learningPagesTextHy))}</span>` : ""}
         </div>
         <h3>${escapeHtml(skill.nameHy)}</h3>
-        <span class="subtle small">Վարժանքի գրանցված պատասխաններ՝ ${historyCount}</span>
-        <a class="text-link progress-skill-detail" href="./physics-7.html#skill-${encodeURIComponent(skill.code)}">Դիտել դասընթացում</a>
+        <span class="subtle small">${escapeHtml(uiText("learn.pages.progress.renderSkills.039",undefined,learningPagesTextHy))} ${historyCount}</span>
+        <a class="text-link progress-skill-detail" href="./physics-7.html#skill-${encodeURIComponent(skill.code)}">${escapeHtml(uiText("learn.pages.progress.renderSkills.040",undefined,learningPagesTextHy))}</a>
       </div>
       <div class="progress-skill-evidence">
-        <span class="progress-skill-label">Ախտորոշիչ</span>
-        <strong>${diagnostic.total ? `${diagnostic.correct}/${diagnostic.total}` : "Տվյալ չկա"}</strong>
-        <span class="subtle small">${escapeHtml(diagnosticLabels[diagnostic.band] ?? "Չգնահատված")}</span>
+        <span class="progress-skill-label">${escapeHtml(uiText("learn.pages.app.renderQuestion.049",undefined,learningPagesTextHy))}</span>
+        <strong>${diagnostic.total ? `${diagnostic.correct}/${diagnostic.total}` : uiText("learn.pages.progress.renderSkills.044",undefined,learningPagesTextHy)}</strong>
+        <span class="subtle small">${escapeHtml(diagnosticLabels[diagnostic.band] ?? uiText("learn.pages.progress._top_.004",undefined,learningPagesTextHy))}</span>
       </div>
       <div class="progress-skill-mastery">
-        <span class="progress-skill-label">Յուրացման միավոր</span>
-        <strong>${skill.mastery ? `${masteryPercent}/100` : "Դեռ չկա"}</strong>
-        <div class="mini-progress" role="progressbar" aria-label="${escapeHtml(skill.code)} յուրացման միավոր" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${masteryPercent}">
+        <span class="progress-skill-label">${escapeHtml(uiText("learn.pages.progress.renderSkills.041",undefined,learningPagesTextHy))}</span>
+        <strong>${skill.mastery ? `${masteryPercent}/100` : uiText("learn.pages.app.renderDashboard.016",undefined,learningPagesTextHy)}</strong>
+        <div class="mini-progress" role="progressbar" aria-label="${escapeHtml(skill.code)} ${escapeHtml(uiText("learn.pages.progress.renderSkills.042",undefined,learningPagesTextHy))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${masteryPercent}">
           <div class="mini-progress-bar" style="width:${masteryPercent}%"></div>
         </div>
       </div>`;
@@ -253,7 +255,7 @@ async function loadProgress() {
 
   if (dashError || !dash) {
     $("progressLoading").classList.add("hidden");
-    $("progressError").textContent = dashError?.message ?? "Չհաջողվեց բեռնել առաջընթացը։";
+    $("progressError").textContent = rateLimitMessage(dashError) ?? uiText("learn.pages.app.showDashboard.015",undefined,learningPagesTextHy);
     $("progressError").classList.remove("hidden");
     return;
   }

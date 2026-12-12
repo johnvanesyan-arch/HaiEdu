@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {learningPagesTextHy} from './learning-pages-copy.hy.mjs';
 import {rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml} from './text-safety.mjs';
 import {setRemediationQuestion} from "./remediation.js";
@@ -41,10 +43,10 @@ function requiredChapterReview() {
 
 function renderReviewContext() {
   if (!isChapterReview) return;
-  $("practiceNoticeTitle").textContent = requiredChapterReview() ? "Պահանջվող Գլխի կրկնություն" : "Լրացուցիչ կրկնություն";
+  $("practiceNoticeTitle").textContent = requiredChapterReview() ? uiText("learn.pages.practice.renderReviewContext.001",undefined,learningPagesTextHy) : uiText("learn.pages.practice.renderReviewContext.002",undefined,learningPagesTextHy);
   $("practiceNoticeText").textContent = requiredChapterReview()
-    ? "Այս կրկնությունը պետք է ավարտեք՝ յուրացման ստուգումը կրկին անցնելու համար։ Հարցերն ընտրվում են ամբողջ գլխից, իսկ ուշադրություն պահանջող հմտությունները կարող են հանդիպել ավելի հաճախ։"
-    : "Հարցերն ընտրվում են ամբողջ գլխից։ Ուշադրություն պահանջող հմտությունները կարող են հանդիպել ավելի հաճախ։";
+    ? uiText("learn.pages.practice.renderReviewContext.003",undefined,learningPagesTextHy)
+    : uiText("learn.pages.practice.renderReviewContext.004",undefined,learningPagesTextHy);
 }
 
 function readPracticeBootstrap(userId) {
@@ -70,24 +72,24 @@ function readPracticeBootstrap(userId) {
 }
 
 const statusLabels = {
-  insufficient_evidence: "Տվյալները քիչ են",
-  needs_support: "Աջակցություն է պետք",
-  developing: "Զարգացող",
-  secure: "Ամրապնդված",
+  insufficient_evidence: uiText("learn.pages.app._top_.005",undefined,learningPagesTextHy),
+  needs_support: uiText("learn.pages.app._top_.006",undefined,learningPagesTextHy),
+  developing: uiText("learn.pages.app._top_.007",undefined,learningPagesTextHy),
+  secure: uiText("learn.pages.practice._top_.005",undefined,learningPagesTextHy),
 };
 
 const recommendationLabels = {
-  review_prerequisite: "Համակարգը խորհուրդ է տալիս վերադառնալ անհրաժեշտ նախապայման հմտությանը։",
-  continue_current_skill: "Շարունակեք աշխատել ընթացիկ հմտության վրա։",
-  advance_skill: "Ընթացիկ հմտությունը կայուն է. կարելի է անցնել հաջորդ հմտությանը։",
-  collect_more_evidence: "Պետք են ևս մի քանի ինքնուրույն պատասխաններ՝ հմտության վիճակը վստահ գնահատելու համար։",
+  review_prerequisite: uiText("learn.pages.app._top_.011",undefined,learningPagesTextHy),
+  continue_current_skill: uiText("learn.pages.app._top_.012",undefined,learningPagesTextHy),
+  advance_skill: uiText("learn.pages.app._top_.013",undefined,learningPagesTextHy),
+  collect_more_evidence: uiText("learn.pages.practice._top_.006",undefined,learningPagesTextHy),
 };
 
 const schedulerLabels = {
-  new_item: ["Նոր հարց", "Նոր առաջադրանք է ընտրվել՝ ձեր ընթացիկ մակարդակին համապատասխան։"],
-  bridge: ["Քայլ առ քայլ", "Համակարգը ժամանակավորապես ընտրել է ավելի մատչելի հարց՝ գաղափարը վերականգնելու համար։"],
-  remediation: ["Սխալի վերականգնում", "Համակարգը վերադառնում է դժվարություն առաջացրած գաղափարին՝ այլ ձևակերպմամբ։"],
-  spaced_review: ["Ամրապնդում", "Ավելի վաղ տեսած գաղափարը վերադառնում է ժամանակային ընդմիջումից հետո։"],
+  new_item: [uiText("learn.pages.practice._top_.007",undefined,learningPagesTextHy), uiText("learn.pages.practice._top_.008",undefined,learningPagesTextHy)],
+  bridge: [uiText("learn.pages.practice._top_.009",undefined,learningPagesTextHy), uiText("learn.pages.practice._top_.010",undefined,learningPagesTextHy)],
+  remediation: [uiText("learn.pages.practice._top_.011",undefined,learningPagesTextHy), uiText("learn.pages.practice._top_.012",undefined,learningPagesTextHy)],
+  spaced_review: [uiText("learn.pages.practice._top_.013",undefined,learningPagesTextHy), uiText("learn.pages.practice._top_.014",undefined,learningPagesTextHy)],
 };
 
 
@@ -148,8 +150,8 @@ function currentTargetSkill() {
 function renderInitialMastery(skill) {
   const mastery = skill?.mastery;
   if (!mastery) {
-    $("masteryText").textContent = "Տվյալներ դեռ չկան";
-    $("masteryStatus").textContent = "Սկսելու փուլ";
+    $("masteryText").textContent = uiText("learn.pages.practice.renderInitialMastery.015",undefined,learningPagesTextHy);
+    $("masteryStatus").textContent = uiText("learn.pages.practice.renderInitialMastery.016",undefined,learningPagesTextHy);
     $("masteryBar").style.width = "0%";
     $("masteryBar").parentElement?.setAttribute("aria-valuenow", "0");
     return;
@@ -161,19 +163,19 @@ function blockForActiveNonPractice(session) {
   if (!session) return false;
   if (session.mode === desiredMode) return false;
   if (session.mode === "practice" && desiredMode === "chapter_review") {
-    showGate("Վարժանքն ընթացքի մեջ է", "Գլխի կրկնությունից առաջ ավարտեք ընթացիկ վարժանքը։", [
-      { href: "./practice.html", label: "Շարունակել վարժանքը", primary: true },
+    showGate(uiText("learn.pages.practice.blockForActiveNonPractice.017",undefined,learningPagesTextHy), uiText("learn.pages.practice.blockForActiveNonPractice.018",undefined,learningPagesTextHy), [
+      { href: "./practice.html", label: uiText("learn.pages.app.renderDashboard.028",undefined,learningPagesTextHy), primary: true },
     ]);
     return true;
   }
 
   if (session.mode === "diagnostic") {
     showGate(
-      "Ախտորոշիչը դեռ ընթացքի մեջ է",
-      "Նոր վարժանք սկսելուց առաջ ավարտեք կամ շարունակեք ընթացիկ Գլուխ I-ի ախտորոշիչը։ Գործող սեսիան չի ջնջվել։",
+      uiText("learn.pages.practice.blockForActiveNonPractice.019",undefined,learningPagesTextHy),
+      uiText("learn.pages.practice.blockForActiveNonPractice.020",undefined,learningPagesTextHy),
       [
-        { href: "./index.html?resume=1", label: "Շարունակել ախտորոշիչը", primary: true },
-        { href: "./index.html", label: "Վերադառնալ Գլխավոր", primary: false },
+        { href: "./index.html?resume=1", label: uiText("learn.pages.app.renderDashboard.027",undefined,learningPagesTextHy), primary: true },
+        { href: "./index.html", label: uiText("learn.pages.practice.blockForActiveNonPractice.021",undefined,learningPagesTextHy), primary: false },
       ],
     );
     return true;
@@ -181,18 +183,18 @@ function blockForActiveNonPractice(session) {
 
   if (session.mode === "mastery_check") {
     showGate(
-      "Յուրացման ստուգումը դեռ ընթացքի մեջ է",
-      "Վարժանք սկսելուց առաջ ավարտեք ընթացիկ անկախ ստուգումը։ Գործող ստուգումը չի ջնջվել։",
+      uiText("learn.pages.practice.blockForActiveNonPractice.022",undefined,learningPagesTextHy),
+      uiText("learn.pages.practice.blockForActiveNonPractice.023",undefined,learningPagesTextHy),
       [
-        { href: "./mastery.html", label: "Շարունակել ստուգումը", primary: true },
-        { href: "./index.html", label: "Վերադառնալ Գլխավոր", primary: false },
+        { href: "./mastery.html", label: uiText("learn.pages.practice.blockForActiveNonPractice.024",undefined,learningPagesTextHy), primary: true },
+        { href: "./index.html", label: uiText("learn.pages.practice.blockForActiveNonPractice.021",undefined,learningPagesTextHy), primary: false },
       ],
     );
     return true;
   }
 
-  showGate("Այլ սեսիա է ընթացքի մեջ", "Սկզբում վերադարձեք Գլխավոր էջ և ավարտեք ընթացիկ ուսուցման գործողությունը։", [
-    { href: "./index.html", label: "Վերադառնալ Գլխավոր", primary: true },
+  showGate(uiText("learn.pages.practice.blockForActiveNonPractice.025",undefined,learningPagesTextHy), uiText("learn.pages.practice.blockForActiveNonPractice.026",undefined,learningPagesTextHy), [
+    { href: "./index.html", label: uiText("learn.pages.practice.blockForActiveNonPractice.021",undefined,learningPagesTextHy), primary: true },
   ]);
   return true;
 }
@@ -204,8 +206,8 @@ async function handleDiagnosticGateError(error, data, canApply = () => true) {
   }
   if (!canApply()) return true;
   if (detail?.error !== "chapter_diagnostic_required") return false;
-  showGate("Նախ ավարտեք գլխի ախտորոշիչը", detail.messageHy, [
-    { href: "./diagnostic.html", label: "Բացել ախտորոշիչը", primary: true },
+  showGate(uiText("learn.pages.practice.handleDiagnosticGateError.027",undefined,learningPagesTextHy), detail.messageHy, [
+    { href: "./diagnostic.html", label: uiText("learn.pages.practice.handleDiagnosticGateError.028",undefined,learningPagesTextHy), primary: true },
   ]);
   return true;
 }
@@ -215,8 +217,8 @@ async function startOrResumePractice() {
   starting = true;
 
   if (!dashboard?.latestDiagnostic) {
-    showGate("Նախ ավարտեք գլխի ախտորոշիչը", "Վարժանքները կբացվեն այս գլխի սկզբնական ախտորոշիչն ավարտելուց հետո՝ անկախ արդյունքից։", [
-      { href: "./diagnostic.html", label: "Բացել ախտորոշիչը", primary: true },
+    showGate(uiText("learn.pages.practice.handleDiagnosticGateError.027",undefined,learningPagesTextHy), uiText("learn.pages.practice.startOrResumePractice.029",undefined,learningPagesTextHy), [
+      { href: "./diagnostic.html", label: uiText("learn.pages.practice.handleDiagnosticGateError.028",undefined,learningPagesTextHy), primary: true },
     ]);
     starting = false;
     return;
@@ -248,8 +250,8 @@ async function startOrResumePractice() {
   const requested = requestedSkillId();
   let targetSkill = requested ? matchingSkill(requested) : null;
   if (requested && !targetSkill) {
-    showGate("Հմտությունը չի գտնվել", "Այս հղումը չի համապատասխանում Գլուխ I-ի հասանելի հմտությանը։", [
-      { href: "./physics-7.html", label: "Բացել Ֆիզիկա 7", primary: true },
+    showGate(uiText("learn.pages.practice.startOrResumePractice.030",undefined,learningPagesTextHy), uiText("learn.pages.practice.startOrResumePractice.031",undefined,learningPagesTextHy), [
+      { href: "./physics-7.html", label: uiText("learn.pages.practice.startOrResumePractice.032",undefined,learningPagesTextHy), primary: true },
     ]);
     starting = false;
     return;
@@ -275,8 +277,8 @@ async function startOrResumePractice() {
 
   if (await handleDiagnosticGateError(error, data)) return;
   if (error) {
-    showGate("Չհաջողվեց սկսել վարժանքը", error.message, [
-      { href: "./physics-7.html", label: "Վերադառնալ Ֆիզիկա 7", primary: true },
+    showGate(uiText("learn.pages.practice.startOrResumePractice.033",undefined,learningPagesTextHy), error.message, [
+      { href: "./physics-7.html", label: uiText("learn.pages.practice.startOrResumePractice.034",undefined,learningPagesTextHy), primary: true },
     ]);
     return;
   }
@@ -299,8 +301,8 @@ async function startOrResumePractice() {
   }
 
   if (!data?.session) {
-    showGate("Վարժանքը հասանելի չէ", data?.messageHy ?? "Այս պահին նոր վարժանքի սեսիա չի ստեղծվել։", [
-      { href: "./index.html", label: "Տեսնել հաջորդ քայլը", primary: true },
+    showGate(uiText("learn.pages.practice.startOrResumePractice.035",undefined,learningPagesTextHy), data?.messageHy ?? uiText("learn.pages.app.startSession.045",undefined,learningPagesTextHy), [
+      { href: "./index.html", label: uiText("learn.pages.practice.startOrResumePractice.036",undefined,learningPagesTextHy), primary: true },
     ]);
     return;
   }
@@ -340,11 +342,11 @@ async function loadSessionItem() {
     submitBtn.disabled = true;
     $("feedback").className = "feedback hidden";
     $("feedback").innerHTML = "";
-    $("prompt").textContent = "Հարցը բեռնվում է…";
+    $("prompt").textContent = uiText("learn.pages.app.loadSessionItem.047",undefined,learningPagesTextHy);
     $("answerArea").innerHTML = "";
     $("stimulus").innerHTML = "";
     $("stimulus").classList.add("hidden");
-    $("nextExplanation").textContent = "Հաջորդ հարցը կընտրվի ձեր պատասխանի հիման վրա։";
+    $("nextExplanation").textContent = uiText("learn.pages.practice.loadSessionItem.037",undefined,learningPagesTextHy);
 
     const { data, error } = await invokeLearnerFunction(supabase,"get-session-item", {
       body: { sessionId: currentSession.id },
@@ -352,11 +354,11 @@ async function loadSessionItem() {
 
     if (await handleDiagnosticGateError(error, data)) return;
     if (error) {
-      $("prompt").textContent = "Չհաջողվեց բեռնել հարցը։";
+      $("prompt").textContent = uiText("learn.pages.app.loadSessionItem.048",undefined,learningPagesTextHy);
       $("feedback").className = "feedback bad";
       $("feedback").textContent = (rateLimitMessage(error) ?? (error.message));
       nextBtn.disabled = false;
-      nextBtn.textContent = "Կրկին փորձել";
+      nextBtn.textContent = uiText("learn.pages.practice.loadSessionItem.038",undefined,learningPagesTextHy);
       nextBtn.dataset.action = "retry";
       if (currentSession?.id === focusSessionId) focusHandoff.move(nextBtn);
       return;
@@ -399,7 +401,7 @@ function renderQuestion(data) {
   $("itemCode").dataset.itemCode = item.code;
   $("itemCode").textContent = isChapterReview ? "" : item.code;
   $("itemCode").classList.toggle("hidden", isChapterReview);
-  $("difficulty").textContent = `Դժվարություն ${item.difficulty}/5`;
+  $("difficulty").textContent = uiText("learn.pages.practice.renderQuestion.039",{difficulty:`${item.difficulty}`},learningPagesTextHy);
   $("prompt").textContent = item.promptHy;
   $("sessionProgress").textContent = `${session.position} / ${session.total}`;
 
@@ -409,7 +411,7 @@ function renderQuestion(data) {
 
   const selectionMode = data.scheduler?.selectionMode ?? data.remediation?.selectionReason ?? "new_item";
   const [badge, note] = isChapterReview
-    ? ["Գլխի կրկնություն", "Հարցերն ընտրվում են ամբողջ գլխից։ Ավելի շատ ուշադրություն պահանջող հմտությունները կարող են հանդիպել ավելի հաճախ։"]
+    ? [uiText("learn.pages.practice.renderQuestion.040",undefined,learningPagesTextHy), uiText("learn.pages.practice.renderQuestion.041",undefined,learningPagesTextHy)]
     : schedulerLabels[selectionMode] ?? schedulerLabels.new_item;
   $("adaptiveBadge").textContent = badge;
   $("adaptiveNote").textContent = note;
@@ -418,7 +420,7 @@ function renderQuestion(data) {
   renderAnswerInput(item);
   $("submitBtn").disabled = false;
   $("nextBtn").disabled = true;
-  $("nextBtn").textContent = "Հաջորդ հարց";
+  $("nextBtn").textContent = uiText("learn.pages.app.renderQuestion.051",undefined,learningPagesTextHy);
   $("nextBtn").dataset.action = "next";
 }
 
@@ -437,7 +439,7 @@ function renderAnswerInput(item) {
   }
 
   if (item.type === "true_false") {
-    for (const [value, text] of [["true", "Ճիշտ է"], ["false", "Սխալ է"]]) {
+    for (const [value, text] of [["true", uiText("learn.pages.app.renderAnswerInput.052",undefined,learningPagesTextHy)], ["false", uiText("learn.pages.app.renderAnswerInput.053",undefined,learningPagesTextHy)]]) {
       const label = document.createElement("label");
       label.className = "option";
       label.innerHTML = `<input type="radio" name="answer" value="${value}" required><span>${text}</span>`;
@@ -447,15 +449,15 @@ function renderAnswerInput(item) {
   }
 
   if (item.type === "numeric") {
-    answerArea.innerHTML = numericAnswerInput("Պատասխան");
+    answerArea.innerHTML = numericAnswerInput(uiText("learn.pages.app.renderAnswerInput.054",undefined,learningPagesTextHy));
     return;
   }
 
   if (item.type === "quantity") {
     answerArea.innerHTML = `
       <div class="quantity-row">
-        ${numericAnswerInput("Թվային արժեք")}
-        <label>Միավոր<input id="unitAnswer" autocomplete="off" placeholder="Մուտքագրեք միավորը"></label>
+        ${numericAnswerInput(uiText("learn.pages.app.renderAnswerInput.057",undefined,learningPagesTextHy))}
+        <label>${escapeHtml(uiText("learn.pages.app.renderAnswerInput.055",undefined,learningPagesTextHy))}<input id="unitAnswer" autocomplete="off" placeholder="${escapeHtml(uiText("learn.pages.app.renderAnswerInput.056",undefined,learningPagesTextHy))}"></label>
       </div>`;
   }
 }
@@ -495,7 +497,7 @@ async function submitAnswer(event) {
   const response = collectResponse();
   if (!response) {
     $("feedback").className = "feedback bad";
-    $("feedback").textContent = "Նախ ընտրեք կամ մուտքագրեք պատասխան։";
+    $("feedback").textContent = uiText("learn.pages.app.submitAnswer.058",undefined,learningPagesTextHy);
     return;
   }
 
@@ -540,7 +542,7 @@ async function submitAnswer(event) {
 
     const nextBtn = $("nextBtn");
     nextBtn.disabled = false;
-    nextBtn.textContent = data.session?.status === "completed" ? "Ավարտել սեսիան" : "Հաջորդ հարց";
+    nextBtn.textContent = data.session?.status === "completed" ? uiText("learn.pages.practice.submitAnswer.042",undefined,learningPagesTextHy) : uiText("learn.pages.app.renderQuestion.051",undefined,learningPagesTextHy);
     nextBtn.dataset.action = "next";
 
     const correct = Boolean(data.grading?.correct);
@@ -551,14 +553,14 @@ async function submitAnswer(event) {
     feedback.className = `feedback ${correct ? "good" : "bad"}`;
 
     if (correct && usedHelp) {
-      feedback.innerHTML = `<strong>Ճիշտ է՝ օգնությամբ։</strong><div>${escapeHtml(remediation || "Հմտությունը հետագայում պետք է հաստատվի նաև ինքնուրույն պատասխանով։")}</div>`;
-      $("nextExplanation").textContent = "Հաջորդ հարցերը կօգնեն ստուգել՝ կարողանո՞ւմ եք նույն գաղափարը կիրառել նաև առանց օգնության։";
+      feedback.innerHTML = `<strong>${escapeHtml(uiText("learn.pages.practice.submitAnswer.043",undefined,learningPagesTextHy))}</strong><div>${escapeHtml(remediation || uiText("learn.pages.practice.submitAnswer.044",undefined,learningPagesTextHy))}</div>`;
+      $("nextExplanation").textContent = uiText("learn.pages.practice.submitAnswer.045",undefined,learningPagesTextHy);
     } else if (correct) {
-      feedback.innerHTML = `<strong>Ճիշտ է։</strong><div>${escapeHtml(remediation || "Այս պատասխանը գրանցվել է որպես ինքնուրույն դրական ապացույց։")}</div>`;
-      $("nextExplanation").textContent = "Համակարգը կընտրի հաջորդ հարցը՝ հաշվի առնելով այս ինքնուրույն պատասխանը։";
+      feedback.innerHTML = `<strong>${escapeHtml(uiText("learn.pages.app.submitAnswer.062",undefined,learningPagesTextHy))}</strong><div>${escapeHtml(remediation || uiText("learn.pages.practice.submitAnswer.046",undefined,learningPagesTextHy))}</div>`;
+      $("nextExplanation").textContent = uiText("learn.pages.practice.submitAnswer.047",undefined,learningPagesTextHy);
     } else {
-      feedback.innerHTML = `<strong>Դեռ ոչ։</strong><div>${escapeHtml(remediation || "Կարող եք բացել օգնությունը կամ անցնել հաջորդ հարմարեցված հարցին։")}</div>`;
-      $("nextExplanation").textContent = "Կարող եք նախ բացել սխալի բացատրությունը, ապա շարունակել հաջորդ հարմարեցված հարցին։";
+      feedback.innerHTML = `<strong>${escapeHtml(uiText("learn.pages.practice.submitAnswer.048",undefined,learningPagesTextHy))}</strong><div>${escapeHtml(remediation || uiText("learn.pages.practice.submitAnswer.049",undefined,learningPagesTextHy))}</div>`;
+      $("nextExplanation").textContent = uiText("learn.pages.practice.submitAnswer.050",undefined,learningPagesTextHy);
     }
 
     updateMastery(data.mastery, data.recommendation);
@@ -587,13 +589,13 @@ async function submitAnswer(event) {
 function updateMastery(mastery, recommendation) {
   if (!mastery) return;
   const pct = Math.max(0, Math.min(100, Math.round(Number(mastery.score) * 100)));
-  $("masteryText").textContent = `${pct}% · ${mastery.evidenceCount} պատասխան`;
+  $("masteryText").textContent = uiText("learn.pages.app.updateMastery.066",{pct:`${pct}`,evidenceCount:`${mastery.evidenceCount}`},learningPagesTextHy);
   $("masteryStatus").textContent = statusLabels[mastery.status] ?? mastery.status;
   $("masteryBar").style.width = `${pct}%`;
   $("masteryBar").parentElement?.setAttribute("aria-valuenow", String(pct));
   $("recommendation").textContent = recommendationLabels[recommendation?.action]
     ?? recommendation?.reason
-    ?? "Այս ցուցանիշը ուսուցման ընթացիկ ապացույցն է, ոչ վերջնական հաստատում։";
+    ?? uiText("learn.pages.practice.updateMastery.051",undefined,learningPagesTextHy);
 }
 
 function renderCompletion(data) {
@@ -609,60 +611,60 @@ function renderCompletion(data) {
   const percent = Number(summary.percent ?? (answered ? Math.round((correct / answered) * 100) : 0));
   const reason = summary.reason ?? data.session?.metadata?.completionReason ?? "completed";
 
-  $("completionAnswered").textContent = `${answered} հարց`;
+  $("completionAnswered").textContent = uiText("learn.pages.practice.renderCompletion.052",{answered:`${answered}`},learningPagesTextHy);
   $("completionCorrect").textContent = String(correct);
   $("completionPercent").textContent = `${percent}%`;
 
   if (isChapterReview) {
     const required = requiredChapterReview();
-    $("completionTitle").textContent = required ? "Պահանջվող Գլխի կրկնությունն ավարտված է" : "Լրացուցիչ կրկնությունն ավարտված է";
+    $("completionTitle").textContent = required ? uiText("learn.pages.practice.renderCompletion.053",undefined,learningPagesTextHy) : uiText("learn.pages.practice.renderCompletion.054",undefined,learningPagesTextHy);
     $("completionText").textContent = required
-      ? "Դուք ավարտեցիք այս կրկնությունը։ Յուրացման ստուգման հաջորդ փորձն այժմ հասանելի է։"
-      : "Արդյունքը պահպանվել է որպես Գլխի կրկնության առանձին ապացույց և չի փոխում անցած ստուգարքի արդյունքը։";
+      ? uiText("learn.pages.practice.renderCompletion.055",undefined,learningPagesTextHy)
+      : uiText("learn.pages.practice.renderCompletion.056",undefined,learningPagesTextHy);
     const coverage = data.reviewCoverage;
     $("completionReason").textContent = coverage?.current_cycle_coverage_percent == null
-      ? "Շարունակեք հաջորդ քայլով, երբ պատրաստ լինեք։"
-      : `Գլխի կրկնության ընթացիկ ծածկույթ՝ ${coverage.current_cycle_coverage_percent}% (${coverage.current_cycle_unique_items_seen} / ${coverage.current_cycle_eligible_pool_size})։ Սա կրկնության առաջընթացն է, ոչ յուրացման գնահատական։`;
+      ? uiText("learn.pages.practice.renderCompletion.057",undefined,learningPagesTextHy)
+      : uiText("learn.pages.practice.renderCompletion.058",{current_cycle_coverage_percent:`${coverage.current_cycle_coverage_percent}`,current_cycle_unique_items_seen:`${coverage.current_cycle_unique_items_seen}`,current_cycle_eligible_pool_size:`${coverage.current_cycle_eligible_pool_size}`},learningPagesTextHy);
     const primary = $("completionPrimaryAction");
     primary.href = required ? "./mastery.html" : "./physics-7.html";
-    primary.textContent = required ? "Կրկին անցնել յուրացման ստուգումը" : "Շարունակել";
+    primary.textContent = required ? uiText("learn.pages.app.renderDashboard.023",undefined,learningPagesTextHy) : uiText("learn.pages.practice.renderCompletion.059",undefined,learningPagesTextHy);
     const secondary = $("completionSecondaryAction");
     secondary.href = required ? "./physics-7.html" : "./practice.html?mode=chapter_review";
-    secondary.textContent = required ? "Դիտել արդյունքները" : "Կրկնել ևս մեկ անգամ";
+    secondary.textContent = required ? uiText("learn.pages.app.renderSessionCompletion.075",undefined,learningPagesTextHy) : uiText("learn.pages.practice.renderCompletion.060",undefined,learningPagesTextHy);
     return;
   }
 
   const endedEarly = planned > answered;
   const messages = {
     mastery_reached: {
-      title: "Հմտությունը յուրացված է",
+      title: uiText("learn.pages.practice.renderCompletion.061",undefined,learningPagesTextHy),
       text: endedEarly
-        ? `Դուք բավարար արդյունք ցույց տվեցիք այս հմտության վերաբերյալ, ուստի վարժանքն ավարտվեց նախատեսված առավելագույն ${planned} հարցից շուտ։ Ձեր գիտելիքը հետագայում կրկին կստուգվի ինքնուրույն առաջադրանքներով։`
-        : "Դուք բավարար արդյունք ցույց տվեցիք այս հմտության վերաբերյալ։ Ձեր գիտելիքը հետագայում կրկին կստուգվի ինքնուրույն առաջադրանքներով։",
-      reason: "հմտության յուրացումը հաստատվել է։",
+        ? uiText("learn.pages.practice.renderCompletion.062",{planned:`${planned}`},learningPagesTextHy)
+        : uiText("learn.pages.practice.renderCompletion.063",undefined,learningPagesTextHy),
+      reason: uiText("learn.pages.practice.renderCompletion.064",undefined,learningPagesTextHy),
     },
     independent_recovery: {
-      title: "Հմտությունը կրկին ամրապնդված է",
+      title: uiText("learn.pages.practice.renderCompletion.065",undefined,learningPagesTextHy),
       text: endedEarly
-        ? `Դուք վերջին առաջադրանքներում ինքնուրույն կայուն արդյունք ցույց տվեցիք, ուստի վարժանքն ավարտվեց նախատեսված առավելագույն ${planned} հարցից շուտ։`
-        : "Դուք վերջին առաջադրանքներում ինքնուրույն կայուն արդյունք ցույց տվեցիք։",
-      reason: "ինքնուրույն կայուն արդյունք է գրանցվել։",
+        ? uiText("learn.pages.practice.renderCompletion.066",{planned:`${planned}`},learningPagesTextHy)
+        : uiText("learn.pages.practice.renderCompletion.067",undefined,learningPagesTextHy),
+      reason: uiText("learn.pages.practice.renderCompletion.068",undefined,learningPagesTextHy),
     },
     item_limit_reached: {
-      title: "Վարժանքն ավարտված է",
-      text: `Դուք ավարտեցիք այս վարժանքի համար նախատեսված առավելագույն ${planned} հարցերը։ Հաջորդ քայլը կորոշվի ձեր կուտակված արդյունքների հիման վրա։`,
-      reason: "նախատեսված հարցերի առավելագույն քանակը լրացվել է։",
+      title: uiText("learn.pages.practice.renderCompletion.069",undefined,learningPagesTextHy),
+      text: uiText("learn.pages.practice.renderCompletion.070",{planned:`${planned}`},learningPagesTextHy),
+      reason: uiText("learn.pages.practice.renderCompletion.071",undefined,learningPagesTextHy),
     },
     completed: {
-      title: "Վարժանքն ավարտված է",
-      text: "Արդյունքը պահպանվել է ձեր ընդհանուր առաջընթացում։",
-      reason: "վարժանքն ավարտվել է։",
+      title: uiText("learn.pages.practice.renderCompletion.069",undefined,learningPagesTextHy),
+      text: uiText("learn.pages.practice.renderCompletion.072",undefined,learningPagesTextHy),
+      reason: uiText("learn.pages.practice.renderCompletion.073",undefined,learningPagesTextHy),
     },
   };
   const message = messages[reason] ?? messages.completed;
   $("completionTitle").textContent = message.title;
   $("completionText").textContent = message.text;
-  $("completionReason").textContent = `Ավարտման պատճառ՝ ${message.reason}`;
+  $("completionReason").textContent = uiText("learn.pages.practice.renderCompletion.074",{reason:`${message.reason}`},learningPagesTextHy);
 }
 
 function renderUnitComplete(data) {
@@ -670,12 +672,12 @@ function renderUnitComplete(data) {
   $("practicePanel").classList.add("hidden");
   const panel = $("completionPanel");
   panel.classList.remove("hidden");
-  $("completionTitle").textContent = "Նոր վարժանք պետք չէ";
-  $("completionText").textContent = data.messageHy ?? "Գլուխ I-ի ընթացիկ հմտությունները ամրապնդված են։";
+  $("completionTitle").textContent = uiText("learn.pages.practice.renderUnitComplete.075",undefined,learningPagesTextHy);
+  $("completionText").textContent = data.messageHy ?? uiText("learn.pages.practice.renderUnitComplete.076",undefined,learningPagesTextHy);
   $("completionAnswered").textContent = "—";
   $("completionCorrect").textContent = "—";
   $("completionPercent").textContent = "—";
-  $("completionReason").textContent = "Գլխավոր էջում տեսեք հաջորդ առաջարկվող քայլը կամ յուրացման ստուգման կարգավիճակը։";
+  $("completionReason").textContent = uiText("learn.pages.practice.renderUnitComplete.077",undefined,learningPagesTextHy);
 }
 
 function renderStimulus(stimulus) {
@@ -789,12 +791,12 @@ function renderStack(spec) {
 
 async function initialize() {
   if (isChapterReview) {
-    document.title = "Ֆիզիկա 7 — Գլխի կրկնություն";
-    $("practiceEyebrow").textContent = "ԳԼԽԻ ԿՐԿՆՈՒԹՅՈՒՆ";
-    $("practiceHeading").textContent = "Ֆիզիկա 7 · Գլուխ I";
-    $("practiceNoticeTitle").textContent = "Գլխի կրկնություն";
-    $("practiceNoticeText").textContent = "12 հարց ամբողջ գլխից · ուշադրություն պահանջող հմտությունները կարող են հանդիպել ավելի հաճախ · հուշումները հասանելի են։";
-    $("sessionMode").textContent = "Գլխի կրկնություն";
+    document.title = uiText("learn.pages.practice.initialize.078",undefined,learningPagesTextHy);
+    $("practiceEyebrow").textContent = uiText("learn.pages.practice.initialize.079",undefined,learningPagesTextHy);
+    $("practiceHeading").textContent = uiText("learn.pages.practice.initialize.080",undefined,learningPagesTextHy);
+    $("practiceNoticeTitle").textContent = uiText("learn.pages.practice.renderQuestion.040",undefined,learningPagesTextHy);
+    $("practiceNoticeText").textContent = uiText("learn.pages.practice.initialize.081",undefined,learningPagesTextHy);
+    $("sessionMode").textContent = uiText("learn.pages.practice.renderQuestion.040",undefined,learningPagesTextHy);
     $("masteryCard").classList.add("hidden");
   }
   const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
@@ -825,16 +827,16 @@ async function initialize() {
   ]);
 
   if (dashError) {
-    showGate("Չհաջողվեց բեռնել ուսուցման վիճակը", dashError.message, [
-      { href: "./index.html", label: "Վերադառնալ Գլխավոր", primary: true },
+    showGate(uiText("learn.pages.practice.initialize.082",undefined,learningPagesTextHy), dashError.message, [
+      { href: "./index.html", label: uiText("learn.pages.practice.blockForActiveNonPractice.021",undefined,learningPagesTextHy), primary: true },
     ]);
     return;
   }
 
   dashboard = dash;
   masteryCheckStatus = checkError ? lifecycle ?? null : { ...check, ...(lifecycle ?? {}) };
-  if (checkError) dispatchStatus("Յուրացման ստուգման վիճակը ժամանակավորապես չբեռնվեց։", true);
-  else if (lifecycleError) dispatchStatus("Յուրացման փորձերի վիճակը ժամանակավորապես չբեռնվեց։", true);
+  if (checkError) dispatchStatus(uiText("learn.pages.practice.initialize.083",undefined,learningPagesTextHy), true);
+  else if (lifecycleError) dispatchStatus(uiText("learn.pages.practice.initialize.084",undefined,learningPagesTextHy), true);
   await startOrResumePractice();
 }
 

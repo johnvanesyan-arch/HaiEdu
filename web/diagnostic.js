@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {learningPagesTextHy} from './learning-pages-copy.hy.mjs';
 import {rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml} from './text-safety.mjs';
 import {invokeLearnerFunction,createAnswerRequest,showAnswerRecovery,clearAnswerRecovery,numericAnswerInput} from './answer-response-recovery.mjs';
@@ -16,10 +18,10 @@ let startedAt = null;
 let dashboard = null;
 
 const bandLabels = {
-  strong: "Ուժեղ",
-  developing: "Զարգացող",
-  needs_support: "Աջակցություն է պետք",
-  not_assessed: "Չի գնահատվել",
+  strong: uiText("learn.pages.app._top_.009",undefined,learningPagesTextHy),
+  developing: uiText("learn.pages.app._top_.007",undefined,learningPagesTextHy),
+  needs_support: uiText("learn.pages.app._top_.006",undefined,learningPagesTextHy),
+  not_assessed: uiText("learn.pages.app._top_.010",undefined,learningPagesTextHy),
 };
 
 const bandTones = {
@@ -56,28 +58,28 @@ async function prepare() {
 
     if (data.activeSession?.mode === "diagnostic") {
       currentSession = data.activeSession;
-      $("stateTitle").textContent = "Շարունակեք չավարտված ախտորոշիչը";
-      $("stateText").textContent = `${data.activeSession.answered}/${data.activeSession.planned} հարց արդեն պատասխանված է։`;
-      $("startBtn").textContent = "Շարունակել ախտորոշիչը";
+      $("stateTitle").textContent = uiText("learn.pages.diagnostic.prepare.001",undefined,learningPagesTextHy);
+      $("stateText").textContent = uiText("learn.pages.diagnostic.prepare.002",{answered:`${data.activeSession.answered}`,planned:`${data.activeSession.planned}`},learningPagesTextHy);
+      $("startBtn").textContent = uiText("learn.pages.app.renderDashboard.027",undefined,learningPagesTextHy);
       $("startBtn").classList.remove("hidden");
       return;
     }
 
     if (data.activeSession && !["practice", "chapter_review"].includes(data.activeSession.mode)) {
-      $("stateTitle").textContent = "Նախ ավարտեք ընթացիկ սեսիան";
-      $("stateText").textContent = "Նոր ախտորոշիչը չի սկսվի, որպեսզի ընթացիկ ուսուցման սեսիան չփոխարինվի։";
+      $("stateTitle").textContent = uiText("learn.pages.diagnostic.prepare.003",undefined,learningPagesTextHy);
+      $("stateText").textContent = uiText("learn.pages.diagnostic.prepare.004",undefined,learningPagesTextHy);
       $("blockingLink").href = routeForActive(data.activeSession);
       $("blockingLink").classList.remove("hidden");
       return;
     }
 
 
-    $("stateTitle").textContent = "Պատրաստ եք Գլուխ I-ի ախտորոշիչին";
-    $("stateText").textContent = "Ախտորոշիչն ունի 20 հարց և կատարվում է մեկ անգամ։ Փորձեք պատասխանել, նույնիսկ եթե դեռ չեք սովորել նյութը։ Սա անցնել/չանցնել ստուգում չէ․ այն ցույց է տալիս ձեր մեկնարկային գիտելիքները։";
-    $("startBtn").textContent = "Սկսել ախտորոշիչը";
+    $("stateTitle").textContent = uiText("learn.pages.diagnostic.prepare.005",undefined,learningPagesTextHy);
+    $("stateText").textContent = uiText("learn.pages.diagnostic.prepare.006",undefined,learningPagesTextHy);
+    $("startBtn").textContent = uiText("learn.pages.app.renderDashboard.035",undefined,learningPagesTextHy);
     $("startBtn").classList.remove("hidden");
   } catch (err) {
-    $("stateTitle").textContent = "Չհաջողվեց պատրաստել ախտորոշիչը";
+    $("stateTitle").textContent = uiText("learn.pages.diagnostic.prepare.007",undefined,learningPagesTextHy);
     $("stateText").textContent = (rateLimitMessage(err) ?? (err?.message ?? String(err)));
   }
 }
@@ -85,7 +87,7 @@ async function prepare() {
 async function startDiagnostic() {
   if (currentSession?.id) return openQuestionPanel();
   $("startBtn").disabled = true;
-  $("stateText").textContent = "Ախտորոշիչը կազմվում է…";
+  $("stateText").textContent = uiText("learn.pages.diagnostic.startDiagnostic.008",undefined,learningPagesTextHy);
 
   const latest = await loadDashboard();
   if (latest.latestDiagnostic) {
@@ -94,8 +96,8 @@ async function startDiagnostic() {
   }
   if (latest.activeSession && !["diagnostic", "practice", "chapter_review"].includes(latest.activeSession.mode)) {
     $("startBtn").disabled = false;
-    $("stateTitle").textContent = "Նախ ավարտեք ընթացիկ սեսիան";
-    $("stateText").textContent = "Ընթացիկ սեսիան չի փոխարինվել։";
+    $("stateTitle").textContent = uiText("learn.pages.diagnostic.prepare.003",undefined,learningPagesTextHy);
+    $("stateText").textContent = uiText("learn.pages.diagnostic.startDiagnostic.009",undefined,learningPagesTextHy);
     $("blockingLink").href = routeForActive(latest.activeSession);
     $("blockingLink").classList.remove("hidden");
     return;
@@ -105,7 +107,7 @@ async function startDiagnostic() {
   $("startBtn").disabled = false;
   if (data?.diagnosticCompleted) return showFreshResults();
   if (error || !data?.session) {
-    $("stateText").textContent = (rateLimitMessage(error) ?? (error?.message ?? data?.messageHy ?? "Չհաջողվեց սկսել ախտորոշիչը։"));
+    $("stateText").textContent = (rateLimitMessage(error) ?? (error?.message ?? data?.messageHy ?? uiText("learn.pages.diagnostic.startDiagnostic.010",undefined,learningPagesTextHy)));
     return;
   }
 
@@ -125,7 +127,7 @@ async function loadItem() {
   const focusSessionId = currentSession.id, next = $("nextBtn");
   const focusHandoff = captureFocusHandoff(next.parentElement, {from: document.activeElement === next ? next : null});
   try {
-    $("prompt").textContent = "Հարցը բեռնվում է…";
+    $("prompt").textContent = uiText("learn.pages.app.loadSessionItem.047",undefined,learningPagesTextHy);
     $("answerArea").innerHTML = "";
     $("feedback").className = "feedback hidden";
     $("feedback").innerHTML = "";
@@ -134,10 +136,10 @@ async function loadItem() {
 
     const { data, error } = await invokeLearnerFunction(supabase,"get-session-item", { body: { sessionId: currentSession.id } });
     if (error) {
-      $("prompt").textContent = "Չհաջողվեց բեռնել հարցը։";
+      $("prompt").textContent = uiText("learn.pages.app.loadSessionItem.048",undefined,learningPagesTextHy);
       $("feedback").className = "feedback bad";
       $("feedback").textContent = (rateLimitMessage(error) ?? (error.message));
-      $("nextBtn").textContent = "Կրկին փորձել";
+      $("nextBtn").textContent = uiText("learn.pages.practice.loadSessionItem.038",undefined,learningPagesTextHy);
       $("nextBtn").classList.remove("hidden");
       if (currentSession?.id === focusSessionId) focusHandoff.move($("nextBtn"));
       return;
@@ -187,15 +189,15 @@ function renderAnswer(item) {
     return;
   }
   if (item.type === "true_false") {
-    area.innerHTML = `<label class="option"><input type="radio" name="answer" value="true" required><span>Ճիշտ է</span></label><label class="option"><input type="radio" name="answer" value="false" required><span>Սխալ է</span></label>`;
+    area.innerHTML = `<label class="option"><input type="radio" name="answer" value="true" required><span>${escapeHtml(uiText("learn.pages.app.renderAnswerInput.052",undefined,learningPagesTextHy))}</span></label><label class="option"><input type="radio" name="answer" value="false" required><span>${escapeHtml(uiText("learn.pages.app.renderAnswerInput.053",undefined,learningPagesTextHy))}</span></label>`;
     return;
   }
   if (item.type === "numeric") {
-    area.innerHTML = numericAnswerInput("Պատասխան");
+    area.innerHTML = numericAnswerInput(uiText("learn.pages.app.renderAnswerInput.054",undefined,learningPagesTextHy));
     return;
   }
   if (item.type === "quantity") {
-    area.innerHTML = `<div class="quantity-row">${numericAnswerInput("Թվային արժեք")}<label>Միավոր<input id="unitAnswer" autocomplete="off" placeholder="Մուտքագրեք միավորը"></label></div>`;
+    area.innerHTML = `<div class="quantity-row">${numericAnswerInput(uiText("learn.pages.app.renderAnswerInput.057",undefined,learningPagesTextHy))}<label>${escapeHtml(uiText("learn.pages.app.renderAnswerInput.055",undefined,learningPagesTextHy))}<input id="unitAnswer" autocomplete="off" placeholder="${escapeHtml(uiText("learn.pages.app.renderAnswerInput.056",undefined,learningPagesTextHy))}"></label></div>`;
   }
 }
 
@@ -224,7 +226,7 @@ async function submit(event) {
   const response = collectResponse();
   if (!response) {
     $("feedback").className = "feedback bad";
-    $("feedback").textContent = "Նախ ընտրեք կամ մուտքագրեք պատասխանը։";
+    $("feedback").textContent = uiText("learn.pages.diagnostic.submit.011",undefined,learningPagesTextHy);
     return;
   }
 
@@ -265,8 +267,8 @@ async function submit(event) {
     $("progressBar").style.width = `${progress}%`;
     $("progressBar").parentElement?.setAttribute("aria-valuenow", String(Math.round(progress)));
     $("feedback").className = "feedback neutral";
-    $("feedback").innerHTML = "<strong>Պատասխանն ընդունվեց։</strong><div>Այս փուլում ճիշտ/սխալ արդյունքը չի բացահայտվում։</div>";
-    $("nextBtn").textContent = data.session?.status === "completed" ? "Տեսնել արդյունքները" : "Հաջորդ հարց";
+    $("feedback").innerHTML = `<strong>${escapeHtml(uiText("learn.pages.app.submitAnswer.060",undefined,learningPagesTextHy))}</strong><div>${escapeHtml(uiText("learn.pages.diagnostic.submit.012",undefined,learningPagesTextHy))}</div>`;
+    $("nextBtn").textContent = data.session?.status === "completed" ? uiText("learn.pages.diagnostic.submit.013",undefined,learningPagesTextHy) : uiText("learn.pages.app.renderQuestion.051",undefined,learningPagesTextHy);
     $("nextBtn").classList.remove("hidden");
     focusHandoff.move($("nextBtn"));
   } finally {
@@ -295,8 +297,8 @@ function renderResults(data, fresh) {
   $("resultPanel").classList.remove("hidden");
   $("resultScore").textContent = `${latest.correct}/${latest.answered} · ${latest.percent}%`;
   $("resultText").textContent = fresh
-    ? "Ախտորոշիչն ավարտված է։ Ստորև երևում են Գլուխ I-ի 10 հմտությունների արդյունքները։"
-    : "Սա Գլուխ I-ի ձեր սկզբնական ախտորոշիչն է։ Այն կատարվում է մեկ անգամ և պահպանվում է որպես ելակետ։";
+    ? uiText("learn.pages.diagnostic.renderResults.014",undefined,learningPagesTextHy)
+    : uiText("learn.pages.diagnostic.renderResults.015",undefined,learningPagesTextHy);
 
   $("resultSkills").innerHTML = (data.skills ?? []).map((skill) => {
     const diag = skill.diagnostic ?? { band: "not_assessed", correct: 0, total: 0 };
@@ -305,7 +307,7 @@ function renderResults(data, fresh) {
         <div><div class="skill-code">${escapeHtml(skill.code)}</div><div class="skill-title">${escapeHtml(skill.nameHy)}</div></div>
         <span class="status-badge ${bandTones[diag.band] ?? "neutral"}">${escapeHtml(bandLabels[diag.band] ?? diag.band)}</span>
       </div>
-      <p class="subtle small">Ախտորոշիչ՝ ${diag.total ? `${diag.correct}/${diag.total}` : "—"}</p>
+      <p class="subtle small">${escapeHtml(uiText("learn.pages.app.renderSkillMap.041",undefined,learningPagesTextHy))} ${diag.total ? `${diag.correct}/${diag.total}` : "—"}</p>
     </article>`;
   }).join("");
 
@@ -320,10 +322,10 @@ function renderResults(data, fresh) {
   }
   if (data.recommendation?.action === "practice_skill" && data.recommendation.skill?.id) {
     action.href = `./practice.html?skill=${encodeURIComponent(data.recommendation.skill.id)}`;
-    action.textContent = `Սկսել ${data.recommendation.skill.code} վարժանքը`;
+    action.textContent = uiText("learn.pages.diagnostic.renderResults.016",{code:`${data.recommendation.skill.code}`},learningPagesTextHy);
   } else {
     action.href = "./physics-7.html";
-    action.textContent = "Տեսնել Ֆիզիկա 7 հմտությունները";
+    action.textContent = uiText("learn.pages.diagnostic.renderResults.017",undefined,learningPagesTextHy);
   }
 }
 

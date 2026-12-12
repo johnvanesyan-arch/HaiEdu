@@ -1,0 +1,195 @@
+{
+  "baseline": {
+    "backendSupabaseFilesExact": 406,
+    "canonicalFilesExact": 16,
+    "currentEnvironmentPaths": 4313,
+    "declaredExistingPathDeltas": 34,
+    "manifestSha256": "98ba4b42493f501fd2d4b0e64160f1e6c92b519b0ed6add7b2f1d7b5f76e778b",
+    "missingPaths": 0,
+    "older5647EnvironmentPersistenceClaimed": false,
+    "postpublicationByteExactPaths": 4273,
+    "prepublicationByteExactPaths": 4279,
+    "priorReportEvidenceExact": 114,
+    "summaryBaselineBytesReconstructed": true,
+    "summaryInsertionsOnly": 6
+  },
+  "behavior": {
+    "applicationRuntimePrivateSdkFieldsOrNodeModulesEdits": false,
+    "capturedRequestIdentityAndJwt": true,
+    "failedLogoutRetainedSessionRecoveredByGuardedReadonlyBootstrap": true,
+    "initialProfileAndAalGuards": true,
+    "isolatedMfaClientAndGuardedPrimaryHandoff": true,
+    "logoutCapturesExpectedSessionBeforeSecretWipe": true,
+    "newPublicationHelper": 1,
+    "publicInitializationAndFactoryCleanupVerified": true,
+    "runtimeOldModulesModified": 6,
+    "samePinnedPatchInStandaloneAndCompiledBuilds": true,
+    "testTimingInstrumentation": "Test-only timing instrumentation delegates the original notifier; production callers use public SDK interfaces.",
+    "uiEpochSecretClearOnePendingAndFreshSessionRead": true
+  },
+  "build": {
+    "all143OldAssetFilesAndOldReleaseExact": true,
+    "assets": 143,
+    "id": "573250fdc4aaee803b78aea46dc8fc6ac705b0cc808530b609b399bb27a4acf4",
+    "inputGraphChange": "18 Auth package compiled-module inputs replaced by 18 package TypeScript inputs; pinned patch and publication helper added. No package-file mutation.",
+    "inputs": 263,
+    "manifestSha256": "92b540ab33d5884e5461112f2e003c6c5c1f110ababec36e5eff017c8ea47f50",
+    "oldAssetsAlsoCurrent": 99,
+    "pages": 30,
+    "teacherBundlesExact": true
+  },
+  "constraints": {
+    "commitPushDeploySettingsChange": false,
+    "githubActionsTriggered": false,
+    "humanReview": "deferred",
+    "localOnly": true,
+    "newArmenianProseLayoutAssessmentApiSqlChanges": false,
+    "ownerUsabilityAcceptance": "not given",
+    "productionAccess": false,
+    "productionQa": "paused",
+    "providersRunForThisSlice": false
+  },
+  "finalSourceDocumentManifest": {
+    "label": "evidence/final-source-and-document-manifest.json",
+    "ledgerExcludedFromSelfHash": true,
+    "paths": 20,
+    "sha256": "e43d023e973a8fd88b84b14500cb4c01c43dc68dbb8be13f223f94f2bbdae223"
+  },
+  "historicalReuseException": {
+    "currentLocaleCasesReran": 9,
+    "earlierReusedLocaleCases": 9,
+    "onlyExtractedFunctionsExact": [
+      "setMessage",
+      "friendlyError",
+      "invoke"
+    ],
+    "proofSha256": "e9ca577ac0011874979c79913717d026e3efe40711ce4fb1b20b66f8c5f51997",
+    "source": "web/admin.js",
+    "wholeOldAdminFileQualificationTransferred": false
+  },
+  "kind": "mfa-account-isolation-source-evidence-ledger",
+  "limits": [
+    "Default persistent browser storage and WebLocks are required; unsupported coordination/custom storage/userStorage/memory fail closed before MFA mutations.",
+    "Cross-tab qualification covers cooperating current clients, not old open SDK clients or arbitrary direct shared-SDK MFA methods.",
+    "Original-account remote requests already in flight may finish; no remote rollback or automatic compensation.",
+    "No broad admin business-mutation audit, global Auth/all-browser certification, hosted/provider/CI/release/full-Sprint-18 or human usability acceptance."
+  ],
+  "privateEvidenceReferences": {
+    "actualSdkFinal": {
+      "label": "client/sdk/result-logout-final.json",
+      "sha256": "acb801a733893ae3cfd11413170be3ff5eeb95f66421862d9f3988929bb89b9e"
+    },
+    "adminStream": {
+      "label": "client/admin/logout-execution-summary.json",
+      "sha256": "a80c8ab2cc2f7e80db4a37a43a1eed16248f26443e6a0a437de97726f375007d"
+    },
+    "backendPriorEvidenceReuse": {
+      "label": "evidence/backend-evidence-reuse.json",
+      "sha256": "1f13ef627e54c2d049109795f93c38e15020db26a6712a49489761db4ace148f"
+    },
+    "baseline": {
+      "label": "evidence/baseline-manifest.json",
+      "sha256": "98ba4b42493f501fd2d4b0e64160f1e6c92b519b0ed6add7b2f1d7b5f76e778b"
+    },
+    "conservation": {
+      "label": "evidence/conservation-logout-final.json",
+      "sha256": "c947d595b0912bb088fbedb962203ee9ae4464d41e2312f1d0e2a3dad09e9732"
+    },
+    "earlierRootExecution": {
+      "label": "evidence/root-final-execution.json",
+      "sha256": "e40ad1221a201ed8078326a718cc882daefbb91d0cbc3e14fabca940522ab905"
+    },
+    "historicalLimitedLocaleProbeReuse": {
+      "label": "evidence/admin-localization-probe-reuse.json",
+      "sha256": "e9ca577ac0011874979c79913717d026e3efe40711ce4fb1b20b66f8c5f51997"
+    },
+    "independentEarlierExecutionReview": {
+      "label": "evidence/final-execution-review.json",
+      "sha256": "57b5ccd88522dfdc2038c3098ba7a3921c57af6b8c651fc553466059ffce65b0"
+    },
+    "independentEarlierSourceReview": {
+      "label": "evidence/independent-final-source-review.json",
+      "sha256": "c1b0effbda33746c46d6b434abdd860a73d1ea9c51dd34d5c1b167010ab95c90"
+    },
+    "logoutSourceSupplement": {
+      "label": "evidence/logout-recovery-source-review.json",
+      "sha256": "cb3e9d9a33d5d59023a37644e3cd462f65fbc69ad736fc189148b11aad14b078"
+    },
+    "otherConsumerStream": {
+      "label": "client/other-consumers/all-consumers-final-freeze.json",
+      "sha256": "7613c932f3c2da654e4f092b9dabb813d5168b5b7ed9c584a6c62fcf3de3aeb5"
+    },
+    "rootFinalExecution": {
+      "label": "evidence/root-final-execution-logout-final.json",
+      "sha256": "966ce91ccddb242933844f3f89893443f22fd19e64ebf709fc60c6f94bccb03a"
+    },
+    "sdkFinalPins": {
+      "label": "client/sdk-attempt-4-source-pins.json",
+      "sha256": "c38fa3c138af24e8795cb27140e7468fc36ee31867e360fed55fab6b8ecb6ee9"
+    },
+    "workflowPathInsertions": {
+      "label": "evidence/qa-path-insertions.json",
+      "sha256": "d86824c92b6380431179a31c8e3c20ef3efa7c567017a2f611a0a6f0cbabd2a4"
+    }
+  },
+  "recordDate": "2026-12-12",
+  "reviewBoundary": "Earlier source/execution audits are immutable historical stages. The narrow logout source supplement plus final root-v2 execution and conservation qualify current changes; all exclude new publication documents. Root postpublication readback follows separately.",
+  "schemaVersion": 1,
+  "scope": "Current application MFA callers and guarded session publication; controlled local browser/HTTP evidence only.",
+  "selectedCurrentSourcePins": {
+    "scripts/build-browser-sdk.mjs": "369f23839edfc3dcd0abff034cf9ec19b390974a619fbb252f27e125967df5ec",
+    "scripts/build-web-assets.mjs": "591a2f652284d266ca0671ed432e55451c6dc8b91493824cf101dcc8aa920342",
+    "scripts/patch-browser-auth.mjs": "ad18b033de4b0b7283045ab21523ddb288c9ee72465370785e08749910b00aa4",
+    "tests/browser-auth-patch.test.mjs": "d5a233b1848462cfbef31df89bf5b38e4790011b00d36f01256a531b43339dc4",
+    "tests/web-build.test.mjs": "dfb004fe9d6ac97d504ee50255baea24823d6ff7e430080183568481ebf05abe",
+    "web/admin-security.js": "5bd075c286768c9db167f1b72622e655a2854a5ec17aa1699f3eef2b8f0f0364",
+    "web/admin.js": "e16a750ea892de53d926dc4586453a6d363e32cefd79c2d3b626c37bbdb47111",
+    "web/auth-session-publication.mjs": "f1fa6d8c71df7e335740f8f465df3a6c3249edf9f2ace616a10e75fcb290815b",
+    "web/content-guides.js": "eaa56938305ef9a5fab50414b3fb0afe469b55ff13eb4cc657c2f5a90f949e37",
+    "web/content-material-mfa.mjs": "96e829ae055bbe99ed7c47587e26d9c3757c34ea848e85ad8a2191345acc8a40",
+    "web/content-misconceptions.js": "a5ce2db2e1ad2f1f742f568a8103078184237c5c0d1d49f294a24204ab347251",
+    "web/supabase-browser.bundle.mjs": "3909e09e09219114bc0517c38383272304c9095fd55fa51f518651694d165d21",
+    "web/supabase-browser.mjs": "7dec9664add0bd6edda92d5635dcf1c56736edad49baed850ec3678e9d65cd1f"
+  },
+  "status": "qualified locally; not deployed",
+  "verification": {
+    "actualSdk": {
+      "compiledRepeatedVariants": 3,
+      "compiledVariantsAddUniqueCases": 0,
+      "controlledHttpNotHostedAuth": true,
+      "standaloneCases": 18
+    },
+    "allChecksPassed": true,
+    "broadNative": {
+      "allPassed": true,
+      "compiledFresh": 36,
+      "distinctCases": 130,
+      "fresh130Claimed": false,
+      "freshCases": 73,
+      "logoutFresh": 37,
+      "reuseInputCount": 14,
+      "reusedExactBoundaryCases": 57,
+      "sharedAuthSdkReporterReused": 57
+    },
+    "buildStaticChecks": 9,
+    "currentDomNodeCases": 5,
+    "currentHandlerNativeCases": 12,
+    "currentLocaleCases": 9,
+    "earlierAttemptsAndOldNegativeKeptSeparate": true,
+    "logoutBeforeCounterexamples": 2,
+    "nodeFullGlob": {
+      "command": "node --test --test-concurrency=4 tests/*.test.mjs",
+      "fail": 0,
+      "logSha256": "efec886b50c39bd5a46b66dd52d842cb0d0ec4a015789c63fd2ede7c0f960dd4",
+      "pass": 2202,
+      "tests": 2202
+    },
+    "streamCountsNotAddedIntoNewGrandTotal": true
+  },
+  "workflowRouting": {
+    "dependencyPathInsertions": 22,
+    "eventsBranchesJobsPauseSettingsOtherwiseExact": true,
+    "githubActionsTriggered": false,
+    "workflowFiles": 11
+  }
+}

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import {uiText} from '../web/interface-locale.mjs';
 
 const read = (path) => readFileSync(path, "utf8");
 const migration = read("supabase/migrations/20260930120000_sprint_15a_remediation_authoring_foundation.sql");
@@ -82,15 +83,18 @@ test("dedicated Armenian authoring workspace exposes required filters and lifecy
   assert.match(ui, /submit_review/);
   assert.match(ui, /publish/);
   assert.match(ui, /archive/);
-  assert.match(ui, /challengeAndVerify/);
-  assert.match(ui, /mfa\.enroll/);
+  assert.match(ui, /createAccountMfaScope/);
+  assert.match(ui, /scope\.verify/);
+  assert.match(ui, /scope\.enroll/);
+  assert.doesNotMatch(ui, /supabase\.auth\.mfa\.challengeAndVerify/);
   assert.match(ui, /replaceChildren/);
   assert.doesNotMatch(ui, /\bprompt\s*\(/);
   assert.match(ui, /historyVersionA/);
   assert.match(ui, /historyVersionB/);
   assert.match(endpoint, /content_snapshot, reference_metadata/);
   assert.match(endpoint, /\.range\(offset, offset \+ pageSize - 1\)/);
-  assert.match(nav, /Օգնության ուղեցույցներ/);
+  assert.match(nav, /uiText\('nav\.helpGuides'\)/);
+  assert.equal(uiText('nav.helpGuides'),'Օգնության ուղեցույցներ');
 });
 
 test("reviewer guide editor uses a focused state-driven workspace", () => {

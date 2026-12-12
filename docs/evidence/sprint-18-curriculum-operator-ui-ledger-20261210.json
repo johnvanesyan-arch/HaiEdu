@@ -1,0 +1,858 @@
+{
+  "schemaVersion": 1,
+  "kind": "local-curriculum-transition-operator-ui-source-evidence-ledger",
+  "recordedAt": "2026-12-10T12:37:07.019270+00:00",
+  "baseCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "branch": "codex/sprint-18-local-recovery-20261207",
+  "unpublished": true,
+  "productionTouched": false,
+  "hostedTargetTouched": false,
+  "githubActionsTriggered": false,
+  "productionQaDispatched": false,
+  "humanReview": "deferred",
+  "ownerUsabilityAcceptance": "not given",
+  "approvedDesign": {
+    "authorization": "User explicitly approved all three UI items; exact instruction is quoted in the dated report.",
+    "quote": "Approve all three items. Go ahead and build the operator UI. Keep everything local, reuse existing evidence, and don\u2019t trigger GitHub Actions. Keep production QA paused and human review deferred.",
+    "items": [
+      "MFA-protected admin/content-admin page that loads a prepared change plan.",
+      "Scope/mapping review and preview blockers.",
+      "Explicit apply, durable receipt and exact original-request recovery."
+    ],
+    "source": "docs/sprint-18-curriculum-operator-ui-20261210.md",
+    "authScope": "Already-verified MFA gate/recheck only; no new inline Auth enrollment/challenge protocol or session mutation.",
+    "ownerUsabilityAcceptance": "not given"
+  },
+  "initialRenderAudit": {
+    "kind": "Real previous-page source rendered in isolated Chromium with explicit synthetic Auth/dashboard/MFA transport",
+    "cases": 12,
+    "pages": [
+      "admin",
+      "content",
+      "content-curriculum"
+    ],
+    "widths": [
+      1365,
+      390
+    ],
+    "computedTextAndLineHeightScales": [
+      1,
+      2
+    ],
+    "pageExceptions": 0,
+    "externalOrBlockedRequests": 0,
+    "preexistingDocumentOverflow": [
+      {
+        "page": "admin",
+        "width": 390,
+        "textScale": 2,
+        "scrollWidth": 677
+      }
+    ],
+    "visualInspection": "Four representative screenshots inspected as recorded by the original audit; not owner usability acceptance.",
+    "artifacts": {
+      "audit/admin-1365-text100.png": "9282e7af629f62543a259515ad2891bbd89f98886d9671c1d4cd0209619aae7a",
+      "audit/admin-1365-text200.png": "3271083df0c1d79162ce38e4c4c67ccee4f0e26edded73d0fdee84cc624b60a8",
+      "audit/admin-390-text100.png": "24801ec721fb2082bf40962f9b5fd540b0e315b7632ca942cc3b9745eaeac271",
+      "audit/admin-390-text200.png": "52b41bb483884b5f2ea6da03d24089fc452d0bfea89a505a7d9abb6a7cb2480a",
+      "audit/audit.log": "f48a2c010c5632a46d24a51ad5e86ad8785dd0a6415a25b91b0ace11add68355",
+      "audit/audit.mjs": "cb5a57e987e30e1deee1c641f5c65df55923799a0de8f968fc44e8ac68bd448b",
+      "audit/content-1365-text100.png": "015824ca40418355e7082ae859fba5c17ed0f2750bf2e2b4e1f17b82942dec04",
+      "audit/content-1365-text200.png": "8a9d031d2b0111199de5c810859cd01d4e5184aa7b995f8b619403a654a99ded",
+      "audit/content-390-text100.png": "21ec730c8cf571e33fe204fd6f43500750b5c0ed808aa4bdd099794d3d292347",
+      "audit/content-390-text200.png": "1dae37770ed5a9448b53619291aea406375058061cb45404cb4a08830f605008",
+      "audit/content-curriculum-1365-text100.png": "f0288fc07058e3476a7ab62d54d6b6f9cccb8cdf9c2b5ae7045708410c9b0905",
+      "audit/content-curriculum-1365-text200.png": "f12d1934654fc3a0397ef4aa8223606cd75f1e52172e04d564864b89b3d1c3ca",
+      "audit/content-curriculum-390-text100.png": "6f73bb8cc7fdb53f1fab69b95bad9374e43cd310e644983d6b96e98af9e87be8",
+      "audit/content-curriculum-390-text200.png": "8031fae05c06652e30a50738ad1320b03a277ed45b7de4c50e8f39d0bc1b9741",
+      "audit/observations.json": "16dc2528e3adf9171236b55679317a097c41dad9f07fadf517f94d2e6f4f8cb3",
+      "audit/review.md": "343535b36f9146c4d8559193f770f87e83327333e7fa57f352295c3a54b2bf6a",
+      "contract/acceptance-plan.md": "dc68d2a780db6584abae91684132b6d2a0fbad7b778a22405a8b65b5cc486f4b"
+    }
+  },
+  "provider": {
+    "artifact": "sprint-18-curriculum-transition-ui-provider-20261210.json",
+    "sha256": "c41b11a334c47f64c4ffd55f42d64ea3b39ea591be3a4bd924e5afd526c2ff60",
+    "passed": true,
+    "passedGroups": 3,
+    "boundary": "Two actual raw-source operator browser phases against newly owned local Auth/TOTP/Edge/PostgREST. Existing Auth/TOTP establishes AAL2 outside the page; the page reads that verified session. The real local SDK is used, backend config is explicitly overridden to the owned loopback fixture, and immutable built-page coverage is separate. No hosted or production qualification.",
+    "functionManifestSha256": "0ea69c8801b9cef4a1b748b8aacbb39c8b7f8c5b5d88f780cceb1dccf53c36bb",
+    "ownedCleanupVerified": true,
+    "runnerAndCandidateUnchangedDuringExecution": true,
+    "sourceMapsVerified": {
+      "runnerSources": {
+        "entriesVerifiedExact": 47,
+        "declaredInertHtmlFormattingDelta": {
+          "web/curriculum-transition.html": {
+            "priorSha256": "fe2db74c9e94d860d9de6fd95cf9f287c9cac028bfaf0663c52c60e34dafbec6",
+            "currentSha256": "b68dc840bb8cd9972c6392697936493f32f2f245bcff183c2bb006bea4af6ad0",
+            "reason": "Only canonical font-preload void-tag spelling differs; entire inert DOM is identical, network0. See docs/evidence/sprint-18-curriculum-operator-preload-equivalence-20261210.json SHA256 c9bebb0c141f8705d961574148a4d12d681b8c92b628bcdbdce4d7bade19dc8a."
+          }
+        }
+      },
+      "edgeInputs": {
+        "entriesVerifiedExact": 197,
+        "declaredInertHtmlFormattingDelta": {}
+      },
+      "applyServedInputs": {
+        "entriesVerifiedExact": 27,
+        "declaredInertHtmlFormattingDelta": {
+          "web/curriculum-transition.html": {
+            "priorSha256": "fe2db74c9e94d860d9de6fd95cf9f287c9cac028bfaf0663c52c60e34dafbec6",
+            "currentSha256": "b68dc840bb8cd9972c6392697936493f32f2f245bcff183c2bb006bea4af6ad0",
+            "reason": "Only canonical font-preload void-tag spelling differs; entire inert DOM is identical, network0. See docs/evidence/sprint-18-curriculum-operator-preload-equivalence-20261210.json SHA256 c9bebb0c141f8705d961574148a4d12d681b8c92b628bcdbdce4d7bade19dc8a."
+          }
+        }
+      },
+      "recoveryServedInputs": {
+        "entriesVerifiedExact": 27,
+        "declaredInertHtmlFormattingDelta": {
+          "web/curriculum-transition.html": {
+            "priorSha256": "fe2db74c9e94d860d9de6fd95cf9f287c9cac028bfaf0663c52c60e34dafbec6",
+            "currentSha256": "b68dc840bb8cd9972c6392697936493f32f2f245bcff183c2bb006bea4af6ad0",
+            "reason": "Only canonical font-preload void-tag spelling differs; entire inert DOM is identical, network0. See docs/evidence/sprint-18-curriculum-operator-preload-equivalence-20261210.json SHA256 c9bebb0c141f8705d961574148a4d12d681b8c92b628bcdbdce4d7bade19dc8a."
+          }
+        }
+      }
+    }
+  },
+  "failedAttempts": [],
+  "failedCheckAttempts": [
+    {
+      "name": "sdkCustomReaderRuntimeRegression",
+      "exitCode": 1,
+      "tests": 2,
+      "pass": 1,
+      "fail": 1,
+      "diagnosis": "The actual full SDK allocated12Realtime/Phoenix page listeners for12custom-token readers even with Auth disabled. The operator now uses a pinned pure PostgREST GET/HEAD factory; the shared wrapper also skips inactive reporters for custom-token clients. Normal client telemetry remains qualified.",
+      "logLabel": "checks/sdk-readers-native-attempt-1.log",
+      "sha256": "3164b6c0ec66202f9b9972212f9494066b370df5fb12674c3aab355b0a96b5dd"
+    },
+    {
+      "name": "initialOperatorNativeIntegration",
+      "exitCode": 1,
+      "tests": 19,
+      "pass": 17,
+      "fail": 2,
+      "diagnosis": "One assertion counted a hidden admin-security link instead of testing visibility; one actual new-page heading caused phone/200-percent text overflow. The assertion and bounded heading layout were corrected; final native coverage expanded to22passing cases.",
+      "logLabel": "browser/attempt-1.log",
+      "sha256": "9dfdd7980cca7bf9daf747de4e75dafd1119962f52ed3b4a7f06a161091fc81d"
+    },
+    {
+      "name": "initialWholeNodeRun",
+      "exitCode": 1,
+      "tests": 2080,
+      "pass": 2079,
+      "fail": 1,
+      "diagnosis": "Only the stale web-build inventory asserted29pages; the approved operator page makes30. The test count and explicit new-page inclusion were corrected; all nine tests in that file pass in the fresh focused final run. The other2071source-equivalent cases are reused, not added twice and not represented as a second whole-command exit0.",
+      "logLabel": "checks/npm-test-attempt-1.log",
+      "sha256": "6199bafdae2758afa971da06df56dfed5bd33883d95f0753cedac932d3ed1ab7"
+    },
+    {
+      "name": "canonicalFontMarker",
+      "exitCode": 1,
+      "diagnosis": "The valid HTML5 void preload tag lacked the repository exact self-closing spelling. Only the tag format changed; whole inert DOM identity and all compiled-page equivalence are separately proven. No wrong font or application behavior was found; fresh final font/assets/build checks pass.",
+      "logLabel": "checks/font-check.log",
+      "sha256": "080d95da4946dfa73394a4fd664c964e412b7920db5208ad4cf036ec86313a48"
+    }
+  ],
+  "correctedIssues": [
+    {
+      "kind": "shared-browser-product",
+      "source": "web/supabase-browser.mjs",
+      "problem": "Short-lived full SDK readers retained inactive reporter/token closures and Realtime/Phoenix page listeners.",
+      "change": "Provide a pinned pure PostgREST GET/HEAD client for temporary reads, reject writes, and skip inactive reporters on custom-token SDK clients.",
+      "evidence": [
+        "checks/sdk-readers-native-attempt-1.log",
+        "checks/sdk-readers-native.log",
+        "checks/sdk-factory-contract.log"
+      ],
+      "scope": "Normal client telemetry and browser sign-in/session/sign-out remain qualified; no Edge/SQL/Auth business source change."
+    },
+    {
+      "kind": "operator-page-layout",
+      "source": "web/curriculum-transition.css",
+      "problem": "The long new-page heading overflowed at390px with200-percent text.",
+      "change": "Wrap the heading within the new page; earlier unrelated admin dashboard overflow remains pre-existing.",
+      "evidence": [
+        "browser/attempt-1.log",
+        "browser/final-native.log"
+      ]
+    },
+    {
+      "kind": "owned-fixture-transport",
+      "source": "tests/fixtures/staging-gateway.ts",
+      "problem": "Browser RLS/count requests need CORS headers absent from the earlier owned gateway.",
+      "change": "Allow fixed Accept-Profile/Prefer/Range/Range-Unit headers and expose Content-Range while preserving upstream exposed headers.",
+      "evidence": [
+        "checks/gateway-cors.log"
+      ],
+      "scope": "Fixture only; no production gateway or API business change."
+    }
+  ],
+  "nodeQualification": {
+    "kind": "source-equivalent-composite",
+    "uniqueCases": 2080,
+    "unchangedCasesFromInitialWholeRun": 2071,
+    "updatedBuildSuiteCases": 9,
+    "initialWholeRun": {
+      "command": "npm test",
+      "logLabel": "checks/npm-test-attempt-1.log",
+      "sha256": "6199bafdae2758afa971da06df56dfed5bd33883d95f0753cedac932d3ed1ab7",
+      "exitCode": 1,
+      "tests": 2080,
+      "passed": 2079,
+      "failed": 1
+    },
+    "correctionRecord": {
+      "artifactLabel": "checks/page-inventory-correction.json",
+      "sha256": "11199ae95e0934a02ae329385772610d0939a1584874b74903a9630a873da4a7",
+      "file": "tests/web-build.test.mjs",
+      "beforeSha256": "d8b3e13f7c443299426e7ab5dada9efd92c6be8935d87c31b006d148328f008c",
+      "afterSha256": "ad7659343d57f64033fbcead05f104fc72d2f88f1b9aacbc06ed65685e8fa77f",
+      "reason": "new approved operator page makes30compiledpages; oldtestexpected29",
+      "productSourceChanged": false,
+      "fullRun": {
+        "tests": 2080,
+        "passed": 2079,
+        "failed": 1
+      },
+      "recheck": "entire web-build.test.mjs only; unchanged successful test files are reused"
+    },
+    "targetedRecheck": {
+      "logLabel": "checks/web-build-test-final.log",
+      "sha256": "398dc6b638c3198cee7141855684ae84f4a1e2d2336757c88debefa01a5d8e96",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    "wholeCommandRerun": false,
+    "wholeCommandCurrentExit0Claim": false,
+    "scope": "Only test source changed in the corrected build-inventory file; a separate one-tag HTML formatting correction is proven whole-DOM equivalent. All nine tests in the updated file passed; the other2071source-equivalent cases are reused. Focused subset logs below are not added again to2080."
+  },
+  "inertHtmlSourceEquivalence": {
+    "artifact": "sprint-18-curriculum-operator-preload-equivalence-20261210.json",
+    "sha256": "c9bebb0c141f8705d961574148a4d12d681b8c92b628bcdbdce4d7bade19dc8a",
+    "schemaVersion": 1,
+    "kind": "curriculum-operator-preload-source-equivalence",
+    "file": "web/curriculum-transition.html",
+    "beforeSha256": "fe2db74c9e94d860d9de6fd95cf9f287c9cac028bfaf0663c52c60e34dafbec6",
+    "afterSha256": "b68dc840bb8cd9972c6392697936493f32f2f245bcff183c2bb006bea4af6ad0",
+    "beforeNormalizedDomSha256": "0cef9f4acdf7a2c07c09ed4af7ce52d2c549885556fbfb801563c5f98a77f8d6",
+    "afterNormalizedDomSha256": "0cef9f4acdf7a2c07c09ed4af7ce52d2c549885556fbfb801563c5f98a77f8d6",
+    "entireNormalizedDomIdentical": true,
+    "scope": "Only canonical self-closing spelling of the unchanged verified-font HTML void preload tag; DOMParser is inert, application scripts not executed.",
+    "networkRequests": 0,
+    "applicationScriptsStylesAuthApiSqlChanged": false,
+    "beforeSnapshotLabel": "preload/before.html"
+  },
+  "compiledBuildEquivalence": {
+    "artifact": "sprint-18-curriculum-operator-build-equivalence-20261210.json",
+    "sha256": "8320be1fc523ae7b4d25ab093695d56b8b4ab2598ce2c2dde810262832d6e34e",
+    "beforeBuildId": "0005ca1142d9bdf2b8cbbc9f0ac7dab32863a92a6673313ce23af2cd747f0800",
+    "afterBuildId": "060b92803dbc768762bdee6a94544d15c8162dcf9ef7cd5e226699cb516ed117",
+    "assetsVerified": 141,
+    "compiledPagesVerified": 30,
+    "entriesAndGraphIdentical": true,
+    "scope": "All30compiled pages differ only by the deterministic build-identity meta stamp; the operator page also has the inert-DOM-equivalent canonical font preload void-tag spelling. Every reconstructed previous compiled page matches its qualified manifest SHA256. No script or stylesheet bytes changed."
+  },
+  "nativeControlledUi": {
+    "receiptLabel": "browser/native-receipt.json",
+    "sha256": "e6703144fc42b4a6990d6fdc5a7d91c65084bb9d1fd49a2bd51c7ea81d745ada",
+    "checks": {
+      "groups": 22,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0
+    },
+    "frozenSourceMapLabel": "browser/native-frozen-sources.json",
+    "frozenSourceMapSha256": "404b345198e4cc53f6a10d096d9c29badda1612fa03297e9f943c9af95f72302",
+    "retainedEarlierAttempts": [
+      {
+        "artifact": "attempt-1.log",
+        "sha256": "9dfdd7980cca7bf9daf747de4e75dafd1119962f52ed3b4a7f06a161091fc81d"
+      },
+      {
+        "artifact": "layout-diagnostic.log",
+        "sha256": "64bdf342592520121e27d9d9a7391d3c408013f477621ff2d1286801d394a1f3"
+      }
+    ],
+    "targetedLayoutAfterFix": {
+      "artifact": "layout-after-heading-fix.log",
+      "sha256": "4cb227c04e194d9be260b9bc78491cf278ee530e3239553e2865c1057c876e58"
+    },
+    "sourceEntriesVerifiedExact": 11,
+    "declaredInertHtmlFormattingDelta": {
+      "web/curriculum-transition.html": {
+        "priorSha256": "fe2db74c9e94d860d9de6fd95cf9f287c9cac028bfaf0663c52c60e34dafbec6",
+        "currentSha256": "b68dc840bb8cd9972c6392697936493f32f2f245bcff183c2bb006bea4af6ad0",
+        "reason": "Only canonical font-preload void-tag spelling differs; entire inert DOM is identical, network0. See docs/evidence/sprint-18-curriculum-operator-preload-equivalence-20261210.json SHA256 c9bebb0c141f8705d961574148a4d12d681b8c92b628bcdbdce4d7bade19dc8a."
+      }
+    },
+    "boundary": "Actual native Chromium and UI/auth/model source; explicit synthetic Auth, REST metadata and Edge service responses. No actual Auth, SQL or storage write is qualified by this fixture.",
+    "runtimeSubstitutions": [
+      "web/supabase-browser.bundle.mjs",
+      "web/config.js"
+    ],
+    "captures": {
+      "receipt-1365-100-viewport.png": "8e298efa5329b5f617e7579ceaf87fb7c968009d6bc95669c3b53c2adcd6a1b9",
+      "receipt-1365-100.png": "53ea1391f58461df433958747ddcdc9b4cf17f912419f5e392ce555cff4e3a0b",
+      "receipt-1365-200-viewport.png": "8ede95b02f8a36b6caf71a0b56d249d9b9c69e5ade59a25a477dd3de6a9ed7e1",
+      "receipt-1365-200.png": "8b64e1bbe8eb15354b441b307a6f00a7cded0884eddb80d8c053dfe7bc06497b",
+      "receipt-390-100-viewport.png": "e749bffda2e908e418b4fa82e1e3c0a81ecda5491aa11ec6721c7b185b38908a",
+      "receipt-390-100.png": "059e9c01412d53f43a89a1acafeed0a604a6c00fe8db85e1b6875ad429ecd1a8",
+      "receipt-390-200-viewport.png": "9b667cfc375108ca95ac60152129c2c295f2175cd1d40253646b089ef7c53096",
+      "receipt-390-200.png": "c29425420ebf44ca6b9b40e2e7085027f0cb52104bb71a93980588e9a3de0068",
+      "review-1365-100-viewport.png": "fdf3b5f3219cbe9aab65be1dc3c589278507b9a7e191bd572bc61e5c75cf02ce",
+      "review-1365-100.png": "8b7fdb27d970f2d402bda5a3301f0f93386994160fcb7a2822b818199a84e0ce",
+      "review-1365-200-viewport.png": "8ede95b02f8a36b6caf71a0b56d249d9b9c69e5ade59a25a477dd3de6a9ed7e1",
+      "review-1365-200.png": "31d80f07b688bf96aac13a9a272ddc7e29f6cee59f6249a1884028508a8fe26f",
+      "review-390-100-viewport.png": "923ba4fd601e8a3e8f9ac1fe182229f0bde5df1816705796f11b381c9935cbcc",
+      "review-390-100.png": "33e2bbee2ff2e59214981c700f5ee909d6fe1149469118ca7ea88a0f6beae142",
+      "review-390-200-viewport.png": "8d1b360c9c3fdd0a99d36a8715e32b57dc4908beea1819257cd2a86950142c82",
+      "review-390-200.png": "ab94e665527bb90757978381c34469eab55dcfa3e676f3d4f16b72f8c4778915"
+    },
+    "viewports": [
+      390,
+      1365
+    ],
+    "textScales": [
+      100,
+      200
+    ],
+    "ownerUsabilityAcceptance": "not given"
+  },
+  "sourceHashes": {
+    "web/curriculum-transition.html": "b68dc840bb8cd9972c6392697936493f32f2f245bcff183c2bb006bea4af6ad0",
+    "web/curriculum-transition.js": "a3423e4e0dae1c310295c310e6c721c10b3b05c5dcdd2a6d3c6c1277d5477451",
+    "web/curriculum-transition.css": "486f7aaf5e1730951fa4682332f2a1a5f334dafc792e5ce71e8b218f32b82e94",
+    "web/curriculum-transition-model.mjs": "fd56fe7e7494a430b4de4de90c095d5572f9c3b4f07b1f5453592a12d7520b33",
+    "web/curriculum-transition-auth.mjs": "b364baaa935506d441585ccb2da7e64026458d69c47e52d56dab6ffe06d2221b",
+    "tests/curriculum-transition-model.test.mjs": "3fe200273e3b5ad6890c9d47ab0c4bbdad3cefe68f942b6eace713ce251ba804",
+    "tests/curriculum-transition-auth.test.mjs": "a1212b8b3c5f36bcf0bbf8037542d25f1d9146ec7f0fa5368f524b54da47ea8b",
+    "tests/browser/curriculum-transition.browser.test.mjs": "3a598674f5331d09c5e9b5097944cec3cf9ebe2371eb6813e9b1b667856c40aa",
+    "tests/fixtures/curriculum-transition-browser.mjs": "ff66e682b8311ae5b8709ca4c75e2cef7a7ce824078d4d31f1f2a7e6d5f39408",
+    "tests/curriculum-transition-ui-integration.py": "ff16f45b94b770f3a9d5428a316d04a4389dbbccec4e55ad4f31e8a0354627a7",
+    "tests/fixtures/staging-gateway.ts": "61d2c12d73375feb80fbdc597aad246ff14f4d2988927c6f6516ccc6523aa4c5",
+    "tests/staging-gateway.test.mjs": "5bf54db5eb077a002e89a7e0ad0796f3b4e874112253dc809c8e7d1cc6ecb64d",
+    "tests/web-build.test.mjs": "ad7659343d57f64033fbcead05f104fc72d2f88f1b9aacbc06ed65685e8fa77f",
+    "web/role-layout.js": "a385fee13a97f55e261f5cf4bb59a77fa4ac39cb51070a96cf345d65eb7a599a",
+    "tests/role-layout-observer.test.mjs": "e358e98d84c9d4598cb963be7d59836585d560e7c6f0c63ca7ac2f7b8af014d6",
+    "web/client-failure-catalog.mjs": "88c2fc3059368529352605913eb22315d2e61e2986226679ad202c39abd76dd4",
+    "tests/client-failure-reporting.test.mjs": "65935a4b57a01fe6156937b22025d0ab38fe99b12b77080efb6887362860570e",
+    "web/supabase-browser.mjs": "4aca7a8ff22cda49391accb2797ab020308b408757828967b2d4306ea1129830",
+    "web/supabase-browser.bundle.mjs": "10b62088c40797dc758fbfce3ff40ff6cdafc8cd3ec42729fb3267b05b514b95",
+    "scripts/build-browser-sdk.mjs": "2a3287eb368bba57c4eedbd3713a78965180baba2f103eadf3114c0e6f834dfd",
+    "tests/browser-sdk.test.mjs": "1868a83d8d80343f86e6a02d94e82dd44c0abb9b279b00830c06f0706f7063ce",
+    "tests/browser/browser-sdk.browser.test.mjs": "f9e5628a186ad55d2ebeee043919c699c36d1f8de50a2b072f732be92b5e808c",
+    "web/teacher-dependencies.bundle.mjs": "d6d594ebe2d20fa10b92bd500a1afa517b35b6e57304ed2d45a3d8064ca4c8b9",
+    "web/teacher-startup.bundle.mjs": "7206fd1ed1a3dec8712f39d55ada704e74aabeb5fa7d38c124402ebf0a98f5b5",
+    "web-build/current.json": "f42f56d5ee45d810221b1074de2b921d0704a9f775e1f8b62c32e9e8ba258cb4",
+    ".github/workflows/ci.yml": "08e0e41a9d33202eea32e0bdb3ae5175ba5409bbcd0def2203626725c495b207",
+    "README.md": "8ef2629d370b24672d744bb430383ee9e2696bd7faa2ca18bc64ca68d02c46ab",
+    "docs/project-status.md": "90dd5d32ac04a16995404564a7e70cef3b58d61ac405d9ebebe343c877507a2c",
+    "docs/sprint-roadmap.md": "3bb358833e9ef0bc708110522e38a7dcc6d342e2bbfbd33d04953279bac079da",
+    "docs/backlog.md": "939a58f38abecc2c387d419df92c01566b16b5782b57cbc3191c4188789308f8",
+    "docs/api-contract.md": "997e2f037e158ecb2585baae47e129ac4cb8407f8aa317c57e8c9b0eaa419aed",
+    "docs/backend-deployment-plan.md": "72b6102681cb00a1cb8cc73cf8768b1dc1b56c6ad3411481031976ec0ae921b3",
+    "docs/sprint-18-curriculum-operator-ui-20261210.md": "91d544cc2c86e405359ef7c37a926917db47aee89e2d5310093c24cc6d9c88c5"
+  },
+  "priorApiLedger": {
+    "artifact": "sprint-18-curriculum-transition-api-ledger-20261210.json",
+    "sha256": "4e7413e4b24ede06554bdd976274e2da1713ac399b90193cd40f799841308471",
+    "currentEntriesExact": 13,
+    "declaredUiEntriesChanged": 11,
+    "unexpectedDrift": false,
+    "historicalReportUnchanged": true
+  },
+  "declaredChangesSinceApi": {
+    "tests/staging-gateway.test.mjs": {
+      "priorSha256": "a567d6fa2b82968a7590ef4e4053a64214ac74fb6153a621e60b32131cedfd31",
+      "currentSha256": "5bf54db5eb077a002e89a7e0ad0796f3b4e874112253dc809c8e7d1cc6ecb64d",
+      "reason": "Qualify browser RLS/count CORS transport in the owned gateway and preserve existing exposed headers."
+    },
+    "web/client-failure-catalog.mjs": {
+      "priorSha256": "6ee9094365c07964b6effb6fc898cbe7a0079847ca95b78f20c4be60615852c6",
+      "currentSha256": "88c2fc3059368529352605913eb22315d2e61e2986226679ad202c39abd76dd4",
+      "reason": "Classify the operator page with fixed metadata, without reading private plans/reasons."
+    },
+    "tests/client-failure-reporting.test.mjs": {
+      "priorSha256": "3caa2e4873d2e81536e9cdb3f411828bb058f9b536ac72f1f66a8ebd8cc26113",
+      "currentSha256": "65935a4b57a01fe6156937b22025d0ab38fe99b12b77080efb6887362860570e",
+      "reason": "Cover fixed operator page classification."
+    },
+    "web/supabase-browser.bundle.mjs": {
+      "priorSha256": "b7a8f2549cdbe3666ebe67e7f894e5c0ed69fd4a961326761e71d7c22a2ddd5a",
+      "currentSha256": "10b62088c40797dc758fbfce3ff40ff6cdafc8cd3ec42729fb3267b05b514b95",
+      "reason": "Regenerate the canonical SDK bundle after page classification and the pure read-only client/reporter fixes."
+    },
+    "web-build/current.json": {
+      "priorSha256": "8d753f13d42c426125e83bdc267444ff1b349347a3290cd3b59b94b0cd5d030a",
+      "currentSha256": "f42f56d5ee45d810221b1074de2b921d0704a9f775e1f8b62c32e9e8ba258cb4",
+      "reason": "Refresh immutable assets/build graph for the new operator UI and navigation."
+    },
+    "README.md": {
+      "priorSha256": "e224e820529383551553277f11f11fdc46c53da965c7f0ac7ad323121814cdf3",
+      "currentSha256": "8ef2629d370b24672d744bb430383ee9e2696bd7faa2ca18bc64ca68d02c46ab",
+      "reason": "Align the newest local delivery checkpoint."
+    },
+    "docs/project-status.md": {
+      "priorSha256": "1b153828d0024c65791a21c50bfc35e9140240b888bb3ad668ea76be4c3cf604",
+      "currentSha256": "90dd5d32ac04a16995404564a7e70cef3b58d61ac405d9ebebe343c877507a2c",
+      "reason": "Record the authoritative newest local delivery/gate checkpoint."
+    },
+    "docs/sprint-roadmap.md": {
+      "priorSha256": "9eb24dcb5ee84f21384845961d9bd45d8654fb58d41a59bc569702096a95bec7",
+      "currentSha256": "3bb358833e9ef0bc708110522e38a7dcc6d342e2bbfbd33d04953279bac079da",
+      "reason": "Align the newest local sprint checkpoint."
+    },
+    "docs/backlog.md": {
+      "priorSha256": "8048d230d480ea9c47b5034ffb4b1f3437ed5a62507a2b8982a876d71b9519ec",
+      "currentSha256": "939a58f38abecc2c387d419df92c01566b16b5782b57cbc3191c4188789308f8",
+      "reason": "Align the newest local backlog checkpoint."
+    },
+    "docs/api-contract.md": {
+      "priorSha256": "17bd76ec75386047dfaae4ecafca7be4d4445299477cc59aa8814b1a6a5a1079",
+      "currentSha256": "997e2f037e158ecb2585baae47e129ac4cb8407f8aa317c57e8c9b0eaa419aed",
+      "reason": "Describe the UI consumer of the unchanged API."
+    },
+    "docs/backend-deployment-plan.md": {
+      "priorSha256": "53d4b68c97041738dcad8652763f71eeb86c5abcb2554b709be1502dc3d14d03",
+      "currentSha256": "72b6102681cb00a1cb8cc73cf8768b1dc1b56c6ad3411481031976ec0ae921b3",
+      "reason": "Align local qualification and unchanged hosted rollout gates."
+    }
+  },
+  "priorApiBrowserInputs": {
+    "priorBuildId": "fec93f4715274bfb31d09c98ecb1ef3d743d375d2157128a067adecfeefbe52a",
+    "archivedManifest": "web-build/releases/fec93f4715274bfb31d09c98ecb1ef3d743d375d2157128a067adecfeefbe52a.json",
+    "archivedManifestSha256": "8d753f13d42c426125e83bdc267444ff1b349347a3290cd3b59b94b0cd5d030a",
+    "entriesExact": 252,
+    "declaredUiChanges": {
+      "web/client-failure-catalog.mjs": {
+        "priorSha256": "6ee9094365c07964b6effb6fc898cbe7a0079847ca95b78f20c4be60615852c6",
+        "currentSha256": "88c2fc3059368529352605913eb22315d2e61e2986226679ad202c39abd76dd4",
+        "reason": "Classify the operator page with fixed metadata, without reading private plans/reasons."
+      },
+      "web/role-layout.js": {
+        "priorSha256": "73ea85f919029d30fc80e6c6b5dafb80f3514df09d947ab436ca5b931721014c",
+        "currentSha256": "a385fee13a97f55e261f5cf4bb59a77fa4ac39cb51070a96cf345d65eb7a599a",
+        "reason": "Add the approved operator page to authorized navigation/configuration."
+      },
+      "web/supabase-browser.mjs": {
+        "priorSha256": "16d165bcd4f8507d40535f85be3f0c91b110644bde9f8aaa84bd658240ab4763",
+        "currentSha256": "4aca7a8ff22cda49391accb2797ab020308b408757828967b2d4306ea1129830",
+        "reason": "Skip inactive reporters for custom-token clients and provide a pinned pure PostgREST GET/HEAD reader. The operator uses this factory to avoid full-SDK Auth/Realtime/reporter page-listener and token-closure retention; normal client telemetry remains unchanged."
+      }
+    },
+    "missingEntries": 0,
+    "unexpectedDrift": false
+  },
+  "frozenBackendSourcesReused": {
+    "sqlPrivacyAndGeneratorSources": {
+      "supabase/proposals/curriculum-transition/state.sql": "06ffda410cff186215f0fa3be9d0e2d860810a81ef542118c2a74fa5e67fa071",
+      "supabase/proposals/curriculum-transition/observe.sql": "27a422e5a996be1e4890d302d6244639616c42b07e58b6d36b0f5ac40d6af849",
+      "supabase/proposals/curriculum-transition/transition.template.sql": "307b195346182eb912669b85a4c0a2bc3898a20cd956ad0a592245fb41c385db",
+      "supabase/proposals/curriculum-transition/transition.sql": "cd388a6b1b5ff4e501f4235733cef6819f8f681ca14cd0aee09c4d39d5519b94",
+      "supabase/proposals/curriculum-transition/erasure.sql": "9b1500ccb8fda270a3677792e6ae09950889d339da79c933a7bda3b8550b5957",
+      "scripts/build-curriculum-transition.py": "02ceb49ee7a88d73bdf6dc3338c958b2fefc03d70e98d4171bca4ac1a0e2cc4a",
+      "scripts/build-curriculum-transition-erasure.py": "e0a0ff6f7912796a87248a336087c62fac25af1242ea4d6e706c61cca82d84de",
+      "tests/curriculum-commit-integration.py": "93149e697bd967f3af88ea73d4f2645e91693168a0d2f4ce788717c6feef28f4",
+      "supabase/functions/get-my-privacy/index.ts": "df8eeb5cbd8de4cbf360d9fbfd95359b3795528a7f4529a012a8d3e322f5d7ec",
+      "tests/privacy-role-inventory.test.mjs": "e2c5199b17b78756f290d03062032878ca97696580fc049a2f4fd432c619f66b"
+    },
+    "apiRunnerSourceEntries": 39,
+    "apiRunnerSourceEntriesVerifiedExact": 38,
+    "declaredRunnerFixtureTransportChanges": {
+      "tests/fixtures/staging-gateway.ts": {
+        "priorSha256": "57f03a29bec452236f2408293c0fbb6b3d6fa7f28c767048276328fd4c2d88d8",
+        "currentSha256": "61d2c12d73375feb80fbdc597aad246ff14f4d2988927c6f6516ccc6523aa4c5",
+        "reason": "Owned fixture only: allow Accept-Profile/Prefer/Range/Range-Unit for browser RLS/count requests and expose Content-Range while preserving upstream exposed headers. Fresh gateway tests and actual UI browser qualification cover this transport delta."
+      }
+    },
+    "edgeInputEntriesVerifiedExact": 197,
+    "apiProviderManifestSha256": "0ea69c8801b9cef4a1b748b8aacbb39c8b7f8c5b5d88f780cceb1dccf53c36bb",
+    "noSqlApiEdgeOrAuthBusinessSourceChange": true
+  },
+  "priorCoreLedger": {
+    "artifact": "sprint-18-curriculum-commit-ledger-20261207.json",
+    "sha256": "8fd8abc32a9ed2d7037a7ac6c0dbb3b9a7fecef8fcd01117ecbd79b5d161d682",
+    "preservedEntriesExact": 255,
+    "cumulativeDeclaredApiAndUiChanges": {
+      "tests/fixtures/staging-services.json": {
+        "priorSha256": "fefa258bf6174026462f4994a662c5d0e1b8269e3f8e84ae7a777c5e69b1e88c",
+        "currentSha256": "80d1e7feab320d3898316c54fb5f2538e03c6a2dca90301346b7a4bdf9418d68",
+        "reason": "Previously declared API route registration, unchanged since API qualification."
+      },
+      "tests/fixtures/staging-gateway.ts": {
+        "priorSha256": "57f03a29bec452236f2408293c0fbb6b3d6fa7f28c767048276328fd4c2d88d8",
+        "currentSha256": "61d2c12d73375feb80fbdc597aad246ff14f4d2988927c6f6516ccc6523aa4c5",
+        "reason": "Owned fixture only: allow Accept-Profile/Prefer/Range/Range-Unit for browser RLS/count requests and expose Content-Range while preserving upstream exposed headers. Fresh gateway tests and actual UI browser qualification cover this transport delta."
+      },
+      "supabase/functions/_shared/rate-budget.mjs": {
+        "priorSha256": "3ec5e7e013271cd8ae68c1da4d7013bc0f297e975eb59721001d2d6df844769c",
+        "currentSha256": "f9518410a1c854a77d97706cacad34e7dce2ac551a4dc4a963506d5d0d07feed",
+        "reason": "Previously declared API rate route registration, unchanged since API qualification."
+      },
+      "web/client-failure-catalog.mjs": {
+        "priorSha256": "ae8b6cc403b56332c9d9647d31b5cdceacc3db7f4386421194cdf2a2506d0493",
+        "currentSha256": "88c2fc3059368529352605913eb22315d2e61e2986226679ad202c39abd76dd4",
+        "reason": "Previously declared API route classification plus current approved operator page classification."
+      },
+      "web/teacher-dependencies.bundle.mjs": {
+        "priorSha256": "fafe3c947f9cde95ddff90315e8887ad43ac4c01673d6fb03cf406a2574c1e51",
+        "currentSha256": "d6d594ebe2d20fa10b92bd500a1afa517b35b6e57304ed2d45a3d8064ca4c8b9",
+        "reason": "Canonical generated browser dependency bundle refreshed by API/UI diagnostics additions."
+      },
+      "web-build/current.json": {
+        "priorSha256": "28a7202edbcd04aba4ff721de91476e019ebd6a6760ba5177523c8620c813d87",
+        "currentSha256": "f42f56d5ee45d810221b1074de2b921d0704a9f775e1f8b62c32e9e8ba258cb4",
+        "reason": "Canonical immutable browser build refreshed by API/UI changes."
+      }
+    },
+    "totalPreservedEntries": 261,
+    "missingEntries": 0,
+    "unexpectedDrift": false
+  },
+  "preservedHistoricalReceiptsAndLedgers": [
+    {
+      "artifact": "sprint-18-curriculum-transition-api-ledger-20261210.json",
+      "sha256": "4e7413e4b24ede06554bdd976274e2da1713ac399b90193cd40f799841308471"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210.json",
+      "sha256": "02ac43c2ccd7cb8d3c179736a411f2997859a7caa7f50da253aa4e5eb8d94369"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-ledger-20261207.json",
+      "sha256": "8fd8abc32a9ed2d7037a7ac6c0dbb3b9a7fecef8fcd01117ecbd79b5d161d682"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-provider-20261207.json",
+      "sha256": "8c76f5ceb6008d68653b367daf66205668b712964697fd1671820d1c2df889fb"
+    },
+    {
+      "artifact": "sprint-18-erasure-file-checkpoint-20261207.json",
+      "sha256": "2300fceee000b8c3aafe79c6c4f645666856f66c87a91a267998444d808b13fe"
+    }
+  ],
+  "preservedHistoricalFailedProviderAttempts": [
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-1.json",
+      "sha256": "4187c494a3a0968099a78d2ab2a6c047edb5afeee6452715f45ec2cc41b61ca2"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-2.json",
+      "sha256": "ea64a87851bd84a118ed55b807b2f0eb2bbc9d3ecf40fa1de189de3fabd4ee17"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-3.json",
+      "sha256": "faca46cbaeab279ad95a7b692db6fd1e41a86cb4471aca2d9a372ebe983feb6d"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-4.json",
+      "sha256": "93a47e32006a327d73c1f63db2736300731907ccb37fa167c745c979b59bc730"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-provider-attempt-1-20261207.json",
+      "sha256": "d9b988fee86522ed22bfe6c4cba617a0a4a925acc8bdd079c2b9a50a8b157da4"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-provider-attempt-2-20261207.json",
+      "sha256": "da8a4be3dd106e83ede05fa656437864e642087ee1db467e6b023af98bc72944"
+    }
+  ],
+  "reusedEvidenceScope": {
+    "api": "Eight earlier actual-provider API groups reused for unchanged Auth/Edge/SQL/business inputs:38of39runner sources and197Edge inputs remain exact. One owned-fixture gateway CORS transport delta is declared and freshly covered by gateway tests and the new UI provider. No identical-environment or complete old API-suite rerun claim.",
+    "core": "Nine commit-guard provider groups, including original-history preservation, rollback, writer races and erasure, on unchanged SQL/core inputs.",
+    "filePhase": "Historical actual upload/natural lease/Storage cleanup checkpoint retained on its unchanged business inputs; not repeated and not a new complete erasure claim.",
+    "browser": "Prior browser build/whole-suite evidence is not represented as current UI qualification; fresh changed-consumer checks are recorded below."
+  },
+  "checks": [
+    {
+      "name": "model",
+      "kind": "Controlled state-machine contracts; subset of2080Node cases",
+      "exitCode": 0,
+      "expectedSha256": "a9ad911d4a994561f311b582e224037cf97d222d2268f152d6f9f2d3d51f04c9",
+      "command": "node --test tests/curriculum-transition-model.test.mjs",
+      "logLabel": "contract/model-test.log",
+      "sha256": "a9ad911d4a994561f311b582e224037cf97d222d2268f152d6f9f2d3d51f04c9",
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "authority",
+      "kind": "Read-only verified-session/MFA/role and subscription races; subset of2080Node cases",
+      "exitCode": 0,
+      "expectedSha256": "d77517bb48e092a196c36c204cd41341e01d4c20e543919e785162d3b2e55561",
+      "command": "node --test tests/curriculum-transition-auth.test.mjs",
+      "logLabel": "auth-tests.log",
+      "sha256": "d77517bb48e092a196c36c204cd41341e01d4c20e543919e785162d3b2e55561",
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "navigationAndTelemetry",
+      "kind": "Actual shared navigation observer source and fixed diagnostic metadata; subset of2080Node cases",
+      "exitCode": 0,
+      "expectedSha256": "2efc43e3fab0f5c725da13c26ee7bc3382460f30d7f8bd06a6772b525cd09561",
+      "command": "node --test tests/role-layout-observer.test.mjs tests/client-failure-reporting.test.mjs",
+      "logLabel": "checks/navigation-telemetry.log",
+      "sha256": "2efc43e3fab0f5c725da13c26ee7bc3382460f30d7f8bd06a6772b525cd09561",
+      "tests": 48,
+      "pass": 48,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "gatewayCors",
+      "kind": "Owned fixture CORS/route/body/header contracts; subset of2080Node cases",
+      "exitCode": 0,
+      "expectedSha256": "2772c789344fa38383e203b78edf7187e2d45faa000852cee5eabbfaf4c9db82",
+      "command": "node --test tests/staging-gateway.test.mjs",
+      "logLabel": "checks/gateway-cors.log",
+      "sha256": "2772c789344fa38383e203b78edf7187e2d45faa000852cee5eabbfaf4c9db82",
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "sdkFactory",
+      "kind": "Pinned GET/HEAD-only factory, fixed identity/path and generated SDK contract; subset of2080Node cases",
+      "exitCode": 0,
+      "expectedSha256": "34ff77075e43a258a837ca76983f4db671f4dcfdfef8106410635c3a3c0cc6d5",
+      "command": "node --test tests/browser-sdk.test.mjs",
+      "logLabel": "checks/sdk-factory-contract.log",
+      "sha256": "34ff77075e43a258a837ca76983f4db671f4dcfdfef8106410635c3a3c0cc6d5",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "updatedBuildInventory",
+      "kind": "Entire updated inventory/build test file;9cases replace the original9within the2080composite",
+      "exitCode": 0,
+      "expectedSha256": "398dc6b638c3198cee7141855684ae84f4a1e2d2336757c88debefa01a5d8e96",
+      "command": "node --test tests/web-build.test.mjs",
+      "logLabel": "checks/web-build-test-final.log",
+      "sha256": "398dc6b638c3198cee7141855684ae84f4a1e2d2336757c88debefa01a5d8e96",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "operatorNative",
+      "kind": "Native Chromium with explicit Auth/REST/Edge doubles; source-equivalent HTML format exception is separately proven",
+      "exitCode": 0,
+      "expectedSha256": "0a17c2efaeb12e08c65ea4bba9b55140b9dcfd2de5c0b70e8f97561a525cd99b",
+      "command": "node --test tests/browser/curriculum-transition.browser.test.mjs",
+      "logLabel": "browser/final-native.log",
+      "sha256": "0a17c2efaeb12e08c65ea4bba9b55140b9dcfd2de5c0b70e8f97561a525cd99b",
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "sharedBuiltNative",
+      "kind": "Native compiled-page/shared-navigation/telemetry cases; current build equivalence is separately proven",
+      "exitCode": 0,
+      "expectedSha256": "47d44e9aa29874344a5bce02b5d1f30617000f897a0aa0a0151ec37ee7b8a1e4",
+      "command": "node --test tests/browser/built-web.browser.test.mjs tests/browser/role-layout.browser.test.mjs tests/browser/client-failure-reporting.browser.test.mjs",
+      "logLabel": "checks/shared-built-native.log",
+      "sha256": "47d44e9aa29874344a5bce02b5d1f30617000f897a0aa0a0151ec37ee7b8a1e4",
+      "tests": 50,
+      "pass": 50,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "sdkNative",
+      "kind": "Actual local SDK normal sign-in/session/sign-out and twelve pure-reader no-listener/no-reporter regression",
+      "exitCode": 0,
+      "expectedSha256": "6eaace2d0cc1559fe077c014949ca75718332ea3b835005f37525b9ad0a543f8",
+      "command": "node --test tests/browser/browser-sdk.browser.test.mjs",
+      "logLabel": "checks/sdk-readers-native.log",
+      "sha256": "6eaace2d0cc1559fe077c014949ca75718332ea3b835005f37525b9ad0a543f8",
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "qaDependencyGuard",
+      "kind": "Static12dependency graphs and20designated-fixture serialization guards; no workflow execution",
+      "exitCode": 0,
+      "expectedSha256": "87918f9105093307186710e92d01812f7d5f2999ac5ef2df43d06dd54b9b158e",
+      "command": "node scripts/check-browser-qa-triggers.mjs",
+      "logLabel": "checks/qa-triggers.log",
+      "sha256": "87918f9105093307186710e92d01812f7d5f2999ac5ef2df43d06dd54b9b158e"
+    },
+    {
+      "name": "sdkBundle",
+      "kind": "Pinned generated SDK and reviewed dependency comparison",
+      "exitCode": 0,
+      "expectedSha256": "c1426339550647ae2128ca3c9dd10a8acf98436e388ec78f7eee0c71c6a9a319",
+      "command": "npm run check:browser-sdk",
+      "logLabel": "checks/sdk-check.log",
+      "sha256": "c1426339550647ae2128ca3c9dd10a8acf98436e388ec78f7eee0c71c6a9a319"
+    },
+    {
+      "name": "teacherBundle",
+      "kind": "Canonical generated teacher dependency/startup comparison",
+      "exitCode": 0,
+      "expectedSha256": "08693a07f765209a79b8f7830329ded448d3f8685d4b3d0089467638126f39f2",
+      "command": "npm run check:teacher-bundle",
+      "logLabel": "checks/teacher-check.log",
+      "sha256": "08693a07f765209a79b8f7830329ded448d3f8685d4b3d0089467638126f39f2"
+    },
+    {
+      "name": "webAssets",
+      "kind": "Fresh final build/current inputs and immutable archive verification",
+      "exitCode": 0,
+      "expectedSha256": "746132da800890cbb038a082a3f265e44201f38d08eb27c4d1cb655fc21f7639",
+      "command": "npm run check:web-assets",
+      "logLabel": "checks/web-check-final.log",
+      "sha256": "746132da800890cbb038a082a3f265e44201f38d08eb27c4d1cb655fc21f7639"
+    },
+    {
+      "name": "coreParity",
+      "kind": "Local canonical core parity guard",
+      "exitCode": 0,
+      "expectedSha256": "52926790104b75ec6e81c8ce0258eb9dd5c5104c928273e53e886ca1e6b6fecb",
+      "command": "npm run check:core-parity",
+      "logLabel": "checks/core-parity.log",
+      "sha256": "52926790104b75ec6e81c8ce0258eb9dd5c5104c928273e53e886ca1e6b6fecb"
+    },
+    {
+      "name": "typecheck",
+      "kind": "Local TypeScript no-emit check",
+      "exitCode": 0,
+      "expectedSha256": "02492af91c11d59cb52bb7e31325c97a3d3521297fa4c794979152e4204f8a27",
+      "command": "npm run typecheck",
+      "logLabel": "checks/typecheck.log",
+      "sha256": "02492af91c11d59cb52bb7e31325c97a3d3521297fa4c794979152e4204f8a27"
+    },
+    {
+      "name": "favicon",
+      "kind": "Local favicon coverage guard",
+      "exitCode": 0,
+      "expectedSha256": "3025d831f29dbc1d379e3052991e8fc8e8aa102a80625798ee92848644a992f3",
+      "command": "npm run check:favicon",
+      "logLabel": "checks/favicon-check.log",
+      "sha256": "3025d831f29dbc1d379e3052991e8fc8e8aa102a80625798ee92848644a992f3"
+    },
+    {
+      "name": "font",
+      "kind": "Fresh canonical verified font marker/source guard after the inert void-tag formatting correction",
+      "exitCode": 0,
+      "expectedSha256": "8a8157fc81e53df27c014603acdcb0289575d985a564d82195caca83b81f3ed9",
+      "command": "npm run check:ui-font",
+      "logLabel": "checks/font-check-final.log",
+      "sha256": "8a8157fc81e53df27c014603acdcb0289575d985a564d82195caca83b81f3ed9"
+    },
+    {
+      "name": "browserSyntax",
+      "kind": "Syntax checks of143browser JS modules",
+      "exitCode": 0,
+      "expectedSha256": "0ba55da5c1c7e9616db3271d9382b5481aaeb837a9872942baafa0ef222f7cd9",
+      "logLabel": "checks/web-syntax.log",
+      "sha256": "0ba55da5c1c7e9616db3271d9382b5481aaeb837a9872942baafa0ef222f7cd9"
+    },
+    {
+      "name": "publicEmailScan",
+      "kind": "Tracked public-file email boundary scan",
+      "exitCode": 0,
+      "expectedSha256": "5dac6114e1b79c7b4fdc04f0774c48e1dcdc673aaea5ec7c443d10a826b16863",
+      "logLabel": "checks/public-email-scan.log",
+      "sha256": "5dac6114e1b79c7b4fdc04f0774c48e1dcdc673aaea5ec7c443d10a826b16863"
+    }
+  ],
+  "browserBuild": {
+    "buildId": "060b92803dbc768762bdee6a94544d15c8162dcf9ef7cd5e226699cb516ed117",
+    "pages": 30,
+    "immutableAssets": 141,
+    "inputsVerifiedExact": 260,
+    "immutableOutputsVerifiedExact": true,
+    "archiveVerification": {
+      "retainedReleases": 70,
+      "immutableFilesVerified": 1050
+    }
+  },
+  "routeInventory": {
+    "sharedBudgetRoutes": 69,
+    "independentlyAdmittedTelemetryRoutes": 2,
+    "edgeEntrypoints": 71,
+    "ownedStagingBundles": 46,
+    "unchangedSinceApi": true
+  },
+  "affectedProductionQa": {
+    "changedSharedInputs": [
+      "web/supabase-browser.mjs",
+      "web/role-layout.js",
+      "web/client-failure-catalog.mjs"
+    ],
+    "workflowPaths": [
+      ".github/workflows/mobile-browser-qa.yml",
+      ".github/workflows/teacher-feedback-acceptance.yml",
+      ".github/workflows/resource-assignments-acceptance.yml",
+      ".github/workflows/english-unit3-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit2-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit1-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-vi-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-v-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-iv-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-iii-pilot-read-acceptance.yml",
+      ".github/workflows/sprint-14-actions-qa.yml",
+      ".github/workflows/sprint-14d-analytics-qa.yml"
+    ],
+    "productionQaRun": false,
+    "computedNavigationReviewedSeparately": "The new page/controller/imports and read-only metadata calls are qualified by native/provider checks; no production curriculum-mutation acceptance flow is added or dispatched."
+  },
+  "limitations": [
+    "Local unpublished UI candidate; no source push, PR, merge, deployment, production access or settings change.",
+    "Only already-verified MFA entry/recheck is implemented; existing Auth/TOTP security-flow evidence is reused and no new inline challenge protocol is claimed.",
+    "Fixed 105-table global lock/hash closure is unchanged; capacity and acceptable lock duration remain unqualified.",
+    "Prepared real-content compatibility decisions, owner usability acceptance, hosted recovery and authorized rollout/required CI remain open.",
+    "Unsupported first activation, same-release promotion, split/merge/distant lineage and exceptional unfinished-work clearance remain unsupported.",
+    "Receipt recovery is an explicit exact original-actor/request replay and may complete a never-committed original operation; no automatic mutation retry or read-only receipt-list action.",
+    "Human review deferred; production QA paused. No curriculum acceptance or learner migration is approved merely by importing a plan or receiving a ready preview.",
+    "Earlier API provider receipts are preserved unchanged, but the owned gateway CORS transport has one declared fixture-only delta; no identical-environment or full old-API rerun claim is made.",
+    "One canonical font-preload void-tag formatting change after provider/native qualification is reused only with a whole inert-DOM identity proof and141identical assets plus30compiled-page hash reconstructions. Original qualification receipts remain unchanged; current font/assets/build checks are fresh."
+  ],
+  "noPushPrMergeDeploymentOrSettingsChange": true,
+  "finalVerification": {
+    "priorApiLedgerAndReceiptsUnchanged": true,
+    "priorCoreLedgerAndReceiptsUnchanged": true,
+    "backendSourcesExact": true,
+    "onlyDeclaredBrowserAndDocumentationDeltas": true,
+    "currentBrowserInputsAndImmutableOutputsExact": true,
+    "requiredCiUnchanged": true,
+    "requiredCiSha256": "08e0e41a9d33202eea32e0bdb3ae5175ba5409bbcd0def2203626725c495b207",
+    "ownedFixtureCleanup": true
+  }
+}

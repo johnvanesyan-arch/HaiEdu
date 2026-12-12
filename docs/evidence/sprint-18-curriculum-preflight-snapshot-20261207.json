@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 2,
+  "request": {
+    "subjectProgramId": "e9efa75d-883e-494a-a579-85758d301853",
+    "unitIds": [
+      "5e817170-0f2f-4d6e-bb02-b24677fadf91"
+    ],
+    "fromReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+    "toReleaseId": "f7822251-7d9f-46b7-b61e-ef7c777d4787",
+    "direction": "forward",
+    "targetStatus": "pilot"
+  },
+  "collection": {
+    "source": "owned_local_database",
+    "isolation": "repeatable read",
+    "readOnly": true,
+    "collectedAt": "2026-12-07T12:16:20.433733+00:00",
+    "snapshotId": "1085:1085:",
+    "configurationSha256": "bdc75a6352ec1c5e8dbde4d77af9e056fae0d035c9a6ef309f6570d14a10e9ba",
+    "complete": true
+  },
+  "before": {
+    "schemaVersion": 1,
+    "releaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+    "predecessorReleaseId": null,
+    "subjectProgramId": "e9efa75d-883e-494a-a579-85758d301853",
+    "units": {
+      "5e817170-0f2f-4d6e-bb02-b24677fadf91": {
+        "snapshotSha256": "620d699256db200aad5d29604e05148b5ad0fb4920ddbb85081da5d44dc414de"
+      }
+    },
+    "outcomes": {
+      "6dbee857-995e-4acd-af7b-1626f7b721ad": {
+        "snapshotSha256": "d6bd9f28066b8fcffbc578a9472b7108dcefdc9d6bffc15fad912e78e4e3fdd7"
+      }
+    },
+    "skills": {
+      "1e27f578-3a21-4277-a3e6-7174a641a206": {
+        "snapshotSha256": "07041842b617c735ef4928c52e885be751c2cff9a2a045188d000ee54eb078f7"
+      }
+    },
+    "families": {
+      "09b35a7d-fb23-47fd-a21d-e1f41efa1ccc": {
+        "snapshotSha256": "9f6b1998c6f77777fca43feaea92170b9fe5af7ad116dea80e1a74e01851a253"
+      }
+    },
+    "items": {
+      "973615ee-7d7c-4c72-8301-b11250739ecf": {
+        "version": 1,
+        "snapshotSha256": "20a1ea4d9691f6524c79b68223716c7d608da3fe74fe714817698c6ec0b1748d"
+      },
+      "8a2e1794-5cb6-4ec5-a46c-83e3a228b7ec": {
+        "version": 1,
+        "snapshotSha256": "b15ded38719aedd88575c28c7b10df5860b9bb2a68a6fb80e16ccf699ec77020"
+      },
+      "ca59dfb2-5686-4f2d-8123-601f55814a13": {
+        "version": 1,
+        "snapshotSha256": "ca615a01ee72cb959229599fb5cd4f29998c78e26651b736b703bd26bdb5f09c"
+      },
+      "37492b8a-0fe1-4077-9cfc-ac507641cb3f": {
+        "version": 1,
+        "snapshotSha256": "a1d0f0f37c5a3c5842a8c237a9b19876983e4c00ef92a1f76bcd623445ba141f"
+      },
+      "e1528c06-55a7-4666-bcac-c922fea4590d": {
+        "version": 1,
+        "snapshotSha256": "89ef0b7596cc64293e9f952fc59eaeee8ce0ad5bb081ca52a3a6bb420a7d8223"
+      },
+      "7bae39f2-6306-4d4d-ae1f-37c66b563999": {
+        "version": 1,
+        "snapshotSha256": "c013bb897054562822df2f84a55b56cdb01c39d415cc7ec76ab20a1490867c37"
+      }
+    },
+    "pilotGates": {
+      "official_programme_identified": "passed",
+      "normative_sources_registered": "passed",
+      "outcomes_reconciled": "passed",
+      "skills_mapped": "passed",
+      "assessment_scope_bound": "passed",
+      "content_qa_passed": "passed"
+    },
+    "externalSmeApproved": false
+  },
+  "candidate": {
+    "schemaVersion": 1,
+    "releaseId": "f7822251-7d9f-46b7-b61e-ef7c777d4787",
+    "predecessorReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+    "subjectProgramId": "e9efa75d-883e-494a-a579-85758d301853",
+    "units": {
+      "5e817170-0f2f-4d6e-bb02-b24677fadf91": {
+        "snapshotSha256": "620d699256db200aad5d29604e05148b5ad0fb4920ddbb85081da5d44dc414de"
+      }
+    },
+    "outcomes": {
+      "6dbee857-995e-4acd-af7b-1626f7b721ad": {
+        "snapshotSha256": "5c1f570d48d229b9a8e0fd5959ac6a789d5705e084bd98a48a6cb6877b5e81e3"
+      }
+    },
+    "skills": {
+      "1e27f578-3a21-4277-a3e6-7174a641a206": {
+        "snapshotSha256": "2623368d2c170aeadc8fb1b9863f737cd83bdfb56e1ad54f0e1bbee0d9837ec9"
+      }
+    },
+    "families": {
+      "09b35a7d-fb23-47fd-a21d-e1f41efa1ccc": {
+        "snapshotSha256": "9f6b1998c6f77777fca43feaea92170b9fe5af7ad116dea80e1a74e01851a253"
+      }
+    },
+    "items": {
+      "7548d362-b5a2-46d0-b7a3-c2fe3433983d": {
+        "version": 1,
+        "snapshotSha256": "5ff9933f3060323a6b79a1e464ec442e758f94351babde1481552d11d0a35505"
+      },
+      "20e1ce52-e92e-468c-9448-ee2b2e284370": {
+        "version": 1,
+        "snapshotSha256": "dd3fd09822cdb5144a9c2bd415de599f79710deb31aa586ec97b574dc6e560f5"
+      },
+      "0d9fbe35-c09a-420a-a0b7-f2f28aae4e0b": {
+        "version": 1,
+        "snapshotSha256": "33d6013a7b7713c0af1bab45047c8517a3c3cb0b0bd1ad6952f354f99cf393a6"
+      },
+      "af96a511-b0fd-418f-b759-55af1bcadb2f": {
+        "version": 1,
+        "snapshotSha256": "5e6cd09e432063e9f3f115ca658a93a66de2bb9dc6ba8d4fec6c2e6727cf42d5"
+      },
+      "825fa1d6-20fb-40db-98b7-628f965b8acc": {
+        "version": 1,
+        "snapshotSha256": "8a9ecf0802cf184a099d45fcfc15198ac64f625f2cdf3e8c358693150a2561ee"
+      },
+      "be6005fe-afe1-4f5a-b83f-5debb9cca374": {
+        "version": 1,
+        "snapshotSha256": "4d42155b926ae689559166b2c37a854a9baaf0ac044474496d57ef224767700e"
+      }
+    },
+    "pilotGates": {
+      "official_programme_identified": "passed",
+      "normative_sources_registered": "passed",
+      "outcomes_reconciled": "passed",
+      "skills_mapped": "passed",
+      "assessment_scope_bound": "passed",
+      "content_qa_passed": "pending"
+    },
+    "externalSmeApproved": false
+  },
+  "releaseState": {
+    "from": {
+      "id": "97770a30-e152-45c8-a303-25b0468bb848",
+      "subjectProgramId": "e9efa75d-883e-494a-a579-85758d301853",
+      "releaseNumber": 1,
+      "predecessorReleaseId": null,
+      "status": "pilot",
+      "activated": true
+    },
+    "to": {
+      "id": "f7822251-7d9f-46b7-b61e-ef7c777d4787",
+      "subjectProgramId": "e9efa75d-883e-494a-a579-85758d301853",
+      "releaseNumber": 2,
+      "predecessorReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+      "status": "retired",
+      "activated": true
+    },
+    "activeClaims": [
+      {
+        "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+        "curriculumReleaseId": "97770a30-e152-45c8-a303-25b0468bb848"
+      }
+    ]
+  },
+  "activationChecks": {
+    "unitsPresent": true,
+    "outcomesPresent": true,
+    "skillsPresent": true,
+    "familiesPresent": true,
+    "reconciliationsComplete": true,
+    "blueprintsMatchTargetStatus": true,
+    "pilotGatesPassed": false,
+    "externalSmeGatePassed": false
+  },
+  "contentChecks": {
+    "fromLiveItemsMatchSnapshots": true,
+    "toLiveItemsMatchSnapshots": false
+  },
+  "contexts": [
+    {
+      "studentId": "2bc48236-9219-49e0-a381-92f8d4321bfe",
+      "schoolId": "bc5da446-1e66-433c-aba7-99c9d71451f7",
+      "enrollmentId": "2afbce83-0467-4122-b779-5b3bdcdb317b",
+      "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+      "populationSources": [
+        "active_enrollment",
+        "from_history",
+        "hold",
+        "mapping"
+      ],
+      "enrollmentStatus": "active",
+      "activeDeliveryContext": true,
+      "baseline": {
+        "status": "missing",
+        "sourceSessionId": "ddb1e755-2168-4818-92eb-2342dbd944fd",
+        "sourceReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+        "sourceEnrollmentId": "2afbce83-0467-4122-b779-5b3bdcdb317b",
+        "mappingId": null,
+        "versionId": null,
+        "failure": "mapping_revoked"
+      },
+      "acceptedDefinitionAvailable": true,
+      "history": {
+        "sessions": 2,
+        "attempts": 4,
+        "writtenSubmissions": 1,
+        "sha256": "e7f89b54584edafbf4475083b14b851203c4a80eafbe9813e519af6f1aa2358b"
+      }
+    },
+    {
+      "studentId": "36989459-d64e-4ff3-815e-1ab76433c108",
+      "schoolId": null,
+      "enrollmentId": null,
+      "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+      "populationSources": [
+        "from_history",
+        "unbound_work"
+      ],
+      "enrollmentStatus": "unbound",
+      "activeDeliveryContext": false,
+      "baseline": {
+        "status": "registered_legacy",
+        "sourceSessionId": "425bcd71-5724-4c34-a93c-354bcab7c963",
+        "sourceReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+        "sourceEnrollmentId": null,
+        "mappingId": null,
+        "versionId": null,
+        "failure": null
+      },
+      "acceptedDefinitionAvailable": true,
+      "history": {
+        "sessions": 2,
+        "attempts": 0,
+        "writtenSubmissions": 0,
+        "sha256": "03fd205513a5a59e9bd1718925cc656efb632cbf7a9181848743f2cea4ae0996"
+      }
+    },
+    {
+      "studentId": "36989459-d64e-4ff3-815e-1ab76433c108",
+      "schoolId": "61eb8ace-7b49-4572-b701-49899a7b326c",
+      "enrollmentId": "d6ee067b-71c1-46a7-8ab4-d988156d721e",
+      "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+      "populationSources": [
+        "from_history",
+        "other_work"
+      ],
+      "enrollmentStatus": "ended",
+      "activeDeliveryContext": false,
+      "baseline": {
+        "status": "registered_legacy",
+        "sourceSessionId": "425bcd71-5724-4c34-a93c-354bcab7c963",
+        "sourceReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+        "sourceEnrollmentId": null,
+        "mappingId": null,
+        "versionId": null,
+        "failure": null
+      },
+      "acceptedDefinitionAvailable": true,
+      "history": {
+        "sessions": 2,
+        "attempts": 3,
+        "writtenSubmissions": 0,
+        "sha256": "c28835f83c79ca131f8f23828bbe1dfe4cc3afcd9ee508eb7a85227b20b59307"
+      }
+    },
+    {
+      "studentId": "7797b0cc-4b93-415a-9730-e17106158c39",
+      "schoolId": "bc5da446-1e66-433c-aba7-99c9d71451f7",
+      "enrollmentId": "e219661d-9398-4332-8974-8f23991d8b07",
+      "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+      "populationSources": [
+        "active_enrollment",
+        "other_work",
+        "to_history"
+      ],
+      "enrollmentStatus": "active",
+      "activeDeliveryContext": true,
+      "baseline": {
+        "status": "native",
+        "sourceSessionId": "a2d32504-cc80-426c-bf2a-ef53c931a02e",
+        "sourceReleaseId": "f7822251-7d9f-46b7-b61e-ef7c777d4787",
+        "sourceEnrollmentId": "e219661d-9398-4332-8974-8f23991d8b07",
+        "mappingId": null,
+        "versionId": null,
+        "failure": null
+      },
+      "acceptedDefinitionAvailable": true,
+      "history": {
+        "sessions": 2,
+        "attempts": 3,
+        "writtenSubmissions": 0,
+        "sha256": "54637401b58bc9b57247634fb707cc83de456afa219cb619a06ef0be8a90d747"
+      }
+    }
+  ],
+  "work": [
+    {
+      "kind": "session",
+      "id": "553cf887-9998-4030-91d7-e077c96b9bfd",
+      "studentId": "36989459-d64e-4ff3-815e-1ab76433c108",
+      "schoolId": "61eb8ace-7b49-4572-b701-49899a7b326c",
+      "enrollmentId": "d6ee067b-71c1-46a7-8ab4-d988156d721e",
+      "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+      "curriculumReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+      "state": "active",
+      "scopeStatus": "exact",
+      "holdCount": 0,
+      "sha256": "c6702de0c3f4bb52e8af9dfc87ebf23675cf2b32a812f4b53dfc39fc68751882"
+    },
+    {
+      "kind": "session",
+      "id": "74d78fdb-16cb-4326-99f8-dc35373a349c",
+      "studentId": "36989459-d64e-4ff3-815e-1ab76433c108",
+      "schoolId": null,
+      "enrollmentId": null,
+      "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+      "curriculumReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+      "state": "active",
+      "scopeStatus": "known_programme_unbound",
+      "holdCount": 0,
+      "sha256": "234954cd325c4fc20594b2c1e086c276fc77f2768e7b2664869ae2be105c3cbc"
+    },
+    {
+      "kind": "session",
+      "id": "d921730e-1524-4a2d-8404-fe089dd30f95",
+      "studentId": "7797b0cc-4b93-415a-9730-e17106158c39",
+      "schoolId": "bc5da446-1e66-433c-aba7-99c9d71451f7",
+      "enrollmentId": "e219661d-9398-4332-8974-8f23991d8b07",
+      "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+      "curriculumReleaseId": "f7822251-7d9f-46b7-b61e-ef7c777d4787",
+      "state": "active",
+      "scopeStatus": "exact",
+      "holdCount": 0,
+      "sha256": "ee751d107ebf2fd486e30d6821b721906857165d7de29eb5db387d1e9b74ca76"
+    },
+    {
+      "kind": "writing",
+      "id": "1be4c029-f890-45eb-bcdb-9d2c8af60658",
+      "studentId": "36989459-d64e-4ff3-815e-1ab76433c108",
+      "schoolId": "61eb8ace-7b49-4572-b701-49899a7b326c",
+      "enrollmentId": "d6ee067b-71c1-46a7-8ab4-d988156d721e",
+      "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+      "curriculumReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+      "state": "draft",
+      "scopeStatus": "exact",
+      "holdCount": 0,
+      "sha256": "e6cb316de0e932f86713f0d6a8b55c7765fc8253c72e97c566baf6352a950053"
+    },
+    {
+      "kind": "writing",
+      "id": "937b1ea5-19ad-4287-af77-a8532cf9d2ec",
+      "studentId": "36989459-d64e-4ff3-815e-1ab76433c108",
+      "schoolId": "61eb8ace-7b49-4572-b701-49899a7b326c",
+      "enrollmentId": "d6ee067b-71c1-46a7-8ab4-d988156d721e",
+      "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+      "curriculumReleaseId": "a6ffcae9-c94d-48cd-b007-d8f790a126bc",
+      "state": "draft",
+      "scopeStatus": "exact",
+      "holdCount": 0,
+      "sha256": "6f5241de6a29fb2a40f8ebf535c8962bc320bdb6789af552544789d0457283d7"
+    }
+  ],
+  "coverage": {
+    "activeEnrollmentCount": 2,
+    "historyOnlyContextCount": 2,
+    "fromLearnerCount": 2,
+    "toLearnerCount": 1,
+    "unboundContextCount": 1,
+    "workCount": 5,
+    "historySha256": "51489644e1f73cc211c11eed69eec00075e8541adb04e364ff456133a6555959",
+    "populationSha256": "23796e8baf57ae97be120d0f1687e0e0f33c6eea3dc462047a871c71ce9ed83e"
+  }
+}

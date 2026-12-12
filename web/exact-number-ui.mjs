@@ -1,20 +1,23 @@
+import {uiText} from './interface-locale.mjs';
+import {learningTextHy} from './learning-copy.hy.mjs';
+import {ownErrorLabel} from './interface-errors.hy.mjs';
 import {escapeHtml as esc} from './learning-navigation.mjs';
 import {EXACT_NUMBER_VERSION,validateExactNumberDefinition,validateExactNumberResponse} from './exact-number-contract.mjs';
 
-export const exactNumberHelp = 'Մուտքագրեք ամբողջ թիվ, տասնորդական թիվ՝ կետով կամ ստորակետով, կամ կոտորակ՝ 3/4 ձևով։ Բացասական թվի համար օգտագործեք − կամ -։ Մի գրեք աստիճան, խառը թիվ կամ գործողություն։';
+export const exactNumberHelp = uiText('learning.number.exactNumberHelp.literal.1', undefined, learningTextHy);
 export function exactNumberErrorMessage(error) {
   const reason=error?.reason??error?.code?.replace(/^exact_number_response_/,'')??error?.message?.replace(/^exact_number_response_/,'');
   const messages={
-    empty:'Մուտքագրեք պատասխանը։',
-    malformed:'Ստուգեք թվի գրությունը։ Գրեք ամբողջ թիվ, տասնորդական թիվ կամ կոտորակ՝ 3/4 ձևով։ Հազարավորների խմբերը բաժանեք բացատով։',
-    zero_denominator:'Կոտորակի հայտարարը չի կարող լինել 0։ Ուղղեք այն։',
-    too_long:'Պատասխանը չափազանց երկար է։ Կրճատեք այն և կրկին փորձեք։',
-    too_many_digits:'Պատասխանը չափազանց շատ թվանշաններ ունի։ Ստուգեք թվի գրությունը։',
+    empty:uiText('learning.number.exactNumberErrorMessage.empty.literal.1', undefined, learningTextHy),
+    malformed:uiText('learning.number.exactNumberErrorMessage.malformed.literal.1', undefined, learningTextHy),
+    zero_denominator:uiText('learning.number.exactNumberErrorMessage.zero_denominator.literal.1', undefined, learningTextHy),
+    too_long:uiText('learning.number.exactNumberErrorMessage.too_long.literal.1', undefined, learningTextHy),
+    too_many_digits:uiText('learning.number.exactNumberErrorMessage.too_many_digits.literal.1', undefined, learningTextHy),
   };
-  return `${messages[reason]??'Ստուգեք թվի գրությունը և կրկին փորձեք։'} Պատասխանը չի գնահատվել, փորձ չի օգտագործվել։`;
+  return uiText('learning.number.exactNumberErrorMessage.template.1', {value1: String(ownErrorLabel(messages,reason)??uiText('learning.number.exactNumberErrorMessage.literal.1', undefined, learningTextHy))}, learningTextHy);
 }
 export function exactNumberMarkup(definition,response,disabled=false) {
-  try{validateExactNumberDefinition(definition);}catch{throw new Error('Պատասխանի դաշտն այս պահին հասանելի չէ։ Խնդրում ենք դիմել ուսուցչին։');}
+  try{validateExactNumberDefinition(definition);}catch{throw new Error(uiText('learning.number.exactNumberMarkup.literal.1', undefined, learningTextHy));}
   // A text keyboard keeps minus and slash available; decimal keyboards can omit them.
   return `<div class="typed-fields" lang="${esc(definition.locale)}"><label class="typed-field">${esc(definition.label)}<input type="text" inputmode="text" data-exact-number value="${esc(response?.value??'')}" aria-describedby="exactNumberHelp exactNumberError" autocomplete="off" spellcheck="false" autocapitalize="off" ${disabled?'disabled':''}></label></div><p id="exactNumberHelp" class="subtle">${exactNumberHelp}</p><p id="exactNumberError" role="status" hidden></p>`;
 }

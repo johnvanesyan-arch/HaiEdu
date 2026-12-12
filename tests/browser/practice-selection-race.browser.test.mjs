@@ -46,6 +46,8 @@ test('inline Home Practice completion cannot update a changed account',async t=>
   await page.goto(origin+'/inline.html');
   await page.evaluate(async functionSource=>{
     const {practiceSelectionComplete,practiceSelectionMessage}=await import('/practice-selection.mjs');
+    const {uiText}=await import('/interface-locale.mjs');
+    const {learningPagesTextHy}=await import('/learning-pages-copy.hy.mjs');
     const $=id=>document.getElementById(id),modePanel=$('modePanel'),practicePanel=$('practicePanel'),modeMessage=$('modeMessage'),supabase={};
     const dashboardData={latestDiagnostic:{id:'baseline'}};
     let dashboardEpoch=1,authenticatedAccountId='first-fictional-account',currentSession=null,current=null,release;

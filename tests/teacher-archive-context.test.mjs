@@ -1,3 +1,4 @@
+import * as interfaceCopyBindings from './fixtures/interface-copy-bindings.mjs';
 import * as rateFeedbackBindings from '../web/rate-budget-feedback.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,14 +11,14 @@ function harness({active=true,success=true,sourceView='classes'}={}) {
   const elements=new Map(), snapshots=[];
   const window={location:new URL(`https://example.invalid/teacher?view=class&class=class-qa&source=${sourceView}&assignment=assignment-qa&release=release-qa&unit=unit-qa`),confirm:()=>true};
   window.history={replaceState:(_a,_b,next)=>{window.location=new URL(next,window.location);},pushState:(_a,_b,next)=>{window.location=new URL(next,window.location);}};
-  const context=vm.createContext(Object.assign({URL,URLSearchParams,window,actorId:'teacher-qa',rememberTeacherClass:()=>{},TEACHER_VIEWS:new Set(['home','profile','classes','archive','create','class']),
+  const context=vm.createContext(Object.assign({},interfaceCopyBindings,Object.assign({URL,URLSearchParams,window,actorId:'teacher-qa',rememberTeacherClass:()=>{},TEACHER_VIEWS:new Set(['home','profile','classes','archive','create','class']),
     dashboard:{institutionalTeacher:true},selectedClass:()=>klass,selectedClassId:klass.id,
     dashboardLoadVersion:0,institutionalUnitLoadVersion:0,classMutation:null,
     classWorkspace:{confirm:async()=>true,status:()=>{}},
     $:id=>{if(!elements.has(id))elements.set(id,{});return elements.get(id);},setMessage:()=>{},
     supabase:{functions:{invoke:async()=>success?{data:{updated:true}}:{error:new Error('denied')}}},
     loadDashboard:async()=>snapshots.push(new URL(window.location)),
-  },rateFeedbackBindings));
+  },rateFeedbackBindings)));
   vm.runInContext(section('function navigationSelection()', 'function teacherViewUrl(')
     +section('async function runClassAction(', 'function directoryKey(')
     +section('function syncNavigation(', 'function showTeacherClassAfterMutation(')

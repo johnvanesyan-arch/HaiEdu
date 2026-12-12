@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {learningPagesTextHy} from './learning-pages-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
@@ -6,7 +8,7 @@ const supabase = window.__haieduSupabaseClient ||= createClient(SUPABASE_URL, SU
 const $ = (id) => document.getElementById(id);
 
 function fmtDate(value) {
-  if (!value) return "Դեռ չկա";
+  if (!value) return uiText("learn.pages.app.renderDashboard.016",undefined,learningPagesTextHy);
   try { return new Intl.DateTimeFormat("hy-AM", { dateStyle: "medium" }).format(new Date(value)); }
   catch { return "—"; }
 }
@@ -36,13 +38,13 @@ function renderActive(dashboard, mastery) {
   const answered = Number(active.answered ?? active.answered_count ?? 0);
   const planned = Number(active.planned ?? active.planned_item_count ?? 0);
   const title = active.mode === "diagnostic"
-    ? "Շարունակել Գլուխ I-ի ախտորոշիչը"
+    ? uiText("learn.pages.assessment.renderActive.001",undefined,learningPagesTextHy)
     : active.mode === "mastery_check"
-      ? "Շարունակել յուրացման ստուգումը"
-      : "Շարունակել վարժանքը";
+      ? uiText("learn.pages.progress.activeRoute.005",undefined,learningPagesTextHy)
+      : uiText("learn.pages.app.renderDashboard.028",undefined,learningPagesTextHy);
 
   $("assessmentActiveTitle").textContent = title;
-  $("assessmentActiveText").textContent = `${answered}/${planned} հարց արդեն պատասխանված է։ Այլ գնահատում մի սկսեք, մինչև այս սեսիան չավարտվի։`;
+  $("assessmentActiveText").textContent = uiText("learn.pages.assessment.renderActive.002",{answered:`${answered}`,planned:`${planned}`},learningPagesTextHy);
   $("assessmentActiveLink").href = activeRoute(active);
   banner.classList.remove("hidden");
 }
@@ -54,72 +56,72 @@ function renderDiagnostic(dashboard, mastery) {
   const action = $("diagnosticAction");
 
   if (latest) {
-    setBadge("diagnosticStatus", "Ավարտված", "success");
-    $("diagnosticSummary").textContent = `Սկզբնական արդյունքը՝ ${latest.correct}/${latest.answered} (${latest.percent}%)։ Ախտորոշիչը կատարվում է մեկ անգամ և պահպանվում է որպես ելակետ։`;
-    action.textContent = "Դիտել սկզբնական արդյունքը";
+    setBadge("diagnosticStatus", uiText("learn.pages.app.renderSessionCompletion.067",undefined,learningPagesTextHy), "success");
+    $("diagnosticSummary").textContent = uiText("learn.pages.assessment.renderDiagnostic.003",{correct:`${latest.correct}`,answered:`${latest.answered}`,percent:`${latest.percent}`},learningPagesTextHy);
+    action.textContent = uiText("learn.pages.app.renderDashboard.034",undefined,learningPagesTextHy);
     action.href = "./diagnostic.html";
   } else if (active?.mode === "diagnostic") {
-    setBadge("diagnosticStatus", "Ընթացքի մեջ", "info");
-    $("diagnosticSummary").textContent = `${active.answered}/${active.planned} հարց պատասխանված է։ Շարունակեք նույն սեսիան։`;
-    action.textContent = "Շարունակել ախտորոշիչը";
+    setBadge("diagnosticStatus", uiText("learn.pages.mastery.prepare.001",undefined,learningPagesTextHy), "info");
+    $("diagnosticSummary").textContent = uiText("learn.pages.assessment.renderDiagnostic.004",{answered:`${active.answered}`,planned:`${active.planned}`},learningPagesTextHy);
+    action.textContent = uiText("learn.pages.app.renderDashboard.027",undefined,learningPagesTextHy);
     action.href = "./diagnostic.html";
   } else if (active || masteryActive) {
-    setBadge("diagnosticStatus", "Ժամանակավորապես փակ", "warning");
-    $("diagnosticSummary").textContent = "Նախ ավարտեք ընթացիկ ուսումնական կամ գնահատման սեսիան։";
-    action.textContent = "Տեսնել ընթացիկ սեսիան";
+    setBadge("diagnosticStatus", uiText("learn.pages.mastery.prepare.002",undefined,learningPagesTextHy), "warning");
+    $("diagnosticSummary").textContent = uiText("learn.pages.assessment.renderDiagnostic.005",undefined,learningPagesTextHy);
+    action.textContent = uiText("learn.pages.assessment.renderDiagnostic.006",undefined,learningPagesTextHy);
     action.href = activeRoute(masteryActive ?? active);
   } else {
-    setBadge("diagnosticStatus", "Հասանելի", "info");
-    $("diagnosticSummary").textContent = "Սկսեք այստեղից, եթե դեռ չունեք Գլուխ I-ի հմտությունների ախտորոշիչ քարտեզ։";
-    action.textContent = "Սկսել ախտորոշիչը";
+    setBadge("diagnosticStatus", uiText("learn.pages.assessment.renderDiagnostic.007",undefined,learningPagesTextHy), "info");
+    $("diagnosticSummary").textContent = uiText("learn.pages.assessment.renderDiagnostic.008",undefined,learningPagesTextHy);
+    action.textContent = uiText("learn.pages.app.renderDashboard.035",undefined,learningPagesTextHy);
     action.href = "./diagnostic.html";
   }
 
-  $("diagnosticMeta").textContent = latest ? `Սկզբնական փորձ՝ ${fmtDate(latest.completedAt)}` : "Դեռ փորձ չկա";
-  $("latestDiagnosticScore").textContent = latest ? `${latest.correct}/${latest.answered} · ${latest.percent}%` : "Դեռ չկա";
-  $("latestDiagnosticDate").textContent = latest ? fmtDate(latest.completedAt) : "Գլուխ I-ի ախտորոշիչ դեռ չի ավարտվել";
+  $("diagnosticMeta").textContent = latest ? uiText("learn.pages.assessment.renderDiagnostic.009",{value1:`${fmtDate(latest.completedAt)}`},learningPagesTextHy) : uiText("learn.pages.assessment.renderDiagnostic.010",undefined,learningPagesTextHy);
+  $("latestDiagnosticScore").textContent = latest ? `${latest.correct}/${latest.answered} · ${latest.percent}%` : uiText("learn.pages.app.renderDashboard.016",undefined,learningPagesTextHy);
+  $("latestDiagnosticDate").textContent = latest ? fmtDate(latest.completedAt) : uiText("learn.pages.assessment.renderDiagnostic.011",undefined,learningPagesTextHy);
 }
 
 function renderMastery(mastery) {
   const action = $("masteryAction");
   if (!mastery) {
-    setBadge("masteryStatus", "Կարգավիճակը հասանելի չէ", "warning");
-    $("masterySummary").textContent = "Չհաջողվեց ստուգել պատրաստվածությունը։ Կրկին փորձեք։";
-    action.textContent = "Կրկին փորձել";
+    setBadge("masteryStatus", uiText("learn.pages.progress.renderSummary.012",undefined,learningPagesTextHy), "warning");
+    $("masterySummary").textContent = uiText("learn.pages.assessment.renderMastery.012",undefined,learningPagesTextHy);
+    action.textContent = uiText("learn.pages.practice.loadSessionItem.038",undefined,learningPagesTextHy);
     action.href = "./assessment.html";
-    $("masteryMeta").textContent = "Փորձերի տվյալները չեն բեռնվել։";
+    $("masteryMeta").textContent = uiText("learn.pages.assessment.renderMastery.013",undefined,learningPagesTextHy);
     $("latestMasteryScore").textContent = "—";
-    $("latestMasteryDate").textContent = "Արդյունքի տվյալները ժամանակավորապես հասանելի չեն։";
+    $("latestMasteryDate").textContent = uiText("learn.pages.assessment.renderMastery.014",undefined,learningPagesTextHy);
     return;
   }
   const latest = mastery.latestCheck;
 
   if (mastery?.unitComplete) {
-    setBadge("masteryStatus", "Ստուգարքն անցած է", "success");
-    $("masterySummary").textContent = "Գլուխ I-ի յուրացման ստուգարքն անցած է։";
-    action.textContent = "Դիտել արդյունքը";
+    setBadge("masteryStatus", uiText("learn.pages.progress.renderSummary.006",undefined,learningPagesTextHy), "success");
+    $("masterySummary").textContent = uiText("learn.pages.progress.renderSummary.007",undefined,learningPagesTextHy);
+    action.textContent = uiText("learn.pages.progress.recommendedAction.023",undefined,learningPagesTextHy);
   } else if (mastery?.activeSession?.mode === "mastery_check") {
-    setBadge("masteryStatus", "Ընթացքի մեջ", "info");
-    $("masterySummary").textContent = `${mastery.activeSession.answered_count ?? 0}/${mastery.activeSession.planned_item_count ?? 20} հարց պատասխանված է։`;
-    action.textContent = "Շարունակել ստուգումը";
+    setBadge("masteryStatus", uiText("learn.pages.mastery.prepare.001",undefined,learningPagesTextHy), "info");
+    $("masterySummary").textContent = uiText("learn.pages.progress.renderSummary.016",{value1:`${mastery.activeSession.answered_count ?? 0}`,value2:`${mastery.activeSession.planned_item_count ?? 20}`},learningPagesTextHy);
+    action.textContent = uiText("learn.pages.practice.blockForActiveNonPractice.024",undefined,learningPagesTextHy);
   } else if (mastery?.retryBlocked) {
-    setBadge("masteryStatus", "Վերականգնում է պետք", "warning");
-    $("masterySummary").textContent = mastery.messageHy ?? "Կրկնակի փորձից առաջ ավարտեք պահանջվող վարժանքը։";
-    action.textContent = "Դիտել պահանջները";
+    setBadge("masteryStatus", uiText("learn.pages.mastery.prepare.005",undefined,learningPagesTextHy), "warning");
+    $("masterySummary").textContent = mastery.messageHy ?? uiText("learn.pages.assessment.renderMastery.015",undefined,learningPagesTextHy);
+    action.textContent = uiText("learn.pages.assessment.renderMastery.016",undefined,learningPagesTextHy);
   } else if (mastery?.eligible) {
-    setBadge("masteryStatus", "Պատրաստ է", "info");
-    $("masterySummary").textContent = "Բոլոր ընթացիկ հմտությունները պատրաստ են անկախ ստուգման։";
-    action.textContent = latest?.result === "failed" ? "Կրկին փորձել" : "Սկսել ստուգումը";
+    setBadge("masteryStatus", uiText("learn.pages.mastery.prepare.012",undefined,learningPagesTextHy), "info");
+    $("masterySummary").textContent = uiText("learn.pages.progress.renderSummary.019",undefined,learningPagesTextHy);
+    action.textContent = latest?.result === "failed" ? uiText("learn.pages.practice.loadSessionItem.038",undefined,learningPagesTextHy) : uiText("learn.pages.assessment.renderMastery.017",undefined,learningPagesTextHy);
   } else {
-    setBadge("masteryStatus", "Դեռ փակ է", "neutral");
-    $("masterySummary").textContent = mastery?.messageHy ?? "Ամրապնդեք բոլոր հմտությունները՝ ստուգումը բացելու համար։";
-    action.textContent = "Դիտել պատրաստվածությունը";
+    setBadge("masteryStatus", uiText("learn.pages.mastery.prepare.009",undefined,learningPagesTextHy), "neutral");
+    $("masterySummary").textContent = mastery?.messageHy ?? uiText("learn.pages.assessment.renderMastery.018",undefined,learningPagesTextHy);
+    action.textContent = uiText("learn.pages.assessment.renderMastery.019",undefined,learningPagesTextHy);
   }
 
   action.href = "./mastery.html";
-  $("masteryMeta").textContent = latest ? `Վերջին փորձ՝ ${fmtDate(latest.completedAt)}` : "Դեռ փորձ չկա";
-  $("latestMasteryScore").textContent = latest ? `${latest.correct}/${latest.answered} · ${latest.percent ?? 0}%` : "Դեռ չկա";
-  $("latestMasteryDate").textContent = latest ? `${fmtDate(latest.completedAt)} · ${latest.result === "passed" ? "անցած" : "չանցած"}` : "Յուրացման ստուգում դեռ չի ավարտվել";
+  $("masteryMeta").textContent = latest ? uiText("learn.pages.assessment.renderMastery.020",{value1:`${fmtDate(latest.completedAt)}`},learningPagesTextHy) : uiText("learn.pages.assessment.renderDiagnostic.010",undefined,learningPagesTextHy);
+  $("latestMasteryScore").textContent = latest ? `${latest.correct}/${latest.answered} · ${latest.percent ?? 0}%` : uiText("learn.pages.app.renderDashboard.016",undefined,learningPagesTextHy);
+  $("latestMasteryDate").textContent = latest ? `${fmtDate(latest.completedAt)} · ${latest.result === "passed" ? uiText("learn.pages.assessment.renderMastery.021",undefined,learningPagesTextHy) : uiText("learn.pages.assessment.renderMastery.022",undefined,learningPagesTextHy)}` : uiText("learn.pages.assessment.renderMastery.023",undefined,learningPagesTextHy);
 }
 
 async function initialize() {
@@ -132,15 +134,15 @@ async function initialize() {
   ]);
 
   if (dashError) {
-    $("assessmentLoading").textContent = "Չհաջողվեց բեռնել գնահատման տվյալները։";
-    $("assessmentMessage").textContent = dashError.message;
+    $("assessmentLoading").textContent = uiText("learn.pages.assessment.initialize.024",undefined,learningPagesTextHy);
+    $("assessmentMessage").textContent = rateLimitMessage(dashError) ?? uiText("learn.pages.assessment.initialize.024",undefined,learningPagesTextHy);
     return;
   }
 
   renderActive(dashboard, masteryError ? null : mastery);
   renderDiagnostic(dashboard, masteryError ? null : mastery);
   renderMastery(masteryError ? null : mastery);
-  if (masteryError) $("assessmentMessage").textContent = "Յուրացման ստուգման կարգավիճակը ժամանակավորապես հասանելի չէ։";
+  if (masteryError) $("assessmentMessage").textContent = uiText("learn.pages.assessment.initialize.025",undefined,learningPagesTextHy);
 
   $("assessmentLoading").classList.add("hidden");
   $("assessmentContent").classList.remove("hidden");

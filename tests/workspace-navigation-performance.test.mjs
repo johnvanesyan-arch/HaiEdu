@@ -26,13 +26,13 @@ test("content reviewer reuses a short-lived dashboard cache across dedicated pag
   assert.match(editor, /clearContentDashboardCache/);
 });
 
-test("auth lifecycle avoids dashboard reloads on token refresh", () => {
+test("teacher and admin auth lifecycles avoid dashboard reloads on token refresh", () => {
   const teacher = read("web/teacher.js");
   const admin = read("web/admin.js");
-  const security = read("web/admin-security.js");
   assert.match(teacher, /TOKEN_REFRESHED[\s\S]*dashboardPanel/);
   assert.match(admin, /TOKEN_REFRESHED[\s\S]*console/);
-  assert.match(security, /TOKEN_REFRESHED[\s\S]*securityConsole/);
+  // Security-page coalescing, preserved form state and request counts are
+  // exercised by admin-mfa-account.browser.test.mjs with the actual module.
 });
 
 test("global auth health check is deferred off the critical rendering path", () => {

@@ -1,19 +1,21 @@
+import {uiText} from './interface-locale.mjs';
+import {adminSharedTextHy} from './admin-shared-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import { escapeHtml as esc } from './learning-navigation.mjs';
 import { renderEvidenceGroups } from './analytics-provenance.mjs';
 import {analyticsClassOptions,analyticsClassOptionsMarkup} from './class-history.mjs';
 export function mountSchoolAnalytics(root,supabase,schoolId) {
   let live=true,version=0,classOptions=[];
-  const fields=[['academicYearId','Ուսումնական տարի'],['subjectProgramId','Առարկա և դասարան'],['classId','Դասարան'],['curriculumReleaseId','Թողարկում'],['unitId','Գլուխ']];
-  root.innerHTML=`<h3>Ուսումնական վերլուծություն</h3><form class="row school-analytics-filters">${fields.map(([key,label])=>`<label>${label}<select name="${key}" aria-label="${label}"><option value="">Բոլորը</option></select></label>`).join('')}<label class="class-archive-toggle"><input type="checkbox" name="includeArchived"><span>Ներառել արխիվը</span></label><button type="submit">Թարմացնել</button></form><p role="status"></p><div data-metrics></div><div data-evidence></div>`;
+  const fields=[['academicYearId',uiText('admin.shared.schoolAnalytics.year',undefined,adminSharedTextHy)],['subjectProgramId',uiText('admin.shared.schoolAnalytics.programme',undefined,adminSharedTextHy)],['classId',uiText('admin.shared.schoolAnalytics.class',undefined,adminSharedTextHy)],['curriculumReleaseId',uiText('admin.shared.schoolAnalytics.release',undefined,adminSharedTextHy)],['unitId',uiText('admin.shared.schoolAnalytics.unit',undefined,adminSharedTextHy)]];
+  root.innerHTML=`<h3>${uiText('admin.shared.schoolAnalytics.title',undefined,adminSharedTextHy)}</h3><form class="row school-analytics-filters">${fields.map(([key,label])=>`<label>${label}<select name="${key}" aria-label="${label}"><option value="">${uiText('admin.shared.schoolAnalytics.all',undefined,adminSharedTextHy)}</option></select></label>`).join('')}<label class="class-archive-toggle"><input type="checkbox" name="includeArchived"><span>${uiText('admin.shared.schoolAnalytics.includeArchive',undefined,adminSharedTextHy)}</span></label><button type="submit">${uiText('admin.shared.schoolAnalytics.refresh',undefined,adminSharedTextHy)}</button></form><p role="status"></p><div data-metrics></div><div data-evidence></div>`;
   const form=root.querySelector('form'),message=root.querySelector('[role=status]');
   async function load() {
-    const request=++version;root.querySelector('[data-metrics]').replaceChildren();root.querySelector('[data-evidence]').replaceChildren();message.textContent='Տվյալները բեռնվում են…';
+    const request=++version;root.querySelector('[data-metrics]').replaceChildren();root.querySelector('[data-evidence]').replaceChildren();message.textContent=uiText('admin.shared.schoolAnalytics.loading',undefined,adminSharedTextHy);
     const body={schoolId};for(const [key] of fields)if(form.elements[key].value)body[key]=form.elements[key].value;
     try {
       const {data,error}=await invokeRateAware(supabase,'get-school-performance-analytics',{body});
       if(!live||request!==version)return;
-      if(error||!data?.analytics)throw (rateLimitMessage(error) ? error : (new Error('Ընտրված տվյալներն այս պահին հասանելի չեն։')));
+      if(error||!data?.analytics)throw (rateLimitMessage(error) ? error : (new Error(uiText('admin.shared.schoolAnalytics.unavailable',undefined,adminSharedTextHy))));
       classOptions=data.options.classes ?? [];
       for(const [key,list] of [['academicYearId','academicYears'],['subjectProgramId','programmes'],['classId','classes'],['curriculumReleaseId','releases'],['unitId','units']]) {
         const select=form.elements[key];const selected=data.scope[key] ?? '';
@@ -22,10 +24,10 @@ export function mountSchoolAnalytics(root,supabase,schoolId) {
           if(rows.some(row=>row.id===selected&&row.isActive===false))form.elements.includeArchived.checked=true;
           rows=analyticsClassOptions(rows,{programmeId:data.scope.subjectProgramId,includeArchived:form.elements.includeArchived.checked,selectedId:selected});
         }
-        select.innerHTML='<option value="">Բոլորը</option>'+(key==='classId'?analyticsClassOptionsMarkup(rows):rows.map(row=>`<option value="${esc(row.id)}">${esc(row.label||row.name)}</option>`).join(''));select.value=selected;
+        select.innerHTML=`<option value="">${uiText('admin.shared.schoolAnalytics.all',undefined,adminSharedTextHy)}</option>`+(key==='classId'?analyticsClassOptionsMarkup(rows):rows.map(row=>`<option value="${esc(row.id)}">${esc(row.label||row.name)}</option>`).join(''));select.value=selected;
       }
       const a=data.analytics;
-      root.querySelector('[data-metrics]').innerHTML=`<p>${a.enrollment.students} ընդգրկված աշակերտ · ${a.participation.students} մասնակցած · ${a.evidence.completedSessions} ավարտված աշխատանք · ${a.chapterReview.completedSessions} կրկնություն</p>`;
+      root.querySelector('[data-metrics]').innerHTML=`<p>${a.enrollment.students}${uiText('admin.shared.schoolAnalytics.enrollmentSuffix',undefined,adminSharedTextHy)}${a.participation.students}${uiText('admin.shared.schoolAnalytics.participationSuffix',undefined,adminSharedTextHy)}${a.evidence.completedSessions}${uiText('admin.shared.schoolAnalytics.completedSuffix',undefined,adminSharedTextHy)}${a.chapterReview.completedSessions}${uiText('admin.shared.schoolAnalytics.reviewSuffix',undefined,adminSharedTextHy)}</p>`;
       renderEvidenceGroups(root.querySelector('[data-evidence]'),data);message.textContent='';
     }catch(error){if(live&&request===version)message.textContent=(rateLimitMessage(error) ?? (error.message));}
   }

@@ -25,6 +25,9 @@ export async function routeStudentDashboard({ admin, studentId, token, request }
       p_student_id: studentId, p_auth_session_id: authSessionId, p_enrollment_id: context.enrollmentId,
       p_release_id: context.curriculumReleaseId, p_unit_id: context.unitId,
     });
+    if (error?.message === 'curriculum_transition_busy') {
+      return { status: 503, body: { error: 'learning_context_service_unavailable' } };
+    }
     if (error || !data) throw new Error('learning_context_unavailable');
     return { status: 200, body: { ...data, context } };
   } catch { return { status: 403, body: { error: 'learning_context_unavailable' } }; }

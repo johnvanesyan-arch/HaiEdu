@@ -4,12 +4,25 @@ import {fixture,id,context,token} from '../fixtures/supplementary-resources-api.
 import {call,definition} from '../fixtures/supplementary-resources-db.mjs';
 let browser;before(async()=>{browser=await chromium.launch({headless:true});});after(async()=>browser?.close());
 const origin='https://resources.test';
+// Resource UI + real handler/SQL coverage. Auth and this preverified scoped
+// facade are controlled component doubles, not SDK or MFA acceptance.
+const sdkFixture=`export const createClient=()=>window.__client;
+import {sessionOwner as accountSessionIdentity,accountSessionChanged} from './auth-session-publication.mjs';
+export {accountSessionIdentity};
+export async function createAccountMfaScope(client,snapshot,{isCurrent}) {
+ if(client!==window.__client)throw accountSessionChanged();
+ const captured=structuredClone(snapshot),owner=accountSessionIdentity(captured);let disposed=false;
+ const check=()=>{const actual=accountSessionIdentity(window.__session);if(disposed||!isCurrent()||!owner||!actual||owner.actorId!==actual.actorId||owner.sessionId!==actual.sessionId||captured.access_token!==window.__session.access_token)throw accountSessionChanged();};
+ const unexpected=async()=>{check();throw Error('Unexpected MFA mutation in preverified resource fixture');};
+ check();return {state:async()=>{check();return{aal:{currentLevel:window.__aal},factors:{totp:[]}};},verify:unexpected,enroll:unexpected,cancelEnrollment:unexpected,remove:unexpected,dispose(){disposed=true;}};
+}`;
 async function surface(t,f,actor=10,width=1280){const bc=await browser.newContext({viewport:{width,height:950}});t.after(()=>bc.close());const page=await bc.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));let held=null;
- await page.addInitScript(({actor,id,token})=>{window.__listeners=[];window.__session={user:{id}};window.__resourceCalls=[];window.__aal='aal1';window.__client={auth:{getSession:async()=>({data:{session:window.__session}}),onAuthStateChange:fn=>{window.__listeners.push(fn);return{data:{subscription:{unsubscribe(){}}}};},mfa:{getAuthenticatorAssuranceLevel:async()=>({data:{currentLevel:window.__aal}}),listFactors:async()=>({data:{totp:[{id:'fixture-factor',status:'verified',factor_type:'totp'}]}}),challengeAndVerify:async()=>{window.__aal='aal2';return{data:{}};}}},functions:{invoke:async(name,{body})=>{
- window.__resourceCalls.push({name,action:body instanceof FormData?'upload':body.action});const r=await fetch('/fixture/'+name,{method:'POST',headers:{Authorization:'Bearer '+token.replace('PLACEHOLDER',window.__aal),...(body instanceof FormData?{}:{'Content-Type':'application/json'})},body:body instanceof FormData?body:JSON.stringify(body)});const data=r.headers.get('content-type')==='application/pdf'?await r.blob():await r.json();return r.ok?{data}:{data,error:{message:data.error}};}}};},{actor,id:id(actor),token:token(actor)});
+ const aal=actor===10?'aal1':'aal2',parts=token(actor,aal).split('.'),claims=JSON.parse(Buffer.from(parts[1],'base64url'));claims.sub=id(actor);parts[1]=Buffer.from(JSON.stringify(claims)).toString('base64url');
+ await page.addInitScript(({actor,id,token,aal})=>{window.__listeners=[];window.__session={user:{id},access_token:token};window.__resourceCalls=[];window.__aal=aal;window.__client={auth:{getSession:async()=>({data:{session:window.__session}}),onAuthStateChange:fn=>{window.__listeners.push(fn);return{data:{subscription:{unsubscribe(){}}}};},mfa:{getAuthenticatorAssuranceLevel:async()=>({data:{currentLevel:window.__aal}}),listFactors:async()=>({data:{totp:[{id:'fixture-factor',status:'verified',factor_type:'totp'}]}}),challengeAndVerify:async()=>{throw Error('Unexpected direct MFA mutation in preverified resource fixture');}}},functions:{invoke:async(name,{body})=>{
+ window.__resourceCalls.push({name,action:body instanceof FormData?'upload':body.action});const r=await fetch('/fixture/'+name,{method:'POST',headers:{Authorization:'Bearer '+window.__session?.access_token,...(body instanceof FormData?{}:{'Content-Type':'application/json'})},body:body instanceof FormData?body:JSON.stringify(body)});const data=r.headers.get('content-type')==='application/pdf'?await r.blob():await r.json();return r.ok?{data}:{data,error:{message:data.error}};}}};},{actor,id:id(actor),token:parts.join('.'),aal});
  // Ensure tests use server-verified fixture assurance; client cannot pass p_aal in request JSON.
  await page.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());
-  if(u.pathname==='/supabase-browser.bundle.mjs')return route.fulfill({contentType:'text/javascript',body:'export const createClient=()=>window.__client;'});
+  if(u.pathname==='/supabase-browser.bundle.mjs')return route.fulfill({contentType:'text/javascript',body:sdkFixture});
   if(u.pathname==='/config.js')return route.fulfill({contentType:'text/javascript',body:'export const SUPABASE_URL="https://fixture.invalid";export const SUPABASE_PUBLISHABLE_KEY="public";'});
   if(['/fixture/manage-supplementary-resources','/fixture/manage-resource-assignments'].includes(u.pathname)){
    const action=req.headers()['content-type']?.startsWith('multipart/')?'upload':req.postDataJSON().action;

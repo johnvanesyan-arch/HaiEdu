@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <link rel="preload" href="./assets/fonts/noto-sans-armenian-ui-ded672ae8d54.woff2" as="font" type="font/woff2" crossorigin data-haiedu-forest-font="true" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Հաշվի մուտք և գաղտնաբառ — HaiEdu</title>
+  <title data-ui-copy="html.account-access.title">Հաշվի մուտք և գաղտնաբառ — HaiEdu</title>
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./ux.css" />
   <link rel="stylesheet" href="./account-access.css" />
@@ -13,80 +13,80 @@
 </head>
 <body data-haiedu-student data-student-utility="access">
   <main class="shell account-access" id="mainContent">
-    <header class="topbar"><a class="access-brand" href="./index.html" aria-label="HaiEdu գլխավոր էջ"><img src="./assets/haiedu-primary.svg" alt="HaiEdu" /></a><a class="access-home" href="./index.html">← Գլխավոր էջ</a></header>
-    <section class="account-copy" aria-label="Մուտքի տեղեկություն">
-      <p class="eyebrow">ՄԻԱՍՆԱԿԱՆ ՄՈՒՏՔ</p>
-      <h1>Բարի վերադարձ</h1>
-      <p>Մուտք գործեք ձեր հաշվով։ Համակարգը կբացի ձեր դերին և դպրոցին համապատասխան աշխատասեղանը։</p>
-      <div class="account-invite-note"><strong>Հրավե՞ր եք ստացել</strong><span>Բացեք ամենավերջին հրավերի հղումը և սահմանեք ձեր գաղտնաբառը։ Առանձին գրանցում պետք չէ։</span></div>
+    <header class="topbar"><a class="access-brand" href="./index.html" aria-label="HaiEdu գլխավոր էջ" data-ui-copy-aria-label="html.account-access.a.aria_label"><img src="./assets/haiedu-primary.svg" alt="HaiEdu"  data-ui-copy-exempt="brand"/></a><a class="access-home" href="./index.html" data-ui-copy="html.account-access.a">← Գլխավոր էջ</a></header>
+    <section class="account-copy" aria-label="Մուտքի տեղեկություն" data-ui-copy-aria-label="html.account-access.section.aria_label">
+      <p class="eyebrow" data-ui-copy="html.account-access.p">ՄԻԱՍՆԱԿԱՆ ՄՈՒՏՔ</p>
+      <h1 data-ui-copy="html.account-access.h1">Բարի վերադարձ</h1>
+      <p data-ui-copy="html.account-access.p.2">Մուտք գործեք ձեր հաշվով։ Համակարգը կբացի ձեր դերին և դպրոցին համապատասխան աշխատասեղանը։</p>
+      <div class="account-invite-note"><strong data-ui-copy="html.account-access.strong">Հրավե՞ր եք ստացել</strong><span data-ui-copy="html.account-access.span">Բացեք ամենավերջին հրավերի հղումը և սահմանեք ձեր գաղտնաբառը։ Առանձին գրանցում պետք չէ։</span></div>
     </section>
     <section id="loginPanel" class="card auth-card">
-      <h2>Մուտք գործել</h2>
+      <h2 data-ui-copy="control.signIn">Մուտք գործել</h2>
       <p id="linkErrorMessage" class="auth-link-error hidden" role="alert"></p>
       <form id="loginForm">
-        <label>Էլ. հասցե<input id="loginEmail" type="email" autocomplete="email" required /></label>
-        <label>Գաղտնաբառ<input id="loginPassword" type="password" autocomplete="current-password" required /></label>
+        <label data-ui-copy-text="html.account-access.loginEmail">Էլ. հասցե<input id="loginEmail" type="email" autocomplete="email" required /></label>
+        <label data-ui-copy-text="html.account-access.loginPassword">Գաղտնաբառ<input id="loginPassword" type="password" autocomplete="current-password" required /></label>
         <div class="auth-actions">
-          <button type="submit">Մուտք գործել</button>
-          <button id="showResetBtn" type="button" class="ghost">Մոռացե՞լ եք գաղտնաբառը</button>
+          <button type="submit" data-ui-copy="control.signIn">Մուտք գործել</button>
+          <button id="showResetBtn" type="button" class="ghost" data-ui-copy="html.account-access.showResetBtn">Մոռացե՞լ եք գաղտնաբառը</button>
         </div>
       </form>
       <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
-      <p class="subtle">Դեռ աշակերտի հաշիվ չունե՞ք։ <a href="./account-access?view=register">Ստեղծել հաշիվ</a></p>
+      <p class="subtle" data-ui-copy-text="html.account-access.p.3">Դեռ աշակերտի հաշիվ չունե՞ք։ <a href="./account-access?view=register" data-ui-copy="html.account-access.a.2">Ստեղծել հաշիվ</a></p>
     </section>
     <section id="registerPanel" class="card auth-card hidden">
-      <h2>Ստեղծել աշակերտի հաշիվ</h2>
-      <p class="subtle">Գրանցվելուց հետո ձեր հաշիվը սկզբում դատարկ կլինի։ Դասերն ու վարժանքները կհայտնվեն ուսուցչի հղումով կամ կոդով միանալուց հետո։ Դպրոցի աշխատակիցներն օգտագործում են իրենց ստացած հրավերը։</p>
+      <h2 data-ui-copy="html.account-access.h2">Ստեղծել աշակերտի հաշիվ</h2>
+      <p class="subtle" data-ui-copy="html.account-access.p.4">Գրանցվելուց հետո ձեր հաշիվը սկզբում դատարկ կլինի։ Դասերն ու վարժանքները կհայտնվեն ուսուցչի հղումով կամ կոդով միանալուց հետո։ Դպրոցի աշխատակիցներն օգտագործում են իրենց ստացած հրավերը։</p>
       <form id="registerForm">
-        <label>Էլ. հասցե<input id="registerEmail" type="email" autocomplete="email" required /></label>
-        <label>Գաղտնաբառ<input id="registerPassword" type="password" autocomplete="new-password" minlength="6" aria-describedby="registerPasswordHint" required /></label>
-        <p id="registerPasswordHint" class="subtle small">Օգտագործեք առնվազն 6 նիշ։</p>
-        <label>Կրկնել գաղտնաբառը<input id="registerConfirm" type="password" autocomplete="new-password" minlength="6" aria-describedby="registerPasswordHint" required /></label>
+        <label data-ui-copy-text="html.account-access.loginEmail">Էլ. հասցե<input id="registerEmail" type="email" autocomplete="email" required /></label>
+        <label data-ui-copy-text="html.account-access.loginPassword">Գաղտնաբառ<input id="registerPassword" type="password" autocomplete="new-password" minlength="6" aria-describedby="registerPasswordHint" required /></label>
+        <p id="registerPasswordHint" class="subtle small" data-ui-copy="html.account-access.registerPasswordHint">Օգտագործեք առնվազն 6 նիշ։</p>
+        <label data-ui-copy-text="html.account-access.registerConfirm">Կրկնել գաղտնաբառը<input id="registerConfirm" type="password" autocomplete="new-password" minlength="6" aria-describedby="registerPasswordHint" required /></label>
         <div class="auth-actions">
-          <button type="submit">Ստեղծել հաշիվ</button>
-          <button id="registerBackBtn" type="button" class="ghost">Արդեն հաշիվ ունե՞ք։ Մուտք գործել</button>
+          <button type="submit" data-ui-copy="html.account-access.a.2">Ստեղծել հաշիվ</button>
+          <button id="registerBackBtn" type="button" class="ghost" data-ui-copy="html.account-access.registerBackBtn">Արդեն հաշիվ ունե՞ք։ Մուտք գործել</button>
         </div>
       </form>
       <p id="registerMessage" class="message" role="status" aria-live="polite"></p>
     </section>
     <section id="studentInvitePanel" class="card auth-card hidden">
-      <h2>Ավարտել դպրոցի հրավերը</h2>
-      <p class="subtle">Ձեր անունը և գաղտնաբառը լրացնում եք միայն դուք։ Հրավերն ընդունելուց հետո հաշիվը կմիանա նամակում նշված դպրոցի դասարանին։</p>
+      <h2 data-ui-copy="html.account-access.h2.2">Ավարտել դպրոցի հրավերը</h2>
+      <p class="subtle" data-ui-copy="html.account-access.p.5">Ձեր անունը և գաղտնաբառը լրացնում եք միայն դուք։ Հրավերն ընդունելուց հետո հաշիվը կմիանա նամակում նշված դպրոցի դասարանին։</p>
       <form id="studentInviteForm">
-        <label>Անուն և ազգանուն<input id="studentDisplayName" type="text" autocomplete="name" minlength="2" maxlength="80" required /></label>
+        <label data-ui-copy-text="html.account-access.studentDisplayName">Անուն և ազգանուն<input id="studentDisplayName" type="text" autocomplete="name" minlength="2" maxlength="80" required /></label>
         <div id="studentPasswordFields">
-          <label>Նոր գաղտնաբառ<input id="studentPassword" type="password" autocomplete="new-password" minlength="6" aria-describedby="studentPasswordHint" /></label>
-          <p id="studentPasswordHint" class="subtle small">Օգտագործեք առնվազն 6 նիշ։</p>
-          <label>Կրկնել գաղտնաբառը<input id="studentPasswordConfirm" type="password" autocomplete="new-password" minlength="6" aria-describedby="studentPasswordHint" /></label>
+          <label data-ui-copy-text="html.account-access.studentPassword">Նոր գաղտնաբառ<input id="studentPassword" type="password" autocomplete="new-password" minlength="6" aria-describedby="studentPasswordHint" /></label>
+          <p id="studentPasswordHint" class="subtle small" data-ui-copy="html.account-access.registerPasswordHint">Օգտագործեք առնվազն 6 նիշ։</p>
+          <label data-ui-copy-text="html.account-access.registerConfirm">Կրկնել գաղտնաբառը<input id="studentPasswordConfirm" type="password" autocomplete="new-password" minlength="6" aria-describedby="studentPasswordHint" /></label>
         </div>
         <label class="student-consent">
           <input id="studentConsent" type="checkbox" required />
-          <span>Կարդացել եմ <a href="./privacy.html" target="_blank" rel="noopener">գաղտնիության տեղեկությունը</a> և համաձայն եմ, որ այս հաշիվը միացվի հրավերում նշված դպրոցի դասարանին։</span>
+          <span data-ui-copy-fragments="html.account-access.span.fragment1 html.account-access.span.fragment2">Կարդացել եմ <a href="./privacy.html" target="_blank" rel="noopener" data-ui-copy="html.account-access.a.3">գաղտնիության տեղեկությունը</a> և համաձայն եմ, որ այս հաշիվը միացվի հրավերում նշված դպրոցի դասարանին։</span>
         </label>
-        <button type="submit">Ընդունել և միանալ դասարանին</button>
+        <button type="submit" data-ui-copy="html.account-access.button">Ընդունել և միանալ դասարանին</button>
       </form>
       <p id="studentInviteMessage" class="message" role="status" aria-live="polite"></p>
     </section>
     <section id="resetPanel" class="card auth-card hidden">
-      <h2>Վերականգնել գաղտնաբառը</h2>
-      <p class="subtle">Կուղարկենք վերականգնման հղում, եթե այս էլ. հասցեով հաշիվ կա։</p>
+      <h2 data-ui-copy="html.account-access.h2.3">Վերականգնել գաղտնաբառը</h2>
+      <p class="subtle" data-ui-copy="html.account-access.p.6">Կուղարկենք վերականգնման հղում, եթե այս էլ. հասցեով հաշիվ կա։</p>
       <form id="resetForm">
-        <label>Էլ. հասցե<input id="resetEmail" type="email" autocomplete="email" required /></label>
+        <label data-ui-copy-text="html.account-access.loginEmail">Էլ. հասցե<input id="resetEmail" type="email" autocomplete="email" required /></label>
         <div class="auth-actions">
-          <button type="submit">Ուղարկել հղումը</button>
-          <button id="backBtn" type="button" class="ghost">Վերադառնալ մուտքին</button>
+          <button type="submit" data-ui-copy="html.account-access.button.2">Ուղարկել հղումը</button>
+          <button id="backBtn" type="button" class="ghost" data-ui-copy="html.account-access.backBtn">Վերադառնալ մուտքին</button>
         </div>
       </form>
       <p id="resetMessage" class="message" role="status" aria-live="polite"></p>
     </section>
     <section id="passwordPanel" class="card auth-card hidden">
-      <h2>Սահմանել գաղտնաբառ</h2>
-      <p class="subtle">Մուտքագրեք ձեր սեփական նոր գաղտնաբառը։ Դպրոցի աշխատակիցները այն չեն տեսնի։</p>
+      <h2 data-ui-copy="html.account-access.h2.4">Սահմանել գաղտնաբառ</h2>
+      <p class="subtle" data-ui-copy="html.account-access.p.7">Մուտքագրեք ձեր սեփական նոր գաղտնաբառը։ Դպրոցի աշխատակիցները այն չեն տեսնի։</p>
       <form id="passwordForm">
-        <label>Նոր գաղտնաբառ<input id="newPassword" type="password" autocomplete="new-password" minlength="6" aria-describedby="newPasswordHint" required /></label>
-        <p id="newPasswordHint" class="subtle small">Օգտագործեք առնվազն 6 նիշ։</p>
-        <label>Կրկնել գաղտնաբառը<input id="confirmPassword" type="password" autocomplete="new-password" minlength="6" aria-describedby="newPasswordHint" required /></label>
-        <button type="submit">Պահպանել և շարունակել</button>
+        <label data-ui-copy-text="html.account-access.studentPassword">Նոր գաղտնաբառ<input id="newPassword" type="password" autocomplete="new-password" minlength="6" aria-describedby="newPasswordHint" required /></label>
+        <p id="newPasswordHint" class="subtle small" data-ui-copy="html.account-access.registerPasswordHint">Օգտագործեք առնվազն 6 նիշ։</p>
+        <label data-ui-copy-text="html.account-access.registerConfirm">Կրկնել գաղտնաբառը<input id="confirmPassword" type="password" autocomplete="new-password" minlength="6" aria-describedby="newPasswordHint" required /></label>
+        <button type="submit" data-ui-copy="html.account-access.button.3">Պահպանել և շարունակել</button>
       </form>
       <p id="passwordMessage" class="message" role="status" aria-live="polite"></p>
     </section>

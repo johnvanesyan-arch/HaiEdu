@@ -43,7 +43,7 @@ test("teacher classroom rendering separates active and archived data", () => {
 test("new classroom remains an action and returns to its classroom workspace", () => {
   const html = read("web/teacher.html");
   const js = read("web/teacher.js");
-  assert.match(html, /href="\?view=create">\+ Նոր դասարան/);
+  assert.match(html, /href="\?view=create"[^>]*>\+ Նոր դասարան/);
   assert.match(js, /showTeacherClassAfterMutation\(data\.class\.id\)/);
   assert.match(js, /showTeacherClassAfterMutation\(data\.classId\)/);
   assert.match(js, /url\.searchParams\.set\("view", "class"\)/);

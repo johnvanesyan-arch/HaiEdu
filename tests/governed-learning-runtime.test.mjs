@@ -64,3 +64,17 @@ test('routing retains legacy requests but never falls back from an explicit inva
  }
  assert.equal(verifiedSessionClaim(token),id(401));assert.equal(verifiedSessionClaim('invalid'),null);
 });
+
+test('governed curriculum lock contention remains retryable without changing authorization errors',async()=>{
+ const route=async(operation,message,code='55P03')=>{
+  const query={select(){return this;},eq(){return this;},async maybeSingle(){return {data:{assessment_policy_binding_id:id(701)},error:null};}};
+  const admin={from(name){assert.equal(name,'learning_sessions');return query;},async rpc(name){assert.equal(name,'service_governed_learning_operation');return {data:null,error:{message,code,details:'private database detail'}};}};
+  return routeGovernedLearning({admin,studentId:id(10),token,request:request({sessionId:id(801),sessionItemId:id(802),itemId:id(803),response:{value:'A'}}),operation});
+ };
+ for(const operation of ['answer','mastery','item','help','status','lifecycle']){
+  assert.deepEqual(await route(operation,'curriculum_transition_busy'),{status:503,body:{error:'learning_context_service_unavailable'}},operation);
+ }
+ assert.deepEqual(await route('answer','learning_context_unavailable','P0001'),{status:403,body:{error:'learning_context_unavailable'}});
+ assert.deepEqual(await route('help','learning_context_unavailable','P0001'),{status:403,body:{error:'learning_context_unavailable'}});
+ assert.deepEqual(await route('answer','unrelated curriculum_transition_busy detail','P0001'),{status:403,body:{error:'learning_context_unavailable'}});
+});

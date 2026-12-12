@@ -1,5 +1,6 @@
 import {beginClientFailure} from './client-failure-reporter.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
+import {errorTextHy,mappedErrorLabel} from './interface-errors.hy.mjs';
 import {escapeHtml as esc} from './text-safety.mjs';
 import { signOutAccount } from './account-signout.mjs';
 import {rememberReviewItem} from './content-review-resume.mjs';
@@ -179,12 +180,36 @@ const CONTENT_ERROR_HY = {
   version_snapshot_failed: "Չհաջողվեց պահպանել հարցի տարբերակի պատմական պատճենը։",
 };
 
+// These are fixed validation messages created locally by this editor and its
+// imported answer/stimulus editors, not arbitrary provider-supplied Armenian.
+const LOCAL_CONTENT_ERROR_HY = new Set([
+  "Մուտքագրեք ճիշտ թվային արժեքը։",
+  "Թույլատրելի շեղումը պետք է լինի 0 կամ ավելի մեծ։",
+  "Նշեք հիմնական չափման միավորը։",
+  "Ընդունվող միավորների ցանկը պետք է ներառի հիմնական միավորը։",
+  "Խթանիչ տվյալների JSON-ը վավեր չէ։ Ուղղեք այն «Ընդլայնված» բաժնում։",
+  "Սխալ պատկերացումների կապակցումները պահպանվեցին։",
+  "Հարցի տեքստը պարտադիր է։",
+  "Հարցերի ընտանիքը պարտադիր է։ Լրացրեք այն մետատվյալների «Ընդլայնված» բաժնում։",
+  "Հարց ընտրված չէ։",
+  "Ստուգեք դաշտերի կոդերը, պիտակները, նիշերի սահմանները և ընդունվող պատասխանները։ Կարճ պատասխանի համար անհրաժեշտ է մեկ դաշտ։",
+  "Ստուգեք կոդերը, տեքստերը և ճիշտ պատասխանները։ Յուրաքանչյուր ցանկում անհրաժեշտ է 2–12 մաս։ Հերթականությունը պետք է ներառի բոլոր հատվածները՝ առանց կրկնության։",
+  "Ստուգեք պիտակը, լեզվի կոդը, նիշերի սահմանը և ճիշտ թվային արժեքը։ Օգտագործեք ամբողջ թիվ, տասնորդական թիվ կամ կոտորակ՝ ոչ զրոյական հայտարարով։",
+  "Ընդհանուր նյութը հասանելի չէ։",
+  "Ձայնագրությունը հասանելի չէ այս աշխատավայրում։",
+  "Պատկերը հասանելի չէ։",
+  "Հարցի պատկերումը դեռ չի աջակցվում այս դասընթացի աշխատավայրում։",
+]);
+const localWorkflowErrors = new WeakSet();
 function contentErrorHy(...values) {
-  const raw = values.filter(Boolean).map(String).join(" · ");
-  for (const [code, label] of Object.entries(CONTENT_ERROR_HY)) {
-    if (raw.includes(code)) return label;
-  }
-  return values.find(Boolean) ? String(values.find(Boolean)) : "Գործողությունը չհաջողվեց։";
+  return mappedErrorLabel(CONTENT_ERROR_HY, values, errorTextHy.operationFailed);
+}
+function contentErrorMessage(error, fallback = errorTextHy.operationFailed) {
+  const rate = rateLimitMessage(error);
+  if (rate) return rate;
+  const message = error?.message;
+  if (localWorkflowErrors.has(error) || LOCAL_CONTENT_ERROR_HY.has(message) || Object.values(CONTENT_ERROR_HY).includes(message)) return message;
+  return mappedErrorLabel(CONTENT_ERROR_HY, [error?.code, message], fallback);
 }
 
 async function invoke(name, body = {}) {
@@ -201,6 +226,7 @@ async function invoke(name, body = {}) {
         `Հարցերի ընտանիքը փոխվել է վերջին QA-ից հետո։ Կրկին գործարկեք QA-ն, ուսումնասիրեք ընթացիկ խնդիրները և միայն դրանից հետո հաստատեք հարցը։${problems ? ` ${problems}` : ""}`,
       );
       workflowError.requiresQaRerun = true;
+      localWorkflowErrors.add(workflowError);
       throw workflowError;
     }
     throw new Error(contentErrorHy(payload?.detail, payload?.error, data?.detail, data?.error, error.message));
@@ -323,7 +349,7 @@ async function selectItem(id) {
     }
   } catch (err) {
     if (token !== detailLoadToken) return;
-    $("detailPanel").innerHTML = `<h2>Չհաջողվեց բեռնել</h2><p class="message bad">${esc(err.message)}</p>`;
+    $("detailPanel").innerHTML = `<h2>Չհաջողվեց բեռնել</h2><p class="message bad">${esc(contentErrorMessage(err))}</p>`;
   } finally {
     if (token === detailLoadToken) updateReviewNavigation();
   }
@@ -617,7 +643,7 @@ function renderDetail() {
   try {
     disposePreviewStimulus=renderLearningStimulus(stimulusRoot, detail.item.stimulus,{invoke,context:{itemId:detail.item.id},isCurrent:()=>selectedDetail===detail&&Boolean(activeSession)});
   } catch (err) {
-    stimulusRoot.textContent = err.message;
+    stimulusRoot.textContent = contentErrorMessage(err);
     stimulusRoot.classList.add("message", "bad");
     stimulusRoot.setAttribute("role", "alert");
   }
@@ -919,7 +945,7 @@ async function saveRevision() {
   } catch (err) {
     if (check !== sessionCheck || !activeSession) return;
     invalidField = err.fieldId ?? null;
-    setMessage((rateLimitMessage(err) ?? (err.message)), true);
+    setMessage(contentErrorMessage(err), true);
   } finally {
     if (check === sessionCheck) { setWorkflowBusy(false); if (invalidField) revealEditorField(invalidField); }
   }
@@ -961,7 +987,7 @@ async function runQaCurrent() {
     );
   } catch (err) {
     if (check !== sessionCheck || !activeSession) return;
-    setMessage((rateLimitMessage(err) ?? (err.message)), true);
+    setMessage(contentErrorMessage(err), true);
   } finally {
     if (check === sessionCheck) setWorkflowBusy(false);
   }
@@ -999,7 +1025,7 @@ async function approveCurrent() {
   } catch (err) {
     if (check !== sessionCheck || !activeSession) return;
     if (err.requiresQaRerun) { qaRerunRequired=true; activateItemTab("review"); }
-    setMessage((rateLimitMessage(err) ?? (err.message)), true);
+    setMessage(contentErrorMessage(err), true);
   } finally {
     if (check === sessionCheck) setWorkflowBusy(false);
   }
@@ -1033,7 +1059,7 @@ async function action(name, extra = {}) {
     setMessage("Պատրաստ է։");
   } catch (err) {
     if (check !== sessionCheck || !activeSession) return;
-    setMessage((rateLimitMessage(err) ?? (err.message)), true);
+    setMessage(contentErrorMessage(err), true);
   } finally {
     if (check === sessionCheck) setWorkflowBusy(false);
   }
@@ -1082,7 +1108,7 @@ async function refresh(reselect = selectedId, { force = false } = {}) {
     return true;
   } catch (err) {
     if (check !== sessionCheck || !activeSession) return false;
-    setMessage((rateLimitMessage(err) ?? (err.message)), true);
+    setMessage(contentErrorMessage(err, force ? errorTextHy.contentRefreshFailed : errorTextHy.contentUnavailable), true);
     return false;
   }
 }

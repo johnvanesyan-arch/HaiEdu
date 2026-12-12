@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {adminSharedTextHy} from './admin-shared-copy.hy.mjs';
 // Shared browser-only logout control. Authorization and revocation stay with Auth.
 // A failed remote request can still remove the local session (auth-js 2.118.0).
 // Reconcile the local state before reporting an outcome or navigating.
@@ -5,12 +7,12 @@ const operations = new WeakMap();
 const noticeKey = 'haiedu:signout-notice';
 const controlsSelector = '#signOutBtn, #blockedSignOutBtn, [data-student-signout], .hm-sidebar-signout';
 const messages = {
-  pending: 'Հաշվից դուրս գալը կատարվում է…',
-  failed: 'Չհաջողվեց դուրս գալ։ Ստուգեք կապը և կրկին սեղմեք «Դուրս գալ»։',
-  unknown: 'Չհաջողվեց հաստատել՝ դուրս եք եկել հաշվից, թե ոչ։ Ստուգեք կապը և կրկին ստուգեք կարգավիճակը։',
-  local: 'Այս դիտարկիչից դուրս եք եկել։ Մյուս սարքերից դուրս գալը չհաստատվեց։',
-  localScope: 'Այս դիտարկիչից դուրս եք եկել։ Հեռավար աշխատաշրջանի փակումը չհաստատվեց։',
-  authFailed: 'Մուտքի ստուգումը ժամանակավորապես անհասանելի է։ Ստուգեք կապը և կրկին փորձեք։',
+  pending: uiText('admin.shared.signout.pending',undefined,adminSharedTextHy),
+  failed: uiText('admin.shared.signout.failed',undefined,adminSharedTextHy),
+  unknown: uiText('admin.shared.signout.unknown',undefined,adminSharedTextHy),
+  local: uiText('admin.shared.signout.local',undefined,adminSharedTextHy),
+  localScope: uiText('admin.shared.signout.localScope',undefined,adminSharedTextHy),
+  authFailed: uiText('admin.shared.signout.authFailed',undefined,adminSharedTextHy),
 };
 
 function notice(kind, check) {
@@ -25,14 +27,14 @@ function notice(kind, check) {
   section.append(text);
   if (check) {
     const button = document.createElement('button');
-    button.type = 'button'; button.textContent = kind === 'authFailed' ? 'Կրկին ստուգել մուտքը' : 'Ստուգել';
-    if (kind !== 'authFailed') button.setAttribute('aria-label', 'Ստուգել դուրս գալու կարգավիճակը՝ առանց կրկին դուրս գալու');
+    button.type = 'button'; button.textContent = kind === 'authFailed' ? uiText('admin.shared.signout.retryAuth',undefined,adminSharedTextHy) : uiText('admin.shared.signout.check',undefined,adminSharedTextHy);
+    if (kind !== 'authFailed') button.setAttribute('aria-label', uiText('admin.shared.signout.checkLabel',undefined,adminSharedTextHy));
     button.dataset.signoutCheck = '';
     button.addEventListener('click', () => { void check(); });
     section.append(button);
   } else if (kind !== 'pending') {
     const button = document.createElement('button'); button.type = 'button';
-    button.className = 'ghost'; button.textContent = 'Փակել';
+    button.className = 'ghost'; button.textContent = uiText('admin.shared.signout.close',undefined,adminSharedTextHy);
     button.addEventListener('click', () => section.remove()); section.append(button);
   }
   document.body.append(section);

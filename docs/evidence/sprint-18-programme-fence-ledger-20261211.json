@@ -1,0 +1,504 @@
+{
+  "attemptArchive": {
+    "attempts": [
+      {
+        "archivedRunnerInputs": 54,
+        "completedGroups": 0,
+        "edgeInputCount": 197,
+        "edgeManifestSha256": "7857bb5eb5645e0d936eaafc7c09818fb191acc8c202e33999b3481104c80143",
+        "interpretation": "Actual SQL installer delimiter/trailing-newline normalization bug; product entries installer corrected.",
+        "label": "smoke-attempt-1",
+        "passed": false,
+        "qualificationComplete": false,
+        "recordedTransitionHttpResponses": 5,
+        "resultSha256": "c8627b06e2820a7250736c659d289ad8f6b0617d42e08ae5499295614510e955",
+        "smokeOnly": true
+      },
+      {
+        "archivedRunnerInputs": 54,
+        "completedGroups": 0,
+        "edgeInputCount": 197,
+        "edgeManifestSha256": "7857bb5eb5645e0d936eaafc7c09818fb191acc8c202e33999b3481104c80143",
+        "interpretation": "Harness pg_catalog formatting normalization assumption; no ABI change.",
+        "label": "smoke-attempt-2",
+        "passed": false,
+        "qualificationComplete": false,
+        "recordedTransitionHttpResponses": 5,
+        "resultSha256": "c9c25aabab1d88aae2aa91a211d88ce355e30b8f72bedfe8c80947e44807d520",
+        "smokeOnly": true
+      },
+      {
+        "archivedRunnerInputs": 54,
+        "completedGroups": 4,
+        "edgeInputCount": 197,
+        "edgeManifestSha256": "7857bb5eb5645e0d936eaafc7c09818fb191acc8c202e33999b3481104c80143",
+        "interpretation": "Partial4-group smoke success, qualificationComplete false; not full qualification.",
+        "label": "smoke-attempt-3",
+        "passed": true,
+        "qualificationComplete": false,
+        "recordedTransitionHttpResponses": 11,
+        "resultSha256": "72c74a2f114495c404552dba817738ed0c8b1099a5da5f4e0d0110f95d614952",
+        "smokeOnly": true
+      },
+      {
+        "archivedRunnerInputs": 55,
+        "completedGroups": 3,
+        "edgeInputCount": 197,
+        "edgeManifestSha256": "7857bb5eb5645e0d936eaafc7c09818fb191acc8c202e33999b3481104c80143",
+        "interpretation": "Full-run harness R3 presentation readiness assumption; fixture helper corrected, product source unchanged.",
+        "label": "baseline-attempt-1",
+        "passed": false,
+        "qualificationComplete": false,
+        "recordedTransitionHttpResponses": 11,
+        "resultSha256": "722cc2be042876b6cc060ae59f1c5f97bcbc18bbedc0876351a7ff52bbdb3d7d",
+        "smokeOnly": false
+      },
+      {
+        "archivedRunnerInputs": 55,
+        "completedGroups": 3,
+        "edgeInputCount": 197,
+        "edgeManifestSha256": "7857bb5eb5645e0d936eaafc7c09818fb191acc8c202e33999b3481104c80143",
+        "interpretation": "Full-run harness target-row existence assumption; preserve absent row instead of manufacturing one, product source unchanged.",
+        "label": "baseline-attempt-2",
+        "passed": false,
+        "qualificationComplete": false,
+        "recordedTransitionHttpResponses": 11,
+        "resultSha256": "84aee22d7accff0e343f5f918138896a631c27057728f96a08318bcbec977ac4",
+        "smokeOnly": false
+      },
+      {
+        "archivedRunnerInputs": 55,
+        "completedGroups": 9,
+        "edgeInputCount": 197,
+        "edgeManifestSha256": "7857bb5eb5645e0d936eaafc7c09818fb191acc8c202e33999b3481104c80143",
+        "interpretation": "Successful configured nine-group bounded baseline, qualificationComplete true; no600/capacity/SLO qualification.",
+        "label": "baseline-attempt-3",
+        "passed": true,
+        "qualificationComplete": true,
+        "recordedTransitionHttpResponses": 34,
+        "resultSha256": "45c1814af4c03bc76e6b7fe247b5f261740557c1f84a6a69e795cfca9e537967",
+        "smokeOnly": false
+      }
+    ],
+    "failed": 4,
+    "freshCompleteGroups": 9,
+    "harnessAssumptionCorrections": 3,
+    "manifestLabel": "evidence/complete-attempt-archive.json",
+    "partialSmokeSuccessesNotRecounted": 1,
+    "productInstallerBugFixed": 1,
+    "sha256": "ec286ec6e61809a0994decf5767e6e0129226ab92b0b436acdc031d02bd68a85"
+  },
+  "baseCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "baselineSnapshot": {
+    "currentExact": 811,
+    "declaredDeltas": {
+      "README.md": {
+        "currentSha256": "7aaf8e5ab4d0b22a462ba78d478ab141b1b80f68c2c6e7dafcfc81b20e0acb65",
+        "priorSha256": "5b82f4dc84cc9f1c995313ecd3831622ca8172cff29d1e511f18ac62e75a06e1",
+        "reason": "Newest programme-fence checkpoint plus historical-intro clarification only."
+      },
+      "docs/api-contract.md": {
+        "currentSha256": "430e7d20753a812e64862e36424df3379393f6f3e72c81064711ae6a18e65c6b",
+        "priorSha256": "fd4f96d698aa8a1400d34c251b10cc9fffd31673792e6ac6d706957d6b7aa9ad",
+        "reason": "Newest programme-fence checkpoint plus historical-intro clarification only."
+      },
+      "docs/backend-deployment-plan.md": {
+        "currentSha256": "e211abcc84417b7401cc603a72f9c5cc1173f28ef5a71cbb5606c40afcb9a694",
+        "priorSha256": "bb94d9b0fbd762551a953bc856504de2db818ff5f623fb9b969695179be73364",
+        "reason": "Newest programme-fence checkpoint plus historical-intro clarification only."
+      },
+      "docs/backlog.md": {
+        "currentSha256": "0e2af686357c325cedb9bbfdc32f4fe57c13e15695d2308fdacc38f403acd41d",
+        "priorSha256": "09d38fb4192c2025ed93aa770b877d7124b7a6116b85df2d07f0ea8dd61b23ab",
+        "reason": "Newest programme-fence checkpoint plus historical-intro clarification only."
+      },
+      "docs/project-status.md": {
+        "currentSha256": "9c598a47b6a5800fd4ab8ebce464ff813918ccdef2aecc750f9507b81f7988c0",
+        "priorSha256": "6ffbf6e987249f3a6d9a2aef70644b87491c6ed67ddf59bf49fdeceff31f381f",
+        "reason": "Newest programme-fence checkpoint plus historical-intro clarification only."
+      },
+      "docs/sprint-roadmap.md": {
+        "currentSha256": "355564516cf07ce029288a12061c6bf2325689c6eb2ec2012be68f9157011e9e",
+        "priorSha256": "46bc76c085239f9a588231cb3af8f22edbf9ddd5206ffa743c0b4cc3b315b195",
+        "reason": "Newest programme-fence checkpoint plus historical-intro clarification only."
+      },
+      "scripts/build-curriculum-transition.py": {
+        "currentSha256": "517d2a9c6c8bab94c0860a9e97c6d6da8bce501b8a406e19d87edc3ff29ce871",
+        "priorSha256": "bd2a608856f26c08a6a6a636fae207100c0cce2b374ccefbfa33a1d714331dab",
+        "reason": "Assemble eight reviewed components."
+      },
+      "supabase/functions/_shared/governed-learning-runtime.mjs": {
+        "currentSha256": "03dd3d83262853978ca8c6d733bbe297b8341147cf6c7ba11d202ec88731ba48",
+        "priorSha256": "c3df4ad6c7df6142b1b7772b662a66cc5ce51f70cccbd95c82aa76fd0ca09216",
+        "reason": "Map only the exact busy error to the existing sanitized governed503."
+      },
+      "supabase/proposals/curriculum-transition/preview.sql": {
+        "currentSha256": "3e40ca56d78e1b4c1983699f0f4fafb484d55ecd3652fa995ba159dea2a65fbf",
+        "priorSha256": "a4374955e58183707986276b0389a7d7e1017ed090473440f3d588b4079334ea",
+        "reason": "Retain public CAS domains and add internal v2 digests."
+      },
+      "supabase/proposals/curriculum-transition/state.sql": {
+        "currentSha256": "6ed3e43015c36321a18104a37844bbc94d2a170574c685fc168f53086020991e",
+        "priorSha256": "9890ffd32caaf8368a5cc7e11452162b255ce2fb641fb6fdd7ae62e2f6bf00fe",
+        "reason": "Replace the legacy global lock entry with mandatory gate coordination; global-v1 state body remains exact."
+      },
+      "supabase/proposals/curriculum-transition/transition.sql": {
+        "currentSha256": "19f3d3c07b362dd42cda24cdc297ac9cea20a98f520129067b46dd995a823619",
+        "priorSha256": "aea47cd5555c717923fda34921f2c733aa33fc865dafb618e446d3e684a54cd4",
+        "reason": "Generated current candidate; eight components match."
+      },
+      "supabase/proposals/curriculum-transition/transition.template.sql": {
+        "currentSha256": "3bd78d6ff24f9b79d971e091b295393c53881e637e1655f1efc98ac8d9e75015",
+        "priorSha256": "2cfdebce0f30e7e9237484c72b7b86dbc93212c16f92a69c9898cf45606bfa5d",
+        "reason": "Programme APPLY, private digest version dispatch, scoped finalization and exact footprint lifecycle."
+      }
+    },
+    "manifestLabel": "evidence/baseline-manifest.json",
+    "paths": 823,
+    "sha256": "3f5d77572d978dde759c48bdc6fe9b58a8b3f4fed73f8c6575f423b5231e1054",
+    "uniqueBlobs": 805
+  },
+  "branch": "codex/sprint-18-local-recovery-20261207",
+  "browserUnchanged": {
+    "assetsExact": 141,
+    "buildId": "060b92803dbc768762bdee6a94544d15c8162dcf9ef7cd5e226699cb516ed117",
+    "compiledPagesExact": 30,
+    "inputsExact": 260,
+    "newNativeBrowserRun": false
+  },
+  "classroomScaleCapacityApproved": false,
+  "edgeChange": {
+    "currentManifestSha256": "7857bb5eb5645e0d936eaafc7c09818fb191acc8c202e33999b3481104c80143",
+    "declaredDelta": {
+      "supabase/functions/_shared/governed-learning-runtime.mjs": {
+        "currentSha256": "03dd3d83262853978ca8c6d733bbe297b8341147cf6c7ba11d202ec88731ba48",
+        "priorSha256": "c3df4ad6c7df6142b1b7772b662a66cc5ce51f70cccbd95c82aa76fd0ca09216"
+      }
+    },
+    "priorInputsExact": 196
+  },
+  "finalSourceAndDocumentSnapshot": {
+    "allArchivedAndCurrentBytesExact": true,
+    "files": 23,
+    "manifestLabel": "evidence/final-source-and-doc-manifest.json",
+    "sha256": "8dfa235a4fb4c6ffe63b0dc6f65ed9085c9d2fe3a5277f2634f46d8e5e5db26a"
+  },
+  "finalVerification": {
+    "all28HistoricalArtifactsUnchanged": true,
+    "all55RunnerAnd197EdgeCurrent": true,
+    "allOldReceiptReportsPreserved": true,
+    "onlyDeclaredBaselineDeltasAndAdditionalBusyTest": true,
+    "ownedCleanupVerified": true,
+    "requiredCiDefinitionUnchanged": true
+  },
+  "focusedBusyResponseTests": {
+    "command": "node --test --test-name-pattern='governed curriculum lock contention|routing retains' tests/governed-learning-runtime.test.mjs",
+    "evidence": "Recorded command/outcome in hash-bound source-review.md; DB-backed test not selected.",
+    "failed": 0,
+    "file": "tests/governed-learning-runtime.test.mjs",
+    "selectedPassed": 2
+  },
+  "githubActionsTriggered": false,
+  "hostedTargetTouched": false,
+  "humanReview": "deferred",
+  "kind": "local-programme-fence-source-evidence-ledger",
+  "latencyOrSloAccepted": false,
+  "new600TierRun": false,
+  "noAutomaticFurtherQualification": true,
+  "ownerUsabilityAcceptance": "not given",
+  "prequalificationBuildMismatch": "Initial provisional archive16166\u2026 captured stale generated footprint/entry tails; independent source comparison found it and root regenerated before native qualification. It is not a provider attempt. Rebuilt and all subsequent source versions remain archived.",
+  "preservedHistoricalArtifacts": [
+    {
+      "artifact": "sprint-18-apply-fence-duration-ledger-20261210.json",
+      "sha256": "422fed7d7cb5eb533bae742e533317c7aa603094c1bb78d144036217e0efc5d3"
+    },
+    {
+      "artifact": "sprint-18-curriculum-capacity-ledger-20261210.json",
+      "sha256": "d75dcbb4baf0e25392a9a3014746f73fd8790a4d1793fb0e4de5e8c705b290fd"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-ledger-20261207.json",
+      "sha256": "8fd8abc32a9ed2d7037a7ac6c0dbb3b9a7fecef8fcd01117ecbd79b5d161d682"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-provider-20261207.json",
+      "sha256": "8c76f5ceb6008d68653b367daf66205668b712964697fd1671820d1c2df889fb"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-provider-attempt-1-20261207.json",
+      "sha256": "d9b988fee86522ed22bfe6c4cba617a0a4a925acc8bdd079c2b9a50a8b157da4"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-provider-attempt-2-20261207.json",
+      "sha256": "da8a4be3dd106e83ede05fa656437864e642087ee1db467e6b023af98bc72944"
+    },
+    {
+      "artifact": "sprint-18-curriculum-operator-build-equivalence-20261210.json",
+      "sha256": "8320be1fc523ae7b4d25ab093695d56b8b4ab2598ce2c2dde810262832d6e34e"
+    },
+    {
+      "artifact": "sprint-18-curriculum-operator-preload-equivalence-20261210.json",
+      "sha256": "c9bebb0c141f8705d961574148a4d12d681b8c92b628bcdbdce4d7bade19dc8a"
+    },
+    {
+      "artifact": "sprint-18-curriculum-operator-ui-ledger-20261210.json",
+      "sha256": "ab6e8aac2d7ddeccfac6164cc28417a34146617ba2c5adcf1018c04e31ce112c"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-ledger-20261210.json",
+      "sha256": "4e7413e4b24ede06554bdd976274e2da1713ac399b90193cd40f799841308471"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-1.json",
+      "sha256": "4187c494a3a0968099a78d2ab2a6c047edb5afeee6452715f45ec2cc41b61ca2"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-2.json",
+      "sha256": "ea64a87851bd84a118ed55b807b2f0eb2bbc9d3ecf40fa1de189de3fabd4ee17"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-3.json",
+      "sha256": "faca46cbaeab279ad95a7b692db6fd1e41a86cb4471aca2d9a372ebe983feb6d"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-4.json",
+      "sha256": "93a47e32006a327d73c1f63db2736300731907ccb37fa167c745c979b59bc730"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210.json",
+      "sha256": "02ac43c2ccd7cb8d3c179736a411f2997859a7caa7f50da253aa4e5eb8d94369"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-apply-baseline-20261210.json",
+      "sha256": "1ebbd83a820c385e141678898049534e7ff98b6ecad0b0601bc555fc96da0250"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-apply-elevated-20261210.json",
+      "sha256": "1848bb4391faa6fa70c421f4bbcfb186c39edb9386e13c1da58a6a38040beb77"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-capacity-baseline-20261210.json",
+      "sha256": "3ef535eb7931e55dc39453c7438d14afa28dc8f5f58a35849f17ba7a40ad4e4b"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-capacity-elevated-20261210.json",
+      "sha256": "3297b3c1610bc2a1fb828728c7b4655e208b0a11a14a5261eabc8b0fe3dea312"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-capacity-moderate-20261210-attempt-1.json",
+      "sha256": "34ad9f4382f181d6dc9b3bcc245431e4aff404445b4b9cdf95b8ecf16241a71f"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-capacity-moderate-20261210.json",
+      "sha256": "eb65ef5b1f5967a1f5418418222f7ca5a0e4c8065ace20e6f4da2d294b6e8a37"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-preview-baseline-20261210.json",
+      "sha256": "ffcbc382187942df9622f269865687a2df0a4fefe9b68745ee44167d2183afdb"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-preview-elevated-20261210.json",
+      "sha256": "1bad3ac9e3f0501adfddea51f16e90ebafd77710fccf64ccc42396dea2f3b416"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-preview-optimized-baseline-20261210.json",
+      "sha256": "68b5137b5f5ffd4853e1aa5620f66e81d84815a6a0ecf77441fb45bfe94ba572"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-preview-optimized-elevated-20261210.json",
+      "sha256": "f4d2d6c8f24a38545cdb17b3da067a59889aad30aed7f970fdbd30f52de0e654"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-ui-provider-20261210.json",
+      "sha256": "c41b11a334c47f64c4ffd55f42d64ea3b39ea591be3a4bd924e5afd526c2ff60"
+    },
+    {
+      "artifact": "sprint-18-erasure-file-checkpoint-20261207.json",
+      "sha256": "2300fceee000b8c3aafe79c6c4f645666856f66c87a91a267998444d808b13fe"
+    },
+    {
+      "artifact": "sprint-18-scoped-transition-preview-ledger-20261210.json",
+      "sha256": "8e33217e19704773f41983ccf143ebc9b920ba17d6d51fbbe7a124c8b5e7e866"
+    }
+  ],
+  "productSourceBoundary": {
+    "currentFiles": 399,
+    "currentFingerprintSha256": "b6200fb6c543beebf20de9dbd12a36f0f5e77e51f75871301ebdfc1a4c964a92",
+    "existingChanged": {
+      "supabase/functions/_shared/governed-learning-runtime.mjs": {
+        "currentSha256": "03dd3d83262853978ca8c6d733bbe297b8341147cf6c7ba11d202ec88731ba48",
+        "priorSha256": "c3df4ad6c7df6142b1b7772b662a66cc5ce51f70cccbd95c82aa76fd0ca09216",
+        "reason": "Map only the exact busy error to the existing sanitized governed503."
+      },
+      "supabase/proposals/curriculum-transition/preview.sql": {
+        "currentSha256": "3e40ca56d78e1b4c1983699f0f4fafb484d55ecd3652fa995ba159dea2a65fbf",
+        "priorSha256": "a4374955e58183707986276b0389a7d7e1017ed090473440f3d588b4079334ea",
+        "reason": "Retain public CAS domains and add internal v2 digests."
+      },
+      "supabase/proposals/curriculum-transition/state.sql": {
+        "currentSha256": "6ed3e43015c36321a18104a37844bbc94d2a170574c685fc168f53086020991e",
+        "priorSha256": "9890ffd32caaf8368a5cc7e11452162b255ce2fb641fb6fdd7ae62e2f6bf00fe",
+        "reason": "Replace the legacy global lock entry with mandatory gate coordination; global-v1 state body remains exact."
+      },
+      "supabase/proposals/curriculum-transition/transition.sql": {
+        "currentSha256": "19f3d3c07b362dd42cda24cdc297ac9cea20a98f520129067b46dd995a823619",
+        "priorSha256": "aea47cd5555c717923fda34921f2c733aa33fc865dafb618e446d3e684a54cd4",
+        "reason": "Generated current candidate; eight components match."
+      },
+      "supabase/proposals/curriculum-transition/transition.template.sql": {
+        "currentSha256": "3bd78d6ff24f9b79d971e091b295393c53881e637e1655f1efc98ac8d9e75015",
+        "priorSha256": "2cfdebce0f30e7e9237484c72b7b86dbc93212c16f92a69c9898cf45606bfa5d",
+        "reason": "Programme APPLY, private digest version dispatch, scoped finalization and exact footprint lifecycle."
+      }
+    },
+    "existingExact": 390,
+    "newFiles": {
+      "supabase/proposals/curriculum-transition/apply-scope.sql": "9420b396768e95969a017fa7c72c04277cb9d559486a24b7586c59a46f5d43a1",
+      "supabase/proposals/curriculum-transition/coordination.sql": "5574beff8325b8e65c8b6327e2b077d80d03cd2d0e9f51ad0b5235e916580e22",
+      "supabase/proposals/curriculum-transition/entries.sql": "9a6ca6231b26fd0d1577aecb90c48800a4f6af481d18f7dbe28a50dac037eea5",
+      "supabase/proposals/curriculum-transition/footprint.sql": "bc5d8962e0018f783f0f9452ee20f55794013d8d70b50025b524d4759b415d3d"
+    },
+    "priorFiles": 395,
+    "priorFingerprintSha256": "963977e61ff9aa15e85111e56791b4e053f56c55e176e4d6e40c329dd9591a93",
+    "removedFiles": []
+  },
+  "productionQa": "paused",
+  "productionQaDispatched": false,
+  "productionTouched": false,
+  "provider": {
+    "artifact": "sprint-18-programme-fence-provider-20261211.json",
+    "catalogueSha256": "03ba42cbadff10d20778596378f4f5e6935895066bf7656cffe35952ccbf3ef7",
+    "edgeInputsCurrentAndArchivedExact": 197,
+    "functionalHoldsAndSeamsOnly": true,
+    "groups": 9,
+    "ownedCleanupVerified": true,
+    "qualificationCompleteForConfiguredBaseline": true,
+    "rawArchivedSha256": "45c1814af4c03bc76e6b7fe247b5f261740557c1f84a6a69e795cfca9e537967",
+    "recordedTransitionHttpResponses": 34,
+    "runnerInputsCurrentAndArchivedExact": 55,
+    "sha256": "982aaac5239dd1a2cfb8ce4ec0521a2c676885bc4e56abaeef1b86f464e14bb3"
+  },
+  "qualificationScope": "Completed configured bounded baseline only; no automatic expansion.",
+  "qualifiedChecks": {
+    "additionalTriggerRollbackCases": 3,
+    "alwaysStatementBeforeAfterTriggers": 315,
+    "authRelationsFreshlyChecked": 2,
+    "directRefusalVectors": 13,
+    "disjointNativeBDraftAndReviewCommitBeforeA": true,
+    "freshSuccessorMappings": 2,
+    "installedEntryBindings": 76,
+    "lateMfaHttp403AndNoReceipt": true,
+    "nowaitReaders": 7,
+    "oldReceiptReplayAndPendingCas": true,
+    "olderCommittedMarkersInert": true,
+    "originalAAndLatestBPreserved": true,
+    "permitsPurgedAtSeal": true,
+    "postRpcSealedCases": 4,
+    "protectedRelations": 105,
+    "samePersonLearnerLockStillContends": true,
+    "sealedMarkerActivelyDeniesThroughCommit": true
+  },
+  "qualifiedSourceSnapshot": {
+    "allArchivedAndCurrentBytesExact": true,
+    "manifestLabel": "evidence/qualified-source-manifest.json",
+    "paths": 249,
+    "sha256": "372ef39e258a52711d73972446d2bc1f81c24de71fed71853474a217bcb8a43b"
+  },
+  "recordedAt": "2026-12-11T07:42:20.956418+00:00",
+  "reuseAndLimits": [
+    "Nine-group configured baseline with34 decoded transition responses only; no new600tier, natural timing, classroom-scale concurrency/SLO/capacity or rollout acceptance.",
+    "Native functional evidence is the demonstrated disjoint B draft save/teacher review during A post-RPC outer-transaction hold, and valid A tasks admission before protected DML. It does not exercise every70native-table class or every76entry business path.",
+    "Many session/answer/Auth/shared/configuration/erasure roots remain global fallback. Two verified leaf DELETE exceptions do not broaden ordinary deletion/routing. Same-person learner locks and other shared locked rows may contend.",
+    "Scoped-v2 receipt post/history semantics combine97fact selectors with all105 mandatory coordination/own-write protection; public preview CAS domains and old global-v1 receipts remain compatible. Whole-helper/RPC/schema equality is not claimed.",
+    "Seal clears row permits/link digests; the current sealed marker actively denies protected writes through COMMIT, including forced immediate constraints. Only older committed markers are inert.",
+    "All temporary trigger/expiry/held-transaction seams are functional only; no existing guard disabled. No exact authorization-at-physical-durability guarantee or general SERIALIZABLE/snapshot-freeze claim. Trusted owner/catalogue/trigger maintenance is outside the protocol.",
+    "Earlier apply/scoped/API/core/UI/file-phase/Node receipts are historical reused evidence within named unchanged dependencies. No new broad npm/native-browser/UI or15minute file phase is claimed; the busy test has only2selected cases.",
+    "Browser260inputs/141assets/30compiledpages unchanged; one Edge runtime input changes, so the old full Edge graph hash is not reused unchanged.",
+    "Preview/scoped capture can still scan global parent/orphan-key buckets; near-cap normalization, many-unit/wide-content/advisory/refusal/clock limits and remaining native paths/capacity require separate qualification.",
+    "No automatic additional qualification. Production QA paused, human review deferred, owner UI/SME/usability/real-content acceptance and hosted recovery/CI/rollout remain open."
+  ],
+  "reviewArtifactHashes": {
+    "design-contract.md": "9649647da91c158c6bfd4f36aa5f0cd7d6e139255f8fe2850e678e562cc1222e",
+    "review-design.md": "d98320eb8d29c7aaed413b59ece45e26d6e6e12fde73b2b0f31b63fecba7fec5",
+    "source-review.md": "c100ebe85ea1651833a0093add288efa0acb0c38b9b89a03542b125fd2034a57"
+  },
+  "rolloutAccepted": false,
+  "routingPolicy": {
+    "countsAreSourcePolicyNotEveryRouteFunctionalQualification": true,
+    "nativeDeleteLeaves": [
+      "public.learning_response_drafts",
+      "private.teacher_feedback_drafts"
+    ],
+    "publicEntryFallback": "Other roots beyond reviewed written/feedback/curriculum-work/grant shapes remain conservative global-X, including many answer/session/Auth/shared/erasure paths.",
+    "reviewedGlobalFallbackTableClasses": 35,
+    "reviewedNativeTableClasses": 70
+  },
+  "schemaVersion": 1,
+  "sourceAudit": {
+    "eightComponentsMatchGenerated": true,
+    "newStaticDefinitions": 21,
+    "oldDefinitionsChanged": [
+      "private.curriculum_transition_lock_closure()",
+      "private.curriculum_transition_preview_state(jsonb,jsonb)",
+      "private.curriculum_transition_finalize()",
+      "public.service_curriculum_transition(uuid,uuid,text,text,jsonb)"
+    ],
+    "oldDefinitionsExact": [
+      "private.curriculum_transition_context_active(uuid)",
+      "private.curriculum_transition_state(jsonb)",
+      "private.curriculum_transition_session_in_scope(jsonb,uuid)",
+      "private.curriculum_transition_attempt_in_scope(jsonb,uuid)",
+      "private.curriculum_transition_source_valid(uuid,uuid,uuid,uuid,uuid,uuid,text)",
+      "private.curriculum_transition_observe(jsonb)",
+      "private.guard_curriculum_transition_receipt()",
+      "private.guard_curriculum_transition_status()",
+      "private.curriculum_transition_assert_actor(uuid,uuid,text)",
+      "private.curriculum_transition_assert_preview_actor(uuid,uuid,text)",
+      "private.curriculum_transition_normalize(text,jsonb)",
+      "private.curriculum_transition_receipt_json(private.curriculum_transition_receipts)",
+      "private.curriculum_transition_try_learners(jsonb)",
+      "public.service_curriculum_transition_privacy_counts(uuid)"
+    ],
+    "plBodies": 35,
+    "previewHelperBodyChangedForInternalDigests": true,
+    "schemaAndWholeRpcEquivalent": false,
+    "sha256": "b2ba2582caf84766e6dc0824ca64dca99bbd1d0c6fb867ef6566e36a3b829546",
+    "statements": 77,
+    "staticDefinitions": 39
+  },
+  "sourceHashes": {
+    "README.md": "7aaf8e5ab4d0b22a462ba78d478ab141b1b80f68c2c6e7dafcfc81b20e0acb65",
+    "docs/api-contract.md": "430e7d20753a812e64862e36424df3379393f6f3e72c81064711ae6a18e65c6b",
+    "docs/backend-deployment-plan.md": "e211abcc84417b7401cc603a72f9c5cc1173f28ef5a71cbb5606c40afcb9a694",
+    "docs/backlog.md": "0e2af686357c325cedb9bbfdc32f4fe57c13e15695d2308fdacc38f403acd41d",
+    "docs/project-status.md": "9c598a47b6a5800fd4ab8ebce464ff813918ccdef2aecc750f9507b81f7988c0",
+    "docs/sprint-18-programme-fence-20261211.md": "208dc1b3b6c551cf69cc8f04ace15b683942dea4f0c8edc7f8e524dcb6601d7d",
+    "docs/sprint-roadmap.md": "355564516cf07ce029288a12061c6bf2325689c6eb2ec2012be68f9157011e9e",
+    "scripts/build-curriculum-transition.py": "517d2a9c6c8bab94c0860a9e97c6d6da8bce501b8a406e19d87edc3ff29ce871",
+    "supabase/functions/_shared/governed-learning-runtime.mjs": "03dd3d83262853978ca8c6d733bbe297b8341147cf6c7ba11d202ec88731ba48",
+    "supabase/proposals/curriculum-transition/apply-scope.sql": "9420b396768e95969a017fa7c72c04277cb9d559486a24b7586c59a46f5d43a1",
+    "supabase/proposals/curriculum-transition/coordination.sql": "5574beff8325b8e65c8b6327e2b077d80d03cd2d0e9f51ad0b5235e916580e22",
+    "supabase/proposals/curriculum-transition/entries.sql": "9a6ca6231b26fd0d1577aecb90c48800a4f6af481d18f7dbe28a50dac037eea5",
+    "supabase/proposals/curriculum-transition/footprint.sql": "bc5d8962e0018f783f0f9452ee20f55794013d8d70b50025b524d4759b415d3d",
+    "supabase/proposals/curriculum-transition/observe.sql": "971925c029bd46358a059a1037964ba0905d11abce0b210cd1b4edbef1932c52",
+    "supabase/proposals/curriculum-transition/preview.sql": "3e40ca56d78e1b4c1983699f0f4fafb484d55ecd3652fa995ba159dea2a65fbf",
+    "supabase/proposals/curriculum-transition/state.sql": "6ed3e43015c36321a18104a37844bbc94d2a170574c685fc168f53086020991e",
+    "supabase/proposals/curriculum-transition/transition.sql": "19f3d3c07b362dd42cda24cdc297ac9cea20a98f520129067b46dd995a823619",
+    "supabase/proposals/curriculum-transition/transition.template.sql": "3bd78d6ff24f9b79d971e091b295393c53881e637e1655f1efc98ac8d9e75015",
+    "tests/curriculum-transition-programme-fence-integration.py": "85c9b22d5a4ce5f80fb1ed0c3b821c6e12c885f3373b3bf8125229b54b7fabee",
+    "tests/fixtures/curriculum-transition-apply-global-v1.sql": "aea47cd5555c717923fda34921f2c733aa33fc865dafb618e446d3e684a54cd4",
+    "tests/fixtures/programme_entry_race.py": "4a488c76ed262480098c07a4790fd3d13e8cee6463a9a1a25a0fcec80d32da73",
+    "tests/fixtures/programme_fresh_target.py": "f7d0cfedbebde181b2a28b27e1617ba9117658f812c5a82d310ecd3e4edc824a",
+    "tests/governed-learning-runtime.test.mjs": "d1efb471684358ea8cb1e9d70e970ad88293160688e78c9e19c799711d5f360f"
+  },
+  "sourcePushCommitMergeDeploymentOrSettingsChange": false,
+  "supplementalBusyTestChange": {
+    "currentSha256": "d1efb471684358ea8cb1e9d70e970ad88293160688e78c9e19c799711d5f360f",
+    "file": "tests/governed-learning-runtime.test.mjs",
+    "priorCleanTrackedSha256": "30b009f81348479a96691aa3064f8a5d475062b77197671fee53dc7e18df8a2d",
+    "referenceSha256": "1ac3e03f211386eea639aa072acddb3b78935baab9542a57d13affbdf5c51b38",
+    "scope": "Existing clean tracked test outside the823-path baseline; change declared in addition to baseline deltas."
+  },
+  "uiOrSmeAcceptance": "not given",
+  "unpublished": true
+}

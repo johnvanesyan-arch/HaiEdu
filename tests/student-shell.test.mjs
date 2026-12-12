@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import {uiText} from "../web/interface-locale.mjs";
+import {learningPagesTextHy} from "../web/learning-pages-copy.hy.mjs";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -27,7 +29,8 @@ test("Home retains its legacy Physics renderer as a hidden compatibility layer w
   assert.match(html, /id="homeAssessmentTitle"/);
   assert.match(shell, /multi-subject-home\.js/);
   assert.match(multi, /amp-multisubject-ready/);
-  assert.match(multi, /Դասընթացներ/);
+  assert.ok(multi.includes("uiText('home.coursesLoadingTitle')"));
+  assert.equal(uiText('home.coursesLoadingTitle'), "Դասընթացները բեռնվում են…");
 });
 
 test("mastery check uses shared design primitives and task-aware shell", async () => {
@@ -54,8 +57,10 @@ test("student navigation is entitlement-driven while Physics routes remain subje
   assert.match(shell, /key: "home"[\s\S]*enabled: true/);
   assert.match(shell, /student-courses\.js/);
   assert.match(courses, /studentHomeHref/);
-  assert.match(courses, /Դասընթացներ/);
-  assert.match(courses, /Իմ աշխատանքները/);
+  assert.ok(courses.includes("uiText('nav.student.courses')"));
+  assert.ok(courses.includes("uiText('nav.student.work')"));
+  assert.equal(uiText('nav.student.courses'), "Դասընթացներ");
+  assert.equal(uiText('nav.student.work'), "Իմ աշխատանքները");
   assert.doesNotMatch(courses, /physics-7\.html|Առաջընթաց/);
   assert.match(courses, /resolveNavigationContext/);
 });
@@ -98,7 +103,8 @@ test("Physics 7 browser exposes chapter-topic-skill hierarchy without privileged
 test("Physics browser keeps diagnostic, practice mastery and verified completion conceptually distinct", async () => {
   const code = await read("web/physics-7.js");
   assert.match(code, /diagnosticText/);
-  assert.match(code, /Յուրացման միավոր/);
+  assert.ok(code.includes('uiText("learn.pages.physics-7.renderTopics.038",'));
+  assert.equal(learningPagesTextHy["learn.pages.physics-7.renderTopics.038"],"Յուրացման միավոր՝");
   assert.match(code, /unitComplete/);
   assert.match(code, /verified/);
   assert.match(code, /secure/);
@@ -174,7 +180,8 @@ test("dedicated diagnostic is Chapter I scoped, help-free and defers correctness
   assert.doesNotMatch(html, /helpBtn|helpControls|remediation\.js/);
   assert.match(code, /mode:\s*"diagnostic"/);
   assert.match(code, /submit-answer/);
-  assert.match(code, /Պատասխանն ընդունվեց/);
+  assert.ok(code.includes('uiText("learn.pages.app.submitAnswer.060",'));
+  assert.equal(learningPagesTextHy["learn.pages.app.submitAnswer.060"],"Պատասխանն ընդունվեց։");
   assert.doesNotMatch(code, /grading\?\.correct|grading\.correct/);
   assert.match(code, /resultSkills/);
   assert.match(code, /recommendation\?\.action === "practice_skill"/);

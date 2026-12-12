@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "kind": "local-authenticated-curriculum-transition-api-source-evidence-ledger",
+  "recordedAt": "2026-12-10T11:42:44.321797+00:00",
+  "baseCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "branch": "codex/sprint-18-local-recovery-20261207",
+  "unpublished": true,
+  "productionTouched": false,
+  "hostedTargetTouched": false,
+  "githubActionsTriggered": false,
+  "productionQaDispatched": false,
+  "humanReview": "deferred",
+  "ownerUsabilityAcceptance": "not given",
+  "provider": {
+    "artifact": "sprint-18-curriculum-transition-api-provider-20261210.json",
+    "sha256": "02ac43c2ccd7cb8d3c179736a411f2997859a7caa7f50da253aa4e5eb8d94369",
+    "passed": true,
+    "passedGroups": 8,
+    "boundary": "Owned local real Auth/TOTP, Edge handler, PostgREST and deferred COMMIT; not production.",
+    "ownedCleanupVerified": true,
+    "runnerAndCandidateUnchangedDuringExecution": true,
+    "runnerSourceEntriesVerifiedExact": 39,
+    "edgeInputEntriesVerifiedExact": 197,
+    "functionManifestSha256": "0ea69c8801b9cef4a1b748b8aacbb39c8b7f8c5b5d88f780cceb1dccf53c36bb"
+  },
+  "failedAttempts": [
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-1.json",
+      "sha256": "4187c494a3a0968099a78d2ab2a6c047edb5afeee6452715f45ec2cc41b61ca2",
+      "passed": false,
+      "passedGroups": 5,
+      "failureType": "RuntimeError",
+      "diagnosis": "First five API groups passed; the activity observer filtered for the RPC function name, but PostgREST exposes COMMIT while deferred triggers run. Overall failed and retained. An observer-autocommit adjustment was redundant because owned connections already use autocommit; no SQL guard or handler change."
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-2.json",
+      "sha256": "ea64a87851bd84a118ed55b807b2f0eb2bbc9d3ecf40fa1de189de3fabd4ee17",
+      "passed": false,
+      "passedGroups": 5,
+      "failureType": "RuntimeError",
+      "diagnosis": "First five API groups passed; the same RPC-name activity filter still missed the deferred COMMIT. The runner filter was corrected to observe the client backend sleep during COMMIT. Overall failed and retained; no SQL guard or handler change."
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-3.json",
+      "sha256": "faca46cbaeab279ad95a7b692db6fd1e41a86cb4471aca2d9a372ebe983feb6d",
+      "passed": false,
+      "passedGroups": 5,
+      "failureType": "RuntimeError",
+      "diagnosis": "First five API groups and the separately recorded real deferred-COMMIT expiry observation passed. Later catalogue equality failed because the new runner captured canonical definitions on an autocommit connection without an explicit transaction, making SET LOCAL search_path ineffective. Subsequent diagnosis found no before/after timing-seam object drift. Overall failed and retained; no SQL guard or handler change."
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-4.json",
+      "sha256": "93a47e32006a327d73c1f63db2736300731907ccb37fa167c745c979b59bc730",
+      "passed": false,
+      "passedGroups": 5,
+      "failureType": "RuntimeError",
+      "diagnosis": "Diagnostic attempt confirmed the immediate before/after timing-seam catalogue object diff was empty. New runner canonical checks needed explicit transactions on the owned autocommit connection; SQL guard and handler unchanged. Overall failed receipt retained; final attempt repeats the wrapper qualification with canonical transaction capture."
+    }
+  ],
+  "failedCheckAttempts": [
+    {
+      "name": "coreGeneratorSystemPython",
+      "exitCode": 1,
+      "diagnosis": "System Python lacked pglast; rerun passed using the existing project venv. No SQL fault.",
+      "logLabel": "core-generator-check-attempt-1.log",
+      "sha256": "11089d5e76eb14f043bf4c17ec92d60d2039fd9e02c585797c41b7da2d58385f"
+    },
+    {
+      "name": "erasureGeneratorSystemPython",
+      "exitCode": 1,
+      "diagnosis": "System Python lacked pglast; rerun passed using the existing project venv. No SQL fault.",
+      "logLabel": "erasure-generator-check-attempt-1.log",
+      "sha256": "7643132798d85f1179012fd3771bc83e383acdfe434518d76c13493adefae674"
+    }
+  ],
+  "sourceHashes": {
+    "supabase/functions/manage-curriculum-transition/index.ts": "ab4c795621bc5bb0fac27074ac24024cab8e21e4f431324ca0e24b2fcc59e58e",
+    "supabase/functions/_shared/curriculum-transition-handler.mjs": "66b31321783f80cd34cd695e8c6f5ea129a07227505aea0b0fbc87be43b27add",
+    "tests/curriculum-transition-handler.test.mjs": "deb8e3aca2b02b7aa4f150353aa0e84d805d05304dfaf4f7cc379361885bfefe",
+    "tests/curriculum-transition-api-integration.py": "b0a8acd40634768c4cb23d0275586557425e49e92352abbde8943b4022325772",
+    "supabase/functions/_shared/rate-budget.mjs": "f9518410a1c854a77d97706cacad34e7dce2ac551a4dc4a963506d5d0d07feed",
+    "tests/fixtures/staging-services.json": "80d1e7feab320d3898316c54fb5f2538e03c6a2dca90301346b7a4bdf9418d68",
+    "tests/session-rate-budget.test.mjs": "509c074eaa4c61005de34c6a86f36a6576d2aed80a2e5080256195b4b2f42f81",
+    "tests/rate-budget-endpoints.test.mjs": "fd2e2f3c9f73f9ebaea087b1cdbc6d4de8e908867edcce1a7d8f77e46edb4d14",
+    "tests/staging-gateway.test.mjs": "a567d6fa2b82968a7590ef4e4053a64214ac74fb6153a621e60b32131cedfd31",
+    "web/client-failure-catalog.mjs": "6ee9094365c07964b6effb6fc898cbe7a0079847ca95b78f20c4be60615852c6",
+    "tests/client-failure-reporting.test.mjs": "3caa2e4873d2e81536e9cdb3f411828bb058f9b536ac72f1f66a8ebd8cc26113",
+    "tests/browser/client-failure-reporting.browser.test.mjs": "0bd21b595740269eea66dfd87714b78df404c6ad96c40bebb16eb6a14ad85be3",
+    "web/supabase-browser.bundle.mjs": "b7a8f2549cdbe3666ebe67e7f894e5c0ed69fd4a961326761e71d7c22a2ddd5a",
+    "web/teacher-dependencies.bundle.mjs": "d6d594ebe2d20fa10b92bd500a1afa517b35b6e57304ed2d45a3d8064ca4c8b9",
+    "web/teacher-startup.bundle.mjs": "7206fd1ed1a3dec8712f39d55ada704e74aabeb5fa7d38c124402ebf0a98f5b5",
+    "web-build/current.json": "8d753f13d42c426125e83bdc267444ff1b349347a3290cd3b59b94b0cd5d030a",
+    ".github/workflows/ci.yml": "08e0e41a9d33202eea32e0bdb3ae5175ba5409bbcd0def2203626725c495b207",
+    "README.md": "e224e820529383551553277f11f11fdc46c53da965c7f0ac7ad323121814cdf3",
+    "docs/project-status.md": "1b153828d0024c65791a21c50bfc35e9140240b888bb3ad668ea76be4c3cf604",
+    "docs/sprint-roadmap.md": "9eb24dcb5ee84f21384845961d9bd45d8654fb58d41a59bc569702096a95bec7",
+    "docs/backlog.md": "8048d230d480ea9c47b5034ffb4b1f3437ed5a62507a2b8982a876d71b9519ec",
+    "docs/api-contract.md": "17bd76ec75386047dfaae4ecafca7be4d4445299477cc59aa8814b1a6a5a1079",
+    "docs/backend-deployment-plan.md": "53d4b68c97041738dcad8652763f71eeb86c5abcb2554b709be1502dc3d14d03",
+    "docs/sprint-18-curriculum-transition-api-20261210.md": "e7596d6adee9ff7cc0aa9b86751fa8ab0150d4c6c5593c7f3391cae2831e7853"
+  },
+  "frozenSqlAndPrivacySourcesReused": {
+    "supabase/proposals/curriculum-transition/state.sql": "06ffda410cff186215f0fa3be9d0e2d860810a81ef542118c2a74fa5e67fa071",
+    "supabase/proposals/curriculum-transition/observe.sql": "27a422e5a996be1e4890d302d6244639616c42b07e58b6d36b0f5ac40d6af849",
+    "supabase/proposals/curriculum-transition/transition.template.sql": "307b195346182eb912669b85a4c0a2bc3898a20cd956ad0a592245fb41c385db",
+    "supabase/proposals/curriculum-transition/transition.sql": "cd388a6b1b5ff4e501f4235733cef6819f8f681ca14cd0aee09c4d39d5519b94",
+    "supabase/proposals/curriculum-transition/erasure.sql": "9b1500ccb8fda270a3677792e6ae09950889d339da79c933a7bda3b8550b5957",
+    "scripts/build-curriculum-transition.py": "02ceb49ee7a88d73bdf6dc3338c958b2fefc03d70e98d4171bca4ac1a0e2cc4a",
+    "scripts/build-curriculum-transition-erasure.py": "e0a0ff6f7912796a87248a336087c62fac25af1242ea4d6e706c61cca82d84de",
+    "tests/curriculum-commit-integration.py": "93149e697bd967f3af88ea73d4f2645e91693168a0d2f4ce788717c6feef28f4",
+    "supabase/functions/get-my-privacy/index.ts": "df8eeb5cbd8de4cbf360d9fbfd95359b3795528a7f4529a012a8d3e322f5d7ec",
+    "tests/privacy-role-inventory.test.mjs": "e2c5199b17b78756f290d03062032878ca97696580fc049a2f4fd432c619f66b"
+  },
+  "priorLedger": {
+    "artifact": "sprint-18-curriculum-commit-ledger-20261207.json",
+    "sha256": "8fd8abc32a9ed2d7037a7ac6c0dbb3b9a7fecef8fcd01117ecbd79b5d161d682",
+    "sourceEntriesVerifiedExact": 10,
+    "preservedEntriesVerifiedExact": 256,
+    "declaredChangedEntries": 5,
+    "missingEntries": 0,
+    "unexpectedDrift": false,
+    "scope": "The hash-linked prior ledger preserves all 10 source hashes and 261 prior source/evidence entries; only the listed current-task inputs differ."
+  },
+  "priorFileChanges": {
+    "tests/fixtures/staging-services.json": {
+      "priorSha256": "fefa258bf6174026462f4994a662c5d0e1b8269e3f8e84ae7a777c5e69b1e88c",
+      "currentSha256": "80d1e7feab320d3898316c54fb5f2538e03c6a2dca90301346b7a4bdf9418d68",
+      "reason": "Register the bounded preview/commit route in the owned fixture; no production gateway change."
+    },
+    "supabase/functions/_shared/rate-budget.mjs": {
+      "priorSha256": "3ec5e7e013271cd8ae68c1da4d7013bc0f297e975eb59721001d2d6df844769c",
+      "currentSha256": "f9518410a1c854a77d97706cacad34e7dce2ac551a4dc4a963506d5d0d07feed",
+      "reason": "Register the new server-owned route; existing route policies and admission implementation are unchanged."
+    },
+    "web/client-failure-catalog.mjs": {
+      "priorSha256": "ae8b6cc403b56332c9d9647d31b5cdceacc3db7f4386421194cdf2a2506d0493",
+      "currentSha256": "6ee9094365c07964b6effb6fc898cbe7a0079847ca95b78f20c4be60615852c6",
+      "reason": "Classify the new route as fixed admin_action without reading its private payload."
+    },
+    "web/teacher-dependencies.bundle.mjs": {
+      "priorSha256": "fafe3c947f9cde95ddff90315e8887ad43ac4c01673d6fb03cf406a2574c1e51",
+      "currentSha256": "d6d594ebe2d20fa10b92bd500a1afa517b35b6e57304ed2d45a3d8064ca4c8b9",
+      "reason": "Regenerate the teacher dependency bundle after the diagnostic route catalogue addition."
+    },
+    "web-build/current.json": {
+      "priorSha256": "28a7202edbcd04aba4ff721de91476e019ebd6a6760ba5177523c8620c813d87",
+      "currentSha256": "8d753f13d42c426125e83bdc267444ff1b349347a3290cd3b59b94b0cd5d030a",
+      "reason": "Regenerate the immutable browser build after the diagnostic catalogue addition."
+    }
+  },
+  "reusedCommitEvidence": {
+    "artifact": "sprint-18-curriculum-commit-provider-20261207.json",
+    "sha256": "8c76f5ceb6008d68653b367daf66205668b712964697fd1671820d1c2df889fb",
+    "passedGroups": 9,
+    "scope": "Unchanged SQL transaction guard, original-history preservation, writer races, lifecycle fences, rollback, replay, privacy/erasure business inputs. New HTTP API checks are fresh below.",
+    "notReusedAsCurrentEndToEnd": "The earlier complete Edge/bundle manifest and browser build differ by declared registry/telemetry additions. No old whole-manifest current-source claim is made.",
+    "filePhaseRepeated": false
+  },
+  "checks": [
+    {
+      "name": "authenticatedHandler",
+      "kind": "Controlled Auth/session/SQL responses, actual handler source; bounded request/auth/error/commit-replay unit regressions",
+      "command": "node --test tests/curriculum-transition-handler.test.mjs",
+      "expectedSha256": "ed5fd810df7e8b02dc444d75ee0a4908108ca8cb6ee7016a318784bf10650b91",
+      "exitCode": 0,
+      "logLabel": "handler.log",
+      "sha256": "ed5fd810df7e8b02dc444d75ee0a4908108ca8cb6ee7016a318784bf10650b91",
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "admissionAndRegistries",
+      "kind": "Actual recursively loaded Edge handlers and local SQL admission counters with explicit Auth/session doubles; diagnostic/SDK/gateway contract checks",
+      "command": "node --test tests/session-rate-budget.test.mjs tests/rate-budget-endpoints.test.mjs tests/staging-gateway.test.mjs tests/client-failure-reporting.test.mjs tests/browser-sdk.test.mjs",
+      "expectedSha256": "5070afce03b221dd05715f5a7f5ba672d62a109464737b158295449aede64620",
+      "exitCode": 0,
+      "logLabel": "admission-registries.log",
+      "sha256": "5070afce03b221dd05715f5a7f5ba672d62a109464737b158295449aede64620",
+      "tests": 50,
+      "pass": 50,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "nativeBrowser",
+      "kind": "Isolated native Chromium; synthetic telemetry/provider responses, bundled SDK and immutable built pages",
+      "command": "node --test tests/browser/client-failure-reporting.browser.test.mjs tests/browser/browser-sdk.browser.test.mjs tests/browser/built-web.browser.test.mjs",
+      "expectedSha256": "f6678fdca6f1cd8a44c458a01e3e3b03d3dfb2f55b7282b016d49058971e993f",
+      "exitCode": 0,
+      "logLabel": "native-browser.log",
+      "sha256": "f6678fdca6f1cd8a44c458a01e3e3b03d3dfb2f55b7282b016d49058971e993f",
+      "tests": 42,
+      "pass": 42,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "qaDependencyGuard",
+      "kind": "Static dependency and designated-fixture serialization guard; no workflow execution",
+      "command": "node scripts/check-browser-qa-triggers.mjs",
+      "exitCode": 0,
+      "logLabel": "qa-triggers.log",
+      "sha256": "87918f9105093307186710e92d01812f7d5f2999ac5ef2df43d06dd54b9b158e"
+    },
+    {
+      "name": "teacherBundle",
+      "kind": "Canonical generated teacher bundle comparison",
+      "command": "npm run check:teacher-bundle",
+      "exitCode": 0,
+      "logLabel": "teacher-check.log",
+      "sha256": "24b5866aaa2f273424885083cb54aa7ae22b448475a005943b76aee9f80f9e28"
+    },
+    {
+      "name": "webAssets",
+      "kind": "Canonical immutable web build plus archive verification",
+      "command": "npm run check:web-assets",
+      "exitCode": 0,
+      "logLabel": "web-assets-check.log",
+      "sha256": "987a83de5fe50e2c9172151e8b056e662af87f095ff06906d82c7c5f113fb11a"
+    },
+    {
+      "name": "coreGenerator",
+      "kind": "Unchanged candidate reproduction plus SQL/PLpgSQL parsing; 32 statements and 12 PLpgSQL bodies",
+      "command": "python scripts/build-curriculum-transition.py --check (existing project venv with pglast)",
+      "exitCode": 0,
+      "logLabel": "core-generator-check.log",
+      "sha256": "a53ef426f05a77ee5ff4a1172ea53ad63e15c1843f864021b7e39d542510d514"
+    },
+    {
+      "name": "erasureGenerator",
+      "kind": "Unchanged pinned erasure proposal reproduction",
+      "command": "python scripts/build-curriculum-transition-erasure.py --check (existing project venv)",
+      "exitCode": 0,
+      "logLabel": "erasure-generator-check.log",
+      "sha256": "62a0c77b5e620a498d0d53cb6c0285c7a4e48db5c10cdbaaae194e704248b9c4"
+    }
+  ],
+  "routeInventory": {
+    "sharedBudgetRoutes": 69,
+    "independentlyAdmittedTelemetryRoutes": 2,
+    "edgeEntrypoints": 71,
+    "ownedStagingBundles": 46,
+    "sharedRouteNames": [
+      "accept-staff-account",
+      "bootstrap-school",
+      "complete-student-invitation",
+      "get-admin-dashboard",
+      "get-chapter-mastery-lifecycle",
+      "get-content-quality-dashboard",
+      "get-content-review-history",
+      "get-learning-audio",
+      "get-learning-context",
+      "get-learning-task-set",
+      "get-mastery-check-status",
+      "get-my-privacy",
+      "get-pilot-item-analytics",
+      "get-practice-item",
+      "get-remediation-help",
+      "get-school-admin-overview",
+      "get-school-performance-analytics",
+      "get-school-subject-options",
+      "get-school-teachers",
+      "get-session-item",
+      "get-student-classes",
+      "get-student-dashboard",
+      "get-student-history",
+      "get-student-onboarding-options",
+      "get-student-work",
+      "get-teacher-academic-context",
+      "get-teacher-dashboard",
+      "get-teacher-student",
+      "get-teacher-workspace",
+      "get-unit-guides",
+      "join-class",
+      "manage-admin-account",
+      "manage-baseline-compatibility",
+      "manage-content-quality",
+      "manage-curriculum-transition",
+      "manage-curriculum-work",
+      "manage-institutional-invitation",
+      "manage-institutional-membership",
+      "manage-institutional-teacher-class",
+      "manage-misconception-reviews",
+      "manage-my-privacy",
+      "manage-remediation-guides",
+      "manage-resource-assignments",
+      "manage-school-academic-year",
+      "manage-school-teacher",
+      "manage-staff-invitation",
+      "manage-student-invitation",
+      "manage-supplementary-resources",
+      "manage-teacher-class",
+      "manage-teacher-feedback",
+      "manage-teacher-profile",
+      "manage-teacher-subject",
+      "manage-teacher-task-delivery",
+      "manage-teacher-task-drafts",
+      "manage-teacher-task-review",
+      "manage-teacher-task-review-files",
+      "manage-teacher-task-sources",
+      "manage-teacher-task-student-files",
+      "manage-teacher-task-student-work",
+      "manage-unit-materials",
+      "manage-writing-assignments",
+      "manage-written-work",
+      "provision-staff-account",
+      "provision-student-account",
+      "record-recommendation-event",
+      "redeem-institutional-invitation",
+      "start-learning-session",
+      "submit-answer",
+      "submit-mastery-answer"
+    ],
+    "admissionModeInProviderFixture": "off",
+    "enforcedAdmissionEvidence": "Separate controlled Auth/session doubles plus actual handler sources and local SQL budget database; see focused checks."
+  },
+  "browserBuild": {
+    "buildId": "fec93f4715274bfb31d09c98ecb1ef3d743d375d2157128a067adecfeefbe52a",
+    "pages": 29,
+    "immutableAssets": 139,
+    "inputsVerifiedExact": 255,
+    "outputsVerifiedExact": true,
+    "archiveVerification": {
+      "retainedReleases": 68,
+      "immutableFilesVerified": 987
+    },
+    "scope": "Only fixed telemetry route classification changes browser behavior; generated SDK/teacher/assets are refreshed. No admin operator UI is added."
+  },
+  "affectedProductionQa": {
+    "changedBrowserSource": "web/client-failure-catalog.mjs",
+    "affected": [
+      ".github/workflows/mobile-browser-qa.yml",
+      ".github/workflows/teacher-feedback-acceptance.yml",
+      ".github/workflows/resource-assignments-acceptance.yml",
+      ".github/workflows/english-unit3-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit2-pilot-read-acceptance.yml",
+      ".github/workflows/english-unit1-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-vi-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-v-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-iv-pilot-read-acceptance.yml",
+      ".github/workflows/chapter-iii-pilot-read-acceptance.yml",
+      ".github/workflows/sprint-14-actions-qa.yml",
+      ".github/workflows/sprint-14d-analytics-qa.yml"
+    ],
+    "productionQaRun": false
+  },
+  "limitations": [
+    "Local unpublished API candidate; no operator UI, source push, PR, merge, deployment or hosted service qualification.",
+    "Fixed 105-table global lock/hash closure and transaction semantics are unchanged; production capacity and acceptable lock duration remain unqualified.",
+    "Receipt recovery is exact same-actor commit replay with the original payload and current MFA; no receipt-list/read API or automatic mutation retry.",
+    "Actual provider fixture admission remains off; enforced admission is qualified separately with controlled Auth/session inputs and real local SQL counters.",
+    "HTTP deferred-COMMIT expiry qualification uses one disclosed additive fixture sleep trigger before the unchanged original finalizer; no existing trigger is disabled or altered. The real Auth session expires naturally while the observed PostgREST commit is deferred.",
+    "No new actual upload/natural lease wait or erasure protocol run; preserved evidence reused only for unchanged business inputs.",
+    "Human review deferred, owner usability acceptance not given, production QA paused; no curriculum/SME/rollout approval inferred."
+  ],
+  "noPushPrMergeDeploymentOrSettingsChange": true,
+  "finalVerification": {
+    "priorReceiptsUnchanged": true,
+    "frozenSqlAndPrivacySourcesExact": true,
+    "currentBrowserInputsAndOutputsExact": true,
+    "edgeAndStageInventoriesComplete": true,
+    "requiredCiUnchanged": true,
+    "requiredCiSha256": "08e0e41a9d33202eea32e0bdb3ae5175ba5409bbcd0def2203626725c495b207",
+    "ownedFixtureCleanup": true
+  }
+}

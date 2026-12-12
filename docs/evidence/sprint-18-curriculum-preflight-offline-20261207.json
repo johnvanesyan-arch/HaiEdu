@@ -1,0 +1,30 @@
+{
+  "actionsDispatched": false,
+  "command": "python tests/curriculum-change-preflight-test.py -v",
+  "doesNotEstablish": [
+    "actual provider collection",
+    "live inventory completeness",
+    "semantic configuration quality",
+    "execution authorization",
+    "SME approval",
+    "production approval"
+  ],
+  "exitCode": 0,
+  "failed": 0,
+  "logCapture": "raw merged stdout/stderr captured directly from this fresh subprocess",
+  "logPath": "/workspace/work/sprint-18/preflight/offline-tests/run-43.log",
+  "logSha256": "091141a0869c2bd46f9e463d91e9cc10b27a61360c933232c352f00ab8530da3",
+  "networkAccessed": false,
+  "passed": 43,
+  "productionAccessed": false,
+  "schemaVersion": 1,
+  "scope": "offline pure evaluator/CLI regressions with synthetic metadata",
+  "servicesRun": false,
+  "sourceUnchangedDuringRun": true,
+  "sources": {
+    "scripts/curriculum_change_preflight.py": "9d39677dab3f8468b7d04568b39c1ffee78053d90f75dd0137efc20b9c554235",
+    "tests/curriculum-change-preflight-test.py": "c4bc9feaa71329adb342959afad0745f5efad68e6d30b885e36e01fe9f1947df"
+  },
+  "supersedesReceipt": "/workspace/work/sprint-18/preflight/offline-tests/receipt-42.json",
+  "testCount": 43
+}

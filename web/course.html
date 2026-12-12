@@ -5,7 +5,7 @@
   <link rel="preload" href="./assets/fonts/noto-sans-armenian-ui-ded672ae8d54.woff2" as="font" type="font/woff2" crossorigin data-haiedu-forest-font="true" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
-  <title>Առարկա — HaiEdu</title>
+  <title data-ui-copy="html.course.title">Առարկա — HaiEdu</title>
   <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./base.css" />
   <link rel="stylesheet" href="./styles.css" />
@@ -22,25 +22,25 @@
   <main class="shell amp-course-shell" id="mainContent">
     <header class="topbar">
       <div>
-        <p class="eyebrow" id="courseCollectionLabel">ԻՄ ԴԱՍԸՆԹԱՑՆԵՐԸ</p>
-        <h1 id="courseTitle">Առարկան բեռնվում է…</h1>
-        <p id="courseSubtitle" class="subtle">Ստուգվում է դասընթացի հասանելիությունը։</p>
+        <p class="eyebrow" id="courseCollectionLabel" data-ui-copy="html.course.courseCollectionLabel">ԻՄ ԴԱՍԸՆԹԱՑՆԵՐԸ</p>
+        <h1 id="courseTitle" data-ui-copy="html.course.courseTitle">Առարկան բեռնվում է…</h1>
+        <p id="courseSubtitle" class="subtle" data-ui-copy="html.course.courseSubtitle">Ստուգվում է դասընթացի հասանելիությունը։</p>
       </div>
       <div class="row">
-        <a class="ghost button-link" id="courseCollectionLink" href="./index.html?view=courses">Դասընթացներ</a>
-        <a class="ghost button-link" href="./privacy.html">Գաղտնիություն</a>
+        <a class="ghost button-link" id="courseCollectionLink" href="./index.html?view=courses" data-ui-copy="html.course.courseCollectionLink">Դասընթացներ</a>
+        <a class="ghost button-link" href="./privacy.html" data-ui-copy="html.course.a">Գաղտնիություն</a>
       </div>
     </header>
 
-    <section id="courseLoading" class="card">Դասընթացը բեռնվում է…</section>
+    <section id="courseLoading" class="card" data-ui-copy="html.course.courseLoading">Դասընթացը բեռնվում է…</section>
 
-    <section id="courseContent" class="hidden" aria-label="Դասընթացի աշխատավայր">
-      <span class="mode-kicker">ԴԱՍԸՆԹԱՑԻ ԱՇԽԱՏԱՎԱՅՐ</span>
-      <h2 id="courseContentTitle">Դասընթացը բեռնվում է…</h2>
-      <p id="courseMessage" class="subtle">Ստուգում ենք ընտրված բաժնի հասանելի աշխատանքները։</p>
+    <section id="courseContent" class="hidden" aria-label="Դասընթացի աշխատավայր" data-ui-copy-aria-label="html.course.courseContent.aria_label">
+      <span class="mode-kicker" data-ui-copy="html.course.span">ԴԱՍԸՆԹԱՑԻ ԱՇԽԱՏԱՎԱՅՐ</span>
+      <h2 id="courseContentTitle" data-ui-copy="html.course.courseLoading">Դասընթացը բեռնվում է…</h2>
+      <p id="courseMessage" class="subtle" data-ui-copy="html.course.courseMessage">Ստուգում ենք ընտրված բաժնի հասանելի աշխատանքները։</p>
       <div id="courseClasses" class="amp-subject-class-list"></div>
       <div class="row" style="margin-top:1rem">
-        <a class="button-link" href="./index.html#mySubjects">Վերադառնալ իմ առարկաներին</a>
+        <a class="button-link" href="./index.html#mySubjects" data-ui-copy="html.course.a.2">Վերադառնալ իմ առարկաներին</a>
       </div>
     </section>
   </main>

@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 import { focusHint, hintConflictMessage, hintRefreshLabel, invokeForHint } from "./remediation-request.mjs";
@@ -46,7 +48,7 @@ function resetHelp() {
   helpRequestId += 1;
   refreshNeeded = false;
   helpPanel.classList.add("hidden");
-  setText(helpTitle, "Օգնություն");
+  setText(helpTitle, uiText("learn.workspace.remediation.resetHelp.531",undefined,learnerWorkspaceTextHy));
   setText(helpStrategy, "");
   setText(helpContent, "");
   setText(helpNote, "");
@@ -64,7 +66,7 @@ function hasDraftAnswer() {
 
 function syncHelpVisibility() {
   const practiceVisible = !practicePanel.classList.contains("hidden");
-  const isHelpEnabledMode = ["Վարժանք", "Գլխի կրկնություն"].includes(sessionMode.textContent.trim());
+  const isHelpEnabledMode = [uiText("learn.workspace.remediation.syncHelpVisibility.532",undefined,learnerWorkspaceTextHy), uiText("learn.workspace.remediation.syncHelpVisibility.533",undefined,learnerWorkspaceTextHy)].includes(sessionMode.textContent.trim());
   const helpContext = practiceVisible && isHelpEnabledMode ? question : null;
   if (helpContext !== lastHelpContext) {
     lastHelpContext = helpContext;
@@ -79,7 +81,7 @@ function syncHelpVisibility() {
 }
 
 function showHelp(data) {
-  setText(helpTitle, data.titleHy ?? "Օգնություն");
+  setText(helpTitle, data.titleHy ?? uiText("learn.workspace.remediation.showHelp.534",undefined,learnerWorkspaceTextHy));
   setText(helpStrategy, data.strategyHy ?? "");
   setText(helpContent, data.contentHy ?? "");
   setText(helpNote, data.noteHy ?? "");
@@ -90,10 +92,10 @@ function showHelp(data) {
 function updateHelpLabel() {
   const level = question?.level;
   setText(helpBtn, refreshNeeded ? hintRefreshLabel
-    : level === 1 ? "Հաջորդ հուշումը"
-    : level === 2 ? "Տեսնել նման օրինակ"
-    : level === 3 ? "Օրինակը տեսել եք"
-    : question?.phase === "incorrect" ? "Բացատրել սխալը" : "Հուշում");
+    : level === 1 ? uiText("learn.workspace.remediation.updateHelpLabel.535",undefined,learnerWorkspaceTextHy)
+    : level === 2 ? uiText("learn.workspace.remediation.updateHelpLabel.536",undefined,learnerWorkspaceTextHy)
+    : level === 3 ? uiText("learn.workspace.remediation.updateHelpLabel.537",undefined,learnerWorkspaceTextHy)
+    : question?.phase === "incorrect" ? uiText("learn.workspace.remediation.updateHelpLabel.538",undefined,learnerWorkspaceTextHy) : uiText("learn.workspace.remediation.updateHelpLabel.539",undefined,learnerWorkspaceTextHy));
 }
 
 async function requestHelp() {
@@ -105,7 +107,7 @@ async function requestHelp() {
   const refreshing = refreshNeeded;
   loading = true;
   helpBtn.disabled = true;
-  setText(helpBtn, "Բեռնվում է…");
+  setText(helpBtn, uiText("learn.workspace.remediation.requestHelp.540",undefined,learnerWorkspaceTextHy));
 
   const isCurrent = () => {
     syncHelpVisibility();
@@ -119,7 +121,7 @@ async function requestHelp() {
       isCurrent);
     if (stale || !isCurrent()) return;
     if (error) throw error;
-    if (!data) throw new Error("Օգնությունը հիմա հասանելի չէ։");
+    if (!data) throw new Error(uiText("learn.workspace.remediation.requestHelp.541",undefined,learnerWorkspaceTextHy));
 
     if (refreshing) {
       refreshNeeded = false;
@@ -128,7 +130,7 @@ async function requestHelp() {
         return;
       }
       item.level = Number(data.remediation?.hintLevelUsed ?? 0);
-      showHelp({titleHy:"Հարցը թարմացվել է", contentHy:"Կարող եք շարունակել հարցը։"});
+      showHelp({titleHy:uiText("learn.workspace.remediation.requestHelp.542",undefined,learnerWorkspaceTextHy), contentHy:uiText("learn.workspace.remediation.requestHelp.543",undefined,learnerWorkspaceTextHy)});
     } else {
       item.level = Number(data.level);
       showHelp(data);
@@ -138,10 +140,10 @@ async function requestHelp() {
     if (!isCurrent()) return;
     refreshNeeded ||= error?.code === "hint_state_conflict";
     showHelp({
-      titleHy:refreshNeeded ? "Թարմացրեք հարցը" : "Օգնությունը չբեռնվեց",
-      contentHy:error?.code === "hint_state_conflict" ? hintConflictMessage : "Չհաջողվեց բեռնել։ Կրկին փորձեք։",
+      titleHy:refreshNeeded ? uiText("learn.workspace.remediation.requestHelp.544",undefined,learnerWorkspaceTextHy) : uiText("learn.workspace.remediation.requestHelp.545",undefined,learnerWorkspaceTextHy),
+      contentHy:error?.code === "hint_state_conflict" ? hintConflictMessage : uiText("learn.workspace.remediation.requestHelp.546",undefined,learnerWorkspaceTextHy),
     });
-    setText(helpBtn, refreshNeeded ? hintRefreshLabel : "Կրկին փորձել");
+    setText(helpBtn, refreshNeeded ? hintRefreshLabel : uiText("learn.workspace.remediation.requestHelp.547",undefined,learnerWorkspaceTextHy));
   } finally {
     loading = false;
     syncHelpVisibility();

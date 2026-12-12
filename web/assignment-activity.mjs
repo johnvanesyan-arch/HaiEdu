@@ -1,11 +1,13 @@
+import {uiText} from './interface-locale.mjs';
+import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml as esc} from './learning-navigation.mjs';
 import {teacherDateTime} from './teacher-dates.mjs';
 import {watchVisibleRefresh} from './visible-refresh.mjs';
 
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
-const sources={course:'Դասընթացի գրավոր',custom:'Իմ կազմած աշխատանք',task:'Ուսուցչից',writing:'Գրավոր առաջադրանք',material:'Նյութ'};
-const labels={submission:'Ստուգման է սպասում',assigned:'Հանձնարարված է',returned:'Վերադարձված է շտկման',reviewed:'Ուսուցչի արձագանքը'};
+const sources={course:'Դասընթացի գրավոր',custom:'Իմ կազմած աշխատանք',task:uiText("learn.workspace.assignment-activity._top_.492",undefined,learnerWorkspaceTextHy),writing:uiText("learn.workspace.assignment-activity._top_.493",undefined,learnerWorkspaceTextHy),material:uiText("learn.workspace.assignment-activity._top_.494",undefined,learnerWorkspaceTextHy)};
+const labels={submission:'Ստուգման է սպասում',assigned:uiText("learn.workspace.assignment-activity._top_.495",undefined,learnerWorkspaceTextHy),returned:uiText("learn.workspace.assignment-activity._top_.496",undefined,learnerWorkspaceTextHy),reviewed:uiText("learn.workspace.assignment-activity._top_.497",undefined,learnerWorkspaceTextHy)};
 const finiteCount=v=>Number.isSafeInteger(v)&&v>=0;
 const mounts=new WeakMap();
 export function activityHref(item,role){
@@ -36,7 +38,7 @@ export function mountAssignmentActivity({root,client,actorId,role,isCurrent=()=>
  const active=()=>alive&&!revoked&&root.isConnected&&isCurrent();
  const $=s=>root.querySelector(s);
  root.classList.add('assignment-activity');
- root.innerHTML=`<section class="card assignment-activity-card" data-testid="assignment-activity"><div class="assignment-activity-heading"><h2>${role==='teacher'?'Ստուգման սպասող աշխատանքներ':'Աշխատանքների նորություններ'}</h2><button type="button" class="ghost" data-activity-refresh data-testid="assignment-activity-refresh">Թարմացնել</button></div><p data-activity-counts data-testid="assignment-activity-counts"></p><p class="subtle small" data-activity-time data-testid="assignment-activity-time"></p><p data-activity-status role="status" aria-live="polite"></p><details data-activity-details><summary>Դիտել աշխատանքները</summary><div data-activity-items></div></details>${role==='teacher'?'<nav class="assignment-activity-queues" aria-label="Գրավորի ստուգում"><a data-home-review data-testid="teacher-home-course-queue" href="./teacher.html?view=review&queue=course">Դասընթացի գրավորները</a><a data-testid="teacher-home-custom-queue" href="./teacher.html?view=review&taskKind=custom">Իմ կազմած աշխատանքների ստուգում</a></nav>':''}</section>`;
+ root.innerHTML=`<section class="card assignment-activity-card" data-testid="assignment-activity"><div class="assignment-activity-heading"><h2>${role==='teacher'?'Ստուգման սպասող աշխատանքներ':uiText("learn.workspace.assignment-activity.mountAssignmentActivity.498",undefined,learnerWorkspaceTextHy)}</h2><button type="button" class="ghost" data-activity-refresh data-testid="assignment-activity-refresh">${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.499",undefined,learnerWorkspaceTextHy)}</button></div><p data-activity-counts data-testid="assignment-activity-counts"></p><p class="subtle small" data-activity-time data-testid="assignment-activity-time"></p><p data-activity-status role="status" aria-live="polite"></p><details data-activity-details><summary>${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.500",undefined,learnerWorkspaceTextHy)}</summary><div data-activity-items></div></details>${role==='teacher'?'<nav class="assignment-activity-queues" aria-label="Գրավորի ստուգում"><a data-home-review data-testid="teacher-home-course-queue" href="./teacher.html?view=review&queue=course">Դասընթացի գրավորները</a><a data-testid="teacher-home-custom-queue" href="./teacher.html?view=review&taskKind=custom">Իմ կազմած աշխատանքների ստուգում</a></nav>':''}</section>`;
  function invalidate(){if(!alive)return;revoked=true;epoch++;snapshot=null;seen=null;root.replaceChildren();poll?.dispose();unsubscribe?.();}
  const auth=client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||session?.user?.id!==actorId){invalidate();poll?.dispose();}});
  unsubscribe=()=>auth.data.subscription.unsubscribe();
@@ -48,14 +50,14 @@ export function mountAssignmentActivity({root,client,actorId,role,isCurrent=()=>
   // The next unfocused refresh may hide it without removing the focus target.
   root.hidden=role==='student'&&data.items.length===0&&data.counts.todo===0&&data.counts.feedback===0&&data.countsComplete!==false&&!root.contains(document.activeElement);
   const plus=data.countsComplete===false?'+':'';
-  $('[data-activity-counts]').textContent=role==='teacher'?`${data.counts.course+data.counts.custom}${plus} աշխատանք է սպասում ստուգման · դասընթացի գրավորներ՝ ${data.counts.course}${plus} · ձեր կազմած աշխատանքներ՝ ${data.counts.custom}${plus}`:`Կատարելու՝ ${data.counts.todo}${plus} · ուսուցչի արձագանքը՝ ${data.counts.feedback}${plus}`;
-  $('[data-activity-time]').textContent='Ստուգված է՝ '+teacherDateTime(data.snapshotAt);
+  $('[data-activity-counts]').textContent=role==='teacher'?`${data.counts.course+data.counts.custom}${plus} աշխատանք է սպասում ստուգման · դասընթացի գրավորներ՝ ${data.counts.course}${plus} · ձեր կազմած աշխատանքներ՝ ${data.counts.custom}${plus}`:`${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.501",undefined,learnerWorkspaceTextHy)}${data.counts.todo}${plus}${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.502",undefined,learnerWorkspaceTextHy)}${data.counts.feedback}${plus}`;
+  $('[data-activity-time]').textContent=uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.503",undefined,learnerWorkspaceTextHy)+teacherDateTime(data.snapshotAt);
   const signature=JSON.stringify(data.items);
   // Do not rebuild links while the reader is navigating the same results.
   if(root.dataset.activitySignature!==signature){
    const focused=$('[data-activity-items]')?.contains(document.activeElement)?{eventId:document.activeElement.dataset.activityEvent,href:document.activeElement.getAttribute('href')}:null;
-   $('[data-activity-items]').innerHTML=data.items.map(item=>`<article class="assignment-activity-item"><p class="subtle">${esc(sources[item.source])} · ${esc(labels[item.kind])}</p><a data-activity-event="${esc(item.eventId)}" href="${esc(activityHref(item,role))}">${esc(item.title)}</a><p>${esc([item.studentName,item.teacherName,item.className,item.subjectName,item.unitTitle,item.schoolName].filter(Boolean).join(' · '))}</p><small>${esc(teacherDateTime(item.at))}</small></article>`).join('')||'<p>Այս պահին գործողություն պահանջող աշխատանք չկա։</p>';
-   if(!data.complete)$('[data-activity-items]').insertAdjacentHTML('beforeend',`<p class="subtle">Ցուցադրված է ցանկի մի մասը։</p><a href="${role==='teacher'?'./teacher.html?view=review':'./index.html?view=work'}">${role==='teacher'?'Բացել ստուգումը':'Իմ աշխատանքները'}</a>`);
+   $('[data-activity-items]').innerHTML=data.items.map(item=>`<article class="assignment-activity-item"><p class="subtle">${esc(sources[item.source])} · ${esc(labels[item.kind])}</p><a data-activity-event="${esc(item.eventId)}" href="${esc(activityHref(item,role))}">${esc(item.title)}</a><p>${esc([item.studentName,item.teacherName,item.className,item.subjectName,item.unitTitle,item.schoolName].filter(Boolean).join(' · '))}</p><small>${esc(teacherDateTime(item.at))}</small></article>`).join('')||`<p>${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.504",undefined,learnerWorkspaceTextHy)}</p>`;
+   if(!data.complete)$('[data-activity-items]').insertAdjacentHTML('beforeend',`<p class="subtle">${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.505",undefined,learnerWorkspaceTextHy)}</p><a href="${role==='teacher'?'./teacher.html?view=review':'./index.html?view=work'}">${role==='teacher'?'Բացել ստուգումը':uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.506",undefined,learnerWorkspaceTextHy)}</a>`);
    if(focused){const target=[...$('[data-activity-items]').querySelectorAll('a')].find(e=>focused.eventId?e.dataset.activityEvent===focused.eventId:e.getAttribute('href')===focused.href);if(target)target.focus();else $('[data-activity-details] summary').focus();}
    root.dataset.activitySignature=signature;
   }
@@ -73,7 +75,7 @@ export function mountAssignmentActivity({root,client,actorId,role,isCurrent=()=>
    const next=result.data;render(next);
    const increase=Object.values(next.counts??{}).reduce((sum,n)=>sum+n,0)-Object.values(snapshot?.counts??{}).reduce((sum,n)=>sum+n,0);
    const fresh=seen===null?0:Math.max(0,increase,next.items.filter(i=>!seen.has(i.eventId)).length);
-   if(next.supported)$('[data-activity-status]').textContent=fresh?`${fresh} նոր փոփոխություն աշխատանքներում։`:'';
+   if(next.supported)$('[data-activity-status]').textContent=fresh?`${fresh}${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.read.507",undefined,learnerWorkspaceTextHy)}`:'';
    seen??=new Set();for(const i of next.items)seen.add(i.eventId);
    // Bound memory to current and recently observed IDs; never persist content.
    if(seen.size>2000)seen=new Set(next.items.map(i=>i.eventId));
@@ -81,7 +83,7 @@ export function mountAssignmentActivity({root,client,actorId,role,isCurrent=()=>
   }catch(error){
    if(!active()||version!==epoch||!$('[data-activity-status]'))return;
    root.hidden=false;
-   $('[data-activity-status]').textContent=rateLimitMessage(error)??(snapshot?'Չհաջողվեց թարմացնել։ Ցուցադրվում են վերջին բեռնված տվյալները։':'Չհաջողվեց բեռնել աշխատանքների ամփոփումը։ Փորձեք «Թարմացնել»։');
+   $('[data-activity-status]').textContent=rateLimitMessage(error)??(snapshot?uiText("learn.workspace.assignment-activity.mountAssignmentActivity.read.508",undefined,learnerWorkspaceTextHy):uiText("learn.workspace.assignment-activity.mountAssignmentActivity.read.509",undefined,learnerWorkspaceTextHy));
    throw error;
   }
  }

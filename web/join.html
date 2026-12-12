@@ -5,7 +5,7 @@
   <link rel="preload" href="./assets/fonts/noto-sans-armenian-ui-ded672ae8d54.woff2" as="font" type="font/woff2" crossorigin data-haiedu-forest-font="true" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
-  <title>Միանալ դասարանին</title>
+  <title data-ui-copy="html.join.title">Միանալ դասարանին</title>
   <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./base.css" />
   <link rel="stylesheet" href="./styles.css" />
@@ -28,28 +28,28 @@
   <main class="shell" id="mainContent" style="max-width:760px">
     <header class="topbar">
       <div>
-        <p class="eyebrow">ԴԱՍԱՐԱՆԻՆ ՄԻԱՆԱԼ</p>
-        <h1>Միանալ դասարանին՝ կոդով</h1>
-        <p class="subtle">Այս եղանակը լրացուցիչ է։ Եթե ուսուցիչը ձեզ էլ. փոստով հրավեր է ուղարկել, ընդունեք այդ հրավերը։ Այստեղ մուտքագրեք միայն ուսուցչի տրամադրած 8-նիշ մեկանգամյա կոդը։</p>
+        <p class="eyebrow" data-ui-copy="html.join.p">ԴԱՍԱՐԱՆԻՆ ՄԻԱՆԱԼ</p>
+        <h1 data-ui-copy="html.join.h1">Միանալ դասարանին՝ կոդով</h1>
+        <p class="subtle" data-ui-copy="html.join.p.2">Այս եղանակը լրացուցիչ է։ Եթե ուսուցիչը ձեզ էլ. փոստով հրավեր է ուղարկել, ընդունեք այդ հրավերը։ Այստեղ մուտքագրեք միայն ուսուցչի տրամադրած 8-նիշ մեկանգամյա կոդը։</p>
       </div>
-      <a class="ghost button-link" href="./index.html">Վերադառնալ գլխավոր</a>
+      <a class="ghost button-link" href="./index.html" data-ui-copy="html.join.a">Վերադառնալ գլխավոր</a>
     </header>
 
-    <section class="notice" aria-label="Դասարանի միացման բացատրություն">
-      <strong>Ինչ է փոխվում միանալուց հետո</strong>
-      <span>Դասարանին միանալուց հետո հարթակը կբացի այդ դասարանի առարկային և դասարանին համապատասխան հասանելի դասընթացները, իսկ ուսուցիչը կկարողանա տեսնել ձեր առաջընթացը։</span>
+    <section class="notice" aria-label="Դասարանի միացման բացատրություն" data-ui-copy-aria-label="html.join.section.aria_label">
+      <strong data-ui-copy="html.join.strong">Ինչ է փոխվում միանալուց հետո</strong>
+      <span data-ui-copy="html.join.span">Դասարանին միանալուց հետո հարթակը կբացի այդ դասարանի առարկային և դասարանին համապատասխան հասանելի դասընթացները, իսկ ուսուցիչը կկարողանա տեսնել ձեր առաջընթացը։</span>
     </section>
 
     <section class="card join-card" aria-labelledby="joinTitle">
-      <span class="mode-kicker">8-նիշ կոդ</span>
-      <h2 id="joinTitle">Դասարանի կոդ</h2>
-      <label for="joinCode">Միանալու կոդ</label>
-      <input id="joinCode" maxlength="8" minlength="8" autocomplete="off" autocapitalize="characters" pattern="[A-Za-z0-9]{8}" placeholder="A7K9M2QX" style="text-transform:uppercase" required />
+      <span class="mode-kicker" data-ui-copy="html.join.span.2">8-նիշ կոդ</span>
+      <h2 id="joinTitle" data-ui-copy="html.join.joinTitle">Դասարանի կոդ</h2>
+      <label for="joinCode" data-ui-copy="html.join.label">Միանալու կոդ</label>
+      <input id="joinCode" maxlength="8" minlength="8" autocomplete="off" autocapitalize="characters" pattern="[A-Za-z0-9]{8}" placeholder="A7K9M2QX" style="text-transform:uppercase" required  data-ui-copy-exempt="technical"/>
       <div class="row" style="margin-top:var(--amp-space-4)">
-        <button id="joinBtn" type="button">Միանալ դասարանին</button>
-        <a class="ghost button-link" href="./index.html">Չեղարկել</a>
+        <button id="joinBtn" type="button" data-ui-copy="html.join.title">Միանալ դասարանին</button>
+        <a class="ghost button-link" href="./index.html" data-ui-copy="control.cancel">Չեղարկել</a>
       </div>
-      <p id="joinAuthLinks" class="subtle hidden">Հաշիվ չունե՞ք։ <a id="joinRegisterLink" href="./account-access?view=register&next=join">Ստեղծել աշակերտի հաշիվ</a> · <a id="joinLoginLink" href="./account-access?next=join">Մուտք գործել</a></p>
+      <p id="joinAuthLinks" class="subtle hidden" data-ui-copy-fragments="html.join.joinAuthLinks.fragment1 html.join.joinAuthLinks.fragment2">Հաշիվ չունե՞ք։ <a id="joinRegisterLink" href="./account-access?view=register&next=join" data-ui-copy="html.join.joinRegisterLink">Ստեղծել աշակերտի հաշիվ</a> · <a id="joinLoginLink" href="./account-access?next=join" data-ui-copy="control.signIn">Մուտք գործել</a></p>
       <p id="message" class="message" aria-live="polite"></p>
     </section>
   </main>

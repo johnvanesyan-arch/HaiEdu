@@ -1,0 +1,23 @@
+# Sprint 18 — safe first-time activation
+
+Record date: 12 December 2026, UTC. Local only. Production QA paused; human review deferred.
+
+Owner usability acceptance: not given
+
+First-time activation is implemented and qualified for a prepared, never-active programme entering pilot status. The operator flow shows the target release without inventing a source curriculum or learner history. The bounded owned-provider run passed eight groups against two fictional programmes: three prepared participants in the primary activation and two in the secondary. Source is deliberately NULL; no source sessions or compatibility mappings are fabricated.
+
+The additive [first-activation proposal](../supabase/proposals/curriculum-transition/first-activation.sql) installs after the unchanged transition, empty-draft and query-cost proposals. It adds six SQL functions including the service RPC, one guarded apply-state dispatch and two guards pinning live query-cost prerequisites. Existing tables/triggers and all 78 original native entry bindings remain unchanged, with 315 original guards plus four existing learner guards. Role/MFA and direct-RPC refusals, publication/effective-date/content gates, roster freshness, same-transaction write denial, actual deferred failure and natural MFA expiry all passed their exercised rollback/refusal checks.
+
+Two competing real HTTP activation requests produced one durable 200 winner and a 503 busy loser, with exact claim/receipt attribution. Replay, conflicting request IDs, revoked sessions and actor-bound token-free recovery under a fresh MFA session were checked. The secondary activation used a direct SQL RPC in a controlled held-open transaction while an actual disjoint native B draft HTTP request succeeded; original two-school results and latest B work remained exact. Existing explicit-mapping forward/reverse smoke checks and a pre-install receipt replay still worked. These controlled schedules are functional evidence, not capacity measurements.
+
+One prepared learner then completed a real, bounded two-answer Diagnostic and resolved its new native baseline with zero compatibility grants/events. The activation receipt replayed exactly afterwards. Original result rows were checked by saved IDs/composite keys; the newly authorized history is intentional. This qualifies that first Diagnostic only, not other-mode/media journeys. Runtime qualification does not approve curriculum content.
+
+Client verification remains separate: 33 focused Node passes, 28 fresh native-browser passes using controlled Auth/REST/Edge doubles, and eight local build/static checks. Two technical captures cover desktop and a 390px viewport at 200% text; root observed target-only presentation, wrapping labels and no newly clipped controls. They are not owner usability or language approval. No whole npm or all-browser suite is claimed.
+
+Source readback binds all 110 executed runner inputs. Of the 407 baseline product files, 404 remain exact and three client/API files have declared changes; three new SQL generator/template/proposal files bring the selection to 410. Edge inputs are 196/197 exact, with one handler delta. Build 877447170758f14ef6d39721e0aff072388c20fe407b03ca3e73c9c04b7638ec has 30 pages/141 assets: 140 current assets match the old build and all 141 old asset files remain retained. All 30 compiled pages reconstruct old hashes by reverting only the build stamp and the operator page's asset reference. Shared browser dependencies, teacher/SDK, all 102 prior report/evidence paths and 16 canonical files remain exact.
+
+The earlier setup attempt remains failed/incomplete with zero groups and HTTP checks: approval DML and old-guard DDL shared a transaction with pending deferred triggers. Splitting harness transactions fixed it without product changes; no partial counts are added. The independent source/receipt review preceded these new documents, which receive a separate final publication readback.
+
+Limits remain explicit: pilot-only, never-active, no-history eligibility; shared/orphan/ambiguous media history is handled conservatively, without a new positive media journey. Effective-date edits were refused as stale in the native run; the late clock/date binding is source-reviewed, with no natural programme-midnight crossing exercised. No new capacity/SLO, broader policy, production, hosted CI or rollout approval follows. Human/SME/usability acceptance remains open. No Actions or production access occurred.
+
+Evidence: [provider](evidence/sprint-18-first-activation-provider-20261212.json), [source/evidence ledger](evidence/sprint-18-first-activation-ledger-20261212.json). Prior [cohort-capacity evidence](sprint-18-cohort-capacity-20261212.md) remains unchanged.

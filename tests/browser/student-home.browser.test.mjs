@@ -8,13 +8,14 @@ import {mobileUnitLink} from '../../scripts/mobile-qa-navigation.mjs';
 const origin='https://student-home.test';
 const id=n=>`76000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
 let browser;
-before(async()=>{browser=await chromium.launch({headless:true});});
+before(async()=>{browser=await chromium.launch({headless:true,...(process.env.WRITING_QA_CHROMIUM?{executablePath:process.env.WRITING_QA_CHROMIUM}:{})});});
 after(async()=>{await browser?.close();});
-async function fixture(t,{width=1280,view='',selected=false,...options}={}) {
+async function fixture(t,{width=1280,view='',selected=false,dashboardState,...options}={}) {
   const context=await browser.newContext({viewport:{width,height:960}});t.after(()=>context.close());
   const page=await context.newPage(),errors=[]; page.setDefaultTimeout(8000);
   page.on('pageerror',error=>errors.push(error.message));
-  await page.addInitScript(`window.__client=(${installStudentHomeFixture.toString()})(${JSON.stringify(options)});`);
+  await page.addInitScript(`window.__client=(${installStudentHomeFixture.toString()})(${JSON.stringify(options)});
+    {const state=${JSON.stringify(dashboardState??null)};if(state){const original=window.__client.functions.invoke;window.__client.functions.invoke=async(name,args)=>{const result=await original(name,args);if(name==='get-student-dashboard'&&!args?.body?.navigation&&result.data)result.data={...result.data,...state};return result;};}}`);
   await page.route('**/*',async route=>{
     const url=new URL(route.request().url());
     if(url.pathname==='/supabase-browser.bundle.mjs')return route.fulfill({contentType:'text/javascript',body:'export const createClient=()=>{window.__sdkConstructions=(window.__sdkConstructions||0)+1;return window.__client;};'});
@@ -614,4 +615,26 @@ test('student Home, Courses and My work use one size per heading level, four cor
     assert.deepEqual(s.weights.filter(w=>!['400','600','700'].includes(w)),[],label);
     assert.deepEqual(errors,[]);
   }
+});
+
+for(const width of [390,1280])for(const scale of [100,200])test(`Home names the recognized earlier starting result at ${width}px/${scale}% without scores or learning writes`,async t=>{
+ const dashboardState={baseline:{id:id(95),curriculumReleaseId:id(96),correct:12,answered:16,percent:75},baselineRecognition:{mappingId:id(93),compatibilityVersionId:id(94),sourceSessionId:id(95),sourceReleaseId:id(96),targetReleaseId:id(7),sourceEnrollmentId:id(6),targetEnrollmentId:id(6),scope:'baseline_prerequisite_only',carriesMastery:false}};
+ const {page,errors}=await fixture(t,{width,selected:true,active:false,dashboardState});
+ await expect(page.locator('.student-path li').first()).toContainText('Նախորդ ծրագրի արդյունքը ճանաչված է');
+ await page.evaluate(async scale=>{document.documentElement.style.fontSize=scale+'%';await document.fonts.ready;},scale);
+ await expect(page.locator('.student-path li').first()).toHaveAttribute('data-path-state','done');
+ await expect(page.locator('.student-path li').first()).toContainText('Նոր գնահատում չի կատարվել');
+ assert.doesNotMatch(await page.locator('.student-path').innerText(),/75%|12\/16|76000000/);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+ assert.equal(await page.evaluate(()=>window.__homeFixture.calls.some(c=>['start-learning-session','submit-answer'].includes(c.name))),false);
+ assert.deepEqual(errors,[]);
+});
+
+test('Home does not recognize foreign enrollment provenance or suggest repeating the diagnostic',async t=>{
+ const dashboardState={baseline:{id:id(95),curriculumReleaseId:id(96),correct:12,answered:16,percent:75},baselineRecognition:{mappingId:id(93),compatibilityVersionId:id(94),sourceSessionId:id(95),sourceReleaseId:id(96),targetReleaseId:id(7),sourceEnrollmentId:id(99),targetEnrollmentId:id(6),scope:'baseline_prerequisite_only',carriesMastery:false}};
+ const {page,errors}=await fixture(t,{width:390,selected:true,active:false,dashboardState});
+ await expect(page.locator('.student-path li').first()).toHaveAttribute('data-path-state','unavailable');
+ await expect(page.locator('.student-path li').first()).toContainText('Թարմացրեք էջը');
+ assert.doesNotMatch(await page.locator('.student-path li').first().innerText(),/ճանաչված|75%|76000000/);
+ assert.deepEqual(errors,[]);
 });

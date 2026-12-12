@@ -1,3 +1,4 @@
+import {errorTextHy} from '../../web/interface-errors.hy.mjs';
 import {definition as typedDefinition,key as typedKey} from '../fixtures/typed-fields-db.mjs';
 import {matchingDefinition,matchingKey,orderingDefinition,orderingKey} from '../fixtures/arrangement-db.mjs';
 import assert from "node:assert/strict";
@@ -8,7 +9,7 @@ import { dashboardFixture } from "../fixtures/content-dashboard-endpoint.mjs";
 
 // Native browser regression with real UI modules and offline auth/network doubles.
 // This covers DOM/event lifecycle, not live backend authorization or content workflows.
-const sources = new Map(await Promise.all(["client-failure-config.mjs","client-failure-contract.mjs","client-failure-catalog.mjs","client-failure-reporter.mjs","rate-budget-feedback.mjs", "account-signout.mjs", "content-review-resume.mjs", "content-list-navigation.mjs", "content.js", "content-review-workflow.js", "learning-stimulus.mjs", "learning-audio.mjs", "assessed-audio.mjs", "learning-task-set.mjs", "learning-navigation.mjs", "text-safety.mjs", "typed-fields-editor.mjs", "typed-fields-contract.mjs", "typed-fields-ui.mjs", "exact-number-contract.mjs", "exact-number-editor.mjs", "exact-number-ui.mjs", "arrangement-ui.mjs", "arrangement-editor.mjs", "arrangement-contract.mjs"].map(async (name) => [name, await readFile(new URL(`../../web/${name}`, import.meta.url), "utf8")])));
+const sources = new Map(await Promise.all(["interface-locale.mjs","runtime-locale.hy.mjs","common-copy.hy.mjs","shared-chrome.hy.mjs","ux-copy.hy.mjs","learning-copy.hy.mjs","admin-shared-copy.hy.mjs","interface-errors.hy.mjs","client-failure-config.mjs","client-failure-contract.mjs","client-failure-catalog.mjs","client-failure-reporter.mjs","rate-budget-feedback.mjs", "account-signout.mjs", "content-review-resume.mjs", "content-list-navigation.mjs", "content.js", "content-review-workflow.js", "learning-stimulus.mjs", "learning-audio.mjs", "assessed-audio.mjs", "learning-task-set.mjs", "learning-navigation.mjs", "text-safety.mjs", "typed-fields-editor.mjs", "typed-fields-contract.mjs", "typed-fields-ui.mjs", "exact-number-contract.mjs", "exact-number-editor.mjs", "exact-number-ui.mjs", "arrangement-ui.mjs", "arrangement-editor.mjs", "arrangement-contract.mjs"].map(async (name) => [name, await readFile(new URL(`../../web/${name}`, import.meta.url), "utf8")])));
 const origin = "https://content-lifecycle.test";
 let browser;
 before(async () => { browser = await chromium.launch({ headless: true, ...(process.env.WRITING_QA_CHROMIUM?{executablePath:process.env.WRITING_QA_CHROMIUM}:{}) }); }, { timeout: 30_000 });
@@ -242,7 +243,7 @@ for (const failedRefresh of [false, true]) {
     assert.equal(await page.locator('#approveBtn').isDisabled(), true);
     await page.locator('#runQaBtn').click();
     if (failedRefresh) {
-      await page.waitForFunction(() => document.getElementById('consoleMessage').textContent === 'QA տվյալները չհաջողվեց թարմացնել');
+      await page.waitForFunction(expected => document.getElementById('consoleMessage').textContent === expected, errorTextHy.contentRefreshFailed);
       assert.equal(await page.locator('#approveBtn').isDisabled(), true);
       await page.evaluate(() => { window.__failDashboard = false; });
       await page.locator('#refreshBtn').click();

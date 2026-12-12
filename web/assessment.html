@@ -5,7 +5,7 @@
   <link rel="preload" href="./assets/fonts/noto-sans-armenian-ui-ded672ae8d54.woff2" as="font" type="font/woff2" crossorigin data-haiedu-forest-font="true" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
-  <title>Ֆիզիկա 7 — Գնահատում</title>
+  <title data-ui-copy="html.assessment.title">Ֆիզիկա 7 — Գնահատում</title>
   <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./base.css" />
   <link rel="stylesheet" href="./styles.css" />
@@ -20,49 +20,49 @@
   <main class="shell" id="mainContent">
     <header class="topbar">
       <div>
-        <p class="eyebrow">ՖԻԶԻԿԱ 7 · ԳԼՈՒԽ I</p>
-        <h1>Գնահատում</h1>
-        <p class="subtle">Այս էջում Գլուխ I-ի գնահատումներն են։ Մյուս հասանելի գլուխների գնահատումները բացեք բաժինների ցանկից։</p>
+        <p class="eyebrow" data-ui-copy="html.assessment.p">ՖԻԶԻԿԱ 7 · ԳԼՈՒԽ I</p>
+        <h1 data-ui-copy="html.assessment.h1">Գնահատում</h1>
+        <p class="subtle" data-ui-copy="html.assessment.p.2">Այս էջում Գլուխ I-ի գնահատումներն են։ Մյուս հասանելի գլուխների գնահատումները բացեք բաժինների ցանկից։</p>
       </div>
-      <a class="ghost button-link" href="./physics-7.html">← Ֆիզիկա 7</a>
+      <a class="ghost button-link" href="./physics-7.html" data-ui-copy="html.assessment.a">← Ֆիզիկա 7</a>
     </header>
 
-    <section class="notice assessment-intro" aria-label="Գնահատման տարբերակների բացատրություն">
-      <strong>Բաժնի մակարդակ · երկու տարբեր նպատակ</strong>
-      <span>Ախտորոշիչը ուսուցման ուղղորդում է՝ ցույց է տալիս, թե ինչի վրա աշխատել հաջորդը։ Յուրացման ստուգումը բաժնի անկախ հաստատում է։ Դասընթացային ամփոփիչ գնահատումը, եթե ավելացվի, կլինի առանձին գնահատման տեսակ։</span>
+    <section class="notice assessment-intro" aria-label="Գնահատման տարբերակների բացատրություն" data-ui-copy-aria-label="html.assessment.section.aria_label">
+      <strong data-ui-copy="html.assessment.strong">Բաժնի մակարդակ · երկու տարբեր նպատակ</strong>
+      <span data-ui-copy="html.assessment.span">Ախտորոշիչը ուսուցման ուղղորդում է՝ ցույց է տալիս, թե ինչի վրա աշխատել հաջորդը։ Յուրացման ստուգումը բաժնի անկախ հաստատում է։ Դասընթացային ամփոփիչ գնահատումը, եթե ավելացվի, կլինի առանձին գնահատման տեսակ։</span>
     </section>
 
-    <section id="assessmentLoading" class="card" aria-live="polite">Գնահատման վիճակը բեռնվում է…</section>
+    <section id="assessmentLoading" class="card" aria-live="polite" data-ui-copy="html.assessment.assessmentLoading">Գնահատման վիճակը բեռնվում է…</section>
     <p id="assessmentMessage" class="message" aria-live="polite"></p>
 
     <section id="assessmentContent" class="hidden">
       <section id="assessmentActiveBanner" class="card assessment-active-banner hidden" aria-labelledby="assessmentActiveTitle">
         <div>
-          <span class="mode-kicker">ԸՆԹԱՑԻԿ ՍԵՍԻԱ</span>
-          <h2 id="assessmentActiveTitle">—</h2>
-          <p id="assessmentActiveText" class="subtle">—</p>
+          <span class="mode-kicker" data-ui-copy="html.assessment.span.2">ԸՆԹԱՑԻԿ ՍԵՍԻԱ</span>
+          <h2 id="assessmentActiveTitle" data-ui-copy-exempt="runtime-data">—</h2>
+          <p id="assessmentActiveText" class="subtle" data-ui-copy-exempt="runtime-data">—</p>
         </div>
-        <a id="assessmentActiveLink" class="button-link" href="./index.html">Շարունակել</a>
+        <a id="assessmentActiveLink" class="button-link" href="./index.html" data-ui-copy="html.assessment.assessmentActiveLink">Շարունակել</a>
       </section>
 
       <div class="assessment-grid">
         <article class="card assessment-card" aria-labelledby="diagnosticCardTitle">
           <div class="assessment-card-top">
             <div>
-              <span class="mode-kicker">ԳԼՈՒԽ I · ՈՒՍՈՒՑՄԱՆ ՈՒՂՂՈՐԴՈՒՄ</span>
-              <h3 id="diagnosticCardTitle">Ախտորոշիչ՝ որտեղից սկսել</h3>
+              <span class="mode-kicker" data-ui-copy="html.assessment.span.3">ԳԼՈՒԽ I · ՈՒՍՈՒՑՄԱՆ ՈՒՂՂՈՐԴՈՒՄ</span>
+              <h3 id="diagnosticCardTitle" data-ui-copy="html.assessment.diagnosticCardTitle">Ախտորոշիչ՝ որտեղից սկսել</h3>
             </div>
-            <span id="diagnosticStatus" class="status-badge neutral">—</span>
+            <span id="diagnosticStatus" class="status-badge neutral" data-ui-copy-exempt="runtime-data">—</span>
           </div>
-          <p id="diagnosticSummary" class="subtle">—</p>
+          <p id="diagnosticSummary" class="subtle" data-ui-copy-exempt="runtime-data">—</p>
           <ul class="assessment-rules">
-            <li>Գնահատում է միայն այս բաժնի հմտությունները</li>
-            <li>Ընթացիկ Գլուխ I-ի ձևաչափը՝ 20 հարց, 2 հարց յուրաքանչյուր 10 հմտությունից</li>
-            <li>Անցնել/չանցնել արդյունք չունի</li>
-            <li>Արդյունքը օգտագործվում է հաջորդ ուսուցման քայլը և վարժանքը ընտրելու համար</li>
+            <li data-ui-copy="html.assessment.li">Գնահատում է միայն այս բաժնի հմտությունները</li>
+            <li data-ui-copy="html.assessment.li.2">Ընթացիկ Գլուխ I-ի ձևաչափը՝ 20 հարց, 2 հարց յուրաքանչյուր 10 հմտությունից</li>
+            <li data-ui-copy="html.assessment.li.3">Անցնել/չանցնել արդյունք չունի</li>
+            <li data-ui-copy="html.assessment.li.4">Արդյունքը օգտագործվում է հաջորդ ուսուցման քայլը և վարժանքը ընտրելու համար</li>
           </ul>
           <div class="assessment-card-footer">
-            <a id="diagnosticAction" class="button-link" href="./diagnostic.html">Բացել ախտորոշիչը</a>
+            <a id="diagnosticAction" class="button-link" href="./diagnostic.html" data-ui-copy="html.assessment.diagnosticAction">Բացել ախտորոշիչը</a>
             <span id="diagnosticMeta" class="subtle small"></span>
           </div>
         </article>
@@ -70,37 +70,37 @@
         <article class="card assessment-card" aria-labelledby="masteryCardTitle">
           <div class="assessment-card-top">
             <div>
-              <span class="mode-kicker">ԳԼՈՒԽ I · ՅՈՒՐԱՑՄԱՆ ՍՏՈՒԳՈՒՄ</span>
-              <h3 id="masteryCardTitle">Յուրացման ստուգում՝ հաստատել բաժինը</h3>
+              <span class="mode-kicker" data-ui-copy="html.assessment.span.4">ԳԼՈՒԽ I · ՅՈՒՐԱՑՄԱՆ ՍՏՈՒԳՈՒՄ</span>
+              <h3 id="masteryCardTitle" data-ui-copy="html.assessment.masteryCardTitle">Յուրացման ստուգում՝ հաստատել բաժինը</h3>
             </div>
-            <span id="masteryStatus" class="status-badge neutral">—</span>
+            <span id="masteryStatus" class="status-badge neutral" data-ui-copy-exempt="runtime-data">—</span>
           </div>
-          <p id="masterySummary" class="subtle">—</p>
+          <p id="masterySummary" class="subtle" data-ui-copy-exempt="runtime-data">—</p>
           <ul class="assessment-rules">
-            <li>Գնահատում է այս ստուգման հմտությունները, ոչ ամբողջ Ֆիզիկա 7 դասընթացը</li>
-            <li>Բացվում է միայն անհրաժեշտ հմտությունների ամրապնդումից հետո</li>
-            <li>Ընթացիկ Գլուխ I-ի ձևաչափը՝ 20 հարց առանց օգնության</li>
-            <li>Փորձնական անցողիկ կանոն՝ ≥80% ընդհանուր և առնվազն 1/2 յուրաքանչյուր հմտությունից</li>
+            <li data-ui-copy="html.assessment.li.5">Գնահատում է այս ստուգման հմտությունները, ոչ ամբողջ Ֆիզիկա 7 դասընթացը</li>
+            <li data-ui-copy="html.assessment.li.6">Բացվում է միայն անհրաժեշտ հմտությունների ամրապնդումից հետո</li>
+            <li data-ui-copy="html.assessment.li.7">Ընթացիկ Գլուխ I-ի ձևաչափը՝ 20 հարց առանց օգնության</li>
+            <li data-ui-copy="html.assessment.li.8">Փորձնական անցողիկ կանոն՝ ≥80% ընդհանուր և առնվազն 1/2 յուրաքանչյուր հմտությունից</li>
           </ul>
           <div class="assessment-card-footer">
-            <a id="masteryAction" class="button-link" href="./mastery.html">Բացել յուրացման ստուգումը</a>
+            <a id="masteryAction" class="button-link" href="./mastery.html" data-ui-copy="html.assessment.masteryAction">Բացել յուրացման ստուգումը</a>
             <span id="masteryMeta" class="subtle small"></span>
           </div>
         </article>
       </div>
 
       <section class="card assessment-history" aria-labelledby="historyTitle">
-        <h2 id="historyTitle">Գլուխ I-ի վերջին արդյունքները</h2>
+        <h2 id="historyTitle" data-ui-copy="html.assessment.historyTitle">Գլուխ I-ի վերջին արդյունքները</h2>
         <div class="dashboard-summary">
           <div class="stat card compact">
-            <span class="stat-label">Սկզբնական ախտորոշիչ</span>
-            <strong id="latestDiagnosticScore">—</strong>
-            <span id="latestDiagnosticDate" class="subtle small">—</span>
+            <span class="stat-label" data-ui-copy="html.assessment.span.5">Սկզբնական ախտորոշիչ</span>
+            <strong id="latestDiagnosticScore" data-ui-copy-exempt="runtime-data">—</strong>
+            <span id="latestDiagnosticDate" class="subtle small" data-ui-copy-exempt="runtime-data">—</span>
           </div>
           <div class="stat card compact">
-            <span class="stat-label">Վերջին յուրացման ստուգում</span>
-            <strong id="latestMasteryScore">—</strong>
-            <span id="latestMasteryDate" class="subtle small">—</span>
+            <span class="stat-label" data-ui-copy="html.assessment.span.6">Վերջին յուրացման ստուգում</span>
+            <strong id="latestMasteryScore" data-ui-copy-exempt="runtime-data">—</strong>
+            <span id="latestMasteryDate" class="subtle small" data-ui-copy-exempt="runtime-data">—</span>
           </div>
         </div>
       </section>

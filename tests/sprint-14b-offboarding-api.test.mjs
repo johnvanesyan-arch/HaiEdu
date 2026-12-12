@@ -1,4 +1,5 @@
 import * as rateFeedbackBindings from '../web/rate-budget-feedback.mjs';
+import * as interfaceCopyBindings from './fixtures/interface-copy-bindings.mjs';
 import * as rateBudgetBindings from '../supabase/functions/_shared/rate-budget.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -58,7 +59,7 @@ async function ui({confirm=true,changed=false,error=null}={}){
  const source=readFileSync('web/school-admin.js','utf8').split('async function offboardTeacher')[1].split('\nfunction teacherCard')[0];
  const calls=[],busy=[],messages=[];let current=school,refresh=0,confirmations=0;
  const ctx={supabase:{functions:{invoke:async(_name,{body})=>{calls.push(body);if(body.action==='preview_offboard'){if(changed)current='other';return {data:{offboarding:{revision,activeAssignments:2,activeSubjectGrants:1,unusedInvitations:3,unusedJoinCodes:4}}};}return error?{error:{context:new Response(JSON.stringify({error}))}}:{data:{offboarding:{ended:true}}};}}},setButtonBusy:(_b,v)=>busy.push(v),$ :()=>({value:current}),window:{confirm:()=>{confirmations++;return confirm;}},message:(...args)=>messages.push(args),loadTeacherRoster:async()=>{refresh++;}};
- vm.runInNewContext('async function offboardTeacher'+source+';this.run=offboardTeacher;',Object.assign(ctx,rateFeedbackBindings));await ctx.run({membership_id:target,display_name:'Test Teacher'},school,{});
+ vm.runInNewContext('async function offboardTeacher'+source+';this.run=offboardTeacher;',Object.assign(ctx,rateFeedbackBindings,interfaceCopyBindings));await ctx.run({membership_id:target,display_name:'Test Teacher'},school,{});
  return {calls,busy,messages,refresh,confirmations};
 }
 test('dashboard cancellation or context change cannot offboard',async()=>{

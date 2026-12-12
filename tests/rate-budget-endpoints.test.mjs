@@ -5,6 +5,10 @@ import {RATE_BUDGET_ROUTES} from '../supabase/functions/_shared/rate-budget.mjs'
 import {rateEndpoint} from './fixtures/rate-budget-endpoint.mjs';
 import {state} from './fixtures/actor-rate-limiter.mjs';
 const bodies={
+  'manage-curriculum-transition':{action:'preview',payload:{subjectProgramId:actor(10),fromReleaseId:actor(11),toReleaseId:actor(12),unitIds:[actor(13)],direction:'forward',targetStatus:'pilot',plannedGrants:[]}},
+  'manage-curriculum-work':{action:'list',payload:{}},
+  'get-student-history':{action:'list',payload:{}},
+  'manage-baseline-compatibility':{action:'preview',payload:{}},
   'get-learning-audio':{action:'catalog',itemId:actor(20)},
   'get-learning-task-set':{action:'catalog',itemId:actor(20)},
   'get-teacher-workspace':{},
@@ -13,13 +17,13 @@ const bodies={
   'manage-written-work':{action:'tasks',context:{enrollmentId:actor(10),curriculumReleaseId:actor(11),unitId:actor(12)}},
   'manage-unit-materials':{action:'list',payload:{}},
 };
-test('all 65 actual Edge paths refuse before business work and expose the same wait contract',async t=>{
+test('all registered actual Edge paths refuse before business work and expose the same wait contract',async t=>{
   const db=await sessionDatabase();t.after(()=>db.close());
   await db.exec("update private.actor_rate_policies set capacity=1,token_interval_us=3600000000 where policy_key='app'");
   await db.query('select public.service_reserve_session_rate_budgets($1,$2,$3::jsonb)',[actor(1),session(1),JSON.stringify({app:1})]);
   for(const name of RATE_BUDGET_ROUTES){
     const admin=sqlRateAdmin(db);const reads=[];
-    admin.from=table=>{reads.push(table);const q={select:()=>q,eq:()=>q,maybeSingle:async()=>({data:{role:'teacher',account_status:'active'},error:null})};return q;};
+    admin.from=table=>{reads.push(table);const q={select:()=>q,eq:()=>q,maybeSingle:async()=>({data:{id:actor(1),role:['manage-baseline-compatibility','manage-curriculum-transition'].includes(name)?'content_admin':['get-student-history','manage-curriculum-work'].includes(name)?'student':'teacher',account_status:'active'},error:null})};return q;};
     const api=rateEndpoint(name,admin),response=await api.call(bodies[name]??{});
     assert.equal(response.status,429,name+' '+await response.clone().text()+' '+JSON.stringify(api.messages));
     assert.equal((await response.json()).error,'rate_limit_exceeded',name);
@@ -37,7 +41,7 @@ test('optimized teacher dashboard directory and class branches cannot bypass adm
   }
 });
 
-test('all 65 endpoints retain preflight and anonymous rejection without allocating counters',async()=>{
+test('all registered endpoints retain preflight and anonymous rejection without allocating counters',async()=>{
   for(const name of RATE_BUDGET_ROUTES){
     let calls=0;const admin={rpc(){calls++;throw Error('Anonymous request reached a budget');}};
     const api=rateEndpoint(name,admin,{authenticated:false});

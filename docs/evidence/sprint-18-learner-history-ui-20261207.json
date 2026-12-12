@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-07T10:18:10.375552+00:00",
+  "sourceCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "unpublishedLocalCandidate": true,
+  "passed": true,
+  "sourceFiles": {
+    "web/student-history.mjs": "d8890a0c5449e38902a88dd91b5dc9cd46bc975738a29e4a00ba23e08df78803",
+    "web/multi-subject-home.js": "36f16374a511eb391b36b5f529d092e86659034b9f1bde1a55d973e1bdf2d7d6",
+    "web/course-page.js": "59e6225b6dd9de9fcc1ae7314f8088142106e073324700657774ce78165fdf63",
+    "tests/student-history.test.mjs": "c26716a54248d73ee7f7111c8f36549e499d08a2a11dcc3faaa70378adf53c4a",
+    "tests/browser/student-history.browser.test.mjs": "bbffb6cdda74a675e3a765a5782c389dee9f61926d044e20d5647180da0149ad",
+    "web/client-failure-catalog.mjs": "2f3ff792ce1d76c812fb7c0b3081faf748fcb499c74942412b73ab8cb42bb89b",
+    "supabase/functions/_shared/rate-budget.mjs": "af6a553aae87e4b3f24bfaa3cd3260adc7c991beed9ac738da40203065df8950",
+    "supabase/functions/_shared/student-history-handler.mjs": "f73f978a79ec392a3cd3755b7dd99a2dd039d2edad4863d20984d7dd9631bfb3",
+    "supabase/functions/get-student-history/index.ts": "ff9fa6eb5813df126cef2d5a354de8c9c2810cabd5784d20ac21107d7da18c23",
+    "supabase/proposals/student-history/history.sql": "3c5a9fbf29df17d42865749750d72e18f716d42c073fe90214275e18d64f9a6f",
+    "web-build/current.json": "18761b354c6f4ad218c0ac03c4085eea75b2890d78ee149279ca7116198f663b",
+    "web/teacher-dependencies.bundle.mjs": "bc5c8811ae75fa00b54f4da34869e4d9a704075dae7414ce4c2afd6fb9ee4d24",
+    "tests/fixtures/staging-services.json": "a383c3ff24265cae6fab44503d400f94d2f1c6121217d4744c566ff7be71ab90",
+    "tests/session-rate-budget.test.mjs": "332d989f3e1819ba6ea10bac53ce59a05e1869ad7fe592f4a53ee6b1369118a5",
+    "tests/rate-budget-endpoints.test.mjs": "0e124907c61384fee22d1c5c1647e721e1fbd7c37ecefbf0b01384bca7c4601e",
+    "tests/client-failure-reporting.test.mjs": "065d1bd3e4159ae0a626a265194c94d2d2d101213f7b198eb93fb97c566ed5f2"
+  },
+  "buildId": "ab31f375ac9035c819a8e74b012457a393316b4b5d88df2d998602363443dbd9",
+  "fullCodeSuite": {
+    "passed": 2008,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "includesTypeScriptCompilation": true,
+    "followedByFocusedFinalCopyRecheck": 18,
+    "note": "Full suite was not repeated for the last UI-only writing summary/attribution copy; its affected presentation checks and writing native case were rechecked."
+  },
+  "existingNative": {
+    "passed": 129,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "newNative": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "allThreeCourseTabs": true,
+    "covers": [
+      "global My-work archive with zero active contexts",
+      "lazy list/detail only; no learning writes",
+      "exact enrollment/unit filter; original source scores/groups/policy",
+      "saved reporting decision overrides raw outcome",
+      "unknown legacy provenance and null date",
+      "submitted writing text, original task/submission versions and published feedback only",
+      "HTML escaping and omitted raw criterion scores",
+      "strict25 paging, final More visibility, detail/pagination overlap",
+      "late account/unit navigation responses discarded"
+    ]
+  },
+  "finalCopyOnlyRegression": {
+    "unitPassed": 7,
+    "writingNativePassed": 1,
+    "otherNativeCases": "10 prior native cases unchanged and reused; final copy-only delta did not rerun them",
+    "note": "Saved-work class/year attribution; technical submission-enrollment limitation remains API/docs."
+  },
+  "renderAudit": {
+    "before": {
+      "captures": 24,
+      "surfaces": [
+        "Home",
+        "course",
+        "assessment",
+        "progress",
+        "My-work",
+        "My-work with zero active contexts"
+      ],
+      "widths": [
+        390,
+        1280
+      ],
+      "textPercent": [
+        100,
+        200
+      ],
+      "directories": [
+        "private/before",
+        "private/before-work"
+      ],
+      "errors": 0,
+      "horizontalOverflows": 0,
+      "learningWrites": 0
+    },
+    "after": {
+      "captures": 12,
+      "surfaces": [
+        "My-work with saved-v2 history",
+        "My-work with zero active contexts",
+        "course Progress with filtered archive"
+      ],
+      "widths": [
+        390,
+        1280
+      ],
+      "textPercent": [
+        100,
+        200
+      ],
+      "directory": "private/after",
+      "captureOrigin": "active element blurred; instant scroll to0 verified; fonts and2animation frames beforefullPage screenshot"
+    },
+    "imageSha256": {
+      "private/before/assessment-1280-100.png": "fdabc9c63104fccb7e2b300cf284d27d3af0550a94f284abdd95e637aaf83089",
+      "private/before/assessment-1280-200.png": "bbc2ae19ae3754bcb86e7da63e0503decf967815d03454cc3ea0934416cd1978",
+      "private/before/assessment-390-100.png": "df2ef63db76213ba1a9cffb9fca8fdb408bdd87e63d4d4dc85dc63de8e125344",
+      "private/before/assessment-390-200.png": "2f771ec6c9cbefae39c6ab0ba3f95faf9a4eb962d1a21943a802fda41fe6a44f",
+      "private/before/course-1280-100.png": "e3d24d4a794faff160a20056d7936a600c6158fa60402485efe9c8a819b42e38",
+      "private/before/course-1280-200.png": "3f5545bde6739de3b11bd50d0ef1fc9572653d437317afebb0ed8b8adfb5d6b8",
+      "private/before/course-390-100.png": "fb3ea009245dfe3c010cf334cc201ef2acc30c02be954d24b043fa4adef5ef54",
+      "private/before/course-390-200.png": "48ac5f342a19c7ee03365633296b38a5d3a786a21a8c43c0a9da0360ae9b2ace",
+      "private/before/home-1280-100.png": "b41bb009b15ec59827fd40f324ac10ea330c2760da46f7e3f89ae5c3f370fb2f",
+      "private/before/home-1280-200.png": "f3c24fac21397d694ddd95deb61c83b217606526349b0ede393cc047f09bf9d3",
+      "private/before/home-390-100.png": "a807df4b0024d93397b12dd07513684ad1c4df0c63cab701e73843cf2f1e8ea6",
+      "private/before/home-390-200.png": "ff8cd23bfc1ff728e1dcf50bbe38fa5dd5922d921e2006ebb1036764a5c2c4c3",
+      "private/before/progress-1280-100.png": "84efe6feb9d3dce65ec8d299e1971df0d83fad30d9a67a4934f5a6a23e716d71",
+      "private/before/progress-1280-200.png": "e2297b098f88c59f5e5d70c47e39488f714e3f00b1266e087a25e5c780227720",
+      "private/before/progress-390-100.png": "500f94a6f0a8e395aff296fc54d44ecd5a16fc3a8972cadaad8e85fb076963ae",
+      "private/before/progress-390-200.png": "c265037a50da8f12ddfd9d3e3498fe3502424f1694c9b92e129f2817d05bfbb9",
+      "private/before-work/work-1280-100.png": "3788d9428377013def4e00a37b55542914ec1742e367b0aeda18d645f58e10ae",
+      "private/before-work/work-1280-200.png": "3c6903e2a02f765af788fc8a32606399af6edf938fb15d33dca470e460fce9c2",
+      "private/before-work/work-390-100.png": "e651e7b112da4c584e3e70eff3e7a4fb7efe50c8ebea94fccdeee4222da2650a",
+      "private/before-work/work-390-200.png": "59953c3d9dc0a176af21235e5ed7922f89212952fb5a40486e82961d6f04a7df",
+      "private/before-work/work-empty-1280-100.png": "4a3b118fb6e3acb7c52055bf9b6e17841664c466df7c5681dcb7fdf88c68bb9f",
+      "private/before-work/work-empty-1280-200.png": "578b8408e773c9c8d4a27136e4485b6ae4fba6582457d4ab71853c967e25fe46",
+      "private/before-work/work-empty-390-100.png": "bee991e8d0344349d0b02678ea3f8ba7f64f211a9680b73c805b6e62c9f6f6b5",
+      "private/before-work/work-empty-390-200.png": "b5efad251b3768036a10fb742e481ef0dc97bd0126bb8c95635409bfb7b25b83",
+      "private/after/course-archive-1280-100.png": "905b7618d3dea1c74f772f1886e1d39a67a463fda71761aad896104a4098b7e7",
+      "private/after/course-archive-1280-200.png": "4df3e97475283ce9d5e334038eafcfeeb397c24adefffe769de688b5f52e45b8",
+      "private/after/course-archive-390-100.png": "ae0ab58f893cf08f14bcbbf0dbc560f513ed7d5222a2f8a9e272520fcc5c1625",
+      "private/after/course-archive-390-200.png": "5ac3e7886197699d566d7afa2b5c5f84f3983a1bd649c1f0b5eea1a6d06d75b8",
+      "private/after/my-work-v2-1280-100.png": "787551ab6eb820e0baed9b564dd9fcc578f19270d109b58e01e23772bf0651df",
+      "private/after/my-work-v2-1280-200.png": "20b6aca550af1aa11c9707fde415c3871294b096998d65b6276dfaebab988426",
+      "private/after/my-work-v2-390-100.png": "28389f34ab48b60488a7a43ee592e99dc3940de491a627e546c0c5a59d8cd745",
+      "private/after/my-work-v2-390-200.png": "0f40d4caf2aa19a3bf4f3b8f19a5f6962c4a28c3a20269e0167501820f9568bc",
+      "private/after/my-work-zero-context-1280-100.png": "bae7ca3ed73bc54326842567b6f1649a6bed172ebcc04d472efebaca692e564c",
+      "private/after/my-work-zero-context-1280-200.png": "8e494f18ba046756e354a8cd4eb4a2d3ef9bc84e386e61646996034df4c56d9a",
+      "private/after/my-work-zero-context-390-100.png": "ab8a76e0c90a74d4cc7941cc5fb5209783135f0b621766aa3c9f35a1babb97d2",
+      "private/after/my-work-zero-context-390-200.png": "d977e96b21ea095ae040b9c1cac393f7228085e8b41f4a1f146673a857f17b32"
+    }
+  },
+  "logSha256": {
+    "fullCode": "70363aa7a559613f172ced5dddfe811ba59e3fe4e922e3f660e79da7001c510b",
+    "existingNative": "d3fa3539816e1dfc2e19d2e1f76bae62e2e9f9852d2c40d3c81ce5c3f30742c6",
+    "focusedFinal": "70815aa0fdd56c848716e90c4bf21a34077badaa8997434e40b75d360d2a8de5",
+    "endpointInventory": "f3feab24f21b9b9395fe6657ea05b1afdbf0a8883760a235a70369defece41b9",
+    "qaTriggers": "cfa67edbfde78a5402f27cca9c8d8f4d070f7247f661861ef7726098c0f317c1"
+  },
+  "rateImporters": {
+    "consumers": 67,
+    "direct": 45,
+    "transitive": 22,
+    "independent": 2,
+    "inventorySha256": "5b6161abc6d48a001dafff844c49d9e566c71166bc2bf8615ac99ad02534e26c"
+  },
+  "productionQa": {
+    "status": "paused; not run",
+    "dependencyGraphs": 12,
+    "workflowGuards": 20,
+    "pathOnlyWorkflowUpdates": 5
+  },
+  "scope": "Local learner-owned history display; intercepted native Chromium Auth/read-service doubles. Actual backend/provider evidence is separately owned by root, not combined into an executed browser/backend journey.",
+  "limitations": [
+    "Synthetic browser services, not signed-in hosted or actual backend/browser combined acceptance",
+    "Completed sessions and submitted curriculum writing only; no unfinished work, question contents, files, drafts or private feedback",
+    "No aggregate writing grade; only own submitted text and published feedback",
+    "Unknown legacy context/source/date explicitly unavailable, never inferred from current unit/version",
+    "Existing390px/200% skill metric readability limitation remains outside this change",
+    "Owner usability acceptance not given; human review deferred; production QA paused"
+  ],
+  "ownerUsabilityAcceptance": "not given",
+  "humanReview": "deferred",
+  "productionTouched": false,
+  "githubActionsTriggered": false
+}

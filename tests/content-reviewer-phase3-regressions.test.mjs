@@ -1,4 +1,5 @@
 import {runContentUiSource} from './fixtures/content-session-harness.mjs';
+import {errorTextHy} from '../web/interface-errors.hy.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -116,7 +117,8 @@ test("a rejected read preserves local edits and reports failure", async () => {
   assert.equal(await pending, false);
   assert.equal(h.nodes.get("editPromptHy").value, "unsaved fixture text");
   assert.equal(h.api.snapshot().editorDirty, true);
-  assert.equal(h.nodes.get("consoleMessage").textContent, "isolated read failure");
+  assert.equal(h.nodes.get("consoleMessage").textContent, errorTextHy.contentRefreshFailed);
+  assert.equal(h.nodes.get("consoleMessage").textContent.includes("isolated read failure"), false);
   assert.equal(h.selections.length, 0);
 });
 

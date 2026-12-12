@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="./auth-challenge.css" />
   <link rel="preload" href="./assets/fonts/noto-sans-armenian-ui-ded672ae8d54.woff2" as="font" type="font/woff2" crossorigin data-haiedu-forest-font="true" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Գաղտնիություն և հաշիվ — Armenian Mastery Platform</title>
+  <title data-ui-copy="html.privacy.title">Գաղտնիություն և հաշիվ — Armenian Mastery Platform</title>
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./ux.css" />
   <link rel="stylesheet" href="./role-layout.css" />
@@ -17,90 +17,90 @@
   <main class="shell privacy-shell" id="mainContent">
     <header class="topbar">
       <div>
-        <p class="eyebrow">ՀԱՇՎԻ ԿԱՌԱՎԱՐՈՒՄ</p>
-        <h1>Իմ հաշիվը</h1>
-        <p class="subtle">Կառավարեք ձեր մուտքի տվյալները, գաղտնիության ընտրությունները և հաշվի տվյալները։</p>
+        <p class="eyebrow" data-ui-copy="html.privacy.p">ՀԱՇՎԻ ԿԱՌԱՎԱՐՈՒՄ</p>
+        <h1 data-ui-copy="html.privacy.h1">Իմ հաշիվը</h1>
+        <p class="subtle" data-ui-copy="html.privacy.p.2">Կառավարեք ձեր մուտքի տվյալները, գաղտնիության ընտրությունները և հաշվի տվյալները։</p>
       </div>
       <div class="row">
-        <a id="accountHomeLink" class="ghost button-link" href="./index.html">← Գլխավոր</a>
-        <button id="signOutBtn" class="ghost hidden">Դուրս գալ</button>
+        <a id="accountHomeLink" class="ghost button-link" href="./index.html" data-ui-copy="html.privacy.accountHomeLink">← Գլխավոր</a>
+        <button id="signOutBtn" class="ghost hidden" data-ui-copy="control.signOut">Դուրս գալ</button>
       </div>
     </header>
 
-    <section id="loading" class="card privacy-card">Տվյալները բեռնվում են…</section>
+    <section id="loading" class="card privacy-card" data-ui-copy="html.privacy.loading">Տվյալները բեռնվում են…</section>
     <section id="signedOut" class="card privacy-card hidden">
-      <h2>Նախ մուտք գործեք</h2>
-      <p class="subtle">Գաղտնիության էջը հասանելի է միայն ձեր հաշվից։</p>
-      <a class="button-link" href="./index.html">Մուտք գործել</a>
+      <h2 data-ui-copy="html.privacy.h2">Նախ մուտք գործեք</h2>
+      <p class="subtle" data-ui-copy="html.privacy.p.3">Գաղտնիության էջը հասանելի է միայն ձեր հաշվից։</p>
+      <a class="button-link" href="./index.html" data-ui-copy="control.signIn">Մուտք գործել</a>
     </section>
 
     <div id="content" class="hidden">
-      <nav class="student-account-sections" aria-label="Հաշվի բաժիններ"><a href="#studentIdentity">Հաշիվ</a><a href="#accountSecurityTitle">Մուտքի տվյալներ</a><a href="#studentPrivacy">Գաղտնիություն</a><a href="#studentDeletion">Ջնջման հարցում</a></nav>
+      <nav class="student-account-sections" aria-label="Հաշվի բաժիններ" data-ui-copy-aria-label="html.privacy.nav.aria_label"><a href="#studentIdentity" data-ui-copy="html.privacy.a">Հաշիվ</a><a href="#accountSecurityTitle" data-ui-copy="html.privacy.a.2">Մուտքի տվյալներ</a><a href="#studentPrivacy" data-ui-copy="html.privacy.a.3">Գաղտնիություն</a><a href="#studentDeletion" data-ui-copy="html.privacy.a.4">Ջնջման հարցում</a></nav>
       <section class="privacy-grid">
         <article class="card privacy-card" id="studentIdentity">
-          <span class="mode-kicker">Հաշիվ</span>
-          <span class="student-feature-icon student-account-symbol" aria-hidden="true"><svg class="student-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg></span><h2 id="accountTitle">—</h2>
+          <span class="mode-kicker" data-ui-copy="html.privacy.a">Հաշիվ</span>
+          <span class="student-feature-icon student-account-symbol" aria-hidden="true"><svg class="student-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg></span><h2 id="accountTitle" data-ui-copy-exempt="runtime-data">—</h2>
           <dl class="privacy-list">
-            <div><dt>Դեր</dt><dd id="accountRole">—</dd></div>
-            <div><dt>Կարգավիճակ</dt><dd id="accountStatus">—</dd></div>
-            <div><dt>Էլ. հասցե</dt><dd id="accountEmail">—</dd></div>
+            <div><dt data-ui-copy="html.privacy.dt">Դեր</dt><dd id="accountRole" data-ui-copy-exempt="runtime-data">—</dd></div>
+            <div><dt data-ui-copy="html.privacy.dt.2">Կարգավիճակ</dt><dd id="accountStatus" data-ui-copy-exempt="runtime-data">—</dd></div>
+            <div><dt data-ui-copy="html.privacy.dt.3">Էլ. հասցե</dt><dd id="accountEmail" data-ui-copy-exempt="runtime-data">—</dd></div>
           </dl>
-          <label>Ցուցադրվող անուն
-            <input id="displayNameInput" maxlength="80" autocomplete="name" placeholder="Ընտրովի" />
+          <label data-ui-copy-text="html.privacy.displayNameInput">Ցուցադրվող անուն
+            <input id="displayNameInput" maxlength="80" autocomplete="name" placeholder="Ընտրովի"  data-ui-copy-placeholder="html.privacy.displayNameInput.placeholder"/>
           </label>
-          <button id="saveNameBtn" type="button">Պահել անունը</button>
+          <button id="saveNameBtn" type="button" data-ui-copy="html.privacy.saveNameBtn">Պահել անունը</button>
           <p id="nameMessage" class="message" aria-live="polite"></p>
         </article>
 
         <article class="card privacy-card" id="studentInventory">
-          <span class="mode-kicker">Տվյալների նվազեցում</span>
-          <h2 id="inventoryTitle">Ինչ տվյալներ ենք պահում</h2>
-          <p id="inventoryDescription">Պահվող տվյալների նկարագրությունը բեռնվում է…</p>
-          <p id="inventoryMinimization" class="subtle">Տվյալների նվազեցման նկարագրությունը բեռնվում է…</p>
+          <span class="mode-kicker" data-ui-copy="html.privacy.span">Տվյալների նվազեցում</span>
+          <h2 id="inventoryTitle" data-ui-copy="html.privacy.inventoryTitle">Ինչ տվյալներ ենք պահում</h2>
+          <p id="inventoryDescription" data-ui-copy="html.privacy.inventoryDescription">Պահվող տվյալների նկարագրությունը բեռնվում է…</p>
+          <p id="inventoryMinimization" class="subtle" data-ui-copy="html.privacy.inventoryMinimization">Տվյալների նվազեցման նկարագրությունը բեռնվում է…</p>
           <dl id="inventory" class="privacy-list"></dl>
         </article>
       </section>
 
       <section class="card privacy-card" aria-labelledby="accountSecurityTitle">
-        <span class="mode-kicker">Մուտքի տվյալներ</span>
-        <h2 id="accountSecurityTitle">Էլ. հասցե և գաղտնաբառ</h2>
+        <span class="mode-kicker" data-ui-copy="html.privacy.a.2">Մուտքի տվյալներ</span>
+        <h2 id="accountSecurityTitle" data-ui-copy="html.privacy.accountSecurityTitle">Էլ. հասցե և գաղտնաբառ</h2>
         <div class="privacy-security-grid">
           <form id="changeEmailForm" class="privacy-security-form">
-            <h3>Փոխել մուտքի էլ. հասցեն</h3>
-            <p class="subtle small">Մուտքի հասցեն փոխվում է հաստատման նամակների միջոցով։ Մինչև հաստատելը օգտագործեք ձեր ներկայիս հասցեն։</p>
-            <label for="newEmailInput">Նոր էլ. հասցե</label>
-            <input id="newEmailInput" type="email" autocomplete="email" required placeholder="name@example.com" />
-            <button id="changeEmailBtn" type="submit">Ուղարկել հաստատման նամակ</button>
+            <h3 data-ui-copy="html.privacy.h3">Փոխել մուտքի էլ. հասցեն</h3>
+            <p class="subtle small" data-ui-copy="html.privacy.p.4">Մուտքի հասցեն փոխվում է հաստատման նամակների միջոցով։ Մինչև հաստատելը օգտագործեք ձեր ներկայիս հասցեն։</p>
+            <label for="newEmailInput" data-ui-copy="html.privacy.label">Նոր էլ. հասցե</label>
+            <input id="newEmailInput" type="email" autocomplete="email" required placeholder="name@example.com"  data-ui-copy-exempt="technical"/>
+            <button id="changeEmailBtn" type="submit" data-ui-copy="html.privacy.changeEmailBtn">Ուղարկել հաստատման նամակ</button>
             <p id="emailChangeMessage" class="message" role="status" aria-live="polite"></p>
           </form>
           <div class="privacy-security-form">
-            <h3>Փոխել գաղտնաբառը</h3>
-            <p class="subtle small">Վերականգնման հղումը կուղարկվի ձեր ներկայիս էլ. հասցեին։ Հղումով սահմանեք նոր գաղտնաբառ։</p>
-            <button id="changePasswordBtn" type="button">Ուղարկել գաղտնաբառի փոփոխման հղումը</button>
+            <h3 data-ui-copy="html.privacy.h3.2">Փոխել գաղտնաբառը</h3>
+            <p class="subtle small" data-ui-copy="html.privacy.p.5">Վերականգնման հղումը կուղարկվի ձեր ներկայիս էլ. հասցեին։ Հղումով սահմանեք նոր գաղտնաբառ։</p>
+            <button id="changePasswordBtn" type="button" data-ui-copy="html.privacy.changePasswordBtn">Ուղարկել գաղտնաբառի փոփոխման հղումը</button>
             <p id="passwordChangeMessage" class="message" role="status" aria-live="polite"></p>
           </div>
         </div>
       </section>
 
       <section class="card privacy-card">
-        <span class="mode-kicker">Ընտրովի օգտագործումներ</span>
-        <h2 id="studentPrivacy">Գաղտնիության ընտրություններ</h2>
-        <p class="subtle">Այս երկու ընտրությունները լռելյայն անջատված են։ Միացնելը պահում է ձեր համաձայնությունը։ Այս ընտրությունները չեն գործարկում առանձին վերլուծական կամ հետազոտական համակարգ։</p>
-        <label class="privacy-toggle"><input id="analyticsOptIn" type="checkbox" /> <span><strong>Ընտրովի արտադրանքի վերլուծություն</strong><small>Թույլատրել ապագայում հաստատված պիլոտային վերլուծության համար ոչ անհրաժեշտ օգտագործումը։</small></span></label>
-        <label class="privacy-toggle"><input id="researchOptIn" type="checkbox" /> <span><strong>Ընտրովի հետազոտական օգտագործում</strong><small>Թույլատրել առանձին հաստատված հետազոտական օգտագործումը՝ համապատասխան ընթացակարգերի դեպքում։</small></span></label>
-        <button id="savePrivacyBtn" type="button">Պահել ընտրությունները</button>
+        <span class="mode-kicker" data-ui-copy="html.privacy.span.2">Ընտրովի օգտագործումներ</span>
+        <h2 id="studentPrivacy" data-ui-copy="html.privacy.studentPrivacy">Գաղտնիության ընտրություններ</h2>
+        <p class="subtle" data-ui-copy="html.privacy.p.6">Այս երկու ընտրությունները լռելյայն անջատված են։ Միացնելը պահում է ձեր համաձայնությունը։ Այս ընտրությունները չեն գործարկում առանձին վերլուծական կամ հետազոտական համակարգ։</p>
+        <label class="privacy-toggle"><input id="analyticsOptIn" type="checkbox" /> <span><strong data-ui-copy="html.privacy.strong">Ընտրովի արտադրանքի վերլուծություն</strong><small data-ui-copy="html.privacy.small">Թույլատրել ապագայում հաստատված պիլոտային վերլուծության համար ոչ անհրաժեշտ օգտագործումը։</small></span></label>
+        <label class="privacy-toggle"><input id="researchOptIn" type="checkbox" /> <span><strong data-ui-copy="html.privacy.strong.2">Ընտրովի հետազոտական օգտագործում</strong><small data-ui-copy="html.privacy.small.2">Թույլատրել առանձին հաստատված հետազոտական օգտագործումը՝ համապատասխան ընթացակարգերի դեպքում։</small></span></label>
+        <button id="savePrivacyBtn" type="button" data-ui-copy="html.privacy.savePrivacyBtn">Պահել ընտրությունները</button>
         <p id="privacyMessage" class="message" aria-live="polite"></p>
       </section>
 
       <section class="card privacy-card danger-zone">
-        <span class="mode-kicker">Հաշվի ջնջում</span>
-        <h2 id="studentDeletion">Ջնջման հարցում</h2>
-        <p>Աշակերտի հաշվի ջնջումը հեռացնում է նրա ուսումնական տվյալները, ներկայացրած պատասխաններն ու դրանց ստուգումները, ապա՝ մուտքի հաշիվը։</p>
-        <p class="subtle">Ուսուցչի կամ ադմինի հաշվի համար նախ անհրաժեշտ է առանձին ստուգում և դասարանների ու գործերի փոխանցում։</p>
-        <div id="deletionState" class="privacy-state">—</div>
+        <span class="mode-kicker" data-ui-copy="html.privacy.span.3">Հաշվի ջնջում</span>
+        <h2 id="studentDeletion" data-ui-copy="html.privacy.a.4">Ջնջման հարցում</h2>
+        <p data-ui-copy="html.privacy.p.7">Աշակերտի հաշվի ջնջումը հեռացնում է նրա ուսումնական տվյալները, ներկայացրած պատասխաններն ու դրանց ստուգումները, ապա՝ մուտքի հաշիվը։</p>
+        <p class="subtle" data-ui-copy="html.privacy.p.8">Ուսուցչի կամ ադմինի հաշվի համար նախ անհրաժեշտ է առանձին ստուգում և դասարանների ու գործերի փոխանցում։</p>
+        <div id="deletionState" class="privacy-state" data-ui-copy-exempt="runtime-data">—</div>
         <div class="row">
-          <button id="requestDeletionBtn" type="button" class="danger-btn">Ուղարկել ջնջման հարցում</button>
-          <button id="cancelDeletionBtn" type="button" class="secondary hidden">Չեղարկել հարցումը</button>
+          <button id="requestDeletionBtn" type="button" class="danger-btn" data-ui-copy="html.privacy.requestDeletionBtn">Ուղարկել ջնջման հարցում</button>
+          <button id="cancelDeletionBtn" type="button" class="secondary hidden" data-ui-copy="html.privacy.cancelDeletionBtn">Չեղարկել հարցումը</button>
         </div>
         <p id="deletionMessage" class="message" aria-live="polite"></p>
       </section>

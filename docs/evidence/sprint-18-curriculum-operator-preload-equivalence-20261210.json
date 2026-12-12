@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "kind": "curriculum-operator-preload-source-equivalence",
+  "file": "web/curriculum-transition.html",
+  "beforeSha256": "fe2db74c9e94d860d9de6fd95cf9f287c9cac028bfaf0663c52c60e34dafbec6",
+  "afterSha256": "b68dc840bb8cd9972c6392697936493f32f2f245bcff183c2bb006bea4af6ad0",
+  "beforeNormalizedDomSha256": "0cef9f4acdf7a2c07c09ed4af7ce52d2c549885556fbfb801563c5f98a77f8d6",
+  "afterNormalizedDomSha256": "0cef9f4acdf7a2c07c09ed4af7ce52d2c549885556fbfb801563c5f98a77f8d6",
+  "entireNormalizedDomIdentical": true,
+  "scope": "Only canonical self-closing spelling of the unchanged verified-font HTML void preload tag; DOMParser is inert, application scripts not executed.",
+  "networkRequests": 0,
+  "applicationScriptsStylesAuthApiSqlChanged": false
+}

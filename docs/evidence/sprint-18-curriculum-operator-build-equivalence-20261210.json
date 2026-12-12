@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "kind": "curriculum-operator-build-source-equivalence",
+  "beforeBuildId": "0005ca1142d9bdf2b8cbbc9f0ac7dab32863a92a6673313ce23af2cd747f0800",
+  "afterBuildId": "060b92803dbc768762bdee6a94544d15c8162dcf9ef7cd5e226699cb516ed117",
+  "beforeManifestSha256": "5af5a86164131cff6604ea6973df5c009635c0b53c538c69d632293cff213d51",
+  "afterManifestSha256": "f42f56d5ee45d810221b1074de2b921d0704a9f775e1f8b62c32e9e8ba258cb4",
+  "changedInputs": [
+    "web/curriculum-transition.html"
+  ],
+  "assetsIdentical": true,
+  "entriesIdentical": true,
+  "graphIdentical": true,
+  "assetsVerified": 141,
+  "pagesVerified": 30,
+  "scope": "All30compiled pages differ only by the deterministic build-identity meta stamp; the operator page also has the inert-DOM-equivalent canonical font preload void-tag spelling. Every reconstructed previous compiled page matches its qualified manifest SHA256. No script or stylesheet bytes changed.",
+  "preloadEquivalenceArtifact": "sprint-18-curriculum-operator-preload-equivalence-20261210.json",
+  "preloadEquivalenceSha256": "c9bebb0c141f8705d961574148a4d12d681b8c92b628bcdbdce4d7bade19dc8a",
+  "pages": [
+    {
+      "page": "account-access.html",
+      "qualifiedBeforeSha256": "9e56fad8828d3ed91239b17106b5e157b04d02c1f23ef03aa2df8852d26615be",
+      "currentSha256": "6abead66a0eedd8e0314618ba94203723bff26a0cd1df667a3197add1fd34a9a",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "admin-security.html",
+      "qualifiedBeforeSha256": "568d1f0f8e6ed030bf9d6f4c7ee8c6e65a4590a193b25fa69fbd606c652e33c1",
+      "currentSha256": "906c817cb0ba522846960f53eded4d30e0f839702899d533c9c91d55a083af0d",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "admin.html",
+      "qualifiedBeforeSha256": "6eed2c8b0a4c2bbe4b036e02a9b1cd2e14e2a67a38fa67918d399786511a7be7",
+      "currentSha256": "90fe4c6ff144e74e0dc232b4361006daf818c545fc9225e04224e684c804f46b",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "assessment.html",
+      "qualifiedBeforeSha256": "159bb2150a88ef41e84f809f5c5edceed502dddff2a15343f915fd0d8e547adc",
+      "currentSha256": "7e9dfe754588a19e8ec5cf0e8535cba7d70d9b6d2fbec84508164de488cd6321",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "content-bank.html",
+      "qualifiedBeforeSha256": "33c16574daa353bfca2c03920ab5bbb85fdf73f2b7f4e501a4bb9e6554d442f3",
+      "currentSha256": "df500c8e111ad0d01e4ba47faa09e97d284b13af590ae955026f1ee3aef42842",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "content-curriculum.html",
+      "qualifiedBeforeSha256": "1279da566f9c645a004ded523ad23f426120094cd642e7670a53fc348af772fb",
+      "currentSha256": "080a205e34b553e8e83750c118a069b7cc568927dd46b9ea2a6cb0ebdfeb21f0",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "content-evidence.html",
+      "qualifiedBeforeSha256": "da683a0d0447ffce5df181dfb170e0cc6dc5ded47f0d6cc0e72e845e1d44d7b4",
+      "currentSha256": "cfc7f02c31c285279112f02dfb0b5da9c2571f79c3d6588cf257489f70e6626e",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "content-guides.html",
+      "qualifiedBeforeSha256": "ceba894c1a5f9702f1bbb449d95065a18b0a49348769ab67db18bb0e63da8a3e",
+      "currentSha256": "6f6668f90f5b6645d5357353eec5db9efbcfb4686cdc64a8399f3e3bcea197b8",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "content-item.html",
+      "qualifiedBeforeSha256": "2eff2b8a20d77d4ddbe02d59029f23a64c66941d1577e6284193d1b46d3f820c",
+      "currentSha256": "f576f833ffea82a967eefc5af12227e73eb29b569f418ebb9820adba7c611bd4",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "content-materials.html",
+      "qualifiedBeforeSha256": "4a8ff03dc000c5eda57bc7148f2a423e7c07ce6123921f664c68d6a5e9198992",
+      "currentSha256": "edcd29e5e73fd7dcbbe02546f8d149cb5b8db0ae2405bdf2628afc9251bd4c1c",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "content-misconceptions.html",
+      "qualifiedBeforeSha256": "d232b32a04b13714a2612775cd7e2304bce5510b1da691a62a3375af6250e890",
+      "currentSha256": "f550897b6e4af08506e6f912682b4a8272821f15d48967b34b4751aebf076111",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "content-review.html",
+      "qualifiedBeforeSha256": "fc1547583cfc9c28b13ac09c9989927fd8a10516307f2de2a8d8c8b784bff987",
+      "currentSha256": "ed3c023a9cfcf37cb64c75f8fee1db51c64c28cd30b6549749485d11b5522ba3",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "content.html",
+      "qualifiedBeforeSha256": "bb2bbf8c6af9c871d2202e712ac49a3ca9333929ff8a73b6b2123f7fc88a1981",
+      "currentSha256": "1c8a169ecbde95aee7330cf74c45e442de3714823eb7d4128abd4bc92ed5f052",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "course.html",
+      "qualifiedBeforeSha256": "e9d8531dbd6c48699008fea52f357ba8e99a497d5fa079f6f4c50ace7398b1da",
+      "currentSha256": "3c4937c4ac02fcac50637043e5b41c13a38bd646505e9847db1d6ede37cbbb68",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "curriculum-transition.html",
+      "qualifiedBeforeSha256": "ee7c43b90abf96ab5b2ce81d4f773638cb7eadfd0bdf36f065c69ae0f5e360c1",
+      "currentSha256": "fa8c3f34965e26ae24659be18d46e7b34536faa2390582e19f3734dabbbf0d43",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "diagnostic.html",
+      "qualifiedBeforeSha256": "5d331bcdf045daa01f242ab78f220b96f9d106eab9e94e19e4bc5523354e9b84",
+      "currentSha256": "e4d5a64283fa3cd0b535ca9d949e58044d724ce1f75a55aa1a2432095842c5eb",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "index.html",
+      "qualifiedBeforeSha256": "b5f9b21a74724256e7b931db2b3ccb59079ff79ee3213477f5e0b832ed7f09de",
+      "currentSha256": "1f7807bbc0ba84242f5fd9462b9b175e20a992fe4278edb1a47659fa252ab74c",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "join.html",
+      "qualifiedBeforeSha256": "8083e587e1b7acc093681e16fb8bb85ce2f6126aa1d5cd957f5fcfdd90a08850",
+      "currentSha256": "79b9ad862b65f5cfc00064bae09dd97be2a13f48aad4a2489fb245fc8c42eb05",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "mastery.html",
+      "qualifiedBeforeSha256": "441917ff369d4f70a444f47bedaf8e5483637fc9751aebe9477f79104bc80a3f",
+      "currentSha256": "11bca55a9619ee7def2419bee43b2c8b4979c385c4bd52a61b348a2bc38f73f3",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "materials.html",
+      "qualifiedBeforeSha256": "b5ec1d9e8d15f5cce87510c963b867a2ab1b9b5cafd878c6ac05a3da2ac07a93",
+      "currentSha256": "3381143e59211a583045697cbd61be5cf7a5004295d9994ca1fdd32e8f8e702d",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "physics-7.html",
+      "qualifiedBeforeSha256": "8caf00d6ec9f7c8113364312fd0cc3901ecf34c675d19d43f59ea046ff95fe40",
+      "currentSha256": "320985d3d6f41f222d36cee174a27a0f176c0107d2c5fc91e024e8ee71721705",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "practice.html",
+      "qualifiedBeforeSha256": "b78d6b7f7ed972966215a6f73134a25f45b9d5034f69586cb5cf852a67dc7bd6",
+      "currentSha256": "67f1c7c3abdaa1f6d319d07bf5e2771b0c8082e7eade1004899b8e9fd538603c",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "privacy.html",
+      "qualifiedBeforeSha256": "3d1c596ce0020cb992ad6e4fb74e0eb94572497f73aa3d7693a21238bc2f3d9d",
+      "currentSha256": "bca347a197cbff678cc143d1578bc8d128c317bcecef48814342d6dff269049d",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "progress.html",
+      "qualifiedBeforeSha256": "69636b60b6ba59939f51c3b5bf3ff2c52df1db8858ad4fb0fb7534cc73877945",
+      "currentSha256": "4ce1e14a7a2f3cdc0fd57e49c71c67d84ba4678d375df52db3fd64a02709894d",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "resource-library.html",
+      "qualifiedBeforeSha256": "381a425279f53988fe6e5aa4ea149084129f772cf4b284ffa7173ddc7e385c52",
+      "currentSha256": "17fdeb473a4556d1e4690c1a9ce23b30e90794514e8ff049f831d55250ab7abb",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "school-admin.html",
+      "qualifiedBeforeSha256": "8b1b682250e044a4178e64087eb51202e376ab8a123b8bef563d997ea731caf1",
+      "currentSha256": "55ad85adb2f68bb341555ae0fdd6d2ac218977f22181e19d309316ec2c510b62",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "school-teacher.html",
+      "qualifiedBeforeSha256": "1a47fc2189cdc3f0c7bbe853f37b3c3b4ad6061c626235702c6a8665dd378de2",
+      "currentSha256": "08de4afcb8c9503de4cd7dfd5f01c66d08f1b6548c70f48b6abbdef4eeea62c8",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "teacher-workflows.html",
+      "qualifiedBeforeSha256": "22e396e04c62f668e5e13c1be09a49f21c750816932d496ab50d41403b628a74",
+      "currentSha256": "094fd5d5993675e63b085461cb154a522c1c148a825a365f3365d09f70b72152",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "teacher-workspace-preview.html",
+      "qualifiedBeforeSha256": "2d8dc6833e74cae312b3013ab33b491bcd432c34f07fd0f13a79ffe6b50f2f97",
+      "currentSha256": "0ef2c78e944ecb0f0ed4f3e597319c5c0b2fd17dd4c9255acdbd0bbb6262f17f",
+      "reconstructedBeforeMatches": true
+    },
+    {
+      "page": "teacher.html",
+      "qualifiedBeforeSha256": "23cbac33ffcf9ea828f6e7093454d58c7d0155a42164aa3f2411a728d9ac7a1e",
+      "currentSha256": "c98886377656d958dc5d467ebe2120c33a0d166301baa304e6ca50939397251f",
+      "reconstructedBeforeMatches": true
+    }
+  ]
+}

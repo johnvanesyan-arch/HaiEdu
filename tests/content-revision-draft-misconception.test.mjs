@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import {mappedErrorLabel,errorTextHy} from '../web/interface-errors.hy.mjs';
+import {isTerminalAuthError} from '../web/account-signout.mjs';
 
 const migration = readFileSync("supabase/migrations/20261001070000_content_revision_preserve_draft_misconceptions.sql", "utf8");
 const editor = readFileSync("web/content.js", "utf8");
@@ -19,6 +21,8 @@ test("editor retains the current misconception code even when it is not active y
 });
 
 test("generic Edge Function errors no longer falsely claim account suspension", () => {
-  assert.match(ux, /Edge Function returned a non-2xx status code", "Գործողությունը չհաջողվեց։ Ստուգեք տվյալները և կրկին փորձեք։"/);
-  assert.doesNotMatch(ux, /Edge Function returned a non-2xx status code", "Չհաջողվեց բեռնել տվյալները։ Եթե հաշիվը ջնջվել կամ կասեցվել է/);
+  const error=new Error('Edge Function returned a non-2xx status code');
+  assert.equal(isTerminalAuthError(error),false);
+  assert.equal(mappedErrorLabel({},[error.message],errorTextHy.operationRetry),'Գործողությունը չհաջողվեց։ Ստուգեք տվյալները և կրկին փորձեք։');
+  assert.doesNotMatch(ux,/friendlyErrors|localizeNode/,'shared UX must not rewrite arbitrary content as an account diagnostic');
 });

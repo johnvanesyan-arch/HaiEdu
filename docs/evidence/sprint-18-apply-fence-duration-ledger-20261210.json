@@ -1,0 +1,1500 @@
+{
+  "baseCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "baselineSnapshot": {
+    "archivedBytesVerified": true,
+    "currentExact": 808,
+    "declaredDeltas": {
+      "README.md": {
+        "beforeSha256": "b59fd48c965bd0ec33063a9dabf241f4c9fa0881349d7e094fe0b853fce850a8",
+        "currentSha256": "5b82f4dc84cc9f1c995313ecd3831622ca8172cff29d1e511f18ac62e75a06e1",
+        "reason": "Newest local APPLY-duration/late-authority checkpoint; historical dedicated reports remain unchanged."
+      },
+      "docs/api-contract.md": {
+        "beforeSha256": "ffeb8aa75eac9e17bfde85348f630c19336a6b8db69dd0c0d4c6547cf238ebad",
+        "currentSha256": "fd4f96d698aa8a1400d34c251b10cc9fffd31673792e6ac6d706957d6b7aa9ad",
+        "reason": "Newest local APPLY-duration/late-authority checkpoint; historical dedicated reports remain unchanged."
+      },
+      "docs/backend-deployment-plan.md": {
+        "beforeSha256": "858a947f18d26f79a0505ea0456e9f4abf26364b901a99e4863dd1d098fe7cbf",
+        "currentSha256": "bb94d9b0fbd762551a953bc856504de2db818ff5f623fb9b969695179be73364",
+        "reason": "Newest local APPLY-duration/late-authority checkpoint; historical dedicated reports remain unchanged."
+      },
+      "docs/backlog.md": {
+        "beforeSha256": "c56def124b811816380047e00b938c8c20be6921ba2aabb4868ed214d71cc566",
+        "currentSha256": "09d38fb4192c2025ed93aa770b877d7124b7a6116b85df2d07f0ea8dd61b23ab",
+        "reason": "Newest local APPLY-duration/late-authority checkpoint; historical dedicated reports remain unchanged."
+      },
+      "docs/project-status.md": {
+        "beforeSha256": "c9123ae1b8fec1dc3e3a268af96f272d156aefe393a9db519113d9141783ca8e",
+        "currentSha256": "6ffbf6e987249f3a6d9a2aef70644b87491c6ed67ddf59bf49fdeceff31f381f",
+        "reason": "Newest local APPLY-duration/late-authority checkpoint; historical dedicated reports remain unchanged."
+      },
+      "docs/sprint-roadmap.md": {
+        "beforeSha256": "b322da4ba61624448c5c73ae6a092ba5f858a531a51af2c47f60a356171e98a5",
+        "currentSha256": "46bc76c085239f9a588231cb3af8f22edbf9ddd5206ffa743c0b4cc3b315b195",
+        "reason": "Newest local APPLY-duration/late-authority checkpoint; historical dedicated reports remain unchanged."
+      },
+      "supabase/proposals/curriculum-transition/state.sql": {
+        "beforeSha256": "06ffda410cff186215f0fa3be9d0e2d860810a81ef542118c2a74fa5e67fa071",
+        "currentSha256": "9890ffd32caaf8368a5cc7e11452162b255ce2fb641fb6fdd7ae62e2f6bf00fe",
+        "reason": "Exact-v1 canonical text aggregation preserves the complete state object while reducing capture CPU cost."
+      },
+      "supabase/proposals/curriculum-transition/transition.sql": {
+        "beforeSha256": "f49ebc78b8b1e5fc369ce0eb515c9713548376782d6fcb867cc2610270d93bd1",
+        "currentSha256": "aea47cd5555c717923fda34921f2c733aa33fc865dafb618e446d3e684a54cd4",
+        "reason": "Generated candidate for the two changed function bodies; source components match."
+      },
+      "supabase/proposals/curriculum-transition/transition.template.sql": {
+        "beforeSha256": "c4fd587e9fe22c2d0cbf91dcf89b437ff330085b2311ef73de80f03a5f2be45e",
+        "currentSha256": "2cfdebce0f30e7e9237484c72b7b86dbc93212c16f92a69c9898cf45606bfa5d",
+        "reason": "Finalizer retains initial actor assertion and adds one late pre-durable assertion after full capture/comparisons."
+      }
+    },
+    "manifestLabel": "evidence/baseline-manifest.json",
+    "paths": 817,
+    "sha256": "c145240c57081efe68dc3c2c97000bb428fe08b9540993c7554f734ec84dda1d",
+    "uniqueContentBlobs": 799
+  },
+  "boundariesAndLimits": [
+    "Same105-table EXCLUSIVE NOWAIT global fence and six observed keys for the two-person fixture; no lock-domain reduction or online capacity clearance.",
+    "Direct canonical text preserves full v1 bytes/checksum domains; per-state component spills stay11,502written/11,480read blocks. No peak-memory/spill improvement claimed.",
+    "Trailing actor assertion is a late pre-durable logical check after capture/comparisons, not authority at an exact WAL/fsync instant; no error after durable success is introduced.",
+    "Old deadline counterexample and new direct/HTTP expiry checks use disclosed read-only/additive timing seams, restored separately and excluded from performance. No existing triggers disabled.",
+    "Instrumented natural SQL/public.attempts observations are lower bounds within the105closure, not exact whole-fence intervals. Client RPC/COMMIT wall and unobserved pooled HTTP are separate populations.",
+    "B business writer is the same fictional person as one operated learner; shared advisory and global relation fences can both apply. It is not a fresh disjoint-person table-only control.",
+    "Single old/new instrumented pair shares one owned600dataset, but receipt/audit/timestamp cycles differ; small local observations do not establish a causal hosted/concurrency/SLO envelope.",
+    "Three unobserved forward/reverse HTTP pairs use retained mappings, empty planned grants and warm data. Baseline separately exercises2fresh mappings across2schools.",
+    "Dataset cumulative statistics are a checkpoint before remaining probes, may lag/include setup, and are not per-request/peak/final-whole-run measurements. PGDATA uses tmpfs on shared Cloud, not hosted persistent storage.",
+    "Global unrelated-history scans/captures, roughly4.4s near-cap normalization, advisory pool/wide-content/many-unit/clock/refusal boundaries remain.",
+    "Owner usability, real-content compatibility decisions, hosted recovery and rollout/CI remain open; production QA paused and human review deferred."
+  ],
+  "branch": "codex/sprint-18-local-recovery-20261207",
+  "browserUnchanged": {
+    "buildId": "060b92803dbc768762bdee6a94544d15c8162dcf9ef7cd5e226699cb516ed117",
+    "compiledPagesExact": 30,
+    "immutableAssetsExact": 141,
+    "newBrowserChecksRun": false,
+    "rawInputsExact": 260
+  },
+  "candidateSnapshot": {
+    "currentAndArchivedBytesExact": true,
+    "edgeInputs": 197,
+    "manifestLabel": "evidence/candidate-source-manifest.json",
+    "paths": 241,
+    "runnerInputs": 47,
+    "sha256": "e546b89091585402cf7ccc5d6c75ae700e061093ae140ea94960d907938c580a"
+  },
+  "checks": [
+    {
+      "argv": [
+        "python",
+        "scripts/build-curriculum-transition.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-10T17:19:39.053444+00:00",
+      "log": "candidate-check.log",
+      "name": "candidate-check",
+      "sha256": "98aee31c5c76c1f95caf21aaf395f402bae307c21057cefcae36035301309eb3",
+      "startedAt": "2026-12-10T17:19:38.965098+00:00"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "py_compile",
+        "tests/curriculum-transition-apply-integration.py"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-10T17:19:39.113310+00:00",
+      "log": "python-syntax.log",
+      "name": "python-syntax",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "startedAt": "2026-12-10T17:19:39.053498+00:00"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-10T17:19:39.163330+00:00",
+      "log": "diff-check.log",
+      "name": "diff-check",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "startedAt": "2026-12-10T17:19:39.113354+00:00"
+    }
+  ],
+  "diagnosticProfile": {
+    "allFiveReturnedStateFieldsExact": true,
+    "archiveManifestSha256": "66f15d549e2e6ebfd025d272f588926a6b314af00307568dce8705f0c24f4478",
+    "artifactLabel": "profile/run-1/result.json",
+    "classification": "Controlled component timing/exact-output/restoration/cleanup only. Deliberate ProfileComplete fixture-prefix exit is not product failure or functional/capacity qualification.",
+    "digestDomainChanged": false,
+    "fiveTypedCaseExpectedAndActualDigest": "fba121564a365145bef9a91dd5848c05fbba060df352c55ee08d8e2ad2278ec8",
+    "originalDefinitionsCatalogueAuthAndOwnedCleanupRestored": true,
+    "originalStateMedianServerMs": 2510.494,
+    "originalStateSamplesMs": [
+      2466.306,
+      2510.494,
+      2634.43
+    ],
+    "profilerSha256": "48091de9037f4ffbcffa069b638240a7f5e40a1613cedd26e8d1ffc6b534c989",
+    "prototypeBoilerplateQualified": "Generic diagnostic digestCompatibility wording is retained historically; selected complete states are equal and state/history changed flags false.",
+    "sameTempBlocksPerStateExecution": {
+      "read": 11480,
+      "written": 11502
+    },
+    "selectedStateMedianServerMs": 992.982,
+    "selectedStateSamplesMs": [
+      992.982,
+      1256.014,
+      954.398
+    ],
+    "sha256": "e9485e625196215beace72b061c2f6528c8a5cecf7ba1a587c7c0c5c8633aad3",
+    "spillOrPeakMemoryWinClaimed": false
+  },
+  "edgeUnchanged": {
+    "allCurrentExact": true,
+    "inputCount": 197,
+    "manifestSha256": "0ea69c8801b9cef4a1b748b8aacbb39c8b7f8c5b5d88f780cceb1dccf53c36bb"
+  },
+  "exactDurabilityInstantAuthorizationGuarantee": false,
+  "finalSourceAndDocSnapshot": {
+    "allCurrentAndArchivedBytesExact": true,
+    "files": 15,
+    "manifestLabel": "evidence/final-source-and-doc-manifest.json",
+    "sha256": "b82e624d38875b9cb89bb5f1a7836ad8ffd303cc610fcaa0b47955f11f15df3e"
+  },
+  "finalVerification": {
+    "all260BrowserInputs141Assets30PagesExact": true,
+    "all47FreshRunnerAnd197EdgeInputsExact": true,
+    "allPriorDedicatedReportsAndReceiptsExact": true,
+    "lateActorAssertionAfterCaptureQualified": true,
+    "onlyThreeRuntimeAndSixSummaryExistingDeltas": true,
+    "ownedCleanupVerified": true,
+    "requiredHostedCiDefinitionUnchanged": true,
+    "unchanged105GlobalFenceAndMutationBoundary": true
+  },
+  "fullOnlineCommitCapacityCleared": false,
+  "githubActionsTriggered": false,
+  "hostedTargetTouched": false,
+  "humanReview": "deferred",
+  "intermediateUnqualifiedStateOnlyStage": {
+    "disposition": "Unqualified intermediate source after component diagnostics, before discovery/correction of existing post-capture authority-expiry gap. No fresh functional/temporal pass claimed.",
+    "generatedSql": {
+      "blob": "blobs/ef710282f8e5e1054f6d66701501e1ca7eb7b9b16c2c213314a1726923533651",
+      "method": "Exact replacement of frozen full state component and its unique generator SHA header inside frozen f49 generated SQL; reconstructed SHA equals recorded pre-finalizer-fix candidate.",
+      "sha256": "ef710282f8e5e1054f6d66701501e1ca7eb7b9b16c2c213314a1726923533651"
+    },
+    "kind": "apply-state-only-intermediate-source-stage",
+    "schemaVersion": 1,
+    "sha256": "9606177df6a10fd418d0ce600968418ffa4fd5de961d701a86073f4c9368ea65",
+    "sourceAuditSha256": "343bda3bb6afe5fbc1aa99e5f2c5921ff036eb4535d6ef910534fda08b3b4473",
+    "sourceFiles": {
+      "supabase/proposals/curriculum-transition/observe.sql": "971925c029bd46358a059a1037964ba0905d11abce0b210cd1b4edbef1932c52",
+      "supabase/proposals/curriculum-transition/preview.sql": "a4374955e58183707986276b0389a7d7e1017ed090473440f3d588b4079334ea",
+      "supabase/proposals/curriculum-transition/state.sql": "9890ffd32caaf8368a5cc7e11452162b255ce2fb641fb6fdd7ae62e2f6bf00fe",
+      "supabase/proposals/curriculum-transition/transition.template.sql": "c4fd587e9fe22c2d0cbf91dcf89b437ff330085b2311ef73de80f03a5f2be45e"
+    }
+  },
+  "kind": "local-apply-capture-duration-and-late-authority-source-evidence-ledger",
+  "noAcceptedTransitionSlo": true,
+  "ownerUsabilityAcceptance": "not given",
+  "preservedHistoricalArtifacts": [
+    {
+      "artifact": "sprint-18-curriculum-capacity-ledger-20261210.json",
+      "sha256": "d75dcbb4baf0e25392a9a3014746f73fd8790a4d1793fb0e4de5e8c705b290fd"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-ledger-20261207.json",
+      "sha256": "8fd8abc32a9ed2d7037a7ac6c0dbb3b9a7fecef8fcd01117ecbd79b5d161d682"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-provider-20261207.json",
+      "sha256": "8c76f5ceb6008d68653b367daf66205668b712964697fd1671820d1c2df889fb"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-provider-attempt-1-20261207.json",
+      "sha256": "d9b988fee86522ed22bfe6c4cba617a0a4a925acc8bdd079c2b9a50a8b157da4"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-provider-attempt-2-20261207.json",
+      "sha256": "da8a4be3dd106e83ede05fa656437864e642087ee1db467e6b023af98bc72944"
+    },
+    {
+      "artifact": "sprint-18-curriculum-operator-build-equivalence-20261210.json",
+      "sha256": "8320be1fc523ae7b4d25ab093695d56b8b4ab2598ce2c2dde810262832d6e34e"
+    },
+    {
+      "artifact": "sprint-18-curriculum-operator-preload-equivalence-20261210.json",
+      "sha256": "c9bebb0c141f8705d961574148a4d12d681b8c92b628bcdbdce4d7bade19dc8a"
+    },
+    {
+      "artifact": "sprint-18-curriculum-operator-ui-ledger-20261210.json",
+      "sha256": "ab6e8aac2d7ddeccfac6164cc28417a34146617ba2c5adcf1018c04e31ce112c"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-ledger-20261210.json",
+      "sha256": "4e7413e4b24ede06554bdd976274e2da1713ac399b90193cd40f799841308471"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-1.json",
+      "sha256": "4187c494a3a0968099a78d2ab2a6c047edb5afeee6452715f45ec2cc41b61ca2"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-2.json",
+      "sha256": "ea64a87851bd84a118ed55b807b2f0eb2bbc9d3ecf40fa1de189de3fabd4ee17"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-3.json",
+      "sha256": "faca46cbaeab279ad95a7b692db6fd1e41a86cb4471aca2d9a372ebe983feb6d"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-4.json",
+      "sha256": "93a47e32006a327d73c1f63db2736300731907ccb37fa167c745c979b59bc730"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210.json",
+      "sha256": "02ac43c2ccd7cb8d3c179736a411f2997859a7caa7f50da253aa4e5eb8d94369"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-capacity-baseline-20261210.json",
+      "sha256": "3ef535eb7931e55dc39453c7438d14afa28dc8f5f58a35849f17ba7a40ad4e4b"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-capacity-elevated-20261210.json",
+      "sha256": "3297b3c1610bc2a1fb828728c7b4655e208b0a11a14a5261eabc8b0fe3dea312"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-capacity-moderate-20261210-attempt-1.json",
+      "sha256": "34ad9f4382f181d6dc9b3bcc245431e4aff404445b4b9cdf95b8ecf16241a71f"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-capacity-moderate-20261210.json",
+      "sha256": "eb65ef5b1f5967a1f5418418222f7ca5a0e4c8065ace20e6f4da2d294b6e8a37"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-preview-baseline-20261210.json",
+      "sha256": "ffcbc382187942df9622f269865687a2df0a4fefe9b68745ee44167d2183afdb"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-preview-elevated-20261210.json",
+      "sha256": "1bad3ac9e3f0501adfddea51f16e90ebafd77710fccf64ccc42396dea2f3b416"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-preview-optimized-baseline-20261210.json",
+      "sha256": "68b5137b5f5ffd4853e1aa5620f66e81d84815a6a0ecf77441fb45bfe94ba572"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-preview-optimized-elevated-20261210.json",
+      "sha256": "f4d2d6c8f24a38545cdb17b3da067a59889aad30aed7f970fdbd30f52de0e654"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-ui-provider-20261210.json",
+      "sha256": "c41b11a334c47f64c4ffd55f42d64ea3b39ea591be3a4bd924e5afd526c2ff60"
+    },
+    {
+      "artifact": "sprint-18-erasure-file-checkpoint-20261207.json",
+      "sha256": "2300fceee000b8c3aafe79c6c4f645666856f66c87a91a267998444d808b13fe"
+    },
+    {
+      "artifact": "sprint-18-scoped-transition-preview-ledger-20261210.json",
+      "sha256": "8e33217e19704773f41983ccf143ebc9b920ba17d6d51fbbe7a124c8b5e7e866"
+    }
+  ],
+  "productSourceBoundary": {
+    "currentFiles": 395,
+    "currentFingerprintSha256": "963977e61ff9aa15e85111e56791b4e053f56c55e176e4d6e40c329dd9591a93",
+    "existingChangedFiles": {
+      "supabase/proposals/curriculum-transition/state.sql": {
+        "beforeSha256": "06ffda410cff186215f0fa3be9d0e2d860810a81ef542118c2a74fa5e67fa071",
+        "currentSha256": "9890ffd32caaf8368a5cc7e11452162b255ce2fb641fb6fdd7ae62e2f6bf00fe",
+        "reason": "Exact-v1 canonical text aggregation preserves the complete state object while reducing capture CPU cost."
+      },
+      "supabase/proposals/curriculum-transition/transition.sql": {
+        "beforeSha256": "f49ebc78b8b1e5fc369ce0eb515c9713548376782d6fcb867cc2610270d93bd1",
+        "currentSha256": "aea47cd5555c717923fda34921f2c733aa33fc865dafb618e446d3e684a54cd4",
+        "reason": "Generated candidate for the two changed function bodies; source components match."
+      },
+      "supabase/proposals/curriculum-transition/transition.template.sql": {
+        "beforeSha256": "c4fd587e9fe22c2d0cbf91dcf89b437ff330085b2311ef73de80f03a5f2be45e",
+        "currentSha256": "2cfdebce0f30e7e9237484c72b7b86dbc93212c16f92a69c9898cf45606bfa5d",
+        "reason": "Finalizer retains initial actor assertion and adds one late pre-durable assertion after full capture/comparisons."
+      }
+    },
+    "existingUnchangedFiles": 392,
+    "extensions": [
+      ".css",
+      ".html",
+      ".js",
+      ".json",
+      ".mjs",
+      ".sql",
+      ".ts"
+    ],
+    "priorFiles": 395,
+    "priorFingerprintSha256": "4442d093134e4746c46dd8daa95420fffb2a07e71d0872676dcecdd8218f3390",
+    "samePathSet": true,
+    "scope": [
+      "backend",
+      "web",
+      "supabase/functions",
+      "supabase/proposals",
+      "supabase/baseline",
+      "supabase/updates"
+    ]
+  },
+  "productionQa": "paused",
+  "productionQaDispatched": false,
+  "productionTouched": false,
+  "qualificationDisposition": {
+    "failedProductAttempts": 0,
+    "freshGroups": 11,
+    "freshRecordedTransitionHttpResponses": 60,
+    "priorScopedGroupsReferencedNotRecounted": 14,
+    "profileContributesFunctionalGroups": false
+  },
+  "qualificationRuns": [
+    {
+      "artifact": "sprint-18-curriculum-transition-apply-baseline-20261210.json",
+      "checks": [
+        {
+          "name": "actual old finalizer control commits after authority expires inside a delayed final capture; fixture authority/functions and ordinary reverse restore the source release",
+          "passed": true
+        },
+        {
+          "name": "function-only upgrade preserves all application/Auth rows and complete v1 states; current scoped token actually applies, two-school mappings are durable, and old receipt replay stays exact",
+          "passed": true
+        },
+        {
+          "name": "five typed PostgreSQL serialization cases preserve exact canonical UTF8 bytes and SHA256 including empty/null/Unicode/numeric/duplicate values",
+          "passed": true
+        },
+        {
+          "name": "natural apply retains105global fence and learner keys, blocks a real B writer until release, rolls that writer back and preserves latest B/original history",
+          "passed": true
+        },
+        {
+          "name": "three unobserved actual HTTP forward/reverse pairs commit durably with retained mappings and preserve original results/latest B work",
+          "passed": true
+        },
+        {
+          "name": "existing-writer busy refusal, post-RPC data mutation, authority expiry inside final capture and actual deferred HTTP expiry all refuse without partial transition",
+          "passed": true
+        },
+        {
+          "name": "all sessions and owned containers/network/bundles are removed and exact sources/canonical catalogue remain frozen",
+          "passed": true
+        }
+      ],
+      "dataset": {
+        "counts": {
+          "answers": 12,
+          "classes": 3,
+          "enrollments": 3,
+          "sessionItems": 12,
+          "sessions": 6,
+          "studentProfiles": 2
+        },
+        "databaseStats": {
+          "blocksHit": 2480814,
+          "blocksRead": 1516,
+          "tempBytes": 0,
+          "tempFiles": 0
+        },
+        "maximumProjectedRowJsonTextBytes": {
+          "attempts": 797,
+          "learning_session_items": 563,
+          "learning_sessions": 1897
+        },
+        "projectedJsonTextBytes": {
+          "attempts": 9564,
+          "learning_session_items": 6744,
+          "learning_sessions": 10878
+        },
+        "relationBytes": {
+          "attempts": 131072,
+          "learning_session_items": 131072,
+          "learning_sessions": 368640
+        },
+        "statsScope": "Cumulative owned database counters; statistics may lag and include setup/other measured probes.",
+        "sumMaterializedRowJsonbBytes": {
+          "attempts": 9924,
+          "learning_session_items": 6960,
+          "learning_sessions": 11134
+        }
+      },
+      "edgeInputsCurrentExact": 197,
+      "groups": 7,
+      "machine": {
+        "cgroupLimits": {
+          "cpu.max": "400000 100000",
+          "memory.high": "max",
+          "memory.max": "17179869184"
+        },
+        "clock": {
+          "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+          "monotonic": true,
+          "resolutionSeconds": 1e-09
+        },
+        "databaseDurabilityScope": "Owned PostgreSQL PGDATA is tmpfs; not hosted persistent-storage latency.",
+        "dockerExplicitLimits": {
+          "cpuPeriod": "0",
+          "cpuQuota": "0",
+          "memoryBytes": "0",
+          "memorySwapBytes": "0",
+          "nanoCpus": "0"
+        },
+        "dockerMountTypesAndDestinations": "",
+        "dockerTmpfs": {
+          "/var/lib/postgresql/data": ""
+        },
+        "filteredRoleGucSettings": [],
+        "hostEquivalence": "Shared local Cloud fixture; no production hardware/network equivalence claimed.",
+        "loadAverage": [
+          0.6103515625,
+          0.1455078125,
+          0.064453125
+        ],
+        "memoryBytes": {
+          "MemAvailable": 17284472832,
+          "MemTotal": 18882637824
+        },
+        "osMachine": "x86_64",
+        "postgresSettings": {
+          "jit": "on",
+          "jit_above_cost": "100000",
+          "max_connections": "100",
+          "max_locks_per_transaction": "64",
+          "max_parallel_workers": "8",
+          "max_prepared_transactions": "0",
+          "max_worker_processes": "8",
+          "plan_cache_mode": "auto",
+          "server_version": "17.6",
+          "shared_buffers": "128MB",
+          "statement_timeout": "0",
+          "work_mem": "4MB"
+        },
+        "visibleLogicalCpus": 5
+      },
+      "observations": {
+        "canonicalTextEdges": {
+          "actual": {
+            "allBytesEqual": true,
+            "allHashesEqual": true,
+            "cases": [
+              {
+                "bytesEqual": true,
+                "case": "duplicates",
+                "rowCount": 2
+              },
+              {
+                "bytesEqual": true,
+                "case": "empty",
+                "rowCount": 0
+              },
+              {
+                "bytesEqual": true,
+                "case": "escaping_unicode",
+                "rowCount": 1
+              },
+              {
+                "bytesEqual": true,
+                "case": "null_fields",
+                "rowCount": 1
+              },
+              {
+                "bytesEqual": true,
+                "case": "numeric_nested",
+                "rowCount": 1
+              }
+            ]
+          },
+          "querySha256": "b6a95a947cf8a156f2634ce44199f6407fe84c0e7e793ce31d041cadaabeed9d",
+          "readOnlyPostgresQuery": true,
+          "scope": "Typed canonical serialization edge cases; no application data writes or guard bypass."
+        },
+        "deferredHttpExpiry": {
+          "controlledFixtureTimingSeam": "Temporary additive9second deferred trigger precedes candidate finalizer with retained initial authority check; actual provider session expires naturally after8seconds.",
+          "existingTriggersDisabled": false,
+          "fixtureActorDeadlineRestoredSeparately": true,
+          "fullProtectedStateRolledBack": true,
+          "httpClientWallMs": 9144.374,
+          "httpStatus": 403,
+          "observedWait": {
+            "actorStillLiveWhenObserved": true,
+            "backendType": "client backend",
+            "queryIsCommit": true,
+            "waitEvent": "PgSleep"
+          },
+          "performanceSample": false,
+          "receiptAbsent": true,
+          "refusalAtOuterPostgrestCommit": true
+        },
+        "existingWriterBusy": {
+          "actualUnrelatedNormalWriterHeld": true,
+          "commitStillBusy503": true,
+          "previewHttpMs": 81.493,
+          "previewHttpStatus": 200,
+          "protectedStateUnchanged": true,
+          "scope": "Other programme, same person as one scoped learner."
+        },
+        "natural": {
+          "allPreservedApplicationRowsUnchanged": true,
+          "exclusiveLockObserved": true,
+          "exclusiveObservedDuringClientCommitPhase": true,
+          "expectedClosureRelations": 105,
+          "expectedLearnerAdvisoryKeys": 6,
+          "latestBWorkUnchanged": true,
+          "maximumObservedApplicationExclusiveRelations": 105,
+          "maximumObservedGrantedAdvisoryKeys": 6,
+          "noArtificialExecutorHold": true,
+          "normalBWriterBlockerObserved": true,
+          "normalBWriterClientWallMs": 632.569,
+          "normalBWriterCompletedAfterLastObservedExclusive": true,
+          "normalBWriterObservedUngrantedLocks": [
+            {
+              "lockType": "advisory",
+              "mode": "ExclusiveLock",
+              "relation": null
+            }
+          ],
+          "normalBWriterScheduledAfterFullClosureAndLearnerKeys": true,
+          "normalBWriterTransactionRolledBack": true,
+          "observedExclusiveLowerBoundMs": 629.35,
+          "observedLockMode": "ExclusiveLock",
+          "observedRelation": "public.attempts",
+          "observerPollCount": 155,
+          "outcome": "committed",
+          "outerCommitClientWallMs": 17.439,
+          "pollSeconds": 0.002,
+          "rpcAndCommitClientWallMs": 682.685,
+          "rpcClientWallMs": 665.169,
+          "timingScope": "Instrumented natural SQL service RPC plus ordinary deferred COMMIT, distinct from unobserved HTTP samples. Public.attempts interval is a lower bound within105closure; client RPC/COMMIT wall is not exact whole-fence duration.",
+          "writerScope": "Other programme, same fictional person as one scoped learner; global table and shared learner advisory fences can both apply."
+        },
+        "newExpiryCapture": {
+          "controlledFixtureTimingSeam": "Temporary read-only state wrapper captures real result then sleeps3.5seconds only for empty operation; provider deadline preset3seconds. No existing trigger disabled.",
+          "error": {
+            "message": "curriculum_transition_forbidden",
+            "sqlstate": "P0001"
+          },
+          "fixtureActorDeadlineRestoredSeparately": true,
+          "newOuterCommitRefusedAndFullyRolledBack": true,
+          "newReceiptAbsent": true,
+          "observedWait": {
+            "actorLiveAtCaptureDelay": true,
+            "queryIsCommit": true,
+            "waitEvent": "PgSleep"
+          },
+          "oldControl": false,
+          "oldControlCommittedAfterDeadline": false,
+          "providerAuthorityNaturallyExpiredDuringDelayedFinalCapture": true,
+          "rpcReturnedBeforeCommit": true,
+          "scope": "Late logical authorization before durability, not an exact WAL/fsync instant guarantee. Deliberate delay is never a performance sample."
+        },
+        "oldExpiryControl": {
+          "controlledFixtureTimingSeam": "Temporary read-only state wrapper captures real result then sleeps3.5seconds only for empty operation; provider deadline preset3seconds. No existing trigger disabled.",
+          "error": null,
+          "fixtureActorDeadlineRestoredSeparately": true,
+          "newOuterCommitRefusedAndFullyRolledBack": false,
+          "newReceiptAbsent": false,
+          "observedWait": {
+            "actorLiveAtCaptureDelay": true,
+            "queryIsCommit": true,
+            "waitEvent": "PgSleep"
+          },
+          "oldControl": true,
+          "oldControlCommittedAfterDeadline": true,
+          "providerAuthorityNaturallyExpiredDuringDelayedFinalCapture": true,
+          "rpcReturnedBeforeCommit": true,
+          "scope": "Late logical authorization before durability, not an exact WAL/fsync instant guarantee. Deliberate delay is never a performance sample."
+        },
+        "sameTransactionMutation": {
+          "error": "curriculum_transition_finalizer_state_changed",
+          "fullProtectedStateRestored": true,
+          "outerCommitRefused": true,
+          "rpcReturnedBeforeCommit": true
+        }
+      },
+      "pendingUpgradeApply": {
+        "actualPendingHttpApplySucceeded": true,
+        "completePreviewUnchanged": true,
+        "durable": {
+          "beforeStateMatchesScopedToken": true,
+          "mappingRows": 2,
+          "parentReceiptDurable": true,
+          "participants": 2,
+          "schools": 2
+        },
+        "freshTwoSchoolMappingsCreated": true,
+        "httpMs": 419.436,
+        "oldCommittedReceiptReplayedExactly": true,
+        "oldScopedTokenUnchanged": true,
+        "plannedGrants": 2
+      },
+      "recordedTransitionHttpResponses": 32,
+      "reusedPreviewEvidence": {
+        "declaredChangedInputs": [
+          "supabase/proposals/curriculum-transition/state.sql",
+          "supabase/proposals/curriculum-transition/transition.sql",
+          "supabase/proposals/curriculum-transition/transition.template.sql"
+        ],
+        "path": "docs/evidence/sprint-18-curriculum-transition-preview-optimized-baseline-20261210.json",
+        "priorCompletedGroupsReferenced": 10,
+        "scope": "Prior scoped-preview behavior reused for unchanged observer/token/actor/API/locks sources. New state hashing and late finalizer authority are qualified here; groups are not counted twice.",
+        "sha256": "68b5137b5f5ffd4853e1aa5620f66e81d84815a6a0ecf77441fb45bfe94ba572",
+        "unchangedRunnerInputs": 42
+      },
+      "runnerInputsCurrentExact": 47,
+      "sha256": "1ebbd83a820c385e141678898049534e7ff98b6ecad0b0601bc555fc96da0250",
+      "sourceFrozenAndOwnedCleanup": true,
+      "tier": "baseline",
+      "unobservedHttpApply": {
+        "forwardHttp": {
+          "maxMs": 130.923,
+          "medianMs": 124.541,
+          "minMs": 116.403,
+          "n": 3,
+          "percentileGuarantee": false,
+          "samplesMs": [
+            116.403,
+            124.541,
+            130.923
+          ]
+        },
+        "latestBAndOriginalResultsUnchanged": true,
+        "nRequested": 3,
+        "partialForwardHttpMs": [
+          116.403,
+          124.541,
+          130.923
+        ],
+        "partialReverseHttpMs": [
+          156.752,
+          128.675,
+          138.475
+        ],
+        "reverseHttp": {
+          "maxMs": 156.752,
+          "medianMs": 138.475,
+          "minMs": 128.675,
+          "n": 3,
+          "percentileGuarantee": false,
+          "samplesMs": [
+            156.752,
+            128.675,
+            138.475
+          ]
+        },
+        "scope": "Unobserved pooled HTTP paths after prior setup and durable cycles; no lock polling. Retained compatibility mappings, plannedGrants empty. Warm data, no cold-cache claim."
+      },
+      "upgrade": {
+        "after": {
+          "emptyOperation": {
+            "authoritySha256": "037470cb4c886fa9b6b02db16bd39a774c92f05d3f69118541872158592fcda9",
+            "dataSha256": "f50f8c01ce2c193bae9d38bb2708b9797891b3349e8b12b6f49edb5f511805f7",
+            "historySha256": "a7e67237e8885b02f760912a120d1cc009220c137fbd75efb1f5f738a8c7acdc",
+            "relationCount": 105,
+            "sha256": "652c1e8310ae5e16aa630ee29bf2e472e633d0b25f82782a40e8d6cad2ee53d6"
+          },
+          "normalizedOperation": {
+            "authoritySha256": "037470cb4c886fa9b6b02db16bd39a774c92f05d3f69118541872158592fcda9",
+            "dataSha256": "f50f8c01ce2c193bae9d38bb2708b9797891b3349e8b12b6f49edb5f511805f7",
+            "historySha256": "a7e67237e8885b02f760912a120d1cc009220c137fbd75efb1f5f738a8c7acdc",
+            "relationCount": 105,
+            "sha256": "e280d507fa99a5e4f7c967b4e6f6e515fe714299635166a3164376320d9a7dde"
+          }
+        },
+        "applicationAndCompleteAuthRowsUnchanged": true,
+        "before": {
+          "emptyOperation": {
+            "authoritySha256": "037470cb4c886fa9b6b02db16bd39a774c92f05d3f69118541872158592fcda9",
+            "dataSha256": "f50f8c01ce2c193bae9d38bb2708b9797891b3349e8b12b6f49edb5f511805f7",
+            "historySha256": "a7e67237e8885b02f760912a120d1cc009220c137fbd75efb1f5f738a8c7acdc",
+            "relationCount": 105,
+            "sha256": "652c1e8310ae5e16aa630ee29bf2e472e633d0b25f82782a40e8d6cad2ee53d6"
+          },
+          "normalizedOperation": {
+            "authoritySha256": "037470cb4c886fa9b6b02db16bd39a774c92f05d3f69118541872158592fcda9",
+            "dataSha256": "f50f8c01ce2c193bae9d38bb2708b9797891b3349e8b12b6f49edb5f511805f7",
+            "historySha256": "a7e67237e8885b02f760912a120d1cc009220c137fbd75efb1f5f738a8c7acdc",
+            "relationCount": 105,
+            "sha256": "e280d507fa99a5e4f7c967b4e6f6e515fe714299635166a3164376320d9a7dde"
+          }
+        },
+        "changedFunctions": [
+          "private.curriculum_transition_finalize",
+          "private.curriculum_transition_state"
+        ],
+        "functionStatementsApplied": 23,
+        "newSqlSha256": "aea47cd5555c717923fda34921f2c733aa33fc865dafb618e446d3e684a54cd4",
+        "nonFunctionDdlIdentical": true,
+        "oldSqlSha256": "f49ebc78b8b1e5fc369ce0eb515c9713548376782d6fcb867cc2610270d93bd1",
+        "wholeStateExactForEmptyObject": true,
+        "wholeStateExactForNormalizedOperation": true
+      }
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-apply-elevated-20261210.json",
+      "checks": [
+        {
+          "name": "function-only upgrade preserves all application/Auth rows and complete v1 states; current scoped token actually applies, two-school mappings are durable, and old receipt replay stays exact",
+          "passed": true
+        },
+        {
+          "name": "natural apply retains105global fence and learner keys, blocks a real B writer until release, rolls that writer back and preserves latest B/original history",
+          "passed": true
+        },
+        {
+          "name": "three unobserved actual HTTP forward/reverse pairs commit durably with retained mappings and preserve original results/latest B work",
+          "passed": true
+        },
+        {
+          "name": "all sessions and owned containers/network/bundles are removed and exact sources/canonical catalogue remain frozen",
+          "passed": true
+        }
+      ],
+      "dataset": {
+        "counts": {
+          "answers": 25208,
+          "classes": 1003,
+          "enrollments": 602,
+          "sessionItems": 25208,
+          "sessions": 12604,
+          "studentProfiles": 601
+        },
+        "databaseStats": {
+          "blocksHit": 14693466,
+          "blocksRead": 1531,
+          "tempBytes": 2068250624,
+          "tempFiles": 88
+        },
+        "maximumProjectedRowJsonTextBytes": {
+          "attempts": 797,
+          "learning_session_items": 563,
+          "learning_sessions": 1897
+        },
+        "projectedJsonTextBytes": {
+          "attempts": 20090775,
+          "learning_session_items": 14165695,
+          "learning_sessions": 23809856
+        },
+        "relationBytes": {
+          "attempts": 11911168,
+          "learning_session_items": 17252352,
+          "learning_sessions": 11886592
+        },
+        "statsScope": "Cumulative owned database counters; statistics may lag and include setup/other measured probes.",
+        "sumMaterializedRowJsonbBytes": {
+          "attempts": 20847016,
+          "learning_session_items": 14643440,
+          "learning_sessions": 24431628
+        }
+      },
+      "edgeInputsCurrentExact": 197,
+      "groups": 4,
+      "machine": {
+        "cgroupLimits": {
+          "cpu.max": "400000 100000",
+          "memory.high": "max",
+          "memory.max": "17179869184"
+        },
+        "clock": {
+          "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+          "monotonic": true,
+          "resolutionSeconds": 1e-09
+        },
+        "databaseDurabilityScope": "Owned PostgreSQL PGDATA is tmpfs; not hosted persistent-storage latency.",
+        "dockerExplicitLimits": {
+          "cpuPeriod": "0",
+          "cpuQuota": "0",
+          "memoryBytes": "0",
+          "memorySwapBytes": "0",
+          "nanoCpus": "0"
+        },
+        "dockerMountTypesAndDestinations": "",
+        "dockerTmpfs": {
+          "/var/lib/postgresql/data": ""
+        },
+        "filteredRoleGucSettings": [],
+        "hostEquivalence": "Shared local Cloud fixture; no production hardware/network equivalence claimed.",
+        "loadAverage": [
+          0.638671875,
+          0.3125,
+          0.1357421875
+        ],
+        "memoryBytes": {
+          "MemAvailable": 17290539008,
+          "MemTotal": 18882637824
+        },
+        "osMachine": "x86_64",
+        "postgresSettings": {
+          "jit": "on",
+          "jit_above_cost": "100000",
+          "max_connections": "100",
+          "max_locks_per_transaction": "64",
+          "max_parallel_workers": "8",
+          "max_prepared_transactions": "0",
+          "max_worker_processes": "8",
+          "plan_cache_mode": "auto",
+          "server_version": "17.6",
+          "shared_buffers": "128MB",
+          "statement_timeout": "0",
+          "work_mem": "4MB"
+        },
+        "visibleLogicalCpus": 5
+      },
+      "observations": {
+        "pairedNatural": {
+          "new": {
+            "allPreservedApplicationRowsUnchanged": true,
+            "exclusiveLockObserved": true,
+            "exclusiveObservedDuringClientCommitPhase": true,
+            "expectedClosureRelations": 105,
+            "expectedLearnerAdvisoryKeys": 6,
+            "latestBWorkUnchanged": true,
+            "maximumObservedApplicationExclusiveRelations": 105,
+            "maximumObservedGrantedAdvisoryKeys": 6,
+            "noArtificialExecutorHold": true,
+            "normalBWriterBlockerObserved": true,
+            "normalBWriterClientWallMs": 4988.161,
+            "normalBWriterCompletedAfterLastObservedExclusive": true,
+            "normalBWriterObservedUngrantedLocks": [
+              {
+                "lockType": "advisory",
+                "mode": "ExclusiveLock",
+                "relation": null
+              }
+            ],
+            "normalBWriterScheduledAfterFullClosureAndLearnerKeys": true,
+            "normalBWriterTransactionRolledBack": true,
+            "observedExclusiveLowerBoundMs": 4979.236,
+            "observedLockMode": "ExclusiveLock",
+            "observedRelation": "public.attempts",
+            "observerPollCount": 1157,
+            "outcome": "committed",
+            "outerCommitClientWallMs": 1179.384,
+            "pollSeconds": 0.002,
+            "rpcAndCommitClientWallMs": 4992.756,
+            "rpcClientWallMs": 3813.306,
+            "timingScope": "Instrumented natural SQL service RPC plus ordinary deferred COMMIT, distinct from unobserved HTTP samples. Public.attempts interval is a lower bound within105closure; client RPC/COMMIT wall is not exact whole-fence duration.",
+            "writerScope": "Other programme, same fictional person as one scoped learner; global table and shared learner advisory fences can both apply."
+          },
+          "old": {
+            "allPreservedApplicationRowsUnchanged": true,
+            "exclusiveLockObserved": true,
+            "exclusiveObservedDuringClientCommitPhase": true,
+            "expectedClosureRelations": 105,
+            "expectedLearnerAdvisoryKeys": 6,
+            "latestBWorkUnchanged": true,
+            "maximumObservedApplicationExclusiveRelations": 105,
+            "maximumObservedGrantedAdvisoryKeys": 6,
+            "noArtificialExecutorHold": true,
+            "normalBWriterBlockerObserved": true,
+            "normalBWriterClientWallMs": 8469.354,
+            "normalBWriterCompletedAfterLastObservedExclusive": true,
+            "normalBWriterObservedUngrantedLocks": [
+              {
+                "lockType": "advisory",
+                "mode": "ExclusiveLock",
+                "relation": null
+              }
+            ],
+            "normalBWriterScheduledAfterFullClosureAndLearnerKeys": true,
+            "normalBWriterTransactionRolledBack": true,
+            "observedExclusiveLowerBoundMs": 8444.628,
+            "observedLockMode": "ExclusiveLock",
+            "observedRelation": "public.attempts",
+            "observerPollCount": 2048,
+            "outcome": "committed",
+            "outerCommitClientWallMs": 2414.31,
+            "pollSeconds": 0.002,
+            "rpcAndCommitClientWallMs": 8462.141,
+            "rpcClientWallMs": 6047.806,
+            "timingScope": "Instrumented natural SQL service RPC plus ordinary deferred COMMIT, distinct from unobserved HTTP samples. Public.attempts interval is a lower bound within105closure; client RPC/COMMIT wall is not exact whole-fence duration.",
+            "writerScope": "Other programme, same fictional person as one scoped learner; global table and shared learner advisory fences can both apply."
+          }
+        },
+        "pairedScope": "One old/new natural direct-SQL pair in the same owned600dataset; each forward has a successful ordinary reversal to R1. Receipt/audit/timestamp cycles differ, not a simultaneous hardware/SLO trial."
+      },
+      "pendingUpgradeApply": {
+        "actualPendingHttpApplySucceeded": true,
+        "completePreviewUnchanged": true,
+        "durable": {
+          "beforeStateMatchesScopedToken": true,
+          "mappingRows": 2,
+          "parentReceiptDurable": true,
+          "participants": 2,
+          "schools": 2
+        },
+        "freshTwoSchoolMappingsCreated": false,
+        "httpMs": 3963.179,
+        "oldCommittedReceiptReplayedExactly": true,
+        "oldScopedTokenUnchanged": true,
+        "plannedGrants": 0
+      },
+      "recordedTransitionHttpResponses": 28,
+      "reusedPreviewEvidence": {
+        "declaredChangedInputs": [
+          "supabase/proposals/curriculum-transition/state.sql",
+          "supabase/proposals/curriculum-transition/transition.sql",
+          "supabase/proposals/curriculum-transition/transition.template.sql"
+        ],
+        "path": "docs/evidence/sprint-18-curriculum-transition-preview-optimized-elevated-20261210.json",
+        "priorCompletedGroupsReferenced": 4,
+        "scope": "Prior scoped-preview behavior reused for unchanged observer/token/actor/API/locks sources. New state hashing and late finalizer authority are qualified here; groups are not counted twice.",
+        "sha256": "f4d2d6c8f24a38545cdb17b3da067a59889aad30aed7f970fdbd30f52de0e654",
+        "unchangedRunnerInputs": 42
+      },
+      "runnerInputsCurrentExact": 47,
+      "sha256": "1848bb4391faa6fa70c421f4bbcfb186c39edb9386e13c1da58a6a38040beb77",
+      "sourceFrozenAndOwnedCleanup": true,
+      "tier": "elevated",
+      "unobservedHttpApply": {
+        "forwardHttp": {
+          "maxMs": 3463.824,
+          "medianMs": 3196.99,
+          "minMs": 3119.269,
+          "n": 3,
+          "percentileGuarantee": false,
+          "samplesMs": [
+            3196.99,
+            3119.269,
+            3463.824
+          ]
+        },
+        "latestBAndOriginalResultsUnchanged": true,
+        "nRequested": 3,
+        "partialForwardHttpMs": [
+          3196.99,
+          3119.269,
+          3463.824
+        ],
+        "partialReverseHttpMs": [
+          3219.247,
+          3124.538,
+          3510.84
+        ],
+        "reverseHttp": {
+          "maxMs": 3510.84,
+          "medianMs": 3219.247,
+          "minMs": 3124.538,
+          "n": 3,
+          "percentileGuarantee": false,
+          "samplesMs": [
+            3219.247,
+            3124.538,
+            3510.84
+          ]
+        },
+        "scope": "Unobserved pooled HTTP paths after prior setup and durable cycles; no lock polling. Retained compatibility mappings, plannedGrants empty. Warm data, no cold-cache claim."
+      },
+      "upgrade": {
+        "after": {
+          "emptyOperation": {
+            "authoritySha256": "1dba9665a5a1761d6b9b30a17f9f65e7f4584e7a2ea2de3cc1dbd3e626e8d44c",
+            "dataSha256": "3fe600ece864d3eef124e9620394aac667f37d399a2d2e5b138427c9affc0a4e",
+            "historySha256": "d9998e2b384229b00325fc2e3bab49d3b1e01b22b5202d903f8c666edda7ef84",
+            "relationCount": 105,
+            "sha256": "6ce70988157503d96a4154f67b0a52aab7123949b2af8448d58acd8c1b6dbb96"
+          },
+          "normalizedOperation": {
+            "authoritySha256": "1dba9665a5a1761d6b9b30a17f9f65e7f4584e7a2ea2de3cc1dbd3e626e8d44c",
+            "dataSha256": "3fe600ece864d3eef124e9620394aac667f37d399a2d2e5b138427c9affc0a4e",
+            "historySha256": "d9998e2b384229b00325fc2e3bab49d3b1e01b22b5202d903f8c666edda7ef84",
+            "relationCount": 105,
+            "sha256": "f26545a9e0117da963daf5eebe2cb02b7cab09075b121166a21c2abb077b26b7"
+          }
+        },
+        "applicationAndCompleteAuthRowsUnchanged": true,
+        "before": {
+          "emptyOperation": {
+            "authoritySha256": "1dba9665a5a1761d6b9b30a17f9f65e7f4584e7a2ea2de3cc1dbd3e626e8d44c",
+            "dataSha256": "3fe600ece864d3eef124e9620394aac667f37d399a2d2e5b138427c9affc0a4e",
+            "historySha256": "d9998e2b384229b00325fc2e3bab49d3b1e01b22b5202d903f8c666edda7ef84",
+            "relationCount": 105,
+            "sha256": "6ce70988157503d96a4154f67b0a52aab7123949b2af8448d58acd8c1b6dbb96"
+          },
+          "normalizedOperation": {
+            "authoritySha256": "1dba9665a5a1761d6b9b30a17f9f65e7f4584e7a2ea2de3cc1dbd3e626e8d44c",
+            "dataSha256": "3fe600ece864d3eef124e9620394aac667f37d399a2d2e5b138427c9affc0a4e",
+            "historySha256": "d9998e2b384229b00325fc2e3bab49d3b1e01b22b5202d903f8c666edda7ef84",
+            "relationCount": 105,
+            "sha256": "f26545a9e0117da963daf5eebe2cb02b7cab09075b121166a21c2abb077b26b7"
+          }
+        },
+        "changedFunctions": [
+          "private.curriculum_transition_finalize",
+          "private.curriculum_transition_state"
+        ],
+        "functionStatementsApplied": 23,
+        "newSqlSha256": "aea47cd5555c717923fda34921f2c733aa33fc865dafb618e446d3e684a54cd4",
+        "nonFunctionDdlIdentical": true,
+        "oldSqlSha256": "f49ebc78b8b1e5fc369ce0eb515c9713548376782d6fcb867cc2610270d93bd1",
+        "wholeStateExactForEmptyObject": true,
+        "wholeStateExactForNormalizedOperation": true
+      }
+    }
+  ],
+  "recordedAt": "2026-12-10T17:35:34.442059+00:00",
+  "reusedEvidenceScope": {
+    "api": "Eight prior authenticated API groups and focused handler/admission evidence retained for exact unchanged Edge/API/Auth sources; full SQL candidate is not claimed unchanged.",
+    "core": "Prior nine-group core/erasure evidence retained for exact unchanged definitions/dependencies and original erasure source. State and finalizer corrections are newly qualified.",
+    "filePhase": "Original fifteen-minute uploaded-file/natural-lease evidence retained for exact unchanged erasure/business dependencies, not newly run.",
+    "node": "Prior 2,080-case Node composite reused for exact unchanged relevant inputs; no new broad npm suite.",
+    "preview": "Fourteen prior optimized scoped-preview groups are referenced with exact observer/scoped-token/actor/RPC/locking definitions, not counted as newly executed. The three declared source deltas are state/template/generated SQL, freshly qualified here.",
+    "ui": "Prior actual three-group operator provider/74 native checks retained for unchanged browser/Edge inputs; no new native UI run."
+  },
+  "reviewArtifactHashes": {
+    "final-review.md": "d67b9a8e473500bcc045a220f1d4f8b72af9f8622e5887383fa226c1c2f165b4",
+    "review-design.md": "b99b8667ad15783f7e563d528481df5a1d1e0655c692d75a64d02c57febfafd2"
+  },
+  "schemaVersion": 1,
+  "sourceEquivalence": {
+    "allDeclarationsExact": true,
+    "allNonFunctionStatementsExact": true,
+    "auditSha256": "fa587a20e3818f06f1f65a7a8b57a48b297a1e1899b218d0872881297259bc5a",
+    "baselineManifestSha256": "c145240c57081efe68dc3c2c97000bb428fe08b9540993c7554f734ec84dda1d",
+    "beforeGeneratedSha256": "f49ebc78b8b1e5fc369ce0eb515c9713548376782d6fcb867cc2610270d93bd1",
+    "boundary": "Same 105-table EXCLUSIVE NOWAIT global fence, complete closure/projection/authority and exact service RPC/mutation tail. Finalizer adds one late pre-durable actor assertion after capture/comparisons while retaining all prior tokens. No durability-instant guarantee, global lock-domain reduction or online capacity clearance.",
+    "changedDefinitions": [
+      "private.curriculum_transition_state(jsonb)",
+      "private.curriculum_transition_finalize()"
+    ],
+    "currentGeneratedSha256": "aea47cd5555c717923fda34921f2c733aa33fc865dafb618e446d3e684a54cd4",
+    "finalizerChange": {
+      "initialAssertionAndAllOtherTokensRetained": true,
+      "insertedTokensSha256": "7514776ab64a1be837673962c9c8ea68e883c51740214a5b9523668c5543089c",
+      "latePreDurableCheckNotDurableInstantGuarantee": true,
+      "onlyDelta": "Insert trailing private.curriculum_transition_assert_actor(actor_id,actor_session_id,aal2) immediately before RETURN NEW, after full-state comparisons."
+    },
+    "functionCount": 18,
+    "functions": [
+      {
+        "before": {
+          "bodyTokensSha256": "4a300a7e41ec1c2ef2a8d054779e3413f10486dba3b67e09dd12119f8b44e051",
+          "headerSha256": "ff1fb30f758f8ab1b7d744d296fc84ee38139948c211a5c9b488a6fb1932ff78",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "17baacca3f5580289fac031885012b87182d7551dae789d639b2dfc68b2ddbc1"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "4a300a7e41ec1c2ef2a8d054779e3413f10486dba3b67e09dd12119f8b44e051",
+          "headerSha256": "ff1fb30f758f8ab1b7d744d296fc84ee38139948c211a5c9b488a6fb1932ff78",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "17baacca3f5580289fac031885012b87182d7551dae789d639b2dfc68b2ddbc1"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": true,
+        "function": "private.curriculum_transition_lock_closure()"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "4385d6c9de5294253cded245cf501610c56c584c045ef9ee5a49c047360d654d",
+          "headerSha256": "8ec337b83463cf32dcadb38013b79f69a313f6e98780f0aae167d87de69748c1",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "01a0ee0a2e8cbc2458eee87fe8efb20b90e9673e774820fa78bbdb6a677d0714"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "4385d6c9de5294253cded245cf501610c56c584c045ef9ee5a49c047360d654d",
+          "headerSha256": "8ec337b83463cf32dcadb38013b79f69a313f6e98780f0aae167d87de69748c1",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "01a0ee0a2e8cbc2458eee87fe8efb20b90e9673e774820fa78bbdb6a677d0714"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": true,
+        "function": "private.curriculum_transition_context_active(uuid)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "207c72d31426e9d9f885b169b0b7711495fb8f1d172c4a35e4ccfd3d431a07ae",
+          "headerSha256": "c3e58aa5b4772c6ee84a4fd3e134b88ee7c83d86a4c1f631d0e3e01e47dcc393",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "42723c19278775645a4fd1a9e9df55d0122c457535587669ab476e86d5d9fc38"
+        },
+        "bodyTokensEquivalent": false,
+        "current": {
+          "bodyTokensSha256": "1c30442c9adcdedc908d9263bc3245a89a078a291ad49042c2effc44ac250caa",
+          "headerSha256": "c3e58aa5b4772c6ee84a4fd3e134b88ee7c83d86a4c1f631d0e3e01e47dcc393",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "77e3846c691abd0990077fa2ce75d8f5bcce442386432412dc8ee0ec65e9fae4"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": false,
+        "function": "private.curriculum_transition_state(jsonb)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "318ce4f595c8f0a3870272bcb7a8b70103142dd4b1a80008deef42604ec74666",
+          "headerSha256": "4b28c075d81a6bf9ca234feb4cbad8e7e3ae990f65672ca15411043d1c4e1b61",
+          "language": "sql",
+          "normalizedDefinitionSha256": "7b3fef675af0c4127ded3691c464c62f9fbbc50ea825161d8dfcab710554965d"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "318ce4f595c8f0a3870272bcb7a8b70103142dd4b1a80008deef42604ec74666",
+          "headerSha256": "4b28c075d81a6bf9ca234feb4cbad8e7e3ae990f65672ca15411043d1c4e1b61",
+          "language": "sql",
+          "normalizedDefinitionSha256": "7b3fef675af0c4127ded3691c464c62f9fbbc50ea825161d8dfcab710554965d"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": true,
+        "function": "private.curriculum_transition_session_in_scope(jsonb,uuid)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "8cb76364704dec5e6cd9feb1d0a49c7a98518d6ff1cd0ee3bee450e851dde4a3",
+          "headerSha256": "f5ed6c372cd7b59d8c636d01e1063e5ddfbcf68ad28d84205315fc99461d7c8c",
+          "language": "sql",
+          "normalizedDefinitionSha256": "a52171a6408717988dade69f643cb72a767604afe92cecddfae40ed4501f2539"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "8cb76364704dec5e6cd9feb1d0a49c7a98518d6ff1cd0ee3bee450e851dde4a3",
+          "headerSha256": "f5ed6c372cd7b59d8c636d01e1063e5ddfbcf68ad28d84205315fc99461d7c8c",
+          "language": "sql",
+          "normalizedDefinitionSha256": "a52171a6408717988dade69f643cb72a767604afe92cecddfae40ed4501f2539"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": true,
+        "function": "private.curriculum_transition_attempt_in_scope(jsonb,uuid)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "4facc2b820f0434aeef9d9a8e531754ed548251b82eb2c5c690b4fe1606e9556",
+          "headerSha256": "35390a4068338b8b83b72f7c0f2ae7cfcbe65be940ca9117f6becf86ed9b21d2",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "b0272458e5a505f93925ba91e5f096dc778e0cb82d82617f00b7f9a6eea7acbe"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "4facc2b820f0434aeef9d9a8e531754ed548251b82eb2c5c690b4fe1606e9556",
+          "headerSha256": "35390a4068338b8b83b72f7c0f2ae7cfcbe65be940ca9117f6becf86ed9b21d2",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "b0272458e5a505f93925ba91e5f096dc778e0cb82d82617f00b7f9a6eea7acbe"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": true,
+        "function": "private.curriculum_transition_source_valid(uuid,uuid,uuid,uuid,uuid,uuid,text)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "4806718240101af764e6d318ae601dcfd83caaeaff2b47f8042fd39b15bed63a",
+          "headerSha256": "017b45e7a569821d411ae1bf15991f9b8479dd1b988d13a06ac852e881827ab4",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "955695ed75bd9cf35420db05e9da2e83b4f7ee08a10521b4928a0a10d6603f16"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "4806718240101af764e6d318ae601dcfd83caaeaff2b47f8042fd39b15bed63a",
+          "headerSha256": "017b45e7a569821d411ae1bf15991f9b8479dd1b988d13a06ac852e881827ab4",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "955695ed75bd9cf35420db05e9da2e83b4f7ee08a10521b4928a0a10d6603f16"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": true,
+        "function": "private.curriculum_transition_observe(jsonb)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "6c80384aa6fdb7d84eca870f2480c63dd9834c9ef7375898218324f518ccefd0",
+          "headerSha256": "2f80f2ad163e9216d3efedbe86e01120048f81670a024b5048375472ba0b3fee",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "4a0963937894d80e7026db3c3aabb1124373adbf73e86ae2a88fdb6e71d57874"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "6c80384aa6fdb7d84eca870f2480c63dd9834c9ef7375898218324f518ccefd0",
+          "headerSha256": "2f80f2ad163e9216d3efedbe86e01120048f81670a024b5048375472ba0b3fee",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "4a0963937894d80e7026db3c3aabb1124373adbf73e86ae2a88fdb6e71d57874"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": true,
+        "function": "private.curriculum_transition_preview_state(jsonb,jsonb)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "da1f4a88d8f2e8b83200137a5bf6d1ba4ce43a4f2f11ed532275c598604a6970",
+          "headerSha256": "9ffbbe8f61a3c4a87732f75ac05f4420f1cfb194ebacf3100d0a9ec5277f9a9a",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "bc690c8183136e930d6e09d78d337732d4d3ec58e98d6a5b92b165d442647ebc"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "da1f4a88d8f2e8b83200137a5bf6d1ba4ce43a4f2f11ed532275c598604a6970",
+          "headerSha256": "9ffbbe8f61a3c4a87732f75ac05f4420f1cfb194ebacf3100d0a9ec5277f9a9a",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "bc690c8183136e930d6e09d78d337732d4d3ec58e98d6a5b92b165d442647ebc"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": true,
+        "function": "private.guard_curriculum_transition_receipt()"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "9ba40be878c0c218cb5b00f0f912df4358f62e0c5ab55c4ac03cd2ece937d23f",
+          "headerSha256": "e2a4ceb41739cfb1220194aee6fbbbe73ca6db175def742e7c606d252e177107",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "a439af41d0cc0e8f8d5b395f676d857ad884210d2e8542075d97a28a3552a17c"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "9ba40be878c0c218cb5b00f0f912df4358f62e0c5ab55c4ac03cd2ece937d23f",
+          "headerSha256": "e2a4ceb41739cfb1220194aee6fbbbe73ca6db175def742e7c606d252e177107",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "a439af41d0cc0e8f8d5b395f676d857ad884210d2e8542075d97a28a3552a17c"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": true,
+        "function": "private.guard_curriculum_transition_status()"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "6fc8ab5b9e5420f2ed924d93baa38d57d7dd0cd3f6416f7c3ca7023d853b969b",
+          "headerSha256": "d1bceec9651064c3ce6053551b0273e8cde0284cf049268f8afa0b3ca73089bc",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "4251b0afa287138f0c31ac34d928aef82417d959f0fef4f0e010d9e3e164ed41"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "6fc8ab5b9e5420f2ed924d93baa38d57d7dd0cd3f6416f7c3ca7023d853b969b",
+          "headerSha256": "d1bceec9651064c3ce6053551b0273e8cde0284cf049268f8afa0b3ca73089bc",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "4251b0afa287138f0c31ac34d928aef82417d959f0fef4f0e010d9e3e164ed41"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": true,
+        "function": "private.curriculum_transition_assert_actor(uuid,uuid,text)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "7f92b0a85937e8cd67c58123a531bd29d2f9d6ae013b40ab51e051a615a51ff4",
+          "headerSha256": "6fa654f4fe491823ab98162d0b76172872f0928a2a20e5a79c0b74557eaea1d7",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "6b512c0b4647aaeb82d8516fa3f40de154cda2ba5793f2a8a4c000f34e17eaf0"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "7f92b0a85937e8cd67c58123a531bd29d2f9d6ae013b40ab51e051a615a51ff4",
+          "headerSha256": "6fa654f4fe491823ab98162d0b76172872f0928a2a20e5a79c0b74557eaea1d7",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "6b512c0b4647aaeb82d8516fa3f40de154cda2ba5793f2a8a4c000f34e17eaf0"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": true,
+        "function": "private.curriculum_transition_assert_preview_actor(uuid,uuid,text)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "59b8cebdc7a117503529b15285f62067694593ae3626f64b9680a344a07addbb",
+          "headerSha256": "0041bf7cde8b34750ceb68303150e78826f54137252aa80ca5e34e2f728c7df8",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "4a9b3b31e076d8a62ec576a399c99c63826a30fe15165183a6c63ffc41822afd"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "59b8cebdc7a117503529b15285f62067694593ae3626f64b9680a344a07addbb",
+          "headerSha256": "0041bf7cde8b34750ceb68303150e78826f54137252aa80ca5e34e2f728c7df8",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "4a9b3b31e076d8a62ec576a399c99c63826a30fe15165183a6c63ffc41822afd"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": true,
+        "function": "private.curriculum_transition_normalize(text,jsonb)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "f4072c1d5533bf53dc8a92b63fda24d88b390fc6b5dbcaa2bb81a297c234cb98",
+          "headerSha256": "050048c96707f4e99b705beab85ca36efb3a363ec2942f208865540170964774",
+          "language": "sql",
+          "normalizedDefinitionSha256": "0c489956a5acbe21f627daf8958aaef8dac0924ef35e2296c61fd7f05519863b"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "f4072c1d5533bf53dc8a92b63fda24d88b390fc6b5dbcaa2bb81a297c234cb98",
+          "headerSha256": "050048c96707f4e99b705beab85ca36efb3a363ec2942f208865540170964774",
+          "language": "sql",
+          "normalizedDefinitionSha256": "0c489956a5acbe21f627daf8958aaef8dac0924ef35e2296c61fd7f05519863b"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": true,
+        "function": "private.curriculum_transition_receipt_json(private.curriculum_transition_receipts)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "4803eb36cc27c2c9e10f8dcb73a04fcb5efa096d504bfa1d3bbaac0856e0ac32",
+          "headerSha256": "a2d3e593e81220f7ac58ef24f95cb3991ed00ded6dc9a4c13cbc08593fe3d258",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "c8a301b552fc0ab1eedcf1dbf02be9fad982398056bd71de02925d87a64b6489"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "4803eb36cc27c2c9e10f8dcb73a04fcb5efa096d504bfa1d3bbaac0856e0ac32",
+          "headerSha256": "a2d3e593e81220f7ac58ef24f95cb3991ed00ded6dc9a4c13cbc08593fe3d258",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "c8a301b552fc0ab1eedcf1dbf02be9fad982398056bd71de02925d87a64b6489"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": true,
+        "function": "private.curriculum_transition_try_learners(jsonb)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "a7f36886b4fd09a5d04e5647dfe1989229530f1a334e8b78bb4d9d6bc6bbc5e5",
+          "headerSha256": "168c1a1c9d3ac6e324f90ad27d8554f95159625b2a4c24d49820a99fe480b676",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "4f76790687ad4132ff8cc0c23b3937689e8d9858857cd00f754aa6fb7553f9ec"
+        },
+        "bodyTokensEquivalent": false,
+        "current": {
+          "bodyTokensSha256": "c06fa6af80ca58b3d98f328be01eedfc0e15363e78ae2c47f1db8e4ffe493526",
+          "headerSha256": "168c1a1c9d3ac6e324f90ad27d8554f95159625b2a4c24d49820a99fe480b676",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "4c42eadf14b8bfea1c4dbab0d0b2ac5a48a5ea461e3ea679d635633e4dacfbaf"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": false,
+        "function": "private.curriculum_transition_finalize()"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "8a661bfd04fda80d153cd3a986c88a6f42fedb8b2d1fb356de7eb1931e3ce952",
+          "headerSha256": "feddfadb8ef303e81ffd44b738a59340ae431ea0d24c54f76eeefb36f941edcb",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "00680722558eb64a8ff975b847fb60bf576373c8fc0f9b0cdf35ed56f33adb71"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "8a661bfd04fda80d153cd3a986c88a6f42fedb8b2d1fb356de7eb1931e3ce952",
+          "headerSha256": "feddfadb8ef303e81ffd44b738a59340ae431ea0d24c54f76eeefb36f941edcb",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "00680722558eb64a8ff975b847fb60bf576373c8fc0f9b0cdf35ed56f33adb71"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": true,
+        "function": "public.service_curriculum_transition(uuid,uuid,text,text,jsonb)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "b2c84d52d4882797bd2ad5f4b977f53be3feb28510f14aa876e5328d02f73a50",
+          "headerSha256": "760036c28f4f576bc386748dc6e55e639ad7c005e5e39f714a108f928d5b41fc",
+          "language": "sql",
+          "normalizedDefinitionSha256": "0df93dc6d7fe616c1cb2946f955da826d852555622051392badd99405e57d3d6"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "b2c84d52d4882797bd2ad5f4b977f53be3feb28510f14aa876e5328d02f73a50",
+          "headerSha256": "760036c28f4f576bc386748dc6e55e639ad7c005e5e39f714a108f928d5b41fc",
+          "language": "sql",
+          "normalizedDefinitionSha256": "0df93dc6d7fe616c1cb2946f955da826d852555622051392badd99405e57d3d6"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalent": true,
+        "function": "public.service_curriculum_transition_privacy_counts(uuid)"
+      }
+    ],
+    "kind": "apply-duration-exact-source-equivalence-audit",
+    "method": {
+      "bodyLexer": "pglast.scan over UTF-8 byte offsets",
+      "ignored": "Only source locations, statement lengths, whitespace and SQL_COMMENT/C_COMMENT outside literals. Function declarations/security/SET/arguments and literal content remain exact.",
+      "meaning": "Normalized source equality supports reuse of unchanged definitions; state algorithm correctness requires separate exact-output and mutation/finalizer qualification.",
+      "parser": "pglast PostgreSQL AST parse_sql_json",
+      "version": 170007
+    },
+    "nonFunctionStatementCount": 17,
+    "nonFunctionStatementKinds": [
+      "GrantStmt",
+      "GrantStmt",
+      "GrantStmt",
+      "CreateStmt",
+      "CreateStmt",
+      "IndexStmt",
+      "CreateStmt",
+      "AlterTableStmt",
+      "AlterTableStmt",
+      "AlterTableStmt",
+      "GrantStmt",
+      "CreateTrigStmt",
+      "CreateTrigStmt",
+      "CreateTrigStmt",
+      "CreateTrigStmt",
+      "GrantStmt",
+      "GrantStmt"
+    ],
+    "nonFunctionStatementsSha256": "368992ff6ad6b91111dbf9a438f1cb96e67307d4428cf865589081745953b8e4",
+    "originalAndCurrentComponentsMatchGenerated": true,
+    "profiledVariantMatchesCurrentStateDefinition": true,
+    "profiledVariantSha256": "b0656ef65f60a81379f81c1c64ef13d441f1f9b0dbb2e6882ccb7967b44765ab",
+    "recordedAt": "2026-12-10T17:25:57.425284+00:00",
+    "schemaVersion": 1,
+    "sourceChanges": [
+      {
+        "beforeSha256": "06ffda410cff186215f0fa3be9d0e2d860810a81ef542118c2a74fa5e67fa071",
+        "currentSha256": "9890ffd32caaf8368a5cc7e11452162b255ce2fb641fb6fdd7ae62e2f6bf00fe",
+        "path": "supabase/proposals/curriculum-transition/state.sql"
+      },
+      {
+        "beforeSha256": "f49ebc78b8b1e5fc369ce0eb515c9713548376782d6fcb867cc2610270d93bd1",
+        "currentSha256": "aea47cd5555c717923fda34921f2c733aa33fc865dafb618e446d3e684a54cd4",
+        "path": "supabase/proposals/curriculum-transition/transition.sql"
+      },
+      {
+        "beforeSha256": "c4fd587e9fe22c2d0cbf91dcf89b437ff330085b2311ef73de80f03a5f2be45e",
+        "currentSha256": "2cfdebce0f30e7e9237484c72b7b86dbc93212c16f92a69c9898cf45606bfa5d",
+        "path": "supabase/proposals/curriculum-transition/transition.template.sql"
+      }
+    ],
+    "sourceFiles": {
+      "supabase/proposals/curriculum-transition/observe.sql": "971925c029bd46358a059a1037964ba0905d11abce0b210cd1b4edbef1932c52",
+      "supabase/proposals/curriculum-transition/preview.sql": "a4374955e58183707986276b0389a7d7e1017ed090473440f3d588b4079334ea",
+      "supabase/proposals/curriculum-transition/state.sql": "9890ffd32caaf8368a5cc7e11452162b255ce2fb641fb6fdd7ae62e2f6bf00fe",
+      "supabase/proposals/curriculum-transition/transition.template.sql": "2cfdebce0f30e7e9237484c72b7b86dbc93212c16f92a69c9898cf45606bfa5d"
+    },
+    "statementCounts": {
+      "before": 35,
+      "current": 35
+    },
+    "unchangedDefinitions": [
+      "private.curriculum_transition_lock_closure()",
+      "private.curriculum_transition_context_active(uuid)",
+      "private.curriculum_transition_session_in_scope(jsonb,uuid)",
+      "private.curriculum_transition_attempt_in_scope(jsonb,uuid)",
+      "private.curriculum_transition_source_valid(uuid,uuid,uuid,uuid,uuid,uuid,text)",
+      "private.curriculum_transition_observe(jsonb)",
+      "private.curriculum_transition_preview_state(jsonb,jsonb)",
+      "private.guard_curriculum_transition_receipt()",
+      "private.guard_curriculum_transition_status()",
+      "private.curriculum_transition_assert_actor(uuid,uuid,text)",
+      "private.curriculum_transition_assert_preview_actor(uuid,uuid,text)",
+      "private.curriculum_transition_normalize(text,jsonb)",
+      "private.curriculum_transition_receipt_json(private.curriculum_transition_receipts)",
+      "private.curriculum_transition_try_learners(jsonb)",
+      "public.service_curriculum_transition(uuid,uuid,text,text,jsonb)",
+      "public.service_curriculum_transition_privacy_counts(uuid)"
+    ]
+  },
+  "sourceHashes": {
+    "README.md": "5b82f4dc84cc9f1c995313ecd3831622ca8172cff29d1e511f18ac62e75a06e1",
+    "docs/api-contract.md": "fd4f96d698aa8a1400d34c251b10cc9fffd31673792e6ac6d706957d6b7aa9ad",
+    "docs/backend-deployment-plan.md": "bb94d9b0fbd762551a953bc856504de2db818ff5f623fb9b969695179be73364",
+    "docs/backlog.md": "09d38fb4192c2025ed93aa770b877d7124b7a6116b85df2d07f0ea8dd61b23ab",
+    "docs/project-status.md": "6ffbf6e987249f3a6d9a2aef70644b87491c6ed67ddf59bf49fdeceff31f381f",
+    "docs/sprint-18-apply-fence-duration-20261210.md": "a1d3053c827ff4e53d0b8d8760f411573fa768cd3417e64fd0e20db052b72b3c",
+    "docs/sprint-roadmap.md": "46bc76c085239f9a588231cb3af8f22edbf9ddd5206ffa743c0b4cc3b315b195",
+    "scripts/build-curriculum-transition.py": "bd2a608856f26c08a6a6a636fae207100c0cce2b374ccefbfa33a1d714331dab",
+    "supabase/proposals/curriculum-transition/observe.sql": "971925c029bd46358a059a1037964ba0905d11abce0b210cd1b4edbef1932c52",
+    "supabase/proposals/curriculum-transition/preview.sql": "a4374955e58183707986276b0389a7d7e1017ed090473440f3d588b4079334ea",
+    "supabase/proposals/curriculum-transition/state.sql": "9890ffd32caaf8368a5cc7e11452162b255ce2fb641fb6fdd7ae62e2f6bf00fe",
+    "supabase/proposals/curriculum-transition/transition.sql": "aea47cd5555c717923fda34921f2c733aa33fc865dafb618e446d3e684a54cd4",
+    "supabase/proposals/curriculum-transition/transition.template.sql": "2cfdebce0f30e7e9237484c72b7b86dbc93212c16f92a69c9898cf45606bfa5d",
+    "tests/curriculum-transition-apply-integration.py": "89f67bdfecc520cb19d83f31bb2ab8558925a8e5e72a1bed41073d2f6410125f",
+    "tests/fixtures/curriculum-transition-scoped-preview-v1.sql": "f49ebc78b8b1e5fc369ce0eb515c9713548376782d6fcb867cc2610270d93bd1"
+  },
+  "sourcePushCommitMergeDeploymentOrSettingsChange": false,
+  "unpublished": true
+}

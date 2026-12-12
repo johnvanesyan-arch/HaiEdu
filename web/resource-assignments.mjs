@@ -1,3 +1,6 @@
+import {uiText} from './interface-locale.mjs';
+import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
+import {ownErrorLabel} from './interface-errors.hy.mjs';
 import {invokeRateAware,rateLimitMessage,isRateBudgetRefusal} from './rate-budget-feedback.mjs';
 import {isSafeHttpsUrl} from './text-safety.mjs';
 import {studentAssignmentCard,previewExplanation,materialAssignmentExplanation} from './resource-learner-view.mjs';
@@ -5,25 +8,25 @@ import {escapeHtml as esc} from './learning-navigation.mjs';
 import {studentIcon} from './student-visuals.mjs';
 import {teacherDate,teacherDateTime} from './teacher-dates.mjs';
 const errors={
- assignment_forbidden:'Այս դասարանի հասանելիությունն ավարտվել է։ Թարմացրեք էջը։',
- assignment_unavailable:'Առաջադրանքը կամ նյութն այլևս հասանելի չէ։ Թարմացրեք ցանկը։',
+ assignment_forbidden:uiText("learn.workspace.resource-assignments._top_.548",undefined,learnerWorkspaceTextHy),
+ assignment_unavailable:uiText("learn.workspace.resource-assignments._top_.549",undefined,learnerWorkspaceTextHy),
  assignment_preview_stale:'Նյութը կամ աշակերտների ցանկը փոխվել է։ Ստուգեք թարմացված նախադիտումը։',
  assignment_conflict:'Գործողության տվյալները փոխվել են։ Ստուգեք ուղարկված առաջադրանքները։',
  assignment_recipients_invalid:'Ընտրեք այս դասարանի առնվազն մեկ ակտիվ աշակերտի։',
  assignment_recipient_limit:'Մեկ առաջադրանքը կարող է ունենալ մինչև 500 ստացող։',
  assignment_reason_required:'Նշեք չեղարկման պատճառը։',
- assignment_request_invalid:'Ստուգեք առաջադրանքի տվյալները։',
- assignment_storage_unavailable:'Ֆայլը հիմա հասանելի չէ։ Փորձեք նորից։',
- assignment_file_invalid:'Ֆայլը ստուգել չհաջողվեց։ Դիմեք ուսուցչին։',
+ assignment_request_invalid:uiText("learn.workspace.resource-assignments._top_.673",undefined,learnerWorkspaceTextHy),
+ assignment_storage_unavailable:uiText("learn.workspace.resource-assignments._top_.550",undefined,learnerWorkspaceTextHy),
+ assignment_file_invalid:uiText("learn.workspace.resource-assignments._top_.551",undefined,learnerWorkspaceTextHy),
 };
-const errorText=e=>rateLimitMessage(e)||errors[e.message]||'Կապը խափանվել է։ Փորձեք նորից։';
+const errorText=e=>rateLimitMessage(e)||ownErrorLabel(errors,e.message)||uiText("learn.workspace.resource-assignments.errorText.552",undefined,learnerWorkspaceTextHy);
 const scopeText=c=>[c.subjectNameHy??c.subjectName,c.gradeLabelHy,c.unitTitleHy??c.unitTitle,c.className,c.schoolName,c.academicYearLabel].filter(Boolean).join(' · ');
 const exactContext=c=>Object.fromEntries(['assignmentId','enrollmentId','curriculumReleaseId','unitId'].filter(k=>c?.[k]).map(k=>[k,c[k]]));
 function lifetime(root,client,{actorId=null,isCurrent=()=>true}={}){
  let disposed=false,invalidated=false,epoch=0,actor=actorId,events=0;
  const urls=new Set();
  const valid=e=>!disposed&&!invalidated&&epoch===e&&root.isConnected&&isCurrent();
- const invalidate=()=>{invalidated=true;epoch++;root.removeAttribute('aria-busy');root.innerHTML='<p role="status">Հաշիվը փոխվել է։ Թարմացրեք էջը։</p>';for(const url of urls)URL.revokeObjectURL(url);urls.clear();};
+ const invalidate=()=>{invalidated=true;epoch++;root.removeAttribute('aria-busy');root.innerHTML=`<p role="status">${uiText("learn.workspace.resource-assignments.lifetime.invalidate.553",undefined,learnerWorkspaceTextHy)}</p>`;for(const url of urls)URL.revokeObjectURL(url);urls.clear();};
  const subscription=client.auth.onAuthStateChange((event,s)=>{
   if(disposed||!isCurrent())return;
   events++;const next=s?.user?.id??null;
@@ -44,13 +47,13 @@ function lifetime(root,client,{actorId=null,isCurrent=()=>true}={}){
   const data=await invoke('open',{id:assignment.id},assignment.context);
   if(data instanceof Blob){
    const url=URL.createObjectURL(data);urls.add(url);const a=document.createElement('a');a.href=url;a.download='haiedu-assignment-'+assignment.id+'.pdf';a.click();
-   setTimeout(()=>{URL.revokeObjectURL(url);urls.delete(url);},1000);message('PDF-ը պատրաստ է ներբեռնման։');return;
+   setTimeout(()=>{URL.revokeObjectURL(url);urls.delete(url);},1000);message(uiText("learn.workspace.resource-assignments.lifetime.open.554",undefined,learnerWorkspaceTextHy));return;
   }
   if(!isSafeHttpsUrl(data.url))throw Error('assignment_unavailable');const u=new URL(data.url);
   root.querySelectorAll('dialog').forEach(d=>d.remove());
   const dialog=document.createElement('dialog');dialog.className='assignment-dialog';
   const scope=scopeText(assignment),title=assignment.material?.definition?.title;
-  dialog.innerHTML='<h3 tabindex="-1" autofocus>Արտաքին նյութ</h3>'+(title?'<p data-assignment-dialog-title><strong>'+esc(title)+'</strong></p>':'')+(scope?'<p class="assignment-context" data-assignment-dialog-context>'+esc(scope)+'</p>':'')+(assignment.teacherName?'<p class="assignment-meta" data-assignment-dialog-teacher>'+esc(assignment.teacherName)+'</p>':'')+'<p data-assignment-dialog-explanation>'+esc(materialAssignmentExplanation)+'</p><p>Կբացվի նոր ներդիրում՝ <strong>'+esc(u.hostname)+'</strong></p><a class="button-link" target="_blank" rel="noopener noreferrer" href="'+esc(u.href)+'">Բացել նյութը</a><button type="button" data-assignment-dialog-close>Փակել</button>';
+  dialog.innerHTML=`<h3 tabindex="-1" autofocus>${uiText("learn.workspace.resource-assignments.lifetime.open.555",undefined,learnerWorkspaceTextHy)}</h3>`+(title?'<p data-assignment-dialog-title><strong>'+esc(title)+'</strong></p>':'')+(scope?'<p class="assignment-context" data-assignment-dialog-context>'+esc(scope)+'</p>':'')+(assignment.teacherName?'<p class="assignment-meta" data-assignment-dialog-teacher>'+esc(assignment.teacherName)+'</p>':'')+'<p data-assignment-dialog-explanation>'+esc(materialAssignmentExplanation)+`</p><p>${uiText("learn.workspace.resource-assignments.lifetime.open.556",undefined,learnerWorkspaceTextHy)}<strong>`+esc(u.hostname)+'</strong></p><a class="button-link" target="_blank" rel="noopener noreferrer" href="'+esc(u.href)+`">${uiText("learn.workspace.resource-assignments.lifetime.open.557",undefined,learnerWorkspaceTextHy)}</a><button type="button" data-assignment-dialog-close>${uiText("learn.workspace.resource-assignments.lifetime.open.558",undefined,learnerWorkspaceTextHy)}</button>`;
   dialog.querySelector('button').addEventListener('click',()=>dialog.remove());root.append(dialog);dialog.showModal();
  }
  return {ready,invoke,open,current:()=>valid(epoch),dispose(){disposed=true;epoch++;subscription.data.subscription.unsubscribe();for(const u of urls)URL.revokeObjectURL(u);urls.clear();root.querySelectorAll('dialog').forEach(d=>d.remove());root.removeAttribute('aria-busy');root.replaceChildren();}};
@@ -67,19 +70,19 @@ export function createStudentMaterialOpener(root,client){
 export function mountStudentResourceAssignments({root,client,hubRefresh=false,onRender=()=>{}}){
  const life=lifetime(root,client);let generation=0,busy=false,rows=[],offset=0,state='current';
  root.classList.add('resource-assignment-workspace');
- root.innerHTML='<section aria-labelledby="assignedMaterialsTitle"><div class="assignment-heading"><div><h3 id="assignedMaterialsTitle">Նյութերով առաջադրանքներ</h3></div>'+(hubRefresh?'':'<button type="button" class="ghost" data-assignment-refresh>Թարմացնել</button>')+'</div><p data-assignment-message role="status" aria-live="polite"></p><div data-assignment-list data-work-list></div><button type="button" class="ghost" data-assignment-more hidden>Բեռնել ավելին</button><details data-assignment-history><summary>Չեղարկված առաջադրանքների պատմություն</summary><p>Բացելու դեպքում ցանկում կտեսնեք չեղարկված առաջադրանքները։</p></details></section>';
+ root.innerHTML=`<section aria-labelledby="assignedMaterialsTitle"><div class="assignment-heading"><div><h3 id="assignedMaterialsTitle">${uiText("learn.workspace.resource-assignments.mountStudentResourceAssignments.559",undefined,learnerWorkspaceTextHy)}</h3></div>`+(hubRefresh?'':`<button type="button" class="ghost" data-assignment-refresh>${uiText("learn.workspace.resource-assignments.mountStudentResourceAssignments.560",undefined,learnerWorkspaceTextHy)}</button>`)+`</div><p data-assignment-message role="status" aria-live="polite"></p><div data-assignment-list data-work-list></div><button type="button" class="ghost" data-assignment-more hidden>${uiText("learn.workspace.resource-assignments.mountStudentResourceAssignments.561",undefined,learnerWorkspaceTextHy)}</button><details data-assignment-history><summary>${uiText("learn.workspace.resource-assignments.mountStudentResourceAssignments.562",undefined,learnerWorkspaceTextHy)}</summary><p>${uiText("learn.workspace.resource-assignments.mountStudentResourceAssignments.563",undefined,learnerWorkspaceTextHy)}</p></details></section>`;
  const $=q=>root.querySelector(q);
  const message=(t,bad=false)=>{const m=$('[data-assignment-message]');if(m){m.textContent=t;m.classList.toggle('bad',bad);}};
  async function load(more=false){
   const token=++generation;if(!more){rows=[];offset=0;}
-  busy=true;root.setAttribute('aria-busy','true');message('Առաջադրանքները բեռնվում են…');
+  busy=true;root.setAttribute('aria-busy','true');message(uiText("learn.workspace.resource-assignments.mountStudentResourceAssignments.load.564",undefined,learnerWorkspaceTextHy));
   try{
    const data=await life.invoke('inbox',{offset,state});
    if(!life.current()||token!==generation)return;
    rows=more?[...rows,...data.assignments]:data.assignments;offset=data.nextOffset;
-   $('[data-assignment-list]').innerHTML=rows.map(a=>assignmentCard(a,false,state!=='history')).join('')||'<div class="assignment-empty"><p>'+(state==='history'?'Չեղարկված առաջադրանք չկա։':'Ուսուցիչը դեռ առաջադրանք չի ուղարկել։ Երբ ուղարկի, այն կհայտնվի այստեղ։')+'</p></div>';
+   $('[data-assignment-list]').innerHTML=rows.map(a=>assignmentCard(a,false,state!=='history')).join('')||'<div class="assignment-empty"><p>'+(state==='history'?uiText("learn.workspace.resource-assignments.mountStudentResourceAssignments.load.565",undefined,learnerWorkspaceTextHy):uiText("learn.workspace.resource-assignments.mountStudentResourceAssignments.load.566",undefined,learnerWorkspaceTextHy))+'</p></div>';
    $('[data-assignment-more]').hidden=!data.hasMore;message('');onRender({hasMore:data.hasMore,partial:state==='history'});
-  }catch(e){if(life.current()&&token===generation&&e.message!=='assignment_stale'){message((rateLimitMessage(e) ?? (errorText(e))),true);if(!more)$('[data-assignment-list]').innerHTML='<button type="button" class="ghost" data-assignment-refresh>Փորձել նորից</button>';onRender({partial:true});}}
+  }catch(e){if(life.current()&&token===generation&&e.message!=='assignment_stale'){message((rateLimitMessage(e) ?? (errorText(e))),true);if(!more)$('[data-assignment-list]').innerHTML=`<button type="button" class="ghost" data-assignment-refresh>${uiText("learn.workspace.resource-assignments.mountStudentResourceAssignments.load.567",undefined,learnerWorkspaceTextHy)}</button>`;onRender({partial:true});}}
   finally{if(life.current()&&token===generation){busy=false;root.removeAttribute('aria-busy');}}
  }
  const click=e=>{
@@ -91,7 +94,7 @@ export function mountStudentResourceAssignments({root,client,hubRefresh=false,on
  };
  const toggle=e=>{if(e.target.matches('[data-assignment-history]')){state=e.target.open?'history':'current';void load();}};
  root.addEventListener('click',click);root.addEventListener('toggle',toggle,true);
- life.ready.then(ok=>{if(ok&&life.current())void load();else if(life.current())message('Մուտք գործեք առաջադրանքները տեսնելու համար։');}).catch(()=>message('Մուտքը ստուգել չհաջողվեց։ Թարմացրեք էջը։',true));
+ life.ready.then(ok=>{if(ok&&life.current())void load();else if(life.current())message(uiText("learn.workspace.resource-assignments.mountStudentResourceAssignments.568",undefined,learnerWorkspaceTextHy));}).catch(()=>message(uiText("learn.workspace.resource-assignments.mountStudentResourceAssignments.569",undefined,learnerWorkspaceTextHy),true));
  return {refresh(){if(!busy&&life.current())void load();},dispose(){generation++;root.removeEventListener('click',click);root.removeEventListener('toggle',toggle,true);life.dispose();}};
 }
 export function mountTeacherResourceAssignments({root,client,context,materialId=null,initialAssignmentId=null,actorId=null,isCurrent=()=>true,onClose=()=>{}}){
@@ -177,7 +180,7 @@ export function mountTeacherResourceAssignments({root,client,context,materialId=
   }catch(e){
    if(e.message==='assignment_stale'||!life.current())return;
    if(['assignment_preview_stale','assignment_recipients_invalid'].includes(e.message)){pending=null;preview=null;selected.clear();previewNotice=errorText(e);message((rateLimitMessage(e) ?? (previewNotice)),true);}
-   else if(errors[e.message]||isRateBudgetRefusal(e)){pending=null;message((rateLimitMessage(e) ?? (errorText(e))),true);}
+   else if(ownErrorLabel(errors,e.message)!==undefined||isRateBudgetRefusal(e)){pending=null;message((rateLimitMessage(e) ?? (errorText(e))),true);}
    else message((rateLimitMessage(e) ?? ('Ուղարկման հաստատումը չի ստացվել։ Կրկնեք նույն ուղարկումը՝ կրկնօրինակ չստեղծելու համար։')),true);
   }finally{
    if(life.current()){busy=false;lockControls();if(!preview&&!pending)void loadPreview(false,true);}
@@ -200,7 +203,7 @@ export function mountTeacherResourceAssignments({root,client,context,materialId=
   if(!pendingCancel){const reason=$('[data-assignment-cancel-reason]')?.value.trim();if(!reason){message(errors.assignment_reason_required,true);$('[data-assignment-cancel-reason]')?.focus();return;}pendingCancel={id:currentReceipt.id,revision:currentReceipt.revision,reason};}
   busy=true;lockControls();message('Չեղարկման հաստատումը բեռնվում է…');
   try{const data=await life.invoke('cancel',pendingCancel,ctx);if(life.current()){drawReceipt(data);pendingCancel=null;message('Առաջադրանքը չեղարկված է։ Հրապարակված նյութի հասանելիությունը չի փոխվել։');}}
-  catch(e){if(life.current()&&e.message!=='assignment_stale'){if(errors[e.message]||isRateBudgetRefusal(e)){pendingCancel=null;message(errorText(e),true);}else{message('Չեղարկման հաստատումը չի ստացվել։ Կրկնեք նույն գործողությունը։',true);if(!$('[data-assignment-retry-cancel]'))$('[data-assignment-body]').insertAdjacentHTML('beforeend','<button type="button" data-assignment-retry-cancel>Կրկնել նույն գործողությունը</button>');}}}
+  catch(e){if(life.current()&&e.message!=='assignment_stale'){if(ownErrorLabel(errors,e.message)!==undefined||isRateBudgetRefusal(e)){pendingCancel=null;message(errorText(e),true);}else{message('Չեղարկման հաստատումը չի ստացվել։ Կրկնեք նույն գործողությունը։',true);if(!$('[data-assignment-retry-cancel]'))$('[data-assignment-body]').insertAdjacentHTML('beforeend','<button type="button" data-assignment-retry-cancel>Կրկնել նույն գործողությունը</button>');}}}
   finally{busy=false;if(life.current())lockControls();}
  }
  const click=e=>{

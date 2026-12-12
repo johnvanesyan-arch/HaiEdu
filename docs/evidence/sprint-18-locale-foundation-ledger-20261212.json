@@ -1,0 +1,705 @@
+{
+  "schemaVersion": 1,
+  "kind": "sprint-18-armenian-interface-foundation-ledger",
+  "recordDate": "2026-12-12",
+  "head": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "roadmapScope": [
+    "docs/sprint-roadmap.md: Sprint 18 centralized localization requirement",
+    "docs/academic-year-rollover-localization-policy.md: sections 14.1-14.4"
+  ],
+  "scope": "Centralized technical foundation for 30 authored static HTML pages and six common browser consumers; preserve existing Armenian wording and authored/data boundaries.",
+  "catalogue": {
+    "keys": 1215,
+    "runtime": 154,
+    "static": 1061,
+    "existingErrorKeysReused": 14,
+    "newArmenianProse": false,
+    "humanTerminologyApproval": false
+  },
+  "inventory": {
+    "authoredHtmlPages": 30,
+    "htmlReferences": 1233,
+    "explicitExceptions": 124,
+    "boundedHtmlCandidates": 1357,
+    "orderedMixedContentElements": 7,
+    "governedJavascriptModules": 6,
+    "javascriptCalls": 268,
+    "legacyRoleIdentityLabels": 16,
+    "wholePlatformTranslationCoverage": false
+  },
+  "confirmedChanges": [
+    "Remove body-wide terminology/friendly-error rewriting; preserve authored content and parameter data.",
+    "Centralize reused static/shared Armenian interface copy with exact explicit keys.",
+    "Two app literals preserve exact prior displayed wording.",
+    "Three dashboard diagnostic sinks use existing safe Armenian fallbacks and retain rate wait.",
+    "Home partial release-number DTOs preserve old nullish/number/string output.",
+    "Compiler rejects unsupported unterminated entities and stray visible root text.",
+    "Gate pins keys, fallback equality, bounded inventory, reviewed exemptions and parameter names."
+  ],
+  "node": {
+    "command": "node --test --test-concurrency=4 tests/*.test.mjs",
+    "firstFullRun": {
+      "path": "/workspace/work/sprint-18/locale-foundation/client/root-node-final.log",
+      "sha256": "760f13fb129e6ea73b5ec168155a9d5f966e41b888c45ea9a777d738ae4dfcdf",
+      "tests": 2245,
+      "pass": 2241,
+      "fail": 4,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "obsoleteAssertionsCorrectedOnly": [
+      "tests/content-revision-draft-misconception.test.mjs",
+      "tests/master-admin-operations.test.mjs",
+      "tests/sprint-15a-remediation-authoring.test.mjs",
+      "tests/teacher-workspace-navigation.test.mjs"
+    ],
+    "affectedWholeFileReruns": [
+      {
+        "path": "/workspace/work/sprint-18/locale-foundation/client/root-obsolete-assertions-rerun.log",
+        "sha256": "99378a6ee053f4712b1c3d1c06fb1af8d3fe6491dd1a18ef027b0891c120c44e",
+        "tests": 14,
+        "pass": 14,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      {
+        "path": "/workspace/work/sprint-18/locale-foundation/client/root-authoring-assertion-rerun.log",
+        "sha256": "3880b91e8830f99d861bc25419ec38e9dbc8a2ef5f7c9aa607bdf6c3f731d978",
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      {
+        "path": "/workspace/work/sprint-18/locale-foundation/client/root-classroom-assertion-rerun.log",
+        "sha256": "5deb5f7cb70a1ef9948b7f2e7106f979d02027d934630c17738a3012540a26ab",
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    ],
+    "rerunCountIsNotAdditionalUniqueTests": true,
+    "freshFullSuitePassClaimed": false,
+    "coreBuild": "existing exact core sources/build reused; current type/core parity checks passed"
+  },
+  "compiledBrowser": {
+    "path": "/workspace/work/sprint-18/locale-foundation/client/root-compiled-final.log",
+    "sha256": "b7db521004b4a1231a90c054acee0a2ba30c15be1ed47a49e403f3613869980f",
+    "tests": 36,
+    "pass": 36,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "sharedWorkspaceRecovery": {
+    "path": "/workspace/work/sprint-18/locale-foundation/client/root-native-fixtures.log",
+    "sha256": "339a61e97c1a5fb98fc02b2c6dae82ae2e01551d30d4a21f58ecba1b5236cec3",
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "checks": {
+    "client/check-error-copy.log": {
+      "sha256": "f3e3bf8263daf629669c54b5f47647af67f4311759cf22a70f5874127448cb70",
+      "exitCode": 0
+    },
+    "client/check-font.log": {
+      "sha256": "8a8157fc81e53df27c014603acdcb0289575d985a564d82195caca83b81f3ed9",
+      "exitCode": 0
+    },
+    "client/check-diff.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    },
+    "client/check-core-parity.log": {
+      "sha256": "52926790104b75ec6e81c8ce0258eb9dd5c5104c928273e53e886ca1e6b6fecb",
+      "exitCode": 0
+    },
+    "client/check-favicon.log": {
+      "sha256": "ef3d3e1583c897a5c003c9c693d0c1a21a785b456cfd0566d1f330e0f0d9bae4",
+      "exitCode": 0
+    },
+    "client/check-locale.log": {
+      "sha256": "539cd73b660b4b7bbfb670c68605f0de5bfba97313d373bb095c82d8fc72ed67",
+      "exitCode": 0
+    },
+    "client/check-browser-sdk.log": {
+      "sha256": "f903edd508068c181685b8ce118bc8a40d493e30b9bd030b2c7bafb8ea2e685b",
+      "exitCode": 0
+    },
+    "client/check-teacher-bundle.log": {
+      "sha256": "08693a07f765209a79b8f7830329ded448d3f8685d4b3d0089467638126f39f2",
+      "exitCode": 0
+    },
+    "client/check-web-assets.log": {
+      "sha256": "00ce8bca13a159fee51c2f5a536583aa400d1fdb2ae77f7d7cac6bd2ff0ff2f0",
+      "exitCode": 0
+    },
+    "client/check-typecheck.log": {
+      "sha256": "02492af91c11d59cb52bb7e31325c97a3d3521297fa4c794979152e4204f8a27",
+      "exitCode": 0
+    },
+    "client/check-syntax.log": {
+      "sha256": "fdc031d5a340261e68091aab69d048537dc6ba94b7b6d3de926196c29bdddfcc",
+      "exitCode": 0
+    },
+    "client/qa-routing-final-v2.log": {
+      "sha256": "eaf25d5c3043c7c7c607b421d208e5dbc12d91c5b2ebf049f95782ca899aab5b",
+      "exitCode": 0
+    }
+  },
+  "build": {
+    "buildId": "ab20485d421002b1a5ef6b50a5bcd940775e9098e9b3fca8454b1b4aca04875d",
+    "pages": 30,
+    "assets": 144,
+    "inputs": 273
+  },
+  "allBuildInputsExact": 273,
+  "priorArchiveExact": {
+    "assets": 1207,
+    "releases": 77
+  },
+  "baseline": {
+    "paths": 4375,
+    "byteExactBeforeSummaryInsertions": 4298,
+    "declaredChangedPaths": 77,
+    "deletedPaths": 0,
+    "byteExactAfterSummaryInsertions": 4292,
+    "insertionOnlySummaryFiles": 6,
+    "beforeSha256": "b4f51f6405c66f5b337064eaae16c7fc2d1a18174c52cd54c48feb8c1c6b4fe3",
+    "declaredDeltas": {
+      ".github/workflows/chapter-ii-pilot-read-acceptance.yml": {
+        "before": "88607fa8ed3463b274475b31791e9eaa9cc987de3f3851e6c068cc71bab9d012",
+        "after": "0ee6ea68d3ef9774aa4f4d81e490b7bcebdd030e9df55fcd0861e77d6ad419df"
+      },
+      ".github/workflows/chapter-iii-pilot-read-acceptance.yml": {
+        "before": "3881010f7884f659ea1168a341a7f0651998e3d9d29686ee575b71f8982781a7",
+        "after": "fb4e5e45c2d05e2949d307445f6bbf11145d8f7aadb8b7eeafcb6ec812a84d1b"
+      },
+      ".github/workflows/chapter-iv-pilot-read-acceptance.yml": {
+        "before": "fec8db5dd09caa2b9fe2ed0dc747b040ec6b1b063c3201aa2f8cf5ae4e82f1bb",
+        "after": "a92f75c27bcfd16a66d4a2197437764c11dc7de04c3f3f03139e2c28d0d3e6bc"
+      },
+      ".github/workflows/chapter-v-pilot-read-acceptance.yml": {
+        "before": "40085de4d8a183603c62dc24cb1eaf834cb53a3ceea62c77e09fbea4e8e1142f",
+        "after": "5cc2237c726c902b024bb6358d00a98bc42eb74d89e16df7df0ade6b53d25335"
+      },
+      ".github/workflows/chapter-vi-pilot-read-acceptance.yml": {
+        "before": "a4d54ebc331e424172a5828e970c47124f415ebafcd67aa70d969f960c864425",
+        "after": "69f29797a6688543a8c716260a0c7bb1ee571e8ee47e5356342ffaf6a25e2b30"
+      },
+      ".github/workflows/ci.yml": {
+        "before": "08e0e41a9d33202eea32e0bdb3ae5175ba5409bbcd0def2203626725c495b207",
+        "after": "a85cc54e1d0034b480451ce54e894d34200bad3fb547b417ae9c66d7f202907c"
+      },
+      ".github/workflows/english-unit1-pilot-read-acceptance.yml": {
+        "before": "0f417be287014130488d0ec798e6f6895f0293083a0d35eed389678461b10f8f",
+        "after": "688f1d3cdb80939e448f22c0e78f4e6fcf651d6dfaf0e6dab01d34ca0ce3b0e6"
+      },
+      ".github/workflows/english-unit2-pilot-read-acceptance.yml": {
+        "before": "22ad4fd20c57487d5000fd8edd14d09ce3ff95930daffc4a9da1b5cc8bcec84b",
+        "after": "6303ccacbef90a40159bc4c9450d742bbfaf82fc8cded2bf369ccb4202761968"
+      },
+      ".github/workflows/english-unit3-pilot-read-acceptance.yml": {
+        "before": "19ceaa65f385d21c0e0b918bcb52c92b891443671bf2d53b872f36f205e08c5f",
+        "after": "b1dba7588f017d6b4f294ad76ac469d65b79d7bd508cfc9959a12f1f8af9574e"
+      },
+      ".github/workflows/mobile-browser-qa.yml": {
+        "before": "bbfe3b484dead3a61fbbc4d5bc17aebb6c8fcd73e1fbb2c127cba32f08216d42",
+        "after": "d02db26eafff993d72dcbede8f2629e63a10354b53b2b1a3ae5110fa7406fe92"
+      },
+      ".github/workflows/resource-assignments-acceptance.yml": {
+        "before": "d020652379427f1ad379115eaf34c027c528e6d72cb9a14b46bf317cbe6d1e8d",
+        "after": "ca09251329388821b71ea4d64ea0a30d081e16b67031e60886cb332e8673ada0"
+      },
+      ".github/workflows/sprint-14-actions-qa.yml": {
+        "before": "31c0871ef5d419ac3a3fa9246d6057ffbf77f18eb22b38094eb5981dc704f547",
+        "after": "04d4aebf77ef4f9968ce2bffe3a886dbed750ad71975217e81efd5be8894ec5c"
+      },
+      ".github/workflows/sprint-14d-analytics-qa.yml": {
+        "before": "d23c74b3ed632a579b6b9c822e2fc2acc7d7cc490ed0b173b412ff022459bf8e",
+        "after": "2745e6f49c0577cde9dbad370efd83e297a17d5bf37472969f06ae8bc2970b46"
+      },
+      ".github/workflows/sprint-15a3-authenticated-qa.yml": {
+        "before": "d1491cd8c1e1ffdc2aa2e1e88c709fd80eebec670c3a7f66bf612243b8aaa317",
+        "after": "26881b39a3ebe88892aff3900eb91e31762319e6dcd39f0fe4d56d147686d41f"
+      },
+      ".github/workflows/teacher-feedback-acceptance.yml": {
+        "before": "6525c55e2501762574d2b3c3dbb37a606579474bed7b7d49e66b6ae9faca3194",
+        "after": "43fca224f35847e46fa5500cda83f32674222339e28e0738db6b7fc88d01dee5"
+      },
+      ".github/workflows/teacher-loading-rollout-acceptance.yml": {
+        "before": "2e6589ecad19471dd243d87ce4ee0972c0760747618940304345e7ef5b3dd564",
+        "after": "422e1011015ac655d99627ee42d0c2d57664f6a7ba4be1869b198c69daae68fe"
+      },
+      ".github/workflows/teacher-performance.yml": {
+        "before": "8c026602920706df9598747efed665c61bba3a11de9c41ceeee38a278fc643b1",
+        "after": "5bcd919a5858df68a4eba1a3b11da288b3f352e36055a16acb67b2bb41864238"
+      },
+      "scripts/build-web-assets.mjs": {
+        "before": "591a2f652284d266ca0671ed432e55451c6dc8b91493824cf101dcc8aa920342",
+        "after": "9e6de8f580366c7dfd828de9ae9e94b676b5babdfdd1061d0cadc9f440671be1"
+      },
+      "tests/browser/answer-response-recovery.browser.test.mjs": {
+        "before": "5c1990c27c9b67a7dcdfe954f95c1296b3f1c6bc68d9013ba2fbc249d98ab0b3",
+        "after": "3ce3dd052019c2d587a803317f5fbc1fd575863d9885c4510174844dcce89a81"
+      },
+      "tests/browser/forest-staff.browser.test.mjs": {
+        "before": "2d6a9a6f46d48c6cc3fb48fa82c34d718928b241a7ec34e14a7f958762be8556",
+        "after": "b5fd9744912c2ae3469c26fece16413b15af648c345eafb806f8c8f44570b95f"
+      },
+      "tests/browser/role-layout.browser.test.mjs": {
+        "before": "818059707a96ed3ca8dd07f86fc0b2d8cc036df974c916d0203df561edf5a8e8",
+        "after": "ece9709817c740e8732d7238922b9755d49322749a77eac95cce290bc87db1ec"
+      },
+      "tests/browser/ux-startup.browser.test.mjs": {
+        "before": "00bec1842ed9b75ca7f90313b9b33c100e592009cd9b42784ea26922e8676a31",
+        "after": "e5ea49a83a59cc91a31898c8b3690020eaeaa8ad5370b7366a031c3e554d7b73"
+      },
+      "tests/browser/workspace-usability.browser.test.mjs": {
+        "before": "87e95e7a29d5159697f9c986808f53fd26d536a0816077c766775db37bad6870",
+        "after": "cd3c6c7d943c115d0b8495e1abd388b735d3326478bd378ccb8d32580916ae57"
+      },
+      "tests/class-join-ux.test.mjs": {
+        "before": "9e868c1837acea299c609e12602cdbeb2f00cf3cd72839af22a4468bf41f5402",
+        "after": "41fc113dc4a562c970f25ae6cbb9eee289c060ad6d61af2b9c2acde227d76bf0"
+      },
+      "tests/content-revision-draft-misconception.test.mjs": {
+        "before": "27e84dba941049469f5e1f4b14902230118b9e535876e5f3dcc9827582cbfbf8",
+        "after": "7a1f6a85573e14d2e3974f9b40eab285879eb38a95b4435a8952f6451672292e"
+      },
+      "tests/content-workspace-architecture.test.mjs": {
+        "before": "e286f1437ee8881d5f527d81bf690da5ba00d9fb9ca609c2ff1ff4eb06aa0e70",
+        "after": "c81bfa9092e378da34dc46005015a5ab9b64dec46236979d176cbeb61e31273e"
+      },
+      "tests/master-admin-operations.test.mjs": {
+        "before": "f8613ca9e582bec8f12ce7370041b008f5413a88a8326f6bb743159c15df827c",
+        "after": "94dcc0a2375a718b88cb9247a0a61e18574afcf68802d1f3d8f54925eb73fb3a"
+      },
+      "tests/role-layout-observer.test.mjs": {
+        "before": "e358e98d84c9d4598cb963be7d59836585d560e7c6f0c63ca7ac2f7b8af014d6",
+        "after": "d03b9bb4b1f375308a045c04e77cf9ef300adeaeac78c9e8a3f9171bedbb0d69"
+      },
+      "tests/security-privacy.test.mjs": {
+        "before": "e509dbf8a3380239c58afe26549d9ce00fe9b6fb0c1f0be5cef7e1e4db704c47",
+        "after": "45105671d006bafc8bbdac73224919fcd2d58b2bd7d93b4975092e0f6c318e23"
+      },
+      "tests/sprint-14c-institutional-join-codes.test.mjs": {
+        "before": "7f59ca64cda5510e72dc2133c7552f615f32cc6b4169287a5846e3fdee86f132",
+        "after": "47a3d18c1708833c0cea6af4dc4273eae90af4f886392712c56681ebbbcc4fef"
+      },
+      "tests/sprint-15a-remediation-authoring.test.mjs": {
+        "before": "5c400ccdab08c4833db6e13f31a9ac20cbbf7653ce3a0da426e652f7e7a6e5bd",
+        "after": "978c5acbfb9a5f6ee97b88e329faa8ac431e257a6dbbdc935272b214069c2d8e"
+      },
+      "tests/student-shell.test.mjs": {
+        "before": "36e2d95fedcd04383e41abce2d5f9b16b78bb181cbaaa4d33a5d6f24207a0bf6",
+        "after": "45dfb97953e68d3a21d95f5fbd8037a44ae8507406d59766ea06920d912808f8"
+      },
+      "tests/teacher-home-session.test.mjs": {
+        "before": "978e161574f4d861b1d8e1a01b370377f5f82750fcf26d01ed3c98cfac3cfe22",
+        "after": "5d343e9d5e1dbaed44047be7b119a66504b16ad8d0a289259f12335325e02b01"
+      },
+      "tests/teacher-ux-role-portal.test.mjs": {
+        "before": "2aebc050927db940a361ee03c1bbaf9353f74acd54e7d392fb2534feeee3a4c2",
+        "after": "c3bb382f520cfa3f3da67a937b2fe7750546c7db0d7dc2f48852e8c665908144"
+      },
+      "tests/teacher-workspace-navigation.test.mjs": {
+        "before": "7a67b757632dbfd641d71255fb15a9fde04fb5ed5df4bf540b333f92420e8eab",
+        "after": "20de9d94f1a0dff64d23207ac9d03c8fde9886840d4a5b58c0ec6547efbd9c80"
+      },
+      "tests/web-build.test.mjs": {
+        "before": "dfb004fe9d6ac97d504ee50255baea24823d6ff7e430080183568481ebf05abe",
+        "after": "d4d81b9b4147701ad7634eae79873bcbc5cb6e516fe09263cc1d04e525e6b684"
+      },
+      "web-build/current.json": {
+        "before": "92b540ab33d5884e5461112f2e003c6c5c1f110ababec36e5eff017c8ea47f50",
+        "after": "065468bfb52f19bc5e246b8204e03e0e0e62b0080f5a889ea832c23d5334b6a9"
+      },
+      "web/account-access.html": {
+        "before": "c4663e4050cb9e980b394d4c97ba91d3660eb1aad6f0e618ecab4d523205da0f",
+        "after": "620d1b4d1100d0e58a16736d430fba8868d461ce10c950c1c56c897e27a06e68"
+      },
+      "web/admin-security.html": {
+        "before": "1751e97054c19caa066593f69b6322edf9b4cf6ddffbfb4008f6689bbd12f8ec",
+        "after": "e127b6c9ac7f054652d5e0c4ff8f72db1fec32c48d89e32ce061984578acc69e"
+      },
+      "web/admin.html": {
+        "before": "bde29f9ef07010b49913acc7d11d61ff2e969f7b4db186810e6ff1f55f95342d",
+        "after": "c7e6e54f9ed53f3d700259c34054893aac79907602ac30eb1e25c9fd8e95d817"
+      },
+      "web/app.js": {
+        "before": "6bcc05169eda8e0e88f34fe3f474e0dbc17ff93ebd3c09873797f2ac1735f174",
+        "after": "5c1c7b16082a76c85a3c17f8a7d81f5d684c5e6311624218d4efa2e362b9d970"
+      },
+      "web/assessment.html": {
+        "before": "b726c3f2539852d011efc972d78f02d6fa7a3daac8d0f24a8eb977404d41ac09",
+        "after": "51871b3ef6b41728933c36f13715bc7d895e66dc110e780bbc1246d0e91cfb1e"
+      },
+      "web/assessment.js": {
+        "before": "e9b492006bade980ef0f53c56e9ee6b7b2d71c2c0855580d90e3a6512e918191",
+        "after": "db77b436ddf76331a0508488a391d6f5cb3b94f4db7f725ebae41227fe2e26bb"
+      },
+      "web/content-bank.html": {
+        "before": "909370ed610b8d88436af0def50f19bd1bfa9f9ebbdb0d2159be343bd13afb09",
+        "after": "3dd750c41db6221644d92e0b7ad598794e2692c972f4e8d09784217a01fd597f"
+      },
+      "web/content-curriculum.html": {
+        "before": "6cce5453fe2a9d522ba0c3c86eb585d102ae104cf7a64960b23f419827c26683",
+        "after": "adab3fa573b2bde2df56732dafbb539b7b64fd4a6fab1037298c6415c5d1843d"
+      },
+      "web/content-evidence.html": {
+        "before": "1ee3c9bc71d93f17ffb573d4a1540cbb5749b82174451f4ff89762c3df1b8b14",
+        "after": "5c2fbe43ccbe0194b128a0a2d953e948d01c70bb5d775e113a0f6f9ca92a467d"
+      },
+      "web/content-guides.html": {
+        "before": "50490485aa12cc450344cb9d5a7b487eff5a17f8d59bec336471babfdbb0f111",
+        "after": "7f29b1a90202344cf9613a468902993408439520c3e19ca836a5c7ce0ee2eea9"
+      },
+      "web/content-item.html": {
+        "before": "fdb9a851aff7754382aa1f08a9a5bbc298a73d082e00328db482c2024523a1fc",
+        "after": "564b22af39efdb01f014f68bb2a96c1f100aed67fbc9bc481ae2fb41ab03afb0"
+      },
+      "web/content-materials.html": {
+        "before": "2f1d19f9e9d60798957f1fc7593df04b88f64ac0aeb9c3ffa2435412e74421d9",
+        "after": "eb1b001240bf6616464810ba9aebf7869c609d0e0c111a9b6825ad116d3976af"
+      },
+      "web/content-misconceptions.html": {
+        "before": "4a74daaf29b4b6f0284e829c8621e2d48a94cd5ad2ec354b6c973659ca375670",
+        "after": "6eddac8b5102a1dcc26ea4da5883d707eaa6b27c91e1ae0c530fdab329ac8133"
+      },
+      "web/content-review.html": {
+        "before": "a7d8ca7594fb415d375a64d55abece91c397502adb330e3de89a675cec1d0682",
+        "after": "889c8d644957ebbb13a3527252ceb71d9a45ef184dc6575eb3a0ab7a7c22ba2c"
+      },
+      "web/content.html": {
+        "before": "c67f96557deb0dc9ef74c5644abb72869adde5819c1c9b3e5e221ec9f375c81f",
+        "after": "58983c5d8c5456bd227cd5f8dd35037ef54722b36a87da96216125a1d2b65332"
+      },
+      "web/course.html": {
+        "before": "0d6f4af80e87eca0b5cf96b93c2da798152a00d7e9a1ae0284e640a0e2552706",
+        "after": "ce490a7a3b9168e2e6ad1ec03b7402ee8bc49227ae8ae05b950b8249cf79b26b"
+      },
+      "web/curriculum-transition.html": {
+        "before": "b68dc840bb8cd9972c6392697936493f32f2f245bcff183c2bb006bea4af6ad0",
+        "after": "518500415939c8c771eda3ad8adb148f77a7c17a2293be26e6489fb74867f004"
+      },
+      "web/diagnostic.html": {
+        "before": "35412a01e531cd817347e1fe981ddcb44bc65b47a57a5fba8ddb1fbd9e8e3410",
+        "after": "09263afbfd2f72a8b7c4d1276a2404a81853ec6f884547af935570256b002c27"
+      },
+      "web/home-class.js": {
+        "before": "857fa302fcd1569836adced0c27aa4ac53749ee58a95b1964e6540a7b01b0fdc",
+        "after": "967e803b4316bc963572c55551988b373a4a73708f0bd9439d473149538dce24"
+      },
+      "web/index.html": {
+        "before": "c2cbb722a81d127929511a44d8598468552ecdb704c7f14a27d4b91fa51cadd1",
+        "after": "471efb86635fbf3b3426d782d640548984289fff2d9f4a32da32ef0348b03c6f"
+      },
+      "web/join.html": {
+        "before": "8f5c0a5dbbafaaf7225c385b19e3501eb716075081b26747ce5e8831c40d3e47",
+        "after": "2f4c6d9e1ea902a216a20d5bad4236e8c73b0d572974751e82282e70058a984d"
+      },
+      "web/mastery.html": {
+        "before": "3860658bef195905f07e02c971cc037d43b6206b16ef60b589d61b8bad58a698",
+        "after": "be5e22c95c4a225cc67305d9c2b79b7e1b3ddee44577ca61825d13650ef237ce"
+      },
+      "web/materials.html": {
+        "before": "e82bf52eb200bba5e434109e83fac03e28bb08519ec2da4fb3078e527e9bb81d",
+        "after": "d30c6f21581bc3c1bb2b3e0bf74d9459c96a2efd1bc820e21e73330adbe89ca4"
+      },
+      "web/multi-subject-home.js": {
+        "before": "57d65795aa5957bf748b8fa7b85f0b731f6927ee858b57249cfc763378438b8e",
+        "after": "ff40241ea2a96d5da4d356e8d9b4fa813c04b36e0097775ac5e9cf8c0b9b296f"
+      },
+      "web/physics-7.html": {
+        "before": "d480fb43d31015f4395a85afd0d2ddc7a82989b529af37d9b0300301c4313987",
+        "after": "072975ccef7ab300db80c478bf672ec7d386fa990be6c05cbf3712fbd20e9409"
+      },
+      "web/physics-7.js": {
+        "before": "1050e4eaef4b1554a23b605a4cccf730ecff9361377c2d9e7ef87f7d17cd50bd",
+        "after": "a019f090ba491f21dacb18bcd614d0b6cde3d9d5880da4a269c7cf078c8922d7"
+      },
+      "web/practice.html": {
+        "before": "29160fd2dbabcf143dfb3dc3335fc4a503d8a528a8d87ddba6022eff30581a2a",
+        "after": "8c39b1885adf821412bbf055d1f96a5887c3f3ae3a8e22fcc4842ea16c247d4c"
+      },
+      "web/privacy.html": {
+        "before": "656e72958b359519e2536d4b42e64be2d2d3fb685e0a9979660efa856a42ff3a",
+        "after": "262c8e91c14979374e14fc7d004d5c1e208c4356a5f6eb0cd5bc0d0148a0a30f"
+      },
+      "web/progress.html": {
+        "before": "b898721b75ca3c1cd93e8ce3badc521b372b22acc4d6578ef04392b3f04e7603",
+        "after": "2f53196f8446c06587f409d3dc086eaf157f8273f0e6b8e7e6ff03f79a339417"
+      },
+      "web/progress.js": {
+        "before": "b49b8c7b00ce210405d9a8e6b4c4ce402cec668c8c1a910147c3fac582e82456",
+        "after": "1164a65185afbeea25aeb57895e15fd3cb2b8089d70651c729d58cfb3b1ce3e7"
+      },
+      "web/resource-library.html": {
+        "before": "dcb7c4028180f7aeba17d9712ecf38f0329e619bb476b5285d12ff74105fcef7",
+        "after": "5466a9160d1057ec78fc80bc8ac2c58df7b708e6cc443288bcb0e6aea98f0527"
+      },
+      "web/role-layout.js": {
+        "before": "a385fee13a97f55e261f5cf4bb59a77fa4ac39cb51070a96cf345d65eb7a599a",
+        "after": "816c7bd92271a6eb13aa9b2364c798a6d592dee46bf10bae7cd64a4fa9f37906"
+      },
+      "web/school-admin.html": {
+        "before": "ba6683ed340253d0c2e89cc1dc2b56b4177c36726bf40a31366d6f8b8fffe864",
+        "after": "f085851d4842c9cf8230282085b771e12faecaeaed0316d09449c864ec323267"
+      },
+      "web/school-teacher.html": {
+        "before": "dbfa9633497569c1d8bbe92282e7ddd0093334ff7c2da4a02423a14b3439f02c",
+        "after": "597117042fbdd1cdd288f9e5094fcbfa86eaa543c8253c7d49c1eb5581e2062a"
+      },
+      "web/student-courses.js": {
+        "before": "56084fdde250eb65605baca8fabcdb908901917a1dc71ab1e7f184e33579b138",
+        "after": "b16031ab221c10da70835c13e08e47db507fde8a88570417ffde7f7ea4b09060"
+      },
+      "web/student-shell.js": {
+        "before": "f575cf5aa6c5618bb9f213ba8f14a797bfc4621ae8cb1f056fca7a45d55a42d4",
+        "after": "2638631406b464c459b59ab2bf90779174f3d78dd93bdf59a24a44f057a0fe7c"
+      },
+      "web/teacher-workflows.html": {
+        "before": "0ed3b8e0bd2ecc96d3e576b16c90f3774b94f34f0f06fc4d91fa42948abfe89b",
+        "after": "8e13ffcf26a396c650b5dfd13023c355fa904d87806a263212b0d112ad36ff02"
+      },
+      "web/teacher-workspace-preview.html": {
+        "before": "62ec90c79db758706aba8c04d05978433415585ce9a77e14d29d9178e509fcd1",
+        "after": "de6e53089af18d6712a8078fd24b9c0306e987ed5141f93d839935db6eab24e6"
+      },
+      "web/teacher.html": {
+        "before": "86aa58ec7893841a5afa448709b1262b681ceec290d10c187a2fcf7f8a25ffb7",
+        "after": "1e8ecee57b8441a6db1416db31494ab175f42e951a8be9e3fb031ca78e40c8a2"
+      },
+      "web/ux.js": {
+        "before": "e0a323ea760fa4e29d2e45461b7007e875b65bd395df8d7ba4fe8f54c065fc2b",
+        "after": "4ff0fd2f03e70003f599ccaa92c4115c4f8feb99a2caf9e0eb720d6db8dc0e1d"
+      }
+    }
+  },
+  "sourceAndTestHashes": {
+    ".github/workflows/chapter-ii-pilot-read-acceptance.yml": "0ee6ea68d3ef9774aa4f4d81e490b7bcebdd030e9df55fcd0861e77d6ad419df",
+    ".github/workflows/chapter-iii-pilot-read-acceptance.yml": "fb4e5e45c2d05e2949d307445f6bbf11145d8f7aadb8b7eeafcb6ec812a84d1b",
+    ".github/workflows/chapter-iv-pilot-read-acceptance.yml": "a92f75c27bcfd16a66d4a2197437764c11dc7de04c3f3f03139e2c28d0d3e6bc",
+    ".github/workflows/chapter-v-pilot-read-acceptance.yml": "5cc2237c726c902b024bb6358d00a98bc42eb74d89e16df7df0ade6b53d25335",
+    ".github/workflows/chapter-vi-pilot-read-acceptance.yml": "69f29797a6688543a8c716260a0c7bb1ee571e8ee47e5356342ffaf6a25e2b30",
+    ".github/workflows/ci.yml": "a85cc54e1d0034b480451ce54e894d34200bad3fb547b417ae9c66d7f202907c",
+    ".github/workflows/english-unit1-pilot-read-acceptance.yml": "688f1d3cdb80939e448f22c0e78f4e6fcf651d6dfaf0e6dab01d34ca0ce3b0e6",
+    ".github/workflows/english-unit2-pilot-read-acceptance.yml": "6303ccacbef90a40159bc4c9450d742bbfaf82fc8cded2bf369ccb4202761968",
+    ".github/workflows/english-unit3-pilot-read-acceptance.yml": "b1dba7588f017d6b4f294ad76ac469d65b79d7bd508cfc9959a12f1f8af9574e",
+    ".github/workflows/mobile-browser-qa.yml": "d02db26eafff993d72dcbede8f2629e63a10354b53b2b1a3ae5110fa7406fe92",
+    ".github/workflows/resource-assignments-acceptance.yml": "ca09251329388821b71ea4d64ea0a30d081e16b67031e60886cb332e8673ada0",
+    ".github/workflows/sprint-14-actions-qa.yml": "04d4aebf77ef4f9968ce2bffe3a886dbed750ad71975217e81efd5be8894ec5c",
+    ".github/workflows/sprint-14d-analytics-qa.yml": "2745e6f49c0577cde9dbad370efd83e297a17d5bf37472969f06ae8bc2970b46",
+    ".github/workflows/sprint-15a3-authenticated-qa.yml": "26881b39a3ebe88892aff3900eb91e31762319e6dcd39f0fe4d56d147686d41f",
+    ".github/workflows/teacher-feedback-acceptance.yml": "43fca224f35847e46fa5500cda83f32674222339e28e0738db6b7fc88d01dee5",
+    ".github/workflows/teacher-loading-rollout-acceptance.yml": "422e1011015ac655d99627ee42d0c2d57664f6a7ba4be1869b198c69daae68fe",
+    ".github/workflows/teacher-performance.yml": "5bcd919a5858df68a4eba1a3b11da288b3f352e36055a16acb67b2bb41864238",
+    "scripts/build-web-assets.mjs": "9e6de8f580366c7dfd828de9ae9e94b676b5babdfdd1061d0cadc9f440671be1",
+    "scripts/check-interface-localization.mjs": "02ed496e6e64977bc4f771ac31a9691e7cfd7827a16a4d9b4c2f1badf41e8fc3",
+    "scripts/interface-localization-html.mjs": "af6ad684d156e1f27d9fba7bf01e604c99bdb25db8c3900e211f14a7c0945051",
+    "tests/browser/answer-response-recovery.browser.test.mjs": "3ce3dd052019c2d587a803317f5fbc1fd575863d9885c4510174844dcce89a81",
+    "tests/browser/forest-staff.browser.test.mjs": "b5fd9744912c2ae3469c26fece16413b15af648c345eafb806f8c8f44570b95f",
+    "tests/browser/home-chrome-locale.browser.test.mjs": "9beb7599ccf7813798afa3ecd5e999bc4a829eefeb7ec2c431abcb0ef0bc96f5",
+    "tests/browser/interface-content-boundary.browser.test.mjs": "b6d040daa11b37dab1eead380b010d8b17722ce8c52c2fb44a095a7dc04a62c5",
+    "tests/browser/interface-dashboard-feedback.browser.test.mjs": "e09c544d2ff8a4099c3863e88d70965d9c1fd09191c36d05aed0645b37af931c",
+    "tests/browser/role-layout.browser.test.mjs": "ece9709817c740e8732d7238922b9755d49322749a77eac95cce290bc87db1ec",
+    "tests/browser/student-chrome-locale.browser.test.mjs": "0ee50e4741bb173f8cd31d95562b23db717396c2b38e6fbabd8a354131abb77f",
+    "tests/browser/ux-startup.browser.test.mjs": "e5ea49a83a59cc91a31898c8b3690020eaeaa8ad5370b7366a031c3e554d7b73",
+    "tests/browser/workspace-usability.browser.test.mjs": "cd3c6c7d943c115d0b8495e1abd388b735d3326478bd378ccb8d32580916ae57",
+    "tests/class-join-ux.test.mjs": "41fc113dc4a562c970f25ae6cbb9eee289c060ad6d61af2b9c2acde227d76bf0",
+    "tests/content-revision-draft-misconception.test.mjs": "7a1f6a85573e14d2e3974f9b40eab285879eb38a95b4435a8952f6451672292e",
+    "tests/content-workspace-architecture.test.mjs": "c81bfa9092e378da34dc46005015a5ab9b64dec46236979d176cbeb61e31273e",
+    "tests/fixtures/shared-chrome-baseline.json": "9bd3277d3ac34b100b91306c1131a8fef77b65114ace87293ad9e9dfde2dfd4b",
+    "tests/fixtures/shared-chrome-role-harness.mjs": "afdd4d5aca191a7a1f50877d33b3640d10fc855d6931dd6cf8e03200f428f874",
+    "tests/home-chrome-parameters.test.mjs": "05a9cba21fcfcf370bcbd8101243ac208af8986232f26f7c52fc0816c7be89dc",
+    "tests/home-class-locale-parity.test.mjs": "e27f287808368f1481c783ce2a3f1b330f472815c31f43e3aac2bc2110290e69",
+    "tests/interface-locale.test.mjs": "a6d2b09a872d7ce00e1c672f60bf479fa6490afb6acdd5d7e4decc1684ea83c7",
+    "tests/interface-localization-check.test.mjs": "25dbca8b72a6acab74e77dc38a44f903a9a863fc6d1d68deb831b7fac3f4b1c3",
+    "tests/interface-localization-html.test.mjs": "bb2a6843be07d47a8e32868570b289d7ca8274332e747d0bda49de66d3433b78",
+    "tests/master-admin-operations.test.mjs": "94dcc0a2375a718b88cb9247a0a61e18574afcf68802d1f3d8f54925eb73fb3a",
+    "tests/role-layout-observer.test.mjs": "d03b9bb4b1f375308a045c04e77cf9ef300adeaeac78c9e8a3f9171bedbb0d69",
+    "tests/security-privacy.test.mjs": "45105671d006bafc8bbdac73224919fcd2d58b2bd7d93b4975092e0f6c318e23",
+    "tests/shared-chrome-copy.test.mjs": "ea7bd048815bb98f980bd136d93fa40f7b19140cb766b3ca4dc9b807d2b79df1",
+    "tests/sprint-14c-institutional-join-codes.test.mjs": "47a3d18c1708833c0cea6af4dc4273eae90af4f886392712c56681ebbbcc4fef",
+    "tests/sprint-15a-remediation-authoring.test.mjs": "978c5acbfb9a5f6ee97b88e329faa8ac431e257a6dbbdc935272b214069c2d8e",
+    "tests/student-chrome-locale-parity.test.mjs": "218413833eed746fb0bc2943d644d1b02e967fa151ae8b275421228dfd29661f",
+    "tests/student-shell.test.mjs": "45dfb97953e68d3a21d95f5fbd8037a44ae8507406d59766ea06920d912808f8",
+    "tests/teacher-home-session.test.mjs": "5d343e9d5e1dbaed44047be7b119a66504b16ad8d0a289259f12335325e02b01",
+    "tests/teacher-ux-role-portal.test.mjs": "c3bb382f520cfa3f3da67a937b2fe7750546c7db0d7dc2f48852e8c665908144",
+    "tests/teacher-workspace-navigation.test.mjs": "20de9d94f1a0dff64d23207ac9d03c8fde9886840d4a5b58c0ec6547efbd9c80",
+    "tests/web-build.test.mjs": "d4d81b9b4147701ad7634eae79873bcbc5cb6e516fe09263cc1d04e525e6b684",
+    "web/account-access.html": "620d1b4d1100d0e58a16736d430fba8868d461ce10c950c1c56c897e27a06e68",
+    "web/admin-security.html": "e127b6c9ac7f054652d5e0c4ff8f72db1fec32c48d89e32ce061984578acc69e",
+    "web/admin.html": "c7e6e54f9ed53f3d700259c34054893aac79907602ac30eb1e25c9fd8e95d817",
+    "web/app.js": "5c1c7b16082a76c85a3c17f8a7d81f5d684c5e6311624218d4efa2e362b9d970",
+    "web/assessment.html": "51871b3ef6b41728933c36f13715bc7d895e66dc110e780bbc1246d0e91cfb1e",
+    "web/assessment.js": "db77b436ddf76331a0508488a391d6f5cb3b94f4db7f725ebae41227fe2e26bb",
+    "web/common-copy.hy.mjs": "7a0b77c954bed8c81dae13c496411dc3dc4e0f34925696ee4f78a0189f4216dd",
+    "web/content-bank.html": "3dd750c41db6221644d92e0b7ad598794e2692c972f4e8d09784217a01fd597f",
+    "web/content-curriculum.html": "adab3fa573b2bde2df56732dafbb539b7b64fd4a6fab1037298c6415c5d1843d",
+    "web/content-evidence.html": "5c2fbe43ccbe0194b128a0a2d953e948d01c70bb5d775e113a0f6f9ca92a467d",
+    "web/content-guides.html": "7f29b1a90202344cf9613a468902993408439520c3e19ca836a5c7ce0ee2eea9",
+    "web/content-item.html": "564b22af39efdb01f014f68bb2a96c1f100aed67fbc9bc481ae2fb41ab03afb0",
+    "web/content-materials.html": "eb1b001240bf6616464810ba9aebf7869c609d0e0c111a9b6825ad116d3976af",
+    "web/content-misconceptions.html": "6eddac8b5102a1dcc26ea4da5883d707eaa6b27c91e1ae0c530fdab329ac8133",
+    "web/content-review.html": "889c8d644957ebbb13a3527252ceb71d9a45ef184dc6575eb3a0ab7a7c22ba2c",
+    "web/content.html": "58983c5d8c5456bd227cd5f8dd35037ef54722b36a87da96216125a1d2b65332",
+    "web/course.html": "ce490a7a3b9168e2e6ad1ec03b7402ee8bc49227ae8ae05b950b8249cf79b26b",
+    "web/curriculum-transition.html": "518500415939c8c771eda3ad8adb148f77a7c17a2293be26e6489fb74867f004",
+    "web/diagnostic.html": "09263afbfd2f72a8b7c4d1276a2404a81853ec6f884547af935570256b002c27",
+    "web/home-class.js": "967e803b4316bc963572c55551988b373a4a73708f0bd9439d473149538dce24",
+    "web/index.html": "471efb86635fbf3b3426d782d640548984289fff2d9f4a32da32ef0348b03c6f",
+    "web/interface-copy-inventory.json": "1737586f41b7d4841fae33e15a42aca8d2c9b6a10cee7465e5ab86cd0b15611f",
+    "web/interface-locale.mjs": "f9b1f188c96c0c4f2c2fc362e3078303b4ec3515db5a687b0a9cf7e47c3bbfbc",
+    "web/join.html": "2f4c6d9e1ea902a216a20d5bad4236e8c73b0d572974751e82282e70058a984d",
+    "web/locale.hy.mjs": "e6d90d19d840dc80b6d4d422ecd326139a9e2dfd14f338108f4976527f0ff4e0",
+    "web/mastery.html": "be5e22c95c4a225cc67305d9c2b79b7e1b3ddee44577ca61825d13650ef237ce",
+    "web/materials.html": "d30c6f21581bc3c1bb2b3e0bf74d9459c96a2efd1bc820e21e73330adbe89ca4",
+    "web/multi-subject-home.js": "ff40241ea2a96d5da4d356e8d9b4fa813c04b36e0097775ac5e9cf8c0b9b296f",
+    "web/physics-7.html": "072975ccef7ab300db80c478bf672ec7d386fa990be6c05cbf3712fbd20e9409",
+    "web/physics-7.js": "a019f090ba491f21dacb18bcd614d0b6cde3d9d5880da4a269c7cf078c8922d7",
+    "web/practice.html": "8c39b1885adf821412bbf055d1f96a5887c3f3ae3a8e22fcc4842ea16c247d4c",
+    "web/privacy.html": "262c8e91c14979374e14fc7d004d5c1e208c4356a5f6eb0cd5bc0d0148a0a30f",
+    "web/progress.html": "2f53196f8446c06587f409d3dc086eaf157f8273f0e6b8e7e6ff03f79a339417",
+    "web/progress.js": "1164a65185afbeea25aeb57895e15fd3cb2b8089d70651c729d58cfb3b1ce3e7",
+    "web/resource-library.html": "5466a9160d1057ec78fc80bc8ac2c58df7b708e6cc443288bcb0e6aea98f0527",
+    "web/role-layout.js": "816c7bd92271a6eb13aa9b2364c798a6d592dee46bf10bae7cd64a4fa9f37906",
+    "web/runtime-locale.hy.mjs": "e2d3ad7b04a6e4486bdc93a334ba1277c6380b6b7310cc532bb97f4ce923a2c7",
+    "web/school-admin.html": "f085851d4842c9cf8230282085b771e12faecaeaed0316d09449c864ec323267",
+    "web/school-teacher.html": "597117042fbdd1cdd288f9e5094fcbfa86eaa543c8253c7d49c1eb5581e2062a",
+    "web/shared-chrome.hy.mjs": "5095190b840d21a5d2b8a628097aab7f29ea9c4605e2627f5e9ffbfbe48813f6",
+    "web/static-interface.hy.mjs": "c8fde751ea3766781e6093a838c3a56859373d4c18cb1a02ce51b25c8b182999",
+    "web/student-courses.js": "b16031ab221c10da70835c13e08e47db507fde8a88570417ffde7f7ea4b09060",
+    "web/student-shell.js": "2638631406b464c459b59ab2bf90779174f3d78dd93bdf59a24a44f057a0fe7c",
+    "web/teacher-workflows.html": "8e13ffcf26a396c650b5dfd13023c355fa904d87806a263212b0d112ad36ff02",
+    "web/teacher-workspace-preview.html": "de6e53089af18d6712a8078fd24b9c0306e987ed5141f93d839935db6eab24e6",
+    "web/teacher.html": "1e8ecee57b8441a6db1416db31494ab175f42e951a8be9e3fb031ca78e40c8a2",
+    "web/ux-copy.hy.mjs": "80909129768edebf810064d6412458116c28382d3168711a5809384a22660f63",
+    "web/ux.js": "4ff0fd2f03e70003f599ccaa92c4115c4f8feb99a2caf9e0eb720d6db8dc0e1d"
+  },
+  "newSourceAndTestFiles": {
+    "scripts/check-interface-localization.mjs": "02ed496e6e64977bc4f771ac31a9691e7cfd7827a16a4d9b4c2f1badf41e8fc3",
+    "scripts/interface-localization-html.mjs": "af6ad684d156e1f27d9fba7bf01e604c99bdb25db8c3900e211f14a7c0945051",
+    "tests/browser/home-chrome-locale.browser.test.mjs": "9beb7599ccf7813798afa3ecd5e999bc4a829eefeb7ec2c431abcb0ef0bc96f5",
+    "tests/browser/interface-content-boundary.browser.test.mjs": "b6d040daa11b37dab1eead380b010d8b17722ce8c52c2fb44a095a7dc04a62c5",
+    "tests/browser/interface-dashboard-feedback.browser.test.mjs": "e09c544d2ff8a4099c3863e88d70965d9c1fd09191c36d05aed0645b37af931c",
+    "tests/browser/student-chrome-locale.browser.test.mjs": "0ee50e4741bb173f8cd31d95562b23db717396c2b38e6fbabd8a354131abb77f",
+    "tests/fixtures/shared-chrome-baseline.json": "9bd3277d3ac34b100b91306c1131a8fef77b65114ace87293ad9e9dfde2dfd4b",
+    "tests/fixtures/shared-chrome-role-harness.mjs": "afdd4d5aca191a7a1f50877d33b3640d10fc855d6931dd6cf8e03200f428f874",
+    "tests/home-chrome-parameters.test.mjs": "05a9cba21fcfcf370bcbd8101243ac208af8986232f26f7c52fc0816c7be89dc",
+    "tests/home-class-locale-parity.test.mjs": "e27f287808368f1481c783ce2a3f1b330f472815c31f43e3aac2bc2110290e69",
+    "tests/interface-locale.test.mjs": "a6d2b09a872d7ce00e1c672f60bf479fa6490afb6acdd5d7e4decc1684ea83c7",
+    "tests/interface-localization-check.test.mjs": "25dbca8b72a6acab74e77dc38a44f903a9a863fc6d1d68deb831b7fac3f4b1c3",
+    "tests/interface-localization-html.test.mjs": "bb2a6843be07d47a8e32868570b289d7ca8274332e747d0bda49de66d3433b78",
+    "tests/shared-chrome-copy.test.mjs": "ea7bd048815bb98f980bd136d93fa40f7b19140cb766b3ca4dc9b807d2b79df1",
+    "tests/student-chrome-locale-parity.test.mjs": "218413833eed746fb0bc2943d644d1b02e967fa151ae8b275421228dfd29661f",
+    "web/common-copy.hy.mjs": "7a0b77c954bed8c81dae13c496411dc3dc4e0f34925696ee4f78a0189f4216dd",
+    "web/interface-copy-inventory.json": "1737586f41b7d4841fae33e15a42aca8d2c9b6a10cee7465e5ab86cd0b15611f",
+    "web/interface-locale.mjs": "f9b1f188c96c0c4f2c2fc362e3078303b4ec3515db5a687b0a9cf7e47c3bbfbc",
+    "web/locale.hy.mjs": "e6d90d19d840dc80b6d4d422ecd326139a9e2dfd14f338108f4976527f0ff4e0",
+    "web/runtime-locale.hy.mjs": "e2d3ad7b04a6e4486bdc93a334ba1277c6380b6b7310cc532bb97f4ce923a2c7",
+    "web/shared-chrome.hy.mjs": "5095190b840d21a5d2b8a628097aab7f29ea9c4605e2627f5e9ffbfbe48813f6",
+    "web/static-interface.hy.mjs": "c8fde751ea3766781e6093a838c3a56859373d4c18cb1a02ce51b25c8b182999",
+    "web/ux-copy.hy.mjs": "80909129768edebf810064d6412458116c28382d3168711a5809384a22660f63"
+  },
+  "preserved": {
+    "previousSprint18Artifacts": 116,
+    "canonicalFiles": 16,
+    "backendSupabaseFiles": 406,
+    "fullHashSetsInReadback": {
+      "path": "/workspace/work/sprint-18/locale-foundation/evidence/root-final-readback.json",
+      "sha256": "4d5af86f72133712ea1e9abea16f083891a622c0af250ff538a963f2d4b875c6"
+    },
+    "providerEvidence": "Reused at unchanged boundaries. No hosted provider/dedicated capacity or recovery rehearsal repeated. Ordinary isolated DB tests in the full Node glob were run.",
+    "sdkEvidence": "Prior actual SDK qualification reused for unchanged canonical SDK/bundle/publication sources; fresh build and compiled-browser checks bind current compiled output."
+  },
+  "workflowRouting": {
+    "pausedQaWorkflows": 16,
+    "dependencyPathInsertions": 336,
+    "ciStepsAdded": 1,
+    "eventsJobsConcurrencyPauseOtherwiseUnchanged": true,
+    "actionsTriggered": false
+  },
+  "evidence": {
+    "evidence/baseline-manifest.json": {
+      "path": "/workspace/work/sprint-18/locale-foundation/evidence/baseline-manifest.json",
+      "sha256": "b4f51f6405c66f5b337064eaae16c7fc2d1a18174c52cd54c48feb8c1c6b4fe3"
+    },
+    "evidence/root-final-readback.json": {
+      "path": "/workspace/work/sprint-18/locale-foundation/evidence/root-final-readback.json",
+      "sha256": "4d5af86f72133712ea1e9abea16f083891a622c0af250ff538a963f2d4b875c6"
+    },
+    "evidence/common-copy-provenance.json": {
+      "path": "/workspace/work/sprint-18/locale-foundation/evidence/common-copy-provenance.json",
+      "sha256": "25907263356cb8da809faa938d8016a6f02d641631573707149885f22c9a7975"
+    },
+    "evidence/workflow-routing-final-v2-proof.json": {
+      "path": "/workspace/work/sprint-18/locale-foundation/evidence/workflow-routing-final-v2-proof.json",
+      "sha256": "b08019895b29240730c5f4a527ea249b9f9857fdd6530c2a1ef6c019213e0795"
+    },
+    "client/html/gate-result.json": {
+      "path": "/workspace/work/sprint-18/locale-foundation/client/html/gate-result.json",
+      "sha256": "91501bf8f7cd267f99d8fde2af1f77cbdc5270f0312fbb6d61b0c95ecf11f245"
+    },
+    "client/html/source-proof-gate-final.json": {
+      "path": "/workspace/work/sprint-18/locale-foundation/client/html/source-proof-gate-final.json",
+      "sha256": "980b597b395f7b6231be1ab0efc3f9f92a0b9a8ef5eceb75664edb15e0ff08ef"
+    },
+    "client/chrome/final-receipt.json": {
+      "path": "/workspace/work/sprint-18/locale-foundation/client/chrome/final-receipt.json",
+      "sha256": "5d7b77c1fe48deff6ca704c1fc67f8927a41d159ea7b380675635e11df617b78"
+    },
+    "client/ux/execution-summary.json": {
+      "path": "/workspace/work/sprint-18/locale-foundation/client/ux/execution-summary.json",
+      "sha256": "37ccea2c415a1759ef98e5bfb2e785f1dbb321701fc00ffc078ec5dafb2bdd12"
+    },
+    "client/ux/dependency-execution-summary.json": {
+      "path": "/workspace/work/sprint-18/locale-foundation/client/ux/dependency-execution-summary.json",
+      "sha256": "e8830ea0258dd92f5017a1aac594c878993da98cd73476acdd6d4cfe3637d6f9"
+    },
+    "client/ux/combined-source-freeze.json": {
+      "path": "/workspace/work/sprint-18/locale-foundation/client/ux/combined-source-freeze.json",
+      "sha256": "d19357687538181a8abf95986bde87ac5ba917dd965aae10eb55b94e7f2a572f"
+    },
+    "evidence/root-final-execution.json": {
+      "path": "/workspace/work/sprint-18/locale-foundation/evidence/root-final-execution.json",
+      "sha256": "fccc96e2a815914a8837043c8701839487b356c1239775c0e68e972895dd6ec2"
+    },
+    "evidence/root-visual-readback.json": {
+      "path": "/workspace/work/sprint-18/locale-foundation/evidence/root-visual-readback.json",
+      "sha256": "4e463de738c5fe7d18bfad92531be72491ab99ccc4dc5b0f842b8baa972a1eee"
+    },
+    "evidence/independent-final-source-review.json": {
+      "path": "/workspace/work/sprint-18/locale-foundation/evidence/independent-final-source-review.json",
+      "sha256": "aa36e1c86356df5390a10ab2f7d3a9a9080aef5cff5b6b0252ed0ba5075241f3"
+    }
+  },
+  "constraints": {
+    "localOnly": true,
+    "actionsTriggered": false,
+    "deployment": false,
+    "productionQa": "paused",
+    "humanReview": "deferred",
+    "ownerUsabilityAcceptance": "not given"
+  },
+  "limits": [
+    "Initial full Node run retains four obsolete assertion failures; 32 affected-file rerun passes are not 32 additional unique tests and no fresh full-suite pass is claimed.",
+    "Feature-specific dynamic renderer literals, email/notification templates and complete approved terminology remain outside this common technical foundation closure.",
+    "No whole-platform grammar/overflow coverage, arbitrary JS data-flow analysis, human language review or owner usability acceptance.",
+    "No push/commit/PR/Actions/production access/deployment."
+  ]
+}

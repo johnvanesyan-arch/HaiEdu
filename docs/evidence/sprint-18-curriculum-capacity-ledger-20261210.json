@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 1,
+  "kind": "local-curriculum-transition-capacity-source-evidence-ledger",
+  "recordedAt": "2026-12-10T14:41:26.539440+00:00",
+  "baseCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "branch": "codex/sprint-18-local-recovery-20261207",
+  "unpublished": true,
+  "productionTouched": false,
+  "hostedTargetTouched": false,
+  "githubActionsTriggered": false,
+  "productionQaDispatched": false,
+  "humanReview": "deferred",
+  "ownerUsabilityAcceptance": "not given",
+  "authorization": "Owner authorized bounded local capacity measurements and evidence reuse, without product changes or hosted actions.",
+  "measurementDisposition": {
+    "runCompleted": true,
+    "completedStageCount": 3,
+    "transactionAndPreservationGroupsCompletedAcrossStages": 16,
+    "ownerAcceptedTransitionSlo": null,
+    "productionCapacityApproved": false,
+    "scope": "Completion and invariant checks qualify the local observations and their harness, not a supported production capacity, latency SLO, concurrency envelope or rollout."
+  },
+  "provider": {
+    "artifact": "sprint-18-curriculum-transition-capacity-elevated-20261210.json",
+    "sha256": "3297b3c1610bc2a1fb828728c7b4655e208b0a11a14a5261eabc8b0fe3dea312",
+    "label": "elevated",
+    "measurementRunCompleted": true,
+    "completedGroups": 6,
+    "ownedCleanupVerified": true,
+    "runnerAndCandidateUnchangedDuringExecution": true,
+    "sourceMapsVerified": {
+      "runnerSources": {
+        "entriesVerifiedExact": 42,
+        "declaredMeasurementRunnerEvolution": {}
+      },
+      "edgeInputs": {
+        "entriesVerifiedExact": 197,
+        "declaredMeasurementRunnerEvolution": {}
+      }
+    },
+    "rawHttpAttempts": 36,
+    "rawSqlAttempts": 13,
+    "scope": "Bounded local observations of unchanged guard. Fictional controlled SQL volume with intact triggers; not concurrent students, production hardware equivalence, SLO acceptance or rollout approval.",
+    "tier": "elevated",
+    "stageInterpretation": "Completed600-student unrelated closed-history tier plus one actual durable62-context/60-fresh-grant pair. Natural same-person B business writer and a separate B-only other-person controlled SQL RowShare read are distinguished. Temp counters come from the main-tier after-snapshot before the optional cohort.",
+    "independentArchivedValueChecks": {
+      "warmSampleCount": 5,
+      "uniqueQuiescentForwardHistoryDigests": 1,
+      "quiescentForwardReceipts": 6,
+      "naturalObservationFlags": true,
+      "busyStaleProtectedStateFlags": true,
+      "allHttpSqlAttemptsHaveKnownRecordedResponses": true,
+      "purePayloadFlagsAndReuse": true,
+      "summaryArithmetic": true
+    },
+    "boundary": "Newly owned local PostgreSQL/Auth/TOTP/Edge/PostgREST fixture only. Synthetic SQL row-family growth uses current guards/constraints and is not normal UI-completion or concurrent-classroom evidence. Direct SQL, HTTP, RPC-body, normal deferred COMMIT and separately labelled contention controls retain distinct clocks/scopes."
+  },
+  "measurementRuns": [
+    {
+      "artifact": "sprint-18-curriculum-transition-capacity-baseline-20261210.json",
+      "sha256": "3ef535eb7931e55dc39453c7438d14afa28dc8f5f58a35849f17ba7a40ad4e4b",
+      "label": "baseline",
+      "measurementRunCompleted": true,
+      "completedGroups": 5,
+      "ownedCleanupVerified": true,
+      "runnerAndCandidateUnchangedDuringExecution": true,
+      "sourceMapsVerified": {
+        "runnerSources": {
+          "entriesVerifiedExact": 40,
+          "declaredMeasurementRunnerEvolution": {
+            "tests/curriculum-transition-capacity.py": {
+              "measuredSha256": "1f8fb71cfcede6b5aff327b4d1ffea99d2e203e89cc8061e73cdd256306bbb1e",
+              "currentSha256": "239ecc33d20e2fd2dc9e4060168b70f2678834f3c95616e9e0a0644f3f350a0b",
+              "measuredSourceSnapshotLabel": "evidence/source-snapshots/1f8fb71cfcede6b5aff327b4d1ffea99d2e203e89cc8061e73cdd256306bbb1e/tests/curriculum-transition-capacity.py",
+              "reason": "Measurement-runner-only evolution: filtered transport/error/volume logs, JSON-width/tmpfs/JIT/role-setting metadata, exact prior pure-payload evidence reuse, explicit fresh-backend labels, wait-for-all6/186advisory ordering and separate B-only row-locking-read control. Each measured source version is retained by SHA; original product SQL/API/Edge sources and the five-durable-pair warm protocol remain unchanged. Individual controls/timing scopes are interpreted per receipt."
+            }
+          }
+        },
+        "edgeInputs": {
+          "entriesVerifiedExact": 197,
+          "declaredMeasurementRunnerEvolution": {}
+        }
+      },
+      "rawHttpAttempts": 31,
+      "rawSqlAttempts": 11,
+      "scope": "Bounded local observations of unchanged guard. Fictional controlled SQL volume with intact triggers; not concurrent students, production hardware equivalence, SLO acceptance or rollout approval.",
+      "tier": "baseline",
+      "stageInterpretation": "Completed baseline observations. Direct rollback diagnostics use a fresh SQL backend per pair despite warm relation data; warmed HTTP/PostgREST observations are a separate path. The source snapshot predates added runner metadata/ordering controls.",
+      "independentArchivedValueChecks": {
+        "warmSampleCount": 5,
+        "uniqueQuiescentForwardHistoryDigests": 1,
+        "quiescentForwardReceipts": 6,
+        "naturalObservationFlags": true,
+        "busyStaleProtectedStateFlags": true,
+        "allHttpSqlAttemptsHaveKnownRecordedResponses": true,
+        "purePayloadFlagsAndReuse": true,
+        "summaryArithmetic": true
+      }
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-capacity-moderate-20261210.json",
+      "sha256": "eb65ef5b1f5967a1f5418418222f7ca5a0e4c8065ace20e6f4da2d294b6e8a37",
+      "label": "moderate",
+      "measurementRunCompleted": true,
+      "completedGroups": 5,
+      "ownedCleanupVerified": true,
+      "runnerAndCandidateUnchangedDuringExecution": true,
+      "sourceMapsVerified": {
+        "runnerSources": {
+          "entriesVerifiedExact": 41,
+          "declaredMeasurementRunnerEvolution": {
+            "tests/curriculum-transition-capacity.py": {
+              "measuredSha256": "bb9a6f9b11eef9d1da717ee6528a887c54f1a131eb4d12f196f641a4e44d18fc",
+              "currentSha256": "239ecc33d20e2fd2dc9e4060168b70f2678834f3c95616e9e0a0644f3f350a0b",
+              "measuredSourceSnapshotLabel": "evidence/source-snapshots/bb9a6f9b11eef9d1da717ee6528a887c54f1a131eb4d12f196f641a4e44d18fc/tests/curriculum-transition-capacity.py",
+              "reason": "Measurement-runner-only evolution: filtered transport/error/volume logs, JSON-width/tmpfs/JIT/role-setting metadata, exact prior pure-payload evidence reuse, explicit fresh-backend labels, wait-for-all6/186advisory ordering and separate B-only row-locking-read control. Each measured source version is retained by SHA; original product SQL/API/Edge sources and the five-durable-pair warm protocol remain unchanged. Individual controls/timing scopes are interpreted per receipt."
+            }
+          }
+        },
+        "edgeInputs": {
+          "entriesVerifiedExact": 197,
+          "declaredMeasurementRunnerEvolution": {}
+        }
+      },
+      "rawHttpAttempts": 31,
+      "rawSqlAttempts": 11,
+      "scope": "Bounded local observations of unchanged guard. Fictional controlled SQL volume with intact triggers; not concurrent students, production hardware equivalence, SLO acceptance or rollout approval.",
+      "tier": "moderate",
+      "stageInterpretation": "Completed60-student unrelated-programme fixture tier. Its existing control writer is the same person as a selected-programme learner, so the observed delay does not isolate relation-fence collateral from shared learner advisory locking.",
+      "independentArchivedValueChecks": {
+        "warmSampleCount": 5,
+        "uniqueQuiescentForwardHistoryDigests": 1,
+        "quiescentForwardReceipts": 6,
+        "naturalObservationFlags": true,
+        "busyStaleProtectedStateFlags": true,
+        "allHttpSqlAttemptsHaveKnownRecordedResponses": true,
+        "purePayloadFlagsAndReuse": true,
+        "summaryArithmetic": true
+      }
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-capacity-elevated-20261210.json",
+      "sha256": "3297b3c1610bc2a1fb828728c7b4655e208b0a11a14a5261eabc8b0fe3dea312",
+      "label": "elevated",
+      "measurementRunCompleted": true,
+      "completedGroups": 6,
+      "ownedCleanupVerified": true,
+      "runnerAndCandidateUnchangedDuringExecution": true,
+      "sourceMapsVerified": {
+        "runnerSources": {
+          "entriesVerifiedExact": 42,
+          "declaredMeasurementRunnerEvolution": {}
+        },
+        "edgeInputs": {
+          "entriesVerifiedExact": 197,
+          "declaredMeasurementRunnerEvolution": {}
+        }
+      },
+      "rawHttpAttempts": 36,
+      "rawSqlAttempts": 13,
+      "scope": "Bounded local observations of unchanged guard. Fictional controlled SQL volume with intact triggers; not concurrent students, production hardware equivalence, SLO acceptance or rollout approval.",
+      "tier": "elevated",
+      "stageInterpretation": "Completed600-student unrelated closed-history tier plus one actual durable62-context/60-fresh-grant pair. Natural same-person B business writer and a separate B-only other-person controlled SQL RowShare read are distinguished. Temp counters come from the main-tier after-snapshot before the optional cohort.",
+      "independentArchivedValueChecks": {
+        "warmSampleCount": 5,
+        "uniqueQuiescentForwardHistoryDigests": 1,
+        "quiescentForwardReceipts": 6,
+        "naturalObservationFlags": true,
+        "busyStaleProtectedStateFlags": true,
+        "allHttpSqlAttemptsHaveKnownRecordedResponses": true,
+        "purePayloadFlagsAndReuse": true,
+        "summaryArithmetic": true
+      }
+    }
+  ],
+  "failedAttempts": [
+    {
+      "artifact": "sprint-18-curriculum-transition-capacity-moderate-20261210-attempt-1.json",
+      "sha256": "34ad9f4382f181d6dc9b3bcc245431e4aff404445b4b9cdf95b8ecf16241a71f",
+      "measurementRunCompleted": false,
+      "completedGroups": 2,
+      "diagnosis": "Five warm durable pairs completed with retained raw observations. The later natural contention probe started the B writer before all selected-learner advisory keys were held; that writer is also an A learner and correctly made try_learners return busy. The measurement schedule was corrected to wait for all keys. No product defect or data-preservation failure is inferred, and partial warm data is not silently pooled into the final five-sample statistics.",
+      "sourceMapsVerified": {
+        "runnerSources": {
+          "entriesVerifiedExact": 41,
+          "declaredMeasurementRunnerEvolution": {
+            "tests/curriculum-transition-capacity.py": {
+              "measuredSha256": "0c480976abc49cb6e29648c6ccf2e5144526be728b98ff60f61fc7610414e9d7",
+              "currentSha256": "239ecc33d20e2fd2dc9e4060168b70f2678834f3c95616e9e0a0644f3f350a0b",
+              "snapshotLabel": "evidence/source-snapshots/0c480976abc49cb6e29648c6ccf2e5144526be728b98ff60f61fc7610414e9d7/tests/curriculum-transition-capacity.py"
+            }
+          }
+        },
+        "edgeInputs": {
+          "entriesVerifiedExact": 197,
+          "declaredMeasurementRunnerEvolution": {}
+        }
+      }
+    }
+  ],
+  "failedCheckAttempts": [],
+  "sourceHashes": {
+    "README.md": "79bba95c076191f9f0986cf8e29738934ef2e6d495cd8817f5caf5523bbdc100",
+    "docs/api-contract.md": "0a1e5453498b20570696adad875c1143ee86e959f3f15d03cf8ff332ed533c5b",
+    "docs/backend-deployment-plan.md": "804fac1f7c0bba235c060de3a2a1e69147081787431a05a784eb5ec95d11e5c9",
+    "docs/backlog.md": "c1fcca507a02a7f845269c0fc1ebd32a6b4b5249623616944af23cd0372efdb5",
+    "docs/project-status.md": "ba26fa052ffe0cf5b04328c263270e5a5ab9d0d5f148522ea893e1451d018bec",
+    "docs/sprint-18-curriculum-capacity-20261210.md": "2536f9d993a4282f49bb2af86cd6a3cf672ec95c9530481dae86657813c4238b",
+    "docs/sprint-roadmap.md": "7929952d062b870f068029cd45ed918bb8636e10ff72e0a14593112b71e78aab",
+    "tests/curriculum-transition-capacity.py": "239ecc33d20e2fd2dc9e4060168b70f2678834f3c95616e9e0a0644f3f350a0b",
+    "tests/fixtures/curriculum_capacity_payload.py": "0c80535deb36caecaeb820a418eb62b43f00fbc7be8c462690bd313746c5ffe2",
+    "tests/fixtures/curriculum_capacity_seed.py": "8db23aa7690a6b28343184854eabc7073bd9274d2d1ed7c36c481a1b3ee99117"
+  },
+  "priorUiLedger": {
+    "artifact": "sprint-18-curriculum-operator-ui-ledger-20261210.json",
+    "sha256": "ab6e8aac2d7ddeccfac6164cc28417a34146617ba2c5adcf1018c04e31ce112c",
+    "entriesExact": 27,
+    "documentationOnlyChanges": {
+      "README.md": {
+        "priorSha256": "8ef2629d370b24672d744bb430383ee9e2696bd7faa2ca18bc64ca68d02c46ab",
+        "currentSha256": "79bba95c076191f9f0986cf8e29738934ef2e6d495cd8817f5caf5523bbdc100",
+        "reason": "Newest local measurement/gate checkpoint only; no product source change."
+      },
+      "docs/project-status.md": {
+        "priorSha256": "90dd5d32ac04a16995404564a7e70cef3b58d61ac405d9ebebe343c877507a2c",
+        "currentSha256": "ba26fa052ffe0cf5b04328c263270e5a5ab9d0d5f148522ea893e1451d018bec",
+        "reason": "Newest local measurement/gate checkpoint only; no product source change."
+      },
+      "docs/sprint-roadmap.md": {
+        "priorSha256": "3bb358833e9ef0bc708110522e38a7dcc6d342e2bbfbd33d04953279bac079da",
+        "currentSha256": "7929952d062b870f068029cd45ed918bb8636e10ff72e0a14593112b71e78aab",
+        "reason": "Newest local measurement/gate checkpoint only; no product source change."
+      },
+      "docs/backlog.md": {
+        "priorSha256": "939a58f38abecc2c387d419df92c01566b16b5782b57cbc3191c4188789308f8",
+        "currentSha256": "c1fcca507a02a7f845269c0fc1ebd32a6b4b5249623616944af23cd0372efdb5",
+        "reason": "Newest local measurement/gate checkpoint only; no product source change."
+      },
+      "docs/api-contract.md": {
+        "priorSha256": "997e2f037e158ecb2585baae47e129ac4cb8407f8aa317c57e8c9b0eaa419aed",
+        "currentSha256": "0a1e5453498b20570696adad875c1143ee86e959f3f15d03cf8ff332ed533c5b",
+        "reason": "Newest local measurement/gate checkpoint only; no product source change."
+      },
+      "docs/backend-deployment-plan.md": {
+        "priorSha256": "72b6102681cb00a1cb8cc73cf8768b1dc1b56c6ad3411481031976ec0ae921b3",
+        "currentSha256": "804fac1f7c0bba235c060de3a2a1e69147081787431a05a784eb5ec95d11e5c9",
+        "reason": "Newest local measurement/gate checkpoint only; no product source change."
+      }
+    },
+    "unexpectedProductDrift": false
+  },
+  "frozenSqlAndPrivacySources": {
+    "supabase/proposals/curriculum-transition/state.sql": "06ffda410cff186215f0fa3be9d0e2d860810a81ef542118c2a74fa5e67fa071",
+    "supabase/proposals/curriculum-transition/observe.sql": "27a422e5a996be1e4890d302d6244639616c42b07e58b6d36b0f5ac40d6af849",
+    "supabase/proposals/curriculum-transition/transition.template.sql": "307b195346182eb912669b85a4c0a2bc3898a20cd956ad0a592245fb41c385db",
+    "supabase/proposals/curriculum-transition/transition.sql": "cd388a6b1b5ff4e501f4235733cef6819f8f681ca14cd0aee09c4d39d5519b94",
+    "supabase/proposals/curriculum-transition/erasure.sql": "9b1500ccb8fda270a3677792e6ae09950889d339da79c933a7bda3b8550b5957",
+    "scripts/build-curriculum-transition.py": "02ceb49ee7a88d73bdf6dc3338c958b2fefc03d70e98d4171bca4ac1a0e2cc4a",
+    "scripts/build-curriculum-transition-erasure.py": "e0a0ff6f7912796a87248a336087c62fac25af1242ea4d6e706c61cca82d84de",
+    "tests/curriculum-commit-integration.py": "93149e697bd967f3af88ea73d4f2645e91693168a0d2f4ce788717c6feef28f4",
+    "supabase/functions/get-my-privacy/index.ts": "df8eeb5cbd8de4cbf360d9fbfd95359b3795528a7f4529a012a8d3e322f5d7ec",
+    "tests/privacy-role-inventory.test.mjs": "e2c5199b17b78756f290d03062032878ca97696580fc049a2f4fd432c619f66b"
+  },
+  "edgeInputsVerifiedExact": 197,
+  "priorApiRunnerInputsAtUiBaselineVerifiedExact": 39,
+  "priorCoreInputsAtUiBaselineVerifiedExact": 261,
+  "productSourceFingerprint": {
+    "scope": [
+      "backend",
+      "web",
+      "supabase/functions",
+      "supabase/proposals",
+      "supabase/baseline",
+      "supabase/updates"
+    ],
+    "extensions": [
+      ".css",
+      ".html",
+      ".js",
+      ".json",
+      ".mjs",
+      ".sql",
+      ".ts"
+    ],
+    "filesVerifiedExact": 394,
+    "pathSetUnchanged": true,
+    "sha256": "7a26248997f06eeafa3dbc92e498467b01738c52c4771f31e5c9737ab2879a94",
+    "baselineLabel": "evidence/baseline.json",
+    "baselineSha256": "9641429359946cd014eaa67e1c615b6bc07f3965d8e1b70dc6ba9c4faf848efe"
+  },
+  "preservedHistoricalEvidence": [
+    {
+      "artifact": "sprint-18-curriculum-operator-ui-ledger-20261210.json",
+      "sha256": "ab6e8aac2d7ddeccfac6164cc28417a34146617ba2c5adcf1018c04e31ce112c"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-ui-provider-20261210.json",
+      "sha256": "c41b11a334c47f64c4ffd55f42d64ea3b39ea591be3a4bd924e5afd526c2ff60"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-ledger-20261210.json",
+      "sha256": "4e7413e4b24ede06554bdd976274e2da1713ac399b90193cd40f799841308471"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210.json",
+      "sha256": "02ac43c2ccd7cb8d3c179736a411f2997859a7caa7f50da253aa4e5eb8d94369"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-ledger-20261207.json",
+      "sha256": "8fd8abc32a9ed2d7037a7ac6c0dbb3b9a7fecef8fcd01117ecbd79b5d161d682"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-provider-20261207.json",
+      "sha256": "8c76f5ceb6008d68653b367daf66205668b712964697fd1671820d1c2df889fb"
+    },
+    {
+      "artifact": "sprint-18-erasure-file-checkpoint-20261207.json",
+      "sha256": "2300fceee000b8c3aafe79c6c4f645666856f66c87a91a267998444d808b13fe"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-1.json",
+      "sha256": "4187c494a3a0968099a78d2ab2a6c047edb5afeee6452715f45ec2cc41b61ca2"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-2.json",
+      "sha256": "ea64a87851bd84a118ed55b807b2f0eb2bbc9d3ecf40fa1de189de3fabd4ee17"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-3.json",
+      "sha256": "faca46cbaeab279ad95a7b692db6fd1e41a86cb4471aca2d9a372ebe983feb6d"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-4.json",
+      "sha256": "93a47e32006a327d73c1f63db2736300731907ccb37fa167c745c979b59bc730"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-provider-attempt-1-20261207.json",
+      "sha256": "d9b988fee86522ed22bfe6c4cba617a0a4a925acc8bdd079c2b9a50a8b157da4"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-provider-attempt-2-20261207.json",
+      "sha256": "da8a4be3dd106e83ede05fa656437864e642087ee1db467e6b023af98bc72944"
+    },
+    {
+      "artifact": "sprint-18-curriculum-operator-preload-equivalence-20261210.json",
+      "sha256": "c9bebb0c141f8705d961574148a4d12d681b8c92b628bcdbdce4d7bade19dc8a"
+    },
+    {
+      "artifact": "sprint-18-curriculum-operator-build-equivalence-20261210.json",
+      "sha256": "8320be1fc523ae7b4d25ab093695d56b8b4ab2598ce2c2dde810262832d6e34e"
+    }
+  ],
+  "reusedEvidenceScope": {
+    "api": "Eight provider groups on unchanged Auth/SQL/Edge/business sources; the already declared UI fixture-CORS exception remains unchanged from the UI ledger.",
+    "core": "Nine commit-guard provider groups, including original-history preservation, rollback, writer schedules and erasure; source files unchanged.",
+    "ui": "Three actual UI provider groups and74native cases with the unchanged previously recorded inert HTML/build equivalence proofs.",
+    "node": "2080-case source-equivalent composite from prior UI ledger:2071unchanged cases plus9updated-build cases; not a repeated full npm exit0.",
+    "filePhase": "Historical actual upload/natural-lease/Storage checkpoint retained on unchanged business inputs; not repeated."
+  },
+  "initialContracts": {
+    "evidence/initial-source-and-qualification-plan.md": {
+      "originalLabel": "contract/source-and-qualification-plan.md",
+      "sha256": "abab5127fd12428fb3870868b7490225051274f85448144dd48db4012b864290"
+    },
+    "evidence/initial-measurement-review.md": {
+      "originalLabel": "review/measurement-review.md",
+      "sha256": "4f1a0e6491758cfae404622a5bbe75d024c539dc2366e57771998b7cf543bd21"
+    }
+  },
+  "finalMeasurementReviewArtifacts": {
+    "contract/source-and-qualification-plan.md": "abab5127fd12428fb3870868b7490225051274f85448144dd48db4012b864290",
+    "review/measurement-review.md": "4f1a0e6491758cfae404622a5bbe75d024c539dc2366e57771998b7cf543bd21",
+    "review/calibration-source-review.md": "231ae763c0b46a28ba2655883043330ad3b1aaf93727575532725317f3864e38",
+    "review/contention-interpretation.md": "05650752c5f4bb81be1030f2543a3159a73245c32c4e86d0fc917ce76a7afc51",
+    "review/final-outcome-review.md": "39cf1eebf0e6fa11a63da78dc472d0b4949a6865fa79411463ad91a31d4de85a",
+    "review/final-receipt-consistency.json": "eb2dde0563b153c52f8acc01742a6012dd9d56b4954a4d60636295fc6d136c59"
+  },
+  "checks": [
+    {
+      "name": "pythonSyntax",
+      "kind": "Compile the three new measurement/helper Python sources; no product or hosted execution",
+      "exitCode": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logLabel": "checks/python-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "diffWhitespace",
+      "kind": "Local diff whitespace/error check; no Git operation that writes commits or triggers Actions",
+      "exitCode": 0,
+      "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logLabel": "checks/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "measuredEnvelope": {
+    "classification": "Bounded local observations; no supported population, capacity envelope or SLO is accepted.",
+    "tiers": [
+      {
+        "tier": "baseline",
+        "receipt": "sprint-18-curriculum-transition-capacity-baseline-20261210.json",
+        "unrelatedVolume": {
+          "unrelatedProgrammeStudents": 1,
+          "unrelatedCompletedSessions": 2,
+          "unrelatedAnswers": 4,
+          "unrelatedInactiveArchives": 0
+        },
+        "globalBeforeCounts": {
+          "studentProfiles": 2,
+          "enrollments": 3,
+          "classes": 3,
+          "sessions": 6,
+          "sessionItems": 12,
+          "answers": 12
+        },
+        "selectedScope": {
+          "plannedGrants": 2,
+          "activeContexts": 2,
+          "unfinishedWork": 0,
+          "historicalLearners": 2
+        },
+        "initialFreshGrants": 2,
+        "steadyFreshGrants": 0,
+        "warmHttpPreview": {
+          "n": 5,
+          "minMs": 70.269,
+          "medianMs": 76.237,
+          "maxMs": 138.665
+        },
+        "warmHttpForward": {
+          "n": 5,
+          "minMs": 114.051,
+          "medianMs": 122.144,
+          "maxMs": 134.737
+        },
+        "naturalAttemptsRelationLockLowerBoundMs": 441.771,
+        "naturalScope": "Fresh SQL-backend observation, separate from warm HTTP sample distributions. Normal B business writer is also an A learner."
+      },
+      {
+        "tier": "moderate",
+        "receipt": "sprint-18-curriculum-transition-capacity-moderate-20261210.json",
+        "unrelatedVolume": {
+          "unrelatedProgrammeStudents": 60,
+          "unrelatedCompletedSessions": 1260,
+          "unrelatedAnswers": 2520,
+          "unrelatedInactiveArchives": 1000
+        },
+        "globalBeforeCounts": {
+          "studentProfiles": 61,
+          "enrollments": 62,
+          "classes": 1003,
+          "sessions": 1264,
+          "sessionItems": 2528,
+          "answers": 2528
+        },
+        "selectedScope": {
+          "plannedGrants": 2,
+          "activeContexts": 2,
+          "unfinishedWork": 0,
+          "historicalLearners": 2
+        },
+        "initialFreshGrants": 2,
+        "steadyFreshGrants": 0,
+        "warmHttpPreview": {
+          "n": 5,
+          "minMs": 494.699,
+          "medianMs": 526.931,
+          "maxMs": 634.337
+        },
+        "warmHttpForward": {
+          "n": 5,
+          "minMs": 1025.423,
+          "medianMs": 1100.675,
+          "maxMs": 1146.91
+        },
+        "naturalAttemptsRelationLockLowerBoundMs": 1442.428,
+        "naturalScope": "Fresh SQL-backend observation, separate from warm HTTP sample distributions. Normal B business writer is also an A learner."
+      },
+      {
+        "tier": "elevated",
+        "receipt": "sprint-18-curriculum-transition-capacity-elevated-20261210.json",
+        "unrelatedVolume": {
+          "unrelatedProgrammeStudents": 600,
+          "unrelatedCompletedSessions": 12600,
+          "unrelatedAnswers": 25200,
+          "unrelatedInactiveArchives": 1000
+        },
+        "globalBeforeCounts": {
+          "studentProfiles": 601,
+          "enrollments": 602,
+          "classes": 1003,
+          "sessions": 12604,
+          "sessionItems": 25208,
+          "answers": 25208
+        },
+        "selectedScope": {
+          "plannedGrants": 2,
+          "activeContexts": 2,
+          "unfinishedWork": 0,
+          "historicalLearners": 2
+        },
+        "initialFreshGrants": 2,
+        "steadyFreshGrants": 0,
+        "warmHttpPreview": {
+          "n": 5,
+          "minMs": 5445.857,
+          "medianMs": 5775.815,
+          "maxMs": 6384.718
+        },
+        "warmHttpForward": {
+          "n": 5,
+          "minMs": 10607.314,
+          "medianMs": 11289.797,
+          "maxMs": 11503.436
+        },
+        "naturalAttemptsRelationLockLowerBoundMs": 5708.043,
+        "naturalScope": "Fresh SQL-backend observation, separate from warm HTTP sample distributions. Normal B business writer is also an A learner."
+      }
+    ],
+    "additionalSingleUnitCohort": {
+      "activeContexts": 62,
+      "historicalLearners": 62,
+      "freshGrants": 60,
+      "retainedMappings": 2,
+      "actualDurablePairs": 1,
+      "forwardHttpWallMs": 10400.617,
+      "durableRollbackServerBodyMs": 8231.741,
+      "durableRollbackOuterCommitMs": 2166.341,
+      "separateRollbackOnlyBodyMs": 9565.609,
+      "separateRollbackOnlyBodyExercisedCommit": false,
+      "observedAdvisoryKeys": 186
+    },
+    "elevatedDisjointPersonControl": {
+      "enabled": true,
+      "scope": "Owned database fixture SELECT FOR UPDATE on a different learner in the other programme, no learner advisory or business API; entire transaction rolls back without DML.",
+      "wallMs": 5696.845,
+      "observedUngrantedLocks": [
+        {
+          "lockType": "relation",
+          "mode": "RowShareLock",
+          "relation": "public.profiles"
+        }
+      ],
+      "applicationDataDml": false
+    },
+    "elevatedTemporaryFileCheckpoint": {
+      "path": "measurement.after.databaseStats",
+      "when": "Main unrelated-history measurement after-snapshot BEFORE the optional scoped cohort.",
+      "values": {
+        "tempFiles": 264,
+        "tempBytes": 6205833216,
+        "blocksRead": 1535,
+        "blocksHit": 45510249
+      },
+      "scope": "Cumulative counters may lag and include setup/probes; not entire-run-final, per-request, throughput or peak usage."
+    },
+    "purePayloadBoundary": {
+      "compactHttpEnvelopeMaximumGrants": 3046,
+      "postgresJsonbPayloadMaximumGrants": 2944,
+      "postgresJsonbBytesAtMaximum": 1048516,
+      "postgresJsonbBytesAtNextGrant": 1048872,
+      "scopeWarning": "Not a fixed learner capacity: more units, longer reasons, encoding and envelope/SQL/UI copy limits alter the usable plan size."
+    },
+    "purePayloadMeasuredOnceAt": "baseline; later tiers reuse the exact receipt/hash and unchanged helper/normalizer source"
+  },
+  "measurementDefinitions": {
+    "firstUse": "First measured request/backend observation, not cold storage; setup/preservation scans warm data.",
+    "warmSamples": "Five serial samples are descriptive min/median/max, not a confidence interval, sustained throughput or SLO.",
+    "durability": "Five warm pairs per tier use real HTTP forward commits and normal durable SQL rollbacks including deferred outer COMMIT. The extra62-context cohort has one actual durable pair plus a separate explicitly rolled-back body-only diagnostic.",
+    "locking": "Observed public.attempts relation-fence interval is a lower bound within the105-table closure, not exact all-closure hold duration.",
+    "thinkGaps": "One deliberate normal unrelated HTTP write after each preview with nominal0/1/5-second delays; actual elapsed gaps include that write and verification scans. All stale refusals establish invalidation after those writes, not an offered-load success probability.",
+    "controls": "Same-person B business-writer advisory contention is separate from the B-only other-person direct SQL RowShare control. The latter is not a business API/Auth proof. Instrumented natural samples are excluded from warm latency summaries.",
+    "payload": "Actual PostgreSQL JSONB sizes and pure-normalizer timings are shape-only observations before transition locks; no accepted mappings, service execution or learner capacity is demonstrated.",
+    "timeouts": "Per-statement protections and any transport failure are recorded; timeout is not an accepted SLO or assumed rollback without independent state/receipt checks."
+  },
+  "hardwareAndStorageCaveats": [
+    "Owned PostgreSQL uses local tmpfs; local CPU/memory limits, concurrent load, cache state and pinned component versions are recorded per run.",
+    "No hosted CPU throttling, network, SSD I/O, durability, production concurrency or steady classroom traffic is qualified.",
+    "Backend-local compilation/planning and HTTP connection-pool state differ; no untested JIT causal explanation is asserted.",
+    "Elevated capture: four CPU-equivalents in cgroup quota,16GiB cgroup limit,five visible logical CPUs,PG17.6,4MBwork_mem and128MBshared_buffers; PGDATA tmpfs. These are measured local conditions, not hosted equivalence.",
+    "Tmpfs temporary-file counters at the main history-phase checkpoint precede the optional cohort and are cumulative/may lag; not peak usage or per-request bytes."
+  ],
+  "unexercisedBoundaries": [
+    "No accepted production transition SLO or owner write-pause target.",
+    "Many-unit/context multiplication, advisory shared-memory exhaustion and formal10000-entry service capacity are not exercised.",
+    "High-density writing/audio/file/source-family-exposure/normal-answer-receipt closure families, concurrent operator cohorts and unrelated enrollment/lease clock churn are not represented by closed-history row growth.",
+    "A same-person different-programme writer is not an independent-other-learner business API measurement.",
+    "No independent-other-person normal business API/Auth path is measured; a separate no-DML/no-advisory SQL RowShare fixture control empirically isolates global relation blocking.",
+    "Six quiescent forward receipts per tier have one stable guard-computed history digest; prior independent saved-result/readback suites are reused unchanged, not repeated across this capacity matrix.",
+    "Some future runner observation flags are nonfatal in the executable. This ledger independently asserts all required archived payload, natural-overlap, busy/stale, response and cohort flags; completion alone is not treated as capacity approval."
+  ],
+  "browserUnchanged": {
+    "buildId": "060b92803dbc768762bdee6a94544d15c8162dcf9ef7cd5e226699cb516ed117",
+    "pages": 30,
+    "assets": 141,
+    "inputsVerifiedExact": 260,
+    "immutableAssetsVerifiedExact": true,
+    "newBrowserChecksRun": false
+  },
+  "affectedProductionQa": "none; no product/browser/QA source change. Existing production QA pause remains intact.",
+  "limitations": [
+    "Completion/invariant checks qualify only the recorded local observations and their harness; production capacity and rollout remain unapproved.",
+    "SQL-constructed fictional volume is not semantic content approval, normal learner activity or an empirical classroom concurrency test.",
+    "Payload and array ceilings are validation bounds, not a supported learner/active-grant capacity.",
+    "Human review deferred; production QA paused; no source push, PR, merge, deployment, hosted write or settings change.",
+    "Existing API/core/UI/native/Node/file evidence is reused on frozen inputs rather than rerun.",
+    "Independent scratch final review retains its historical looser wording about final temporary statistics; the authoritative report and ledger precisely identify the pre-cohort main-tier checkpoint.",
+    "No hidden retry pools partial failed-moderate warm observations into the final n=5; the failed attempt and exact measured-source version remain separately bound."
+  ],
+  "noPushPrMergeDeploymentOrSettingsChange": true,
+  "finalVerification": {
+    "priorUiApiCoreReceiptsUnchanged": true,
+    "productSqlApiEdgeBrowserSourcesUnchanged": true,
+    "onlySixDeliverySummaryDeltasAllowed": true,
+    "existingBrowserBuildExact": true,
+    "requiredCiUnchanged": true,
+    "ownedFixtureCleanup": true
+  }
+}
