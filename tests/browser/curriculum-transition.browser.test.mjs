@@ -12,7 +12,7 @@ const origin = 'https://curriculum-transition.test';
 const backend = 'https://operator-fixture.invalid';
 let browser;
 before(async () => { browser = await chromium.launch({headless: true,
-  executablePath: process.env.WRITING_QA_CHROMIUM || '/usr/bin/chromium'}); });
+  ...(process.env.WRITING_QA_CHROMIUM ? {executablePath: process.env.WRITING_QA_CHROMIUM} : {})}); });
 after(async () => { await browser?.close(); });
 
 async function fixture(t, seed = {}, width = 1280) {

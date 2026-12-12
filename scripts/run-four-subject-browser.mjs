@@ -55,7 +55,8 @@ const companionNetworks=[];
 try {
   await cp(path.join(root,'web'),path.join(temporary,'web'),{recursive:true});
   await mkdir(path.join(temporary,'scripts'));
-  for(const name of ['package.json','package-lock.json','scripts/build-web-assets.mjs','scripts/build-teacher-entry.mjs'])await cp(path.join(root,name),path.join(temporary,name));
+  for(const name of ['package.json','package-lock.json','scripts/build-web-assets.mjs','scripts/build-teacher-entry.mjs',
+    'scripts/check-interface-localization.mjs','scripts/interface-localization-html.mjs','scripts/patch-browser-auth.mjs'])await cp(path.join(root,name),path.join(temporary,name));
   await symlink(path.join(root,'node_modules'),path.join(temporary,'node_modules'),'dir');
   const configPath=path.join(temporary,'web/config.js');
   const original=await readFile(configPath,'utf8');

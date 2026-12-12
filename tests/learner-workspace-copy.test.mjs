@@ -1,8 +1,17 @@
-import test from 'node:test';
+import test, {after} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {learnerWorkspaceTextHy} from '../web/learner-workspace-copy.hy.mjs';
 import {uiText} from '../web/interface-locale.mjs';
+
+// The frozen before-source outputs were recorded in Asia/Yerevan. Keep their
+// original bytes and reproduce that environment independently of the CI host.
+const originalTimeZone=process.env.TZ;
+process.env.TZ='Asia/Yerevan';
+after(()=>{
+  if(originalTimeZone===undefined)delete process.env.TZ;
+  else process.env.TZ=originalTimeZone;
+});
 
 const before=JSON.parse(await readFile(new URL('./fixtures/learner-workspace-copy-baseline.json',import.meta.url),'utf8'));
 const groups=Map.groupBy(before.cases,value=>value.module);

@@ -42,7 +42,7 @@ const detailsFor = items => Object.fromEntries(items.map(item => [item.id, detai
       private_field_key_canary: 'Իմ պահպանված պատասխանը <img src=x onerror="window.__cwInjected=true">'}}}]})]));
 let browser;
 before(async () => { browser = await chromium.launch({headless: true,
-  executablePath: process.env.WRITING_QA_CHROMIUM || '/usr/bin/chromium'}); });
+  ...(process.env.WRITING_QA_CHROMIUM ? {executablePath: process.env.WRITING_QA_CHROMIUM} : {})}); });
 after(async () => { await browser?.close(); });
 
 async function routeSource(page, documentBody = null) {
