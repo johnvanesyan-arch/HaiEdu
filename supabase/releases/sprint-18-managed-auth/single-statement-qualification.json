@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "scope": "Owned minimal PostgreSQL17.6 single-statement SQL semantics only; no actual Supabase request",
+  "wrapper": {
+    "path": "/workspace/work/sprint-18/release/managed-target-qualification/single-statement-scope-fingerprint.sql",
+    "sha256": "388da878c816124149f9dea13500edbe063b902bda5c685b68d68b8ddc830e8c",
+    "originalStatementAndAllSixExpressionsPreserved": "Only the original terminal semicolon is removed for scalar-subquery embedding; a correlated WHERE is appended outside the original hash expressions",
+    "ordering": "MATERIALIZED volatile pg_catalog.set_config source row, outer CASE, correlated scalar subquery",
+    "transactionLocalOnly": true
+  },
+  "finalResult": {
+    "path": "/workspace/work/sprint-18/release/managed-target-qualification/single-statement-local-attempt-2/result.json",
+    "sha256": "d76490711eab5926459b66e895ccd0f28d8e63ae7b948a05baec474f07166ab2",
+    "passed": true,
+    "checks": 6,
+    "cleanup": true,
+    "canonicalOldHash": "338ee4a5b72a51c4c9a74340af0851d76b204d6cdb6fcef131517c73277ada56",
+    "originalPublicHash": "c883537e5ea0d2c5a1cd052db312a1a10f166401b121349bcb8c9b4e49ef4818",
+    "nonemptyComponents": {
+      "enums": 1,
+      "schemas": 2,
+      "triggers": 1,
+      "functions": 2,
+      "relations": 1,
+      "defaultPrivileges": 1
+    },
+    "qualifierSourceSha256": "0803e75a74eb8dc0dc3ee97b3a8c8b3e1612eeb9fb2a662084f15110c5dfe1cf"
+  },
+  "retainedAttempt1": {
+    "status": "Startup-only failure before version/fixture/semantic checks; temporary init server readiness race",
+    "cleanup": true,
+    "resultSha256": "d176862624ed2641e2140a732d512181ea5a0106cff890bb1d9bf04dbbe01014"
+  },
+  "notClaimed": [
+    "Actual hosted connection success",
+    "Cause of prior MCP batch timeouts",
+    "Full target catalogue qualification",
+    "Guard/package performance or source change",
+    "Production install or QA"
+  ]
+}

@@ -183,6 +183,13 @@ jobs:
       - name: Rehearse the committed forward-update plan in an owned local database
         timeout-minutes: 8
         run: python scripts/rehearse-fresh-updates.py --rehearse --evidence-dir /tmp/haiedu-forward-plan-evidence
+      - name: Check the managed Auth transition profile source
+        run: |
+          python scripts/build-managed-auth-transition.py --check
+          python3 supabase/releases/sprint-18-managed-auth/build.py --check
+      - name: Verify managed Auth roles, transition recovery and erasure locally
+        timeout-minutes: 12
+        run: python tests/managed-auth-profile-integration.py --evidence-dir "$RUNNER_TEMP/haiedu-managed-auth-evidence"
       - name: Install Chromium for owned local staging
         run: npx playwright install --with-deps chromium
       - name: Verify pinned gateway success and denial response integrity
@@ -299,6 +306,15 @@ jobs:
         with:
           name: fixture-startup-diagnostics-${{ github.run_attempt }}
           path: ${{ runner.temp }}/haiedu-fixture-public/**/*.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Retain the bounded managed Auth qualification result
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: managed-auth-qualification-${{ github.run_attempt }}
+          # The explicit file allowlist excludes credentials and private diagnostics.
+          path: ${{ runner.temp }}/haiedu-managed-auth-evidence/result.json
           if-no-files-found: ignore
           retention-days: 7
 

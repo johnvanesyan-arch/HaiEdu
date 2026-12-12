@@ -4,7 +4,7 @@
   "date": "2026-12-12",
   "baseSourceCommit": "758063ca6f21a742f814b4a716f4753c2bd89046",
   "profileId": "haiedu-curriculum-transition-managed-auth-origin-v1",
-  "status": "local8of8qualified; boundary decision and hosted delivery pending",
+  "status": "local8of8qualified; owner accepted maintenance boundary and deployment continuation; hosted delivery pending",
   "sourcePins": {
     "scripts/build-managed-auth-transition.py": "771edc88beac3ac7e415881bbb5791d5bf750d1e7028a69eba38482e09fc3ef1",
     "supabase/proposals/curriculum-transition/managed-auth-transition.sql": "b47d05be63271ebf542b94aa9ccab7eebc2d084748dbdbcd2c7a0ac4c3b654f3",
@@ -158,7 +158,10 @@
     "nodePasses": 2290,
     "browserPasses": 1234,
     "newCandidateCi": false,
-    "ciTriggeredByThisWork": false
+    "ciTriggeredByThisWork": false,
+    "newExactReleaseHeadCiStillRequired": true,
+    "existingJobAddsManagedAuthRegressionAndPortableCompilerCheck": true,
+    "newReleaseHeadCiPassed": false
   },
   "unchangedSourceEvidence": [
     {
@@ -190,22 +193,82 @@
     "noUploadedFileOrNewCapacityOrFullRestoreClaim": true
   },
   "decision": {
-    "ownerAcceptanceOfChangedBoundary": false,
+    "ownerAcceptanceOfChangedBoundary": true,
     "rule": "AGENTS.md project change policy: explain platform exceptions and obtain John decision before treating change complete",
     "proposedAction": "Adopt supported ordinary Auth-trigger profile, excluding privileged replica/owner maintenance from application guarantee",
     "currentALWAYSGuardedPackageReusable": false,
-    "hostedTargetPreflightAndNewGuardedPackageRequired": true
+    "decisionDate": "2026-12-12",
+    "ownerInstruction": "do it",
+    "acceptedScope": "Adopt supported ordinary Auth-trigger profile and continue deployment; privileged replica-mode Auth writes and owner maintenance remain outside application guarantee",
+    "preApprovalLocalCommit": "ca488bae5358e656ad1b54bdeb36f0193bf6f189",
+    "preApprovalConservationReceiptUnchanged": true,
+    "technicalQualificationAndProductionClaimsUnchanged": true,
+    "ownerUsabilityOrContentAcceptanceConferred": false,
+    "deploymentContinuationAuthorized": true,
+    "hostedTargetPreflightRequired": true,
+    "newGuardedPackagePreparedAndLocallyQualified": true
   },
   "production": {
     "mainAndLastVerifiedFrontendCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
-    "freshAliasesQueriedInThisWork": false,
+    "freshAliasesQueriedInThisWork": true,
     "mutationsPerformed": false,
     "mergeOrPushPerformed": false,
     "edgeOrFrontendDeployPerformed": false,
     "contentActivationOrLearnerMigrationPerformed": false,
     "qa": "paused; not run",
     "humanReview": "deferred",
-    "ownerUsabilityAcceptance": "not given"
+    "ownerUsabilityAcceptance": "not given",
+    "freshAliasMetadataBothCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5"
   },
-  "supportDiagnosticConsentWithdrawal": "requested separately; creation/use/revocation not specifically confirmed by Support technical reply"
+  "supportDiagnosticConsentWithdrawal": "requested separately; creation/use/revocation not specifically confirmed by Support technical reply",
+  "releasePackage": {
+    "path": "supabase/releases/sprint-18-managed-auth",
+    "files": {
+      "supabase/releases/sprint-18-managed-auth/README.md": "5f6e4651c22b1e99831bb64a6f0329859d306452e88d4c68990eb297fdc5c9e9",
+      "supabase/releases/sprint-18-managed-auth/build.py": "80d71ba89e18b398d0e726ab958f7c5e02577ce6cf0ea4cc13ea965ff75c5914",
+      "supabase/releases/sprint-18-managed-auth/forward.sql": "eb0a277001c2d31108506c7d5cbe84735124e2bb0f2dc9b2c435b1403b6210a8",
+      "supabase/releases/sprint-18-managed-auth/forward.template.sql": "d2c1ebc1590b42fff715be9ef92ecea1ca24cbf2c6519df078e3f3177af685eb",
+      "supabase/releases/sprint-18-managed-auth/manifest.json": "4290ff3df932c6fefc0d5e50895c727a95a02e1c31f2f9c26397675fff1f369a",
+      "supabase/releases/sprint-18-managed-auth/preflight-read-only.sql": "c70515b60d3bf0bbb41d2ff3877bac32f2235f64fc9b236cea7350c3e6e05d22",
+      "supabase/releases/sprint-18-managed-auth/qualification.json": "62147e9a3a08c4758c3810c1fc13d202b22414638a90d759a9372d4ed9f8de4f",
+      "supabase/releases/sprint-18-managed-auth/single-statement-qualification.json": "989eb6bca6139a14a2285ec5e96cc3c89b996efbc68dae2ee88255fb6e2e7909",
+      "supabase/releases/sprint-18-managed-auth/single-statement-scope-fingerprint.sql": "388da878c816124149f9dea13500edbe063b902bda5c685b68d68b8ddc830e8c"
+    },
+    "forwardSha256": "eb0a277001c2d31108506c7d5cbe84735124e2bb0f2dc9b2c435b1403b6210a8",
+    "forwardBytes": 973732,
+    "preflightSha256": "c70515b60d3bf0bbb41d2ff3877bac32f2235f64fc9b236cea7350c3e6e05d22",
+    "qualificationSha256": "62147e9a3a08c4758c3810c1fc13d202b22414638a90d759a9372d4ed9f8de4f",
+    "passingLocalGuardedPackageChecks": 11,
+    "separateFromBusinessGroups8": true,
+    "countsAggregated": false,
+    "portableCompilerAndManifestWereProviderExecutionInputs": false,
+    "portablePackagingValidation": "static; no additional provider run",
+    "hostedInstallationQualified": false
+  },
+  "hostedTargetQualification": {
+    "readiness": "unverified",
+    "fullBatchTinyBatchAndSingleScopeDiagnosticTimedOut": true,
+    "twoSimpleSelectsAndGucReadSucceeded": true,
+    "observedJit": "off",
+    "timeoutCauseEstablished": false,
+    "jitBottleneckClaimed": false,
+    "productQueryFixClaimed": false,
+    "completeAuthorityShapePreflightPending": true,
+    "targetWritesPerformed": false,
+    "scratchEvidenceHashes": {
+      "full-scope-attempt-1.json": "07edf49c40d64ea6abe485e631476e495396a9f3cf6d9267094accfceb8f3a6f",
+      "full-scope-attempt-2.json": "dcebe9fbdddb058f51ddc6c3efbcf951f5368ca25cd53d493208cde44b3a987a",
+      "single-scope-attempt-1.json": "ce0598c7c42dca9fa168335b4437694df6a07c2dea6cf237fd37c1e33d7d1592",
+      "connection-probe.json": "d0c57f8668bc8ad173d09cdf12465adac68ca44c038aba0ddba33888bd1c28f4",
+      "edge-inventory-current.json": "174b1e7caaee72e037e25e9989240cb8bdd30ba49c861dac1e488fe08fa80032",
+      "vercel-before-current.json": "108ae34418c0648eca789296792f4e69352ca0c365e54c5e4fe61ec0cd80c5c1"
+    }
+  },
+  "currentReadOnlyEdgeMetadata": {
+    "existingFunctions": 67,
+    "idNameVersionJwtEntrypointDrift": 0,
+    "plannedNewNamesAbsent": 4,
+    "existingVerifyJwtFalseUnchanged": 3,
+    "rollbackBundleContentsFreshlyRevalidated": false
+  }
 }

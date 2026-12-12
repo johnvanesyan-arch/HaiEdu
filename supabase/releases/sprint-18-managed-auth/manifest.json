@@ -1,0 +1,191 @@
+{
+  "formatVersion": 1,
+  "releaseId": "sprint-18-managed-auth-20261212",
+  "profileId": "haiedu-curriculum-transition-managed-auth-origin-v1",
+  "status": "locally-qualified-release-package-hosted-target-gate-separate",
+  "sourceCommit": "ca488bae5358e656ad1b54bdeb36f0193bf6f189",
+  "automaticExecution": false,
+  "automaticMigrationRegistration": false,
+  "sourcePins": {
+    "supabase/proposals/baseline-compatibility/schema.sql": "eab2a14c2ce84c7e78b223bff876b5dc8b68589e4a6fc80ae4f1826fb0e073c7",
+    "supabase/proposals/baseline-compatibility/consumers.sql": "49c98522fce4a6c5178fb0307c25bd897999f2f4ad66424a6d8cef353d0fd280",
+    "supabase/proposals/baseline-compatibility/erasure.sql": "c398534a1ed150ae8ef68dd8aa9b90f30dd3f85844f4e1a419c53d19cf121f1b",
+    "supabase/proposals/student-history/history.sql": "3c5a9fbf29df17d42865749750d72e18f716d42c073fe90214275e18d64f9a6f",
+    "supabase/proposals/curriculum-work/work.sql": "ef06657d2542a93158988e64c338766814aac529ba66ea4257b64eeac69d9067",
+    "supabase/proposals/curriculum-work/serialization.sql": "9eaa281d9d6ab92b91cbf0c6a228112459043c8e35b49fbde9d3d8b693622bb2",
+    "supabase/proposals/curriculum-transition/transition.sql": "eac34e6c514295e2576b342545ea73cf3c7641bb50a9e9356f011de553edbec2",
+    "supabase/proposals/curriculum-transition/erasure.sql": "9b1500ccb8fda270a3677792e6ae09950889d339da79c933a7bda3b8550b5957",
+    "supabase/proposals/learning-help/empty-draft.sql": "b01baf8fa7484cff7a6ae50767a9f17f9e7cfe7ce18295eeec8ee5a04347cff7",
+    "supabase/proposals/curriculum-transition/query-cost.sql": "a23b05c795fb68ba8faa87730ae5c3b2e829d89456e375d9f8088d257c45b019",
+    "supabase/proposals/curriculum-transition/first-activation.sql": "67af48c08e0d0a01f19a4a7dfee988253fa20ec2ec0a7345e42335555d4ebe95",
+    "supabase/proposals/curriculum-transition/promotion.sql": "eb1be16fd25a24e0b558a8df5ba2e3452773f314146997e51265188f78613a2e",
+    "supabase/proposals/curriculum-transition/coordination.sql": "ab0ae89187ce8a884cf92f1723d5d00c62fc6298a98e18ad8b09c1b54d6d7f79",
+    "supabase/proposals/curriculum-transition/managed-auth-transition.manifest.json": "9966ff1bf8978d679dddc3f8e8860827083e75bdf44ae850ed6525d15f9ba311",
+    "scripts/build-managed-auth-transition.py": "771edc88beac3ac7e415881bbb5791d5bf750d1e7028a69eba38482e09fc3ef1",
+    "supabase/proposals/curriculum-transition/managed-auth-transition.sql": "b47d05be63271ebf542b94aa9ccab7eebc2d084748dbdbcd2c7a0ac4c3b654f3"
+  },
+  "sourceInputs": [
+    {
+      "path": "supabase/proposals/baseline-compatibility/schema.sql",
+      "sha256": "eab2a14c2ce84c7e78b223bff876b5dc8b68589e4a6fc80ae4f1826fb0e073c7",
+      "bytes": 34709
+    },
+    {
+      "path": "supabase/proposals/baseline-compatibility/consumers.sql",
+      "sha256": "49c98522fce4a6c5178fb0307c25bd897999f2f4ad66424a6d8cef353d0fd280",
+      "bytes": 68287
+    },
+    {
+      "path": "supabase/proposals/baseline-compatibility/erasure.sql",
+      "sha256": "c398534a1ed150ae8ef68dd8aa9b90f30dd3f85844f4e1a419c53d19cf121f1b",
+      "bytes": 30430
+    },
+    {
+      "path": "supabase/proposals/student-history/history.sql",
+      "sha256": "3c5a9fbf29df17d42865749750d72e18f716d42c073fe90214275e18d64f9a6f",
+      "bytes": 28534
+    },
+    {
+      "path": "supabase/proposals/curriculum-work/work.sql",
+      "sha256": "ef06657d2542a93158988e64c338766814aac529ba66ea4257b64eeac69d9067",
+      "bytes": 33509
+    },
+    {
+      "path": "supabase/proposals/curriculum-work/serialization.sql",
+      "sha256": "9eaa281d9d6ab92b91cbf0c6a228112459043c8e35b49fbde9d3d8b693622bb2",
+      "bytes": 68499
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/managed-auth-transition.sql",
+      "sha256": "b47d05be63271ebf542b94aa9ccab7eebc2d084748dbdbcd2c7a0ac4c3b654f3",
+      "bytes": 286298
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/erasure.sql",
+      "sha256": "9b1500ccb8fda270a3677792e6ae09950889d339da79c933a7bda3b8550b5957",
+      "bytes": 27735
+    },
+    {
+      "path": "supabase/proposals/learning-help/empty-draft.sql",
+      "sha256": "b01baf8fa7484cff7a6ae50767a9f17f9e7cfe7ce18295eeec8ee5a04347cff7",
+      "bytes": 48379
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/query-cost.sql",
+      "sha256": "a23b05c795fb68ba8faa87730ae5c3b2e829d89456e375d9f8088d257c45b019",
+      "bytes": 75618
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/first-activation.sql",
+      "sha256": "67af48c08e0d0a01f19a4a7dfee988253fa20ec2ec0a7345e42335555d4ebe95",
+      "bytes": 63870
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/promotion.sql",
+      "sha256": "eb1be16fd25a24e0b558a8df5ba2e3452773f314146997e51265188f78613a2e",
+      "bytes": 132735
+    }
+  ],
+  "compiler": {
+    "path": "supabase/releases/sprint-18-managed-auth/build.py",
+    "sha256": "80d71ba89e18b398d0e726ab958f7c5e02577ce6cf0ea4cc13ea965ff75c5914",
+    "validation": "static-only; no SQL/database/network operation"
+  },
+  "recipe": {
+    "template": "forward.template.sql",
+    "inputToken": "{{PINNED_SOURCE_INPUTS_V1}}",
+    "operation": "Join exact source-comment headers and twelve pinned SQL byte sequences, substituting managed stage7 only.",
+    "scratchDependencies": false,
+    "targetHashDiscoveryOrAdoption": false
+  },
+  "artifacts": {
+    "forward.sql": {
+      "sha256": "eb0a277001c2d31108506c7d5cbe84735124e2bb0f2dc9b2c435b1403b6210a8",
+      "bytes": 973732
+    },
+    "preflight-read-only.sql": {
+      "sha256": "c70515b60d3bf0bbb41d2ff3877bac32f2235f64fc9b236cea7350c3e6e05d22",
+      "bytes": 31802
+    },
+    "forward.template.sql": {
+      "sha256": "d2c1ebc1590b42fff715be9ef92ecea1ca24cbf2c6519df078e3f3177af685eb",
+      "bytes": 73425
+    },
+    "qualification.json": {
+      "sha256": "62147e9a3a08c4758c3810c1fc13d202b22414638a90d759a9372d4ed9f8de4f",
+      "bytes": 19724
+    },
+    "README.md": {
+      "sha256": "1792e3c23055e37f99e3e7ea390bddbe27e97e68d6de538ad9d33246cd920eae",
+      "bytes": 5390
+    },
+    "single-statement-scope-fingerprint.sql": {
+      "sha256": "388da878c816124149f9dea13500edbe063b902bda5c685b68d68b8ddc830e8c",
+      "bytes": 25336
+    },
+    "single-statement-qualification.json": {
+      "sha256": "989eb6bca6139a14a2285ec5e96cc3c89b996efbc68dae2ee88255fb6e2e7909",
+      "bytes": 1919
+    }
+  },
+  "acceptance": {
+    "beforeScopeSha256": "377924c950c91e532b66e31d4ec60c92f6147f24930538bc2c07ee0e737e5ee6",
+    "managedAfterScopeSha256": "cd0bbcc7f96f11efd6b4e99757085e5c67362900f31ae2b974cb7817fe465689",
+    "forbiddenOldAlwaysAfterSha256": "8567caeaad7a8fac744dfd921ad6556586df5f7ca0cc705a0bd20477fde87586",
+    "unknownOrDriftedPolicy": "stop; never replace a frozen acceptance hash with observed target output"
+  },
+  "qualification": {
+    "path": "qualification.json",
+    "sha256": "62147e9a3a08c4758c3810c1fc13d202b22414638a90d759a9372d4ed9f8de4f",
+    "passingLocalGroups": 11,
+    "qualifiedScratchManifestSha256": "2af4643d4af77101aeafdb59f46c523d2cae8461edaa13e2fe2de8feecfcb7b3",
+    "qualifiedForwardSha256": "eb0a277001c2d31108506c7d5cbe84735124e2bb0f2dc9b2c435b1403b6210a8",
+    "qualifiedPreflightSha256": "c70515b60d3bf0bbb41d2ff3877bac32f2235f64fc9b236cea7350c3e6e05d22",
+    "portableManifestWasSameTestedInput": false,
+    "boundary": "The copied SQL bytes and receipt are exact; this portable manifest/compiler are new packaging validated statically, not an identical manifest used in the database experiment.",
+    "ownedCleanupVerified": true,
+    "rawCredentialsOrPrivateDiagnosticsIncluded": false
+  },
+  "optionalSingleStatementDiagnostic": {
+    "path": "single-statement-scope-fingerprint.sql",
+    "qualification": "single-statement-qualification.json",
+    "passingMinimalLocalSemanticChecks": 6,
+    "replacesFullAuthorityShapeOrWriteGuards": false,
+    "hostedSuccessClaimed": false
+  },
+  "runtimeBoundary": {
+    "authOriginGuards": 6,
+    "appCoordinationAlwaysGuards": 309,
+    "extraAlwaysGuards": 13,
+    "replicaModeAuthWritesCovered": false,
+    "technicalEntryBindingRowsCreated": 78,
+    "learnerContentOrActivationDml": false,
+    "automaticRetry": false,
+    "migrationHistoryRepair": false
+  },
+  "deadlines": {
+    "transactionMs": 15000,
+    "statementMs": 15000,
+    "lockMs": 1000
+  },
+  "locks": {
+    "auth": "ACCESS SHARE NOWAIT; native stronger CREATE TRIGGER lock under1s timeout",
+    "appExisting99": "SHARE ROW EXCLUSIVE NOWAIT",
+    "requiresAuthOwnership": false,
+    "authDmlBeforeTriggerCreation": "May finish before DDL admission; may cause bounded install refusal. No no-wait/zero-disruption promise."
+  },
+  "serializationSanity": {
+    "scope": "Local serialization sanity, not a captured or sent request. Project identifier placeholder length20; JSONRPC example id1. No credentials or source printed.",
+    "querySha256": "eb0a277001c2d31108506c7d5cbe84735124e2bb0f2dc9b2c435b1403b6210a8",
+    "rawQueryUtf8Bytes": 973732,
+    "queryCharacters": 973704,
+    "jsonEncodedQueryUtf8Bytes": 986462,
+    "compactArgumentsUtf8Bytes": 986555,
+    "compactJsonRpcExampleUtf8Bytes": 986650,
+    "asciiEscapedJsonRpcExampleUtf8Bytes": 986762,
+    "bothRawAndExampleRequestBelow1000000": true,
+    "migrationName": "sprint18_managed_auth_profile_forward",
+    "migrationNameCharacters": 37
+  },
+  "registrationPolicy": "Only an explicitly authorized operator may apply exact forward.sql through the supported migration channel; record a genuine new forward migration, with no historical replay or ledger repair."
+}
