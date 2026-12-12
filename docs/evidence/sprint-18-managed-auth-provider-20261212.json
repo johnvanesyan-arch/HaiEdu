@@ -1,0 +1,650 @@
+{
+  "schemaVersion": 1,
+  "kind": "managed-origin-auth-local-qualification",
+  "passed": true,
+  "qualificationComplete": true,
+  "productionTouched": false,
+  "hostedTargetTouched": false,
+  "githubActionsTriggered": false,
+  "checks": [
+    {
+      "name": "existing Auth guard and missing TRIGGER refuse while full12 late failure restores every application row catalogue and Auth guard",
+      "passed": true
+    },
+    {
+      "name": "restricted deployer installs12-input profile atomically with6ordinary Auth and309ALWAYS application coordination guards",
+      "passed": true
+    },
+    {
+      "name": "actual restricted GoTrue signup admin creation sign-in get-user and refresh preserve ordinary profile creation",
+      "passed": true
+    },
+    {
+      "name": "actual Auth mutation and restricted SQL write refuse held transition gate while privileged replica control explicitly demonstrates unsupported bypass",
+      "passed": true
+    },
+    {
+      "name": "restricted Auth session deletion loses authority and current MFA transition preserves original two-school results with busy and expiry refusals",
+      "passed": true
+    },
+    {
+      "name": "actual restricted Auth logout and new MFA session recover the exact immutable receipt without stale-session authority",
+      "passed": true
+    },
+    {
+      "name": "actual normal prepared no-file erasure succeeds through restricted Auth while shared transition receipt survives",
+      "passed": true
+    },
+    {
+      "name": "all actual Auth sessions closed source role and trigger profile unchanged and only owned runtime containers network bundles removed",
+      "passed": true
+    }
+  ],
+  "startedAt": "2026-12-12T18:10:02.106200+00:00",
+  "sourceCommit": "758063ca6f21a742f814b4a716f4753c2bd89046",
+  "runnerSources": {
+    "tests/baseline-compatibility-integration.py": "ea3e3b27207d4833a0635d581a5e35ef43e0a14691220701691eaca3804b10a5",
+    "scripts/rehearse-curriculum-reversal.py": "b09f4ba9668ba5fcac85ce9afb488e218e6e6bb7621852603e0bc53e96d7c18a",
+    "scripts/build-baseline-compatibility-consumers.py": "27fec89631e5fe60d7de9bdcd767c06db340fcb0f0bdd12d0bc3faa0aa01b01d",
+    "scripts/fresh_update_bridge.py": "2044bead9c9647cdab63cf4570a5bf22e313a57607913ca263c66fe5f128197a",
+    "scripts/build-staging-functions.mjs": "3e59931b824148596e5d980c48e091fb9541ce53787bd7ce04c34f547e00bd73",
+    "tests/fixtures/fresh_baseline_stack.py": "42f764ad9739b1ec7a67eb0c2fda1df3d832de5e1a0ae80e07367e074ad91969",
+    "tests/fixtures/bf16_maintenance_postgres.py": "c94ecfe7df856d84ee6b82539faf19423bfa6591e4608071af34ab8a57a28ee9",
+    "tests/fixtures/staging_stack.py": "3fa56ce5a412992eb19d2e01aec09eda14b66b9a8cabd7b2b6974466a70d25ea",
+    "tests/fixtures/staging_curriculum_revision.py": "a6e812cf9062bb1f0b310a0fdbe591b2bb0fe40e043979c33a4509caf47432e1",
+    "tests/fixtures/staging_assessments.py": "cada1b3dc61fc66ecbcd6aa4015ddce6bf105a8d50f8e02b961dc2758dccba1a",
+    "tests/fixtures/staging_curriculum.py": "502d81bf938958922b42d1409aaac9685e4b1ccad9b9729919d0b55ec2baeaad",
+    "tests/fixtures/staging-services.json": "80d1e7feab320d3898316c54fb5f2538e03c6a2dca90301346b7a4bdf9418d68",
+    "tests/fixtures/staging-gateway.ts": "61d2c12d73375feb80fbdc597aad246ff14f4d2988927c6f6516ccc6523aa4c5",
+    "tests/fixtures/staging-egress.js": "6f05d672e8a563666012caee3d00f1e5ec18eae23f04ef0ed4e80b6e3e1da0ca",
+    "supabase/proposals/baseline-compatibility/schema.sql": "eab2a14c2ce84c7e78b223bff876b5dc8b68589e4a6fc80ae4f1826fb0e073c7",
+    "supabase/proposals/baseline-compatibility/consumers.sql": "49c98522fce4a6c5178fb0307c25bd897999f2f4ad66424a6d8cef353d0fd280",
+    "supabase/proposals/baseline-compatibility/erasure.sql": "c398534a1ed150ae8ef68dd8aa9b90f30dd3f85844f4e1a419c53d19cf121f1b",
+    "supabase/proposals/student-history/history.sql": "3c5a9fbf29df17d42865749750d72e18f716d42c073fe90214275e18d64f9a6f",
+    "tests/learner-history-integration.py": "1cf28aede79f84e9e469dbe3510f1dc5390250101acedf2924ae47579f80e518",
+    "tests/baseline-compatibility-erasure.py": "3cd5f52b7659af73c4f3655f1f27a937bd38464d0bb9444007eb957d1d73dea7",
+    "supabase/proposals/curriculum-work/work.sql": "ef06657d2542a93158988e64c338766814aac529ba66ea4257b64eeac69d9067",
+    "supabase/proposals/curriculum-work/serialization.sql": "9eaa281d9d6ab92b91cbf0c6a228112459043c8e35b49fbde9d3d8b693622bb2",
+    "scripts/build-curriculum-work-patches.py": "620a1f3e4a5d5cd60a167c87a1b873ceb0e44c2df21e05cc11ed02cee6fe42b3",
+    "tests/curriculum-work-integration.py": "39ed53af03acf9d26e38aec88449d64dbf176e96b7ab227bf53fc1725746d80d",
+    "scripts/curriculum_preflight_snapshot.py": "7cec7ab4ec6da15929c4f6e76a9e7e28a917eeac6db1846303dfe00e5b77e638",
+    "scripts/curriculum_change_preflight.py": "9d39677dab3f8468b7d04568b39c1ffee78053d90f75dd0137efc20b9c554235",
+    "scripts/curriculum_transition_readiness.py": "01783488e4b7eaa923088f3da27e8dc984e1ff88dd28a7243bb69b5882485853",
+    "tests/curriculum-preflight-integration.py": "cf2ce3272737055659a3b5cf29f4556bd1d70ae79ac9d6789ac3995768c86c88",
+    "supabase/proposals/curriculum-transition/transition.sql": "eac34e6c514295e2576b342545ea73cf3c7641bb50a9e9356f011de553edbec2",
+    "supabase/proposals/curriculum-transition/erasure.sql": "9b1500ccb8fda270a3677792e6ae09950889d339da79c933a7bda3b8550b5957",
+    "supabase/proposals/curriculum-transition/state.sql": "6ed3e43015c36321a18104a37844bbc94d2a170574c685fc168f53086020991e",
+    "supabase/proposals/curriculum-transition/observe.sql": "971925c029bd46358a059a1037964ba0905d11abce0b210cd1b4edbef1932c52",
+    "supabase/proposals/curriculum-transition/transition.template.sql": "53995a3eb1cedbea19d10104b4bb59ba554bfb4c383def46b2e39a1eeccf5aa5",
+    "scripts/build-curriculum-transition.py": "34d42920b3426b3df35fc830e95f82522160140572d3b397c6d1ab33eb38c760",
+    "scripts/build-curriculum-transition-erasure.py": "e0a0ff6f7912796a87248a336087c62fac25af1242ea4d6e706c61cca82d84de",
+    "tests/curriculum-commit-integration.py": "93149e697bd967f3af88ea73d4f2645e91693168a0d2f4ce788717c6feef28f4",
+    "supabase/functions/manage-curriculum-transition/index.ts": "ab4c795621bc5bb0fac27074ac24024cab8e21e4f431324ca0e24b2fcc59e58e",
+    "supabase/functions/_shared/curriculum-transition-handler.mjs": "5dad6c2386c858c9e89a5ace4afeda4f2a15b2dfb83dfcfb18f63dc147de5276",
+    "tests/curriculum-transition-api-integration.py": "b0a8acd40634768c4cb23d0275586557425e49e92352abbde8943b4022325772",
+    "web/curriculum-transition.html": "518500415939c8c771eda3ad8adb148f77a7c17a2293be26e6489fb74867f004",
+    "web/curriculum-transition.css": "486f7aaf5e1730951fa4682332f2a1a5f334dafc792e5ce71e8b218f32b82e94",
+    "web/curriculum-transition.js": "ebdd8ccaea9ef555a22d36bfb478abc68b9e6aec11f1c1b1665f268d19210ede",
+    "web/curriculum-transition-auth.mjs": "b364baaa935506d441585ccb2da7e64026458d69c47e52d56dab6ffe06d2221b",
+    "web/curriculum-transition-model.mjs": "562b6939ce7bb0d1fb19bec32fab482df73927a83e870c44f563e72addd7557b",
+    "web/supabase-browser.mjs": "7dec9664add0bd6edda92d5635dcf1c56736edad49baed850ec3678e9d65cd1f",
+    "web/supabase-browser.bundle.mjs": "3909e09e09219114bc0517c38383272304c9095fd55fa51f518651694d165d21",
+    "scripts/build-browser-sdk.mjs": "369f23839edfc3dcd0abff034cf9ec19b390974a619fbb252f27e125967df5ec",
+    "tests/curriculum-transition-ui-integration.py": "ff16f45b94b770f3a9d5428a316d04a4389dbbccec4e55ad4f31e8a0354627a7",
+    "tests/managed-auth-profile-integration.py": "2cdd34dc6d7ff0b5dc81647549b38d0fbf90d9b9848680d5da04928cfd23f04b",
+    "tests/fixtures/managed_auth_profile.py": "4bf3a9c0e88e8a26da192a2d68a9785a60c165691c396dfa1445fce52e8e31fa",
+    "supabase/proposals/curriculum-transition/managed-auth-transition.sql": "b47d05be63271ebf542b94aa9ccab7eebc2d084748dbdbcd2c7a0ac4c3b654f3",
+    "supabase/proposals/curriculum-transition/managed-auth-transition.manifest.json": "9966ff1bf8978d679dddc3f8e8860827083e75bdf44ae850ed6525d15f9ba311",
+    "scripts/build-managed-auth-transition.py": "771edc88beac3ac7e415881bbb5791d5bf750d1e7028a69eba38482e09fc3ef1",
+    "supabase/proposals/learning-help/empty-draft.sql": "b01baf8fa7484cff7a6ae50767a9f17f9e7cfe7ce18295eeec8ee5a04347cff7",
+    "supabase/proposals/curriculum-transition/query-cost.sql": "a23b05c795fb68ba8faa87730ae5c3b2e829d89456e375d9f8088d257c45b019",
+    "supabase/proposals/curriculum-transition/first-activation.sql": "67af48c08e0d0a01f19a4a7dfee988253fa20ec2ec0a7345e42335555d4ebe95",
+    "supabase/proposals/curriculum-transition/promotion.sql": "eb1be16fd25a24e0b558a8df5ba2e3452773f314146997e51265188f78613a2e"
+  },
+  "managedManifestSha256": "9966ff1bf8978d679dddc3f8e8860827083e75bdf44ae850ed6525d15f9ba311",
+  "reusedEvidence": [
+    {
+      "path": "docs/evidence/sprint-18-erasure-file-checkpoint-20261207.json",
+      "sha256": "2300fceee000b8c3aafe79c6c4f645666856f66c87a91a267998444d808b13fe",
+      "scope": "Historical unchanged executor/file lease phase only; no managed Auth-role or new uploaded-file claim."
+    },
+    {
+      "path": "docs/evidence/sprint-18-promotion-provider-20261212.json",
+      "sha256": "f1b6a944426071a22134421f7740b8dec1b43d48e5ab046d890c9c20ca793944",
+      "scope": "Unchanged runtime-body preservation and deferred-expiry qualification only; prior ALWAYS Auth mode is excluded from transfer."
+    }
+  ],
+  "forwardUpdates": {
+    "applied": [
+      "20261116201934_bf22_client_failure_reports",
+      "20261124212613_assignment_activity_summary",
+      "20261128130813_exact_number",
+      "20261201180239_practice_skill_selection"
+    ],
+    "alreadyApplied": 0,
+    "catalogueSha256": "26105f351223ece38f20ac390f43f1d7ffaf4a5bb9b3661b4a45a58d3b599da8"
+  },
+  "componentImages": {
+    "auth": "supabase/gotrue:v2.197.0@sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b",
+    "rest": "public.ecr.aws/supabase/postgrest:v16.5@sha256:1347d7552b88f17832912c06afbf7c43209af6eeeb60834b04aae12c9bd9d5cc",
+    "storage": "public.ecr.aws/supabase/storage-api:v1.90.1@sha256:b2a04ca607b6cfdeafc47f5fa8cc22fc386d40cc25e7f11bbfda65954f3ae949",
+    "mail": "axllent/mailpit:v1.27.7@sha256:cae83a33cd9b9598e4acb210be673dda7e741d5271ed4045310ab456950a136a",
+    "database": "haiedu-bf16-cron-fixture:7db0a355134f5027",
+    "edge": "public.ecr.aws/supabase/edge-runtime:v1.78.1@sha256:362e9177660ae4d3affb6978480cc6161a8ea0764f1c2c7f738348eda1c3fbf2"
+  },
+  "roleModel": {
+    "roles": [
+      {
+        "name": "authenticator",
+        "superuser": false,
+        "createRole": false,
+        "replication": false,
+        "bypassRls": false
+      },
+      {
+        "name": "postgres",
+        "superuser": false,
+        "createRole": false,
+        "replication": false,
+        "bypassRls": true
+      },
+      {
+        "name": "service_role",
+        "superuser": false,
+        "createRole": false,
+        "replication": false,
+        "bypassRls": true
+      },
+      {
+        "name": "supabase_auth_admin",
+        "superuser": false,
+        "createRole": false,
+        "replication": false,
+        "bypassRls": false
+      }
+    ],
+    "authAuthority": [
+      {
+        "relation": "sessions",
+        "owner": "supabase_auth_admin",
+        "deployerMember": false,
+        "deployerUsage": false,
+        "deployerSet": false,
+        "deployerTrigger": true
+      },
+      {
+        "relation": "users",
+        "owner": "supabase_auth_admin",
+        "deployerMember": false,
+        "deployerUsage": false,
+        "deployerSet": false,
+        "deployerTrigger": true
+      }
+    ],
+    "authRoleApplicationTablePrivileges": 0,
+    "fixtureAndApplicationRoleOids": [
+      {
+        "oid": 23720,
+        "name": "postgres",
+        "superuser": false,
+        "login": true
+      },
+      {
+        "oid": 10,
+        "name": "s18_bootstrap_owner",
+        "superuser": true,
+        "login": false
+      },
+      {
+        "oid": 23719,
+        "name": "s18_fixture_control",
+        "superuser": true,
+        "login": true
+      }
+    ],
+    "fixtureControlMembershipPaths": [
+      {
+        "source": "postgres",
+        "target": "s18_fixture_control",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "postgres",
+        "target": "s18_bootstrap_owner",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "supabase_auth_admin",
+        "target": "s18_fixture_control",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "supabase_auth_admin",
+        "target": "s18_bootstrap_owner",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "authenticator",
+        "target": "s18_fixture_control",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "authenticator",
+        "target": "s18_bootstrap_owner",
+        "member": false,
+        "usage": false,
+        "set": false
+      }
+    ],
+    "modeledAuthPrivileges": {
+      "auth.users": {
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false,
+        "DELETE": false,
+        "REFERENCES": true,
+        "TRIGGER": true,
+        "updateIdColumn": true
+      },
+      "auth.sessions": {
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false,
+        "DELETE": true,
+        "REFERENCES": true,
+        "TRIGGER": true,
+        "updateIdColumn": true
+      }
+    },
+    "boundary": "Explicit local role model; only the fixture-control connection uses superuser. Dormant bootstrap OID10 remains NOLOGIN with no runtime membership. UPDATE(id) models the observed any-column UPDATE authority, not an exact hosted column ACL."
+  },
+  "installationControls": {
+    "cases": [
+      {
+        "case": "existing_auth_guard",
+        "fixedRefusal": true,
+        "seededCatalogueAndRowsUnchanged": true
+      },
+      {
+        "case": "missing_trigger_privilege",
+        "fixedRefusal": true,
+        "seededCatalogueAndRowsUnchanged": true
+      },
+      {
+        "case": "late_after_all12",
+        "actualRestrictedDeployer": true,
+        "all12ExecutedBeforeFailure": true,
+        "completeCatalogueRowsAndAuthGuardsRestored": true
+      }
+    ],
+    "beforeAndAfter": {
+      "applicationCatalogueSha256": "ed75f9b8f0cf49b10bcec3ed85311ac27b48b5f5b0bccd645c20ab1be5844399",
+      "applicationRowsSha256": "b4a8bd7f03856a9eac9e581272f10acbe7f91212022999283ece6a131f19c7f6",
+      "authTriggerAclSha256": "8f8a13e7b3de2c8acaf0325a8b22e530bdd34537f91dc30a745e0b9a8e079024"
+    },
+    "privilegeOrResidueChangesFixtureControlOnly": true
+  },
+  "installation": {
+    "inputs": [
+      {
+        "path": "supabase/proposals/baseline-compatibility/schema.sql",
+        "sha256": "eab2a14c2ce84c7e78b223bff876b5dc8b68589e4a6fc80ae4f1826fb0e073c7"
+      },
+      {
+        "path": "supabase/proposals/baseline-compatibility/consumers.sql",
+        "sha256": "49c98522fce4a6c5178fb0307c25bd897999f2f4ad66424a6d8cef353d0fd280"
+      },
+      {
+        "path": "supabase/proposals/baseline-compatibility/erasure.sql",
+        "sha256": "c398534a1ed150ae8ef68dd8aa9b90f30dd3f85844f4e1a419c53d19cf121f1b"
+      },
+      {
+        "path": "supabase/proposals/student-history/history.sql",
+        "sha256": "3c5a9fbf29df17d42865749750d72e18f716d42c073fe90214275e18d64f9a6f"
+      },
+      {
+        "path": "supabase/proposals/curriculum-work/work.sql",
+        "sha256": "ef06657d2542a93158988e64c338766814aac529ba66ea4257b64eeac69d9067"
+      },
+      {
+        "path": "supabase/proposals/curriculum-work/serialization.sql",
+        "sha256": "9eaa281d9d6ab92b91cbf0c6a228112459043c8e35b49fbde9d3d8b693622bb2"
+      },
+      {
+        "path": "supabase/proposals/curriculum-transition/managed-auth-transition.sql",
+        "sha256": "b47d05be63271ebf542b94aa9ccab7eebc2d084748dbdbcd2c7a0ac4c3b654f3"
+      },
+      {
+        "path": "supabase/proposals/curriculum-transition/erasure.sql",
+        "sha256": "9b1500ccb8fda270a3677792e6ae09950889d339da79c933a7bda3b8550b5957"
+      },
+      {
+        "path": "supabase/proposals/learning-help/empty-draft.sql",
+        "sha256": "b01baf8fa7484cff7a6ae50767a9f17f9e7cfe7ce18295eeec8ee5a04347cff7"
+      },
+      {
+        "path": "supabase/proposals/curriculum-transition/query-cost.sql",
+        "sha256": "a23b05c795fb68ba8faa87730ae5c3b2e829d89456e375d9f8088d257c45b019"
+      },
+      {
+        "path": "supabase/proposals/curriculum-transition/first-activation.sql",
+        "sha256": "67af48c08e0d0a01f19a4a7dfee988253fa20ec2ec0a7345e42335555d4ebe95"
+      },
+      {
+        "path": "supabase/proposals/curriculum-transition/promotion.sql",
+        "sha256": "eb1be16fd25a24e0b558a8df5ba2e3452773f314146997e51265188f78613a2e"
+      }
+    ],
+    "oneTransaction": true,
+    "actualDeployer": "postgres",
+    "superuser": false,
+    "authOwnerRoleEscalationUsed": false
+  },
+  "catalogue": {
+    "authOriginGuards": 6,
+    "applicationAlwaysGuards": 309,
+    "additionalAlwaysGuards": 13,
+    "triggerFunctions": [
+      {
+        "name": "private.ct_writer_statement_guard",
+        "securityDefiner": true,
+        "searchPathEmpty": true,
+        "owner": "postgres",
+        "bodySha256": "0679e115742aa31e5a7020c1f394a36010fda4d3a4c9e20db2f3be001531de2b"
+      },
+      {
+        "name": "private.ct_writer_row_guard",
+        "securityDefiner": true,
+        "searchPathEmpty": true,
+        "owner": "postgres",
+        "bodySha256": "0648b2688d7c0791edcc9ef5581ac76c3da478c3ec86665118f7d66c1106e62e"
+      }
+    ]
+  },
+  "replicaRuntimeDenials": [
+    {
+      "runtime": "auth",
+      "currentRole": "supabase_auth_admin",
+      "sessionRole": "supabase_auth_admin",
+      "replicaDeniedSqlstate": "42501"
+    },
+    {
+      "runtime": "authenticator",
+      "currentRole": "authenticator",
+      "sessionRole": "authenticator",
+      "replicaDeniedSqlstate": "42501",
+      "authTriggerDisableDeniedSqlstate": "42501"
+    },
+    {
+      "runtime": "anon",
+      "currentRole": "anon",
+      "sessionRole": "authenticator",
+      "replicaDeniedSqlstate": "42501",
+      "authTriggerDisableDeniedSqlstate": "42501"
+    },
+    {
+      "runtime": "authenticated",
+      "currentRole": "authenticated",
+      "sessionRole": "authenticator",
+      "replicaDeniedSqlstate": "42501",
+      "authTriggerDisableDeniedSqlstate": "42501"
+    },
+    {
+      "runtime": "service_role",
+      "currentRole": "service_role",
+      "sessionRole": "authenticator",
+      "replicaDeniedSqlstate": "42501",
+      "authTriggerDisableDeniedSqlstate": "42501"
+    }
+  ],
+  "authLifecycle": {
+    "actualSelfSignupAutoconfirm": true,
+    "actualAdminCreate": true,
+    "passwordSignIn": true,
+    "getUser": true,
+    "refreshTokenGrant": true,
+    "normalStudentProfileCreated": true,
+    "authDatabaseRole": "supabase_auth_admin",
+    "applicationTableRights": 0
+  },
+  "authRuntimeBackend": {
+    "observedLoginRole": "supabase_auth_admin",
+    "database": "postgres",
+    "authorizedConnectionCount": 50,
+    "serverAuthorizationLog": true,
+    "matchedOwnedContainerNetworkPeer": true,
+    "runtimeControlMembershipPathsAbsent": true,
+    "noAuthObserverTriggerAdded": true,
+    "idlePoolPresenceAssumed": false
+  },
+  "ownedManagedAuth": {
+    "containerName": "haiedu-bf16-maintenance-fa449cc9a8bd-managed-auth",
+    "containerId": "bc455b25154bcc7efa1fa1e154c7f1fd28ebccdd7aeec2849e53bfacb4d25ed1",
+    "runLabel": "fa449cc9a8bd76f2a599091d",
+    "network": "haiedu-bf16-maintenance-fa449cc9a8bd"
+  },
+  "heldAuthGate": {
+    "authCreateStatus": 500,
+    "authCreateFullyRolledBack": true,
+    "ordinaryRestrictedAuthWriteRefused": true,
+    "replicaNegativeControl": {
+      "fixtureControlOnly": true,
+      "ordinaryAuthGuardsBypassed": true,
+      "rolledBack": true,
+      "unsupportedModeProtected": false
+    }
+  },
+  "transition": {
+    "actualTwoSchoolForward": true,
+    "busyRefusal": true,
+    "controlledExpiredSessionRefused": true,
+    "deadlineRestored": true,
+    "originalLearningExact": true,
+    "receiptId": "7572e8b3-390a-4e8f-b9b5-b52c00ca18c9"
+  },
+  "recovery": {
+    "actualGlobalLogout": true,
+    "revokedReplayDenied": true,
+    "sameActorNewActualMfaSession": true,
+    "exactReceiptRecovered": true
+  },
+  "erasure": {
+    "normalPreparedMfaProtocol": true,
+    "noFilesUploaded": true,
+    "authAndProfileRemoved": true,
+    "sharedReceiptRetained": true
+  },
+  "finalRoleModel": {
+    "roles": [
+      {
+        "name": "authenticator",
+        "superuser": false,
+        "createRole": false,
+        "replication": false,
+        "bypassRls": false
+      },
+      {
+        "name": "postgres",
+        "superuser": false,
+        "createRole": false,
+        "replication": false,
+        "bypassRls": true
+      },
+      {
+        "name": "service_role",
+        "superuser": false,
+        "createRole": false,
+        "replication": false,
+        "bypassRls": true
+      },
+      {
+        "name": "supabase_auth_admin",
+        "superuser": false,
+        "createRole": false,
+        "replication": false,
+        "bypassRls": false
+      }
+    ],
+    "authAuthority": [
+      {
+        "relation": "sessions",
+        "owner": "supabase_auth_admin",
+        "deployerMember": false,
+        "deployerUsage": false,
+        "deployerSet": false,
+        "deployerTrigger": true
+      },
+      {
+        "relation": "users",
+        "owner": "supabase_auth_admin",
+        "deployerMember": false,
+        "deployerUsage": false,
+        "deployerSet": false,
+        "deployerTrigger": true
+      }
+    ],
+    "authRoleApplicationTablePrivileges": 0,
+    "fixtureAndApplicationRoleOids": [
+      {
+        "oid": 23720,
+        "name": "postgres",
+        "superuser": false,
+        "login": true
+      },
+      {
+        "oid": 10,
+        "name": "s18_bootstrap_owner",
+        "superuser": true,
+        "login": false
+      },
+      {
+        "oid": 23719,
+        "name": "s18_fixture_control",
+        "superuser": true,
+        "login": true
+      }
+    ],
+    "fixtureControlMembershipPaths": [
+      {
+        "source": "postgres",
+        "target": "s18_fixture_control",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "postgres",
+        "target": "s18_bootstrap_owner",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "supabase_auth_admin",
+        "target": "s18_fixture_control",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "supabase_auth_admin",
+        "target": "s18_bootstrap_owner",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "authenticator",
+        "target": "s18_fixture_control",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "authenticator",
+        "target": "s18_bootstrap_owner",
+        "member": false,
+        "usage": false,
+        "set": false
+      }
+    ],
+    "modeledAuthPrivileges": {
+      "auth.users": {
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false,
+        "DELETE": false,
+        "REFERENCES": true,
+        "TRIGGER": true,
+        "updateIdColumn": true
+      },
+      "auth.sessions": {
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false,
+        "DELETE": true,
+        "REFERENCES": true,
+        "TRIGGER": true,
+        "updateIdColumn": true
+      }
+    },
+    "boundary": "Explicit local role model; only the fixture-control connection uses superuser. Dormant bootstrap OID10 remains NOLOGIN with no runtime membership. UPDATE(id) models the observed any-column UPDATE authority, not an exact hosted column ACL."
+  },
+  "finalCatalogue": {
+    "authOriginGuards": 6,
+    "applicationAlwaysGuards": 309,
+    "additionalAlwaysGuards": 13,
+    "triggerFunctions": [
+      {
+        "name": "private.ct_writer_statement_guard",
+        "securityDefiner": true,
+        "searchPathEmpty": true,
+        "owner": "postgres",
+        "bodySha256": "0679e115742aa31e5a7020c1f394a36010fda4d3a4c9e20db2f3be001531de2b"
+      },
+      {
+        "name": "private.ct_writer_row_guard",
+        "securityDefiner": true,
+        "searchPathEmpty": true,
+        "owner": "postgres",
+        "bodySha256": "0648b2688d7c0791edcc9ef5581ac76c3da478c3ec86665118f7d66c1106e62e"
+      }
+    ]
+  },
+  "ownedCleanupVerified": true,
+  "limits": [
+    "Explicit local role model; hosted roles/grants/installer transport were not queried or changed.",
+    "Ordinary origin/local Auth mode only; privileged replica/disabled-trigger maintenance is excluded and replica bypass was observed in a rolled-back negative control.",
+    "Natural deferred expiry/capacity/15-minute uploaded-file erasure are reused only as unchanged-body historical evidence, not freshly rerun.",
+    "No content human production or release approval. Production QA remains paused."
+  ],
+  "finishedAt": "2026-12-12T18:11:09.592136+00:00",
+  "functionSourceManifest": {
+    "entries": 46,
+    "canonicalSha256": "5baf0154ae97d785973a7a132d017c99cd07204afbea71394554328cc996f47f",
+    "fullContentRetainedInRawReceipt": true,
+    "notDuplicatedHere": true
+  },
+  "evidenceForm": {
+    "kind": "bounded-extract-of-passing-provider-receipt",
+    "rawSha256": "b19082a1663128f6ed0e89ebebf4ba2922018507eaa1e5c97fefa47cc0b38118",
+    "rawBytes": 482598,
+    "assertionsAndExecutedSourcePinsUnchanged": true
+  },
+  "scopeClarifications": [
+    "This runner touched no hosted target. Root separately queried only hosted privilege metadata; no grants or production objects changed.",
+    "Restricted-role proof applies to the deployer, Auth service and API roles exercised here. Other bootstrapped services, Storage pools and internal background roles were not requalified and may retain bootstrap-owner connections.",
+    "Only ordinary origin-mode Auth requests were exercised. O-mode also fires in local mode by PostgreSQL semantics; replica bypass was demonstrated in a rolled-back privileged negative control.",
+    "Eight passing groups belong only to complete attempt6. Five earlier failed whole runs are separate and are not aggregated."
+  ]
+}

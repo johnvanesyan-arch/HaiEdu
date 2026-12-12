@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "kind": "managed-auth-local-acceptance-ledger",
+  "date": "2026-12-12",
+  "baseSourceCommit": "758063ca6f21a742f814b4a716f4753c2bd89046",
+  "profileId": "haiedu-curriculum-transition-managed-auth-origin-v1",
+  "status": "local8of8qualified; boundary decision and hosted delivery pending",
+  "sourcePins": {
+    "scripts/build-managed-auth-transition.py": "771edc88beac3ac7e415881bbb5791d5bf750d1e7028a69eba38482e09fc3ef1",
+    "supabase/proposals/curriculum-transition/managed-auth-transition.sql": "b47d05be63271ebf542b94aa9ccab7eebc2d084748dbdbcd2c7a0ac4c3b654f3",
+    "supabase/proposals/curriculum-transition/managed-auth-transition.manifest.json": "9966ff1bf8978d679dddc3f8e8860827083e75bdf44ae850ed6525d15f9ba311",
+    "tests/fixtures/managed_auth_profile.py": "4bf3a9c0e88e8a26da192a2d68a9785a60c165691c396dfa1445fce52e8e31fa",
+    "tests/managed-auth-profile-integration.py": "2cdd34dc6d7ff0b5dc81647549b38d0fbf90d9b9848680d5da04928cfd23f04b"
+  },
+  "providerReceipt": {
+    "path": "docs/evidence/sprint-18-managed-auth-provider-20261212.json",
+    "sha256": "f18b6e83bf5db2fb1fac8ecadd10e0a4c9fd06503f7e3318cf075a7b54981f03",
+    "rawSha256": "b19082a1663128f6ed0e89ebebf4ba2922018507eaa1e5c97fefa47cc0b38118",
+    "passingGroups": 8,
+    "completeSingleRun": true
+  },
+  "cases": [
+    {
+      "case": "S1",
+      "status": "pass-source-only",
+      "freshOrSourceResult": "Exact inverse derivation and all original12+coordination pins,53 declarations/settings/ACL text; source parser104SQL/54PL bodies.",
+      "scopeAndReuse": "Generator/source-review receipt; no new hosted proof."
+    },
+    {
+      "case": "S2",
+      "status": "pass-fresh",
+      "freshOrSourceResult": "Restricted actual postgres atomically installs12; existing-guard and missingTRIGGER refuse; forced late failure restores catalogue/all app rows/Auth guards+ACL.",
+      "scopeAndReuse": "Attempt6 groups1–2; no migration registration or hosted installer transport tested."
+    },
+    {
+      "case": "A1",
+      "status": "pass-fresh",
+      "freshOrSourceResult": "Actual restricted GoTrue signup/admin-create/login/get-user/refresh/MFA;50 authorized Auth-role connections from owned peer.",
+      "scopeAndReuse": "Groups3,5,6. No external mail delivery or new UI acceptance."
+    },
+    {
+      "case": "A2",
+      "status": "pass-fresh-bounded",
+      "freshOrSourceResult": "Auth owner plus authenticator/anon/authenticated/service_role denied SETreplica;4API roles denied disabling Auth guards; Auth app-table rights zero.",
+      "scopeAndReuse": "Group2 catalogue/roles. Provider-owner DDL and actual hosted admin maintenance are excluded."
+    },
+    {
+      "case": "T1",
+      "status": "pass-fresh-with-explicit-reuse",
+      "freshOrSourceResult": "Held programme gate refuses/rolls back Auth create and Auth session write; transition busy denial; original two-school learning preserved.",
+      "scopeAndReuse": "Groups4–5. Stale-preview behavior reuses unchanged-body historical evidence; no new stale case or capacity claim."
+    },
+    {
+      "case": "T2",
+      "status": "pass-fresh-with-explicit-reuse",
+      "freshOrSourceResult": "Controlled current-session expiry refuses; revoked session cannot replay; new real MFA session recovers exact receipt.",
+      "scopeAndReuse": "Groups5–6. Natural trailing expiry/deferred behavior remains unchanged-body historical reuse."
+    },
+    {
+      "case": "E1",
+      "status": "pass-fresh-no-file",
+      "freshOrSourceResult": "Normal prepared MFA erasure removes Auth identity/profile and retains shared transition receipt.",
+      "scopeAndReuse": "Group7; no files uploaded. Older uploaded-file/foreign denial evidence only at unchanged source boundaries."
+    },
+    {
+      "case": "B1",
+      "status": "pass-boundary-demonstration",
+      "freshOrSourceResult": "Privileged rolled-back replica write bypasses ordinary Auth guards as expected.",
+      "scopeAndReuse": "Group4 proves limitation, not protection. Normal Auth concurrent-apply success is not promised."
+    },
+    {
+      "case": "F1",
+      "status": "pass-fresh-and-conservation",
+      "freshOrSourceResult": "All executed sources exact, final roles/catalogue exact, Auth sessions0; owned7containers/network removed; protected source/assets/evidence retained.",
+      "scopeAndReuse": "Group8 and separate cleanup/conservation receipts; no production qualification."
+    }
+  ],
+  "failedWholeRuns": [
+    {
+      "attempt": 1,
+      "wholeRunPassed": false,
+      "passingPrefixGroups": 0,
+      "rawSha256": "ffce323a59dad56a22b02af215187a3258d9f88a831784eee5f56a57e4a95f39",
+      "reason": "Bootstrap role OID10 cannot be demoted; setup stopped before install.",
+      "pooledIntoFinalTotal": false
+    },
+    {
+      "attempt": 2,
+      "wholeRunPassed": false,
+      "passingPrefixGroups": 0,
+      "rawSha256": "7aea79361292170093836e65f02a75c0f8c83616f6e26bfac68107c263631a85",
+      "reason": "Broad REASSIGN OWNED includes protected system objects; setup stopped before install.",
+      "pooledIntoFinalTotal": false
+    },
+    {
+      "attempt": 3,
+      "wholeRunPassed": false,
+      "passingPrefixGroups": 2,
+      "rawSha256": "acb27c8de84ede4a445bf323ed52b5584bf17a1178f38028939c2a29cbdce437",
+      "reason": "Two groups and ordinary Auth calls succeeded; instantaneous idle-backend observation failed, cause unknown. Container-name shadowing also corrected before next run.",
+      "pooledIntoFinalTotal": false
+    },
+    {
+      "attempt": 4,
+      "wholeRunPassed": false,
+      "passingPrefixGroups": 0,
+      "rawSha256": "8431bb53114241be7b418384b66657475c938cd3218a9874f6f5095dda377b1e",
+      "reason": "Exact missing-container parser safely rejected lowercase Docker error; no positive groups.",
+      "pooledIntoFinalTotal": false
+    },
+    {
+      "attempt": 5,
+      "wholeRunPassed": false,
+      "passingPrefixGroups": 6,
+      "rawSha256": "b94c9894f1ead9244c0c8beb174f87edfa9048785553dcc6fd52f902bd3e3fdc",
+      "reason": "Six groups succeeded; modeled minimum lacked existing privacy routine DELETE on auth.sessions. Hosted permission subsequently confirmed read-only.",
+      "pooledIntoFinalTotal": false
+    }
+  ],
+  "supportAndScratchArtifactHashes": {
+    "acceptance-matrix.json": "9c94e0084c8de521a844582835d99826c88a5480943d63bb3440d009e7b80659",
+    "evidence/baseline-manifest.json": "06cd2f1739d3fd3360ca0967f11f1df8c54dcf77aa4ebf206bf31bdf0540d67a",
+    "independent-managed-auth-source-review.json": "c05574942be36f3db682911c896e36b1658e2bb21691f1cbe39ad5548e896f35",
+    "failed-attempts-1-3-cleanup.json": "f61cf50dd6ab633b461fc38f14a591e1d583ee04652e28292b38e36289e9475f",
+    "failed-attempt-4-cleanup.json": "9b8adfba6a24079b7e8bf66d46432f8a7d9daa45a5200bd40807d7e461663d71",
+    "failed-attempt-5-cleanup.json": "04e3f1d848d6a4e996d220f94c5457ad139590e70986cdedb2bee87e97f3bc76",
+    "provider-attempt-6-cleanup.json": "bfd820a3949e74888de8ef63d76fafb6e9ac203f908535f248a5ca9aaadca639",
+    "inspect-absence-predicate-proof-v2.json": "5c4b88c9a872429edb12efdab5d44cac95bbdb74a0d63b9e78e5b714c3b121d0",
+    "hosted-row-lock-authority.json": "1cda9f0e7e5e42ce126196b57d462801dc347292ddf26e8e3375fea5e039709a",
+    "hosted-erasure-authority.json": "ff576d0cf9354c284fb44148eea4f3f171d3bb20b4b0eaa6ea0d9a7018b6c675",
+    "provider-decision-20261212.json": "97dfe1ecb4e321d6ce34afd7f4dc32a6bc29bc58198003577cab63f5801bbbca"
+  },
+  "hostedReadOnlyPrerequisites": {
+    "role": "postgres",
+    "authUsersAndSessionsSelect": true,
+    "anyUpdateColumnBoth": true,
+    "deleteBoth": true,
+    "localModeledMinimum": "SELECT/REFERENCES/TRIGGER plus UPDATE(id) both; DELETE sessions only",
+    "actualHostedColumnAclNotMirrored": true,
+    "firstBroaderProbeTimedOut": true,
+    "hostedGrantsChanged": false
+  },
+  "preservation": {
+    "baselineDistinctPaths": 1782,
+    "unchangedPaths": 1776,
+    "changedBaselinePaths": "six prepend-only status summaries; original bytes reconstructible",
+    "originalSql12AndCoordinationExact": true,
+    "canonical16Exact": true,
+    "priorReportsAndEvidence124Exact": true,
+    "runtimeInputs235Exact": true,
+    "retainedAssets1308AndManifests80Exact": true,
+    "finalConservationReceipt": "docs/evidence/sprint-18-managed-auth-conservation-20261212.json"
+  },
+  "reusedCi": {
+    "head": "758063ca6f21a742f814b4a716f4753c2bd89046",
+    "runId": 48995535139,
+    "requiredJobsPassed": 5,
+    "nodePasses": 2290,
+    "browserPasses": 1234,
+    "newCandidateCi": false,
+    "ciTriggeredByThisWork": false
+  },
+  "unchangedSourceEvidence": [
+    {
+      "path": "docs/sprint-18-promotion-20261212.md",
+      "sha256": "27aa7dcd9c02a8bb0d7722b3525f1e6b2adc36564ae64923549ce544b1cb260e"
+    },
+    {
+      "path": "docs/sprint-18-full-recovery-20261212.md",
+      "sha256": "4564f07d16ea8780133c131a368e9ebb69b69b4e934e472defc521a7485770e2"
+    },
+    {
+      "path": "docs/sprint-18-cohort-capacity-20261212.md",
+      "sha256": "bd85f4f291026391574593b20f7c3345f05cf6a51410c75809645789f51cc8b7"
+    },
+    {
+      "path": "docs/evidence/sprint-18-erasure-file-checkpoint-20261207.json",
+      "sha256": "2300fceee000b8c3aafe79c6c4f645666856f66c87a91a267998444d808b13fe"
+    }
+  ],
+  "boundary": {
+    "sixAuthModes": "O: origin/local; fresh ordinary origin requests",
+    "remainingCoordinationAlways": 309,
+    "additionalApplicationAlways": 13,
+    "replicaAuthWritesProtected": false,
+    "privilegedReplicaNegativeControlDemonstratedBypass": true,
+    "ownerDisableOrDdlExcluded": true,
+    "normalAuthConcurrentApplySuccessPromised": false,
+    "wholeStorageOrBackgroundRoleQualification": false,
+    "noUploadedFileOrNewCapacityOrFullRestoreClaim": true
+  },
+  "decision": {
+    "ownerAcceptanceOfChangedBoundary": false,
+    "rule": "AGENTS.md project change policy: explain platform exceptions and obtain John decision before treating change complete",
+    "proposedAction": "Adopt supported ordinary Auth-trigger profile, excluding privileged replica/owner maintenance from application guarantee",
+    "currentALWAYSGuardedPackageReusable": false,
+    "hostedTargetPreflightAndNewGuardedPackageRequired": true
+  },
+  "production": {
+    "mainAndLastVerifiedFrontendCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+    "freshAliasesQueriedInThisWork": false,
+    "mutationsPerformed": false,
+    "mergeOrPushPerformed": false,
+    "edgeOrFrontendDeployPerformed": false,
+    "contentActivationOrLearnerMigrationPerformed": false,
+    "qa": "paused; not run",
+    "humanReview": "deferred",
+    "ownerUsabilityAcceptance": "not given"
+  },
+  "supportDiagnosticConsentWithdrawal": "requested separately; creation/use/revocation not specifically confirmed by Support technical reply"
+}
