@@ -1,0 +1,595 @@
+{
+  "kind": "guarded-managed-auth-owned-transaction",
+  "passed": true,
+  "qualificationComplete": true,
+  "productionTouched": false,
+  "hostedTargetTouched": false,
+  "githubActionsTriggered": false,
+  "checks": [
+    {
+      "name": "actual restricted managed provider matches immutable scoped B4 before hash with logical metadata restored by DDL",
+      "passed": true
+    },
+    {
+      "name": "failure after all12 inputs and original postconditions rolls back complete scoped catalogue and original rows",
+      "passed": true,
+      "error": {
+        "sqlstate": "P0001",
+        "message": "owned_guarded_after_all12"
+      },
+      "wallMs": 488.008
+    },
+    {
+      "name": "existing application writer refuses guarded installer without partial DDL or row changes",
+      "passed": true,
+      "error": {
+        "sqlstate": "55P03",
+        "message": "could not obtain lock on relation \"public.profiles\""
+      },
+      "wallMs": 48.894
+    },
+    {
+      "name": "competing installer mutex refuses before DDL without automatic retry",
+      "passed": true,
+      "error": {
+        "sqlstate": "55P03",
+        "message": "sprint18_managed_install_busy"
+      },
+      "wallMs": 39.2
+    },
+    {
+      "name": "actual Auth-role writer triggers bounded installation lock refusal and full transaction rollback",
+      "passed": true,
+      "error": {
+        "sqlstate": "55P03",
+        "message": "canceling statement due to lock timeout"
+      },
+      "wallMs": 1213.979
+    },
+    {
+      "name": "pre-existing Auth guard refuses before replacement and read-only settlement identifies drift",
+      "passed": true,
+      "error": {
+        "sqlstate": "P0001",
+        "message": "sprint18_managed_provider_trigger_drift"
+      },
+      "wallMs": 50.381
+    },
+    {
+      "name": "required Auth session-erasure privilege drift blocks structurally exact_before installation",
+      "passed": true,
+      "error": {
+        "sqlstate": "P0001",
+        "message": "sprint18_managed_auth_session_erasure_privilege_required"
+      },
+      "wallMs": 46.767
+    },
+    {
+      "name": "source drift refuses without adopting changed scope or creating candidate objects",
+      "passed": true,
+      "error": {
+        "sqlstate": "P0001",
+        "message": "sprint18_managed_before_catalogue_drift"
+      },
+      "wallMs": 163.895
+    },
+    {
+      "name": "shortened whole transaction deadline aborts only owned installer connection and restores complete before scope",
+      "passed": true,
+      "error": {
+        "sqlstate": "25P04",
+        "message": "terminating connection due to transaction timeout"
+      },
+      "wallMs": 2044.554
+    },
+    {
+      "name": "exact guarded12-input package commits under restricted nonowner and settlement reports exact_managed_after while repeat is safely refused",
+      "passed": true,
+      "error": null,
+      "wallMs": 488.247
+    },
+    {
+      "name": "frozen package and restricted role metadata remain exact and owned provider containers network credentials are removed",
+      "passed": true
+    }
+  ],
+  "startedAt": "2026-12-12T19:06:55.385443+00:00",
+  "scope": "Actual managed-role provider fixture, restricted one-connection SQL installer; prior8business groups reused unchanged. No hosted connector/migration-receipt/production proof.",
+  "serviceAuthorityBoundary": "Qualified deployer and source-equivalent Auth/API paths only; bootstrapped Storage/backend pools are outside restricted-role qualification.",
+  "packageFiles": {
+    "forward.sql": "eb0a277001c2d31108506c7d5cbe84735124e2bb0f2dc9b2c435b1403b6210a8",
+    "manifest.json": "2af4643d4af77101aeafdb59f46c523d2cae8461edaa13e2fe2de8feecfcb7b3",
+    "scope-fingerprint.sql": "fb823a5d1731923b2d35c0e976c39069986868dc5f5bb40746ac83760e58fc4d",
+    "scope-fingerprint-groups.sql": "a539a970b4cee86d7c908f16def1f6ff4a42fe8851ec7cf7a82213db47a5b0b9",
+    "catalogue-scope.sql": "6a0a7ed75a58a0d1b9c499614c87d165f13328e5d1800b37de8acc82c89a3df5",
+    "settle-read-only.sql": "c70515b60d3bf0bbb41d2ff3877bac32f2235f64fc9b236cea7350c3e6e05d22",
+    "preflight-read-only.sql": "c70515b60d3bf0bbb41d2ff3877bac32f2235f64fc9b236cea7350c3e6e05d22",
+    "reference-before.json": "7cdcf8324eb58bd3eb2bb04138ad74bfa6520826a57d62247c32d7b591102964",
+    "reference-after.json": "18f4287f048238d0afdfc6be26edced365c351007e6e65b6d21ab79023addc91",
+    "build-managed-package.py": "8170193a35b04e8842877aa5d3965b518b20f038f0a0e26429813b7ee9c17fdb",
+    "owner-authority-assertion.sql": "49c25cad93328ea3a60482e0a5c0faec8670c9741b333c6ac22f7a99851a39f7",
+    "provider-prerequisite-assertion.sql": "b10a7728270aca772a6f9823c3d8a2876e13367abf667ab084c519de39224960"
+  },
+  "runnerSha256": "f2378fab871ff733cd3cd44203d5091e23c997d53027de3e2c9099bfb80362a7",
+  "managedFixtureSha256": "4bf3a9c0e88e8a26da192a2d68a9785a60c165691c396dfa1445fce52e8e31fa",
+  "runtimeInputsExact": [
+    {
+      "path": "supabase/proposals/baseline-compatibility/schema.sql",
+      "sha256": "eab2a14c2ce84c7e78b223bff876b5dc8b68589e4a6fc80ae4f1826fb0e073c7",
+      "bytes": 34709
+    },
+    {
+      "path": "supabase/proposals/baseline-compatibility/consumers.sql",
+      "sha256": "49c98522fce4a6c5178fb0307c25bd897999f2f4ad66424a6d8cef353d0fd280",
+      "bytes": 68287
+    },
+    {
+      "path": "supabase/proposals/baseline-compatibility/erasure.sql",
+      "sha256": "c398534a1ed150ae8ef68dd8aa9b90f30dd3f85844f4e1a419c53d19cf121f1b",
+      "bytes": 30430
+    },
+    {
+      "path": "supabase/proposals/student-history/history.sql",
+      "sha256": "3c5a9fbf29df17d42865749750d72e18f716d42c073fe90214275e18d64f9a6f",
+      "bytes": 28534
+    },
+    {
+      "path": "supabase/proposals/curriculum-work/work.sql",
+      "sha256": "ef06657d2542a93158988e64c338766814aac529ba66ea4257b64eeac69d9067",
+      "bytes": 33509
+    },
+    {
+      "path": "supabase/proposals/curriculum-work/serialization.sql",
+      "sha256": "9eaa281d9d6ab92b91cbf0c6a228112459043c8e35b49fbde9d3d8b693622bb2",
+      "bytes": 68499
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/managed-auth-transition.sql",
+      "sha256": "b47d05be63271ebf542b94aa9ccab7eebc2d084748dbdbcd2c7a0ac4c3b654f3",
+      "bytes": 286298
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/erasure.sql",
+      "sha256": "9b1500ccb8fda270a3677792e6ae09950889d339da79c933a7bda3b8550b5957",
+      "bytes": 27735
+    },
+    {
+      "path": "supabase/proposals/learning-help/empty-draft.sql",
+      "sha256": "b01baf8fa7484cff7a6ae50767a9f17f9e7cfe7ce18295eeec8ee5a04347cff7",
+      "bytes": 48379
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/query-cost.sql",
+      "sha256": "a23b05c795fb68ba8faa87730ae5c3b2e829d89456e375d9f8088d257c45b019",
+      "bytes": 75618
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/first-activation.sql",
+      "sha256": "67af48c08e0d0a01f19a4a7dfee988253fa20ec2ec0a7345e42335555d4ebe95",
+      "bytes": 63870
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/promotion.sql",
+      "sha256": "eb1be16fd25a24e0b558a8df5ba2e3452773f314146997e51265188f78613a2e",
+      "bytes": 132735
+    }
+  ],
+  "reusedManagedAuth": {
+    "path": "/workspace/work/sprint-18/hosted-auth-compat/docs/evidence/sprint-18-managed-auth-provider-20261212.json",
+    "sha256": "f18b6e83bf5db2fb1fac8ecadd10e0a4c9fd06503f7e3318cf075a7b54981f03",
+    "groups": 8,
+    "scope": "Unchanged12 runtime inputs, normal Auth boundaries,8real business groups. This run qualifies only the new transaction wrapper."
+  },
+  "lockMatrixReuse": {
+    "path": "lock-matrix-attempt-1/result.json",
+    "sha256": "960d40702e69c9d1179f430d7206ae4722bd5d6d84770de92d32d9d373d4ec6c",
+    "scope": "SQL-only PG17.6 explicit-lock authority; no new business/provider claim."
+  },
+  "forwardUpdates": {
+    "applied": [
+      "20261116201934_bf22_client_failure_reports",
+      "20261124212613_assignment_activity_summary",
+      "20261128130813_exact_number",
+      "20261201180239_practice_skill_selection"
+    ],
+    "alreadyApplied": 0,
+    "catalogueSha256": "26105f351223ece38f20ac390f43f1d7ffaf4a5bb9b3661b4a45a58d3b599da8"
+  },
+  "securityFixtureRestoration": {
+    "supportedDdlOnly": true,
+    "systemCatalogueWrites": false,
+    "ownerAliasesOrDigestAdoption": false,
+    "exactBaselineDefaultStatements": 102,
+    "ddlSha256": "50ca02382fa45fc8613a2a3d85f7a85d4d633f70c910212ffc307e7bbd9c238e"
+  },
+  "roleModel": {
+    "roles": [
+      {
+        "name": "authenticator",
+        "superuser": false,
+        "createRole": false,
+        "replication": false,
+        "bypassRls": false
+      },
+      {
+        "name": "postgres",
+        "superuser": false,
+        "createRole": false,
+        "replication": false,
+        "bypassRls": true
+      },
+      {
+        "name": "service_role",
+        "superuser": false,
+        "createRole": false,
+        "replication": false,
+        "bypassRls": true
+      },
+      {
+        "name": "supabase_auth_admin",
+        "superuser": false,
+        "createRole": false,
+        "replication": false,
+        "bypassRls": false
+      }
+    ],
+    "authAuthority": [
+      {
+        "relation": "sessions",
+        "owner": "supabase_auth_admin",
+        "deployerMember": false,
+        "deployerUsage": false,
+        "deployerSet": false,
+        "deployerTrigger": true
+      },
+      {
+        "relation": "users",
+        "owner": "supabase_auth_admin",
+        "deployerMember": false,
+        "deployerUsage": false,
+        "deployerSet": false,
+        "deployerTrigger": true
+      }
+    ],
+    "authRoleApplicationTablePrivileges": 0,
+    "fixtureAndApplicationRoleOids": [
+      {
+        "oid": 23710,
+        "name": "postgres",
+        "superuser": false,
+        "login": true
+      },
+      {
+        "oid": 10,
+        "name": "s18_bootstrap_owner",
+        "superuser": true,
+        "login": false
+      },
+      {
+        "oid": 23709,
+        "name": "s18_fixture_control",
+        "superuser": true,
+        "login": true
+      }
+    ],
+    "fixtureControlMembershipPaths": [
+      {
+        "source": "postgres",
+        "target": "s18_fixture_control",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "postgres",
+        "target": "s18_bootstrap_owner",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "supabase_auth_admin",
+        "target": "s18_fixture_control",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "supabase_auth_admin",
+        "target": "s18_bootstrap_owner",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "authenticator",
+        "target": "s18_fixture_control",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "authenticator",
+        "target": "s18_bootstrap_owner",
+        "member": false,
+        "usage": false,
+        "set": false
+      }
+    ],
+    "modeledAuthPrivileges": {
+      "auth.users": {
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false,
+        "DELETE": false,
+        "REFERENCES": true,
+        "TRIGGER": true,
+        "updateIdColumn": true
+      },
+      "auth.sessions": {
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false,
+        "DELETE": true,
+        "REFERENCES": true,
+        "TRIGGER": true,
+        "updateIdColumn": true
+      }
+    },
+    "boundary": "Explicit local role model; only the fixture-control connection uses superuser. Dormant bootstrap OID10 remains NOLOGIN with no runtime membership. UPDATE(id) models the observed any-column UPDATE authority, not an exact hosted column ACL."
+  },
+  "ownedManagedAuth": {
+    "containerName": "haiedu-bf16-maintenance-cb4af7884c22-managed-auth",
+    "containerId": "00aca3512ccd0e72dc81f9f37962e6b42d17b5c99170959aa1aef51c7bb7cf52",
+    "runLabel": "cb4af7884c228cad55aa6cd7",
+    "network": "haiedu-bf16-maintenance-cb4af7884c22"
+  },
+  "beforeScopeDigest": "377924c950c91e532b66e31d4ec60c92f6147f24930538bc2c07ee0e737e5ee6",
+  "oldRowTableCount": 154,
+  "oldRowSnapshotSha256": "e71eed93a7eeafc5e38d12fd99a5c2a70584555fb652fcc26fc675fefc9ce0dd",
+  "beforeSettlement": {
+    "scope_digest": "377924c950c91e532b66e31d4ec60c92f6147f24930538bc2c07ee0e737e5ee6",
+    "group_digests": {
+      "enums": "3e020cfc092a6536271a52157ac73f90933bc78164d735d0f354ca14b4b0a3e2",
+      "schemas": "f47d7ebe1712f7e63001034564993063051b1f1aebc08bb92a77bcac898416ec",
+      "triggers": "921f32d8b2a9a1d2646b9bbbb9b1e919bc4243b520cda32430fc0b0bb80f0ff2",
+      "functions": "9913626d25c798ac9f9258f03a339f030fd05d06b92bf7a24b033965af4f9117",
+      "relations": "7f86a69d0044153c73f145486c0b6c0d96b9615909bf1fa62d0b72936e2a4706",
+      "defaultPrivileges": "51dbe661f3d9d34bf335e4c638084c9fc6e649946e406525316544674e631922"
+    },
+    "installation_state": "exact_before",
+    "execution_authority": {
+      "actor": "postgres",
+      "auth_tables": [
+        {
+          "owner": "supabase_auth_admin",
+          "DELETE": true,
+          "SELECT": true,
+          "TRIGGER": true,
+          "ownerSet": false,
+          "relation": "auth.sessions",
+          "ownerUsage": false,
+          "UPDATEtable": false,
+          "ownerMember": false,
+          "prelockMode": "ACCESS SHARE",
+          "UPDATEanyColumn": true
+        },
+        {
+          "owner": "supabase_auth_admin",
+          "DELETE": false,
+          "SELECT": true,
+          "TRIGGER": true,
+          "ownerSet": false,
+          "relation": "auth.users",
+          "ownerUsage": false,
+          "UPDATEtable": false,
+          "ownerMember": false,
+          "prelockMode": "ACCESS SHARE",
+          "UPDATEanyColumn": true
+        }
+      ],
+      "actor_superuser": false,
+      "schema_authority": true,
+      "auth_shape_matches": true,
+      "server_version_num": "170006",
+      "app_owner_authority": true,
+      "temporary_authority": true,
+      "auth_install_authority": true,
+      "auth_session_erasure_authority": true,
+      "auth_runtime_row_lock_authority": true
+    },
+    "before_and_authorized": true
+  },
+  "afterScopeDigest": "cd0bbcc7f96f11efd6b4e99757085e5c67362900f31ae2b974cb7817fe465689",
+  "afterSettlement": {
+    "scope_digest": "cd0bbcc7f96f11efd6b4e99757085e5c67362900f31ae2b974cb7817fe465689",
+    "group_digests": {
+      "enums": "3e020cfc092a6536271a52157ac73f90933bc78164d735d0f354ca14b4b0a3e2",
+      "schemas": "f47d7ebe1712f7e63001034564993063051b1f1aebc08bb92a77bcac898416ec",
+      "triggers": "73072746a372159a4b3d75ddf43c2b55a40d3cfe23d52e3b84a648b40206fda8",
+      "functions": "9ab7400cbdfadf8b67c3cae482aa6efd5cd1e09e91c3809f59c822b2ee826aa5",
+      "relations": "9d0d72631e0fab7e9d1998b0e01db0ecd45a1e8209907a6f207c4e7684e67bd9",
+      "defaultPrivileges": "51dbe661f3d9d34bf335e4c638084c9fc6e649946e406525316544674e631922"
+    },
+    "installation_state": "exact_managed_after",
+    "execution_authority": {
+      "actor": "postgres",
+      "auth_tables": [
+        {
+          "owner": "supabase_auth_admin",
+          "DELETE": true,
+          "SELECT": true,
+          "TRIGGER": true,
+          "ownerSet": false,
+          "relation": "auth.sessions",
+          "ownerUsage": false,
+          "UPDATEtable": false,
+          "ownerMember": false,
+          "prelockMode": "ACCESS SHARE",
+          "UPDATEanyColumn": true
+        },
+        {
+          "owner": "supabase_auth_admin",
+          "DELETE": false,
+          "SELECT": true,
+          "TRIGGER": true,
+          "ownerSet": false,
+          "relation": "auth.users",
+          "ownerUsage": false,
+          "UPDATEtable": false,
+          "ownerMember": false,
+          "prelockMode": "ACCESS SHARE",
+          "UPDATEanyColumn": true
+        }
+      ],
+      "actor_superuser": false,
+      "schema_authority": true,
+      "auth_shape_matches": true,
+      "server_version_num": "170006",
+      "app_owner_authority": true,
+      "temporary_authority": true,
+      "auth_install_authority": true,
+      "auth_session_erasure_authority": true,
+      "auth_runtime_row_lock_authority": true
+    },
+    "before_and_authorized": false
+  },
+  "finalRoleModel": {
+    "roles": [
+      {
+        "name": "authenticator",
+        "superuser": false,
+        "createRole": false,
+        "replication": false,
+        "bypassRls": false
+      },
+      {
+        "name": "postgres",
+        "superuser": false,
+        "createRole": false,
+        "replication": false,
+        "bypassRls": true
+      },
+      {
+        "name": "service_role",
+        "superuser": false,
+        "createRole": false,
+        "replication": false,
+        "bypassRls": true
+      },
+      {
+        "name": "supabase_auth_admin",
+        "superuser": false,
+        "createRole": false,
+        "replication": false,
+        "bypassRls": false
+      }
+    ],
+    "authAuthority": [
+      {
+        "relation": "sessions",
+        "owner": "supabase_auth_admin",
+        "deployerMember": false,
+        "deployerUsage": false,
+        "deployerSet": false,
+        "deployerTrigger": true
+      },
+      {
+        "relation": "users",
+        "owner": "supabase_auth_admin",
+        "deployerMember": false,
+        "deployerUsage": false,
+        "deployerSet": false,
+        "deployerTrigger": true
+      }
+    ],
+    "authRoleApplicationTablePrivileges": 0,
+    "fixtureAndApplicationRoleOids": [
+      {
+        "oid": 23710,
+        "name": "postgres",
+        "superuser": false,
+        "login": true
+      },
+      {
+        "oid": 10,
+        "name": "s18_bootstrap_owner",
+        "superuser": true,
+        "login": false
+      },
+      {
+        "oid": 23709,
+        "name": "s18_fixture_control",
+        "superuser": true,
+        "login": true
+      }
+    ],
+    "fixtureControlMembershipPaths": [
+      {
+        "source": "postgres",
+        "target": "s18_fixture_control",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "postgres",
+        "target": "s18_bootstrap_owner",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "supabase_auth_admin",
+        "target": "s18_fixture_control",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "supabase_auth_admin",
+        "target": "s18_bootstrap_owner",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "authenticator",
+        "target": "s18_fixture_control",
+        "member": false,
+        "usage": false,
+        "set": false
+      },
+      {
+        "source": "authenticator",
+        "target": "s18_bootstrap_owner",
+        "member": false,
+        "usage": false,
+        "set": false
+      }
+    ],
+    "modeledAuthPrivileges": {
+      "auth.users": {
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false,
+        "DELETE": false,
+        "REFERENCES": true,
+        "TRIGGER": true,
+        "updateIdColumn": true
+      },
+      "auth.sessions": {
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false,
+        "DELETE": true,
+        "REFERENCES": true,
+        "TRIGGER": true,
+        "updateIdColumn": true
+      }
+    },
+    "boundary": "Explicit local role model; only the fixture-control connection uses superuser. Dormant bootstrap OID10 remains NOLOGIN with no runtime membership. UPDATE(id) models the observed any-column UPDATE authority, not an exact hosted column ACL."
+  },
+  "ownedCleanupVerified": true,
+  "finishedAt": "2026-12-12T19:07:36.333578+00:00"
+}

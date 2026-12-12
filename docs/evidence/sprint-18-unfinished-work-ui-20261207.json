@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "kind": "local-unfinished-work-qualification-ledger",
+  "recordedAt": "2026-12-07T11:04:20.790731+00:00",
+  "sourceCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "branch": "codex/sprint-18-local-recovery-20261207",
+  "uncommittedCandidate": true,
+  "productionTouched": false,
+  "hostedTestTouched": false,
+  "githubActionsTriggered": false,
+  "productionQaDispatched": false,
+  "humanReview": "deferred",
+  "ownerUsabilityAcceptance": "not given",
+  "sourceHashes": {
+    "web/curriculum-work.mjs": "19839e0033280c1e950f27353da48a957fbf65a2535ca88728d2e0e224a8188b",
+    "web/multi-subject-home.js": "57d65795aa5957bf748b8fa7b85f0b731f6927ee858b57249cfc763378438b8e",
+    "web/course-page.js": "56af2b92e1a2f26aac453c8246e3cfd778fe2eeafa724c75dabf1c617991ff4e",
+    "web/learning-player.mjs": "80d23349f11e9eefeb04c5584385c077da9675a1d67b110d0adc29cd9a1dd467",
+    "web/written-work.mjs": "fbb55b2d56c303dcdb6b235e9a49628ddfb3784a69918b7f897b6f47996493d1",
+    "tests/curriculum-work.test.mjs": "87b9779f66e10c2445140b7723c42f18f5dc52a88d05b17582a9c72cd2f4c0af",
+    "tests/browser/curriculum-work.browser.test.mjs": "8a4c912cce9239fa1b92d8070638458b822ba67442f21cb2369b37a6c5bd165a",
+    "supabase/proposals/curriculum-work/work.sql": "ef06657d2542a93158988e64c338766814aac529ba66ea4257b64eeac69d9067",
+    "supabase/proposals/curriculum-work/serialization.sql": "9eaa281d9d6ab92b91cbf0c6a228112459043c8e35b49fbde9d3d8b693622bb2",
+    "scripts/build-curriculum-work-patches.py": "620a1f3e4a5d5cd60a167c87a1b873ceb0e44c2df21e05cc11ed02cee6fe42b3",
+    "tests/curriculum-work-integration.py": "39ed53af03acf9d26e38aec88449d64dbf176e96b7ab227bf53fc1725746d80d",
+    "supabase/functions/_shared/curriculum-work-handler.mjs": "a7207f5f11d7933530b5ec7ac92780db6b06b3f3595eac9ebd294d48f635263b",
+    "supabase/functions/manage-curriculum-work/index.ts": "b5b2f3518d04980b9537d08c545343b0e295a4001f42cb093f80a52b2b458f88",
+    "supabase/functions/get-my-privacy/index.ts": "6ebadd0f48818ed7aefa26ea0bb115b3891b08f3c07793ce5e0acd4d9834008d",
+    "supabase/functions/_shared/rate-budget.mjs": "3ec5e7e013271cd8ae68c1da4d7013bc0f297e975eb59721001d2d6df844769c",
+    "tests/curriculum-work-handler.test.mjs": "2037006f05b3770051bdd33c23b05d7420b9ed2e63c1d004a7e01740744428f8",
+    "tests/privacy-role-inventory.test.mjs": "edba0defd5194c071c199fabb749992c077af5dc347b66eda6911e6bdcc83353",
+    "web/client-failure-catalog.mjs": "ae8b6cc403b56332c9d9647d31b5cdceacc3db7f4386421194cdf2a2506d0493",
+    "tests/browser/student-workspace.browser.test.mjs": "916f3a19fb2ad5746aa106df2ceec84cc4bb2dca2c26f2611588979e09c94dfa",
+    "web/teacher-dependencies.bundle.mjs": "fafe3c947f9cde95ddff90315e8887ad43ac4c01673d6fb03cf406a2574c1e51",
+    "web-build/current.json": "28a7202edbcd04aba4ff721de91476e019ebd6a6760ba5177523c8620c813d87"
+  },
+  "provider": {
+    "artifact": "sprint-18-unfinished-work-provider-20261207.json",
+    "sha256": "a976c8a9e5910def19d5dea28a371faaa56ecb9c48d50073ed683acf10b85b0e",
+    "passedGroups": 9,
+    "scope": "Actual disposable Auth/REST/Edge/SQL; two schools/two programmes, v1 single-choice partial Practice and extended-text writing. Separate from controlled browser services."
+  },
+  "earlierProviderAttempts": [
+    {
+      "artifact": "sprint-18-unfinished-work-provider-attempt-1-20261207.json",
+      "sha256": "16e6a487140445f8a1324a7c99ff2afcc55cb24e1a634690d1b2a9154a960d60",
+      "passed": false,
+      "cause": "Product SQL unqualified CTE kind collided with PLpgSQL local; corrected."
+    },
+    {
+      "artifact": "sprint-18-unfinished-work-provider-attempt-2-20261207.json",
+      "sha256": "b1e1cc62d0b358d48fffcb5fa1c0abd208fd3fccc62f1fa0e88fbb9683614556",
+      "passed": false,
+      "cause": "Product SQL table aliases s/w collided with PLpgSQL row variables; all affected aliases qualified and corrected."
+    },
+    {
+      "artifact": "sprint-18-unfinished-work-provider-attempt-3-20261207.json",
+      "sha256": "c35f02003f99e6d212700151df81ddbbdd4bce01c471fe2b9967d0d834027c6a",
+      "passed": false,
+      "cause": "Harness read inventory instead of erasedInventory and omitted replayed:true from replay assertion; corrected. Functional groups including erasure had run; no final pass claimed."
+    }
+  ],
+  "checks": {
+    "codeSuite": {
+      "localLog": "/workspace/work/sprint-18/unfinished/private/npm-final.log",
+      "sha256": "96741d95d18f26177fa575e6369b939df993edfc6dccaec967bc009540596c75",
+      "command": "npm test",
+      "passed": 2033,
+      "failed": 0,
+      "skipped": 0,
+      "newUnitCasesIncluded": 9
+    },
+    "newNative": {
+      "kind": "synthetic-native-ui-qualification",
+      "startedAt": "2026-12-07T10:46:36.591710+00:00",
+      "finishedAt": "2026-12-07T10:46:50.468919+00:00",
+      "exitCode": 0,
+      "sourceHashes": {
+        "web/curriculum-work.mjs": "19839e0033280c1e950f27353da48a957fbf65a2535ca88728d2e0e224a8188b",
+        "web/multi-subject-home.js": "57d65795aa5957bf748b8fa7b85f0b731f6927ee858b57249cfc763378438b8e",
+        "web/course-page.js": "56af2b92e1a2f26aac453c8246e3cfd778fe2eeafa724c75dabf1c617991ff4e",
+        "web/learning-player.mjs": "80d23349f11e9eefeb04c5584385c077da9675a1d67b110d0adc29cd9a1dd467",
+        "web/written-work.mjs": "fbb55b2d56c303dcdb6b235e9a49628ddfb3784a69918b7f897b6f47996493d1",
+        "tests/browser/curriculum-work.browser.test.mjs": "8a4c912cce9239fa1b92d8070638458b822ba67442f21cb2369b37a6c5bd165a",
+        "tests/fixtures/student-home-fixture.mjs": "152fddd55483231f3923af1bb9eabe4c41daa3e442c881fa9555691f5b267e01"
+      },
+      "sourceUnchangedDuringRun": true,
+      "afterSourceHashes": {
+        "web/curriculum-work.mjs": "19839e0033280c1e950f27353da48a957fbf65a2535ca88728d2e0e224a8188b",
+        "web/multi-subject-home.js": "57d65795aa5957bf748b8fa7b85f0b731f6927ee858b57249cfc763378438b8e",
+        "web/course-page.js": "56af2b92e1a2f26aac453c8246e3cfd778fe2eeafa724c75dabf1c617991ff4e",
+        "web/learning-player.mjs": "80d23349f11e9eefeb04c5584385c077da9675a1d67b110d0adc29cd9a1dd467",
+        "web/written-work.mjs": "fbb55b2d56c303dcdb6b235e9a49628ddfb3784a69918b7f897b6f47996493d1",
+        "tests/browser/curriculum-work.browser.test.mjs": "8a4c912cce9239fa1b92d8070638458b822ba67442f21cb2369b37a6c5bd165a",
+        "tests/fixtures/student-home-fixture.mjs": "152fddd55483231f3923af1bb9eabe4c41daa3e442c881fa9555691f5b267e01"
+      },
+      "captureCount": 12,
+      "captureHashes": {
+        "course-unfinished-1280-100.png": "3729cb0b013834ef5fd50e4decfbe68d7d6c02366a03d93d576afc0dbeea0f94",
+        "course-unfinished-1280-200.png": "c779432eebd14530c233486e1d820fdf67197f099856cdf9f4fcd536d1a388a1",
+        "course-unfinished-390-100.png": "0cc7b4640a68648d98d4235c610a1d0b5897f15858dffde3c08b9bcbc79bb6b3",
+        "course-unfinished-390-200.png": "d133de4ddbbfb220b140530bcd5e5902fc8ac53a72e40298974b5c3a41f473dd",
+        "my-work-zero-context-1280-100.png": "5a71c098e383dd8fc0f12416161b44bc41a51a7e2560c7d0ea48f67ca15f5727",
+        "my-work-zero-context-1280-200.png": "8e9820246d005b836c91972d3e686d3f8ed44143f123662e0de5d7935a2ecb45",
+        "my-work-zero-context-390-100.png": "fd1adc78524fb40cdbbdcb363ed5806b28e5a78143fa124ae129a1b9f3807260",
+        "my-work-zero-context-390-200.png": "88179a5413240781137b1e55b80abf475f2d9c322c9342b3b57162ba7441b055",
+        "readonly-writing-draft-1280-100.png": "c6a9cb01b71305b4d815435db9d999ed0f5f072a8d70f0caa213be6c7372cef9",
+        "readonly-writing-draft-1280-200.png": "c1bfb0ae4998327f97672310ca3b2bce14e1ee8d47db14aad2b275bb68328987",
+        "readonly-writing-draft-390-100.png": "0a36bf650bf0bee2a3b47a9554a818e5092e5754fea97bbf327dc46f216ac4af",
+        "readonly-writing-draft-390-200.png": "cb97fee445f61d01715013d2503b031597c875b0cc7039b266f1c5685afe7073"
+      },
+      "noHostedServices": true,
+      "authAndServiceDoubles": true,
+      "learningWritesOrStorageWrites": false,
+      "onlyMutation": "synthetic observational record_hold requests",
+      "supplementalInventoryReadback": {
+        "readAt": "2026-12-07T10:47:23.504882+00:00",
+        "sourceHashes": {
+          "tests/curriculum-work.test.mjs": "87b9779f66e10c2445140b7723c42f18f5dc52a88d05b17582a9c72cd2f4c0af"
+        },
+        "notExecutedByThisNativeCommand": true
+      },
+      "passed": 12,
+      "failed": 0,
+      "receiptSha256": "f7fd0431ab2acd18ed002291854413039fbc1d3db5b547b1e052b6d568b7f8d4"
+    },
+    "existingNative": {
+      "uniquePassed": 292,
+      "failedUnresolved": 0,
+      "scope": "Ten affected existing suites; composite qualification, not a single pristine command.",
+      "first": {
+        "localLog": "/workspace/work/sprint-18/unfinished/private/native-consumers-final.tap",
+        "sha256": "aaa394087f5aaef7f00fc4c0dd665ea9c78ff2fcbd7a891994920a578d9ef8c0",
+        "passed": 164,
+        "setupHookFailures": 128,
+        "cause": "Four older suites required a missing default Playwright executable; no product assertion in these setup failures."
+      },
+      "configuredRetry": {
+        "localLog": "/workspace/work/sprint-18/unfinished/private/native-configured-final.tap",
+        "sha256": "7ae0c9cbb7cf004a117dec4ee3ed09e17275c842e635a4a6f6352521ed273849",
+        "passed": 127,
+        "failed": 1,
+        "cause": "QA script out of date: CSS matched all three history lists. Selector corrected to existing exact accessible list name."
+      },
+      "selectorRetry": {
+        "localLog": "/workspace/work/sprint-18/unfinished/private/native-history-selector-final.tap",
+        "sha256": "64ce94c8028785e0b038541b1f3f6ddd0db2a6fc6729da076025d24f1ff6ff7a",
+        "passed": 1,
+        "failed": 0
+      },
+      "browser": "Installed /usr/bin/chromium, workspace-local Playwright executable alias; no browser download.",
+      "suites": [
+        "student-home",
+        "student-course-page",
+        "student-workspace",
+        "practice-selection-race",
+        "learning-audio",
+        "keyboard-focus",
+        "written-work",
+        "teacher-feedback",
+        "client-failure-reporting",
+        "student-history"
+      ]
+    },
+    "totalUniqueNativePassed": 304,
+    "teacherBundle": "build:teacher and check:teacher-bundle passed",
+    "webAssets": {
+      "buildId": "456e716c90c4b4a20acfa61e0946a43168f283ddf7c0e0a4c13c19031d788fe5",
+      "pages": 29,
+      "immutableAssets": 139,
+      "retainedReleasesVerified": 67,
+      "retainedImmutableFilesVerified": 927,
+      "check": "build:web-assets and check:web-assets passed"
+    },
+    "sqlGenerator": "--check passed; pinned effective source generation. Outer SQL and derived PLpgSQL syntax checks passed; actual installation/execution separately provider-qualified.",
+    "qaDependencyGuard": {
+      "localLog": "/workspace/work/sprint-18/unfinished/private/qa-triggers-final.log",
+      "sha256": "87918f9105093307186710e92d01812f7d5f2999ac5ef2df43d06dd54b9b158e",
+      "designatedFixtureWorkflows": 20,
+      "productionSuiteGraphs": 12,
+      "passed": true
+    },
+    "gitDiffCheck": "passed after final documentation and evidence updates"
+  },
+  "renderAudit": {
+    "beforeReceiptSha256": "cf8cd3ea8465373099fb419c8ca3cf5b0767df64e68ecd4a917f417e2376d67c",
+    "before": {
+      "count": 12,
+      "surfaces": [
+        "Home active session",
+        "My Work drafts",
+        "course active session",
+        "assessment active session",
+        "editable writing draft",
+        "read-only writing draft"
+      ],
+      "widths": [
+        390,
+        1280
+      ],
+      "textPercent": [
+        200
+      ],
+      "directory": "/workspace/work/sprint-18/unfinished/private/before"
+    },
+    "after": {
+      "count": 12,
+      "surfaces": [
+        "My Work with zero active contexts",
+        "course Progress filtered unfinished panel",
+        "blocked writing draft detail"
+      ],
+      "widths": [
+        390,
+        1280
+      ],
+      "textPercent": [
+        100,
+        200
+      ],
+      "directory": "/workspace/work/sprint-18/unfinished/private/after"
+    },
+    "matricesIdentical": false,
+    "afterCaptureHashes": {
+      "course-unfinished-1280-100.png": "3729cb0b013834ef5fd50e4decfbe68d7d6c02366a03d93d576afc0dbeea0f94",
+      "course-unfinished-1280-200.png": "c779432eebd14530c233486e1d820fdf67197f099856cdf9f4fcd536d1a388a1",
+      "course-unfinished-390-100.png": "0cc7b4640a68648d98d4235c610a1d0b5897f15858dffde3c08b9bcbc79bb6b3",
+      "course-unfinished-390-200.png": "d133de4ddbbfb220b140530bcd5e5902fc8ac53a72e40298974b5c3a41f473dd",
+      "my-work-zero-context-1280-100.png": "5a71c098e383dd8fc0f12416161b44bc41a51a7e2560c7d0ea48f67ca15f5727",
+      "my-work-zero-context-1280-200.png": "8e9820246d005b836c91972d3e686d3f8ed44143f123662e0de5d7935a2ecb45",
+      "my-work-zero-context-390-100.png": "fd1adc78524fb40cdbbdcb363ed5806b28e5a78143fa124ae129a1b9f3807260",
+      "my-work-zero-context-390-200.png": "88179a5413240781137b1e55b80abf475f2d9c322c9342b3b57162ba7441b055",
+      "readonly-writing-draft-1280-100.png": "c6a9cb01b71305b4d815435db9d999ed0f5f072a8d70f0caa213be6c7372cef9",
+      "readonly-writing-draft-1280-200.png": "c1bfb0ae4998327f97672310ca3b2bce14e1ee8d47db14aad2b275bb68328987",
+      "readonly-writing-draft-390-100.png": "0a36bf650bf0bee2a3b47a9554a818e5092e5754fea97bbf327dc46f216ac4af",
+      "readonly-writing-draft-390-200.png": "cb97fee445f61d01715013d2503b031597c875b0cc7039b266f1c5685afe7073"
+    },
+    "rootVisualInspection": [
+      "readonly-writing-draft-390-200.png",
+      "my-work-zero-context-1280-100.png"
+    ],
+    "observations": "Blocked own draft text and literal markup are readable/inert; zero-context unfinished work remains reachable. At390/200 text is heavily wrapped; existing skill metric readability limits remain. No owner acceptance inferred."
+  },
+  "reusedEvidence": {
+    "filePhase": {
+      "artifactSha256": "2300fceee000b8c3aafe79c6c4f645666856f66c87a91a267998444d808b13fe",
+      "unchangedBusinessInputs": {
+        "supabase/functions/manage-admin-account/index.ts": "e64b2a5a396626d1b5653052ddad36eb38c8af924854aeefb4ceb23daa66582c",
+        "supabase/functions/_shared/teacher-task-privacy.mjs": "65c1fdf7decf4622a4fd000c05ed9463195950068a041e55dddf9d84c538883b",
+        "supabase/functions/_shared/auth.ts": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+        "tests/fixtures/staging-gateway.ts": "57f03a29bec452236f2408293c0fbb6b3d6fa7f28c767048276328fd4c2d88d8"
+      },
+      "scope": "Earlier actual natural-lease Storage phase only. Current no-file erasure/hold cascade is independently executed; no single-run file claim.",
+      "registryDelta": "Rate-budget route registry and staged service list have new endpoints; whole Edge manifest is not claimed byte-identical.",
+      "freshTargetUploads": 0
+    },
+    "completedHistory": "Earlier source-bound provider receipt, unchanged SQL/driver; no new archive-provider replay. New shared browser consumers were rerun.",
+    "typedDraft": "No fresh actual-provider typed-fields/exact-number draft journey. Existing unchanged response-format evidence plus controlled new UI cases only."
+  },
+  "limits": [
+    "Browser UI uses controlled Auth/read/mutation services; actual disposable-provider qualification is separate, with no combined real-provider/browser journey claimed.",
+    "Own hold is an observation/request, never administrator/MFA approval or cutover clearance",
+    "Retired learning delivery remains denied; no automatic abandon/completion or transfer",
+    "Teacher custom task drafts/uploads remain separate existing contracts unless root backend explicitly inventories them",
+    "Existing narrow enlarged-text readability limitations remain; owner usability acceptance not given",
+    "Production QA paused; no production/Actions/push/deployment performed",
+    "Learner compatibility barrier only; no direct/global release-activation guard or automated cutover.",
+    "No exception or hold clears unfinished-work blockers.",
+    "Browser UI and provider checks are separate; no combined real-provider browser journey claimed.",
+    "Required CI, update plan and baseline schema remain unchanged. SQL is an isolated proposal, not an installed migration.",
+    "Only draft-save to hold and first-save to initial grant were observed provider lock schedules; outer feedback/answer races and unbound-active handling are source-reviewed.",
+    "Fresh active-assessment projection probe uses Practice; Diagnostic/Mastery secrecy is source-reviewed, without a fresh provider journey in those modes."
+  ],
+  "uiHandoffScope": "Local UI qualification using real browser modules and explicit Auth/read-service doubles; actual provider integration separately owned by root.",
+  "noPushOrDeployment": true,
+  "finalSourceReview": {
+    "passed": true,
+    "reviewer": "independent automated source/receipt audit; human review remains deferred",
+    "sourceAndProviderInputsMatch": true,
+    "providerReceiptMatch": true,
+    "ownedFixtureContainersAndNetworksRemaining": 0,
+    "requiredCiUnchanged": true,
+    "updatePlanUnchanged": true,
+    "baselineSchemaUnchanged": true
+  }
+}

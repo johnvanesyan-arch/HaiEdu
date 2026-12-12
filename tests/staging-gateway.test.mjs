@@ -108,24 +108,80 @@ test('existing-student invitations reach only local Auth with the private server
   assert.equal(g.workers.length,0);
 });
 
-test('invitation Auth routes reject browser identities, mismatched private headers and broader account changes',async()=>{
+test('Auth administration rejects browser identities, mismatched private headers and broader account changes',async()=>{
   const g=await gateway(),user='/auth/v1/admin/users/11111111-1111-4111-8111-111111111111';
   for(const headers of [
     {apikey:'local-public',Authorization:'Bearer local-student-session'},
     {apikey:'local-public',Authorization:'Bearer local-private'},
     {apikey:'local-private',Authorization:'Bearer local-student-session'},
     {apikey:'local-private'},
-  ])for(const [path,method] of [['/auth/v1/otp','POST'],[user,'GET']]){
+  ])for(const [path,method] of [['/auth/v1/otp','POST'],[user,'GET'],[user,'PUT'],[user,'DELETE']]){
     assert.equal((await g.raw(new Request('http://api:8080'+path,{method,headers}))).status,404);
   }
   const headers={apikey:'local-private',Authorization:'Bearer local-private'};
   for(const [path,method] of [
-    ['/auth/v1/otp','GET'],['/auth/v1/otp','PUT'],[user,'POST'],[user,'DELETE'],
+    ['/auth/v1/otp','GET'],['/auth/v1/otp','PUT'],[user,'POST'],[user,'PATCH'],
     ['/auth/v1/invite','POST'],['/auth/v1/admin/users','POST'],
-    ['/auth/v1/admin/users/not-a-uuid','GET'],[user+'/factors','GET'],
+    ['/auth/v1/admin/users/not-a-uuid','GET'],['/auth/v1/admin/users/not-a-uuid','DELETE'],[user+'/factors','GET'],[user+'/factors','PUT'],
     ['/auth/v1/otp/extra','POST'],
   ])assert.equal((await g.raw(new Request('http://api:8080'+path,{method,headers}))).status,404);
   assert.equal(g.requests.length,0);assert.equal(g.workers.length,0);
+});
+
+test('approved account-erasure Auth operations stay on exact local user paths with the private server identity',async()=>{
+  const g=await gateway(),user='/auth/v1/admin/users/11111111-1111-4111-8111-111111111111';
+  const headers={apikey:'local-private',Authorization:'Bearer local-private','Content-Type':'application/json'};
+  for(const [method,payload] of [['PUT',{ban_duration:'876000h'}],['DELETE',{should_soft_delete:false}]]){
+    assert.equal((await g.raw(new Request('http://api:8080'+user,{method,headers,body:JSON.stringify(payload)}))).status,200);
+    const [upstream,options]=g.requests.at(-1);
+    assert.equal(upstream,'http://auth:9999/admin/users/11111111-1111-4111-8111-111111111111');
+    assert.equal(options.method,method);assert.equal(options.redirect,'error');
+    assert.equal(options.headers.get('authorization'),'Bearer local-private');
+    assert.deepEqual(JSON.parse(new TextDecoder().decode(options.body)),payload);
+  }
+  assert.equal(g.requests.length,2);assert.equal(g.workers.length,0);
+  assert.equal((await g.call('/functions/v1/manage-my-privacy',{action:'request_deletion'})).status,200);
+  assert.equal((await g.call('/functions/v1/manage-my-privacy',{action:'update_display_name'})).status,400);
+  assert.equal((await g.call('/functions/v1/manage-admin-account',{action:'execute_deletion'})).status,200);
+  assert.equal((await g.call('/functions/v1/manage-admin-account',{action:'set_role'})).status,400);
+});
+
+test('prepared privacy state updates permit only exact private server REST patches',async()=>{
+  const g=await gateway(),headers={apikey:'local-private',Authorization:'Bearer local-private','Content-Type':'application/json'};
+  for(const table of ['profiles','account_deletion_requests']){
+    const path='/rest/v1/'+table+'?id=eq.11111111-1111-4111-8111-111111111111';
+    assert.equal((await g.raw(new Request('http://api:8080'+path,{method:'PATCH',headers,body:'{}'}))).status,200);
+    assert.equal(g.requests.at(-1)[0],'http://rest:3000/'+table+'?id=eq.11111111-1111-4111-8111-111111111111');
+    assert.equal(g.requests.at(-1)[1].method,'PATCH');
+    for(const identity of [{apikey:'local-public',Authorization:'Bearer local-student-session'},
+      {apikey:'local-private',Authorization:'Bearer local-student-session'}, {apikey:'local-private'}]){
+      assert.equal((await g.raw(new Request('http://api:8080'+path,{method:'PATCH',headers:identity,body:'{}'}))).status,404);
+    }
+  }
+  for(const path of ['/rest/v1/learning_sessions','/rest/v1/profiles/extra','/rest/v1/account_deletion_requests/extra']){
+    assert.equal((await g.raw(new Request('http://api:8080'+path,{method:'PATCH',headers,body:'{}'}))).status,404);
+  }
+  assert.equal(g.requests.length,2);assert.equal(g.workers.length,0);
+});
+
+test('private erasure cleanup reaches only the fixed teacher-task bucket with the server identity',async()=>{
+ const g=await gateway(),headers={apikey:'local-private',Authorization:'Bearer local-private','Content-Type':'application/json'};
+ for(const [path,method,body] of [['/storage/v1/object/teacher-task-files','DELETE',{prefixes:['responses/example/file.pdf']}],
+   ['/storage/v1/object/list/teacher-task-files','POST',{prefix:'responses/example',search:'file.pdf'}]]){
+  assert.equal((await g.raw(new Request('http://api:8080'+path,{method,headers,body:JSON.stringify(body)}))).status,200);
+  assert.equal(g.requests.at(-1)[0],'http://storage:5000'+path.slice('/storage/v1'.length));
+  assert.equal(g.requests.at(-1)[1].method,method);assert.equal(g.requests.at(-1)[1].redirect,'error');
+  assert.deepEqual(JSON.parse(new TextDecoder().decode(g.requests.at(-1)[1].body)),body);
+  for(const identity of [{apikey:'local-public',Authorization:'Bearer local-student-session'},
+    {apikey:'local-private',Authorization:'Bearer local-student-session'},{apikey:'local-private'}]){
+   assert.equal((await g.raw(new Request('http://api:8080'+path,{method,headers:identity,body:'{}'}))).status,404);
+  }
+ }
+ for(const [path,method] of [['/storage/v1/object/other-bucket','DELETE'],['/storage/v1/object/list/other-bucket','POST'],
+   ['/storage/v1/object/teacher-task-files/extra','DELETE'],['/storage/v1/object/list/teacher-task-files/extra','POST']]){
+  assert.equal((await g.raw(new Request('http://api:8080'+path,{method,headers,body:'{}'}))).status,404);
+ }
+ assert.equal(g.requests.length,2);assert.equal(g.workers.length,0);
 });
 
 test('private storage routes preserve caller authorization and reject other buckets and methods',async()=>{
@@ -193,4 +249,38 @@ test('local gateway creates only the reviewed service worker and preserves its r
   assert.equal(g.requests[0],g.incoming[0],'retain the runtime-tagged original request');
   assert.deepEqual(await g.requests[0].json(),{action:'list',schoolId:'synthetic'});
   assert.equal(r.headers.get('cache-control'),'no-store');
+});
+
+test('curriculum transitions forward preview and commit once; receipt lookup and oversized bodies are refused',async()=>{
+  const g=await gateway(),path='/functions/v1/manage-curriculum-transition';
+  for(const action of ['preview','commit']) {
+    const body={action,payload:{requestId:'fictional-request'}};
+    assert.equal((await g.call(path,body)).status,200);
+    assert.equal(g.workers.at(-1).servicePath,'/service/manage-curriculum-transition');
+    assert.equal(g.requests.at(-1),g.incoming.at(-1));
+    assert.deepEqual(await g.requests.at(-1).json(),body);
+  }
+  assert.equal((await g.call(path,{action:'receipt',payload:{}})).status,400);
+  const oversized=new Request('http://api:8080'+path,{method:'POST',headers:{apikey:'local-public'},body:new Uint8Array(1048577)});
+  assert.equal((await g.raw(oversized)).status,413);
+  assert.equal(g.workers.length,2);assert.equal(g.requests.length,2);
+});
+
+test('browser RLS metadata reads retain their pinned bearer and expose exact counts',async()=>{
+  const g=await gateway();
+  const preflight=await g.raw(new Request('http://api:8080/rest/v1/profiles',{method:'OPTIONS',headers:{
+    origin:'http://127.0.0.1:3000','access-control-request-method':'GET',
+    'access-control-request-headers':'authorization,apikey,accept-profile,prefer,range,range-unit',
+  }}));
+  assert.equal(preflight.status,200);
+  for(const name of ['accept-profile','prefer','range','range-unit'])assert.ok(preflight.headers.get('access-control-allow-headers').includes(name));
+  const response=await g.raw(new Request('http://api:8080/rest/v1/curriculum_release_units?select=unit_id&limit=500',{
+    headers:{apikey:'local-public',Authorization:'Bearer fictional-verified-session','Accept-Profile':'public',Prefer:'count=exact',Range:'0-499','Range-Unit':'items'},
+  }));
+  assert.equal(response.status,200);
+  assert.equal(g.requests[0][1].headers.get('authorization'),'Bearer fictional-verified-session');
+  assert.equal(g.requests[0][1].headers.get('accept-profile'),'public');
+  assert.equal(g.requests[0][1].headers.get('prefer'),'count=exact');
+  assert.match(response.headers.get('access-control-expose-headers'),/Content-Range/);
+  assert.match(response.headers.get('access-control-expose-headers'),/Retry-After/);
 });

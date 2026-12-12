@@ -1,3 +1,4 @@
+import * as interfaceCopyBindings from './fixtures/interface-copy-bindings.mjs';
 // School teacher view: an unreadable saved result record stays neutral everywhere (Codex independent review,
 // 21 November 2026). Real analytics builder plus the real school renderers; DOM writes are captured in stubs,
 // so this is not a browser or backend integration test.
@@ -43,9 +44,9 @@ function render(data) {
     return nodes.get(id);
   };
   const klass={students:[data],name:'Synthetic class',selectedUnit:{unitTitleHy:'Synthetic unit'}};
-  const scope=vm.createContext({...reporting,...skills,...provenance,...dates,escapeHtml,$,
+  const scope=vm.createContext(Object.assign({},interfaceCopyBindings,{...reporting,...skills,...provenance,...dates,escapeHtml,$,
     dashboard:{institutionalTeacher:true},classWorkspace:null,rosterQuery:'',openStudent:()=>{},shortSkillCode:x=>x,
-    reviewData:data,reviewClass:klass});
+    reviewData:data,reviewClass:klass}));
   vm.runInContext(rendererSource,scope);
   vm.runInContext('renderSchoolRoster(reviewClass); renderSchoolStudentPanel(reviewData,reviewClass,null,null);',scope);
   return {row:$('roster').innerHTML,panel:$('studentDrawerContent').innerHTML};

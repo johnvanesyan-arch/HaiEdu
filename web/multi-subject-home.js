@@ -1,3 +1,4 @@
+import {uiText} from './interface-locale.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {mountStudentTeacherTasks} from './student-teacher-tasks.mjs';
 import {mountStudentWritingAssignments} from './writing-assignments.mjs';
@@ -11,6 +12,8 @@ import { mountStudentResourceAssignments } from './resource-assignments.mjs';
 import { mountWorkHub, workToolbarMarkup } from './student-work-hub.mjs';
 import { mountStudentWorkList, describeWorkItem } from './student-work-list.mjs';
 import {mountAssignmentActivity} from './assignment-activity.mjs';
+import {mountStudentHistory} from './student-history.mjs';
+import {mountCurriculumWork} from './curriculum-work.mjs';
 const supabase = window.__haieduSupabaseClient ||= createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const panel = document.getElementById('modePanel');
 const requestedView = new URLSearchParams(location.search).get('view');
@@ -18,7 +21,8 @@ const view = ['courses', 'work'].includes(requestedView) ? requestedView : 'home
 let root, contexts = [], courses = [], selected = null, requestedCourse = '';
 let assignmentView = null,writingAssignmentView=null,customTaskView=null,deferredTaskAccess=null,workHub=null;
 let activityView=null,activityTicket=0;
-function clearAssignments() { activityTicket++;activityView?.dispose();activityView=null;workHub?.dispose();workHub=null; customTaskView?.dispose();customTaskView=null; writingAssignmentView?.dispose();writingAssignmentView=null; assignmentView?.dispose(); assignmentView = null; }
+let historyView=null,curriculumView=null,historyTicket=0;
+function clearAssignments() { historyTicket++;historyView?.dispose();historyView=null;curriculumView?.dispose();curriculumView=null;activityTicket++;activityView?.dispose();activityView=null;workHub?.dispose();workHub=null; customTaskView?.dispose();customTaskView=null; writingAssignmentView?.dispose();writingAssignmentView=null; assignmentView?.dispose(); assignmentView = null; }
 let epoch = 0, accessSignature = null, actorId = null;
 
 function ensureRoot() {
@@ -32,7 +36,7 @@ function ensureRoot() {
   return true;
 }
 function state(title, message, retry = false) {
-  return `<section class="card student-state${retry ? ' student-error' : ''}" role="status"><h3>${title}</h3><p>${message}</p>${retry ? '<button type="button" data-retry-access>Փորձել նորից</button>' : ''}</section>`;
+  return `<section class="card student-state${retry ? ' student-error' : ''}" role="status"><h3>${esc(title)}</h3><p>${esc(message)}</p>${retry ? `<button type="button" data-retry-access>${esc(uiText('home.retry'))}</button>` : ''}</section>`;
 }
 // Phone selects cannot wrap, so options name the course only; class and school are added
 // only when two of the student's courses would otherwise read the same.
@@ -43,40 +47,55 @@ function courseOptionLabel(course) {
   return courses.filter(other => `${courseLabel(other)} · ${other.className}` === detailed).length < 2 ? detailed : `${detailed} · ${course.schoolName}`;
 }
 function selectorMarkup() {
-  return `<div class="student-selection"><label for="studentCourseSelect">Դասընթացը<select id="studentCourseSelect"><option value="">Ընտրեք դասընթացը</option>${courses.map(course => `<option value="${esc(course.key)}"${course.key === requestedCourse ? ' selected' : ''}>${esc(courseOptionLabel(course))}</option>`).join('')}</select></label><label for="studentUnitSelect">Բաժինը<select id="studentUnitSelect"${requestedCourse ? '' : ' disabled'}>${unitOptions()}</select></label></div>`;
+  return `<div class="student-selection"><label for="studentCourseSelect">${esc(uiText('home.courseLabel'))}<select id="studentCourseSelect"><option value="">${esc(uiText('home.chooseCourse'))}</option>${courses.map(course => `<option value="${esc(course.key)}"${course.key === requestedCourse ? ' selected' : ''}>${esc(courseOptionLabel(course))}</option>`).join('')}</select></label><label for="studentUnitSelect">${esc(uiText('home.unitLabel'))}<select id="studentUnitSelect"${requestedCourse ? '' : ' disabled'}>${unitOptions()}</select></label></div>`;
 }
 function unitOptions() {
   const course = courses.find(course => course.key === requestedCourse);
-  return '<option value="">Ընտրեք բաժինը</option>' + (course?.units ?? []).map(unit => `<option value="${esc(contextKey(unit))}"${sameContext(unit, selected) ? ' selected' : ''}>${esc(unit.unitTitleHy)}${course.units.filter(other => other.unitTitleHy === unit.unitTitleHy).length > 1 ? ` · Թողարկում ${esc(unit.releaseNumber)}` : ''}</option>`).join('');
+  return `<option value="">${esc(uiText('home.chooseUnit'))}</option>` + (course?.units ?? []).map(unit => `<option value="${esc(contextKey(unit))}"${sameContext(unit, selected) ? ' selected' : ''}>${esc(unit.unitTitleHy)}${course.units.filter(other => other.unitTitleHy === unit.unitTitleHy).length > 1 ? ` · ${esc(uiText('home.releaseNumber', {number: String(unit.releaseNumber ?? '')}))}` : ''}</option>`).join('');
 }
 function courseCards() {
   const writing = view === 'work';
-  return `<section id="mySubjects" aria-labelledby="mySubjectsTitle"><div class="amp-subjects-heading"><div><h2 id="mySubjectsTitle">${writing ? 'Գրավոր աշխատանքներ՝ ըստ դասընթացի' : 'Իմ դասընթացները'}</h2></div></div><div class="amp-subject-grid${writing ? ' student-writing-grid' : ''}">${courses.map(course => {
+  return `<section id="mySubjects" aria-labelledby="mySubjectsTitle"><div class="amp-subjects-heading"><div><h2 id="mySubjectsTitle">${writing ? esc(uiText('home.writingByCourse')) : esc(uiText('home.myCourses'))}</h2></div></div><div class="amp-subject-grid${writing ? ' student-writing-grid' : ''}">${courses.map(course => {
     const unit = selected && courseKey(selected) === course.key ? selected : course.units[0];
     const tab = writing ? 'writing' : 'course';
     // Home uses the compact card from the refinement mockup; the card, its links and the
     // unit list keep their hooks for every other view and for production acceptance.
     // My work (16.5B review, Phase 2d): a compact card whose writing link and unit list span
     // the card under a small illustration and the course name; same hooks as before.
-    if (writing) return `<article class="card amp-subject-card student-writing-card" data-course-key="${esc(course.key)}"><div class="student-writing-head"><span class="student-course-mark" aria-hidden="true">${subjectArtwork(course.subjectCode)}</span><div class="student-course-body"><h3>${esc(courseLabel(course))}</h3><p>${esc(course.className)} · ${esc(course.schoolName)} · ${esc(course.academicYearLabel)}</p></div></div><a class="button-link ghost" href="${esc(contextHref(unit, tab))}">Բացել գրավոր աշխատանքները</a><details class="student-unit-links"><summary>Բաժինների ցանկ · ${course.units.length}</summary><div class="amp-subject-class-list">${course.units.map(unit => `<a href="${esc(contextHref(unit, tab))}">${esc(unit.unitTitleHy)} <small>· Թողարկում ${esc(unit.releaseNumber)}</small></a>`).join('')}</div></details></article>`;
-    if (view === 'home') return `<article class="card amp-subject-card student-course-compact" data-course-key="${esc(course.key)}"><span class="student-course-mark" aria-hidden="true">${subjectArtwork(course.subjectCode)}</span><div class="student-course-body"><p class="student-course-kicker" hidden>Ընտրված դասընթաց</p><h3>${esc(courseLabel(course))}</h3><p>${esc(course.className)} · ${esc(course.schoolName)} · ${esc(course.academicYearLabel)}</p><div class="student-course-readiness-slot"></div><a class="button-link ghost" href="${esc(contextHref(unit, tab))}">Բացել դասընթացը</a><details class="student-unit-links"><summary>Բաժինների ցանկ · ${course.units.length}</summary><div class="amp-subject-class-list">${course.units.map(unit => `<a href="${esc(contextHref(unit, tab))}">${esc(unit.unitTitleHy)} <small>· Թողարկում ${esc(unit.releaseNumber)}</small></a>`).join('')}</div></details></div></article>`;
-    return `<article class="card amp-subject-card"><div class="student-card-art" aria-hidden="true">${subjectArtwork(course.subjectCode)}</div><h3>${esc(courseLabel(course))}</h3><p>${esc(course.className)} · ${esc(course.schoolName)}<br>${esc(course.academicYearLabel)}</p><a class="button-link ghost" href="${esc(contextHref(unit, tab))}">${writing ? 'Բացել գրավոր աշխատանքները' : 'Բացել դասընթացը'}</a><details class="student-unit-links"><summary>Բաժինների ցանկ · ${course.units.length}</summary><div class="amp-subject-class-list">${course.units.map(unit => `<a href="${esc(contextHref(unit, tab))}">${esc(unit.unitTitleHy)} <small>· Թողարկում ${esc(unit.releaseNumber)}</small></a>`).join('')}</div></details></article>`;
-  }).join('')}</div>${writing ? '' : '<p class="student-join-hint">Ուսուցիչը տվե՞լ է նոր դասարանի կոդ։ <a class="student-help-link" href="./join.html">Միանալ դասարանին</a></p>'}</section>`;
+    if (writing) return `<article class="card amp-subject-card student-writing-card" data-course-key="${esc(course.key)}"><div class="student-writing-head"><span class="student-course-mark" aria-hidden="true">${subjectArtwork(course.subjectCode)}</span><div class="student-course-body"><h3>${esc(courseLabel(course))}</h3><p>${esc(course.className)} · ${esc(course.schoolName)} · ${esc(course.academicYearLabel)}</p></div></div><a class="button-link ghost" href="${esc(contextHref(unit, tab))}">${esc(uiText('home.openWriting'))}</a><details class="student-unit-links"><summary>${esc(uiText('home.unitListCount', {count: course.units.length}))}</summary><div class="amp-subject-class-list">${course.units.map(unit => `<a href="${esc(contextHref(unit, tab))}">${esc(unit.unitTitleHy)} <small>· ${esc(uiText('home.releaseNumber', {number: String(unit.releaseNumber ?? '')}))}</small></a>`).join('')}</div></details></article>`;
+    if (view === 'home') return `<article class="card amp-subject-card student-course-compact" data-course-key="${esc(course.key)}"><span class="student-course-mark" aria-hidden="true">${subjectArtwork(course.subjectCode)}</span><div class="student-course-body"><p class="student-course-kicker" hidden>${esc(uiText('home.selectedCourse'))}</p><h3>${esc(courseLabel(course))}</h3><p>${esc(course.className)} · ${esc(course.schoolName)} · ${esc(course.academicYearLabel)}</p><div class="student-course-readiness-slot"></div><a class="button-link ghost" href="${esc(contextHref(unit, tab))}">${esc(uiText('home.openCourse'))}</a><details class="student-unit-links"><summary>${esc(uiText('home.unitListCount', {count: course.units.length}))}</summary><div class="amp-subject-class-list">${course.units.map(unit => `<a href="${esc(contextHref(unit, tab))}">${esc(unit.unitTitleHy)} <small>· ${esc(uiText('home.releaseNumber', {number: String(unit.releaseNumber ?? '')}))}</small></a>`).join('')}</div></details></div></article>`;
+    return `<article class="card amp-subject-card"><div class="student-card-art" aria-hidden="true">${subjectArtwork(course.subjectCode)}</div><h3>${esc(courseLabel(course))}</h3><p>${esc(course.className)} · ${esc(course.schoolName)}<br>${esc(course.academicYearLabel)}</p><a class="button-link ghost" href="${esc(contextHref(unit, tab))}">${writing ? esc(uiText('home.openWriting')) : esc(uiText('home.openCourse'))}</a><details class="student-unit-links"><summary>${esc(uiText('home.unitListCount', {count: course.units.length}))}</summary><div class="amp-subject-class-list">${course.units.map(unit => `<a href="${esc(contextHref(unit, tab))}">${esc(unit.unitTitleHy)} <small>· ${esc(uiText('home.releaseNumber', {number: String(unit.releaseNumber ?? '')}))}</small></a>`).join('')}</div></details></article>`;
+  }).join('')}</div>${writing ? '' : `<p class="student-join-hint">${esc(uiText('home.joinHint'))} <a class="student-help-link" href="./join.html">${esc(uiText('home.joinClass'))}</a></p>`}</section>`;
 }
 function render() {
   clearAssignments();
   // Home leads with the one continuation action.
   // My work leads with one status filter and one refresh instead of the decorative welcome.
   const intro = view === 'home'
-    ? '<section class="student-next-section" aria-labelledby="studentNextTitle"><h2 id="studentNextTitle">Ձեր հաջորդ քայլը</h2><div id="studentNextStep" aria-live="polite" aria-atomic="true"></div></section><div id="studentPath"></div><div id="studentFeedback"></div>' + selectorMarkup()
+    ? `<section class="student-next-section" aria-labelledby="studentNextTitle"><h2 id="studentNextTitle">${esc(uiText('home.nextStep'))}</h2><div id="studentNextStep" aria-live="polite" aria-atomic="true"></div></section><div id="studentPath"></div><div id="studentFeedback"></div>` + selectorMarkup()
     // Courses opens directly on the course list (16.5B review C1: no decorative banner).
     : '';
-  root.innerHTML = `<div data-student-assignment-activity></div>${intro}${view==='work'?'<div id="studentWork"></div>':''}${courseCards()}`;
+  root.innerHTML = `<div data-student-assignment-activity></div>${intro}${view==='work'?'<div id="studentWork"></div>'+globalHistorySlot():''}${courseCards()}`;
   root.classList.toggle('student-home-grid', view === 'home');
   root.classList.toggle('student-work-home', view === 'work');
   if (view === 'home') { void loadSelected(); void loadFeedback(); }
-  if(view==='work')mountWork(root.querySelector('#studentWork'));
+  if(view==='work'){mountWork(root.querySelector('#studentWork'));void mountGlobalHistory();}
   void mountStudentActivity(root.querySelector('[data-student-assignment-activity]'));
+}
+// Self-history does not depend on a currently active class or selected course.
+// Keep its root outside the replaceable combined-work list/fallback.
+function globalHistorySlot(){return view==='work'?'<div id="studentCurriculumWork"></div><div id="studentHistoryArchive"></div>':'';}
+async function mountGlobalHistory(){
+ if(view!=='work')return;
+ const target=root.querySelector('#studentHistoryArchive'),ticket=++historyTicket,request=epoch;
+ if(!target)return;
+ const {data,error}=await supabase.auth.getSession();const actor=data?.session?.user?.id;
+ if(error||!actor||ticket!==historyTicket||request!==epoch||!target.isConnected||actorId&&actorId!==actor)return;
+ actorId=actor;historyView=mountStudentHistory({root:target,client:supabase,actorId:actor,
+  isCurrent:()=>ticket===historyTicket&&request===epoch&&actorId===actor});
+ const workTarget=root.querySelector('#studentCurriculumWork');
+ if(workTarget)curriculumView=mountCurriculumWork({root:workTarget,client:supabase,actorId:actor,
+  isCurrent:()=>ticket===historyTicket&&request===epoch&&actorId===actor});
 }
 async function mountStudentActivity(target){
  const ticket=++activityTicket;
@@ -101,7 +120,7 @@ function mountWork(target){
   customTaskView=mountStudentWorkList({root:target,client:supabase,actorId,onClean:taskClean,onFallback:()=>{customTaskView=null;mountWorkSections(target);}});
 }
 function mountWorkSections(target){
-  target.innerHTML=workToolbarMarkup()+'<section class="student-work-sources" aria-label="Ուսուցչից ստացած աշխատանքներ"><h2>Ուսուցչից ստացած աշխատանքներ</h2><div id="studentCustomTasks"></div><div id="studentWritingAssignments"></div><div id="studentResourceAssignments"></div></section>';
+  target.innerHTML=workToolbarMarkup()+`<section class="student-work-sources" aria-label="${esc(uiText('home.fromTeacher'))}"><h2>${esc(uiText('home.fromTeacher'))}</h2><div id="studentCustomTasks"></div><div id="studentWritingAssignments"></div><div id="studentResourceAssignments"></div></section>`;
   workHub=mountWorkHub({toolbar:target.querySelector('.student-work-toolbar'),scope:target.querySelector('.student-work-sources'),sources:3,refresh:()=>{customTaskView?.refresh();writingAssignmentView?.refresh();assignmentView?.refresh();}});
   customTaskView=mountStudentTeacherTasks({root:target.querySelector('#studentCustomTasks'),client:supabase,actorId,hubRefresh:true,onRender:state=>workHub?.report('task',state),onClean:taskClean});
   writingAssignmentView=mountStudentWritingAssignments({root:target.querySelector('#studentWritingAssignments'),client:supabase,hubRefresh:true,onRender:state=>workHub?.report('writing',state)});
@@ -135,11 +154,11 @@ function markSelectedCourse(context, data) {
     card.querySelector('.student-course-kicker').hidden = !chosen;
     const slot = card.querySelector('.student-course-readiness-slot');
     const summary = chosen && data ? homeLearningSummary(context, data).readiness : null;
-    slot.innerHTML = summary ? `<p class="student-course-readiness-line"><span>Ստուգման պատրաստ</span><span>${summary.ready} / ${summary.required}</span></p><meter min="0" max="${summary.required}" value="${summary.ready}" aria-label="Պահանջվող հմտություններ՝ պատրաստ ստուգման">${summary.ready}/${summary.required}</meter>${summary.ready === summary.required ? '<span class="student-evidence-badge" data-readiness="ready">Պատրաստ է ստուգման</span>' : ''}` : '';
+    slot.innerHTML = summary ? `<p class="student-course-readiness-line"><span>${esc(uiText('home.readyForCheck'))}</span><span>${summary.ready} / ${summary.required}</span></p><meter min="0" max="${summary.required}" value="${summary.ready}" aria-label="${esc(uiText('home.requiredSkillsAria'))}">${summary.ready}/${summary.required}</meter>${summary.ready === summary.required ? `<span class="student-evidence-badge" data-readiness="ready">${esc(uiText('home.readyBadge'))}</span>` : ''}` : '';
   }
 }
-function pathMarkup(data) {
-  return `<section class="card student-path" aria-labelledby="studentPathTitle"><h2 id="studentPathTitle">Ձեր ուղին այս բաժնում</h2><ol>${homeLearningPath(data).map((step, i) => `<li data-path-state="${step.state}"><span class="student-path-marker" aria-hidden="true">${pathMarker(step, i + 1)}</span><span><strong>${esc(step.label)}</strong><span class="student-path-detail">${esc(step.detail)}</span></span></li>`).join('')}</ol></section>`;
+function pathMarkup(data, context) {
+  return `<section class="card student-path" aria-labelledby="studentPathTitle"><h2 id="studentPathTitle">${esc(uiText('home.unitPath'))}</h2><ol>${homeLearningPath(data, context).map((step, i) => `<li data-path-state="${step.state}"><span class="student-path-marker" aria-hidden="true">${pathMarker(step, i + 1)}</span><span><strong>${esc(step.label)}</strong><span class="student-path-detail">${esc(step.detail)}</span></span></li>`).join('')}</ol></section>`;
 }
 // «Teacher feedback»: work returned for revision (teacher task «returned», writing
 // «changes_requested») from the read-only combined My work list. Failure hides the card.
@@ -158,7 +177,7 @@ async function loadFeedback() {
     const returned = data.items.filter(({ source, row }) => (source === 'task' && row.state === 'returned') || (source === 'writing' && row.workState === 'changes_requested'));
     if (!returned.length) return;
     const latest = describeWorkItem(returned[0]);
-    target.innerHTML = `<section class="card student-feedback-card" aria-labelledby="studentFeedbackTitle"><p class="student-feedback-kicker">Ուսուցչի արձագանքը</p><h2 id="studentFeedbackTitle">${returned.length === 1 ? 'Ձեր աշխատանքը վերադարձվել է վերանայման' : `${returned.length} աշխատանք վերադարձվել է վերանայման`}</h2><p><span${latest.locale ? ` lang="${esc(latest.locale)}"` : ''}>${esc(latest.title ?? '')}</span>${latest.scope ? ` · ${esc(latest.scope)}` : ''}</p><a href="./index.html?view=work&amp;show=returned">Դիտել արձագանքը</a></section>`;
+    target.innerHTML = `<section class="card student-feedback-card" aria-labelledby="studentFeedbackTitle"><p class="student-feedback-kicker">${esc(uiText('home.feedbackKicker'))}</p><h2 id="studentFeedbackTitle">${esc(returned.length === 1 ? uiText('home.feedbackReturnedSingle') : uiText('home.feedbackReturnedMultiple', {count: returned.length}))}</h2><p><span${latest.locale ? ` lang="${esc(latest.locale)}"` : ''}>${esc(latest.title ?? '')}</span>${latest.scope ? ` · ${esc(latest.scope)}` : ''}</p><a href="./index.html?view=work&amp;show=returned">${esc(uiText('home.viewFeedback'))}</a></section>`;
   } catch { /* The card is optional: Home stays usable without it. */ }
 }
 async function loadSelected() {
@@ -168,8 +187,8 @@ async function loadSelected() {
   if (path) path.replaceChildren();
   const context = selected;
   markSelectedCourse(context, null);
-  if (!context) { target.innerHTML = state('Ո՞ր բաժնից շարունակենք', 'Ընտրեք դասընթացն ու բաժինը ստորև՝ ցանկերից։'); return; }
-  target.innerHTML = state('Բեռնվում է ձեր աշխատանքը…', 'Ստուգում ենք ընտրված բաժնի հասանելի աշխատանքները։');
+  if (!context) { target.innerHTML = state(uiText('home.chooseUnitTitle'), uiText('home.chooseUnitBody')); return; }
+  target.innerHTML = state(uiText('home.workLoadingTitle'), uiText('home.workLoadingBody'));
   const current = () => request === epoch && sameContext(context, selected) && contexts.some(item => sameContext(item, context));
   try {
     const { data: auth } = await supabase.auth.getSession();
@@ -183,13 +202,13 @@ async function loadSelected() {
     if (!current() || (actorId && actorId !== account)) return;
     if (error || !data?.dashboardVersion || (data.context && !sameContext(data.context, context))) throw (rateLimitMessage(error) ? error : (Error('unavailable')));
     const summary = homeLearningSummary(context, data);
-    if (path) path.innerHTML = pathMarkup(data);
+    if (path) path.innerHTML = pathMarkup(data, context);
     markSelectedCourse(context, data);
     target.innerHTML = `<section class="card student-next"><div><p class="student-context">${esc(courseLabel(context))} · ${esc(context.unitTitleHy)}</p><h3>${esc(summary.title)}</h3><p>${esc(summary.description)}</p>${summary.count ? `<p>${esc(summary.count)}</p>` : ''}<a class="button-link student-continue" href="${esc(summary.href)}">${esc(summary.action)}${studentIcon('arrow')}</a></div></section>`;
   } catch {
     if (current()) {
-      target.innerHTML = state('Չհաջողվեց բեռնել աշխատանքը', 'Ստուգեք կապը և փորձեք նորից։ Դասընթացների ցանկը հասանելի է ստորև։');
-      const button = document.createElement('button'); button.type = 'button'; button.dataset.retrySelected = 'true'; button.textContent = 'Փորձել նորից';
+      target.innerHTML = state(uiText('home.workLoadFailedTitle'), uiText('home.workLoadFailedBody'));
+      const button = document.createElement('button'); button.type = 'button'; button.dataset.retrySelected = 'true'; button.textContent = uiText('home.retry');
       target.firstElementChild.append(button);
     }
   }
@@ -204,14 +223,14 @@ function updateAccess(detail = {}) {
   courses = groupLearningContexts(contexts);
   contexts = courses.flatMap(course => course.units);
   if (detail.accessStatus === 'unavailable') {
-    selected = null; root.innerHTML = state('Դասընթացներն այս պահին անհասանելի են', 'Չհաջողվեց ստուգել հասանելիությունը։', true); return;
+    selected = null; root.innerHTML = state(uiText('home.coursesUnavailableTitle'), uiText('home.coursesUnavailableBody'), true)+globalHistorySlot();void mountGlobalHistory(); return;
   }
   if (!Array.isArray(detail.contexts) || detail.accessStatus === 'loading') {
-    selected = null; root.innerHTML = state('Դասընթացները բեռնվում են…', 'Ստուգում ենք ձեր հասանելի դասընթացները։'); return;
+    selected = null; root.innerHTML = state(uiText('home.coursesLoadingTitle'), uiText('home.coursesLoadingBody'))+globalHistorySlot();void mountGlobalHistory(); return;
   }
   if (!courses.length) {
     selected = null; requestedCourse = '';
-    root.innerHTML = state('Ձեր ուսուցումը սկսվում է այստեղ', 'Հասանելի դասընթացներ դեռ չկան։ Միացեք ձեր ուսուցչի դասարանին տրամադրված կոդով կամ հրավերով։') + '<a class="button-link" href="./join.html">Միանալ դասարանին</a>';
+    root.innerHTML = state(uiText('home.emptyCoursesTitle'), uiText('home.emptyCoursesBody')) + `<a class="button-link" href="./join.html">${esc(uiText('home.joinClass'))}</a>`+globalHistorySlot();void mountGlobalHistory();
     return;
   }
   const handoff = view === 'home' ? joinedCourse() : undefined;
@@ -255,12 +274,13 @@ supabase.auth.onAuthStateChange((event, session) => {
     // the remembered one, now that the account is known.
     if (view === 'home' && selected && readSelectionSafely()) rememberLearningSelection(actorId, selected);
     if (view === 'home' && !selected && (contexts.length > 1 || joinedCourse() !== undefined) && Array.isArray(window.HaiEduCourseAccess?.contexts)) { accessSignature = null; updateAccess(window.HaiEduCourseAccess); }
+    if(view==='work'&&!historyView)void mountGlobalHistory();
     return;
   }
   if (event === 'SIGNED_OUT') forgetLearningSelection();
   if (next === actorId && event !== 'SIGNED_OUT') return;
   actorId = next; deferredTaskAccess=null; ++epoch; ++feedbackTicket; clearAssignments(); accessSignature = null; selected = null; contexts = []; courses = [];
-  if (root) root.innerHTML = state('Դասընթացները բեռնվում են…', 'Ստուգում ենք հաշվի հասանելիությունը։');
+  if (root){root.innerHTML = state(uiText('home.coursesLoadingTitle'), uiText('home.accessLoadingBody'))+globalHistorySlot();void mountGlobalHistory();}
 });
 window.addEventListener('haiedu-course-access', event => updateAccess(event.detail));
 window.addEventListener('haiedu-navigation-ready', event => updateAccess(event.detail));

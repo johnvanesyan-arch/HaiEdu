@@ -344,9 +344,10 @@ test('an unavailable enrollment exposes no student evidence in the full shell',a
 test('history without internal version IDs stays contained at 200 percent text size',async t=>{
   const {page,errors}=await fixture(t);
   await page.addStyleTag({content:'html { font-size: 200%; }'});
-  await expect(page.locator('#courseContent .assessment-history-list>li')).not.toHaveCount(0);
-  await expect(page.locator('#courseContent .assessment-history-list>li details')).toHaveCount(0);
-  assert.doesNotMatch(await page.locator('#courseContent .assessment-history-list').innerText(),/fixture-blueprint|fixture-runtime/);
+  const currentHistory=page.getByRole('list',{name:'Ավարտված աշխատանքների պատմություն',exact:true});
+  await expect(currentHistory.locator('li')).not.toHaveCount(0);
+  await expect(currentHistory.locator('li details')).toHaveCount(0);
+  assert.doesNotMatch(await currentHistory.innerText(),/fixture-blueprint|fixture-runtime/);
   const metrics=await page.evaluate(()=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,
     crowdedNavLinks:[...document.querySelectorAll('.amp-nav-link')].filter(el=>{
       const label=el.lastElementChild.getBoundingClientRect(), link=el.getBoundingClientRect();

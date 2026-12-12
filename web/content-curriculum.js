@@ -1,3 +1,5 @@
+import {errorTextHy} from './interface-errors.hy.mjs';
+import {rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml as esc} from './text-safety.mjs';
 import * as reviewNavigation from './content-list-navigation.mjs';
 import { $, contentSupabase, loadContentDashboard } from "./content-workspace.js";
@@ -254,7 +256,7 @@ async function refreshData({ ensureSelection = false, rebuild = false, force = f
     applyScope({ ensureSelection });
   } catch (err) {
     if (version !== curriculumSessionVersion) return;
-    if ($("curriculumSummary")) $("curriculumSummary").textContent = `Չհաջողվեց բեռնել ուսումնական կատալոգը․ ${err.message}`;
+    if ($("curriculumSummary")) $("curriculumSummary").textContent = rateLimitMessage(err) ?? (force ? errorTextHy.contentRefreshFailed : errorTextHy.contentUnavailable);
   }
 }
 

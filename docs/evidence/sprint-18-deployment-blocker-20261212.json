@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-12T15:53:44Z",
+  "status": "source-published-production-rollout-blocked",
+  "pullRequest": "https://github.com/johnvanesyan-arch/HaiEdu/pull/585",
+  "initialPublishedCommit": "292bd918a59768e76c7352ca614c3307c29fef3f",
+  "productionCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "intendedBrowserBuild": "7b8ee6b8f3a909d0b29dae367ea3f54e823800a04806d5d3ac163324f9127d8f",
+  "projectId": "xzyjvwiiibuarpotppid",
+  "readOnlyAuthorityRows": [
+    {
+      "actor": "postgres",
+      "sessionActor": "postgres",
+      "superuser": false,
+      "relation": "auth.sessions",
+      "owner": "supabase_auth_admin",
+      "mayActAsOwner": false,
+      "mayCreateTrigger": true
+    },
+    {
+      "actor": "postgres",
+      "sessionActor": "postgres",
+      "superuser": false,
+      "relation": "auth.users",
+      "owner": "supabase_auth_admin",
+      "mayActAsOwner": false,
+      "mayCreateTrigger": true
+    }
+  ],
+  "requiredInstallerOperation": "ALTER TABLE auth.users/auth.sessions ENABLE ALWAYS TRIGGER for mandatory curriculum-transition guards",
+  "source": "supabase/proposals/curriculum-transition/transition.sql:1649-1657",
+  "stopCondition": "Current SQL role lacks table-owner authority for the complete installation; do not weaken ALWAYS guards, change ownership/grants or claim deployed.",
+  "productionMutations": {
+    "sql": false,
+    "edge": false,
+    "frontend": false,
+    "curriculumActivation": false,
+    "learnerMigration": false,
+    "permissionChange": false
+  },
+  "productionQa": "not run (paused by owner)",
+  "humanAndLanguageReview": "deferred",
+  "ownerUsabilityAcceptance": "not given",
+  "rawReadbackSha256": "aa13bee85a9cf2f839aa62eb855cfba85bc9fea657339230ad3ab54850d41922",
+  "staticPreviewReceiptSha256": "523bdbf57446ce37d4250bd76d90d71f0844a58dd937c56d4ef67eb4a6fd5cf9",
+  "stagingFixtureCorrectionReceiptSha256": "2e7aa949a0c142e330de56a3310f582889f722411b63d973d7768549789842d0",
+  "notClaimed": [
+    "Complete target catalogue qualification",
+    "Required corrected-head CI pass",
+    "Fresh persistent Deployment Check settings attestation",
+    "Current PRODUCTION_QA_AUTORUN value",
+    "Production signed-in acceptance",
+    "Whole Sprint 18 closure"
+  ],
+  "guardedPackage": {
+    "sha256": "5555cd4ae15d0ed1507186506ae5fb9286eaee415a060e6278f0c0f87d58ab08",
+    "bytes": 969770,
+    "wholeTransactionDeadlineSeconds": 15,
+    "localQualificationGroupsPassed": 10,
+    "providerAuthScope": "SQL-only recorded column mirror; unchanged provider evidence reused; no fresh hosted/provider Auth acceptance",
+    "freezeReceiptSha256": "f104c121e53e453e8de0000570b15e72016400ced0d876add4af978db38a61c9",
+    "applied": false
+  },
+  "initialRequiredCi": {
+    "runId": 48992222386,
+    "conclusion": "failure",
+    "node": {
+      "pass": 2289,
+      "total": 2290,
+      "failure": "Saved render fixture time zone"
+    },
+    "nativeBrowser": {
+      "pass": 1168,
+      "total": 1234,
+      "missingExecutableHookFailures": 65,
+      "unreproducedTabFailure": 1
+    },
+    "institutionalConcurrency": "success",
+    "postgres17": "failure before browser startup in three staging journeys"
+  },
+  "focusedCorrections": {
+    "runtimeOrAssertionsChanged": false,
+    "timezoneFile": {
+      "pass": 9,
+      "hostZones": [
+        "UTC",
+        "America/Los_Angeles"
+      ]
+    },
+    "stagingJourneyGroupsPassed": [
+      28,
+      19,
+      21
+    ],
+    "launcherCasesPassed": 65,
+    "exactBrowserUnchangedTabFileCasesPassed": 24,
+    "originalTabFailureCause": "unconfirmed; not described as fixed",
+    "launcherReceiptSha256": "63949a2cada9acd2b109a9b8c78972da4b7b9a580444e6bd322bf57fc275d305"
+  }
+}

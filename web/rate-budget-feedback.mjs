@@ -15,12 +15,14 @@ export function rateLimitMessage(error) {
   const wait = validWait(error.retryAfterSeconds);
   return wait ? waitMessage(wait) : rateLimitFallback;
 }
-export async function invokeRateAware(client, name, options) {
-  const observation = beginServiceFailure(client, name, options);
+export async function invokeRateAware(client, name, options, {observeFailure=true}={}) {
+  // A semantic caller can report after validating its own outcome. This flag
+  // stays local; every other caller retains the generic service observation.
+  const observation = observeFailure === false ? null : beginServiceFailure(client, name, options);
   let result;
   try { result = await client.functions.invoke(name, options); }
-  catch (error) { observation.finish(null, error); throw error; }
-  observation.finish(result);
+  catch (error) { observation?.finish(null, error); throw error; }
+  observation?.finish(result);
   const response = result?.error?.context ?? result?.response;
   const status = Number(response?.status ?? result?.error?.status ?? 0);
   if (status !== 429 && result?.data?.error !== 'rate_limit_exceeded') return result;

@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 2,
+  "version": "curriculum-change-preflight-v2",
+  "request": {
+    "subjectProgramId": "e9efa75d-883e-494a-a579-85758d301853",
+    "unitIds": [
+      "5e817170-0f2f-4d6e-bb02-b24677fadf91"
+    ],
+    "fromReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+    "toReleaseId": "f7822251-7d9f-46b7-b61e-ef7c777d4787",
+    "direction": "forward",
+    "targetStatus": "pilot"
+  },
+  "snapshotSha256": "8883595f58e41fd7332e27b95e1d830a73a3c0743a0c91c36f3d7e4ae8ef8891",
+  "collection": {
+    "source": "owned_local_database",
+    "isolation": "repeatable read",
+    "readOnly": true,
+    "collectedAt": "2026-12-07T12:16:20.433733+00:00",
+    "snapshotId": "1085:1085:",
+    "configurationSha256": "bdc75a6352ec1c5e8dbde4d77af9e056fae0d035c9a6ef309f6570d14a10e9ba",
+    "complete": true
+  },
+  "coverage": {
+    "activeEnrollmentCount": 2,
+    "historyOnlyContextCount": 2,
+    "fromLearnerCount": 2,
+    "toLearnerCount": 1,
+    "unboundContextCount": 1,
+    "workCount": 5,
+    "historySha256": "51489644e1f73cc211c11eed69eec00075e8541adb04e364ff456133a6555959",
+    "populationSha256": "23796e8baf57ae97be120d0f1687e0e0f33c6eea3dc462047a871c71ce9ed83e"
+  },
+  "diff": {
+    "units": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "outcomes": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        "6dbee857-995e-4acd-af7b-1626f7b721ad"
+      ]
+    },
+    "skills": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        "1e27f578-3a21-4277-a3e6-7174a641a206"
+      ]
+    },
+    "families": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "items": {
+      "added": [
+        "0d9fbe35-c09a-420a-a0b7-f2f28aae4e0b",
+        "20e1ce52-e92e-468c-9448-ee2b2e284370",
+        "7548d362-b5a2-46d0-b7a3-c2fe3433983d",
+        "825fa1d6-20fb-40db-98b7-628f965b8acc",
+        "af96a511-b0fd-418f-b759-55af1bcadb2f",
+        "be6005fe-afe1-4f5a-b83f-5debb9cca374"
+      ],
+      "removed": [
+        "37492b8a-0fe1-4077-9cfc-ac507641cb3f",
+        "7bae39f2-6306-4d4d-ae1f-37c66b563999",
+        "8a2e1794-5cb6-4ec5-a46c-83e3a228b7ec",
+        "973615ee-7d7c-4c72-8301-b11250739ecf",
+        "ca59dfb2-5686-4f2d-8123-601f55814a13",
+        "e1528c06-55a7-4666-bcac-c922fea4590d"
+      ],
+      "changed": []
+    }
+  },
+  "activation": {
+    "observedPrerequisitesSatisfied": false,
+    "checks": {
+      "unitsPresent": true,
+      "outcomesPresent": true,
+      "skillsPresent": true,
+      "familiesPresent": true,
+      "reconciliationsComplete": true,
+      "blueprintsMatchTargetStatus": true,
+      "pilotGatesPassed": false,
+      "externalSmeGatePassed": false
+    },
+    "blockingReasons": [
+      "activation_check_failed:pilotGatesPassed"
+    ],
+    "learnerBarriersEnforcedByReleaseActivation": false
+  },
+  "learnerTransition": {
+    "observedPrerequisitesSatisfied": false,
+    "blockingReasons": [
+      "target_prerequisite_unresolved:missing",
+      "unbound_context_requires_review",
+      "unbound_work_requires_review",
+      "unfinished_work_requires_disposition"
+    ],
+    "contexts": [
+      {
+        "studentId": "2bc48236-9219-49e0-a381-92f8d4321bfe",
+        "schoolId": "bc5da446-1e66-433c-aba7-99c9d71451f7",
+        "enrollmentId": "2afbce83-0467-4122-b779-5b3bdcdb317b",
+        "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+        "populationSources": [
+          "active_enrollment",
+          "from_history",
+          "hold",
+          "mapping"
+        ],
+        "enrollmentStatus": "active",
+        "activeDeliveryContext": true,
+        "baseline": {
+          "status": "missing",
+          "sourceSessionId": "ddb1e755-2168-4818-92eb-2342dbd944fd",
+          "sourceReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+          "sourceEnrollmentId": "2afbce83-0467-4122-b779-5b3bdcdb317b",
+          "mappingId": null,
+          "versionId": null,
+          "failure": "mapping_revoked"
+        },
+        "acceptedDefinitionAvailable": true,
+        "history": {
+          "sessions": 2,
+          "attempts": 4,
+          "writtenSubmissions": 1,
+          "sha256": "e7f89b54584edafbf4475083b14b851203c4a80eafbe9813e519af6f1aa2358b"
+        },
+        "unfinishedWork": [],
+        "blockingReasons": [
+          "target_prerequisite_unresolved:missing"
+        ],
+        "deliveryImpact": "target_prerequisite_blocked"
+      },
+      {
+        "studentId": "36989459-d64e-4ff3-815e-1ab76433c108",
+        "schoolId": null,
+        "enrollmentId": null,
+        "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+        "populationSources": [
+          "from_history",
+          "unbound_work"
+        ],
+        "enrollmentStatus": "unbound",
+        "activeDeliveryContext": false,
+        "baseline": {
+          "status": "registered_legacy",
+          "sourceSessionId": "425bcd71-5724-4c34-a93c-354bcab7c963",
+          "sourceReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+          "sourceEnrollmentId": null,
+          "mappingId": null,
+          "versionId": null,
+          "failure": null
+        },
+        "acceptedDefinitionAvailable": true,
+        "history": {
+          "sessions": 2,
+          "attempts": 0,
+          "writtenSubmissions": 0,
+          "sha256": "03fd205513a5a59e9bd1718925cc656efb632cbf7a9181848743f2cea4ae0996"
+        },
+        "unfinishedWork": [
+          {
+            "kind": "session",
+            "id": "553cf887-9998-4030-91d7-e077c96b9bfd",
+            "schoolId": "61eb8ace-7b49-4572-b701-49899a7b326c",
+            "enrollmentId": "d6ee067b-71c1-46a7-8ab4-d988156d721e",
+            "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+            "curriculumReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+            "state": "active",
+            "holdCount": 0,
+            "scopeStatus": "exact"
+          },
+          {
+            "kind": "session",
+            "id": "74d78fdb-16cb-4326-99f8-dc35373a349c",
+            "schoolId": null,
+            "enrollmentId": null,
+            "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+            "curriculumReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+            "state": "active",
+            "holdCount": 0,
+            "scopeStatus": "known_programme_unbound"
+          },
+          {
+            "kind": "writing",
+            "id": "1be4c029-f890-45eb-bcdb-9d2c8af60658",
+            "schoolId": "61eb8ace-7b49-4572-b701-49899a7b326c",
+            "enrollmentId": "d6ee067b-71c1-46a7-8ab4-d988156d721e",
+            "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+            "curriculumReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+            "state": "draft",
+            "holdCount": 0,
+            "scopeStatus": "exact"
+          },
+          {
+            "kind": "writing",
+            "id": "937b1ea5-19ad-4287-af77-a8532cf9d2ec",
+            "schoolId": "61eb8ace-7b49-4572-b701-49899a7b326c",
+            "enrollmentId": "d6ee067b-71c1-46a7-8ab4-d988156d721e",
+            "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+            "curriculumReleaseId": "a6ffcae9-c94d-48cd-b007-d8f790a126bc",
+            "state": "draft",
+            "holdCount": 0,
+            "scopeStatus": "exact"
+          }
+        ],
+        "blockingReasons": [
+          "unfinished_work_requires_disposition",
+          "unbound_context_requires_review"
+        ],
+        "deliveryImpact": "historical_context_only"
+      },
+      {
+        "studentId": "36989459-d64e-4ff3-815e-1ab76433c108",
+        "schoolId": "61eb8ace-7b49-4572-b701-49899a7b326c",
+        "enrollmentId": "d6ee067b-71c1-46a7-8ab4-d988156d721e",
+        "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+        "populationSources": [
+          "from_history",
+          "other_work"
+        ],
+        "enrollmentStatus": "ended",
+        "activeDeliveryContext": false,
+        "baseline": {
+          "status": "registered_legacy",
+          "sourceSessionId": "425bcd71-5724-4c34-a93c-354bcab7c963",
+          "sourceReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+          "sourceEnrollmentId": null,
+          "mappingId": null,
+          "versionId": null,
+          "failure": null
+        },
+        "acceptedDefinitionAvailable": true,
+        "history": {
+          "sessions": 2,
+          "attempts": 3,
+          "writtenSubmissions": 0,
+          "sha256": "c28835f83c79ca131f8f23828bbe1dfe4cc3afcd9ee508eb7a85227b20b59307"
+        },
+        "unfinishedWork": [
+          {
+            "kind": "session",
+            "id": "553cf887-9998-4030-91d7-e077c96b9bfd",
+            "schoolId": "61eb8ace-7b49-4572-b701-49899a7b326c",
+            "enrollmentId": "d6ee067b-71c1-46a7-8ab4-d988156d721e",
+            "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+            "curriculumReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+            "state": "active",
+            "holdCount": 0,
+            "scopeStatus": "exact"
+          },
+          {
+            "kind": "session",
+            "id": "74d78fdb-16cb-4326-99f8-dc35373a349c",
+            "schoolId": null,
+            "enrollmentId": null,
+            "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+            "curriculumReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+            "state": "active",
+            "holdCount": 0,
+            "scopeStatus": "known_programme_unbound"
+          },
+          {
+            "kind": "writing",
+            "id": "1be4c029-f890-45eb-bcdb-9d2c8af60658",
+            "schoolId": "61eb8ace-7b49-4572-b701-49899a7b326c",
+            "enrollmentId": "d6ee067b-71c1-46a7-8ab4-d988156d721e",
+            "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+            "curriculumReleaseId": "97770a30-e152-45c8-a303-25b0468bb848",
+            "state": "draft",
+            "holdCount": 0,
+            "scopeStatus": "exact"
+          },
+          {
+            "kind": "writing",
+            "id": "937b1ea5-19ad-4287-af77-a8532cf9d2ec",
+            "schoolId": "61eb8ace-7b49-4572-b701-49899a7b326c",
+            "enrollmentId": "d6ee067b-71c1-46a7-8ab4-d988156d721e",
+            "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+            "curriculumReleaseId": "a6ffcae9-c94d-48cd-b007-d8f790a126bc",
+            "state": "draft",
+            "holdCount": 0,
+            "scopeStatus": "exact"
+          }
+        ],
+        "blockingReasons": [
+          "unfinished_work_requires_disposition"
+        ],
+        "deliveryImpact": "historical_context_only"
+      },
+      {
+        "studentId": "7797b0cc-4b93-415a-9730-e17106158c39",
+        "schoolId": "bc5da446-1e66-433c-aba7-99c9d71451f7",
+        "enrollmentId": "e219661d-9398-4332-8974-8f23991d8b07",
+        "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+        "populationSources": [
+          "active_enrollment",
+          "other_work",
+          "to_history"
+        ],
+        "enrollmentStatus": "active",
+        "activeDeliveryContext": true,
+        "baseline": {
+          "status": "native",
+          "sourceSessionId": "a2d32504-cc80-426c-bf2a-ef53c931a02e",
+          "sourceReleaseId": "f7822251-7d9f-46b7-b61e-ef7c777d4787",
+          "sourceEnrollmentId": "e219661d-9398-4332-8974-8f23991d8b07",
+          "mappingId": null,
+          "versionId": null,
+          "failure": null
+        },
+        "acceptedDefinitionAvailable": true,
+        "history": {
+          "sessions": 2,
+          "attempts": 3,
+          "writtenSubmissions": 0,
+          "sha256": "54637401b58bc9b57247634fb707cc83de456afa219cb619a06ef0be8a90d747"
+        },
+        "unfinishedWork": [
+          {
+            "kind": "session",
+            "id": "d921730e-1524-4a2d-8404-fe089dd30f95",
+            "schoolId": "bc5da446-1e66-433c-aba7-99c9d71451f7",
+            "enrollmentId": "e219661d-9398-4332-8974-8f23991d8b07",
+            "unitId": "5e817170-0f2f-4d6e-bb02-b24677fadf91",
+            "curriculumReleaseId": "f7822251-7d9f-46b7-b61e-ef7c777d4787",
+            "state": "active",
+            "holdCount": 0,
+            "scopeStatus": "exact"
+          }
+        ],
+        "blockingReasons": [
+          "unfinished_work_requires_disposition"
+        ],
+        "deliveryImpact": "target_prerequisite_observed"
+      }
+    ],
+    "holdsClearBlockers": false,
+    "carriesMastery": false,
+    "createsStartingResults": false,
+    "infersReverseCompatibility": false,
+    "unfinishedBlockerScope": "student_programme_unit_across_enrollments"
+  },
+  "history": {
+    "currentSha256": "51489644e1f73cc211c11eed69eec00075e8541adb04e364ff456133a6555959",
+    "contentChecks": {
+      "fromLiveItemsMatchSnapshots": true,
+      "toLiveItemsMatchSnapshots": false
+    },
+    "referenceBlockingReasons": [
+      "item_reference_unavailable:toLiveItemsMatchSnapshots"
+    ],
+    "futurePreservationCertified": false,
+    "readerWritesLearnerHistory": false,
+    "departingUnfinishedWorkWillPause": [
+      {
+        "kind": "session",
+        "id": "553cf887-9998-4030-91d7-e077c96b9bfd"
+      },
+      {
+        "kind": "session",
+        "id": "74d78fdb-16cb-4326-99f8-dc35373a349c"
+      },
+      {
+        "kind": "writing",
+        "id": "1be4c029-f890-45eb-bcdb-9d2c8af60658"
+      }
+    ],
+    "returningUnfinishedWorkRequiresRevalidation": [
+      {
+        "kind": "session",
+        "id": "d921730e-1524-4a2d-8404-fe089dd30f95"
+      }
+    ]
+  },
+  "blockingReasons": [
+    "activation_check_failed:pilotGatesPassed",
+    "item_reference_unavailable:toLiveItemsMatchSnapshots",
+    "target_prerequisite_unresolved:missing",
+    "unbound_context_requires_review",
+    "unbound_work_requires_review",
+    "unfinished_work_requires_disposition"
+  ],
+  "hasKnownBlockers": true,
+  "executionAllowed": false,
+  "productionPromotionAllowed": false,
+  "executesMigrationWrites": false,
+  "requiresFreshExecutionTimeRecheck": true,
+  "inventoryProvenanceProvenByImportedJson": false,
+  "scopeNote": "As-observed local advisory only. A complete-looking JSON file cannot establish live inventory completeness. No activation, migration, authorization, commit reservation or future preservation guarantee. Prerequisite observations do not guarantee normal delivery/media/pool availability.",
+  "manifestSha256": "48e371cd06f1530ac836ef2f4a43beb0c4b90ffc3edaaa5bc0ca5fc4666f56d5"
+}

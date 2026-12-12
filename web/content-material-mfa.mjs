@@ -1,21 +1,122 @@
+import {accountSessionIdentity,createAccountMfaScope} from './supabase-browser.bundle.mjs';
+
 // Used only by unit-material review. Supabase verifies the factor and issues the AAL2 session.
+const clients = new WeakMap();
+const changed = error => error?.message === 'account_session_changed' || error?.code === 'account_session_changed';
+
+function observeClient(client) {
+ let state=clients.get(client);
+ if(state)return state;
+ state={epoch:0,owner:undefined,run:null};
+ const observe=(event,session)=>{
+  const identity=event==='SIGNED_OUT'?null:accountSessionIdentity(session);
+  const owner=identity?identity.actorId+':'+identity.sessionId:null;
+  // A late initial read may establish an owner, but never undo an observed
+  // replacement. The counter records A→B→A even when the final ID is A again.
+  const replaced=event==='SIGNED_OUT'||(state.owner!==undefined&&owner!==state.owner)
+    ||(state.owner===undefined&&event==='SIGNED_IN');
+  state.owner=owner;
+  if(replaced){state.epoch++;state.run?.cancel();}
+ };
+ const subscription=client.auth.onAuthStateChange(observe);
+ if(typeof subscription?.data?.subscription?.unsubscribe!=='function')throw Error('account_session_changed');
+ clients.set(client,state);
+ return state;
+}
+
 export async function ensureMaterialMfa(client,isCurrent){
- const {data:level,error:levelError}=await client.auth.mfa.getAuthenticatorAssuranceLevel();
- if(levelError)throw levelError;if(!isCurrent())return false;if(level?.currentLevel==='aal2')return true;
- const {data,error}=await client.auth.mfa.listFactors();if(error)throw error;if(!isCurrent())return false;
- let factors=(data?.totp??data?.all??[]).filter(f=>f.status==='verified'&&(!f.factor_type||f.factor_type==='totp')),enrollment=null;
- if(!factors.length){const r=await client.auth.mfa.enroll({factorType:'totp',friendlyName:'HaiEdu բովանդակության ստուգում'});if(r.error)throw r.error;enrollment=r.data;factors=[enrollment];}
- if(!isCurrent()){if(enrollment)await client.auth.mfa.unenroll({factorId:enrollment.id}).catch(()=>{});return false;}
- const dialog=document.createElement('dialog');dialog.className='material-mfa';dialog.setAttribute('aria-label','Բազմագործոն հաստատում');
- dialog.innerHTML='<h2>Բազմագործոն հաստատում</h2><p>Մուտքագրեք ձեր հաստատող հավելվածի կոդը։</p><div data-enrollment></div><label>Հաստատման եղանակ<select></select></label><label>Հաստատման կոդ<input inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label><p role="status"></p><div class="material-actions"><button type="button" data-verify>Հաստատել</button><button type="button" data-cancel class="ghost">Չեղարկել</button></div>';
- const select=dialog.querySelector('select'),input=dialog.querySelector('input'),status=dialog.querySelector('[role=status]'),verify=dialog.querySelector('[data-verify]'),cancel=dialog.querySelector('[data-cancel]');
- for(const [i,f]of factors.entries()){const o=document.createElement('option');o.value=f.id;o.textContent=f.friendly_name||`Հաստատման եղանակ ${i+1}`;select.append(o);}
- if(enrollment){const box=dialog.querySelector('[data-enrollment]'),p=document.createElement('p');p.textContent='Սկանավորեք QR կոդը հաստատող հավելվածով կամ մուտքագրեք բանալին։';box.append(p);const qr=String(enrollment.totp?.qr_code??'');if(/^data:image\/(?:svg\+xml|png)(?:;[^,]+)?,/i.test(qr)){const img=document.createElement('img');img.src=qr;img.alt='Հաստատող հավելվածի QR կոդ';box.append(img);}const secret=document.createElement('code');secret.textContent=enrollment.totp?.secret??'';box.append(secret);}
- document.body.append(dialog);dialog.showModal();input.focus();let busy=false,done=false;
- return new Promise(resolve=>{
-  async function finish(ok){if(done)return;done=true;dialog.close();dialog.remove();if(!ok&&enrollment&&isCurrent())await client.auth.mfa.unenroll({factorId:enrollment.id}).catch(()=>{});resolve(ok&&isCurrent());}
-  dialog.addEventListener('cancel',e=>{e.preventDefault();if(!busy)void finish(false);});cancel.onclick=()=>finish(false);
-  dialog.addEventListener('material-session-ended',()=>finish(false));
-  verify.onclick=async()=>{if(busy||done)return;if(!isCurrent())return finish(false);const code=input.value.trim();if(!/^\d{6,8}$/.test(code)){status.textContent='Մուտքագրեք հավելվածում երևացող կոդը։';return;}busy=true;verify.disabled=cancel.disabled=true;status.textContent='Կոդը ստուգվում է…';try{const r=await client.auth.mfa.challengeAndVerify({factorId:select.value,code});if(r.error)throw r.error;return finish(true);}catch{if(!done){status.textContent='Կոդը չի հաստատվել։ Փորձեք նորից։';busy=false;verify.disabled=cancel.disabled=false;}}};
+ const state=observeClient(client);
+ if(state.run){
+  if(state.run.current()&&!state.run.done)return state.run.promise;
+  state.run.cancel();
+ }
+ if(!isCurrent())return false;
+ const epoch=state.epoch;
+ let resolve,reject;
+ const run={owner:null,scope:null,dialog:null,input:null,status:null,select:null,secret:null,qr:null,enrollmentId:null,
+  busy:false,verificationAttempted:false,done:false,finishing:false,promise:new Promise((yes,no)=>{resolve=yes;reject=no;})};
+ run.current=()=>!run.done&&state.run===run&&epoch===state.epoch&&isCurrent()
+   &&(run.owner===null||state.owner===run.owner);
+ const clear=()=>{
+  if(run.input)run.input.value='';
+  if(run.status)run.status.textContent='';
+  if(run.select){run.select.value='';run.select.replaceChildren();}
+  if(run.secret)run.secret.textContent='';
+  run.qr?.removeAttribute('src');
+  if(run.dialog){run.dialog.replaceChildren();if(run.dialog.open)run.dialog.close();run.dialog.remove();run.dialog=null;}
+  run.enrollmentId=null;
+ };
+ const complete=(ok,error)=>{
+  if(run.done)return;
+  const allowed=ok&&run.current();
+  run.done=true;clear();run.scope?.dispose();run.scope=null;
+  if(state.run===run)state.run=null;
+  if(error)reject(error);else resolve(Boolean(allowed));
+ };
+ run.cancel=()=>complete(false);
+ state.run=run;
+ const finish=async(ok,cleanup=false)=>{
+  if(run.done||run.finishing)return;
+  run.finishing=true;
+  const factorId=run.enrollmentId,remove=cleanup&&!run.busy&&!run.verificationAttempted&&factorId&&run.current();
+  clear();
+  // Only an explicit cancellation under this still-current owner may clean up
+  // its known pending factor. An in-flight verification has an unknown remote
+  // outcome and is never compensated using a replacement account.
+  if(remove){try{await run.scope.cancelEnrollment(factorId);}catch{}}
+  complete(ok);
+ };
+ const start=async()=>{
+  const {data,error}=await client.auth.getSession();
+  if(!run.current())return complete(false);
+  if(error)throw error;
+  const session=data?.session,identity=accountSessionIdentity(session);
+  if(!identity)return complete(false);
+  const owner=identity.actorId+':'+identity.sessionId;
+  if(state.owner===undefined)state.owner=owner;
+  if(state.owner!==owner)return complete(false);
+  run.owner=owner;
+  const scope=await createAccountMfaScope(client,session,{isCurrent:run.current});
+  if(!run.current()){scope.dispose();return complete(false);}
+  run.scope=scope;
+  const security=await scope.state();
+  if(!run.current())return complete(false);
+  if(security.aal?.currentLevel==='aal2')return complete(true);
+  let factors=(security.factors?.totp??[]).filter(f=>f.status==='verified'&&(!f.factor_type||f.factor_type==='totp')),enrollment=null;
+  if(!factors.length){
+   enrollment=await scope.enroll({factorType:'totp',friendlyName:'HaiEdu բովանդակության ստուգում'});
+   if(!run.current())return complete(false);
+   run.enrollmentId=enrollment.id;factors=[enrollment];
+  }
+  const dialog=document.createElement('dialog');run.dialog=dialog;dialog.className='material-mfa';dialog.setAttribute('aria-label','Բազմագործոն հաստատում');
+  dialog.innerHTML='<h2>Բազմագործոն հաստատում</h2><p>Մուտքագրեք ձեր հաստատող հավելվածի կոդը։</p><div data-enrollment></div><label>Հաստատման եղանակ<select></select></label><label>Հաստատման կոդ<input inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label><p role="status"></p><div class="material-actions"><button type="button" data-verify>Հաստատել</button><button type="button" data-cancel class="ghost">Չեղարկել</button></div>';
+  const select=dialog.querySelector('select'),input=dialog.querySelector('input'),status=dialog.querySelector('[role=status]'),verify=dialog.querySelector('[data-verify]'),cancel=dialog.querySelector('[data-cancel]');
+  run.input=input;run.status=status;run.select=select;
+  for(const [i,f]of factors.entries()){const o=document.createElement('option');o.value=f.id;o.textContent=f.friendly_name||`Հաստատման եղանակ ${i+1}`;select.append(o);}
+  if(enrollment){const box=dialog.querySelector('[data-enrollment]'),p=document.createElement('p');p.textContent='Սկանավորեք QR կոդը հաստատող հավելվածով կամ մուտքագրեք բանալին։';box.append(p);const qr=String(enrollment.totp?.qr_code??'');if(/^data:image\/(?:svg\+xml|png)(?:;[^,]+)?,/i.test(qr)){const img=document.createElement('img');img.src=qr;img.alt='Հաստատող հավելվածի QR կոդ';box.append(img);run.qr=img;}const secret=document.createElement('code');secret.textContent=enrollment.totp?.secret??'';box.append(secret);run.secret=secret;}
+  document.body.append(dialog);dialog.showModal();input.focus();
+  dialog.addEventListener('cancel',event=>{event.preventDefault();if(!run.busy)void finish(false,true);});
+  cancel.onclick=()=>{if(!run.busy)void finish(false,true);};
+  dialog.addEventListener('material-session-ended',run.cancel);
+  verify.onclick=async()=>{
+   if(run.busy||run.done||run.finishing)return;
+   if(!run.current())return complete(false);
+   const code=input.value.trim();
+   if(!/^\d{6,8}$/.test(code)){status.textContent='Մուտքագրեք հավելվածում երևացող կոդը։';return;}
+   run.busy=true;run.verificationAttempted=true;verify.disabled=cancel.disabled=true;status.textContent='Կոդը ստուգվում է…';
+   try{
+    await scope.verify({factorId:select.value,code});
+    if(!run.current())return complete(false);
+    return finish(true);
+   }catch(error){
+    if(!run.current()||changed(error))return complete(false);
+    status.textContent='Կոդը չի հաստատվել։ Փորձեք նորից։';run.busy=false;verify.disabled=cancel.disabled=false;
+   }
+  };
+ };
+ void start().catch(error=>{
+  if(!run.current()||changed(error))complete(false);
+  else complete(false,error);
  });
+ return run.promise;
 }

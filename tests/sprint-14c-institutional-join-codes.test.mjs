@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import {uiText} from "../web/interface-locale.mjs";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -63,9 +64,12 @@ test("student interface identifies code joining as an optional separate path", a
   const home = await read("web/home-class.js");
   const shell = await read("web/student-shell.js");
   const join = await read("web/join.html");
-  assert.match(home, /Միանալ այլ դասարանի՝ կոդով/);
-  assert.match(home, /էլ\. փոստով ուղարկած հրավերը/);
-  assert.match(shell, /Միանալ դասարանին՝ կոդով/);
+  assert.ok(home.includes("uiText('home.class.joinOtherByCode')"));
+  assert.ok(home.includes("uiText('home.class.emptyBody')"));
+  assert.ok(shell.includes("uiText('nav.student.joinByCode')"));
+  assert.equal(uiText('home.class.joinOtherByCode'), "Միանալ այլ դասարանի՝ կոդով");
+  assert.match(uiText('home.class.emptyBody'), /էլ\. փոստով ուղարկած հրավերը/);
+  assert.equal(uiText('nav.student.joinByCode'), "Միանալ դասարանին՝ կոդով");
   assert.match(join, /Այս եղանակը լրացուցիչ է/);
 });
 

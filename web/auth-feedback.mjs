@@ -1,3 +1,4 @@
+import {errorTextHy,ownErrorLabel} from './interface-errors.hy.mjs';
 export const MIN_PASSWORD_CHARACTERS = 6;
 export const PASSWORD_HINT_HY = "Օգտագործեք առնվազն 6 նիշ։";
 
@@ -10,12 +11,14 @@ export function newPasswordProblem(password, confirmation) {
 }
 
 const fallback = {
-  login: "Մուտքը չհաջողվեց։ Ստուգեք հասցեն և գաղտնաբառը։",
-  register: "Հաշիվը չստեղծվեց։ Ստուգեք հասցեն և փորձեք կրկին։",
-  reset: "Հղումը չուղարկվեց։ Փորձեք կրկին։",
-  password: "Գաղտնաբառը չպահպանվեց։ Փորձեք կրկին։",
-  email: "Հաստատման նամակը չուղարկվեց։ Փորձեք կրկին։",
-  invitation: "Հրավերը չհաջողվեց ավարտել։ Փորձեք կրկին։",
+  mfa: errorTextHy.operationRetry,
+  mfa_verify: errorTextHy.mfaVerifyFailed,
+  login: errorTextHy.authLoginFailed,
+  register: errorTextHy.authRegisterFailed,
+  reset: errorTextHy.authResetFailed,
+  password: errorTextHy.authPasswordFailed,
+  email: errorTextHy.authEmailFailed,
+  invitation: errorTextHy.authInvitationFailed,
 };
 
 export function authErrorMessage(error, action = "login") {
@@ -48,5 +51,5 @@ export function authErrorMessage(error, action = "login") {
     return "Կապը չհաստատվեց։ Ստուգեք ինտերնետային կապը և փորձեք կրկին։";
   }
   // Provider messages may be English or contain account data. Keep fallbacks local.
-  return fallback[action] || fallback.login;
+  return ownErrorLabel(fallback, action) ?? fallback.login;
 }

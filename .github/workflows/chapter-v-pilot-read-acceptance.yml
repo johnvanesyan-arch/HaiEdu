@@ -5,6 +5,43 @@ on:
   push:
     branches: [main]
     paths:
+      - 'web/learning-copy.hy.mjs'
+      - 'web/learning-pages-copy.hy.mjs'
+      - 'web/admin-copy.hy.mjs'
+      - 'web/admin-shared-copy.hy.mjs'
+      - 'web/learner-workspace-copy.hy.mjs'
+      - 'tests/admin-copy.test.mjs'
+      - 'tests/browser/admin-dynamic-copy.browser.test.mjs'
+      - 'tests/admin-shared-copy.test.mjs'
+      - 'tests/scoped-interface-copy.test.mjs'
+      - 'tests/learning-pages-localization.test.mjs'
+      - 'tests/learner-workspace-copy.test.mjs'
+      - 'tests/fixtures/admin-shared-copy-baseline.json'
+      - 'tests/fixtures/interface-copy-bindings.mjs'
+      - 'tests/fixtures/learner-workspace-copy-baseline.json'
+      - 'tests/learning-helper-copy.test.mjs'
+      - 'tests/browser/learning-helper-copy.browser.test.mjs'
+      - 'web/locale.hy.mjs'
+      - 'web/runtime-locale.hy.mjs'
+      - 'web/static-interface.hy.mjs'
+      - 'web/interface-locale.mjs'
+      - 'web/common-copy.hy.mjs'
+      - 'web/shared-chrome.hy.mjs'
+      - 'web/ux-copy.hy.mjs'
+      - 'scripts/interface-localization-html.mjs'
+      - 'scripts/check-interface-localization.mjs'
+      - 'web/interface-copy-inventory.json'
+      - 'tests/interface-locale.test.mjs'
+      - 'tests/interface-localization-html.test.mjs'
+      - 'tests/student-chrome-locale-parity.test.mjs'
+      - 'tests/home-class-locale-parity.test.mjs'
+      - 'tests/browser/student-chrome-locale.browser.test.mjs'
+      - 'tests/browser/home-chrome-locale.browser.test.mjs'
+      - 'tests/interface-localization-check.test.mjs'
+      - 'tests/shared-chrome-copy.test.mjs'
+      - 'tests/browser/interface-content-boundary.browser.test.mjs'
+      - 'tests/browser/interface-dashboard-feedback.browser.test.mjs'
+      - 'tests/home-chrome-parameters.test.mjs'
       - 'supabase/updates/sql/*_practice_skill_selection.sql'
       - web/practice-selection.mjs
       - supabase/updates/sql/20261128130813_exact_number.sql
@@ -18,6 +55,9 @@ on:
       - supabase/migrations/20261112172643_bf16_actor_rate_budgets.sql
       - supabase/functions/_shared/rate-budget.mjs
       - web/rate-budget-feedback.mjs
+      - 'web/interface-errors.hy.mjs'
+      - 'web/auth-session-publication.mjs'
+      - 'scripts/patch-browser-auth.mjs'
       - 'web/client-failure-*.mjs'
       - scripts/build-web-assets.mjs
       - scripts/check-web-archive.mjs
@@ -142,7 +182,10 @@ on:
       - web/subject-visuals.mjs
       - web/student-forest.css
       - web/student-surfaces.css
+      - web/baseline-recognition-presentation.mjs
       - web/student-course-presentation.mjs
+      - web/student-history.mjs
+      - web/curriculum-work.mjs
       - web/assets/fonts/**
       - web/styles.css
       - web/tokens.css

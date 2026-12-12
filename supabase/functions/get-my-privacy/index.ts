@@ -180,8 +180,17 @@ Deno.serve(async (req) => {
       .limit(1)
       .maybeSingle();
 
-    const [dataInventory,taskInventory]=await Promise.all([getDataInventory(admin,String(profile.role),userId),admin.rpc('service_teacher_task_privacy_counts',{p_user_id:userId})]);
+    const [dataInventory,taskInventory,compatibilityInventory,curriculumWorkInventory,curriculumTransitionInventory]=await Promise.all([
+      getDataInventory(admin,String(profile.role),userId),
+      admin.rpc('service_teacher_task_privacy_counts',{p_user_id:userId}),
+      admin.rpc('service_baseline_compatibility_privacy_counts',{p_user_id:userId}),
+      admin.rpc('service_curriculum_work_privacy_counts',{p_user_id:userId}),
+      admin.rpc('service_curriculum_transition_privacy_counts',{p_user_id:userId}),
+    ]);
     if(taskInventory.error)throw Error('teacher_task_inventory_failed');
+    if(compatibilityInventory.error)throw Error('compatibility_inventory_failed');
+    if(curriculumWorkInventory.error)throw Error('curriculum_work_inventory_failed');
+    if(curriculumTransitionInventory.error)throw Error('curriculum_transition_inventory_failed');
 
     return json({
       account: {
@@ -199,7 +208,7 @@ Deno.serve(async (req) => {
         updated_at: null,
       },
       latestDeletionRequest: deletionRequest ?? null,
-      dataInventory:{...dataInventory,teacherTasks:taskInventory.data},
+      dataInventory:{...dataInventory,teacherTasks:taskInventory.data,baselineCompatibility:compatibilityInventory.data,curriculumWork:curriculumWorkInventory.data,curriculumTransitions:curriculumTransitionInventory.data},
       minimization: {
         storedInProfile: ["role", "optional display name", "account status"],
         notCollectedByPlatformProfile: ["date of birth", "home address", "phone number", "parent email", "government ID"],

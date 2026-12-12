@@ -1,3 +1,4 @@
+import * as interfaceCopyBindings from './fixtures/interface-copy-bindings.mjs';
 import * as rateFeedbackBindings from '../web/rate-budget-feedback.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -85,13 +86,13 @@ function helpFixture() {
     calls.push(call);
     return call.promise;
   } } };
-  const context = vm.createContext(Object.assign({
+  const context = vm.createContext(Object.assign({},interfaceCopyBindings,Object.assign({
     document: { getElementById: id => nodes.get(id) || null, createElement: () => new Element(), head: new Element() },
     window: {}, createClient: () => supabase,
     SUPABASE_URL: "https://example.invalid", SUPABASE_PUBLISHABLE_KEY: "fixture",
     MutationObserver, HTMLInputElement: Element,
     focusHint, hintConflictMessage, hintRefreshLabel, invokeForHint,
-  },rateFeedbackBindings));
+  },rateFeedbackBindings)));
   vm.runInContext(`${remediationSource}\n;globalThis.testController = { requestHelp, syncHelpVisibility, setRemediationQuestion };`, context, { timeout: 1000 });
   function flush() {
     let deliveries = 0;

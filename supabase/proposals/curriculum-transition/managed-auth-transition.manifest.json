@@ -1,0 +1,1495 @@
+{
+  "formatVersion": 1,
+  "profileId": "haiedu-curriculum-transition-managed-auth-origin-v1",
+  "scope": "local-first-install-candidate-not-deployed",
+  "generator": {
+    "path": "scripts/build-managed-auth-transition.py",
+    "sha256": "771edc88beac3ac7e415881bbb5791d5bf750d1e7028a69eba38482e09fc3ef1"
+  },
+  "output": {
+    "path": "supabase/proposals/curriculum-transition/managed-auth-transition.sql",
+    "sha256": "b47d05be63271ebf542b94aa9ccab7eebc2d084748dbdbcd2c7a0ac4c3b654f3",
+    "bytes": 286298
+  },
+  "sourcePins": {
+    "supabase/proposals/baseline-compatibility/schema.sql": "eab2a14c2ce84c7e78b223bff876b5dc8b68589e4a6fc80ae4f1826fb0e073c7",
+    "supabase/proposals/baseline-compatibility/consumers.sql": "49c98522fce4a6c5178fb0307c25bd897999f2f4ad66424a6d8cef353d0fd280",
+    "supabase/proposals/baseline-compatibility/erasure.sql": "c398534a1ed150ae8ef68dd8aa9b90f30dd3f85844f4e1a419c53d19cf121f1b",
+    "supabase/proposals/student-history/history.sql": "3c5a9fbf29df17d42865749750d72e18f716d42c073fe90214275e18d64f9a6f",
+    "supabase/proposals/curriculum-work/work.sql": "ef06657d2542a93158988e64c338766814aac529ba66ea4257b64eeac69d9067",
+    "supabase/proposals/curriculum-work/serialization.sql": "9eaa281d9d6ab92b91cbf0c6a228112459043c8e35b49fbde9d3d8b693622bb2",
+    "supabase/proposals/curriculum-transition/transition.sql": "eac34e6c514295e2576b342545ea73cf3c7641bb50a9e9356f011de553edbec2",
+    "supabase/proposals/curriculum-transition/erasure.sql": "9b1500ccb8fda270a3677792e6ae09950889d339da79c933a7bda3b8550b5957",
+    "supabase/proposals/learning-help/empty-draft.sql": "b01baf8fa7484cff7a6ae50767a9f17f9e7cfe7ce18295eeec8ee5a04347cff7",
+    "supabase/proposals/curriculum-transition/query-cost.sql": "a23b05c795fb68ba8faa87730ae5c3b2e829d89456e375d9f8088d257c45b019",
+    "supabase/proposals/curriculum-transition/first-activation.sql": "67af48c08e0d0a01f19a4a7dfee988253fa20ec2ec0a7345e42335555d4ebe95",
+    "supabase/proposals/curriculum-transition/promotion.sql": "eb1be16fd25a24e0b558a8df5ba2e3452773f314146997e51265188f78613a2e",
+    "supabase/proposals/curriculum-transition/coordination.sql": "ab0ae89187ce8a884cf92f1723d5d00c62fc6298a98e18ad8b09c1b54d6d7f79"
+  },
+  "originalInstallersUnchanged": [
+    {
+      "path": "supabase/proposals/baseline-compatibility/schema.sql",
+      "sha256": "eab2a14c2ce84c7e78b223bff876b5dc8b68589e4a6fc80ae4f1826fb0e073c7"
+    },
+    {
+      "path": "supabase/proposals/baseline-compatibility/consumers.sql",
+      "sha256": "49c98522fce4a6c5178fb0307c25bd897999f2f4ad66424a6d8cef353d0fd280"
+    },
+    {
+      "path": "supabase/proposals/baseline-compatibility/erasure.sql",
+      "sha256": "c398534a1ed150ae8ef68dd8aa9b90f30dd3f85844f4e1a419c53d19cf121f1b"
+    },
+    {
+      "path": "supabase/proposals/student-history/history.sql",
+      "sha256": "3c5a9fbf29df17d42865749750d72e18f716d42c073fe90214275e18d64f9a6f"
+    },
+    {
+      "path": "supabase/proposals/curriculum-work/work.sql",
+      "sha256": "ef06657d2542a93158988e64c338766814aac529ba66ea4257b64eeac69d9067"
+    },
+    {
+      "path": "supabase/proposals/curriculum-work/serialization.sql",
+      "sha256": "9eaa281d9d6ab92b91cbf0c6a228112459043c8e35b49fbde9d3d8b693622bb2"
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/transition.sql",
+      "sha256": "eac34e6c514295e2576b342545ea73cf3c7641bb50a9e9356f011de553edbec2"
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/erasure.sql",
+      "sha256": "9b1500ccb8fda270a3677792e6ae09950889d339da79c933a7bda3b8550b5957"
+    },
+    {
+      "path": "supabase/proposals/learning-help/empty-draft.sql",
+      "sha256": "b01baf8fa7484cff7a6ae50767a9f17f9e7cfe7ce18295eeec8ee5a04347cff7"
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/query-cost.sql",
+      "sha256": "a23b05c795fb68ba8faa87730ae5c3b2e829d89456e375d9f8088d257c45b019"
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/first-activation.sql",
+      "sha256": "67af48c08e0d0a01f19a4a7dfee988253fa20ec2ec0a7345e42335555d4ebe95"
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/promotion.sql",
+      "sha256": "eb1be16fd25a24e0b558a8df5ba2e3452773f314146997e51265188f78613a2e"
+    }
+  ],
+  "localInstallOrder": [
+    {
+      "path": "supabase/proposals/baseline-compatibility/schema.sql",
+      "sha256": "eab2a14c2ce84c7e78b223bff876b5dc8b68589e4a6fc80ae4f1826fb0e073c7"
+    },
+    {
+      "path": "supabase/proposals/baseline-compatibility/consumers.sql",
+      "sha256": "49c98522fce4a6c5178fb0307c25bd897999f2f4ad66424a6d8cef353d0fd280"
+    },
+    {
+      "path": "supabase/proposals/baseline-compatibility/erasure.sql",
+      "sha256": "c398534a1ed150ae8ef68dd8aa9b90f30dd3f85844f4e1a419c53d19cf121f1b"
+    },
+    {
+      "path": "supabase/proposals/student-history/history.sql",
+      "sha256": "3c5a9fbf29df17d42865749750d72e18f716d42c073fe90214275e18d64f9a6f"
+    },
+    {
+      "path": "supabase/proposals/curriculum-work/work.sql",
+      "sha256": "ef06657d2542a93158988e64c338766814aac529ba66ea4257b64eeac69d9067"
+    },
+    {
+      "path": "supabase/proposals/curriculum-work/serialization.sql",
+      "sha256": "9eaa281d9d6ab92b91cbf0c6a228112459043c8e35b49fbde9d3d8b693622bb2"
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/managed-auth-transition.sql",
+      "sha256": "b47d05be63271ebf542b94aa9ccab7eebc2d084748dbdbcd2c7a0ac4c3b654f3"
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/erasure.sql",
+      "sha256": "9b1500ccb8fda270a3677792e6ae09950889d339da79c933a7bda3b8550b5957"
+    },
+    {
+      "path": "supabase/proposals/learning-help/empty-draft.sql",
+      "sha256": "b01baf8fa7484cff7a6ae50767a9f17f9e7cfe7ce18295eeec8ee5a04347cff7"
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/query-cost.sql",
+      "sha256": "a23b05c795fb68ba8faa87730ae5c3b2e829d89456e375d9f8088d257c45b019"
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/first-activation.sql",
+      "sha256": "67af48c08e0d0a01f19a4a7dfee988253fa20ec2ec0a7345e42335555d4ebe95"
+    },
+    {
+      "path": "supabase/proposals/curriculum-transition/promotion.sql",
+      "sha256": "eb1be16fd25a24e0b558a8df5ba2e3452773f314146997e51265188f78613a2e"
+    }
+  ],
+  "installation": {
+    "transactionOwner": "caller-one-explicit-transaction",
+    "replaces": "supabase/proposals/curriculum-transition/transition.sql",
+    "firstInstallOnly": true,
+    "existingAuthGuardPolicy": "refuse-before-any-candidate-DDL",
+    "authOwner": "supabase_auth_admin",
+    "authPrivilegeRequired": "TRIGGER",
+    "authOwnerMembershipRequired": false,
+    "authOwnershipOrRoleChanges": false,
+    "authTriggerDropOrReplacement": false,
+    "applicationOwnershipAndCreatePrivileges": "unchanged-original-installer-requirements"
+  },
+  "triggerProfile": {
+    "relations": [
+      {
+        "relation": "auth.sessions",
+        "enabled": "O",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "auth.users",
+        "enabled": "O",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "private.active_curriculum_release_units",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "private.assessment_presentation_configuration",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "private.baseline_compatibility_events",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "private.baseline_compatibility_mappings",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "private.baseline_compatibility_versions",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "private.curriculum_work_holds",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "private.learning_answer_receipts",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "private.learning_session_item_option_orders",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "private.mastery_form_selection_bindings",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "private.mastery_form_serialization_fences",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "private.teacher_feedback_drafts",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "private.teacher_feedback_receipts",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "private.teacher_task_privacy_scopes",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.academic_mastery_policy_activation",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.academic_mastery_policy_versions",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.academic_years",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.assessment_blueprint_items",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.assessment_blueprints",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.assessment_form_items",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.assessment_forms",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.assessment_policy_bindings",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.assessment_pool_curriculum_reconciliations",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.assessment_pool_items",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.assessment_pools",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.attempts",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.chapter_mastery_states",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.chapter_review_cycles",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.chapter_review_item_exposures",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.chapter_review_requirements",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.chapter_review_sessions",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.classes",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.curriculum_reconciliation_runs",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.curriculum_release_gate_checks",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.curriculum_release_item_families",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.curriculum_release_outcomes",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.curriculum_release_reconciliations",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.curriculum_release_skills",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.curriculum_release_units",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.curriculum_releases",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.institutional_class_enrollments",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.institutional_memberships",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.item_answer_keys",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.item_families",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.item_family_curriculum_reconciliations",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.item_misconception_mappings",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.item_options",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.item_versions",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.items",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.learning_assessed_audio",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.learning_audio_deliveries",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.learning_model_configurations",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.learning_model_runtime_bindings",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.learning_response_drafts",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.learning_session_items",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.learning_sessions",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.learning_source_family_exposures",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.learning_task_set_versions",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.legacy_learning_blueprint_mappings",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.mastery_check_attempts",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.misconceptions",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.profiles",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.recommendation_events",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.remediation_events",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.resource_assignment_events",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.resource_assignment_recipients",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.resource_assignments",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.runtime_builds",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.schools",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.student_item_exposure_events",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.student_skill_mastery",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.student_skill_mastery_by_release",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.subject_programs",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.subjects",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.supplementary_resource_events",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.supplementary_resource_versions",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_assignments",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_subject_authorizations",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_task_cleanup_runs",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_task_deliveries",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_task_delivery_cancellations",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_task_delivery_events",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_task_delivery_recipients",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_task_drafts",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_task_erasure_jobs",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_task_response_files",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_task_review_drafts",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_task_reviews",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_task_source_files",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_task_storage_deletions",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_task_student_work",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_task_submissions",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_task_versions",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.teacher_task_work_events",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.unit_material_events",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.unit_material_versions",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.units",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.writing_assignment_events",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.writing_assignment_recipients",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.writing_assignments",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.written_reviews",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.written_submissions",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.written_task_versions",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      },
+      {
+        "relation": "public.written_work",
+        "enabled": "A",
+        "triggers": {
+          "000000_ct_gate_statement": 62,
+          "000000_ct_gate_before": 31,
+          "zzzzzz_ct_gate_after": 29
+        }
+      }
+    ],
+    "authOriginGuards": [
+      {
+        "relation": "auth.sessions",
+        "name": "000000_ct_gate_statement",
+        "enabled": "O",
+        "type": 62
+      },
+      {
+        "relation": "auth.sessions",
+        "name": "000000_ct_gate_before",
+        "enabled": "O",
+        "type": 31
+      },
+      {
+        "relation": "auth.sessions",
+        "name": "zzzzzz_ct_gate_after",
+        "enabled": "O",
+        "type": 29
+      },
+      {
+        "relation": "auth.users",
+        "name": "000000_ct_gate_statement",
+        "enabled": "O",
+        "type": 62
+      },
+      {
+        "relation": "auth.users",
+        "name": "000000_ct_gate_before",
+        "enabled": "O",
+        "type": 31
+      },
+      {
+        "relation": "auth.users",
+        "name": "zzzzzz_ct_gate_after",
+        "enabled": "O",
+        "type": 29
+      }
+    ],
+    "originalAlwaysGuardCount": 315,
+    "managedCoordinationAlwaysGuardCount": 309,
+    "managedAuthOriginGuardCount": 6,
+    "additionalAlwaysGuardsUnchanged": [
+      {
+        "relation": "public.student_skill_mastery",
+        "name": "zzzzzy_ct_learner_final_before",
+        "enabled": "A"
+      },
+      {
+        "relation": "public.student_skill_mastery",
+        "name": "zzzzzy_ct_learner_cleanup",
+        "enabled": "A"
+      },
+      {
+        "relation": "private.mastery_form_serialization_fences",
+        "name": "zzzzzy_ct_learner_final_before",
+        "enabled": "A"
+      },
+      {
+        "relation": "private.mastery_form_serialization_fences",
+        "name": "zzzzzy_ct_learner_cleanup",
+        "enabled": "A"
+      },
+      {
+        "relation": "private.curriculum_transition_participants",
+        "name": "!ct_footprint_statement",
+        "enabled": "A"
+      },
+      {
+        "relation": "private.curriculum_transition_participants",
+        "name": "!ct_footprint_before",
+        "enabled": "A"
+      },
+      {
+        "relation": "private.curriculum_transition_participants",
+        "name": "~ct_footprint_after",
+        "enabled": "A"
+      },
+      {
+        "relation": "private.curriculum_transition_receipts",
+        "name": "!ct_footprint_statement",
+        "enabled": "A"
+      },
+      {
+        "relation": "private.curriculum_transition_receipts",
+        "name": "!ct_footprint_before",
+        "enabled": "A"
+      },
+      {
+        "relation": "private.curriculum_transition_receipts",
+        "name": "~ct_footprint_after",
+        "enabled": "A"
+      },
+      {
+        "relation": "private.curriculum_transition_scopes",
+        "name": "!ct_footprint_statement",
+        "enabled": "A"
+      },
+      {
+        "relation": "private.curriculum_transition_scopes",
+        "name": "!ct_footprint_before",
+        "enabled": "A"
+      },
+      {
+        "relation": "private.curriculum_transition_scopes",
+        "name": "~ct_footprint_after",
+        "enabled": "A"
+      }
+    ]
+  },
+  "sourceEquivalence": {
+    "allOriginalRuntimeFunctionDeclarationsByteExact": true,
+    "inverseTransformationReproducesPinnedTransition": true,
+    "runtimeFunctions": [
+      {
+        "name": "private.curriculum_transition_lock_closure",
+        "bodySha256": "5b89f1f7fb521a4b55a97e2fd483593aab8227989ea45d0348e959e1c4a38e9d",
+        "declarationSha256": "768ed33e287114d1349fab2cc437ead85db006ab684cd6202677e9ce61ea850b"
+      },
+      {
+        "name": "private.curriculum_transition_context_active",
+        "bodySha256": "9c229cf7205203aa5230370f3a95fd1e275d970b816309721e6fdb3e543b0302",
+        "declarationSha256": "2dae96450f6b637e86ccc326ead438660e9b5053290cb86991c1e0dfa8bde9ba"
+      },
+      {
+        "name": "private.curriculum_transition_state",
+        "bodySha256": "a306c0849a83488d6c9a4279e11246cef573f965f0c7b516b6b978ab097f963c",
+        "declarationSha256": "659cf64573fd2951772733e3795d5668fa298e8eb4ebfec0c3d4aad2af6b89a4"
+      },
+      {
+        "name": "private.curriculum_transition_session_in_scope",
+        "bodySha256": "1b411022ab3466533a9d9f83f9329cf2d487a5b18a30dd5a7cad66f197781fd2",
+        "declarationSha256": "9cc7b60f13a3e64e56b3b8038a1bd031efebdd5d819f9a5a4046cb42681d4500"
+      },
+      {
+        "name": "private.curriculum_transition_attempt_in_scope",
+        "bodySha256": "9a804a716d6d661a92debe9acb38ca325b2db3ff03d52686065e26074a00fed9",
+        "declarationSha256": "55d4c3bc720e520e917058ecbeac1d971ed6723799ba5f1dd48a1f76ada0b945"
+      },
+      {
+        "name": "private.curriculum_transition_source_valid",
+        "bodySha256": "5be28943521dc7aae1a261c304c0676db8f7751af00782d9cf5c001f2252fcf8",
+        "declarationSha256": "ed6163b42b80316493254d63cb852a5ee1f71fda74a1a7af068c58da4ba8c9cc"
+      },
+      {
+        "name": "private.curriculum_transition_observe",
+        "bodySha256": "9b3290214534c35c629cfd96e94166ebbf6a667193a4c45146530ef1f583d5d7",
+        "declarationSha256": "3252861e6ec7a77f1280ab1f57bd8aca036b7669afe78284075e5dd0db4943ad"
+      },
+      {
+        "name": "private.curriculum_transition_preview_state",
+        "bodySha256": "12195fcb155774213767f2ffd40bee3bb5806e5f0de83789b1ff9b7b0fae7358",
+        "declarationSha256": "8564c04a0500b327299a995558117644fd9fa3a1300560aae116212e6dac693c"
+      },
+      {
+        "name": "private.ct_gate_attest",
+        "bodySha256": "957c6b4dd937c848d9b41ae0c5a5da17725552f511601a46a3b690ddbaaf8bc7",
+        "declarationSha256": "ca54e9c165f13b55d198b322fb7b2b72011dce4f503bb395f79e0b74b3a56298"
+      },
+      {
+        "name": "private.ct_gate_global",
+        "bodySha256": "edad0ea4be081915993dcf49c9067a0326b9c4fa91590ca43f2c7277d22da119",
+        "declarationSha256": "be3281a8938c0803c081dcca53da7141ccfe764e06ae858ac0acc404d17efe91"
+      },
+      {
+        "name": "private.ct_gate_programme",
+        "bodySha256": "d5d5afcb81e1b0282e172df47b27383951b23b4ae21cef8593036b20c265d0f5",
+        "declarationSha256": "b9088a00ee9acfb22bc70b44f3ed8552789e6b1ae05568c2fb103504d35c04cb"
+      },
+      {
+        "name": "private.ct_gate_assert_programmes",
+        "bodySha256": "2c74b5992836dacad26a8d03bc5b6eb2c45135e4e4144de856743f352577d745",
+        "declarationSha256": "500c2fa0c70699a508d66f8d610334a29556aca804d8a1a432ae5f0f7f3c80f9"
+      },
+      {
+        "name": "private.ct_row_programmes",
+        "bodySha256": "58051334bc5911c8b7f0f24b6a4cfeea04e01b961eea39d40c69edb45b993466",
+        "declarationSha256": "b2f66144b3d8924a0a8e3a83a745545d5323cdb5099a254dee21bab1d9ad6434"
+      },
+      {
+        "name": "private.ct_routing_changed",
+        "bodySha256": "b2c07a3882dc28902824db329f16292423ee780ef9298d858a2354d4c031702c",
+        "declarationSha256": "117fae2d881178a397508a94cdfd49a6923c03d2b51fba857014885e6269801b"
+      },
+      {
+        "name": "private.ct_writer_statement_guard",
+        "bodySha256": "0679e115742aa31e5a7020c1f394a36010fda4d3a4c9e20db2f3be001531de2b",
+        "declarationSha256": "3e23d3566957215ea8d0bf26f0e013655f2e68446530b5188c326f6efd6cc614"
+      },
+      {
+        "name": "private.ct_writer_row_guard",
+        "bodySha256": "0648b2688d7c0791edcc9ef5581ac76c3da478c3ec86665118f7d66c1106e62e",
+        "declarationSha256": "4d21ed82a66ea71009f2247bc7862840face155e8afbc9b04e5cc759d03248cc"
+      },
+      {
+        "name": "private.ct_gate_learner",
+        "bodySha256": "62827ec59915be466dbea25d644fddd81dd74e622a6e288b6e8c7fd9fb194708",
+        "declarationSha256": "47ca55870eb124b24e4a2f9af2add9653fa9ec8a15dc6bdba19ca5762c865719"
+      },
+      {
+        "name": "private.ct_learner_resource_guard",
+        "bodySha256": "99704c39b1ef6ae027b2df15624a2126809d8b5c77a21f7b3e81b097c38b1c6a",
+        "declarationSha256": "2756b89cc7d7b1687dd7e33e945c7e777dd8509f30f0cee20a50cb6e51965d72"
+      },
+      {
+        "name": "private.ct_learner_resource_final_before",
+        "bodySha256": "d4f5f1f230f882db0bde800ad06fa12745e067f3a621b4d4f32d701f8c98646c",
+        "declarationSha256": "e4e2e537acc151ba1707a1b0994e8970fbc6648b284a99e35c2f69dc0752b08a"
+      },
+      {
+        "name": "private.ct_learner_resource_statement_cleanup",
+        "bodySha256": "e10e4b3d72fa4c8e06492be1a36205264090fc83639f45c00ae3efa782e47ed0",
+        "declarationSha256": "7e9d7567adb191929fc26d91252e7ac93d51cca0218560c504927a23c44c9d9e"
+      },
+      {
+        "name": "private.ct_answer_link_update_safe",
+        "bodySha256": "bd3ca3d740cf3a2321ab39bb6a54fb9553b6ec856af0c52ddc19d52a16a010e2",
+        "declarationSha256": "579f655283e49f4b8e823ced5122d00ee7199409dafc5ab4c0105949c6763660"
+      },
+      {
+        "name": "private.curriculum_transition_preflight_actor",
+        "bodySha256": "2bbfbb8bc784fa2b2c7c108b3de1fdfd220ed5e5b76f32d28786377117f68ee6",
+        "declarationSha256": "3ef4e2af87c6b1b618776fee888e7eb032f688d31fd751a905343e64ef1f083b"
+      },
+      {
+        "name": "private.curriculum_transition_preflight_rows",
+        "bodySha256": "21be9d16736518b9f79480605b25669d990c4fbb9d1bfed4857925eb291f02a1",
+        "declarationSha256": "35fc5598162ff0a8d588b175b0662f12abc4661a0542d483c0b9d51830cc6067"
+      },
+      {
+        "name": "private.curriculum_transition_apply_state",
+        "bodySha256": "0155e718f1562b1fb938ffefd71aa3a0c32e88f93be42a102f61c42899fb5596",
+        "declarationSha256": "20e71eaf898bb56b759331789eef750194303335c0915ad00a0e752c26a1ffec"
+      },
+      {
+        "name": "private.guard_curriculum_transition_receipt",
+        "bodySha256": "ecc7523e7fd4d551b03c8a2cd125fc3172489bed676e9faaeec01a50e4cba079",
+        "declarationSha256": "81ddc140997f26ffbeea93695581889f54c3d0485b6ee51723b73a50d5163585"
+      },
+      {
+        "name": "private.guard_curriculum_transition_status",
+        "bodySha256": "b71701ebb1785a15e9fc5023fff302935af523b2d9018ded6cc62805b5102eaa",
+        "declarationSha256": "f741506d0d569226dc5c0afa23533791c907c0a299383ddfab20fe51386f68ba"
+      },
+      {
+        "name": "private.curriculum_transition_assert_actor",
+        "bodySha256": "808ab5a5acf393124a4af42102626287f52deff6976e204ddc61bf0b15b07269",
+        "declarationSha256": "4a83cc8d1170930fb0b04ff71b53706f05a9ea9b18f491b675760c5a3e27e82d"
+      },
+      {
+        "name": "private.curriculum_transition_assert_preview_actor",
+        "bodySha256": "efe3a2cb028d536c2dadaa0e34d0662a05b2761c306b9619f21fd44bca00a063",
+        "declarationSha256": "4c931b03ce0255027951a7f975ff279af0e6611ab9eab405a62aef467d6075a3"
+      },
+      {
+        "name": "private.curriculum_transition_normalize",
+        "bodySha256": "e6beeb36f76922854a1edf8d68431e94629cc8e76e29dba543f78e43b0b8afec",
+        "declarationSha256": "0771996d086bf33b1292ee052f9590929a662f3034dd419e7778590792db559d"
+      },
+      {
+        "name": "private.curriculum_transition_receipt_json",
+        "bodySha256": "f07e3437675d2f7d35388ceb293a26f071ca0aa6b1ff0107564427bcdf30b830",
+        "declarationSha256": "fbf5ffa92391308dce18904e3dd0e26e8278a6f4df6a1c647049b0518b44bd56"
+      },
+      {
+        "name": "private.curriculum_transition_try_learners",
+        "bodySha256": "fc9d9c7c261e4ccabf8d4eaa0fe478058bb313676924a19cac270d22a0d5bf17",
+        "declarationSha256": "8216ca8649cd44b6b5af4a352128e47ab2ebf8b75950d86bf7d0951530da5f88"
+      },
+      {
+        "name": "private.curriculum_transition_finalize",
+        "bodySha256": "a856ae833035aace86211228e258c68b179eca9faf28647b343b9896b8958253",
+        "declarationSha256": "074cb7e82c6dd4419ab7da3e1e7c6e6c19fb187699abce24d33a264bd090cc07"
+      },
+      {
+        "name": "public.service_curriculum_transition",
+        "bodySha256": "a387c82d59911b29f0e3a814916fbe25a1b41597c82fbba968289edfe3d13f3f",
+        "declarationSha256": "b1d0d5a6feb38c1194e63e89edb959d515e845d099ee28ee78627a3537ee8d5b"
+      },
+      {
+        "name": "public.service_curriculum_transition_privacy_counts",
+        "bodySha256": "d91457fed87812853ce574b2686b5c6099d2172cc5b53640fe0b5e59a9e020f2",
+        "declarationSha256": "0c0f6a30acbd2886199d6f37d4600392de63d0db32a1379a49d38c67cf48bdfa"
+      },
+      {
+        "name": "private.ct_footprint_digest",
+        "bodySha256": "8ad6b670fe51c92a13c96030e7e2ef4ed4efc96f2525a02794769c404427cd15",
+        "declarationSha256": "aba66a58afec9101cf454f48b446165c1c96bb60b5786c88ea5e06565a7e116e"
+      },
+      {
+        "name": "private.ct_footprint_row_hash",
+        "bodySha256": "f7af15b81106a0484318e7d52a370b858850b794dcd5376b5b41c92c39673a71",
+        "declarationSha256": "5c47f58e75a1d3bf2284a8a4cf1921580107b48626f16dc83fee337b2a8e36a9"
+      },
+      {
+        "name": "private.ct_footprint_expect",
+        "bodySha256": "36e4160b2a806f1b7efa07ff92086948fcdc1c449ac467b46065c09d3fdaaa55",
+        "declarationSha256": "d6cd5d3c1be14eab7fe5037c0f85d1b38852c8ad5f3daeeba70431f973faebe4"
+      },
+      {
+        "name": "private.ct_footprint_begin",
+        "bodySha256": "e7ed41ed703bd1e397d2500129aa50d17c103305af30f0709780ec2f9ff055d9",
+        "declarationSha256": "3b6e6df9f74b01dc3c674ffa51b011fccff17c5425fdec3e71ec1f81cb3ba448"
+      },
+      {
+        "name": "private.ct_footprint_guard",
+        "bodySha256": "624a395cf48abc21bd56a886b4df34e8d07356f87184b5a29ac6c330cc6353d0",
+        "declarationSha256": "89b079dc47b7fc41fb2f5906ac469120e559d0ea723f8ad978390f142ea136ce"
+      },
+      {
+        "name": "private.ct_footprint_business_done",
+        "bodySha256": "e4de861633be801f8499906cb9985a556e210963a2cfcc70f4183a5aa15ea4ba",
+        "declarationSha256": "bc84ed5c8035a312fb2f7cea68bf1a45158258985aed1b719e970d704720d7fa"
+      },
+      {
+        "name": "private.ct_footprint_metadata",
+        "bodySha256": "79ff53ef6d0e7fd45d6485c05c1489831761886435784376cf51330797fe89a7",
+        "declarationSha256": "dbc82dd44c65b35f011264302222bd9f5133a0d97fe28e63304bdc332a65812e"
+      },
+      {
+        "name": "private.ct_footprint_seal",
+        "bodySha256": "c98b21e8798692311f8d95f52395fc39a0c501302e3786acb9a3e45d0765a152",
+        "declarationSha256": "dcc22f6ecc8d67b3d37d9ffccfa5c607ebd2af6784fcca0e515645c538179f34"
+      },
+      {
+        "name": "private.ct_footprint_metadata_trigger",
+        "bodySha256": "d0d2be8d386d76a42c10eaeceea831d1f57ebbc0075cdcd4199674cefca5ab55",
+        "declarationSha256": "fe04888d8052d8edbd9e7fb157c17dd4beff38c938de4fb8514b4573c981c224"
+      },
+      {
+        "name": "private.ct_existing_session_entry",
+        "bodySha256": "a3d55633d207797523c55e94ceeda114da3d2840ab84b61e6bcab852c7a2eb58",
+        "declarationSha256": "46fdc90f807666ecf259aedca96779584878a88c1a30e6e5295a5a792fa7e11a"
+      },
+      {
+        "name": "private.ct_existing_operation_entry",
+        "bodySha256": "578fb3395f346f4f3a6123648c0c81da0313c898f5ee614648ab5e92eea66632",
+        "declarationSha256": "34e2dd9210174607be22d17e4dfa722981918b87324546cfc380298766d402c3"
+      },
+      {
+        "name": "private.ct_existing_help_entry",
+        "bodySha256": "6dc2a591bde4696aca9ffe80b441486bb874521864d1e8ca6d15e1d4c8cabe4c",
+        "declarationSha256": "40b4e74f2ee150b5a6d1c71949d3dad40e735a94e18113c7163bb1596f23a90e"
+      },
+      {
+        "name": "private.ct_existing_item_entry",
+        "bodySha256": "9bd45cebdff95c748bf5fe48f6aca4c605eaf86044cc16e9d1b6edfc6ebb36b6",
+        "declarationSha256": "92cf2ea93a0f303afdb14594a8369b905ff923e772cbb7b93026f433b614c201"
+      },
+      {
+        "name": "private.ct_context_entry",
+        "bodySha256": "64b77d8b3df71b72401a210ed13405f3dcf77bc70f39778e6b4f5d6fdc60ed92",
+        "declarationSha256": "f4f5d9e94a59f5168af6d990be5047da0c6b116659da89ff39d3ea5a81eb99ab"
+      },
+      {
+        "name": "private.ct_launch_entry",
+        "bodySha256": "6c2164f0c5f1570ffdc603147568b6b99c94eecfec25a7a1ef374102d2e53a81",
+        "declarationSha256": "3fd9a43673e7dc05e62b56d56ca8a94fb38ee99e6db6ef49977fd5b159011d8d"
+      },
+      {
+        "name": "private.ct_launch_binding_entry",
+        "bodySha256": "6ab09adbe62f8599736e0d4a3159c41f43e77cd816a26ed321d98484dccb234f",
+        "declarationSha256": "848b7bb91e2d9464540b7bb9beb59510053baab301f8cbc12f22866b96264e40"
+      },
+      {
+        "name": "private.ct_atomic_launch_entry",
+        "bodySha256": "d830fb8720c398a33e0b56375540e3ca5261012f3486bbe89b1e038d998ba2a0",
+        "declarationSha256": "2b2ae778d29aa5519efb0f3345b240c7d3b1058f5f6253bc33b947d187ba8355"
+      },
+      {
+        "name": "private.ct_new_launch_entry",
+        "bodySha256": "cf9a3cbae0d4a0d5073f7dba245433370c57674d15808ade2f4df0cfcff2a0e1",
+        "declarationSha256": "fcbc89f0bb732d9986ed85bea700b179e4588d118472342ebb6114ec58df9a0b"
+      },
+      {
+        "name": "private.ct_native_entry",
+        "bodySha256": "1a68f62e95df9f9fbc442b37236c71e22c8d1f46c855f80e37405525937d236f",
+        "declarationSha256": "6b3253475772e493d11ab0b5ff22fa8937c44c3ab977e1e928d12cefded04518"
+      }
+    ],
+    "changedSurface": "anonymous install preflight and trigger firing-mode/metadata checks only",
+    "unchangedContracts": [
+      "state and history projections",
+      "preview/commit/replay envelopes",
+      "live MFA and deferred finalizer",
+      "compatibility and receipt semantics",
+      "trigger bodies/events/order",
+      "all original source inputs"
+    ]
+  },
+  "boundary": {
+    "authFiringModes": [
+      "origin",
+      "local"
+    ],
+    "replicaModeAuthWritesCovered": false,
+    "replicaModeException": "Auth writes under session_replication_role=replica do not run these six ordinary triggers; no equivalent universal fence is claimed.",
+    "normalAuthConcurrentApply": "unchanged conservative global-X/NOWAIT refusal; no promise of concurrent Auth success",
+    "noNewOwnerAcceptanceOrProductionQualification": true
+  },
+  "fixedErrors": [
+    "managed_auth_transition_auth_relation_unavailable",
+    "managed_auth_transition_auth_owner_drift",
+    "managed_auth_transition_auth_trigger_privilege_required",
+    "managed_auth_transition_existing_auth_guard",
+    "managed_auth_transition_guard_profile_drift"
+  ]
+}

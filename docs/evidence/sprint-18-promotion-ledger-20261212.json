@@ -1,0 +1,315 @@
+{
+  "attemptArchive": {
+    "label": "evidence/complete-attempt-archive.json",
+    "sha256": "90804512f3e5c2205a5456a2dc64d714d61bfcb45232d0c68f7560da7cd8c2e9"
+  },
+  "baselineSnapshot": {
+    "label": "evidence/baseline-manifest.json",
+    "newFeatureInputsExcluded": true,
+    "sha256": "96a1de79dff680a7f1a307675e690dc511b4b9a9fcd207db1d07a252c592af20"
+  },
+  "browser": {
+    "allOld141AssetsRetained": true,
+    "allReconstructOldAfterOnlyStampAndOperatorReference": true,
+    "assets": 141,
+    "buildId": "206a2fbabe0a47b52d5c3e5d07bac7d8d661123dda4d6dd5dda9ffe22f0ee782",
+    "compiledPages": 30,
+    "inputs": 260,
+    "sourceEquivalence": {
+      "label": "evidence/client-source-equivalence.json",
+      "sha256": "c28111100dedf4eb0c9c45665441f13f00bd308c9f60a1f88be3131ac43f5475"
+    },
+    "sourceOutputManifest": {
+      "label": "evidence/client-current-source-output-manifest.json",
+      "sha256": "8c2f67007e5f260eaa351ab5dae0b6373103a95bb9322101281ef2ea152a1367"
+    },
+    "sourceOutputPaths": 433,
+    "teacherSdkByteExact": true,
+    "unchangedCurrentAssets": 140,
+    "unchangedInputs": 258
+  },
+  "constraints": {
+    "contentApproved": false,
+    "githubActionsTriggered": false,
+    "hostedTargetTouched": false,
+    "humanReview": "deferred",
+    "newCapacityAccepted": false,
+    "ownerUsabilityAcceptance": "not given",
+    "productionQa": "paused",
+    "productionTouched": false,
+    "pushCommitMergeDeploymentOrSettingsChange": false,
+    "smeAcceptance": "not given"
+  },
+  "finalSourceDocumentManifest": {
+    "label": "evidence/final-source-and-document-manifest.json",
+    "ledgerExcludedFromSelfHash": true,
+    "sha256": "6b1b74ba8d728071f53caa0a28d24be3f762f222649216d97d03d97f5248b852"
+  },
+  "immutableCanonicalFiles": {
+    "supabase/baseline/README.md": "a4d22bdc8da0b1defd9ea81be6a72046500f5d4baccb041b0e7889557649d7e4",
+    "supabase/baseline/data-dispositions.md": "b7327b6ab4b5585d6262ef560d243af9bd06e99ce4cb9c1d1fc79fa86f6fe806",
+    "supabase/baseline/manifest.json": "a54b74a7470dcb65d7701b253866ed0d718adfde48cebd4de94e2318d9f45b37",
+    "supabase/baseline/schema.sql": "ebb4b64573def624858ddc2b132e6d8623f31248669fe1958e722afb2c4df38e",
+    "supabase/baseline/source-history-crosswalk.json": "fe7c15d49dc00e100538154d2acd8f8ed6bffc42679dff7d7bb5b5cd9c0b8706",
+    "supabase/baseline/technical-seed.sql": "4a3e08273685ad7fbf878c5a4743845da5f7a70f362fc596ab20e22c75760dc6",
+    "supabase/updates/README.md": "dc6d9da30739cef67ec2e2bbf17cb456fbee5b35eaddf405ced187b2af81f737",
+    "supabase/updates/activation/bf22_client_failure_retention.sql": "d01cfb3704eb6ef5fb90c61df29de5180bbd77c38fa86702287417f1b0661bb7",
+    "supabase/updates/fresh-data-requirements.json": "4419f41d0eea0ef74026188f7757ee45000f60ae8f0f4629b197a2ad4c6d2663",
+    "supabase/updates/historical-data-inventory.json": "d9a77c37d56beac5bbcd72051c41870772770cb5125bf3b6956ba12e8e7c4779",
+    "supabase/updates/historical-data-review.json": "771d3d6a589978b4375890eff5186e2bcaa7fc837247124fc5dbd55748cfefd6",
+    "supabase/updates/plan.json": "abe1b6068ac0c769b2085bb5f3efeb49f22f8791cc39701f9eecc823afe7908d",
+    "supabase/updates/sql/20261116201934_bf22_client_failure_reports.sql": "67d744beaff31a0e64fb488356569637863fde5fb15836ba3f04775c19833a0f",
+    "supabase/updates/sql/20261124212613_assignment_activity_summary.sql": "297cd8803eb34a30bb532a172316c7aa0367fe528fd0a8f9575c2151385468b0",
+    "supabase/updates/sql/20261128130813_exact_number.sql": "014bfd009ba75b68500ffa999e587f384f62710b1b2260005096eca401b5305b",
+    "supabase/updates/sql/20261201180239_practice_skill_selection.sql": "a8c772aa29868dfd4d8c7241e415abbd20bb48ffb913581cc0c7e51a53605db0"
+  },
+  "kind": "guarded-same-release-promotion-source-evidence-ledger",
+  "limits": [
+    "Same-release local lifecycle promotion only; not hosted deployment.",
+    "Two old Practice/teacher-task text draft continuations; not written_work, general mode/format, upload or media qualification.",
+    "One lease reservation unchanged; no uploaded file or binary/storage path.",
+    "Fresh Diagnostic launch/serve only, not completion. Compatibility definition/fingerprint validity is not a mapped-learner promotion journey.",
+    "Synthetic passed SME fixture row is not human/content approval. Programme-midnight boundary is source-only, no natural crossing. Controlled waits/race are functional evidence, not new capacity/SLO."
+  ],
+  "preservedPriorReportEvidenceFiles": {
+    "docs/evidence/sprint-18-apply-fence-duration-ledger-20261210.json": "422fed7d7cb5eb533bae742e533317c7aa603094c1bb78d144036217e0efc5d3",
+    "docs/evidence/sprint-18-baseline-compatibility-20261207.json": "2f66afe40688ebb626f9082280a5eecf8be5f80ec9e7d2d9c86dff14fe9878fa",
+    "docs/evidence/sprint-18-baseline-display-20261207.json": "ef8ae73129f504b19562b426bc7d7a5738b3bb2b42240bc3b5f63dc894ad3042",
+    "docs/evidence/sprint-18-cohort-capacity-ledger-20261212.json": "266f9632830e52eb121f49f3bca1d025649560a4ae91e27952038851b7e97afc",
+    "docs/evidence/sprint-18-cohort-capacity-provider-20261212.json": "419620c1ea0b84277994b8ad0cd71b51d7248a6a12425774aacb922c0fbe5f1f",
+    "docs/evidence/sprint-18-curriculum-capacity-ledger-20261210.json": "d75dcbb4baf0e25392a9a3014746f73fd8790a4d1793fb0e4de5e8c705b290fd",
+    "docs/evidence/sprint-18-curriculum-commit-ledger-20261207.json": "8fd8abc32a9ed2d7037a7ac6c0dbb3b9a7fecef8fcd01117ecbd79b5d161d682",
+    "docs/evidence/sprint-18-curriculum-commit-provider-20261207.json": "8c76f5ceb6008d68653b367daf66205668b712964697fd1671820d1c2df889fb",
+    "docs/evidence/sprint-18-curriculum-commit-provider-attempt-1-20261207.json": "d9b988fee86522ed22bfe6c4cba617a0a4a925acc8bdd079c2b9a50a8b157da4",
+    "docs/evidence/sprint-18-curriculum-commit-provider-attempt-2-20261207.json": "da8a4be3dd106e83ede05fa656437864e642087ee1db467e6b023af98bc72944",
+    "docs/evidence/sprint-18-curriculum-operator-build-equivalence-20261210.json": "8320be1fc523ae7b4d25ab093695d56b8b4ab2598ce2c2dde810262832d6e34e",
+    "docs/evidence/sprint-18-curriculum-operator-preload-equivalence-20261210.json": "c9bebb0c141f8705d961574148a4d12d681b8c92b628bcdbdce4d7bade19dc8a",
+    "docs/evidence/sprint-18-curriculum-operator-ui-ledger-20261210.json": "ab6e8aac2d7ddeccfac6164cc28417a34146617ba2c5adcf1018c04e31ce112c",
+    "docs/evidence/sprint-18-curriculum-preflight-ledger-20261207.json": "ca8615913407103a4e8682ec77dd4f76a1ee4616b0737c542c9e0745d8fa0a4f",
+    "docs/evidence/sprint-18-curriculum-preflight-offline-20261207.json": "ef4cd272e01b73b716a176f790956fa9c7c147a4eabcb4d73ac46a54525c20f0",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-20261207.json": "b2c6424a4627920b469ad2935b4f09eabfb585d99da371215d7267a748185067",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-1-20261207.json": "d918d68f54073e8efa6701564fbf111a81eb044f670d979c4125f8a81fec4672",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-2-20261207.json": "9e8336549b6abf190814395caa613494909b81746ae98f76dee04a3fc4662bae",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-3-20261207.json": "7055a26d40544174cbbf9960c6e03d24e96a62a280c7a4f27272f7b0f131316e",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-4-20261207.json": "92437abf6e7429c498c0ce699825f7d4f538c86e16d2c1644fa96c840bffa2c4",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-5-20261207.json": "5c418489659fba53841f9a3cc1d78f51ad0fbc16d75d5c2f7dda81b63dbced88",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-6-20261207.json": "b424cd940e2ff8ffe94128b017a3f2ab1cab3bf3940e371d56ada83cf225496e",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-7-20261207.json": "8343f63ecf3e80340fa20d870fd4f8f5f9a78cb073e167c799182f7275991949",
+    "docs/evidence/sprint-18-curriculum-preflight-report-20261207.json": "228d4a4396ecc751b7387b4843be1d04a3583406af060646affdbc28135466d0",
+    "docs/evidence/sprint-18-curriculum-preflight-report-20261207.md": "93a228323adec215b857f89b6b9d2715c325d7c36bc7015ba74aabff0a6d322c",
+    "docs/evidence/sprint-18-curriculum-preflight-snapshot-20261207.json": "93680e947fdb15c144846a2279eea7ab16825551ed246ca4e89fa01e2a7719b8",
+    "docs/evidence/sprint-18-curriculum-reversal-20261207.json": "ded3335f0e9f3bab8bcb47bd17dd6d00c35b2f0d482fc22e6ade1ca77f206db6",
+    "docs/evidence/sprint-18-curriculum-transition-api-ledger-20261210.json": "4e7413e4b24ede06554bdd976274e2da1713ac399b90193cd40f799841308471",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210-attempt-1.json": "4187c494a3a0968099a78d2ab2a6c047edb5afeee6452715f45ec2cc41b61ca2",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210-attempt-2.json": "ea64a87851bd84a118ed55b807b2f0eb2bbc9d3ecf40fa1de189de3fabd4ee17",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210-attempt-3.json": "faca46cbaeab279ad95a7b692db6fd1e41a86cb4471aca2d9a372ebe983feb6d",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210-attempt-4.json": "93a47e32006a327d73c1f63db2736300731907ccb37fa167c745c979b59bc730",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210.json": "02ac43c2ccd7cb8d3c179736a411f2997859a7caa7f50da253aa4e5eb8d94369",
+    "docs/evidence/sprint-18-curriculum-transition-apply-baseline-20261210.json": "1ebbd83a820c385e141678898049534e7ff98b6ecad0b0601bc555fc96da0250",
+    "docs/evidence/sprint-18-curriculum-transition-apply-elevated-20261210.json": "1848bb4391faa6fa70c421f4bbcfb186c39edb9386e13c1da58a6a38040beb77",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-baseline-20261210.json": "3ef535eb7931e55dc39453c7438d14afa28dc8f5f58a35849f17ba7a40ad4e4b",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-elevated-20261210.json": "3297b3c1610bc2a1fb828728c7b4655e208b0a11a14a5261eabc8b0fe3dea312",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-moderate-20261210-attempt-1.json": "34ad9f4382f181d6dc9b3bcc245431e4aff404445b4b9cdf95b8ecf16241a71f",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-moderate-20261210.json": "eb65ef5b1f5967a1f5418418222f7ca5a0e4c8065ace20e6f4da2d294b6e8a37",
+    "docs/evidence/sprint-18-curriculum-transition-preview-baseline-20261210.json": "ffcbc382187942df9622f269865687a2df0a4fefe9b68745ee44167d2183afdb",
+    "docs/evidence/sprint-18-curriculum-transition-preview-elevated-20261210.json": "1bad3ac9e3f0501adfddea51f16e90ebafd77710fccf64ccc42396dea2f3b416",
+    "docs/evidence/sprint-18-curriculum-transition-preview-optimized-baseline-20261210.json": "68b5137b5f5ffd4853e1aa5620f66e81d84815a6a0ecf77441fb45bfe94ba572",
+    "docs/evidence/sprint-18-curriculum-transition-preview-optimized-elevated-20261210.json": "f4d2d6c8f24a38545cdb17b3da067a59889aad30aed7f970fdbd30f52de0e654",
+    "docs/evidence/sprint-18-curriculum-transition-ui-provider-20261210.json": "c41b11a334c47f64c4ffd55f42d64ea3b39ea591be3a4bd924e5afd526c2ff60",
+    "docs/evidence/sprint-18-empty-draft-hints-false-provider-20261211.json": "a45940f3c1752cbdc11763ebb285f54050cbd057dcf0644c57122e1768079580",
+    "docs/evidence/sprint-18-empty-draft-hints-ledger-20261211.json": "09e875f53537858c5d3633be400827234d64f94957bca19ba8a3dd7e1fe418d9",
+    "docs/evidence/sprint-18-empty-draft-hints-provider-20261211.json": "004e34f1d90bb81e8b0faa7e07b44526d3c05a22baad0ab8307c1aa907c574e0",
+    "docs/evidence/sprint-18-erasure-file-checkpoint-20261207.json": "2300fceee000b8c3aafe79c6c4f645666856f66c87a91a267998444d808b13fe",
+    "docs/evidence/sprint-18-first-activation-ledger-20261212.json": "545a1ccbf104bd8281b000f886affa6f1a17b2bca4eac3f35a2c5df255872e6a",
+    "docs/evidence/sprint-18-first-activation-provider-20261212.json": "e4deb17954a5ffcc0f206d47d8970e86689c39120e9556dba20603cb3180ba00",
+    "docs/evidence/sprint-18-first-binding-ledger-20261211.json": "7bc0b34266d45ee9dab2a3f9a84bece0fc9919590591e535246c4659f90b50c5",
+    "docs/evidence/sprint-18-first-binding-provider-20261211.json": "113b187c2c175e78ca1698a1913dc21bfa41132eb4bbae2a2caef46917339e2b",
+    "docs/evidence/sprint-18-learner-history-provider-20261207.json": "646a1a0769da510c7b8bed570179b9e52ad3bc6e47a958f26dfa922389e5325c",
+    "docs/evidence/sprint-18-learner-history-ui-20261207.json": "b04a873e34831c4b727c0b7138d06a82b195be0afce567efc3aefaaab90cac53",
+    "docs/evidence/sprint-18-local-recovery-20261207.json": "4359946856554fe9945716236ebaaf2bb1eec9c67d526d12c930f57a6c15d842",
+    "docs/evidence/sprint-18-prepared-erasure-20261207.json": "428c4804a00924d8044703206e102ecd9924b130099c6bf8467f375d225dc865",
+    "docs/evidence/sprint-18-programme-fence-ledger-20261211.json": "aebfe3dc1de15ab66ba3058397c710cf39a21f6ab50bf1350b268f4450c80e04",
+    "docs/evidence/sprint-18-programme-fence-provider-20261211.json": "982aaac5239dd1a2cfb8ce4ec0521a2c676885bc4e56abaeef1b86f464e14bb3",
+    "docs/evidence/sprint-18-query-cost-baseline-provider-20261211.json": "df37fe8615027450b6153929e2112e7077e95878f0e497c81acaec72001ab941",
+    "docs/evidence/sprint-18-query-cost-elevated-provider-20261211.json": "17adacdbeadd186a5a3c0bc224110575613f5876fbdb1f5bc865207b7b5ec059",
+    "docs/evidence/sprint-18-query-cost-ledger-20261211.json": "e3a435de01175917590f2a490022e1acf6e8cd104dcacda32a5b85778a359b0a",
+    "docs/evidence/sprint-18-scoped-answers-ledger-20261211.json": "96f55b0c8062f3a3555e774ff5dbf157e46c94145471e0427256d8d7ed45c85c",
+    "docs/evidence/sprint-18-scoped-answers-provider-20261211.json": "de50932b48b3c95f0c16d77572cc865ccd030b9794b6abaeb0eade1d68f74976",
+    "docs/evidence/sprint-18-scoped-capacity-baseline-provider-20261211.json": "4fc77a928f2db359d4b42c0687f2ae5b3ad602965630c2abf3b9f0a9946d9ffc",
+    "docs/evidence/sprint-18-scoped-capacity-elevated-provider-20261211.json": "03ab8b7931baa5b804b567a913f9a6c5f06b102fedde9c92809ad5388ca77755",
+    "docs/evidence/sprint-18-scoped-capacity-ledger-20261211.json": "dfe102f64b917976d652ad46c8d432a3ce67776f27e9b27170c42013ce7a8157",
+    "docs/evidence/sprint-18-scoped-help-ledger-20261211.json": "9cfcc63f920837a9b947770198d2275c43b6041172d647c00a28ab8e8aa147e5",
+    "docs/evidence/sprint-18-scoped-help-provider-20261211.json": "d618af4eea74140a068d0c60cb955d4be2c6349600d0ceef0db5cf8ed5349bfa",
+    "docs/evidence/sprint-18-scoped-launch-ledger-20261211.json": "5a01896fc3fedcc1dfb48cc4c1a014ba9d29d80f77b012b6a9428f53441b7eb7",
+    "docs/evidence/sprint-18-scoped-launch-provider-20261211.json": "34be2ad3bd13549b87b3ab57429929be5e7a03fdb7e452742326bc3449b24053",
+    "docs/evidence/sprint-18-scoped-resume-ledger-20261211.json": "da1d766c2ff86548e792688ec6aa376a6bd4adddef8647d8655f4f226919bf74",
+    "docs/evidence/sprint-18-scoped-resume-provider-20261211.json": "345406a26304f74eb70b3404fc5176cc911391ea5fb691a7239a94a870131d86",
+    "docs/evidence/sprint-18-scoped-serving-ledger-20261211.json": "5a0fb7a78fa338d80efb9f6186bacf84ac2d2477f0bac29659aa0d0961e7dc72",
+    "docs/evidence/sprint-18-scoped-serving-provider-20261211.json": "055f58e341b01ddb9f19d7f042816591e843037993734e6bf48339d3dccea30a",
+    "docs/evidence/sprint-18-scoped-transition-preview-ledger-20261210.json": "8e33217e19704773f41983ccf143ebc9b920ba17d6d51fbbe7a124c8b5e7e866",
+    "docs/evidence/sprint-18-unfinished-work-provider-20261207.json": "a976c8a9e5910def19d5dea28a371faaa56ecb9c48d50073ed683acf10b85b0e",
+    "docs/evidence/sprint-18-unfinished-work-provider-attempt-1-20261207.json": "16e6a487140445f8a1324a7c99ff2afcc55cb24e1a634690d1b2a9154a960d60",
+    "docs/evidence/sprint-18-unfinished-work-provider-attempt-2-20261207.json": "b1e1cc62d0b358d48fffcb5fa1c0abd208fd3fccc62f1fa0e88fbb9683614556",
+    "docs/evidence/sprint-18-unfinished-work-provider-attempt-3-20261207.json": "c35f02003f99e6d212700151df81ddbbdd4bce01c471fe2b9967d0d834027c6a",
+    "docs/evidence/sprint-18-unfinished-work-ui-20261207.json": "3afba657e036b2bfb1a3f4b632d32d77fcb040b2fd95eacf6aef7b03c57d532f",
+    "docs/sprint-18-apply-fence-duration-20261210.md": "a1d3053c827ff4e53d0b8d8760f411573fa768cd3417e64fd0e20db052b72b3c",
+    "docs/sprint-18-baseline-compatibility-20261207.md": "bdef55d6e9f22046989273fb7b82b1ef977a80a1564d7d8aa85c844f045bde85",
+    "docs/sprint-18-baseline-display-erasure-20261207.md": "fa7775d773713b658f5294dd29fc9a77391faaf56937805028dc0cc491927d8a",
+    "docs/sprint-18-cohort-capacity-20261212.md": "bd85f4f291026391574593b20f7c3345f05cf6a51410c75809645789f51cc8b7",
+    "docs/sprint-18-curriculum-capacity-20261210.md": "2536f9d993a4282f49bb2af86cd6a3cf672ec95c9530481dae86657813c4238b",
+    "docs/sprint-18-curriculum-commit-20261207.md": "2399c44c44adb0ed1b766f54be7be97ebcca2e6d1e128526139f725e7aa01c4b",
+    "docs/sprint-18-curriculum-operator-ui-20261210.md": "91d544cc2c86e405359ef7c37a926917db47aee89e2d5310093c24cc6d9c88c5",
+    "docs/sprint-18-curriculum-preflight-20261207.md": "9bbd302bfd6e37f5ae74b9f22a462616cbe653c4bbd3dd5a2d02e97f4fbc9595",
+    "docs/sprint-18-curriculum-reversal-20261207.md": "c5caa8b9208e25a737cfdecb84288506c9ff6e8f147f5cb2b7a55a41b67052a0",
+    "docs/sprint-18-curriculum-transition-api-20261210.md": "e7596d6adee9ff7cc0aa9b86751fa8ab0150d4c6c5593c7f3391cae2831e7853",
+    "docs/sprint-18-empty-draft-hints-20261211.md": "ab50b6b0d8223df2c1d8e95594eb2139cba76890e68d223971f4f20fb13c33e5",
+    "docs/sprint-18-first-activation-20261212.md": "bedcafa00f809273b896bf0aac08e8e15b15ee0d590c19f08fd7cf38c6e3d1f5",
+    "docs/sprint-18-first-binding-20261211.md": "b61e868cc476b597e52a3fb06ba58675bca5bec576d4fcc5b32bba7da58e33fc",
+    "docs/sprint-18-learner-history-20261207.md": "b06f6184be9c9756c855cee7f887bd9a5e654443a3fd5238146b7b85833733c0",
+    "docs/sprint-18-programme-fence-20261211.md": "208dc1b3b6c551cf69cc8f04ace15b683942dea4f0c8edc7f8e524dcb6601d7d",
+    "docs/sprint-18-query-cost-20261211.md": "dfde155fb8c843550b60fbaf15a31267444f21232df9476e1f9bfb1ffc8c459d",
+    "docs/sprint-18-scoped-answers-20261211.md": "4a8487250b978efde227bdaf183bd99efad2ef4e93c4fad9bb6f8b51884267b0",
+    "docs/sprint-18-scoped-capacity-20261211.md": "e7539086dee72a6a1e3dbb821821e3686c0cb4c6c83502b6731dbffb338605ad",
+    "docs/sprint-18-scoped-help-20261211.md": "545d7a572fc86b07513903c0f02cf5324046fa868ce1d4ca319a21fe299e2828",
+    "docs/sprint-18-scoped-launch-20261211.md": "bf57ade44bdb861f05e13fa2c4c3ab4d1068d7fdc8c669b07cdeed371d084205",
+    "docs/sprint-18-scoped-resume-20261211.md": "34b8c9a94af5bd913ae29078b71cd2e0fa2d112c79e330adbf35006d2b91a09e",
+    "docs/sprint-18-scoped-serving-20261211.md": "5aeae9cf3235d92c4c52c4ecffea8549788fdea15f712969c6405b0a95558eb8",
+    "docs/sprint-18-scoped-transition-preview-20261210.md": "b64666200d50466983546c83fb32272932a861665cf6180d711f273a3eab2036",
+    "docs/sprint-18-start-20261207.md": "eeaa5d8888a528c8d7f34fae7b6f072ddb5c08a9584d9808c14fa83ff020d9ad",
+    "docs/sprint-18-unfinished-work-20261207.md": "2827baaa0204f7f9944991bd7cfde0067d4a156b041013200cbd1b2e2af4b19e"
+  },
+  "provider": {
+    "path": "docs/evidence/sprint-18-promotion-provider-20261212.json",
+    "rawSourceSha256": "4ce89b0e3c36d71d2cc375b08f703e28dcc073443a37aced7ec40a6ea18ecb46",
+    "sha256": "f1b6a944426071a22134421f7740b8dec1b43d48e5ab046d890c9c20ca793944"
+  },
+  "qualification": {
+    "acceptedCompatibilityDefinitionValidityOnly": true,
+    "controlledNativeBrowserPasses": 34,
+    "existingPracticeSessions": 2,
+    "failedPartialNotAdded": true,
+    "freshDiagnosticLaunchServeOnlyZeroAnswers": true,
+    "localChecks": 8,
+    "mappedLearnerPromotionJourneyClaimed": false,
+    "nativeStatuses": {
+      "200": 14
+    },
+    "nodeClientPasses": 38,
+    "notAnAllSetupSqlCallsTotal": true,
+    "oneWinner200Busy503Loser": true,
+    "originalClosedSessionsNativeBaselines": 4,
+    "pendingDocumentReservationOnly": 1,
+    "promotionTimePreservationSeparateFromLaterAuthorizedWrites": true,
+    "recordedTransitionResponses": 47,
+    "runtimeGroups": 9,
+    "sameReleaseStatusOnly": true,
+    "separateNativeResponses": 14,
+    "teacherTaskTextDraftPipelineOnly": 2,
+    "transitionStatuses": {
+      "200": 25,
+      "400": 6,
+      "401": 3,
+      "403": 4,
+      "409": 5,
+      "503": 4
+    },
+    "uploadedFiles": 0,
+    "wholeNpmAllBrowserOrHumanApprovalClaimed": false
+  },
+  "recordedAt": "2026-12-12T08:57:17.198413+00:00",
+  "schemaVersion": 1,
+  "sourceBoundary": {
+    "baseline410ProductFilesExact": 407,
+    "currentDriverSha256": "14df9971aa96bd0bf96e4f7bf62e4a5719c8265e0329bb559f9681c8a07b6fd2",
+    "declaredEdgeDelta": {
+      "supabase/functions/_shared/curriculum-transition-handler.mjs": {
+        "new": "5dad6c2386c858c9e89a5ace4afeda4f2a15b2dfb83dfcfb18f63dc147de5276",
+        "old": "3557b31fff0386e62080cf5f96189c7b9c387f46416c6ac272295b8cf86524c6"
+      }
+    },
+    "declaredExistingProductDeltas": {
+      "supabase/functions/_shared/curriculum-transition-handler.mjs": {
+        "new": "5dad6c2386c858c9e89a5ace4afeda4f2a15b2dfb83dfcfb18f63dc147de5276",
+        "old": "3557b31fff0386e62080cf5f96189c7b9c387f46416c6ac272295b8cf86524c6"
+      },
+      "web/curriculum-transition-model.mjs": {
+        "new": "562b6939ce7bb0d1fb19bec32fab482df73927a83e870c44f563e72addd7557b",
+        "old": "6d4b244e0a4f72bb4031360c180128396e3701cfa79c791582d3cbe2aa6aebf2"
+      },
+      "web/curriculum-transition.js": {
+        "new": "a6838dcba2ec67d4ca59b100540ab6de2fdfe0ea813dcd5a3626c33e899e538a",
+        "old": "d069de5cb63fd86768a6f2a47f2d6633f9a4520d39b62b7f314b3fbabbd293fe"
+      }
+    },
+    "edgeInputs": 197,
+    "existingGuards315Plus4": true,
+    "liveRuntimePrerequisites": 8,
+    "newSqlFunctions": 6,
+    "noOriginalSqlTableRoleTriggerOr78BindingEdits": true,
+    "prior110RunnerSourceDeltas": {
+      "supabase/functions/_shared/curriculum-transition-handler.mjs": {
+        "new": "5dad6c2386c858c9e89a5ace4afeda4f2a15b2dfb83dfcfb18f63dc147de5276",
+        "old": "3557b31fff0386e62080cf5f96189c7b9c387f46416c6ac272295b8cf86524c6"
+      },
+      "web/curriculum-transition-model.mjs": {
+        "new": "562b6939ce7bb0d1fb19bec32fab482df73927a83e870c44f563e72addd7557b",
+        "old": "6d4b244e0a4f72bb4031360c180128396e3701cfa79c791582d3cbe2aa6aebf2"
+      }
+    },
+    "privateBodyPatches": [
+      "private.guard_curriculum_transition_status()",
+      "private.ct_footprint_guard(text,text,jsonb,jsonb,text)",
+      "private.curriculum_transition_apply_state(jsonb)"
+    ],
+    "productFiles": 413,
+    "productManifest": {
+      "label": "evidence/final-product-source-manifest.json",
+      "sha256": "5105fb7a4a694452148c9899fd778fbf35c218f100c6b9921b10a167e45d5f0d"
+    },
+    "runnerInputs": 115,
+    "runnerStableDuringFinalRun": true,
+    "specifications": 17,
+    "threeNewProductFiles": {
+      "scripts/build-curriculum-promotion.py": "932bad5881752c7f183c01ca8d300c86533f8d2fa0014bac6434a926ba16680d",
+      "supabase/proposals/curriculum-transition/promotion.sql": "eb1be16fd25a24e0b558a8df5ba2e3452773f314146997e51265188f78613a2e",
+      "supabase/proposals/curriculum-transition/promotion.template.sql": "28885814c98f8709055531521926d992de48ab67e1c9bf4ffa1e953a63c75b2c"
+    },
+    "unchangedEdgeInputs": 196
+  },
+  "unpublished": true,
+  "verification": {
+    "clientSourceEquivalence": {
+      "label": "evidence/client-source-equivalence.json",
+      "sha256": "c28111100dedf4eb0c9c45665441f13f00bd308c9f60a1f88be3131ac43f5475"
+    },
+    "clientSourceOutputManifest": {
+      "label": "evidence/client-current-source-output-manifest.json",
+      "sha256": "8c2f67007e5f260eaa351ab5dae0b6373103a95bb9322101281ef2ea152a1367"
+    },
+    "independentPrepublicationReadback": {
+      "label": "evidence/independent-final-readback.json",
+      "sha256": "2de1c7806a84a3d2ac20950629b9d312f3c75b5bb7afa20b636bb8ba3f96bfa7"
+    },
+    "independentRuntimeReadback": {
+      "label": "review-final.json",
+      "sha256": "d7fac86f531877c3d472ccfe023f43a5cf40fbe08a19d340287fd8c32f78f5e9"
+    },
+    "independentSqlSourceOnly": {
+      "label": "evidence/independent-source-review.json",
+      "sha256": "0530018494d3728b92e476d3080ab185c8caf2113d5b1e94ac5e140a9a7dd432"
+    },
+    "rootTechnicalVisualOnly": {
+      "label": "client/root-visual-readback.json",
+      "sha256": "f58695fdba507a136c7572956800ff05082759758e875fcd78b417e6d996e3b8"
+    },
+    "staticHarnessCorrection": {
+      "label": "review-static-correction-1.json",
+      "sha256": "a3c4f0ccea2d37571ada0633cdaea34da5f1c6cdf43ff98fa4a0d31eaf62e955"
+    },
+    "staticSourceReview": {
+      "label": "review-static.json",
+      "sha256": "4bd76ff41acb284c6b24ae418c7fc9be38226666780c8ca52429423cbd2c6a77"
+    }
+  },
+  "verificationWorkflow": "Independent prepublication readbacks cover source/execution/prior artifacts and exclude new documents. Complete outputs are prepared/privacy-validated before any repo mutation. Root final document/hash/link review follows publication. Public bytes stay frozen afterwards."
+}

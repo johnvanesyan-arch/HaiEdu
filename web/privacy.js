@@ -4,6 +4,7 @@ import { signOutAccount, showSessionReadFailure, clearSessionReadFailure } from 
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 import { authErrorMessage } from "./auth-feedback.mjs";
+import {errorTextHy,ownErrorLabel} from './interface-errors.hy.mjs';
 import { AUTH_CHALLENGE } from "./auth-challenge-config.mjs";
 import { createAuthChallenge } from "./auth-challenge.mjs";
 
@@ -46,6 +47,15 @@ function setMessage(id, text, bad = false) {
   el.style.color = bad ? "#8a3342" : "#356246";
 }
 
+function privacyErrorText(error) {
+  if (error?.message === 'account_session_changed') return 'account_session_changed';
+  const labels = {
+    deletion_execution_started: 'Վերջնական ջնջումն արդեն սկսված է։ Այն հնարավոր չէ չեղարկել։',
+  };
+  return rateLimitMessage(error) ?? ownErrorLabel(labels,error?.code)
+    ?? ownErrorLabel(labels,error?.message) ?? errorTextHy.operationRetry;
+}
+
 async function withinAccount(action) {
   const epoch = accountEpoch, actor = accountActor;
   const changed = () => epoch !== accountEpoch || actor !== accountActor;
@@ -60,10 +70,26 @@ async function withinAccount(action) {
 }
 
 async function invoke(name, body = {}) {
-  const { data, error } = await withinAccount(() => invokeRateAware(supabase,name, { body }));
-  if (error) throw (rateLimitMessage(error) ? error : (new Error(data?.detail || data?.error || error.message)));
-  if (data?.error) throw (rateLimitMessage(data?.error) ? data?.error : (new Error(data.detail || data.error)));
-  return data;
+  return withinAccount(async () => {
+    const { data, error, response: resultResponse } = await invokeRateAware(supabase,name, { body });
+    if (error) {
+      if (rateLimitMessage(error)) throw error;
+      const response = error.context ?? resultResponse;
+      const payload = response instanceof Response ? await response.clone().json().catch(() => null) : null;
+      const problem = new Error(data?.detail || data?.error || error.message);
+      problem.code = payload?.error ?? data?.error ?? error.code;
+      problem.status = response?.status ?? error.status ?? 0;
+      problem.detail = payload?.detail ?? data?.detail ?? '';
+      throw problem;
+    }
+    if (data?.error) {
+      if (rateLimitMessage(data.error)) throw data.error;
+      const problem = new Error(data.detail || data.error);
+      problem.code = data.error; problem.status = resultResponse?.status ?? 200; problem.detail = data.detail ?? '';
+      throw problem;
+    }
+    return data;
+  });
 }
 
 function roleLabel(role) {
@@ -237,7 +263,7 @@ $("saveNameBtn").addEventListener("click", async () => {
     const result = await invoke("manage-my-privacy", { action: "update_display_name", displayName: $("displayNameInput").value });
     setMessage("nameMessage", "Անունը պահպանվեց։");
     if (state) state.account.displayName = result.profile.display_name;
-  } catch (err) { setMessage("nameMessage", (rateLimitMessage(err) ?? (err.message)), true); }
+  } catch (err) { setMessage("nameMessage", privacyErrorText(err), true); }
 });
 
 $("changeEmailForm").addEventListener("submit", async (event) => {
@@ -302,7 +328,7 @@ $("savePrivacyBtn").addEventListener("click", async () => {
     });
     if (state) state.preferences = { ...state.preferences, product_analytics_opt_in: preferences.productAnalytics, research_use_opt_in: preferences.researchUse };
     setMessage("privacyMessage", "Ընտրությունները պահպանվեցին։");
-  } catch (err) { setMessage("privacyMessage", (rateLimitMessage(err) ?? (err.message)), true); }
+  } catch (err) { setMessage("privacyMessage", privacyErrorText(err), true); }
 });
 
 $("requestDeletionBtn").addEventListener("click", async () => {
@@ -312,7 +338,7 @@ $("requestDeletionBtn").addEventListener("click", async () => {
     await invoke("manage-my-privacy", { action: "request_deletion" });
     setMessage("deletionMessage", "Ջնջման հարցումն ուղարկվեց։");
     await refresh();
-  } catch (err) { setMessage("deletionMessage", (rateLimitMessage(err) ?? (err.message)), true); }
+  } catch (err) { setMessage("deletionMessage", privacyErrorText(err), true); }
 });
 
 $("cancelDeletionBtn").addEventListener("click", async () => {
@@ -322,7 +348,7 @@ $("cancelDeletionBtn").addEventListener("click", async () => {
     await invoke("manage-my-privacy", { action: "cancel_deletion" });
     setMessage("deletionMessage", "Ջնջման հարցումը չեղարկվեց։");
     await refresh();
-  } catch (err) { setMessage("deletionMessage", (rateLimitMessage(err) ?? (err.message)), true); }
+  } catch (err) { setMessage("deletionMessage", privacyErrorText(err), true); }
 });
 
 $("signOutBtn").addEventListener("click", async () => {

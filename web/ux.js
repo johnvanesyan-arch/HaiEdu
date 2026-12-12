@@ -1,4 +1,5 @@
 import { showSignOutNotice } from './account-signout.mjs';
+import {uiText} from './interface-locale.mjs';
 function ensurePlatformFavicon() {
   if (typeof document === "undefined") return;
   if (document.querySelector('link[data-haiedu-platform-favicon="true"]')) return;
@@ -29,48 +30,7 @@ async function getUxSupabase() {
     .finally(() => { uxClientPromise = null; });
   return uxClientPromise;
 }
-const path = location.pathname.toLowerCase();
-const isStudentPage = /(?:^|\/)(?:index\.html|mastery\.html|join\.html)?$/.test(path) || path.endsWith("/");
 const terminalAuthMessageKey = "amp-terminal-auth-message";
-
-const terminology = [
-  [/Mastery check/gi, "Յուրացման ստուգում"],
-  [/mastery check/gi, "յուրացման ստուգում"],
-  [/mastery-ի/gi, "յուրացման մակարդակի"],
-  [/mastery-ն/gi, "յուրացման մակարդակը"],
-  [/mastery/gi, "յուրացման մակարդակ"],
-  [/Chapter I/g, "Գլուխ I"],
-  [/adaptive practice/gi, "հարմարեցվող վարժանք"],
-  [/remediation/gi, "ամրապնդող վարժանք"],
-  [/join code/gi, "միանալու կոդ"],
-];
-
-const friendlyErrors = new Map([
-  ["Invalid login credentials", "Էլ. հասցեն կամ գաղտնաբառը սխալ է։"],
-  ["Email not confirmed", "Էլ. հասցեն դեռ հաստատված չէ։"],
-  ["User already registered", "Այս էլ. հասցեով հաշիվ արդեն կա։"],
-  ["Failed to fetch", "Կապի խնդիր առաջացավ։ Ստուգեք ինտերնետը և կրկին փորձեք։"],
-  ["Edge Function returned a non-2xx status code", "Գործողությունը չհաջողվեց։ Ստուգեք տվյալները և կրկին փորձեք։"],
-]);
-
-function localizeText(text) {
-  let next = String(text ?? "");
-  for (const [from, to] of friendlyErrors) next = next.replaceAll(from, to);
-  if (isStudentPage) for (const [pattern, replacement] of terminology) next = next.replace(pattern, replacement);
-  return next;
-}
-
-function localizeNode(root = document.body) {
-  if (!root) return;
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while (walker.nextNode()) nodes.push(walker.currentNode);
-  for (const node of nodes) {
-    const original = node.nodeValue;
-    const next = localizeText(original);
-    if (next !== original) node.nodeValue = next;
-  }
-}
 
 function ensureSkipLink() {
   const main = document.querySelector("main");
@@ -81,7 +41,7 @@ function ensureSkipLink() {
   const link = document.createElement("a");
   link.className = "skip-link";
   link.href = `#${main.id}`;
-  link.textContent = "Անցնել հիմնական բովանդակությանը";
+  link.textContent = uiText('a11y.skipToContent');
   document.body.prepend(link);
 }
 
@@ -130,7 +90,7 @@ async function handleTerminalAuthFailure() {
     if (!result.error && result.data?.user) return false;
     error = result.error;
     if (!isTerminalAuthError(error)) {
-      announce("Մուտքի ստուգումը ժամանակավորապես անհասանելի է։ Ստուգեք կապը և թարմացրեք էջը։", true);
+      announce(uiText('ux.authCheckUnavailable'), true);
       return false;
     }
 
@@ -140,7 +100,7 @@ async function handleTerminalAuthFailure() {
     if (!current?.session || current.session.user?.id !== session.user?.id
       || current.session.access_token !== session.access_token) return false;
   } catch {
-    announce("Մուտքի ստուգումը ժամանակավորապես անհասանելի է։ Ստուգեք կապը և թարմացրեք էջը։", true);
+    announce(uiText('ux.authCheckUnavailable'), true);
     return false;
   }
 
@@ -152,13 +112,13 @@ async function handleTerminalAuthFailure() {
     if (result.error || !result.data || !Object.hasOwn(result.data, "session")) throw Error("session_unavailable");
     if (result.data.session) return false;
   } catch {
-    announce("Չհաջողվեց հաստատել՝ դուրս եք եկել հաշվից, թե ոչ։ Ստուգեք կապը և թարմացրեք էջը։", true);
+    announce(uiText('ux.signOutUnconfirmed'), true);
     return false;
   }
 
   sessionStorage.setItem(terminalAuthMessageKey, error.code === "user_not_found"
-    ? "Հաշիվը այլևս հասանելի չէ։ Մուտք գործեք այլ հաշվով։"
-    : "Մուտքի աշխատաշրջանն այլևս վավեր չէ։ Կրկին մուտք գործեք։");
+    ? uiText('ux.accountUnavailable')
+    : uiText('ux.sessionInvalid'));
   if (!location.pathname.endsWith("/index.html") && location.pathname !== "/") {
     location.replace("./index.html");
   } else {
@@ -222,7 +182,7 @@ function configureInput(input) {
     input.pattern = "[A-Za-z0-9]{8}";
     input.autocapitalize = "characters";
     input.spellcheck = false;
-    input.setAttribute("aria-label", "Դասարանին միանալու 8-նիշ կոդ");
+    input.setAttribute("aria-label", uiText('ux.joinCodeLabel'));
     if (!input.dataset.uxJoinBound) {
       input.dataset.uxJoinBound = "true";
       input.addEventListener("input", () => {
@@ -235,8 +195,8 @@ function configureInput(input) {
     input.required = true;
     input.inputMode = "decimal";
     input.autocomplete = "off";
-    input.placeholder = "Մուտքագրեք թիվը";
-    input.setAttribute("aria-label", "Թվային պատասխան");
+    input.placeholder = uiText('ux.numericPlaceholder');
+    input.setAttribute("aria-label", uiText('ux.numericLabel'));
     if (!input.dataset.uxNumericBound) {
       input.dataset.uxNumericBound = "true";
       input.addEventListener("input", () => {
@@ -248,8 +208,8 @@ function configureInput(input) {
   if (input.id === "unitAnswer") {
     input.required = true;
     input.autocomplete = "off";
-    input.placeholder = "Մուտքագրեք միավորը";
-    input.setAttribute("aria-label", "Չափման միավոր");
+    input.placeholder = uiText('ux.unitPlaceholder');
+    input.setAttribute("aria-label", uiText('ux.unitLabel'));
     if (!input.dataset.uxUnitBound) {
       input.dataset.uxUnitBound = "true";
       input.addEventListener("input", () => {
@@ -264,19 +224,19 @@ function configureInput(input) {
 function validateKnownInput(input) {
   clearFieldError(input);
   if (input.type === "email" && !input.validity.valid) {
-    setFieldError(input, "Մուտքագրեք վավեր էլ. հասցե։");
+    setFieldError(input, uiText('ux.emailInvalid'));
     return false;
   }
   if (input.type === "password" && input.value.length < 6) {
-    setFieldError(input, "Գաղտնաբառը պետք է ունենա առնվազն 6 նիշ։");
+    setFieldError(input, uiText('ux.passwordMinimum'));
     return false;
   }
   if (["joinCode", "joinClassCode"].includes(input.id) && !/^[A-Z0-9]{8}$/.test(input.value.trim().toUpperCase())) {
-    setFieldError(input, "Կոդը պետք է պարունակի ճիշտ 8 տառ կամ թիվ։");
+    setFieldError(input, uiText('ux.joinCodeInvalid'));
     return false;
   }
   if (input.id === "unitAnswer" && !input.value.trim()) {
-    setFieldError(input, "Մուտքագրեք չափման միավորը։");
+    setFieldError(input, uiText('ux.unitRequired'));
     return false;
   }
   return true;
@@ -316,7 +276,7 @@ function configureAnswerArea() {
   if (!area) return;
   if (area.querySelector('input[type="radio"]')) {
     area.setAttribute("role", "radiogroup");
-    area.setAttribute("aria-label", "Պատասխանի տարբերակներ");
+    area.setAttribute("aria-label", uiText('ux.answerOptionsLabel'));
   } else {
     area.removeAttribute("role");
     area.removeAttribute("aria-label");
@@ -384,7 +344,6 @@ function configurePage() {
   configureProgress();
   configureInteractiveRows();
   configureDrawer();
-  localizeNode(document.body);
 }
 
 function validateBeforeAction(event) {
@@ -414,11 +373,11 @@ document.addEventListener("invalid", (event) => {
   }
 }, true);
 
-window.addEventListener("offline", () => announce("Ինտերնետ կապը կորել է։ Պատասխանները մի ուղարկեք մինչև կապը վերականգնվի։", true));
-window.addEventListener("online", () => announce("Ինտերնետ կապը վերականգնվել է։"));
+window.addEventListener("offline", () => announce(uiText('ux.offline'), true));
+window.addEventListener("online", () => announce(uiText('ux.online')));
 window.addEventListener("unhandledrejection", (event) => {
   console.error("Unhandled promise rejection", event.reason);
-  announce("Տեխնիկական խնդիր առաջացավ։ Կրկին փորձեք կամ թարմացրեք էջը։", true);
+  announce(uiText('ux.technicalProblem'), true);
 });
 
 ensureSkipLink();

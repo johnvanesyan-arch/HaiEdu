@@ -1,0 +1,296 @@
+{
+  "attemptArchive": {
+    "attemptsThisTask": 1,
+    "failedAttemptsThisTask": 0,
+    "label": "evidence/complete-attempt-archive.json",
+    "priorFailuresPreserved": true,
+    "sha256": "15faeca7898d45c5cf90ac85df6e6444232f374cce6047b1b004417bff66dd27"
+  },
+  "baseCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "baselineSnapshot": {
+    "currentExact": 923,
+    "declaredDeltas": {
+      "README.md": {
+        "currentSha256": "bed9f255d111fdb20f829003c649cbe622cb8cc409037e9671f62b2091b17443",
+        "priorSha256": "5b804b5ad557d82786ba2e02acaef009a262fd14d9bbb8aaa0d46f2e0486337e"
+      },
+      "docs/api-contract.md": {
+        "currentSha256": "8ab171386d62d44d2cdef305be8c642a5367bbb0acaab336898ed10724dff04c",
+        "priorSha256": "f3a58b77f3e16bf91b3e83d4d32933b45013a57bc726f3ad3b3f05c8044a075a"
+      },
+      "docs/backend-deployment-plan.md": {
+        "currentSha256": "a4cdc9fae4ab37052ddc1874a77f6def06a95380e37843f8f1dfd0012177920d",
+        "priorSha256": "186842f3b8eea4922617fbac5c3e7f29ae4077f7c2ab8162ac88fab98ea68ece"
+      },
+      "docs/backlog.md": {
+        "currentSha256": "43981ee3016ef7c4a309182de676f85dc1353d2fb3c12bdfb204f0867c923bb5",
+        "priorSha256": "b8068135f92bab30056a9f038de28ced6784e101e3072c4476bd7aa82fff4645"
+      },
+      "docs/project-status.md": {
+        "currentSha256": "35aa0c148a0d4bec6a3ef0ccef6cc83971351314a38c877bff5675ff39ea12a3",
+        "priorSha256": "d87fccfd7cd2c2cfe988737c407aa4bc463ce1fcdbad8585808d25b8c3fbb7a1"
+      },
+      "docs/sprint-roadmap.md": {
+        "currentSha256": "7158b61cca349f26566ddd22827fca9fae9b754e2b875fe3f491dc46e2a03579",
+        "priorSha256": "0873e049efd6bfe0eb51d2d65adb26792756ddf51f41b8b981d4c97885352c5a"
+      },
+      "supabase/proposals/curriculum-transition/entries.sql": {
+        "currentSha256": "165b81e17ecdbb2579c2a49dfaea3af400caa11287b0b110c89e4ccf7d1be1bb",
+        "priorSha256": "0f6f28a8831f7a32df1a6a8326ccf77ca3a8cee84b5608a29cb4907c9fbe5e46"
+      },
+      "supabase/proposals/curriculum-transition/transition.sql": {
+        "currentSha256": "cada4984ec60aa96ddcdd005864b6fc0998421a0a94ebad689fb2edfb181e42c",
+        "priorSha256": "4ab2473c6b9251e4c41505ab5ec93640e754383cd93b3db587e2376e049cc3ba"
+      }
+    },
+    "label": "evidence/baseline-manifest.json",
+    "paths": 931,
+    "sha256": "1ebddb991f283e7d731f3ab89edb835a8f045205f814d4f261bdcd518899a4c3"
+  },
+  "branch": "codex/sprint-18-local-recovery-20261207",
+  "browserUnchanged": {
+    "assets": 141,
+    "buildId": "060b92803dbc768762bdee6a94544d15c8162dcf9ef7cd5e226699cb516ed117",
+    "compiledPages": 30,
+    "inputs": 260
+  },
+  "constraints": {
+    "githubActionsTriggered": false,
+    "hostedTargetTouched": false,
+    "humanReview": "deferred",
+    "operatingCapacityApproved": false,
+    "ownerUsabilityAcceptance": "not given",
+    "productionQa": "paused",
+    "productionTouched": false,
+    "pushCommitMergeDeploymentOrSettingsChange": false
+  },
+  "finalSourceDocumentSnapshot": {
+    "allCurrentAndArchivedBytesExact": true,
+    "label": "evidence/final-source-and-document-manifest.json",
+    "ledgerExcludedFromSelfHash": true,
+    "sha256": "5e72bcc0fc28c30e53824734845e35ca5e717b557816992517889790eebad8ae"
+  },
+  "kind": "ordinary-first-policy-binding-source-evidence-ledger",
+  "limits": [
+    "Creator-transaction waits do not identify unique-index/ON-CONFLICT or simultaneous first INSERT; pool FOR UPDATE may cause them before insertion.",
+    "Diagnostic commit and Practice rollback booleans have different applicability; rollback absence is not asserted for the committed creator.",
+    "Opt-in/forms, new media/shared-source candidates, nonnull recommendation, NULL flags and legacy/ambiguous new launches remain coarse. Existing audio resume projections may coordinate read-only.",
+    "No positive media journey, wider legacy/format, new 600-tier, classroom-scale concurrency, SLO, UI/SME/usability, hosted recovery, CI or rollout acceptance. Person/row/form/pool contention remains possible."
+  ],
+  "mandatoryCatalogue": {
+    "changedAnswerPrefixes": 7,
+    "currentEntryBindings": 78,
+    "newAlwaysLearnerGuards": 4,
+    "originalAlwaysGuards": 315,
+    "originalPublicEntries": 76,
+    "privateAttestationRls": true,
+    "privateAttestationRows": 0,
+    "protectedRelations": 105,
+    "runtimeTablePrivilegesAbsent": true
+  },
+  "mandatoryCatalogueInterpretation": "originalPublicEntries=76 and changedAnswerPrefixes=7 are inherited historical labels. Current bindings=78; this task changes no entry prefixes, guarded/business hashes, OID/ACL/default/settings or binding rows.",
+  "preservedHistoricalArtifacts": {
+    "docs/evidence/sprint-18-apply-fence-duration-ledger-20261210.json": "422fed7d7cb5eb533bae742e533317c7aa603094c1bb78d144036217e0efc5d3",
+    "docs/evidence/sprint-18-baseline-compatibility-20261207.json": "2f66afe40688ebb626f9082280a5eecf8be5f80ec9e7d2d9c86dff14fe9878fa",
+    "docs/evidence/sprint-18-baseline-display-20261207.json": "ef8ae73129f504b19562b426bc7d7a5738b3bb2b42240bc3b5f63dc894ad3042",
+    "docs/evidence/sprint-18-curriculum-capacity-ledger-20261210.json": "d75dcbb4baf0e25392a9a3014746f73fd8790a4d1793fb0e4de5e8c705b290fd",
+    "docs/evidence/sprint-18-curriculum-commit-ledger-20261207.json": "8fd8abc32a9ed2d7037a7ac6c0dbb3b9a7fecef8fcd01117ecbd79b5d161d682",
+    "docs/evidence/sprint-18-curriculum-commit-provider-20261207.json": "8c76f5ceb6008d68653b367daf66205668b712964697fd1671820d1c2df889fb",
+    "docs/evidence/sprint-18-curriculum-commit-provider-attempt-1-20261207.json": "d9b988fee86522ed22bfe6c4cba617a0a4a925acc8bdd079c2b9a50a8b157da4",
+    "docs/evidence/sprint-18-curriculum-commit-provider-attempt-2-20261207.json": "da8a4be3dd106e83ede05fa656437864e642087ee1db467e6b023af98bc72944",
+    "docs/evidence/sprint-18-curriculum-operator-build-equivalence-20261210.json": "8320be1fc523ae7b4d25ab093695d56b8b4ab2598ce2c2dde810262832d6e34e",
+    "docs/evidence/sprint-18-curriculum-operator-preload-equivalence-20261210.json": "c9bebb0c141f8705d961574148a4d12d681b8c92b628bcdbdce4d7bade19dc8a",
+    "docs/evidence/sprint-18-curriculum-operator-ui-ledger-20261210.json": "ab6e8aac2d7ddeccfac6164cc28417a34146617ba2c5adcf1018c04e31ce112c",
+    "docs/evidence/sprint-18-curriculum-preflight-ledger-20261207.json": "ca8615913407103a4e8682ec77dd4f76a1ee4616b0737c542c9e0745d8fa0a4f",
+    "docs/evidence/sprint-18-curriculum-preflight-offline-20261207.json": "ef4cd272e01b73b716a176f790956fa9c7c147a4eabcb4d73ac46a54525c20f0",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-20261207.json": "b2c6424a4627920b469ad2935b4f09eabfb585d99da371215d7267a748185067",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-1-20261207.json": "d918d68f54073e8efa6701564fbf111a81eb044f670d979c4125f8a81fec4672",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-2-20261207.json": "9e8336549b6abf190814395caa613494909b81746ae98f76dee04a3fc4662bae",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-3-20261207.json": "7055a26d40544174cbbf9960c6e03d24e96a62a280c7a4f27272f7b0f131316e",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-4-20261207.json": "92437abf6e7429c498c0ce699825f7d4f538c86e16d2c1644fa96c840bffa2c4",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-5-20261207.json": "5c418489659fba53841f9a3cc1d78f51ad0fbc16d75d5c2f7dda81b63dbced88",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-6-20261207.json": "b424cd940e2ff8ffe94128b017a3f2ab1cab3bf3940e371d56ada83cf225496e",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-7-20261207.json": "8343f63ecf3e80340fa20d870fd4f8f5f9a78cb073e167c799182f7275991949",
+    "docs/evidence/sprint-18-curriculum-preflight-report-20261207.json": "228d4a4396ecc751b7387b4843be1d04a3583406af060646affdbc28135466d0",
+    "docs/evidence/sprint-18-curriculum-preflight-report-20261207.md": "93a228323adec215b857f89b6b9d2715c325d7c36bc7015ba74aabff0a6d322c",
+    "docs/evidence/sprint-18-curriculum-preflight-snapshot-20261207.json": "93680e947fdb15c144846a2279eea7ab16825551ed246ca4e89fa01e2a7719b8",
+    "docs/evidence/sprint-18-curriculum-reversal-20261207.json": "ded3335f0e9f3bab8bcb47bd17dd6d00c35b2f0d482fc22e6ade1ca77f206db6",
+    "docs/evidence/sprint-18-curriculum-transition-api-ledger-20261210.json": "4e7413e4b24ede06554bdd976274e2da1713ac399b90193cd40f799841308471",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210-attempt-1.json": "4187c494a3a0968099a78d2ab2a6c047edb5afeee6452715f45ec2cc41b61ca2",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210-attempt-2.json": "ea64a87851bd84a118ed55b807b2f0eb2bbc9d3ecf40fa1de189de3fabd4ee17",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210-attempt-3.json": "faca46cbaeab279ad95a7b692db6fd1e41a86cb4471aca2d9a372ebe983feb6d",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210-attempt-4.json": "93a47e32006a327d73c1f63db2736300731907ccb37fa167c745c979b59bc730",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210.json": "02ac43c2ccd7cb8d3c179736a411f2997859a7caa7f50da253aa4e5eb8d94369",
+    "docs/evidence/sprint-18-curriculum-transition-apply-baseline-20261210.json": "1ebbd83a820c385e141678898049534e7ff98b6ecad0b0601bc555fc96da0250",
+    "docs/evidence/sprint-18-curriculum-transition-apply-elevated-20261210.json": "1848bb4391faa6fa70c421f4bbcfb186c39edb9386e13c1da58a6a38040beb77",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-baseline-20261210.json": "3ef535eb7931e55dc39453c7438d14afa28dc8f5f58a35849f17ba7a40ad4e4b",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-elevated-20261210.json": "3297b3c1610bc2a1fb828728c7b4655e208b0a11a14a5261eabc8b0fe3dea312",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-moderate-20261210-attempt-1.json": "34ad9f4382f181d6dc9b3bcc245431e4aff404445b4b9cdf95b8ecf16241a71f",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-moderate-20261210.json": "eb65ef5b1f5967a1f5418418222f7ca5a0e4c8065ace20e6f4da2d294b6e8a37",
+    "docs/evidence/sprint-18-curriculum-transition-preview-baseline-20261210.json": "ffcbc382187942df9622f269865687a2df0a4fefe9b68745ee44167d2183afdb",
+    "docs/evidence/sprint-18-curriculum-transition-preview-elevated-20261210.json": "1bad3ac9e3f0501adfddea51f16e90ebafd77710fccf64ccc42396dea2f3b416",
+    "docs/evidence/sprint-18-curriculum-transition-preview-optimized-baseline-20261210.json": "68b5137b5f5ffd4853e1aa5620f66e81d84815a6a0ecf77441fb45bfe94ba572",
+    "docs/evidence/sprint-18-curriculum-transition-preview-optimized-elevated-20261210.json": "f4d2d6c8f24a38545cdb17b3da067a59889aad30aed7f970fdbd30f52de0e654",
+    "docs/evidence/sprint-18-curriculum-transition-ui-provider-20261210.json": "c41b11a334c47f64c4ffd55f42d64ea3b39ea591be3a4bd924e5afd526c2ff60",
+    "docs/evidence/sprint-18-erasure-file-checkpoint-20261207.json": "2300fceee000b8c3aafe79c6c4f645666856f66c87a91a267998444d808b13fe",
+    "docs/evidence/sprint-18-learner-history-provider-20261207.json": "646a1a0769da510c7b8bed570179b9e52ad3bc6e47a958f26dfa922389e5325c",
+    "docs/evidence/sprint-18-learner-history-ui-20261207.json": "b04a873e34831c4b727c0b7138d06a82b195be0afce567efc3aefaaab90cac53",
+    "docs/evidence/sprint-18-local-recovery-20261207.json": "4359946856554fe9945716236ebaaf2bb1eec9c67d526d12c930f57a6c15d842",
+    "docs/evidence/sprint-18-prepared-erasure-20261207.json": "428c4804a00924d8044703206e102ecd9924b130099c6bf8467f375d225dc865",
+    "docs/evidence/sprint-18-programme-fence-ledger-20261211.json": "aebfe3dc1de15ab66ba3058397c710cf39a21f6ab50bf1350b268f4450c80e04",
+    "docs/evidence/sprint-18-programme-fence-provider-20261211.json": "982aaac5239dd1a2cfb8ce4ec0521a2c676885bc4e56abaeef1b86f464e14bb3",
+    "docs/evidence/sprint-18-scoped-answers-ledger-20261211.json": "96f55b0c8062f3a3555e774ff5dbf157e46c94145471e0427256d8d7ed45c85c",
+    "docs/evidence/sprint-18-scoped-answers-provider-20261211.json": "de50932b48b3c95f0c16d77572cc865ccd030b9794b6abaeb0eade1d68f74976",
+    "docs/evidence/sprint-18-scoped-launch-ledger-20261211.json": "5a01896fc3fedcc1dfb48cc4c1a014ba9d29d80f77b012b6a9428f53441b7eb7",
+    "docs/evidence/sprint-18-scoped-launch-provider-20261211.json": "34be2ad3bd13549b87b3ab57429929be5e7a03fdb7e452742326bc3449b24053",
+    "docs/evidence/sprint-18-scoped-resume-ledger-20261211.json": "da1d766c2ff86548e792688ec6aa376a6bd4adddef8647d8655f4f226919bf74",
+    "docs/evidence/sprint-18-scoped-resume-provider-20261211.json": "345406a26304f74eb70b3404fc5176cc911391ea5fb691a7239a94a870131d86",
+    "docs/evidence/sprint-18-scoped-serving-ledger-20261211.json": "5a0fb7a78fa338d80efb9f6186bacf84ac2d2477f0bac29659aa0d0961e7dc72",
+    "docs/evidence/sprint-18-scoped-serving-provider-20261211.json": "055f58e341b01ddb9f19d7f042816591e843037993734e6bf48339d3dccea30a",
+    "docs/evidence/sprint-18-scoped-transition-preview-ledger-20261210.json": "8e33217e19704773f41983ccf143ebc9b920ba17d6d51fbbe7a124c8b5e7e866",
+    "docs/evidence/sprint-18-unfinished-work-provider-20261207.json": "a976c8a9e5910def19d5dea28a371faaa56ecb9c48d50073ed683acf10b85b0e",
+    "docs/evidence/sprint-18-unfinished-work-provider-attempt-1-20261207.json": "16e6a487140445f8a1324a7c99ff2afcc55cb24e1a634690d1b2a9154a960d60",
+    "docs/evidence/sprint-18-unfinished-work-provider-attempt-2-20261207.json": "b1e1cc62d0b358d48fffcb5fa1c0abd208fd3fccc62f1fa0e88fbb9683614556",
+    "docs/evidence/sprint-18-unfinished-work-provider-attempt-3-20261207.json": "c35f02003f99e6d212700151df81ddbbdd4bce01c471fe2b9967d0d834027c6a",
+    "docs/evidence/sprint-18-unfinished-work-ui-20261207.json": "3afba657e036b2bfb1a3f4b632d32d77fcb040b2fd95eacf6aef7b03c57d532f",
+    "docs/sprint-18-apply-fence-duration-20261210.md": "a1d3053c827ff4e53d0b8d8760f411573fa768cd3417e64fd0e20db052b72b3c",
+    "docs/sprint-18-baseline-compatibility-20261207.md": "bdef55d6e9f22046989273fb7b82b1ef977a80a1564d7d8aa85c844f045bde85",
+    "docs/sprint-18-baseline-display-erasure-20261207.md": "fa7775d773713b658f5294dd29fc9a77391faaf56937805028dc0cc491927d8a",
+    "docs/sprint-18-curriculum-capacity-20261210.md": "2536f9d993a4282f49bb2af86cd6a3cf672ec95c9530481dae86657813c4238b",
+    "docs/sprint-18-curriculum-commit-20261207.md": "2399c44c44adb0ed1b766f54be7be97ebcca2e6d1e128526139f725e7aa01c4b",
+    "docs/sprint-18-curriculum-operator-ui-20261210.md": "91d544cc2c86e405359ef7c37a926917db47aee89e2d5310093c24cc6d9c88c5",
+    "docs/sprint-18-curriculum-preflight-20261207.md": "9bbd302bfd6e37f5ae74b9f22a462616cbe653c4bbd3dd5a2d02e97f4fbc9595",
+    "docs/sprint-18-curriculum-reversal-20261207.md": "c5caa8b9208e25a737cfdecb84288506c9ff6e8f147f5cb2b7a55a41b67052a0",
+    "docs/sprint-18-curriculum-transition-api-20261210.md": "e7596d6adee9ff7cc0aa9b86751fa8ab0150d4c6c5593c7f3391cae2831e7853",
+    "docs/sprint-18-learner-history-20261207.md": "b06f6184be9c9756c855cee7f887bd9a5e654443a3fd5238146b7b85833733c0",
+    "docs/sprint-18-programme-fence-20261211.md": "208dc1b3b6c551cf69cc8f04ace15b683942dea4f0c8edc7f8e524dcb6601d7d",
+    "docs/sprint-18-scoped-answers-20261211.md": "4a8487250b978efde227bdaf183bd99efad2ef4e93c4fad9bb6f8b51884267b0",
+    "docs/sprint-18-scoped-launch-20261211.md": "bf57ade44bdb861f05e13fa2c4c3ab4d1068d7fdc8c669b07cdeed371d084205",
+    "docs/sprint-18-scoped-resume-20261211.md": "34b8c9a94af5bd913ae29078b71cd2e0fa2d112c79e330adbf35006d2b91a09e",
+    "docs/sprint-18-scoped-serving-20261211.md": "5aeae9cf3235d92c4c52c4ecffea8549788fdea15f712969c6405b0a95558eb8",
+    "docs/sprint-18-scoped-transition-preview-20261210.md": "b64666200d50466983546c83fb32272932a861665cf6180d711f273a3eab2036",
+    "docs/sprint-18-start-20261207.md": "eeaa5d8888a528c8d7f34fae7b6f072ddb5c08a9584d9808c14fa83ff020d9ad",
+    "docs/sprint-18-unfinished-work-20261207.md": "2827baaa0204f7f9944991bd7cfde0067d4a156b041013200cbd1b2e2af4b19e"
+  },
+  "productSourceBoundary": {
+    "currentFiles": 401,
+    "currentFingerprintSha256": "80c52e2f981306f194076153c3a06672644e7ec959ba65997be81067efb81c03",
+    "existingChanged": {
+      "supabase/proposals/curriculum-transition/entries.sql": {
+        "currentSha256": "165b81e17ecdbb2579c2a49dfaea3af400caa11287b0b110c89e4ccf7d1be1bb",
+        "priorSha256": "0f6f28a8831f7a32df1a6a8326ccf77ca3a8cee84b5608a29cb4907c9fbe5e46"
+      },
+      "supabase/proposals/curriculum-transition/transition.sql": {
+        "currentSha256": "cada4984ec60aa96ddcdd005864b6fc0998421a0a94ebad689fb2edfb181e42c",
+        "priorSha256": "4ab2473c6b9251e4c41505ab5ec93640e754383cd93b3db587e2376e049cc3ba"
+      }
+    },
+    "existingExact": 399,
+    "manifestLabel": "evidence/final-product-source-map.json",
+    "manifestSha256": "94a5fa39bc9eeeb3971bbe11d1b00c46a100efbdad7715191900b6b2ab3a2321",
+    "newFiles": {},
+    "priorFiles": 401,
+    "priorFingerprintSha256": "bf989b1aac29a307803d8abef55d193699bf8e7f1a9ccaf3fb7e988c8ffc5e3c",
+    "removedFiles": []
+  },
+  "provider": {
+    "rawSourceSha256": "10eae4d0f3c80941b0de659b2072d9a756bf7cfe428af301f2a713a7c1432560",
+    "sanitizedReceipt": "docs/evidence/sprint-18-first-binding-provider-20261211.json",
+    "sanitizedReceiptSha256": "113b187c2c175e78ca1698a1913dc21bfa41132eb4bbae2a2caef46917339e2b"
+  },
+  "qualification": {
+    "bothBLearnersCheckedInFirstTwoPairs": true,
+    "boundCaseMatrixCases": 14,
+    "failedAttemptsThisTask": 0,
+    "forwardReversePairs": 4,
+    "groups": 6,
+    "initiallyUnboundModes": 4,
+    "laterPairsCheckTargetB2AndOriginalA": true,
+    "pairwiseHistoryDigestsExact": true,
+    "passed": true,
+    "qualificationComplete": true,
+    "readonlyModesBeforeAndAfter": 4,
+    "sealedOwnTransactionFirewall": true,
+    "separateLateFaults": 2,
+    "separateUnboundEarlyEntryProtectedDml": 0,
+    "separateUnboundOptinSqlRefusals": 2,
+    "separateUnboundProgrammeAndPersonProbes": 2,
+    "transactionSchedules": [
+      "Diagnostic SQL creator COMMIT; signed-in Edge follower reuses committed binding",
+      "Practice SQL creator ROLLBACK; signed-in Edge follower creates fresh binding",
+      "Mastery Check first Edge creator",
+      "Chapter Review first Edge creator"
+    ]
+  },
+  "qualifiedSourceBindings": {
+    "allCurrentAndExecutedBytesExact": true,
+    "edgeInputs": 197,
+    "edgeManifestSha256": "048065edc238e0db53fac44192c075f6cd105435bad8a265f9372da40b0b1402",
+    "fullSourceMapsInSanitizedProvider": true,
+    "repositoryRunnerInputs": 85,
+    "sourceManifestLabel": "evidence/running-full-source-manifest.json",
+    "sourceManifestSha256": "620a1e73e95dd40a2027dd1a85a55576c96fe997f529c0fa0c75a521b0783741"
+  },
+  "recordedAt": "2026-12-11T14:01:58.433752+00:00",
+  "schemaVersion": 1,
+  "scope": "Ordinary first policy binding; one complete six-group run, with no prior prebound/answer counts added.",
+  "sourceAudit": {
+    "all52DeclarationsExact": true,
+    "all78EntrySpecificationsGuardedAndBusinessHashesExact": true,
+    "builtStageSha256": "8d0e0f47ca08d616a0141f4c8108aea02b897ecf7f85fd90315b6101fb618856",
+    "changedPrivateBodies": [
+      "private.ct_launch_binding_entry",
+      "private.ct_new_launch_entry"
+    ],
+    "components": 10,
+    "declaredDeltaAuditSha256": "2f3781f8cb51ef2770b5e8e139f063be8eaf8c6a3fe46ce326c0e8a4bf609fbf",
+    "ownershipMetadataRowsUnchanged": 72,
+    "plBodies": 48,
+    "prefixChanges": 0,
+    "schemaAclCoordinationAndBindingRowsExact": true,
+    "statements": 102,
+    "staticAuditSha256": "d1b98ad6c07583beda31bb082c48a758c004e883b2b3a8aa8384f71d45cede83",
+    "staticDefinitions": 52,
+    "unchangedDefinitions": 50
+  },
+  "sourceReuse": {
+    "all197PriorEdgeInputsExact": true,
+    "controlInterpretation": "Two actual baseline Diagnostic controls precede the old4ab upgrade. Four later mode controls restore only the two old private helpers inside rollback. Ordinary progression outside APPLY is prerequisite work, not repeated answer/format qualification.",
+    "declaredSqlChanges": {
+      "supabase/proposals/curriculum-transition/entries.sql": {
+        "currentSha256": "165b81e17ecdbb2579c2a49dfaea3af400caa11287b0b110c89e4ccf7d1be1bb",
+        "priorSha256": "0f6f28a8831f7a32df1a6a8326ccf77ca3a8cee84b5608a29cb4907c9fbe5e46"
+      },
+      "supabase/proposals/curriculum-transition/transition.sql": {
+        "currentSha256": "cada4984ec60aa96ddcdd005864b6fc0998421a0a94ebad689fb2edfb181e42c",
+        "priorSha256": "4ab2473c6b9251e4c41505ab5ec93640e754383cd93b3db587e2376e049cc3ba"
+      }
+    },
+    "newRunnerInputs": 3,
+    "prior82InputsExact": 80,
+    "priorEvidenceLimits": "Unchanged source-equivalent protection, prebound launch/read/answer/serving and media-refusal evidence keeps its previous scope. No fresh answer/format or whole-suite claim.",
+    "priorLaunchLedger": {
+      "path": "docs/evidence/sprint-18-scoped-launch-ledger-20261211.json",
+      "sha256": "5a01896fc3fedcc1dfb48cc4c1a014ba9d29d80f77b012b6a9428f53441b7eb7"
+    },
+    "priorLaunchProvider": {
+      "path": "docs/evidence/sprint-18-scoped-launch-provider-20261211.json",
+      "sha256": "34be2ad3bd13549b87b3ab57429929be5e7a03fdb7e452742326bc3449b24053"
+    },
+    "supersededNotReused": [
+      "firstBindingGlobal missing-binding refusal"
+    ],
+    "waitInterpretation": "Observed creator-transaction waits may occur at pool FOR UPDATE validation before INSERT; no unique-index/ON-CONFLICT or simultaneous-first-INSERT claim. rolledBackCreatorIdsAndGenerationAbsent=false is expected for the committed Diagnostic creator; it is asserted for the Practice rollback schedule."
+  },
+  "unpublished": true,
+  "verification": {
+    "independentFinalReadback": {
+      "label": "evidence/independent-final-readback.json",
+      "sha256": "eb7bad72d3e1d9b7ff4095ae27d49974547135b20310387351460b08a6727ef2"
+    },
+    "oldReceiptReplayExact": true,
+    "ownedCleanupVerified": true,
+    "rootObservedLocalStaticChecks": "Generator --check passed 102 statements/48 PL bodies; trigger checker passed 20 fixture workflows/12 graph lines. Local only, no Actions dispatch.",
+    "runnerAndCandidateUnchangedDuringExecution": true
+  }
+}

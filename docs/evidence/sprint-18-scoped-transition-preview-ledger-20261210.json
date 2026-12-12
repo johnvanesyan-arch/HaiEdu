@@ -1,0 +1,1976 @@
+{
+  "authorization": "Owner authorized local reduction of transition locking/unrelated invalidation with preserved learner history. Production QA stays paused; hosted CI is not triggered.",
+  "baseCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "baselineSnapshot": {
+    "allArchivedContentsVerified": true,
+    "currentExact": 623,
+    "declaredDeltas": {
+      "README.md": {
+        "beforeSha256": "79bba95c076191f9f0986cf8e29738934ef2e6d495cd8817f5caf5523bbdc100",
+        "currentSha256": "b59fd48c965bd0ec33063a9dabf241f4c9fa0881349d7e094fe0b853fce850a8",
+        "reason": "Newest local scoped-preview checkpoint; historical report/receipts unchanged."
+      },
+      "docs/api-contract.md": {
+        "beforeSha256": "0a1e5453498b20570696adad875c1143ee86e959f3f15d03cf8ff332ed533c5b",
+        "currentSha256": "ffeb8aa75eac9e17bfde85348f630c19336a6b8db69dd0c0d4c6547cf238ebad",
+        "reason": "Newest local scoped-preview checkpoint; historical report/receipts unchanged."
+      },
+      "docs/backend-deployment-plan.md": {
+        "beforeSha256": "804fac1f7c0bba235c060de3a2a1e69147081787431a05a784eb5ec95d11e5c9",
+        "currentSha256": "858a947f18d26f79a0505ea0456e9f4abf26364b901a99e4863dd1d098fe7cbf",
+        "reason": "Newest local scoped-preview checkpoint; historical report/receipts unchanged."
+      },
+      "docs/backlog.md": {
+        "beforeSha256": "c1fcca507a02a7f845269c0fc1ebd32a6b4b5249623616944af23cd0372efdb5",
+        "currentSha256": "c56def124b811816380047e00b938c8c20be6921ba2aabb4868ed214d71cc566",
+        "reason": "Newest local scoped-preview checkpoint; historical report/receipts unchanged."
+      },
+      "docs/project-status.md": {
+        "beforeSha256": "ba26fa052ffe0cf5b04328c263270e5a5ab9d0d5f148522ea893e1451d018bec",
+        "currentSha256": "c9123ae1b8fec1dc3e3a268af96f272d156aefe393a9db519113d9141783ca8e",
+        "reason": "Newest local scoped-preview checkpoint; historical report/receipts unchanged."
+      },
+      "docs/sprint-roadmap.md": {
+        "beforeSha256": "7929952d062b870f068029cd45ed918bb8636e10ff72e0a14593112b71e78aab",
+        "currentSha256": "b322da4ba61624448c5c73ae6a092ba5f858a531a51af2c47f60a356171e98a5",
+        "reason": "Newest local scoped-preview checkpoint; historical report/receipts unchanged."
+      },
+      "scripts/build-curriculum-transition.py": {
+        "beforeSha256": "02ceb49ee7a88d73bdf6dc3338c958b2fefc03d70e98d4171bca4ac1a0e2cc4a",
+        "currentSha256": "bd2a608856f26c08a6a6a636fae207100c0cce2b374ccefbfa33a1d714331dab",
+        "reason": "Include the new pure scoped-preview component and candidate checks."
+      },
+      "supabase/proposals/curriculum-transition/observe.sql": {
+        "beforeSha256": "27a422e5a996be1e4890d302d6244639616c42b07e58b6d36b0f5ac40d6af849",
+        "currentSha256": "971925c029bd46358a059a1037964ba0905d11abce0b210cd1b4edbef1932c52",
+        "reason": "Cache repeated context membership while retaining observed decision content; fresh qualification required."
+      },
+      "supabase/proposals/curriculum-transition/transition.sql": {
+        "beforeSha256": "cd388a6b1b5ff4e501f4235733cef6819f8f681ca14cd0aee09c4d39d5519b94",
+        "currentSha256": "f49ebc78b8b1e5fc369ce0eb515c9713548376782d6fcb867cc2610270d93bd1",
+        "reason": "Generated optimized candidate; exact source-component parse equivalence checked."
+      },
+      "supabase/proposals/curriculum-transition/transition.template.sql": {
+        "beforeSha256": "307b195346182eb912669b85a4c0a2bc3898a20cd956ad0a592245fb41c385db",
+        "currentSha256": "c4fd587e9fe22c2d0cbf91dcf89b437ff330085b2311ef73de80f03a5f2be45e",
+        "reason": "Optimistic read-only preview, complete observation/facts checksum and commit-fenced CAS; new private read-only actor assertion."
+      }
+    },
+    "manifestLabel": "evidence/baseline-manifest.json",
+    "paths": 633,
+    "sha256": "94f7b50c54e006df504cc7ed549ea22cf5064e4102e10e807422cb0b03ff9db3",
+    "uniqueContentBlobs": 619
+  },
+  "branch": "codex/sprint-18-local-recovery-20261207",
+  "browserUnchanged": {
+    "buildId": "060b92803dbc768762bdee6a94544d15c8162dcf9ef7cd5e226699cb516ed117",
+    "immutableAssetsExact": 141,
+    "inputsExact": 260,
+    "newBrowserChecksRun": false,
+    "pages": 30
+  },
+  "checks": [
+    {
+      "argv": [
+        "python",
+        "scripts/build-curriculum-transition.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-10T15:28:27.499359+00:00",
+      "logLabel": "checks/candidate-check.log",
+      "name": "candidate-check",
+      "sha256": "98aee31c5c76c1f95caf21aaf395f402bae307c21057cefcae36035301309eb3",
+      "startedAt": "2026-12-10T15:28:27.420494+00:00"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "py_compile",
+        "scripts/build-curriculum-transition.py",
+        "tests/curriculum-transition-preview-integration.py"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-10T15:28:27.542939+00:00",
+      "logLabel": "checks/python-syntax.log",
+      "name": "python-syntax",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "startedAt": "2026-12-10T15:28:27.499403+00:00"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-10T15:28:27.569092+00:00",
+      "logLabel": "checks/diff-check.log",
+      "name": "diff-check",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "startedAt": "2026-12-10T15:28:27.542975+00:00"
+    },
+    {
+      "argv": [
+        "python",
+        "scripts/build-curriculum-transition.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-10T16:05:27.653828+00:00",
+      "logLabel": "checks/final/candidate-check.log",
+      "name": "candidate-check",
+      "sha256": "98aee31c5c76c1f95caf21aaf395f402bae307c21057cefcae36035301309eb3",
+      "startedAt": "2026-12-10T16:05:27.550910+00:00"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "py_compile",
+        "scripts/build-curriculum-transition.py",
+        "tests/curriculum-transition-preview-integration.py"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-10T16:05:27.712124+00:00",
+      "logLabel": "checks/final/python-syntax.log",
+      "name": "python-syntax",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "startedAt": "2026-12-10T16:05:27.653905+00:00"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-10T16:05:27.775405+00:00",
+      "logLabel": "checks/final/diff-check.log",
+      "name": "diff-check",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "startedAt": "2026-12-10T16:05:27.712186+00:00"
+    }
+  ],
+  "controlledProfile": {
+    "combinedMeasurements": {
+      "observe": [
+        {
+          "actualRootRows": 1,
+          "clientWallMs": 55.633,
+          "estimatedRootRows": 1,
+          "executionMs": 53.886,
+          "jit": null,
+          "planningMs": 0.013,
+          "rootNode": "CTE Scan",
+          "tempReadBlocks": 0,
+          "tempWrittenBlocks": 0,
+          "totalEstimatedCost": 0.29
+        },
+        {
+          "actualRootRows": 1,
+          "clientWallMs": 56.281,
+          "estimatedRootRows": 1,
+          "executionMs": 52.542,
+          "jit": null,
+          "planningMs": 0.015,
+          "rootNode": "CTE Scan",
+          "tempReadBlocks": 0,
+          "tempWrittenBlocks": 0,
+          "totalEstimatedCost": 0.29
+        },
+        {
+          "actualRootRows": 1,
+          "clientWallMs": 53.956,
+          "estimatedRootRows": 1,
+          "executionMs": 52.276,
+          "jit": null,
+          "planningMs": 0.015,
+          "rootNode": "CTE Scan",
+          "tempReadBlocks": 0,
+          "tempWrittenBlocks": 0,
+          "totalEstimatedCost": 0.29
+        }
+      ],
+      "preview_state": [
+        {
+          "actualRootRows": 1,
+          "clientWallMs": 66.676,
+          "estimatedRootRows": 1,
+          "executionMs": 64.898,
+          "jit": null,
+          "planningMs": 0.014,
+          "rootNode": "CTE Scan",
+          "tempReadBlocks": 0,
+          "tempWrittenBlocks": 0,
+          "totalEstimatedCost": 0.28
+        },
+        {
+          "actualRootRows": 1,
+          "clientWallMs": 68.513,
+          "estimatedRootRows": 1,
+          "executionMs": 66.863,
+          "jit": null,
+          "planningMs": 0.014,
+          "rootNode": "CTE Scan",
+          "tempReadBlocks": 0,
+          "tempWrittenBlocks": 0,
+          "totalEstimatedCost": 0.28
+        },
+        {
+          "actualRootRows": 1,
+          "clientWallMs": 67.452,
+          "estimatedRootRows": 1,
+          "executionMs": 65.703,
+          "jit": null,
+          "planningMs": 0.015,
+          "rootNode": "CTE Scan",
+          "tempReadBlocks": 0,
+          "tempWrittenBlocks": 0,
+          "totalEstimatedCost": 0.28
+        }
+      ]
+    },
+    "commands": [
+      {
+        "action": "context_query",
+        "candidateSha256": "4749d153ccc057fa359f559fce9f452bd5c2040ad6f9df375ae0ccfdbdc8c695",
+        "id": "context-inline",
+        "passed": true,
+        "sameClosureIds": true
+      },
+      {
+        "action": "function_variant",
+        "candidateSha256": "39d8a76e7f34435d452f7c9ee65214b098efe2d88798f69e995ac833683d080f",
+        "httpControlMs": 6790.903,
+        "id": "state-inline",
+        "passed": true,
+        "sameHttpToken": true,
+        "sameObservation": true,
+        "samePreviewToken": true
+      },
+      {
+        "action": "context_query",
+        "candidateSha256": "19bd438dd846f797a6d07c7e2e0f51d2e2cdf2b06b605e8d3d505a6b0a22edd1",
+        "id": "context-orphan-once",
+        "passed": true,
+        "sameClosureIds": true
+      },
+      {
+        "action": "function_variant",
+        "candidateSha256": "a11943a86921e9a1fb244fc18d6b990cce4fe2f64556362a6effc6d956fc35fe",
+        "httpControlMs": 3419.377,
+        "id": "state-orphan-once",
+        "passed": true,
+        "sameHttpToken": true,
+        "sameObservation": true,
+        "samePreviewToken": true
+      },
+      {
+        "action": "function_variant",
+        "candidateSha256": "729388409a889624af71b53e774031ca92047be33c260f86bdd074755a226e61",
+        "httpControlMs": 4158.887,
+        "id": "observe-cached",
+        "passed": true,
+        "sameHttpToken": true,
+        "sameObservation": true,
+        "samePreviewToken": true
+      },
+      {
+        "action": "function_variant",
+        "candidateSha256": "32e637e46a97a9e3ba172ba423fcbfc7fd5e9b0fc6bc6e4c323cd6005be9a1a8",
+        "httpControlMs": 907.506,
+        "id": "combined-orphan-cached",
+        "passed": true,
+        "sameHttpToken": true,
+        "sameObservation": true,
+        "samePreviewToken": true
+      }
+    ],
+    "definitionsCatalogueAuthAndOwnedCleanupRestored": true,
+    "disposition": "Successful diagnostics/equivalence/cleanup only; fixture-prefix ProfileComplete is deliberate control flow, not a product failure or additional functional group.",
+    "initial45InputsExact": true,
+    "originalContextCustom": {
+      "actualRootRows": 1,
+      "clientWallMs": 3286.763,
+      "estimatedRootRows": 1,
+      "executionMs": 3247.211,
+      "jit": {
+        "Functions": 969,
+        "Options": {
+          "Deforming": true,
+          "Expressions": true,
+          "Inlining": true,
+          "Optimization": true
+        },
+        "Timing": {
+          "Emission": 1246.707,
+          "Generation": {
+            "Deform": 12.262,
+            "Total": 26.032
+          },
+          "Inlining": 24.751,
+          "Optimization": 1889.769,
+          "Total": 3187.259
+        }
+      },
+      "planningMs": 5.115,
+      "rootNode": "Result",
+      "tempReadBlocks": 0,
+      "tempWrittenBlocks": 0,
+      "totalEstimatedCost": 692935.55
+    },
+    "originalContextGeneric": "EXPLAIN only; no actual execution/time inferred.",
+    "sha256": "d5c8f72eebaa73ced90c7ba6716240bbfe5b1fc60571a5361bdc7f27e5384f87",
+    "singleCombinedHttpControlMs": 907.506,
+    "singleHttpControlIsNotMedianOrSlo": true
+  },
+  "edgeUnchanged": {
+    "allCurrentExact": true,
+    "inputCount": 197,
+    "manifestSha256": "0ea69c8801b9cef4a1b748b8aacbb39c8b7f8c5b5d88f780cceb1dccf53c36bb"
+  },
+  "failedProductAttempts": [],
+  "finalSourceAndDocumentSnapshot": {
+    "allCurrentAndArchivedBytesExact": true,
+    "manifestLabel": "evidence/final-source-and-doc-manifest.json",
+    "paths": 15,
+    "sha256": "6b1356090383f3a8db8f37aedd74a6919219e7405cac80acb3773cc2b38276ac"
+  },
+  "finalVerification": {
+    "all197EdgeAnd260BrowserInputsExact": true,
+    "allArchivedVersionsRetained": true,
+    "allFreshMandatoryObservationFlagsVerified": true,
+    "allPriorEvidenceExact": true,
+    "onlyDeclaredSourceAndSixSummaryDeltas": true,
+    "ownedCleanupVerified": true,
+    "requiredHostedCiDefinitionUnchanged": true
+  },
+  "fullOnlineCommitCapacityCleared": false,
+  "githubActionsTriggered": false,
+  "hostedTargetTouched": false,
+  "humanReview": "deferred",
+  "initialScopedStageSnapshot": {
+    "allArchivedContentsVerified": true,
+    "manifestLabel": "evidence/initial-scoped-v1-stage-manifest.json",
+    "paths": 239,
+    "sha256": "f11d7bbe9724e3a104dfe62d3389e16e2fbf1b0f91978e018c181c5105ee2278"
+  },
+  "kind": "local-scoped-curriculum-preview-source-evidence-ledger",
+  "noAcceptedTransitionSlo": true,
+  "optimizedSnapshot": {
+    "changesFromInitial": [
+      {
+        "initialSha256": "38e1e44a6630b958bb2fa12b6e1b66c475328bed4b851e94f020d0fb92149752",
+        "optimizedSha256": "971925c029bd46358a059a1037964ba0905d11abce0b210cd1b4edbef1932c52",
+        "path": "supabase/proposals/curriculum-transition/observe.sql"
+      },
+      {
+        "initialSha256": "14c9a144250fd187dc92a826c9256e08bfb0032ea5d5b12eceff350a4239eb73",
+        "optimizedSha256": "a4374955e58183707986276b0389a7d7e1017ed090473440f3d588b4079334ea",
+        "path": "supabase/proposals/curriculum-transition/preview.sql"
+      },
+      {
+        "initialSha256": "41e416fbaa74821607320805b6b11668fddbe81018aae4ef49623f4486b2a550",
+        "optimizedSha256": "f49ebc78b8b1e5fc369ce0eb515c9713548376782d6fcb867cc2610270d93bd1",
+        "path": "supabase/proposals/curriculum-transition/transition.sql"
+      },
+      {
+        "initialSha256": "e4bf8e72cc7b7cc49cc0383e756d1bdf91db8dd975bdd8074c4142d334ba002a",
+        "optimizedSha256": "81dfc9baff6c28addf8f3dd82ee3a62eceeb1505616d01cc9e1651fcc2be8303",
+        "path": "tests/curriculum-transition-preview-integration.py"
+      }
+    ],
+    "currentAndArchivedContentsExact": true,
+    "manifestLabel": "evidence/optimized-source-manifest.json",
+    "paths": 239,
+    "sha256": "81f9fb49cfc2c3d45cf2321fbd216c94b18a9932f795a824d57eb35ef7c9e665"
+  },
+  "ownerUsabilityAcceptance": "not given",
+  "preservedPriorEvidence": [
+    {
+      "artifact": "sprint-18-curriculum-capacity-ledger-20261210.json",
+      "sha256": "d75dcbb4baf0e25392a9a3014746f73fd8790a4d1793fb0e4de5e8c705b290fd"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-ledger-20261207.json",
+      "sha256": "8fd8abc32a9ed2d7037a7ac6c0dbb3b9a7fecef8fcd01117ecbd79b5d161d682"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-provider-20261207.json",
+      "sha256": "8c76f5ceb6008d68653b367daf66205668b712964697fd1671820d1c2df889fb"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-provider-attempt-1-20261207.json",
+      "sha256": "d9b988fee86522ed22bfe6c4cba617a0a4a925acc8bdd079c2b9a50a8b157da4"
+    },
+    {
+      "artifact": "sprint-18-curriculum-commit-provider-attempt-2-20261207.json",
+      "sha256": "da8a4be3dd106e83ede05fa656437864e642087ee1db467e6b023af98bc72944"
+    },
+    {
+      "artifact": "sprint-18-curriculum-operator-build-equivalence-20261210.json",
+      "sha256": "8320be1fc523ae7b4d25ab093695d56b8b4ab2598ce2c2dde810262832d6e34e"
+    },
+    {
+      "artifact": "sprint-18-curriculum-operator-preload-equivalence-20261210.json",
+      "sha256": "c9bebb0c141f8705d961574148a4d12d681b8c92b628bcdbdce4d7bade19dc8a"
+    },
+    {
+      "artifact": "sprint-18-curriculum-operator-ui-ledger-20261210.json",
+      "sha256": "ab6e8aac2d7ddeccfac6164cc28417a34146617ba2c5adcf1018c04e31ce112c"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-ledger-20261210.json",
+      "sha256": "4e7413e4b24ede06554bdd976274e2da1713ac399b90193cd40f799841308471"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-1.json",
+      "sha256": "4187c494a3a0968099a78d2ab2a6c047edb5afeee6452715f45ec2cc41b61ca2"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-2.json",
+      "sha256": "ea64a87851bd84a118ed55b807b2f0eb2bbc9d3ecf40fa1de189de3fabd4ee17"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-3.json",
+      "sha256": "faca46cbaeab279ad95a7b692db6fd1e41a86cb4471aca2d9a372ebe983feb6d"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210-attempt-4.json",
+      "sha256": "93a47e32006a327d73c1f63db2736300731907ccb37fa167c745c979b59bc730"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-api-provider-20261210.json",
+      "sha256": "02ac43c2ccd7cb8d3c179736a411f2997859a7caa7f50da253aa4e5eb8d94369"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-capacity-baseline-20261210.json",
+      "sha256": "3ef535eb7931e55dc39453c7438d14afa28dc8f5f58a35849f17ba7a40ad4e4b"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-capacity-elevated-20261210.json",
+      "sha256": "3297b3c1610bc2a1fb828728c7b4655e208b0a11a14a5261eabc8b0fe3dea312"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-capacity-moderate-20261210-attempt-1.json",
+      "sha256": "34ad9f4382f181d6dc9b3bcc245431e4aff404445b4b9cdf95b8ecf16241a71f"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-capacity-moderate-20261210.json",
+      "sha256": "eb65ef5b1f5967a1f5418418222f7ca5a0e4c8065ace20e6f4da2d294b6e8a37"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-ui-provider-20261210.json",
+      "sha256": "c41b11a334c47f64c4ffd55f42d64ea3b39ea591be3a4bd924e5afd526c2ff60"
+    },
+    {
+      "artifact": "sprint-18-erasure-file-checkpoint-20261207.json",
+      "sha256": "2300fceee000b8c3aafe79c6c4f645666856f66c87a91a267998444d808b13fe"
+    }
+  ],
+  "previewScope": {
+    "bindsCompleteObservationAndSelectedFacts": true,
+    "currentSessionAuthoritySeparatelyRechecked": true,
+    "exactObservationAndScopedCasRederivedUnderCommitFenceBeforeDml": true,
+    "newPreviewFactRelationNames": [
+      "auth.users",
+      "private.active_curriculum_release_units",
+      "private.assessment_presentation_configuration",
+      "private.baseline_compatibility_mappings",
+      "private.baseline_compatibility_versions",
+      "private.curriculum_work_holds",
+      "private.learning_answer_receipts",
+      "private.learning_session_item_option_orders",
+      "private.mastery_form_selection_bindings",
+      "private.teacher_feedback_drafts",
+      "private.teacher_feedback_receipts",
+      "public.academic_mastery_policy_activation",
+      "public.academic_mastery_policy_versions",
+      "public.academic_years",
+      "public.assessment_blueprint_items",
+      "public.assessment_blueprints",
+      "public.assessment_form_items",
+      "public.assessment_forms",
+      "public.assessment_policy_bindings",
+      "public.assessment_pool_curriculum_reconciliations",
+      "public.assessment_pool_items",
+      "public.assessment_pools",
+      "public.attempts",
+      "public.chapter_mastery_states",
+      "public.chapter_review_cycles",
+      "public.chapter_review_item_exposures",
+      "public.chapter_review_requirements",
+      "public.chapter_review_sessions",
+      "public.classes",
+      "public.curriculum_reconciliation_runs",
+      "public.curriculum_release_gate_checks",
+      "public.curriculum_release_item_families",
+      "public.curriculum_release_outcomes",
+      "public.curriculum_release_reconciliations",
+      "public.curriculum_release_skills",
+      "public.curriculum_release_units",
+      "public.curriculum_releases",
+      "public.institutional_class_enrollments",
+      "public.institutional_memberships",
+      "public.item_answer_keys",
+      "public.item_families",
+      "public.item_family_curriculum_reconciliations",
+      "public.item_misconception_mappings",
+      "public.item_options",
+      "public.item_versions",
+      "public.items",
+      "public.learning_assessed_audio",
+      "public.learning_audio_deliveries",
+      "public.learning_model_configurations",
+      "public.learning_model_runtime_bindings",
+      "public.learning_response_drafts",
+      "public.learning_session_items",
+      "public.learning_sessions",
+      "public.learning_source_family_exposures",
+      "public.learning_task_set_versions",
+      "public.legacy_learning_blueprint_mappings",
+      "public.mastery_check_attempts",
+      "public.misconceptions",
+      "public.profiles",
+      "public.recommendation_events",
+      "public.remediation_events",
+      "public.resource_assignment_events",
+      "public.resource_assignment_recipients",
+      "public.resource_assignments",
+      "public.runtime_builds",
+      "public.schools",
+      "public.student_item_exposure_events",
+      "public.student_skill_mastery_by_release",
+      "public.subject_programs",
+      "public.subjects",
+      "public.supplementary_resource_events",
+      "public.supplementary_resource_versions",
+      "public.teacher_assignments",
+      "public.teacher_subject_authorizations",
+      "public.teacher_task_deliveries",
+      "public.teacher_task_delivery_cancellations",
+      "public.teacher_task_delivery_events",
+      "public.teacher_task_delivery_recipients",
+      "public.teacher_task_drafts",
+      "public.teacher_task_response_files",
+      "public.teacher_task_review_drafts",
+      "public.teacher_task_reviews",
+      "public.teacher_task_source_files",
+      "public.teacher_task_student_work",
+      "public.teacher_task_submissions",
+      "public.teacher_task_versions",
+      "public.teacher_task_work_events",
+      "public.unit_material_events",
+      "public.unit_material_versions",
+      "public.units",
+      "public.writing_assignment_events",
+      "public.writing_assignment_recipients",
+      "public.writing_assignments",
+      "public.written_reviews",
+      "public.written_submissions",
+      "public.written_task_versions",
+      "public.written_work"
+    ],
+    "omittedFromPreviewFactsButNotCommitProtection": [
+      "auth.sessions",
+      "private.baseline_compatibility_events",
+      "private.mastery_form_serialization_fences",
+      "private.teacher_task_privacy_scopes",
+      "public.student_skill_mastery",
+      "public.teacher_task_cleanup_runs",
+      "public.teacher_task_erasure_jobs",
+      "public.teacher_task_storage_deletions"
+    ],
+    "optimisticMixedReadNotCoherentMvccSnapshot": true,
+    "previewFactRelationCount": 97,
+    "previewHistoryDigestScopedReceiptHistoryDigestGlobal": true,
+    "unchangedCommitClosureRelationCount": 105
+  },
+  "productSourceBoundary": {
+    "beforeFiles": 394,
+    "beforeFingerprintSha256": "7a26248997f06eeafa3dbc92e498467b01738c52c4771f31e5c9737ab2879a94",
+    "changedExistingFiles": {
+      "supabase/proposals/curriculum-transition/observe.sql": {
+        "beforeSha256": "27a422e5a996be1e4890d302d6244639616c42b07e58b6d36b0f5ac40d6af849",
+        "currentSha256": "971925c029bd46358a059a1037964ba0905d11abce0b210cd1b4edbef1932c52",
+        "reason": "Cache repeated context membership while retaining observed decision content; fresh qualification required."
+      },
+      "supabase/proposals/curriculum-transition/transition.sql": {
+        "beforeSha256": "cd388a6b1b5ff4e501f4235733cef6819f8f681ca14cd0aee09c4d39d5519b94",
+        "currentSha256": "f49ebc78b8b1e5fc369ce0eb515c9713548376782d6fcb867cc2610270d93bd1",
+        "reason": "Generated optimized candidate; exact source-component parse equivalence checked."
+      },
+      "supabase/proposals/curriculum-transition/transition.template.sql": {
+        "beforeSha256": "307b195346182eb912669b85a4c0a2bc3898a20cd956ad0a592245fb41c385db",
+        "currentSha256": "c4fd587e9fe22c2d0cbf91dcf89b437ff330085b2311ef73de80f03a5f2be45e",
+        "reason": "Optimistic read-only preview, complete observation/facts checksum and commit-fenced CAS; new private read-only actor assertion."
+      }
+    },
+    "currentFiles": 395,
+    "currentFingerprintSha256": "4442d093134e4746c46dd8daa95420fffb2a07e71d0872676dcecdd8218f3390",
+    "extensions": [
+      ".css",
+      ".html",
+      ".js",
+      ".json",
+      ".mjs",
+      ".sql",
+      ".ts"
+    ],
+    "newFiles": {
+      "supabase/proposals/curriculum-transition/preview.sql": "a4374955e58183707986276b0389a7d7e1017ed090473440f3d588b4079334ea"
+    },
+    "removedFiles": [],
+    "scope": [
+      "backend",
+      "web",
+      "supabase/functions",
+      "supabase/proposals",
+      "supabase/baseline",
+      "supabase/updates"
+    ],
+    "unchangedExistingFiles": 391
+  },
+  "productionQa": "paused",
+  "productionQaDispatched": false,
+  "productionTouched": false,
+  "qualificationDisposition": {
+    "failedProductRuns": 0,
+    "initialFunctionalGroupsRetained": 13,
+    "initialSuccessfulRunsRetained": 2,
+    "optimizedGroups": 14,
+    "optimizedRecordedTransitionHttpResponses": 58,
+    "optimizedRuns": 2,
+    "profileIsAdditionalFunctionalQualification": false
+  },
+  "qualificationRuns": [
+    {
+      "artifact": "sprint-18-curriculum-transition-preview-baseline-20261210.json",
+      "checks": [
+        {
+          "name": "function-only upgrade preserves rows and actual committed v1 receipt replay, while an unchanged pending v1 token is stale",
+          "passed": true
+        },
+        {
+          "name": "five actual scoped preview HTTP observations recorded against the fixed old-capacity comparison tier",
+          "passed": true
+        },
+        {
+          "name": "preview succeeds under an existing other-programme writer and retains no row/global/advisory fence in a held READ ONLY transaction; other work progresses",
+          "passed": true
+        },
+        {
+          "name": "actual MFA, live-session and role authority remain required; valid nonexistent release references yield a bounded blocked preview and no-DML commit refusal",
+          "passed": true
+        },
+        {
+          "name": "a changed read-only reviewed summary is bound to the token; after exact function restoration the real commit refuses it without DML",
+          "passed": true
+        },
+        {
+          "name": "committed scoped gate/roster/unfinished-work changes and transactional accepted-version/lease phantoms invalidate old tokens without transition DML",
+          "passed": true
+        },
+        {
+          "name": "same-transaction post-RPC target work still makes the original deferred global finalizer roll back the entire mutation",
+          "passed": true
+        },
+        {
+          "name": "a committed other-programme save between preview and apply is accepted while latest B work, original results, durable forward/reverse and exact receipt replay remain intact",
+          "passed": true
+        },
+        {
+          "name": "all actual/synthetic sessions and owned services, containers, network and bundles are removed; source and canonical catalogue remain frozen",
+          "passed": true
+        }
+      ],
+      "classification": "successful initial-version functional observation; retained latency regression",
+      "dataset": {
+        "counts": {
+          "answers": 12,
+          "classes": 3,
+          "enrollments": 3,
+          "sessionItems": 12,
+          "sessions": 6,
+          "studentProfiles": 2
+        },
+        "databaseStats": {
+          "blocksHit": 2094310,
+          "blocksRead": 1530,
+          "tempBytes": 0,
+          "tempFiles": 0
+        },
+        "maximumProjectedRowJsonTextBytes": {
+          "attempts": 797,
+          "learning_session_items": 563,
+          "learning_sessions": 1897
+        },
+        "projectedJsonTextBytes": {
+          "attempts": 9563,
+          "learning_session_items": 6742,
+          "learning_sessions": 10882
+        },
+        "relationBytes": {
+          "attempts": 131072,
+          "learning_session_items": 131072,
+          "learning_sessions": 368640
+        },
+        "statsScope": "Cumulative owned database counters; statistics may lag and include setup/other measured probes.",
+        "sumMaterializedRowJsonbBytes": {
+          "attempts": 9924,
+          "learning_session_items": 6960,
+          "learning_sessions": 11142
+        }
+      },
+      "edgeInputsExact": 197,
+      "exactReceiptReplay": true,
+      "finalDurableCounts": {
+        "activeContexts": 2,
+        "historicalLearners": 3,
+        "plannedGrants": 0,
+        "unfinishedWork": 0
+      },
+      "finalDurableForwardMs": 141.278,
+      "finalDurableReverseMs": 126.704,
+      "groups": 9,
+      "heldWriter": {
+        "actualUnrelatedNormalWriterHeld": true,
+        "commitStillBusy503": true,
+        "previewHttpMs": 93.802,
+        "previewHttpStatus": 200,
+        "protectedStateUnchanged": true,
+        "scope": "Other programme, same person as one scoped learner."
+      },
+      "latestBWorkAndOriginalResultsPreserved": true,
+      "otherProofs": {
+        "deferredFinalizer": {
+          "error": "curriculum_transition_finalizer_state_changed",
+          "fullProtectedStateRestored": true,
+          "outerCommitRefused": true,
+          "rpcReturnedBeforeCommit": true
+        },
+        "emptyScope": {
+          "blocked": true,
+          "commit409WithoutDml": true,
+          "preview200": true,
+          "validSha256": true
+        },
+        "observationBinding": {
+          "actualCommitStale409": true,
+          "actualHttpPreviewCapturedChangedSummary": true,
+          "explicitFaultInjection": "Temporary read-only observer wrapper altered only reviewed active-context count; source facts and application rows stayed unchanged.",
+          "naturalMvccRaceClaimed": false,
+          "originalFunctionAndCatalogueRestoredBeforeCommit": true,
+          "protectedStateUnchanged": true
+        },
+        "relevantChanges": {
+          "acceptedVersionRevocation": {
+            "entireFixtureTransactionRolledBack": true,
+            "initialPreviewReady": true,
+            "normalServiceMutationObservedInSameTransaction": true,
+            "oldTokenStale": true,
+            "protectedStateUnchanged": true
+          },
+          "committedNewEnrollmentPhantomStale": true,
+          "committedNewUnfinishedWorkStale": true,
+          "committedTargetGateChangeStale": true,
+          "newPendingUploadLease": {
+            "entireFixtureTransactionRolledBack": true,
+            "initialPreviewReady": false,
+            "normalServiceMutationObservedInSameTransaction": true,
+            "oldTokenStale": true,
+            "protectedStateUnchanged": true,
+            "scope": "Lease phantom added to an already-blocked pending delivery; no upload or natural lease wait. Independent original lease barrier evidence is reused."
+          }
+        },
+        "upgrade": {
+          "actualCommittedV1ReceiptReplayedExactly": true,
+          "applicationRowsUnchanged": true,
+          "functionStatementsApplied": 23,
+          "newSqlSha256": "41e416fbaa74821607320805b6b11668fddbe81018aae4ef49623f4486b2a550",
+          "nonFunctionDdlIdentical": true,
+          "oldPendingTokenRejectedWithoutDataChange": true,
+          "oldSqlSha256": "cd388a6b1b5ff4e501f4235733cef6819f8f681ca14cd0aee09c4d39d5519b94"
+        }
+      },
+      "previewHttp": {
+        "maxMs": 85.698,
+        "medianMs": 79.297,
+        "minMs": 71.517,
+        "n": 5,
+        "percentileGuarantee": false,
+        "samplesMs": [
+          81.669,
+          77.651,
+          79.297,
+          85.698,
+          71.517
+        ]
+      },
+      "readOnlyHold": {
+        "actorProfileForUpdateCompletedBeforePreviewTransactionEnded": true,
+        "advisoryKeys": 0,
+        "nonAccessShareApplicationRelationLocks": 0,
+        "normalUnrelatedWriterCompletedBeforePreviewTransactionEnded": true,
+        "readOnlyTransactionAccepted": true,
+        "rowLockReadMs": 4.668,
+        "scope": "Deliberately held-open post-RPC read-only transaction; functional lock proof, not natural latency.",
+        "scopedTokenUnchangedAfterOtherProgrammeSave": true
+      },
+      "recordedTransitionHttpResponses": 41,
+      "runnerInputs": {
+        "archivedMeasuredVersionExceptions": {
+          "supabase/proposals/curriculum-transition/observe.sql": {
+            "currentSha256": "971925c029bd46358a059a1037964ba0905d11abce0b210cd1b4edbef1932c52",
+            "measuredSha256": "38e1e44a6630b958bb2fa12b6e1b66c475328bed4b851e94f020d0fb92149752",
+            "sourceVersionRetained": true
+          },
+          "supabase/proposals/curriculum-transition/preview.sql": {
+            "currentSha256": "a4374955e58183707986276b0389a7d7e1017ed090473440f3d588b4079334ea",
+            "measuredSha256": "14c9a144250fd187dc92a826c9256e08bfb0032ea5d5b12eceff350a4239eb73",
+            "sourceVersionRetained": true
+          },
+          "supabase/proposals/curriculum-transition/transition.sql": {
+            "currentSha256": "f49ebc78b8b1e5fc369ce0eb515c9713548376782d6fcb867cc2610270d93bd1",
+            "measuredSha256": "41e416fbaa74821607320805b6b11668fddbe81018aae4ef49623f4486b2a550",
+            "sourceVersionRetained": true
+          },
+          "tests/curriculum-transition-preview-integration.py": {
+            "currentSha256": "81dfc9baff6c28addf8f3dd82ee3a62eceeb1505616d01cc9e1651fcc2be8303",
+            "measuredSha256": "e4bf8e72cc7b7cc49cc0383e756d1bdf91db8dd975bdd8074c4142d334ba002a",
+            "sourceVersionRetained": true
+          }
+        },
+        "count": 45,
+        "currentExact": 41
+      },
+      "sha256": "ffcbc382187942df9622f269865687a2df0a4fefe9b68745ee44167d2183afdb",
+      "sourceFrozenAndOwnedCleanup": true,
+      "stage": "initial",
+      "tier": "baseline"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-preview-elevated-20261210.json",
+      "checks": [
+        {
+          "name": "five actual scoped preview HTTP observations recorded against the fixed old-capacity comparison tier",
+          "passed": true
+        },
+        {
+          "name": "preview succeeds under an existing other-programme writer and retains no row/global/advisory fence in a held READ ONLY transaction; other work progresses",
+          "passed": true
+        },
+        {
+          "name": "a committed other-programme save between preview and apply is accepted while latest B work, original results, durable forward/reverse and exact receipt replay remain intact",
+          "passed": true
+        },
+        {
+          "name": "all actual/synthetic sessions and owned services, containers, network and bundles are removed; source and canonical catalogue remain frozen",
+          "passed": true
+        }
+      ],
+      "classification": "successful initial-version functional observation; retained latency regression",
+      "dataset": {
+        "counts": {
+          "answers": 25208,
+          "classes": 1003,
+          "enrollments": 602,
+          "sessionItems": 25208,
+          "sessions": 12604,
+          "studentProfiles": 601
+        },
+        "databaseStats": {
+          "blocksHit": 19255515,
+          "blocksRead": 1530,
+          "tempBytes": 564166656,
+          "tempFiles": 24
+        },
+        "maximumProjectedRowJsonTextBytes": {
+          "attempts": 797,
+          "learning_session_items": 563,
+          "learning_sessions": 1897
+        },
+        "projectedJsonTextBytes": {
+          "attempts": 20090772,
+          "learning_session_items": 14177692,
+          "learning_sessions": 23809854
+        },
+        "relationBytes": {
+          "attempts": 11902976,
+          "learning_session_items": 17178624,
+          "learning_sessions": 11919360
+        },
+        "statsScope": "Cumulative owned database counters; statistics may lag and include setup/other measured probes.",
+        "sumMaterializedRowJsonbBytes": {
+          "attempts": 20847012,
+          "learning_session_items": 14643440,
+          "learning_sessions": 24431628
+        }
+      },
+      "edgeInputsExact": 197,
+      "exactReceiptReplay": true,
+      "finalDurableCounts": {
+        "activeContexts": 2,
+        "historicalLearners": 2,
+        "plannedGrants": 0,
+        "unfinishedWork": 0
+      },
+      "finalDurableForwardMs": 13775.533,
+      "finalDurableReverseMs": 13116.282,
+      "groups": 4,
+      "heldWriter": {
+        "actualUnrelatedNormalWriterHeld": true,
+        "commitStillBusy503": true,
+        "previewHttpMs": 6265.075,
+        "previewHttpStatus": 200,
+        "protectedStateUnchanged": true,
+        "scope": "Other programme, same person as one scoped learner."
+      },
+      "latestBWorkAndOriginalResultsPreserved": true,
+      "otherProofs": {},
+      "previewHttp": {
+        "maxMs": 7694.171,
+        "medianMs": 7398.462,
+        "minMs": 7265.009,
+        "n": 5,
+        "percentileGuarantee": false,
+        "samplesMs": [
+          7283.076,
+          7511.954,
+          7694.171,
+          7398.462,
+          7265.009
+        ]
+      },
+      "readOnlyHold": {
+        "actorProfileForUpdateCompletedBeforePreviewTransactionEnded": true,
+        "advisoryKeys": 0,
+        "nonAccessShareApplicationRelationLocks": 0,
+        "normalUnrelatedWriterCompletedBeforePreviewTransactionEnded": true,
+        "readOnlyTransactionAccepted": true,
+        "rowLockReadMs": 3.261,
+        "scope": "Deliberately held-open post-RPC read-only transaction; functional lock proof, not natural latency.",
+        "scopedTokenUnchangedAfterOtherProgrammeSave": true
+      },
+      "recordedTransitionHttpResponses": 17,
+      "runnerInputs": {
+        "archivedMeasuredVersionExceptions": {
+          "supabase/proposals/curriculum-transition/observe.sql": {
+            "currentSha256": "971925c029bd46358a059a1037964ba0905d11abce0b210cd1b4edbef1932c52",
+            "measuredSha256": "38e1e44a6630b958bb2fa12b6e1b66c475328bed4b851e94f020d0fb92149752",
+            "sourceVersionRetained": true
+          },
+          "supabase/proposals/curriculum-transition/preview.sql": {
+            "currentSha256": "a4374955e58183707986276b0389a7d7e1017ed090473440f3d588b4079334ea",
+            "measuredSha256": "14c9a144250fd187dc92a826c9256e08bfb0032ea5d5b12eceff350a4239eb73",
+            "sourceVersionRetained": true
+          },
+          "supabase/proposals/curriculum-transition/transition.sql": {
+            "currentSha256": "f49ebc78b8b1e5fc369ce0eb515c9713548376782d6fcb867cc2610270d93bd1",
+            "measuredSha256": "41e416fbaa74821607320805b6b11668fddbe81018aae4ef49623f4486b2a550",
+            "sourceVersionRetained": true
+          },
+          "tests/curriculum-transition-preview-integration.py": {
+            "currentSha256": "81dfc9baff6c28addf8f3dd82ee3a62eceeb1505616d01cc9e1651fcc2be8303",
+            "measuredSha256": "e4bf8e72cc7b7cc49cc0383e756d1bdf91db8dd975bdd8074c4142d334ba002a",
+            "sourceVersionRetained": true
+          }
+        },
+        "count": 45,
+        "currentExact": 41
+      },
+      "sha256": "1bad3ac9e3f0501adfddea51f16e90ebafd77710fccf64ccc42396dea2f3b416",
+      "sourceFrozenAndOwnedCleanup": true,
+      "stage": "initial",
+      "tier": "elevated"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-preview-optimized-baseline-20261210.json",
+      "checks": [
+        {
+          "name": "function-only upgrade preserves rows and actual committed v1 receipt replay, while an unchanged pending v1 token is stale",
+          "passed": true
+        },
+        {
+          "name": "five actual scoped preview HTTP observations recorded against the fixed old-capacity comparison tier",
+          "passed": true
+        },
+        {
+          "name": "preview succeeds under an existing other-programme writer and retains no row/global/advisory fence in a held READ ONLY transaction; other work progresses",
+          "passed": true
+        },
+        {
+          "name": "read-only PostgreSQL UUID-parent edge cases preserve NULL/missing/existing-parent orphan semantics without native data or trigger bypass",
+          "passed": true
+        },
+        {
+          "name": "actual MFA, live-session and role authority remain required; valid nonexistent release references yield a bounded blocked preview and no-DML commit refusal",
+          "passed": true
+        },
+        {
+          "name": "a changed read-only reviewed summary is bound to the token; after exact function restoration the real commit refuses it without DML",
+          "passed": true
+        },
+        {
+          "name": "committed scoped gate/roster/unfinished-work changes and transactional accepted-version/lease phantoms invalidate old tokens without transition DML",
+          "passed": true
+        },
+        {
+          "name": "same-transaction post-RPC target work still makes the original deferred global finalizer roll back the entire mutation",
+          "passed": true
+        },
+        {
+          "name": "a committed other-programme save between preview and apply is accepted while latest B work, original results, durable forward/reverse and exact receipt replay remain intact",
+          "passed": true
+        },
+        {
+          "name": "all actual/synthetic sessions and owned services, containers, network and bundles are removed; source and canonical catalogue remain frozen",
+          "passed": true
+        }
+      ],
+      "classification": "fresh optimized local qualification",
+      "dataset": {
+        "counts": {
+          "answers": 12,
+          "classes": 3,
+          "enrollments": 3,
+          "sessionItems": 12,
+          "sessions": 6,
+          "studentProfiles": 2
+        },
+        "databaseStats": {
+          "blocksHit": 2110683,
+          "blocksRead": 1530,
+          "tempBytes": 0,
+          "tempFiles": 0
+        },
+        "maximumProjectedRowJsonTextBytes": {
+          "attempts": 797,
+          "learning_session_items": 563,
+          "learning_sessions": 1897
+        },
+        "projectedJsonTextBytes": {
+          "attempts": 9564,
+          "learning_session_items": 6740,
+          "learning_sessions": 10882
+        },
+        "relationBytes": {
+          "attempts": 131072,
+          "learning_session_items": 131072,
+          "learning_sessions": 368640
+        },
+        "statsScope": "Cumulative owned database counters; statistics may lag and include setup/other measured probes.",
+        "sumMaterializedRowJsonbBytes": {
+          "attempts": 9924,
+          "learning_session_items": 6960,
+          "learning_sessions": 11142
+        }
+      },
+      "edgeInputsExact": 197,
+      "exactReceiptReplay": true,
+      "finalDurableCounts": {
+        "activeContexts": 2,
+        "historicalLearners": 3,
+        "plannedGrants": 0,
+        "unfinishedWork": 0
+      },
+      "finalDurableForwardMs": 173.678,
+      "finalDurableReverseMs": 127.73,
+      "groups": 10,
+      "heldWriter": {
+        "actualUnrelatedNormalWriterHeld": true,
+        "commitStillBusy503": true,
+        "previewHttpMs": 99.366,
+        "previewHttpStatus": 200,
+        "protectedStateUnchanged": true,
+        "scope": "Other programme, same person as one scoped learner."
+      },
+      "latestBWorkAndOriginalResultsPreserved": true,
+      "otherProofs": {
+        "deferredFinalizer": {
+          "error": "curriculum_transition_finalizer_state_changed",
+          "fullProtectedStateRestored": true,
+          "outerCommitRefused": true,
+          "rpcReturnedBeforeCommit": true
+        },
+        "emptyScope": {
+          "blocked": true,
+          "commit409WithoutDml": true,
+          "preview200": true,
+          "validSha256": true
+        },
+        "observationBinding": {
+          "actualCommitStale409": true,
+          "actualHttpPreviewCapturedChangedSummary": true,
+          "explicitFaultInjection": "Temporary read-only observer wrapper altered only reviewed active-context count; source facts and application rows stayed unchanged.",
+          "naturalMvccRaceClaimed": false,
+          "originalFunctionAndCatalogueRestoredBeforeCommit": true,
+          "protectedStateUnchanged": true
+        },
+        "orphanRelationalEdges": {
+          "applicationDataWrites": false,
+          "cases": [
+            "null foreign key",
+            "nonnull missing parent",
+            "existing parent"
+          ],
+          "oldAndNewMatchIndependentExpectedSet": true,
+          "postgresReadOnlyValuesQuery": true,
+          "scope": "Relational NULL/missing-parent predicate equivalence only; not a native legacy-orphan fixture or full unbound-provenance business qualification.",
+          "uuidParentIdsNonNullAndUnique": true
+        },
+        "relevantChanges": {
+          "acceptedVersionRevocation": {
+            "entireFixtureTransactionRolledBack": true,
+            "initialPreviewReady": true,
+            "normalServiceMutationObservedInSameTransaction": true,
+            "oldTokenStale": true,
+            "protectedStateUnchanged": true
+          },
+          "committedNewEnrollmentPhantomStale": true,
+          "committedNewUnfinishedWorkStale": true,
+          "committedTargetGateChangeStale": true,
+          "newPendingUploadLease": {
+            "entireFixtureTransactionRolledBack": true,
+            "initialPreviewReady": false,
+            "normalServiceMutationObservedInSameTransaction": true,
+            "oldTokenStale": true,
+            "protectedStateUnchanged": true,
+            "scope": "Lease phantom added to an already-blocked pending delivery; no upload or natural lease wait. Independent original lease barrier evidence is reused."
+          }
+        },
+        "upgrade": {
+          "actualCommittedV1ReceiptReplayedExactly": true,
+          "applicationRowsUnchanged": true,
+          "functionStatementsApplied": 23,
+          "newSqlSha256": "f49ebc78b8b1e5fc369ce0eb515c9713548376782d6fcb867cc2610270d93bd1",
+          "nonFunctionDdlIdentical": true,
+          "oldPendingTokenRejectedWithoutDataChange": true,
+          "oldSqlSha256": "cd388a6b1b5ff4e501f4235733cef6819f8f681ca14cd0aee09c4d39d5519b94"
+        }
+      },
+      "previewHttp": {
+        "maxMs": 85.941,
+        "medianMs": 81.501,
+        "minMs": 73.38,
+        "n": 5,
+        "percentileGuarantee": false,
+        "samplesMs": [
+          85.941,
+          81.889,
+          77.49,
+          81.501,
+          73.38
+        ]
+      },
+      "readOnlyHold": {
+        "actorProfileForUpdateCompletedBeforePreviewTransactionEnded": true,
+        "advisoryKeys": 0,
+        "nonAccessShareApplicationRelationLocks": 0,
+        "normalUnrelatedWriterCompletedBeforePreviewTransactionEnded": true,
+        "readOnlyTransactionAccepted": true,
+        "rowLockReadMs": 2.466,
+        "scope": "Deliberately held-open post-RPC read-only transaction; functional lock proof, not natural latency.",
+        "scopedTokenUnchangedAfterOtherProgrammeSave": true
+      },
+      "recordedTransitionHttpResponses": 41,
+      "runnerInputs": {
+        "archivedMeasuredVersionExceptions": {},
+        "count": 45,
+        "currentExact": 45
+      },
+      "sha256": "68b5137b5f5ffd4853e1aa5620f66e81d84815a6a0ecf77441fb45bfe94ba572",
+      "sourceFrozenAndOwnedCleanup": true,
+      "stage": "optimized",
+      "tier": "baseline"
+    },
+    {
+      "artifact": "sprint-18-curriculum-transition-preview-optimized-elevated-20261210.json",
+      "checks": [
+        {
+          "name": "five actual scoped preview HTTP observations recorded against the fixed old-capacity comparison tier",
+          "passed": true
+        },
+        {
+          "name": "preview succeeds under an existing other-programme writer and retains no row/global/advisory fence in a held READ ONLY transaction; other work progresses",
+          "passed": true
+        },
+        {
+          "name": "a committed other-programme save between preview and apply is accepted while latest B work, original results, durable forward/reverse and exact receipt replay remain intact",
+          "passed": true
+        },
+        {
+          "name": "all actual/synthetic sessions and owned services, containers, network and bundles are removed; source and canonical catalogue remain frozen",
+          "passed": true
+        }
+      ],
+      "classification": "fresh optimized local qualification",
+      "dataset": {
+        "counts": {
+          "answers": 25208,
+          "classes": 1003,
+          "enrollments": 602,
+          "sessionItems": 25208,
+          "sessions": 12604,
+          "studentProfiles": 601
+        },
+        "databaseStats": {
+          "blocksHit": 12220340,
+          "blocksRead": 1530,
+          "tempBytes": 564117504,
+          "tempFiles": 24
+        },
+        "maximumProjectedRowJsonTextBytes": {
+          "attempts": 797,
+          "learning_session_items": 563,
+          "learning_sessions": 1897
+        },
+        "projectedJsonTextBytes": {
+          "attempts": 20066776,
+          "learning_session_items": 14165696,
+          "learning_sessions": 23761856
+        },
+        "relationBytes": {
+          "attempts": 11919360,
+          "learning_session_items": 16932864,
+          "learning_sessions": 11894784
+        },
+        "statsScope": "Cumulative owned database counters; statistics may lag and include setup/other measured probes.",
+        "sumMaterializedRowJsonbBytes": {
+          "attempts": 20799016,
+          "learning_session_items": 14643440,
+          "learning_sessions": 24383628
+        }
+      },
+      "edgeInputsExact": 197,
+      "exactReceiptReplay": true,
+      "finalDurableCounts": {
+        "activeContexts": 2,
+        "historicalLearners": 2,
+        "plannedGrants": 0,
+        "unfinishedWork": 0
+      },
+      "finalDurableForwardMs": 9223.201,
+      "finalDurableReverseMs": 7573.35,
+      "groups": 4,
+      "heldWriter": {
+        "actualUnrelatedNormalWriterHeld": true,
+        "commitStillBusy503": true,
+        "previewHttpMs": 199.814,
+        "previewHttpStatus": 200,
+        "protectedStateUnchanged": true,
+        "scope": "Other programme, same person as one scoped learner."
+      },
+      "latestBWorkAndOriginalResultsPreserved": true,
+      "otherProofs": {},
+      "previewHttp": {
+        "maxMs": 642.026,
+        "medianMs": 229.869,
+        "minMs": 184.811,
+        "n": 5,
+        "percentileGuarantee": false,
+        "samplesMs": [
+          238.266,
+          642.026,
+          229.869,
+          210.012,
+          184.811
+        ]
+      },
+      "readOnlyHold": {
+        "actorProfileForUpdateCompletedBeforePreviewTransactionEnded": true,
+        "advisoryKeys": 0,
+        "nonAccessShareApplicationRelationLocks": 0,
+        "normalUnrelatedWriterCompletedBeforePreviewTransactionEnded": true,
+        "readOnlyTransactionAccepted": true,
+        "rowLockReadMs": 7.334,
+        "scope": "Deliberately held-open post-RPC read-only transaction; functional lock proof, not natural latency.",
+        "scopedTokenUnchangedAfterOtherProgrammeSave": true
+      },
+      "recordedTransitionHttpResponses": 17,
+      "runnerInputs": {
+        "archivedMeasuredVersionExceptions": {},
+        "count": 45,
+        "currentExact": 45
+      },
+      "sha256": "f4d2d6c8f24a38545cdb17b3da067a59889aad30aed7f970fdbd30f52de0e654",
+      "sourceFrozenAndOwnedCleanup": true,
+      "stage": "optimized",
+      "tier": "elevated"
+    }
+  ],
+  "recordedAt": "2026-12-10T16:20:38.036501+00:00",
+  "remainingLimits": [
+    "Preview is optimistic across READ COMMITTED reads, not a coherent snapshot; full exact captured observation plus facts are rederived under the unchanged global commit fence before DML.",
+    "Preview scoped history digest differs in meaning from immutable committed receipt global history digest.",
+    "Commit retains 105-table EXCLUSIVE NOWAIT locking, learner advisory sets, global before/after captures and deferred finalizer; online commit capacity is not cleared.",
+    "Five serial observations per tier on owned tmpfs fixtures are descriptive, not percentiles, offered-load/concurrency capacity, causal proof or accepted SLO.",
+    "Synthetic fixed content and a two-context/two-historical-learner steady cohort with unrelated history growth do not establish many-unit/wide-content/advisory-pool or classroom throughput. Baseline mutation probes retain a third historical learner.",
+    "New SQL VALUES orphan test is relational predicate equivalence only; no native legacy-orphan/full unbound-provenance business claim.",
+    "Single diagnostic combined HTTP sample is not a five-sample median or final qualification group. Generic profile plan is EXPLAIN-only.",
+    "Original near-cap normalization cost/payload-unit ceilings and unexercised advisory exhaustion/clock churn remain; no new capacity envelope inferred.",
+    "Owner usability, accepted real-content mappings, hosted recovery, required CI/rollout and production QA are still open. Production QA paused; human review deferred.",
+    "Preview orphan discovery still reads global attempt/session-parent keys and legacy candidate buckets; scoped CAS does not establish CPU/I/O bounded solely by operated learner population."
+  ],
+  "reusedEvidenceScope": {
+    "api": "Prior 8-group authenticated provider receipt and focused handler/admission checks retained; Edge/Auth/handler inputs unchanged, changed SQL behavior separately requalified.",
+    "core": "Prior 9-group transaction/erasure evidence remains historical. Fourteen exact old function definitions and 11 DDL contracts qualify bounded reuse; observer and service RPC changed and require fresh checks. No whole old guard/API-source equality claim.",
+    "filePhase": "Earlier actual uploaded-file/natural-lease phase is retained for exact unchanged erasure and business dependencies. The 15-minute file phase was not rerun.",
+    "node": "Prior 2,080-case composite Node qualification retained without another full npm run.",
+    "ui": "Prior 3-group actual operator UI provider receipt and 74 native checks retained for exact UI/browser/Edge inputs; no new native UI run."
+  },
+  "reviewArtifactHashes": {
+    "final-review.md": {
+      "scope": "Final independent optimized-source/14-group/58-response review, report and six-summary readback with global commit/scans/SLO limitations.",
+      "sha256": "43ac9d20aa2abf025efd358866331625b0de5e464799b9ef8ef995003397ca12"
+    },
+    "performance-source-review.md": {
+      "scope": "Historical source-only cost hypotheses before live diagnostic profile; not measured performance acceptance.",
+      "sha256": "dfe86941700aa29d2de665b14f5cc4ea9b6d69d73d3b1d1b0df6045b49e2f081"
+    },
+    "receipt-review.json": {
+      "scope": "Independent initial successful baseline/elevated functional receipt readback; latency regression retained.",
+      "sha256": "3782cf0bd6c66354905e22aba0deb090a5d1dc67d854d3fe621f8051a77575e1"
+    },
+    "review-design.md": {
+      "scope": "Initial scoped-preview advisory design; no coherent snapshot claim; later optimized source qualifies separately.",
+      "sha256": "a6aa5720ed7272e307a37deb6bbf1b65f8f8f12a1196ba81c3ed3f1c0d016cde"
+    },
+    "source-review.md": {
+      "scope": "Initial scoped source review, bound to its archived source hashes; not a final observer-equivalence claim.",
+      "sha256": "70fb597aa0ed51d01b76511eeaf11ce0caf3e010d56eb8c6df2431eb230f99df"
+    }
+  },
+  "schemaVersion": 1,
+  "sourceEquivalence": {
+    "auditSha256": "7a158506634ebf774d63550fd72e79ef9a85b566b4d53389bdd1ae351f4997ca",
+    "changedExistingDefinitions": [
+      "private.curriculum_transition_observe(jsonb)",
+      "public.service_curriculum_transition(uuid,uuid,text,text,jsonb)"
+    ],
+    "definitionChecks": [
+      {
+        "before": {
+          "bodyTokensSha256": "4a300a7e41ec1c2ef2a8d054779e3413f10486dba3b67e09dd12119f8b44e051",
+          "headerSha256": "6ef4161785e629c07b8b2629268d00bc4bbd9d94e9a9e860d83dbeabc5dc3202",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "8c858aeea64d7838bcdafdf7cab34139ee915ed7f8f1cf518a902b4a58f97cd5"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "4a300a7e41ec1c2ef2a8d054779e3413f10486dba3b67e09dd12119f8b44e051",
+          "headerSha256": "6ef4161785e629c07b8b2629268d00bc4bbd9d94e9a9e860d83dbeabc5dc3202",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "8c858aeea64d7838bcdafdf7cab34139ee915ed7f8f1cf518a902b4a58f97cd5"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalentExcludingCommentsAndWhitespace": true,
+        "function": "private.curriculum_transition_lock_closure()"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "4385d6c9de5294253cded245cf501610c56c584c045ef9ee5a49c047360d654d",
+          "headerSha256": "28c5d461d2afa231ea3ca68b50763e917f6f24a2927fe06167963f3250e77b17",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "a01257d9bc826d47940114b2737cb0d734f936a782f174dc42f45e47fdddb1b8"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "4385d6c9de5294253cded245cf501610c56c584c045ef9ee5a49c047360d654d",
+          "headerSha256": "28c5d461d2afa231ea3ca68b50763e917f6f24a2927fe06167963f3250e77b17",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "a01257d9bc826d47940114b2737cb0d734f936a782f174dc42f45e47fdddb1b8"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalentExcludingCommentsAndWhitespace": true,
+        "function": "private.curriculum_transition_context_active(uuid)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "207c72d31426e9d9f885b169b0b7711495fb8f1d172c4a35e4ccfd3d431a07ae",
+          "headerSha256": "0a56c2259829a9bd2ead96df92e2d6a66e07059ea0e19f2949ac3f635fcd8180",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "b46460c2c02ad35ece643aab05924724684f5bbfc538444f458881b16e6adc01"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "207c72d31426e9d9f885b169b0b7711495fb8f1d172c4a35e4ccfd3d431a07ae",
+          "headerSha256": "0a56c2259829a9bd2ead96df92e2d6a66e07059ea0e19f2949ac3f635fcd8180",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "b46460c2c02ad35ece643aab05924724684f5bbfc538444f458881b16e6adc01"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalentExcludingCommentsAndWhitespace": true,
+        "function": "private.curriculum_transition_state(jsonb)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "318ce4f595c8f0a3870272bcb7a8b70103142dd4b1a80008deef42604ec74666",
+          "headerSha256": "a22e5ea9232102b1963a3d43db2d52a749d7069c68d011e3e24f592c6a6d6f00",
+          "language": "sql",
+          "normalizedDefinitionSha256": "4ebd63e8cd8b9afcd4e8c8ead4f64a3eab0e10c05d1e00e2ecdce62580c210ba"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "318ce4f595c8f0a3870272bcb7a8b70103142dd4b1a80008deef42604ec74666",
+          "headerSha256": "a22e5ea9232102b1963a3d43db2d52a749d7069c68d011e3e24f592c6a6d6f00",
+          "language": "sql",
+          "normalizedDefinitionSha256": "4ebd63e8cd8b9afcd4e8c8ead4f64a3eab0e10c05d1e00e2ecdce62580c210ba"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalentExcludingCommentsAndWhitespace": true,
+        "function": "private.curriculum_transition_session_in_scope(jsonb,uuid)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "8cb76364704dec5e6cd9feb1d0a49c7a98518d6ff1cd0ee3bee450e851dde4a3",
+          "headerSha256": "8b0f365dd9a4447856d25dd02f640c9644e2e678be7d1932e36b7cb111b94394",
+          "language": "sql",
+          "normalizedDefinitionSha256": "10cbd36ab52cf866042d2fc61bcf96adf97a5616a0c2dc62eabab185f57a0f2d"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "8cb76364704dec5e6cd9feb1d0a49c7a98518d6ff1cd0ee3bee450e851dde4a3",
+          "headerSha256": "8b0f365dd9a4447856d25dd02f640c9644e2e678be7d1932e36b7cb111b94394",
+          "language": "sql",
+          "normalizedDefinitionSha256": "10cbd36ab52cf866042d2fc61bcf96adf97a5616a0c2dc62eabab185f57a0f2d"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalentExcludingCommentsAndWhitespace": true,
+        "function": "private.curriculum_transition_attempt_in_scope(jsonb,uuid)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "4facc2b820f0434aeef9d9a8e531754ed548251b82eb2c5c690b4fe1606e9556",
+          "headerSha256": "2b8b5a2bd75958594f81a84abf105303945a7f687dbafd9aeedb8aebaffa65aa",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "07c4f1c3ed23f9f52a8187cf261b1f8c5cb8e7fae16bca3f56dba5082b04229d"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "4facc2b820f0434aeef9d9a8e531754ed548251b82eb2c5c690b4fe1606e9556",
+          "headerSha256": "2b8b5a2bd75958594f81a84abf105303945a7f687dbafd9aeedb8aebaffa65aa",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "07c4f1c3ed23f9f52a8187cf261b1f8c5cb8e7fae16bca3f56dba5082b04229d"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalentExcludingCommentsAndWhitespace": true,
+        "function": "private.curriculum_transition_source_valid(uuid,uuid,uuid,uuid,uuid,uuid,text)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "d8c5f840b26280a59a879c88f196c43e7fa91d96c1ccdf175f217e1250eacfc4",
+          "headerSha256": "bfcda099f811d77bc60df7e106550fc7f87da9da60e597a316cd3eb4dbc06f70",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "21a7e417b9877480534dfdacd9cf6a9d61ab886a88ff4a41984083e3aa152c05"
+        },
+        "bodyTokensEquivalent": false,
+        "current": {
+          "bodyTokensSha256": "4806718240101af764e6d318ae601dcfd83caaeaff2b47f8042fd39b15bed63a",
+          "headerSha256": "bfcda099f811d77bc60df7e106550fc7f87da9da60e597a316cd3eb4dbc06f70",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "090a5ef4d73f18a9dd378eed62979015471c68a613034d60131aeaf767b46ab3"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalentExcludingCommentsAndWhitespace": false,
+        "function": "private.curriculum_transition_observe(jsonb)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "da1f4a88d8f2e8b83200137a5bf6d1ba4ce43a4f2f11ed532275c598604a6970",
+          "headerSha256": "c05bd1a16d46ae037106417037504dbf1030acf8fe0762faa91291337cba8171",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "a3485e03ce1924633913979b24b5df0596e2e3c32e7ab69ce55fda91b605254c"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "da1f4a88d8f2e8b83200137a5bf6d1ba4ce43a4f2f11ed532275c598604a6970",
+          "headerSha256": "c05bd1a16d46ae037106417037504dbf1030acf8fe0762faa91291337cba8171",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "a3485e03ce1924633913979b24b5df0596e2e3c32e7ab69ce55fda91b605254c"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalentExcludingCommentsAndWhitespace": true,
+        "function": "private.guard_curriculum_transition_receipt()"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "9ba40be878c0c218cb5b00f0f912df4358f62e0c5ab55c4ac03cd2ece937d23f",
+          "headerSha256": "615d84ae37808d9dfad141cdab459e66a66e215771469a279b87293805f91957",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "d369c590a5124642ece61bc2827e92334c55a7875f72da0cf5b9c0b011c9eb7f"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "9ba40be878c0c218cb5b00f0f912df4358f62e0c5ab55c4ac03cd2ece937d23f",
+          "headerSha256": "615d84ae37808d9dfad141cdab459e66a66e215771469a279b87293805f91957",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "d369c590a5124642ece61bc2827e92334c55a7875f72da0cf5b9c0b011c9eb7f"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalentExcludingCommentsAndWhitespace": true,
+        "function": "private.guard_curriculum_transition_status()"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "6fc8ab5b9e5420f2ed924d93baa38d57d7dd0cd3f6416f7c3ca7023d853b969b",
+          "headerSha256": "9782d21abeb92cb9752bd24297f92b457625e0477ab870a432a95d7d76f53b3a",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "d3c619d0c4ee52b84b18b42a12e73c39f835d879c36404ef715a03669f73b1d1"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "6fc8ab5b9e5420f2ed924d93baa38d57d7dd0cd3f6416f7c3ca7023d853b969b",
+          "headerSha256": "9782d21abeb92cb9752bd24297f92b457625e0477ab870a432a95d7d76f53b3a",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "d3c619d0c4ee52b84b18b42a12e73c39f835d879c36404ef715a03669f73b1d1"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalentExcludingCommentsAndWhitespace": true,
+        "function": "private.curriculum_transition_assert_actor(uuid,uuid,text)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "59b8cebdc7a117503529b15285f62067694593ae3626f64b9680a344a07addbb",
+          "headerSha256": "c79a53e1471da17692f4cfb1cc84cd675f5db0b9b49884b5e83e603df8699d7e",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "b2165e0aacefbc72ecb1f96c0c1a83c027af598b7c4dd924b54ccffe01de96b0"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "59b8cebdc7a117503529b15285f62067694593ae3626f64b9680a344a07addbb",
+          "headerSha256": "c79a53e1471da17692f4cfb1cc84cd675f5db0b9b49884b5e83e603df8699d7e",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "b2165e0aacefbc72ecb1f96c0c1a83c027af598b7c4dd924b54ccffe01de96b0"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalentExcludingCommentsAndWhitespace": true,
+        "function": "private.curriculum_transition_normalize(text,jsonb)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "f4072c1d5533bf53dc8a92b63fda24d88b390fc6b5dbcaa2bb81a297c234cb98",
+          "headerSha256": "129a7afe2e202cd43d82aec9760bab7372b8024926392fb199349bffc0c93861",
+          "language": "sql",
+          "normalizedDefinitionSha256": "ae4df278ea53c8ce6188319399b1a113af9d8c0f2cc195c102eb98c36c073776"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "f4072c1d5533bf53dc8a92b63fda24d88b390fc6b5dbcaa2bb81a297c234cb98",
+          "headerSha256": "129a7afe2e202cd43d82aec9760bab7372b8024926392fb199349bffc0c93861",
+          "language": "sql",
+          "normalizedDefinitionSha256": "ae4df278ea53c8ce6188319399b1a113af9d8c0f2cc195c102eb98c36c073776"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalentExcludingCommentsAndWhitespace": true,
+        "function": "private.curriculum_transition_receipt_json(private.curriculum_transition_receipts)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "4803eb36cc27c2c9e10f8dcb73a04fcb5efa096d504bfa1d3bbaac0856e0ac32",
+          "headerSha256": "445893124adf1e8d8ddcf9e97140e697d216a45d2902006303526c7e21bb5fbc",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "c5ba3cdf3b05f4a1822a0285fa2de8e5e02b5e4b8f4e222b9eca933777fd865d"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "4803eb36cc27c2c9e10f8dcb73a04fcb5efa096d504bfa1d3bbaac0856e0ac32",
+          "headerSha256": "445893124adf1e8d8ddcf9e97140e697d216a45d2902006303526c7e21bb5fbc",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "c5ba3cdf3b05f4a1822a0285fa2de8e5e02b5e4b8f4e222b9eca933777fd865d"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalentExcludingCommentsAndWhitespace": true,
+        "function": "private.curriculum_transition_try_learners(jsonb)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "a7f36886b4fd09a5d04e5647dfe1989229530f1a334e8b78bb4d9d6bc6bbc5e5",
+          "headerSha256": "e289ebface3db2abbaa50fe4c2b15a793acb9af3e1dcc87b670875bd85a0dd12",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "1ad834ebeb12865308fe5a8eacff15ec5221c7fd36b7be8bd95431ff15b8807d"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "a7f36886b4fd09a5d04e5647dfe1989229530f1a334e8b78bb4d9d6bc6bbc5e5",
+          "headerSha256": "e289ebface3db2abbaa50fe4c2b15a793acb9af3e1dcc87b670875bd85a0dd12",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "1ad834ebeb12865308fe5a8eacff15ec5221c7fd36b7be8bd95431ff15b8807d"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalentExcludingCommentsAndWhitespace": true,
+        "function": "private.curriculum_transition_finalize()"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "8ca469f86caae867542ef4468e3555c9be80ac5b100835602a6eb76f9249333f",
+          "headerSha256": "94ca91cf030b93e79ffebdedd5e5be4a28bee19d5ebabbe3c9da3501898f2310",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "3b253843c477922f13623cd8c1346bee1356d2aa9753ad3278424bbfb7aa287b"
+        },
+        "bodyTokensEquivalent": false,
+        "current": {
+          "bodyTokensSha256": "8a661bfd04fda80d153cd3a986c88a6f42fedb8b2d1fb356de7eb1931e3ce952",
+          "headerSha256": "94ca91cf030b93e79ffebdedd5e5be4a28bee19d5ebabbe3c9da3501898f2310",
+          "language": "plpgsql",
+          "normalizedDefinitionSha256": "15eea5ca36bf7256633ce9c8d1de428597d7ab927b4a0bcdbb4d2b31f1c135c3"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalentExcludingCommentsAndWhitespace": false,
+        "function": "public.service_curriculum_transition(uuid,uuid,text,text,jsonb)"
+      },
+      {
+        "before": {
+          "bodyTokensSha256": "b2c84d52d4882797bd2ad5f4b977f53be3feb28510f14aa876e5328d02f73a50",
+          "headerSha256": "2f54bf1272501cac6fa6066bd60e6e826d0a5526186a2f85cfbbaecf53bcf180",
+          "language": "sql",
+          "normalizedDefinitionSha256": "e64a4245945e682b231e1880d4aa80a8acf8103d6cab807a6ab29ed2c284e72c"
+        },
+        "bodyTokensEquivalent": true,
+        "current": {
+          "bodyTokensSha256": "b2c84d52d4882797bd2ad5f4b977f53be3feb28510f14aa876e5328d02f73a50",
+          "headerSha256": "2f54bf1272501cac6fa6066bd60e6e826d0a5526186a2f85cfbbaecf53bcf180",
+          "language": "sql",
+          "normalizedDefinitionSha256": "e64a4245945e682b231e1880d4aa80a8acf8103d6cab807a6ab29ed2c284e72c"
+        },
+        "declarationEquivalent": true,
+        "definitionEquivalentExcludingCommentsAndWhitespace": true,
+        "function": "public.service_curriculum_transition_privacy_counts(uuid)"
+      }
+    ],
+    "elevenDdlStatementsExact": true,
+    "fullCandidate": {
+      "functionCount": 18,
+      "generatedMatchesCurrentSources": true,
+      "newFunctions": [
+        "private.curriculum_transition_assert_preview_actor(uuid,uuid,text)",
+        "private.curriculum_transition_preview_state(jsonb,jsonb)"
+      ],
+      "newRevokeObjectCount": 2,
+      "newRevokeObjects": [
+        {
+          "header": {
+            "behavior": "DROP_RESTRICT",
+            "grantees": [
+              {
+                "RoleSpec": {
+                  "roletype": "ROLESPEC_PUBLIC"
+                }
+              },
+              {
+                "RoleSpec": {
+                  "rolename": "anon",
+                  "roletype": "ROLESPEC_CSTRING"
+                }
+              },
+              {
+                "RoleSpec": {
+                  "rolename": "authenticated",
+                  "roletype": "ROLESPEC_CSTRING"
+                }
+              },
+              {
+                "RoleSpec": {
+                  "rolename": "service_role",
+                  "roletype": "ROLESPEC_CSTRING"
+                }
+              }
+            ],
+            "objtype": "OBJECT_FUNCTION",
+            "targtype": "ACL_TARGET_OBJECT"
+          },
+          "object": {
+            "ObjectWithArgs": {
+              "objargs": [
+                {
+                  "TypeName": {
+                    "names": [
+                      {
+                        "String": {
+                          "sval": "jsonb"
+                        }
+                      }
+                    ],
+                    "typemod": -1
+                  }
+                },
+                {
+                  "TypeName": {
+                    "names": [
+                      {
+                        "String": {
+                          "sval": "jsonb"
+                        }
+                      }
+                    ],
+                    "typemod": -1
+                  }
+                }
+              ],
+              "objfuncargs": [
+                {
+                  "FunctionParameter": {
+                    "argType": {
+                      "names": [
+                        {
+                          "String": {
+                            "sval": "jsonb"
+                          }
+                        }
+                      ],
+                      "typemod": -1
+                    },
+                    "mode": "FUNC_PARAM_DEFAULT"
+                  }
+                },
+                {
+                  "FunctionParameter": {
+                    "argType": {
+                      "names": [
+                        {
+                          "String": {
+                            "sval": "jsonb"
+                          }
+                        }
+                      ],
+                      "typemod": -1
+                    },
+                    "mode": "FUNC_PARAM_DEFAULT"
+                  }
+                }
+              ],
+              "objname": [
+                {
+                  "String": {
+                    "sval": "private"
+                  }
+                },
+                {
+                  "String": {
+                    "sval": "curriculum_transition_preview_state"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "header": {
+            "behavior": "DROP_RESTRICT",
+            "grantees": [
+              {
+                "RoleSpec": {
+                  "roletype": "ROLESPEC_PUBLIC"
+                }
+              },
+              {
+                "RoleSpec": {
+                  "rolename": "anon",
+                  "roletype": "ROLESPEC_CSTRING"
+                }
+              },
+              {
+                "RoleSpec": {
+                  "rolename": "authenticated",
+                  "roletype": "ROLESPEC_CSTRING"
+                }
+              },
+              {
+                "RoleSpec": {
+                  "rolename": "service_role",
+                  "roletype": "ROLESPEC_CSTRING"
+                }
+              }
+            ],
+            "objtype": "OBJECT_FUNCTION",
+            "targtype": "ACL_TARGET_OBJECT"
+          },
+          "object": {
+            "ObjectWithArgs": {
+              "objargs": [
+                {
+                  "TypeName": {
+                    "names": [
+                      {
+                        "String": {
+                          "sval": "uuid"
+                        }
+                      }
+                    ],
+                    "typemod": -1
+                  }
+                },
+                {
+                  "TypeName": {
+                    "names": [
+                      {
+                        "String": {
+                          "sval": "uuid"
+                        }
+                      }
+                    ],
+                    "typemod": -1
+                  }
+                },
+                {
+                  "TypeName": {
+                    "names": [
+                      {
+                        "String": {
+                          "sval": "text"
+                        }
+                      }
+                    ],
+                    "typemod": -1
+                  }
+                }
+              ],
+              "objfuncargs": [
+                {
+                  "FunctionParameter": {
+                    "argType": {
+                      "names": [
+                        {
+                          "String": {
+                            "sval": "uuid"
+                          }
+                        }
+                      ],
+                      "typemod": -1
+                    },
+                    "mode": "FUNC_PARAM_DEFAULT"
+                  }
+                },
+                {
+                  "FunctionParameter": {
+                    "argType": {
+                      "names": [
+                        {
+                          "String": {
+                            "sval": "uuid"
+                          }
+                        }
+                      ],
+                      "typemod": -1
+                    },
+                    "mode": "FUNC_PARAM_DEFAULT"
+                  }
+                },
+                {
+                  "FunctionParameter": {
+                    "argType": {
+                      "names": [
+                        {
+                          "String": {
+                            "sval": "text"
+                          }
+                        }
+                      ],
+                      "typemod": -1
+                    },
+                    "mode": "FUNC_PARAM_DEFAULT"
+                  }
+                }
+              ],
+              "objname": [
+                {
+                  "String": {
+                    "sval": "private"
+                  }
+                },
+                {
+                  "String": {
+                    "sval": "curriculum_transition_assert_preview_actor"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "removedOrChangedOldPrivilegeObjects": [],
+      "sourceFiles": {
+        "supabase/proposals/curriculum-transition/observe.sql": "971925c029bd46358a059a1037964ba0905d11abce0b210cd1b4edbef1932c52",
+        "supabase/proposals/curriculum-transition/preview.sql": "a4374955e58183707986276b0389a7d7e1017ed090473440f3d588b4079334ea",
+        "supabase/proposals/curriculum-transition/state.sql": "06ffda410cff186215f0fa3be9d0e2d860810a81ef542118c2a74fa5e67fa071",
+        "supabase/proposals/curriculum-transition/transition.template.sql": "c4fd587e9fe22c2d0cbf91dcf89b437ff330085b2311ef73de80f03a5f2be45e"
+      },
+      "statementCount": 35,
+      "tableTriggerIndexRlsExact": true
+    },
+    "method": {
+      "bodyLexer": "pglast.scan with UTF-8 byte offsets; comments inside quoted literals are retained.",
+      "ignored": "Only parser source-location offsets, statement byte lengths, whitespace and SQL_COMMENT/C_COMMENT tokens outside literals.",
+      "meaning": "Exact normalized source equality is evidence for unchanged definitions, not behavioral proof of the intentionally changed service RPC or new helpers.",
+      "parser": "pglast PostgreSQL AST parse_sql_json",
+      "parserVersion": 170007,
+      "preserved": "All function declarations/attributes/arguments and body lexical tokens, including exact string/dollar-quoted literal contents."
+    },
+    "mutationTail": {
+      "beforeGeneratedSha256": "cd388a6b1b5ff4e501f4235733cef6819f8f681ca14cd0aee09c4d39d5519b94",
+      "currentGeneratedSha256": "f49ebc78b8b1e5fc369ce0eb515c9713548376782d6fcb867cc2610270d93bd1",
+      "equalAfterOnlyExpectedReceiptBeforeHashVariableSubstitution": true,
+      "kind": "scoped-transition-mutation-tail-source-equivalence",
+      "method": "PostgreSQL lexical tokens; comments/whitespace excluded outside literal values.",
+      "schemaVersion": 1,
+      "scope": "Capability insertion/removal, status changes, exact-grant loop, global after-state/history checks, participant inserts, live authority recheck and commit response retain their tokens. Only the receipt before-state value reads ct_preview rather than ct_state. Changed pre-mutation validation and new helpers require separate qualification.",
+      "startMarker": "INSERT INTO private.curriculum_transition_scopes",
+      "tokenDiff": [
+        {
+          "before": [
+            [
+              "IDENT",
+              "ct_state"
+            ]
+          ],
+          "current": [
+            [
+              "IDENT",
+              "ct_preview"
+            ]
+          ],
+          "operation": "replace"
+        }
+      ]
+    },
+    "mutationTailAuditSha256": "bafd1219ddcce3ca794ec9f479fc314e2c89a53c3fa3620a1ac75b686dfe80be",
+    "originalFunctions": 16,
+    "unchangedDefinitions": [
+      "private.curriculum_transition_lock_closure()",
+      "private.curriculum_transition_context_active(uuid)",
+      "private.curriculum_transition_state(jsonb)",
+      "private.curriculum_transition_session_in_scope(jsonb,uuid)",
+      "private.curriculum_transition_attempt_in_scope(jsonb,uuid)",
+      "private.curriculum_transition_source_valid(uuid,uuid,uuid,uuid,uuid,uuid,text)",
+      "private.guard_curriculum_transition_receipt()",
+      "private.guard_curriculum_transition_status()",
+      "private.curriculum_transition_assert_actor(uuid,uuid,text)",
+      "private.curriculum_transition_normalize(text,jsonb)",
+      "private.curriculum_transition_receipt_json(private.curriculum_transition_receipts)",
+      "private.curriculum_transition_try_learners(jsonb)",
+      "private.curriculum_transition_finalize()",
+      "public.service_curriculum_transition_privacy_counts(uuid)"
+    ]
+  },
+  "sourceHashes": {
+    "README.md": "b59fd48c965bd0ec33063a9dabf241f4c9fa0881349d7e094fe0b853fce850a8",
+    "docs/api-contract.md": "ffeb8aa75eac9e17bfde85348f630c19336a6b8db69dd0c0d4c6547cf238ebad",
+    "docs/backend-deployment-plan.md": "858a947f18d26f79a0505ea0456e9f4abf26364b901a99e4863dd1d098fe7cbf",
+    "docs/backlog.md": "c56def124b811816380047e00b938c8c20be6921ba2aabb4868ed214d71cc566",
+    "docs/project-status.md": "c9123ae1b8fec1dc3e3a268af96f272d156aefe393a9db519113d9141783ca8e",
+    "docs/sprint-18-scoped-transition-preview-20261210.md": "b64666200d50466983546c83fb32272932a861665cf6180d711f273a3eab2036",
+    "docs/sprint-roadmap.md": "b322da4ba61624448c5c73ae6a092ba5f858a531a51af2c47f60a356171e98a5",
+    "scripts/build-curriculum-transition.py": "bd2a608856f26c08a6a6a636fae207100c0cce2b374ccefbfa33a1d714331dab",
+    "supabase/proposals/curriculum-transition/observe.sql": "971925c029bd46358a059a1037964ba0905d11abce0b210cd1b4edbef1932c52",
+    "supabase/proposals/curriculum-transition/preview.sql": "a4374955e58183707986276b0389a7d7e1017ed090473440f3d588b4079334ea",
+    "supabase/proposals/curriculum-transition/state.sql": "06ffda410cff186215f0fa3be9d0e2d860810a81ef542118c2a74fa5e67fa071",
+    "supabase/proposals/curriculum-transition/transition.sql": "f49ebc78b8b1e5fc369ce0eb515c9713548376782d6fcb867cc2610270d93bd1",
+    "supabase/proposals/curriculum-transition/transition.template.sql": "c4fd587e9fe22c2d0cbf91dcf89b437ff330085b2311ef73de80f03a5f2be45e",
+    "tests/curriculum-transition-preview-integration.py": "81dfc9baff6c28addf8f3dd82ee3a62eceeb1505616d01cc9e1651fcc2be8303",
+    "tests/fixtures/curriculum-transition-v1.sql": "cd388a6b1b5ff4e501f4235733cef6819f8f681ca14cd0aee09c4d39d5519b94"
+  },
+  "sourcePushCommitMergeDeploymentOrSettingsChange": false,
+  "unpublished": true
+}

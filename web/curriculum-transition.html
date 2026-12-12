@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="preload" href="./assets/fonts/noto-sans-armenian-ui-ded672ae8d54.woff2" as="font" type="font/woff2" crossorigin data-haiedu-forest-font="true" />
+  <title data-ui-copy="html.curriculum-transition.title">Ծրագրի տարբերակի փոփոխություն — HaiEdu</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./content.css">
+  <link rel="stylesheet" href="./content-workspace.css">
+  <link rel="stylesheet" href="./ux.css">
+  <link rel="stylesheet" href="./role-layout.css">
+  <link rel="stylesheet" href="./curriculum-transition.css">
+</head>
+<body data-role-workspace="curriculumTransition">
+  <main id="mainContent" class="content-shell transition-shell">
+    <header class="content-topbar">
+      <div><p class="eyebrow" data-ui-copy="html.curriculum-transition.p">ՈՒՍՈՒՄՆԱԿԱՆ ԾՐԱԳԻՐ</p><h1 data-ui-copy="html.curriculum-transition.h1">Ծրագրի տարբերակի փոփոխություն</h1><p class="subtle" data-ui-copy="html.curriculum-transition.p.2">Ստուգեք պատրաստված պլանը և փոխեք տրամադրվող տարբերակը՝ պահպանելով սովորողների պատմությունը։</p></div>
+      <button id="signOutBtn" type="button" class="ghost hidden" data-ui-copy="control.signOut">Դուրս գալ</button>
+    </header>
+
+    <section id="authPanel" class="card transition-auth" aria-labelledby="authTitle">
+      <h2 id="authTitle" data-ui-copy="html.curriculum-transition.authTitle">Պաշտպանված աշխատասեղան</h2>
+      <p id="authMessage" role="status" aria-live="polite" data-ui-copy="html.curriculum-transition.authMessage">Մուտքը ստուգվում է…</p>
+      <a id="loginLink" class="button-link" href="./account-access" data-ui-copy="control.signIn">Մուտք գործել</a>
+      <button id="authRetryBtn" type="button" class="ghost hidden" data-ui-copy="html.curriculum-transition.authRetryBtn">Ստուգել մուտքը կրկին</button>
+    </section>
+    <section id="mfaPanel" class="card transition-auth hidden" aria-labelledby="mfaTitle">
+      <h2 id="mfaTitle" data-ui-copy="html.curriculum-transition.mfaTitle">Պահանջվում է երկրորդ գործոնով հաստատված մուտք</h2>
+      <p data-ui-copy="html.curriculum-transition.p.3">Այս էջը հասանելի է միայն ակտիվ ադմինին կամ բովանդակության ադմինին՝ արդեն հաստատված MFA մուտքով։</p>
+      <p class="subtle" data-ui-copy="html.curriculum-transition.p.4">Այստեղ նոր հաստատող գործոն չի ստեղծվում։ Մուտքը հաստատելուց հետո կրկին ստուգեք այն։</p>
+      <div class="transition-actions"><button id="verifyBtn" data-testid="verify-sign-in" type="button" data-ui-copy="html.curriculum-transition.authRetryBtn">Ստուգել մուտքը կրկին</button><a id="adminSecurityLink" class="text-link hidden" href="./admin-security.html" data-ui-copy="html.curriculum-transition.adminSecurityLink">Անվտանգության կարգավորումներ</a></div>
+      <p id="mfaMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="console" class="hidden" aria-label="Ծրագրի փոփոխության աշխատանքային տարածք" data-ui-copy-aria-label="html.curriculum-transition.console.aria_label">
+      <p class="transition-preservation" data-ui-copy="html.curriculum-transition.p.5">Սկզբնական արդյունքները և կատարված աշխատանքը պահպանվում են։ Այս գործողությունը չի ստեղծում նոր գնահատում և չի փոխանցում յուրացման արդյունքներ։</p>
+      <p id="operationMessage" data-testid="operation-message" class="transition-message" role="status" aria-live="polite" tabindex="-1"></p>
+
+      <section class="card transition-card" aria-labelledby="planTitle">
+        <h2 id="planTitle" data-ui-copy-text="html.curriculum-transition.planTitle"><span class="transition-step" aria-hidden="true" data-ui-copy-exempt="technical">1</span> Բեռնել և դիտել պլանը</h2>
+        <p data-ui-copy="html.curriculum-transition.p.6">Ընտրեք նախապես պատրաստված փոփոխության պլանի ֆայլը։ Համապատասխանեցումները պետք է արդեն հստակ նշված լինեն․ էջը նոր համապատասխանեցում չի որոշում։</p>
+        <label for="planFile" data-ui-copy-text="html.curriculum-transition.label">Փոփոխության պլան <span class="subtle" data-ui-copy="html.curriculum-transition.span">(JSON, առավելագույնը՝ 1 ՄԲ)</span></label>
+        <input id="planFile" data-testid="plan-file" type="file" accept=".json,application/json">
+        <div id="scopeSummary" data-testid="scope-summary" class="transition-scope" hidden></div>
+        <details id="planDetails" hidden><summary data-ui-copy="html.curriculum-transition.summary">Պլանի նույնականացուցիչները և հղումները</summary><div id="planIdentity" class="transition-identities"></div><div id="unitList"></div><button id="moreUnitsBtn" data-testid="more-units" type="button" class="ghost" hidden data-ui-copy="html.curriculum-transition.moreUnitsBtn">Դիտել հաջորդ բաժինները</button><div id="grantList"></div><button id="moreGrantsBtn" type="button" class="ghost" hidden data-ui-copy="html.curriculum-transition.moreGrantsBtn">Դիտել հաջորդ համապատասխանեցումները</button></details>
+        <div class="transition-actions"><button id="previewBtn" data-testid="preview" type="button" disabled data-ui-copy="html.curriculum-transition.previewBtn">Ստուգել փոփոխությունը</button><button id="newPlanBtn" data-testid="new-plan" type="button" class="ghost" disabled data-ui-copy="html.curriculum-transition.newPlanBtn">Դիտել նոր պլան</button></div>
+      </section>
+
+      <section id="previewPanel" class="card transition-card" aria-labelledby="previewTitle" hidden>
+        <h2 id="previewTitle" data-ui-copy-text="html.curriculum-transition.previewTitle"><span class="transition-step" aria-hidden="true" data-ui-copy-exempt="technical">2</span> Ստուգման արդյունք</h2>
+        <p id="previewSummary" data-testid="preview-summary" tabindex="-1"></p>
+        <dl id="previewCounts" class="transition-counts"></dl>
+        <ul id="blockerList" data-testid="blocker-list" class="transition-blockers"></ul>
+        <p class="subtle" data-ui-copy="html.curriculum-transition.p.7">Ստուգումը փոփոխություն չի կիրառում։ Կիրառելիս ընթացիկ վիճակն ու մուտքի իրավունքը նորից են ստուգվում։</p>
+      </section>
+
+      <section id="applyPanel" class="card transition-card" aria-labelledby="applyTitle" hidden>
+        <h2 id="applyTitle" data-ui-copy-text="html.curriculum-transition.applyTitle"><span class="transition-step" aria-hidden="true" data-ui-copy-exempt="technical">3</span> Հաստատել փոփոխությունը</h2>
+        <form id="prepareForm">
+          <label for="reason" data-ui-copy="html.curriculum-transition.label.2">Փոփոխության պատճառը</label><textarea id="reason" data-testid="reason" rows="3" autocomplete="off" spellcheck="false" aria-describedby="reasonHelp"></textarea>
+          <p id="reasonHelp" class="subtle" data-ui-copy="html.curriculum-transition.reasonHelp">Գրեք պատճառը՝ առավելագույնը 2 000 նիշ։ Մի ավելացրեք գաղտնաբառ կամ հաստատման կոդ։</p>
+          <label class="transition-check"><input id="confirmChange" data-testid="confirm-change" type="checkbox"><span data-ui-copy="html.curriculum-transition.span.2">Ստուգել եմ աղբյուր և նպատակային տարբերակները, բաժիններն ու նշված համապատասխանեցումները և ցանկանում եմ կիրառել այս փոփոխությունը։</span></label>
+          <button id="prepareBtn" data-testid="prepare-request" type="submit" data-ui-copy="html.curriculum-transition.prepareBtn">Պատրաստել հաստատված հարցումը</button>
+        </form>
+        <div id="preparedPanel" hidden>
+          <p data-ui-copy="html.curriculum-transition.p.8">Հարցումը պատրաստված է։ Նախ ներբեռնեք վերականգնման պատճենը և պահեք այն ապահով վայրում։ Այն պարունակում է սովորողների հղումներ և փոփոխության պատճառը, բայց չի պարունակում մուտքի կամ MFA տվյալներ։</p>
+          <button id="recoveryDownload" data-testid="download-recovery" type="button" class="ghost" data-ui-copy="html.curriculum-transition.recoveryDownload">Ներբեռնել վերականգնման պատճենը</button>
+          <label id="savedRecoveryLabel" class="transition-check"><input id="savedRecovery" data-testid="saved-recovery" type="checkbox" disabled><span data-ui-copy="html.curriculum-transition.span.3">Ներբեռնած պատճենը պահել եմ և կարող եմ այն օգտագործել, եթե պատասխանը կորչի։</span></label>
+          <button id="applyBtn" data-testid="apply-change" type="button" disabled data-ui-copy="html.curriculum-transition.applyBtn">Կիրառել փոփոխությունը</button>
+        </div>
+      </section>
+
+      <section id="recoveryPanel" class="card transition-card" aria-labelledby="recoveryTitle">
+        <h2 id="recoveryTitle" data-ui-copy="html.curriculum-transition.recoveryTitle">Շարունակել սկզբնական հարցումը</h2>
+        <p data-ui-copy="html.curriculum-transition.p.9">Եթե նախկին կիրառման պատասխանը չի հասել, բեռնեք այդ հարցման վերականգնման պատճենը։ Այն հասանելի է միայն սկզբնական ադմինին՝ նույն միջավայրում։</p>
+        <label for="recoveryFile" data-ui-copy-text="html.curriculum-transition.label.3">Վերականգնման պատճեն <span class="subtle" data-ui-copy="html.curriculum-transition.span">(JSON, առավելագույնը՝ 1 ՄԲ)</span></label><input id="recoveryFile" data-testid="recovery-file" type="file" accept=".json,application/json">
+        <div id="continuePanel" hidden>
+          <p id="recoverySummary" data-testid="recovery-summary" class="transition-recovery-note"></p>
+          <label class="transition-check"><input id="confirmRecovery" data-testid="confirm-recovery" type="checkbox"><span data-ui-copy="html.curriculum-transition.span.4">Շարունակել նույն հարցումը։ Հասկանում եմ, որ եթե այն դեռ չի կիրառվել, այս քայլը կարող է կիրառել սկզբնական փոփոխությունը։</span></label>
+          <button id="continueBtn" data-testid="continue-request" type="button" disabled data-ui-copy="html.curriculum-transition.recoveryTitle">Շարունակել սկզբնական հարցումը</button>
+        </div>
+      </section>
+
+      <section id="receiptPanel" data-testid="receipt-panel" class="card transition-card" aria-labelledby="receiptTitle" hidden>
+        <h2 id="receiptTitle" tabindex="-1" data-ui-copy="html.curriculum-transition.receiptTitle">Փոփոխությունը կիրառվել է</h2>
+        <p id="receiptSummary" data-testid="receipt-summary"></p>
+        <dl id="receiptFacts" class="transition-receipt"></dl>
+        <button id="receiptDownload" data-testid="download-receipt" type="button" class="ghost" data-ui-copy="html.curriculum-transition.receiptDownload">Ներբեռնել կիրառման գրանցումը</button>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="./curriculum-transition.js"></script>
+  <script type="module" src="./ux.js"></script>
+  <script type="module" src="./role-layout.js"></script>
+</body>
+</html>

@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {learningTextHy} from './learning-copy.hy.mjs';
 import {reportPageFailure} from './client-failure-reporter.mjs';
 import {rateLimitMessage} from './rate-budget-feedback.mjs';
 // Assessed playback uses one server ledger per session/recording. Controls enforce
@@ -8,12 +10,12 @@ export function mountAssessedAudio({root,stimulus,invoke,context,isCurrent=()=>t
  const clientId=crypto.randomUUID(),valid=()=>live&&isCurrent();
  const wrapper=document.createElement('section');wrapper.className='learning-audio assessed-audio';
  const title=document.createElement('p');title.textContent=stimulus.title;title.lang=stimulus.locale;
- const notice=document.createElement('p');notice.textContent=`Նախ կարդացեք այս ձայնագրության բոլոր հարցերը։ Այն կարող եք լսել ընդհանուր ${state.maximumPlays} անգամ՝ այս ստուգման ընթացքում։ Ընդհատումից հետո լսելը կշարունակվի պահպանված կետից։`;
+ const notice=document.createElement('p');notice.textContent=uiText('learning.assessedAudio.mountAssessedAudio.template.1', {value1: String(state.maximumPlays)}, learningTextHy);
  const questions=document.createElement('ol');questions.dataset.audioQuestions='';questions.style.overflowWrap='anywhere';
  const add=(parent,text)=>{const p=document.createElement('p');p.textContent=text;parent.append(p);};
  for(const q of stimulus.questions){
   const li=document.createElement('li');li.value=q.position;li.lang=stimulus.locale;add(li,q.promptHy);
-  const options=q.type==='true_false'?[{content_hy:'Ճիշտ / Սխալ'}]:q.options;
+  const options=q.type==='true_false'?[{content_hy:uiText('learning.assessedAudio.mountAssessedAudio.content_hy.literal.1', undefined, learningTextHy)}]:q.options;
   for(const o of options??[])add(li,`${o.option_key?o.option_key+'. ':''}${o.content_hy}`);
   const d=q.responseDefinition;
   if(q.type==='typed_fields')for(const f of d.fields)add(li,f.label+' ______');
@@ -24,17 +26,17 @@ export function mountAssessedAudio({root,stimulus,invoke,context,isCurrent=()=>t
  }
  const counter=document.createElement('p');counter.dataset.audioCount='';
  const button=document.createElement('button');button.type='button';button.dataset.audioPlay='';
- const pause=document.createElement('button');pause.type='button';pause.textContent='Դադարեցնել';pause.hidden=true;
- const end=document.createElement('button');end.type='button';end.textContent='Ավարտել՝ առանց գնահատման';end.hidden=true;
+ const pause=document.createElement('button');pause.type='button';pause.textContent=uiText('learning.assessedAudio.mountAssessedAudio.literal.1', undefined, learningTextHy);pause.hidden=true;
+ const end=document.createElement('button');end.type='button';end.textContent=uiText('learning.assessedAudio.mountAssessedAudio.literal.2', undefined, learningTextHy);end.hidden=true;
  const audio=document.createElement('audio');audio.preload='none';audio.hidden=true;
- const progress=document.createElement('progress');progress.max=stimulus.durationMs;progress.value=0;progress.setAttribute('aria-label','Լսելու ընթացքը');progress.style.maxWidth='100%';
+ const progress=document.createElement('progress');progress.max=stimulus.durationMs;progress.value=0;progress.setAttribute('aria-label',uiText('learning.assessedAudio.mountAssessedAudio.literal.3', undefined, learningTextHy));progress.style.maxWidth='100%';
  const status=document.createElement('p');status.setAttribute('role','status');
  wrapper.append(title,notice,questions,counter,button,pause,progress,audio,status,end);root.append(wrapper);
  const render=()=>{
   if(!valid())return;
-  counter.textContent=`Ավարտված լսումներ՝ ${state.completedPlays}/${state.maximumPlays}։ Մնացել է՝ ${state.remainingPlays}։`;
+  counter.textContent=uiText('learning.assessedAudio.mountAssessedAudio.template.2', {value1: String(state.completedPlays), value2: String(state.maximumPlays), value3: String(state.remainingPlays)}, learningTextHy);
   button.disabled=busy||running||state.remainingPlays===0;
-  button.textContent=!url?'Բեռնել ձայնագրությունը':state.playId?'Շարունակել լսելը':state.completedPlays?'Կրկին լսել':'Լսել ձայնագրությունը';
+  button.textContent=!url?uiText('learning.assessedAudio.mountAssessedAudio.literal.4', undefined, learningTextHy):state.playId?uiText('learning.assessedAudio.mountAssessedAudio.literal.5', undefined, learningTextHy):state.completedPlays?uiText('learning.assessedAudio.mountAssessedAudio.literal.6', undefined, learningTextHy):uiText('learning.assessedAudio.mountAssessedAudio.literal.7', undefined, learningTextHy);
   pause.hidden=!running;pause.disabled=busy;end.hidden=!state.canEndUnscored;end.disabled=busy||running;
   onReady(state.completed===true&&!busy&&!running);
  };
@@ -44,7 +46,7 @@ export function mountAssessedAudio({root,stimulus,invoke,context,isCurrent=()=>t
  const stop=()=>{running=false;clearInterval(timer);audio.pause();};
  const release=()=>{stop();audio.removeAttribute('src');audio.load();if(url){URL.revokeObjectURL(url);url=null;}};
  async function failure(){
-  if(!valid())return;stop();status.textContent='Լսելն ընդհատվել է։ Կրկին փորձեք։ Եթե խնդիրը շարունակվում է, կարող եք ավարտել առանց գնահատման։ Պահպանված լսումներն ու պատասխանները չեն ջնջվի։';
+  if(!valid())return;stop();status.textContent=uiText('learning.assessedAudio.failure.literal.1', undefined, learningTextHy);
   try{state=await serial(()=>call('failed'));}catch{}finally{if(valid()){busy=false;render();}}
  }
  const position=()=>Math.min(stimulus.durationMs,Math.max(0,Math.round(audio.currentTime*1000)));
@@ -63,34 +65,34 @@ export function mountAssessedAudio({root,stimulus,invoke,context,isCurrent=()=>t
    state=await call('state');
    if(state.remainingPlays===0)return;
    if(!url){
-    status.textContent='Ձայնագրությունը բեռնվում է…';const blob=await call('load');
+    status.textContent=uiText('learning.assessedAudio.mountAssessedAudio.literal.8', undefined, learningTextHy);const blob=await call('load');
     if(!(blob instanceof Blob)||!['audio/mpeg','audio/wav'].includes(blob.type)||!blob.size)throw new Error('audio_unavailable');
-    url=URL.createObjectURL(blob);audio.src=url;audio.load();status.textContent='Երբ պատրաստ լինեք, սեղմեք «Լսել ձայնագրությունը»։';return;
+    url=URL.createObjectURL(blob);audio.src=url;audio.load();status.textContent=uiText('learning.assessedAudio.mountAssessedAudio.literal.9', undefined, learningTextHy);return;
    }
    playId=state.playId??crypto.randomUUID();state=await event('begin',state.resumePositionMs);
    if(state.playId!==playId)return;
    lastTime=state.resumePositionMs/1000;audio.currentTime=lastTime;audio.playbackRate=1;
    running=true;await audio.play();
    if(!valid()){stop();return;}
-   timer=setInterval(()=>void checkpoint(),750);status.textContent='Լսեք ձայնագրությունը մինչև վերջ։';
+   timer=setInterval(()=>void checkpoint(),750);status.textContent=uiText('learning.assessedAudio.mountAssessedAudio.literal.10', undefined, learningTextHy);
   }catch{if(valid())await failure();}finally{if(valid()){busy=false;render();}}
  };
  pause.onclick=async()=>{
   if(!valid()||busy||!running)return;busy=true;const at=position();stop();render();
-  try{state=await serial(()=>event('pause',at));status.textContent='Լսելը դադարեցված է։ Շարունակեք նույն կետից։';}
+  try{state=await serial(()=>event('pause',at));status.textContent=uiText('learning.assessedAudio.mountAssessedAudio.literal.11', undefined, learningTextHy);}
   catch{await failure();}finally{if(valid()){busy=false;render();}}
  };
  end.onclick=async()=>{
   if(!valid()||busy||running)return;busy=true;render();
   try{await serial(()=>call('cancel'));if(valid()){release();onEndUnscored();}}
-  catch(rateError){if(valid())status.textContent=(rateLimitMessage(rateError) ?? ('Չհաջողվեց ավարտել աշխատանքը։ Կրկին փորձեք։'));}finally{if(valid()){busy=false;render();}}
+  catch(rateError){if(valid())status.textContent=(rateLimitMessage(rateError) ?? (uiText('learning.assessedAudio.mountAssessedAudio.literal.12', undefined, learningTextHy)));}finally{if(valid()){busy=false;render();}}
  };
  audio.addEventListener('timeupdate',()=>{if(!valid()||audio.seeking)return;lastTime=audio.currentTime;progress.value=position();});
  audio.addEventListener('seeking',()=>{if(Math.abs(audio.currentTime-lastTime)>.05)audio.currentTime=lastTime;});
  audio.addEventListener('ratechange',()=>{if(audio.playbackRate!==1)audio.playbackRate=1;});
  audio.addEventListener('ended',()=>{
   if(!valid()||!running)return;const at=position();stop();busy=true;render();
-  void serial(()=>event('complete',at)).then(result=>{if(valid()){state=result;status.textContent='Լսումն ավարտված է։ Կարող եք պատասխանել հարցերին։';}}).catch(()=>failure()).finally(()=>{if(valid()){busy=false;render();}});
+  void serial(()=>event('complete',at)).then(result=>{if(valid()){state=result;status.textContent=uiText('learning.assessedAudio.mountAssessedAudio.literal.13', undefined, learningTextHy);}}).catch(()=>failure()).finally(()=>{if(valid()){busy=false;render();}});
  });
  audio.addEventListener('error',()=>{if(valid()&&url){reportPageFailure('audio_load','audio_playback');void failure();}});
  render();

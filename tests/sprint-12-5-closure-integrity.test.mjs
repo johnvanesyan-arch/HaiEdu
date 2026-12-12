@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import {learningPagesTextHy} from "../web/learning-pages-copy.hy.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const migration = read("supabase/migrations/0074_sprint_12_5_integrity_coverage_and_closure.sql");
@@ -52,7 +53,8 @@ test("coverage reports cycle, lifetime, repeat and pool-exhaustion facts without
     assert.match(teacherDashboard + teacherStudent, new RegExp(field));
   }
   assert.match(submitAnswer, /chapter_review_coverage_v/);
-  assert.match(practiceUi, /Սա կրկնության առաջընթացն է, ոչ յուրացման գնահատական/);
+  assert.ok(practiceUi.includes('uiText("learn.pages.practice.renderCompletion.058",'));
+  assert.equal(learningPagesTextHy["learn.pages.practice.renderCompletion.058"],"Գլխի կրկնության ընթացիկ ծածկույթ՝ {current_cycle_coverage_percent}% ({current_cycle_unique_items_seen} / {current_cycle_eligible_pool_size})։ Սա կրկնության առաջընթացն է, ոչ յուրացման գնահատական։");
   assert.match(teacherUi, /Նույն հարցի կրկնություններ/);
 });
 

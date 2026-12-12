@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
 const promptEl = document.getElementById("prompt");
 const nextBtn = document.getElementById("nextBtn");
 
@@ -8,13 +10,13 @@ function armWatchdog() {
   if (loadingTimer) clearTimeout(loadingTimer);
   loadingTimer = null;
 
-  if (promptEl.textContent.trim() !== "Հարցը բեռնվում է…") return;
+  if (promptEl.textContent.trim() !== uiText("learn.workspace.session-watchdog.armWatchdog.527",undefined,learnerWorkspaceTextHy)) return;
 
   loadingTimer = setTimeout(() => {
-    if (promptEl.textContent.trim() !== "Հարցը բեռնվում է…") return;
-    promptEl.textContent = "Հարցի բեռնումը շատ երկար տևեց։ Կրկին փորձեք։";
+    if (promptEl.textContent.trim() !== uiText("learn.workspace.session-watchdog.armWatchdog.528",undefined,learnerWorkspaceTextHy)) return;
+    promptEl.textContent = uiText("learn.workspace.session-watchdog.armWatchdog.529",undefined,learnerWorkspaceTextHy);
     nextBtn.disabled = false;
-    nextBtn.textContent = "Կրկին փորձել";
+    nextBtn.textContent = uiText("learn.workspace.session-watchdog.armWatchdog.530",undefined,learnerWorkspaceTextHy);
     nextBtn.dataset.action = "next";
   }, 12000);
 }

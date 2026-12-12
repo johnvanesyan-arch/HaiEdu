@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {randomUUID} from 'node:crypto';
 import {createClientFailureReporter} from '../web/client-failure-reporter.mjs';
-import {failureCategory,failureOperation} from '../web/client-failure-catalog.mjs';
+import {failureCategory,failureOperation,failurePage} from '../web/client-failure-catalog.mjs';
 import {validateClientFailure} from '../web/client-failure-contract.mjs';
 import {createClientFailureHandler} from '../supabase/functions/_shared/client-failure-handler.mjs';
 import {createClientSummaryHandler} from '../supabase/functions/_shared/client-failure-summary.mjs';
@@ -33,7 +33,12 @@ test('contract is shared verbatim and rejects text, surplus fields, getters and 
 test('fixed routing covers every shared server budget consumer except learning analytics',async()=>{
  const {RATE_BUDGET_ROUTES}=await import('../supabase/functions/_shared/rate-budget.mjs');
  for(const name of RATE_BUDGET_ROUTES)assert.equal(Boolean(failureOperation(name,{})),name!=='record-recommendation-event',name);
+ assert.equal(failureOperation('manage-curriculum-transition',{get body(){throw Error('private transition manifest must not be read');}}),'admin_action');
+ assert.equal(failureOperation('manage-baseline-compatibility',{get body(){throw Error('private mapping body must not be read');}}),'admin_action');
+ assert.equal(failureOperation('get-student-history',{get body(){throw Error('private history selector must not be read');}}),'learning_load');
+ assert.equal(failureOperation('manage-curriculum-work',{get body(){throw Error('private work selector must not be read');}}),'learning_load');
  assert.equal(failureOperation('record-client-failure',{}),null);
+ assert.equal(failurePage('/curriculum-transition.html'),'content');
  assert.equal(failureOperation('manage-written-work',{body:{action:'submit',text:'canary'}}),'writing_submit');
 });
 test('expected refusals and cancelled navigation do not become incidents',()=>{

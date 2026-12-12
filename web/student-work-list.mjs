@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 // My work as one list: teacher tasks, writing assignments and material assignments
 // from the read-only get-student-work endpoint, newest first, with exact counts.
@@ -11,25 +13,25 @@ import {createStudentWritingOpener} from './writing-assignments.mjs';
 import {createStudentMaterialOpener} from './resource-assignments.mjs';
 import {materialAssignmentExplanation} from './resource-learner-view.mjs';
 
-const taskStates={not_started:'Չի սկսվել',draft:'Սևագիր',submitted:'Ստուգման է սպասում',returned:'Վերադարձված է շտկման',reviewed:'Ստուգված է'};
-const writingStates={not_started:'Չի սկսվել',draft:'Սևագիր',submitted:'Սպասում է ստուգման',changes_requested:'Վերադարձված է շտկման',reviewed:'Ստուգված է'};
-const sourceLabels={task:'Ուսուցչից',writing:'Գրավոր առաջադրանք',material:'Նյութ'};
+const taskStates={not_started:uiText("learn.workspace.student-work-list._top_.341",undefined,learnerWorkspaceTextHy),draft:uiText("learn.workspace.student-work-list._top_.342",undefined,learnerWorkspaceTextHy),submitted:uiText("learn.workspace.student-work-list._top_.343",undefined,learnerWorkspaceTextHy),returned:uiText("learn.workspace.student-work-list._top_.344",undefined,learnerWorkspaceTextHy),reviewed:uiText("learn.workspace.student-work-list._top_.345",undefined,learnerWorkspaceTextHy)};
+const writingStates={not_started:uiText("learn.workspace.student-work-list._top_.346",undefined,learnerWorkspaceTextHy),draft:uiText("learn.workspace.student-work-list._top_.347",undefined,learnerWorkspaceTextHy),submitted:uiText("learn.workspace.student-work-list._top_.348",undefined,learnerWorkspaceTextHy),changes_requested:uiText("learn.workspace.student-work-list._top_.349",undefined,learnerWorkspaceTextHy),reviewed:uiText("learn.workspace.student-work-list._top_.350",undefined,learnerWorkspaceTextHy)};
+const sourceLabels={task:uiText("learn.workspace.student-work-list._top_.351",undefined,learnerWorkspaceTextHy),writing:uiText("learn.workspace.student-work-list._top_.352",undefined,learnerWorkspaceTextHy),material:uiText("learn.workspace.student-work-list._top_.353",undefined,learnerWorkspaceTextHy)};
 
 export function describeWorkItem({source,row},history=false){
  const subject=row.subjectNameHy??row.subjectName,unit=row.unitTitleHy??row.unitTitle;
  const course={key:row.context?.enrollmentId??'',label:[subject,row.className,row.schoolName,row.academicYearLabel].filter(Boolean).join(' · ')};
  const scope=[subject,row.className,unit,row.schoolName,row.academicYearLabel].filter(Boolean).join(' · ');
  if(source==='task')return {source,course,scope,title:row.title,locale:null,teacher:row.teacherName,
-  state:row.cancelled?'Չեղարկված է':taskStates[row.state]??'Հանձնարարված է',bucket:history||row.cancelled?null:workBucket('task',row.state),
-  action:row.cancelled||row.state==='submitted'?'Տեսնել աշխատանքը':row.state==='reviewed'?'Դիտել ուսուցչի արձագանքը':row.state==='returned'?'Շտկել և կրկին ներկայացնել':row.state==='draft'?'Շարունակել աշխատանքը':'Բացել աշխատանքը'};
+  state:row.cancelled?uiText("learn.workspace.student-work-list.describeWorkItem.354",undefined,learnerWorkspaceTextHy):taskStates[row.state]??uiText("learn.workspace.student-work-list.describeWorkItem.355",undefined,learnerWorkspaceTextHy),bucket:history||row.cancelled?null:workBucket('task',row.state),
+  action:row.cancelled||row.state==='submitted'?uiText("learn.workspace.student-work-list.describeWorkItem.356",undefined,learnerWorkspaceTextHy):row.state==='reviewed'?uiText("learn.workspace.student-work-list.describeWorkItem.357",undefined,learnerWorkspaceTextHy):row.state==='returned'?uiText("learn.workspace.student-work-list.describeWorkItem.358",undefined,learnerWorkspaceTextHy):row.state==='draft'?uiText("learn.workspace.student-work-list.describeWorkItem.359",undefined,learnerWorkspaceTextHy):uiText("learn.workspace.student-work-list.describeWorkItem.360",undefined,learnerWorkspaceTextHy)};
  if(source==='writing'){const d=row.task?.definition??{};return {source,course,scope,title:d.title,locale:d.locale,teacher:row.teacherName,instructions:row.instructions,
-  state:history?'Չեղարկված է':writingStates[row.workState]??'Հանձնարարված է',bucket:history?null:workBucket('writing',row.workState),
-  action:history||!row.available?null:row.workState==='reviewed'?'Դիտել ուսուցչի արձագանքը':row.workState==='submitted'?'Տեսնել ներկայացումը':row.workState==='changes_requested'?'Շտկել և կրկին ներկայացնել':row.workState==='draft'?'Շարունակել գրելը':'Սկսել գրելը',
-  note:history?'Աշխատանքի նախկին տարբերակներն ու մեկնաբանությունները պահպանվում են դասընթացի գրավոր բաժնում։':!row.available?'Առաջադրանքն այլևս հասանելի չէ կատարման համար։':null};}
+  state:history?uiText("learn.workspace.student-work-list.describeWorkItem.361",undefined,learnerWorkspaceTextHy):writingStates[row.workState]??uiText("learn.workspace.student-work-list.describeWorkItem.362",undefined,learnerWorkspaceTextHy),bucket:history?null:workBucket('writing',row.workState),
+  action:history||!row.available?null:row.workState==='reviewed'?uiText("learn.workspace.student-work-list.describeWorkItem.363",undefined,learnerWorkspaceTextHy):row.workState==='submitted'?uiText("learn.workspace.student-work-list.describeWorkItem.364",undefined,learnerWorkspaceTextHy):row.workState==='changes_requested'?uiText("learn.workspace.student-work-list.describeWorkItem.365",undefined,learnerWorkspaceTextHy):row.workState==='draft'?uiText("learn.workspace.student-work-list.describeWorkItem.366",undefined,learnerWorkspaceTextHy):uiText("learn.workspace.student-work-list.describeWorkItem.367",undefined,learnerWorkspaceTextHy),
+  note:history?uiText("learn.workspace.student-work-list.describeWorkItem.368",undefined,learnerWorkspaceTextHy):!row.available?uiText("learn.workspace.student-work-list.describeWorkItem.369",undefined,learnerWorkspaceTextHy):null};}
  const d=row.material?.definition??{};
  return {source,course,scope,title:d.title,locale:d.locale,teacher:row.teacherName,instructions:row.instructions,
-  state:history||row.status==='canceled'?'Չեղարկված է':row.available?'Հանձնարարված է':'Նյութը հասանելի չէ',bucket:history||row.status==='canceled'?null:workBucket('material'),
-  action:history||!row.available?null:d.format==='pdf'?'Ներբեռնել PDF':'Բացել նյութը',note:row.cancelReason??null,
+  state:history||row.status==='canceled'?uiText("learn.workspace.student-work-list.describeWorkItem.370",undefined,learnerWorkspaceTextHy):row.available?uiText("learn.workspace.student-work-list.describeWorkItem.371",undefined,learnerWorkspaceTextHy):uiText("learn.workspace.student-work-list.describeWorkItem.372",undefined,learnerWorkspaceTextHy),bucket:history||row.status==='canceled'?null:workBucket('material'),
+  action:history||!row.available?null:d.format==='pdf'?uiText("learn.workspace.student-work-list.describeWorkItem.373",undefined,learnerWorkspaceTextHy):uiText("learn.workspace.student-work-list.describeWorkItem.374",undefined,learnerWorkspaceTextHy),note:row.cancelReason??null,
   materialExplanation:!history&&row.status==='assigned'&&row.available?materialAssignmentExplanation:null};
 }
 
@@ -50,8 +52,8 @@ ${v.action?`<button type="button" class="${v.bucket==='todo'?'':'secondary'}" da
 export function mountStudentWorkList({root,client,actorId,onFallback,onClean=()=>{}}){
  let alive=true,generation=0,filter=initialWorkFilter(),course='',current=null,historyData=null,taskView=null,busy=false,openers=null,targetHandled=false;
  const $=s=>root.querySelector(s);
- root.innerHTML=`<section class="student-work-toolbar" aria-label="Աշխատանքների ցուցակի կառավարում"><div class="student-work-filter" role="group" aria-label="Ցույց տալ ըստ վիճակի">${workFilters.map(([key,label],i)=>`<button type="button" data-work-filter="${key}" aria-pressed="${key===filter}"><span>${label}</span><span class="student-work-count" data-work-count="${key}"></span></button>`).join('')}</div><label class="student-work-course" hidden><span>Դասընթաց</span><select data-work-course-filter><option value="">Բոլոր դասընթացները</option></select></label><button type="button" class="ghost student-work-refresh" data-work-refresh>Թարմացնել</button></section>
-<section class="student-work-list" aria-labelledby="studentWorkListTitle"><h2 id="studentWorkListTitle">Ուսուցչից ստացած աշխատանքներ</h2><p data-work-message role="status" aria-live="polite"></p><div data-work-items data-task-body></div><details data-work-history><summary>Չեղարկված աշխատանքներ</summary><div data-work-history-items></div></details></section>
+ root.innerHTML=`<section class="student-work-toolbar" aria-label="${uiText("learn.workspace.student-work-list.mountStudentWorkList.375",undefined,learnerWorkspaceTextHy)}"><div class="student-work-filter" role="group" aria-label="${uiText("learn.workspace.student-work-list.mountStudentWorkList.376",undefined,learnerWorkspaceTextHy)}">${workFilters.map(([key,label],i)=>`<button type="button" data-work-filter="${key}" aria-pressed="${key===filter}"><span>${label}</span><span class="student-work-count" data-work-count="${key}"></span></button>`).join('')}</div><label class="student-work-course" hidden><span>${uiText("learn.workspace.student-work-list.mountStudentWorkList.377",undefined,learnerWorkspaceTextHy)}</span><select data-work-course-filter><option value="">${uiText("learn.workspace.student-work-list.mountStudentWorkList.378",undefined,learnerWorkspaceTextHy)}</option></select></label><button type="button" class="ghost student-work-refresh" data-work-refresh>${uiText("learn.workspace.student-work-list.mountStudentWorkList.379",undefined,learnerWorkspaceTextHy)}</button></section>
+<section class="student-work-list" aria-labelledby="studentWorkListTitle"><h2 id="studentWorkListTitle">${uiText("learn.workspace.student-work-list.mountStudentWorkList.380",undefined,learnerWorkspaceTextHy)}</h2><p data-work-message role="status" aria-live="polite"></p><div data-work-items data-task-body></div><details data-work-history><summary>${uiText("learn.workspace.student-work-list.mountStudentWorkList.381",undefined,learnerWorkspaceTextHy)}</summary><div data-work-history-items></div></details></section>
 <div class="student-work-focus" data-work-focus hidden></div>`;
  const message=(text,bad=false)=>{const m=$('[data-work-message]');if(m){m.textContent=text;m.classList.toggle('bad',bad);}};
  function opener(kind){
@@ -76,16 +78,16 @@ export function mountStudentWorkList({root,client,actorId,onFallback,onClean=()=
   for(const b of root.querySelectorAll('[data-work-filter]'))b.setAttribute('aria-pressed',String(b.dataset.workFilter===filter));
   const courses=new Map();for(const i of current.items){const c=describeWorkItem(i).course;if(c.key&&!courses.has(c.key))courses.set(c.key,c.label);}
   const select=$('[data-work-course-filter]');if(course&&!courses.has(course))course='';
-  select.innerHTML='<option value="">Բոլոր դասընթացները</option>'+[...courses].map(([k,l])=>`<option value="${esc(k)}"${k===course?' selected':''}>${esc(l)}</option>`).join('');
+  select.innerHTML=`<option value="">${uiText("learn.workspace.student-work-list.mountStudentWorkList.draw.382",undefined,learnerWorkspaceTextHy)}</option>`+[...courses].map(([k,l])=>`<option value="${esc(k)}"${k===course?' selected':''}>${esc(l)}</option>`).join('');
   select.closest('label').hidden=courses.size<2;
   const shown=current.items.map((item,index)=>({item,index})).filter(({item})=>{const v=describeWorkItem(item);return (!course||v.course.key===course)&&v.bucket===filter;});
   const missing=Object.entries(current.sources).filter(([,s])=>s.status!=='ok').map(([k])=>sourceLabels[k]);
-  $('[data-work-items]').innerHTML=(missing.length?`<p class="student-work-unavailable" role="alert">Չհաջողվեց բեռնել՝ ${esc(missing.join(', '))}։ Սեղմեք «Թարմացնել»։</p>`:'')+
-   (shown.map(({item,index})=>card(item,index,false)).join('')||`<p class="student-work-none">${current.items.length?'Այս վիճակով աշխատանք չկա։':'Ուսուցիչը դեռ աշխատանք չի ուղարկել։ Երբ ուղարկի, այն կհայտնվի այստեղ։'}</p>`);
+  $('[data-work-items]').innerHTML=(missing.length?`<p class="student-work-unavailable" role="alert">${uiText("learn.workspace.student-work-list.mountStudentWorkList.draw.383",undefined,learnerWorkspaceTextHy)}${esc(missing.join(', '))}${uiText("learn.workspace.student-work-list.mountStudentWorkList.draw.384",undefined,learnerWorkspaceTextHy)}</p>`:'')+
+   (shown.map(({item,index})=>card(item,index,false)).join('')||`<p class="student-work-none">${current.items.length?uiText("learn.workspace.student-work-list.mountStudentWorkList.draw.385",undefined,learnerWorkspaceTextHy):uiText("learn.workspace.student-work-list.mountStudentWorkList.draw.386",undefined,learnerWorkspaceTextHy)}</p>`);
   counts();
  }
  async function load(){
-  if(!alive)return;const ticket=++generation;busy=true;root.setAttribute('aria-busy','true');message('Աշխատանքները բեռնվում են…');
+  if(!alive)return;const ticket=++generation;busy=true;root.setAttribute('aria-busy','true');message(uiText("learn.workspace.student-work-list.mountStudentWorkList.load.387",undefined,learnerWorkspaceTextHy));
   try{
    const data=await request('current');if(!alive||ticket!==generation)return;
    current=data;message('');draw();
@@ -95,22 +97,22 @@ export function mountStudentWorkList({root,client,actorId,onFallback,onClean=()=
     if(index>=0){
      const item=current.items[index],description=describeWorkItem(item);filter=description.bucket??filter;course=description.course.key;rememberWorkFilter(filter);draw();
      const button=root.querySelector(`[data-work-open="c${index}"]`);button?.focus();button?.scrollIntoView({block:'nearest'});targetHandled=true;
-    }else if(Object.values(current.sources).every(s=>s.status==='ok'&&s.complete!==false)){message('Այս աշխատանքն այլևս հասանելի չէ այս ցանկում։');targetHandled=true;}
+    }else if(Object.values(current.sources).every(s=>s.status==='ok'&&s.complete!==false)){message(uiText("learn.workspace.student-work-list.mountStudentWorkList.load.388",undefined,learnerWorkspaceTextHy));targetHandled=true;}
    }
    if($('[data-work-history]').open)void loadHistory();
   }catch(e){
    if(!alive||ticket!==generation)return;
-   if(e.message==='student_work_forbidden'||e.status===401||e.status===403){message((rateLimitMessage(e) ?? ('Մուտք գործեք ձեր հաշիվ՝ աշխատանքները տեսնելու համար։')),true);return;}
+   if(e.message==='student_work_forbidden'||e.status===401||e.status===403){message((rateLimitMessage(e) ?? (uiText("learn.workspace.student-work-list.mountStudentWorkList.load.389",undefined,learnerWorkspaceTextHy))),true);return;}
    // The combined list is an enhancement: without it, show the three source sections.
    // Never while a teacher task is open: falling back would discard its unsaved work.
    if(!current&&!taskView){dispose();onFallback();return;}
-   message((rateLimitMessage(e) ?? ('Չհաջողվեց թարմացնել։ Ցուցադրվում է վերջին բեռնված ցուցակը։')),true);
+   message((rateLimitMessage(e) ?? (uiText("learn.workspace.student-work-list.mountStudentWorkList.load.390",undefined,learnerWorkspaceTextHy))),true);
   }finally{if(alive&&ticket===generation){busy=false;root.removeAttribute('aria-busy');}}
  }
  async function loadHistory(){
-  const ticket=generation,target=$('[data-work-history-items]');target.innerHTML='<p>Բեռնվում է…</p>';
-  try{const data=await request('history');if(!alive||ticket!==generation)return;historyData=data;target.innerHTML=data.items.map((item,index)=>card(item,index,true)).join('')||'<p>Չեղարկված աշխատանք չկա։</p>';}
-  catch{if(alive&&ticket===generation)target.innerHTML='<p class="bad">Պատմությունը չբեռնվեց։ Փորձեք կրկին։</p>';}
+  const ticket=generation,target=$('[data-work-history-items]');target.innerHTML=`<p>${uiText("learn.workspace.student-work-list.mountStudentWorkList.loadHistory.391",undefined,learnerWorkspaceTextHy)}</p>`;
+  try{const data=await request('history');if(!alive||ticket!==generation)return;historyData=data;target.innerHTML=data.items.map((item,index)=>card(item,index,true)).join('')||`<p>${uiText("learn.workspace.student-work-list.mountStudentWorkList.loadHistory.392",undefined,learnerWorkspaceTextHy)}</p>`;}
+  catch{if(alive&&ticket===generation)target.innerHTML=`<p class="bad">${uiText("learn.workspace.student-work-list.mountStudentWorkList.loadHistory.393",undefined,learnerWorkspaceTextHy)}</p>`;}
  }
  function focus(){
   // The teacher-task workspace keeps its own unsaved-work, recovery and submission rules.

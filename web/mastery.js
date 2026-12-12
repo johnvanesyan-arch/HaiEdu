@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {learningPagesTextHy} from './learning-pages-copy.hy.mjs';
 import {rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml} from './text-safety.mjs';
 import {invokeLearnerFunction,createAnswerRequest,showAnswerRecovery,clearAnswerRecovery,numericAnswerInput} from './answer-response-recovery.mjs';
@@ -58,7 +60,7 @@ function isFinalFailure(value) {
     || (!value?.passed && attemptNumber(value) === 3);
 }
 
-function setResultActions({ primaryHref, primaryText, showReview = false, secondaryHref = "./physics-7.html", secondaryText = "Դիտել արդյունքները" }) {
+function setResultActions({ primaryHref, primaryText, showReview = false, secondaryHref = "./physics-7.html", secondaryText = uiText("learn.pages.app.renderSessionCompletion.075",undefined,learningPagesTextHy) }) {
   const primary = $("resultPrimaryAction");
   primary.href = primaryHref;
   primary.textContent = primaryText;
@@ -89,61 +91,61 @@ async function prepare() {
     }
 
     if (active?.mode === "mastery_check") {
-      setStateBadge("Ընթացքի մեջ", "info");
+      setStateBadge(uiText("learn.pages.mastery.prepare.001",undefined,learningPagesTextHy), "info");
       currentSession = active;
       return openQuestionPanel();
     }
 
     if (active) {
-      setStateBadge("Ժամանակավորապես փակ", "warning");
-      $("stateTitle").textContent = "Նախ ավարտեք ընթացիկ սեսիան";
-      $("stateText").textContent = "Յուրացման ստուգումը չի սկսվի, որպեսզի ընթացիկ ուսուցման կամ ախտորոշիչ սեսիան չփոխարինվի։";
+      setStateBadge(uiText("learn.pages.mastery.prepare.002",undefined,learningPagesTextHy), "warning");
+      $("stateTitle").textContent = uiText("learn.pages.diagnostic.prepare.003",undefined,learningPagesTextHy);
+      $("stateText").textContent = uiText("learn.pages.mastery.prepare.003",undefined,learningPagesTextHy);
       $("blockingLink").href = routeForActive(active);
-      $("blockingLink").textContent = active.mode === "diagnostic" ? "Շարունակել ախտորոշիչը" : active.mode === "chapter_review" ? "Շարունակել Գլխի կրկնությունը" : "Շարունակել վարժանքը";
+      $("blockingLink").textContent = active.mode === "diagnostic" ? uiText("learn.pages.app.renderDashboard.027",undefined,learningPagesTextHy) : active.mode === "chapter_review" ? uiText("learn.pages.mastery.prepare.004",undefined,learningPagesTextHy) : uiText("learn.pages.app.renderDashboard.028",undefined,learningPagesTextHy);
       $("blockingLink").classList.remove("hidden");
       return;
     }
 
     if (s.retryBlocked) {
-      setStateBadge("Վերականգնում է պետք", "warning");
-      $("stateTitle").textContent = "Յուրացման ստուգարքը չի անցել";
-      $("stateText").textContent = s.messageHy ?? "Հաջորդ փորձից առաջ պետք է ավարտեք Գլխի կրկնությունը։";
+      setStateBadge(uiText("learn.pages.mastery.prepare.005",undefined,learningPagesTextHy), "warning");
+      $("stateTitle").textContent = uiText("learn.pages.mastery.prepare.006",undefined,learningPagesTextHy);
+      $("stateText").textContent = s.messageHy ?? uiText("learn.pages.mastery.prepare.007",undefined,learningPagesTextHy);
       renderRequired(s.requiredSkills);
       $("blockingLink").href = "./practice.html?mode=chapter_review";
-      $("blockingLink").textContent = "Անցնել Գլխի կրկնություն";
+      $("blockingLink").textContent = uiText("learn.pages.mastery.prepare.008",undefined,learningPagesTextHy);
       $("blockingLink").classList.remove("hidden");
       return;
     }
 
     if (!s.eligible) {
-      setStateBadge("Դեռ փակ է", "neutral");
-      $("stateTitle").textContent = "Յուրացման ստուգումը դեռ հասանելի չէ";
+      setStateBadge(uiText("learn.pages.mastery.prepare.009",undefined,learningPagesTextHy), "neutral");
+      $("stateTitle").textContent = uiText("learn.pages.mastery.prepare.010",undefined,learningPagesTextHy);
       $("stateText").textContent = s.messageHy;
       renderRequired(s.requiredSkills);
       if (s.requiredSkills?.[0]?.id) {
         const first = s.requiredSkills[0];
         $("blockingLink").href = `./practice.html?skill=${encodeURIComponent(first.id)}`;
-        $("blockingLink").textContent = `Վարժվել ${first.code}`;
+        $("blockingLink").textContent = uiText("learn.pages.mastery.prepare.011",{code:`${first.code}`},learningPagesTextHy);
         $("blockingLink").classList.remove("hidden");
       }
       return;
     }
 
-    setStateBadge("Պատրաստ է", "info");
+    setStateBadge(uiText("learn.pages.mastery.prepare.012",undefined,learningPagesTextHy), "info");
     const nextAttempt = Number(s.nextAttemptNumber ?? s.attemptNumber ?? 1);
-    $("stateTitle").textContent = nextAttempt > 1 ? "Կրկին անցնել յուրացման ստուգումը" : "Պատրաստ եք յուրացման ստուգմանը";
-    $("stateText").textContent = `${nextAttempt > 1 ? `Փորձ ${nextAttempt} / 3։ ` : ""}20 հարց։ Արդյունքը կբացահայտվի միայն ավարտից հետո։ Անցողիկ կանոնը փորձնական է՝ առնվազն 80% ընդհանուր և յուրաքանչյուր հմտությունից առնվազն 1 ճիշտ պատասխան 2-ից։`;
+    $("stateTitle").textContent = nextAttempt > 1 ? uiText("learn.pages.app.renderDashboard.023",undefined,learningPagesTextHy) : uiText("learn.pages.mastery.prepare.013",undefined,learningPagesTextHy);
+    $("stateText").textContent = uiText("learn.pages.mastery.prepare.015",{value1:`${nextAttempt > 1 ? uiText("learn.pages.mastery.prepare.014",{nextAttempt:`${nextAttempt}`},learningPagesTextHy) : ""}`},learningPagesTextHy);
     $("startBtn").classList.remove("hidden");
   } catch (err) {
-    setStateBadge("Սխալ", "danger");
-    $("stateTitle").textContent = "Չհաջողվեց ստուգել պատրաստվածությունը";
+    setStateBadge(uiText("learn.pages.mastery.prepare.016",undefined,learningPagesTextHy), "danger");
+    $("stateTitle").textContent = uiText("learn.pages.mastery.prepare.017",undefined,learningPagesTextHy);
     $("stateText").textContent = (rateLimitMessage(err) ?? (err?.message ?? String(err)));
   }
 }
 
 async function startCheck() {
   $("startBtn").disabled = true;
-  $("stateText").textContent = "Յուրացման ստուգումը կազմվում է…";
+  $("stateText").textContent = uiText("learn.pages.mastery.startCheck.018",undefined,learningPagesTextHy);
   const { data, error } = await invokeLearnerFunction(supabase,"start-learning-session", { body: { mode: "mastery_check" } });
   $("startBtn").disabled = false;
   if (error) {
@@ -152,9 +154,9 @@ async function startCheck() {
   }
   if (data.unitComplete) return prepare();
   if (data.masteryEligible === false) {
-    setStateBadge("Դեռ փակ է", "neutral");
-    $("stateTitle").textContent = "Յուրացման ստուգումը դեռ հասանելի չէ";
-    $("stateText").textContent = data.messageHy ?? "Նախ անհրաժեշտ է լրացուցիչ վարժանք։";
+    setStateBadge(uiText("learn.pages.mastery.prepare.009",undefined,learningPagesTextHy), "neutral");
+    $("stateTitle").textContent = uiText("learn.pages.mastery.prepare.010",undefined,learningPagesTextHy);
+    $("stateText").textContent = data.messageHy ?? uiText("learn.pages.mastery.startCheck.019",undefined,learningPagesTextHy);
     renderRequired(data.requiredSkills ?? []);
     return;
   }
@@ -174,7 +176,7 @@ async function loadItem() {
   const focusSessionId = currentSession.id, next = $("nextBtn");
   const focusHandoff = captureFocusHandoff(next.parentElement, {from: document.activeElement === next ? next : null});
   try {
-    $("prompt").textContent = "Հարցը բեռնվում է…";
+    $("prompt").textContent = uiText("learn.pages.app.loadSessionItem.047",undefined,learningPagesTextHy);
     $("answerArea").innerHTML = "";
     $("feedback").className = "feedback hidden";
     $("nextBtn").classList.add("hidden");
@@ -182,10 +184,10 @@ async function loadItem() {
 
     const { data, error } = await invokeLearnerFunction(supabase,"get-session-item", { body: { sessionId: currentSession.id } });
     if (error) {
-      $("prompt").textContent = "Չհաջողվեց բեռնել հարցը։";
+      $("prompt").textContent = uiText("learn.pages.app.loadSessionItem.048",undefined,learningPagesTextHy);
       $("feedback").className = "feedback bad";
       $("feedback").textContent = (rateLimitMessage(error) ?? (error.message));
-      $("nextBtn").textContent = "Կրկին փորձել";
+      $("nextBtn").textContent = uiText("learn.pages.practice.loadSessionItem.038",undefined,learningPagesTextHy);
       $("nextBtn").classList.remove("hidden");
       if (currentSession?.id === focusSessionId) focusHandoff.move($("nextBtn"));
       return;
@@ -235,15 +237,15 @@ function renderAnswer(item) {
     return;
   }
   if (item.type === "true_false") {
-    area.innerHTML = `<label class="option"><input type="radio" name="answer" value="true" required><span>Ճիշտ է</span></label><label class="option"><input type="radio" name="answer" value="false" required><span>Սխալ է</span></label>`;
+    area.innerHTML = `<label class="option"><input type="radio" name="answer" value="true" required><span>${escapeHtml(uiText("learn.pages.app.renderAnswerInput.052",undefined,learningPagesTextHy))}</span></label><label class="option"><input type="radio" name="answer" value="false" required><span>${escapeHtml(uiText("learn.pages.app.renderAnswerInput.053",undefined,learningPagesTextHy))}</span></label>`;
     return;
   }
   if (item.type === "numeric") {
-    area.innerHTML = numericAnswerInput("Պատասխան");
+    area.innerHTML = numericAnswerInput(uiText("learn.pages.app.renderAnswerInput.054",undefined,learningPagesTextHy));
     return;
   }
   if (item.type === "quantity") {
-    area.innerHTML = `<div class="quantity-row">${numericAnswerInput("Թվային արժեք")}<label>Միավոր<input id="unitAnswer" autocomplete="off" placeholder="Մուտքագրեք միավորը"></label></div>`;
+    area.innerHTML = `<div class="quantity-row">${numericAnswerInput(uiText("learn.pages.app.renderAnswerInput.057",undefined,learningPagesTextHy))}<label>${escapeHtml(uiText("learn.pages.app.renderAnswerInput.055",undefined,learningPagesTextHy))}<input id="unitAnswer" autocomplete="off" placeholder="${escapeHtml(uiText("learn.pages.app.renderAnswerInput.056",undefined,learningPagesTextHy))}"></label></div>`;
   }
 }
 
@@ -272,7 +274,7 @@ async function submit(event) {
   const response = collectResponse();
   if (!response) {
     $("feedback").className = "feedback bad";
-    $("feedback").textContent = "Նախ ընտրեք կամ մուտքագրեք պատասխանը։";
+    $("feedback").textContent = uiText("learn.pages.diagnostic.submit.011",undefined,learningPagesTextHy);
     return;
   }
   const form = $("answerForm");
@@ -316,8 +318,8 @@ async function submit(event) {
     }
 
     $("feedback").className = "feedback neutral";
-    $("feedback").innerHTML = "<strong>Պատասխանն ընդունվեց։</strong><div>Արդյունքը չի ցուցադրվում մինչև յուրացման ստուգման ավարտը։</div>";
-    $("nextBtn").textContent = "Հաջորդ հարց";
+    $("feedback").innerHTML = `<strong>${escapeHtml(uiText("learn.pages.app.submitAnswer.060",undefined,learningPagesTextHy))}</strong><div>${escapeHtml(uiText("learn.pages.mastery.submit.020",undefined,learningPagesTextHy))}</div>`;
+    $("nextBtn").textContent = uiText("learn.pages.app.renderQuestion.051",undefined,learningPagesTextHy);
     $("nextBtn").classList.remove("hidden");
     focusHandoff.move($("nextBtn"));
   } finally {
@@ -339,21 +341,21 @@ function renderFinalResult(result) {
   $("resultPanel").classList.remove("hidden");
   const finalFailure = isFinalFailure(result);
   $("resultTitle").textContent = result.passed
-    ? "Գլխի յուրացման ստուգարքն անցած է"
-    : finalFailure ? "Յուրացման ստուգման փորձերն ավարտված են" : "Յուրացման ստուգարքը չի անցել";
+    ? uiText("learn.pages.mastery.renderFinalResult.021",undefined,learningPagesTextHy)
+    : finalFailure ? uiText("learn.pages.mastery.renderFinalResult.022",undefined,learningPagesTextHy) : uiText("learn.pages.mastery.prepare.006",undefined,learningPagesTextHy);
   $("resultScore").textContent = `${result.score.correct}/${result.score.answered} · ${result.score.percent}%`;
-  $("resultRule").textContent = "Փորձնական անցողիկ կանոն՝ ≥80% ընդհանուր արդյունք և յուրաքանչյուր հմտությունից առնվազն 1/2։";
+  $("resultRule").textContent = uiText("learn.pages.mastery.renderFinalResult.023",undefined,learningPagesTextHy);
   renderSkillResults(result.skillResults ?? []);
 
   if (result.passed) {
-    $("resultRule").textContent += ` Ստուգարքն անցած է ${attemptNumber(result) || 1}-րդ փորձով։ Գլխի կրկնությունն այժմ լրացուցիչ է և չի փոխի հաստատված արդյունքը։`;
-    setResultActions({ primaryHref: "./physics-7.html", primaryText: "Շարունակել", showReview: true });
+    $("resultRule").textContent += uiText("learn.pages.mastery.renderFinalResult.024",{value1:`${attemptNumber(result) || 1}`},learningPagesTextHy);
+    setResultActions({ primaryHref: "./physics-7.html", primaryText: uiText("learn.pages.practice.renderCompletion.059",undefined,learningPagesTextHy), showReview: true });
   } else if (finalFailure) {
-    $("resultRule").textContent = "Դուք ավարտել եք այս գլխի յուրացման ստուգման բոլոր երեք փորձերը։ Կարող եք շարունակել կրկնել գլուխը և ամրապնդել ուշադրություն պահանջող հմտությունները։";
-    setResultActions({ primaryHref: "./practice.html?mode=chapter_review", primaryText: "Կրկնել գլուխը" });
+    $("resultRule").textContent = uiText("learn.pages.mastery.renderFinalResult.025",undefined,learningPagesTextHy);
+    setResultActions({ primaryHref: "./practice.html?mode=chapter_review", primaryText: uiText("learn.pages.app.renderDashboard.024",undefined,learningPagesTextHy) });
   } else {
-    $("resultRule").textContent += ` Կրկին փորձելուց առաջ պետք է ավարտել Գլխի կրկնությունը։ Ավելի շատ ուշադրություն կդարձվի՝ ${result.failedSkills?.map((s) => s.code).join(", ") || "ուշադրություն պահանջող հմտություններին"}։`;
-    setResultActions({ primaryHref: "./practice.html?mode=chapter_review", primaryText: "Անցնել Գլխի կրկնություն" });
+    $("resultRule").textContent += uiText("learn.pages.mastery.renderFinalResult.027",{value1:`${result.failedSkills?.map((s) => s.code).join(", ") || uiText("learn.pages.mastery.renderFinalResult.026",undefined,learningPagesTextHy)}`},learningPagesTextHy);
+    setResultActions({ primaryHref: "./practice.html?mode=chapter_review", primaryText: uiText("learn.pages.mastery.prepare.008",undefined,learningPagesTextHy) });
   }
   $("resultRule").textContent += ` ${assessmentScopeText}`;
 }
@@ -364,20 +366,20 @@ function renderStoredResult(check, passed, statusPayload = {}) {
   $("resultPanel").classList.remove("hidden");
   const finalFailure = !passed && isFinalFailure({ ...check, ...statusPayload });
   $("resultTitle").textContent = passed
-    ? "Գլխի յուրացման ստուգարքն անցած է"
-    : finalFailure ? "Յուրացման ստուգման փորձերն ավարտված են" : "Յուրացման ստուգարքը չի անցել";
+    ? uiText("learn.pages.mastery.renderFinalResult.021",undefined,learningPagesTextHy)
+    : finalFailure ? uiText("learn.pages.mastery.renderFinalResult.022",undefined,learningPagesTextHy) : uiText("learn.pages.mastery.prepare.006",undefined,learningPagesTextHy);
   $("resultScore").textContent = `${check.correct}/${check.answered} · ${check.percent ?? 0}%`;
   $("resultRule").textContent = passed
-    ? `Այս գլխի յուրացման ստուգարքն անցած է${attemptNumber(check) ? ` ${attemptNumber(check)}-րդ փորձով` : ""}։ Գլխի կրկնությունը լրացուցիչ է և չի փոխի հաստատված արդյունքը։`
+    ? uiText("learn.pages.mastery.renderStoredResult.029",{value1:`${attemptNumber(check) ? uiText("learn.pages.mastery.renderStoredResult.028",{value1:`${attemptNumber(check)}`},learningPagesTextHy) : ""}`},learningPagesTextHy)
     : finalFailure
-      ? "Դուք ավարտել եք այս գլխի յուրացման ստուգման բոլոր երեք փորձերը։ Կարող եք շարունակել կրկնել գլուխը և ամրապնդել ուշադրություն պահանջող հմտությունները։"
-      : "Հաջորդ փորձը բացվում է միայն պահանջվող Գլխի կրկնությունն ավարտելուց հետո։";
+      ? uiText("learn.pages.mastery.renderFinalResult.025",undefined,learningPagesTextHy)
+      : uiText("learn.pages.mastery.renderStoredResult.030",undefined,learningPagesTextHy);
   renderSkillResults(check.skillResults ?? []);
   $("resultRule").textContent += ` ${assessmentScopeText}`;
-  if (passed) setResultActions({ primaryHref: "./physics-7.html", primaryText: "Շարունակել", showReview: true });
+  if (passed) setResultActions({ primaryHref: "./physics-7.html", primaryText: uiText("learn.pages.practice.renderCompletion.059",undefined,learningPagesTextHy), showReview: true });
   else setResultActions({
     primaryHref: "./practice.html?mode=chapter_review",
-    primaryText: finalFailure ? "Կրկնել գլուխը" : "Անցնել Գլխի կրկնություն",
+    primaryText: finalFailure ? uiText("learn.pages.app.renderDashboard.024",undefined,learningPagesTextHy) : uiText("learn.pages.mastery.prepare.008",undefined,learningPagesTextHy),
   });
 }
 

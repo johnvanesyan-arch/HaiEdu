@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import {learningPagesTextHy} from "../web/learning-pages-copy.hy.mjs";
 
 const read = (path) => readFileSync(join(process.cwd(), path), "utf8");
 const lifecycle = read("supabase/functions/get-chapter-mastery-lifecycle/index.ts");
@@ -10,6 +11,8 @@ const masteryHtml = read("web/mastery.html");
 const practice = read("web/practice.js");
 const physics = read("web/physics-7.js");
 const remediationHelp = read("supabase/functions/get-remediation-help/index.ts");
+const copy=(source,key,value)=>{assert.ok(source.includes(`uiText("${key}",`));assert.equal(learningPagesTextHy[key],value);};
+function usedCopy(source){return [...source.matchAll(/uiText\("([^"]+)",/g)].map(([,key])=>{const value=learningPagesTextHy[key];assert.equal(typeof value,"string",key);return value;});}
 
 test("learner lifecycle API is authenticated and student-scoped", () => {
   assert.match(lifecycle, /admin\.auth\.getUser\(token\)/);
@@ -21,20 +24,20 @@ test("learner lifecycle API is authenticated and student-scoped", () => {
 });
 
 test("pass and final failure have distinct natural Armenian learner states", () => {
-  assert.match(mastery, /Գլխի յուրացման ստուգարքն անցած է/);
-  assert.match(mastery, /Յուրացման ստուգման փորձերն ավարտված են/);
-  assert.match(mastery, /ավարտել եք այս գլխի յուրացման ստուգման բոլոր երեք փորձերը/);
-  assert.match(mastery, /Կրկնել գլուխը/);
+  copy(mastery,"learn.pages.mastery.renderFinalResult.021","Գլխի յուրացման ստուգարքն անցած է");
+  copy(mastery,"learn.pages.mastery.renderFinalResult.022","Յուրացման ստուգման փորձերն ավարտված են");
+  copy(mastery,"learn.pages.mastery.renderFinalResult.025","Դուք ավարտել եք այս գլխի յուրացման ստուգման բոլոր երեք փորձերը։ Կարող եք շարունակել կրկնել գլուխը և ամրապնդել ուշադրություն պահանջող հմտությունները։");
+  copy(mastery,"learn.pages.app.renderDashboard.024","Կրկնել գլուխը");
   assert.match(masteryHtml, /resultReviewAction/);
-  assert.match(physics, /Փորձերն ավարտված են/);
+  copy(physics,"learn.pages.physics-7.renderSummary.013","Փորձերն ավարտված են");
 });
 
 test("required and optional Chapter Review experiences are explicit", () => {
-  assert.match(practice, /Պահանջվող Գլխի կրկնություն/);
-  assert.match(practice, /Այս կրկնությունը պետք է ավարտեք՝ յուրացման ստուգումը կրկին անցնելու համար/);
-  assert.match(practice, /Լրացուցիչ կրկնություն/);
-  assert.match(practice, /Կրկին անցնել յուրացման ստուգումը/);
-  assert.match(practice, /անցած ստուգարքի արդյունքը/);
+  copy(practice,"learn.pages.practice.renderReviewContext.001","Պահանջվող Գլխի կրկնություն");
+  copy(practice,"learn.pages.practice.renderReviewContext.003","Այս կրկնությունը պետք է ավարտեք՝ յուրացման ստուգումը կրկին անցնելու համար։ Հարցերն ընտրվում են ամբողջ գլխից, իսկ ուշադրություն պահանջող հմտությունները կարող են հանդիպել ավելի հաճախ։");
+  copy(practice,"learn.pages.practice.renderReviewContext.002","Լրացուցիչ կրկնություն");
+  copy(practice,"learn.pages.app.renderDashboard.023","Կրկին անցնել յուրացման ստուգումը");
+  copy(practice,"learn.pages.practice.renderCompletion.056","Արդյունքը պահպանվել է որպես Գլխի կրկնության առանձին ապացույց և չի փոխում անցած ստուգարքի արդյունքը։");
 });
 
 test("learner copy does not surface internal lifecycle completion codes", () => {
@@ -42,6 +45,7 @@ test("learner copy does not surface internal lifecycle completion codes", () => 
     assert.doesNotMatch(mastery, new RegExp(code));
     assert.doesNotMatch(practice, new RegExp(code));
     assert.doesNotMatch(physics, new RegExp(code));
+    for(const source of [mastery,practice,physics])for(const value of usedCopy(source))assert.doesNotMatch(value,new RegExp(code));
   }
 });
 
@@ -57,4 +61,8 @@ test("no casual attempt reset or fourth-attempt learner control exists", () => {
   const learnerSurface = `${mastery}\n${masteryHtml}\n${practice}\n${physics}`;
   assert.doesNotMatch(learnerSurface, /reset attempts/i);
   assert.doesNotMatch(learnerSurface, /փորձ 4|4 \/ 4/i);
+  for(const source of [mastery,practice,physics])for(const value of usedCopy(source)){
+    assert.doesNotMatch(value,/reset attempts/i);
+    assert.doesNotMatch(value,/փորձ 4|4 \/ 4/i);
+  }
 });

@@ -1,0 +1,4953 @@
+{
+  "baselineManifestSha256": "37b0ad1f8523fc590ef4138d0b74b21f8640319344c6d6c811ee8aad20628661",
+  "catalogueInterpretation": "Historical 76/seven/new-four labels are earlier checkpoints. Current 78 guarded entries and FOUR EXISTING learner guards remain exact; no new product source change.",
+  "checks": [
+    {
+      "name": "exact retained-history tier plus separate genuine B-only worker; original2-context cohort and mandatory current candidates/guards are intact",
+      "passed": true
+    },
+    {
+      "name": "five warm previews and three quiet actual durable forward/reverse pairs measured separately from controls and traffic",
+      "passed": true
+    },
+    {
+      "name": "natural programme-X occupancy lower bound and RPC/deferred outer-COMMIT boundaries recorded without intentional holds",
+      "passed": true
+    },
+    {
+      "name": "one genuine signed-in B-only worker saves monotonic drafts and resumes/statuses during a natural durable A pair; latest B rows survive reverse",
+      "passed": true
+    },
+    {
+      "name": "fixed busy/stale safeguards and irrelevant-B confirmation behavior preserve original A results, retained B history and prior receipt replay",
+      "passed": true
+    },
+    {
+      "name": "78 exact entry metadata/315 guards, catalogue, source archive, Auth/resource proofs and owned provider cleanup remain intact",
+      "passed": true
+    }
+  ],
+  "componentImages": {
+    "auth": "supabase/gotrue:v2.197.0@sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b",
+    "database": "haiedu-bf16-cron-fixture:7db0a355134f5027",
+    "edge": "public.ecr.aws/supabase/edge-runtime:v1.78.1@sha256:362e9177660ae4d3affb6978480cc6161a8ea0764f1c2c7f738348eda1c3fbf2",
+    "mail": "axllent/mailpit:v1.27.7@sha256:cae83a33cd9b9598e4acb210be673dda7e741d5271ed4045310ab456950a136a",
+    "rest": "public.ecr.aws/supabase/postgrest:v16.5@sha256:1347d7552b88f17832912c06afbf7c43209af6eeeb60834b04aae12c9bd9d5cc",
+    "storage": "public.ecr.aws/supabase/storage-api:v1.90.1@sha256:b2a04ca607b6cfdeafc47f5fa8cc22fc386d40cc25e7f11bbfda65954f3ae949"
+  },
+  "emptyDraftInstallation": {
+    "all105TableAndTriggerMetadataExact": true,
+    "all78OriginalGuardedAndBusinessHashesBindingRowsOidAclExact": true,
+    "applicationRowsUnchanged": true,
+    "newBodySha256": "4c5d030e199e9fae34af27ba8a674a0910dfaa939b0e0af5e127b3bd8639a572",
+    "newPurePredicateOwnerOnly": true,
+    "oldBodySha256": "9c9846aee9ff4f988bd5b45e8f9b5bdbcbb3f3d13043f0f512503353bb0fbc6c",
+    "ownerPrivateBody": "private.governed_operation_before_recovery(uuid,uuid,uuid,text,jsonb)",
+    "ownerPrivateOidAclSettingsDefaultsExact": true,
+    "secondInstallIdempotentWithExactPrivateBodyAndEntryRows": true
+  },
+  "finishedAt": "2026-12-11T20:03:53.496169+00:00",
+  "forwardUpdates": {
+    "alreadyApplied": 0,
+    "applied": [
+      "20261116201934_bf22_client_failure_reports",
+      "20261124212613_assignment_activity_summary",
+      "20261128130813_exact_number",
+      "20261201180239_practice_skill_selection"
+    ],
+    "catalogueSha256": "26105f351223ece38f20ac390f43f1d7ffaf4a5bb9b3661b4a45a58d3b599da8"
+  },
+  "functionSources": {
+    "inputs": {
+      "node_modules/@supabase/auth-js/dist/module/AuthAdminApi.js": "f18bf53f4c43d232f849f9000c1f61bdd43eee7bceb42f829339c5053b6eee41",
+      "node_modules/@supabase/auth-js/dist/module/AuthClient.js": "684b46b2be095e71fe7546e72f6791753f1cae9ebdaacd167b4905a5b7a87903",
+      "node_modules/@supabase/auth-js/dist/module/GoTrueAdminApi.js": "9c8cc87d4c27e74b5d20d0921baf54f718bf9c8a22cd39f5f0280ffbcfcc38a5",
+      "node_modules/@supabase/auth-js/dist/module/GoTrueClient.js": "172daa9cc0a76073d0c2baa995a02f5ddbdc538bb6ac95711f4ae99037a8aebe",
+      "node_modules/@supabase/auth-js/dist/module/index.js": "9be5694df0e46b33d4f3b7bb8bad0ecef05ce343a5734376d6b4c93a8233eba7",
+      "node_modules/@supabase/auth-js/dist/module/lib/base64url.js": "2c04328375ce233068e3defa27649a5991f1f1686753e4e4649a9586f30aac0f",
+      "node_modules/@supabase/auth-js/dist/module/lib/constants.js": "8692f4223b2764c186131a58dfeaf6a024785bed84cbf63e9c73df2dd79cc274",
+      "node_modules/@supabase/auth-js/dist/module/lib/errors.js": "fcbfa357dab595c78a4e934b828808e59fe3aded885f90240e349d9fcfb76e59",
+      "node_modules/@supabase/auth-js/dist/module/lib/fetch.js": "a2ad61127a66873e5aa411e599de32deef155e3cb0daaefc59e7a6a65964edde",
+      "node_modules/@supabase/auth-js/dist/module/lib/helpers.js": "bb6677e71a904ff17ec0e047489e990617a318a8c59cbb3d71ac1936eb4a816a",
+      "node_modules/@supabase/auth-js/dist/module/lib/local-storage.js": "b43bf10da0dbcc5bc91c902c05624b82fc640de82555026c40d03e85549d9f13",
+      "node_modules/@supabase/auth-js/dist/module/lib/locks.js": "dff51f514d51045d15216c9c76239290b15a646f12e34449234960622e0366ff",
+      "node_modules/@supabase/auth-js/dist/module/lib/polyfills.js": "cd45893a74c685ad8267585114c890cd2515ef584fa79ffc19b134a4333f0544",
+      "node_modules/@supabase/auth-js/dist/module/lib/types.js": "f0e120b7f867b9adb9d003e332cbc5cb9396001c603e86e2e17db598d64ff446",
+      "node_modules/@supabase/auth-js/dist/module/lib/version.js": "db7a540456ca1ce3def3f7499496dc40a1e7ece945b43bbb6b3d405e6fc5395f",
+      "node_modules/@supabase/auth-js/dist/module/lib/web3/ethereum.js": "3c8177cf4fe06f5c675778b0bd296fd20d5f313202471f4117e7e43a358a6a47",
+      "node_modules/@supabase/auth-js/dist/module/lib/webauthn.errors.js": "0ee6d345e33a254c30e444d7d2466a410519999b7128a83c43c79ab2c1851516",
+      "node_modules/@supabase/auth-js/dist/module/lib/webauthn.js": "816b695280e032e881525ac7c0cc7de52936e7da12e2df25c4e6bf1179946d67",
+      "node_modules/@supabase/functions-js/dist/module/FunctionsClient.js": "1ef163dd6d24f5a1389f55951a6631baa960d76ef16a14a0597e640dc76dff22",
+      "node_modules/@supabase/functions-js/dist/module/helper.js": "b68c1869da88161063d23f7944c71bc1c444229b22bca0680386f4ab33e0c967",
+      "node_modules/@supabase/functions-js/dist/module/index.js": "cbbfe306ef3197b924ce2e7cad93e2271165995cfff05bfba29d16122477235b",
+      "node_modules/@supabase/functions-js/dist/module/types.js": "bb251c280cb70f197775c8e5a66f38246ea2a09e4283ca11f954c557af37fe2e",
+      "node_modules/@supabase/node-fetch/browser.js": "029d1660593b25e833ce4ceac0fd14c8c42cc8616313df9cc82a258a8322a406",
+      "node_modules/@supabase/phoenix/priv/static/phoenix.mjs": "6e095ff0168d6005f52e1f27cfa029ac4eb31214545d659847e023ac87e40b0f",
+      "node_modules/@supabase/postgrest-js/dist/index.mjs": "1bed557508b6bc15f77eb4c78bc6fdd620abdf7d1ad39b670df92d83547cc538",
+      "node_modules/@supabase/realtime-js/dist/module/RealtimeChannel.js": "0c0a61c4aca65c5cfaa03ccee3a25e94941fb7aff8c8271a7908feb0ee3d2244",
+      "node_modules/@supabase/realtime-js/dist/module/RealtimeClient.js": "9f1e90b797ebbde54cf14b3641b2d8c5a019229b3c26eec128c020041feb47b3",
+      "node_modules/@supabase/realtime-js/dist/module/RealtimePostgresFilterBuilder.js": "e05a58149d9cc0f9ac8fb1a7915db7e13d7c8e5a4988a1b7ad8a7b328a797050",
+      "node_modules/@supabase/realtime-js/dist/module/RealtimePresence.js": "462bb638ab2ad7ee41b71cccf64a35c9c3f3610003c80fb831b1758d84742e11",
+      "node_modules/@supabase/realtime-js/dist/module/index.js": "0615b93f9c384133d7a703749eb4c8477f25adaea99f4eefc4eec73b2bfa1aa4",
+      "node_modules/@supabase/realtime-js/dist/module/lib/constants.js": "9fb3a8406936da59b8b7867bded526c4e50319e4ef398b0f19059837d338491f",
+      "node_modules/@supabase/realtime-js/dist/module/lib/normalizeChannelError.js": "6a80956a048f351557bf4372a13837b67e214af5a3570e67dcc5f23663b4ab2b",
+      "node_modules/@supabase/realtime-js/dist/module/lib/serializer.js": "d4b778ad571f17005d83dde8b7c2814bf51e87663dd59f8bad64b4f192b6db77",
+      "node_modules/@supabase/realtime-js/dist/module/lib/transformers.js": "a907c21984ed100e56cac3b952e32faf108f4f5efe23dfbcdd3fb63a76581d74",
+      "node_modules/@supabase/realtime-js/dist/module/lib/version.js": "db7a540456ca1ce3def3f7499496dc40a1e7ece945b43bbb6b3d405e6fc5395f",
+      "node_modules/@supabase/realtime-js/dist/module/lib/websocket-factory.js": "629232bc6bd2f354504f383dbce81de37c5544bb4fcb7835b865d697ff7bdbb0",
+      "node_modules/@supabase/realtime-js/dist/module/phoenix/channelAdapter.js": "fb11d798ed7550d8cecba3d8295de1a5ddb88dc45429605346e7581bf2866896",
+      "node_modules/@supabase/realtime-js/dist/module/phoenix/presenceAdapter.js": "5bf404713b44ae899c94c7b346afbc7cbc454ad51f9d91b944a9adc00baaeede",
+      "node_modules/@supabase/realtime-js/dist/module/phoenix/socketAdapter.js": "bf7df4962367e9a314391b4df7b51e9ffef68eb79da6e9445705ed76ed2f483a",
+      "node_modules/@supabase/storage-js/dist/index.mjs": "f47886ecf37940ad574bce4db96f518be010b17bf39ddde57a48f6cc237ee4c4",
+      "node_modules/@supabase/supabase-js/dist/index.mjs": "5ff2a352cefac11d3e93e29d3c8396e7bea471323cb3cd42fe612adb604aa228",
+      "node_modules/@supabase/supabase-js/dist/tracingRegistry.mjs": "1682402eb4078c171f9b70e9a8e52c17eeefee593d94b167059c354ba74eac8f",
+      "node_modules/iceberg-js/dist/index.mjs": "15ed0530ab67a7bfb541eb2cea764023c159312b7f1888e42c029840fafd381d",
+      "node_modules/supabase-staging-2-57-4/dist/module/SupabaseClient.js": "8084372264ff0d13b376613d22e1a639cc223c397eaa54400e7e85027f270d07",
+      "node_modules/supabase-staging-2-57-4/dist/module/index.js": "d522ec501b8c76e14bab73f6e389037a64061a03afdb1f72298318a9d5955423",
+      "node_modules/supabase-staging-2-57-4/dist/module/lib/SupabaseAuthClient.js": "713b2d6a25ff0b2f18fc7940ebf3797e4d25ce2a7b8300f334f011b2191c9212",
+      "node_modules/supabase-staging-2-57-4/dist/module/lib/constants.js": "221ce7c8a9f549514cc8cfdfd68ba22fb8695bc4561bed35a58b457102773fe4",
+      "node_modules/supabase-staging-2-57-4/dist/module/lib/fetch.js": "1e1280f079bd6635c810fc015ebaa9584e8853c8fe7024f9dfb54e55372e37fb",
+      "node_modules/supabase-staging-2-57-4/dist/module/lib/helpers.js": "449a98ffae384df7d93286a8bea80424e9c99d24023c8c1ebbd678d70d40aed7",
+      "node_modules/supabase-staging-2-57-4/dist/module/lib/version.js": "c943b53ab19739d9e9b5462d278c58b12f07a35aae737a8dbe2a0fb99e1c8e7b",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/auth-js/dist/module/AuthAdminApi.js": "f18bf53f4c43d232f849f9000c1f61bdd43eee7bceb42f829339c5053b6eee41",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/auth-js/dist/module/AuthClient.js": "684b46b2be095e71fe7546e72f6791753f1cae9ebdaacd167b4905a5b7a87903",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/auth-js/dist/module/GoTrueAdminApi.js": "e5dae20cd71feeafe894c4a2937de2550bd51a48a97a4b2662a840c177e5e6eb",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/auth-js/dist/module/GoTrueClient.js": "4b14ebe723579358a4351e66ee15da7a2e05ab3c7c915b047b0bc4ad21055a20",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/auth-js/dist/module/index.js": "9be5694df0e46b33d4f3b7bb8bad0ecef05ce343a5734376d6b4c93a8233eba7",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/auth-js/dist/module/lib/base64url.js": "2c04328375ce233068e3defa27649a5991f1f1686753e4e4649a9586f30aac0f",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/auth-js/dist/module/lib/constants.js": "312df5a2a606e4d7c961df53d4ffc13ec94b579340539de1dfe04a599b507669",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/auth-js/dist/module/lib/errors.js": "226545a7cc2b63355bdc1a131c702a55db84b868b7cceeb77d875e9b47d91d15",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/auth-js/dist/module/lib/fetch.js": "e19c9b2e2ed11832ab5842f1c91a41c3b858fe2e054de3df7ad47cc4f208ac06",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/auth-js/dist/module/lib/helpers.js": "697cae7db2ae036d585df5878f0d9f524eaf1361d4f64b091b0c06855261af6f",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/auth-js/dist/module/lib/local-storage.js": "b43bf10da0dbcc5bc91c902c05624b82fc640de82555026c40d03e85549d9f13",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/auth-js/dist/module/lib/locks.js": "479149c11e128c93507f464cdf89902f8551103898c0236ab1accfd4a61bc127",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/auth-js/dist/module/lib/polyfills.js": "cd45893a74c685ad8267585114c890cd2515ef584fa79ffc19b134a4333f0544",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/auth-js/dist/module/lib/types.js": "efe1676feec376fcf6c8fd18093f683ab97ae204a2379112904732064de65b7e",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/auth-js/dist/module/lib/version.js": "cb50520417f9d542de56908bd97f71f20b7bff3576a401b3234527a262c2d7ee",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/functions-js/dist/module/FunctionsClient.js": "96adc495d79f84ad7cc32f271a2ee06af4148b898cd21e6d6a64165faaa22ffb",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/functions-js/dist/module/helper.js": "149e5c3b74ff944a0903cfdae00f6f42aba95a768a168ab3fff8f5548e4cb7a1",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/functions-js/dist/module/index.js": "cbbfe306ef3197b924ce2e7cad93e2271165995cfff05bfba29d16122477235b",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/functions-js/dist/module/types.js": "a087b8e1fd5ed54fac4775ae7d534a470f3b4f00e7ee0b5311d4998f64f73585",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/postgrest-js/dist/cjs/PostgrestBuilder.js": "025ce373f559b32f13b1aec026d52b6e7b28d48fafcfd2df8d7a5d6de00b7798",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/postgrest-js/dist/cjs/PostgrestClient.js": "9f038872e4ef1ff61bbb81c4330a90d0420e3cc374c02907fd56a5f4dcdad38f",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/postgrest-js/dist/cjs/PostgrestError.js": "9c6be9988ce81cf38ef68619e46a5a132abf67b204a1933228f4f8e72e45c882",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/postgrest-js/dist/cjs/PostgrestFilterBuilder.js": "e87164476e61ec16b8f9195d54d62459d6571c1cf0c78e79b0038b2f482f8f8d",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/postgrest-js/dist/cjs/PostgrestQueryBuilder.js": "c0d4f0b7ec4c13d0d9d55e897319c95bf5e80435179d2123d053793dbf9a1cba",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/postgrest-js/dist/cjs/PostgrestTransformBuilder.js": "0f769f01a58a40a2314a45c560760e5387f2e53b83ae52020d97ed83512a311e",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/postgrest-js/dist/cjs/index.js": "79215918f9b47145af1a2c70760d157687281daf4fcd72de8733a5dccfc01f70",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/postgrest-js/dist/esm/wrapper.mjs": "1968ad76c25ee23534b61e38560db4be2af9684daaf4e13cee7f31ed5c27cd69",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/realtime-js/dist/module/RealtimeChannel.js": "702265305573fa1b8b3364abe23a1f9b836ceddfd125952fb153b0bd27e60e43",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/realtime-js/dist/module/RealtimeClient.js": "1752da1ed4bd3e6d566dfe6f79339f081b34c2145295c20c695697c3cc966996",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/realtime-js/dist/module/RealtimePresence.js": "4da7fbe4c8ab61e303eb0c77b53fcb711171218d7463c2e569a1dc0160403c92",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/realtime-js/dist/module/index.js": "c3833db0f25f7dcdf1fdaebfe6758a6c9594a11162879593277244da02925c99",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/realtime-js/dist/module/lib/constants.js": "c894b77bec245102d0d91843143038785a8ce5d4028e1850d3ab03426fe13196",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/realtime-js/dist/module/lib/push.js": "33cb2cf78445f6d733fecd22d7a9deaf2c54ab0ad4cc59ddec412baea83738f4",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/realtime-js/dist/module/lib/serializer.js": "4dfae05ba79b9e68d9dc04a39e95b04a20bd6da5d6c15cfd76d9c1b4fb8b49c4",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/realtime-js/dist/module/lib/timer.js": "514bcc4fa49615f80b0270651c527639e4d2dadb5af2019501c215749b26f40d",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/realtime-js/dist/module/lib/transformers.js": "0214cca554ec7579ad1a8d124a1e0c5e8cbe68d8c10f0b2ff011a3d4a06b6c19",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/realtime-js/dist/module/lib/version.js": "dba01c6982d535d7db500a372e1b43b110bbe70880942ad2290fbefa9adfca58",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/realtime-js/dist/module/lib/websocket-factory.js": "d22e5768539595fa236098c104e2b010e7d236139a54a72d1b00bb8e78fad33b",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/storage-js/dist/module/StorageClient.js": "74a2df7fcea4af3947f31587e9f5af3c40771152ee6d240aaa7599b619b14ce6",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/storage-js/dist/module/index.js": "b0e1a75b82a31008a040011533cece2af2524c52f46b257f096f6fa250208cec",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/storage-js/dist/module/lib/constants.js": "18cea0024e8ff64385a1120529d981dc90b4e6e6f0a714092d65fb89eda05d1d",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/storage-js/dist/module/lib/errors.js": "54294f4d8cc3da5a6e8fbd642055e86bb58e41097147ff09aecd780ac2683fc6",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/storage-js/dist/module/lib/fetch.js": "f17c91d79526a4dc974c764c9d5b26cd88f91f04c40ffbbc3071ca06e888f23f",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/storage-js/dist/module/lib/helpers.js": "d9d061666bf4e8775ad9dfda26ffbc0d69e3ed5da8e42403afa8d50a690ad69a",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/storage-js/dist/module/lib/types.js": "01ae2a5b120382f9a648ced7ee8507493a134f216d100fc61600c6c9738235d2",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/storage-js/dist/module/lib/version.js": "b8beb804f8c73d4bf094db9c9676e3d4d91e9e98957062e6847bd0439a63e601",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/storage-js/dist/module/packages/StorageBucketApi.js": "fcc2eb3ed90af4a7ebf49bce626fc785501f24f3670d993b6be57c530ef287fa",
+      "node_modules/supabase-staging-2-57-4/node_modules/@supabase/storage-js/dist/module/packages/StorageFileApi.js": "4fcdc985d6ae95ec9dbef1fcdb7ffa11d7e89950196f821f0418fdcb4d7137dc",
+      "node_modules/tslib/tslib.es6.mjs": "0929993220938091ede542d688b0fdb87dad99a7e77678e1983c32d18a503339",
+      "supabase/functions/_shared/academic-context.ts": "d08f95db0bf691009a7cd87fcd7092f79909d546e81ae120697b29bec81a0bff",
+      "supabase/functions/_shared/analytics-evidence.mjs": "b9f395e9ebde18970effd0ef3aa649d88d15911c623b6b250b972b64f7b11d6f",
+      "supabase/functions/_shared/answer-response-recovery.mjs": "c5487d27c6b20c3762334f02b035ed54bf125f0ebd8174bd28b2b362f1db841e",
+      "supabase/functions/_shared/assessed-audio-policy.mjs": "e01d001459359f8b0d6440104b9ef4d5c7d529158adeb79fe550656a1e251472",
+      "supabase/functions/_shared/assessment-integrity.ts": "8aac4251c800aee4bf060f5ee5e93a230074e2765ef8165e72a165ca921de1b6",
+      "supabase/functions/_shared/assessment-policy.mjs": "d3f6b18280617811dfa8a2d5810d2b3a7c305dbdb90ec5ee81356b3f11a193d7",
+      "supabase/functions/_shared/auth.ts": "5595e91bfac44077715a4401b1243b68e221930ac09ca0e2cd08009d42e62dd0",
+      "supabase/functions/_shared/baseline-compatibility-handler.mjs": "d2dfd027ca9fe7d532b4daef2aa0e861a31ba4c66dbba3e9de527772c758cf61",
+      "supabase/functions/_shared/client-failure-contract.mjs": "3e073cf7b24c9df9372aa9d9ec2a5318cbe46074a1ac567aaf8852c866cdf905",
+      "supabase/functions/_shared/client-failure-handler.mjs": "dcec2723a5bbdc1a55027cb16354562058574f28a0cc2ad81e22ce2251533ba1",
+      "supabase/functions/_shared/client-failure-summary.mjs": "436c02c72487174e79aff1a59eb8d3e739860ff49d64990ec0992a129b342012",
+      "supabase/functions/_shared/course-access.ts": "11b120dd7be983314dc9e8c72ee11119024c39f0b2fae55345034b1865c3d3cc",
+      "supabase/functions/_shared/curriculum-release.ts": "0872d80e13ee45b367fd188bf648bc28bfde74198764df39fed6dc2cc85aa031",
+      "supabase/functions/_shared/curriculum-transition-handler.mjs": "66b31321783f80cd34cd695e8c6f5ea129a07227505aea0b0fbc87be43b27add",
+      "supabase/functions/_shared/curriculum-work-handler.mjs": "a7207f5f11d7933530b5ec7ac92780db6b06b3f3595eac9ebd294d48f635263b",
+      "supabase/functions/_shared/governed-learning-runtime.mjs": "1c696455a771c8532330a5fb6fdb74acb6c2a67f395b305229031a1503421fca",
+      "supabase/functions/_shared/grading.ts": "61471c82f277906f0334730dc1a8c5fd84633371c050a1a7fb8ceb0bb21891b4",
+      "supabase/functions/_shared/initial-diagnostic.ts": "d0c82d221e6bfd32fe1de126f71a7baa127de91fe2c3ebdfe86ba82a79a7bd07",
+      "supabase/functions/_shared/institutional-teacher-analytics.ts": "eb80f55197dfd825a8bfddb5d1a578b332664aceda672f8985ff050424e178cb",
+      "supabase/functions/_shared/institutional-teacher-dashboard.ts": "f9d5721b1ea2ffffe0b061ee93d037f70b6132cc110ef773b2b5a85e9b8fac0a",
+      "supabase/functions/_shared/learning-audio-handler.mjs": "577768ae29b8dbc359720088ba58edd52476b1e457a839b0d5d5a1ffe330525d",
+      "supabase/functions/_shared/learning-model.ts": "3e36ef2fa021f540cb803a46e0c42db6544c3ed16abc7db0ae0c4daef5d66c9c",
+      "supabase/functions/_shared/practice-diagnostic-gate.ts": "e031c1193433ce694a5b41ff6134b9a4d678313610b6fb0950379743406c5929",
+      "supabase/functions/_shared/rate-budget.mjs": "f9518410a1c854a77d97706cacad34e7dce2ac551a4dc4a963506d5d0d07feed",
+      "supabase/functions/_shared/recommendation-telemetry.ts": "13afe6f8d836e4a016796dbbe8be7e04fbec6e55109687d4792d0e1f3564124e",
+      "supabase/functions/_shared/recommendation.ts": "a55dddab18eb4ec72eb91d9da044c83987ac591b1767ddc14d28b11bd544a4d9",
+      "supabase/functions/_shared/resource-assignments-handler.mjs": "6ff52cd19a093e1a9cf836929cfada2a533d9c656bbbf79dd0803498cd290bda",
+      "supabase/functions/_shared/school-performance-analytics.ts": "8fbf2ee1a72474a1a2504fd47ace507453e1f985d37a41d657cd90e5bf36f1b3",
+      "supabase/functions/_shared/student-dashboard-handler.mjs": "325a7a658f2eba734d38875c81ff8c8026602c7cb7f1c9d1eff047534d780240",
+      "supabase/functions/_shared/student-history-handler.mjs": "f73f978a79ec392a3cd3755b7dd99a2dd039d2edad4863d20984d7dd9631bfb3",
+      "supabase/functions/_shared/student-learning-context.mjs": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+      "supabase/functions/_shared/student-work-handler.mjs": "116d39a1843e29cb3e751d3eac8b8cd96a1da31cdef277dbfa39dccb97bbbdf6",
+      "supabase/functions/_shared/supplementary-resources-handler.mjs": "077809469fb481c385ffcb9fc071341ff616a44ab4281191de5f5c5f2de94368",
+      "supabase/functions/_shared/teacher-dashboard-batch.ts": "aaf6f53400b96ce01a205c2b2911b744a5e6aa1fb43ff7d6de721b7101372ea8",
+      "supabase/functions/_shared/teacher-feedback-handler.mjs": "3a6ee6e0d358af7b0d4a1673dce73cd7b0e0632320fced7e713d54a987d8993e",
+      "supabase/functions/_shared/teacher-read-identity.mjs": "b575f3c0d46ce76f2bef6bc6662fdfe3b323d7df23e6d632c049ec784572cd63",
+      "supabase/functions/_shared/teacher-task-definition.mjs": "996017cdb4f8285b9994c456f40bb16bc1c31ea4da4ce1182735ec8bff5908d2",
+      "supabase/functions/_shared/teacher-task-delivery-handler.mjs": "e03054956f7442dcfbe5921b97cabf6778414fb2aceda0094330da7211cdfcfc",
+      "supabase/functions/_shared/teacher-task-documents.mjs": "634a56eb3af2132f84e34f39151729148f75b4191756ffc17e6c5cd5451bb4e2",
+      "supabase/functions/_shared/teacher-task-drafts-handler.mjs": "b76f05e4d3640e5b2ecc46697a77fbc8962f7ad19ca3e87cc0adc60cd4ccb959",
+      "supabase/functions/_shared/teacher-task-privacy.mjs": "65c1fdf7decf4622a4fd000c05ed9463195950068a041e55dddf9d84c538883b",
+      "supabase/functions/_shared/teacher-task-response.mjs": "e349acb28b25967c7687dfda297b3923d11b0c49f60b89e76165fc9a57e2acb4",
+      "supabase/functions/_shared/teacher-task-review-handler.mjs": "1e934d95476cc9739364962f3fcf633242404e2792ebaa51d8ea085d46bcfa43",
+      "supabase/functions/_shared/teacher-task-sources-handler.mjs": "5215588942dfc3257fef200698cc774a401d41decb7f93bba8fb9562f3342f86",
+      "supabase/functions/_shared/teacher-task-student-files-handler.mjs": "e6d207c3c0c3e74fc97fc5c6a8ef18d91fa9bf429bc25f8c9c8b468497d2cb52",
+      "supabase/functions/_shared/teacher-task-student-handler.mjs": "9aa8beb40192ca4f27a10575b9d37abd2f2f6404b32cf8814c71d7495e9ce19e",
+      "supabase/functions/_shared/teacher-workspace-handler.mjs": "9ea2470e215295a2b1adcfad8baf23c17947a0eb1815faae5100e9cbb236e1b3",
+      "supabase/functions/_shared/teacher-workspace-request.mjs": "6ecfc92b5d5b7d6ac3e6f3b870a8d2a203a852d49342ae56e02cca3555e2f5cb",
+      "supabase/functions/_shared/unit-guides-handler.mjs": "2667156fa957aa5a46bc95d7e877e62c2a33143a849a5a5cada604d634400d14",
+      "supabase/functions/_shared/writing-assignments-handler.mjs": "a3230c0a9e926e7fb4c1c05fa7fd88078da3fdca8157cf768730b7c3fce1ebad",
+      "supabase/functions/_shared/written-work-handler.mjs": "51997fb367edc5f7b4d5b3a6c4ad2ab693a9659ff79d4941be7ba2131a213985",
+      "supabase/functions/get-chapter-mastery-lifecycle/index.ts": "aa738f71808ae79651ed3fabfc6f249d7531dbc27b04094600a2383961cddbe6",
+      "supabase/functions/get-client-failure-summary/index.ts": "205ef5cbc46b81d0ff9e83b41fe9d4303b71c4474e578f017805d1ca62b1ccb8",
+      "supabase/functions/get-learning-audio/index.ts": "5573950429ac34611e265a6f0fcaf47b33a14400797e3cabed63f3b82773e274",
+      "supabase/functions/get-mastery-check-status/index.ts": "c7c595eb6850533f0b517415e4df5db4c6ffa9e63b6a6f6dd2ef127be5fcd0e1",
+      "supabase/functions/get-my-privacy/index.ts": "df8eeb5cbd8de4cbf360d9fbfd95359b3795528a7f4529a012a8d3e322f5d7ec",
+      "supabase/functions/get-remediation-help/index.ts": "59bdde983856f355d36a4ae85119d1ffba3514849decaaad9b3645f316c44061",
+      "supabase/functions/get-school-admin-overview/index.ts": "da7a500f575233b0d1fc32ed6b3f9d7db53da1cd45e0095f264fdd6d606d2c5e",
+      "supabase/functions/get-school-performance-analytics/index.ts": "9d4d5f16af376beea1569c658624b8dae693b9d2ac2dd6088aec23a3bc6b7d1f",
+      "supabase/functions/get-school-subject-options/index.ts": "cb7459a3d9f5d95c735f1d569e5dc3767199eb3fd88763a70c45ea9d963d3d1b",
+      "supabase/functions/get-school-teachers/index.ts": "db84844bb2b8d5d4dd4f4eddcb02bd6413d44c30fa8f28dfb14d274d018bf498",
+      "supabase/functions/get-session-item/index.ts": "31f7cebd016ab8db3b317d0bac79dce6714003886f51221f72390f188d125860",
+      "supabase/functions/get-student-classes/index.ts": "6066f9eb356fde0b627266741bf652951cd2674edb7ac91f9d4075ab79efd357",
+      "supabase/functions/get-student-dashboard/index.ts": "cbfc3b86bf51606f781f1ce1af820ad309bd3757a66745b9fe6c94762c616b97",
+      "supabase/functions/get-student-history/index.ts": "ff9fa6eb5813df126cef2d5a354de8c9c2810cabd5784d20ac21107d7da18c23",
+      "supabase/functions/get-student-work/index.ts": "f19dff067ea52ad91b470c93ece2e4910f791dc4fea9f225ea4bbbebba55c17a",
+      "supabase/functions/get-teacher-dashboard/index.ts": "c29558de79496c71dafb285f5183b852bbb95450552f37bd71b7f1b8289a1320",
+      "supabase/functions/get-teacher-student/index.ts": "d584cde00154ee67e0b3d050f487cf7de4346ba2611b4245e1c71ab97d979506",
+      "supabase/functions/get-teacher-workspace/index.ts": "e024284aedd9e2ea7e390046a82d3dd00a5e466768378b83deb6ceee90b76c59",
+      "supabase/functions/get-unit-guides/index.ts": "195a59869209a0a33fcb6770c2b60b77764f1b410dc53b3194f9a04908c3cbdf",
+      "supabase/functions/join-class/index.ts": "69da35d517a69ec2856d4bf7639d61305ab5670293935e752b506a2b0d282e05",
+      "supabase/functions/manage-admin-account/index.ts": "e64b2a5a396626d1b5653052ddad36eb38c8af924854aeefb4ceb23daa66582c",
+      "supabase/functions/manage-baseline-compatibility/index.ts": "8e3ca53a17252edb2e1150b8322b8bbffa3372121ddf0d8aa4da38ce262a03ab",
+      "supabase/functions/manage-curriculum-transition/index.ts": "ab4c795621bc5bb0fac27074ac24024cab8e21e4f431324ca0e24b2fcc59e58e",
+      "supabase/functions/manage-curriculum-work/index.ts": "b5b2f3518d04980b9537d08c545343b0e295a4001f42cb093f80a52b2b458f88",
+      "supabase/functions/manage-institutional-teacher-class/index.ts": "c99c9380577806dc40708a8ecccca96ee5e457b2b0e8ce83d8d75800837053aa",
+      "supabase/functions/manage-my-privacy/index.ts": "5856ce056116be216562e5a0ee4fcf1a6a4ccc784fdaaa6869648c4dfc97b264",
+      "supabase/functions/manage-resource-assignments/index.ts": "b026bfc83ad02c2e409cfa78dba071aabc66b55ffee9323d1a6261cc80981e78",
+      "supabase/functions/manage-school-academic-year/index.ts": "d0270cb9eb6d3c9c6925404e4211fc02d21afcf320f2c51b57f264bd7a0ebecd",
+      "supabase/functions/manage-staff-invitation/index.ts": "26ed0e7d7c08fa7a3db2f5ce57110a063304c4d0cf0456aba9709b17f6e248b6",
+      "supabase/functions/manage-student-invitation/index.ts": "76986b99091c0cef1b7184e8bc1c6c5d5f912b80025bb5acf689078538da2a34",
+      "supabase/functions/manage-supplementary-resources/index.ts": "99558032bb67861b3fd62f67faa679e3570bf19792523247decff511ba0e9798",
+      "supabase/functions/manage-teacher-feedback/index.ts": "a72687172713e8fd68afe89a6bf41617ea7829c2d421cc41dd5aa9b6f2ec14b0",
+      "supabase/functions/manage-teacher-task-delivery/index.ts": "3d8ec5fefc9301a3fcb29293af6a2cacb9415af588515a5de2b250723daa03fa",
+      "supabase/functions/manage-teacher-task-drafts/index.ts": "882b175e5704819233830b2d5ae9cc161140eddd5d14571a3bcabb0dd096f4b2",
+      "supabase/functions/manage-teacher-task-review-files/index.ts": "408dd9030bf795f5b6fb3e9e01b0af8f70f600c29aba6facc7e2ce3db97d96a3",
+      "supabase/functions/manage-teacher-task-review/index.ts": "627174b0874b1762a76031c151b594d029662d824c699b488da4f00b5050c114",
+      "supabase/functions/manage-teacher-task-sources/index.ts": "6ccd34a2b73e5e1d755e9f12682a1314798505f4256ac0f450cb85e76162a516",
+      "supabase/functions/manage-teacher-task-student-files/index.ts": "8f924148faf980fbe17509e3cb378a5955d3709c74dc49f6315c39dd4968ed8d",
+      "supabase/functions/manage-teacher-task-student-work/index.ts": "5eae4804276b19fc67769d1d2e09c269d57a89aa7508bd27d457377504e375b2",
+      "supabase/functions/manage-writing-assignments/index.ts": "d89487015da13fb1abb6a4e27748cdf47fdbf265259091dede5010120049190d",
+      "supabase/functions/manage-written-work/index.ts": "41f5077ea0ac7be78476c7e21c593a5637fec213efbbca2309e4530c62cac77e",
+      "supabase/functions/provision-student-account/index.ts": "442a0a1ee01cffbf4f58d775f451a8cac98bcbe6c9d38a01ec00378aba26fbc9",
+      "supabase/functions/record-client-failure/index.ts": "23f4ee83b91b14b86364af85d90843feeab932176fd430309a60b17ae38bb7bc",
+      "supabase/functions/start-learning-session/index.ts": "4082fc237651e9a2cb2e210463c28760a248d103d38eb552c578882e48b160b5",
+      "supabase/functions/submit-answer/index.ts": "baf03228c1eb14d65a56066f4999ab7f12f746ad0d0db6428d3c120038a084dd",
+      "supabase/functions/submit-mastery-answer/index.ts": "1fe82bbb85e25f5e563b56888577d9ebb16fc4c1400ed79c01517060dd498e7c",
+      "tests/fixtures/staging-egress.js": "6f05d672e8a563666012caee3d00f1e5ec18eae23f04ef0ed4e80b6e3e1da0ca"
+    },
+    "manifestSha256": "41a3d6a01a2f74ca023d5d218ed8caf6ade35c84f16bf06e6b7f2b2f5bdee77f"
+  },
+  "functionalControls": {
+    "busy": [
+      {
+        "applicationUnchanged": true,
+        "case": "sameProgrammeReader",
+        "commitStatus": 503,
+        "fixedBusyError": true
+      },
+      {
+        "applicationUnchanged": true,
+        "case": "samePersonResource",
+        "commitStatus": 503,
+        "fixedBusyError": true
+      },
+      {
+        "applicationUnchanged": true,
+        "case": "globalExclusive",
+        "commitStatus": 503,
+        "fixedBusyError": true
+      }
+    ],
+    "functionalControlsExcludedFromQuietTimings": true,
+    "relevantDurableStateChangeRejectsOldToken409": true,
+    "unrelatedBSavePreservesAConfirmation": true
+  },
+  "githubActionsTriggered": false,
+  "hostedTargetTouched": false,
+  "httpAttempts": [
+    {
+      "action": "preview",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 1002.664
+    },
+    {
+      "action": "preview",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 927.339
+    },
+    {
+      "action": "preview",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 960.511
+    },
+    {
+      "action": "preview",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 836.98
+    },
+    {
+      "action": "preview",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 501.739
+    },
+    {
+      "action": "preview",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 396.827
+    },
+    {
+      "action": "commit",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 1135.824
+    },
+    {
+      "action": "preview",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 358.867
+    },
+    {
+      "action": "commit",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 833.044
+    },
+    {
+      "action": "preview",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 508.274
+    },
+    {
+      "action": "commit",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 837.203
+    },
+    {
+      "action": "preview",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 415.367
+    },
+    {
+      "action": "commit",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 530.813
+    },
+    {
+      "action": "preview",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 328.802
+    },
+    {
+      "action": "commit",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 556.522
+    },
+    {
+      "action": "preview",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 188.788
+    },
+    {
+      "action": "commit",
+      "outcome": "response",
+      "phase": "quiet",
+      "status": 200,
+      "wallMs": 552.089
+    },
+    {
+      "action": "preview",
+      "outcome": "response",
+      "phase": "natural-instrumented",
+      "status": 200,
+      "wallMs": 256.93
+    },
+    {
+      "action": "preview",
+      "outcome": "response",
+      "phase": "natural-loaded",
+      "status": 200,
+      "wallMs": 198.218
+    },
+    {
+      "action": "preview",
+      "outcome": "response",
+      "phase": "functional",
+      "status": 200,
+      "wallMs": 879.886
+    },
+    {
+      "action": "commit",
+      "outcome": "response",
+      "phase": "functional",
+      "status": 503,
+      "wallMs": 67.01
+    },
+    {
+      "action": "commit",
+      "outcome": "response",
+      "phase": "functional",
+      "status": 503,
+      "wallMs": 138.587
+    },
+    {
+      "action": "commit",
+      "outcome": "response",
+      "phase": "functional",
+      "status": 503,
+      "wallMs": 67.77
+    },
+    {
+      "action": "preview",
+      "outcome": "response",
+      "phase": "functional",
+      "status": 200,
+      "wallMs": 212.565
+    },
+    {
+      "action": "commit",
+      "outcome": "response",
+      "phase": "functional",
+      "status": 200,
+      "wallMs": 963.115
+    },
+    {
+      "action": "commit",
+      "outcome": "response",
+      "phase": "functional",
+      "status": 409,
+      "wallMs": 313.209
+    },
+    {
+      "action": "commit",
+      "outcome": "response",
+      "phase": "receipt-replay",
+      "status": 200,
+      "wallMs": 62.299
+    }
+  ],
+  "humanReview": "deferred",
+  "kind": "current-flow-scoped-capacity-sanitized-provider",
+  "machine": {
+    "cgroupLimits": {
+      "cpu.max": "400000 100000",
+      "memory.high": "max",
+      "memory.max": "17179869184"
+    },
+    "clock": {
+      "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+      "monotonic": true,
+      "resolutionSeconds": 1e-09
+    },
+    "databaseDurabilityScope": "Owned PostgreSQL PGDATA is tmpfs; not hosted persistent-storage latency.",
+    "dockerExplicitLimits": {
+      "cpuPeriod": "0",
+      "cpuQuota": "0",
+      "memoryBytes": "0",
+      "memorySwapBytes": "0",
+      "nanoCpus": "0"
+    },
+    "dockerMountTypesAndDestinations": "",
+    "dockerTmpfs": {
+      "/var/lib/postgresql/data": ""
+    },
+    "filteredRoleGucSettings": [],
+    "hostEquivalence": "Shared local Cloud fixture; no production hardware/network equivalence claimed.",
+    "loadAverage": [
+      0.916015625,
+      0.49169921875,
+      0.2001953125
+    ],
+    "memoryBytes": {
+      "MemAvailable": 17322913792,
+      "MemTotal": 18882637824
+    },
+    "osMachine": "x86_64",
+    "postgresSettings": {
+      "jit": "on",
+      "jit_above_cost": "100000",
+      "max_connections": "100",
+      "max_locks_per_transaction": "64",
+      "max_parallel_workers": "8",
+      "max_prepared_transactions": "0",
+      "max_worker_processes": "8",
+      "plan_cache_mode": "auto",
+      "server_version": "17.6",
+      "shared_buffers": "128MB",
+      "statement_timeout": "0",
+      "work_mem": "4MB"
+    },
+    "visibleLogicalCpus": 5
+  },
+  "mandatoryCatalogue": {
+    "changedAnswerPrefixes": 7,
+    "currentEntryBindings": 78,
+    "newAlwaysLearnerGuards": 4,
+    "originalAlwaysGuards": 315,
+    "originalPublicEntries": 76,
+    "privateAttestationRls": true,
+    "privateAttestationRows": 0,
+    "protectedRelations": 105,
+    "runtimeTablePrivilegesAbsent": true
+  },
+  "measurementInterpretation": {
+    "observedOccupancyIsLowerBound": true,
+    "oldCurrentCausalClaim": false,
+    "productionCapacityAccepted": false,
+    "quietHttpFreshSqlAndLoadedSamplesSeparate": true,
+    "residualScalingAndProfilingOpen": true,
+    "reverseFollowsTrafficWithLatestStateChecked": true,
+    "runtimeChanged": false,
+    "trafficOverlapsForwardOnly": true
+  },
+  "metricsAfter": {
+    "counts": {
+      "answers": 25210,
+      "classes": 1003,
+      "enrollments": 603,
+      "sessionItems": 25211,
+      "sessions": 12606,
+      "studentProfiles": 602
+    },
+    "databaseStats": {
+      "blocksHit": 15171704,
+      "blocksRead": 1542,
+      "tempBytes": 41058304,
+      "tempFiles": 6
+    },
+    "maximumProjectedRowJsonTextBytes": {
+      "attempts": 1051,
+      "learning_session_items": 563,
+      "learning_sessions": 2420
+    },
+    "projectedJsonTextBytes": {
+      "attempts": 25624369,
+      "learning_session_items": 14191316,
+      "learning_sessions": 30089445
+    },
+    "relationBytes": {
+      "attempts": 19079168,
+      "learning_session_items": 17219584,
+      "learning_sessions": 20111360
+    },
+    "statsScope": "Cumulative owned database counters; statistics may lag and include setup/other measured probes.",
+    "sumMaterializedRowJsonbBytes": {
+      "attempts": 27748670,
+      "learning_session_items": 14645111,
+      "learning_sessions": 32019294
+    }
+  },
+  "metricsBefore": {
+    "counts": {
+      "answers": 25210,
+      "classes": 1003,
+      "enrollments": 603,
+      "sessionItems": 25211,
+      "sessions": 12606,
+      "studentProfiles": 602
+    },
+    "databaseStats": {
+      "blocksHit": 12038863,
+      "blocksRead": 1541,
+      "tempBytes": 20529152,
+      "tempFiles": 3
+    },
+    "maximumProjectedRowJsonTextBytes": {
+      "attempts": 1051,
+      "learning_session_items": 563,
+      "learning_sessions": 2420
+    },
+    "projectedJsonTextBytes": {
+      "attempts": 25624369,
+      "learning_session_items": 14191316,
+      "learning_sessions": 30089445
+    },
+    "relationBytes": {
+      "attempts": 19079168,
+      "learning_session_items": 17219584,
+      "learning_sessions": 20111360
+    },
+    "statsScope": "Cumulative owned database counters; statistics may lag and include setup/other measured probes.",
+    "sumMaterializedRowJsonbBytes": {
+      "attempts": 27748670,
+      "learning_session_items": 14645111,
+      "learning_sessions": 32019294
+    }
+  },
+  "naturalApply": {
+    "BRequestsWithAExclusiveObservedBeforeAndAfter": 0,
+    "BRequestsWithPostResponseAExclusiveWitnessOnly": 0,
+    "directSqlBackend": "New backend; relation data warmed by setup/quiet probes; no EXPLAIN or settings tuning.",
+    "forwardReceipt": {
+      "beforeStateSha256": "e56cfe5720f2c341a128015ef3546a7a8122d6f9946ece714d65b4d54780f21e",
+      "counts": {
+        "activeContexts": 2,
+        "historicalLearners": 2,
+        "plannedGrants": 0,
+        "unfinishedWork": 0
+      },
+      "createdAt": "2026-12-11T20:03:03.709432+00:00",
+      "historySha256": "7edfd0216f0503785c0450786526e824a02f84d734d615b838554639238d5eef",
+      "id": "fcbf65ed-ef35-42b3-a899-d23217eaef6b",
+      "postStateSha256": "6bcd042821b389ec5d8d4032931d062e2dac285c520a6cecdc8b8f8d0e0196cd",
+      "requestId": "f362b592-87ae-4954-880a-754e449980da",
+      "scope": {
+        "direction": "forward",
+        "fromReleaseId": "bed1edbd-cb58-41f8-94f2-126f2cc211bb",
+        "subjectProgramId": "af538090-a154-4ec3-bc13-12bd76baf248",
+        "targetStatus": "pilot",
+        "toReleaseId": "2030fc39-967c-4e3a-ac2f-39f42152c5c0",
+        "unitIds": [
+          "69a732e4-d389-4343-8287-244c10664c64"
+        ]
+      }
+    },
+    "noArtificialHoldOrDelay": true,
+    "observedOccupancyLowerBoundMs": 1580.27,
+    "observerMayPerturbThisSeparateSample": true,
+    "observerSamples": [
+      {
+        "advisoryModeRows": 0,
+        "distinctAdvisoryKeys": 0,
+        "programmeExclusiveHeld": false,
+        "queryEndOffsetMs": 74.823,
+        "queryStartOffsetMs": 72.925
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 80.824,
+        "queryStartOffsetMs": 79.913
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 86.632,
+        "queryStartOffsetMs": 85.902
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 92.596,
+        "queryStartOffsetMs": 91.71
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 98.663,
+        "queryStartOffsetMs": 97.684
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 104.902,
+        "queryStartOffsetMs": 103.755
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 110.807,
+        "queryStartOffsetMs": 109.987
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 116.642,
+        "queryStartOffsetMs": 115.889
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 122.477,
+        "queryStartOffsetMs": 121.723
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 128.309,
+        "queryStartOffsetMs": 127.566
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 134.169,
+        "queryStartOffsetMs": 133.4
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 139.95,
+        "queryStartOffsetMs": 139.251
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 145.7,
+        "queryStartOffsetMs": 145.029
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 151.399,
+        "queryStartOffsetMs": 150.777
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 157.073,
+        "queryStartOffsetMs": 156.475
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 166.15,
+        "queryStartOffsetMs": 165.493
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 171.933,
+        "queryStartOffsetMs": 171.237
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 177.731,
+        "queryStartOffsetMs": 177.015
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 183.578,
+        "queryStartOffsetMs": 182.807
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 189.493,
+        "queryStartOffsetMs": 188.658
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 195.374,
+        "queryStartOffsetMs": 194.675
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 201.007,
+        "queryStartOffsetMs": 200.453
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 206.713,
+        "queryStartOffsetMs": 206.084
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 212.389,
+        "queryStartOffsetMs": 211.787
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 218.131,
+        "queryStartOffsetMs": 217.476
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 223.942,
+        "queryStartOffsetMs": 223.217
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 229.675,
+        "queryStartOffsetMs": 229.019
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 235.272,
+        "queryStartOffsetMs": 234.753
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 240.93,
+        "queryStartOffsetMs": 240.347
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 246.531,
+        "queryStartOffsetMs": 246.002
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 252.414,
+        "queryStartOffsetMs": 251.634
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 258.154,
+        "queryStartOffsetMs": 257.47
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 263.952,
+        "queryStartOffsetMs": 263.233
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 269.798,
+        "queryStartOffsetMs": 269.048
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 275.463,
+        "queryStartOffsetMs": 274.874
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 281.127,
+        "queryStartOffsetMs": 280.538
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 286.787,
+        "queryStartOffsetMs": 286.201
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 292.398,
+        "queryStartOffsetMs": 291.862
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 298.057,
+        "queryStartOffsetMs": 297.471
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 303.751,
+        "queryStartOffsetMs": 303.135
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 309.568,
+        "queryStartOffsetMs": 308.846
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 315.288,
+        "queryStartOffsetMs": 314.651
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 321.067,
+        "queryStartOffsetMs": 320.369
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 326.917,
+        "queryStartOffsetMs": 326.153
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 332.705,
+        "queryStartOffsetMs": 331.998
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 338.383,
+        "queryStartOffsetMs": 337.781
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 344.141,
+        "queryStartOffsetMs": 343.469
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 349.855,
+        "queryStartOffsetMs": 349.221
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 355.561,
+        "queryStartOffsetMs": 354.931
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 361.331,
+        "queryStartOffsetMs": 360.643
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 367.127,
+        "queryStartOffsetMs": 366.41
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 372.906,
+        "queryStartOffsetMs": 372.204
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 378.666,
+        "queryStartOffsetMs": 377.982
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 384.412,
+        "queryStartOffsetMs": 383.747
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 390.167,
+        "queryStartOffsetMs": 389.477
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 395.914,
+        "queryStartOffsetMs": 395.243
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 401.737,
+        "queryStartOffsetMs": 400.994
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 407.431,
+        "queryStartOffsetMs": 406.813
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 413.1,
+        "queryStartOffsetMs": 412.508
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 418.797,
+        "queryStartOffsetMs": 418.178
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 424.412,
+        "queryStartOffsetMs": 423.874
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 430.028,
+        "queryStartOffsetMs": 429.469
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 435.649,
+        "queryStartOffsetMs": 435.101
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 441.248,
+        "queryStartOffsetMs": 440.725
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 446.868,
+        "queryStartOffsetMs": 446.322
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 452.489,
+        "queryStartOffsetMs": 451.944
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 458.256,
+        "queryStartOffsetMs": 457.562
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 463.958,
+        "queryStartOffsetMs": 463.336
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 469.839,
+        "queryStartOffsetMs": 469.052
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 475.509,
+        "queryStartOffsetMs": 474.919
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 481.638,
+        "queryStartOffsetMs": 480.595
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 487.374,
+        "queryStartOffsetMs": 486.717
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 493.104,
+        "queryStartOffsetMs": 492.451
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 499.219,
+        "queryStartOffsetMs": 498.183
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 504.919,
+        "queryStartOffsetMs": 504.302
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 510.578,
+        "queryStartOffsetMs": 509.994
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 516.272,
+        "queryStartOffsetMs": 515.652
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 521.93,
+        "queryStartOffsetMs": 521.35
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 527.63,
+        "queryStartOffsetMs": 527.004
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 533.29,
+        "queryStartOffsetMs": 532.703
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 539.211,
+        "queryStartOffsetMs": 538.362
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 545.023,
+        "queryStartOffsetMs": 544.288
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 550.868,
+        "queryStartOffsetMs": 550.102
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 556.616,
+        "queryStartOffsetMs": 555.945
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 562.365,
+        "queryStartOffsetMs": 561.689
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 568.022,
+        "queryStartOffsetMs": 567.438
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 573.792,
+        "queryStartOffsetMs": 573.099
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 579.492,
+        "queryStartOffsetMs": 578.864
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 585.202,
+        "queryStartOffsetMs": 584.564
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 590.904,
+        "queryStartOffsetMs": 590.272
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 596.535,
+        "queryStartOffsetMs": 595.98
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 602.298,
+        "queryStartOffsetMs": 601.628
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 608.027,
+        "queryStartOffsetMs": 607.37
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 613.846,
+        "queryStartOffsetMs": 613.105
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 619.493,
+        "queryStartOffsetMs": 618.917
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 625.221,
+        "queryStartOffsetMs": 624.563
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 630.865,
+        "queryStartOffsetMs": 630.289
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 637.036,
+        "queryStartOffsetMs": 635.96
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 642.8,
+        "queryStartOffsetMs": 642.115
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 648.496,
+        "queryStartOffsetMs": 647.876
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 654.635,
+        "queryStartOffsetMs": 653.568
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 660.431,
+        "queryStartOffsetMs": 659.725
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 666.191,
+        "queryStartOffsetMs": 665.486
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 671.894,
+        "queryStartOffsetMs": 671.269
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 677.676,
+        "queryStartOffsetMs": 676.973
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 683.377,
+        "queryStartOffsetMs": 682.751
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 689.122,
+        "queryStartOffsetMs": 688.452
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 694.922,
+        "queryStartOffsetMs": 694.196
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 700.967,
+        "queryStartOffsetMs": 699.999
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 706.693,
+        "queryStartOffsetMs": 706.047
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 712.388,
+        "queryStartOffsetMs": 711.771
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 718.149,
+        "queryStartOffsetMs": 717.474
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 723.909,
+        "queryStartOffsetMs": 723.228
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 729.648,
+        "queryStartOffsetMs": 728.986
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 735.646,
+        "queryStartOffsetMs": 734.76
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 741.548,
+        "queryStartOffsetMs": 740.745
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 747.452,
+        "queryStartOffsetMs": 746.646
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 753.302,
+        "queryStartOffsetMs": 752.529
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 759.357,
+        "queryStartOffsetMs": 758.445
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 765.466,
+        "queryStartOffsetMs": 764.459
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 771.323,
+        "queryStartOffsetMs": 770.548
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 777.152,
+        "queryStartOffsetMs": 776.416
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 783.019,
+        "queryStartOffsetMs": 782.232
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 789.163,
+        "queryStartOffsetMs": 788.123
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 795.424,
+        "queryStartOffsetMs": 794.253
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 801.211,
+        "queryStartOffsetMs": 800.505
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 807.12,
+        "queryStartOffsetMs": 806.289
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 813.017,
+        "queryStartOffsetMs": 812.207
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 819.003,
+        "queryStartOffsetMs": 818.1
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 825.073,
+        "queryStartOffsetMs": 824.095
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 830.936,
+        "queryStartOffsetMs": 830.16
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 836.746,
+        "queryStartOffsetMs": 836.014
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 842.49,
+        "queryStartOffsetMs": 841.824
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 848.423,
+        "queryStartOffsetMs": 847.571
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 854.426,
+        "queryStartOffsetMs": 853.595
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 860.323,
+        "queryStartOffsetMs": 859.56
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 866.116,
+        "queryStartOffsetMs": 865.401
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 872.205,
+        "queryStartOffsetMs": 871.196
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 878.191,
+        "queryStartOffsetMs": 877.29
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 884.045,
+        "queryStartOffsetMs": 883.278
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 889.931,
+        "queryStartOffsetMs": 889.124
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 895.77,
+        "queryStartOffsetMs": 895.008
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 902.024,
+        "queryStartOffsetMs": 900.852
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 908.691,
+        "queryStartOffsetMs": 907.216
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 914.572,
+        "queryStartOffsetMs": 913.795
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 920.592,
+        "queryStartOffsetMs": 919.652
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 926.412,
+        "queryStartOffsetMs": 925.669
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 932.479,
+        "queryStartOffsetMs": 931.519
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 938.264,
+        "queryStartOffsetMs": 937.557
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 943.981,
+        "queryStartOffsetMs": 943.34
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 949.72,
+        "queryStartOffsetMs": 949.057
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 955.492,
+        "queryStartOffsetMs": 954.805
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 961.296,
+        "queryStartOffsetMs": 960.572
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 967.121,
+        "queryStartOffsetMs": 966.381
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 972.974,
+        "queryStartOffsetMs": 972.195
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 978.786,
+        "queryStartOffsetMs": 978.048
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 984.852,
+        "queryStartOffsetMs": 983.866
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 990.874,
+        "queryStartOffsetMs": 989.932
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 996.811,
+        "queryStartOffsetMs": 995.951
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1002.701,
+        "queryStartOffsetMs": 1001.887
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1008.678,
+        "queryStartOffsetMs": 1007.781
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1014.663,
+        "queryStartOffsetMs": 1013.756
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1020.494,
+        "queryStartOffsetMs": 1019.754
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1026.225,
+        "queryStartOffsetMs": 1025.567
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1032.231,
+        "queryStartOffsetMs": 1031.311
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1038.125,
+        "queryStartOffsetMs": 1037.312
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1044.124,
+        "queryStartOffsetMs": 1043.21
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1049.991,
+        "queryStartOffsetMs": 1049.208
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1055.751,
+        "queryStartOffsetMs": 1055.066
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1062.083,
+        "queryStartOffsetMs": 1060.827
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1067.859,
+        "queryStartOffsetMs": 1067.158
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1073.83,
+        "queryStartOffsetMs": 1072.938
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1079.8,
+        "queryStartOffsetMs": 1078.91
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1085.576,
+        "queryStartOffsetMs": 1084.88
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1091.341,
+        "queryStartOffsetMs": 1090.658
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1097.404,
+        "queryStartOffsetMs": 1096.445
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1103.437,
+        "queryStartOffsetMs": 1102.486
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1109.294,
+        "queryStartOffsetMs": 1108.517
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1115.031,
+        "queryStartOffsetMs": 1114.366
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1120.777,
+        "queryStartOffsetMs": 1120.103
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1126.515,
+        "queryStartOffsetMs": 1125.847
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1132.485,
+        "queryStartOffsetMs": 1131.594
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1138.33,
+        "queryStartOffsetMs": 1137.559
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1144.144,
+        "queryStartOffsetMs": 1143.409
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1150.017,
+        "queryStartOffsetMs": 1149.222
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1155.851,
+        "queryStartOffsetMs": 1155.097
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1161.735,
+        "queryStartOffsetMs": 1160.934
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1167.457,
+        "queryStartOffsetMs": 1166.813
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1173.317,
+        "queryStartOffsetMs": 1172.542
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1179.1,
+        "queryStartOffsetMs": 1178.394
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1185.111,
+        "queryStartOffsetMs": 1184.182
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1191.06,
+        "queryStartOffsetMs": 1190.192
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1196.883,
+        "queryStartOffsetMs": 1196.138
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1202.717,
+        "queryStartOffsetMs": 1201.96
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1208.565,
+        "queryStartOffsetMs": 1207.793
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1214.557,
+        "queryStartOffsetMs": 1213.657
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1220.506,
+        "queryStartOffsetMs": 1219.701
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1226.247,
+        "queryStartOffsetMs": 1225.575
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1231.991,
+        "queryStartOffsetMs": 1231.322
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1237.808,
+        "queryStartOffsetMs": 1237.066
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1243.673,
+        "queryStartOffsetMs": 1242.891
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1249.623,
+        "queryStartOffsetMs": 1248.754
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1255.409,
+        "queryStartOffsetMs": 1254.732
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1261.222,
+        "queryStartOffsetMs": 1260.482
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1267.299,
+        "queryStartOffsetMs": 1266.297
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1273.39,
+        "queryStartOffsetMs": 1272.387
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1279.373,
+        "queryStartOffsetMs": 1278.466
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1285.328,
+        "queryStartOffsetMs": 1284.455
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1291.198,
+        "queryStartOffsetMs": 1290.401
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1297.364,
+        "queryStartOffsetMs": 1296.273
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1303.387,
+        "queryStartOffsetMs": 1302.487
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1309.363,
+        "queryStartOffsetMs": 1308.468
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1315.236,
+        "queryStartOffsetMs": 1314.44
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1321.143,
+        "queryStartOffsetMs": 1320.313
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1327.358,
+        "queryStartOffsetMs": 1326.229
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1333.303,
+        "queryStartOffsetMs": 1332.441
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1339.207,
+        "queryStartOffsetMs": 1338.376
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1345.277,
+        "queryStartOffsetMs": 1344.28
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1351.329,
+        "queryStartOffsetMs": 1350.355
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1357.431,
+        "queryStartOffsetMs": 1356.422
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1364.03,
+        "queryStartOffsetMs": 1362.571
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1370.116,
+        "queryStartOffsetMs": 1369.123
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1376.051,
+        "queryStartOffsetMs": 1375.2
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1382.323,
+        "queryStartOffsetMs": 1381.141
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1389.485,
+        "queryStartOffsetMs": 1387.409
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1395.44,
+        "queryStartOffsetMs": 1394.568
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1401.542,
+        "queryStartOffsetMs": 1400.523
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1409.269,
+        "queryStartOffsetMs": 1406.642
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1415.289,
+        "queryStartOffsetMs": 1414.352
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1421.177,
+        "queryStartOffsetMs": 1420.369
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1427.0,
+        "queryStartOffsetMs": 1426.256
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1432.875,
+        "queryStartOffsetMs": 1432.079
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1438.972,
+        "queryStartOffsetMs": 1437.955
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1444.914,
+        "queryStartOffsetMs": 1444.065
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1450.814,
+        "queryStartOffsetMs": 1449.992
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1456.696,
+        "queryStartOffsetMs": 1455.892
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1462.6,
+        "queryStartOffsetMs": 1461.796
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1468.653,
+        "queryStartOffsetMs": 1467.71
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1474.515,
+        "queryStartOffsetMs": 1473.757
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1480.382,
+        "queryStartOffsetMs": 1479.6
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1486.23,
+        "queryStartOffsetMs": 1485.467
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1494.491,
+        "queryStartOffsetMs": 1491.53
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1528.944,
+        "queryStartOffsetMs": 1505.281
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1535.207,
+        "queryStartOffsetMs": 1534.255
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1541.922,
+        "queryStartOffsetMs": 1540.349
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1547.782,
+        "queryStartOffsetMs": 1547.012
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1553.719,
+        "queryStartOffsetMs": 1552.861
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1561.713,
+        "queryStartOffsetMs": 1558.801
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1567.858,
+        "queryStartOffsetMs": 1566.856
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1573.842,
+        "queryStartOffsetMs": 1573.003
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1579.762,
+        "queryStartOffsetMs": 1578.919
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1585.638,
+        "queryStartOffsetMs": 1584.837
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1591.651,
+        "queryStartOffsetMs": 1590.718
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1597.597,
+        "queryStartOffsetMs": 1596.757
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1603.402,
+        "queryStartOffsetMs": 1602.677
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1609.206,
+        "queryStartOffsetMs": 1608.481
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1615.022,
+        "queryStartOffsetMs": 1614.284
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1621.043,
+        "queryStartOffsetMs": 1620.102
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1626.877,
+        "queryStartOffsetMs": 1626.12
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1632.765,
+        "queryStartOffsetMs": 1632.021
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1638.531,
+        "queryStartOffsetMs": 1637.839
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1644.317,
+        "queryStartOffsetMs": 1643.602
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1650.202,
+        "queryStartOffsetMs": 1649.395
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1656.014,
+        "queryStartOffsetMs": 1655.28
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1661.867,
+        "queryStartOffsetMs": 1661.094
+      },
+      {
+        "advisoryModeRows": 0,
+        "distinctAdvisoryKeys": 0,
+        "programmeExclusiveHeld": false,
+        "queryEndOffsetMs": 1667.454,
+        "queryStartOffsetMs": 1666.896
+      }
+    ],
+    "occupancyIsExactDuration": false,
+    "outerCommitIncludesOriginalDeferredFinalizer": true,
+    "outerCommitWallMs": 204.743,
+    "programmeExclusiveObserved": true,
+    "reverse": {
+      "durable": true,
+      "httpMs": 563.351,
+      "receipt": {
+        "beforeStateSha256": "a67a12b563fee37371e5591d2100dfbd5386bcebab6e3bb3cd23dd082ca5df9c",
+        "counts": {
+          "activeContexts": 2,
+          "historicalLearners": 2,
+          "plannedGrants": 0,
+          "unfinishedWork": 0
+        },
+        "createdAt": "2026-12-11T20:03:06.246052+00:00",
+        "historySha256": "7edfd0216f0503785c0450786526e824a02f84d734d615b838554639238d5eef",
+        "id": "fa7bbfb7-eff7-47ba-9217-0cdc56785d0b",
+        "postStateSha256": "0fa8865892c590fe1e87e1c493e71f8e1597e5f05809766a13587f969bf3bb92",
+        "requestId": "b3c9c650-f56a-4152-b2a9-66192c9af82b",
+        "scope": {
+          "direction": "rollback",
+          "fromReleaseId": "2030fc39-967c-4e3a-ac2f-39f42152c5c0",
+          "subjectProgramId": "af538090-a154-4ec3-bc13-12bd76baf248",
+          "targetStatus": "pilot",
+          "toReleaseId": "bed1edbd-cb58-41f8-94f2-126f2cc211bb",
+          "unitIds": [
+            "69a732e4-d389-4343-8287-244c10664c64"
+          ]
+        }
+      }
+    },
+    "rpcClientWallMs": 1388.997,
+    "rpcIncludesPreflightObservationAndApplyCaptures": true,
+    "scope": "One sequential signed-in learner: draft save, resume and selected status only. Only before-and-after witnesses prove full request overlap with the same A transaction. Limited natural lock observation is reported, not a failure or classroom capacity guarantee.",
+    "traffic": [],
+    "trafficBusy": 0,
+    "trafficRequests": 0,
+    "trafficStale": 0,
+    "trafficSuccessful": 0
+  },
+  "normalBTraffic": {
+    "BRequestsWithAExclusiveObservedBeforeAndAfter": 12,
+    "BRequestsWithPostResponseAExclusiveWitnessOnly": 0,
+    "directSqlBackend": "New backend; relation data warmed by setup/quiet probes; no EXPLAIN or settings tuning.",
+    "forwardReceipt": {
+      "beforeStateSha256": "3473f28c439102ec479a56e1d6544114c095b95b3072a2dd4fb01591dbaac6f7",
+      "counts": {
+        "activeContexts": 2,
+        "historicalLearners": 2,
+        "plannedGrants": 0,
+        "unfinishedWork": 0
+      },
+      "createdAt": "2026-12-11T20:03:10.177292+00:00",
+      "historySha256": "7edfd0216f0503785c0450786526e824a02f84d734d615b838554639238d5eef",
+      "id": "6e737f0e-3e82-48b6-9f0d-230816efbb8f",
+      "postStateSha256": "c31e2a35d60c7f34a00bdb070fc743ef0aee384490533cce0ca7220bc2c0e803",
+      "requestId": "5687515d-8a9a-40cb-a142-179fdfcceb39",
+      "scope": {
+        "direction": "forward",
+        "fromReleaseId": "bed1edbd-cb58-41f8-94f2-126f2cc211bb",
+        "subjectProgramId": "af538090-a154-4ec3-bc13-12bd76baf248",
+        "targetStatus": "pilot",
+        "toReleaseId": "2030fc39-967c-4e3a-ac2f-39f42152c5c0",
+        "unitIds": [
+          "69a732e4-d389-4343-8287-244c10664c64"
+        ]
+      }
+    },
+    "noArtificialHoldOrDelay": true,
+    "observedOccupancyLowerBoundMs": 1553.768,
+    "observerMayPerturbThisSeparateSample": true,
+    "observerSamples": [
+      {
+        "advisoryModeRows": 0,
+        "distinctAdvisoryKeys": 0,
+        "programmeExclusiveHeld": false,
+        "queryEndOffsetMs": 105.632,
+        "queryStartOffsetMs": 101.02
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 112.812,
+        "queryStartOffsetMs": 110.675
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 118.668,
+        "queryStartOffsetMs": 117.895
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 125.159,
+        "queryStartOffsetMs": 123.779
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 131.651,
+        "queryStartOffsetMs": 130.409
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 138.496,
+        "queryStartOffsetMs": 137.305
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 144.229,
+        "queryStartOffsetMs": 143.589
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 151.761,
+        "queryStartOffsetMs": 149.32
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 159.791,
+        "queryStartOffsetMs": 156.986
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 167.902,
+        "queryStartOffsetMs": 164.937
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 174.21,
+        "queryStartOffsetMs": 172.99
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 180.618,
+        "queryStartOffsetMs": 179.293
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 186.569,
+        "queryStartOffsetMs": 185.717
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 192.433,
+        "queryStartOffsetMs": 191.666
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 198.243,
+        "queryStartOffsetMs": 197.565
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 204.051,
+        "queryStartOffsetMs": 203.293
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 210.002,
+        "queryStartOffsetMs": 209.161
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 215.974,
+        "queryStartOffsetMs": 215.108
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 222.062,
+        "queryStartOffsetMs": 221.322
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 238.05,
+        "queryStartOffsetMs": 227.144
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 244.169,
+        "queryStartOffsetMs": 243.15
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 250.706,
+        "queryStartOffsetMs": 249.262
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 256.96,
+        "queryStartOffsetMs": 255.806
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 262.785,
+        "queryStartOffsetMs": 262.048
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 268.88,
+        "queryStartOffsetMs": 267.864
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 275.541,
+        "queryStartOffsetMs": 273.959
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 281.652,
+        "queryStartOffsetMs": 280.694
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 288.498,
+        "queryStartOffsetMs": 287.736
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 294.288,
+        "queryStartOffsetMs": 293.575
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 300.249,
+        "queryStartOffsetMs": 299.369
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 306.007,
+        "queryStartOffsetMs": 305.325
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 312.325,
+        "queryStartOffsetMs": 311.09
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 318.433,
+        "queryStartOffsetMs": 317.713
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 324.079,
+        "queryStartOffsetMs": 323.507
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 330.325,
+        "queryStartOffsetMs": 329.288
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 338.851,
+        "queryStartOffsetMs": 335.404
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 347.043,
+        "queryStartOffsetMs": 343.986
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 359.043,
+        "queryStartOffsetMs": 353.258
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 364.708,
+        "queryStartOffsetMs": 364.124
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 370.447,
+        "queryStartOffsetMs": 369.792
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 376.336,
+        "queryStartOffsetMs": 375.559
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 382.107,
+        "queryStartOffsetMs": 381.417
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 387.811,
+        "queryStartOffsetMs": 387.181
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 393.449,
+        "queryStartOffsetMs": 392.884
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 399.37,
+        "queryStartOffsetMs": 398.538
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 407.149,
+        "queryStartOffsetMs": 406.391
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 414.584,
+        "queryStartOffsetMs": 412.301
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 420.614,
+        "queryStartOffsetMs": 419.66
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 426.338,
+        "queryStartOffsetMs": 425.709
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 432.217,
+        "queryStartOffsetMs": 431.421
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 439.463,
+        "queryStartOffsetMs": 437.355
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 445.794,
+        "queryStartOffsetMs": 444.659
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 451.468,
+        "queryStartOffsetMs": 450.891
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 458.038,
+        "queryStartOffsetMs": 456.555
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 463.799,
+        "queryStartOffsetMs": 463.126
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 469.715,
+        "queryStartOffsetMs": 468.899
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 475.497,
+        "queryStartOffsetMs": 474.8
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 481.253,
+        "queryStartOffsetMs": 480.577
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 488.768,
+        "queryStartOffsetMs": 487.782
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 494.471,
+        "queryStartOffsetMs": 493.859
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 500.317,
+        "queryStartOffsetMs": 499.736
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 509.155,
+        "queryStartOffsetMs": 508.229
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 514.937,
+        "queryStartOffsetMs": 514.258
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 520.695,
+        "queryStartOffsetMs": 520.025
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 526.427,
+        "queryStartOffsetMs": 525.791
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 532.029,
+        "queryStartOffsetMs": 531.503
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 537.658,
+        "queryStartOffsetMs": 537.105
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 543.366,
+        "queryStartOffsetMs": 542.731
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 551.08,
+        "queryStartOffsetMs": 548.443
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 557.088,
+        "queryStartOffsetMs": 556.318
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 563.55,
+        "queryStartOffsetMs": 562.73
+      },
+      {
+        "advisoryModeRows": 2,
+        "distinctAdvisoryKeys": 2,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 569.262,
+        "queryStartOffsetMs": 568.632
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 576.336,
+        "queryStartOffsetMs": 574.875
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 582.226,
+        "queryStartOffsetMs": 581.427
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 588.916,
+        "queryStartOffsetMs": 588.268
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 594.82,
+        "queryStartOffsetMs": 594.179
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 600.581,
+        "queryStartOffsetMs": 599.913
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 606.637,
+        "queryStartOffsetMs": 605.674
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 612.634,
+        "queryStartOffsetMs": 611.778
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 618.608,
+        "queryStartOffsetMs": 617.717
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 626.986,
+        "queryStartOffsetMs": 623.695
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 632.98,
+        "queryStartOffsetMs": 632.069
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 638.681,
+        "queryStartOffsetMs": 638.069
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 645.076,
+        "queryStartOffsetMs": 643.765
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 651.097,
+        "queryStartOffsetMs": 650.253
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 657.664,
+        "queryStartOffsetMs": 656.21
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 664.75,
+        "queryStartOffsetMs": 662.744
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 670.766,
+        "queryStartOffsetMs": 670.001
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 676.77,
+        "queryStartOffsetMs": 675.923
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 683.122,
+        "queryStartOffsetMs": 681.864
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 688.927,
+        "queryStartOffsetMs": 688.21
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 695.175,
+        "queryStartOffsetMs": 694.01
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 702.869,
+        "queryStartOffsetMs": 700.256
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 708.852,
+        "queryStartOffsetMs": 707.951
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 714.817,
+        "queryStartOffsetMs": 713.943
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 720.713,
+        "queryStartOffsetMs": 719.947
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 726.33,
+        "queryStartOffsetMs": 725.792
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 731.936,
+        "queryStartOffsetMs": 731.405
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 738.176,
+        "queryStartOffsetMs": 737.014
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 744.763,
+        "queryStartOffsetMs": 743.316
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 750.748,
+        "queryStartOffsetMs": 749.843
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 756.426,
+        "queryStartOffsetMs": 755.833
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 763.863,
+        "queryStartOffsetMs": 763.264
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 769.774,
+        "queryStartOffsetMs": 768.953
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 775.563,
+        "queryStartOffsetMs": 774.854
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 781.241,
+        "queryStartOffsetMs": 780.646
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 787.024,
+        "queryStartOffsetMs": 786.321
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 792.774,
+        "queryStartOffsetMs": 792.114
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 798.964,
+        "queryStartOffsetMs": 797.878
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 804.948,
+        "queryStartOffsetMs": 804.057
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 810.884,
+        "queryStartOffsetMs": 810.03
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 816.501,
+        "queryStartOffsetMs": 815.963
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 822.957,
+        "queryStartOffsetMs": 822.234
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 828.85,
+        "queryStartOffsetMs": 828.039
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 835.309,
+        "queryStartOffsetMs": 833.934
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 841.273,
+        "queryStartOffsetMs": 840.381
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 846.914,
+        "queryStartOffsetMs": 846.355
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 852.593,
+        "queryStartOffsetMs": 851.992
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 858.48,
+        "queryStartOffsetMs": 857.686
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 866.43,
+        "queryStartOffsetMs": 863.629
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 872.17,
+        "queryStartOffsetMs": 871.505
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 877.996,
+        "queryStartOffsetMs": 877.249
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 883.928,
+        "queryStartOffsetMs": 883.07
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 890.621,
+        "queryStartOffsetMs": 889.14
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 896.379,
+        "queryStartOffsetMs": 895.707
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 902.738,
+        "queryStartOffsetMs": 902.13
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 908.422,
+        "queryStartOffsetMs": 907.821
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 914.704,
+        "queryStartOffsetMs": 913.502
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 920.712,
+        "queryStartOffsetMs": 919.794
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 927.911,
+        "queryStartOffsetMs": 926.913
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 933.982,
+        "queryStartOffsetMs": 933.002
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 939.757,
+        "queryStartOffsetMs": 939.07
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 945.414,
+        "queryStartOffsetMs": 944.843
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 951.476,
+        "queryStartOffsetMs": 950.498
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 957.32,
+        "queryStartOffsetMs": 956.568
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 963.368,
+        "queryStartOffsetMs": 962.427
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 971.018,
+        "queryStartOffsetMs": 968.452
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 976.815,
+        "queryStartOffsetMs": 976.101
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 984.982,
+        "queryStartOffsetMs": 981.898
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 991.356,
+        "queryStartOffsetMs": 990.119
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 998.777,
+        "queryStartOffsetMs": 997.745
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1004.93,
+        "queryStartOffsetMs": 1004.296
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1010.841,
+        "queryStartOffsetMs": 1010.015
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1016.578,
+        "queryStartOffsetMs": 1015.916
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1023.512,
+        "queryStartOffsetMs": 1021.812
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1030.131,
+        "queryStartOffsetMs": 1028.854
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1035.928,
+        "queryStartOffsetMs": 1035.214
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1041.715,
+        "queryStartOffsetMs": 1041.007
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1048.009,
+        "queryStartOffsetMs": 1046.912
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1054.477,
+        "queryStartOffsetMs": 1053.091
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1060.832,
+        "queryStartOffsetMs": 1059.576
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1068.219,
+        "queryStartOffsetMs": 1066.2
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1075.891,
+        "queryStartOffsetMs": 1073.265
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1082.237,
+        "queryStartOffsetMs": 1080.978
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1088.557,
+        "queryStartOffsetMs": 1087.316
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1099.122,
+        "queryStartOffsetMs": 1093.631
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1104.981,
+        "queryStartOffsetMs": 1104.189
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1111.562,
+        "queryStartOffsetMs": 1110.096
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1120.073,
+        "queryStartOffsetMs": 1116.658
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1126.878,
+        "queryStartOffsetMs": 1125.496
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1133.689,
+        "queryStartOffsetMs": 1131.964
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1140.259,
+        "queryStartOffsetMs": 1138.876
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1146.892,
+        "queryStartOffsetMs": 1145.504
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1152.933,
+        "queryStartOffsetMs": 1151.971
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1159.08,
+        "queryStartOffsetMs": 1158.036
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1166.161,
+        "queryStartOffsetMs": 1164.165
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1172.254,
+        "queryStartOffsetMs": 1171.247
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1178.835,
+        "queryStartOffsetMs": 1177.323
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1185.602,
+        "queryStartOffsetMs": 1184.855
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1192.075,
+        "queryStartOffsetMs": 1190.679
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1198.471,
+        "queryStartOffsetMs": 1197.169
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1204.416,
+        "queryStartOffsetMs": 1203.575
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1239.627,
+        "queryStartOffsetMs": 1216.885
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1248.183,
+        "queryStartOffsetMs": 1245.188
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1256.162,
+        "queryStartOffsetMs": 1253.261
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1262.208,
+        "queryStartOffsetMs": 1261.267
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1268.293,
+        "queryStartOffsetMs": 1267.303
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1274.655,
+        "queryStartOffsetMs": 1273.416
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1280.487,
+        "queryStartOffsetMs": 1279.734
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1288.389,
+        "queryStartOffsetMs": 1286.482
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1294.344,
+        "queryStartOffsetMs": 1293.501
+      },
+      {
+        "advisoryModeRows": 8,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1300.292,
+        "queryStartOffsetMs": 1299.423
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1306.312,
+        "queryStartOffsetMs": 1305.371
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1312.076,
+        "queryStartOffsetMs": 1311.389
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1317.897,
+        "queryStartOffsetMs": 1317.157
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1323.836,
+        "queryStartOffsetMs": 1322.98
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1329.801,
+        "queryStartOffsetMs": 1328.974
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1335.666,
+        "queryStartOffsetMs": 1334.881
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1341.354,
+        "queryStartOffsetMs": 1340.742
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1347.648,
+        "queryStartOffsetMs": 1346.39
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1353.652,
+        "queryStartOffsetMs": 1352.736
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1359.822,
+        "queryStartOffsetMs": 1358.79
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1366.135,
+        "queryStartOffsetMs": 1364.935
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1371.962,
+        "queryStartOffsetMs": 1371.215
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1377.804,
+        "queryStartOffsetMs": 1377.059
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1383.637,
+        "queryStartOffsetMs": 1382.885
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1389.709,
+        "queryStartOffsetMs": 1388.727
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1396.101,
+        "queryStartOffsetMs": 1394.957
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1402.169,
+        "queryStartOffsetMs": 1401.206
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1407.925,
+        "queryStartOffsetMs": 1407.245
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1413.733,
+        "queryStartOffsetMs": 1413.016
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1422.146,
+        "queryStartOffsetMs": 1418.819
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1429.248,
+        "queryStartOffsetMs": 1427.634
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1435.475,
+        "queryStartOffsetMs": 1434.349
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1441.682,
+        "queryStartOffsetMs": 1440.602
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1447.441,
+        "queryStartOffsetMs": 1446.763
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1453.398,
+        "queryStartOffsetMs": 1452.562
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1459.665,
+        "queryStartOffsetMs": 1458.485
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1465.909,
+        "queryStartOffsetMs": 1464.747
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1471.762,
+        "queryStartOffsetMs": 1470.99
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1477.734,
+        "queryStartOffsetMs": 1476.851
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1483.685,
+        "queryStartOffsetMs": 1482.816
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1489.832,
+        "queryStartOffsetMs": 1488.837
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1496.048,
+        "queryStartOffsetMs": 1494.958
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1502.222,
+        "queryStartOffsetMs": 1501.133
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1508.956,
+        "queryStartOffsetMs": 1508.091
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1514.783,
+        "queryStartOffsetMs": 1514.033
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1520.588,
+        "queryStartOffsetMs": 1519.859
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1526.954,
+        "queryStartOffsetMs": 1525.688
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1533.346,
+        "queryStartOffsetMs": 1532.138
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1539.069,
+        "queryStartOffsetMs": 1538.39
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1544.803,
+        "queryStartOffsetMs": 1544.144
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1550.676,
+        "queryStartOffsetMs": 1549.885
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1556.663,
+        "queryStartOffsetMs": 1555.757
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1562.857,
+        "queryStartOffsetMs": 1561.754
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1568.773,
+        "queryStartOffsetMs": 1568.006
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1574.592,
+        "queryStartOffsetMs": 1573.85
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1580.587,
+        "queryStartOffsetMs": 1579.672
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1586.668,
+        "queryStartOffsetMs": 1585.674
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1592.926,
+        "queryStartOffsetMs": 1591.771
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1602.241,
+        "queryStartOffsetMs": 1598.025
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1607.98,
+        "queryStartOffsetMs": 1607.322
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1613.684,
+        "queryStartOffsetMs": 1613.057
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1619.788,
+        "queryStartOffsetMs": 1618.765
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1625.824,
+        "queryStartOffsetMs": 1624.899
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1631.681,
+        "queryStartOffsetMs": 1630.916
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1637.339,
+        "queryStartOffsetMs": 1636.756
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1643.094,
+        "queryStartOffsetMs": 1642.392
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1648.81,
+        "queryStartOffsetMs": 1648.169
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1655.098,
+        "queryStartOffsetMs": 1653.996
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1661.447,
+        "queryStartOffsetMs": 1660.185
+      },
+      {
+        "advisoryModeRows": 9,
+        "distinctAdvisoryKeys": 8,
+        "programmeExclusiveHeld": true,
+        "queryEndOffsetMs": 1667.339,
+        "queryStartOffsetMs": 1666.58
+      },
+      {
+        "advisoryModeRows": 0,
+        "distinctAdvisoryKeys": 0,
+        "programmeExclusiveHeld": false,
+        "queryEndOffsetMs": 1670.771,
+        "queryStartOffsetMs": 1670.038
+      }
+    ],
+    "occupancyIsExactDuration": false,
+    "outerCommitIncludesOriginalDeferredFinalizer": true,
+    "outerCommitWallMs": 162.083,
+    "programmeExclusiveObserved": true,
+    "reverse": {
+      "durable": true,
+      "httpMs": 695.844,
+      "receipt": {
+        "beforeStateSha256": "2c70469a779b680065924132885c93acc4a420f43e4ad2e8177feca607df11f1",
+        "counts": {
+          "activeContexts": 2,
+          "historicalLearners": 2,
+          "plannedGrants": 0,
+          "unfinishedWork": 0
+        },
+        "createdAt": "2026-12-11T20:03:13.183791+00:00",
+        "historySha256": "7edfd0216f0503785c0450786526e824a02f84d734d615b838554639238d5eef",
+        "id": "592873c4-aa8a-4076-889e-e4ecb430f324",
+        "postStateSha256": "3fd483bea9524dcfc5612aa5a3d04d816b31eebe9a836afaa45e300a8c61152b",
+        "requestId": "22e6016b-d102-47e3-9ccd-e35ff2089b8a",
+        "scope": {
+          "direction": "rollback",
+          "fromReleaseId": "2030fc39-967c-4e3a-ac2f-39f42152c5c0",
+          "subjectProgramId": "af538090-a154-4ec3-bc13-12bd76baf248",
+          "targetStatus": "pilot",
+          "toReleaseId": "bed1edbd-cb58-41f8-94f2-126f2cc211bb",
+          "unitIds": [
+            "69a732e4-d389-4343-8287-244c10664c64"
+          ]
+        }
+      }
+    },
+    "rpcClientWallMs": 1407.657,
+    "rpcIncludesPreflightObservationAndApplyCaptures": true,
+    "scope": "One sequential signed-in learner: draft save, resume and selected status only. Only before-and-after witnesses prove full request overlap with the same A transaction. Limited natural lock observation is reported, not a failure or classroom capacity guarantee.",
+    "traffic": [
+      {
+        "AExclusiveAtRequestSettle": true,
+        "AExclusiveAtRequestStart": true,
+        "AExecutionFutureNotYetSignalledDone": true,
+        "cycle": 0,
+        "route": "draft",
+        "settledOffsetMs": 220.396,
+        "startOffsetMs": 135.012,
+        "status": 200,
+        "wallMs": 82.765
+      },
+      {
+        "AExclusiveAtRequestSettle": true,
+        "AExclusiveAtRequestStart": true,
+        "AExecutionFutureNotYetSignalledDone": true,
+        "cycle": 0,
+        "route": "resume",
+        "settledOffsetMs": 318.8,
+        "startOffsetMs": 220.406,
+        "status": 200,
+        "wallMs": 96.911
+      },
+      {
+        "AExclusiveAtRequestSettle": true,
+        "AExclusiveAtRequestStart": true,
+        "AExecutionFutureNotYetSignalledDone": true,
+        "cycle": 0,
+        "route": "status",
+        "settledOffsetMs": 564.32,
+        "startOffsetMs": 318.81,
+        "status": 200,
+        "wallMs": 243.487
+      },
+      {
+        "AExclusiveAtRequestSettle": true,
+        "AExclusiveAtRequestStart": true,
+        "AExecutionFutureNotYetSignalledDone": true,
+        "cycle": 1,
+        "route": "draft",
+        "settledOffsetMs": 636.321,
+        "startOffsetMs": 564.326,
+        "status": 200,
+        "wallMs": 70.762
+      },
+      {
+        "AExclusiveAtRequestSettle": true,
+        "AExclusiveAtRequestStart": true,
+        "AExecutionFutureNotYetSignalledDone": true,
+        "cycle": 1,
+        "route": "resume",
+        "settledOffsetMs": 710.446,
+        "startOffsetMs": 636.329,
+        "status": 200,
+        "wallMs": 72.285
+      },
+      {
+        "AExclusiveAtRequestSettle": true,
+        "AExclusiveAtRequestStart": true,
+        "AExecutionFutureNotYetSignalledDone": true,
+        "cycle": 1,
+        "route": "status",
+        "settledOffsetMs": 812.447,
+        "startOffsetMs": 710.456,
+        "status": 200,
+        "wallMs": 100.444
+      },
+      {
+        "AExclusiveAtRequestSettle": true,
+        "AExclusiveAtRequestStart": true,
+        "AExecutionFutureNotYetSignalledDone": true,
+        "cycle": 2,
+        "route": "draft",
+        "settledOffsetMs": 891.37,
+        "startOffsetMs": 812.452,
+        "status": 200,
+        "wallMs": 77.209
+      },
+      {
+        "AExclusiveAtRequestSettle": true,
+        "AExclusiveAtRequestStart": true,
+        "AExecutionFutureNotYetSignalledDone": true,
+        "cycle": 2,
+        "route": "resume",
+        "settledOffsetMs": 975.164,
+        "startOffsetMs": 891.379,
+        "status": 200,
+        "wallMs": 82.167
+      },
+      {
+        "AExclusiveAtRequestSettle": true,
+        "AExclusiveAtRequestStart": true,
+        "AExecutionFutureNotYetSignalledDone": true,
+        "cycle": 2,
+        "route": "status",
+        "settledOffsetMs": 1048.804,
+        "startOffsetMs": 975.173,
+        "status": 200,
+        "wallMs": 71.028
+      },
+      {
+        "AExclusiveAtRequestSettle": true,
+        "AExclusiveAtRequestStart": true,
+        "AExecutionFutureNotYetSignalledDone": true,
+        "cycle": 3,
+        "route": "draft",
+        "settledOffsetMs": 1103.957,
+        "startOffsetMs": 1048.812,
+        "status": 200,
+        "wallMs": 53.478
+      },
+      {
+        "AExclusiveAtRequestSettle": true,
+        "AExclusiveAtRequestStart": true,
+        "AExecutionFutureNotYetSignalledDone": true,
+        "cycle": 3,
+        "route": "resume",
+        "settledOffsetMs": 1169.262,
+        "startOffsetMs": 1103.964,
+        "status": 200,
+        "wallMs": 63.295
+      },
+      {
+        "AExclusiveAtRequestSettle": true,
+        "AExclusiveAtRequestStart": true,
+        "AExecutionFutureNotYetSignalledDone": true,
+        "cycle": 3,
+        "route": "status",
+        "settledOffsetMs": 1288.869,
+        "startOffsetMs": 1169.269,
+        "status": 200,
+        "wallMs": 117.53
+      }
+    ],
+    "trafficBusy": 0,
+    "trafficRequests": 12,
+    "trafficStale": 0,
+    "trafficSuccessful": 12
+  },
+  "openDimensions": [
+    "Operated-cohort growth beyond2 contexts/retained mappings",
+    "Hosted persistent-storage/network capacity",
+    "Multiple simultaneous normal learners",
+    "Media/opt-in/legacy resource paths"
+  ],
+  "operatedScope": {
+    "activeContexts": 2,
+    "freshWorkerAdditionalToRetainedHistoryStudents": 1,
+    "fullCurrentApplyLearnerClosure": 2,
+    "historicalLearners": 2,
+    "workerAbsentFromEveryClosureSource": true
+  },
+  "ownedCleanupVerified": true,
+  "ownerUsabilityAcceptance": "not given",
+  "passed": true,
+  "prepublicationOrdinaryNativeFixture": {
+    "nativeFormats": {
+      "allOriginalConstraintsAndTriggersEnabled": true,
+      "contentChangedBeforePublicationOnly": true,
+      "profile": {
+        "chapter_review": [
+          "ordering",
+          "exact_number"
+        ],
+        "diagnostic": [
+          "single_choice",
+          "single_choice"
+        ],
+        "mastery_check": [
+          "single_choice",
+          "true_false"
+        ],
+        "practice": [
+          "typed_fields",
+          "matching"
+        ]
+      },
+      "schoolLabel": "B",
+      "transformedItemCounts": {
+        "exact_number": 1,
+        "matching": 1,
+        "ordering": 1,
+        "single_choice": 6,
+        "true_false": 4,
+        "typed_fields": 1
+      },
+      "validatedPolicyModes": [
+        "chapter_review",
+        "diagnostic",
+        "mastery_check",
+        "practice"
+      ]
+    },
+    "ordinaryDynamicMastery": [
+      {
+        "blueprintId": "b2bfa170-a1ea-40df-ab9b-6e2556e4bff5",
+        "removedSelectorSha256": "12bb85e9d47a66aa31eb0f9dabead69c9077a8d85c075a96980530946a81921a"
+      }
+    ],
+    "publishedOrHistoricalRowsEdited": false,
+    "unusedOriginalFormRowsRetained": true
+  },
+  "preservation": {
+    "AOriginalStartingResultsAndAllOriginalLearningRowsExact": true,
+    "latestBWorkRetainedThroughActualReverse": true,
+    "oldDurableReceiptReplayExact": true,
+    "retainedBClosedHistoryRowsExact": {
+      "attempts": {
+        "rows": 25200,
+        "sha256": "26526092f0582e13cea4459c72edb15ced71b3f36cb6af996877840cbbe5a2f5"
+      },
+      "learning_session_items": {
+        "rows": 25200,
+        "sha256": "388cd111aae466550d04eb8343d6acff1b3a252a7143534513f37ff4144d879e"
+      },
+      "learning_sessions": {
+        "rows": 12600,
+        "sha256": "c3aea3bd04d5d339594abea55ddb18d6f9b168108c5a67aea16f4e104b2123ac"
+      }
+    }
+  },
+  "priorPredicateErratum": "The prior 58 predicate SQL cases were 8 valid blank/populated cases + 50 trimming cases. Malformed/unsupported shape handling was source-reviewed, not exercised by those 58. Preserve old report/receipts/ledger and baseline 37b0 byte-exact.",
+  "productionQaDispatched": false,
+  "productionTouched": false,
+  "programmeBAfterWorker": {
+    "allSessions": 12602,
+    "answers": 25202,
+    "completedSessions": 12601,
+    "enrolledLearners": 601,
+    "historyVolumeLabel": "Unrelated-programme retained history; original control person also belongs to A. The fresh active HTTP worker alone is verified wholly disjoint.",
+    "workerAdditionalActivePracticeSessions": 1,
+    "workerAdditionalCompletedDiagnosticSessions": 1,
+    "workerAdditionalLearners": 1
+  },
+  "qualificationComplete": true,
+  "quietMeasurement": {
+    "forwardHttp": {
+      "maxMs": 1135.824,
+      "medianMs": 837.203,
+      "minMs": 556.522,
+      "n": 3,
+      "percentileGuarantee": false,
+      "samplesMs": [
+        1135.824,
+        837.203,
+        556.522
+      ]
+    },
+    "pairs": [
+      {
+        "durableReadBack": true,
+        "forwardHttpMs": 1135.824,
+        "forwardReceipt": {
+          "beforeStateSha256": "767a05819b3084f7afce36b4d992e7de0892fc13b2c6103ef6b78cf86a13b80c",
+          "counts": {
+            "activeContexts": 2,
+            "historicalLearners": 2,
+            "plannedGrants": 0,
+            "unfinishedWork": 0
+          },
+          "createdAt": "2026-12-11T20:02:46.744776+00:00",
+          "historySha256": "7edfd0216f0503785c0450786526e824a02f84d734d615b838554639238d5eef",
+          "id": "0af71c5a-8e40-42c9-9551-b3087929f086",
+          "postStateSha256": "86c7a3746fe81c740d9701af689f89ca91174b4f329e64d2f2b8affd23fef57a",
+          "requestId": "9447653e-372d-4512-9004-b920d3483374",
+          "scope": {
+            "direction": "forward",
+            "fromReleaseId": "bed1edbd-cb58-41f8-94f2-126f2cc211bb",
+            "subjectProgramId": "af538090-a154-4ec3-bc13-12bd76baf248",
+            "targetStatus": "pilot",
+            "toReleaseId": "2030fc39-967c-4e3a-ac2f-39f42152c5c0",
+            "unitIds": [
+              "69a732e4-d389-4343-8287-244c10664c64"
+            ]
+          }
+        },
+        "previewHttpMs": 396.827,
+        "reverseHttpMs": 833.044,
+        "reversePreviewHttpMs": 358.867,
+        "reverseReceipt": {
+          "beforeStateSha256": "ef4b557fb4699fb2e0aeba809a7796c855c49bdde8f6b4576fd32d38ff5ef954",
+          "counts": {
+            "activeContexts": 2,
+            "historicalLearners": 2,
+            "plannedGrants": 0,
+            "unfinishedWork": 0
+          },
+          "createdAt": "2026-12-11T20:02:49.656322+00:00",
+          "historySha256": "7edfd0216f0503785c0450786526e824a02f84d734d615b838554639238d5eef",
+          "id": "872fa4ce-88f6-4ce5-91f0-d9a46983fa22",
+          "postStateSha256": "23b7e70a6f7e005bdc330dd51b143a7aa461a4eadf431c167ff8713d93e52683",
+          "requestId": "d5a3c049-3c44-49c1-9062-89d267b49b6b",
+          "scope": {
+            "direction": "rollback",
+            "fromReleaseId": "2030fc39-967c-4e3a-ac2f-39f42152c5c0",
+            "subjectProgramId": "af538090-a154-4ec3-bc13-12bd76baf248",
+            "targetStatus": "pilot",
+            "toReleaseId": "bed1edbd-cb58-41f8-94f2-126f2cc211bb",
+            "unitIds": [
+              "69a732e4-d389-4343-8287-244c10664c64"
+            ]
+          }
+        }
+      },
+      {
+        "durableReadBack": true,
+        "forwardHttpMs": 837.203,
+        "forwardReceipt": {
+          "beforeStateSha256": "c9c99886ebfcfbd1941e0170e23224fec32939631436e96d79becf81007ad286",
+          "counts": {
+            "activeContexts": 2,
+            "historicalLearners": 2,
+            "plannedGrants": 0,
+            "unfinishedWork": 0
+          },
+          "createdAt": "2026-12-11T20:02:52.794089+00:00",
+          "historySha256": "7edfd0216f0503785c0450786526e824a02f84d734d615b838554639238d5eef",
+          "id": "d214ac94-9787-4fa3-9bef-339cb4411658",
+          "postStateSha256": "f8a6b8f16ef7aa66e7cfe0762fa7c4cb32ee0ef967099c7a90c7fd9de0c60271",
+          "requestId": "1d10825b-f2d9-4723-806e-bae5b2aea579",
+          "scope": {
+            "direction": "forward",
+            "fromReleaseId": "bed1edbd-cb58-41f8-94f2-126f2cc211bb",
+            "subjectProgramId": "af538090-a154-4ec3-bc13-12bd76baf248",
+            "targetStatus": "pilot",
+            "toReleaseId": "2030fc39-967c-4e3a-ac2f-39f42152c5c0",
+            "unitIds": [
+              "69a732e4-d389-4343-8287-244c10664c64"
+            ]
+          }
+        },
+        "previewHttpMs": 508.274,
+        "reverseHttpMs": 530.813,
+        "reversePreviewHttpMs": 415.367,
+        "reverseReceipt": {
+          "beforeStateSha256": "93000db549880c77fe3cc40ab633a0793b89cc8434469306a4c479fb95fe5b68",
+          "counts": {
+            "activeContexts": 2,
+            "historicalLearners": 2,
+            "plannedGrants": 0,
+            "unfinishedWork": 0
+          },
+          "createdAt": "2026-12-11T20:02:55.303443+00:00",
+          "historySha256": "7edfd0216f0503785c0450786526e824a02f84d734d615b838554639238d5eef",
+          "id": "fe371ee3-b292-492f-a653-ddf60edc0b07",
+          "postStateSha256": "db80479ed564ce027a8e27ff2231633fc6a137b1282de201a64bcba93389cfb1",
+          "requestId": "2d479719-9f0c-4e97-aba0-b5c33348aab6",
+          "scope": {
+            "direction": "rollback",
+            "fromReleaseId": "2030fc39-967c-4e3a-ac2f-39f42152c5c0",
+            "subjectProgramId": "af538090-a154-4ec3-bc13-12bd76baf248",
+            "targetStatus": "pilot",
+            "toReleaseId": "bed1edbd-cb58-41f8-94f2-126f2cc211bb",
+            "unitIds": [
+              "69a732e4-d389-4343-8287-244c10664c64"
+            ]
+          }
+        }
+      },
+      {
+        "durableReadBack": true,
+        "forwardHttpMs": 556.522,
+        "forwardReceipt": {
+          "beforeStateSha256": "dabba5c1ccd8083d0655093ee33571657c00c6309f0a11cfd328fc423dc1ff82",
+          "counts": {
+            "activeContexts": 2,
+            "historicalLearners": 2,
+            "plannedGrants": 0,
+            "unfinishedWork": 0
+          },
+          "createdAt": "2026-12-11T20:02:57.795765+00:00",
+          "historySha256": "7edfd0216f0503785c0450786526e824a02f84d734d615b838554639238d5eef",
+          "id": "a5014690-1272-4fdb-acfa-83a196899939",
+          "postStateSha256": "678de84da9cd58a749d00e20d786067253310e5976636c7723df264e724310a3",
+          "requestId": "8df4ee60-0b90-4d1e-a2d4-dbaa62a9e359",
+          "scope": {
+            "direction": "forward",
+            "fromReleaseId": "bed1edbd-cb58-41f8-94f2-126f2cc211bb",
+            "subjectProgramId": "af538090-a154-4ec3-bc13-12bd76baf248",
+            "targetStatus": "pilot",
+            "toReleaseId": "2030fc39-967c-4e3a-ac2f-39f42152c5c0",
+            "unitIds": [
+              "69a732e4-d389-4343-8287-244c10664c64"
+            ]
+          }
+        },
+        "previewHttpMs": 328.802,
+        "reverseHttpMs": 552.089,
+        "reversePreviewHttpMs": 188.788,
+        "reverseReceipt": {
+          "beforeStateSha256": "cbc6dcf328729d7bae4acf8a67602fd1ff4910b144123674e3dbac743649bc2b",
+          "counts": {
+            "activeContexts": 2,
+            "historicalLearners": 2,
+            "plannedGrants": 0,
+            "unfinishedWork": 0
+          },
+          "createdAt": "2026-12-11T20:03:00.213472+00:00",
+          "historySha256": "7edfd0216f0503785c0450786526e824a02f84d734d615b838554639238d5eef",
+          "id": "cc7a3f76-a7bf-4367-a873-dcdec94d959c",
+          "postStateSha256": "ff8bb2fd89c9ef28cc289ba920b37705c0502ad6d0a29faa35e0923db31193ed",
+          "requestId": "eccf2740-df2a-4c99-9073-23e5827fe464",
+          "scope": {
+            "direction": "rollback",
+            "fromReleaseId": "2030fc39-967c-4e3a-ac2f-39f42152c5c0",
+            "subjectProgramId": "af538090-a154-4ec3-bc13-12bd76baf248",
+            "targetStatus": "pilot",
+            "toReleaseId": "bed1edbd-cb58-41f8-94f2-126f2cc211bb",
+            "unitIds": [
+              "69a732e4-d389-4343-8287-244c10664c64"
+            ]
+          }
+        }
+      }
+    ],
+    "previewHttp": {
+      "maxMs": 1002.664,
+      "medianMs": 927.339,
+      "minMs": 501.739,
+      "n": 5,
+      "percentileGuarantee": false,
+      "samplesMs": [
+        1002.664,
+        927.339,
+        960.511,
+        836.98,
+        501.739
+      ]
+    },
+    "reverseHttp": {
+      "maxMs": 833.044,
+      "medianMs": 552.089,
+      "minMs": 530.813,
+      "n": 3,
+      "percentileGuarantee": false,
+      "samplesMs": [
+        833.044,
+        530.813,
+        552.089
+      ]
+    },
+    "scope": "Warm serial local HTTP calls, separate pooled backend choices unspecified; no cold-start, percentile, sustained-load or hosted SLO claim."
+  },
+  "quietSamples": {
+    "coldStartMeasured": false,
+    "durablePairs": 3,
+    "percentileClaim": false,
+    "previews": 5
+  },
+  "rawSourceSha256": "2b05f7d4f6c952be76997112a83e26a24e5928fe1d5a95cf8288daff18f5b217",
+  "retainedHistoryVolumeBeforeWorker": {
+    "answers": 25200,
+    "archivedClasses": 1000,
+    "completedSessions": 12600,
+    "construction": "Fictional SQL volume cloned from normally completed two-answer native templates, with original triggers and constraints intact.",
+    "normalConcurrentLearnersClaimed": false,
+    "students": 600,
+    "transitionProgrammeUnchanged": true
+  },
+  "retainedMappingWarmup": {
+    "forwardHttpMs": 1824.851,
+    "originalRowsUnchanged": true,
+    "receiptsReadBackDurable": true,
+    "reverseHttpMs": 1802.311
+  },
+  "reusedEvidence": {
+    "functional": {
+      "allPriorExecutionInputHashesExact": true,
+      "currentCandidatesExact": true,
+      "path": "docs/evidence/sprint-18-empty-draft-hints-provider-20261211.json",
+      "priorExecutionInputs": 91,
+      "receiptSha256": "004e34f1d90bb81e8b0faa7e07b44526d3c05a22baad0ab8307c1aa907c574e0",
+      "scope": "Reuse unchanged capability, help, original grading, firewall, catalogue, history and owned-cleanup qualification; this run samples draft/resume/status only."
+    },
+    "payloadShape": {
+      "freshlyRepeated": false,
+      "normalizerDefinitionExact": true,
+      "path": "docs/evidence/sprint-18-curriculum-transition-capacity-baseline-20261210.json",
+      "payloadHelperExact": true,
+      "receiptSha256": "3ef535eb7931e55dc39453c7438d14afa28dc8f5f58a35849f17ba7a40ad4e4b",
+      "scope": "Pure PostgreSQL JSON-byte/shape envelope only; no learner authority or current performance reuse."
+    },
+    "retainedHistory": {
+      "oldTimingIsCurrentTiming": false,
+      "path": "docs/evidence/sprint-18-curriculum-transition-capacity-elevated-20261210.json",
+      "receiptSha256": "3297b3c1610bc2a1fb828728c7b4655e208b0a11a14a5261eabc8b0fe3dea312",
+      "seedHelperExact": true
+    }
+  },
+  "runnerAndCandidateUnchangedDuringExecution": true,
+  "runnerSources": {
+    "docs/evidence/sprint-18-curriculum-transition-capacity-baseline-20261210.json": "3ef535eb7931e55dc39453c7438d14afa28dc8f5f58a35849f17ba7a40ad4e4b",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-elevated-20261210.json": "3297b3c1610bc2a1fb828728c7b4655e208b0a11a14a5261eabc8b0fe3dea312",
+    "docs/evidence/sprint-18-empty-draft-hints-provider-20261211.json": "004e34f1d90bb81e8b0faa7e07b44526d3c05a22baad0ab8307c1aa907c574e0",
+    "docs/evidence/sprint-18-first-binding-provider-20261211.json": "113b187c2c175e78ca1698a1913dc21bfa41132eb4bbae2a2caef46917339e2b",
+    "docs/evidence/sprint-18-scoped-help-provider-20261211.json": "d618af4eea74140a068d0c60cb955d4be2c6349600d0ceef0db5cf8ed5349bfa",
+    "docs/evidence/sprint-18-scoped-launch-provider-20261211.json": "34be2ad3bd13549b87b3ab57429929be5e7a03fdb7e452742326bc3449b24053",
+    "scripts/build-baseline-compatibility-consumers.py": "27fec89631e5fe60d7de9bdcd767c06db340fcb0f0bdd12d0bc3faa0aa01b01d",
+    "scripts/build-curriculum-transition-erasure.py": "e0a0ff6f7912796a87248a336087c62fac25af1242ea4d6e706c61cca82d84de",
+    "scripts/build-curriculum-transition.py": "34d42920b3426b3df35fc830e95f82522160140572d3b397c6d1ab33eb38c760",
+    "scripts/build-curriculum-work-patches.py": "620a1f3e4a5d5cd60a167c87a1b873ceb0e44c2df21e05cc11ed02cee6fe42b3",
+    "scripts/build-staging-functions.mjs": "3e59931b824148596e5d980c48e091fb9541ce53787bd7ce04c34f547e00bd73",
+    "scripts/curriculum_change_preflight.py": "9d39677dab3f8468b7d04568b39c1ffee78053d90f75dd0137efc20b9c554235",
+    "scripts/curriculum_preflight_snapshot.py": "7cec7ab4ec6da15929c4f6e76a9e7e28a917eeac6db1846303dfe00e5b77e638",
+    "scripts/curriculum_transition_readiness.py": "01783488e4b7eaa923088f3da27e8dc984e1ff88dd28a7243bb69b5882485853",
+    "scripts/fresh_update_bridge.py": "2044bead9c9647cdab63cf4570a5bf22e313a57607913ca263c66fe5f128197a",
+    "scripts/rehearse-curriculum-reversal.py": "b09f4ba9668ba5fcac85ce9afb488e218e6e6bb7621852603e0bc53e96d7c18a",
+    "supabase/functions/_shared/curriculum-transition-handler.mjs": "66b31321783f80cd34cd695e8c6f5ea129a07227505aea0b0fbc87be43b27add",
+    "supabase/functions/_shared/governed-learning-runtime.mjs": "1c696455a771c8532330a5fb6fdb74acb6c2a67f395b305229031a1503421fca",
+    "supabase/functions/_shared/student-dashboard-handler.mjs": "325a7a658f2eba734d38875c81ff8c8026602c7cb7f1c9d1eff047534d780240",
+    "supabase/functions/_shared/student-learning-context.mjs": "b509c63114250a3f0ab059a9cb172b7efd304204c905a9d645663dfd336d4576",
+    "supabase/functions/get-chapter-mastery-lifecycle/index.ts": "aa738f71808ae79651ed3fabfc6f249d7531dbc27b04094600a2383961cddbe6",
+    "supabase/functions/get-mastery-check-status/index.ts": "c7c595eb6850533f0b517415e4df5db4c6ffa9e63b6a6f6dd2ef127be5fcd0e1",
+    "supabase/functions/get-student-dashboard/index.ts": "cbfc3b86bf51606f781f1ce1af820ad309bd3757a66745b9fe6c94762c616b97",
+    "supabase/functions/manage-curriculum-transition/index.ts": "ab4c795621bc5bb0fac27074ac24024cab8e21e4f431324ca0e24b2fcc59e58e",
+    "supabase/functions/start-learning-session/index.ts": "4082fc237651e9a2cb2e210463c28760a248d103d38eb552c578882e48b160b5",
+    "supabase/proposals/baseline-compatibility/consumers.sql": "49c98522fce4a6c5178fb0307c25bd897999f2f4ad66424a6d8cef353d0fd280",
+    "supabase/proposals/baseline-compatibility/erasure.sql": "c398534a1ed150ae8ef68dd8aa9b90f30dd3f85844f4e1a419c53d19cf121f1b",
+    "supabase/proposals/baseline-compatibility/schema.sql": "eab2a14c2ce84c7e78b223bff876b5dc8b68589e4a6fc80ae4f1826fb0e073c7",
+    "supabase/proposals/curriculum-transition/answer-links.sql": "36efd24386712e265e494957adb1fac756b83a9c4a4acfcc50d57e835b0c28fb",
+    "supabase/proposals/curriculum-transition/apply-scope.sql": "9420b396768e95969a017fa7c72c04277cb9d559486a24b7586c59a46f5d43a1",
+    "supabase/proposals/curriculum-transition/coordination.sql": "ab0ae89187ce8a884cf92f1723d5d00c62fc6298a98e18ad8b09c1b54d6d7f79",
+    "supabase/proposals/curriculum-transition/entries.sql": "9613392eee608455a368ea2dd4c39f15d7ea934278a7fb2829ee453c22d0c624",
+    "supabase/proposals/curriculum-transition/erasure.sql": "9b1500ccb8fda270a3677792e6ae09950889d339da79c933a7bda3b8550b5957",
+    "supabase/proposals/curriculum-transition/footprint.sql": "bc5d8962e0018f783f0f9452ee20f55794013d8d70b50025b524d4759b415d3d",
+    "supabase/proposals/curriculum-transition/learner-coordination.sql": "6e651e084cb884543a69fb25b931dbdf4ca988eb32ba98f427336a183d3d3cc0",
+    "supabase/proposals/curriculum-transition/observe.sql": "971925c029bd46358a059a1037964ba0905d11abce0b210cd1b4edbef1932c52",
+    "supabase/proposals/curriculum-transition/preview.sql": "3e40ca56d78e1b4c1983699f0f4fafb484d55ecd3652fa995ba159dea2a65fbf",
+    "supabase/proposals/curriculum-transition/state.sql": "6ed3e43015c36321a18104a37844bbc94d2a170574c685fc168f53086020991e",
+    "supabase/proposals/curriculum-transition/transition.sql": "eac34e6c514295e2576b342545ea73cf3c7641bb50a9e9356f011de553edbec2",
+    "supabase/proposals/curriculum-transition/transition.template.sql": "53995a3eb1cedbea19d10104b4bb59ba554bfb4c383def46b2e39a1eeccf5aa5",
+    "supabase/proposals/curriculum-work/serialization.sql": "9eaa281d9d6ab92b91cbf0c6a228112459043c8e35b49fbde9d3d8b693622bb2",
+    "supabase/proposals/curriculum-work/work.sql": "ef06657d2542a93158988e64c338766814aac529ba66ea4257b64eeac69d9067",
+    "supabase/proposals/learning-help/empty-draft.sql": "b01baf8fa7484cff7a6ae50767a9f17f9e7cfe7ce18295eeec8ee5a04347cff7",
+    "supabase/proposals/student-history/history.sql": "3c5a9fbf29df17d42865749750d72e18f716d42c073fe90214275e18d64f9a6f",
+    "tests/baseline-compatibility-erasure.py": "3cd5f52b7659af73c4f3655f1f27a937bd38464d0bb9444007eb957d1d73dea7",
+    "tests/baseline-compatibility-integration.py": "ea3e3b27207d4833a0635d581a5e35ef43e0a14691220701691eaca3804b10a5",
+    "tests/curriculum-commit-integration.py": "93149e697bd967f3af88ea73d4f2645e91693168a0d2f4ce788717c6feef28f4",
+    "tests/curriculum-empty-draft-hints-integration.py": "0c4b02497031b7abd82c1fbe4184308633c271dab942c7362aaa057408c19129",
+    "tests/curriculum-preflight-integration.py": "cf2ce3272737055659a3b5cf29f4556bd1d70ae79ac9d6789ac3995768c86c88",
+    "tests/curriculum-transition-answer-fence-integration.py": "b47f8a12715974289160bd54e0ddbccc5f86c4ee01da9bb8cea045a95ef8ef66",
+    "tests/curriculum-transition-api-integration.py": "b0a8acd40634768c4cb23d0275586557425e49e92352abbde8943b4022325772",
+    "tests/curriculum-transition-apply-integration.py": "89f67bdfecc520cb19d83f31bb2ab8558925a8e5e72a1bed41073d2f6410125f",
+    "tests/curriculum-transition-capacity.py": "239ecc33d20e2fd2dc9e4060168b70f2678834f3c95616e9e0a0644f3f350a0b",
+    "tests/curriculum-transition-first-binding-integration.py": "0d727292b66bcd2bb81c5e3379e24383327e3fedbf5f0cc238f80fef960cc714",
+    "tests/curriculum-transition-help-fence-integration.py": "f725b1f2e76c64a7ae2752cf7d93ec969451a55673e970a9cdf88a4f8b7932fc",
+    "tests/curriculum-transition-launch-fence-integration.py": "a598f3b669ad34d46bdff0eca61b1850a6192bab7333fb1eee757d6909627397",
+    "tests/curriculum-transition-preview-integration.py": "81dfc9baff6c28addf8f3dd82ee3a62eceeb1505616d01cc9e1651fcc2be8303",
+    "tests/curriculum-transition-programme-fence-integration.py": "85c9b22d5a4ce5f80fb1ed0c3b821c6e12c885f3373b3bf8125229b54b7fabee",
+    "tests/curriculum-transition-resume-fence-integration.py": "fd28e6c3e9eeb9b00e87f4d1ed7c376ed46f4a7b92128f8c1225ff5a1f9d913b",
+    "tests/curriculum-transition-scoped-capacity.py": "df9613d386fbb09a4380392f7e5c54ec226a7a0ea0c9dcf7f20473efc7c593b5",
+    "tests/curriculum-transition-serving-fence-integration.py": "8055808aeb5858c8fd23e6d7d164dffac9b6b5237f3fdfa15bb795f224ea1ece",
+    "tests/curriculum-work-integration.py": "39ed53af03acf9d26e38aec88449d64dbf176e96b7ab227bf53fc1725746d80d",
+    "tests/fixtures/arrangement-db.mjs": "07f90c0c413ecf5bc9d96dfeba5b218af1969c41346fc71815b8424e411bbf25",
+    "tests/fixtures/bf16_maintenance_postgres.py": "c94ecfe7df856d84ee6b82539faf19423bfa6591e4608071af34ab8a57a28ee9",
+    "tests/fixtures/curriculum-transition-apply-global-v1.sql": "aea47cd5555c717923fda34921f2c733aa33fc865dafb618e446d3e684a54cd4",
+    "tests/fixtures/curriculum-transition-first-binding-v1.sql": "4ab2473c6b9251e4c41505ab5ec93640e754383cd93b3db587e2376e049cc3ba",
+    "tests/fixtures/curriculum-transition-help-v1.sql": "cada4984ec60aa96ddcdd005864b6fc0998421a0a94ebad689fb2edfb181e42c",
+    "tests/fixtures/curriculum-transition-launch-v1.sql": "e452834ed46ee765e3a9f4c4bcf21fd99604a6f54b56db6937624a5d827469e3",
+    "tests/fixtures/curriculum-transition-programme-v1.sql": "19f3d3c07b362dd42cda24cdc297ac9cea20a98f520129067b46dd995a823619",
+    "tests/fixtures/curriculum-transition-resume-v1.sql": "109492e350154eed18acd7410616bcf941996f31fdc69d45668c14a10fc3b234",
+    "tests/fixtures/curriculum-transition-scoped-preview-v1.sql": "f49ebc78b8b1e5fc369ce0eb515c9713548376782d6fcb867cc2610270d93bd1",
+    "tests/fixtures/curriculum-transition-serving-v1.sql": "4968b370a25b0d495aa8d0db5a9f9221fedc6108e68f250762d6334876be35d7",
+    "tests/fixtures/curriculum-transition-v1.sql": "cd388a6b1b5ff4e501f4235733cef6819f8f681ca14cd0aee09c4d39d5519b94",
+    "tests/fixtures/curriculum_answer_history.py": "ec2963dc9f908ca7883698069193ea52f7d7d6992d96be67bc94e47d54c0d5e1",
+    "tests/fixtures/curriculum_answer_resources.py": "fcb5aeb1cf5830cfbebca7286afa55032d942e44f01c2d094a2da6e02f96243d",
+    "tests/fixtures/curriculum_answer_scenarios.py": "319560f8b1d3d5a829192e60548fc066e17b4804444d3bb7f259fcf0ad7420c6",
+    "tests/fixtures/curriculum_capacity_payload.py": "0c80535deb36caecaeb820a418eb62b43f00fbc7be8c462690bd313746c5ffe2",
+    "tests/fixtures/curriculum_capacity_seed.py": "8db23aa7690a6b28343184854eabc7073bd9274d2d1ed7c36c481a1b3ee99117",
+    "tests/fixtures/curriculum_serving_media.py": "58c667e3fe5bd2ed7fbf25edf72fce73c49f137698d587655d1236ae3c5a7e6f",
+    "tests/fixtures/exact-number-db.mjs": "edfe690f2d84133834de2272588e975841873cd75ef850d4d297999a2d6dc258",
+    "tests/fixtures/fresh_baseline_stack.py": "42f764ad9739b1ec7a67eb0c2fda1df3d832de5e1a0ae80e07367e074ad91969",
+    "tests/fixtures/learning-context.mjs": "4b850032597e2fa3af893579ce0632f618b6d254a8237e317b57f103aa41a34a",
+    "tests/fixtures/programme_entry_race.py": "4a488c76ed262480098c07a4790fd3d13e8cee6463a9a1a25a0fcec80d32da73",
+    "tests/fixtures/programme_fresh_target.py": "f7d0cfedbebde181b2a28b27e1617ba9117658f812c5a82d310ecd3e4edc824a",
+    "tests/fixtures/staging-egress.js": "6f05d672e8a563666012caee3d00f1e5ec18eae23f04ef0ed4e80b6e3e1da0ca",
+    "tests/fixtures/staging-gateway.ts": "61d2c12d73375feb80fbdc597aad246ff14f4d2988927c6f6516ccc6523aa4c5",
+    "tests/fixtures/staging-services.json": "80d1e7feab320d3898316c54fb5f2538e03c6a2dca90301346b7a4bdf9418d68",
+    "tests/fixtures/staging_assessments.py": "cada1b3dc61fc66ecbcd6aa4015ddce6bf105a8d50f8e02b961dc2758dccba1a",
+    "tests/fixtures/staging_curriculum.py": "502d81bf938958922b42d1409aaac9685e4b1ccad9b9729919d0b55ec2baeaad",
+    "tests/fixtures/staging_curriculum_revision.py": "a6e812cf9062bb1f0b310a0fdbe591b2bb0fe40e043979c33a4509caf47432e1",
+    "tests/fixtures/staging_pilot.py": "e592dc600cc76f2a8bfd2b4210be91c8f580405542d9a606bf81799408e426c2",
+    "tests/fixtures/staging_stack.py": "3fa56ce5a412992eb19d2e01aec09eda14b66b9a8cabd7b2b6974466a70d25ea",
+    "tests/fixtures/typed-fields-db.mjs": "d4b0443ed74f83e64cb3fb0dc04915fbbce380621f8619e93d2d811dc79d9b53",
+    "tests/learner-history-integration.py": "1cf28aede79f84e9e469dbe3510f1dc5390250101acedf2924ae47579f80e518",
+    "tests/student-dashboard-handler.test.mjs": "e95353e960935d1746e8a1abdceca2d748f8bfef86ce2671024a16865a1a0afc"
+  },
+  "sanitization": {
+    "removedPaths": [
+      "/runId",
+      "/ownedResourceIdentity",
+      "/prepublicationOrdinaryNativeFixture/nativeFormats/fixtureContracts"
+    ]
+  },
+  "schemaVersion": 1,
+  "scope": "Local tmpfs/provider observations of current fixed2-context programme APPLY. Retained SQL history plus one separate genuine B-only HTTP worker; no production SLO, classroom concurrency, media, opt-in form or legacy qualification.",
+  "sourceCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "sqlAttempts": [
+    {
+      "outcome": "durable",
+      "outerCommitWallMs": 204.743,
+      "phase": "natural-instrumented",
+      "rpcClientWallMs": 1388.997,
+      "totalWallMs": 1594.129
+    },
+    {
+      "outcome": "durable",
+      "outerCommitWallMs": 162.083,
+      "phase": "natural-loaded",
+      "rpcClientWallMs": 1407.657,
+      "totalWallMs": 1570.191
+    }
+  ],
+  "startedAt": "2026-12-11T20:00:00.250463+00:00",
+  "tier": "elevated",
+  "timeouts": {
+    "directApplyStatementSeconds": 15,
+    "ownedRestSeconds": 20,
+    "transitionHttpClientSeconds": 45
+  }
+}

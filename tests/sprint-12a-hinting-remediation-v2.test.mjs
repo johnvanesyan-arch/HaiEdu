@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import {learnerWorkspaceTextHy} from "../web/learner-workspace-copy.hy.mjs";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -63,7 +64,9 @@ test("Practice UI exposes the three progressive scaffold labels", async () => {
   const html = await read("web/practice.html");
 
   assert.match(html, />Հուշում<\/button>/);
-  assert.match(js, /"Հաջորդ հուշումը"/);
-  assert.match(js, /"Տեսնել նման օրինակ"/);
+  assert.ok(js.includes('uiText("learn.workspace.remediation.updateHelpLabel.535",'));
+  assert.equal(learnerWorkspaceTextHy["learn.workspace.remediation.updateHelpLabel.535"],"Հաջորդ հուշումը");
+  assert.ok(js.includes('uiText("learn.workspace.remediation.updateHelpLabel.536",'));
+  assert.equal(learnerWorkspaceTextHy["learn.workspace.remediation.updateHelpLabel.536"],"Տեսնել նման օրինակ");
   assert.match(html, /ուղղություն → ռազմավարություն → նման օրինակ/);
 });

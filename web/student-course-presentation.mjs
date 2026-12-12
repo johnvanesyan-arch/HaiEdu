@@ -1,12 +1,14 @@
+import {uiText} from './interface-locale.mjs';
+import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
 import { escapeHtml as esc } from './learning-navigation.mjs';
 import { studentIcon } from './student-visuals.mjs';
 import { subjectArtwork } from './subject-visuals.mjs';
 const views = {
- course: ['Քայլ առ քայլ դեպի ամուր գիտելիք', 'Ընտրեք հմտությունը և շարունակեք վարժանքը։', 'courses'],
- assessment: ['Տեսեք՝ ինչն եք արդեն կարողանում', 'Ախտորոշիչը ցույց է տալիս մեկնարկը, իսկ յուրացման ստուգումը՝ անկախ արդյունքը։', 'assessment'],
- progress: ['Ձեր ուսուցման պատկերը', 'Վարժանքի պատրաստությունն ու ստուգման արդյունքները ներկայացված են առանձին։', 'progress'],
- guides: ['Օգնություն՝ սովորելու համար', 'Բացեք տվյալ բաժնի հասանելի ուղեցույցը։', 'courses'],
- writing: ['Ձեր մտքերը՝ ձեր բառերով', 'Սևագրեր, ներկայացված աշխատանքներ և ուսուցչի արձագանք՝ մեկ վայրում։', 'work'],
+ course: [uiText("learn.workspace.student-course-presentation._top_.070",undefined,learnerWorkspaceTextHy), uiText("learn.workspace.student-course-presentation._top_.071",undefined,learnerWorkspaceTextHy), 'courses'],
+ assessment: [uiText("learn.workspace.student-course-presentation._top_.072",undefined,learnerWorkspaceTextHy), uiText("learn.workspace.student-course-presentation._top_.073",undefined,learnerWorkspaceTextHy), 'assessment'],
+ progress: [uiText("learn.workspace.student-course-presentation._top_.074",undefined,learnerWorkspaceTextHy), uiText("learn.workspace.student-course-presentation._top_.075",undefined,learnerWorkspaceTextHy), 'progress'],
+ guides: [uiText("learn.workspace.student-course-presentation._top_.076",undefined,learnerWorkspaceTextHy), uiText("learn.workspace.student-course-presentation._top_.077",undefined,learnerWorkspaceTextHy), 'courses'],
+ writing: [uiText("learn.workspace.student-course-presentation._top_.078",undefined,learnerWorkspaceTextHy), uiText("learn.workspace.student-course-presentation._top_.079",undefined,learnerWorkspaceTextHy), 'work'],
 };
 // Readiness is factual evidence, not decoration: it is shared by the banner and
 // by the course tab, which shows it beside the skills it summarizes.
@@ -15,7 +17,7 @@ export function readinessSummary(data) {
  const known=required.length>0 && required.every(s=>typeof s.ready==='boolean');
  if(!known) return '';
  const ready=required.filter(s=>s.ready===true).length;
- return `<div class="student-course-readiness"><strong>${ready} / ${required.length}</strong><span>Պահանջվող հմտություններ՝ պատրաստ ստուգման</span><meter min="0" max="${required.length}" value="${ready}" aria-label="Պահանջվող հմտությունների պատրաստություն">${ready}/${required.length}</meter></div>`;
+ return `<div class="student-course-readiness"><strong>${ready} / ${required.length}</strong><span>${uiText("learn.workspace.student-course-presentation.readinessSummary.080",undefined,learnerWorkspaceTextHy)}</span><meter min="0" max="${required.length}" value="${ready}" aria-label="${uiText("learn.workspace.student-course-presentation.readinessSummary.081",undefined,learnerWorkspaceTextHy)}">${ready}/${required.length}</meter></div>`;
 }
 // summary: optional markup that replaces the generic description (Progress puts the
 // learner's baseline result there instead of a separate card; Phase 4, R5).
@@ -35,14 +37,14 @@ function readinessState(skill) {
 }
 export function readinessBadge(skill) {
  const state=readinessState(skill);
- const label={ready:'Պատրաստ է',insufficient:'Դեռ քիչ պատասխաններ',developing:'Ամրապնդում է պետք',unknown:'Տվյալը դեռ չկա'}[state];
+ const label={ready:uiText("learn.workspace.student-course-presentation.readinessBadge.082",undefined,learnerWorkspaceTextHy),insufficient:uiText("learn.workspace.student-course-presentation.readinessBadge.083",undefined,learnerWorkspaceTextHy),developing:uiText("learn.workspace.student-course-presentation.readinessBadge.084",undefined,learnerWorkspaceTextHy),unknown:uiText("learn.workspace.student-course-presentation.readinessBadge.085",undefined,learnerWorkspaceTextHy)}[state];
  return `<span class="student-evidence-badge" data-readiness="${state}">${label}</span>`;
 }
 export function skillEvidence(skill) {
- if(!skill.mastery) return 'Տվյալը հասանելի չէ';
+ if(!skill.mastery) return uiText("learn.workspace.student-course-presentation.skillEvidence.086",undefined,learnerWorkspaceTextHy);
  const {percent,evidenceCount}=skill.mastery;
  // 16.5B review, Phase 4 (R1): the bar takes the colour of the server's readiness status,
  // because readiness is not a percentage threshold the learner could read off the bar.
- const bar=Number.isFinite(percent) && percent>=0 && percent<=100 ? `<meter min="0" max="100" value="${percent}" data-evidence-state="${readinessState(skill)}" aria-label="${esc(skill.nameHy)}՝ վարժանքի ցուցանիշ">${percent}%</meter>` : '';
- return `<span class="student-skill-evidence">${esc(percent)}% · ${esc(evidenceCount)} պատասխան${bar}</span>`;
+ const bar=Number.isFinite(percent) && percent>=0 && percent<=100 ? `<meter min="0" max="100" value="${percent}" data-evidence-state="${readinessState(skill)}" aria-label="${esc(skill.nameHy)}${uiText("learn.workspace.student-course-presentation.skillEvidence.087",undefined,learnerWorkspaceTextHy)}">${percent}%</meter>` : '';
+ return `<span class="student-skill-evidence">${esc(percent)}% · ${esc(evidenceCount)}${uiText("learn.workspace.student-course-presentation.skillEvidence.088",undefined,learnerWorkspaceTextHy)}${bar}</span>`;
 }

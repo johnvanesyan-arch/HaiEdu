@@ -1,0 +1,20 @@
+// Fixed UX interface copy only. Authored content and data are never translated here.
+export const uxTextHy=Object.freeze({
+  'ux.authCheckUnavailable':'Մուտքի ստուգումը ժամանակավորապես անհասանելի է։ Ստուգեք կապը և թարմացրեք էջը։',
+  'ux.signOutUnconfirmed':'Չհաջողվեց հաստատել՝ դուրս եք եկել հաշվից, թե ոչ։ Ստուգեք կապը և թարմացրեք էջը։',
+  'ux.accountUnavailable':'Հաշիվը այլևս հասանելի չէ։ Մուտք գործեք այլ հաշվով։',
+  'ux.sessionInvalid':'Մուտքի աշխատաշրջանն այլևս վավեր չէ։ Կրկին մուտք գործեք։',
+  'ux.joinCodeLabel':'Դասարանին միանալու 8-նիշ կոդ',
+  'ux.numericPlaceholder':'Մուտքագրեք թիվը',
+  'ux.numericLabel':'Թվային պատասխան',
+  'ux.unitPlaceholder':'Մուտքագրեք միավորը',
+  'ux.unitLabel':'Չափման միավոր',
+  'ux.emailInvalid':'Մուտքագրեք վավեր էլ. հասցե։',
+  'ux.passwordMinimum':'Գաղտնաբառը պետք է ունենա առնվազն 6 նիշ։',
+  'ux.joinCodeInvalid':'Կոդը պետք է պարունակի ճիշտ 8 տառ կամ թիվ։',
+  'ux.unitRequired':'Մուտքագրեք չափման միավորը։',
+  'ux.answerOptionsLabel':'Պատասխանի տարբերակներ',
+  'ux.offline':'Ինտերնետ կապը կորել է։ Պատասխանները մի ուղարկեք մինչև կապը վերականգնվի։',
+  'ux.online':'Ինտերնետ կապը վերականգնվել է։',
+  'ux.technicalProblem':'Տեխնիկական խնդիր առաջացավ։ Կրկին փորձեք կամ թարմացրեք էջը։',
+});

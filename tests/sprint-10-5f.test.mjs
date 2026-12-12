@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import {learningPagesTextHy} from "../web/learning-pages-copy.hy.mjs";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -38,8 +39,10 @@ test("Progress page separates diagnostic, practice mastery and verified completi
   assert.match(html, /id="progressSkillList"/);
   assert.match(js, /latestDiagnostic/);
   assert.match(js, /masteryStatus\?\.unitComplete/);
-  assert.match(js, /Վարժանքի գրանցված պատասխաններ/);
-  assert.match(js, /Յուրացման միավոր/);
+  assert.ok(js.includes('uiText("learn.pages.progress.renderSkills.039",'));
+  assert.equal(learningPagesTextHy["learn.pages.progress.renderSkills.039"],"Վարժանքի գրանցված պատասխաններ՝");
+  assert.ok(js.includes('uiText("learn.pages.progress.renderSkills.041",'));
+  assert.equal(learningPagesTextHy["learn.pages.progress.renderSkills.041"],"Յուրացման միավոր");
   assert.doesNotMatch(js, /service_role|answer_key|item_answer_keys|\balpha\b|\bbeta\b/i);
 });
 

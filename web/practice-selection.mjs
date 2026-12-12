@@ -1,5 +1,5 @@
-// A ready Practice target list is not a passed or available Mastery check.
-// Accept the former response during a rolling frontend/runtime deployment.
+import {uiText} from './interface-locale.mjs';
+import {learningTextHy} from './learning-copy.hy.mjs';
 export function practiceSelectionComplete(data, mode = 'practice') {
   if (mode !== 'practice' || !data || typeof data !== 'object' || Array.isArray(data) || data.session) return false;
   return Object.hasOwn(data, 'practiceSelectionComplete')
@@ -8,7 +8,7 @@ export function practiceSelectionComplete(data, mode = 'practice') {
 }
 
 export const practiceSelectionMessage = Object.freeze({
-  title: 'Վարժանքի ընթացիկ նպատակներին հասել եք։',
-  description: 'Կարող եք ընտրել հմտություն և շարունակել վարժվել։',
-  chooseSkill: 'Ընտրել հմտություն',
+  title: uiText('learning.selection.practiceSelectionMessage.title.literal.1', undefined, learningTextHy),
+  description: uiText('learning.selection.practiceSelectionMessage.description.literal.1', undefined, learningTextHy),
+  chooseSkill: uiText('learning.selection.practiceSelectionMessage.chooseSkill.literal.1', undefined, learningTextHy),
 });

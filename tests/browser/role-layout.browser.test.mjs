@@ -16,7 +16,7 @@ const terminalSurfaces = ["authPanel", "denied", "signedOut", "mfaPanel"];
 const options = { timeout: 20_000 };
 let browser;
 
-before(async () => { browser = await chromium.launch({ headless: true }); }, { timeout: 30_000 });
+before(async () => { browser = await chromium.launch({ headless: true, ...(process.env.WRITING_QA_CHROMIUM?{executablePath:process.env.WRITING_QA_CHROMIUM}:{}) }); }, { timeout: 30_000 });
 after(async () => { await browser?.close(); });
 
 async function fixture(t, workspace = "school", initialView = "") {
@@ -44,8 +44,9 @@ async function fixture(t, workspace = "school", initialView = "") {
     if (request.isNavigationRequest() && request.url().split("#")[0] === documentURL) {
       return route.fulfill({ status: 200, contentType: "text/html", body: html });
     }
-    if (request.url() === 'https://role-layout.test/navigation-focus.mjs') {
-      return route.fulfill({status:200,contentType:'text/javascript',body:await readFile(new URL('../../web/navigation-focus.mjs',import.meta.url),'utf8')});
+    const name=new URL(request.url()).pathname.slice(1);
+    if (['navigation-focus.mjs','text-safety.mjs','interface-locale.mjs','locale.hy.mjs','runtime-locale.hy.mjs','common-copy.hy.mjs','shared-chrome.hy.mjs','static-interface.hy.mjs','ux-copy.hy.mjs','interface-errors.hy.mjs'].includes(name)) {
+      return route.fulfill({status:200,contentType:'text/javascript',body:await readFile(new URL('../../web/'+name,import.meta.url),'utf8')});
     }
     return route.abort("blockedbyclient");
   });

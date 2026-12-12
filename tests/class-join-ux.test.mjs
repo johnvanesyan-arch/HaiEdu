@@ -1,16 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import {uiText} from "../web/interface-locale.mjs";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
 test("student utility navigation keeps Join Class while primary learning nav is entitlement-driven", async () => {
   const shell = await read("web/student-shell.js");
   const courses = await read("web/student-courses.js");
-  assert.match(shell, /href="\.\/join\.html">Միանալ դասարանին՝ կոդով/);
+  assert.match(shell, /href="\.\/join\.html">\$\{esc\(uiText\('nav\.student\.joinByCode'\)\)\}/);
+  assert.equal(uiText('nav.student.joinByCode'), "Միանալ դասարանին՝ կոդով");
   assert.match(shell, /key: "home"[\s\S]*enabled: true/);
   assert.match(shell, /student-courses\.js/);
-  assert.match(courses, /Դասընթացներ/);
+  assert.ok(courses.includes("uiText('nav.student.courses')"));
+  assert.equal(uiText('nav.student.courses'), "Դասընթացներ");
   assert.match(courses, /studentHomeHref/);
   assert.doesNotMatch(courses, /physics-7\.html/);
   const page = await read("web/course-page.js");
@@ -24,8 +27,10 @@ test("Home class card distinguishes no-class and joined-class states", async () 
   assert.match(home, /import\("\.\/home-class\.js"\)/);
   assert.match(classes, /learner-access\.mjs/);
   assert.match(await read("web/learner-access.mjs"), /get-student-classes/);
-  assert.match(classes, /Միացեք ձեր ուսուցչի դասարանին/);
-  assert.match(classes, /Դուք միացված եք ուսուցչի դասարանին/);
+  assert.ok(classes.includes("uiText('home.class.emptyTitle')"));
+  assert.ok(classes.includes("uiText('home.class.joinedSingle')"));
+  assert.equal(uiText('home.class.emptyTitle'), "Միացեք ձեր ուսուցչի դասարանին");
+  assert.equal(uiText('home.class.joinedSingle'), "Դուք միացված եք ուսուցչի դասարանին");
   assert.match(classes, /\.\/join\.html/);
   assert.doesNotMatch(classes, /service_role|answer_key|item_answer_keys/i);
 });

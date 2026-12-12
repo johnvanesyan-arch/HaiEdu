@@ -1,0 +1,920 @@
+{
+  "schemaVersion": 1,
+  "kind": "sprint-18-dynamic-learning-admin-copy-ledger",
+  "recordDate": "2026-12-12",
+  "head": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "scope": "Only active dynamic learner/admin interface text; exact existing wording. No teacher-only authoring, separate access/account, email, language-approval or release expansion.",
+  "catalogues": {
+    "existingCanonicalKeys": 1215,
+    "newScopedKeys": 1582,
+    "finalCanonicalKeys": 2797,
+    "scopedCounts": {
+      "web/learning-copy.hy.mjs": 162,
+      "web/learning-pages-copy.hy.mjs": 317,
+      "web/admin-copy.hy.mjs": 341,
+      "web/admin-shared-copy.hy.mjs": 88,
+      "web/learner-workspace-copy.hy.mjs": 674
+    },
+    "defaultChromeRuntimeKeysUnchanged": 154,
+    "newArmenianProse": false,
+    "humanLanguageAcceptance": false
+  },
+  "inventory": {
+    "newScopedModules": 48,
+    "totalGovernedModules": 54,
+    "javascriptReferences": 2081,
+    "scopedReferences": 1802,
+    "defaultReferences": 279,
+    "rawReviewedOccurrences": 333,
+    "authoredContentOccurrences": 14,
+    "teacherStaffOnlyOccurrences": 319,
+    "htmlPages": 30,
+    "htmlReferences": 1233,
+    "htmlExceptions": 124,
+    "oldHtmlAndSixCommonSummariesUnchanged": true,
+    "v2OnlyThreeJavascriptRowsChanged": true
+  },
+  "threeSharedScopeCorrections": [
+    "written-work dirty-work confirmation",
+    "resource-assignments student request-validation message",
+    "supplementary-resources student PDF-byte validation message"
+  ],
+  "node": {
+    "initialFullRun": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/client/root-node-final.log",
+      "sha256": "36f9a426bd983429acdf810e9be85152ae689923a50a05c6a3a1ebc44862b22d",
+      "tests": 2290,
+      "pass": 2268,
+      "fail": 22,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "command": "node --test --test-concurrency=4 tests/*.test.mjs",
+    "obsoleteCopyAssertions": 20,
+    "missingFrontendVmBindings": 2,
+    "affectedFiles": 14,
+    "affectedWholeFileReruns": [
+      {
+        "path": "/workspace/work/sprint-18/dynamic-copy/client/learning-pages/test-assertion-update/node.log",
+        "sha256": "eadece0d5c25469cbc0d665228fbc9e2915cc3bc8ddcc1129a00e88b2ae3c3d1",
+        "tests": 60,
+        "pass": 60,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      {
+        "path": "/workspace/work/sprint-18/dynamic-copy/admin/test-only-assertions-final.log",
+        "sha256": "8d54448855519c96503fa60124d137f7f8d8b16958609857a15c1b8d3eb9566b",
+        "tests": 25,
+        "pass": 25,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      {
+        "path": "/workspace/work/sprint-18/dynamic-copy/admin-shared/offboarding-focused.tap",
+        "sha256": "1034d70bb88e444e960be0ba0f55116fada4b13da5013ac5efb13ce44a96e78f",
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    ],
+    "rerunPassesAreNotAdditionalUniqueTests": true,
+    "freshFullSuitePassClaimed": false,
+    "finalThreeMessageCorrectionQualifiedSeparately": true
+  },
+  "finalCompiledBrowser": {
+    "path": "/workspace/work/sprint-18/dynamic-copy/client/root-compiled-final.log",
+    "sha256": "cf1d1e58ee018fdfd2c32a7322732b6244fa4149dc6b31aa32094b340037b48d",
+    "tests": 36,
+    "pass": 36,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "finalScopedTests": {
+    "path": "/workspace/work/sprint-18/dynamic-copy/client/root-scoped-final.log",
+    "sha256": "5a3d23fe5195b952d582a1adf2640f9fe5faea296934fce56c57de8e14fb3b72",
+    "tests": 34,
+    "pass": 34,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "nativeAdmin": {
+    "path": "/workspace/work/sprint-18/dynamic-copy/client/native-admin-final.log",
+    "sha256": "4f12f0dd170451f0d9047d0c0d812aabe56586eae7e0e5da702850d931599e7d",
+    "tests": 87,
+    "pass": 87,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "initialNativeLearner": {
+    "path": "/workspace/work/sprint-18/dynamic-copy/client/native-learning-final.log",
+    "sha256": "cfc14cf1b15c104600c2ce530634a85c674dfd40c0f360c4a7a6df689dd04b0f",
+    "tests": 46,
+    "pass": 42,
+    "fail": 4,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "finalCorrectedResourceFixture": {
+    "path": "/workspace/work/sprint-18/dynamic-copy/learner-workspace/resource-native-fixture-final-v2.log",
+    "sha256": "c65596509c99e004176075f12d1c56cfc5dc8ae02f393fb5096b0058db3f4cdf",
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "nativeLearnerDisposition": "42 earlier passing cases retained at output-equivalent boundaries;4 pre-existing SDK-stub failures remain separate from final resource4 pass. No fresh single46-case pass claim.",
+  "checks": {
+    "check-core-parity.log": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/client/check-core-parity.log",
+      "sha256": "52926790104b75ec6e81c8ce0258eb9dd5c5104c928273e53e886ca1e6b6fecb",
+      "exitCode": 0
+    },
+    "check-browser-sdk.log": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/client/check-browser-sdk.log",
+      "sha256": "f903edd508068c181685b8ce118bc8a40d493e30b9bd030b2c7bafb8ea2e685b",
+      "exitCode": 0
+    },
+    "check-typecheck.log": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/client/check-typecheck.log",
+      "sha256": "02492af91c11d59cb52bb7e31325c97a3d3521297fa4c794979152e4204f8a27",
+      "exitCode": 0
+    },
+    "check-font.log": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/client/check-font.log",
+      "sha256": "8a8157fc81e53df27c014603acdcb0289575d985a564d82195caca83b81f3ed9",
+      "exitCode": 0
+    },
+    "check-favicon.log": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/client/check-favicon.log",
+      "sha256": "3025d831f29dbc1d379e3052991e8fc8e8aa102a80625798ee92848644a992f3",
+      "exitCode": 0
+    },
+    "check-error-copy.log": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/client/check-error-copy.log",
+      "sha256": "c4ec5b50c0918b65503821e7329a9d43b4bf65a51850cb74d0d87e6733da79d1",
+      "exitCode": 0
+    },
+    "gate-final-v2-cli.log": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/client/gate-final-v2-cli.log",
+      "sha256": "10274969b75e305481ed6ea2f7ea636bea7099a574ba9786142d0527e5359d41",
+      "exitCode": 0
+    },
+    "check-web-assets-final.log": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/client/check-web-assets-final.log",
+      "sha256": "11209e87b8bb99e7cbce9027ef98e159b43f2db34f3fc7c078fd275ab6523aa3",
+      "exitCode": 0
+    },
+    "check-teacher-bundle-final.log": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/client/check-teacher-bundle-final.log",
+      "sha256": "08693a07f765209a79b8f7830329ded448d3f8685d4b3d0089467638126f39f2",
+      "exitCode": 0
+    },
+    "check-qa-routing-final.log": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/client/check-qa-routing-final.log",
+      "sha256": "7b4ec32cd9be938af660886b622d0f0a555601e5fcba6cf20d1c3ea5fc6ff96a",
+      "exitCode": 0
+    },
+    "check-syntax-final.log": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/client/check-syntax-final.log",
+      "sha256": "9f8de28c4e29efb060818e758d104ce46c02c6bbc124becca03bbfb22154735f",
+      "exitCode": 0
+    }
+  },
+  "build": {
+    "buildId": "7b8ee6b8f3a909d0b29dae367ea3f54e823800a04806d5d3ac163324f9127d8f",
+    "pages": 30,
+    "assets": 149,
+    "inputs": 278
+  },
+  "allBuildInputsExact": 278,
+  "olderArchiveExact": {
+    "assets": 1218,
+    "releases": 78
+  },
+  "intermediateLocalBuildRetained": "4c8ee2f55dc833059f50bed50362cbdc5b4b2feb88d3eb4a42a341eb32cdf9f6",
+  "featureBulkExcludedFromCommonUx": true,
+  "sourceAndTestHashes": {
+    ".github/workflows/chapter-ii-pilot-read-acceptance.yml": "a13a459e1a12bde876a5badf46b2281976b74cda2bcc9ac27834d590c0b3de9f",
+    ".github/workflows/chapter-iii-pilot-read-acceptance.yml": "b9ad0f18dc3668c1e44dfd8d0f32d58024a9c6238a3e2d246b7441e3373f1874",
+    ".github/workflows/chapter-iv-pilot-read-acceptance.yml": "be677e76ab7016c89999e315100483ab570d802c8d57140e2d776dee60d241c6",
+    ".github/workflows/chapter-v-pilot-read-acceptance.yml": "44d8b8abb16da45bdaa301a966e555e8077764e9e47d3fc291c5e94be854b35d",
+    ".github/workflows/chapter-vi-pilot-read-acceptance.yml": "437efa414f6d8a7cc571ea93a1d599b22e04489fb18f8481b0b5bfe950cc4eea",
+    ".github/workflows/english-unit1-pilot-read-acceptance.yml": "0226516e00ca0fb57280b87721eefdada766d62ae8f08f979c138c581f913a0c",
+    ".github/workflows/english-unit2-pilot-read-acceptance.yml": "c6db46bfc12ae2b4e91dd6b58c3afb3d83a824de849a713e3f52fd7ccaefa18b",
+    ".github/workflows/english-unit3-pilot-read-acceptance.yml": "a6da5b39fdaf0ebc6923bc1c619f62b5b0f3ada24264c189ebfead076799fe84",
+    ".github/workflows/mobile-browser-qa.yml": "787dec9eba78fd60e3028eaa169462b9fc785bb7270856c30baf170f6ebc1175",
+    ".github/workflows/resource-assignments-acceptance.yml": "9ad678698e57fa6bcdf27009036427c493438e6f94b25b11cae6b3fd6b952295",
+    ".github/workflows/sprint-14-actions-qa.yml": "b192f1bd98205fc3d8c946b64c4f3a0888302062697b70bc27244da5a48c42a6",
+    ".github/workflows/sprint-14d-analytics-qa.yml": "e8eb83f98e4b10f75626717f5bad63c9ca23032db23e603b0e2d5c9ca355d401",
+    ".github/workflows/sprint-15a3-authenticated-qa.yml": "d49fdcf622d72fa049501c0878b83a928d5405a17474546ef1fbc015db80cdb9",
+    ".github/workflows/teacher-feedback-acceptance.yml": "327e4d35eb5f39eddf9f285a3941b1e816f7a7890097300046d184a7bedc1cd2",
+    ".github/workflows/teacher-loading-rollout-acceptance.yml": "523db433e3720e5608659d5ec1e7230b7adfec77530518c3fd40011f5bcd53ed",
+    ".github/workflows/teacher-performance.yml": "aa75a1118e16d3b7f3a72dfb2487f2ec081454f22301a8bf3c778a9d5ce2746a",
+    "scripts/check-interface-localization.mjs": "1bd478db5596bb8197ac5078edb83427a29bf02851528e7190faea56f89198f3",
+    "tests/account-signout.test.mjs": "b75d7a2fb1e84c9b58f227919cd7cd1e0cd1411c934555abf84c5a9d5f34116b",
+    "tests/admin-account-isolation.test.mjs": "461467e3732871924ecb28253973b0106f007d6c4aedc2d239f9f4b14723d2cf",
+    "tests/admin-copy.test.mjs": "bb87da66366f8c15200fced2c8b34a1f62cc619cd0ba0f65829cc0a8d002b10c",
+    "tests/admin-error-localization.test.mjs": "54b2677ceaafd62b37ea1d063157aaebfef9b02e06f79e1c23ac13a329814298",
+    "tests/admin-security-dom.test.mjs": "ec91168d144b362062bbed538f93ec38be847a6b5f68ec9cb5c3db5052e60526",
+    "tests/admin-shared-copy.test.mjs": "6ab30c04f7eabdaad207479efc1b7840a23c77ca55e21e11d2ee10b8832390a0",
+    "tests/browser/admin-dynamic-copy.browser.test.mjs": "89d03589035bf3accab4d8d9cb8552a8fd5be2a3e90b6d4b77e150f104432b18",
+    "tests/browser/answer-response-recovery.browser.test.mjs": "363c3f5dd404bd3b85c7bfa2baf9880606471df2cb304d7672fc6a77931d10f0",
+    "tests/browser/content-observer.browser.test.mjs": "95308636f2d48aaf93866169c5fdac905503213b1d9ba805f3a7ba75be2eac2e",
+    "tests/browser/forest-staff.browser.test.mjs": "0e2fefaafe01e3426e02a92c3db2810494003bdf307a3c29dcf0a3d259a2204f",
+    "tests/browser/learning-helper-copy.browser.test.mjs": "8ce2be9eebac2d3b005166ff44cf89f465634b8c11895e9df25a944621206015",
+    "tests/browser/legacy-practice-selection.browser.test.mjs": "be2cb208b645decbb09e6f5768560cdd669b4441c0028158b3673a8da9302c7d",
+    "tests/browser/remediation-validation.browser.test.mjs": "f08b240fe7aacddecfde984298e541ed781d3869d71837967ced8c7f13def0b8",
+    "tests/browser/supplementary-resources.browser.test.mjs": "cf965b885509842c11bc2041cfcb7b91d0bfbcc4f0a9530bdbd693b7d390bd98",
+    "tests/browser/ux-startup.browser.test.mjs": "2e93debc0daa669c70031ffb8674befe1a66369c0d3e94411d1eee770bd7d66b",
+    "tests/browser/workspace-usability.browser.test.mjs": "aad8296d3eb772f74ce686f21ac51cbec35c30ffed29f9fa2b07492cfbb41ec2",
+    "tests/chapter-review-ui-copy-and-hints.test.mjs": "95f5c6567eddf8f4c765521d9f88717f8e143323569658496d5c39195ead27bf",
+    "tests/content-companion-identity.test.mjs": "42f03edd9f9e4acbfeaa9ff0409d1ebcac45ecbcd956ee9acfdb74eb9ccb8977",
+    "tests/content-evidence-request-order.test.mjs": "5b6a972fd9b440200f2c960e4afdbda1d5a57bd1c8a9ac0b09d28ed35931b1a6",
+    "tests/content-material-mfa-account-scope.test.mjs": "6d07e7c95199c80007b7808a96bcfd3b04c64f2f68ddb36f7e73329eae39f92e",
+    "tests/enrolment-mastery-regression.test.mjs": "e8243a659391f6f2c4e3f372c77ca51955dc5a91bdb3a8f3f69bd9ff587cdc4c",
+    "tests/fixtures/admin-shared-copy-baseline.json": "55bd8917ec01b3470163a3b48e8eabe2fe8359a681bc2e45721ccecf5d5364d9",
+    "tests/fixtures/content-authoring-mfa-scope.mjs": "fb2f135395f8168309bd1a8cd8e2e5834699876262b3e80e7777f020c9035551",
+    "tests/fixtures/content-session-harness.mjs": "a205ae03871a5421d8824fd3bb0043f9268eedca6b4a1e77190788ad1e7ca71c",
+    "tests/fixtures/interface-copy-bindings.mjs": "013219b745867c5fe12b9c21e78fef7d10ce6905612e98cfed9fd7f079a9488c",
+    "tests/fixtures/learner-workspace-copy-baseline.json": "7fc870e363d4cc2f7d32d84580f99c6055c9cffa863936baf7bdf6363023fad2",
+    "tests/initial-diagnostic.test.mjs": "3e0f9231548ab9bfba1de63dd2cdd4196ac1223f6351e45fe3aed600faa5809f",
+    "tests/interface-localization-check.test.mjs": "60cbc6f71c7ffa38c8a8388a462d60179c12213efab60f8419d366736807b3e5",
+    "tests/learner-workspace-copy.test.mjs": "9ca479351dc7c4c9a3a787dde616d45acdbd6979ea11c195a817cc172e1d69ab",
+    "tests/learning-helper-copy.test.mjs": "f818aff21a57eedbfbd611f9a0083be58eb7a1ac18575a6ffd272269bc666867",
+    "tests/learning-pages-localization.test.mjs": "a8035c35fe3d71cc875db088df399e1eb9c1de828d28efdfbb367ac0bcbffbf3",
+    "tests/master-admin-operations.test.mjs": "18ad8cf2a0f5ce5b008cacc7c027e945955dc7502bca189e43cbcc39e195331c",
+    "tests/phase3-analytics-integration.test.mjs": "f91dbadc105929195b74209846f645ccdae59139f7115d5d5b8aa259c6d5634c",
+    "tests/practice-completion-copy.test.mjs": "2c98e8e8fbb0e42b088e5dbe8ec3ec7af26cbce7fb3384815434a9e6b1020bf8",
+    "tests/practice-diagnostic-gate.test.mjs": "e8913aedd092d704d2cb5467df6556219609eeabefeecc31daf47d245809ef22",
+    "tests/progress-course-separation.test.mjs": "97a2bc1eddb8a18824593d6e2a4fdf2ba7cf4b748d8c232caee9d7116eeb4ff7",
+    "tests/school-membership-status.test.mjs": "4b573fdb26a3de7975ed3f4cff07ce75629cfd043253fb43d4f7247ee4f5c0e1",
+    "tests/school-roster-concurrency.test.mjs": "171368e7faf0053733aa1cb93b57470f05f55caf252dfb781717c7c80f7d8415",
+    "tests/scoped-interface-copy.test.mjs": "d321834389734f3dd007f1cf0e761e5194aa0648119723474a9e2f85bc92fc2b",
+    "tests/security-privacy.test.mjs": "17a29c6ba40865ff577bc2a49c69191eb777433660913c817d0e07ddda3a9cb7",
+    "tests/skill-evidence-state.test.mjs": "ed1aa3a9a68c5fd9de6e14c9a539c9e43c3c9703cfd764333ae7306a17c8d288",
+    "tests/sprint-10-5f.test.mjs": "dd73ac7de6b34b9d9cccac4019f91843dc9a98e125e54abb5a6281e5b9f98d50",
+    "tests/sprint-12-5-closure-integrity.test.mjs": "11fa1470b12d571de32ba2a37efb6a36eab1955a00849bd26006f98cfae64027",
+    "tests/sprint-12-5-learner-lifecycle-ux.test.mjs": "d0ccd0f080a921a20c81be99f378e73e5e7dcef6abdf287c9b49e96522f22781",
+    "tests/sprint-12a-hinting-remediation-v2.test.mjs": "e9663368ca24bad4539666253565da305840c2397fa5ab7dcc674877d2fdcfa3",
+    "tests/sprint-14b-offboarding-api.test.mjs": "a3c2bd141007a28926ec294bfea550175fee616e4823b5597636f4a1772ca758",
+    "tests/student-async-lifecycle.test.mjs": "02a6951d8654fe3db8fed5d66d18cc3b45a3eb9962a7ad99fe08a2f5f622d6a9",
+    "tests/student-shell.test.mjs": "064eba5d2b7e6b8295ec91e535063ffb60dec3486b9b4059bd636dea3f65d81f",
+    "tests/student-submit-ownership.test.mjs": "c1a3a515aa2fcb0cbbeffd390776c1b72ca352a1afc0d600ad7605dfba8f5380",
+    "tests/teacher-archive-context.test.mjs": "deae404b4aa08d98ef451e6a789d3c4cd8ae7d98f0164d3e90fa05b25c8b4488",
+    "tests/teacher-school-view-unreadable-result.test.mjs": "34ef6b3485f652ec894ee210a0aa6ef21160ec763b1175279c30cefcba6c32ee",
+    "tests/ux-quality.test.mjs": "2c267f8b853750afebcaa585eede1aa9831562e01b0920195d1c4bd793b071cc",
+    "tests/web-build.test.mjs": "710438e093282bf300d4ff7d833e878cf821074d771529d11e883c5f0267e0b4",
+    "web/account-signout.mjs": "3bf803d3f17120bfe7deeb88adc96b6665e24b075de78066d6b5743e6185f778",
+    "web/admin-copy.hy.mjs": "7f54effc1ef0a71ea6055535354ff6f2153eacb35f8e9dcf1ea3c2e5873b5fc7",
+    "web/admin-security.js": "4af2521388baa3540febc9e89a225601e420cff3b912e12c7a42d85c4d06ccd0",
+    "web/admin-shared-copy.hy.mjs": "3ccd00adb90ae8f4b40b0e0349152abe6339e456ca7a867230610d819b7968ae",
+    "web/admin.js": "5bbf7a1571f348e7f305e211f836aa77418a17d69a39e513cbc770da8430279b",
+    "web/analytics-provenance.mjs": "26bb2e33c5338db83dd20ceca83b396027205021070c704f99da7d43c3a1ba66",
+    "web/answer-response-recovery.mjs": "eb10aa3b136bccc466da5e4b26cedcb1b7231b361b9ca89789ab43464b44b0d8",
+    "web/app.js": "7b84a9155e2681042f32eecefda1b14c6a311f973a0da4d5ba93c8cec690dba6",
+    "web/arrangement-ui.mjs": "655f540143075df7782f8e4b77eb65cd743a2d655c45b966618594a104a694a0",
+    "web/assessed-audio.mjs": "5b9f1354f8a6117a038a058e8e951fbdda4dbfc50b4e448466296dd82add1762",
+    "web/assessment-reporting.mjs": "9d2b1c618bfb89d5688b6dd55e50e3ac8d4f55380c9bf76bd224907c92e7454f",
+    "web/assessment.js": "87cadd30ef4fbf8a32d42eeb05f2613df345fe2f9d01ea2bc604d2f4ea278d0e",
+    "web/assignment-activity.mjs": "0e98fb0c4a1ec71f78caeeaf3422091cb0cf61b4111f8df4880cf21a10cc853a",
+    "web/baseline-recognition-presentation.mjs": "c2cccb09da9c66e4499ea71d63b1996b53390b7d8c953e06f7050f7d413ddc0f",
+    "web/class-history.mjs": "66cbbbac6a51564b9b67e318d5e99ebebf60a22892dfe7d47586fe28039581cb",
+    "web/course-page.js": "d0ae7434d2834b3e33869cfe8b1a61a2d8ad7ad2a303f0fd5cbd4fc3152c1ec1",
+    "web/curriculum-transition.js": "ebdd8ccaea9ef555a22d36bfb478abc68b9e6aec11f1c1b1665f268d19210ede",
+    "web/curriculum-work.mjs": "595e9f499331e2cc11553509a3d443b7098fc8d436a4ccc88b4ab43668c5afe9",
+    "web/diagnostic.js": "42da7267e6e85eecc1b75be1d40fe5bc506f2174863760661a36b22105b3f9a7",
+    "web/exact-number-ui.mjs": "0a2d3e3a1efbee4c05c7bc0fe2ddc4f41df8eec235ec4ea6f279ba27ded86bea",
+    "web/interface-copy-inventory.json": "4e2699deeeeef90fa1b3eab19cec25e6e1d684612bf042294a8a3314449f406e",
+    "web/learner-workspace-copy.hy.mjs": "3c16ea911887d392286c06d4c35d77ced9d72e3849a2c7c375e3d92513edb582",
+    "web/learning-audio.mjs": "69f6f9fda6e47e3357df600f87c645cd0d7a3109680accdcbffbfeee240f4529",
+    "web/learning-copy.hy.mjs": "8860c417f57499902febe395ba7c75475b9e2029531e57fb39101d99ea07895a",
+    "web/learning-pages-copy.hy.mjs": "788d3f50749fade66f4be13699533c49afaab3ba18a6c22619c351d405fd90d7",
+    "web/learning-player.mjs": "d934aef60b52bff2e4c23530c020ce98e2acdfb57347a12320541283fa8908e8",
+    "web/learning-stimulus.mjs": "6c5c20decf786d70f8d543570ad51be2935b3895df520cf1912e5652a8cd0b1f",
+    "web/learning-task-set.mjs": "d0e2cb272a49cee36c72fad6498cec5e861c53629de47738bb46c3c973cf14c7",
+    "web/locale.hy.mjs": "aa4c89f8486a44be30ae545d6b11a65857686033c4f54e823603cb68168e80f1",
+    "web/mastery.js": "b55ea11bb92fe5c1af2522dc7afd774839f092970f2f621a43b1a2e8cc30b3be",
+    "web/physics-7.js": "85b1a2483df4da1a8ab2e36dbeee7461407dc74b40fdb1256b4cb69d0f8660c8",
+    "web/practice-selection.mjs": "199d570480e538098e735eaa027b94d6a79b8b3523cf157fe0c3847356e04706",
+    "web/practice.js": "b4de3a9aaf45ad621d43133ceb2827c0fda5d5424482003087a48e20ba060195",
+    "web/progress.js": "6d031ea30bf19ddcea89aa0a14f845e4ae6011acf4505a879df469fb800f532f",
+    "web/remediation-request.mjs": "416c1f6597ffe5864060a2c1f3d723ce437ddf919836e635b73d97ed709789a7",
+    "web/remediation.js": "0a2d0731fe00819c82f7ca60d750496a34e718b5a17e2627c81139425bb09abb",
+    "web/resource-assignments.mjs": "5855f1c6c2286efd5af6fcb9a34cdd72275997d0c44ebba1859fd03a07d853f6",
+    "web/resource-learner-view.mjs": "16311f736ea8d086354c079d9319863193906cb39ca4275b7b57a0d9294646a6",
+    "web/school-admin.js": "833c4822f44c27861f80f5b0d6662a0406c50dd98318d874e9065a7f1aa3a155",
+    "web/school-analytics-view.mjs": "d5900e521aa8edc7849b02cf23c0db1cd7d27da08e445b03616324f983705321",
+    "web/school-membership-status.js": "101fe7fd76423398b5dab6af4cd428c03413af0d6fc91faedc52188b473d0332",
+    "web/school-teacher.js": "bb3bd47a5083d26eb583bea27f596e664115aee87417483ea7192cecf560412f",
+    "web/session-watchdog.js": "967775eda2b1e6b9abf73b29b54205cfee4f1d8ef47f950e87b3ab1287f04c0a",
+    "web/student-course-presentation.mjs": "279ba7de5abae56645081615ec9a46a5787865978126489a99a63e5228c02b4f",
+    "web/student-history.mjs": "e32f08120f1c88ef909be49499a074f6b7270d01ed21512688b31bb1f006bc98",
+    "web/student-home-model.mjs": "40d262ddae3a38df40b9f5ac79b66a9eb07e811b301d3ba5576b0b904f69f0d7",
+    "web/student-teacher-tasks.mjs": "13ba70fbc6e7e669c5e7bdb5229a5ac81da60ebf4505349e106370ea340a9123",
+    "web/student-work-hub.mjs": "28386257588545f46e61e957e567ec5234e752094b1a6f90615e68e83e635f81",
+    "web/student-work-list.mjs": "1472ed81cbda51a389c6a4e9cb73c185047f8c5184755a5977535a629173827c",
+    "web/supplementary-resources.mjs": "20eb321ea096015842cc2dab910a37719f69236deeac1ea38083aed3d4c48ab9",
+    "web/task-privacy-view.mjs": "e5e3fb1f95f11012a7815ef40895e3c7fd69f23b7654a5d48b1e8ecb9305ce7f",
+    "web/teacher-dependencies.bundle.mjs": "8578f77a1ccac3b89cf0db560d2c51616c0c9dce5337d69a27073fcf0f117733",
+    "web/typed-fields-ui.mjs": "d3d10926a923a8df5475c3e975190eec91faba64a797740fe4dd7d980ad04e0c",
+    "web/unit-guides.mjs": "5d2f24339d598b3694dd2c89281fbe30f446464b3b77e3c108d4e6c783e4ed3a",
+    "web/writing-assignments.mjs": "50fe992ebdad4dd18cfa986a3fa5a3d10ae266c8564151c3e9f784a382624bd4",
+    "web/written-work.mjs": "4879df0a31f3f19f43fc6462c73f792b79b348fd00eff5d877a48deefa465709"
+  },
+  "baseline": {
+    "paths": 4412,
+    "byteExactBeforeSummaryInsertions": 4301,
+    "declaredDeltas": {
+      ".github/workflows/chapter-ii-pilot-read-acceptance.yml": {
+        "before": "0ee6ea68d3ef9774aa4f4d81e490b7bcebdd030e9df55fcd0861e77d6ad419df",
+        "after": "a13a459e1a12bde876a5badf46b2281976b74cda2bcc9ac27834d590c0b3de9f"
+      },
+      ".github/workflows/chapter-iii-pilot-read-acceptance.yml": {
+        "before": "fb4e5e45c2d05e2949d307445f6bbf11145d8f7aadb8b7eeafcb6ec812a84d1b",
+        "after": "b9ad0f18dc3668c1e44dfd8d0f32d58024a9c6238a3e2d246b7441e3373f1874"
+      },
+      ".github/workflows/chapter-iv-pilot-read-acceptance.yml": {
+        "before": "a92f75c27bcfd16a66d4a2197437764c11dc7de04c3f3f03139e2c28d0d3e6bc",
+        "after": "be677e76ab7016c89999e315100483ab570d802c8d57140e2d776dee60d241c6"
+      },
+      ".github/workflows/chapter-v-pilot-read-acceptance.yml": {
+        "before": "5cc2237c726c902b024bb6358d00a98bc42eb74d89e16df7df0ade6b53d25335",
+        "after": "44d8b8abb16da45bdaa301a966e555e8077764e9e47d3fc291c5e94be854b35d"
+      },
+      ".github/workflows/chapter-vi-pilot-read-acceptance.yml": {
+        "before": "69f29797a6688543a8c716260a0c7bb1ee571e8ee47e5356342ffaf6a25e2b30",
+        "after": "437efa414f6d8a7cc571ea93a1d599b22e04489fb18f8481b0b5bfe950cc4eea"
+      },
+      ".github/workflows/english-unit1-pilot-read-acceptance.yml": {
+        "before": "688f1d3cdb80939e448f22c0e78f4e6fcf651d6dfaf0e6dab01d34ca0ce3b0e6",
+        "after": "0226516e00ca0fb57280b87721eefdada766d62ae8f08f979c138c581f913a0c"
+      },
+      ".github/workflows/english-unit2-pilot-read-acceptance.yml": {
+        "before": "6303ccacbef90a40159bc4c9450d742bbfaf82fc8cded2bf369ccb4202761968",
+        "after": "c6db46bfc12ae2b4e91dd6b58c3afb3d83a824de849a713e3f52fd7ccaefa18b"
+      },
+      ".github/workflows/english-unit3-pilot-read-acceptance.yml": {
+        "before": "b1dba7588f017d6b4f294ad76ac469d65b79d7bd508cfc9959a12f1f8af9574e",
+        "after": "a6da5b39fdaf0ebc6923bc1c619f62b5b0f3ada24264c189ebfead076799fe84"
+      },
+      ".github/workflows/mobile-browser-qa.yml": {
+        "before": "d02db26eafff993d72dcbede8f2629e63a10354b53b2b1a3ae5110fa7406fe92",
+        "after": "787dec9eba78fd60e3028eaa169462b9fc785bb7270856c30baf170f6ebc1175"
+      },
+      ".github/workflows/resource-assignments-acceptance.yml": {
+        "before": "ca09251329388821b71ea4d64ea0a30d081e16b67031e60886cb332e8673ada0",
+        "after": "9ad678698e57fa6bcdf27009036427c493438e6f94b25b11cae6b3fd6b952295"
+      },
+      ".github/workflows/sprint-14-actions-qa.yml": {
+        "before": "04d4aebf77ef4f9968ce2bffe3a886dbed750ad71975217e81efd5be8894ec5c",
+        "after": "b192f1bd98205fc3d8c946b64c4f3a0888302062697b70bc27244da5a48c42a6"
+      },
+      ".github/workflows/sprint-14d-analytics-qa.yml": {
+        "before": "2745e6f49c0577cde9dbad370efd83e297a17d5bf37472969f06ae8bc2970b46",
+        "after": "e8eb83f98e4b10f75626717f5bad63c9ca23032db23e603b0e2d5c9ca355d401"
+      },
+      ".github/workflows/sprint-15a3-authenticated-qa.yml": {
+        "before": "26881b39a3ebe88892aff3900eb91e31762319e6dcd39f0fe4d56d147686d41f",
+        "after": "d49fdcf622d72fa049501c0878b83a928d5405a17474546ef1fbc015db80cdb9"
+      },
+      ".github/workflows/teacher-feedback-acceptance.yml": {
+        "before": "43fca224f35847e46fa5500cda83f32674222339e28e0738db6b7fc88d01dee5",
+        "after": "327e4d35eb5f39eddf9f285a3941b1e816f7a7890097300046d184a7bedc1cd2"
+      },
+      ".github/workflows/teacher-loading-rollout-acceptance.yml": {
+        "before": "422e1011015ac655d99627ee42d0c2d57664f6a7ba4be1869b198c69daae68fe",
+        "after": "523db433e3720e5608659d5ec1e7230b7adfec77530518c3fd40011f5bcd53ed"
+      },
+      ".github/workflows/teacher-performance.yml": {
+        "before": "5bcd919a5858df68a4eba1a3b11da288b3f352e36055a16acb67b2bb41864238",
+        "after": "aa75a1118e16d3b7f3a72dfb2487f2ec081454f22301a8bf3c778a9d5ce2746a"
+      },
+      "scripts/check-interface-localization.mjs": {
+        "before": "02ed496e6e64977bc4f771ac31a9691e7cfd7827a16a4d9b4c2f1badf41e8fc3",
+        "after": "1bd478db5596bb8197ac5078edb83427a29bf02851528e7190faea56f89198f3"
+      },
+      "tests/account-signout.test.mjs": {
+        "before": "b2ee3da9ff04b8b2fcf9046ea1cc6d7c9aabbb362daf960f15d9e8b308016b01",
+        "after": "b75d7a2fb1e84c9b58f227919cd7cd1e0cd1411c934555abf84c5a9d5f34116b"
+      },
+      "tests/admin-account-isolation.test.mjs": {
+        "before": "df708cb8bdafb16399236518d6502e926b0e68916692b4af39d157ea62573184",
+        "after": "461467e3732871924ecb28253973b0106f007d6c4aedc2d239f9f4b14723d2cf"
+      },
+      "tests/admin-error-localization.test.mjs": {
+        "before": "fab93935a41dfdb71fbb05c1833e7015f1947d40f96f81f934f994716bda2708",
+        "after": "54b2677ceaafd62b37ea1d063157aaebfef9b02e06f79e1c23ac13a329814298"
+      },
+      "tests/admin-security-dom.test.mjs": {
+        "before": "19aaa0d6ba4fc8fb2bf56e5e64c400b602a3f345eb374e72281deafd1195799f",
+        "after": "ec91168d144b362062bbed538f93ec38be847a6b5f68ec9cb5c3db5052e60526"
+      },
+      "tests/browser/answer-response-recovery.browser.test.mjs": {
+        "before": "3ce3dd052019c2d587a803317f5fbc1fd575863d9885c4510174844dcce89a81",
+        "after": "363c3f5dd404bd3b85c7bfa2baf9880606471df2cb304d7672fc6a77931d10f0"
+      },
+      "tests/browser/content-observer.browser.test.mjs": {
+        "before": "255e32123e1cd627bd5ae4133cc0bfdd46ba81b35cab2b4a364f3b980629ffc5",
+        "after": "95308636f2d48aaf93866169c5fdac905503213b1d9ba805f3a7ba75be2eac2e"
+      },
+      "tests/browser/forest-staff.browser.test.mjs": {
+        "before": "b5fd9744912c2ae3469c26fece16413b15af648c345eafb806f8c8f44570b95f",
+        "after": "0e2fefaafe01e3426e02a92c3db2810494003bdf307a3c29dcf0a3d259a2204f"
+      },
+      "tests/browser/legacy-practice-selection.browser.test.mjs": {
+        "before": "bd53fefff7324a15cbed8338969d7a9c62e24b9f76884758068c2659e3f05851",
+        "after": "be2cb208b645decbb09e6f5768560cdd669b4441c0028158b3673a8da9302c7d"
+      },
+      "tests/browser/remediation-validation.browser.test.mjs": {
+        "before": "268f26bc6576cc50e2e6e714cf7161dded314a17f2642c8e35a4c42971e11d33",
+        "after": "f08b240fe7aacddecfde984298e541ed781d3869d71837967ced8c7f13def0b8"
+      },
+      "tests/browser/supplementary-resources.browser.test.mjs": {
+        "before": "51d7dfcb87b8f6ae32ba5b4b6b2bc97ea6de66d067877bbe80e446118316c342",
+        "after": "cf965b885509842c11bc2041cfcb7b91d0bfbcc4f0a9530bdbd693b7d390bd98"
+      },
+      "tests/browser/ux-startup.browser.test.mjs": {
+        "before": "e5ea49a83a59cc91a31898c8b3690020eaeaa8ad5370b7366a031c3e554d7b73",
+        "after": "2e93debc0daa669c70031ffb8674befe1a66369c0d3e94411d1eee770bd7d66b"
+      },
+      "tests/browser/workspace-usability.browser.test.mjs": {
+        "before": "cd3c6c7d943c115d0b8495e1abd388b735d3326478bd378ccb8d32580916ae57",
+        "after": "aad8296d3eb772f74ce686f21ac51cbec35c30ffed29f9fa2b07492cfbb41ec2"
+      },
+      "tests/chapter-review-ui-copy-and-hints.test.mjs": {
+        "before": "136f8971fee7c587a53a9d393c823d535f408affd1f72dc55b6a9576549b1797",
+        "after": "95f5c6567eddf8f4c765521d9f88717f8e143323569658496d5c39195ead27bf"
+      },
+      "tests/content-companion-identity.test.mjs": {
+        "before": "7992ca7cccac181fca9d56bf994c2ea8689c53d32f57be91d7d3cc9ec2618ae4",
+        "after": "42f03edd9f9e4acbfeaa9ff0409d1ebcac45ecbcd956ee9acfdb74eb9ccb8977"
+      },
+      "tests/content-evidence-request-order.test.mjs": {
+        "before": "47869cf41bf19d5077208933c3694383cf6f7f879614835be0c4571e23162922",
+        "after": "5b6a972fd9b440200f2c960e4afdbda1d5a57bd1c8a9ac0b09d28ed35931b1a6"
+      },
+      "tests/content-material-mfa-account-scope.test.mjs": {
+        "before": "b2460a384dcdf6584d416646c510bedb184cbb4523d5730335b77df52117d670",
+        "after": "6d07e7c95199c80007b7808a96bcfd3b04c64f2f68ddb36f7e73329eae39f92e"
+      },
+      "tests/enrolment-mastery-regression.test.mjs": {
+        "before": "18cd3718d8ae2ed3b43fd593c2697fe809a8f7d6b49ab9c571fb0f08c0b9641c",
+        "after": "e8243a659391f6f2c4e3f372c77ca51955dc5a91bdb3a8f3f69bd9ff587cdc4c"
+      },
+      "tests/fixtures/content-authoring-mfa-scope.mjs": {
+        "before": "de2b961759817abeefcfe14ea1ebdc73b585837474dc7c8210ad47a01e9ef018",
+        "after": "fb2f135395f8168309bd1a8cd8e2e5834699876262b3e80e7777f020c9035551"
+      },
+      "tests/fixtures/content-session-harness.mjs": {
+        "before": "66901fab6c79a128099745a05132e50b0ecb9a309b03b1aaa48c7fee8dd7b8bf",
+        "after": "a205ae03871a5421d8824fd3bb0043f9268eedca6b4a1e77190788ad1e7ca71c"
+      },
+      "tests/initial-diagnostic.test.mjs": {
+        "before": "443a7fd4b174373cdde35fbb250887cfe6395f115e32a5a61cdf9b0bef6e86df",
+        "after": "3e0f9231548ab9bfba1de63dd2cdd4196ac1223f6351e45fe3aed600faa5809f"
+      },
+      "tests/interface-localization-check.test.mjs": {
+        "before": "25dbca8b72a6acab74e77dc38a44f903a9a863fc6d1d68deb831b7fac3f4b1c3",
+        "after": "60cbc6f71c7ffa38c8a8388a462d60179c12213efab60f8419d366736807b3e5"
+      },
+      "tests/master-admin-operations.test.mjs": {
+        "before": "94dcc0a2375a718b88cb9247a0a61e18574afcf68802d1f3d8f54925eb73fb3a",
+        "after": "18ad8cf2a0f5ce5b008cacc7c027e945955dc7502bca189e43cbcc39e195331c"
+      },
+      "tests/phase3-analytics-integration.test.mjs": {
+        "before": "a8298b69bc606b318866e5ce9c1ee3a37e5630bba862882e108c11688bdf1aea",
+        "after": "f91dbadc105929195b74209846f645ccdae59139f7115d5d5b8aa259c6d5634c"
+      },
+      "tests/practice-completion-copy.test.mjs": {
+        "before": "172ef070a4fa36862d02829aa73de10dbbd189c439d6a74504eb4238d465cc52",
+        "after": "2c98e8e8fbb0e42b088e5dbe8ec3ec7af26cbce7fb3384815434a9e6b1020bf8"
+      },
+      "tests/practice-diagnostic-gate.test.mjs": {
+        "before": "2a29aba5c13209d6e23f5416292b74c28058ab518ababd7a42369d4fdebe6b38",
+        "after": "e8913aedd092d704d2cb5467df6556219609eeabefeecc31daf47d245809ef22"
+      },
+      "tests/progress-course-separation.test.mjs": {
+        "before": "158e0196abf9a1ee20eb94bb990932a02a5ce20ee636c4ed424e89ad2d2b3b06",
+        "after": "97a2bc1eddb8a18824593d6e2a4fdf2ba7cf4b748d8c232caee9d7116eeb4ff7"
+      },
+      "tests/school-membership-status.test.mjs": {
+        "before": "13c1f4d8e1110bfeec94d5b4ae1f6fba6d3a9043e98a801811cee49873668f88",
+        "after": "4b573fdb26a3de7975ed3f4cff07ce75629cfd043253fb43d4f7247ee4f5c0e1"
+      },
+      "tests/school-roster-concurrency.test.mjs": {
+        "before": "071e40279ec776e9aef0f180bbaff6a08cfe471c7a5102d23878ee7c81b48c19",
+        "after": "171368e7faf0053733aa1cb93b57470f05f55caf252dfb781717c7c80f7d8415"
+      },
+      "tests/security-privacy.test.mjs": {
+        "before": "45105671d006bafc8bbdac73224919fcd2d58b2bd7d93b4975092e0f6c318e23",
+        "after": "17a29c6ba40865ff577bc2a49c69191eb777433660913c817d0e07ddda3a9cb7"
+      },
+      "tests/skill-evidence-state.test.mjs": {
+        "before": "188d030abba89bf6de2fdd0550415a42f4c908910da610ecaa158950899453ad",
+        "after": "ed1aa3a9a68c5fd9de6e14c9a539c9e43c3c9703cfd764333ae7306a17c8d288"
+      },
+      "tests/sprint-10-5f.test.mjs": {
+        "before": "f611677850296b7ece09aa28fe8a908bedd250a8b742dae2a50ca29117ad196c",
+        "after": "dd73ac7de6b34b9d9cccac4019f91843dc9a98e125e54abb5a6281e5b9f98d50"
+      },
+      "tests/sprint-12-5-closure-integrity.test.mjs": {
+        "before": "616e4a6e210a025c8277970d9d4a7d84d1906ccbc3b3e13e4b03a73e236056e5",
+        "after": "11fa1470b12d571de32ba2a37efb6a36eab1955a00849bd26006f98cfae64027"
+      },
+      "tests/sprint-12-5-learner-lifecycle-ux.test.mjs": {
+        "before": "9716662f3b6993bc68744c81fc29c2a2464a5331af8dafc5d0b579ad39285cb8",
+        "after": "d0ccd0f080a921a20c81be99f378e73e5e7dcef6abdf287c9b49e96522f22781"
+      },
+      "tests/sprint-12a-hinting-remediation-v2.test.mjs": {
+        "before": "fc166cf8012d326fac083ed24eaf475c765c3b5909f5bb1cc7734134f440f461",
+        "after": "e9663368ca24bad4539666253565da305840c2397fa5ab7dcc674877d2fdcfa3"
+      },
+      "tests/sprint-14b-offboarding-api.test.mjs": {
+        "before": "3870c619f4f7e729d2d5f9e7d6b31d4724f7b07399de071104c808de8a78b9a9",
+        "after": "a3c2bd141007a28926ec294bfea550175fee616e4823b5597636f4a1772ca758"
+      },
+      "tests/student-async-lifecycle.test.mjs": {
+        "before": "2c2dd2691cb3f100663961692d7bd14bd7f6f87dd793fade0f77ad938bae3bcb",
+        "after": "02a6951d8654fe3db8fed5d66d18cc3b45a3eb9962a7ad99fe08a2f5f622d6a9"
+      },
+      "tests/student-shell.test.mjs": {
+        "before": "45dfb97953e68d3a21d95f5fbd8037a44ae8507406d59766ea06920d912808f8",
+        "after": "064eba5d2b7e6b8295ec91e535063ffb60dec3486b9b4059bd636dea3f65d81f"
+      },
+      "tests/student-submit-ownership.test.mjs": {
+        "before": "5b74c2f774e1ff8430da9f55e45ea7b1ff5fc52e6c09db7a59221aeae11bed00",
+        "after": "c1a3a515aa2fcb0cbbeffd390776c1b72ca352a1afc0d600ad7605dfba8f5380"
+      },
+      "tests/teacher-archive-context.test.mjs": {
+        "before": "98590911c67dcea9d88c152bc7df7f2aa3fcddaca3b1093464be29e292ccc345",
+        "after": "deae404b4aa08d98ef451e6a789d3c4cd8ae7d98f0164d3e90fa05b25c8b4488"
+      },
+      "tests/teacher-school-view-unreadable-result.test.mjs": {
+        "before": "8de415028f1b7068a9e78d681b2634ef7848f37d8e5e333fa5c4f59252f11bf3",
+        "after": "34ef6b3485f652ec894ee210a0aa6ef21160ec763b1175279c30cefcba6c32ee"
+      },
+      "tests/ux-quality.test.mjs": {
+        "before": "ecb28ed38cd5f32aea7b150f300d4124d6cdfe365b98cc1685f5e2ad66d33429",
+        "after": "2c267f8b853750afebcaa585eede1aa9831562e01b0920195d1c4bd793b071cc"
+      },
+      "tests/web-build.test.mjs": {
+        "before": "d4d81b9b4147701ad7634eae79873bcbc5cb6e516fe09263cc1d04e525e6b684",
+        "after": "710438e093282bf300d4ff7d833e878cf821074d771529d11e883c5f0267e0b4"
+      },
+      "web-build/current.json": {
+        "before": "065468bfb52f19bc5e246b8204e03e0e0e62b0080f5a889ea832c23d5334b6a9",
+        "after": "57ebc5ecae364ba64e4c5d4dbe28fd42e64c3c0ece9684546babfd7404776c94"
+      },
+      "web/account-signout.mjs": {
+        "before": "78592e50111a56d5f3f4d9272783d2803cce92639cad5d9f5e3166e24cded1eb",
+        "after": "3bf803d3f17120bfe7deeb88adc96b6665e24b075de78066d6b5743e6185f778"
+      },
+      "web/admin-security.js": {
+        "before": "5bd075c286768c9db167f1b72622e655a2854a5ec17aa1699f3eef2b8f0f0364",
+        "after": "4af2521388baa3540febc9e89a225601e420cff3b912e12c7a42d85c4d06ccd0"
+      },
+      "web/admin.js": {
+        "before": "e16a750ea892de53d926dc4586453a6d363e32cefd79c2d3b626c37bbdb47111",
+        "after": "5bbf7a1571f348e7f305e211f836aa77418a17d69a39e513cbc770da8430279b"
+      },
+      "web/analytics-provenance.mjs": {
+        "before": "c30e16dd10bc795dbefd9a29090e936643a649e6437319901c7b2e6d8bd60b0b",
+        "after": "26bb2e33c5338db83dd20ceca83b396027205021070c704f99da7d43c3a1ba66"
+      },
+      "web/answer-response-recovery.mjs": {
+        "before": "2adc8b8ffacdc17e9626fb0e771422a940b84e7154bf42d41243b9862fb5a703",
+        "after": "eb10aa3b136bccc466da5e4b26cedcb1b7231b361b9ca89789ab43464b44b0d8"
+      },
+      "web/app.js": {
+        "before": "5c1c7b16082a76c85a3c17f8a7d81f5d684c5e6311624218d4efa2e362b9d970",
+        "after": "7b84a9155e2681042f32eecefda1b14c6a311f973a0da4d5ba93c8cec690dba6"
+      },
+      "web/arrangement-ui.mjs": {
+        "before": "047bcad2991c83ccebc65f46d5f2d88b8085005bb8e5e882587336908f337723",
+        "after": "655f540143075df7782f8e4b77eb65cd743a2d655c45b966618594a104a694a0"
+      },
+      "web/assessed-audio.mjs": {
+        "before": "b3f30cb1826523e1a6d3c61d06f4990fd02e7dcc71f0b51525e3d769026d6369",
+        "after": "5b9f1354f8a6117a038a058e8e951fbdda4dbfc50b4e448466296dd82add1762"
+      },
+      "web/assessment-reporting.mjs": {
+        "before": "8c2ef632829e9620051b87717172f550d9cf20477b3e501c0188d72904822413",
+        "after": "9d2b1c618bfb89d5688b6dd55e50e3ac8d4f55380c9bf76bd224907c92e7454f"
+      },
+      "web/assessment.js": {
+        "before": "db77b436ddf76331a0508488a391d6f5cb3b94f4db7f725ebae41227fe2e26bb",
+        "after": "87cadd30ef4fbf8a32d42eeb05f2613df345fe2f9d01ea2bc604d2f4ea278d0e"
+      },
+      "web/assignment-activity.mjs": {
+        "before": "a40c9263bb59625f5fa0d908d14c72dd95f256d1eb2ac844ea25e66a126d1afa",
+        "after": "0e98fb0c4a1ec71f78caeeaf3422091cb0cf61b4111f8df4880cf21a10cc853a"
+      },
+      "web/baseline-recognition-presentation.mjs": {
+        "before": "a969e9ba5676caa75e4189e18f74cd594aa27c86a389ee84c34b87ae08c4dc2f",
+        "after": "c2cccb09da9c66e4499ea71d63b1996b53390b7d8c953e06f7050f7d413ddc0f"
+      },
+      "web/class-history.mjs": {
+        "before": "ee1cbcf96f0f1ef1c8a8543b52104f2e264e386a7378f4899ee7fd37fa2e5ecc",
+        "after": "66cbbbac6a51564b9b67e318d5e99ebebf60a22892dfe7d47586fe28039581cb"
+      },
+      "web/course-page.js": {
+        "before": "56af2b92e1a2f26aac453c8246e3cfd778fe2eeafa724c75dabf1c617991ff4e",
+        "after": "d0ae7434d2834b3e33869cfe8b1a61a2d8ad7ad2a303f0fd5cbd4fc3152c1ec1"
+      },
+      "web/curriculum-transition.js": {
+        "before": "515550c27fc4f9a9a589d1ae5d95a8b9bb37d6f776552af4ae1fdfad57aa3bd3",
+        "after": "ebdd8ccaea9ef555a22d36bfb478abc68b9e6aec11f1c1b1665f268d19210ede"
+      },
+      "web/curriculum-work.mjs": {
+        "before": "19839e0033280c1e950f27353da48a957fbf65a2535ca88728d2e0e224a8188b",
+        "after": "595e9f499331e2cc11553509a3d443b7098fc8d436a4ccc88b4ab43668c5afe9"
+      },
+      "web/diagnostic.js": {
+        "before": "9fd846218dd79e392375b16508d604c1a6c60f1f46a1a3892ce0f6435d8b30eb",
+        "after": "42da7267e6e85eecc1b75be1d40fe5bc506f2174863760661a36b22105b3f9a7"
+      },
+      "web/exact-number-ui.mjs": {
+        "before": "8380346cfdd7acef7c484108e6b28df32986f073aa7349e9ccfdb3c432f82f2d",
+        "after": "0a2d3e3a1efbee4c05c7bc0fe2ddc4f41df8eec235ec4ea6f279ba27ded86bea"
+      },
+      "web/interface-copy-inventory.json": {
+        "before": "1737586f41b7d4841fae33e15a42aca8d2c9b6a10cee7465e5ab86cd0b15611f",
+        "after": "4e2699deeeeef90fa1b3eab19cec25e6e1d684612bf042294a8a3314449f406e"
+      },
+      "web/learning-audio.mjs": {
+        "before": "e7f75612f7f061d231c450fdf76c4d6ed42e32e6ffbd0375559dcf70f5badd74",
+        "after": "69f6f9fda6e47e3357df600f87c645cd0d7a3109680accdcbffbfeee240f4529"
+      },
+      "web/learning-player.mjs": {
+        "before": "994a195d4f1cbf1ee224a7919b73fdc5efd242c941deed6367943aa74e9b391b",
+        "after": "d934aef60b52bff2e4c23530c020ce98e2acdfb57347a12320541283fa8908e8"
+      },
+      "web/learning-stimulus.mjs": {
+        "before": "2c843af3ddf9578dbd1e0fc1be213c5fdc0e67d4edcf9200477be3b67f6b6cbe",
+        "after": "6c5c20decf786d70f8d543570ad51be2935b3895df520cf1912e5652a8cd0b1f"
+      },
+      "web/learning-task-set.mjs": {
+        "before": "9600b680895d668261747d5ce7fcec1b366a179dd1b1d55f5ad7e11e2dae7755",
+        "after": "d0e2cb272a49cee36c72fad6498cec5e861c53629de47738bb46c3c973cf14c7"
+      },
+      "web/locale.hy.mjs": {
+        "before": "e6d90d19d840dc80b6d4d422ecd326139a9e2dfd14f338108f4976527f0ff4e0",
+        "after": "aa4c89f8486a44be30ae545d6b11a65857686033c4f54e823603cb68168e80f1"
+      },
+      "web/mastery.js": {
+        "before": "458fee0f3417601162eafc919664dcae26e31b0e85195dd5f60ee40bcf2703d4",
+        "after": "b55ea11bb92fe5c1af2522dc7afd774839f092970f2f621a43b1a2e8cc30b3be"
+      },
+      "web/physics-7.js": {
+        "before": "a019f090ba491f21dacb18bcd614d0b6cde3d9d5880da4a269c7cf078c8922d7",
+        "after": "85b1a2483df4da1a8ab2e36dbeee7461407dc74b40fdb1256b4cb69d0f8660c8"
+      },
+      "web/practice-selection.mjs": {
+        "before": "0d7e47040322580b89ba6ac372f805f7cc67ebf80723a18be07be8956a92cfde",
+        "after": "199d570480e538098e735eaa027b94d6a79b8b3523cf157fe0c3847356e04706"
+      },
+      "web/practice.js": {
+        "before": "e4d6c7839f1037abda897a1842a7ff97f251060a2e41290152893d5d6f223094",
+        "after": "b4de3a9aaf45ad621d43133ceb2827c0fda5d5424482003087a48e20ba060195"
+      },
+      "web/progress.js": {
+        "before": "1164a65185afbeea25aeb57895e15fd3cb2b8089d70651c729d58cfb3b1ce3e7",
+        "after": "6d031ea30bf19ddcea89aa0a14f845e4ae6011acf4505a879df469fb800f532f"
+      },
+      "web/remediation-request.mjs": {
+        "before": "684af8be4c36c3aecb4a934dac7daf0b0225e701261abcbb45d84d6939d3b2ba",
+        "after": "416c1f6597ffe5864060a2c1f3d723ce437ddf919836e635b73d97ed709789a7"
+      },
+      "web/remediation.js": {
+        "before": "671602af0a079957c41585fc5db2e84a93908d1f243d06f234c42af405c3ad42",
+        "after": "0a2d0731fe00819c82f7ca60d750496a34e718b5a17e2627c81139425bb09abb"
+      },
+      "web/resource-assignments.mjs": {
+        "before": "34172e8fafc12b9652b40f0a477100220909b4bd4546e120b41f884165698702",
+        "after": "5855f1c6c2286efd5af6fcb9a34cdd72275997d0c44ebba1859fd03a07d853f6"
+      },
+      "web/resource-learner-view.mjs": {
+        "before": "d790469251e2be0ddda28121c7c580fd831869a154a8d2ffcee37d7ac10c4cb8",
+        "after": "16311f736ea8d086354c079d9319863193906cb39ca4275b7b57a0d9294646a6"
+      },
+      "web/school-admin.js": {
+        "before": "cc608cab39d98d9155b6b96e32be780463ffaf946770ed4c498182166cd4e8b6",
+        "after": "833c4822f44c27861f80f5b0d6662a0406c50dd98318d874e9065a7f1aa3a155"
+      },
+      "web/school-analytics-view.mjs": {
+        "before": "cd7dd10a45c3ce4cd515e5b401bfe44ae248d3024d0e62b6c27eeac4b1878edf",
+        "after": "d5900e521aa8edc7849b02cf23c0db1cd7d27da08e445b03616324f983705321"
+      },
+      "web/school-membership-status.js": {
+        "before": "44db0c828a82c220f20b038b1b1f97bacc4391a8c458e157a2f7a9bf0c6fa2b7",
+        "after": "101fe7fd76423398b5dab6af4cd428c03413af0d6fc91faedc52188b473d0332"
+      },
+      "web/school-teacher.js": {
+        "before": "b59aa59fae7601c201ac5ceaaa243b5d88374222145c25633578f1c6ab43a4e4",
+        "after": "bb3bd47a5083d26eb583bea27f596e664115aee87417483ea7192cecf560412f"
+      },
+      "web/session-watchdog.js": {
+        "before": "3d660cdc13d509b3f271d40bc83eccdda43fcf8f5850183d7bf6b9110c34aed9",
+        "after": "967775eda2b1e6b9abf73b29b54205cfee4f1d8ef47f950e87b3ab1287f04c0a"
+      },
+      "web/student-course-presentation.mjs": {
+        "before": "bfce7c7d33e55c95c1139ee773bdbe987ce2b93f5b0a7c07f803145a4329483e",
+        "after": "279ba7de5abae56645081615ec9a46a5787865978126489a99a63e5228c02b4f"
+      },
+      "web/student-history.mjs": {
+        "before": "d8890a0c5449e38902a88dd91b5dc9cd46bc975738a29e4a00ba23e08df78803",
+        "after": "e32f08120f1c88ef909be49499a074f6b7270d01ed21512688b31bb1f006bc98"
+      },
+      "web/student-home-model.mjs": {
+        "before": "0cff32cadfa606f9cfb8f0ea44f4e4fc9af9e44d01c2d40efc3bfdbc68e6d659",
+        "after": "40d262ddae3a38df40b9f5ac79b66a9eb07e811b301d3ba5576b0b904f69f0d7"
+      },
+      "web/student-teacher-tasks.mjs": {
+        "before": "6f7aae8ae39cad410ad90b2e2367ac0a3ad6110e1dc2c12213289aab9e9e27eb",
+        "after": "13ba70fbc6e7e669c5e7bdb5229a5ac81da60ebf4505349e106370ea340a9123"
+      },
+      "web/student-work-hub.mjs": {
+        "before": "dff641834f6ebd30471e2f49ed63d773fed8dacf7f225050d8d83f2800c7dc73",
+        "after": "28386257588545f46e61e957e567ec5234e752094b1a6f90615e68e83e635f81"
+      },
+      "web/student-work-list.mjs": {
+        "before": "a60c353ee41978938ab4daab8a2ad255fa6a422a51be1d91ac8efcbe1e8a57cc",
+        "after": "1472ed81cbda51a389c6a4e9cb73c185047f8c5184755a5977535a629173827c"
+      },
+      "web/supplementary-resources.mjs": {
+        "before": "4c0c88a023159d4ff52f6ed8c5b6a9f68d395502d279478b15a4f6f7972fb31a",
+        "after": "20eb321ea096015842cc2dab910a37719f69236deeac1ea38083aed3d4c48ab9"
+      },
+      "web/task-privacy-view.mjs": {
+        "before": "c0c43b3d2be1b9364d8bcb4413d4eeff6cf031844fe195513db05a612ae9208b",
+        "after": "e5e3fb1f95f11012a7815ef40895e3c7fd69f23b7654a5d48b1e8ecb9305ce7f"
+      },
+      "web/teacher-dependencies.bundle.mjs": {
+        "before": "dc19eea89f81abe89277b48b0c74d67de1f27ca70244768e3d18cc5d3d3f29b6",
+        "after": "8578f77a1ccac3b89cf0db560d2c51616c0c9dce5337d69a27073fcf0f117733"
+      },
+      "web/typed-fields-ui.mjs": {
+        "before": "7c99f658c882dfff69614dd38bfe46c3d1ccfa446f8ce405c99e6ef1ccbc3dc4",
+        "after": "d3d10926a923a8df5475c3e975190eec91faba64a797740fe4dd7d980ad04e0c"
+      },
+      "web/unit-guides.mjs": {
+        "before": "4fbb5377593348d6f32480f7b72954ffe2bc4724e3fcd720b0a68d56ee15d02d",
+        "after": "5d2f24339d598b3694dd2c89281fbe30f446464b3b77e3c108d4e6c783e4ed3a"
+      },
+      "web/writing-assignments.mjs": {
+        "before": "c5a43a0cadfc9c924994f1acd089b1742c021e1d5be69952857c859b20478841",
+        "after": "50fe992ebdad4dd18cfa986a3fa5a3d10ae266c8564151c3e9f784a382624bd4"
+      },
+      "web/written-work.mjs": {
+        "before": "73093b2849e17e49575cc287fcccc80f5fe6c40cd60f593dd6a00ca0c36ae76d",
+        "after": "4879df0a31f3f19f43fc6462c73f792b79b348fd00eff5d877a48deefa465709"
+      }
+    },
+    "declaredChangedPaths": 111,
+    "deletedPaths": 0,
+    "byteExactAfterSummaryInsertions": 4295,
+    "insertionOnlySummaries": 6,
+    "sha256": "201c300f97781efd4a6765a09f327a6c6aca48c0871213784e3db4861c53591e"
+  },
+  "newSourceAndTestFiles": {
+    "tests/admin-copy.test.mjs": "bb87da66366f8c15200fced2c8b34a1f62cc619cd0ba0f65829cc0a8d002b10c",
+    "tests/admin-shared-copy.test.mjs": "6ab30c04f7eabdaad207479efc1b7840a23c77ca55e21e11d2ee10b8832390a0",
+    "tests/browser/admin-dynamic-copy.browser.test.mjs": "89d03589035bf3accab4d8d9cb8552a8fd5be2a3e90b6d4b77e150f104432b18",
+    "tests/browser/learning-helper-copy.browser.test.mjs": "8ce2be9eebac2d3b005166ff44cf89f465634b8c11895e9df25a944621206015",
+    "tests/fixtures/admin-shared-copy-baseline.json": "55bd8917ec01b3470163a3b48e8eabe2fe8359a681bc2e45721ccecf5d5364d9",
+    "tests/fixtures/interface-copy-bindings.mjs": "013219b745867c5fe12b9c21e78fef7d10ce6905612e98cfed9fd7f079a9488c",
+    "tests/fixtures/learner-workspace-copy-baseline.json": "7fc870e363d4cc2f7d32d84580f99c6055c9cffa863936baf7bdf6363023fad2",
+    "tests/learner-workspace-copy.test.mjs": "9ca479351dc7c4c9a3a787dde616d45acdbd6979ea11c195a817cc172e1d69ab",
+    "tests/learning-helper-copy.test.mjs": "f818aff21a57eedbfbd611f9a0083be58eb7a1ac18575a6ffd272269bc666867",
+    "tests/learning-pages-localization.test.mjs": "a8035c35fe3d71cc875db088df399e1eb9c1de828d28efdfbb367ac0bcbffbf3",
+    "tests/scoped-interface-copy.test.mjs": "d321834389734f3dd007f1cf0e761e5194aa0648119723474a9e2f85bc92fc2b",
+    "web/admin-copy.hy.mjs": "7f54effc1ef0a71ea6055535354ff6f2153eacb35f8e9dcf1ea3c2e5873b5fc7",
+    "web/admin-shared-copy.hy.mjs": "3ccd00adb90ae8f4b40b0e0349152abe6339e456ca7a867230610d819b7968ae",
+    "web/learner-workspace-copy.hy.mjs": "3c16ea911887d392286c06d4c35d77ced9d72e3849a2c7c375e3d92513edb582",
+    "web/learning-copy.hy.mjs": "8860c417f57499902febe395ba7c75475b9e2029531e57fb39101d99ea07895a",
+    "web/learning-pages-copy.hy.mjs": "788d3f50749fade66f4be13699533c49afaab3ba18a6c22619c351d405fd90d7"
+  },
+  "preserved": {
+    "previousSprint18Artifacts": 118,
+    "canonicalFiles": 16,
+    "backendSupabaseFiles": 406,
+    "sdkSources": {
+      "web/supabase-browser.mjs": "7dec9664add0bd6edda92d5635dcf1c56736edad49baed850ec3678e9d65cd1f",
+      "web/supabase-browser.bundle.mjs": "3909e09e09219114bc0517c38383272304c9095fd55fa51f518651694d165d21",
+      "web/auth-session-publication.mjs": "f1fa6d8c71df7e335740f8f465df3a6c3249edf9f2ace616a10e75fcb290815b",
+      "scripts/patch-browser-auth.mjs": "ad18b033de4b0b7283045ab21523ddb288c9ee72465370785e08749910b00aa4",
+      "scripts/build-browser-sdk.mjs": "369f23839edfc3dcd0abff034cf9ec19b390974a619fbb252f27e125967df5ec"
+    },
+    "fullHashSetsInReadback": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/evidence/root-final-readback.json",
+      "sha256": "39d06751f3438ca0568966bd6dbd516cbd4432ee9b76369ebc298f1b7105f809"
+    },
+    "providerEvidence": "Reused at unchanged boundaries. Ordinary isolated database tests ran; no hosted provider/capacity/recovery rehearsal repeated."
+  },
+  "workflowRouting": {
+    "pausedQaWorkflows": 16,
+    "uncoveredPathInsertions": 231,
+    "ciByteExact": true,
+    "eventsJobsConcurrencyPauseOtherwiseUnchanged": true,
+    "actionsTriggered": false
+  },
+  "evidence": {
+    "evidence/baseline-manifest.json": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/evidence/baseline-manifest.json",
+      "sha256": "201c300f97781efd4a6765a09f327a6c6aca48c0871213784e3db4861c53591e"
+    },
+    "evidence/root-final-readback.json": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/evidence/root-final-readback.json",
+      "sha256": "39d06751f3438ca0568966bd6dbd516cbd4432ee9b76369ebc298f1b7105f809"
+    },
+    "evidence/gate-final-v2-result.json": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/evidence/gate-final-v2-result.json",
+      "sha256": "a4bb308d500395ffef65f9757f6b269d20ec50625490373397396c9fd8976b40"
+    },
+    "evidence/independent-final-source-test-review.json": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/evidence/independent-final-source-test-review.json",
+      "sha256": "0a20cad015272ece1d61a2a4d34f75664b886df51808264ffc79859618f1dcbe"
+    },
+    "client/learning-pages/result.json": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/client/learning-pages/result.json",
+      "sha256": "ae08a4c74c77f50a95a24afe99614c05edd53936488eeb23bd1011a46fecfa9c"
+    },
+    "client/learning/final-receipt.json": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/client/learning/final-receipt.json",
+      "sha256": "14424c9be8a7e90df3f9b0af0bb57cbfdd0157f78b15cebcf55527a18d05dca9"
+    },
+    "admin/execution-summary.json": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/admin/execution-summary.json",
+      "sha256": "b6b3797564da685a54ffe28ac03981fb81c883c6e1f2293f033dc481e97a7e84"
+    },
+    "admin-shared/result.json": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/admin-shared/result.json",
+      "sha256": "4df4fd7644ae73545080358f1d53fc3b94598c7ec37c0ac8456edd368dcf761d"
+    },
+    "admin-shared/fixture-bindings-result.json": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/admin-shared/fixture-bindings-result.json",
+      "sha256": "0803749178234363dab267564a885ab6961d24c6e0007d149c463de5fe9e491a"
+    },
+    "admin-shared/qa-routing-proof.json": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/admin-shared/qa-routing-proof.json",
+      "sha256": "1f5fc48df4b08217f3ccaffa14bd33a76c976231dc3c6e21c359530e7715902d"
+    },
+    "learner-workspace/result-v2.json": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/learner-workspace/result-v2.json",
+      "sha256": "12261cf3c6929ebe1ce2b7f4d9273e946a87cc3962ef29c712738de87c83eae4"
+    },
+    "learner-workspace/resource-fixture-diagnosis.json": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/learner-workspace/resource-fixture-diagnosis.json",
+      "sha256": "099db58859039cf6577bed54d8b27f03773c81a7bd19830d709f84d9c90218aa"
+    },
+    "client/learning-pages/test-assertion-update/result.json": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/client/learning-pages/test-assertion-update/result.json",
+      "sha256": "fc73876f93bc5ead615274218dc06ebe8ae1aca32eababe2ce5db15fc975dddf"
+    },
+    "admin/test-only-assertions-summary.json": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/admin/test-only-assertions-summary.json",
+      "sha256": "e5f00c0126b626672a7304a09f6653cc2d1a09b55b1225589ae1ddc6b6c3af2d"
+    },
+    "evidence/root-final-execution.json": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/evidence/root-final-execution.json",
+      "sha256": "ae8b6bafe5783b079f51518a0507e2799af0b740fc4ea979bc00b5713c50382c"
+    },
+    "evidence/root-visual-readback.json": {
+      "path": "/workspace/work/sprint-18/dynamic-copy/evidence/root-visual-readback.json",
+      "sha256": "6e94e0652301b5328db98d07df2aaf108688432f267333d3501ff4f4d78da0cb"
+    }
+  },
+  "constraints": {
+    "localOnly": true,
+    "actionsTriggered": false,
+    "deployment": false,
+    "productionQa": "paused",
+    "humanReview": "deferred",
+    "ownerUsabilityAcceptance": "not given"
+  },
+  "limits": [
+    "Controlled local browser/VM/in-process database fixtures; no hosted-provider/MFA SDK/release or human language acceptance.",
+    "Initial full Node 2290/2268+22 retained; targeted 92 and final scoped 34 are separate, not a fresh full-glob pass.",
+    "Three shared labels corrected after initial qualification; final inventory/build/compiled 36 and workspace 34/resource 4 bind final sources.",
+    "333 exceptions preserve governed subject content and explicitly teacher/staff-only UI; no whole-file exception or whole-platform translation claim.",
+    "No human terminology/language approval, owner usability acceptance or release acceptance."
+  ]
+}

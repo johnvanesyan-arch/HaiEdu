@@ -1,4 +1,5 @@
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
+import {errorTextHy,mappedErrorLabel,ownErrorLabel} from './interface-errors.hy.mjs';
 import {escapeHtml as esc} from './text-safety.mjs';
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
@@ -26,11 +27,13 @@ const REVIEW_HISTORY_ERROR_HY = {
 };
 
 function reviewHistoryErrorHy(...values) {
-  const raw = values.filter(Boolean).map(String).join(" · ");
-  for (const [code, label] of Object.entries(REVIEW_HISTORY_ERROR_HY)) {
-    if (raw.includes(code)) return label;
-  }
-  return values.find(Boolean) ? String(values.find(Boolean)) : "Չհաջողվեց բեռնել հարցի ստուգման պատմությունը։";
+  // invoke() already maps provider failures. Preserve only one of these fixed
+  // labels when the final render catch handles that same error a second time.
+  const knownLabel = Object.keys(REVIEW_HISTORY_ERROR_HY)
+    .map(code => ownErrorLabel(REVIEW_HISTORY_ERROR_HY, code))
+    .find(label => label !== undefined && values.some(value => value === label));
+  return mappedErrorLabel(REVIEW_HISTORY_ERROR_HY, values,
+    knownLabel ?? errorTextHy.reviewHistoryLoadFailed);
 }
 
 
@@ -153,7 +156,7 @@ async function enhanceSelectedItem() {
       error.id = "reviewHistorySection";
       error.className = "detail-section review-history-section";
       error.dataset.itemTab = "history";
-      error.innerHTML = `<h3>Ստուգման պատմություն</h3><p class="message bad">${esc(err.message)}</p>`;
+      error.innerHTML = `<h3>Ստուգման պատմություն</h3><p class="message bad">${esc(rateLimitMessage(err) ?? reviewHistoryErrorHy(err?.code, err?.message, err))}</p>`;
       workflowSection.insertAdjacentElement("afterend", error);
       window.dispatchEvent(new CustomEvent("haiedu:content-tab-refresh"));
     }

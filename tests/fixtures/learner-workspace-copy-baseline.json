@@ -1,0 +1,2367 @@
+{
+  "kind": "actual-before-source-render-goldens",
+  "baselineManifestSha256": "201c300f97781efd4a6765a09f327a6c6aca48c0871213784e3db4861c53591e",
+  "sourceHashes": {
+    "web/student-course-presentation.mjs": "bfce7c7d33e55c95c1139ee773bdbe987ce2b93f5b0a7c07f803145a4329483e",
+    "web/student-home-model.mjs": "0cff32cadfa606f9cfb8f0ea44f4e4fc9af9e44d01c2d40efc3bfdbc68e6d659",
+    "web/baseline-recognition-presentation.mjs": "a969e9ba5676caa75e4189e18f74cd594aa27c86a389ee84c34b87ae08c4dc2f",
+    "web/student-work-hub.mjs": "dff641834f6ebd30471e2f49ed63d773fed8dacf7f225050d8d83f2800c7dc73",
+    "web/student-work-list.mjs": "a60c353ee41978938ab4daab8a2ad255fa6a422a51be1d91ac8efcbe1e8a57cc",
+    "web/resource-learner-view.mjs": "d790469251e2be0ddda28121c7c580fd831869a154a8d2ffcee37d7ac10c4cb8",
+    "web/curriculum-work.mjs": "19839e0033280c1e950f27353da48a957fbf65a2535ca88728d2e0e224a8188b",
+    "web/student-history.mjs": "d8890a0c5449e38902a88dd91b5dc9cd46bc975738a29e4a00ba23e08df78803"
+  },
+  "method": "Expected outputs executed from frozen pre-edit module blobs, with unchanged imports linked to authored modules. Inputs include nullable counts, caller markup and hostile/user-authored data; no copied or invented replacement prose.",
+  "cases": [
+    {
+      "module": "web/student-course-presentation.mjs",
+      "export": "courseHero",
+      "args": [
+        "course",
+        {
+          "skills": [
+            {
+              "ready": true
+            },
+            {
+              "ready": false
+            },
+            {
+              "ready": true,
+              "requiredForReadiness": false
+            }
+          ],
+          "context": {
+            "subjectCode": "physics"
+          }
+        },
+        ""
+      ],
+      "result": "<section class=\"student-course-hero\" data-hero-tab=\"course\" aria-labelledby=\"studentViewTitle\"><div><span class=\"student-course-subject-art\"><svg class=\"student-subject-art\" data-subject-art=\"physics\" viewBox=\"0 0 180 110\" fill=\"none\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"91\" cy=\"57\" r=\"43\" fill=\"#c1d8bc\" opacity=\".65\"/><circle cx=\"151\" cy=\"25\" r=\"8\" fill=\"#e9bf68\"/><g stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"88\" cy=\"57\" rx=\"51\" ry=\"19\"/><ellipse cx=\"88\" cy=\"57\" rx=\"51\" ry=\"19\" transform=\"rotate(60 88 57)\"/><ellipse cx=\"88\" cy=\"57\" rx=\"51\" ry=\"19\" transform=\"rotate(120 88 57)\"/><circle cx=\"88\" cy=\"57\" r=\"7\" fill=\"currentColor\"/><circle cx=\"39\" cy=\"52\" r=\"4\" fill=\"#c89232\" stroke=\"none\"/><circle cx=\"112\" cy=\"21\" r=\"4\" fill=\"currentColor\"/></g><path d=\"m25 24 2 6 6 2-6 2-2 6-2-6-6-2 6-2m128 49 2 5 5 2-5 2-2 5-2-5-5-2 5-2\" fill=\"currentColor\" opacity=\".4\"/></svg></span><h2 id=\"studentViewTitle\">Քայլ առ քայլ դեպի ամուր գիտելիք</h2><p>Ընտրեք հմտությունը և շարունակեք վարժանքը։</p></div><div class=\"student-course-readiness\"><strong>1 / 2</strong><span>Պահանջվող հմտություններ՝ պատրաստ ստուգման</span><meter min=\"0\" max=\"2\" value=\"1\" aria-label=\"Պահանջվող հմտությունների պատրաստություն\">1/2</meter></div></section>",
+      "label": "Hero course retains supplied markup and readiness"
+    },
+    {
+      "module": "web/student-course-presentation.mjs",
+      "export": "courseHero",
+      "args": [
+        "assessment",
+        {
+          "skills": [
+            {
+              "ready": true
+            },
+            {
+              "ready": false
+            },
+            {
+              "ready": true,
+              "requiredForReadiness": false
+            }
+          ],
+          "context": {
+            "subjectCode": "physics"
+          }
+        },
+        ""
+      ],
+      "result": "<section class=\"student-course-hero\" data-hero-tab=\"assessment\" aria-labelledby=\"studentViewTitle\"><div><span class=\"student-feature-icon\"><svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"m8 9 2 2 5-5M8 16h8\"/></svg></span><h2 id=\"studentViewTitle\">Տեսեք՝ ինչն եք արդեն կարողանում</h2><p>Ախտորոշիչը ցույց է տալիս մեկնարկը, իսկ յուրացման ստուգումը՝ անկախ արդյունքը։</p></div></section>",
+      "label": "Hero assessment retains supplied markup and readiness"
+    },
+    {
+      "module": "web/student-course-presentation.mjs",
+      "export": "courseHero",
+      "args": [
+        "progress",
+        {
+          "skills": [
+            {
+              "ready": true
+            },
+            {
+              "ready": false
+            },
+            {
+              "ready": true,
+              "requiredForReadiness": false
+            }
+          ],
+          "context": {
+            "subjectCode": "physics"
+          }
+        },
+        "<em>stored summary</em>"
+      ],
+      "result": "<section class=\"student-course-hero\" data-hero-tab=\"progress\" aria-labelledby=\"studentViewTitle\"><div><span class=\"student-feature-icon\"><svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 20h17M6 16v-4m6 4V8m6 8V3\"/></svg></span><h2 id=\"studentViewTitle\">Ձեր ուսուցման պատկերը</h2><div class=\"student-course-hero-summary\"><em>stored summary</em></div></div><div class=\"student-course-readiness\"><strong>1 / 2</strong><span>Պահանջվող հմտություններ՝ պատրաստ ստուգման</span><meter min=\"0\" max=\"2\" value=\"1\" aria-label=\"Պահանջվող հմտությունների պատրաստություն\">1/2</meter></div></section>",
+      "label": "Hero progress retains supplied markup and readiness"
+    },
+    {
+      "module": "web/student-course-presentation.mjs",
+      "export": "courseHero",
+      "args": [
+        "guides",
+        {
+          "skills": [
+            {
+              "ready": true
+            },
+            {
+              "ready": false
+            },
+            {
+              "ready": true,
+              "requiredForReadiness": false
+            }
+          ],
+          "context": {
+            "subjectCode": "physics"
+          }
+        },
+        ""
+      ],
+      "result": "<section class=\"student-course-hero\" data-hero-tab=\"guides\" aria-labelledby=\"studentViewTitle\"><div><span class=\"student-feature-icon\"><svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 5C8 2 4 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-2-1-6-2-10 1Z\"/><path d=\"M12 5v15\"/></svg></span><h2 id=\"studentViewTitle\">Օգնություն՝ սովորելու համար</h2><p>Բացեք տվյալ բաժնի հասանելի ուղեցույցը։</p></div></section>",
+      "label": "Hero guides retains supplied markup and readiness"
+    },
+    {
+      "module": "web/student-course-presentation.mjs",
+      "export": "courseHero",
+      "args": [
+        "writing",
+        {
+          "skills": [
+            {
+              "ready": true
+            },
+            {
+              "ready": false
+            },
+            {
+              "ready": true,
+              "requiredForReadiness": false
+            }
+          ],
+          "context": {
+            "subjectCode": "physics"
+          }
+        },
+        ""
+      ],
+      "result": "<section class=\"student-course-hero\" data-hero-tab=\"writing\" aria-labelledby=\"studentViewTitle\"><div><span class=\"student-feature-icon\"><svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"5\" y=\"4\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M9 4V2h6v2M9 10h6M9 14h6M9 18h4\"/></svg></span><h2 id=\"studentViewTitle\">Ձեր մտքերը՝ ձեր բառերով</h2><p>Սևագրեր, ներկայացված աշխատանքներ և ուսուցչի արձագանք՝ մեկ վայրում։</p></div></section>",
+      "label": "Hero writing retains supplied markup and readiness"
+    },
+    {
+      "module": "web/student-course-presentation.mjs",
+      "export": "courseHero",
+      "args": [
+        "unknown",
+        {
+          "skills": [
+            {
+              "ready": true
+            },
+            {
+              "ready": false
+            },
+            {
+              "ready": true,
+              "requiredForReadiness": false
+            }
+          ],
+          "context": {
+            "subjectCode": "physics"
+          }
+        },
+        ""
+      ],
+      "result": "<section class=\"student-course-hero\" data-hero-tab=\"unknown\" aria-labelledby=\"studentViewTitle\"><div><span class=\"student-feature-icon\"><svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 5C8 2 4 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-2-1-6-2-10 1Z\"/><path d=\"M12 5v15\"/></svg></span><h2 id=\"studentViewTitle\">Քայլ առ քայլ դեպի ամուր գիտելիք</h2><p>Ընտրեք հմտությունը և շարունակեք վարժանքը։</p></div></section>",
+      "label": "Hero unknown retains supplied markup and readiness"
+    },
+    {
+      "module": "web/student-course-presentation.mjs",
+      "export": "skillEvidence",
+      "args": [
+        {
+          "nameHy": "Պահպանված <img> & անուն",
+          "mastery": null
+        }
+      ],
+      "result": "Տվյալը հասանելի չէ",
+      "label": "Escaped label/numeric/null evidence"
+    },
+    {
+      "module": "web/student-course-presentation.mjs",
+      "export": "skillEvidence",
+      "args": [
+        {
+          "nameHy": "Պահպանված <img> & անուն",
+          "mastery": {
+            "percent": 75,
+            "evidenceCount": 8
+          }
+        }
+      ],
+      "result": "<span class=\"student-skill-evidence\">75% · 8 պատասխան<meter min=\"0\" max=\"100\" value=\"75\" data-evidence-state=\"unknown\" aria-label=\"Պահպանված &lt;img&gt; &amp; անուն՝ վարժանքի ցուցանիշ\">75%</meter></span>",
+      "label": "Escaped label/numeric/null evidence"
+    },
+    {
+      "module": "web/student-course-presentation.mjs",
+      "export": "skillEvidence",
+      "args": [
+        {
+          "nameHy": "Պահպանված <img> & անուն",
+          "mastery": {
+            "percent": 200,
+            "evidenceCount": 2
+          }
+        }
+      ],
+      "result": "<span class=\"student-skill-evidence\">200% · 2 պատասխան</span>",
+      "label": "Escaped label/numeric/null evidence"
+    },
+    {
+      "module": "web/student-course-presentation.mjs",
+      "export": "skillEvidence",
+      "args": [
+        {
+          "nameHy": "Պահպանված <img> & անուն",
+          "mastery": {
+            "percent": null,
+            "evidenceCount": null
+          }
+        }
+      ],
+      "result": "<span class=\"student-skill-evidence\">% ·  պատասխան</span>",
+      "label": "Escaped label/numeric/null evidence"
+    },
+    {
+      "module": "web/student-course-presentation.mjs",
+      "export": "readinessBadge",
+      "args": [
+        {
+          "ready": true
+        }
+      ],
+      "result": "<span class=\"student-evidence-badge\" data-readiness=\"ready\">Պատրաստ է</span>",
+      "label": "Existing readiness semantics"
+    },
+    {
+      "module": "web/student-course-presentation.mjs",
+      "export": "readinessBadge",
+      "args": [
+        {
+          "ready": false,
+          "mastery": {
+            "status": "insufficient_evidence"
+          }
+        }
+      ],
+      "result": "<span class=\"student-evidence-badge\" data-readiness=\"insufficient\">Դեռ քիչ պատասխաններ</span>",
+      "label": "Existing readiness semantics"
+    },
+    {
+      "module": "web/student-course-presentation.mjs",
+      "export": "readinessBadge",
+      "args": [
+        {
+          "ready": false
+        }
+      ],
+      "result": "<span class=\"student-evidence-badge\" data-readiness=\"developing\">Ամրապնդում է պետք</span>",
+      "label": "Existing readiness semantics"
+    },
+    {
+      "module": "web/student-course-presentation.mjs",
+      "export": "readinessBadge",
+      "args": [
+        {
+          "ready": null
+        }
+      ],
+      "result": "<span class=\"student-evidence-badge\" data-readiness=\"unknown\">Տվյալը դեռ չկա</span>",
+      "label": "Existing readiness semantics"
+    },
+    {
+      "module": "web/student-home-model.mjs",
+      "export": "homeLearningSummary",
+      "args": [
+        {
+          "enrollmentId": "11111111-1111-4111-8111-111111111111",
+          "curriculumReleaseId": "22222222-2222-4222-8222-222222222222",
+          "unitId": "33333333-3333-4333-8333-333333333333",
+          "subjectCode": "physics"
+        },
+        {
+          "skills": [
+            {
+              "ready": true
+            },
+            {
+              "ready": false
+            },
+            {
+              "ready": true,
+              "requiredForReadiness": false
+            }
+          ],
+          "context": {
+            "subjectCode": "physics"
+          },
+          "activeSession": {
+            "mode": "diagnostic",
+            "answered": 0,
+            "planned": 7
+          },
+          "practiceAccess": {
+            "unlocked": true
+          },
+          "modes": {}
+        }
+      ],
+      "result": {
+        "title": "Շարունակեք այնտեղից, որտեղ կանգ եք առել",
+        "description": "Ախտորոշիչ",
+        "count": "Պատասխանված է 0 / 7 հարցի։",
+        "action": "Շարունակել",
+        "href": "./course.html?enrollment=11111111-1111-4111-8111-111111111111&release=22222222-2222-4222-8222-222222222222&unit=33333333-3333-4333-8333-333333333333&tab=assessment&action=diagnostic",
+        "readiness": {
+          "ready": 1,
+          "required": 2
+        }
+      },
+      "label": "Active mode diagnostic exact output"
+    },
+    {
+      "module": "web/student-home-model.mjs",
+      "export": "homeLearningSummary",
+      "args": [
+        {
+          "enrollmentId": "11111111-1111-4111-8111-111111111111",
+          "curriculumReleaseId": "22222222-2222-4222-8222-222222222222",
+          "unitId": "33333333-3333-4333-8333-333333333333",
+          "subjectCode": "physics"
+        },
+        {
+          "skills": [
+            {
+              "ready": true
+            },
+            {
+              "ready": false
+            },
+            {
+              "ready": true,
+              "requiredForReadiness": false
+            }
+          ],
+          "context": {
+            "subjectCode": "physics"
+          },
+          "activeSession": {
+            "mode": "practice",
+            "answered": 0,
+            "planned": 7
+          },
+          "practiceAccess": {
+            "unlocked": true
+          },
+          "modes": {}
+        }
+      ],
+      "result": {
+        "title": "Շարունակեք այնտեղից, որտեղ կանգ եք առել",
+        "description": "Վարժանք",
+        "count": "Պատասխանված է 0 / 7 հարցի։",
+        "action": "Շարունակել",
+        "href": "./course.html?enrollment=11111111-1111-4111-8111-111111111111&release=22222222-2222-4222-8222-222222222222&unit=33333333-3333-4333-8333-333333333333&tab=assessment&action=practice",
+        "readiness": {
+          "ready": 1,
+          "required": 2
+        }
+      },
+      "label": "Active mode practice exact output"
+    },
+    {
+      "module": "web/student-home-model.mjs",
+      "export": "homeLearningSummary",
+      "args": [
+        {
+          "enrollmentId": "11111111-1111-4111-8111-111111111111",
+          "curriculumReleaseId": "22222222-2222-4222-8222-222222222222",
+          "unitId": "33333333-3333-4333-8333-333333333333",
+          "subjectCode": "physics"
+        },
+        {
+          "skills": [
+            {
+              "ready": true
+            },
+            {
+              "ready": false
+            },
+            {
+              "ready": true,
+              "requiredForReadiness": false
+            }
+          ],
+          "context": {
+            "subjectCode": "physics"
+          },
+          "activeSession": {
+            "mode": "mastery_check",
+            "answered": 0,
+            "planned": 7
+          },
+          "practiceAccess": {
+            "unlocked": true
+          },
+          "modes": {}
+        }
+      ],
+      "result": {
+        "title": "Շարունակեք այնտեղից, որտեղ կանգ եք առել",
+        "description": "Յուրացման ստուգում",
+        "count": "Պատասխանված է 0 / 7 հարցի։",
+        "action": "Շարունակել",
+        "href": "./course.html?enrollment=11111111-1111-4111-8111-111111111111&release=22222222-2222-4222-8222-222222222222&unit=33333333-3333-4333-8333-333333333333&tab=assessment&action=mastery_check",
+        "readiness": {
+          "ready": 1,
+          "required": 2
+        }
+      },
+      "label": "Active mode mastery_check exact output"
+    },
+    {
+      "module": "web/student-home-model.mjs",
+      "export": "homeLearningSummary",
+      "args": [
+        {
+          "enrollmentId": "11111111-1111-4111-8111-111111111111",
+          "curriculumReleaseId": "22222222-2222-4222-8222-222222222222",
+          "unitId": "33333333-3333-4333-8333-333333333333",
+          "subjectCode": "physics"
+        },
+        {
+          "skills": [
+            {
+              "ready": true
+            },
+            {
+              "ready": false
+            },
+            {
+              "ready": true,
+              "requiredForReadiness": false
+            }
+          ],
+          "context": {
+            "subjectCode": "physics"
+          },
+          "activeSession": {
+            "mode": "chapter_review",
+            "answered": 0,
+            "planned": 7
+          },
+          "practiceAccess": {
+            "unlocked": true
+          },
+          "modes": {}
+        }
+      ],
+      "result": {
+        "title": "Շարունակեք այնտեղից, որտեղ կանգ եք առել",
+        "description": "Գլխի կրկնություն",
+        "count": "Պատասխանված է 0 / 7 հարցի։",
+        "action": "Շարունակել",
+        "href": "./course.html?enrollment=11111111-1111-4111-8111-111111111111&release=22222222-2222-4222-8222-222222222222&unit=33333333-3333-4333-8333-333333333333&tab=assessment&action=chapter_review",
+        "readiness": {
+          "ready": 1,
+          "required": 2
+        }
+      },
+      "label": "Active mode chapter_review exact output"
+    },
+    {
+      "module": "web/student-home-model.mjs",
+      "export": "homeLearningSummary",
+      "args": [
+        {
+          "enrollmentId": "11111111-1111-4111-8111-111111111111",
+          "curriculumReleaseId": "22222222-2222-4222-8222-222222222222",
+          "unitId": "33333333-3333-4333-8333-333333333333",
+          "subjectCode": "physics"
+        },
+        {
+          "skills": [
+            {
+              "ready": true
+            },
+            {
+              "ready": false
+            },
+            {
+              "ready": true,
+              "requiredForReadiness": false
+            }
+          ],
+          "context": {
+            "subjectCode": "physics"
+          },
+          "activeSession": {
+            "mode": "unknown",
+            "answered": 0,
+            "planned": 7
+          },
+          "practiceAccess": {
+            "unlocked": true
+          },
+          "modes": {}
+        }
+      ],
+      "result": {
+        "title": "Ձեր հաջորդ ուսումնական քայլը",
+        "description": "Բացեք ընտրված բաժինը՝ հասանելի աշխատանքները և հմտությունները տեսնելու համար։",
+        "count": "",
+        "action": "Բացել դասընթացը",
+        "href": "./course.html?enrollment=11111111-1111-4111-8111-111111111111&release=22222222-2222-4222-8222-222222222222&unit=33333333-3333-4333-8333-333333333333&tab=course",
+        "readiness": {
+          "ready": 1,
+          "required": 2
+        }
+      },
+      "label": "Active mode unknown exact output"
+    },
+    {
+      "module": "web/student-home-model.mjs",
+      "export": "homeLearningPath",
+      "args": [
+        {
+          "skills": [
+            {
+              "ready": true
+            },
+            {
+              "ready": false
+            },
+            {
+              "ready": true,
+              "requiredForReadiness": false
+            }
+          ],
+          "context": {
+            "subjectCode": "physics"
+          },
+          "lifecycle": {
+            "state": "mastery_passed"
+          },
+          "practiceAccess": {
+            "unlocked": true
+          },
+          "modes": {
+            "diagnostic": {
+              "status": "configured"
+            },
+            "practice": {
+              "status": "configured"
+            },
+            "mastery_check": {
+              "status": "configured"
+            }
+          },
+          "baseline": {
+            "id": "original"
+          }
+        },
+        {
+          "enrollmentId": "11111111-1111-4111-8111-111111111111",
+          "curriculumReleaseId": "22222222-2222-4222-8222-222222222222",
+          "unitId": "33333333-3333-4333-8333-333333333333",
+          "subjectCode": "physics"
+        }
+      ],
+      "result": [
+        {
+          "mode": "diagnostic",
+          "label": "Ախտորոշիչ",
+          "state": "done",
+          "detail": "Ավարտված է"
+        },
+        {
+          "mode": "practice",
+          "label": "Վարժանք",
+          "state": "current",
+          "detail": "Ընթացքի մեջ է · պատրաստ է 1 / 2 պահանջվող հմտություն"
+        },
+        {
+          "mode": "mastery_check",
+          "label": "Յուրացման ստուգում",
+          "state": "done",
+          "detail": "Հանձնված է"
+        }
+      ],
+      "label": "Learning path mastery_passed"
+    },
+    {
+      "module": "web/student-home-model.mjs",
+      "export": "homeLearningPath",
+      "args": [
+        {
+          "skills": [
+            {
+              "ready": true
+            },
+            {
+              "ready": false
+            },
+            {
+              "ready": true,
+              "requiredForReadiness": false
+            }
+          ],
+          "context": {
+            "subjectCode": "physics"
+          },
+          "lifecycle": {
+            "state": "mastery_failed_final"
+          },
+          "practiceAccess": {
+            "unlocked": true
+          },
+          "modes": {
+            "diagnostic": {
+              "status": "configured"
+            },
+            "practice": {
+              "status": "configured"
+            },
+            "mastery_check": {
+              "status": "configured"
+            }
+          },
+          "baseline": {
+            "id": "original"
+          }
+        },
+        {
+          "enrollmentId": "11111111-1111-4111-8111-111111111111",
+          "curriculumReleaseId": "22222222-2222-4222-8222-222222222222",
+          "unitId": "33333333-3333-4333-8333-333333333333",
+          "subjectCode": "physics"
+        }
+      ],
+      "result": [
+        {
+          "mode": "diagnostic",
+          "label": "Ախտորոշիչ",
+          "state": "done",
+          "detail": "Ավարտված է"
+        },
+        {
+          "mode": "practice",
+          "label": "Վարժանք",
+          "state": "current",
+          "detail": "Ընթացքի մեջ է · պատրաստ է 1 / 2 պահանջվող հմտություն"
+        },
+        {
+          "mode": "mastery_check",
+          "label": "Յուրացման ստուգում",
+          "state": "done",
+          "detail": "Ավարտված է"
+        }
+      ],
+      "label": "Learning path mastery_failed_final"
+    },
+    {
+      "module": "web/student-home-model.mjs",
+      "export": "homeLearningPath",
+      "args": [
+        {
+          "skills": [
+            {
+              "ready": true
+            },
+            {
+              "ready": false
+            },
+            {
+              "ready": true,
+              "requiredForReadiness": false
+            }
+          ],
+          "context": {
+            "subjectCode": "physics"
+          },
+          "lifecycle": {
+            "state": "review_required_attempt_1"
+          },
+          "practiceAccess": {
+            "unlocked": true
+          },
+          "modes": {
+            "diagnostic": {
+              "status": "configured"
+            },
+            "practice": {
+              "status": "configured"
+            },
+            "mastery_check": {
+              "status": "configured"
+            }
+          },
+          "baseline": {
+            "id": "original"
+          }
+        },
+        {
+          "enrollmentId": "11111111-1111-4111-8111-111111111111",
+          "curriculumReleaseId": "22222222-2222-4222-8222-222222222222",
+          "unitId": "33333333-3333-4333-8333-333333333333",
+          "subjectCode": "physics"
+        }
+      ],
+      "result": [
+        {
+          "mode": "diagnostic",
+          "label": "Ախտորոշիչ",
+          "state": "done",
+          "detail": "Ավարտված է"
+        },
+        {
+          "mode": "practice",
+          "label": "Վարժանք",
+          "state": "current",
+          "detail": "Ընթացքի մեջ է · պատրաստ է 1 / 2 պահանջվող հմտություն"
+        },
+        {
+          "mode": "mastery_check",
+          "label": "Յուրացման ստուգում",
+          "state": "locked",
+          "detail": "Նախ ավարտեք պարտադիր կրկնությունը"
+        }
+      ],
+      "label": "Learning path review_required_attempt_1"
+    },
+    {
+      "module": "web/student-home-model.mjs",
+      "export": "homeLearningPath",
+      "args": [
+        {
+          "skills": [
+            {
+              "ready": true
+            },
+            {
+              "ready": false
+            },
+            {
+              "ready": true,
+              "requiredForReadiness": false
+            }
+          ],
+          "context": {
+            "subjectCode": "physics"
+          },
+          "lifecycle": {
+            "state": "mastery_retry_1_ready"
+          },
+          "practiceAccess": {
+            "unlocked": true
+          },
+          "modes": {
+            "diagnostic": {
+              "status": "configured"
+            },
+            "practice": {
+              "status": "configured"
+            },
+            "mastery_check": {
+              "status": "configured"
+            }
+          },
+          "baseline": {
+            "id": "original"
+          }
+        },
+        {
+          "enrollmentId": "11111111-1111-4111-8111-111111111111",
+          "curriculumReleaseId": "22222222-2222-4222-8222-222222222222",
+          "unitId": "33333333-3333-4333-8333-333333333333",
+          "subjectCode": "physics"
+        }
+      ],
+      "result": [
+        {
+          "mode": "diagnostic",
+          "label": "Ախտորոշիչ",
+          "state": "done",
+          "detail": "Ավարտված է"
+        },
+        {
+          "mode": "practice",
+          "label": "Վարժանք",
+          "state": "current",
+          "detail": "Ընթացքի մեջ է · պատրաստ է 1 / 2 պահանջվող հմտություն"
+        },
+        {
+          "mode": "mastery_check",
+          "label": "Յուրացման ստուգում",
+          "state": "next",
+          "detail": "Հասանելի է"
+        }
+      ],
+      "label": "Learning path mastery_retry_1_ready"
+    },
+    {
+      "module": "web/student-home-model.mjs",
+      "export": "homeLearningPath",
+      "args": [
+        {
+          "skills": [
+            {
+              "ready": true
+            },
+            {
+              "ready": false
+            },
+            {
+              "ready": true,
+              "requiredForReadiness": false
+            }
+          ],
+          "context": {
+            "subjectCode": "physics"
+          },
+          "lifecycle": {
+            "state": ""
+          },
+          "practiceAccess": {
+            "unlocked": true
+          },
+          "modes": {
+            "diagnostic": {
+              "status": "configured"
+            },
+            "practice": {
+              "status": "configured"
+            },
+            "mastery_check": {
+              "status": "configured"
+            }
+          },
+          "baseline": {
+            "id": "original"
+          }
+        },
+        {
+          "enrollmentId": "11111111-1111-4111-8111-111111111111",
+          "curriculumReleaseId": "22222222-2222-4222-8222-222222222222",
+          "unitId": "33333333-3333-4333-8333-333333333333",
+          "subjectCode": "physics"
+        }
+      ],
+      "result": [
+        {
+          "mode": "diagnostic",
+          "label": "Ախտորոշիչ",
+          "state": "done",
+          "detail": "Ավարտված է"
+        },
+        {
+          "mode": "practice",
+          "label": "Վարժանք",
+          "state": "current",
+          "detail": "Ընթացքի մեջ է · պատրաստ է 1 / 2 պահանջվող հմտություն"
+        },
+        {
+          "mode": "mastery_check",
+          "label": "Յուրացման ստուգում",
+          "state": "locked",
+          "detail": "Կբացվի, երբ 2 պահանջվող հմտություններն էլ պատրաստ լինեն"
+        }
+      ],
+      "label": "Learning path "
+    },
+    {
+      "module": "web/baseline-recognition-presentation.mjs",
+      "export": "@recognizedBaselineCopy",
+      "args": [],
+      "result": {
+        "title": "Նախորդ ծրագրի մեկնարկային արդյունքը",
+        "detail": "Նախորդ ծրագրի արդյունքը ճանաչված է այս բաժնում։",
+        "path": "Նախորդ ծրագրի արդյունքը ճանաչված է։ Նոր գնահատում չի կատարվել։",
+        "explanation": "Նոր գնահատում չի կատարվել։ Ձեր սկզբնական արդյունքը պահպանված է, իսկ հմտությունների յուրացումը հաշվառվում է այս ծրագրում առանձին։"
+      },
+      "label": "Saved result wording exact"
+    },
+    {
+      "module": "web/baseline-recognition-presentation.mjs",
+      "export": "@unavailableBaselineCopy",
+      "args": [],
+      "result": "Մեկնարկային արդյունքի տվյալները հասանելի չեն։ Թարմացրեք էջը։",
+      "label": "Unavailable result wording exact"
+    },
+    {
+      "module": "web/student-work-hub.mjs",
+      "export": "workToolbarMarkup",
+      "args": [],
+      "result": "<section class=\"student-work-toolbar\" aria-label=\"Աշխատանքների ցուցակի կառավարում\"><div class=\"student-work-filter\" role=\"group\" aria-label=\"Ցույց տալ ըստ վիճակի\"><button type=\"button\" data-work-filter=\"todo\" aria-pressed=\"true\"><span>Կատարելու</span><span class=\"student-work-count\" data-work-count=\"todo\"></span></button><button type=\"button\" data-work-filter=\"submitted\" aria-pressed=\"false\"><span>Ներկայացված</span><span class=\"student-work-count\" data-work-count=\"submitted\"></span></button><button type=\"button\" data-work-filter=\"returned\" aria-pressed=\"false\"><span>Ուսուցչի արձագանքը</span><span class=\"student-work-count\" data-work-count=\"returned\"></span></button></div><button type=\"button\" class=\"ghost student-work-refresh\" data-work-refresh>Թարմացնել</button></section>",
+      "label": "Whole toolbar markup"
+    },
+    {
+      "module": "web/student-work-list.mjs",
+      "export": "describeWorkItem",
+      "args": [
+        {
+          "source": "task",
+          "row": {
+            "context": {
+              "enrollmentId": "enrollment"
+            },
+            "subjectNameHy": "Առարկա <b>",
+            "className": "7Ա",
+            "unitTitleHy": "Թեմա & նյութ",
+            "teacherName": "Հեղինակի անուն",
+            "schoolName": "Դպրոց",
+            "academicYearLabel": "2026–2027",
+            "state": "not_started",
+            "workState": "not_started",
+            "status": "assigned",
+            "available": true,
+            "title": "Հեղինակային անվանում <img>",
+            "task": {
+              "definition": {
+                "title": "Գրավորի անվանում",
+                "locale": "hy"
+              }
+            },
+            "material": {
+              "definition": {
+                "format": "pdf",
+                "title": "Նյութի անվանում"
+              }
+            },
+            "instructions": "Պահպանված հրահանգը չթարգմանել"
+          }
+        },
+        false
+      ],
+      "result": {
+        "source": "task",
+        "course": {
+          "key": "enrollment",
+          "label": "Առարկա <b> · 7Ա · Դպրոց · 2026–2027"
+        },
+        "scope": "Առարկա <b> · 7Ա · Թեմա & նյութ · Դպրոց · 2026–2027",
+        "title": "Հեղինակային անվանում <img>",
+        "locale": null,
+        "teacher": "Հեղինակի անուն",
+        "state": "Չի սկսվել",
+        "bucket": "todo",
+        "action": "Բացել աշխատանքը"
+      },
+      "label": "task not_started data preserved"
+    },
+    {
+      "module": "web/student-work-list.mjs",
+      "export": "describeWorkItem",
+      "args": [
+        {
+          "source": "task",
+          "row": {
+            "context": {
+              "enrollmentId": "enrollment"
+            },
+            "subjectNameHy": "Առարկա <b>",
+            "className": "7Ա",
+            "unitTitleHy": "Թեմա & նյութ",
+            "teacherName": "Հեղինակի անուն",
+            "schoolName": "Դպրոց",
+            "academicYearLabel": "2026–2027",
+            "state": "draft",
+            "workState": "draft",
+            "status": "assigned",
+            "available": true,
+            "title": "Հեղինակային անվանում <img>",
+            "task": {
+              "definition": {
+                "title": "Գրավորի անվանում",
+                "locale": "hy"
+              }
+            },
+            "material": {
+              "definition": {
+                "format": "pdf",
+                "title": "Նյութի անվանում"
+              }
+            },
+            "instructions": "Պահպանված հրահանգը չթարգմանել"
+          }
+        },
+        false
+      ],
+      "result": {
+        "source": "task",
+        "course": {
+          "key": "enrollment",
+          "label": "Առարկա <b> · 7Ա · Դպրոց · 2026–2027"
+        },
+        "scope": "Առարկա <b> · 7Ա · Թեմա & նյութ · Դպրոց · 2026–2027",
+        "title": "Հեղինակային անվանում <img>",
+        "locale": null,
+        "teacher": "Հեղինակի անուն",
+        "state": "Սևագիր",
+        "bucket": "todo",
+        "action": "Շարունակել աշխատանքը"
+      },
+      "label": "task draft data preserved"
+    },
+    {
+      "module": "web/student-work-list.mjs",
+      "export": "describeWorkItem",
+      "args": [
+        {
+          "source": "task",
+          "row": {
+            "context": {
+              "enrollmentId": "enrollment"
+            },
+            "subjectNameHy": "Առարկա <b>",
+            "className": "7Ա",
+            "unitTitleHy": "Թեմա & նյութ",
+            "teacherName": "Հեղինակի անուն",
+            "schoolName": "Դպրոց",
+            "academicYearLabel": "2026–2027",
+            "state": "submitted",
+            "workState": "submitted",
+            "status": "assigned",
+            "available": true,
+            "title": "Հեղինակային անվանում <img>",
+            "task": {
+              "definition": {
+                "title": "Գրավորի անվանում",
+                "locale": "hy"
+              }
+            },
+            "material": {
+              "definition": {
+                "format": "pdf",
+                "title": "Նյութի անվանում"
+              }
+            },
+            "instructions": "Պահպանված հրահանգը չթարգմանել"
+          }
+        },
+        false
+      ],
+      "result": {
+        "source": "task",
+        "course": {
+          "key": "enrollment",
+          "label": "Առարկա <b> · 7Ա · Դպրոց · 2026–2027"
+        },
+        "scope": "Առարկա <b> · 7Ա · Թեմա & նյութ · Դպրոց · 2026–2027",
+        "title": "Հեղինակային անվանում <img>",
+        "locale": null,
+        "teacher": "Հեղինակի անուն",
+        "state": "Ստուգման է սպասում",
+        "bucket": "submitted",
+        "action": "Տեսնել աշխատանքը"
+      },
+      "label": "task submitted data preserved"
+    },
+    {
+      "module": "web/student-work-list.mjs",
+      "export": "describeWorkItem",
+      "args": [
+        {
+          "source": "task",
+          "row": {
+            "context": {
+              "enrollmentId": "enrollment"
+            },
+            "subjectNameHy": "Առարկա <b>",
+            "className": "7Ա",
+            "unitTitleHy": "Թեմա & նյութ",
+            "teacherName": "Հեղինակի անուն",
+            "schoolName": "Դպրոց",
+            "academicYearLabel": "2026–2027",
+            "state": "reviewed",
+            "workState": "reviewed",
+            "status": "assigned",
+            "available": true,
+            "title": "Հեղինակային անվանում <img>",
+            "task": {
+              "definition": {
+                "title": "Գրավորի անվանում",
+                "locale": "hy"
+              }
+            },
+            "material": {
+              "definition": {
+                "format": "pdf",
+                "title": "Նյութի անվանում"
+              }
+            },
+            "instructions": "Պահպանված հրահանգը չթարգմանել"
+          }
+        },
+        false
+      ],
+      "result": {
+        "source": "task",
+        "course": {
+          "key": "enrollment",
+          "label": "Առարկա <b> · 7Ա · Դպրոց · 2026–2027"
+        },
+        "scope": "Առարկա <b> · 7Ա · Թեմա & նյութ · Դպրոց · 2026–2027",
+        "title": "Հեղինակային անվանում <img>",
+        "locale": null,
+        "teacher": "Հեղինակի անուն",
+        "state": "Ստուգված է",
+        "bucket": "returned",
+        "action": "Դիտել ուսուցչի արձագանքը"
+      },
+      "label": "task reviewed data preserved"
+    },
+    {
+      "module": "web/student-work-list.mjs",
+      "export": "describeWorkItem",
+      "args": [
+        {
+          "source": "writing",
+          "row": {
+            "context": {
+              "enrollmentId": "enrollment"
+            },
+            "subjectNameHy": "Առարկա <b>",
+            "className": "7Ա",
+            "unitTitleHy": "Թեմա & նյութ",
+            "teacherName": "Հեղինակի անուն",
+            "schoolName": "Դպրոց",
+            "academicYearLabel": "2026–2027",
+            "state": "not_started",
+            "workState": "not_started",
+            "status": "assigned",
+            "available": true,
+            "title": "Հեղինակային անվանում <img>",
+            "task": {
+              "definition": {
+                "title": "Գրավորի անվանում",
+                "locale": "hy"
+              }
+            },
+            "material": {
+              "definition": {
+                "format": "pdf",
+                "title": "Նյութի անվանում"
+              }
+            },
+            "instructions": "Պահպանված հրահանգը չթարգմանել"
+          }
+        },
+        false
+      ],
+      "result": {
+        "source": "writing",
+        "course": {
+          "key": "enrollment",
+          "label": "Առարկա <b> · 7Ա · Դպրոց · 2026–2027"
+        },
+        "scope": "Առարկա <b> · 7Ա · Թեմա & նյութ · Դպրոց · 2026–2027",
+        "title": "Գրավորի անվանում",
+        "locale": "hy",
+        "teacher": "Հեղինակի անուն",
+        "instructions": "Պահպանված հրահանգը չթարգմանել",
+        "state": "Չի սկսվել",
+        "bucket": "todo",
+        "action": "Սկսել գրելը",
+        "note": null
+      },
+      "label": "writing not_started data preserved"
+    },
+    {
+      "module": "web/student-work-list.mjs",
+      "export": "describeWorkItem",
+      "args": [
+        {
+          "source": "writing",
+          "row": {
+            "context": {
+              "enrollmentId": "enrollment"
+            },
+            "subjectNameHy": "Առարկա <b>",
+            "className": "7Ա",
+            "unitTitleHy": "Թեմա & նյութ",
+            "teacherName": "Հեղինակի անուն",
+            "schoolName": "Դպրոց",
+            "academicYearLabel": "2026–2027",
+            "state": "draft",
+            "workState": "draft",
+            "status": "assigned",
+            "available": true,
+            "title": "Հեղինակային անվանում <img>",
+            "task": {
+              "definition": {
+                "title": "Գրավորի անվանում",
+                "locale": "hy"
+              }
+            },
+            "material": {
+              "definition": {
+                "format": "pdf",
+                "title": "Նյութի անվանում"
+              }
+            },
+            "instructions": "Պահպանված հրահանգը չթարգմանել"
+          }
+        },
+        false
+      ],
+      "result": {
+        "source": "writing",
+        "course": {
+          "key": "enrollment",
+          "label": "Առարկա <b> · 7Ա · Դպրոց · 2026–2027"
+        },
+        "scope": "Առարկա <b> · 7Ա · Թեմա & նյութ · Դպրոց · 2026–2027",
+        "title": "Գրավորի անվանում",
+        "locale": "hy",
+        "teacher": "Հեղինակի անուն",
+        "instructions": "Պահպանված հրահանգը չթարգմանել",
+        "state": "Սևագիր",
+        "bucket": "todo",
+        "action": "Շարունակել գրելը",
+        "note": null
+      },
+      "label": "writing draft data preserved"
+    },
+    {
+      "module": "web/student-work-list.mjs",
+      "export": "describeWorkItem",
+      "args": [
+        {
+          "source": "writing",
+          "row": {
+            "context": {
+              "enrollmentId": "enrollment"
+            },
+            "subjectNameHy": "Առարկա <b>",
+            "className": "7Ա",
+            "unitTitleHy": "Թեմա & նյութ",
+            "teacherName": "Հեղինակի անուն",
+            "schoolName": "Դպրոց",
+            "academicYearLabel": "2026–2027",
+            "state": "submitted",
+            "workState": "submitted",
+            "status": "assigned",
+            "available": true,
+            "title": "Հեղինակային անվանում <img>",
+            "task": {
+              "definition": {
+                "title": "Գրավորի անվանում",
+                "locale": "hy"
+              }
+            },
+            "material": {
+              "definition": {
+                "format": "pdf",
+                "title": "Նյութի անվանում"
+              }
+            },
+            "instructions": "Պահպանված հրահանգը չթարգմանել"
+          }
+        },
+        false
+      ],
+      "result": {
+        "source": "writing",
+        "course": {
+          "key": "enrollment",
+          "label": "Առարկա <b> · 7Ա · Դպրոց · 2026–2027"
+        },
+        "scope": "Առարկա <b> · 7Ա · Թեմա & նյութ · Դպրոց · 2026–2027",
+        "title": "Գրավորի անվանում",
+        "locale": "hy",
+        "teacher": "Հեղինակի անուն",
+        "instructions": "Պահպանված հրահանգը չթարգմանել",
+        "state": "Սպասում է ստուգման",
+        "bucket": "submitted",
+        "action": "Տեսնել ներկայացումը",
+        "note": null
+      },
+      "label": "writing submitted data preserved"
+    },
+    {
+      "module": "web/student-work-list.mjs",
+      "export": "describeWorkItem",
+      "args": [
+        {
+          "source": "writing",
+          "row": {
+            "context": {
+              "enrollmentId": "enrollment"
+            },
+            "subjectNameHy": "Առարկա <b>",
+            "className": "7Ա",
+            "unitTitleHy": "Թեմա & նյութ",
+            "teacherName": "Հեղինակի անուն",
+            "schoolName": "Դպրոց",
+            "academicYearLabel": "2026–2027",
+            "state": "reviewed",
+            "workState": "reviewed",
+            "status": "assigned",
+            "available": true,
+            "title": "Հեղինակային անվանում <img>",
+            "task": {
+              "definition": {
+                "title": "Գրավորի անվանում",
+                "locale": "hy"
+              }
+            },
+            "material": {
+              "definition": {
+                "format": "pdf",
+                "title": "Նյութի անվանում"
+              }
+            },
+            "instructions": "Պահպանված հրահանգը չթարգմանել"
+          }
+        },
+        false
+      ],
+      "result": {
+        "source": "writing",
+        "course": {
+          "key": "enrollment",
+          "label": "Առարկա <b> · 7Ա · Դպրոց · 2026–2027"
+        },
+        "scope": "Առարկա <b> · 7Ա · Թեմա & նյութ · Դպրոց · 2026–2027",
+        "title": "Գրավորի անվանում",
+        "locale": "hy",
+        "teacher": "Հեղինակի անուն",
+        "instructions": "Պահպանված հրահանգը չթարգմանել",
+        "state": "Ստուգված է",
+        "bucket": "returned",
+        "action": "Դիտել ուսուցչի արձագանքը",
+        "note": null
+      },
+      "label": "writing reviewed data preserved"
+    },
+    {
+      "module": "web/student-work-list.mjs",
+      "export": "describeWorkItem",
+      "args": [
+        {
+          "source": "material",
+          "row": {
+            "context": {
+              "enrollmentId": "enrollment"
+            },
+            "subjectNameHy": "Առարկա <b>",
+            "className": "7Ա",
+            "unitTitleHy": "Թեմա & նյութ",
+            "teacherName": "Հեղինակի անուն",
+            "schoolName": "Դպրոց",
+            "academicYearLabel": "2026–2027",
+            "state": "not_started",
+            "workState": "not_started",
+            "status": "assigned",
+            "available": true,
+            "title": "Հեղինակային անվանում <img>",
+            "task": {
+              "definition": {
+                "title": "Գրավորի անվանում",
+                "locale": "hy"
+              }
+            },
+            "material": {
+              "definition": {
+                "format": "pdf",
+                "title": "Նյութի անվանում"
+              }
+            },
+            "instructions": "Պահպանված հրահանգը չթարգմանել"
+          }
+        },
+        false
+      ],
+      "result": {
+        "source": "material",
+        "course": {
+          "key": "enrollment",
+          "label": "Առարկա <b> · 7Ա · Դպրոց · 2026–2027"
+        },
+        "scope": "Առարկա <b> · 7Ա · Թեմա & նյութ · Դպրոց · 2026–2027",
+        "title": "Նյութի անվանում",
+        "teacher": "Հեղինակի անուն",
+        "instructions": "Պահպանված հրահանգը չթարգմանել",
+        "state": "Հանձնարարված է",
+        "bucket": "todo",
+        "action": "Ներբեռնել PDF",
+        "note": null,
+        "materialExplanation": "Բացեք նյութը և հետևեք ուսուցչի հրահանգներին։ Նյութի բացումը կամ ներբեռնումը կատարված աշխատանք չի գրանցում։"
+      },
+      "label": "material not_started data preserved"
+    },
+    {
+      "module": "web/student-work-list.mjs",
+      "export": "describeWorkItem",
+      "args": [
+        {
+          "source": "material",
+          "row": {
+            "context": {
+              "enrollmentId": "enrollment"
+            },
+            "subjectNameHy": "Առարկա <b>",
+            "className": "7Ա",
+            "unitTitleHy": "Թեմա & նյութ",
+            "teacherName": "Հեղինակի անուն",
+            "schoolName": "Դպրոց",
+            "academicYearLabel": "2026–2027",
+            "state": "draft",
+            "workState": "draft",
+            "status": "assigned",
+            "available": true,
+            "title": "Հեղինակային անվանում <img>",
+            "task": {
+              "definition": {
+                "title": "Գրավորի անվանում",
+                "locale": "hy"
+              }
+            },
+            "material": {
+              "definition": {
+                "format": "pdf",
+                "title": "Նյութի անվանում"
+              }
+            },
+            "instructions": "Պահպանված հրահանգը չթարգմանել"
+          }
+        },
+        false
+      ],
+      "result": {
+        "source": "material",
+        "course": {
+          "key": "enrollment",
+          "label": "Առարկա <b> · 7Ա · Դպրոց · 2026–2027"
+        },
+        "scope": "Առարկա <b> · 7Ա · Թեմա & նյութ · Դպրոց · 2026–2027",
+        "title": "Նյութի անվանում",
+        "teacher": "Հեղինակի անուն",
+        "instructions": "Պահպանված հրահանգը չթարգմանել",
+        "state": "Հանձնարարված է",
+        "bucket": "todo",
+        "action": "Ներբեռնել PDF",
+        "note": null,
+        "materialExplanation": "Բացեք նյութը և հետևեք ուսուցչի հրահանգներին։ Նյութի բացումը կամ ներբեռնումը կատարված աշխատանք չի գրանցում։"
+      },
+      "label": "material draft data preserved"
+    },
+    {
+      "module": "web/student-work-list.mjs",
+      "export": "describeWorkItem",
+      "args": [
+        {
+          "source": "material",
+          "row": {
+            "context": {
+              "enrollmentId": "enrollment"
+            },
+            "subjectNameHy": "Առարկա <b>",
+            "className": "7Ա",
+            "unitTitleHy": "Թեմա & նյութ",
+            "teacherName": "Հեղինակի անուն",
+            "schoolName": "Դպրոց",
+            "academicYearLabel": "2026–2027",
+            "state": "submitted",
+            "workState": "submitted",
+            "status": "assigned",
+            "available": true,
+            "title": "Հեղինակային անվանում <img>",
+            "task": {
+              "definition": {
+                "title": "Գրավորի անվանում",
+                "locale": "hy"
+              }
+            },
+            "material": {
+              "definition": {
+                "format": "pdf",
+                "title": "Նյութի անվանում"
+              }
+            },
+            "instructions": "Պահպանված հրահանգը չթարգմանել"
+          }
+        },
+        false
+      ],
+      "result": {
+        "source": "material",
+        "course": {
+          "key": "enrollment",
+          "label": "Առարկա <b> · 7Ա · Դպրոց · 2026–2027"
+        },
+        "scope": "Առարկա <b> · 7Ա · Թեմա & նյութ · Դպրոց · 2026–2027",
+        "title": "Նյութի անվանում",
+        "teacher": "Հեղինակի անուն",
+        "instructions": "Պահպանված հրահանգը չթարգմանել",
+        "state": "Հանձնարարված է",
+        "bucket": "todo",
+        "action": "Ներբեռնել PDF",
+        "note": null,
+        "materialExplanation": "Բացեք նյութը և հետևեք ուսուցչի հրահանգներին։ Նյութի բացումը կամ ներբեռնումը կատարված աշխատանք չի գրանցում։"
+      },
+      "label": "material submitted data preserved"
+    },
+    {
+      "module": "web/student-work-list.mjs",
+      "export": "describeWorkItem",
+      "args": [
+        {
+          "source": "material",
+          "row": {
+            "context": {
+              "enrollmentId": "enrollment"
+            },
+            "subjectNameHy": "Առարկա <b>",
+            "className": "7Ա",
+            "unitTitleHy": "Թեմա & նյութ",
+            "teacherName": "Հեղինակի անուն",
+            "schoolName": "Դպրոց",
+            "academicYearLabel": "2026–2027",
+            "state": "reviewed",
+            "workState": "reviewed",
+            "status": "assigned",
+            "available": true,
+            "title": "Հեղինակային անվանում <img>",
+            "task": {
+              "definition": {
+                "title": "Գրավորի անվանում",
+                "locale": "hy"
+              }
+            },
+            "material": {
+              "definition": {
+                "format": "pdf",
+                "title": "Նյութի անվանում"
+              }
+            },
+            "instructions": "Պահպանված հրահանգը չթարգմանել"
+          }
+        },
+        false
+      ],
+      "result": {
+        "source": "material",
+        "course": {
+          "key": "enrollment",
+          "label": "Առարկա <b> · 7Ա · Դպրոց · 2026–2027"
+        },
+        "scope": "Առարկա <b> · 7Ա · Թեմա & նյութ · Դպրոց · 2026–2027",
+        "title": "Նյութի անվանում",
+        "teacher": "Հեղինակի անուն",
+        "instructions": "Պահպանված հրահանգը չթարգմանել",
+        "state": "Հանձնարարված է",
+        "bucket": "todo",
+        "action": "Ներբեռնել PDF",
+        "note": null,
+        "materialExplanation": "Բացեք նյութը և հետևեք ուսուցչի հրահանգներին։ Նյութի բացումը կամ ներբեռնումը կատարված աշխատանք չի գրանցում։"
+      },
+      "label": "material reviewed data preserved"
+    },
+    {
+      "module": "web/resource-learner-view.mjs",
+      "export": "studentMaterialCard",
+      "args": [
+        {
+          "id": "material",
+          "version": 2,
+          "provider": "teacher",
+          "providerName": "Հեղինակ <img>",
+          "publishedAt": "2026-12-01T10:00:00Z",
+          "fileBytes": 1048576,
+          "definition": {
+            "locale": "hy",
+            "title": "Նյութ <script>իներտ</script>",
+            "goal": "Ուսումնական նպատակ & տվյալ",
+            "description": "Պահպանված նկարագրություն",
+            "topic": "Թեմա",
+            "purpose": "reading",
+            "format": "pdf",
+            "recommended": true,
+            "estimatedMinutes": 12
+          }
+        },
+        {
+          "preview": false
+        }
+      ],
+      "result": "<article class=\"resource-card resource-reading\"><div class=\"resource-art\"><svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 5C8 2 4 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-2-1-6-2-10 1Z\"/><path d=\"M12 5v15\"/></svg><span>Ընթերցանություն</span></div><div class=\"resource-card-body\"><div class=\"resource-badges\"><span>Ուսուցչից · Հեղինակ &lt;img&gt;</span><span class=\"resource-recommended\">Ուսուցչի առաջարկ</span></div><h3 lang=\"hy\">Նյութ &lt;script&gt;իներտ&lt;/script&gt;</h3><p class=\"resource-goal\" lang=\"hy\">Ուսումնական նպատակ &amp; տվյալ</p><p lang=\"hy\">Պահպանված նկարագրություն</p><p class=\"resource-meta\">Թեմա · PDF · 1 ՄԲ · Մոտ 12 րոպե</p><p class=\"resource-meta\">v2 · 01.12.2026</p><button type=\"button\" data-resource-open=\"material\">Ներբեռնել PDF<svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg></button></div></article>",
+      "label": "Material pdf preview=false"
+    },
+    {
+      "module": "web/resource-learner-view.mjs",
+      "export": "studentAssignmentCard",
+      "args": [
+        {
+          "context": {
+            "enrollmentId": "enrollment"
+          },
+          "subjectNameHy": "Առարկա <b>",
+          "className": "7Ա",
+          "unitTitleHy": "Թեմա & նյութ",
+          "teacherName": "Հեղինակի անուն",
+          "schoolName": "Դպրոց",
+          "academicYearLabel": "2026–2027",
+          "id": "assigned",
+          "material": {
+            "id": "material",
+            "version": 2,
+            "provider": "teacher",
+            "providerName": "Հեղինակ <img>",
+            "publishedAt": "2026-12-01T10:00:00Z",
+            "fileBytes": 1048576,
+            "definition": {
+              "locale": "hy",
+              "title": "Նյութ <script>իներտ</script>",
+              "goal": "Ուսումնական նպատակ & տվյալ",
+              "description": "Պահպանված նկարագրություն",
+              "topic": "Թեմա",
+              "purpose": "reading",
+              "format": "pdf",
+              "recommended": true,
+              "estimatedMinutes": 12
+            }
+          },
+          "status": "assigned",
+          "available": true,
+          "assignedAt": "2026-12-01T10:00:00Z",
+          "instructions": "Հեղինակային հրահանգ <img>"
+        },
+        {
+          "preview": false,
+          "work": true
+        }
+      ],
+      "result": "<article class=\"assignment-card\" data-work-state=\"todo\"><div class=\"assignment-card-icon\" aria-hidden=\"true\"><svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"5\" y=\"4\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M9 4V2h6v2M9 10h6M9 14h6M9 18h4\"/></svg></div><div class=\"assignment-card-copy\"><p class=\"assignment-context\">Առարկա &lt;b&gt; · Թեմա &amp; նյութ · 7Ա · Դպրոց · 2026–2027</p><h4 lang=\"hy\">Նյութ &lt;script&gt;իներտ&lt;/script&gt;</h4><p class=\"assignment-meta\">v2 · 01.12.2026 · Հեղինակի անուն</p><p class=\"assignment-instructions\">Հեղինակային հրահանգ &lt;img&gt;</p><p class=\"assignment-status\">Հանձնարարված է</p><p class=\"subtle\" data-assignment-explanation>Բացեք նյութը և հետևեք ուսուցչի հրահանգներին։ Նյութի բացումը կամ ներբեռնումը կատարված աշխատանք չի գրանցում։</p></div><div class=\"assignment-card-actions\"><button type=\"button\" data-assignment-open=\"assigned\">Ներբեռնել PDF</button></div></article>",
+      "label": "Assignment pdf preview=false"
+    },
+    {
+      "module": "web/resource-learner-view.mjs",
+      "export": "studentMaterialCard",
+      "args": [
+        {
+          "id": "material",
+          "version": 2,
+          "provider": "teacher",
+          "providerName": "Հեղինակ <img>",
+          "publishedAt": "2026-12-01T10:00:00Z",
+          "fileBytes": 1048576,
+          "definition": {
+            "locale": "hy",
+            "title": "Նյութ <script>իներտ</script>",
+            "goal": "Ուսումնական նպատակ & տվյալ",
+            "description": "Պահպանված նկարագրություն",
+            "topic": "Թեմա",
+            "purpose": "reading",
+            "format": "pdf",
+            "recommended": true,
+            "estimatedMinutes": 12
+          }
+        },
+        {
+          "preview": true
+        }
+      ],
+      "result": "<article class=\"resource-card resource-reading\"><div class=\"resource-art\"><svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 5C8 2 4 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-2-1-6-2-10 1Z\"/><path d=\"M12 5v15\"/></svg><span>Ընթերցանություն</span></div><div class=\"resource-card-body\"><div class=\"resource-badges\"><span>Ուսուցչից · Հեղինակ &lt;img&gt;</span><span class=\"resource-recommended\">Ուսուցչի առաջարկ</span></div><h3 lang=\"hy\">Նյութ &lt;script&gt;իներտ&lt;/script&gt;</h3><p class=\"resource-goal\" lang=\"hy\">Ուսումնական նպատակ &amp; տվյալ</p><p lang=\"hy\">Պահպանված նկարագրություն</p><p class=\"resource-meta\">Թեմա · PDF · 1 ՄԲ · Մոտ 12 րոպե</p><p class=\"resource-meta\">v2 · 01.12.2026</p><button type=\"button\" disabled aria-disabled=\"true\" data-preview-only>Ներբեռնել PDF<svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg></button></div></article>",
+      "label": "Material pdf preview=true"
+    },
+    {
+      "module": "web/resource-learner-view.mjs",
+      "export": "studentAssignmentCard",
+      "args": [
+        {
+          "context": {
+            "enrollmentId": "enrollment"
+          },
+          "subjectNameHy": "Առարկա <b>",
+          "className": "7Ա",
+          "unitTitleHy": "Թեմա & նյութ",
+          "teacherName": "Հեղինակի անուն",
+          "schoolName": "Դպրոց",
+          "academicYearLabel": "2026–2027",
+          "id": "assigned",
+          "material": {
+            "id": "material",
+            "version": 2,
+            "provider": "teacher",
+            "providerName": "Հեղինակ <img>",
+            "publishedAt": "2026-12-01T10:00:00Z",
+            "fileBytes": 1048576,
+            "definition": {
+              "locale": "hy",
+              "title": "Նյութ <script>իներտ</script>",
+              "goal": "Ուսումնական նպատակ & տվյալ",
+              "description": "Պահպանված նկարագրություն",
+              "topic": "Թեմա",
+              "purpose": "reading",
+              "format": "pdf",
+              "recommended": true,
+              "estimatedMinutes": 12
+            }
+          },
+          "status": "assigned",
+          "available": true,
+          "assignedAt": "2026-12-01T10:00:00Z",
+          "instructions": "Հեղինակային հրահանգ <img>"
+        },
+        {
+          "preview": true,
+          "work": true
+        }
+      ],
+      "result": "<article class=\"assignment-card\"><div class=\"assignment-card-icon\" aria-hidden=\"true\"><svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"5\" y=\"4\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M9 4V2h6v2M9 10h6M9 14h6M9 18h4\"/></svg></div><div class=\"assignment-card-copy\"><p class=\"assignment-context\">Առարկա &lt;b&gt; · Թեմա &amp; նյութ · 7Ա · Դպրոց · 2026–2027</p><h4 lang=\"hy\">Նյութ &lt;script&gt;իներտ&lt;/script&gt;</h4><p class=\"assignment-meta\">v2 · Դեռ չի ուղարկվել</p><p class=\"assignment-instructions\">Հեղինակային հրահանգ &lt;img&gt;</p><p class=\"assignment-status\">Նախադիտում․ դեռ չի հանձնարարվել</p><p class=\"subtle\" data-assignment-explanation>Բացեք նյութը և հետևեք ուսուցչի հրահանգներին։ Նյութի բացումը կամ ներբեռնումը կատարված աշխատանք չի գրանցում։</p></div><div class=\"assignment-card-actions\"><button type=\"button\" disabled aria-disabled=\"true\" data-preview-only>Ներբեռնել PDF</button></div></article>",
+      "label": "Assignment pdf preview=true"
+    },
+    {
+      "module": "web/resource-learner-view.mjs",
+      "export": "studentMaterialCard",
+      "args": [
+        {
+          "id": "material",
+          "version": 2,
+          "provider": "teacher",
+          "providerName": "Հեղինակ <img>",
+          "publishedAt": "2026-12-01T10:00:00Z",
+          "fileBytes": 1048576,
+          "definition": {
+            "locale": "hy",
+            "title": "Նյութ <script>իներտ</script>",
+            "goal": "Ուսումնական նպատակ & տվյալ",
+            "description": "Պահպանված նկարագրություն",
+            "topic": "Թեմա",
+            "purpose": "reading",
+            "format": "link",
+            "recommended": true,
+            "estimatedMinutes": 12
+          }
+        },
+        {
+          "preview": false
+        }
+      ],
+      "result": "<article class=\"resource-card resource-reading\"><div class=\"resource-art\"><svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 5C8 2 4 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-2-1-6-2-10 1Z\"/><path d=\"M12 5v15\"/></svg><span>Ընթերցանություն</span></div><div class=\"resource-card-body\"><div class=\"resource-badges\"><span>Ուսուցչից · Հեղինակ &lt;img&gt;</span><span class=\"resource-recommended\">Ուսուցչի առաջարկ</span></div><h3 lang=\"hy\">Նյութ &lt;script&gt;իներտ&lt;/script&gt;</h3><p class=\"resource-goal\" lang=\"hy\">Ուսումնական նպատակ &amp; տվյալ</p><p lang=\"hy\">Պահպանված նկարագրություն</p><p class=\"resource-meta\">Թեմա · Հղում · 1 ՄԲ · Մոտ 12 րոպե</p><p class=\"resource-meta\">v2 · 01.12.2026</p><button type=\"button\" data-resource-open=\"material\">Բացել նյութը<svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg></button></div></article>",
+      "label": "Material link preview=false"
+    },
+    {
+      "module": "web/resource-learner-view.mjs",
+      "export": "studentAssignmentCard",
+      "args": [
+        {
+          "context": {
+            "enrollmentId": "enrollment"
+          },
+          "subjectNameHy": "Առարկա <b>",
+          "className": "7Ա",
+          "unitTitleHy": "Թեմա & նյութ",
+          "teacherName": "Հեղինակի անուն",
+          "schoolName": "Դպրոց",
+          "academicYearLabel": "2026–2027",
+          "id": "assigned",
+          "material": {
+            "id": "material",
+            "version": 2,
+            "provider": "teacher",
+            "providerName": "Հեղինակ <img>",
+            "publishedAt": "2026-12-01T10:00:00Z",
+            "fileBytes": 1048576,
+            "definition": {
+              "locale": "hy",
+              "title": "Նյութ <script>իներտ</script>",
+              "goal": "Ուսումնական նպատակ & տվյալ",
+              "description": "Պահպանված նկարագրություն",
+              "topic": "Թեմա",
+              "purpose": "reading",
+              "format": "link",
+              "recommended": true,
+              "estimatedMinutes": 12
+            }
+          },
+          "status": "assigned",
+          "available": true,
+          "assignedAt": "2026-12-01T10:00:00Z",
+          "instructions": "Հեղինակային հրահանգ <img>"
+        },
+        {
+          "preview": false,
+          "work": true
+        }
+      ],
+      "result": "<article class=\"assignment-card\" data-work-state=\"todo\"><div class=\"assignment-card-icon\" aria-hidden=\"true\"><svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 5C8 2 4 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-2-1-6-2-10 1Z\"/><path d=\"M12 5v15\"/></svg></div><div class=\"assignment-card-copy\"><p class=\"assignment-context\">Առարկա &lt;b&gt; · Թեմա &amp; նյութ · 7Ա · Դպրոց · 2026–2027</p><h4 lang=\"hy\">Նյութ &lt;script&gt;իներտ&lt;/script&gt;</h4><p class=\"assignment-meta\">v2 · 01.12.2026 · Հեղինակի անուն</p><p class=\"assignment-instructions\">Հեղինակային հրահանգ &lt;img&gt;</p><p class=\"assignment-status\">Հանձնարարված է</p><p class=\"subtle\" data-assignment-explanation>Բացեք նյութը և հետևեք ուսուցչի հրահանգներին։ Նյութի բացումը կամ ներբեռնումը կատարված աշխատանք չի գրանցում։</p></div><div class=\"assignment-card-actions\"><button type=\"button\" data-assignment-open=\"assigned\">Բացել նյութը</button></div></article>",
+      "label": "Assignment link preview=false"
+    },
+    {
+      "module": "web/resource-learner-view.mjs",
+      "export": "studentMaterialCard",
+      "args": [
+        {
+          "id": "material",
+          "version": 2,
+          "provider": "teacher",
+          "providerName": "Հեղինակ <img>",
+          "publishedAt": "2026-12-01T10:00:00Z",
+          "fileBytes": 1048576,
+          "definition": {
+            "locale": "hy",
+            "title": "Նյութ <script>իներտ</script>",
+            "goal": "Ուսումնական նպատակ & տվյալ",
+            "description": "Պահպանված նկարագրություն",
+            "topic": "Թեմա",
+            "purpose": "reading",
+            "format": "link",
+            "recommended": true,
+            "estimatedMinutes": 12
+          }
+        },
+        {
+          "preview": true
+        }
+      ],
+      "result": "<article class=\"resource-card resource-reading\"><div class=\"resource-art\"><svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 5C8 2 4 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-2-1-6-2-10 1Z\"/><path d=\"M12 5v15\"/></svg><span>Ընթերցանություն</span></div><div class=\"resource-card-body\"><div class=\"resource-badges\"><span>Ուսուցչից · Հեղինակ &lt;img&gt;</span><span class=\"resource-recommended\">Ուսուցչի առաջարկ</span></div><h3 lang=\"hy\">Նյութ &lt;script&gt;իներտ&lt;/script&gt;</h3><p class=\"resource-goal\" lang=\"hy\">Ուսումնական նպատակ &amp; տվյալ</p><p lang=\"hy\">Պահպանված նկարագրություն</p><p class=\"resource-meta\">Թեմա · Հղում · 1 ՄԲ · Մոտ 12 րոպե</p><p class=\"resource-meta\">v2 · 01.12.2026</p><button type=\"button\" disabled aria-disabled=\"true\" data-preview-only>Բացել նյութը<svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg></button></div></article>",
+      "label": "Material link preview=true"
+    },
+    {
+      "module": "web/resource-learner-view.mjs",
+      "export": "studentAssignmentCard",
+      "args": [
+        {
+          "context": {
+            "enrollmentId": "enrollment"
+          },
+          "subjectNameHy": "Առարկա <b>",
+          "className": "7Ա",
+          "unitTitleHy": "Թեմա & նյութ",
+          "teacherName": "Հեղինակի անուն",
+          "schoolName": "Դպրոց",
+          "academicYearLabel": "2026–2027",
+          "id": "assigned",
+          "material": {
+            "id": "material",
+            "version": 2,
+            "provider": "teacher",
+            "providerName": "Հեղինակ <img>",
+            "publishedAt": "2026-12-01T10:00:00Z",
+            "fileBytes": 1048576,
+            "definition": {
+              "locale": "hy",
+              "title": "Նյութ <script>իներտ</script>",
+              "goal": "Ուսումնական նպատակ & տվյալ",
+              "description": "Պահպանված նկարագրություն",
+              "topic": "Թեմա",
+              "purpose": "reading",
+              "format": "link",
+              "recommended": true,
+              "estimatedMinutes": 12
+            }
+          },
+          "status": "assigned",
+          "available": true,
+          "assignedAt": "2026-12-01T10:00:00Z",
+          "instructions": "Հեղինակային հրահանգ <img>"
+        },
+        {
+          "preview": true,
+          "work": true
+        }
+      ],
+      "result": "<article class=\"assignment-card\"><div class=\"assignment-card-icon\" aria-hidden=\"true\"><svg class=\"student-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 5C8 2 4 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-2-1-6-2-10 1Z\"/><path d=\"M12 5v15\"/></svg></div><div class=\"assignment-card-copy\"><p class=\"assignment-context\">Առարկա &lt;b&gt; · Թեմա &amp; նյութ · 7Ա · Դպրոց · 2026–2027</p><h4 lang=\"hy\">Նյութ &lt;script&gt;իներտ&lt;/script&gt;</h4><p class=\"assignment-meta\">v2 · Դեռ չի ուղարկվել</p><p class=\"assignment-instructions\">Հեղինակային հրահանգ &lt;img&gt;</p><p class=\"assignment-status\">Նախադիտում․ դեռ չի հանձնարարվել</p><p class=\"subtle\" data-assignment-explanation>Բացեք նյութը և հետևեք ուսուցչի հրահանգներին։ Նյութի բացումը կամ ներբեռնումը կատարված աշխատանք չի գրանցում։</p></div><div class=\"assignment-card-actions\"><button type=\"button\" disabled aria-disabled=\"true\" data-preview-only>Բացել նյութը</button></div></article>",
+      "label": "Assignment link preview=true"
+    },
+    {
+      "module": "web/curriculum-work.mjs",
+      "export": "curriculumWorkItemMarkup",
+      "args": [
+        {
+          "kind": "session",
+          "id": "item",
+          "state": "active",
+          "mode": "practice",
+          "title": "Սկզբնական <img> վարժանք",
+          "occurredAt": "2026-12-01T09:00:00Z",
+          "revision": null,
+          "context": {
+            "status": "exact",
+            "unitTitle": "Սկզբնական բաժին",
+            "releaseLabel": "Պահպանված ծրագիր",
+            "releaseNumber": 2
+          },
+          "progress": {
+            "answered": 3,
+            "planned": 8,
+            "savedDraftCount": 1,
+            "wordCount": null
+          },
+          "canContinue": true,
+          "continueReason": null,
+          "hold": null,
+          "responseDrafts": [
+            {
+              "response": {
+                "schemaVersion": "haiedu-typed-fields-v1",
+                "fields": {
+                  "field": "Պահպանված պատասխան <script>իներտ</script>"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "result": "<li data-cw-key=\"session:item\"><div data-cw-summary><div class=\"assessment-record-heading\"><h3>Սկզբնական &lt;img&gt; վարժանք</h3><span>01.12.2026</span></div><p class=\"subtle\">Սկզբնական բաժին · Պահպանված ծրագիր · Ծրագրի տարբերակ 2</p><p><strong>Ընթացքի մեջ է</strong> · Պատասխանված է 3/8 հարցի։</p></div><details class=\"assessment-scope\" data-cw-detail><summary>Դիտել պահպանված աշխատանքը</summary><div data-cw-detail-body aria-live=\"polite\"></div></details></li>",
+      "label": "Unfinished summary session"
+    },
+    {
+      "module": "web/curriculum-work.mjs",
+      "export": "curriculumWorkDetailMarkup",
+      "args": [
+        {
+          "kind": "session",
+          "id": "item",
+          "state": "active",
+          "mode": "practice",
+          "title": "Սկզբնական <img> վարժանք",
+          "occurredAt": "2026-12-01T09:00:00Z",
+          "revision": null,
+          "context": {
+            "status": "exact",
+            "unitTitle": "Սկզբնական բաժին",
+            "releaseLabel": "Պահպանված ծրագիր",
+            "releaseNumber": 2
+          },
+          "progress": {
+            "answered": 3,
+            "planned": 8,
+            "savedDraftCount": 1,
+            "wordCount": null
+          },
+          "canContinue": true,
+          "continueReason": null,
+          "hold": null,
+          "responseDrafts": [
+            {
+              "response": {
+                "schemaVersion": "haiedu-typed-fields-v1",
+                "fields": {
+                  "field": "Պահպանված պատասխան <script>իներտ</script>"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "result": "<p>Պահպանված պատասխանների սևագրեր՝ 1։ Դրանք վերաբերում են այս աշխատանքի սկզբնական տարբերակին։</p><section data-cw-responses><h4>Պահպանված պատասխանները</h4><p style=\"white-space:pre-wrap;overflow-wrap:anywhere\">Պահպանված պատասխան &lt;script&gt;իներտ&lt;/script&gt;</p></section><p>Կարող եք շարունակել սկզբնական ծրագրի այս աշխատանքը։</p><button type=\"button\" class=\"button-link\" data-cw-resume>Շարունակել</button><form data-cw-hold-form><p>Եթե աշխատանքը չեք կարող ավարտել, կարող եք գրանցել պատճառը։ Այն չի ջնջի աշխատանքը և չի թույլատրի ծրագրի փոփոխությունը։</p><label style=\"display:grid;gap:.5rem\">Ինչո՞ւ չեք կարող ավարտել<textarea data-cw-reason maxlength=\"1000\" rows=\"3\" style=\"width:100%;max-width:100%;box-sizing:border-box;font:inherit\" required></textarea></label><button type=\"submit\" class=\"button-link ghost\" data-cw-record-hold>Գրանցել, որ չեմ կարող ավարտել</button><button type=\"button\" class=\"button-link ghost hidden\" data-cw-hold-retry hidden>Կրկնել նույն գրառումը</button></form><p data-cw-action-status role=\"status\"></p>",
+      "label": "Unfinished detail session"
+    },
+    {
+      "module": "web/curriculum-work.mjs",
+      "export": "curriculumWorkItemMarkup",
+      "args": [
+        {
+          "kind": "writing",
+          "id": "item",
+          "state": "draft",
+          "mode": "writing",
+          "title": "Սկզբնական <img> վարժանք",
+          "occurredAt": "2026-12-01T09:00:00Z",
+          "revision": null,
+          "context": {
+            "status": "exact",
+            "unitTitle": "Սկզբնական բաժին",
+            "releaseLabel": "Պահպանված ծրագիր",
+            "releaseNumber": 2
+          },
+          "progress": {
+            "answered": 3,
+            "planned": 8,
+            "savedDraftCount": 1,
+            "wordCount": 12
+          },
+          "canContinue": false,
+          "continueReason": "source_context_unavailable",
+          "hold": null,
+          "responseDrafts": [
+            {
+              "response": {
+                "schemaVersion": "haiedu-typed-fields-v1",
+                "fields": {
+                  "field": "Պահպանված պատասխան <script>իներտ</script>"
+                }
+              }
+            }
+          ],
+          "draftText": "Սևագիր <img> & բովանդակություն"
+        }
+      ],
+      "result": "<li data-cw-key=\"writing:item\"><div data-cw-summary><div class=\"assessment-record-heading\"><h3>Սկզբնական &lt;img&gt; վարժանք</h3><span>01.12.2026</span></div><p class=\"subtle\">Սկզբնական բաժին · Պահպանված ծրագիր · Ծրագրի տարբերակ 2</p><p><strong>Սևագիր</strong> · 12 բառ</p></div><details class=\"assessment-scope\" data-cw-detail><summary>Դիտել պահպանված աշխատանքը</summary><div data-cw-detail-body aria-live=\"polite\"></div></details></li>",
+      "label": "Unfinished summary writing"
+    },
+    {
+      "module": "web/curriculum-work.mjs",
+      "export": "curriculumWorkDetailMarkup",
+      "args": [
+        {
+          "kind": "writing",
+          "id": "item",
+          "state": "draft",
+          "mode": "writing",
+          "title": "Սկզբնական <img> վարժանք",
+          "occurredAt": "2026-12-01T09:00:00Z",
+          "revision": null,
+          "context": {
+            "status": "exact",
+            "unitTitle": "Սկզբնական բաժին",
+            "releaseLabel": "Պահպանված ծրագիր",
+            "releaseNumber": 2
+          },
+          "progress": {
+            "answered": 3,
+            "planned": 8,
+            "savedDraftCount": 1,
+            "wordCount": 12
+          },
+          "canContinue": false,
+          "continueReason": "source_context_unavailable",
+          "hold": null,
+          "responseDrafts": [
+            {
+              "response": {
+                "schemaVersion": "haiedu-typed-fields-v1",
+                "fields": {
+                  "field": "Պահպանված պատասխան <script>իներտ</script>"
+                }
+              }
+            }
+          ],
+          "draftText": "Սևագիր <img> & բովանդակություն"
+        }
+      ],
+      "result": "<h4>Պահպանված տեքստը</h4><p data-cw-draft style=\"white-space:pre-wrap;overflow-wrap:anywhere\">Սևագիր &lt;img&gt; &amp; բովանդակություն</p><p>Այս աշխատանքն այստեղից շարունակել հնարավոր չէ։ Թարմացրեք ցանկը՝ հասանելիությունը ստուգելու համար։</p><form data-cw-hold-form><p>Եթե աշխատանքը չեք կարող ավարտել, կարող եք գրանցել պատճառը։ Այն չի ջնջի աշխատանքը և չի թույլատրի ծրագրի փոփոխությունը։</p><label style=\"display:grid;gap:.5rem\">Ինչո՞ւ չեք կարող ավարտել<textarea data-cw-reason maxlength=\"1000\" rows=\"3\" style=\"width:100%;max-width:100%;box-sizing:border-box;font:inherit\" required></textarea></label><button type=\"submit\" class=\"button-link ghost\" data-cw-record-hold>Գրանցել, որ չեմ կարող ավարտել</button><button type=\"button\" class=\"button-link ghost hidden\" data-cw-hold-retry hidden>Կրկնել նույն գրառումը</button></form><p data-cw-action-status role=\"status\"></p>",
+      "label": "Unfinished detail writing"
+    },
+    {
+      "module": "web/curriculum-work.mjs",
+      "export": "curriculumWorkItemMarkup",
+      "args": [
+        {
+          "kind": "session",
+          "id": "item",
+          "state": "active",
+          "mode": "practice",
+          "title": "Սկզբնական <img> վարժանք",
+          "occurredAt": "2026-12-01T09:00:00Z",
+          "revision": null,
+          "context": {
+            "status": "exact",
+            "unitTitle": "Սկզբնական բաժին",
+            "releaseLabel": "Պահպանված ծրագիր",
+            "releaseNumber": 2
+          },
+          "progress": {
+            "answered": 3,
+            "planned": 8,
+            "savedDraftCount": 1,
+            "wordCount": null
+          },
+          "canContinue": false,
+          "continueReason": null,
+          "hold": {
+            "isStale": true,
+            "reason": "Պատճառ <script>իներտ</script>"
+          },
+          "responseDrafts": [
+            {
+              "response": {
+                "schemaVersion": "haiedu-typed-fields-v1",
+                "fields": {
+                  "field": "Պահպանված պատասխան <script>իներտ</script>"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "result": "<li data-cw-key=\"session:item\"><div data-cw-summary><div class=\"assessment-record-heading\"><h3>Սկզբնական &lt;img&gt; վարժանք</h3><span>01.12.2026</span></div><p class=\"subtle\">Սկզբնական բաժին · Պահպանված ծրագիր · Ծրագրի տարբերակ 2</p><p><strong>Ընթացքի մեջ է</strong> · Պատասխանված է 3/8 հարցի։</p></div><details class=\"assessment-scope\" data-cw-detail><summary>Դիտել պահպանված աշխատանքը</summary><div data-cw-detail-body aria-live=\"polite\"></div></details></li>",
+      "label": "Unfinished summary session"
+    },
+    {
+      "module": "web/curriculum-work.mjs",
+      "export": "curriculumWorkDetailMarkup",
+      "args": [
+        {
+          "kind": "session",
+          "id": "item",
+          "state": "active",
+          "mode": "practice",
+          "title": "Սկզբնական <img> վարժանք",
+          "occurredAt": "2026-12-01T09:00:00Z",
+          "revision": null,
+          "context": {
+            "status": "exact",
+            "unitTitle": "Սկզբնական բաժին",
+            "releaseLabel": "Պահպանված ծրագիր",
+            "releaseNumber": 2
+          },
+          "progress": {
+            "answered": 3,
+            "planned": 8,
+            "savedDraftCount": 1,
+            "wordCount": null
+          },
+          "canContinue": false,
+          "continueReason": null,
+          "hold": {
+            "isStale": true,
+            "reason": "Պատճառ <script>իներտ</script>"
+          },
+          "responseDrafts": [
+            {
+              "response": {
+                "schemaVersion": "haiedu-typed-fields-v1",
+                "fields": {
+                  "field": "Պահպանված պատասխան <script>իներտ</script>"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "result": "<p>Պահպանված պատասխանների սևագրեր՝ 1։ Դրանք վերաբերում են այս աշխատանքի սկզբնական տարբերակին։</p><section data-cw-responses><h4>Պահպանված պատասխանները</h4><p style=\"white-space:pre-wrap;overflow-wrap:anywhere\">Պահպանված պատասխան &lt;script&gt;իներտ&lt;/script&gt;</p></section><p>Այս աշխատանքն այստեղից շարունակել հնարավոր չէ։ Թարմացրեք ցանկը՝ հասանելիությունը ստուգելու համար։</p><section data-cw-hold><strong>Ավելի վաղ գրանցված պատճառը</strong><p style=\"white-space:pre-wrap\">Պատճառ &lt;script&gt;իներտ&lt;/script&gt;</p><p class=\"subtle\">Այդ գրառումից հետո աշխատանքի վիճակը փոխվել է։ Հասանելիությունը ստուգվում է ըստ ներկա վիճակի։</p></section><form data-cw-hold-form><p>Եթե աշխատանքը չեք կարող ավարտել, կարող եք գրանցել պատճառը։ Այն չի ջնջի աշխատանքը և չի թույլատրի ծրագրի փոփոխությունը։</p><label style=\"display:grid;gap:.5rem\">Ինչո՞ւ չեք կարող ավարտել<textarea data-cw-reason maxlength=\"1000\" rows=\"3\" style=\"width:100%;max-width:100%;box-sizing:border-box;font:inherit\" required></textarea></label><button type=\"submit\" class=\"button-link ghost\" data-cw-record-hold>Գրանցել, որ չեմ կարող ավարտել</button><button type=\"button\" class=\"button-link ghost hidden\" data-cw-hold-retry hidden>Կրկնել նույն գրառումը</button></form><p data-cw-action-status role=\"status\"></p>",
+      "label": "Unfinished detail session"
+    },
+    {
+      "module": "web/student-history.mjs",
+      "export": "historyItemMarkup",
+      "args": [
+        {
+          "kind": "session",
+          "id": "history",
+          "title": "Սկզբնական արդյունք <img>",
+          "mode": "mastery_check",
+          "occurredAt": "2026-12-01T09:30:00Z",
+          "context": {
+            "status": "exact",
+            "unitTitle": "Սկզբնական բաժին",
+            "releaseLabel": "Սկզբնական ծրագիր",
+            "releaseNumber": 2
+          },
+          "provenance": {
+            "status": "exact"
+          },
+          "result": {
+            "status": "available",
+            "correct": 12,
+            "answered": 16,
+            "percent": 75,
+            "outcome": "passed",
+            "reporting": null
+          },
+          "policy": null,
+          "writing": null
+        }
+      ],
+      "result": "<li data-history-key=\"session:history\"><div class=\"assessment-record-heading\"><h3>Սկզբնական արդյունք &lt;img&gt;</h3><time datetime=\"2026-12-01T09:30:00Z\">01.12.2026 · 13:30</time></div><p class=\"subtle\">Սկզբնական բաժին · Սկզբնական ծրագիր · Ծրագրի տարբերակ 2</p><p>Ստուգարքն անցած է</p><p><strong>12/16 · 75%</strong></p><details class=\"assessment-scope\" data-history-detail><summary>Դիտել մանրամասները</summary><div data-history-detail-body aria-live=\"polite\"></div></details></li>",
+      "label": "History summary session"
+    },
+    {
+      "module": "web/student-history.mjs",
+      "export": "historyDetailMarkup",
+      "args": [
+        {
+          "kind": "session",
+          "id": "history",
+          "title": "Սկզբնական արդյունք <img>",
+          "mode": "mastery_check",
+          "occurredAt": "2026-12-01T09:30:00Z",
+          "context": {
+            "status": "exact",
+            "unitTitle": "Սկզբնական բաժին",
+            "releaseLabel": "Սկզբնական ծրագիր",
+            "releaseNumber": 2
+          },
+          "provenance": {
+            "status": "exact"
+          },
+          "result": {
+            "status": "available",
+            "correct": 12,
+            "answered": 16,
+            "percent": 75,
+            "outcome": "passed",
+            "reporting": null
+          },
+          "policy": null,
+          "writing": null
+        }
+      ],
+      "result": "<p class=\"subtle\" data-assessment-scope>Արդյունքը վերաբերում է միայն այս ստուգմամբ գնահատված հմտություններին։ Այն ամբողջ դասընթացի ընդհանուր գնահատականը չէ և չի ներառում առանձին գնահատվող աշխատանքները։</p>",
+      "label": "History detail session"
+    },
+    {
+      "module": "web/student-history.mjs",
+      "export": "historyItemMarkup",
+      "args": [
+        {
+          "kind": "session",
+          "id": "history",
+          "title": "Սկզբնական արդյունք <img>",
+          "mode": "mastery_check",
+          "occurredAt": null,
+          "context": {
+            "status": "unavailable"
+          },
+          "provenance": {
+            "status": "unavailable"
+          },
+          "result": {
+            "status": "available",
+            "correct": 12,
+            "answered": 16,
+            "percent": 75,
+            "outcome": "passed",
+            "reporting": null
+          },
+          "policy": null,
+          "writing": null
+        }
+      ],
+      "result": "<li data-history-key=\"session:history\"><div class=\"assessment-record-heading\"><h3>Սկզբնական արդյունք &lt;img&gt;</h3><span>Ամսաթիվը հասանելի չէ</span></div><p class=\"subtle\" data-history-unavailable>Սկզբնական ծրագրի տվյալները հասանելի չեն։</p><p>Ստուգարքն անցած է</p><p><strong>12/16 · 75%</strong></p><details class=\"assessment-scope\" data-history-detail><summary>Դիտել մանրամասները</summary><div data-history-detail-body aria-live=\"polite\"></div></details></li>",
+      "label": "History summary session"
+    },
+    {
+      "module": "web/student-history.mjs",
+      "export": "historyDetailMarkup",
+      "args": [
+        {
+          "kind": "session",
+          "id": "history",
+          "title": "Սկզբնական արդյունք <img>",
+          "mode": "mastery_check",
+          "occurredAt": null,
+          "context": {
+            "status": "unavailable"
+          },
+          "provenance": {
+            "status": "unavailable"
+          },
+          "result": {
+            "status": "available",
+            "correct": 12,
+            "answered": 16,
+            "percent": 75,
+            "outcome": "passed",
+            "reporting": null
+          },
+          "policy": null,
+          "writing": null
+        }
+      ],
+      "result": "<p class=\"subtle\">Սկզբնական կանոնների որոշ տվյալներ հասանելի չեն։</p><p class=\"subtle\" data-assessment-scope>Արդյունքը վերաբերում է միայն այս ստուգմամբ գնահատված հմտություններին։ Այն ամբողջ դասընթացի ընդհանուր գնահատականը չէ և չի ներառում առանձին գնահատվող աշխատանքները։</p>",
+      "label": "History detail session"
+    },
+    {
+      "module": "web/student-history.mjs",
+      "export": "historyItemMarkup",
+      "args": [
+        {
+          "kind": "writing",
+          "id": "history",
+          "title": "Սկզբնական արդյունք <img>",
+          "mode": "writing",
+          "occurredAt": "2026-12-01T09:30:00Z",
+          "context": {
+            "status": "exact",
+            "unitTitle": "Սկզբնական բաժին",
+            "releaseLabel": "Սկզբնական ծրագիր",
+            "releaseNumber": 2,
+            "bindingBasis": "saved_work_context"
+          },
+          "provenance": {
+            "status": "exact"
+          },
+          "result": {
+            "status": "available",
+            "correct": 12,
+            "answered": 16,
+            "percent": 75,
+            "outcome": "passed",
+            "reporting": null
+          },
+          "policy": null,
+          "writing": {
+            "taskVersion": 2,
+            "submissionVersion": 3,
+            "wordCount": 50
+          },
+          "responseText": "Հեղինակային պատասխան <img>",
+          "reviews": [
+            {
+              "version": 1,
+              "decision": "assessed",
+              "feedback": "Ուսուցչի մեկնաբանություն <script>",
+              "createdAt": "2026-12-02T12:00:00Z"
+            }
+          ]
+        }
+      ],
+      "result": "<li data-history-key=\"writing:history\"><div class=\"assessment-record-heading\"><h3>Սկզբնական արդյունք &lt;img&gt;</h3><time datetime=\"2026-12-01T09:30:00Z\">01.12.2026 · 13:30</time></div><p class=\"subtle\">Սկզբնական բաժին · Սկզբնական ծրագիր · Ծրագրի տարբերակ 2</p><p>Ներկայացված գրավոր աշխատանք</p><p class=\"subtle\">Առաջադրանքի տարբերակ 2 · Ներկայացում 3 · 50 բառ</p><details class=\"assessment-scope\" data-history-detail><summary>Դիտել մանրամասները</summary><div data-history-detail-body aria-live=\"polite\"></div></details></li>",
+      "label": "History summary writing"
+    },
+    {
+      "module": "web/student-history.mjs",
+      "export": "historyDetailMarkup",
+      "args": [
+        {
+          "kind": "writing",
+          "id": "history",
+          "title": "Սկզբնական արդյունք <img>",
+          "mode": "writing",
+          "occurredAt": "2026-12-01T09:30:00Z",
+          "context": {
+            "status": "exact",
+            "unitTitle": "Սկզբնական բաժին",
+            "releaseLabel": "Սկզբնական ծրագիր",
+            "releaseNumber": 2,
+            "bindingBasis": "saved_work_context"
+          },
+          "provenance": {
+            "status": "exact"
+          },
+          "result": {
+            "status": "available",
+            "correct": 12,
+            "answered": 16,
+            "percent": 75,
+            "outcome": "passed",
+            "reporting": null
+          },
+          "policy": null,
+          "writing": {
+            "taskVersion": 2,
+            "submissionVersion": 3,
+            "wordCount": 50
+          },
+          "responseText": "Հեղինակային պատասխան <img>",
+          "reviews": [
+            {
+              "version": 1,
+              "decision": "assessed",
+              "feedback": "Ուսուցչի մեկնաբանություն <script>",
+              "createdAt": "2026-12-02T12:00:00Z"
+            }
+          ]
+        }
+      ],
+      "result": "<h4>Ներկայացված գրավորը</h4><p data-history-response style=\"white-space:pre-wrap;overflow-wrap:anywhere\">Հեղինակային պատասխան &lt;img&gt;</p><section><h4>Ուսուցչի գնահատումը · 02.12.2026 · 16:00</h4><p style=\"white-space:pre-wrap;overflow-wrap:anywhere\">Ուսուցչի մեկնաբանություն &lt;script&gt;</p></section><p class=\"subtle\">Դասարանն ու ուսումնական տարին նշված են ըստ պահպանված աշխատանքի։</p>",
+      "label": "History detail writing"
+    }
+  ]
+}

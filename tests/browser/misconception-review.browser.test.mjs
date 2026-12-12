@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {chromium} from '@playwright/test';
 const origin='https://misconception-review.test';
 let browser;
-before(async()=>{browser=await chromium.launch({headless:true});});after(async()=>{await browser?.close();});
+before(async()=>{browser=await chromium.launch({headless:true,...(process.env.WRITING_QA_CHROMIUM?{executablePath:process.env.WRITING_QA_CHROMIUM}:{})});});after(async()=>{await browser?.close();});
 async function fixture(t,{width=1280,aal='aal2',denied=false}={}){
  const ctx=await browser.newContext({viewport:{width,height:900}});t.after(()=>ctx.close());const page=await ctx.newPage();page.setDefaultTimeout(5000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(({aal,denied})=>{
@@ -21,10 +21,27 @@ async function fixture(t,{width=1280,aal='aal2',denied=false}={}){
    const result=detail(body.id);result.definition.status=body.action==='approve'?'active':'draft';
    if(state.delayMutation)return new Promise(resolve=>{state.pendingMutation=()=>resolve({data:result});});return {data:result};
   }}};
+  // Controlled public-capability double. SDK storage/handoff is independently
+  // qualified; this fixture exercises the actual consumer's browser lifecycle.
+  let factorSequence=0;state.scopeCalls=[];state.holdVerify=false;state.pendingVerify=null;
+  const snapshot=()=>sessionUser?{user:{id:sessionUser},access_token:'fixture.'+btoa(JSON.stringify({sub:sessionUser,session_id:'sid-'+sessionUser,aal:assurance}))+'.signature',refresh_token:'refresh-'+sessionUser}:null;
+  window.__scopeIdentity=s=>{try{const c=JSON.parse(atob(s.access_token.split('.')[1]));return c.sub===s.user.id?{actorId:c.sub,sessionId:c.session_id}:null;}catch{return null;}};
+  window.__authEvent=(event,user='fixture-user')=>{sessionUser=event==='SIGNED_OUT'?null:user;listeners.forEach(fn=>fn(event,snapshot()));};
+  const client=window.__haieduSupabaseClient;client.auth.getSession=async()=>({data:{session:snapshot()}});
+  client.auth.onAuthStateChange=fn=>{listeners.push(fn);return{data:{subscription:{unsubscribe(){const n=listeners.indexOf(fn);if(n>=0)listeners.splice(n,1);}}}};};
+  window.__makeAccountMfaScope=async(_client,s,{isCurrent})=>{
+   const owner=s.user.id,sid=window.__scopeIdentity(s).sessionId,created=new Set();let disposed=false,attempted=false;
+   const check=()=>{if(disposed||isCurrent()!==true||sessionUser!==owner||window.__scopeIdentity(snapshot())?.sessionId!==sid)throw Error('account_session_changed');};check();
+   return{state:async()=>{check();return{aal:{currentLevel:assurance},factors:{totp:state.factors.filter(f=>f.status==='verified'),phone:[]}};},
+    enroll:async()=>{check();const f={id:'owned-pending-'+(++factorSequence),status:'unverified',factor_type:'totp',totp:{secret:'fixture-only'}};created.add(f.id);state.factors.push(f);return f;},
+    verify:async({factorId})=>{check();attempted=true;state.scopeCalls.push({action:'verify',owner,factorId});if(state.holdVerify)await new Promise(resolve=>{state.pendingVerify=resolve;});check();assurance='aal2';state.verified++;window.__authEvent('SIGNED_IN',owner);return snapshot();},
+    cancelEnrollment:async factorId=>{check();if(attempted||!created.has(factorId)||state.factors.find(f=>f.id===factorId)?.status!=='unverified')throw Error('account_session_changed');state.removed.push({factorId,user:owner});state.factors=state.factors.filter(f=>f.id!==factorId);},
+    dispose(){disposed=true;}};
+  };
  },{aal,denied});
  await ctx.route('**/*',async route=>{
   const u=new URL(route.request().url());
-  if(u.pathname==='/supabase-browser.bundle.mjs')return route.fulfill({contentType:'text/javascript',body:'export function createClient(){return window.__haieduSupabaseClient}'});
+  if(u.pathname==='/supabase-browser.bundle.mjs')return route.fulfill({contentType:'text/javascript',body:'export function createClient(){return window.__haieduSupabaseClient} export const createAccountMfaScope=(...args)=>window.__makeAccountMfaScope(...args);export const accountSessionIdentity=s=>window.__scopeIdentity(s);'});
   if(u.origin!==origin)return route.abort();
   const name=u.pathname.slice(1);if(!/^[a-z0-9.-]+$/.test(name))return route.abort();
   try{let body=await readFile(new URL('../../web/'+name,import.meta.url),'utf8');if(name.endsWith('.html'))body=body.replace('<script type="module" src="./ux.js"></script>','');return route.fulfill({contentType:name.endsWith('.html')?'text/html':name.endsWith('.css')?'text/css':'text/javascript',body});}catch{return route.abort();}
@@ -70,16 +87,35 @@ test('standard sidebar sign-out ends the session once and removes protected cont
  await page.waitForFunction(()=>document.getElementById('console').classList.contains('hidden'));
  assert.equal(await page.evaluate(()=>__mc.signOuts),1);assert.equal(await page.locator('#mcDetail').textContent(),'');assert.deepEqual(errors,[]);
 });
-test('interrupted MFA keeps owned cleanup pending and never removes factors under another identity',async t=>{
+test('interrupted MFA retains old ownership and cancels only a new current-scope enrollment',async t=>{
  const {page,errors}=await fixture(t,{aal:'aal1'});await openFirst(page);await ready(page);await page.evaluate(()=>{__mc.factors=[];});
  await page.locator('#mcApprove').click();await page.locator('#mcMfaCode').waitFor();
  await page.evaluate(()=>__authEvent('SIGNED_IN','second-user'));await page.waitForFunction(()=>!document.getElementById('mcMfa').open);
  assert.equal(await page.evaluate(()=>__mc.removed.length),0);
  assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('haiedu:misconception-review:pending-factors'))[0].userId),'fixture-user');
  await page.evaluate(()=>__authEvent('SIGNED_IN','fixture-user'));await page.locator('[data-mc-id]').first().waitFor();await openFirst(page);await ready(page);await page.locator('#mcApprove').click();await page.locator('#mcMfaCode').waitFor();
- assert.deepEqual(await page.evaluate(()=>__mc.removed),[{factorId:'owned-pending',user:'fixture-user'}]);
- await page.locator('#mcMfaClose').click();await page.locator('.hm-sidebar-signout').click();await page.waitForFunction(()=>__mc.signOuts===1);
+ assert.deepEqual(await page.evaluate(()=>__mc.removed),[]);
+ await page.locator('#mcMfaClose').click();
+ assert.deepEqual(await page.evaluate(()=>__mc.removed),[{factorId:'owned-pending-2',user:'fixture-user'}]);
+ assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('haiedu:misconception-review:pending-factors'))[0].id),'owned-pending-1');
+ await page.locator('.hm-sidebar-signout').click();await page.waitForFunction(()=>__mc.signOuts===1);
  assert.deepEqual(errors,[]);
+});
+
+test('held scoped verification cannot adopt or update departed account UI after account/signout/ABA',async t=>{
+ for(const change of ['account','signout','aba']){
+  const {page,errors}=await fixture(t,{aal:'aal1'});await openFirst(page);await ready(page);
+  await page.locator('#mcApprove').click();await page.locator('#mcMfaCode').fill('123456');
+  await page.evaluate(()=>{__mc.holdVerify=true;});await page.locator('#mcMfaBody button').click();
+  await page.waitForFunction(()=>Boolean(__mc.pendingVerify));
+  await page.evaluate(change=>{if(change==='signout')__authEvent('SIGNED_OUT');else{__authEvent('SIGNED_IN','second-user');if(change==='aba')__authEvent('SIGNED_IN','fixture-user');}},change);
+  assert.equal(await page.locator('#mcMfa').evaluate(el=>el.open),false);
+  await page.evaluate(()=>__mc.pendingVerify());await page.waitForTimeout(30);
+  assert.equal(await page.evaluate(()=>__mc.verified),0);assert.equal(await page.locator('#mcMfaBody').textContent(),'');
+  assert.equal(await page.locator('#mcMfaMessage').textContent(),'');
+  assert.equal(await page.evaluate(()=>__mc.calls.filter(x=>x.action==='approve').length),0);
+  assert.deepEqual(await page.evaluate(()=>__mc.removed),[]);assert.deepEqual(errors,[]);
+ }
 });
 test('cleanup preserves an owned factor that completed verification before reload',async t=>{
  const {page}=await fixture(t,{aal:'aal1'});

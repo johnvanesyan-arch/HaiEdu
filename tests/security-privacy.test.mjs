@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import {uiText} from '../web/interface-locale.mjs';
+import {adminTextHy} from '../web/admin-copy.hy.mjs';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -84,7 +86,14 @@ test("two-stage deletion keeps approval reversible and requires explicit executi
   assert.match(privacyCode, /\.in\("status", \["pending", "processing"\]\)/);
   assert.match(privacyCode, /account_status:\s*"active"/);
   assert.match(adminUi, /data-delete-execute/);
-  assert.match(adminUi, /մուտքագրեք DELETE/i);
+  const uiExecuteStart=adminUi.indexOf('async function executeDeletion('),uiExecuteEnd=adminUi.indexOf('\nasync function rejectDeletion(',uiExecuteStart);
+  assert.ok(uiExecuteStart>=0&&uiExecuteEnd>uiExecuteStart);
+  const executionUi=adminUi.slice(uiExecuteStart,uiExecuteEnd);
+  const promptGuard='if(prompt(uiText("admin.admin.executeDeletion.2",undefined,adminTextHy), "")!=="DELETE")return;';
+  assert.match(executionUi,/if\(!started\)\{/);
+  assert.ok(executionUi.includes(promptGuard));
+  assert.ok(executionUi.indexOf(promptGuard)<executionUi.indexOf('await invoke("manage-admin-account",{action:"execute_deletion"'));
+  assert.equal(uiText('admin.admin.executeDeletion.2',undefined,adminTextHy),'Մուտքագրեք DELETE՝ վերջնական ջնջումը հաստատելու համար։');
 });
 
 test("role router separates admin, content admin and teacher consoles", async () => {
@@ -107,5 +116,7 @@ test("student frontend has explicit post-deletion session recovery", async () =>
   const ux = await read("web/ux.js");
   assert.match(ux, /handleTerminalAuthFailure/);
   assert.match(ux, /scope:\s*"local"/);
-  assert.match(ux, /Հաշիվը այլևս հասանելի չէ/);
+  assert.match(ux, /uiText\(['"]ux\.accountUnavailable['"]\)/);
+  const {uiText}=await import('../web/interface-locale.mjs');
+  assert.equal(uiText('ux.accountUnavailable'),'Հաշիվը այլևս հասանելի չէ։ Մուտք գործեք այլ հաշվով։');
 });

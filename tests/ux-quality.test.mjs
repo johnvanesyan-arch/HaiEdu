@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { numericAnswerInput } from "../web/answer-response-recovery.mjs";
+import {learningPagesTextHy} from "../web/learning-pages-copy.hy.mjs";
 
 const read = (path) => fs.readFileSync(path, "utf8");
 
@@ -24,8 +25,10 @@ test("student numeric inputs use neutral placeholders with no answer examples", 
   assert.doesNotMatch(markup, /Օրինակ|placeholder="Օր\./);
   for (const name of ["app", "practice", "diagnostic", "mastery"]) {
     const source = read("web/" + name + ".js");
-    assert.match(source, /numericAnswerInput\("Պատասխան"\)/);
-    assert.match(source, /numericAnswerInput\("Թվային արժեք"\)/);
+    assert.match(source, /numericAnswerInput\(uiText\("learn\.pages\.app\.renderAnswerInput\.054",undefined,learningPagesTextHy\)\)/);
+    assert.equal(learningPagesTextHy["learn.pages.app.renderAnswerInput.054"],"Պատասխան");
+    assert.match(source, /numericAnswerInput\(uiText\("learn\.pages\.app\.renderAnswerInput\.057",undefined,learningPagesTextHy\)\)/);
+    assert.equal(learningPagesTextHy["learn.pages.app.renderAnswerInput.057"],"Թվային արժեք");
   }
 });
 
@@ -61,5 +64,6 @@ test("mastery answers never reveal correctness before final result", () => {
 
 test("diagnostic UI explicitly defers correctness feedback", () => {
   const app = read("web/app.js");
-  assert.match(app, /Ճիշտ\/սխալ արդյունքը կերևա ախտորոշիչի ավարտից հետո/);
+  assert.ok(app.includes('uiText("learn.pages.app.submitAnswer.061",'));
+  assert.equal(learningPagesTextHy["learn.pages.app.submitAnswer.061"],"Ճիշտ/սխալ արդյունքը կերևա ախտորոշիչի ավարտից հետո։");
 });

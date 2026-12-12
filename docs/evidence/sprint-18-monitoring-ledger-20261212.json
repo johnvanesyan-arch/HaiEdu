@@ -1,0 +1,213 @@
+{
+  "baseline": {
+    "label": "evidence/baseline-manifest.json",
+    "paths": 5529,
+    "selectedBeforeBlobs": 16,
+    "sha256": "23d52bc977de868d79036243ccbaa5a02a2a15a7c7c42d26a2471a48e85f039a"
+  },
+  "beforeEvidence": {
+    "archive": {
+      "label": "evidence/attempt-archive.json",
+      "sha256": "da6246309565ca1dcbc545aca0c07b4e8b537c6e600d627c8d9db74ece52a21b"
+    },
+    "noAggregation": true,
+    "selectedUiExpectedFailures": 4,
+    "sharedEnvironmentFailures": 2,
+    "sharedFirstPass": 6,
+    "sharedFreshFinalPass": 8,
+    "wrapperExpectedFailures": 2,
+    "wrapperPass": 1,
+    "wrapperTests": 3
+  },
+  "build": {
+    "addedInputs": 0,
+    "all141PriorAssetsRetained": true,
+    "buildId": "90a0212297a6fe7678b74fe62c44771e943141479548c6369cc8dac445ef3fa3",
+    "changedInputs": 2,
+    "currentAssets": 141,
+    "inputs": 260,
+    "pages": 30,
+    "priorCurrentAssetsExact": 87,
+    "privateSourceOutputManifest": {
+      "label": "evidence/final-browser-source-output-manifest.json",
+      "sha256": "4c53eb980f02a24a0b9f9ef9d69783ea0dcd3f04494bf995f172b5591c52341f"
+    },
+    "sdkBytesExact": true
+  },
+  "cases": {
+    "commit": "Unknown observed wire0/503/200 write_unconfirmed; no model-normalized503 substitution.",
+    "metadata": "One aggregate observation on shared client; safe scalars only, invalid200 shape/scope/pagination, 4xx silence.",
+    "preview": "Malformed200 invalid_response; transport0 request_failed; unexpected5xx service_failure.",
+    "privacyLifecycle": "No business IDs/body/text/tokens; current owner/generation/epoch, pagehide/destroy and caps retained.",
+    "refusalRecovery": "Known code/status refusals/conflicts, sticky/imported-unknown later refusal and valid receipt/replay stay silent. Import alone is not an incident.",
+    "wrapper": "Per-call opt-out only, default/result/error/rate/retry contracts preserved."
+  },
+  "constraints": {
+    "deploymentCommitPushSettingsChange": false,
+    "githubActionsTriggered": false,
+    "hostedTargetTouched": false,
+    "humanReview": "deferred",
+    "ownerUsabilityAcceptance": "not given",
+    "productionQa": "paused",
+    "productionTouched": false,
+    "testsProvidersDbNetworkByEvidenceAgent": false
+  },
+  "finalSourceDocumentManifest": {
+    "label": "evidence/final-source-and-document-manifest.json",
+    "ledgerExcludedFromSelfHash": true,
+    "sha256": "df8edae30975913222a094a572789a2edc7fa033347fc3e56a2dfd71acf3e452"
+  },
+  "kind": "curriculum-operation-monitoring-source-evidence-ledger",
+  "operationalGuidance": [
+    "No automatic business retry. Unknown outcome retains original packet/request; recovery is explicit and exact.",
+    "Immutable receipt confirms durability; telemetry silence does not prove success or recovery.",
+    "Privacy budgets/caps/deadlines/retention/thresholds unchanged; no new hosted admission/delivery or notifications verified."
+  ],
+  "recordedAt": "2026-12-12T09:49:21.081217+00:00",
+  "results": {
+    "buildStaticChecks": 8,
+    "controlledDoublesNotNewLiveProviderAcceptance": true,
+    "distinctNativeTotal": 64,
+    "failed": 0,
+    "finalLogs": {
+      "client/browser-final.log": {
+        "failed": 0,
+        "passed": 42,
+        "sha256": "b3e39a862c1bf31f44272f6e4571f256766268b85f2a2e7e65a01f2aabd22939",
+        "skipped": 0
+      },
+      "client/native-built.log": {
+        "failed": 0,
+        "passed": 4,
+        "sha256": "a721aa488b7b8e41549eb491d1ef53e30813e8174a68e61c9eeb60af4985227a",
+        "skipped": 0
+      },
+      "client/native-rate.log": {
+        "failed": 0,
+        "passed": 10,
+        "sha256": "b748ced72d2654fbef7864661001258679ce090c28a5eca682d073ed5c4fc444",
+        "skipped": 0
+      },
+      "client/native-shared-final.log": {
+        "failed": 0,
+        "passed": 8,
+        "sha256": "8ce2a8dc175ae3f2fbac8c840322f59217991b8de6cc7a812d0d9660ef07a544",
+        "skipped": 0
+      },
+      "client/node-final-2.log": {
+        "failed": 0,
+        "passed": 75,
+        "sha256": "d043df6e76e352e8dadf8f7657192b22f9c4fad64b416b7df83188e2462346b7",
+        "skipped": 0
+      }
+    },
+    "focusedNode": 75,
+    "nativeOperator": 42,
+    "nativeRate": 10,
+    "nativeShared": 8,
+    "notWholeNpmOrAllBrowser": true,
+    "operatorNew": 8,
+    "operatorRetained": 34,
+    "selectedCompiled": 4,
+    "skipped": 0
+  },
+  "reuse": {
+    "canonicalFilesExact": 16,
+    "historicalBf22": "Component-only collector/contract/SQL/summary/publisher mechanics; not whole old test graph/environment or new hosted registration/delivery. November config/default and DB-test source differences remain qualified.",
+    "priorSprint18ArtifactsExact": 108,
+    "priorSqlFilesExact": 254,
+    "privatePreservationManifest": {
+      "label": "evidence/reuse-preservation-manifest.json",
+      "sha256": "b3d71716889537ca10933533f9039999899e0c372e083c42be613ab5e1c80acc"
+    },
+    "promotionEdgeInputsExact": 197,
+    "promotionProvider": {
+      "path": "docs/evidence/sprint-18-promotion-provider-20261212.json",
+      "rawSourceSha256": "4ce89b0e3c36d71d2cc375b08f703e28dcc073443a37aced7ec40a6ea18ecb46",
+      "sha256": "f1b6a944426071a22134421f7740b8dec1b43d48e5ab046d890c9c20ca793944"
+    },
+    "promotionRunnerInputsExact": 115,
+    "unchangedThresholdLimit": "admin_reports includes admin/school_admin, not content_admin."
+  },
+  "schemaVersion": 1,
+  "scope": "Local client semantic failure observation only; no new backend/persistence, fields, success reports or alert policy.",
+  "selectedCurrentSourcePins": {
+    ".github/workflows/failure-observer.yml": "f6cd1237acf8a6647e3a00f8d938ec1822d619a79a58af00967646ba92206a3b",
+    "scripts/build-client-failure-contract.mjs": "1ca3deac45aaed63e4cc47715676caefebf4e4683fbc608ba1919a14d727e501",
+    "scripts/client-failure-build-registration.mjs": "504d2ffa7db9a69040c9398c23bf4a8a77bc46b2efad7f89db077453d254d2ca",
+    "scripts/client-failure-incidents.mjs": "a991e502de5ea52937e6d52d76032e24dd18a60e15f38c72294947eee07d3bba",
+    "scripts/observe-client-failures.mjs": "76426fa62f9861330add9608040fd4be7e101e51cea9d8e4890e25a49c46ce24",
+    "supabase/functions/_shared/client-failure-contract.mjs": "3e073cf7b24c9df9372aa9d9ec2a5318cbe46074a1ac567aaf8852c866cdf905",
+    "supabase/functions/_shared/client-failure-handler.mjs": "dcec2723a5bbdc1a55027cb16354562058574f28a0cc2ad81e22ce2251533ba1",
+    "supabase/functions/_shared/client-failure-summary.mjs": "436c02c72487174e79aff1a59eb8d3e739860ff49d64990ec0992a129b342012",
+    "supabase/functions/get-client-failure-summary/index.ts": "205ef5cbc46b81d0ff9e83b41fe9d4303b71c4474e578f017805d1ca62b1ccb8",
+    "supabase/functions/record-client-failure/index.ts": "23f4ee83b91b14b86364af85d90843feeab932176fd430309a60b17ae38bb7bc",
+    "supabase/updates/sql/20261116201934_bf22_client_failure_reports.sql": "67d744beaff31a0e64fb488356569637863fde5fb15836ba3f04775c19833a0f",
+    "tests/browser/client-failure-reporting.browser.test.mjs": "0bd21b595740269eea66dfd87714b78df404c6ad96c40bebb16eb6a14ad85be3",
+    "tests/browser/curriculum-transition.browser.test.mjs": "9afffb77b87520b0936ebd02731dcd81c3bf0158aedc99db92dee4a56e89a41b",
+    "tests/client-failure-database.py": "9febf2b0ea787158fad1b1d91434a13543cc581d83e3f6b871eeb1ce0e148143",
+    "tests/curriculum-monitoring.test.mjs": "d392449adda2f32857a81812fb1d00d43e83da62de5b33b08cbae91a931ffa3f",
+    "tests/fixtures/curriculum-transition-browser.mjs": "06e15dbdbbd7420540a35e6069815687c6fe2bba828f1889348934c263978ccc",
+    "web/client-failure-catalog.mjs": "88c2fc3059368529352605913eb22315d2e61e2986226679ad202c39abd76dd4",
+    "web/client-failure-config.mjs": "e1b793a785c796079d0e92e38fae80d469d6e5b946db278d1036e0b308c2f896",
+    "web/client-failure-contract.mjs": "3e073cf7b24c9df9372aa9d9ec2a5318cbe46074a1ac567aaf8852c866cdf905",
+    "web/client-failure-reporter.mjs": "ab4e02a987d8e94cb274b55f593bafa5da70db694b6723358d4d4b0753254954",
+    "web/curriculum-transition.js": "35effddb2b0dfdad5cc4c8d02e1ad779fdcf97922f1d7945f615837995afcccb",
+    "web/rate-budget-feedback.mjs": "88d959be1b521b7b6b5edef08041320d47cd8d112cedaa25ac79203735caff07",
+    "web/supabase-browser.mjs": "4aca7a8ff22cda49391accb2797ab020308b408757828967b2d4306ea1129830",
+    "web/teacher-dependencies.bundle.mjs": "c4b547ade359b3823082790a47cb2142cc240ca7ce5fd284557633a3c8190273"
+  },
+  "sourceDelta": {
+    "authoredModules": {
+      "web/curriculum-transition.js": "35effddb2b0dfdad5cc4c8d02e1ad779fdcf97922f1d7945f615837995afcccb",
+      "web/rate-budget-feedback.mjs": "88d959be1b521b7b6b5edef08041320d47cd8d112cedaa25ac79203735caff07"
+    },
+    "existingBaselineChangesBeforeDocs": 40,
+    "generatedTeacherBundle": {
+      "new": "c4b547ade359b3823082790a47cb2142cc240ca7ce5fd284557633a3c8190273",
+      "old": "d6d594ebe2d20fa10b92bd500a1afa517b35b6e57304ed2d45a3d8064ca4c8b9"
+    },
+    "noUiCopyDesignApiModelSqlCollectorContractPublisherOrWorkflowChange": true,
+    "targetedTestsFixture": {
+      "tests/browser/curriculum-transition.browser.test.mjs": "9afffb77b87520b0936ebd02731dcd81c3bf0158aedc99db92dee4a56e89a41b",
+      "tests/curriculum-monitoring.test.mjs": "d392449adda2f32857a81812fb1d00d43e83da62de5b33b08cbae91a931ffa3f",
+      "tests/fixtures/curriculum-transition-browser.mjs": "06e15dbdbbd7420540a35e6069815687c6fe2bba828f1889348934c263978ccc"
+    }
+  },
+  "unpublished": true,
+  "verification": {
+    "beforeUiRegressions": {
+      "label": "client/browser-before-manifest.json",
+      "sha256": "f89a37c84113719deebc6a7dd64f75b03d3465c408df4d5280238289c931131b"
+    },
+    "beforeWrapperRegressions": {
+      "label": "evidence/before-wrapper-regression.json",
+      "sha256": "212e55b091400429eb90f14042343e53899a9e1e660f8d483edadf5db1a305c3"
+    },
+    "buildChecks": {
+      "label": "evidence/build-checks.json",
+      "sha256": "d1eb9088029c483c986f834b1111259c95499e88fb969be8585a286a857d4d37"
+    },
+    "declaredPrepublicationDeltas": {
+      "label": "evidence/prepublication-deltas.json",
+      "sha256": "901491e9f346ab6715efea4047af591ac46fff51e672b2abca912267c3b12ba3"
+    },
+    "finalUiBinding": {
+      "label": "client/browser-final-summary.json",
+      "sha256": "70354d1dff8068ad1aad1b054aaa7ef4b23a4e81818658d38c4126710b304706"
+    },
+    "implementationContract": {
+      "label": "implementation-contract.md",
+      "sha256": "0e36bc44df9202c8289f2edefd7f0f1cd4dfb763ad78506e915009c169b6330f"
+    },
+    "independentSourceReview": {
+      "label": "evidence/independent-source-review.json",
+      "sha256": "e0140cd9d7da914003a3d2f07d5059c2ed5b2a96b29c4a93df5e814d9d9cd098"
+    },
+    "rootPrepublicationReadback": {
+      "label": "evidence/root-prepublication-readback.json",
+      "sha256": "99bcab96383638e3749ebd4f85eb5de6540009773331b9ddc9ea72ec14105c1d"
+    }
+  },
+  "verificationWorkflow": "Prepublication reviews exclude new documents. All output bytes are privacy-checked before mutation; root postpublication hash/link/readback follows."
+}

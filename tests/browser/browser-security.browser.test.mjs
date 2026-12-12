@@ -93,7 +93,10 @@ test('compiled school teacher renders stored roster and skill metadata without e
 });
 
 test('compiled admin renders stored names literally and permits only same-origin attention links',async t=>{
- const page=await pageFor(t);await page.addInitScript(installAdminTextFixture,{payload});
+ const page=await pageFor(t);
+ const config=await readFile(new URL('../../web/config.js',import.meta.url),'utf8'),configured=config.match(/^export const SUPABASE_URL = ("[^"]+");$/m);
+ assert.ok(configured,'Static fixture profile origin must match the actual configuration');
+ await page.addInitScript(installAdminTextFixture,{payload,profileOrigin:new URL(JSON.parse(configured[1])).origin});
  await page.goto(server.origin+'/admin.html');await expect(page.locator('#attentionList article')).toHaveCount(3);
  assert.ok((await page.locator('#recentActivity').innerText()).includes(payload));
  await expect(page.locator('#attentionList a')).toHaveCount(1);await expect(page.locator('#attentionList a')).toHaveAttribute('href','./admin-security.html');

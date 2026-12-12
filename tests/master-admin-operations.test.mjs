@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import {uiText} from '../web/interface-locale.mjs';
+import {adminTextHy} from '../web/admin-copy.hy.mjs';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -18,9 +20,16 @@ test("master admin home is an operational overview with separate school and arch
 
 test("school hierarchy keeps admins and teachers as sibling branches", async () => {
   const code = await read("web/admin.js");
-  assert.match(code, /Դպրոցի ադմիններ/);
-  assert.match(code, /Ուսուցիչներ և դասարաններ/);
-  assert.match(code, /Ուսուցիչները չեն պատկանում որևէ մեկ ադմինի հաշվին/);
+  const start=code.indexOf('function renderSchoolDetail('),end=code.indexOf('\nfunction renderTeacherClasses(',start);
+  assert.ok(start>=0&&end>start);
+  const branches=[...code.slice(start,end).matchAll(/<section class="school-branch">([\s\S]*?)<\/section>/g)].map(match=>match[1]);
+  assert.equal(branches.length,2);
+  assert.ok(branches[0].includes('<h4>${esc(uiText("admin.admin.cards.2",undefined,adminTextHy))}</h4>'));
+  assert.ok(branches[1].includes('<h4>${esc(uiText("admin.admin.renderSchoolDetail.11",undefined,adminTextHy))}</h4>'));
+  assert.ok(branches[0].includes('${esc(uiText("admin.admin.renderSchoolDetail.10",undefined,adminTextHy))}'));
+  assert.equal(uiText('admin.admin.cards.2',undefined,adminTextHy),'Դպրոցի ադմիններ');
+  assert.equal(uiText('admin.admin.renderSchoolDetail.11',undefined,adminTextHy),'Ուսուցիչներ և դասարաններ');
+  assert.equal(uiText('admin.admin.renderSchoolDetail.10',undefined,adminTextHy),'Ուսուցիչները չեն պատկանում որևէ մեկ ադմինի հաշվին։');
   assert.match(code, /data-load-roster/);
 });
 
@@ -57,14 +66,15 @@ test("school counts use enrollments instead of inventing student staff membershi
   assert.doesNotMatch(code, /from\("institutional_memberships"\)\.select\("id",[^\n]*\.eq\("role", "student"\)/);
 });
 
-test("MFA setup supports a backup factor and protects the last factor", async () => {
+test("MFA setup retains backup guidance and avoids mutable shared-session mutations", async () => {
   const html = await read("web/admin-security.html");
-  const code = await read("web/admin-security.js");
   assert.match(html, /Ավելացնել պահուստային գործոն/);
   assert.match(html, /Supabase Auth-ը վերականգնման կոդեր չի տրամադրում/);
-  assert.match(code, /mfa\.enroll/);
-  assert.match(code, /mfa\.challengeAndVerify/);
-  assert.match(code, /if \(factors\.length <= 1/);
+  for (const page of ['admin-security.js','content-guides.js','content-misconceptions.js','content-material-mfa.mjs']) {
+    assert.doesNotMatch(await read('web/'+page), /\b(?:supabase|client)\.auth\.mfa\.(?:enroll|challengeAndVerify|challenge|verify|unenroll)\s*\(/,page);
+  }
+  // Exact factor IDs, cancellation and last-factor protection have executable
+  // DOM/native coverage in the admin-security regression suites.
 });
 
 test("master identities remain deletion-protected after role transfer", async () => {
@@ -102,10 +112,13 @@ test("a school cannot lose its last active administrator", async () => {
 
 test("platform navigation separates school invitation, management and archive", async () => {
   const layout = await read("web/role-layout.js");
-  assert.match(layout, /Դպրոցի հրավեր/);
-  assert.match(layout, /Դպրոցների կառավարում/);
-  assert.match(layout, /Արխիվ/);
-  assert.match(layout, /Անվտանգություն/);
+  const {uiText}=await import('../web/interface-locale.mjs');
+  for(const [key,text]of Object.entries({'nav.schoolInvite':'Դպրոցի հրավեր','nav.schools':'Դպրոցների կառավարում','nav.archive':'Արխիվ','nav.security':'Անվտանգություն'})) {
+    assert.ok(layout.includes(`uiText('${key}')`));assert.equal(uiText(key),text);
+  }
+  assert.match(layout,/uiText\('nav\.schoolInvite'\), "\.\/school-admin\.html"/);
+  assert.match(layout,/uiText\('nav\.schools'\), "#schoolsSection"/);
+  assert.match(layout,/uiText\('nav\.archive'\), "#archiveSection"/);
 });
 
 test("role surfaces share one browser auth client", async () => {

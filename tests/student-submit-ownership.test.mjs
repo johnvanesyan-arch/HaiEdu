@@ -1,3 +1,4 @@
+import * as interfaceCopyBindings from './fixtures/interface-copy-bindings.mjs';
 import {beginClientFailure} from '../web/client-failure-reporter.mjs';
 import * as rateFeedbackBindings from '../web/rate-budget-feedback.mjs';
 import {escapeHtml} from '../web/text-safety.mjs';
@@ -92,7 +93,7 @@ function createFixture({ file, handler }) {
     listeners.get(event.type)?.(event);
     return true;
   };
-  const context = vm.createContext(Object.assign({
+  const context = vm.createContext(Object.assign({},interfaceCopyBindings,Object.assign({
     currentSession: { id: "fixture-session" },
     current: {
       item: { id: "fixture-item", type: "single_choice" },
@@ -132,7 +133,7 @@ function createFixture({ file, handler }) {
     showGate: (...args) => gates.push(args),
     status: () => { throw new Error("Unexpected post-answer status read"); },
     renderFinalResult: (result) => finalResults.push(result),
-  },rateFeedbackBindings,{beginClientFailure}));
+  },rateFeedbackBindings,{beginClientFailure})));
   vm.runInContext([
     recoverySource,
     ownershipState,

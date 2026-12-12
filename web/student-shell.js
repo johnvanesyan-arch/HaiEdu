@@ -1,4 +1,6 @@
 import { installNavigationFocus } from './navigation-focus.mjs';
+import {uiText} from './interface-locale.mjs';
+import {escapeHtml as esc} from './text-safety.mjs';
 installNavigationFocus();
 
 /* Sprint 10.5B–11G — authenticated student navigation shell.
@@ -12,7 +14,7 @@ const page = document.body.dataset.studentPage || "";
 const focusedByPage = document.body.dataset.focusedTask === "true";
 
 const destinations = [
-  { key: "home", href: "./index.html", label: "Գլխավոր", icon: "⌂", enabled: true }
+  { key: "home", href: "./index.html", label: uiText('nav.student.home'), icon: "⌂", enabled: true }
 ];
 
 function ensureBrandAssets() {
@@ -35,7 +37,7 @@ function ensurePublicBrand() {
   const brand = document.createElement("a");
   brand.className = "haiedu-public-brand";
   brand.href = "./index.html";
-  brand.setAttribute("aria-label", "HaiEdu գլխավոր էջ");
+  brand.setAttribute("aria-label", uiText('shell.student.brandHomeAria'));
   brand.innerHTML = '<img src="./assets/haiedu-primary.svg" alt="HaiEdu" />';
   topbarCopy.prepend(brand);
 }
@@ -64,15 +66,15 @@ function ensureAccountEntry() {
   const account = actions.querySelector('a[href="./privacy.html"]') || document.createElement('a');
   account.href = './privacy.html';
   account.className = 'student-account-link';
-  account.setAttribute('aria-label', 'Իմ հաշիվը');
-  account.innerHTML = studentIcon('account') + '<span>Իմ հաշիվը</span>';
+  account.setAttribute('aria-label', uiText('nav.student.account'));
+  account.innerHTML = studentIcon('account') + `<span>${esc(uiText('nav.student.account'))}</span>`;
   actions.append(account);
 }
 
 function navItem(item, mobile = false) {
   const current = item.key === page ? ' aria-current="page"' : "";
   const className = mobile ? "amp-mobile-link" : "amp-nav-link";
-  const contents = `<span class="amp-nav-icon" aria-hidden="true">${item.icon}</span><span>${item.label}</span>`;
+  const contents = `<span class="amp-nav-icon" aria-hidden="true">${item.icon}</span><span>${esc(item.label)}</span>`;
 
   if (!item.enabled) {
     return `<span class="${className} amp-nav-disabled" aria-disabled="true">${contents}</span>`;
@@ -86,27 +88,27 @@ function ensureNavigation() {
 
   const side = document.createElement("nav");
   side.className = "amp-side-nav";
-  side.setAttribute("aria-label", "Հիմնական ուսումնական նավարկում");
+  side.setAttribute("aria-label", uiText('shell.student.primaryNavigationAria'));
   side.innerHTML = `
     <div class="amp-nav-brand">
-      <a class="amp-brand-link" href="./index.html" aria-label="HaiEdu գլխավոր էջ">
+      <a class="amp-brand-link" href="./index.html" aria-label="${esc(uiText('shell.student.brandHomeAria'))}">
         <img src="./assets/haiedu-primary.svg" alt="HaiEdu" />
       </a>
-      <span>Հայկական հանրակրթական ծրագիր</span>
+      <span>${esc(uiText('shell.student.curriculumCaption'))}</span>
     </div>
     <div class="amp-nav-list">
       ${destinations.map((item) => navItem(item)).join("")}
     </div>
     <div class="amp-nav-utility">
-      <a href="./join.html">Միանալ դասարանին՝ կոդով</a>
-      <a href="./privacy.html">Իմ հաշիվը</a>
-      <button type="button" data-student-signout>${studentIcon('logout')}<span>Դուրս գալ</span></button>
+      <a href="./join.html">${esc(uiText('nav.student.joinByCode'))}</a>
+      <a href="./privacy.html">${esc(uiText('nav.student.account'))}</a>
+      <button type="button" data-student-signout>${studentIcon('logout')}<span>${esc(uiText('control.signOut'))}</span></button>
     </div>`;
 
   const mobile = document.createElement("nav");
   mobile.className = "amp-mobile-nav";
   mobile.dataset.layout = 'flow';
-  mobile.setAttribute("aria-label", "Բջջային ուսումնական նավարկում");
+  mobile.setAttribute("aria-label", uiText('shell.student.mobileNavigationAria'));
   mobile.innerHTML = destinations.map((item) => navItem(item, true)).join("");
 
   document.body.prepend(side);
@@ -153,13 +155,13 @@ function syncHomeHeader(authenticated) {
   const heading = document.querySelector(".topbar h1");
   const subtitle = document.querySelector(".topbar p.subtle");
   const view = new URLSearchParams(location.search).get('view');
-  const titles = { courses: 'Դասընթացներ', work: 'Իմ աշխատանքները' };
+  const titles = { courses: uiText('nav.student.courses'), work: uiText('nav.student.work') };
   // Home greets the student by the display name from their own profile (role check request).
   const name = window.HaiEduStudentProfile?.displayName;
-  if (heading) heading.textContent = !authenticated ? "Ուսուցման հարթակ" : titles[view] || (name ? `Բարև, ${name}` : "Գլխավոր");
+  if (heading) heading.textContent = !authenticated ? uiText('shell.student.publicTitle') : titles[view] || (name ? uiText('shell.student.greeting', {name}) : uiText('nav.student.home'));
   // 16.5B review, Phase 3 (S2): signed-in pages drop the generic tagline under the title.
   if (subtitle) {
-    subtitle.textContent = !authenticated ? "Ստեղծեք աշակերտի հաշիվ կամ մուտք գործեք ձեր առկա հաշվով։" : "";
+    subtitle.textContent = !authenticated ? uiText('shell.student.publicSubtitle') : "";
     subtitle.hidden = authenticated;
   }
 }

@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {escapeHtml as esc} from './text-safety.mjs';
 import { installNavigationFocus } from './navigation-focus.mjs';
 installNavigationFocus();
 
@@ -6,187 +8,205 @@ installNavigationFocus();
 const page = document.body.dataset.roleWorkspace;
 const configs = {
   teacher: {
-    gate: "dashboardPanel", label: "Ուսուցիչ", links: [
-      ["Գլխավոր", "./teacher.html?view=home", "home"],
-      ["Դասարաններ", "./teacher.html?view=classes"],
-      ["Ստուգում", "./teacher.html?view=review&queue=course"],
-      ["Առաջադրանքներ", "./teacher.html?view=assignments&tab=drafts"],
-      ["Նյութերի գրադարան", "./teacher.html?view=library"],
-      ["Ուղեցույց", "./teacher-workflows.html"],
-      ["Իմ պրոֆիլը", "./teacher.html?view=profile"],
-      ["Արխիվացված դասարաններ", "./teacher.html?view=archive"]
+    gate: "dashboardPanel", label: "Ուսուցիչ", displayLabel: uiText('roles.teacher'), links: [
+      [uiText('nav.home'), "./teacher.html?view=home", "home"],
+      [uiText('nav.classes'), "./teacher.html?view=classes"],
+      [uiText('nav.teacherReview'), "./teacher.html?view=review&queue=course"],
+      [uiText('nav.assignments'), "./teacher.html?view=assignments&tab=drafts"],
+      [uiText('nav.materialsLibrary'), "./teacher.html?view=library"],
+      [uiText('nav.guide'), "./teacher-workflows.html"],
+      [uiText('nav.profile'), "./teacher.html?view=profile"],
+      [uiText('nav.archivedClasses'), "./teacher.html?view=archive"]
     ]
   },
   school: {
-    gate: "overviewPanel", label: "Դպրոցի ադմին", links: [
-      ["Գլխավոր", "./school-admin.html", "home"],
-      ["Ուսումնական տարի", "#yearPanel"],
-      ["Ուսուցիչներ", "#teachersPanel"],
-      ["Ուսուցչի հրավեր", "#teacherPanel"],
-      ["Սպասվող հրավերներ", "#pendingPanel"]
+    gate: "overviewPanel", label: "Դպրոցի ադմին", displayLabel: uiText('roles.schoolAdmin'), links: [
+      [uiText('nav.home'), "./school-admin.html", "home"],
+      [uiText('nav.academicYear'), "#yearPanel"],
+      [uiText('nav.teachers'), "#teachersPanel"],
+      [uiText('nav.teacherInvite'), "#teacherPanel"],
+      [uiText('nav.pendingInvites'), "#pendingPanel"]
     ]
   },
   schoolTeacher: {
-    gate: "teacherDetailPanel", label: "Դպրոցի ադմին", links: [
-      ["Գլխավոր", "./school-admin.html"],
-      ["Ուսումնական տարի", "./school-admin.html#yearPanel"],
-      ["Ուսուցիչներ", "./school-admin.html#teachersPanel", "home"],
-      ["Ուսուցչի հրավեր", "./school-admin.html#teacherPanel"],
-      ["Սպասվող հրավերներ", "./school-admin.html#pendingPanel"]
+    gate: "teacherDetailPanel", label: "Դպրոցի ադմին", displayLabel: uiText('roles.schoolAdmin'), links: [
+      [uiText('nav.home'), "./school-admin.html"],
+      [uiText('nav.academicYear'), "./school-admin.html#yearPanel"],
+      [uiText('nav.teachers'), "./school-admin.html#teachersPanel", "home"],
+      [uiText('nav.teacherInvite'), "./school-admin.html#teacherPanel"],
+      [uiText('nav.pendingInvites'), "./school-admin.html#pendingPanel"]
     ]
   },
   platformSchools: {
-    gate: "masterPanel", label: "Հարթակի ադմին", links: [
-      ["Գլխավոր", "./admin.html"],
-      ["Դպրոցի հրավեր", "./school-admin.html", "home"],
-      ["Դպրոցների կառավարում", "./admin.html#schoolsSection"],
-      ["Հաշիվներ և դերեր", "./admin.html#accountsSection"],
-      ["Արխիվ", "./admin.html#archiveSection"],
-      ["Ջնջման հարցումներ", "./admin.html#deletionsSection"],
-      ["Աուդիտ", "./admin.html#auditSection"],
-      ["Անվտանգություն", "./admin-security.html"]
+    gate: "masterPanel", label: "Հարթակի ադմին", displayLabel: uiText('roles.platformAdmin'), links: [
+      [uiText('nav.home'), "./admin.html"],
+      [uiText('nav.schoolInvite'), "./school-admin.html", "home"],
+      [uiText('nav.schools'), "./admin.html#schoolsSection"],
+      [uiText('nav.accountsRoles'), "./admin.html#accountsSection"],
+      [uiText('nav.archive'), "./admin.html#archiveSection"],
+      [uiText('nav.deletionRequests'), "./admin.html#deletionsSection"],
+      [uiText('nav.audit'), "./admin.html#auditSection"],
+      [uiText('nav.security'), "./admin-security.html"]
     ]
   },
   platform: {
-    gate: "console", label: "Հարթակի ադմին", links: [
-      ["Գլխավոր", "./admin.html", "home"],
-      ["Դպրոցի հրավեր", "./school-admin.html"],
-      ["Դպրոցների կառավարում", "#schoolsSection"],
-      ["Հաշիվներ և դերեր", "#accountsSection"],
-      ["Արխիվ", "#archiveSection"],
-      ["Ջնջման հարցումներ", "#deletionsSection"],
-      ["Աուդիտ", "#auditSection"],
-      ["Անվտանգություն", "./admin-security.html"]
+    gate: "console", label: "Հարթակի ադմին", displayLabel: uiText('roles.platformAdmin'), links: [
+      [uiText('nav.home'), "./admin.html", "home"],
+      [uiText('nav.schoolInvite'), "./school-admin.html"],
+      [uiText('nav.schools'), "#schoolsSection"],
+      [uiText('nav.accountsRoles'), "#accountsSection"],
+      [uiText('nav.archive'), "#archiveSection"],
+      [uiText('nav.deletionRequests'), "#deletionsSection"],
+      [uiText('nav.audit'), "#auditSection"],
+      [uiText('nav.security'), "./admin-security.html"]
     ]
   },
   platformSecurity: {
-    gate: "securityConsole", label: "Հարթակի ադմին", links: [
-      ["Գլխավոր", "./admin.html"],
-      ["Դպրոցի հրավեր", "./school-admin.html"],
-      ["Դպրոցների կառավարում", "./admin.html#schoolsSection"],
-      ["Հաշիվներ և դերեր", "./admin.html#accountsSection"],
-      ["Արխիվ", "./admin.html#archiveSection"],
-      ["Ջնջման հարցումներ", "./admin.html#deletionsSection"],
-      ["Աուդիտ", "./admin.html#auditSection"],
-      ["Անվտանգություն", "./admin-security.html", "home"]
+    gate: "securityConsole", label: "Հարթակի ադմին", displayLabel: uiText('roles.platformAdmin'), links: [
+      [uiText('nav.home'), "./admin.html"],
+      [uiText('nav.schoolInvite'), "./school-admin.html"],
+      [uiText('nav.schools'), "./admin.html#schoolsSection"],
+      [uiText('nav.accountsRoles'), "./admin.html#accountsSection"],
+      [uiText('nav.archive'), "./admin.html#archiveSection"],
+      [uiText('nav.deletionRequests'), "./admin.html#deletionsSection"],
+      [uiText('nav.audit'), "./admin.html#auditSection"],
+      [uiText('nav.security'), "./admin-security.html", "home"]
     ]
   },
   content: {
-    gate: "console", label: "Բովանդակության թիմ", links: [
-      ["Գլխավոր", "./content.html", "home"],
-      ["Ստուգման հերթ", "./content-review.html"],
-      ["Հարցերի բանկ", "./content-bank.html"],
-      ["Ուսումնական ծրագիր", "./content-curriculum.html"],
-      ["Փորձնական տվյալներ", "./content-evidence.html"],
-      ["Ուսումնական նյութեր", "./content-materials.html"],
-      ["Նյութերի գրադարան", "./resource-library.html"],
-      ["Օգնության ուղեցույցներ", "./content-guides.html"],
-      ["Թյուր պատկերացումներ", "./content-misconceptions.html"]
+    gate: "console", label: "Բովանդակության թիմ", displayLabel: uiText('roles.contentTeam'), links: [
+      [uiText('nav.home'), "./content.html", "home"],
+      [uiText('nav.contentReviewQueue'), "./content-review.html"],
+      [uiText('nav.itemBank'), "./content-bank.html"],
+      [uiText('nav.curriculum'), "./content-curriculum.html"],
+      [uiText('nav.pilotEvidence'), "./content-evidence.html"],
+      [uiText('nav.learningMaterials'), "./content-materials.html"],
+      [uiText('nav.materialsLibrary'), "./resource-library.html"],
+      [uiText('nav.helpGuides'), "./content-guides.html"],
+      [uiText('nav.misconceptions'), "./content-misconceptions.html"]
     ]
   },
   contentReview: {
-    gate: "console", label: "Բովանդակության թիմ", links: [
-      ["Գլխավոր", "./content.html"],
-      ["Ստուգման հերթ", "./content-review.html", "home"],
-      ["Հարցերի բանկ", "./content-bank.html"],
-      ["Ուսումնական ծրագիր", "./content-curriculum.html"],
-      ["Փորձնական տվյալներ", "./content-evidence.html"],
-      ["Ուսումնական նյութեր", "./content-materials.html"],
-      ["Նյութերի գրադարան", "./resource-library.html"],
-      ["Օգնության ուղեցույցներ", "./content-guides.html"],
-      ["Թյուր պատկերացումներ", "./content-misconceptions.html"]
+    gate: "console", label: "Բովանդակության թիմ", displayLabel: uiText('roles.contentTeam'), links: [
+      [uiText('nav.home'), "./content.html"],
+      [uiText('nav.contentReviewQueue'), "./content-review.html", "home"],
+      [uiText('nav.itemBank'), "./content-bank.html"],
+      [uiText('nav.curriculum'), "./content-curriculum.html"],
+      [uiText('nav.pilotEvidence'), "./content-evidence.html"],
+      [uiText('nav.learningMaterials'), "./content-materials.html"],
+      [uiText('nav.materialsLibrary'), "./resource-library.html"],
+      [uiText('nav.helpGuides'), "./content-guides.html"],
+      [uiText('nav.misconceptions'), "./content-misconceptions.html"]
     ]
   },
   contentBank: {
-    gate: "console", label: "Բովանդակության թիմ", links: [
-      ["Գլխավոր", "./content.html"],
-      ["Ստուգման հերթ", "./content-review.html"],
-      ["Հարցերի բանկ", "./content-bank.html", "home"],
-      ["Ուսումնական ծրագիր", "./content-curriculum.html"],
-      ["Փորձնական տվյալներ", "./content-evidence.html"],
-      ["Ուսումնական նյութեր", "./content-materials.html"],
-      ["Նյութերի գրադարան", "./resource-library.html"],
-      ["Օգնության ուղեցույցներ", "./content-guides.html"],
-      ["Թյուր պատկերացումներ", "./content-misconceptions.html"]
+    gate: "console", label: "Բովանդակության թիմ", displayLabel: uiText('roles.contentTeam'), links: [
+      [uiText('nav.home'), "./content.html"],
+      [uiText('nav.contentReviewQueue'), "./content-review.html"],
+      [uiText('nav.itemBank'), "./content-bank.html", "home"],
+      [uiText('nav.curriculum'), "./content-curriculum.html"],
+      [uiText('nav.pilotEvidence'), "./content-evidence.html"],
+      [uiText('nav.learningMaterials'), "./content-materials.html"],
+      [uiText('nav.materialsLibrary'), "./resource-library.html"],
+      [uiText('nav.helpGuides'), "./content-guides.html"],
+      [uiText('nav.misconceptions'), "./content-misconceptions.html"]
     ]
   },
   contentItem: {
-    gate: "console", label: "Բովանդակության թիմ", links: [
-      ["Գլխավոր", "./content.html"],
-      ["Ստուգման հերթ", "./content-review.html"],
-      ["Հարցերի բանկ", "./content-bank.html", "home"],
-      ["Ուսումնական ծրագիր", "./content-curriculum.html"],
-      ["Փորձնական տվյալներ", "./content-evidence.html"],
-      ["Ուսումնական նյութեր", "./content-materials.html"],
-      ["Նյութերի գրադարան", "./resource-library.html"],
-      ["Օգնության ուղեցույցներ", "./content-guides.html"],
-      ["Թյուր պատկերացումներ", "./content-misconceptions.html"]
+    gate: "console", label: "Բովանդակության թիմ", displayLabel: uiText('roles.contentTeam'), links: [
+      [uiText('nav.home'), "./content.html"],
+      [uiText('nav.contentReviewQueue'), "./content-review.html"],
+      [uiText('nav.itemBank'), "./content-bank.html", "home"],
+      [uiText('nav.curriculum'), "./content-curriculum.html"],
+      [uiText('nav.pilotEvidence'), "./content-evidence.html"],
+      [uiText('nav.learningMaterials'), "./content-materials.html"],
+      [uiText('nav.materialsLibrary'), "./resource-library.html"],
+      [uiText('nav.helpGuides'), "./content-guides.html"],
+      [uiText('nav.misconceptions'), "./content-misconceptions.html"]
     ]
   },
   contentCurriculum: {
-    gate: "console", label: "Բովանդակության թիմ", links: [
-      ["Գլխավոր", "./content.html"],
-      ["Ստուգման հերթ", "./content-review.html"],
-      ["Հարցերի բանկ", "./content-bank.html"],
-      ["Ուսումնական ծրագիր", "./content-curriculum.html", "home"],
-      ["Փորձնական տվյալներ", "./content-evidence.html"],
-      ["Ուսումնական նյութեր", "./content-materials.html"],
-      ["Նյութերի գրադարան", "./resource-library.html"],
-      ["Օգնության ուղեցույցներ", "./content-guides.html"],
-      ["Թյուր պատկերացումներ", "./content-misconceptions.html"]
+    gate: "console", label: "Բովանդակության թիմ", displayLabel: uiText('roles.contentTeam'), links: [
+      [uiText('nav.home'), "./content.html"],
+      [uiText('nav.contentReviewQueue'), "./content-review.html"],
+      [uiText('nav.itemBank'), "./content-bank.html"],
+      [uiText('nav.curriculum'), "./content-curriculum.html", "home"],
+      [uiText('nav.pilotEvidence'), "./content-evidence.html"],
+      [uiText('nav.learningMaterials'), "./content-materials.html"],
+      [uiText('nav.materialsLibrary'), "./resource-library.html"],
+      [uiText('nav.helpGuides'), "./content-guides.html"],
+      [uiText('nav.misconceptions'), "./content-misconceptions.html"]
     ]
   },
   contentEvidence: {
-    gate: "console", label: "Բովանդակության թիմ", links: [
-      ["Գլխավոր", "./content.html"],
-      ["Ստուգման հերթ", "./content-review.html"],
-      ["Հարցերի բանկ", "./content-bank.html"],
-      ["Ուսումնական ծրագիր", "./content-curriculum.html"],
-      ["Փորձնական տվյալներ", "./content-evidence.html", "home"],
-      ["Ուսումնական նյութեր", "./content-materials.html"],
-      ["Նյութերի գրադարան", "./resource-library.html"],
-      ["Օգնության ուղեցույցներ", "./content-guides.html"],
-      ["Թյուր պատկերացումներ", "./content-misconceptions.html"]
+    gate: "console", label: "Բովանդակության թիմ", displayLabel: uiText('roles.contentTeam'), links: [
+      [uiText('nav.home'), "./content.html"],
+      [uiText('nav.contentReviewQueue'), "./content-review.html"],
+      [uiText('nav.itemBank'), "./content-bank.html"],
+      [uiText('nav.curriculum'), "./content-curriculum.html"],
+      [uiText('nav.pilotEvidence'), "./content-evidence.html", "home"],
+      [uiText('nav.learningMaterials'), "./content-materials.html"],
+      [uiText('nav.materialsLibrary'), "./resource-library.html"],
+      [uiText('nav.helpGuides'), "./content-guides.html"],
+      [uiText('nav.misconceptions'), "./content-misconceptions.html"]
     ]
   },
   contentMisconceptions: {
-    gate: "console", label: "Բովանդակության թիմ", links: [
-      ["Գլխավոր", "./content.html"],
-      ["Ստուգման հերթ", "./content-review.html"],
-      ["Հարցերի բանկ", "./content-bank.html"],
-      ["Ուսումնական ծրագիր", "./content-curriculum.html"],
-      ["Փորձնական տվյալներ", "./content-evidence.html"],
-      ["Ուսումնական նյութեր", "./content-materials.html"],
-      ["Նյութերի գրադարան", "./resource-library.html"],
-      ["Օգնության ուղեցույցներ", "./content-guides.html"],
-      ["Թյուր պատկերացումներ", "./content-misconceptions.html", "home"]
+    gate: "console", label: "Բովանդակության թիմ", displayLabel: uiText('roles.contentTeam'), links: [
+      [uiText('nav.home'), "./content.html"],
+      [uiText('nav.contentReviewQueue'), "./content-review.html"],
+      [uiText('nav.itemBank'), "./content-bank.html"],
+      [uiText('nav.curriculum'), "./content-curriculum.html"],
+      [uiText('nav.pilotEvidence'), "./content-evidence.html"],
+      [uiText('nav.learningMaterials'), "./content-materials.html"],
+      [uiText('nav.materialsLibrary'), "./resource-library.html"],
+      [uiText('nav.helpGuides'), "./content-guides.html"],
+      [uiText('nav.misconceptions'), "./content-misconceptions.html", "home"]
     ]
   },
   contentGuides: {
-    gate: "guideConsole", label: "Բովանդակության թիմ", links: [
-      ["Գլխավոր", "./content.html"],
-      ["Ստուգման հերթ", "./content-review.html"],
-      ["Հարցերի բանկ", "./content-bank.html"],
-      ["Ուսումնական ծրագիր", "./content-curriculum.html"],
-      ["Փորձնական տվյալներ", "./content-evidence.html"],
-      ["Ուսումնական նյութեր", "./content-materials.html"],
-      ["Նյութերի գրադարան", "./resource-library.html"],
-      ["Օգնության ուղեցույցներ", "./content-guides.html", "home"],
-      ["Թյուր պատկերացումներ", "./content-misconceptions.html"]
+    gate: "guideConsole", label: "Բովանդակության թիմ", displayLabel: uiText('roles.contentTeam'), links: [
+      [uiText('nav.home'), "./content.html"],
+      [uiText('nav.contentReviewQueue'), "./content-review.html"],
+      [uiText('nav.itemBank'), "./content-bank.html"],
+      [uiText('nav.curriculum'), "./content-curriculum.html"],
+      [uiText('nav.pilotEvidence'), "./content-evidence.html"],
+      [uiText('nav.learningMaterials'), "./content-materials.html"],
+      [uiText('nav.materialsLibrary'), "./resource-library.html"],
+      [uiText('nav.helpGuides'), "./content-guides.html", "home"],
+      [uiText('nav.misconceptions'), "./content-misconceptions.html"]
     ]
   },
   contentMaterials: {
-    gate: "console", label: "Բովանդակության թիմ", links: [
-      ["Գլխավոր", "./content.html"],
-      ["Ստուգման հերթ", "./content-review.html"],
-      ["Հարցերի բանկ", "./content-bank.html"],
-      ["Ուսումնական ծրագիր", "./content-curriculum.html"],
-      ["Փորձնական տվյալներ", "./content-evidence.html"],
-      ["Ուսումնական նյութեր", "./content-materials.html", "home"],
-      ["Օգնության ուղեցույցներ", "./content-guides.html"],
-      ["Թյուր պատկերացումներ", "./content-misconceptions.html"]
+    gate: "console", label: "Բովանդակության թիմ", displayLabel: uiText('roles.contentTeam'), links: [
+      [uiText('nav.home'), "./content.html"],
+      [uiText('nav.contentReviewQueue'), "./content-review.html"],
+      [uiText('nav.itemBank'), "./content-bank.html"],
+      [uiText('nav.curriculum'), "./content-curriculum.html"],
+      [uiText('nav.pilotEvidence'), "./content-evidence.html"],
+      [uiText('nav.learningMaterials'), "./content-materials.html", "home"],
+      [uiText('nav.helpGuides'), "./content-guides.html"],
+      [uiText('nav.misconceptions'), "./content-misconceptions.html"]
     ]
   }
+};
+
+// This destination shares the existing content/admin authority boundary. The
+// page and API verify that authority; navigation never grants it.
+for (const [name, config] of Object.entries(configs)) {
+  if (name.startsWith('content') || ['platform', 'platformSchools', 'platformSecurity'].includes(name)) {
+    const afterCurriculum = config.links.findIndex(link => link[1] === './content-curriculum.html');
+    config.links.splice(afterCurriculum >= 0 ? afterCurriculum + 1 : config.links.length - 1, 0,
+      [uiText('nav.curriculumChanges'), './curriculum-transition.html']);
+  }
+}
+configs.curriculumTransition = {
+  gate: 'console', label: 'Ծրագրի փոփոխություններ', displayLabel: uiText('nav.curriculumChanges'), links: [
+    [uiText('nav.curriculumChanges'), './curriculum-transition.html', 'home'],
+    [uiText('nav.contentWorkspace'), './content.html'],
+    [uiText('nav.curriculum'), './content-curriculum.html'],
+    [uiText('nav.materialsLibrary'), './resource-library.html'],
+  ],
 };
 
 function currentConfig() {
@@ -222,7 +242,7 @@ function ensureWorkspaceLoading() {
     sidebar.dataset.workspace = "loading";
     sidebar.innerHTML = `
       <div class="hm-role-brand"><img src="./assets/haiedu-primary.svg" alt="HaiEdu"></div>
-      <span class="hm-workspace-label">Աշխատասեղան</span>
+      <span class="hm-workspace-label">${esc(uiText('shell.workspace'))}</span>
       <div class="hm-loading-nav" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span>
       </div>`;
@@ -236,7 +256,7 @@ function ensureWorkspaceLoading() {
   loading.setAttribute("role", "status");
   loading.setAttribute("aria-live", "polite");
   loading.innerHTML = `
-    <span class="sr-only">Տվյալները բեռնվում են</span>
+    <span class="sr-only">${esc(uiText('shell.loadingData'))}</span>
     <div class="hm-loading-card hm-loading-card-wide"><span></span><span></span><span></span></div>
     <div class="hm-loading-grid"><div class="hm-loading-card"></div><div class="hm-loading-card"></div><div class="hm-loading-card"></div></div>`;
   const topbar = main.querySelector(".teacher-topbar, .school-admin-header, .admin-topbar, .content-topbar, .guide-topbar");
@@ -284,7 +304,7 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
   const more = document.createElement("button");
   more.type = "button";
   more.className = "ghost hm-teacher-more";
-  more.textContent = "Ավելին";
+  more.textContent = uiText('shell.more');
   more.dataset.testid = "teacher-nav-more";
   more.setAttribute("aria-controls", panel.id);
   more.setAttribute("aria-expanded", "false");
@@ -303,7 +323,7 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
   nav.append(primary, panel);
   const header = document.createElement("div");
   header.className = "hm-teacher-nav-header";
-  caption.textContent = "Աշխատասեղան · Ուսուցիչ";
+  caption.textContent = uiText('shell.workspaceTeacher');
   header.append(brand, caption);
   sidebar.append(header, nav);
 
@@ -348,7 +368,7 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
     setClass(sidebar, "hm-teacher-reflow", compact && window.innerWidth < 24 * fontSize);
     setClass(document.body, "hm-teacher-compact-shell", compact);
     setClass(document.body, "hm-teacher-reflow-shell", compact && window.innerWidth < 24 * fontSize);
-    const label = compact ? "Ուսուցիչ" : "Աշխատասեղան · Ուսուցիչ";
+    const label = compact ? uiText('roles.teacher') : uiText('shell.workspaceTeacher');
     if (caption.textContent !== label) caption.textContent = label;
     more.hidden = !compact;
     setOpen(open);
@@ -483,11 +503,11 @@ function syncWorkspaceBreadcrumb() {
   if (!breadcrumb) {
     breadcrumb = document.createElement("nav");
     breadcrumb.className = "hm-role-breadcrumb";
-    breadcrumb.setAttribute("aria-label", "Էջի ուղի");
+    breadcrumb.setAttribute("aria-label", uiText('shell.breadcrumbAria'));
     main.prepend(breadcrumb);
   }
   const current = page === "teacher" && new URLSearchParams(location.search).get("view") === "class"
-    ? "Ընտրված դասարան"
+    ? uiText('shell.selectedClass')
     : sidebar.querySelector('.hm-role-nav [aria-current="page"]')?.textContent || config.links[0][0];
   // Only rebuild when the presentation changes; never observe or change auth state.
   if (breadcrumb.dataset.current === `${config.label}:${current}`) return;
@@ -496,7 +516,7 @@ function syncWorkspaceBreadcrumb() {
   const home = document.createElement("li");
   const link = document.createElement("a");
   link.href = config.links[0][1];
-  link.textContent = config.label;
+  link.textContent = config.displayLabel;
   home.append(link);
   const here = document.createElement("li");
   here.textContent = current;
@@ -541,17 +561,17 @@ function syncRoleSidebar() {
   brand.className = "hm-role-brand";
   // Staff logos return to the same workspace without loading the student entry page.
   brand.href = config.links[0][1];
-  brand.setAttribute("aria-label", `${config.label}՝ գլխավոր էջ`);
+  brand.setAttribute("aria-label", uiText('shell.workspaceHomeAria', {workspace: config.displayLabel}));
   const logo = document.createElement("img");
   logo.src = "./assets/haiedu-primary.svg";
   logo.alt = "HaiEdu";
   brand.append(logo);
   const caption = document.createElement("span");
   caption.className = "hm-workspace-label";
-  caption.textContent = "Աշխատասեղան";
+  caption.textContent = uiText('shell.workspace');
   const nav = document.createElement("nav");
   nav.className = "hm-role-nav";
-  nav.setAttribute("aria-label", "Աշխատասեղանի նավարկություն");
+  nav.setAttribute("aria-label", uiText('shell.navigationAria'));
   config.links.forEach(([label, href, home]) => {
     const link = document.createElement("a");
     link.href = href;
@@ -562,10 +582,10 @@ function syncRoleSidebar() {
   const footer = document.createElement("div");
   footer.className = "hm-role-foot";
   const pilot = document.createElement("span");
-  pilot.textContent = "Փորձնական տարբերակ";
+  pilot.textContent = uiText('shell.pilotVersion');
   const account = document.createElement("a");
   account.href = "./privacy.html";
-  account.textContent = "Հաշիվ և գաղտնիություն";
+  account.textContent = uiText('shell.accountPrivacy');
   if (page === "teacher") account.dataset.testid = "teacher-nav-privacy";
   footer.append(pilot, account);
   const existingSignOut = document.getElementById("signOutBtn");
@@ -577,7 +597,7 @@ function syncRoleSidebar() {
       const signOut = document.createElement("button");
       signOut.type = "button";
       signOut.className = "ghost hm-sidebar-signout";
-      signOut.textContent = "Դուրս գալ";
+      signOut.textContent = uiText('control.signOut');
       if (page === "teacher") signOut.dataset.testid = "teacher-nav-signout";
       signOut.addEventListener("click", () => existingSignOut.click());
       footer.append(signOut);
@@ -591,7 +611,7 @@ function syncRoleSidebar() {
   prefetchWorkspaceLinks(sidebar);
   const chip = document.createElement("span");
   chip.className = "hm-role-chip";
-  chip.textContent = config.label;
+  chip.textContent = config.displayLabel;
   const topbar = document.querySelector(".teacher-topbar, .school-admin-header, .admin-topbar, .content-topbar, .guide-topbar");
   if (page !== "teacher") topbar?.append(chip);
   syncTeacherSections();

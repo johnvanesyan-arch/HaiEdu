@@ -1,8 +1,16 @@
 // Explicit synthetic identities/services. Actual page controllers and renderers run.
-export function installAdminTextFixture({payload}){
- const session={user:{id:'bf13-admin'}};
+export function installAdminTextFixture({payload,profileOrigin}){
+ const claims={sub:'bf13-admin',session_id:'bf13-admin-session',aal:'aal2',exp:Math.floor(Date.now()/1000)+3600};
+ const session={user:{id:'bf13-admin'},access_token:'e30.'+btoa(JSON.stringify(claims)).replaceAll('=','')+'.synthetic'};
  window.__textCalls=[];
  const profile={id:session.user.id,role:'admin',account_status:'active'};
+ const originalFetch=window.fetch.bind(window);window.__textProfileReads=[];
+ window.fetch=async(input,init)=>{const request=new Request(input,init),url=new URL(request.url);
+  if(url.origin===profileOrigin&&url.pathname==='/rest/v1/profiles'){
+   if(request.method!=='GET'||request.headers.get('authorization')!=='Bearer '+session.access_token||url.searchParams.get('id')!=='eq.'+session.user.id)throw Error('Unexpected captured profile request');
+   window.__textProfileReads.push({method:request.method,actor:session.user.id});
+   return new Response(JSON.stringify([profile]),{status:200,headers:{'Content-Type':'application/json'}});
+  }return originalFetch(input,init);};
  const client={auth:{getSession:async()=>({data:{session}}),getUser:async()=>({data:{user:session.user}}),
   mfa:{getAuthenticatorAssuranceLevel:async()=>({data:{currentLevel:'aal2'}})},
   onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},

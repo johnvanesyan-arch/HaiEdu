@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {adminTextHy} from './admin-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {appendClassHistory} from './class-history.mjs';
 import { signOutAccount } from './account-signout.mjs';
@@ -21,14 +23,14 @@ function appendSubjects(teacher) {
   if (!subjects.length) {
     const empty = document.createElement("span");
     empty.className = "teacher-subject";
-    empty.textContent = "Առարկա չի նշված";
+    empty.textContent = uiText("admin.school_teacher.appendSubjects",undefined,adminTextHy);
     container.append(empty);
     return;
   }
   for (const subject of subjects) {
     const chip = document.createElement("span");
     chip.className = "teacher-subject";
-    chip.textContent = subject.name || subject.code || "Առարկա";
+    chip.textContent = subject.name || subject.code || uiText("admin.school_teacher.appendSubjects.2",undefined,adminTextHy);
     container.append(chip);
   }
 }
@@ -37,7 +39,7 @@ function studentRoster(klass) {
   if (!klass.students?.length) {
     const empty = document.createElement("p");
     empty.className = "teacher-class-empty";
-    empty.textContent = "Այս դասարանում հաստատված աշակերտ դեռ չկա։";
+    empty.textContent = uiText("admin.school_teacher.studentRoster",undefined,adminTextHy);
     return empty;
   }
   const list = document.createElement("ul");
@@ -45,9 +47,9 @@ function studentRoster(klass) {
   for (const student of klass.students) {
     const item = document.createElement("li");
     const name = document.createElement("strong");
-    name.textContent = student.displayName || "Աշակերտ";
+    name.textContent = student.displayName || uiText("admin.admin.roleLabel.3",undefined,adminTextHy);
     const email = document.createElement("span");
-    email.textContent = student.email || "Էլ. հասցեն հասանելի չէ";
+    email.textContent = student.email || uiText("admin.school_teacher.studentRoster.2",undefined,adminTextHy);
     item.append(name, email);
     list.append(item);
   }
@@ -61,22 +63,22 @@ function classAccordion(klass) {
   const title = document.createElement("span");
   title.className = "teacher-class-title";
   const name = document.createElement("strong");
-  name.textContent = klass.name || "Դասարան";
+  name.textContent = klass.name || uiText("home.class.kicker");
   const context = document.createElement("span");
   context.textContent = [klass.grade?.label, klass.subject?.name, klass.academicYear]
-    .filter(Boolean).join(" · ") || "Դասարանի համատեքստը լրացվում է";
+    .filter(Boolean).join(" · ") || uiText("admin.school_teacher.classAccordion",undefined,adminTextHy);
   title.append(name, context);
   const count = document.createElement("span");
   count.className = "teacher-class-count";
-  count.textContent = `${klass.students?.length ?? 0} աշակերտ`;
+  count.textContent = uiText("admin.school_teacher.classAccordion.2",{value1:String(klass.students?.length ?? 0)},adminTextHy);
   summary.append(title, count);
   details.append(summary, studentRoster(klass));
   return details;
 }
 
 function renderTeacher(school, teacher) {
-  $("teacherName").textContent = teacher.displayName || "Ուսուցիչ";
-  $("teacherEmail").textContent = teacher.email || "Էլ. հասցեն հասանելի չէ";
+  $("teacherName").textContent = teacher.displayName || uiText("roles.teacher");
+  $("teacherEmail").textContent = teacher.email || uiText("admin.school_teacher.studentRoster.2",undefined,adminTextHy);
   $("schoolName").textContent = school.name;
   appendSubjects(teacher);
   const classes = $("teacherClasses");
@@ -84,7 +86,7 @@ function renderTeacher(school, teacher) {
   if (!teacher.classes?.length) {
     const empty = document.createElement("div");
     empty.className = "teacher-detail-empty";
-    empty.textContent = "Այս ուսուցչին ակտիվ դասարան դեռ չի վերագրվել։";
+    empty.textContent = uiText("admin.school_teacher.renderTeacher",undefined,adminTextHy);
     classes.append(empty);
   } else {
     appendClassHistory(classes, teacher.classes, rows => {
@@ -108,7 +110,7 @@ const { data: profile } = userId ? await supabase.from("profiles")
   .select("role,account_status").eq("id", userId).maybeSingle() : { data: null };
 
 if (profile?.account_status !== "active" || profile?.role !== "school_admin") {
-  showDenied("Այս էջը հասանելի է միայն ակտիվ դպրոցի ադմինիստրատորին։");
+  showDenied(uiText("admin.school_teacher.page",undefined,adminTextHy));
 } else {
   $("accountAccessLink").classList.add("hidden");
   $("signOutBtn").classList.remove("hidden");
@@ -116,13 +118,13 @@ if (profile?.account_status !== "active" || profile?.role !== "school_admin") {
   const schoolId = params.get("school");
   const membershipId = params.get("membership");
   if (!schoolId || !membershipId) {
-    showDenied("Ուսուցիչ ընտրված չէ։ Վերադարձեք ուսուցիչների ցանկին։");
+    showDenied(uiText("admin.school_teacher.page.2",undefined,adminTextHy));
   } else {
     const { data, error } = await invokeRateAware(supabase,"get-school-admin-overview", { body: {} });
     const school = data?.schools?.find((item) => item.id === schoolId);
     const teacher = school?.teachers?.find((item) => item.membershipId === membershipId);
     if (error || !school || !teacher) {
-      showDenied("Այս ուսուցչի տվյալները հասանելի չեն ձեր դպրոցի հաշվին։");
+      showDenied(uiText("admin.school_teacher.page.3",undefined,adminTextHy));
     } else {
       renderTeacher(school, teacher);
     }

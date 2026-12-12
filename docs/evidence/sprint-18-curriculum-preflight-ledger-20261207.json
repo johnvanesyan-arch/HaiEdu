@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "kind": "local-curriculum-preflight-source-evidence-ledger",
+  "recordedAt": "2026-12-07T12:16:53.558208+00:00",
+  "baseCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "branch": "codex/sprint-18-local-recovery-20261207",
+  "unpublished": true,
+  "productionTouched": false,
+  "githubActionsTriggered": false,
+  "productionQaDispatched": false,
+  "humanReview": "deferred",
+  "ownerUsabilityAcceptance": "not given",
+  "provider": {
+    "artifact": "sprint-18-curriculum-preflight-provider-20261207.json",
+    "sha256": "b2c6424a4627920b469ad2935b4f09eabfb585d99da371215d7267a748185067",
+    "passedGroups": 6
+  },
+  "offline": {
+    "artifact": "sprint-18-curriculum-preflight-offline-20261207.json",
+    "sha256": "ef4cd272e01b73b716a176f790956fa9c7c147a4eabcb4d73ac46a54525c20f0",
+    "passed": 43,
+    "failed": 0,
+    "rawLogSha256": "091141a0869c2bd46f9e463d91e9cc10b27a61360c933232c352f00ab8530da3"
+  },
+  "earlierProviderRuns": [
+    {
+      "artifact": "sprint-18-curriculum-preflight-provider-attempt-1-20261207.json",
+      "sha256": "d918d68f54073e8efa6701564fbf111a81eb044f670d979c4125f8a81fec4672",
+      "failureType": "UniqueViolation",
+      "passed": false,
+      "scope": "Earlier source-bound iteration; not final current-source qualification"
+    },
+    {
+      "artifact": "sprint-18-curriculum-preflight-provider-attempt-2-20261207.json",
+      "sha256": "9e8336549b6abf190814395caa613494909b81746ae98f76dee04a3fc4662bae",
+      "failureType": "KeyError",
+      "passed": false,
+      "scope": "Earlier source-bound iteration; not final current-source qualification"
+    },
+    {
+      "artifact": "sprint-18-curriculum-preflight-provider-attempt-3-20261207.json",
+      "sha256": "7055a26d40544174cbbf9960c6e03d24e96a62a280c7a4f27272f7b0f131316e",
+      "failureType": "RaiseException",
+      "passed": false,
+      "scope": "Earlier source-bound iteration; not final current-source qualification"
+    },
+    {
+      "artifact": "sprint-18-curriculum-preflight-provider-attempt-4-20261207.json",
+      "sha256": "92437abf6e7429c498c0ce699825f7d4f538c86e16d2c1644fa96c840bffa2c4",
+      "failureType": "CheckViolation",
+      "passed": false,
+      "scope": "Earlier source-bound iteration; not final current-source qualification"
+    },
+    {
+      "artifact": "sprint-18-curriculum-preflight-provider-attempt-5-20261207.json",
+      "sha256": "5c418489659fba53841f9a3cc1d78f51ad0fbc16d75d5c2f7dda81b63dbced88",
+      "failureType": "InvalidTextRepresentation",
+      "passed": false,
+      "scope": "Earlier source-bound iteration; not final current-source qualification"
+    },
+    {
+      "artifact": "sprint-18-curriculum-preflight-provider-attempt-6-20261207.json",
+      "sha256": "b424cd940e2ff8ffe94128b017a3f2ab1cab3bf3940e371d56ada83cf225496e",
+      "failureType": "RuntimeError",
+      "passed": false,
+      "scope": "Earlier source-bound iteration; not final current-source qualification"
+    },
+    {
+      "artifact": "sprint-18-curriculum-preflight-provider-attempt-7-20261207.json",
+      "sha256": "8343f63ecf3e80340fa20d870fd4f8f5f9a78cb073e167c799182f7275991949",
+      "failureType": null,
+      "passed": true,
+      "scope": "Earlier source-bound iteration; not final current-source qualification"
+    }
+  ],
+  "artifacts": {
+    "snapshot.json": {
+      "artifact": "sprint-18-curriculum-preflight-snapshot-20261207.json",
+      "sha256": "93680e947fdb15c144846a2279eea7ab16825551ed246ca4e89fa01e2a7719b8"
+    },
+    "report.json": {
+      "artifact": "sprint-18-curriculum-preflight-report-20261207.json",
+      "sha256": "228d4a4396ecc751b7387b4843be1d04a3583406af060646affdbc28135466d0"
+    },
+    "report.md": {
+      "artifact": "sprint-18-curriculum-preflight-report-20261207.md",
+      "sha256": "93a228323adec215b857f89b6b9d2715c325d7c36bc7015ba74aabff0a6d322c"
+    }
+  },
+  "sourceHashes": {
+    "scripts/curriculum_change_preflight.py": "9d39677dab3f8468b7d04568b39c1ffee78053d90f75dd0137efc20b9c554235",
+    "scripts/curriculum_preflight_snapshot.py": "7cec7ab4ec6da15929c4f6e76a9e7e28a917eeac6db1846303dfe00e5b77e638",
+    "tests/curriculum-change-preflight-test.py": "c4bc9feaa71329adb342959afad0745f5efad68e6d30b885e36e01fe9f1947df",
+    "tests/curriculum-preflight-integration.py": "cf2ce3272737055659a3b5cf29f4556bd1d70ae79ac9d6789ac3995768c86c88"
+  },
+  "preservedEarlierSourceAndEvidence": {
+    "scripts/curriculum_transition_readiness.py": "01783488e4b7eaa923088f3da27e8dc984e1ff88dd28a7243bb69b5882485853",
+    "scripts/rehearse-curriculum-reversal.py": "b09f4ba9668ba5fcac85ce9afb488e218e6e6bb7621852603e0bc53e96d7c18a",
+    "tests/curriculum-transition-readiness-test.py": "af104ea19c6a45a332b025dbaecad61e3a400c05ebd38bcab0b8fc71d8fecdec",
+    "tests/curriculum-work-integration.py": "39ed53af03acf9d26e38aec88449d64dbf176e96b7ab227bf53fc1725746d80d",
+    "tests/learner-history-integration.py": "1cf28aede79f84e9e469dbe3510f1dc5390250101acedf2924ae47579f80e518",
+    "supabase/proposals/baseline-compatibility/schema.sql": "eab2a14c2ce84c7e78b223bff876b5dc8b68589e4a6fc80ae4f1826fb0e073c7",
+    "supabase/proposals/curriculum-work/work.sql": "ef06657d2542a93158988e64c338766814aac529ba66ea4257b64eeac69d9067",
+    "supabase/proposals/curriculum-work/serialization.sql": "9eaa281d9d6ab92b91cbf0c6a228112459043c8e35b49fbde9d3d8b693622bb2",
+    ".github/workflows/ci.yml": "08e0e41a9d33202eea32e0bdb3ae5175ba5409bbcd0def2203626725c495b207",
+    "supabase/updates/plan.json": "abe1b6068ac0c769b2085bb5f3efeb49f22f8791cc39701f9eecc823afe7908d",
+    "supabase/baseline/schema.sql": "ebb4b64573def624858ddc2b132e6d8623f31248669fe1958e722afb2c4df38e",
+    "web-build/current.json": "28a7202edbcd04aba4ff721de91476e019ebd6a6760ba5177523c8620c813d87",
+    "docs/evidence/sprint-18-baseline-compatibility-20261207.json": "2f66afe40688ebb626f9082280a5eecf8be5f80ec9e7d2d9c86dff14fe9878fa",
+    "docs/evidence/sprint-18-baseline-display-20261207.json": "ef8ae73129f504b19562b426bc7d7a5738b3bb2b42240bc3b5f63dc894ad3042",
+    "docs/evidence/sprint-18-unfinished-work-ui-20261207.json": "3afba657e036b2bfb1a3f4b632d32d77fcb040b2fd95eacf6aef7b03c57d532f",
+    "docs/evidence/sprint-18-unfinished-work-provider-attempt-1-20261207.json": "16e6a487140445f8a1324a7c99ff2afcc55cb24e1a634690d1b2a9154a960d60",
+    "docs/evidence/sprint-18-learner-history-provider-20261207.json": "646a1a0769da510c7b8bed570179b9e52ad3bc6e47a958f26dfa922389e5325c",
+    "docs/evidence/sprint-18-unfinished-work-provider-attempt-2-20261207.json": "b1e1cc62d0b358d48fffcb5fa1c0abd208fd3fccc62f1fa0e88fbb9683614556",
+    "docs/evidence/sprint-18-unfinished-work-provider-attempt-3-20261207.json": "c35f02003f99e6d212700151df81ddbbdd4bce01c471fe2b9967d0d834027c6a",
+    "docs/evidence/sprint-18-prepared-erasure-20261207.json": "428c4804a00924d8044703206e102ecd9924b130099c6bf8467f375d225dc865",
+    "docs/evidence/sprint-18-local-recovery-20261207.json": "4359946856554fe9945716236ebaaf2bb1eec9c67d526d12c930f57a6c15d842",
+    "docs/evidence/sprint-18-erasure-file-checkpoint-20261207.json": "2300fceee000b8c3aafe79c6c4f645666856f66c87a91a267998444d808b13fe",
+    "docs/evidence/sprint-18-learner-history-ui-20261207.json": "b04a873e34831c4b727c0b7138d06a82b195be0afce567efc3aefaaab90cac53",
+    "docs/evidence/sprint-18-curriculum-reversal-20261207.json": "ded3335f0e9f3bab8bcb47bd17dd6d00c35b2f0d482fc22e6ade1ca77f206db6",
+    "docs/evidence/sprint-18-unfinished-work-provider-20261207.json": "a976c8a9e5910def19d5dea28a371faaa56ecb9c48d50073ed683acf10b85b0e"
+  },
+  "readBatchScope": "readOnlyApplicationBatches contains ordinary checked_read before/after full public/private hashes. The separate scheduled concurrent gate writer intentionally changes global rows outside the reader transaction and is excluded from these equality batches. PostgreSQL READ ONLY applies to both kinds of reads.",
+  "actualFixtureScope": "Normal v1 single-choice baselines/partial Practice and extended-text writing; real local Auth/REST/Edge setup. Third-release pending writing, an unbound active session and a same-release registered legacy result/adapter are explicitly synthetic constrained SQL imports, not claimed normal delivery journeys.",
+  "configurationScope": "configurationSha256 pins sorted per-release/unit packages from the existing baseline compatibility validator (blueprints/runtime/model plus frozen release collections). It is not a complete semantic-equivalence judgment or every platform/grading rule fingerprint.",
+  "mappingScope": "Fresh actual exact grant and revocation; unfinished Practice metadata digest drift after revocation, plus an explicit completed-Diagnostic immutability refusal. No fresh active-mapping source-evidence-drift or every mapping-failure provider claim.",
+  "reusedEvidence": "Earlier recovery, reversal, compatibility, history and unfinished-work receipts retain their exact bytes. Their unchanged runtime/Edge/browser sources are reused; no full npm/browser/Storage lease replay for Python-only reader.",
+  "limitations": [
+    "Only one programme with identical full unit sets and direct successor/predecessor lineage is modeled.",
+    "New actual fixture has one governed unit; multiple-unit input boundaries are offline/source-qualified.",
+    "No future write/history preservation guarantee, commit lease, activation guard, reverse mapping or migration writer.",
+    "Input JSON cannot establish its own live database provenance/completeness.",
+    "Final saved report is a deliberately blocked fictional negative-control fixture, not an assessment of production learners."
+  ],
+  "requiredCiUnchanged": true,
+  "applicationAndBrowserSourcesUnchanged": true,
+  "updatePlanAndBaselineUnchanged": true,
+  "independentSourceReview": "Automated review; does not supply deferred human/SME acceptance.",
+  "finalVerification": {
+    "sourceAndReceiptHashesMatch": true,
+    "actualSnapshotRecomputedReportMatches": true,
+    "actualCliMarkdownReadbackMatches": true,
+    "newDocumentationLinksExist": true,
+    "gitDiffCheckPassed": true,
+    "priorLocalRuntimeSourceHashesUnchanged": true,
+    "ownedFixtureContainersAndNetworksRemaining": 0,
+    "baselineComparisonNote": "The base commit contains neither earlier unpublished Sprint18 work nor its build. Runtime preservation is compared against the starting hashes and prior unfinished-work source ledger, not against that base commit."
+  }
+}

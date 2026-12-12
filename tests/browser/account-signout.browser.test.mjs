@@ -41,6 +41,7 @@ async function fixture(t,{file=null,mode='returnedActive',readsFail=0,held=false
  const state={account:{displayName:'Synthetic name'},preferences:{product_analytics_opt_in:false,research_use_opt_in:false}};
  const workflowBusy=false,workflowsInFlight=new Map(),sessionCheck=0,busy=false,editorDirty=false,currentUserId='actor-A',userId='actor-A';
  const allowTeacherLeave=()=>window.__logout.canLeave,canLeave=allowTeacherLeave,discardOkay=allowTeacherLeave,closeMfa=async()=>{},cleanupFactors=async()=>{},clearContentDashboardCache=()=>{};
+ ${file==='admin-security.js'?"let ownerKey='actor-A:fixture',signOutBlock=null,logoutTicket=null,latestSession=window.__logout.session;const live=true,authEvents=0,accountEpoch=0;const invalidateSecurity=()=>{ownerKey=null;logoutTicket=null;};const identityKey=session=>session?.user?.id??null;const bootstrapSecurity=async session=>{latestSession=session;ownerKey=identityKey(session);};":''}
  ${code}
  document.querySelector('#signOutBtn')?.classList.remove('hidden');
  window.__ready=true;`;

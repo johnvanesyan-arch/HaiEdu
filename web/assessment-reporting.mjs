@@ -1,11 +1,13 @@
+import {uiText} from './interface-locale.mjs';
+import {learningTextHy} from './learning-copy.hy.mjs';
 import {escapeHtml as esc} from './learning-navigation.mjs';
 import {teacherDate} from './teacher-dates.mjs';
 // The saved policy/result supplies the assessed groups. Never infer additional
 // outcomes, a course grade or a separate performed task from a pass flag.
-export const assessmentScopeText = 'Արդյունքը վերաբերում է միայն այս ստուգմամբ գնահատված հմտություններին։ Այն ամբողջ դասընթացի ընդհանուր գնահատականը չէ և չի ներառում առանձին գնահատվող աշխատանքները։';
+export const assessmentScopeText = uiText('learning.reporting.assessmentScopeText.literal.1', undefined, learningTextHy);
 export function assessmentScopeMarkup({disclosure=false}={}) {
   const text=`<p class="subtle" data-assessment-scope>${assessmentScopeText}</p>`;
-  return disclosure ? `<details class="assessment-scope"><summary>Արդյունքների սահմանները</summary>${text}</details>` : text;
+  return disclosure ? `<details class="assessment-scope"><summary>${uiText('learning.reporting.assessmentScopeMarkup.text.1', undefined, learningTextHy)}</summary>${text}</details>` : text;
 }
 export function assessmentGroupMarkup(group,{points=false,showPercent=true}={}) {
   const numerator=points?group.earned:group.correct,denominator=points?group.possible:group.answered;
@@ -13,28 +15,28 @@ export function assessmentGroupMarkup(group,{points=false,showPercent=true}={}) 
   const unassessed=numerator===0&&denominator===0;
   const assessed=valid(numerator)&&valid(denominator)&&denominator>0&&numerator<=denominator;
   const state=unassessed?'unassessed':assessed?'assessed':'unavailable';
-  const value=unassessed?'Չի գնահատվել':!assessed?'Տվյալը հասանելի չէ':`${points?Number(numerator.toFixed(2)):numerator}/${denominator}${points?' միավոր':''}${showPercent&&group.percent!=null?` · ${esc(group.percent)}%`:''}`;
-  return `<p class="assessment-group" data-assessment-state="${state}">${esc(group.label)}՝ ${value}${group.determinesPass?' · հաշվի է առնվում ստուգարքը հանձնելիս':''}</p>`;
+  const value=unassessed?uiText('learning.reporting.assessmentGroupMarkup.literal.1', undefined, learningTextHy):!assessed?uiText('learning.reporting.assessmentGroupMarkup.literal.2', undefined, learningTextHy):`${points?Number(numerator.toFixed(2)):numerator}/${denominator}${points?uiText('learning.reporting.assessmentGroupMarkup.literal.3', undefined, learningTextHy):''}${showPercent&&group.percent!=null?` · ${esc(group.percent)}%`:''}`;
+  return `<p class="assessment-group" data-assessment-state="${state}">${uiText('learning.reporting.assessmentGroupMarkup.text.1', {value1: String(esc(group.label)), value2: String(value), value3: String(group.determinesPass?uiText('learning.reporting.assessmentGroupMarkup.literal.4', undefined, learningTextHy):'')}, learningTextHy)}</p>`;
 }
 export function assessmentSkillRules(policy, skills = []) {
-  const minima=Object.entries(policy?.minimumCorrectBySkill ?? {}).map(([id,n],index)=>`<li>${esc(skills.find(s=>s.id===id)?.nameHy || `Հմտություն ${index+1}`)}՝ ${esc(n)}</li>`).join('');
-  return minima ? `<details class="assessment-skill-rules"><summary>Ըստ հմտության պահանջները</summary><p>Ամբողջությամբ ճիշտ պատասխանների նվազագույն թիվը՝</p><ul>${minima}</ul></details>` : '';
+  const minima=Object.entries(policy?.minimumCorrectBySkill ?? {}).map(([id,n],index)=>`<li>${uiText('learning.reporting.assessmentSkillRules.text.1', {value1: String(esc(skills.find(s=>s.id===id)?.nameHy || uiText('learning.reporting.assessmentSkillRules.template.1', {value1: String(index+1)}, learningTextHy))), value2: String(esc(n))}, learningTextHy)}</li>`).join('');
+  return minima ? `<details class="assessment-skill-rules"><summary>${uiText('learning.reporting.assessmentSkillRules.text.2', undefined, learningTextHy)}</summary><p>${uiText('learning.reporting.assessmentSkillRules.text.3', undefined, learningTextHy)}</p><ul>${minima}</ul></details>` : '';
 }
 export function assessmentRules(policy, skills = []) {
   const points=['haiedu-assessment-policy-v3','haiedu-assessment-policy-v4','haiedu-assessment-policy-v5'].includes(policy?.schemaVersion);
   if (!points && policy?.schemaVersion !== 'haiedu-assessment-policy-v2') return '';
   if (!policy.questionCountBySkill) return '';
   const counts=policy.questionCountBySkill;
-  const groups=(policy.reportingGroups ?? []).map(g=>`${esc(g.label)}՝ ${g.skillIds.reduce((n,id)=>n+(counts[id] ?? 0),0)} հարց`).join(' · ');
+  const groups=(policy.reportingGroups ?? []).map(g=>uiText('learning.reporting.assessmentRules.template.1', {value1: String(esc(g.label)), value2: String(g.skillIds.reduce((n,id)=>n+(counts[id] ?? 0),0))}, learningTextHy)).join(' · ');
   if (policy.minimumPercent == null) return groups ? `<p>${groups}</p>${assessmentScopeMarkup()}` : '';
   const total=policy.scoredSkillIds.reduce((n,id)=>n+counts[id],0);
   const skillRules=assessmentSkillRules(policy,skills);
   if(points){
     const partial=policy.responseTypes.some(type=>['typed_fields','matching'].includes(type));
     const ordering=policy.responseTypes.includes('ordering');
-    return `<p>${groups}</p><p>Յուրաքանչյուր հարցի առավելագույն միավորը 1 է։${partial?' Դաշտերի ու զույգերի համար միավորը հաշվվում է ըստ ճիշտ լրացված մասերի բաժնի։':''}${ordering?' Հերթականության առաջադրանքում միավոր տրվում է միայն ամբողջությամբ ճիշտ հերթականության համար։':''} Ստուգարքն անցնելու համար անհրաժեշտ է գնահատվող հարցերի միավորների առնվազն ${policy.minimumPercent}%-ը։ Բոլոր հարցերին պատասխանելը պարտադիր է։</p>${skillRules}${assessmentScopeMarkup()}`;
+    return `<p>${groups}</p><p>${uiText('learning.reporting.assessmentRules.text.1', {value1: String(partial?uiText('learning.reporting.assessmentRules.literal.1', undefined, learningTextHy):''), value2: String(ordering?uiText('learning.reporting.assessmentRules.literal.2', undefined, learningTextHy):''), value3: String(policy.minimumPercent)}, learningTextHy)}</p>${skillRules}${assessmentScopeMarkup()}`;
   }
-  return `<p>${groups}</p><p>Ստուգարքը հանձնելու համար գնահատվող ${total} հարցից առնվազն ${Math.ceil(total*policy.minimumPercent/100)}-ին պետք է ճիշտ պատասխանել։${Object.entries(counts).some(([id,n])=>n>0 && !policy.scoredSkillIds.includes(id)) ? ' Մյուս հարցերի արդյունքները ներկայացվում են առանձին և չեն ազդում ստուգարքը հանձնելու վրա։' : ''} Բոլոր հարցերին պատասխանելը պարտադիր է։</p>${skillRules}${assessmentScopeMarkup()}`;
+  return `<p>${groups}</p><p>${uiText('learning.reporting.assessmentRules.text.2', {value1: String(total), value2: String(Math.ceil(total*policy.minimumPercent/100)), value3: String(Object.entries(counts).some(([id,n])=>n>0 && !policy.scoredSkillIds.includes(id)) ? uiText('learning.reporting.assessmentRules.literal.3', undefined, learningTextHy) : '')}, learningTextHy)}</p>${skillRules}${assessmentScopeMarkup()}`;
 }
 // hideUnassessed (student pages, 16.5B review, Phase 4): omit groups with nothing assessed
 // (R3) and a lone pass-determining group that only repeats the overall score (R4). Teacher views
@@ -52,12 +54,12 @@ export function assessmentResultMarkup(result,{includeScope=true,hideUnassessed=
     result={...result,groups:groups.length===1&&repeatsScore(groups[0])?[]:groups};
   }
   if (result?.schemaVersion === 'haiedu-assessment-result-v3') {
-    const format=s=>`${Number(Number(s.earned).toFixed(2))}/${s.possible} միավոր${s.percent==null?'':` · ${s.percent}%`}`;
-    return `${result.score?`<p><strong>${result.passed?'Ստուգարքն անցած է':'Ստուգարքը չի անցել'} · ${format(result.score)}</strong></p>`:''}${result.groups.map(g=>assessmentGroupMarkup(g,{points:true})).join('')}${scope}`;
+    const format=s=>uiText('learning.reporting.assessmentResultMarkup.template.1', {value1: String(Number(Number(s.earned).toFixed(2))), value2: String(s.possible), value3: String(s.percent==null?'':` · ${s.percent}%`)}, learningTextHy);
+    return `${result.score?`<p><strong>${result.passed?uiText('learning.reporting.assessmentResultMarkup.literal.1', undefined, learningTextHy):uiText('learning.reporting.assessmentResultMarkup.literal.2', undefined, learningTextHy)} · ${format(result.score)}</strong></p>`:''}${result.groups.map(g=>assessmentGroupMarkup(g,{points:true})).join('')}${scope}`;
   }
   if (result?.schemaVersion !== 'haiedu-assessment-result-v2') return '';
   const score=result.score;
-  return `${score ? `<p><strong>${result.passed ? 'Ստուգարքն անցած է' : 'Ստուգարքը չի անցել'} · ${score.correct}/${score.answered} · ${score.percent}%</strong></p>` : ''}${result.groups.map(g=>assessmentGroupMarkup(g)).join('')}${scope}`;
+  return `${score ? `<p><strong>${result.passed ? uiText('learning.reporting.assessmentResultMarkup.literal.3', undefined, learningTextHy) : uiText('learning.reporting.assessmentResultMarkup.literal.4', undefined, learningTextHy)} · ${score.correct}/${score.answered} · ${score.percent}%</strong></p>` : ''}${result.groups.map(g=>assessmentGroupMarkup(g)).join('')}${scope}`;
 }
 
 // ---- School teacher check results (V12/V13; provisionally accepted 20–21 Nov 2026) ----
@@ -77,7 +79,7 @@ function readableRecord(record) {
 }
 const scoreText = ({ record, points }) => {
   const s = record.score, pct = finite(s.percent) ? ` · ${s.percent}%` : '';
-  return points ? `${Number(Number(s.earned).toFixed(2))}/${s.possible} միավոր${pct}` : `${s.correct} / ${s.answered}${pct}`;
+  return points ? uiText('learning.reporting.scoreText.template.1', {value1: String(Number(Number(s.earned).toFixed(2))), value2: String(s.possible), value3: String(pct)}, learningTextHy) : `${s.correct} / ${s.answered}${pct}`;
 };
 // The single pass-determining group replaces the score line only when its saved values equal the saved score.
 function scoredGroupIsScore({ record, points }) {
@@ -109,35 +111,35 @@ export function schoolCheckStatus(check = null) {
 
 // Box 1 of the school student panel. `check` is latestMasteryCheck; `sessions` the returned recent sessions.
 export function schoolCheckResultMarkup(check = null, sessions = []) {
-  if (!check) return '<p data-testid="school-check-empty">Այս դասարանում ստուգման արդյունք դեռ չի գրանցվել։</p>';
+  if (!check) return `<p data-testid="school-check-empty">${uiText('learning.reporting.schoolCheckResultMarkup.text.1', undefined, learningTextHy)}</p>`;
   const readable = readableRecord(check.assessmentResult);
   const passed = schoolCheckStatus(check);
-  const pill = passed === null ? '' : `<p><span class="school-pill ${passed ? 'passed' : 'not-passed'}" data-testid="school-check-status">${passed ? 'Անցած է' : 'Չի անցել'}</span></p>`;
+  const pill = passed === null ? '' : `<p><span class="school-pill ${passed ? 'passed' : 'not-passed'}" data-testid="school-check-status">${passed ? uiText('learning.reporting.schoolCheckResultMarkup.literal.1', undefined, learningTextHy) : uiText('learning.reporting.schoolCheckResultMarkup.literal.2', undefined, learningTextHy)}</span></p>`;
   let body;
   if (readable) {
     // Box 1: when the single scored group equals the saved score, its labelled line stands in for the score line.
     body = `${scoredGroupIsScore(readable) ? '' : `<p data-testid="school-check-score">${esc(scoreText(readable))}</p>`}${groupsMarkup(readable, false)}`;
   } else if (check.assessmentResult != null) {
-    body = '<p data-testid="school-check-score" data-assessment-state="unavailable">Տվյալը հասանելի չէ</p>';
+    body = `<p data-testid="school-check-score" data-assessment-state="unavailable">${uiText('learning.reporting.schoolCheckResultMarkup.text.2', undefined, learningTextHy)}</p>`;
   } else {
     const counts = matchedCheckCounts(check, sessions), pct = finite(check.percent) ? `${check.percent}%` : '';
     body = counts || pct ? `<p data-testid="school-check-score">${esc(counts ? `${counts.correct} / ${counts.answered}${pct ? ` · ${pct}` : ''}` : pct)}</p>` : '';
   }
   const completedDate = teacherDate(check.completedAt);
-  const date = completedDate ? `<p>Ավարտի ամսաթիվը՝ ${completedDate}</p>` : '';
-  return `<p class="subtle small">Այս դասարանում գրանցված արդյունք</p>${pill}${body}${date}<p class="subtle small">Արդյունքը վերաբերում է միայն այս ստուգմամբ գնահատված հմտություններին։</p>`;
+  const date = completedDate ? `<p>${uiText('learning.reporting.schoolCheckResultMarkup.text.3', {value1: String(completedDate)}, learningTextHy)}</p>` : '';
+  return `<p class="subtle small">${uiText('learning.reporting.schoolCheckResultMarkup.text.4', undefined, learningTextHy)}</p>${pill}${body}${date}<p class="subtle small">${uiText('learning.reporting.schoolCheckResultMarkup.text.5', undefined, learningTextHy)}</p>`;
 }
 
 // One mastery-check attempt in the school work history, with its own saved score.
 export function schoolAttemptMarkup(session = {}) {
   const readable = readableRecord(session.reporting);
   const passed = schoolCheckStatus({ assessmentResult: session.reporting, result: session.assessmentResult });
-  const status = passed === null ? null : passed ? 'Ստուգարքն անցած է' : 'Ստուգարքը չի անցել';
+  const status = passed === null ? null : passed ? uiText('learning.reporting.schoolAttemptMarkup.literal.1', undefined, learningTextHy) : uiText('learning.reporting.schoolAttemptMarkup.literal.2', undefined, learningTextHy);
   if (readable) {
     // History: the status line carries the saved score; a scored group equal to it is not repeated.
     return `<p>${esc([status, scoreText(readable)].filter(Boolean).join(' · '))}</p>${groupsMarkup(readable, scoredGroupIsScore(readable))}`;
   }
-  if (session.reporting != null) return `<p data-assessment-state="unavailable">${esc([status, 'Տվյալը հասանելի չէ'].filter(Boolean).join(' · '))}</p>`;
+  if (session.reporting != null) return `<p data-assessment-state="unavailable">${esc([status, uiText('learning.reporting.schoolAttemptMarkup.literal.3', undefined, learningTextHy)].filter(Boolean).join(' · '))}</p>`;
   const counts = Number.isInteger(session.correct) && Number.isInteger(session.answered) && session.answered > 0 ? `${session.correct} / ${session.answered}` : null;
   const pct = finite(session.scorePercent) ? `${session.scorePercent}%` : null;
   return `<p>${esc([status, [counts, pct].filter(Boolean).join(' · ')].filter(Boolean).join(' · ') || '—')}</p>`;

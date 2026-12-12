@@ -5,7 +5,7 @@
   <link rel="preload" href="./assets/fonts/noto-sans-armenian-ui-ded672ae8d54.woff2" as="font" type="font/woff2" crossorigin data-haiedu-forest-font="true" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
-  <title>Ֆիզիկա 7 — Հմտություններ</title>
+  <title data-ui-copy="html.physics-7.title">Ֆիզիկա 7 — Հմտություններ</title>
   <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./base.css" />
   <link rel="stylesheet" href="./styles.css" />
@@ -20,80 +20,80 @@
   <main class="shell" id="mainContent">
     <header class="topbar">
       <div>
-        <p class="eyebrow">ԱՌԱՐԿԱՅԻ ՀՄՏՈՒԹՅՈՒՆՆԵՐ</p>
-        <h1>Ֆիզիկա 7</h1>
-        <p class="subtle">Գլուխ I-ի թեմաներն ու հմտությունները։ Մյուս հասանելի գլուխները բացեք բաժինների ցանկից։</p>
+        <p class="eyebrow" data-ui-copy="html.physics-7.p">ԱՌԱՐԿԱՅԻ ՀՄՏՈՒԹՅՈՒՆՆԵՐ</p>
+        <h1 data-ui-copy-exempt="curriculum">Ֆիզիկա 7</h1>
+        <p class="subtle" data-ui-copy="html.physics-7.p.2">Գլուխ I-ի թեմաներն ու հմտությունները։ Մյուս հասանելի գլուխները բացեք բաժինների ցանկից։</p>
       </div>
       <div class="row">
-        <a class="ghost button-link" href="./privacy.html">Գաղտնիություն</a>
-        <button id="signOutBtn" class="ghost hidden">Դուրս գալ</button>
+        <a class="ghost button-link" href="./privacy.html" data-ui-copy="html.physics-7.a">Գաղտնիություն</a>
+        <button id="signOutBtn" class="ghost hidden" data-ui-copy="control.signOut">Դուրս գալ</button>
       </div>
     </header>
 
-    <section class="notice" aria-label="Բովանդակության կարգավիճակ">
-      <strong>Փորձնական բովանդակություն</strong>
-      <span>Գլուխ I-ի հմտությունները դեռևս պահանջում են վերջնական առարկայական փորձագիտական ստուգում։ Հասանելի գլուխները ներկայացված են բաժինների ցանկում։</span>
+    <section class="notice" aria-label="Բովանդակության կարգավիճակ" data-ui-copy-aria-label="html.physics-7.section.aria_label">
+      <strong data-ui-copy="html.physics-7.strong">Փորձնական բովանդակություն</strong>
+      <span data-ui-copy="html.physics-7.span">Գլուխ I-ի հմտությունները դեռևս պահանջում են վերջնական առարկայական փորձագիտական ստուգում։ Հասանելի գլուխները ներկայացված են բաժինների ցանկում։</span>
     </section>
 
     <section id="authPanel" class="card auth-card subject-auth" aria-live="polite">
-      <h2>Հաշիվը ստուգվում է…</h2>
-      <p class="subtle">Խնդրում ենք սպասել։</p>
+      <h2 data-ui-copy="html.physics-7.h2">Հաշիվը ստուգվում է…</h2>
+      <p class="subtle" data-ui-copy="html.physics-7.p.3">Խնդրում ենք սպասել։</p>
     </section>
 
     <section id="subjectPanel" class="hidden" aria-labelledby="subjectTitle">
       <div class="section-heading subject-heading">
         <div>
-          <p class="eyebrow">7-ՐԴ ԴԱՍԱՐԱՆ</p>
-          <h2 id="subjectTitle">Իմ ֆիզիկայի ուղին</h2>
-          <p class="subtle">Ընտրեք հմտություն վարժանքի համար կամ շարունակեք ընթացիկ սեսիան։</p>
+          <p class="eyebrow" data-ui-copy="html.physics-7.p.4">7-ՐԴ ԴԱՍԱՐԱՆ</p>
+          <h2 id="subjectTitle" data-ui-copy="html.physics-7.subjectTitle">Իմ ֆիզիկայի ուղին</h2>
+          <p class="subtle" data-ui-copy="html.physics-7.p.5">Ընտրեք հմտություն վարժանքի համար կամ շարունակեք ընթացիկ սեսիան։</p>
         </div>
-        <button id="refreshSubjectBtn" class="ghost">Թարմացնել</button>
+        <button id="refreshSubjectBtn" class="ghost" data-ui-copy="control.refresh">Թարմացնել</button>
       </div>
 
-      <div id="subjectLoading" class="card dashboard-loading" aria-live="polite">Հմտությունները բեռնվում են…</div>
+      <div id="subjectLoading" class="card dashboard-loading" aria-live="polite" data-ui-copy="html.physics-7.subjectLoading">Հմտությունները բեռնվում են…</div>
       <p id="subjectMessage" class="message" aria-live="polite"></p>
 
       <div id="subjectContent" class="hidden">
         <section id="activeSessionBanner" class="card active-session-banner hidden" aria-live="polite">
           <div>
-            <span class="mode-kicker">Ընթացիկ սեսիա</span>
-            <h3 id="activeSessionTitle">—</h3>
-            <p id="activeSessionText" class="subtle">—</p>
+            <span class="mode-kicker" data-ui-copy="html.physics-7.span.2">Ընթացիկ սեսիա</span>
+            <h3 id="activeSessionTitle" data-ui-copy-exempt="runtime-data">—</h3>
+            <p id="activeSessionText" class="subtle" data-ui-copy-exempt="runtime-data">—</p>
           </div>
-          <a id="activeSessionLink" class="button-link" href="./index.html?resume=1">Շարունակել</a>
+          <a id="activeSessionLink" class="button-link" href="./index.html?resume=1" data-ui-copy="html.physics-7.activeSessionLink">Շարունակել</a>
         </section>
 
         <div class="subject-summary">
           <section class="card subject-stat">
-            <span class="stat-label">Գլուխ I</span>
-            <strong id="chapterProgressText">—</strong>
-            <div class="mini-progress" role="progressbar" aria-label="Գլուխ I-ի առաջընթաց" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="stat-label" data-ui-copy="html.physics-7.span.3">Գլուխ I</span>
+            <strong id="chapterProgressText" data-ui-copy-exempt="runtime-data">—</strong>
+            <div class="mini-progress" role="progressbar" aria-label="Գլուխ I-ի առաջընթաց" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-ui-copy-aria-label="html.physics-7.chapterProgressBar.aria_label">
               <div id="chapterProgressBar" class="mini-progress-bar" style="width:0%"></div>
             </div>
-            <span id="chapterProgressMeta" class="subtle small">—</span>
+            <span id="chapterProgressMeta" class="subtle small" data-ui-copy-exempt="runtime-data">—</span>
           </section>
           <section class="card subject-stat">
-            <span class="stat-label">Ախտորոշիչ</span>
-            <strong id="subjectDiagnostic">—</strong>
-            <span id="subjectDiagnosticMeta" class="subtle small">—</span>
+            <span class="stat-label" data-ui-copy="html.physics-7.span.4">Ախտորոշիչ</span>
+            <strong id="subjectDiagnostic" data-ui-copy-exempt="runtime-data">—</strong>
+            <span id="subjectDiagnosticMeta" class="subtle small" data-ui-copy-exempt="runtime-data">—</span>
           </section>
           <section class="card subject-stat">
-            <span class="stat-label">Յուրացման ստուգում</span>
-            <strong id="subjectAssessment">—</strong>
-            <span id="subjectAssessmentMeta" class="subtle small">—</span>
-            <a class="text-link" href="./mastery.html">Դիտել կարգավիճակը</a>
-            <a id="chapterReviewLink" class="text-link hidden" href="./practice.html?mode=chapter_review">Կրկնել գլուխը</a>
+            <span class="stat-label" data-ui-copy="html.physics-7.span.5">Յուրացման ստուգում</span>
+            <strong id="subjectAssessment" data-ui-copy-exempt="runtime-data">—</strong>
+            <span id="subjectAssessmentMeta" class="subtle small" data-ui-copy-exempt="runtime-data">—</span>
+            <a class="text-link" href="./mastery.html" data-ui-copy="html.physics-7.a.2">Դիտել կարգավիճակը</a>
+            <a id="chapterReviewLink" class="text-link hidden" href="./practice.html?mode=chapter_review" data-ui-copy="html.physics-7.chapterReviewLink">Կրկնել գլուխը</a>
           </section>
         </div>
 
         <section class="card chapter-card chapter-active" aria-labelledby="chapterOneTitle">
           <div class="chapter-header">
             <div>
-              <span class="mode-kicker">Գլուխ I · ակտիվ</span>
-              <h2 id="chapterOneTitle">Բնության ուսումնասիրության ֆիզիկական մեթոդները</h2>
-              <p class="subtle">5 թեմա · 10 հմտություն</p>
+              <span class="mode-kicker" data-ui-copy="html.physics-7.span.6">Գլուխ I · ակտիվ</span>
+              <h2 id="chapterOneTitle" data-ui-copy-exempt="curriculum">Բնության ուսումնասիրության ֆիզիկական մեթոդները</h2>
+              <p class="subtle" data-ui-copy="html.physics-7.p.6">5 թեմա · 10 հմտություն</p>
             </div>
-            <span id="chapterStateBadge" class="status-badge neutral">Բեռնվում է</span>
+            <span id="chapterStateBadge" class="status-badge neutral" data-ui-copy="html.physics-7.chapterStateBadge">Բեռնվում է</span>
           </div>
           <div id="topicList" class="topic-list"></div>
         </section>

@@ -88,7 +88,9 @@ export async function routeGovernedLearning({admin,studentId,token,request,opera
     })};
   } catch (error) {
     const message = String(error?.message ?? '');
+    if (message === 'curriculum_transition_busy') return {status:503,body:{error:'learning_context_service_unavailable'}};
     if (operation === 'help') {
+      if (error?.code === 'HNT02' && message === 'pre_answer_help_requires_blank_draft') return {status:409,body:{error:'pre_answer_help_requires_blank_draft'}};
       if (isHintStateConflict(error)) return {status:409,body:{error:'hint_state_conflict'}};
       if (['session_not_active','help_not_available_in_assessment','help_not_needed_after_correct_answer','remediation_guide_missing'].includes(message)) return {status:409,body:{error:message}};
       if (message === 'learning_context_unavailable') return {status:403,body:{error:'learning_context_unavailable'}};

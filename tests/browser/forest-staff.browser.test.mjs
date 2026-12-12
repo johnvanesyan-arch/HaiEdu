@@ -9,7 +9,7 @@ import {readFile,mkdir} from 'node:fs/promises';
 import {chromium,expect} from '@playwright/test';
 import {fixture as teacherFixture} from '../fixtures/teacher-performance-browser.mjs';
 let browser;
-before(async()=>browser=await chromium.launch({headless:true}));
+before(async()=>browser=await chromium.launch({headless:true,...(process.env.WRITING_QA_CHROMIUM?{executablePath:process.env.WRITING_QA_CHROMIUM}:{})}));
 after(async()=>browser?.close());
 
 async function pageFixture(t,file,{gate,master=false}={}) {
@@ -26,8 +26,8 @@ async function pageFixture(t,file,{gate,master=false}={}) {
     try {
       // Staff page tests exercise native layout and the real role shell, with
       // authorization outcomes simulated. They do not claim signed-in acceptance.
-      const blocked=gate&&/\.m?js$/.test(name)&&!['/role-layout.js','/ux.js','/config.js','/account-signout.mjs','/navigation-focus.mjs'].includes(name);
-      const body=blocked?'':await readFile(new URL('../../web'+name,import.meta.url));
+      const blocked=gate&&/\.m?js$/.test(name)&&!['/role-layout.js','/ux.js','/config.js','/account-signout.mjs','/navigation-focus.mjs','/text-safety.mjs','/interface-locale.mjs','/locale.hy.mjs','/runtime-locale.hy.mjs','/common-copy.hy.mjs','/shared-chrome.hy.mjs','/static-interface.hy.mjs','/ux-copy.hy.mjs','/interface-errors.hy.mjs','/admin-shared-copy.hy.mjs'].includes(name);
+      const body=blocked?'':await readFile(name==='/role-layout.js'&&process.env.CHROME_ROLE_BASELINE_SOURCE?process.env.CHROME_ROLE_BASELINE_SOURCE:new URL('../../web'+name,import.meta.url));
       return route.fulfill({body,contentType:name.endsWith('.html')?'text/html':/\.m?js$/.test(name)?'text/javascript':name.endsWith('.css')?'text/css':name.endsWith('.svg')?'image/svg+xml':'application/octet-stream'});
     }catch{return route.fulfill({status:404,body:''});}
   });

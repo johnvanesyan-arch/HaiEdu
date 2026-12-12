@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {adminTextHy} from './admin-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {appendClassHistory,analyticsClassOptions,analyticsClassLabel} from './class-history.mjs';
 import { signOutAccount } from './account-signout.mjs';
@@ -47,9 +49,9 @@ function renderOverview() {
   const years = dashboardState.years.get(schoolId);
   const teachers = dashboardState.teachers.get(schoolId);
   const invitations = dashboardState.invitations.filter((invite) => invite.school_id === schoolId);
-  $("overviewSchoolCode").textContent = school?.school_code ? `Դպրոցի կոդ՝ ${school.school_code}` : "";
+  $("overviewSchoolCode").textContent = school?.school_code ? uiText("admin.school_admin.renderOverview",{value1:String(school.school_code)},adminTextHy) : "";
   $("overviewYear").textContent = years
-    ? (years.find((year) => year.status === "active")?.label || "Չկա") : "—";
+    ? (years.find((year) => year.status === "active")?.label || uiText("admin.school_admin.renderOverview.2",undefined,adminTextHy)) : "—";
   $("overviewTeachers").textContent = teachers
     ? String(teachers.filter((teacher) => teacher.membership_status === "active"
       && teacher.account_status === "active").length) : "—";
@@ -60,12 +62,12 @@ function renderOverview() {
       .filter((klass) => klass.isActive).length) : "—";
   $("overviewInvites").textContent = dashboardState.invitations.length
     ? String(invitations.length) : (schoolId ? "0" : "—");
-  if (!schoolId) return message("overviewMessage", "Դպրոց ընտրեք ամփոփումը տեսնելու համար։", true);
+  if (!schoolId) return message("overviewMessage", uiText("admin.school_admin.renderOverview.3",undefined,adminTextHy), true);
   if (years && !years.some((year) => year.status === "active"))
-    return message("overviewMessage", "Առաջին քայլը՝ բացեք ընթացիկ ուսումնական տարին։");
+    return message("overviewMessage", uiText("admin.school_admin.renderOverview.4",undefined,adminTextHy));
   if (teachers && !teachers.some((teacher) => teacher.membership_status === "active"))
-    return message("overviewMessage", "Ուսումնական տարին բաց է։ Այժմ կարող եք հրավիրել ուսուցիչների։");
-  message("overviewMessage", "Դպրոցի հիմնական կարգավորումները պատրաստ են։");
+    return message("overviewMessage", uiText("admin.school_admin.renderOverview.5",undefined,adminTextHy));
+  message("overviewMessage", uiText("admin.school_admin.renderOverview.6",undefined,adminTextHy));
 }
 
 function displayPercent(value) {
@@ -99,20 +101,20 @@ function renderSchoolAnalytics(payload) {
   const enrollmentContexts = Number(analytics.enrollment?.contexts ?? 0);
   renderRateMetric("analyticsParticipation", "analyticsParticipationDetail", "analyticsParticipationBar",
     analytics.participation?.rate,
-    `${Number(analytics.participation?.students ?? 0)} մասնակցած · ${enrolledStudents} ընդգրկված աշակերտ`);
+    uiText("admin.school_admin.renderSchoolAnalytics",{value1:String(Number(analytics.participation?.students ?? 0)),value2:String(enrolledStudents)},adminTextHy));
   const diagnosticAccuracy = analytics.diagnostic?.averageAccuracy;
   renderRateMetric("analyticsDiagnostic", "analyticsDiagnosticDetail", "analyticsDiagnosticBar",
     analytics.diagnostic?.completionRate,
-    `${Number(analytics.diagnostic?.completedContexts ?? 0)}/${Number(analytics.diagnostic?.eligibleContexts ?? enrollmentContexts)} համատեքստ${diagnosticAccuracy !== null && diagnosticAccuracy !== undefined && Number.isFinite(Number(diagnosticAccuracy)) ? ` · պատասխանների ճշտությունը՝ ${displayPercent(diagnosticAccuracy)}` : ""}`);
+    uiText("admin.school_admin.renderSchoolAnalytics.3",{value1:String(Number(analytics.diagnostic?.completedContexts ?? 0)),value2:String(Number(analytics.diagnostic?.eligibleContexts ?? enrollmentContexts)),value3:String(diagnosticAccuracy !== null && diagnosticAccuracy !== undefined && Number.isFinite(Number(diagnosticAccuracy)) ? uiText("admin.school_admin.renderSchoolAnalytics.2",{value1:String(displayPercent(diagnosticAccuracy))},adminTextHy) : "")},adminTextHy));
   renderRateMetric("analyticsMastery", "analyticsMasteryDetail", "analyticsMasteryBar",
     analytics.mastery?.passRate,
-    `${Number(analytics.mastery?.passedContexts ?? 0)}/${Number(analytics.mastery?.attemptedContexts ?? 0)} ավարտված համատեքստ`);
+    uiText("admin.school_admin.renderSchoolAnalytics.4",{value1:String(Number(analytics.mastery?.passedContexts ?? 0)),value2:String(Number(analytics.mastery?.attemptedContexts ?? 0))},adminTextHy));
   $("analyticsReview").textContent = String(Number(analytics.chapterReview?.completedSessions ?? 0));
-  $("analyticsReviewDetail").textContent = `${Number(analytics.chapterReview?.students ?? 0)} աշակերտ · ${Number(analytics.chapterReview?.qualifyingSessions ?? 0)} պարտադիր կրկնություն`;
+  $("analyticsReviewDetail").textContent = uiText("admin.school_admin.renderSchoolAnalytics.5",{value1:String(Number(analytics.chapterReview?.students ?? 0)),value2:String(Number(analytics.chapterReview?.qualifyingSessions ?? 0))},adminTextHy);
 
   renderEvidenceGroups($("analyticsEvidenceGroups"),payload);
-  if (!enrollmentContexts) message("analyticsMessage", "Ընտրված համատեքստում ընդգրկված աշակերտ չկա։");
-  else if (!Number(analytics.evidence?.exactSessions ?? 0)) message("analyticsMessage", "Ընտրված համատեքստում դեռ հաստատված ուսումնական աշխատանք չկա։");
+  if (!enrollmentContexts) message("analyticsMessage", uiText("admin.school_admin.renderSchoolAnalytics.6",undefined,adminTextHy));
+  else if (!Number(analytics.evidence?.exactSessions ?? 0)) message("analyticsMessage", uiText("admin.school_admin.renderSchoolAnalytics.7",undefined,adminTextHy));
   else message("analyticsMessage", "");
 }
 
@@ -134,8 +136,8 @@ async function loadSchoolAnalytics({ resetFilters = false } = {}) {
   for (const id of ["analyticsParticipation","analyticsDiagnostic","analyticsMastery","analyticsReview","analyticsParticipationDetail","analyticsDiagnosticDetail","analyticsMasteryDetail","analyticsReviewDetail"]) $(id).textContent = "—";
   for (const id of ["analyticsParticipationBar","analyticsDiagnosticBar","analyticsMasteryBar"]) $(id).hidden=true;
   $("analyticsEvidenceGroups").replaceChildren();
-  message("analyticsMessage", "Տվյալները բեռնվում են…");
-  setButtonBusy(refresh, true, "Թարմացվում է…");
+  message("analyticsMessage", uiText("admin.school_admin.loadSchoolAnalytics",undefined,adminTextHy));
+  setButtonBusy(refresh, true, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
 
   let data, error;
   try {
@@ -151,36 +153,36 @@ async function loadSchoolAnalytics({ resetFilters = false } = {}) {
   } catch (requestError) {
     error = requestError;
   } finally {
-    if (version === analyticsLoadVersion) setButtonBusy(refresh, false, "Թարմացվում է…");
+    if (version === analyticsLoadVersion) setButtonBusy(refresh, false, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
   }
   if (version !== analyticsLoadVersion || $("overviewSchool").value !== schoolId) return;
   if (error || !data?.analytics || !data?.options) {
     const code = await functionErrorCode(error);
     if (version !== analyticsLoadVersion || $("overviewSchool").value !== schoolId) return;
     message("analyticsMessage", (rateLimitMessage(error) ?? (code === "analytics_scope_unavailable"
-      ? "Ընտրված վերլուծական համատեքստը հասանելի չէ։"
-      : "Վերլուծական տվյալները չբեռնվեցին։ Փորձեք ավելի ուշ։")), true);
+      ? uiText("admin.school_admin.loadSchoolAnalytics.3",undefined,adminTextHy)
+      : uiText("admin.school_admin.loadSchoolAnalytics.4",undefined,adminTextHy))), true);
     return;
   }
 
   dashboardState.analyticsOptions = data.options;
   replaceAnalyticsOptions($("analyticsYearFilter"), data.options.academicYears ?? [], null, data.scope?.academicYearId ?? "");
-  replaceAnalyticsOptions($("analyticsProgrammeFilter"), data.options.programmes ?? [], "Բոլոր առարկաները և դասարանները", data.scope?.subjectProgramId ?? "");
+  replaceAnalyticsOptions($("analyticsProgrammeFilter"), data.options.programmes ?? [], uiText("admin.school_admin.loadSchoolAnalytics.5",undefined,adminTextHy), data.scope?.subjectProgramId ?? "");
   const selectedProgrammeId = data.scope?.subjectProgramId ?? "";
   const selectedClassId = data.scope?.classId ?? "";
   if((data.options.classes ?? []).some(row=>row.id===selectedClassId&&row.isActive===false))$("analyticsArchivedClasses").checked=true;
   const classRows = analyticsClassOptions(data.options.classes ?? [], {
     programmeId:selectedProgrammeId,includeArchived:$("analyticsArchivedClasses").checked,selectedId:selectedClassId,
   }).map(row=>({...row,label:analyticsClassLabel(row)}));
-  replaceAnalyticsOptions($("analyticsClassFilter"), classRows, "Բոլոր դասարանները", data.scope?.classId ?? "");
-  replaceAnalyticsOptions($("analyticsReleaseFilter"),data.options.releases ?? [],"Բոլոր թողարկումները",data.scope?.curriculumReleaseId ?? "");
-  replaceAnalyticsOptions($("analyticsUnitFilter"),(data.options.units ?? []).filter(row=>row.curriculumReleaseId===data.scope?.curriculumReleaseId),"Բոլոր գլուխները",data.scope?.unitId ?? "");
+  replaceAnalyticsOptions($("analyticsClassFilter"), classRows, uiText("admin.school_admin.loadSchoolAnalytics.6",undefined,adminTextHy), data.scope?.classId ?? "");
+  replaceAnalyticsOptions($("analyticsReleaseFilter"),data.options.releases ?? [],uiText("admin.school_admin.loadSchoolAnalytics.7",undefined,adminTextHy),data.scope?.curriculumReleaseId ?? "");
+  replaceAnalyticsOptions($("analyticsUnitFilter"),(data.options.units ?? []).filter(row=>row.curriculumReleaseId===data.scope?.curriculumReleaseId),uiText("admin.school_admin.loadSchoolAnalytics.8",undefined,adminTextHy),data.scope?.unitId ?? "");
   renderSchoolAnalytics(data);
 }
 
 async function invite(kind, values, messageId, form) {
   const button = form.querySelector("button[type=submit]");
-  setButtonBusy(button, true, "Ուղարկվում է…");
+  setButtonBusy(button, true, uiText("admin.school_admin.invite",undefined,adminTextHy));
   message(messageId, "");
 
   let error = null;
@@ -191,24 +193,24 @@ async function invite(kind, values, messageId, form) {
   } catch (requestError) {
     error = requestError;
   } finally {
-    setButtonBusy(button, false, "Ուղարկվում է…");
+    setButtonBusy(button, false, uiText("admin.school_admin.invite",undefined,adminTextHy));
   }
 
   if (error) {
     if (await functionErrorCode(error) === "mfa_required") {
-      message(messageId, (rateLimitMessage(error) ?? ("Master admin գործողությունների համար անհրաժեշտ է հաստատել MFA-ն։")), true);
+      message(messageId, (rateLimitMessage(error) ?? (uiText("admin.school_admin.invite.2",undefined,adminTextHy))), true);
       window.setTimeout(() => location.assign("./admin-security.html"), 700);
       return;
     }
     if (await emailLimitExceeded(error))
       return message(messageId,
-        (rateLimitMessage(error) ?? ("Հրավերը չուղարկվեց․ էլ. նամակների ժամային սահմանաչափը սպառվել է։ Փորձեք ավելի ուշ։")), true);
+        (rateLimitMessage(error) ?? (uiText("admin.school_admin.invite.3",undefined,adminTextHy))), true);
     return message(messageId,
-      (rateLimitMessage(error) ?? ("Հրավերը չուղարկվեց։ Ստուգեք թույլտվությունը, հասցեն և կրկնվող հաշիվները։")), true);
+      (rateLimitMessage(error) ?? (uiText("admin.school_admin.invite.4",undefined,adminTextHy))), true);
   }
 
   form.reset();
-  message(messageId, "Հրավերի հարցումն ընդունվել է։ Ստուգեք նաև Spam բաժինը. նամակի ստացումը դեռ հաստատված չէ։");
+  message(messageId, uiText("admin.school_admin.invite.5",undefined,adminTextHy));
   await loadPendingInvites();
 }
 
@@ -216,8 +218,8 @@ async function loadPendingInvites() {
   const list = $("pendingInvites");
   const refreshButton = $("refreshInvitesBtn");
   list.replaceChildren();
-  message("pendingMessage", "Բեռնվում է…");
-  setButtonBusy(refreshButton, true, "Թարմացվում է…");
+  message("pendingMessage", uiText("admin.school_admin.loadPendingInvites",undefined,adminTextHy));
+  setButtonBusy(refreshButton, true, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
 
   let data;
   let error = null;
@@ -228,18 +230,18 @@ async function loadPendingInvites() {
   } catch (requestError) {
     error = requestError;
   } finally {
-    setButtonBusy(refreshButton, false, "Թարմացվում է…");
+    setButtonBusy(refreshButton, false, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
   }
 
   if (error || !Array.isArray(data?.invitations)) {
-    message("pendingMessage", (rateLimitMessage(error) ?? ("Հրավերների ցանկը հասանելի չէ։ Փորձեք ավելի ուշ։")), true);
+    message("pendingMessage", (rateLimitMessage(error) ?? (uiText("admin.school_admin.loadPendingInvites.2",undefined,adminTextHy))), true);
     return;
   }
 
   const invitations = data.invitations;
   dashboardState.invitations = invitations;
   renderOverview();
-  message("pendingMessage", invitations.length ? "" : "Սպասվող հրավերներ չկան։");
+  message("pendingMessage", invitations.length ? "" : uiText("admin.school_admin.loadPendingInvites.3",undefined,adminTextHy));
 
   for (const invite of invitations) {
     const row = document.createElement("article");
@@ -253,7 +255,7 @@ async function loadPendingInvites() {
 
     const roleBadge = document.createElement("span");
     roleBadge.className = "invite-role";
-    roleBadge.textContent = invite.kind === "teacher" ? "Ուսուցիչ" : "Դպրոցի ադմինիստրատոր";
+    roleBadge.textContent = invite.kind === "teacher" ? uiText("roles.teacher") : uiText("admin.school_admin.loadPendingInvites.4",undefined,adminTextHy);
 
     const email = document.createElement("strong");
     email.className = "invite-email";
@@ -261,12 +263,12 @@ async function loadPendingInvites() {
 
     const scope = document.createElement("p");
     scope.className = "invite-meta";
-    scope.textContent = [invite.school_name, invite.subject_name].filter(Boolean).join(" · ") || "Դպրոցական հրավեր";
+    scope.textContent = [invite.school_name, invite.subject_name].filter(Boolean).join(" · ") || uiText("admin.school_admin.loadPendingInvites.5",undefined,adminTextHy);
 
     const expiry = document.createElement("p");
     expiry.className = "invite-expiry";
     const expiresAt = new Date(invite.expires_at).toLocaleString("hy-AM");
-    expiry.textContent = invite.expired ? "Ժամկետանց հրավեր" : `Վավեր է մինչև ${expiresAt}`;
+    expiry.textContent = invite.expired ? uiText("admin.school_admin.loadPendingInvites.6",undefined,adminTextHy) : uiText("admin.school_admin.loadPendingInvites.7",{value1:String(expiresAt)},adminTextHy);
 
     title.append(roleBadge, email);
     main.append(title, scope, expiry);
@@ -278,9 +280,9 @@ async function loadPendingInvites() {
       const resendButton = document.createElement("button");
       resendButton.type = "button";
       resendButton.className = "ghost";
-      resendButton.textContent = "Վերաուղարկել";
+      resendButton.textContent = uiText("admin.school_admin.loadPendingInvites.8",undefined,adminTextHy);
       resendButton.addEventListener("click", async () => {
-        setButtonBusy(resendButton, true, "Ուղարկվում է…");
+        setButtonBusy(resendButton, true, uiText("admin.school_admin.invite",undefined,adminTextHy));
         let result, resendError;
         try {
           ({ data: result, error: resendError } = await invokeRateAware(supabase,"manage-staff-invitation", {
@@ -290,13 +292,13 @@ async function loadPendingInvites() {
           resendError = requestError;
         }
         if (resendError || result?.resendRequested !== true) {
-          setButtonBusy(resendButton, false, "Ուղարկվում է…");
+          setButtonBusy(resendButton, false, uiText("admin.school_admin.invite",undefined,adminTextHy));
           if (await emailLimitExceeded(resendError))
-            return message("pendingMessage", (rateLimitMessage(resendError) ?? ("Վերաուղարկումը սահմանափակվել է․ էլ. նամակների ժամային սահմանաչափը սպառվել է։ Փորձեք ավելի ուշ։")), true);
-          return message("pendingMessage", (rateLimitMessage(resendError) ?? ("Վերաուղարկման հարցումը չհաջողվեց։ Ստուգեք էլ. փոստի կարգավորումները կամ փորձեք ավելի ուշ։")), true);
+            return message("pendingMessage", (rateLimitMessage(resendError) ?? (uiText("admin.school_admin.loadPendingInvites.9",undefined,adminTextHy))), true);
+          return message("pendingMessage", (rateLimitMessage(resendError) ?? (uiText("admin.school_admin.loadPendingInvites.10",undefined,adminTextHy))), true);
         }
         await loadPendingInvites();
-        message("pendingMessage", "Վերաուղարկման հարցումն ընդունվել է։ Բացեք միայն ամենավերջին նամակի հղումը. նախորդ հղումներն այլևս չեն գործում։ Ստուգեք նաև Spam բաժինը։");
+        message("pendingMessage", uiText("admin.school_admin.loadPendingInvites.11",undefined,adminTextHy));
       });
       actions.append(resendButton);
     }
@@ -304,19 +306,19 @@ async function loadPendingInvites() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "ghost danger-ghost";
-    button.textContent = "Չեղարկել";
+    button.textContent = uiText("control.cancel");
     button.addEventListener("click", async () => {
-      if (!window.confirm("Չեղարկե՞լ այս հրավերը։")) return;
-      setButtonBusy(button, true, "Չեղարկվում է…");
+      if (!window.confirm(uiText("admin.school_admin.loadPendingInvites.12",undefined,adminTextHy))) return;
+      setButtonBusy(button, true, uiText("admin.school_admin.loadPendingInvites.13",undefined,adminTextHy));
       const { data: result, error: revokeError } = await invokeRateAware(supabase,"manage-staff-invitation", {
         body: { action: "revoke", invitationId: invite.invitation_id },
       });
       if (revokeError || result?.revoked !== true) {
-        setButtonBusy(button, false, "Չեղարկվում է…");
-        return message("pendingMessage", "Հրավերը չչեղարկվեց։ Թարմացրեք ցանկը։", true);
+        setButtonBusy(button, false, uiText("admin.school_admin.loadPendingInvites.13",undefined,adminTextHy));
+        return message("pendingMessage", uiText("admin.school_admin.loadPendingInvites.14",undefined,adminTextHy), true);
       }
       await loadPendingInvites();
-      message("pendingMessage", "Հրավերը չեղարկված է։");
+      message("pendingMessage", uiText("admin.school_admin.loadPendingInvites.15",undefined,adminTextHy));
     });
 
     actions.append(button);
@@ -337,7 +339,7 @@ function rosterField(label, value) {
 }
 
 async function offboardTeacher(teacher, schoolId, button) {
-  setButtonBusy(button, true, "Ստուգվում է…");
+  setButtonBusy(button, true, uiText("admin.school_admin.offboardTeacher",undefined,adminTextHy));
   try {
     const body = { schoolId, membershipId: teacher.membership_id, reason: "administrative" };
     const preview = await invokeRateAware(supabase,"manage-school-teacher", {
@@ -347,13 +349,13 @@ async function offboardTeacher(teacher, schoolId, button) {
     if (preview.error || !impact?.revision) throw (rateLimitMessage(preview.error) ? preview.error : (new Error("preview_failed")));
     if ($("rosterSchool").value !== schoolId) return;
     const confirmed = window.confirm(
-      `Դադարեցնե՞լ ${teacher.display_name || "այս ուսուցչի"} աշխատանքը այս դպրոցում։\n\n`
-      + `Կավարտվեն ${impact.activeAssignments} դասարանային նշանակումներ և ${impact.activeSubjectGrants} առարկայի թույլտվություններ։\n`
-      + `Կչեղարկվեն ${impact.unusedInvitations} չօգտագործված հրավերներ և ${impact.unusedJoinCodes} մուտքի կոդեր։\n\n`
-      + "Հաշիվը, դասարանները, աշակերտներն ու արդյունքները կպահպանվեն։ Դասարանների ուսուցումը կարող է դադարել մինչև նոր ուսուցչի նշանակումը։ Այս գործողությունը չի վերականգնվում «Վերականգնել» կոճակով։",
+      uiText("admin.school_admin.confirmed.2",{value1:String(teacher.display_name || uiText("admin.school_admin.confirmed",undefined,adminTextHy))},adminTextHy)
+      + uiText("admin.school_admin.confirmed.3",{value1:String(impact.activeAssignments),value2:String(impact.activeSubjectGrants)},adminTextHy)
+      + uiText("admin.school_admin.confirmed.4",{value1:String(impact.unusedInvitations),value2:String(impact.unusedJoinCodes)},adminTextHy)
+      + uiText("admin.school_admin.confirmed.5",undefined,adminTextHy),
     );
     if (!confirmed || $("rosterSchool").value !== schoolId) return;
-    setButtonBusy(button, true, "Դադարեցվում է…");
+    setButtonBusy(button, true, uiText("admin.school_admin.offboardTeacher.2",undefined,adminTextHy));
     const result = await invokeRateAware(supabase,"manage-school-teacher", {
       body: { ...body, action: "offboard", revision: impact.revision },
     });
@@ -361,16 +363,16 @@ async function offboardTeacher(teacher, schoolId, button) {
       let code = result.data?.error;
       try { code = (await result.error?.context?.clone().json())?.error ?? code; } catch { /* Fall back to general message. */ }
       if (code === "teacher_offboarding_preview_changed") {
-        return message("rosterMessage", "Ուսուցչի նշանակումները կամ հրավերները փոխվել են։ Թարմացրեք ցանկը և կրկին ստուգեք գործողությունը։", true);
+        return message("rosterMessage", uiText("admin.school_admin.offboardTeacher.3",undefined,adminTextHy), true);
       }
       throw new Error("offboarding_failed");
     }
     if ($("rosterSchool").value !== schoolId) return;
     await loadTeacherRoster();
-    message("rosterMessage", "Անդամակցությունն այս դպրոցում ավարտված է։ Դասարաններն ու ուսուցման պատմությունը պահպանված են։");
+    message("rosterMessage", uiText("admin.school_admin.offboardTeacher.4",undefined,adminTextHy));
   } catch(rateError) {
     if ($("rosterSchool").value === schoolId)
-      message("rosterMessage", (rateLimitMessage(rateError) ?? ("Գործողությունը չհաջողվեց հաստատել։ Թարմացրեք ցանկը և ստուգեք ուսուցչի վիճակը։")), true);
+      message("rosterMessage", (rateLimitMessage(rateError) ?? (uiText("admin.school_admin.offboardTeacher.5",undefined,adminTextHy))), true);
   } finally {
     setButtonBusy(button, false, "");
   }
@@ -385,20 +387,20 @@ function teacherCard(teacher, schoolId) {
     head.className = "roster-card-head";
     const identity = document.createElement("div");
     const name = document.createElement("h3");
-    const nameText = teacher.display_name || "Ուսուցչի անունը նշված չէ";
+    const nameText = teacher.display_name || uiText("admin.school_admin.nameText",undefined,adminTextHy);
     if (active) {
       const detailLink = document.createElement("a");
       detailLink.className = "roster-teacher-link";
       detailLink.href = `./school-teacher.html?school=${encodeURIComponent(schoolId)}&membership=${encodeURIComponent(teacher.membership_id)}`;
       detailLink.textContent = nameText;
-      detailLink.setAttribute("aria-label", `${nameText}՝ բացել դասարանները`);
+      detailLink.setAttribute("aria-label", uiText("admin.school_admin.teacherCard",{value1:String(nameText)},adminTextHy));
       name.append(detailLink);
     } else {
       name.textContent = nameText;
     }
     const email = document.createElement("p");
     email.className = "roster-email";
-    email.textContent = teacher.email || "Էլ. հասցեն անհասանելի է";
+    email.textContent = teacher.email || uiText("admin.school_admin.teacherCard.2",undefined,adminTextHy);
     identity.append(name, email);
     const stateBox = document.createElement("div");
     stateBox.className = "roster-state-actions";
@@ -410,10 +412,10 @@ function teacherCard(teacher, schoolId) {
       const accountState = document.createElement("span");
       accountState.className = "roster-account-status";
       accountState.textContent = teacher.account_status === "suspended"
-        ? "Հաշիվը կասեցված է"
+        ? uiText("admin.school_admin.teacherCard.3",undefined,adminTextHy)
         : teacher.account_status === "archived"
-          ? "Հաշիվը արխիվացված է"
-          : "Հաշիվը ակտիվ չէ";
+          ? uiText("admin.school_admin.teacherCard.4",undefined,adminTextHy)
+          : uiText("admin.school_admin.teacherCard.5",undefined,adminTextHy);
       stateBox.append(accountState);
     }
     if (teacher.membership_status === "active" || teacher.membership_status === "archived") {
@@ -421,33 +423,33 @@ function teacherCard(teacher, schoolId) {
       const archived = teacher.membership_status === "archived";
       archiveButton.type = "button";
       archiveButton.className = `ghost roster-archive-button${archived ? "" : " danger-ghost"}`;
-      archiveButton.textContent = archived ? "Վերականգնել" : "Արխիվացնել";
+      archiveButton.textContent = archived ? uiText("admin.admin.actionButtons.7",undefined,adminTextHy) : uiText("admin.admin.actionButtons.4",undefined,adminTextHy);
       archiveButton.disabled = archived && teacher.account_status !== "active";
-      if (archiveButton.disabled) archiveButton.title = "Հաշիվը նախ պետք է ակտիվացնի հարթակի ադմինիստրատորը։";
+      if (archiveButton.disabled) archiveButton.title = uiText("admin.school_admin.teacherCard.6",undefined,adminTextHy);
       archiveButton.addEventListener("click", async () => {
         if (!archived && !window.confirm(
-          "Արխիվացնե՞լ այս ուսուցչին։ Այս դպրոցի մուտքը կդադարեցվի, իսկ հաշիվը, առարկաները, դասարաններն ու պատմությունը կպահպանվեն։",
+          uiText("admin.school_admin.teacherCard.7",undefined,adminTextHy),
         )) return;
-        setButtonBusy(archiveButton, true, archived ? "Վերականգնվում է…" : "Արխիվացվում է…");
+        setButtonBusy(archiveButton, true, archived ? uiText("admin.school_admin.teacherCard.8",undefined,adminTextHy) : uiText("admin.school_admin.teacherCard.9",undefined,adminTextHy));
         const { data, error } = await invokeRateAware(supabase,"manage-school-teacher", {
           body: { action: archived ? "restore" : "archive", schoolId, membershipId: teacher.membership_id },
         });
         if (error || data?.updated !== true) {
           setButtonBusy(archiveButton, false, "");
           return message("rosterMessage", (rateLimitMessage(error) ?? (archived
-            ? "Ուսուցիչը չվերականգնվեց։ Ստուգեք հաշվի վիճակը կամ փորձեք ավելի ուշ։"
-            : "Ուսուցիչը չարխիվացվեց։ Թարմացրեք ցանկը և կրկին փորձեք։")), true);
+            ? uiText("admin.school_admin.teacherCard.10",undefined,adminTextHy)
+            : uiText("admin.school_admin.teacherCard.11",undefined,adminTextHy))), true);
         }
         await loadTeacherRoster();
         message("rosterMessage", archived
-          ? "Ուսուցիչը կրկին ակտիվ է այս դպրոցում։"
-          : "Ուսուցիչն արխիվացված է այս դպրոցում։ Հաշիվն ու ամբողջ պատմությունը պահպանված են։");
+          ? uiText("admin.school_admin.teacherCard.12",undefined,adminTextHy)
+          : uiText("admin.school_admin.teacherCard.13",undefined,adminTextHy));
       });
       stateBox.append(archiveButton);
       const offboardButton = document.createElement("button");
       offboardButton.type = "button";
       offboardButton.className = "ghost danger-ghost roster-archive-button";
-      offboardButton.textContent = "Դադարեցնել աշխատանքը";
+      offboardButton.textContent = uiText("admin.school_admin.teacherCard.14",undefined,adminTextHy);
       offboardButton.addEventListener("click", () => offboardTeacher(teacher, schoolId, offboardButton));
       stateBox.append(offboardButton);
     }
@@ -455,28 +457,28 @@ function teacherCard(teacher, schoolId) {
     card.append(head);
 
     const subjects = Array.isArray(teacher.subjects) ? teacher.subjects : [];
-    card.append(rosterField("Հաստատված առարկաներ", subjects.length
+    card.append(rosterField(uiText("admin.school_admin.teacherCard.15",undefined,adminTextHy), subjects.length
       ? subjects.map((subject) => subject.nameHy).filter(Boolean).join(" · ")
-      : "Ակտիվ առարկայի թույլտվություն չկա"));
+      : uiText("admin.school_admin.teacherCard.16",undefined,adminTextHy)));
 
     const classes = Array.isArray(teacher.classes) ? teacher.classes : [];
     const classList = document.createElement("div");
     classList.className = "roster-classes";
     const title = document.createElement("strong");
-    title.textContent = "Դասարաններ";
+    title.textContent = uiText("nav.classes");
     classList.append(title);
     if (!classes.length) {
       const empty = document.createElement("p");
-      empty.textContent = "Ակտիվ դասարանային նշանակում չկա։";
+      empty.textContent = uiText("admin.school_admin.teacherCard.17",undefined,adminTextHy);
       classList.append(empty);
     } else {
       appendClassHistory(classList, classes, rows => {
       const listElement = document.createElement("ul");
       for (const klass of rows) {
         const item = document.createElement("li");
-        const scope = [klass.subjectName, klass.gradeNumber ? `${klass.gradeNumber}-րդ դասարան` : ""]
+        const scope = [klass.subjectName, klass.gradeNumber ? uiText("admin.school_admin.scope",{value1:String(klass.gradeNumber)},adminTextHy) : ""]
           .filter(Boolean).join(" · ");
-        item.textContent = `${klass.name || "Դասարան"}${scope ? ` — ${scope}` : ""}${klass.isActive ? "" : " · Արխիվացված"}`;
+        item.textContent = `${klass.name || uiText("home.class.kicker")}${scope ? ` — ${scope}` : ""}${klass.isActive ? "" : uiText("admin.school_admin.teacherCard.18",undefined,adminTextHy)}`;
         listElement.append(item);
       }
       return listElement;
@@ -503,7 +505,7 @@ function appendRosterHistory(container, teachers, schoolId) {
   const details = document.createElement("details");
   details.className = "roster-history";
   const summary = document.createElement("summary");
-  summary.textContent = `Նախկին ուսուցիչներ · ավարտված անդամակցություններ (${teachers.length})`;
+  summary.textContent = uiText("admin.school_admin.appendRosterHistory",{value1:String(teachers.length)},adminTextHy);
   const body = document.createElement("div");
   body.className = "roster-history-body";
   for (const teacher of teachers) body.append(teacherCard(teacher, schoolId));
@@ -521,8 +523,8 @@ async function loadTeacherRoster() {
     setButtonBusy(refresh, false, "");
     return;
   }
-  message("rosterMessage", "Բեռնվում է…");
-  setButtonBusy(refresh, true, "Թարմացվում է…");
+  message("rosterMessage", uiText("admin.school_admin.loadPendingInvites",undefined,adminTextHy));
+  setButtonBusy(refresh, true, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
   let data, error;
   try {
     ({ data, error } = await invokeRateAware(supabase,"get-school-teachers", {
@@ -531,20 +533,20 @@ async function loadTeacherRoster() {
   } catch (requestError) {
     error = requestError;
   } finally {
-    if (version === teacherRosterLoadVersion) setButtonBusy(refresh, false, "Թարմացվում է…");
+    if (version === teacherRosterLoadVersion) setButtonBusy(refresh, false, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
   }
   if (version !== teacherRosterLoadVersion) return;
   if ($("rosterSchool").value !== schoolId) return;
   if (error || !Array.isArray(data?.teachers)) {
-    message("rosterMessage", (rateLimitMessage(error) ?? ("Ուսուցիչների ցանկը հասանելի չէ։ Փորձեք ավելի ուշ։")), true);
+    message("rosterMessage", (rateLimitMessage(error) ?? (uiText("admin.school_admin.loadTeacherRoster",undefined,adminTextHy))), true);
     return;
   }
   dashboardState.teachers.set(schoolId, data.teachers);
   renderOverview();
-  message("rosterMessage", data.teachers.length ? "" : "Այս դպրոցի համար հաստատված ուսուցիչներ չկան։");
-  appendRosterGroup(list, "Ակտիվ ուսուցիչներ",
+  message("rosterMessage", data.teachers.length ? "" : uiText("admin.school_admin.loadTeacherRoster.2",undefined,adminTextHy));
+  appendRosterGroup(list, uiText("admin.admin.cards.3",undefined,adminTextHy),
     data.teachers.filter((teacher) => teacher.membership_status === "active"), schoolId);
-  appendRosterGroup(list, "Արխիվացված ուսուցիչներ",
+  appendRosterGroup(list, uiText("admin.school_admin.loadTeacherRoster.3",undefined,adminTextHy),
     data.teachers.filter((teacher) => teacher.membership_status === "archived"), schoolId, true);
   appendRosterHistory(list,
     data.teachers.filter((teacher) => !["active", "archived"].includes(teacher.membership_status)), schoolId);
@@ -554,7 +556,7 @@ async function loadTeacherSubjects(schoolId) {
   const subjectSelect = $("teacherSubject");
   subjectSelect.replaceChildren();
   subjectSelect.disabled = true;
-  const loadingOption = new Option("Բեռնվում է…", "");
+  const loadingOption = new Option(uiText("admin.school_admin.loadPendingInvites",undefined,adminTextHy), "");
   loadingOption.disabled = true;
   loadingOption.selected = true;
   subjectSelect.add(loadingOption);
@@ -566,7 +568,7 @@ async function loadTeacherSubjects(schoolId) {
   subjectSelect.replaceChildren();
 
   if (error || !Array.isArray(subjects) || !subjects.length) {
-    const emptyOption = new Option("Հասանելի առարկաներ չկան", "");
+    const emptyOption = new Option(uiText("admin.school_admin.emptyOption",undefined,adminTextHy), "");
     emptyOption.disabled = true;
     emptyOption.selected = true;
     subjectSelect.add(emptyOption);
@@ -589,7 +591,7 @@ async function loadYears() {
     body: { action: "list", schoolId },
   });
   if (error || !Array.isArray(data?.years)) {
-    message("yearMessage", (rateLimitMessage(error) ?? ("Ուսումնական տարիների ցանկը հասանելի չէ։")), true);
+    message("yearMessage", (rateLimitMessage(error) ?? (uiText("admin.school_admin.loadYears",undefined,adminTextHy))), true);
     return;
   }
   dashboardState.years.set(schoolId, data.years);
@@ -597,12 +599,12 @@ async function loadYears() {
   if (!data.years.length) {
     const empty = document.createElement("p");
     empty.className = "subtle";
-    empty.textContent = "Դեռ բացված ուսումնական տարի չկա։";
+    empty.textContent = uiText("admin.school_admin.loadYears.2",undefined,adminTextHy);
     list.append(empty);
   }
   const groups = [
-    ["Ակտիվ ուսումնական տարիներ", data.years.filter((year) => year.status === "active"), false],
-    ["Արխիվացված տարիներ", data.years.filter((year) => year.status !== "active"), true],
+    [uiText("admin.school_admin.groups",undefined,adminTextHy), data.years.filter((year) => year.status === "active"), false],
+    [uiText("admin.school_admin.groups.2",undefined,adminTextHy), data.years.filter((year) => year.status !== "active"), true],
   ];
   const today = new Date().toISOString().slice(0, 10);
   for (const [titleText, years, archived] of groups) {
@@ -625,23 +627,23 @@ async function loadYears() {
       const button = document.createElement("button");
       button.type = "button";
       button.className = `ghost${archived ? "" : " danger-ghost"}`;
-      button.textContent = archived ? "Վերականգնել" : "Արխիվացնել";
+      button.textContent = archived ? uiText("admin.admin.actionButtons.7",undefined,adminTextHy) : uiText("admin.admin.actionButtons.4",undefined,adminTextHy);
       const canRestore = year.starts_on <= today && today <= year.ends_on;
       button.disabled = archived && !canRestore;
-      if (button.disabled) button.title = "Անցած ուսումնական տարին պահպանվում է որպես պատմություն և այլևս չի կարող ակտիվացվել։";
+      if (button.disabled) button.title = uiText("admin.school_admin.loadYears.3",undefined,adminTextHy);
       button.addEventListener("click", async () => {
         if (!archived && !window.confirm(
-          "Արխիվացնե՞լ ուսումնական տարին։ Այդ տարվա դասարանները կդառնան անհասանելի, բայց բոլոր տվյալները կպահպանվեն։",
+          uiText("admin.school_admin.loadYears.4",undefined,adminTextHy),
         )) return;
-        setButtonBusy(button, true, archived ? "Վերականգնվում է…" : "Արխիվացվում է…");
+        setButtonBusy(button, true, archived ? uiText("admin.school_admin.teacherCard.8",undefined,adminTextHy) : uiText("admin.school_admin.teacherCard.9",undefined,adminTextHy));
         const { data: result, error: updateError } = await invokeRateAware(supabase,"manage-school-academic-year", {
           body: { action: archived ? "restore" : "archive", schoolId, yearId: year.id },
         });
         if (updateError || result?.updated !== true) {
           setButtonBusy(button, false, "");
           return message("yearMessage", (rateLimitMessage(updateError) ?? (archived
-            ? "Տարին չվերականգնվեց։ Համոզվեք, որ այն ընթացիկ է և չի համընկնում մեկ այլ ակտիվ տարվա հետ։"
-            : "Տարին չարխիվացվեց։ Թարմացրեք ցանկը և կրկին փորձեք։")), true);
+            ? uiText("admin.school_admin.loadYears.5",undefined,adminTextHy)
+            : uiText("admin.school_admin.loadYears.6",undefined,adminTextHy))), true);
         }
         await loadYears();
         if ($("rosterSchool").value === schoolId) await loadTeacherRoster();
@@ -651,8 +653,8 @@ async function loadYears() {
         }
         if ($("overviewSchool").value === schoolId) await loadSchoolAnalytics({ resetFilters: true });
         message("yearMessage", archived
-          ? "Ուսումնական տարին և դրա նախկինում ակտիվ դասարանները կրկին հասանելի են։"
-          : "Ուսումնական տարին արխիվացված է։ Դասարանների պատմությունը պահպանված է։");
+          ? uiText("admin.school_admin.loadYears.7",undefined,adminTextHy)
+          : uiText("admin.school_admin.loadYears.8",undefined,adminTextHy));
       });
       item.append(details, button);
       group.append(item);
@@ -664,11 +666,11 @@ async function loadYears() {
 $("overviewSchool").addEventListener("change", async (event) => {
   const schoolId = event.currentTarget.value;
   for (const id of ["yearSchool", "rosterSchool", "teacherSchool"]) $(id).value = schoolId;
-  message("overviewMessage", "Թարմացվում է…");
+  message("overviewMessage", uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
   const [subjectsLoaded] = await Promise.all([
     loadTeacherSubjects(schoolId), loadYears(), loadTeacherRoster(), loadSchoolAnalytics({ resetFilters: true }),
   ]);
-  if (!subjectsLoaded) message("teacherMessage", "Այս դպրոցի համար հրապարակված առարկա չի գտնվել։", true);
+  if (!subjectsLoaded) message("teacherMessage", uiText("admin.school_admin.page",undefined,adminTextHy), true);
   renderOverview();
 });
 $("refreshAnalyticsBtn").addEventListener("click", () => loadSchoolAnalytics());
@@ -697,7 +699,7 @@ $("yearSchool").addEventListener("change", () => { message("yearMessage", ""); l
 $("yearForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = event.currentTarget.querySelector("button[type=submit]");
-  setButtonBusy(button, true, "Բացվում է…");
+  setButtonBusy(button, true, uiText("admin.school_admin.page.2",undefined,adminTextHy));
   message("yearMessage", "");
   const { data, error } = await invokeRateAware(supabase,"manage-school-academic-year", {
     body: {
@@ -705,14 +707,14 @@ $("yearForm").addEventListener("submit", async (event) => {
       label: $("yearLabel").value.trim(), startsOn: $("yearStart").value, endsOn: $("yearEnd").value,
     },
   });
-  setButtonBusy(button, false, "Բացվում է…");
+  setButtonBusy(button, false, uiText("admin.school_admin.page.2",undefined,adminTextHy));
   if (error || !data?.yearId) {
     message("yearMessage", (rateLimitMessage(error) ?? (data?.error === "school_year_overlap"
-      ? "Այս դպրոցի համար այդ ժամանակահատվածում արդեն ակտիվ տարի կա։"
-      : "Ուսումնական տարին չբացվեց։ Ստուգեք ամսաթվերը և թույլտվությունը։")), true);
+      ? uiText("admin.school_admin.page.3",undefined,adminTextHy)
+      : uiText("admin.school_admin.page.4",undefined,adminTextHy))), true);
     return;
   }
-  message("yearMessage", "Ուսումնական տարին բացվեց։ Ուսուցիչները կարող են ստեղծել համապատասխան դասարաններ։");
+  message("yearMessage", uiText("admin.school_admin.page.5",undefined,adminTextHy));
   await loadYears();
   if ($("overviewSchool").value === $("yearSchool").value) await loadSchoolAnalytics({ resetFilters: true });
 });
@@ -738,7 +740,7 @@ $("teacherForm").addEventListener("submit", async (event) => {
 $("teacherSchool").addEventListener("change", async (event) => {
   message("teacherMessage", "");
   const loaded = await loadTeacherSubjects(event.currentTarget.value);
-  if (!loaded) message("teacherMessage", "Այս դպրոցի համար հրապարակված առարկա չի գտնվել։", true);
+  if (!loaded) message("teacherMessage", uiText("admin.school_admin.page",undefined,adminTextHy), true);
 });
 supabase.auth.onAuthStateChange((event) => {
   if(event === "SIGNED_OUT") { ++analyticsLoadVersion; ++teacherRosterLoadVersion; $("analyticsEvidenceGroups").replaceChildren(); for(const id of ["overviewPanel","teachersPanel","yearPanel","teacherPanel","pendingPanel"]) $(id).classList.add("hidden"); }
@@ -792,7 +794,7 @@ if (profile?.account_status !== "active" || !["admin", "school_admin"].includes(
         loadTeacherRoster(),
         loadSchoolAnalytics({ resetFilters: true }),
       ]);
-      if (!subjectsLoaded) message("teacherMessage", "Այս դպրոցի համար հրապարակված առարկա չի գտնվել։", true);
+      if (!subjectsLoaded) message("teacherMessage", uiText("admin.school_admin.page",undefined,adminTextHy), true);
     }
   }
 

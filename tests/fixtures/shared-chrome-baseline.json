@@ -1,0 +1,1854 @@
+{
+  "sourceSha256": "a385fee13a97f55e261f5cf4bb59a77fa4ac39cb51070a96cf345d65eb7a599a",
+  "focusSha256": "6a2fa8c09f24c34e8b7ac55e83199f331ebfb9903e89947c6d70d1c080566806",
+  "cases": [
+    {
+      "options": {
+        "page": "teacher",
+        "authorized": true,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "Ուսուցիչ",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./teacher.html?view=home",
+            "current": "page"
+          },
+          {
+            "text": "Դասարաններ",
+            "href": "./teacher.html?view=classes",
+            "current": null
+          },
+          {
+            "text": "Ստուգում",
+            "href": "./teacher.html?view=review&queue=course",
+            "current": null
+          },
+          {
+            "text": "Առաջադրանքներ",
+            "href": "./teacher.html?view=assignments&tab=drafts",
+            "current": null
+          },
+          {
+            "text": "Նյութերի գրադարան",
+            "href": "./teacher.html?view=library",
+            "current": null
+          },
+          {
+            "text": "Ուղեցույց",
+            "href": "./teacher-workflows.html",
+            "current": null
+          },
+          {
+            "text": "Իմ պրոֆիլը",
+            "href": "./teacher.html?view=profile",
+            "current": null
+          },
+          {
+            "text": "Արխիվացված դասարաններ",
+            "href": "./teacher.html?view=archive",
+            "current": null
+          },
+          {
+            "text": "Հաշիվ և գաղտնիություն",
+            "href": "./privacy.html",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Ուսուցիչ՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան · Ուսուցիչ",
+          "aria": null,
+          "html": null
+        },
+        "chip": null,
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "teacher",
+        "authorized": false,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "loading",
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": {
+          "text": "",
+          "aria": null,
+          "html": "\n    <span class=\"sr-only\">Տվյալները բեռնվում են</span>\n    <div class=\"hm-loading-card hm-loading-card-wide\"><span></span><span></span><span></span></div>\n    <div class=\"hm-loading-grid\"><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div></div>"
+        }
+      }
+    },
+    {
+      "options": {
+        "page": "teacher",
+        "authorized": false,
+        "terminal": "signedOut"
+      },
+      "snapshot": {
+        "workspace": null,
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "school",
+        "authorized": true,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "Դպրոցի ադմին",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./school-admin.html",
+            "current": "page"
+          },
+          {
+            "text": "Ուսումնական տարի",
+            "href": "#yearPanel",
+            "current": null
+          },
+          {
+            "text": "Ուսուցիչներ",
+            "href": "#teachersPanel",
+            "current": null
+          },
+          {
+            "text": "Ուսուցչի հրավեր",
+            "href": "#teacherPanel",
+            "current": null
+          },
+          {
+            "text": "Սպասվող հրավերներ",
+            "href": "#pendingPanel",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Դպրոցի ադմին՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Դպրոցի ադմին",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "school",
+        "authorized": false,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "loading",
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": {
+          "text": "",
+          "aria": null,
+          "html": "\n    <span class=\"sr-only\">Տվյալները բեռնվում են</span>\n    <div class=\"hm-loading-card hm-loading-card-wide\"><span></span><span></span><span></span></div>\n    <div class=\"hm-loading-grid\"><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div></div>"
+        }
+      }
+    },
+    {
+      "options": {
+        "page": "school",
+        "authorized": false,
+        "terminal": "signedOut"
+      },
+      "snapshot": {
+        "workspace": null,
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "schoolTeacher",
+        "authorized": true,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "Դպրոցի ադմին",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./school-admin.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական տարի",
+            "href": "./school-admin.html#yearPanel",
+            "current": null
+          },
+          {
+            "text": "Ուսուցիչներ",
+            "href": "./school-admin.html#teachersPanel",
+            "current": "page"
+          },
+          {
+            "text": "Ուսուցչի հրավեր",
+            "href": "./school-admin.html#teacherPanel",
+            "current": null
+          },
+          {
+            "text": "Սպասվող հրավերներ",
+            "href": "./school-admin.html#pendingPanel",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Դպրոցի ադմին՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Դպրոցի ադմին",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "schoolTeacher",
+        "authorized": false,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "loading",
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": {
+          "text": "",
+          "aria": null,
+          "html": "\n    <span class=\"sr-only\">Տվյալները բեռնվում են</span>\n    <div class=\"hm-loading-card hm-loading-card-wide\"><span></span><span></span><span></span></div>\n    <div class=\"hm-loading-grid\"><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div></div>"
+        }
+      }
+    },
+    {
+      "options": {
+        "page": "schoolTeacher",
+        "authorized": false,
+        "terminal": "signedOut"
+      },
+      "snapshot": {
+        "workspace": null,
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "platformSchools",
+        "authorized": true,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "Հարթակի ադմին",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./admin.html",
+            "current": null
+          },
+          {
+            "text": "Դպրոցի հրավեր",
+            "href": "./school-admin.html",
+            "current": "page"
+          },
+          {
+            "text": "Դպրոցների կառավարում",
+            "href": "./admin.html#schoolsSection",
+            "current": null
+          },
+          {
+            "text": "Հաշիվներ և դերեր",
+            "href": "./admin.html#accountsSection",
+            "current": null
+          },
+          {
+            "text": "Արխիվ",
+            "href": "./admin.html#archiveSection",
+            "current": null
+          },
+          {
+            "text": "Ջնջման հարցումներ",
+            "href": "./admin.html#deletionsSection",
+            "current": null
+          },
+          {
+            "text": "Աուդիտ",
+            "href": "./admin.html#auditSection",
+            "current": null
+          },
+          {
+            "text": "Ծրագրի փոփոխություններ",
+            "href": "./curriculum-transition.html",
+            "current": null
+          },
+          {
+            "text": "Անվտանգություն",
+            "href": "./admin-security.html",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Հարթակի ադմին՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Հարթակի ադմին",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "platformSchools",
+        "authorized": false,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "loading",
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": {
+          "text": "",
+          "aria": null,
+          "html": "\n    <span class=\"sr-only\">Տվյալները բեռնվում են</span>\n    <div class=\"hm-loading-card hm-loading-card-wide\"><span></span><span></span><span></span></div>\n    <div class=\"hm-loading-grid\"><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div></div>"
+        }
+      }
+    },
+    {
+      "options": {
+        "page": "platformSchools",
+        "authorized": false,
+        "terminal": "signedOut"
+      },
+      "snapshot": {
+        "workspace": null,
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "platform",
+        "authorized": true,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "Հարթակի ադմին",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./admin.html",
+            "current": "page"
+          },
+          {
+            "text": "Դպրոցի հրավեր",
+            "href": "./school-admin.html",
+            "current": null
+          },
+          {
+            "text": "Դպրոցների կառավարում",
+            "href": "#schoolsSection",
+            "current": null
+          },
+          {
+            "text": "Հաշիվներ և դերեր",
+            "href": "#accountsSection",
+            "current": null
+          },
+          {
+            "text": "Արխիվ",
+            "href": "#archiveSection",
+            "current": null
+          },
+          {
+            "text": "Ջնջման հարցումներ",
+            "href": "#deletionsSection",
+            "current": null
+          },
+          {
+            "text": "Աուդիտ",
+            "href": "#auditSection",
+            "current": null
+          },
+          {
+            "text": "Ծրագրի փոփոխություններ",
+            "href": "./curriculum-transition.html",
+            "current": null
+          },
+          {
+            "text": "Անվտանգություն",
+            "href": "./admin-security.html",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Հարթակի ադմին՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Հարթակի ադմին",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "platform",
+        "authorized": false,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "loading",
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": {
+          "text": "",
+          "aria": null,
+          "html": "\n    <span class=\"sr-only\">Տվյալները բեռնվում են</span>\n    <div class=\"hm-loading-card hm-loading-card-wide\"><span></span><span></span><span></span></div>\n    <div class=\"hm-loading-grid\"><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div></div>"
+        }
+      }
+    },
+    {
+      "options": {
+        "page": "platform",
+        "authorized": false,
+        "terminal": "signedOut"
+      },
+      "snapshot": {
+        "workspace": null,
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "platformSecurity",
+        "authorized": true,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "Հարթակի ադմին",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./admin.html",
+            "current": null
+          },
+          {
+            "text": "Դպրոցի հրավեր",
+            "href": "./school-admin.html",
+            "current": null
+          },
+          {
+            "text": "Դպրոցների կառավարում",
+            "href": "./admin.html#schoolsSection",
+            "current": null
+          },
+          {
+            "text": "Հաշիվներ և դերեր",
+            "href": "./admin.html#accountsSection",
+            "current": null
+          },
+          {
+            "text": "Արխիվ",
+            "href": "./admin.html#archiveSection",
+            "current": null
+          },
+          {
+            "text": "Ջնջման հարցումներ",
+            "href": "./admin.html#deletionsSection",
+            "current": null
+          },
+          {
+            "text": "Աուդիտ",
+            "href": "./admin.html#auditSection",
+            "current": null
+          },
+          {
+            "text": "Ծրագրի փոփոխություններ",
+            "href": "./curriculum-transition.html",
+            "current": null
+          },
+          {
+            "text": "Անվտանգություն",
+            "href": "./admin-security.html",
+            "current": "page"
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Հարթակի ադմին՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Հարթակի ադմին",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "platformSecurity",
+        "authorized": false,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "loading",
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": {
+          "text": "",
+          "aria": null,
+          "html": "\n    <span class=\"sr-only\">Տվյալները բեռնվում են</span>\n    <div class=\"hm-loading-card hm-loading-card-wide\"><span></span><span></span><span></span></div>\n    <div class=\"hm-loading-grid\"><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div></div>"
+        }
+      }
+    },
+    {
+      "options": {
+        "page": "platformSecurity",
+        "authorized": false,
+        "terminal": "signedOut"
+      },
+      "snapshot": {
+        "workspace": null,
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "content",
+        "authorized": true,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "Բովանդակության թիմ",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./content.html",
+            "current": "page"
+          },
+          {
+            "text": "Ստուգման հերթ",
+            "href": "./content-review.html",
+            "current": null
+          },
+          {
+            "text": "Հարցերի բանկ",
+            "href": "./content-bank.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական ծրագիր",
+            "href": "./content-curriculum.html",
+            "current": null
+          },
+          {
+            "text": "Ծրագրի փոփոխություններ",
+            "href": "./curriculum-transition.html",
+            "current": null
+          },
+          {
+            "text": "Փորձնական տվյալներ",
+            "href": "./content-evidence.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական նյութեր",
+            "href": "./content-materials.html",
+            "current": null
+          },
+          {
+            "text": "Նյութերի գրադարան",
+            "href": "./resource-library.html",
+            "current": null
+          },
+          {
+            "text": "Օգնության ուղեցույցներ",
+            "href": "./content-guides.html",
+            "current": null
+          },
+          {
+            "text": "Թյուր պատկերացումներ",
+            "href": "./content-misconceptions.html",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Բովանդակության թիմ՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Բովանդակության թիմ",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "content",
+        "authorized": false,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "loading",
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": {
+          "text": "",
+          "aria": null,
+          "html": "\n    <span class=\"sr-only\">Տվյալները բեռնվում են</span>\n    <div class=\"hm-loading-card hm-loading-card-wide\"><span></span><span></span><span></span></div>\n    <div class=\"hm-loading-grid\"><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div></div>"
+        }
+      }
+    },
+    {
+      "options": {
+        "page": "content",
+        "authorized": false,
+        "terminal": "signedOut"
+      },
+      "snapshot": {
+        "workspace": null,
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "contentReview",
+        "authorized": true,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "Բովանդակության թիմ",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./content.html",
+            "current": null
+          },
+          {
+            "text": "Ստուգման հերթ",
+            "href": "./content-review.html",
+            "current": "page"
+          },
+          {
+            "text": "Հարցերի բանկ",
+            "href": "./content-bank.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական ծրագիր",
+            "href": "./content-curriculum.html",
+            "current": null
+          },
+          {
+            "text": "Ծրագրի փոփոխություններ",
+            "href": "./curriculum-transition.html",
+            "current": null
+          },
+          {
+            "text": "Փորձնական տվյալներ",
+            "href": "./content-evidence.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական նյութեր",
+            "href": "./content-materials.html",
+            "current": null
+          },
+          {
+            "text": "Նյութերի գրադարան",
+            "href": "./resource-library.html",
+            "current": null
+          },
+          {
+            "text": "Օգնության ուղեցույցներ",
+            "href": "./content-guides.html",
+            "current": null
+          },
+          {
+            "text": "Թյուր պատկերացումներ",
+            "href": "./content-misconceptions.html",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Բովանդակության թիմ՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Բովանդակության թիմ",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "contentReview",
+        "authorized": false,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "loading",
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": {
+          "text": "",
+          "aria": null,
+          "html": "\n    <span class=\"sr-only\">Տվյալները բեռնվում են</span>\n    <div class=\"hm-loading-card hm-loading-card-wide\"><span></span><span></span><span></span></div>\n    <div class=\"hm-loading-grid\"><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div></div>"
+        }
+      }
+    },
+    {
+      "options": {
+        "page": "contentReview",
+        "authorized": false,
+        "terminal": "signedOut"
+      },
+      "snapshot": {
+        "workspace": null,
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "contentBank",
+        "authorized": true,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "Բովանդակության թիմ",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./content.html",
+            "current": null
+          },
+          {
+            "text": "Ստուգման հերթ",
+            "href": "./content-review.html",
+            "current": null
+          },
+          {
+            "text": "Հարցերի բանկ",
+            "href": "./content-bank.html",
+            "current": "page"
+          },
+          {
+            "text": "Ուսումնական ծրագիր",
+            "href": "./content-curriculum.html",
+            "current": null
+          },
+          {
+            "text": "Ծրագրի փոփոխություններ",
+            "href": "./curriculum-transition.html",
+            "current": null
+          },
+          {
+            "text": "Փորձնական տվյալներ",
+            "href": "./content-evidence.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական նյութեր",
+            "href": "./content-materials.html",
+            "current": null
+          },
+          {
+            "text": "Նյութերի գրադարան",
+            "href": "./resource-library.html",
+            "current": null
+          },
+          {
+            "text": "Օգնության ուղեցույցներ",
+            "href": "./content-guides.html",
+            "current": null
+          },
+          {
+            "text": "Թյուր պատկերացումներ",
+            "href": "./content-misconceptions.html",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Բովանդակության թիմ՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Բովանդակության թիմ",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "contentBank",
+        "authorized": false,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "loading",
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": {
+          "text": "",
+          "aria": null,
+          "html": "\n    <span class=\"sr-only\">Տվյալները բեռնվում են</span>\n    <div class=\"hm-loading-card hm-loading-card-wide\"><span></span><span></span><span></span></div>\n    <div class=\"hm-loading-grid\"><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div></div>"
+        }
+      }
+    },
+    {
+      "options": {
+        "page": "contentBank",
+        "authorized": false,
+        "terminal": "signedOut"
+      },
+      "snapshot": {
+        "workspace": null,
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "contentItem",
+        "authorized": true,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "Բովանդակության թիմ",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./content.html",
+            "current": null
+          },
+          {
+            "text": "Ստուգման հերթ",
+            "href": "./content-review.html",
+            "current": null
+          },
+          {
+            "text": "Հարցերի բանկ",
+            "href": "./content-bank.html",
+            "current": "page"
+          },
+          {
+            "text": "Ուսումնական ծրագիր",
+            "href": "./content-curriculum.html",
+            "current": null
+          },
+          {
+            "text": "Ծրագրի փոփոխություններ",
+            "href": "./curriculum-transition.html",
+            "current": null
+          },
+          {
+            "text": "Փորձնական տվյալներ",
+            "href": "./content-evidence.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական նյութեր",
+            "href": "./content-materials.html",
+            "current": null
+          },
+          {
+            "text": "Նյութերի գրադարան",
+            "href": "./resource-library.html",
+            "current": null
+          },
+          {
+            "text": "Օգնության ուղեցույցներ",
+            "href": "./content-guides.html",
+            "current": null
+          },
+          {
+            "text": "Թյուր պատկերացումներ",
+            "href": "./content-misconceptions.html",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Բովանդակության թիմ՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Բովանդակության թիմ",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "contentItem",
+        "authorized": false,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "loading",
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": {
+          "text": "",
+          "aria": null,
+          "html": "\n    <span class=\"sr-only\">Տվյալները բեռնվում են</span>\n    <div class=\"hm-loading-card hm-loading-card-wide\"><span></span><span></span><span></span></div>\n    <div class=\"hm-loading-grid\"><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div></div>"
+        }
+      }
+    },
+    {
+      "options": {
+        "page": "contentItem",
+        "authorized": false,
+        "terminal": "signedOut"
+      },
+      "snapshot": {
+        "workspace": null,
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "contentCurriculum",
+        "authorized": true,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "Բովանդակության թիմ",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./content.html",
+            "current": null
+          },
+          {
+            "text": "Ստուգման հերթ",
+            "href": "./content-review.html",
+            "current": null
+          },
+          {
+            "text": "Հարցերի բանկ",
+            "href": "./content-bank.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական ծրագիր",
+            "href": "./content-curriculum.html",
+            "current": "page"
+          },
+          {
+            "text": "Ծրագրի փոփոխություններ",
+            "href": "./curriculum-transition.html",
+            "current": null
+          },
+          {
+            "text": "Փորձնական տվյալներ",
+            "href": "./content-evidence.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական նյութեր",
+            "href": "./content-materials.html",
+            "current": null
+          },
+          {
+            "text": "Նյութերի գրադարան",
+            "href": "./resource-library.html",
+            "current": null
+          },
+          {
+            "text": "Օգնության ուղեցույցներ",
+            "href": "./content-guides.html",
+            "current": null
+          },
+          {
+            "text": "Թյուր պատկերացումներ",
+            "href": "./content-misconceptions.html",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Բովանդակության թիմ՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Բովանդակության թիմ",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "contentCurriculum",
+        "authorized": false,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "loading",
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": {
+          "text": "",
+          "aria": null,
+          "html": "\n    <span class=\"sr-only\">Տվյալները բեռնվում են</span>\n    <div class=\"hm-loading-card hm-loading-card-wide\"><span></span><span></span><span></span></div>\n    <div class=\"hm-loading-grid\"><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div></div>"
+        }
+      }
+    },
+    {
+      "options": {
+        "page": "contentCurriculum",
+        "authorized": false,
+        "terminal": "signedOut"
+      },
+      "snapshot": {
+        "workspace": null,
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "contentEvidence",
+        "authorized": true,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "Բովանդակության թիմ",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./content.html",
+            "current": null
+          },
+          {
+            "text": "Ստուգման հերթ",
+            "href": "./content-review.html",
+            "current": null
+          },
+          {
+            "text": "Հարցերի բանկ",
+            "href": "./content-bank.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական ծրագիր",
+            "href": "./content-curriculum.html",
+            "current": null
+          },
+          {
+            "text": "Ծրագրի փոփոխություններ",
+            "href": "./curriculum-transition.html",
+            "current": null
+          },
+          {
+            "text": "Փորձնական տվյալներ",
+            "href": "./content-evidence.html",
+            "current": "page"
+          },
+          {
+            "text": "Ուսումնական նյութեր",
+            "href": "./content-materials.html",
+            "current": null
+          },
+          {
+            "text": "Նյութերի գրադարան",
+            "href": "./resource-library.html",
+            "current": null
+          },
+          {
+            "text": "Օգնության ուղեցույցներ",
+            "href": "./content-guides.html",
+            "current": null
+          },
+          {
+            "text": "Թյուր պատկերացումներ",
+            "href": "./content-misconceptions.html",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Բովանդակության թիմ՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Բովանդակության թիմ",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "contentEvidence",
+        "authorized": false,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "loading",
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": {
+          "text": "",
+          "aria": null,
+          "html": "\n    <span class=\"sr-only\">Տվյալները բեռնվում են</span>\n    <div class=\"hm-loading-card hm-loading-card-wide\"><span></span><span></span><span></span></div>\n    <div class=\"hm-loading-grid\"><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div></div>"
+        }
+      }
+    },
+    {
+      "options": {
+        "page": "contentEvidence",
+        "authorized": false,
+        "terminal": "signedOut"
+      },
+      "snapshot": {
+        "workspace": null,
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "contentGuides",
+        "authorized": true,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "Բովանդակության թիմ",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./content.html",
+            "current": null
+          },
+          {
+            "text": "Ստուգման հերթ",
+            "href": "./content-review.html",
+            "current": null
+          },
+          {
+            "text": "Հարցերի բանկ",
+            "href": "./content-bank.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական ծրագիր",
+            "href": "./content-curriculum.html",
+            "current": null
+          },
+          {
+            "text": "Ծրագրի փոփոխություններ",
+            "href": "./curriculum-transition.html",
+            "current": null
+          },
+          {
+            "text": "Փորձնական տվյալներ",
+            "href": "./content-evidence.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական նյութեր",
+            "href": "./content-materials.html",
+            "current": null
+          },
+          {
+            "text": "Նյութերի գրադարան",
+            "href": "./resource-library.html",
+            "current": null
+          },
+          {
+            "text": "Օգնության ուղեցույցներ",
+            "href": "./content-guides.html",
+            "current": "page"
+          },
+          {
+            "text": "Թյուր պատկերացումներ",
+            "href": "./content-misconceptions.html",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Բովանդակության թիմ՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Բովանդակության թիմ",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "contentGuides",
+        "authorized": false,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "loading",
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": {
+          "text": "",
+          "aria": null,
+          "html": "\n    <span class=\"sr-only\">Տվյալները բեռնվում են</span>\n    <div class=\"hm-loading-card hm-loading-card-wide\"><span></span><span></span><span></span></div>\n    <div class=\"hm-loading-grid\"><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div></div>"
+        }
+      }
+    },
+    {
+      "options": {
+        "page": "contentGuides",
+        "authorized": false,
+        "terminal": "signedOut"
+      },
+      "snapshot": {
+        "workspace": null,
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "contentMaterials",
+        "authorized": true,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "Բովանդակության թիմ",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./content.html",
+            "current": null
+          },
+          {
+            "text": "Ստուգման հերթ",
+            "href": "./content-review.html",
+            "current": null
+          },
+          {
+            "text": "Հարցերի բանկ",
+            "href": "./content-bank.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական ծրագիր",
+            "href": "./content-curriculum.html",
+            "current": null
+          },
+          {
+            "text": "Ծրագրի փոփոխություններ",
+            "href": "./curriculum-transition.html",
+            "current": null
+          },
+          {
+            "text": "Փորձնական տվյալներ",
+            "href": "./content-evidence.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական նյութեր",
+            "href": "./content-materials.html",
+            "current": "page"
+          },
+          {
+            "text": "Օգնության ուղեցույցներ",
+            "href": "./content-guides.html",
+            "current": null
+          },
+          {
+            "text": "Թյուր պատկերացումներ",
+            "href": "./content-misconceptions.html",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Բովանդակության թիմ՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Բովանդակության թիմ",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "contentMaterials",
+        "authorized": false,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "loading",
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": {
+          "text": "",
+          "aria": null,
+          "html": "\n    <span class=\"sr-only\">Տվյալները բեռնվում են</span>\n    <div class=\"hm-loading-card hm-loading-card-wide\"><span></span><span></span><span></span></div>\n    <div class=\"hm-loading-grid\"><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div></div>"
+        }
+      }
+    },
+    {
+      "options": {
+        "page": "contentMaterials",
+        "authorized": false,
+        "terminal": "signedOut"
+      },
+      "snapshot": {
+        "workspace": null,
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "curriculumTransition",
+        "authorized": true,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "Ծրագրի փոփոխություններ",
+        "links": [
+          {
+            "text": "Ծրագրի փոփոխություններ",
+            "href": "./curriculum-transition.html",
+            "current": "page"
+          },
+          {
+            "text": "Բովանդակության աշխատասեղան",
+            "href": "./content.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական ծրագիր",
+            "href": "./content-curriculum.html",
+            "current": null
+          },
+          {
+            "text": "Նյութերի գրադարան",
+            "href": "./resource-library.html",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Ծրագրի փոփոխություններ՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Ծրագրի փոփոխություններ",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "curriculumTransition",
+        "authorized": false,
+        "terminal": null
+      },
+      "snapshot": {
+        "workspace": "loading",
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": {
+          "text": "",
+          "aria": null,
+          "html": "\n    <span class=\"sr-only\">Տվյալները բեռնվում են</span>\n    <div class=\"hm-loading-card hm-loading-card-wide\"><span></span><span></span><span></span></div>\n    <div class=\"hm-loading-grid\"><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div></div>"
+        }
+      }
+    },
+    {
+      "options": {
+        "page": "curriculumTransition",
+        "authorized": false,
+        "terminal": "signedOut"
+      },
+      "snapshot": {
+        "workspace": null,
+        "links": [],
+        "brand": null,
+        "caption": null,
+        "chip": null,
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "school",
+        "hash": "#yearPanel"
+      },
+      "snapshot": {
+        "workspace": "Դպրոցի ադմին",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./school-admin.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական տարի",
+            "href": "#yearPanel",
+            "current": "page"
+          },
+          {
+            "text": "Ուսուցիչներ",
+            "href": "#teachersPanel",
+            "current": null
+          },
+          {
+            "text": "Ուսուցչի հրավեր",
+            "href": "#teacherPanel",
+            "current": null
+          },
+          {
+            "text": "Սպասվող հրավերներ",
+            "href": "#pendingPanel",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Դպրոցի ադմին՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Դպրոցի ադմին",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "school",
+        "hash": "#teachersPanel"
+      },
+      "snapshot": {
+        "workspace": "Դպրոցի ադմին",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./school-admin.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական տարի",
+            "href": "#yearPanel",
+            "current": null
+          },
+          {
+            "text": "Ուսուցիչներ",
+            "href": "#teachersPanel",
+            "current": "page"
+          },
+          {
+            "text": "Ուսուցչի հրավեր",
+            "href": "#teacherPanel",
+            "current": null
+          },
+          {
+            "text": "Սպասվող հրավերներ",
+            "href": "#pendingPanel",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Դպրոցի ադմին՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Դպրոցի ադմին",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "school",
+        "hash": "#pendingPanel"
+      },
+      "snapshot": {
+        "workspace": "Դպրոցի ադմին",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./school-admin.html",
+            "current": null
+          },
+          {
+            "text": "Ուսումնական տարի",
+            "href": "#yearPanel",
+            "current": null
+          },
+          {
+            "text": "Ուսուցիչներ",
+            "href": "#teachersPanel",
+            "current": null
+          },
+          {
+            "text": "Ուսուցչի հրավեր",
+            "href": "#teacherPanel",
+            "current": null
+          },
+          {
+            "text": "Սպասվող հրավերներ",
+            "href": "#pendingPanel",
+            "current": "page"
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Դպրոցի ադմին՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Դպրոցի ադմին",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    },
+    {
+      "options": {
+        "page": "school",
+        "master": true
+      },
+      "snapshot": {
+        "workspace": "Հարթակի ադմին",
+        "links": [
+          {
+            "text": "Գլխավոր",
+            "href": "./admin.html",
+            "current": null
+          },
+          {
+            "text": "Դպրոցի հրավեր",
+            "href": "./school-admin.html",
+            "current": "page"
+          },
+          {
+            "text": "Դպրոցների կառավարում",
+            "href": "./admin.html#schoolsSection",
+            "current": null
+          },
+          {
+            "text": "Հաշիվներ և դերեր",
+            "href": "./admin.html#accountsSection",
+            "current": null
+          },
+          {
+            "text": "Արխիվ",
+            "href": "./admin.html#archiveSection",
+            "current": null
+          },
+          {
+            "text": "Ջնջման հարցումներ",
+            "href": "./admin.html#deletionsSection",
+            "current": null
+          },
+          {
+            "text": "Աուդիտ",
+            "href": "./admin.html#auditSection",
+            "current": null
+          },
+          {
+            "text": "Ծրագրի փոփոխություններ",
+            "href": "./curriculum-transition.html",
+            "current": null
+          },
+          {
+            "text": "Անվտանգություն",
+            "href": "./admin-security.html",
+            "current": null
+          }
+        ],
+        "brand": {
+          "text": "",
+          "aria": "Հարթակի ադմին՝ գլխավոր էջ",
+          "html": null
+        },
+        "caption": {
+          "text": "Աշխատասեղան",
+          "aria": null,
+          "html": null
+        },
+        "chip": {
+          "text": "Հարթակի ադմին",
+          "aria": null,
+          "html": null
+        },
+        "breadcrumb": null,
+        "loading": null
+      }
+    }
+  ]
+}

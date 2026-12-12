@@ -1,0 +1,427 @@
+{
+  "attemptArchive": {
+    "failedNativePrefixGroups": 1,
+    "label": "evidence/complete-attempt-archive.json",
+    "partialCountsNotAdded": true,
+    "sha256": "66ee91c71858a5d6c7a79db065b266c4169d03a2650f6a8432ce7a78c34bbe7c"
+  },
+  "baselineSnapshot": {
+    "label": "evidence/baseline-manifest.json",
+    "sha256": "3f317dcf90534f3946d0312df40d9ea6a6d8ad18957bdf0b47113a33cb5ea1ac",
+    "taskNewProfilerAbsentAtStart": true
+  },
+  "browserUnchanged": {
+    "assets": 141,
+    "buildId": "aa705583c2e13c5141cac664d4c2910b0bde4e050346c6dc6633a0548fe03c5f",
+    "compiledPages": 30,
+    "inputs": 260
+  },
+  "constraints": {
+    "githubActionsTriggered": false,
+    "hostedTargetTouched": false,
+    "humanReview": "deferred",
+    "ownerUsabilityAcceptance": "not given",
+    "productionCapacityAccepted": false,
+    "productionQa": "paused",
+    "productionTouched": false,
+    "pushCommitMergeDeploymentOrSettingsChange": false,
+    "rawPrivatePlansExported": false,
+    "smeAcceptance": "not given"
+  },
+  "diagnosticEvidence": {
+    "actualNestedPlans": 282,
+    "diagnosticComplete": true,
+    "discoveryRawSha256": "3fff1ebe067a0cc8bd1ae84ca66df4dea2422b31448f59e9894c113cb6798457",
+    "durationRecords": 286,
+    "failedHeaderCommand": "Rejected lexical GUC-case header before DDL/body execution; canonical candidate passed.",
+    "inclusiveDurationsNotSummed": true,
+    "jitFunctionCountIsNotCompilationTime": true,
+    "nonQueryDurationRecords": 4,
+    "profileCompletePrefix": "Deliberate control exit; no added qualified groups.",
+    "qualificationComplete": false,
+    "rawPlansAndLogsPubliclyExported": false,
+    "unselectedCarriedCandidate": "Unexecuted; no accepted evidence."
+  },
+  "finalSourceDocumentManifest": {
+    "label": "evidence/final-source-and-document-manifest.json",
+    "ledgerExcludedFromSelfHash": true,
+    "sha256": "9e550aa67ad7e36bca6fb5208f85eaf1d34a50893fe15d89381f0660af0cb072"
+  },
+  "immutableCanonicalFiles": {
+    "supabase/baseline/README.md": "a4d22bdc8da0b1defd9ea81be6a72046500f5d4baccb041b0e7889557649d7e4",
+    "supabase/baseline/data-dispositions.md": "b7327b6ab4b5585d6262ef560d243af9bd06e99ce4cb9c1d1fc79fa86f6fe806",
+    "supabase/baseline/manifest.json": "a54b74a7470dcb65d7701b253866ed0d718adfde48cebd4de94e2318d9f45b37",
+    "supabase/baseline/schema.sql": "ebb4b64573def624858ddc2b132e6d8623f31248669fe1958e722afb2c4df38e",
+    "supabase/baseline/source-history-crosswalk.json": "fe7c15d49dc00e100538154d2acd8f8ed6bffc42679dff7d7bb5b5cd9c0b8706",
+    "supabase/baseline/technical-seed.sql": "4a3e08273685ad7fbf878c5a4743845da5f7a70f362fc596ab20e22c75760dc6",
+    "supabase/updates/README.md": "dc6d9da30739cef67ec2e2bbf17cb456fbee5b35eaddf405ced187b2af81f737",
+    "supabase/updates/activation/bf22_client_failure_retention.sql": "d01cfb3704eb6ef5fb90c61df29de5180bbd77c38fa86702287417f1b0661bb7",
+    "supabase/updates/fresh-data-requirements.json": "4419f41d0eea0ef74026188f7757ee45000f60ae8f0f4629b197a2ad4c6d2663",
+    "supabase/updates/historical-data-inventory.json": "d9a77c37d56beac5bbcd72051c41870772770cb5125bf3b6956ba12e8e7c4779",
+    "supabase/updates/historical-data-review.json": "771d3d6a589978b4375890eff5186e2bcaa7fc837247124fc5dbd55748cfefd6",
+    "supabase/updates/plan.json": "abe1b6068ac0c769b2085bb5f3efeb49f22f8791cc39701f9eecc823afe7908d",
+    "supabase/updates/sql/20261116201934_bf22_client_failure_reports.sql": "67d744beaff31a0e64fb488356569637863fde5fb15836ba3f04775c19833a0f",
+    "supabase/updates/sql/20261124212613_assignment_activity_summary.sql": "297cd8803eb34a30bb532a172316c7aa0367fe528fd0a8f9575c2151385468b0",
+    "supabase/updates/sql/20261128130813_exact_number.sql": "014bfd009ba75b68500ffa999e587f384f62710b1b2260005096eca401b5305b",
+    "supabase/updates/sql/20261201180239_practice_skill_selection.sql": "a8c772aa29868dfd4d8c7241e415abbd20bb48ffb913581cc0c7e51a53605db0"
+  },
+  "kind": "profiled-query-cost-source-evidence-ledger",
+  "limits": [
+    "Small-tier preview slower and elevated preview maximum worse; no uniform, tail or percentile guarantee.",
+    "Paired old/new HTTP, separate new quiet samples, fresh SQL/COMMIT and observed loaded samples are distinct populations.",
+    "Specific carried-parent and unique nonNULL ID relational rewrites only; no generic bag JOIN, native orphan, new format or wider policy acceptance.",
+    "Fixed2-context A and one B worker only; no active-cohort/multiworker/RPS/aggregate-memory or production SLO qualification.",
+    "Residual scaling and profiling remain open; no all-bottlenecks-fixed claim or UI/SME/usability/hosted-CI/rollout acceptance."
+  ],
+  "preservedPriorReportEvidenceFiles": {
+    "docs/evidence/sprint-18-apply-fence-duration-ledger-20261210.json": "422fed7d7cb5eb533bae742e533317c7aa603094c1bb78d144036217e0efc5d3",
+    "docs/evidence/sprint-18-baseline-compatibility-20261207.json": "2f66afe40688ebb626f9082280a5eecf8be5f80ec9e7d2d9c86dff14fe9878fa",
+    "docs/evidence/sprint-18-baseline-display-20261207.json": "ef8ae73129f504b19562b426bc7d7a5738b3bb2b42240bc3b5f63dc894ad3042",
+    "docs/evidence/sprint-18-curriculum-capacity-ledger-20261210.json": "d75dcbb4baf0e25392a9a3014746f73fd8790a4d1793fb0e4de5e8c705b290fd",
+    "docs/evidence/sprint-18-curriculum-commit-ledger-20261207.json": "8fd8abc32a9ed2d7037a7ac6c0dbb3b9a7fecef8fcd01117ecbd79b5d161d682",
+    "docs/evidence/sprint-18-curriculum-commit-provider-20261207.json": "8c76f5ceb6008d68653b367daf66205668b712964697fd1671820d1c2df889fb",
+    "docs/evidence/sprint-18-curriculum-commit-provider-attempt-1-20261207.json": "d9b988fee86522ed22bfe6c4cba617a0a4a925acc8bdd079c2b9a50a8b157da4",
+    "docs/evidence/sprint-18-curriculum-commit-provider-attempt-2-20261207.json": "da8a4be3dd106e83ede05fa656437864e642087ee1db467e6b023af98bc72944",
+    "docs/evidence/sprint-18-curriculum-operator-build-equivalence-20261210.json": "8320be1fc523ae7b4d25ab093695d56b8b4ab2598ce2c2dde810262832d6e34e",
+    "docs/evidence/sprint-18-curriculum-operator-preload-equivalence-20261210.json": "c9bebb0c141f8705d961574148a4d12d681b8c92b628bcdbdce4d7bade19dc8a",
+    "docs/evidence/sprint-18-curriculum-operator-ui-ledger-20261210.json": "ab6e8aac2d7ddeccfac6164cc28417a34146617ba2c5adcf1018c04e31ce112c",
+    "docs/evidence/sprint-18-curriculum-preflight-ledger-20261207.json": "ca8615913407103a4e8682ec77dd4f76a1ee4616b0737c542c9e0745d8fa0a4f",
+    "docs/evidence/sprint-18-curriculum-preflight-offline-20261207.json": "ef4cd272e01b73b716a176f790956fa9c7c147a4eabcb4d73ac46a54525c20f0",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-20261207.json": "b2c6424a4627920b469ad2935b4f09eabfb585d99da371215d7267a748185067",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-1-20261207.json": "d918d68f54073e8efa6701564fbf111a81eb044f670d979c4125f8a81fec4672",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-2-20261207.json": "9e8336549b6abf190814395caa613494909b81746ae98f76dee04a3fc4662bae",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-3-20261207.json": "7055a26d40544174cbbf9960c6e03d24e96a62a280c7a4f27272f7b0f131316e",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-4-20261207.json": "92437abf6e7429c498c0ce699825f7d4f538c86e16d2c1644fa96c840bffa2c4",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-5-20261207.json": "5c418489659fba53841f9a3cc1d78f51ad0fbc16d75d5c2f7dda81b63dbced88",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-6-20261207.json": "b424cd940e2ff8ffe94128b017a3f2ab1cab3bf3940e371d56ada83cf225496e",
+    "docs/evidence/sprint-18-curriculum-preflight-provider-attempt-7-20261207.json": "8343f63ecf3e80340fa20d870fd4f8f5f9a78cb073e167c799182f7275991949",
+    "docs/evidence/sprint-18-curriculum-preflight-report-20261207.json": "228d4a4396ecc751b7387b4843be1d04a3583406af060646affdbc28135466d0",
+    "docs/evidence/sprint-18-curriculum-preflight-report-20261207.md": "93a228323adec215b857f89b6b9d2715c325d7c36bc7015ba74aabff0a6d322c",
+    "docs/evidence/sprint-18-curriculum-preflight-snapshot-20261207.json": "93680e947fdb15c144846a2279eea7ab16825551ed246ca4e89fa01e2a7719b8",
+    "docs/evidence/sprint-18-curriculum-reversal-20261207.json": "ded3335f0e9f3bab8bcb47bd17dd6d00c35b2f0d482fc22e6ade1ca77f206db6",
+    "docs/evidence/sprint-18-curriculum-transition-api-ledger-20261210.json": "4e7413e4b24ede06554bdd976274e2da1713ac399b90193cd40f799841308471",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210-attempt-1.json": "4187c494a3a0968099a78d2ab2a6c047edb5afeee6452715f45ec2cc41b61ca2",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210-attempt-2.json": "ea64a87851bd84a118ed55b807b2f0eb2bbc9d3ecf40fa1de189de3fabd4ee17",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210-attempt-3.json": "faca46cbaeab279ad95a7b692db6fd1e41a86cb4471aca2d9a372ebe983feb6d",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210-attempt-4.json": "93a47e32006a327d73c1f63db2736300731907ccb37fa167c745c979b59bc730",
+    "docs/evidence/sprint-18-curriculum-transition-api-provider-20261210.json": "02ac43c2ccd7cb8d3c179736a411f2997859a7caa7f50da253aa4e5eb8d94369",
+    "docs/evidence/sprint-18-curriculum-transition-apply-baseline-20261210.json": "1ebbd83a820c385e141678898049534e7ff98b6ecad0b0601bc555fc96da0250",
+    "docs/evidence/sprint-18-curriculum-transition-apply-elevated-20261210.json": "1848bb4391faa6fa70c421f4bbcfb186c39edb9386e13c1da58a6a38040beb77",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-baseline-20261210.json": "3ef535eb7931e55dc39453c7438d14afa28dc8f5f58a35849f17ba7a40ad4e4b",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-elevated-20261210.json": "3297b3c1610bc2a1fb828728c7b4655e208b0a11a14a5261eabc8b0fe3dea312",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-moderate-20261210-attempt-1.json": "34ad9f4382f181d6dc9b3bcc245431e4aff404445b4b9cdf95b8ecf16241a71f",
+    "docs/evidence/sprint-18-curriculum-transition-capacity-moderate-20261210.json": "eb65ef5b1f5967a1f5418418222f7ca5a0e4c8065ace20e6f4da2d294b6e8a37",
+    "docs/evidence/sprint-18-curriculum-transition-preview-baseline-20261210.json": "ffcbc382187942df9622f269865687a2df0a4fefe9b68745ee44167d2183afdb",
+    "docs/evidence/sprint-18-curriculum-transition-preview-elevated-20261210.json": "1bad3ac9e3f0501adfddea51f16e90ebafd77710fccf64ccc42396dea2f3b416",
+    "docs/evidence/sprint-18-curriculum-transition-preview-optimized-baseline-20261210.json": "68b5137b5f5ffd4853e1aa5620f66e81d84815a6a0ecf77441fb45bfe94ba572",
+    "docs/evidence/sprint-18-curriculum-transition-preview-optimized-elevated-20261210.json": "f4d2d6c8f24a38545cdb17b3da067a59889aad30aed7f970fdbd30f52de0e654",
+    "docs/evidence/sprint-18-curriculum-transition-ui-provider-20261210.json": "c41b11a334c47f64c4ffd55f42d64ea3b39ea591be3a4bd924e5afd526c2ff60",
+    "docs/evidence/sprint-18-empty-draft-hints-false-provider-20261211.json": "a45940f3c1752cbdc11763ebb285f54050cbd057dcf0644c57122e1768079580",
+    "docs/evidence/sprint-18-empty-draft-hints-ledger-20261211.json": "09e875f53537858c5d3633be400827234d64f94957bca19ba8a3dd7e1fe418d9",
+    "docs/evidence/sprint-18-empty-draft-hints-provider-20261211.json": "004e34f1d90bb81e8b0faa7e07b44526d3c05a22baad0ab8307c1aa907c574e0",
+    "docs/evidence/sprint-18-erasure-file-checkpoint-20261207.json": "2300fceee000b8c3aafe79c6c4f645666856f66c87a91a267998444d808b13fe",
+    "docs/evidence/sprint-18-first-binding-ledger-20261211.json": "7bc0b34266d45ee9dab2a3f9a84bece0fc9919590591e535246c4659f90b50c5",
+    "docs/evidence/sprint-18-first-binding-provider-20261211.json": "113b187c2c175e78ca1698a1913dc21bfa41132eb4bbae2a2caef46917339e2b",
+    "docs/evidence/sprint-18-learner-history-provider-20261207.json": "646a1a0769da510c7b8bed570179b9e52ad3bc6e47a958f26dfa922389e5325c",
+    "docs/evidence/sprint-18-learner-history-ui-20261207.json": "b04a873e34831c4b727c0b7138d06a82b195be0afce567efc3aefaaab90cac53",
+    "docs/evidence/sprint-18-local-recovery-20261207.json": "4359946856554fe9945716236ebaaf2bb1eec9c67d526d12c930f57a6c15d842",
+    "docs/evidence/sprint-18-prepared-erasure-20261207.json": "428c4804a00924d8044703206e102ecd9924b130099c6bf8467f375d225dc865",
+    "docs/evidence/sprint-18-programme-fence-ledger-20261211.json": "aebfe3dc1de15ab66ba3058397c710cf39a21f6ab50bf1350b268f4450c80e04",
+    "docs/evidence/sprint-18-programme-fence-provider-20261211.json": "982aaac5239dd1a2cfb8ce4ec0521a2c676885bc4e56abaeef1b86f464e14bb3",
+    "docs/evidence/sprint-18-scoped-answers-ledger-20261211.json": "96f55b0c8062f3a3555e774ff5dbf157e46c94145471e0427256d8d7ed45c85c",
+    "docs/evidence/sprint-18-scoped-answers-provider-20261211.json": "de50932b48b3c95f0c16d77572cc865ccd030b9794b6abaeb0eade1d68f74976",
+    "docs/evidence/sprint-18-scoped-capacity-baseline-provider-20261211.json": "4fc77a928f2db359d4b42c0687f2ae5b3ad602965630c2abf3b9f0a9946d9ffc",
+    "docs/evidence/sprint-18-scoped-capacity-elevated-provider-20261211.json": "03ab8b7931baa5b804b567a913f9a6c5f06b102fedde9c92809ad5388ca77755",
+    "docs/evidence/sprint-18-scoped-capacity-ledger-20261211.json": "dfe102f64b917976d652ad46c8d432a3ce67776f27e9b27170c42013ce7a8157",
+    "docs/evidence/sprint-18-scoped-help-ledger-20261211.json": "9cfcc63f920837a9b947770198d2275c43b6041172d647c00a28ab8e8aa147e5",
+    "docs/evidence/sprint-18-scoped-help-provider-20261211.json": "d618af4eea74140a068d0c60cb955d4be2c6349600d0ceef0db5cf8ed5349bfa",
+    "docs/evidence/sprint-18-scoped-launch-ledger-20261211.json": "5a01896fc3fedcc1dfb48cc4c1a014ba9d29d80f77b012b6a9428f53441b7eb7",
+    "docs/evidence/sprint-18-scoped-launch-provider-20261211.json": "34be2ad3bd13549b87b3ab57429929be5e7a03fdb7e452742326bc3449b24053",
+    "docs/evidence/sprint-18-scoped-resume-ledger-20261211.json": "da1d766c2ff86548e792688ec6aa376a6bd4adddef8647d8655f4f226919bf74",
+    "docs/evidence/sprint-18-scoped-resume-provider-20261211.json": "345406a26304f74eb70b3404fc5176cc911391ea5fb691a7239a94a870131d86",
+    "docs/evidence/sprint-18-scoped-serving-ledger-20261211.json": "5a0fb7a78fa338d80efb9f6186bacf84ac2d2477f0bac29659aa0d0961e7dc72",
+    "docs/evidence/sprint-18-scoped-serving-provider-20261211.json": "055f58e341b01ddb9f19d7f042816591e843037993734e6bf48339d3dccea30a",
+    "docs/evidence/sprint-18-scoped-transition-preview-ledger-20261210.json": "8e33217e19704773f41983ccf143ebc9b920ba17d6d51fbbe7a124c8b5e7e866",
+    "docs/evidence/sprint-18-unfinished-work-provider-20261207.json": "a976c8a9e5910def19d5dea28a371faaa56ecb9c48d50073ed683acf10b85b0e",
+    "docs/evidence/sprint-18-unfinished-work-provider-attempt-1-20261207.json": "16e6a487140445f8a1324a7c99ff2afcc55cb24e1a634690d1b2a9154a960d60",
+    "docs/evidence/sprint-18-unfinished-work-provider-attempt-2-20261207.json": "b1e1cc62d0b358d48fffcb5fa1c0abd208fd3fccc62f1fa0e88fbb9683614556",
+    "docs/evidence/sprint-18-unfinished-work-provider-attempt-3-20261207.json": "c35f02003f99e6d212700151df81ddbbdd4bce01c471fe2b9967d0d834027c6a",
+    "docs/evidence/sprint-18-unfinished-work-ui-20261207.json": "3afba657e036b2bfb1a3f4b632d32d77fcb040b2fd95eacf6aef7b03c57d532f",
+    "docs/sprint-18-apply-fence-duration-20261210.md": "a1d3053c827ff4e53d0b8d8760f411573fa768cd3417e64fd0e20db052b72b3c",
+    "docs/sprint-18-baseline-compatibility-20261207.md": "bdef55d6e9f22046989273fb7b82b1ef977a80a1564d7d8aa85c844f045bde85",
+    "docs/sprint-18-baseline-display-erasure-20261207.md": "fa7775d773713b658f5294dd29fc9a77391faaf56937805028dc0cc491927d8a",
+    "docs/sprint-18-curriculum-capacity-20261210.md": "2536f9d993a4282f49bb2af86cd6a3cf672ec95c9530481dae86657813c4238b",
+    "docs/sprint-18-curriculum-commit-20261207.md": "2399c44c44adb0ed1b766f54be7be97ebcca2e6d1e128526139f725e7aa01c4b",
+    "docs/sprint-18-curriculum-operator-ui-20261210.md": "91d544cc2c86e405359ef7c37a926917db47aee89e2d5310093c24cc6d9c88c5",
+    "docs/sprint-18-curriculum-preflight-20261207.md": "9bbd302bfd6e37f5ae74b9f22a462616cbe653c4bbd3dd5a2d02e97f4fbc9595",
+    "docs/sprint-18-curriculum-reversal-20261207.md": "c5caa8b9208e25a737cfdecb84288506c9ff6e8f147f5cb2b7a55a41b67052a0",
+    "docs/sprint-18-curriculum-transition-api-20261210.md": "e7596d6adee9ff7cc0aa9b86751fa8ab0150d4c6c5593c7f3391cae2831e7853",
+    "docs/sprint-18-empty-draft-hints-20261211.md": "ab50b6b0d8223df2c1d8e95594eb2139cba76890e68d223971f4f20fb13c33e5",
+    "docs/sprint-18-first-binding-20261211.md": "b61e868cc476b597e52a3fb06ba58675bca5bec576d4fcc5b32bba7da58e33fc",
+    "docs/sprint-18-learner-history-20261207.md": "b06f6184be9c9756c855cee7f887bd9a5e654443a3fd5238146b7b85833733c0",
+    "docs/sprint-18-programme-fence-20261211.md": "208dc1b3b6c551cf69cc8f04ace15b683942dea4f0c8edc7f8e524dcb6601d7d",
+    "docs/sprint-18-scoped-answers-20261211.md": "4a8487250b978efde227bdaf183bd99efad2ef4e93c4fad9bb6f8b51884267b0",
+    "docs/sprint-18-scoped-capacity-20261211.md": "e7539086dee72a6a1e3dbb821821e3686c0cb4c6c83502b6731dbffb338605ad",
+    "docs/sprint-18-scoped-help-20261211.md": "545d7a572fc86b07513903c0f02cf5324046fa868ce1d4ca319a21fe299e2828",
+    "docs/sprint-18-scoped-launch-20261211.md": "bf57ade44bdb861f05e13fa2c4c3ab4d1068d7fdc8c669b07cdeed371d084205",
+    "docs/sprint-18-scoped-resume-20261211.md": "34b8c9a94af5bd913ae29078b71cd2e0fa2d112c79e330adbf35006d2b91a09e",
+    "docs/sprint-18-scoped-serving-20261211.md": "5aeae9cf3235d92c4c52c4ecffea8549788fdea15f712969c6405b0a95558eb8",
+    "docs/sprint-18-scoped-transition-preview-20261210.md": "b64666200d50466983546c83fb32272932a861665cf6180d711f273a3eab2036",
+    "docs/sprint-18-start-20261207.md": "eeaa5d8888a528c8d7f34fae7b6f072ddb5c08a9584d9808c14fa83ff020d9ad",
+    "docs/sprint-18-unfinished-work-20261207.md": "2827baaa0204f7f9944991bd7cfde0067d4a156b041013200cbd1b2e2af4b19e"
+  },
+  "providers": {
+    "baseline": {
+      "path": "docs/evidence/sprint-18-query-cost-baseline-provider-20261211.json",
+      "rawSourceSha256": "22f7d920cc7e8188b62cfd6dfab264a9a01ed4bdc5190c83a9aaea978b6a60cb",
+      "sha256": "df37fe8615027450b6153929e2112e7077e95878f0e497c81acaec72001ab941"
+    },
+    "elevated": {
+      "path": "docs/evidence/sprint-18-query-cost-elevated-provider-20261211.json",
+      "rawSourceSha256": "881ec6fa1689ff808aac62947ca1cbfae16c4417084af7e382fa81338400cf79",
+      "sha256": "17adacdbeadd186a5a3c0bc224110575613f5876fbdb1f5bc865207b7b5ec059"
+    }
+  },
+  "qualification": {
+    "busyStalePerTier": 0,
+    "eachTierSeparatelyComplete": true,
+    "elevatedPreviewMaximum412_281To462_651Ms": true,
+    "matchingOutcomes": 14,
+    "membershipModelCases": 5,
+    "membershipModelLabels": 8,
+    "nativeGroupsPerTier": 6,
+    "nativeOrphanAcceptanceClaimed": false,
+    "oldBodyReceiptReplayExactWithoutApplicationWrites": true,
+    "oldPreviewTokenActuallyCommittedAndReversed": true,
+    "oneWorkerRequestsPerTier": 12,
+    "oneWorkerSuccessesPerTier": 12,
+    "originalAAndLatestTestedBPreserved": true,
+    "outerAndNestedCountsNotAdded": true,
+    "pairedSamplesPerVersionPerTier": 3,
+    "pairedSummary": {
+      "baseline": {
+        "new": {
+          "forwardHttp": {
+            "maxMs": 261.266,
+            "medianMs": 220.808,
+            "minMs": 203.68,
+            "n": 3,
+            "percentileGuarantee": false,
+            "samplesMs": [
+              220.808,
+              261.266,
+              203.68
+            ]
+          },
+          "previewHttp": {
+            "maxMs": 221.167,
+            "medianMs": 110.367,
+            "minMs": 88.34,
+            "n": 3,
+            "percentileGuarantee": false,
+            "samplesMs": [
+              221.167,
+              110.367,
+              88.34
+            ]
+          },
+          "reverseHttp": {
+            "maxMs": 192.162,
+            "medianMs": 174.583,
+            "minMs": 168.182,
+            "n": 3,
+            "percentileGuarantee": false,
+            "samplesMs": [
+              168.182,
+              192.162,
+              174.583
+            ]
+          }
+        },
+        "old": {
+          "forwardHttp": {
+            "maxMs": 457.446,
+            "medianMs": 222.595,
+            "minMs": 198.345,
+            "n": 3,
+            "percentileGuarantee": false,
+            "samplesMs": [
+              457.446,
+              198.345,
+              222.595
+            ]
+          },
+          "previewHttp": {
+            "maxMs": 185.618,
+            "medianMs": 102.693,
+            "minMs": 101.398,
+            "n": 3,
+            "percentileGuarantee": false,
+            "samplesMs": [
+              185.618,
+              101.398,
+              102.693
+            ]
+          },
+          "reverseHttp": {
+            "maxMs": 330.768,
+            "medianMs": 187.122,
+            "minMs": 184.908,
+            "n": 3,
+            "percentileGuarantee": false,
+            "samplesMs": [
+              330.768,
+              184.908,
+              187.122
+            ]
+          }
+        }
+      },
+      "elevated": {
+        "new": {
+          "forwardHttp": {
+            "maxMs": 549.016,
+            "medianMs": 526.748,
+            "minMs": 467.233,
+            "n": 3,
+            "percentileGuarantee": false,
+            "samplesMs": [
+              526.748,
+              467.233,
+              549.016
+            ]
+          },
+          "previewHttp": {
+            "maxMs": 462.651,
+            "medianMs": 175.441,
+            "minMs": 166.57,
+            "n": 3,
+            "percentileGuarantee": false,
+            "samplesMs": [
+              462.651,
+              166.57,
+              175.441
+            ]
+          },
+          "reverseHttp": {
+            "maxMs": 483.46,
+            "medianMs": 473.692,
+            "minMs": 423.214,
+            "n": 3,
+            "percentileGuarantee": false,
+            "samplesMs": [
+              423.214,
+              483.46,
+              473.692
+            ]
+          }
+        },
+        "old": {
+          "forwardHttp": {
+            "maxMs": 957.094,
+            "medianMs": 714.031,
+            "minMs": 646.018,
+            "n": 3,
+            "percentileGuarantee": false,
+            "samplesMs": [
+              957.094,
+              646.018,
+              714.031
+            ]
+          },
+          "previewHttp": {
+            "maxMs": 412.281,
+            "medianMs": 280.501,
+            "minMs": 239.249,
+            "n": 3,
+            "percentileGuarantee": false,
+            "samplesMs": [
+              412.281,
+              239.249,
+              280.501
+            ]
+          },
+          "reverseHttp": {
+            "maxMs": 840.069,
+            "medianMs": 708.977,
+            "minMs": 680.513,
+            "n": 3,
+            "percentileGuarantee": false,
+            "samplesMs": [
+              840.069,
+              708.977,
+              680.513
+            ]
+          }
+        }
+      }
+    },
+    "rollbackOnlyInstallerDriftProbes": 3,
+    "smallPreviewMedian102_693To110_367Ms": true,
+    "strongWitnesses": {
+      "baseline": 6,
+      "elevated": 11
+    },
+    "trafficForwardOnly": true,
+    "typedRelationalCases": 48,
+    "uniformOrTailClaim": false
+  },
+  "recordedAt": "2026-12-11T21:49:55.502522+00:00",
+  "schemaVersion": 1,
+  "sourceBoundary": {
+    "all78BusinessBindingsAndMetadataExact": true,
+    "currentProductFiles": 407,
+    "currentRunnerSha256": "a3df2e5d161e731c84d0983cff9460a34c5872ee50c951257e99bc13ed0891a8",
+    "edgeInputsExact": 197,
+    "indexSchemaApiPlayerOrGlobalSettingsTuning": false,
+    "nestedRunnerInputs": 95,
+    "newProductFiles": {
+      "scripts/build-curriculum-query-cost.py": "240adfd406c144478c581821779902bfce58f0c4cd1420d01e640842299547e1",
+      "supabase/proposals/curriculum-transition/query-cost.sql": "a23b05c795fb68ba8faa87730ae5c3b2e829d89456e375d9f8088d257c45b019",
+      "supabase/proposals/curriculum-transition/query-cost.template.sql": "8d6a69297279496813489095e370ecd513bfb6f28457b7aa328e20f6a57bc2ca"
+    },
+    "oldEmptyDraftSources": {
+      "scripts/build-learning-help-empty-draft.py": "fae978f831c9f7ce907c5bc3a56cb5de3bd8e690274edbe5d54d981ad0ff2273",
+      "supabase/proposals/learning-help/empty-draft.sql": "b01baf8fa7484cff7a6ae50767a9f17f9e7cfe7ce18295eeec8ee5a04347cff7",
+      "supabase/proposals/learning-help/empty-draft.template.sql": "4959c22a52cbde42bbd63122e3be00f0f72478db17ae5a9bff601007407f306a"
+    },
+    "oldProductFilesExact": 404,
+    "oldTransitionSha256": "eac34e6c514295e2576b342545ea73cf3c7641bb50a9e9356f011de553edbec2",
+    "outerRunnerInputs": 97,
+    "privateBodiesUpdated": [
+      "private.curriculum_transition_observe(jsonb)",
+      "private.curriculum_transition_preview_state(jsonb,jsonb)"
+    ],
+    "productManifest": {
+      "label": "evidence/final-product-source-manifest.json",
+      "sha256": "7db301ac3e76f3b031c64115e1ee9467e907653a08875da1405d1479828620f8"
+    },
+    "selectedRawBodySha256": [
+      "03531bd7276ee26c472425bb6bf2a37c41e8f07448d556698430c8bb36d4539a",
+      "5e2b6cb78184ed2c55d81f10c8bab96ae2e8f13391f64232f01bf79cad5055a8"
+    ],
+    "twoNewTests": [
+      "tests/curriculum-transition-query-profile.py",
+      "tests/curriculum-transition-query-cost-integration.py"
+    ]
+  },
+  "unpublished": true,
+  "verification": {
+    "candidateSemantics": {
+      "label": "review/candidate-source-semantics.json",
+      "sha256": "5250327b76cb236ae2eba3f654d2b01430bc480d61eb8346db86a6fed31a0303"
+    },
+    "discoveryInterpretation": {
+      "label": "evidence/discovery-interpretation.json",
+      "sha256": "1d72301404dc022c54be7bb3b56de8dbc37f8bc57504056832b712c3b2e94707"
+    },
+    "discoveryPrivateArchive": {
+      "label": "evidence/discovery-private-archive.json",
+      "sha256": "a8affa46c4215aa2a7fa9a0e3d366799bb343b7ecf81f0b1f066361be0a6b07b"
+    },
+    "independentFinalReadback": {
+      "label": "evidence/independent-final-readback.json",
+      "sha256": "97945970d230e53afbd8e34951f9ccee19444dee6212ee03a8a9d826185a7fc8"
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import {rateLimitMessage} from './rate-budget-feedback.mjs';
+import {errorTextHy,mappedErrorLabel} from './interface-errors.hy.mjs';
 import { $, esc, contentSupabase, invokeContent, mountContentWorkspace } from "./content-workspace.js";
 
 let dashboard = null;
@@ -18,11 +19,8 @@ const EVIDENCE_ERROR_HY = {
 };
 
 function evidenceErrorHy(error) {if(rateLimitMessage(error))return rateLimitMessage(error);
-  const raw = String(error?.message || error || "");
-  for (const [code, label] of Object.entries(EVIDENCE_ERROR_HY)) {
-    if (raw.includes(code)) return label;
-  }
-  return raw || "Չհաջողվեց բեռնել փորձնական տվյալները։";
+  return mappedErrorLabel(EVIDENCE_ERROR_HY, [error?.code, error?.message, error],
+    errorTextHy.pilotEvidenceLoadFailed);
 }
 
 function pct(value) {

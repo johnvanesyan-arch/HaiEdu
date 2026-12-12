@@ -52,6 +52,17 @@ test('native browser transport preserves result identity, one business call and 
  assert.deepEqual(result,{same:true,body:'{}',calls:1,installedOnce:true});assert.equal(reports.length,1);assert.equal(reports[0].category,'service_failure');
  assert.doesNotMatch(JSON.stringify(reports),/canary|signature|student-a|session_id/);await guard.drain();guard.verify();
 });
+test('curriculum admin failures report a fixed operation without reading the private manifest',async t=>{
+ const {page,reports,guard}=await setup(t);
+ await page.evaluate(async()=>{
+  const options={get body(){throw new Error('private-curriculum-manifest-canary');}};
+  await window.invoke(window.client,'manage-curriculum-transition',options);await window.reporter.settled();
+ });
+ assert.equal(await page.evaluate(()=>window.calls),1);
+ assert.equal(reports.length,1);assert.equal(reports[0].operation,'admin_action');
+ assert.doesNotMatch(JSON.stringify(reports),/canary|signature|student-a|session_id/);
+ await guard.drain();guard.verify();
+});
 test('owned exceptions and rejections report fixed categories without messages or stacks',async t=>{
  const {page,reports,guard}=await setup(t);
  await page.evaluate(()=>{setTimeout(()=>window.failOwned(),0);setTimeout(()=>window.rejectOwned(),10);});

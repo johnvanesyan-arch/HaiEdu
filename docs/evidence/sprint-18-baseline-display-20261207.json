@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-07T09:18:06.187343+00:00",
+  "sourceCommit": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+  "uncommittedLocalCandidate": true,
+  "passed": true,
+  "sourceFiles": {
+    "web/course-page.js": "c0855377acd4fa9cf72bffe6697d0f5e294cba094a751df9b326a18154ba3226",
+    "web/student-home-model.mjs": "0cff32cadfa606f9cfb8f0ea44f4e4fc9af9e44d01c2d40efc3bfdbc68e6d659",
+    "web/multi-subject-home.js": "dce3e0281eb26ad6670745ddf2cdd2a67a46656a20d2cbb58f3db85aaa4da214",
+    "web/baseline-recognition-presentation.mjs": "a969e9ba5676caa75e4189e18f74cd594aa27c86a389ee84c34b87ae08c4dc2f",
+    "tests/baseline-recognition-presentation.test.mjs": "c1bb1fe81cff77aed9d04e41e5c7bf0388212247870df3df239065b90c5b2aef",
+    "tests/browser/student-home.browser.test.mjs": "e34f24f8ab3bcfbcba84fbdb45f8edd8cf4a3e7fa211baee17299f9309377e9c",
+    "tests/browser/student-course-page.browser.test.mjs": "30dc607514a05ab23b50d6e4981a990b3fe92857e7e55c1b1d5ee027ee558a7e",
+    "web/client-failure-catalog.mjs": "b8d474e2c4d5caabc2e3eda25a206a1fffddd3a07b7f95a42731763601c04730",
+    "web/teacher-dependencies.bundle.mjs": "5ef727bd4b79f5b5ce763305150fd929c245baa44b0997655d4863d3ee24138b",
+    "web/teacher-startup.bundle.mjs": "7206fd1ed1a3dec8712f39d55ada704e74aabeb5fa7d38c124402ebf0a98f5b5",
+    "tests/client-failure-reporting.test.mjs": "5b4e05b8b5b7256816e219780b156c27ec829b3f088bfc8617fe56ad64631d10",
+    "tests/session-rate-budget.test.mjs": "50ec92c5d0e89f77bbf027a7cc146f2889fa6e71496c79b3a2cc6f5bbcfcfa72",
+    "web-build/current.json": "991ed3a5026e4ee817ccb11755b98223bb830a5c3f02ab0711e0e5694f909ba5"
+  },
+  "buildId": "5cc42e434848c5eba8ef915aeb316df4c76ebed4466acec13b88b6a8446756c9",
+  "verification": {
+    "nativeBrowser": {
+      "passed": 129,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "logSha256": "8acd304253ded4ff535c4ba50f48f7f5c459acf5d244309be8f65ed6f63620dd"
+    },
+    "helperAndHomeModel": {
+      "passed": 9,
+      "evidence": "source-matched agent handoff"
+    },
+    "focusedDiagnosticsAndRateBudget": {
+      "passed": 25,
+      "failed": 0,
+      "logSha256": "e169212cbd8297e8ad9aaa5b59027599d42c96815a2fc8d5548249cbf9dc53d0"
+    },
+    "qaDependencyGuard": {
+      "passed": true,
+      "designatedWorkflowGuards": 20,
+      "affectedSuiteGraphs": 12,
+      "logSha256": "538ff893d2b2fcff2f61a0048ef1c446e9b0f26893b8182168b183f7954cecae"
+    },
+    "beforeAfter": {
+      "before": {
+        "count": 16,
+        "auditSha256": "abd7b787f57abccfc9225dac1bc37de3118c55493e0aa42f1bc6980683334b9f",
+        "errors": 0,
+        "horizontalOverflows": 0,
+        "learningWrites": 0,
+        "captures": {
+          "home-390-100.png": "beca1ced30133fda84629f4b64f9c9d2b2df8afac8b67f74e6cb978d835ac1ab",
+          "course-390-100.png": "8b009428ac7fd2aa69485dcda4cc2ad66b091d1b7d34aa7a5984dcf7337b3a46",
+          "assessment-390-100.png": "25d45ad1c24af66ee794f34d5dbd54ed1e57f038aa3b1a416ebf92a84416b157",
+          "progress-390-100.png": "121f53d55ea464379f57b602d75a0b70cdab490974fd3ffbd6c196f00c0b263a",
+          "home-390-200.png": "cae42c047cd03850bf1b3e55e9cddfd9c87834f1441eb1b926400c5966192c77",
+          "course-390-200.png": "6866d4cd3fa0114ec620564d398c64560db8e5c4a2d40d167d3e54fa5c2223e8",
+          "assessment-390-200.png": "01b179145cdeb13a9b7cdffc17f278bd335becc3f9601cb56643cfa0726c6220",
+          "progress-390-200.png": "0a933ddf30f5e4d7f6c94559fb2885c26ce5e35b1a1a5eb24067a1c0bebfc4e6",
+          "home-1280-100.png": "f46b795a3177fed1cc723abcf0d602720d7667616912e3f3f6d614497f40896b",
+          "course-1280-100.png": "5422700f4bc894c15c686ab84e85f3cf8b0cf3c038fe5aa13daf5e28614e57f0",
+          "assessment-1280-100.png": "15128373282efe31c7b0ab1562534f5e61722320a09dc1c432b698d9213b7918",
+          "progress-1280-100.png": "f60d9df5f2ef85b2cb79508c4bc44717f49b41bb11ac68daf786a7545a83eaf8",
+          "home-1280-200.png": "84f1481866923266dd4e1b5fc8899687f551cec1a599731db3e28453d218af2a",
+          "course-1280-200.png": "9c2400f6853a058b553c30e7f29b8c7ee1fb1f01704a9430fd6835047551039d",
+          "assessment-1280-200.png": "03b1f1d8b5d53b193c741487bbe988c0a45ea309f850d3ab0e128ba2d10a5bfd",
+          "progress-1280-200.png": "4d7dd89f43c2a6ce92b05661b51f6cebcb882f6abee7e6daabdaa2c165fcd78d"
+        }
+      },
+      "after": {
+        "count": 16,
+        "auditSha256": "550ba90eadb45bdff5f8219b73f27b5be800e166e43cd382994f26a5dba3bdff",
+        "errors": 0,
+        "horizontalOverflows": 0,
+        "learningWrites": 0,
+        "captures": {
+          "home-390-100.png": "a807df4b0024d93397b12dd07513684ad1c4df0c63cab701e73843cf2f1e8ea6",
+          "course-390-100.png": "1716809ba7429e82848f1eea41f981436350809a3f6086cf85596f96d4490996",
+          "assessment-390-100.png": "2559d92d3bcf0cca2593236311dc0baf5ea7adeae74eb651622dcb73851a4814",
+          "progress-390-100.png": "7800160e8422dfbf90416a98c4df74edfa89a5096c3c7a71836a03d0adbf65a4",
+          "home-390-200.png": "ff8cd23bfc1ff728e1dcf50bbe38fa5dd5922d921e2006ebb1036764a5c2c4c3",
+          "course-390-200.png": "262e509e467abb6b5e201591daf3465a7990483e5323bdad252df9892cf7742e",
+          "assessment-390-200.png": "18c62b127273022b0e626a0ee307387d09f9d838459eefe6a7ae5068f95274c3",
+          "progress-390-200.png": "c1ae6a2b86a3d1ad6517003872c2ee2546b1d7c4215b1a85269b7ea397437dfe",
+          "home-1280-100.png": "b41bb009b15ec59827fd40f324ac10ea330c2760da46f7e3f89ae5c3f370fb2f",
+          "course-1280-100.png": "73c904c756858bdd1bc8ab8e3c564c3a5b198ac3b29d1c0712a1e49591ed31c6",
+          "assessment-1280-100.png": "2e5ecee9586799f84613250336e9bfcfdcc5c00a96193867869676e127fe5cb5",
+          "progress-1280-100.png": "e9435120c4e70fd0f9f4d3e158997e91237329d980b74f47709a56bc59891717",
+          "home-1280-200.png": "f3c24fac21397d694ddd95deb61c83b217606526349b0ede393cc047f09bf9d3",
+          "course-1280-200.png": "e8575f0deb9e23a4c2e775b46e204b96c41863c762cc63e9efb70a0981a159ed",
+          "assessment-1280-200.png": "cdb0ff644f5431790f5d4634c0451ac2a65d5e281cc0203e438dfc51b1f59711",
+          "progress-1280-200.png": "89e7e181dc43f63b1fee80eccbe8e6db9bdc91db90536ef790d9458c44e7668b"
+        }
+      }
+    },
+    "oldSourceRegression": {
+      "expectedFailures": 2,
+      "logSha256": "33c81eb42e1534646ec879fa16da93c0cb4ac71f29c58fbdfddbf3a2d0a48d48"
+    },
+    "fullCodeSuite": {
+      "command": "npm test",
+      "passed": 1990,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "includesTypeScriptCompilation": true,
+      "logSha256": "d992d7423543d980e3bfdc9132243cead384919526ff80bbf895d2e2d30894bc"
+    },
+    "firstFullCodeSuite": {
+      "passed": 1987,
+      "failed": 2,
+      "reason": "New endpoint omitted from fixed client diagnostics category; endpoint inventory count was stale. Corrected before final passing run.",
+      "logSha256": "5c81e7cd72216d17aa57c04a6a185be9155b8562ac93d628ed7ebc0fa20b4994"
+    }
+  },
+  "boundary": "Native Chromium with controlled Auth/service replies; source-equivalent rendered snapshots. No deployed browser/backend journey or owner usability acceptance.",
+  "knownUnchangedLimitation": "390px/200% existing skill metric cells wrap almost one character per line before and after; no-overflow does not establish full enlarged-text usability.",
+  "ownerUsabilityAcceptance": "not given",
+  "productionTouched": false,
+  "githubActionsTriggered": false,
+  "productionQa": "paused; not run",
+  "humanReview": "deferred"
+}

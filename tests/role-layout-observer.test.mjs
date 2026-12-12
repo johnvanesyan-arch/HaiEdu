@@ -1,3 +1,5 @@
+import {uiText} from '../web/interface-locale.mjs';
+import {escapeHtml as esc} from '../web/text-safety.mjs';
 import * as rateFeedbackBindings from '../web/rate-budget-feedback.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -8,7 +10,7 @@ import vm from "node:vm";
 // and once-only/pointer behavior are verified in native browser tests.
 const focusSource = readFileSync(new URL("../web/navigation-focus.mjs", import.meta.url), "utf8").replace(/^export /gm, "");
 const source = focusSource + "\n" + readFileSync(new URL("../web/role-layout.js", import.meta.url), "utf8")
-  .replace(/^import \{ installNavigationFocus \} from '\.\/navigation-focus\.mjs';\n/m, "");
+  .replace(/^import .*;\n/gm, "");
 const schoolViews = ["overviewPanel", "yearPanel", "teachersPanel", "teacherPanel", "pendingPanel"];
 const platformViews = ["overviewSection", "schoolsSection", "accountsSection", "archiveSection", "deletionsSection", "auditSection"];
 const workspaceGates = {
@@ -16,6 +18,7 @@ const workspaceGates = {
   platformSchools: "masterPanel", platform: "console", platformSecurity: "securityConsole",
   content: "console", contentReview: "console", contentBank: "console", contentItem: "console",
   contentCurriculum: "console", contentEvidence: "console", contentGuides: "guideConsole", contentMaterials: "console",
+  curriculumTransition: "console",
 };
 
 // Execute the real navigation script with a small, dependency-free DOM fixture.
@@ -214,7 +217,7 @@ function fixture({ page = "school", hash = "", authorized = true, terminal = nul
   window.scrollTo = () => {};
   window.setTimeout = callback => timers.push(callback);
   window.requestIdleCallback = callback => timers.push(callback);
-  const context = vm.createContext(Object.assign({ document, window, location, URL, URLSearchParams, MutationObserver },rateFeedbackBindings));
+  const context = vm.createContext(Object.assign({ document, window, location, URL, URLSearchParams, MutationObserver,uiText,esc },rateFeedbackBindings));
 
   function flush(maxDeliveries = 64) {
     let deliveries = 0;
@@ -368,6 +371,17 @@ for (const page of Object.keys(workspaceGates).filter(page => page !== "school" 
     assert.ok(f.gate.classList.contains("hidden"));
   });
 }
+
+test('curriculum changes navigation follows the existing content/admin workspace gates', () => {
+  for (const page of Object.keys(workspaceGates)) {
+    const f = fixture({ page });f.start();f.flush();
+    const expected = page.startsWith('content') || page.startsWith('platform') || page === 'curriculumTransition';
+    assert.equal(f.links().some(link => link.getAttribute('href') === './curriculum-transition.html'),expected,page);
+    f.gate.classList.add('hidden');
+    f.document.getElementById('signedOut').classList.remove('hidden');f.flush();
+    assert.equal(f.links().length,0,page+' hides protected destinations on sign-out');
+  }
+});
 
 test("school route with platform master gate keeps school-only panels protected", () => {
   const f = fixture({ page: "school", master: true });
