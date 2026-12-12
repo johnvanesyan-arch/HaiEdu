@@ -1,5 +1,7 @@
 # Sprint 18 managed Auth compatibility candidate — 12 December 2026
 
+**Deployment update, 12 December 2026 UTC.** [Production delivery and readback](sprint-18-production-20261212.md) supersede the preparation status below. This report preserves the earlier qualification evidence.
+
 **Status: ordinary Auth-trigger maintenance boundary accepted; eight-group restricted-role local qualification passed; no production installation.** Supabase Support has closed the protected-owner execution route. This additive first-install candidate uses the documented normal-trigger boundary while retaining the original curriculum, learner-history and unfinished-work functions. On 12 December 2026, John's explicit "do it" approved adopting this narrower privileged-maintenance guarantee and continuing deployment preparation. It does not establish hosted installation, exact-head CI or production acceptance.
 
 ## Provider decision and production state

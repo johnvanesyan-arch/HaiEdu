@@ -1,5 +1,10 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- sprint-18-production-20261212 -->
+**12 December 2026 UTC — [Sprint 18 is live](docs/sprint-18-production-20261212.md).** HaiEdu now serves the curriculum update tools, learner history safeguards, MFA isolation and the first Armenian interface changes on both production domains. This deployment left curriculum releases and learner assignments unchanged. Localization and human review remain open. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+*The earlier preparation and deployment holds below are historical.*
+
 <!-- sprint-18-managed-auth-20261212 -->
 **12 December 2026 — Managed Auth boundary accepted; deployment preparation authorized.** Supabase Support confirms protected-owner execution and Auth ALWAYS triggers are unavailable. A separate candidate retains the existing runtime functions, uses six normal Auth guards and preserves 309 coordination plus thirteen additional application ALWAYS guards. Replica-mode Auth writes and privileged owner maintenance remain outside its guarantee; John explicitly approved this boundary and deployment continuation. Final isolated attempt passed eight of eight groups; failed whole runs and cleanup receipts are retained separately. Published head `758063ca` has all five required CI jobs green (Node 2,290/2,290; Chromium 1,234/1,234); new exact-head CI is still required for the compatibility release. The versioned guarded package separately passed 11/11 local checks; hosted target readiness remains unverified after metadata-query timeouts. No production SQL, Edge, frontend or learner change occurred. Production QA remains paused; human review deferred; owner usability acceptance not given. [Candidate, evidence and remaining gates](docs/sprint-18-managed-auth-20261212.md).
 
