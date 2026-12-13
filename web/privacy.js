@@ -6,7 +6,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 import { authErrorMessage } from "./auth-feedback.mjs";
 import {errorTextHy,ownErrorLabel} from './interface-errors.hy.mjs';
 import { AUTH_CHALLENGE } from "./auth-challenge-config.mjs";
-import { createAuthChallenge } from "./auth-challenge.mjs";
+import { createAuthChallenge, markChallengePrompt } from "./auth-challenge.mjs";
 
 const supabase = window.__haieduSupabaseClient ||= createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = (id) => document.getElementById(id);
@@ -40,9 +40,10 @@ function clearAccount(signedOut = false) {
 }
 
 
-function setMessage(id, text, bad = false) {
+function setMessage(id, text, bad = false, cause) {
   if (text === 'account_session_changed') return;
   const el = $(id);
+  markChallengePrompt(el, cause);
   el.textContent = text || "";
   el.style.color = bad ? "#8a3342" : "#356246";
 }
@@ -300,7 +301,8 @@ $("changePasswordBtn").addEventListener("click", async () => {
   setMessage("passwordChangeMessage", "Հղումն ուղարկվում է…");
   let challenge;
   try {
-    passwordChallenge.mount(button.parentElement, $("passwordChangeMessage"));
+    const feedback = $("passwordChangeMessage");
+    passwordChallenge.mount(button.parentElement, { before: feedback, messageElement: feedback });
     challenge = passwordChallenge.take();
     const { data, error: userError } = await withinAccount(() => supabase.auth.getUser());
     if (userError || !data.user?.email) throw userError || new Error("Մուտքի էլ. հասցեն չի գտնվել։");
@@ -311,7 +313,7 @@ $("changePasswordBtn").addEventListener("click", async () => {
     if (error) throw error;
     setMessage("passwordChangeMessage", "Հղումն ուղարկվեց ձեր ընթացիկ էլ. հասցեին։ Ստուգեք վերջին նամակը։");
   } catch (err) {
-    setMessage("passwordChangeMessage", (rateLimitMessage(err) ?? (authErrorMessage(err, "reset"))), true);
+    setMessage("passwordChangeMessage", (rateLimitMessage(err) ?? (authErrorMessage(err, "reset"))), true, err);
   } finally {
     challenge?.finish();
     if (epoch === accountEpoch) button.disabled = false;

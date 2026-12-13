@@ -347,9 +347,11 @@ test('an old account recovery reply cannot replace new-account feedback or reset
   await expect(p.locator('#changePasswordBtn')).toBeEnabled();
   await p.locator('#changePasswordBtn').click();
   await expect.poll(() => p.evaluate(() => window.__challengeFixture.renders.length)).toBe(2);
-  const currentMessage = await p.locator('#passwordChangeMessage').textContent();
-  await p.evaluate(() => { window.__challengeFixture.renders[1].options.callback('new-account-token'); window.__authFixture.release(); });
-  await expect(p.locator('#passwordChangeMessage')).toHaveText(currentMessage);
+  await expect(p.locator('#passwordChangeMessage')).toContainText('ստուգում');
+  await p.evaluate(() => window.__challengeFixture.renders[1].options.callback('new-account-token'));
+  await expect(p.locator('#passwordChangeMessage')).toHaveText('');
+  await p.evaluate(() => window.__authFixture.release());
+  await expect(p.locator('#passwordChangeMessage')).toHaveText('');
   assert.equal(await p.evaluate(() => window.__challengeFixture.renders.length), 2);
   await p.locator('#changePasswordBtn').click();
   await expect.poll(() => p.evaluate(() => window.__authFixture.calls.filter(x => x.method === 'reset').length)).toBe(2);
@@ -390,4 +392,66 @@ test('password hints and visible horizontal challenges reflow on phones and desk
       }
     }
   }
+});
+
+for (const view of ['login', 'register', 'reset', 'privacy']) test(`${view}: a fresh check replaces a rejected check without resubmitting`, async t => {
+  const p = await fixture(t, { view, challenge: true, code: 'captcha_failed' });
+  const submit = p.locator(view === 'privacy' ? '#changePasswordBtn' : form(view) + ' button[type=submit]');
+  const feedback = p.locator(view === 'privacy' ? '#passwordChangeMessage' : message(view));
+  if (view === 'privacy') await submit.click();
+  else await fill(p, view);
+  await expect.poll(() => p.evaluate(() => window.__challengeFixture.renders.length)).toBe(1);
+  await p.evaluate(() => window.__challengeFixture.renders[0].options.callback('first-check'));
+  await submit.click();
+  await expect.poll(() => p.evaluate(() => window.__challengeFixture.renders.length)).toBe(2);
+  await p.evaluate(() => window.__challengeFixture.renders[0].options.callback('late-check'));
+  assert.match(await feedback.textContent(), /ստուգում/);
+  await p.evaluate(() => window.__challengeFixture.renders[1].options.callback('fresh-check'));
+  await expect(p.locator('[data-auth-challenge] [role=status]')).toContainText('ավարտված է');
+  await expect(p.locator('[data-auth-challenge] [role=status]')).toContainText('Կրկին փորձեք');
+  assert.equal(await feedback.textContent(), '');
+  assert.equal(await p.evaluate(() => window.__authFixture.calls.length), 1);
+  await submit.click();
+  assert.deepEqual(await p.evaluate(() => window.__authFixture.calls.map(c => c.args.options.captchaToken)), ['first-check', 'fresh-check']);
+});
+
+test('login: check success clears a premature submit warning but keeps a service timeout', async t => {
+  const p = await fixture(t, { challenge: true, code: 'request_timeout', held: true });
+  await fill(p, 'login');
+  const submit = p.locator('#loginForm button[type=submit]');
+  const feedback = p.locator('#loginMessage');
+  await submit.click();
+  await expect(feedback).toContainText('ստուգում');
+  await p.evaluate(() => window.__challengeFixture.renders.at(-1).options.callback('first-check'));
+  assert.equal(await feedback.textContent(), '');
+  await submit.click();
+  await expect(feedback).toContainText('Մուտքը ստուգվում է');
+  await expect(submit).toBeDisabled();
+  await p.evaluate(() => window.__authFixture.release());
+  await expect.poll(() => p.evaluate(() => window.__challengeFixture.renders.length)).toBe(2);
+  await p.evaluate(() => window.__challengeFixture.renders.at(-1).options.callback('fresh-check'));
+  await expect(feedback).toContainText('ժամանակին');
+  await expect(submit).toBeEnabled();
+  assert.equal(await p.evaluate(() => window.__authFixture.calls.length), 1);
+});
+
+test('login: a rate limit remains visible after a new check and a later explicit retry can reach student Home', async t => {
+  const p = await fixture(t, { challenge: true, code: 'over_request_rate_limit' });
+  await fill(p, 'login');
+  const submit = p.locator('#loginForm button[type=submit]');
+  await p.evaluate(() => window.__challengeFixture.renders[0].options.callback('first-check'));
+  await submit.click();
+  await expect.poll(() => p.evaluate(() => window.__challengeFixture.renders.length)).toBe(2);
+  await p.evaluate(() => window.__challengeFixture.renders[1].options.callback('fresh-check'));
+  await expect(p.locator('#loginMessage')).toContainText('չափազանց շատ');
+  assert.equal(await p.evaluate(() => window.__authFixture.calls.length), 1);
+  await p.evaluate(() => {
+    window.__haieduSupabaseClient.auth.signInWithPassword = async args => {
+      if (args.options.captchaToken !== 'fresh-check') throw new Error('Expected current check');
+      window.__authFixture.session = { user: { id: '00000000-0000-4000-8000-000000000001' } };
+      return { data: { session: window.__authFixture.session }, error: null };
+    };
+  });
+  await submit.click();
+  await p.waitForURL('**/index.html');
 });

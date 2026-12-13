@@ -5,7 +5,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 import { roleDestination, studentDestination } from "./account-roles.js";
 import { newPasswordProblem, authErrorMessage } from "./auth-feedback.mjs";
 import { AUTH_CHALLENGE } from "./auth-challenge-config.mjs";
-import { createAuthChallenge } from "./auth-challenge.mjs";
+import { createAuthChallenge, markChallengePrompt } from "./auth-challenge.mjs";
 
 showSignOutNotice();
 
@@ -58,11 +58,15 @@ function show(panel) {
     $(id).classList.toggle("hidden", id !== panel);
   const form = ({ loginPanel: $("loginForm"), registerPanel: $("registerForm"), resetPanel: $("resetForm") })[panel];
   if (form && initialAuthReady) {
-    authChallenge.mount(form, form.querySelector(".auth-actions"));
+    authChallenge.mount(form, {
+      before: form.querySelector(".auth-actions"),
+      messageElement: $(form.id.replace(/Form$/, "Message")),
+    });
     searchParams = new URLSearchParams(location.search);
   } else authChallenge.destroy();
 }
-function message(id, text, error = false) {
+function message(id, text, error = false, cause) {
+  markChallengePrompt($(id), cause);
   $(id).textContent = text;
   $(id).style.color = error ? "#8a3342" : "#356246";
 }
@@ -119,6 +123,7 @@ $("loginForm").addEventListener("submit", async (event) => {
   let challenge;
   try {
     challenge = authChallenge.take();
+    message("loginMessage", "Մուտքը ստուգվում է…");
     const { error } = await supabase.auth.signInWithPassword({
       email: $("loginEmail").value.trim(), password: $("loginPassword").value,
       ...(challenge.token ? { options: { captchaToken: challenge.token } } : {}),
@@ -126,7 +131,7 @@ $("loginForm").addEventListener("submit", async (event) => {
     if (error) throw error;
     await routeByRole();
   } catch (error) {
-    message("loginMessage", (rateLimitMessage(error) ?? (authErrorMessage(error, "login"))), true);
+    message("loginMessage", (rateLimitMessage(error) ?? (authErrorMessage(error, "login"))), true, error);
   } finally { challenge?.finish(); button.disabled = false; }
 });
 $("registerForm").addEventListener("submit", async (event) => {
@@ -148,7 +153,7 @@ $("registerForm").addEventListener("submit", async (event) => {
     if (!data.session) return message("registerMessage", "Եթե այս հասցեով հաստատման նամակ եք ստացել, բացեք այն, ապա մուտք գործեք։");
     await routeByRole("registerMessage");
   } catch (error) {
-    message("registerMessage", (rateLimitMessage(error) ?? (authErrorMessage(error, "register"))), true);
+    message("registerMessage", (rateLimitMessage(error) ?? (authErrorMessage(error, "register"))), true, error);
   } finally { challenge?.finish(); button.disabled = false; }
 });
 $("registerBackBtn").addEventListener("click", () => {
@@ -218,7 +223,7 @@ $("resetForm").addEventListener("submit", async (event) => {
     if (error) throw error;
     message("resetMessage", "Եթե այս էլ. հասցեով հաշիվ կա, ստուգեք փոստը՝ վերականգնման հղման համար։");
   } catch (error) {
-    message("resetMessage", (rateLimitMessage(error) ?? (authErrorMessage(error, "reset"))), true);
+    message("resetMessage", (rateLimitMessage(error) ?? (authErrorMessage(error, "reset"))), true, error);
   } finally { challenge?.finish(); button.disabled = false; }
 });
 $("passwordForm").addEventListener("submit", async (event) => {

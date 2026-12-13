@@ -40,3 +40,10 @@ test('network errors are localized, unknown provider text and account data are n
 test('stale-account cancellation keeps the shared controller suppression contract', () => {
   assert.equal(authErrorMessage(new Error('account_session_changed'), 'reset'), 'account_session_changed');
 });
+
+test('auth timeouts do not imply an incorrect password or a client network problem', () => {
+  for (const error of [{ code: 'request_timeout' }, { status: 504, name: 'AuthRetryableFetchError' }]) {
+    assert.match(authErrorMessage(error, 'login'), /ժամանակին/);
+    assert.doesNotMatch(authErrorMessage(error, 'login'), /գաղտնաբառ|ինտերնետ/);
+  }
+});
