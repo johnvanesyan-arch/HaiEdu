@@ -1,8 +1,10 @@
 # Sign-in timeouts on 13 December 2026
 
-**Open service incident.** A student sign-in report led to four failed production password requests between 14:12 and 14:25 UTC. No request in that interval reached profile lookup or student loading. The sign-in service is shared by all roles. We have no per-role counts for rejected requests. The feedback patch is separate from service recovery.
+**Sign-in feedback deployed. Service recovery unverified.** After a student sign-in problem was reported, we identified four failed production password requests between 14:12 and 14:25 UTC. No request in that interval reached profile lookup or student loading. The sign-in service is shared by all roles. We have no per-role counts for rejected requests. The browser change addresses the misleading prompt. It cannot establish whether the underlying timeouts have ended.
 
-## Supabase support draft
+## Supabase support report
+
+Supabase confirmed receipt of a high-severity request on 13 December 2026 at 15:40 UTC. The request covered Authentication and Database. We sent the timeline below without student details or attachments and left optional project access off. Support will reply by email. The confirmation screen did not display a ticket number.
 
 **Subject — Password sign-in times out before returning a duplicate CAPTCHA error in eu-central-1**
 
@@ -23,9 +25,17 @@ Please check where Auth spent the first 10 seconds, whether the gateway repeated
 
 ## HaiEdu verification and change scope
 
-On the deployed build, a failed submission starts a fresh security check while the previous prompt stays below the form. The green check belongs to the current widget. It cannot confirm the previous sign-in. The public form rendered without credentials. The isolated regression reproduced the stale Armenian prompt using synthetic Auth and challenge responses. This report contains no account identifiers, request IDs or sign-in material.
+Before this release, a failed submission started a fresh security check while the previous prompt stayed below the form. The green check showed that the new verification succeeded. It gave no information about the previous sign-in. The public form rendered without credentials. The isolated regression reproduced the stale Armenian prompt using synthetic Auth and challenge responses. This report contains no account identifiers, request IDs or sign-in material.
 
-The proposed change clears only challenge prompts when the current check completes. Explicit timeouts use a service-delay message. A pending login shows progress. Login, registration, password reset and signed-in password recovery use the same behavior. Credentials, CAPTCHA enforcement, profile checks, role routing and retry policy are unchanged. There are no automatic submissions. No database, Edge Function or service configuration change is included.
+Sign-in, registration, password reset and signed-in password recovery now clear stale verification prompts when a new check completes. Other errors stay visible. Direct timeouts show a service delay message. The sign-in form also shows progress while a request is pending. Credentials, CAPTCHA enforcement, profile checks, role routing and retry policy are unchanged. There are no automatic submissions. No database, Edge Function or service configuration changed.
+
+## Release verification
+
+[PR #588](https://github.com/johnvanesyan-arch/HaiEdu/pull/588) merged at [`88dffdb1`](https://github.com/johnvanesyan-arch/HaiEdu/commit/88dffdb1cb44c37363d911f2d5ae25ec9ec2f627). Its files matched the tested commit. All five jobs passed in [PR CI](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/49122322439) and on [main](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/49128038956). Six new cases reproduced the old feedback problems. Local checks passed 2,296 tests and 139 isolated Chromium cases across six suites. A synthetic retry reached student Home.
+
+At 2026-12-13 15:56:12 UTC, [haiedu.am](https://haiedu.am) and [www.haiedu.am](https://www.haiedu.am) pointed to the same automatically assigned Vercel deployment. We verified the commit marker, full manifest, sign-in, privacy and admin security HTML and all five changed JavaScript files against the [release receipt](evidence/auth-feedback-20261213.json). These public reads required no credentials. They do not verify an authenticated session.
+
+All 13 affected workflows skipped on the main push. These cover Chapters II–VI, English Units 1–3, mobile, resource assignments, Sprint 14 actions, Sprint 14D analytics and teacher feedback. If requested, start with the mobile and Sprint 14D authenticated workflows. The shared login form also needs a normal student sign-in to confirm recovery.
 
 **Recovery check.** A fresh, authorized student sign-in must receive a successful Auth response, load the active profile and reach student Home. A completed widget, public page read or synthetic test cannot establish production recovery. Check for renewed 504/400 pairs if the issue recurs.
 

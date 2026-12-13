@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- auth-feedback-20261213 -->
+**13 December 2026 UTC — [Sign-in feedback update](auth-timeouts-20261213.md).** The browser shows progress on sign-in and distinguishes a direct HTTP 504 or `request_timeout` from a CAPTCHA response. It clears only stale challenge prompts on completion. Endpoints, request shapes, role checks and CAPTCHA enforcement are unchanged. Production verification covered public responses only.
+
 <!-- student-loading-20261213 -->
 **13 December 2026 UTC — [Student loading update](student-loading-20261213.md).** Student context combines the enrollment and its related records in a scoped read, then checks the release snapshot and active teacher grant. Class membership reads include subject and grade labels. Access decisions remain per request. The browser sequences inbox and activity calls to `get-student-work` per client. Request and response formats are unchanged. Deployment verification covered the 12 affected bundles and public browser assets. Signed-in production behavior was not exercised.
 

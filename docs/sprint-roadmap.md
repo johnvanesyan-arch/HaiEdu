@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform — Sprint Roadmap
 
+<!-- auth-feedback-20261213 -->
+**13 December 2026 UTC — [Sign-in feedback update](auth-timeouts-20261213.md).** The account feedback fix following Sprint 18 is live. The open issue is reliable student access through Supabase Auth. A successful sign-in and profile read are still needed to verify recovery.
+
 <!-- student-loading-20261213 -->
 **13 December 2026 UTC — [Student loading update](student-loading-20261213.md).** The shared student loading work following Sprint 18 is live. Context lookups used three requests in the scoped test and class labels used two. The next measurement is end-to-end production latency with comparable traffic. No release or learner eligibility gate changed.
 

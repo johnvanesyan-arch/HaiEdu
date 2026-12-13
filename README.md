@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- auth-feedback-20261213 -->
+**13 December 2026 UTC — [Sign-in feedback update](docs/auth-timeouts-20261213.md).** The sign-in form shows progress and distinguishes direct service timeouts from verification prompts. The latest browser release passed checks on both domains. The Auth timeout incident still needs a confirmed successful sign-in.
+
 <!-- student-loading-20261213 -->
 **13 December 2026 UTC — [Student loading update](docs/student-loading-20261213.md).** Student context and class lookup use fewer database requests. Home sequences inbox and activity reads within each client. Both domains and all 12 affected Edge functions passed deployment checks. The live speedup has yet to be measured.
 

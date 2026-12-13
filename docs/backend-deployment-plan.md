@@ -1,5 +1,8 @@
 # Controlled backend deployment — BF-20
 
+<!-- auth-feedback-20261213 -->
+**13 December 2026 UTC — [Sign-in feedback update](auth-timeouts-20261213.md).** This browser release changed no database objects, Edge Functions or provider settings. Auth timeouts and canceled PostgreSQL monitoring statements require separate investigation. The public release check cannot establish Auth recovery.
+
 <!-- student-loading-20261213 -->
 **13 December 2026 UTC — [Student loading update](student-loading-20261213.md).** All 12 consumers of the student context or class helpers were deployed. All 114 emitted file instances matched the tested source. The other 59 functions retained their versions and digests. JWT flags, rate mode, database schema and plan stayed unchanged.
 
