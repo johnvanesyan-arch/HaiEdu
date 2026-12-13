@@ -3,6 +3,17 @@ const loads = new WeakMap();
 const unavailable = () => Object.assign(new Error("captcha_unavailable"), { code: "captcha_unavailable" });
 const required = () => Object.assign(new Error("captcha_required"), { code: "captcha_required" });
 
+// Track only prompts for the check itself. A fresh check cannot resolve a
+// service timeout, rate limit, validation error or account message.
+export function markChallengePrompt(element, error) {
+  const prompt = ["captcha_required", "captcha_failed", "captcha_expired", "captcha_unavailable"].includes(error?.code);
+  if (prompt && error.status !== 429 && error.status !== 504 && !error.rateFeedback) {
+    element.dataset.challengePrompt = error.code;
+  } else {
+    delete element.dataset.challengePrompt;
+  }
+}
+
 function hideAuthLinkValues(win) {
   if (!win?.location?.href || !win.history?.replaceState) return;
   const clean = new URL(win.location.href);
@@ -47,7 +58,7 @@ export function createAuthChallenge(config, { document: doc, window: win } = {})
   if (config?.enabled !== true) return {
     mount() {}, destroy() {}, take() { return { token: undefined, finish() {} }; },
   };
-  let root, widgetRoot, status, retry, container, widget, provider;
+  let root, widgetRoot, status, retry, container, feedback, widget, provider;
   let generation = 0, token = "", busy = false, failed = false;
   const validConfig = config.provider === "turnstile" && typeof config.siteKey === "string" && config.siteKey.trim();
   function removeWidget() {
@@ -85,7 +96,14 @@ export function createAuthChallenge(config, { document: doc, window: win } = {})
           if (!current() || busy || typeof value !== "string" || !value) return;
           token = value;
           failed = false;
-          notice("Անվտանգության ստուգումն ավարտված է։");
+          const prompted = feedback?.dataset.challengePrompt;
+          if (prompted) {
+            feedback.removeAttribute("data-challenge-prompt");
+            feedback.textContent = "";
+          }
+          notice(prompted === "captcha_failed"
+            ? "Նախորդ փորձը չհաջողվեց։ Նոր ստուգումն ավարտված է։ Կրկին փորձեք։"
+            : "Անվտանգության ստուգումն ավարտված է։");
         },
         "expired-callback"() {
           if (!current()) return;
@@ -118,15 +136,16 @@ export function createAuthChallenge(config, { document: doc, window: win } = {})
     failed = false;
     removeWidget();
     root?.remove();
-    root = widgetRoot = status = retry = container = null;
+    root = widgetRoot = status = retry = container = feedback = null;
   }
   return {
-    mount(target, before = null) {
+    mount(target, { before = null, messageElement = null } = {}) {
       if (!target) { destroy(); return; }
       hideAuthLinkValues(win);
       if (container === target && root?.isConnected) return;
       destroy();
       container = target;
+      feedback = messageElement;
       root = doc.createElement("div");
       root.className = "auth-challenge";
       root.dataset.authChallenge = "";

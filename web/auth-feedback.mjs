@@ -31,6 +31,9 @@ export function authErrorMessage(error, action = "login") {
   if (code === "over_request_rate_limit" || error?.status === 429) {
     return "Փորձերը չափազանց շատ են։ Մի փոքր սպասեք և փորձեք կրկին։";
   }
+  if (code === "request_timeout" || error?.status === 504) {
+    return "Ծառայությունը ժամանակին չպատասխանեց։ Մի փոքր սպասեք և կրկին փորձեք։";
+  }
   if (["captcha_failed", "captcha_required", "captcha_expired"].includes(code)) {
     return "Ավարտեք անվտանգության ստուգումը և փորձեք կրկին։";
   }
