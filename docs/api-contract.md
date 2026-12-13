@@ -1,5 +1,13 @@
 # Learning API contract
 
+<!-- student-loading-20261213 -->
+**13 December 2026 UTC — [Student loading update](student-loading-20261213.md).** Student context combines the enrollment and its related records in a scoped read, then checks the release snapshot and active teacher grant. Class membership reads include subject and grade labels. Access decisions remain per request. The browser sequences inbox and activity calls to `get-student-work` per client. Request and response formats are unchanged. Deployment verification covered the 12 affected bundles and public browser assets. Signed-in production behavior was not exercised.
+
+<!-- sprint-18-production-20261212 -->
+**12 December 2026 UTC — [Sprint 18 is live](sprint-18-production-20261212.md).** The authenticated curriculum and history endpoints are deployed. Readback verified the database metadata and function bundles, including the four new routes and updated privacy handler. Signed-in production behavior remains untested in this release. Localization and human review remain open. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+*The earlier preparation and deployment holds below are historical.*
+
 <!-- sprint-18-managed-auth-20261212 -->
 **12 December 2026 — Managed Auth boundary accepted; deployment preparation authorized.** Supabase Support confirms protected-owner execution and Auth ALWAYS triggers are unavailable. A separate candidate retains the existing runtime functions, uses six normal Auth guards and preserves 309 coordination plus thirteen additional application ALWAYS guards. Replica-mode Auth writes and privileged owner maintenance remain outside its guarantee; John explicitly approved this boundary and deployment continuation. Final isolated attempt passed eight of eight groups; failed whole runs and cleanup receipts are retained separately. Published head `758063ca` has all five required CI jobs green (Node 2,290/2,290; Chromium 1,234/1,234); new exact-head CI is still required for the compatibility release. The versioned guarded package separately passed 11/11 local checks; hosted target readiness remains unverified after metadata-query timeouts. No production SQL, Edge, frontend or learner change occurred. Production QA remains paused; human review deferred; owner usability acceptance not given. [Candidate, evidence and remaining gates](sprint-18-managed-auth-20261212.md).
 

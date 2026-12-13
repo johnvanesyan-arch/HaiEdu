@@ -1,5 +1,7 @@
 # Sprint 18 — publication and deployment status, 12 December 2026
 
+**Deployment update, 12 December 2026 UTC.** [Production delivery and readback](sprint-18-production-20261212.md) supersede the preparation status below. This report preserves the earlier qualification evidence.
+
 **Status: source published in PR #585; production deployment blocked.** John explicitly authorized publication and deployment of the completed local work. Remaining teacher/account/email/notification localization and human/language acceptance are deferred. This preparation record does not close all Sprint 18 scope or record owner usability acceptance.
 
 ## Source and delivery snapshot

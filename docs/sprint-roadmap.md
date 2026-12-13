@@ -1,5 +1,13 @@
 # Armenian Curriculum Mastery Platform — Sprint Roadmap
 
+<!-- student-loading-20261213 -->
+**13 December 2026 UTC — [Student loading update](student-loading-20261213.md).** The shared student loading work following Sprint 18 is live. Context lookups used three requests in the scoped test and class labels used two. The next measurement is end-to-end production latency with comparable traffic. No release or learner eligibility gate changed.
+
+<!-- sprint-18-production-20261212 -->
+**12 December 2026 UTC — [Sprint 18 is live](sprint-18-production-20261212.md).** The approved Sprint 18 deployment is complete through Phase 5. Curriculum compatibility, operator tools, recovery, monitoring, MFA isolation and the first Armenian interface changes are live. Curriculum activation still needs a separate decision. Localization and human review remain open. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+*The earlier preparation and deployment holds below are historical.*
+
 <!-- sprint-18-managed-auth-20261212 -->
 **12 December 2026 — Managed Auth boundary accepted; deployment preparation authorized.** Supabase Support confirms protected-owner execution and Auth ALWAYS triggers are unavailable. A separate candidate retains the existing runtime functions, uses six normal Auth guards and preserves 309 coordination plus thirteen additional application ALWAYS guards. Replica-mode Auth writes and privileged owner maintenance remain outside its guarantee; John explicitly approved this boundary and deployment continuation. Final isolated attempt passed eight of eight groups; failed whole runs and cleanup receipts are retained separately. Published head `758063ca` has all five required CI jobs green (Node 2,290/2,290; Chromium 1,234/1,234); new exact-head CI is still required for the compatibility release. The versioned guarded package separately passed 11/11 local checks; hosted target readiness remains unverified after metadata-query timeouts. No production SQL, Edge, frontend or learner change occurred. Production QA remains paused; human review deferred; owner usability acceptance not given. [Candidate, evidence and remaining gates](sprint-18-managed-auth-20261212.md).
 

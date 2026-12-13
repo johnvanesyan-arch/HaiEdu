@@ -1,5 +1,13 @@
 # Project status register
 
+<!-- student-loading-20261213 -->
+**13 December 2026 UTC — [Student loading update](student-loading-20261213.md).** Both production domains served [PR #587](https://github.com/johnvanesyan-arch/HaiEdu/pull/587) at `f5aa1d2f`. All five CI jobs passed before and after merge. We verified all 12 updated functions, the two public manifests and the Home and course assets. The request counts fell in isolated tests. Live lesson-start latency and remaining lock contention still need representative traffic. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+<!-- sprint-18-production-20261212 -->
+**12 December 2026 UTC — [Sprint 18 is live](sprint-18-production-20261212.md).** Both production domains served the build from [PR #585](https://github.com/johnvanesyan-arch/HaiEdu/pull/585) at `2934bd17`. All five required jobs passed on the tested commit and on main. The managed Auth migration matched its pinned target and 69 affected Edge functions passed readback. No curriculum activation or learner migration occurred. Localization and human review remain open. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+*The earlier preparation and deployment holds below are historical.*
+
 <!-- sprint-18-managed-auth-20261212 -->
 **12 December 2026 — Managed Auth boundary accepted; deployment preparation authorized.** Supabase Support confirms protected-owner execution and Auth ALWAYS triggers are unavailable. A separate candidate retains the existing runtime functions, uses six normal Auth guards and preserves 309 coordination plus thirteen additional application ALWAYS guards. Replica-mode Auth writes and privileged owner maintenance remain outside its guarantee; John explicitly approved this boundary and deployment continuation. Final isolated attempt passed eight of eight groups; failed whole runs and cleanup receipts are retained separately. Published head `758063ca` has all five required CI jobs green (Node 2,290/2,290; Chromium 1,234/1,234); new exact-head CI is still required for the compatibility release. The versioned guarded package separately passed 11/11 local checks; hosted target readiness remains unverified after metadata-query timeouts. No production SQL, Edge, frontend or learner change occurred. Production QA remains paused; human review deferred; owner usability acceptance not given. [Candidate, evidence and remaining gates](sprint-18-managed-auth-20261212.md).
 

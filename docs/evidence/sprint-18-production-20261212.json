@@ -1,0 +1,903 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-12 22:49:02 UTC",
+  "source": {
+    "pr": 585,
+    "base": "d4052ce561c652e5eb6ad05990c78db64073aac5",
+    "testedHead": "01f7915d39910608534c18e5e4fe8a56a11fea47",
+    "main": "2934bd17a18d744d218f2c9b40130c005243430f",
+    "identicalTree": "0df498161810f38465806ce140156caaf509a401"
+  },
+  "database": {
+    "diagnosticSegments": 8,
+    "readOnlyRetries": 5,
+    "preflightMs": 10137,
+    "preflightSha256": "c70515b60d3bf0bbb41d2ff3877bac32f2235f64fc9b236cea7350c3e6e05d22",
+    "before": "377924c950c91e532b66e31d4ec60c92f6147f24930538bc2c07ee0e737e5ee6",
+    "after": "cd0bbcc7f96f11efd6b4e99757085e5c67362900f31ae2b974cb7817fe465689",
+    "afterGroups": {
+      "enums": "3e020cfc092a6536271a52157ac73f90933bc78164d735d0f354ca14b4b0a3e2",
+      "schemas": "f47d7ebe1712f7e63001034564993063051b1f1aebc08bb92a77bcac898416ec",
+      "triggers": "73072746a372159a4b3d75ddf43c2b55a40d3cfe23d52e3b84a648b40206fda8",
+      "functions": "9ab7400cbdfadf8b67c3cae482aa6efd5cd1e09e91c3809f59c822b2ee826aa5",
+      "relations": "9d0d72631e0fab7e9d1998b0e01db0ecd45a1e8209907a6f207c4e7684e67bd9",
+      "defaultPrivileges": "51dbe661f3d9d34bf335e4c638084c9fc6e649946e406525316544674e631922"
+    },
+    "state": "exact_managed_after",
+    "receipt": {
+      "version": "20261212220100",
+      "name": "sprint18_managed_auth_profile_forward",
+      "parts": 1,
+      "installer_bytes": 973732,
+      "installer_sha256": "eb0a277001c2d31108506c7d5cbe84735124e2bb0f2dc9b2c435b1403b6210a8",
+      "explicit_begin": true,
+      "explicit_commit": true
+    },
+    "migrationCountBefore": 220,
+    "migrationCountAfter": 221,
+    "submissionCount": 1,
+    "verifiedAt": "2026-12-12 22:02:20 UTC",
+    "checks": {
+      "sourceMatch": true,
+      "authorized": true,
+      "afterVerified": true,
+      "groupsMatch": true,
+      "authorityUnchanged": true,
+      "newLedgerRecord": true,
+      "oneTransactionRecorded": true,
+      "guardCounts": true,
+      "emptyTransitionLedger": true
+    },
+    "readback": {
+      "auth_normal": 6,
+      "app_coordination": 309,
+      "app_other": 13,
+      "total_guards": 328,
+      "entry_bindings": 78,
+      "transition_receipts": 0,
+      "compatibility_mappings": 0
+    }
+  },
+  "edge": {
+    "verifiedAt": "2026-12-12 22:14:20 UTC",
+    "batchSizes": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      5
+    ],
+    "activeCount": 71,
+    "updated": 65,
+    "created": 4,
+    "unchanged": 2,
+    "matchedRuntimeFiles": 354,
+    "rateModeChanged": false,
+    "inventory": [
+      {
+        "route": "accept-staff-account",
+        "batch": 1,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "96b00a32fe917de3374b12a30c91da2d2307e087181b053b271b2c01ea6c30f0",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "bootstrap-school",
+        "batch": 1,
+        "previousVersion": 8,
+        "activeVersion": 9,
+        "verify_jwt": true,
+        "artifactSha256": "be2f053edf97f4a7046be2d0f7d4cd8b4316df024b10a7ee6e63bbf1f422e52f",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "complete-student-invitation",
+        "batch": 1,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "96919960f5036f22334c99e14876231e2c42ddb5866f2f907241a9cf8a0c49fb",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "get-admin-dashboard",
+        "batch": 1,
+        "previousVersion": 8,
+        "activeVersion": 9,
+        "verify_jwt": true,
+        "artifactSha256": "6aa57af0b70e8ca991b005e50ff7073da1b607f0abe55be5fcefc635fd8ea58d",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "get-chapter-mastery-lifecycle",
+        "batch": 1,
+        "previousVersion": 15,
+        "activeVersion": 16,
+        "verify_jwt": true,
+        "artifactSha256": "c556bfd49593e49e45c60842206aa44a68b2476168e2a5fb23a975d2a072a7d5",
+        "matchedRuntimeFiles": 9
+      },
+      {
+        "route": "get-content-quality-dashboard",
+        "batch": 1,
+        "previousVersion": 12,
+        "activeVersion": 13,
+        "verify_jwt": true,
+        "artifactSha256": "f894613edac74b11e6a7f11216011705277917405fbf8b5d3c6a4b38d488fb40",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "get-content-review-history",
+        "batch": 1,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "adbb29ebe5619835cfd94abf9432b5a01f140956fa063f49752857177eb65ba5",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "get-learning-audio",
+        "batch": 1,
+        "previousVersion": 7,
+        "activeVersion": 8,
+        "verify_jwt": true,
+        "artifactSha256": "b5ebfd049e57d5c60db72b75285010a4c6e77948d3cef7cd34b6805898878d91",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "get-learning-context",
+        "batch": 2,
+        "previousVersion": 11,
+        "activeVersion": 12,
+        "verify_jwt": true,
+        "artifactSha256": "76d89841dcfb636c5ecf074b7fd3ec2b8fc5dda94fb025bc788917c328b228cb",
+        "matchedRuntimeFiles": 7
+      },
+      {
+        "route": "get-learning-task-set",
+        "batch": 2,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "5749a4b16754b80fa4b23f09f352d6437043c7bb713040c454878c302c4bba03",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "get-mastery-check-status",
+        "batch": 2,
+        "previousVersion": 23,
+        "activeVersion": 24,
+        "verify_jwt": true,
+        "artifactSha256": "d4f6486ccaca856d68b42c74c790da4b080907e7b6e019479f9ac06916b1c06e",
+        "matchedRuntimeFiles": 9
+      },
+      {
+        "route": "get-pilot-item-analytics",
+        "batch": 2,
+        "previousVersion": 7,
+        "activeVersion": 8,
+        "verify_jwt": true,
+        "artifactSha256": "464c1f44d831d6a947ac8b0e56e6995f09fde1bf317adab361c7d8f94f7c943d",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "get-practice-item",
+        "batch": 2,
+        "previousVersion": 12,
+        "activeVersion": 13,
+        "verify_jwt": true,
+        "artifactSha256": "99d6e88403b8fe6186ac66d8d404b3fe124f57c083219872a2d57575fbc2f1d5",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "get-remediation-help",
+        "batch": 2,
+        "previousVersion": 24,
+        "activeVersion": 25,
+        "verify_jwt": true,
+        "artifactSha256": "10cdbf26e6636bc33a2c2b3335e5da5d5d5704b5ad02eec8c893961e016d0110",
+        "matchedRuntimeFiles": 9
+      },
+      {
+        "route": "get-school-admin-overview",
+        "batch": 2,
+        "previousVersion": 7,
+        "activeVersion": 8,
+        "verify_jwt": true,
+        "artifactSha256": "9b5c65b58367f0ed00a2334dcf5c05cf019937e6d48764549a03eb62f29fe137",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "get-school-performance-analytics",
+        "batch": 2,
+        "previousVersion": 10,
+        "activeVersion": 11,
+        "verify_jwt": true,
+        "artifactSha256": "8e8d6b6189b91bde7b9b15f9f79e4258b50f5c42eb6131f3b8a41299e2052350",
+        "matchedRuntimeFiles": 5
+      },
+      {
+        "route": "get-school-subject-options",
+        "batch": 3,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "75c57d0ea900c48ca9863f095912b33bf74bf168b4bffb06a694de56a13f0177",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "get-school-teachers",
+        "batch": 3,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "0f8e71dce28fdfbe20be4c3c7b07c8b86a04b7d79da581bf124546ef86e7568d",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "get-session-item",
+        "batch": 3,
+        "previousVersion": 28,
+        "activeVersion": 29,
+        "verify_jwt": true,
+        "artifactSha256": "db59cb4f3f23d07793e27912bf63a8187e15558f2df1ff04606bceea1ba36e10",
+        "matchedRuntimeFiles": 11
+      },
+      {
+        "route": "get-student-classes",
+        "batch": 3,
+        "previousVersion": 21,
+        "activeVersion": 22,
+        "verify_jwt": true,
+        "artifactSha256": "b5dcc765a98e16eec435deecdff94a590ddd725faeeefcdb534718b4a6489f7d",
+        "matchedRuntimeFiles": 9
+      },
+      {
+        "route": "get-student-dashboard",
+        "batch": 3,
+        "previousVersion": 34,
+        "activeVersion": 35,
+        "verify_jwt": true,
+        "artifactSha256": "f0a66be33a19faf93c36f0518a31c0a962732a0962a44159959caa38e231a2e9",
+        "matchedRuntimeFiles": 12
+      },
+      {
+        "route": "get-student-onboarding-options",
+        "batch": 3,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "ea5ed6dc81d0f6967678670d6fd4fe761fd870e2f12c15b19c9b04bc137d097f",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "get-student-work",
+        "batch": 3,
+        "previousVersion": 7,
+        "activeVersion": 8,
+        "verify_jwt": true,
+        "artifactSha256": "4431f140fb166c55125f65c62c144300bf22771208199a47ba40900d05913ce1",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "get-teacher-academic-context",
+        "batch": 3,
+        "previousVersion": 9,
+        "activeVersion": 10,
+        "verify_jwt": true,
+        "artifactSha256": "e48a458e391a2220f2e3b301892f43f4ba102b3d4d29b2f2f1cf91504e213165",
+        "matchedRuntimeFiles": 5
+      },
+      {
+        "route": "get-teacher-dashboard",
+        "batch": 4,
+        "previousVersion": 33,
+        "activeVersion": 34,
+        "verify_jwt": true,
+        "artifactSha256": "94d127557ef42db2f30440c6858ac8042aec4f781a162faa6ed704ba593d0ceb",
+        "matchedRuntimeFiles": 12
+      },
+      {
+        "route": "get-teacher-student",
+        "batch": 4,
+        "previousVersion": 25,
+        "activeVersion": 26,
+        "verify_jwt": false,
+        "artifactSha256": "4e1e4802be6890c6ef513d09f971b2e7fdaf0f885122732649732b2534c85a02",
+        "matchedRuntimeFiles": 9
+      },
+      {
+        "route": "get-teacher-workspace",
+        "batch": 4,
+        "previousVersion": 11,
+        "activeVersion": 12,
+        "verify_jwt": true,
+        "artifactSha256": "3f4208838cbc81ce2c9da194c56acc980d80489d2fc3adb5b75aaa71883414fc",
+        "matchedRuntimeFiles": 5
+      },
+      {
+        "route": "get-unit-guides",
+        "batch": 4,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "3f83fd17bc02b05e5b50849b28bdc9dae8581a9111e2aff6e3af3795ec01789e",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "join-class",
+        "batch": 4,
+        "previousVersion": 11,
+        "activeVersion": 12,
+        "verify_jwt": true,
+        "artifactSha256": "e09efe305769987e04a7c3c88825b8696c002a2af9d8dc20a29b1a1ee84c0111",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "manage-admin-account",
+        "batch": 4,
+        "previousVersion": 12,
+        "activeVersion": 13,
+        "verify_jwt": true,
+        "artifactSha256": "edb864473f302984ede2316f845c96315bf03e8646e0136df376caa1adcadb2f",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "manage-content-quality",
+        "batch": 4,
+        "previousVersion": 21,
+        "activeVersion": 22,
+        "verify_jwt": true,
+        "artifactSha256": "8a949012f15fd4f5501f6aad56fa8b46b27b62ff6c1069c8bd46c646d6d5ff01",
+        "matchedRuntimeFiles": 6
+      },
+      {
+        "route": "manage-institutional-invitation",
+        "batch": 4,
+        "previousVersion": 7,
+        "activeVersion": 8,
+        "verify_jwt": true,
+        "artifactSha256": "5d0f9006b596c11db9943d931b4d32eb78d0ae55293bd54332caae90d3ae581a",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "manage-institutional-membership",
+        "batch": 5,
+        "previousVersion": 7,
+        "activeVersion": 8,
+        "verify_jwt": true,
+        "artifactSha256": "9e64333b1b0ad24bae012dc59b7267ec479fcd4fdfc7d1d5597859a22d38c203",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "manage-institutional-teacher-class",
+        "batch": 5,
+        "previousVersion": 7,
+        "activeVersion": 8,
+        "verify_jwt": true,
+        "artifactSha256": "014849cf584d0b9fa4038570102bf87e7c77b5d0495a3d1a617326cb024e8b5c",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "manage-misconception-reviews",
+        "batch": 5,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "7bffe47becb14e05e7ad1bd3aef072a9ffef8437f51ca28a0935d5b8281dcc04",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "manage-my-privacy",
+        "batch": 5,
+        "previousVersion": 9,
+        "activeVersion": 10,
+        "verify_jwt": true,
+        "artifactSha256": "94c13f08a949a5b9657532ec021c2870781d62aca0b2093f57d2b390e4a16328",
+        "matchedRuntimeFiles": 2
+      },
+      {
+        "route": "manage-remediation-guides",
+        "batch": 5,
+        "previousVersion": 16,
+        "activeVersion": 17,
+        "verify_jwt": true,
+        "artifactSha256": "e2efb5fac9841c6729d63ae9414280d47438cfb11417ab99a5e1009599a42390",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "manage-resource-assignments",
+        "batch": 5,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "5603207f8420910bee3cb226493174dc9a9d3508b848280942cab22cea6f83de",
+        "matchedRuntimeFiles": 5
+      },
+      {
+        "route": "manage-school-academic-year",
+        "batch": 5,
+        "previousVersion": 7,
+        "activeVersion": 8,
+        "verify_jwt": true,
+        "artifactSha256": "01ce1cacfd94947880cce3291258119d58a63339409ab8b7f86c5793949fb5b8",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "manage-school-teacher",
+        "batch": 5,
+        "previousVersion": 7,
+        "activeVersion": 8,
+        "verify_jwt": true,
+        "artifactSha256": "6750324ee61142430cf4ad3c1b4fb943f478689aeb3dfddb5ab4dc9298625e3a",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "manage-staff-invitation",
+        "batch": 6,
+        "previousVersion": 9,
+        "activeVersion": 10,
+        "verify_jwt": true,
+        "artifactSha256": "8a41cb95355a9ac5f8a0b982a73eb3c124aedcd0108d52b01e3a7c4dccad300a",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "manage-student-invitation",
+        "batch": 6,
+        "previousVersion": 7,
+        "activeVersion": 8,
+        "verify_jwt": true,
+        "artifactSha256": "f395b0dd75b87455d446f8cda0d7f46568928f5db93b68eab2cac748b60358e6",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "manage-supplementary-resources",
+        "batch": 6,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": false,
+        "artifactSha256": "e8067719e0ee22f8c1352061698fce2efa514bea519d0ea6e74800b8057d9cb8",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "manage-teacher-class",
+        "batch": 6,
+        "previousVersion": 11,
+        "activeVersion": 12,
+        "verify_jwt": true,
+        "artifactSha256": "1aa5a23b6b8bc7ecdd1a45eb8cb9543314ed30e7ea5a3fc023196149a801f7d1",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "manage-teacher-feedback",
+        "batch": 6,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "75bf4d767767843bc3fe55324df41986e69e2fe69b490bd3b411f317033aab4c",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "manage-teacher-profile",
+        "batch": 6,
+        "previousVersion": 7,
+        "activeVersion": 8,
+        "verify_jwt": true,
+        "artifactSha256": "b45c9252368aa81b3370e92a526edcfa78373edd58c4b3aeb98845fa54531f93",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "manage-teacher-subject",
+        "batch": 6,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "67d3d79d62234d4fe3e2ccc03da30d40878075281989e4a53eaba5c9a3f1574c",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "manage-teacher-task-delivery",
+        "batch": 6,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "b011c6855723ddaa16f5c292b9739700340a385313c5ff4bc207cf37e4daca65",
+        "matchedRuntimeFiles": 5
+      },
+      {
+        "route": "manage-teacher-task-drafts",
+        "batch": 7,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "f12927b86d21f339e14a03892755a4dfde75805d65e581727a23710cadc33b16",
+        "matchedRuntimeFiles": 5
+      },
+      {
+        "route": "manage-teacher-task-review",
+        "batch": 7,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "17876f25092ff473ff486417815f65751bc799184c511121748363bdf62af88d",
+        "matchedRuntimeFiles": 10
+      },
+      {
+        "route": "manage-teacher-task-review-files",
+        "batch": 7,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "b2722ed3785356ba2659593c7cf41dfc24ff0b7235bb6c22808d6fb75c8293b1",
+        "matchedRuntimeFiles": 10
+      },
+      {
+        "route": "manage-teacher-task-sources",
+        "batch": 7,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "072d1695759629d2c93c901629abc47292f0befa740b01b5b3fe793234c2f843",
+        "matchedRuntimeFiles": 5
+      },
+      {
+        "route": "manage-teacher-task-student-files",
+        "batch": 7,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "076e471489e62f3721a3372bc0689e362930973128e72b722ff8fa5ad7317d4f",
+        "matchedRuntimeFiles": 9
+      },
+      {
+        "route": "manage-teacher-task-student-work",
+        "batch": 7,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "3f14683760c5aa8598219fe67277f59275eb6462ce311b9e08e40ceee82c48d2",
+        "matchedRuntimeFiles": 6
+      },
+      {
+        "route": "manage-unit-materials",
+        "batch": 7,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "22ddbd0b89b13f9384c9fda2f0687fb7d50cb65b6c8cbb717f9db3b29b7cd12a",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "manage-writing-assignments",
+        "batch": 7,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "65c7ce0cacb81ff3931eb02608ad4579364856dda29ec3dd90d924dff0918428",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "manage-written-work",
+        "batch": 8,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "77e95a9ab82b1a57ad9294709eb647d062d0010e67a9c0d98ef30ba83eb7894f",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "provision-staff-account",
+        "batch": 8,
+        "previousVersion": 10,
+        "activeVersion": 11,
+        "verify_jwt": true,
+        "artifactSha256": "4bfacd2d7f8ba14711eef0f4945b0584f5041c24eba2246ac0ee0b22c0a03058",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "provision-student-account",
+        "batch": 8,
+        "previousVersion": 10,
+        "activeVersion": 11,
+        "verify_jwt": true,
+        "artifactSha256": "4b7844b6b250e6a633a00439bbf0def61b395c27e24614889ac38774f2aa0c94",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "record-recommendation-event",
+        "batch": 8,
+        "previousVersion": 15,
+        "activeVersion": 16,
+        "verify_jwt": true,
+        "artifactSha256": "144165f97bad88ef9733dbdeeaf517ed6fc395334a3e7d7baa87144aaf4d7561",
+        "matchedRuntimeFiles": 7
+      },
+      {
+        "route": "redeem-institutional-invitation",
+        "batch": 8,
+        "previousVersion": 6,
+        "activeVersion": 7,
+        "verify_jwt": true,
+        "artifactSha256": "85fd92d0af1ab4ca18b1a33f3e76790f37ff9e95c3904d040acca0d0e9b38733",
+        "matchedRuntimeFiles": 3
+      },
+      {
+        "route": "start-learning-session",
+        "batch": 8,
+        "previousVersion": 37,
+        "activeVersion": 38,
+        "verify_jwt": true,
+        "artifactSha256": "c4c50e262689a9429cdfb549812de9d2eaa6c4e05303f018a9b693f9c08195fd",
+        "matchedRuntimeFiles": 13
+      },
+      {
+        "route": "submit-answer",
+        "batch": 8,
+        "previousVersion": 31,
+        "activeVersion": 32,
+        "verify_jwt": true,
+        "artifactSha256": "b6b95dd7f7df9c3d51e0586044a42a3e90ca352984b6b7fe79223281b4092567",
+        "matchedRuntimeFiles": 15,
+        "typeOnlyOmission": [
+          "_shared/types.ts"
+        ]
+      },
+      {
+        "route": "submit-mastery-answer",
+        "batch": 8,
+        "previousVersion": 20,
+        "activeVersion": 21,
+        "verify_jwt": true,
+        "artifactSha256": "23b8f97012d310dd44ad4c65d0faec0a7334dcd545bbf2831d41055cf9c0c83a",
+        "matchedRuntimeFiles": 9
+      },
+      {
+        "route": "get-student-history",
+        "batch": 9,
+        "previousVersion": null,
+        "activeVersion": 1,
+        "verify_jwt": true,
+        "artifactSha256": "8473b69e41f79f03dffbb9db47adee9c16b8454b439a008f27e7f8b0e5f1a8b0",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "manage-baseline-compatibility",
+        "batch": 9,
+        "previousVersion": null,
+        "activeVersion": 1,
+        "verify_jwt": true,
+        "artifactSha256": "fc7e0bbea4f15938abe335e0e69a6bbc5b7f00fa9aa78c9b73e6198972b34c6c",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "manage-curriculum-work",
+        "batch": 9,
+        "previousVersion": null,
+        "activeVersion": 1,
+        "verify_jwt": true,
+        "artifactSha256": "551d9afd9e5207e49a37d9242de3d955d1626e21b601c9b7b20e8617fd4269b0",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "manage-curriculum-transition",
+        "batch": 9,
+        "previousVersion": null,
+        "activeVersion": 1,
+        "verify_jwt": true,
+        "artifactSha256": "4542195b5077012813fa6d785f471e1da99a3590a7965f4ff50b7754660617d0",
+        "matchedRuntimeFiles": 4
+      },
+      {
+        "route": "get-my-privacy",
+        "batch": 9,
+        "previousVersion": 16,
+        "activeVersion": 17,
+        "verify_jwt": true,
+        "artifactSha256": "2778c43b0f16bf1678ed03bcbceb92295ae8e7b5a2db859d9b609e26aecf53e7",
+        "matchedRuntimeFiles": 2
+      },
+      {
+        "route": "get-client-failure-summary",
+        "batch": null,
+        "previousVersion": 4,
+        "activeVersion": 4,
+        "verify_jwt": false,
+        "artifactSha256": "b4e54dda7da9acfdcc879b2f4d1e992c1c47835f79fe84bd57c44151ea797998"
+      },
+      {
+        "route": "record-client-failure",
+        "batch": null,
+        "previousVersion": 4,
+        "activeVersion": 4,
+        "verify_jwt": true,
+        "artifactSha256": "a5f4577fadb062acb07d0dd38d3e1f29cbefc9f13479411eb314d047776f3bd7"
+      }
+    ]
+  },
+  "prRun": 49016690729,
+  "priorDeployment": "dpl_BvbEu9xnW3qaVg8YR8nwK5JisciH",
+  "publication": {
+    "asOf": "2026-12-12 22:49:02 UTC",
+    "main": "2934bd17a18d744d218f2c9b40130c005243430f",
+    "mainRun": 49033636949,
+    "jobs": {
+      "phase3-postgres-17": "success",
+      "institutional-concurrency": "success",
+      "role-layout-browser": "success",
+      "test": "success",
+      "Platform release checks": "success"
+    },
+    "skippedQA": [
+      {
+        "suite": "Chapter II pilot read acceptance",
+        "run": 49033636932
+      },
+      {
+        "suite": "Chapter III pilot read acceptance",
+        "run": 49033636947
+      },
+      {
+        "suite": "Chapter IV pilot read acceptance",
+        "run": 49033636871
+      },
+      {
+        "suite": "Chapter V pilot read acceptance",
+        "run": 49033636905
+      },
+      {
+        "suite": "Chapter VI pilot read acceptance",
+        "run": 49033636942
+      },
+      {
+        "suite": "English Unit 1 pilot read acceptance",
+        "run": 49033636914
+      },
+      {
+        "suite": "English Unit 2 pilot read acceptance",
+        "run": 49033636884
+      },
+      {
+        "suite": "English Unit 3 pilot read acceptance",
+        "run": 49033636911
+      },
+      {
+        "suite": "Mobile browser QA",
+        "run": 49033636890
+      },
+      {
+        "suite": "Resource assignment production acceptance",
+        "run": 49033637271
+      },
+      {
+        "suite": "Sprint 14 authenticated action QA",
+        "run": 49033636921
+      },
+      {
+        "suite": "Sprint 14D authenticated analytics QA",
+        "run": 49033636885
+      },
+      {
+        "suite": "Sprint 15A.3 authenticated closure QA",
+        "run": 49033636893
+      },
+      {
+        "suite": "Teacher feedback production acceptance",
+        "run": 49033636937
+      },
+      {
+        "suite": "Teacher loading rollout acceptance",
+        "run": 49033636918
+      },
+      {
+        "suite": "Teacher performance acceptance",
+        "run": 49033636906
+      }
+    ],
+    "production": {
+      "deployment": "dpl_6Td9fwYDhNP2J229j5w53NTmP9MW",
+      "url": "https://vercel.com/kupershtokh-7785/armenian-mastery-platform/6Td9fwYDhNP2J229j5w53NTmP9MW",
+      "state": "READY",
+      "commit": "2934bd17a18d744d218f2c9b40130c005243430f",
+      "aliases": {
+        "haiedu.am": "dpl_6Td9fwYDhNP2J229j5w53NTmP9MW",
+        "www.haiedu.am": "dpl_6Td9fwYDhNP2J229j5w53NTmP9MW"
+      }
+    },
+    "readbacks": [
+      {
+        "domain": "haiedu.am",
+        "at": "2026-12-12T22:48:56.452472+00:00",
+        "reads": [
+          {
+            "path": "/release.json",
+            "http": 200,
+            "finalHost": "www.haiedu.am",
+            "sha256": "b0818b1451d0383a1f5f24e85ca5cc3ba4a6a6f10016331b76d908df01c79607"
+          },
+          {
+            "path": "/asset-manifest.json",
+            "http": 200,
+            "finalHost": "www.haiedu.am",
+            "sha256": "57ebc5ecae364ba64e4c5d4dbe28fd42e64c3c0ece9684546babfd7404776c94"
+          },
+          {
+            "path": "/",
+            "http": 200,
+            "finalHost": "www.haiedu.am",
+            "sha256": "e349e378346f04a076e721e87454147440a690036a36569ee5fe149462873a62"
+          },
+          {
+            "path": "/curriculum-transition",
+            "http": 200,
+            "finalHost": "www.haiedu.am",
+            "sha256": "5004511981028bda862d098db963ddbe15afff681562df2f45a1559c6656de61"
+          },
+          {
+            "path": "/_assets/curriculum-transition-AXTL4YGK.js",
+            "http": 200,
+            "finalHost": "www.haiedu.am",
+            "sha256": "f20fc8c7ed8668f441b71d136430cd674b5d27781182ce9b3b05b6294d6c7c0c"
+          }
+        ],
+        "release": {
+          "schemaVersion": 1,
+          "commit": "2934bd17a18d744d218f2c9b40130c005243430f"
+        },
+        "identicalManifest": true,
+        "buildId": "7b8ee6b8f3a909d0b29dae367ea3f54e823800a04806d5d3ac163324f9127d8f",
+        "ok": true
+      },
+      {
+        "domain": "www.haiedu.am",
+        "at": "2026-12-12T22:48:56.452626+00:00",
+        "reads": [
+          {
+            "path": "/release.json",
+            "http": 200,
+            "finalHost": "www.haiedu.am",
+            "sha256": "b0818b1451d0383a1f5f24e85ca5cc3ba4a6a6f10016331b76d908df01c79607"
+          },
+          {
+            "path": "/asset-manifest.json",
+            "http": 200,
+            "finalHost": "www.haiedu.am",
+            "sha256": "57ebc5ecae364ba64e4c5d4dbe28fd42e64c3c0ece9684546babfd7404776c94"
+          },
+          {
+            "path": "/",
+            "http": 200,
+            "finalHost": "www.haiedu.am",
+            "sha256": "e349e378346f04a076e721e87454147440a690036a36569ee5fe149462873a62"
+          },
+          {
+            "path": "/curriculum-transition",
+            "http": 200,
+            "finalHost": "www.haiedu.am",
+            "sha256": "5004511981028bda862d098db963ddbe15afff681562df2f45a1559c6656de61"
+          },
+          {
+            "path": "/_assets/curriculum-transition-AXTL4YGK.js",
+            "http": 200,
+            "finalHost": "www.haiedu.am",
+            "sha256": "f20fc8c7ed8668f441b71d136430cd674b5d27781182ce9b3b05b6294d6c7c0c"
+          }
+        ],
+        "release": {
+          "schemaVersion": 1,
+          "commit": "2934bd17a18d744d218f2c9b40130c005243430f"
+        },
+        "identicalManifest": true,
+        "buildId": "7b8ee6b8f3a909d0b29dae367ea3f54e823800a04806d5d3ac163324f9127d8f",
+        "ok": true
+      }
+    ]
+  },
+  "productionQA": "production QA not run (paused by owner)",
+  "ownerUsabilityAcceptance": "not given"
+}
