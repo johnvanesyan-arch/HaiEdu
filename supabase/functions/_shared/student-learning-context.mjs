@@ -21,26 +21,52 @@ async function one(admin, table, columns, filters) {
   return data;
 }
 
+// Only to-one relationships are embedded. Keep the root restricted to the
+// authenticated student. Never retain an authorization decision across requests.
+const enrollmentColumns = `
+  id,school_id,academic_year_id,class_id,student_membership_id,student_id,teacher_assignment_id,subject_program_id,status,valid_from,valid_to,
+  student:profiles!student_id(id,role,account_status),
+  membership:institutional_memberships!institutional_enrollment_membership(id,school_id,person_id,role,status,valid_from,valid_to),
+  klass:classes!institutional_enrollment_class(
+    id,school_id,academic_year_id,subject_id,grade_id,is_active,
+    year:academic_years!classes_academic_year_school_fkey(id,school_id,status,starts_on,ends_on)
+  ),
+  assignment:teacher_assignments!teacher_assignment_id(
+    id,school_id,academic_year_id,class_id,teacher_membership_id,subject_program_id,status,valid_from,valid_to,
+    teacherMembership:institutional_memberships!teacher_assignment_membership(
+      id,school_id,person_id,role,status,valid_from,valid_to,
+      teacher:profiles!person_id(id,role,account_status)
+    )
+  ),
+  programme:subject_programs!subject_program_id(
+    id,subject_id,grade_id,status,effective_from,effective_to,
+    subject:subjects!subject_id(id,code,name_hy,status),
+    grade:grades!grade_id(id,grade_number,label_hy)
+  )`;
+const snapshotColumns = `
+  curriculum_release_id,unit_id,unit_code_snapshot,title_hy_snapshot,sequence_order_snapshot,
+  release:curriculum_releases!curriculum_release_id(id,subject_program_id,status,effective_from,effective_to),
+  unit:units!unit_id(id,subject_program_id)`;
+
 export async function resolveAuthorizedStudentLearningContext(admin, studentId, selection, now = new Date()) {
   if (!studentId || !selection?.enrollmentId || !selection.curriculumReleaseId || !selection.unitId || !Number.isFinite(now.getTime())) {
     throw new StudentLearningContextDenied();
   }
-  const enrollment = await one(admin, 'institutional_class_enrollments',
-    'id,school_id,academic_year_id,class_id,student_membership_id,student_id,teacher_assignment_id,subject_program_id,status,valid_from,valid_to',
+  const enrollment = await one(admin, 'institutional_class_enrollments', enrollmentColumns,
     { id: selection.enrollmentId, student_id: studentId });
-  if (!activeAt(enrollment, now)) throw new StudentLearningContextDenied();
-  const [student, membership, assignment, klass, year, programme, release, unit, snapshot] = await Promise.all([
-    one(admin, 'profiles', 'id,role,account_status', { id: studentId }),
-    one(admin, 'institutional_memberships', 'id,school_id,person_id,role,status,valid_from,valid_to', { id: enrollment.student_membership_id }),
-    one(admin, 'teacher_assignments', 'id,school_id,academic_year_id,class_id,teacher_membership_id,subject_program_id,status,valid_from,valid_to', { id: enrollment.teacher_assignment_id }),
-    one(admin, 'classes', 'id,school_id,academic_year_id,subject_id,grade_id,is_active', { id: enrollment.class_id }),
-    one(admin, 'academic_years', 'id,school_id,status,starts_on,ends_on', { id: enrollment.academic_year_id }),
-    one(admin, 'subject_programs', 'id,subject_id,grade_id,status,effective_from,effective_to', { id: enrollment.subject_program_id }),
-    one(admin, 'curriculum_releases', 'id,subject_program_id,status,effective_from,effective_to', { id: selection.curriculumReleaseId }),
-    one(admin, 'units', 'id,subject_program_id', { id: selection.unitId }),
-    one(admin, 'curriculum_release_units', 'curriculum_release_id,unit_id,unit_code_snapshot,title_hy_snapshot,sequence_order_snapshot',
-      { curriculum_release_id: selection.curriculumReleaseId, unit_id: selection.unitId }),
-  ]);
+  const { student, membership, klass, assignment, programme } = enrollment;
+  const year = klass?.year, teacherMembership = assignment?.teacherMembership;
+  const teacher = teacherMembership?.teacher, subject = programme?.subject, grade = programme?.grade;
+  if (!activeAt(enrollment, now) || enrollment.student_id !== studentId ||
+      !student || student.id !== studentId || !membership || membership.id !== enrollment.student_membership_id ||
+      !klass || klass.id !== enrollment.class_id || !year || year.id !== enrollment.academic_year_id ||
+      !assignment || assignment.id !== enrollment.teacher_assignment_id ||
+      !teacherMembership || teacherMembership.id !== assignment.teacher_membership_id ||
+      !teacher || teacher.id !== teacherMembership.person_id ||
+      !programme || programme.id !== enrollment.subject_program_id ||
+      !subject || subject.id !== programme.subject_id || !grade || grade.id !== programme.grade_id) {
+    throw new StudentLearningContextDenied();
+  }
   const today = now.toISOString().slice(0, 10);
   if (student.role !== 'student' || student.account_status !== 'active' ||
       membership.person_id !== studentId || membership.role !== 'student' || membership.school_id !== enrollment.school_id || !activeAt(membership, now) ||
@@ -53,26 +79,26 @@ export async function resolveAuthorizedStudentLearningContext(admin, studentId, 
       today < year.starts_on || today > year.ends_on ||
       programme.status !== 'published' || !currentDates(programme, today) ||
       klass.subject_id !== programme.subject_id || klass.grade_id !== programme.grade_id ||
+      teacherMembership.school_id !== enrollment.school_id || teacherMembership.role !== 'teacher' || !activeAt(teacherMembership, now) ||
+      subject.status !== 'published' || !Number.isInteger(grade.grade_number) || grade.grade_number < 1 ||
+      teacher.role !== 'teacher' || teacher.account_status !== 'active') throw new StudentLearningContextDenied();
+
+  // These keys aren't both known from a single foreign key. Use exact lookups
+  // instead of loading a teacher's grants or an entire release into the worker.
+  const [snapshot, grant] = await Promise.all([
+    one(admin, 'curriculum_release_units', snapshotColumns,
+      { curriculum_release_id: selection.curriculumReleaseId, unit_id: selection.unitId }),
+    one(admin, 'teacher_subject_authorizations', 'id,status,valid_from,valid_to',
+      { school_id: enrollment.school_id, teacher_membership_id: teacherMembership.id, subject_id: programme.subject_id, status: 'active' }),
+  ]);
+  const { release, unit } = snapshot;
+  if (!activeAt(grant, now) || !release || !unit || release.id !== snapshot.curriculum_release_id || unit.id !== snapshot.unit_id ||
       release.subject_program_id !== programme.id || unit.subject_program_id !== programme.id ||
       !['pilot', 'production'].includes(release.status) || !currentDates(release, today) ||
       typeof snapshot.unit_code_snapshot !== 'string' || !snapshot.unit_code_snapshot.trim() ||
       typeof snapshot.title_hy_snapshot !== 'string' || !snapshot.title_hy_snapshot.trim() ||
       !Number.isInteger(snapshot.sequence_order_snapshot) || snapshot.sequence_order_snapshot < 1) throw new StudentLearningContextDenied();
 
-  const [teacherMembership, subject, grade] = await Promise.all([
-    one(admin, 'institutional_memberships', 'id,school_id,person_id,role,status,valid_from,valid_to', { id: assignment.teacher_membership_id }),
-    one(admin, 'subjects', 'id,code,name_hy,status', { id: programme.subject_id }),
-    one(admin, 'grades', 'id,grade_number,label_hy', { id: programme.grade_id }),
-  ]);
-  if (teacherMembership.school_id !== enrollment.school_id || teacherMembership.role !== 'teacher' || !activeAt(teacherMembership, now) ||
-      subject.status !== 'published' || !Number.isInteger(grade.grade_number) || grade.grade_number < 1) throw new StudentLearningContextDenied();
-  const [teacher] = await Promise.all([
-    one(admin, 'profiles', 'id,role,account_status', { id: teacherMembership.person_id }),
-    one(admin, 'teacher_subject_authorizations', 'id,status,valid_from,valid_to',
-      { school_id: enrollment.school_id, teacher_membership_id: teacherMembership.id, subject_id: programme.subject_id, status: 'active' })
-      .then(grant => { if (!activeAt(grant, now)) throw new StudentLearningContextDenied(); }),
-  ]);
-  if (teacher.role !== 'teacher' || teacher.account_status !== 'active') throw new StudentLearningContextDenied();
   return {
     enrollmentId: enrollment.id, schoolId: enrollment.school_id, academicYearId: year.id, classId: klass.id,
     teacherAssignmentId: assignment.id, subjectProgramId: programme.id, subjectId: subject.id,

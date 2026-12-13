@@ -1,3 +1,4 @@
+import {studentEmbeds} from './fixtures/student-embeds.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -16,7 +17,7 @@ function fakeAdmin(rows) {
     from(table) {
       const result = { data: rows[table] ?? [], error: null };
       const chain = {
-        select(...args) { calls.push({ table, operation: "select", args }); return chain; },
+        select(...args) { result.data = result.data.map(row => studentEmbeds(rows, table, row, args[0])); calls.push({ table, operation: "select", args }); return chain; },
         eq(...args) { calls.push({ table, operation: "eq", args }); return chain; },
         lte(...args) { calls.push({ table, operation: "lte", args }); return chain; },
         or(...args) { calls.push({ table, operation: "or", args }); return chain; },
@@ -57,6 +58,8 @@ test("active institutional enrollment grants the same Physics 7 entitlement as l
 
   const entitlements = await courseAccess.getStudentCourseEntitlements(admin, "student-1");
 
+  assert.deepEqual(admin.calls.filter(c => c.operation === 'select').map(c => c.table),
+    ['institutional_class_enrollments', 'class_memberships']);
   assert.equal(entitlements.length, 1);
   assert.equal(entitlements[0].classId, "class-1");
   assert.equal(entitlements[0].courseKey, undefined);

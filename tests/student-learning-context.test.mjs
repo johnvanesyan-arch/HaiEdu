@@ -47,3 +47,26 @@ for(const [label,table,change,index] of [
 test('legacy membership without exact institutional enrollment never silently selects a class',async()=>{
  const f=contextFixture();f.tables.institutional_class_enrollments=[];await assert.rejects(resolve(f),StudentLearningContextDenied);
 });
+
+test('context takes three bounded reads and always observes a later revocation', async()=>{
+  const f=contextFixture();
+  await resolve(f);
+  assert.deepEqual(f.calls.map(c=>c.table),['institutional_class_enrollments','curriculum_release_units','teacher_subject_authorizations']);
+  assert.deepEqual(f.calls[0].filters,[['id',f.choice.enrollmentId],['student_id',id(1)]]);
+  assert.deepEqual(f.calls[1].filters,[['curriculum_release_id',f.choice.curriculumReleaseId],['unit_id',f.choice.unitId]]);
+  assert.deepEqual(f.calls[2].filters,[['school_id',id(10)],['teacher_membership_id',id(107)],['subject_id',id(102)],['status','active']]);
+  f.tables.teacher_subject_authorizations[0].status='revoked';
+  await assert.rejects(resolve(f),StudentLearningContextDenied);
+});
+test('missing embedded rows fail closed without a wider retry',async()=>{
+  for (const table of ['profiles','institutional_memberships','teacher_assignments','classes','academic_years','subject_programs','grades','subjects','units','curriculum_releases']) {
+    const f=contextFixture();f.tables[table]=[];
+    await assert.rejects(resolve(f),StudentLearningContextDenied,table);
+    assert.ok(f.calls.length<=3);
+  }
+});
+test('unowned enrollment stops before reading any release or subject grants',async()=>{
+  const f=contextFixture();
+  await assert.rejects(resolve(f,{...f.choice,enrollmentId:id(312)}),StudentLearningContextDenied);
+  assert.equal(f.calls.length,1);
+});

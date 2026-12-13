@@ -61,6 +61,7 @@ export function installStudentHomeFixture(options = {}) {
       if(name==='manage-writing-assignments'&&body.action==='inbox')return {data:{version:'writing-assignments-v1',assignments:options.workItems&&body.payload?.state!=='history'?workItems.writing:[],hasMore:false,nextOffset:50}};
       if(name==='manage-resource-assignments'&&body.action==='inbox')return {data:{assignments:options.workItems&&body.payload?.state!=='history'?workItems.materials:[],hasMore:false,nextOffset:50}};
       // Opt-in combined My work list, built from the same synthetic source rows.
+      if(name==='get-student-work'&&body.action==='inbox'&&options.holdWorkInbox)await new Promise(resolve=>pending.push(resolve));
       if(name==='get-student-work'&&body.action==='activity')return {data:{version:'assignment-activity-v1',role:'student',supported:true,snapshotAt:new Date().toISOString(),counts:{todo:options.activity?1:0,feedback:0},countsComplete:true,complete:true,items:options.activity?[{source:'task',kind:'assigned',id:id(600),eventId:'task:'+id(600),title:workItems.tasks[0].title,at:workItems.tasks[0].sentAt,context:scope.context,className:scope.className,teacherName:scope.teacherName,subjectName:scope.subjectName,unitTitle:scope.unitTitle}]:[]}};
       if(name==='get-student-work'&&options.combinedWork){
         if(options.combinedWork==='unavailable')return {data:{error:'service_unavailable'},error:Object.assign(new Error('Edge Function returned a non-2xx status code'),{context:{status:503}})};
