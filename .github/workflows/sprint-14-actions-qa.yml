@@ -45,6 +45,7 @@ on:
       - 'tests/home-chrome-parameters.test.mjs'
       - supabase/updates/sql/20261128130813_exact_number.sql
       - web/assignment-activity.mjs
+      - web/student-work-reads.mjs
       - web/assignment-activity.css
       - web/visible-refresh.mjs
       - supabase/updates/sql/20261124212613_assignment_activity_summary.sql

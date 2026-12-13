@@ -1,3 +1,4 @@
+import {studentEmbeds} from './student-embeds.mjs';
 export const id = n => `10000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
 export const now = new Date('2026-10-05T12:00:00Z');
 const active = { status:'active',valid_from:'2026-09-01T00:00:00Z',valid_to:null };
@@ -28,9 +29,9 @@ export function contextFixture() {
   }
   const calls=[];let live=true, user=id(1), authValid=true;
   const admin={auth:{getUser:async()=>({data:{user:authValid?{id:user}:null}})},from(table){
-    const filters=[];let order=null,limit=Infinity;
-    const q={select(columns){calls.push({table,columns,filters});return q;},eq(k,v){filters.push([k,v]);return q;},in(k,v){filters.push([k,v,true]);return q;},order(k,options){order=[k,options.ascending];return q;},limit(n){limit=n;return q;},
-      result(){let rows=structuredClone(tables[table]||[]).filter(r=>filters.every(([k,v,isIn])=>isIn?v.includes(r[k]):r[k]===v));if(order)rows.sort((a,b)=>order[1]?a[order[0]]-b[order[0]]:b[order[0]]-a[order[0]]);return rows.slice(0,limit);},
+    const filters=[];let projection="",order=null,limit=Infinity;
+    const q={select(columns){projection=columns;calls.push({table,columns,filters});return q;},eq(k,v){filters.push([k,v]);return q;},in(k,v){filters.push([k,v,true]);return q;},order(k,options){order=[k,options.ascending];return q;},limit(n){limit=n;return q;},
+      result(){let rows=structuredClone(tables[table]||[]).filter(r=>filters.every(([k,v,isIn])=>isIn?v.includes(r[k]):r[k]===v));if(order)rows.sort((a,b)=>order[1]?a[order[0]]-b[order[0]]:b[order[0]]-a[order[0]]);return rows.slice(0,limit).map(row=>studentEmbeds(tables,table,row,projection));},
       async maybeSingle(){const rows=q.result();return {data:rows.length===1?rows[0]:null,error:rows.length>1?{message:'ambiguous fixture'}:null};},
       then(resolve,reject){return Promise.resolve({data:q.result(),error:null}).then(resolve,reject);}};return q;
   }};

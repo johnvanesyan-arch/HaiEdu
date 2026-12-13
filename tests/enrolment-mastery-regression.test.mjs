@@ -1,3 +1,4 @@
+import {studentEmbeds} from './fixtures/student-embeds.mjs';
 import * as interfaceCopyBindings from './fixtures/interface-copy-bindings.mjs';
 import * as rateFeedbackBindings from '../web/rate-budget-feedback.mjs';
 import * as rateBudgetBindings from '../supabase/functions/_shared/rate-budget.mjs';
@@ -27,7 +28,7 @@ function database(overrides = {}, failedTable = null) {
     from(table) {
       let rows = [...(tables[table] ?? [])]; let single = false;
       const query = {
-        select() { return this; },
+        select(columns = "") { rows = rows.map(row => studentEmbeds(tables, table, row, columns)); return this; },
         eq(k, v) { rows = rows.filter(r => r[k] === v); return this; },
         in(k, vs) { rows = rows.filter(r => vs.includes(r[k])); return this; },
         lte(k, v) { rows = rows.filter(r => r[k] <= v); return this; },

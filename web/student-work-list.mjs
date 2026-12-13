@@ -1,6 +1,7 @@
+import {readStudentWork} from './student-work-reads.mjs';
 import {uiText} from './interface-locale.mjs';
 import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
-import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
+import {rateLimitMessage} from './rate-budget-feedback.mjs';
 // My work as one list: teacher tasks, writing assignments and material assignments
 // from the read-only get-student-work endpoint, newest first, with exact counts.
 // Opening an item reuses each source's own flow (the teacher-task workspace,
@@ -62,7 +63,9 @@ export function mountStudentWorkList({root,client,actorId,onFallback,onClean=()=
   return openers[kind];
  }
  async function request(state){
-  const {data,error}=await invokeRateAware(client,'get-student-work',{body:{action:'inbox',payload:{state}}});
+  const ticket=generation;
+  const {data,error}=await readStudentWork(client,{action:'inbox',payload:{state}},
+    ()=>alive&&ticket===generation&&root.isConnected);
   if(error||!data||data.error||data.version!=='student-work-v1'){if(rateLimitMessage(error))throw error;let code=data?.error,status=Number(error?.context?.status??0);try{code||=(await error?.context?.json())?.error;}catch{}throw Object.assign(Error(code||'service_unavailable'),{status});}
   return data;
  }

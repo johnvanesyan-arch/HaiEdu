@@ -1,3 +1,4 @@
+import {readStudentWork} from './student-work-reads.mjs';
 import {uiText} from './interface-locale.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {mountStudentTeacherTasks} from './student-teacher-tasks.mjs';
@@ -171,7 +172,8 @@ async function loadFeedback() {
     const { data: auth } = await supabase.auth.getSession();
     if (ticket !== feedbackTicket || !auth.session) return;
     const account = auth.session.user.id;
-    const { data, error } = await invokeRateAware(supabase,'get-student-work', { body: { action: 'inbox', payload: { state: 'current' } } });
+    const { data, error } = await readStudentWork(supabase, {action:'inbox',payload:{state:'current'}},
+      () => ticket === feedbackTicket && target.isConnected && (!actorId || actorId === account));
     if (ticket !== feedbackTicket || !target.isConnected || (actorId && actorId !== account)) return;
     if (error || data?.version !== 'student-work-v1' || !Array.isArray(data.items)) return;
     const returned = data.items.filter(({ source, row }) => (source === 'task' && row.state === 'returned') || (source === 'writing' && row.workState === 'changes_requested'));

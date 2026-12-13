@@ -8,10 +8,10 @@ test("course entitlement is derived generically from active class membership sub
   const source = await read("supabase/functions/_shared/course-access.ts");
   assert.match(source, /from\("class_memberships"\)/);
   assert.match(source, /eq\("student_id", studentId\)/);
-  assert.match(source, /from\("classes"\)/);
-  assert.match(source, /eq\("is_active", true\)/);
-  assert.match(source, /from\("subjects"\)/);
-  assert.match(source, /from\("grades"\)/);
+  assert.match(source, /klass:classes!institutional_enrollment_class/);
+  assert.match(source, /klass\.is_active !== true/);
+  assert.match(source, /subject:subjects!subject_id/);
+  assert.match(source, /grade:grades!grade_id/);
   assert.match(source, /hasCourseAccess/);
   assert.match(source, /subjectCode === subjectCode/);
   assert.match(source, /gradeNumber === gradeNumber/);
