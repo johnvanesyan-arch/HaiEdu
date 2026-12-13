@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "pr": 588,
+  "head": "969c6c21169bb36fad9e00507990872fcd5b5a13",
+  "prRun": 49122322439,
+  "publication": {
+    "asOf": "2026-12-13 15:56:12 UTC",
+    "main": "88dffdb1cb44c37363d911f2d5ae25ec9ec2f627",
+    "mainRun": 49128038956,
+    "jobs": {
+      "institutional-concurrency": "success",
+      "phase3-postgres-17": "success",
+      "test": "success",
+      "role-layout-browser": "success",
+      "Platform release checks": "success"
+    },
+    "skippedQA": [
+      "Chapter II pilot read acceptance",
+      "Chapter III pilot read acceptance",
+      "Chapter IV pilot read acceptance",
+      "Chapter V pilot read acceptance",
+      "Chapter VI pilot read acceptance",
+      "English Unit 1 pilot read acceptance",
+      "English Unit 2 pilot read acceptance",
+      "English Unit 3 pilot read acceptance",
+      "Mobile browser QA",
+      "Resource assignment production acceptance",
+      "Sprint 14 authenticated action QA",
+      "Sprint 14D authenticated analytics QA",
+      "Teacher feedback production acceptance"
+    ],
+    "production": {
+      "state": "READY",
+      "id": "dpl_Co2u333BUnjkH6JK2BTkNZPmeukV",
+      "commit": "88dffdb1cb44c37363d911f2d5ae25ec9ec2f627",
+      "url": "https://vercel.com/kupershtokh-7785/armenian-mastery-platform/Co2u333BUnjkH6JK2BTkNZPmeukV",
+      "aliases": {
+        "haiedu.am": "dpl_Co2u333BUnjkH6JK2BTkNZPmeukV",
+        "www.haiedu.am": "dpl_Co2u333BUnjkH6JK2BTkNZPmeukV"
+      },
+      "ok": true
+    },
+    "readbacks": [
+      {
+        "domain": "haiedu.am",
+        "at": "2026-12-13T15:56:03.190183+00:00",
+        "reads": [
+          {
+            "path": "/release.json",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "1fc9b69d57fb7f5108ea243cb9dcdef67df0ba8520662db15be75c25ec682d27"
+          },
+          {
+            "path": "/asset-manifest.json",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "2e3eed808a6ef8901015ea55354458c5c642791d298432a18397ec97bdf21544"
+          },
+          {
+            "path": "/account-access",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "ac4dfa208f9c593abdffcf222b02ee7fe107d5f4c0ec7494a578ec4865211a92"
+          },
+          {
+            "path": "/privacy",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "3fcc21746faa620594daa4d6e5682240518945c7d3492898d266b50933ce7f1c"
+          },
+          {
+            "path": "/admin-security",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "808cbba12f84393e8bd5d3bf12cf7672d9b93699abb1bff214dc572faffedb00"
+          },
+          {
+            "path": "/_assets/account-access-Y7RXBTYU.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "7d323b32626d1da407992d700b20c50e6188fa418fe96b9aae2285e3a977e488"
+          },
+          {
+            "path": "/_assets/admin-security-PWSJEZH4.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "274510ad547dff8e7dee1cf1b04b616e42f8ea002700eb5e2c553a4eabe3bb8b"
+          },
+          {
+            "path": "/_assets/privacy-OR2ZBSZN.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "e8571b31bf58b20b92e73760b0e57a2013345ecc997b8997c70105916efc927f"
+          },
+          {
+            "path": "/_assets/shared-AEF7AIMI.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "fda0b7e7ffa6d0b8208ee5387f6066b7407225c185fe6635367efd0e639150ab"
+          },
+          {
+            "path": "/_assets/shared-XLECEZGJ.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "8d62af543c22f9a379b55dc8ea385db3ec00e79bfe885fea51850354c7333841"
+          }
+        ],
+        "release": {
+          "schemaVersion": 1,
+          "commit": "88dffdb1cb44c37363d911f2d5ae25ec9ec2f627"
+        },
+        "identicalManifest": true,
+        "buildId": "3fa10366536d2c059abd572f296ba0b00fdb9226999b7c05e1cc51fdd6fad4f7",
+        "ok": true
+      },
+      {
+        "domain": "www.haiedu.am",
+        "at": "2026-12-13T15:56:03.190557+00:00",
+        "reads": [
+          {
+            "path": "/release.json",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "1fc9b69d57fb7f5108ea243cb9dcdef67df0ba8520662db15be75c25ec682d27"
+          },
+          {
+            "path": "/asset-manifest.json",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "2e3eed808a6ef8901015ea55354458c5c642791d298432a18397ec97bdf21544"
+          },
+          {
+            "path": "/account-access",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "ac4dfa208f9c593abdffcf222b02ee7fe107d5f4c0ec7494a578ec4865211a92"
+          },
+          {
+            "path": "/privacy",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "3fcc21746faa620594daa4d6e5682240518945c7d3492898d266b50933ce7f1c"
+          },
+          {
+            "path": "/admin-security",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "808cbba12f84393e8bd5d3bf12cf7672d9b93699abb1bff214dc572faffedb00"
+          },
+          {
+            "path": "/_assets/account-access-Y7RXBTYU.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "7d323b32626d1da407992d700b20c50e6188fa418fe96b9aae2285e3a977e488"
+          },
+          {
+            "path": "/_assets/admin-security-PWSJEZH4.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "274510ad547dff8e7dee1cf1b04b616e42f8ea002700eb5e2c553a4eabe3bb8b"
+          },
+          {
+            "path": "/_assets/privacy-OR2ZBSZN.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "e8571b31bf58b20b92e73760b0e57a2013345ecc997b8997c70105916efc927f"
+          },
+          {
+            "path": "/_assets/shared-AEF7AIMI.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "fda0b7e7ffa6d0b8208ee5387f6066b7407225c185fe6635367efd0e639150ab"
+          },
+          {
+            "path": "/_assets/shared-XLECEZGJ.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "8d62af543c22f9a379b55dc8ea385db3ec00e79bfe885fea51850354c7333841"
+          }
+        ],
+        "release": {
+          "schemaVersion": 1,
+          "commit": "88dffdb1cb44c37363d911f2d5ae25ec9ec2f627"
+        },
+        "identicalManifest": true,
+        "buildId": "3fa10366536d2c059abd572f296ba0b00fdb9226999b7c05e1cc51fdd6fad4f7",
+        "ok": true
+      }
+    ]
+  },
+  "authenticatedProductionTest": false,
+  "productionQA": "production QA not run (paused by owner)",
+  "ownerUsabilityAcceptance": "not given"
+}

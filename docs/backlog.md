@@ -1,5 +1,8 @@
 # Product backlog
 
+<!-- auth-feedback-20261213 -->
+**13 December 2026 UTC — [Sign-in feedback update](auth-timeouts-20261213.md).** The stale security-check message is fixed on both domains. Follow up on the high-severity Supabase request about four Auth timeouts followed by duplicate-check errors. Confirm that a normal authorized student sign-in loads the active profile and reaches Home.
+
 <!-- student-loading-20261213 -->
 **13 December 2026 UTC — [Student loading update](student-loading-20261213.md).** Deployment is complete. Compare median and tail timing for lesson starts, dashboards, class lists and student work as traffic returns. Track HTTP failures and lock conflicts. Investigate the remaining dashboard or launch query plans if the delays persist. Cross-client contention is still possible.
 
