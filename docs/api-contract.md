@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- auth-locks-20261213 -->
+**13 December 2026 UTC — [Sprint 18 sign-in locking fix](sprint-18-auth-locks-20261213.md).** The proposed database fix separates routine sign-in and refresh writes from unrelated dashboard operations. Real curriculum conflicts still return the existing busy error. No endpoint, authorization or response contract changes. Production still uses the original locking behaviour.
+
 <!-- auth-feedback-20261213 -->
 **13 December 2026 UTC — [Sign-in feedback update](auth-timeouts-20261213.md).** The browser shows progress on sign-in and distinguishes a direct HTTP 504 or `request_timeout` from a CAPTCHA response. It clears only stale challenge prompts on completion. Endpoints, request shapes, role checks and CAPTCHA enforcement are unchanged. Production verification covered public responses only.
 

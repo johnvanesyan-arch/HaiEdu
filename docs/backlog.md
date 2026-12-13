@@ -1,5 +1,8 @@
 # Product backlog
 
+<!-- auth-locks-20261213 -->
+**13 December 2026 UTC — [Sprint 18 sign-in locking fix](sprint-18-auth-locks-20261213.md).** Review the isolated locking fix and obtain database rollout approval. After rollout, verify concurrent sign-ins and monitor lock errors separately from provider timeouts and slow same-account transactions. Keep the Supabase case open.
+
 <!-- auth-feedback-20261213 -->
 **13 December 2026 UTC — [Sign-in feedback update](auth-timeouts-20261213.md).** The stale security-check message is fixed on both domains. Follow up on the high-severity Supabase request about four Auth timeouts followed by duplicate-check errors. Confirm that a normal authorized student sign-in loads the active profile and reaches Home.
 

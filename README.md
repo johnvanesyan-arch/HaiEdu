@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- auth-locks-20261213 -->
+**13 December 2026 UTC — [Sprint 18 sign-in locking fix](docs/sprint-18-auth-locks-20261213.md).** A database fix let unrelated students sign in together in isolated tests. The current production database still uses the original locks. The sign-in timeout investigation remains open.
+
 <!-- auth-feedback-20261213 -->
 **13 December 2026 UTC — [Sign-in feedback update](docs/auth-timeouts-20261213.md).** The sign-in form shows progress and distinguishes direct service timeouts from verification prompts. The latest browser release passed checks on both domains. The Auth timeout incident still needs a confirmed successful sign-in.
 

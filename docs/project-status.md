@@ -1,5 +1,8 @@
 # Project status register
 
+<!-- auth-locks-20261213 -->
+**13 December 2026 UTC — [Sprint 18 sign-in locking fix](sprint-18-auth-locks-20261213.md).** The local follow-on passed 100/100 concurrent sign-ins twice. Restoring the original locks reproduced 69 failures in 100 attempts. Production still uses the released Sprint 18 guards. A separate approved database rollout and live verification remain pending. Same-account row waits and the Supabase timeout investigation remain open.
+
 <!-- auth-feedback-20261213 -->
 **13 December 2026 UTC — [Sign-in feedback update](auth-timeouts-20261213.md).** [PR #588](https://github.com/johnvanesyan-arch/HaiEdu/pull/588) deployed as `88dffdb1`. All five checks passed on the branch and main. Both domains served the verified account pages and scripts. A new security check now clears stale prompts. Supabase Support confirmed receipt of the incident report. Successful student sign-in after the timeouts remains unverified. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
