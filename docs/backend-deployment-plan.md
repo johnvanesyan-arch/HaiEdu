@@ -1,5 +1,8 @@
 # Controlled backend deployment — BF-20
 
+<!-- auth-locks-20261213 -->
+**13 December 2026 UTC — [Sprint 18 sign-in locking fix](sprint-18-auth-locks-20261213.md).** The follow-on SQL and emergency restore were tested on isolated PostgreSQL and GoTrue. Neither has been applied to production. The release checklist covers explicit approval, a quiet window, source and trigger checks, and post-install verification.
+
 <!-- auth-feedback-20261213 -->
 **13 December 2026 UTC — [Sign-in feedback update](auth-timeouts-20261213.md).** This browser release changed no database objects, Edge Functions or provider settings. Auth timeouts and canceled PostgreSQL monitoring statements require separate investigation. The public release check cannot establish Auth recovery.
 

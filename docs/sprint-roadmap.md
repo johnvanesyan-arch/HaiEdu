@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform — Sprint Roadmap
 
+<!-- auth-locks-20261213 -->
+**13 December 2026 UTC — [Sprint 18 sign-in locking fix](sprint-18-auth-locks-20261213.md).** The post-release locking fix passed isolated sign-in and transition conflict tests. Deployment requires a separate database approval. The original curriculum scope and activation gates stay in effect.
+
 <!-- auth-feedback-20261213 -->
 **13 December 2026 UTC — [Sign-in feedback update](auth-timeouts-20261213.md).** The account feedback fix following Sprint 18 is live. The open issue is reliable student access through Supabase Auth. A successful sign-in and profile read are still needed to verify recovery.
 

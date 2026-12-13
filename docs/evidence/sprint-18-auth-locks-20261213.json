@@ -1,0 +1,263 @@
+{
+  "kind": "local-sprint-18-auth-concurrency",
+  "dateUTC": "2026-12-13",
+  "base": "1a39d6a5c6e82612e2b4d23b9aa6126bb9cb0f6a",
+  "productionTested": false,
+  "productionChanged": false,
+  "postgres": "17.6",
+  "goTrue": "v2.197.0",
+  "captcha": false,
+  "roles": {
+    "installer": "postgres (non-superuser)",
+    "auth": "supabase_auth_admin",
+    "inbox": "service_role"
+  },
+  "sqlSha256": {
+    "supabase/releases/sprint-18-managed-auth/forward.sql": "eb0a277001c2d31108506c7d5cbe84735124e2bb0f2dc9b2c435b1403b6210a8",
+    "supabase/releases/sprint-18-auth-locks/forward.sql": "834e7257497b6c9bd97b0bb9d0af6e6fe830fd6b35a834919f6e6f426ab6c956",
+    "supabase/releases/sprint-18-auth-locks/restore.sql": "246fa1ac516bf2bdc5e5df88f7315aca0a7c67faaec92aed15148150b131c059"
+  },
+  "limits": [
+    "One disposable local database, eight synthetic student accounts, no hosted credentials or student data.",
+    "Scheduler and Storage were inert. LAN and provider capacity, gateway latency and CAPTCHA were not simulated.",
+    "The historical scope digest covers its frozen object list. The new helper and empty relation are checked separately."
+  ],
+  "runs": [
+    {
+      "state": "baseline",
+      "originalScopeSha256": "377924c950c91e532b66e31d4ec60c92f6147f24930538bc2c07ee0e737e5ee6",
+      "serial": {
+        "200": 24
+      },
+      "parallelByWaveSize": {
+        "2": {
+          "200": 20
+        },
+        "4": {
+          "200": 32
+        },
+        "8": {
+          "200": 48
+        }
+      },
+      "authBusyDuringSerialAndWaves": 0,
+      "heldTransactions": {
+        "inbox": {
+          "passwordHttp": {
+            "200": 3
+          },
+          "committedSessions": 3,
+          "afterReleaseHttp": 200
+        },
+        "other_login": {
+          "passwordHttp": {
+            "200": 3
+          },
+          "committedSessions": 3,
+          "afterReleaseHttp": 200
+        },
+        "unrelated": {
+          "passwordHttp": {
+            "200": 3
+          },
+          "committedSessions": 3,
+          "afterReleaseHttp": 200
+        }
+      },
+      "sameAccountInbox": {
+        "short": {
+          "http": 200,
+          "ms": 250.794
+        },
+        "long": {
+          "http": 504,
+          "ms": 10017.216
+        }
+      }
+    },
+    {
+      "state": "released",
+      "originalScopeSha256": "cd0bbcc7f96f11efd6b4e99757085e5c67362900f31ae2b974cb7817fe465689",
+      "serial": {
+        "200": 24
+      },
+      "parallelByWaveSize": {
+        "2": {
+          "200": 6,
+          "500": 14
+        },
+        "4": {
+          "500": 21,
+          "200": 11
+        },
+        "8": {
+          "500": 34,
+          "200": 14
+        }
+      },
+      "authBusyDuringSerialAndWaves": 69,
+      "heldTransactions": {
+        "inbox": {
+          "passwordHttp": {
+            "500": 3
+          },
+          "committedSessions": 0,
+          "afterReleaseHttp": 200
+        },
+        "other_login": {
+          "passwordHttp": {
+            "500": 3
+          },
+          "committedSessions": 0,
+          "afterReleaseHttp": 200
+        },
+        "unrelated": {
+          "passwordHttp": {
+            "500": 3
+          },
+          "committedSessions": 0,
+          "afterReleaseHttp": 200
+        }
+      }
+    },
+    {
+      "state": "candidate",
+      "originalScopeSha256": "59cf16c8b7eb109691655e39084c0bcb8acb054df4071298c2d19fa3823053a6",
+      "serial": {
+        "200": 24
+      },
+      "parallelByWaveSize": {
+        "2": {
+          "200": 20
+        },
+        "4": {
+          "200": 32
+        },
+        "8": {
+          "200": 48
+        }
+      },
+      "authBusyDuringSerialAndWaves": 0,
+      "heldTransactions": {
+        "inbox": {
+          "passwordHttp": {
+            "200": 3
+          },
+          "committedSessions": 3,
+          "afterReleaseHttp": 200
+        },
+        "other_login": {
+          "passwordHttp": {
+            "200": 3
+          },
+          "committedSessions": 3,
+          "afterReleaseHttp": 200
+        },
+        "unrelated": {
+          "passwordHttp": {
+            "200": 3
+          },
+          "committedSessions": 3,
+          "afterReleaseHttp": 200
+        }
+      },
+      "sameAccountInbox": {
+        "short": {
+          "http": 200,
+          "ms": 280.688
+        },
+        "long": {
+          "http": 504,
+          "ms": 10019.402
+        }
+      }
+    },
+    {
+      "state": "restore",
+      "originalScopeSha256": "cd0bbcc7f96f11efd6b4e99757085e5c67362900f31ae2b974cb7817fe465689",
+      "serial": {
+        "200": 24
+      },
+      "parallelByWaveSize": {
+        "2": {
+          "500": 10,
+          "200": 10
+        },
+        "4": {
+          "500": 24,
+          "200": 8
+        },
+        "8": {
+          "200": 13,
+          "500": 35
+        }
+      },
+      "authBusyDuringSerialAndWaves": 69,
+      "heldTransactions": {
+        "inbox": {
+          "passwordHttp": {
+            "500": 3
+          },
+          "committedSessions": 0,
+          "afterReleaseHttp": 200
+        },
+        "other_login": {
+          "passwordHttp": {
+            "500": 3
+          },
+          "committedSessions": 0,
+          "afterReleaseHttp": 200
+        },
+        "unrelated": {
+          "passwordHttp": {
+            "500": 3
+          },
+          "committedSessions": 0,
+          "afterReleaseHttp": 200
+        }
+      }
+    },
+    {
+      "state": "reapply",
+      "originalScopeSha256": "59cf16c8b7eb109691655e39084c0bcb8acb054df4071298c2d19fa3823053a6",
+      "serial": {
+        "200": 24
+      },
+      "parallelByWaveSize": {
+        "2": {
+          "200": 20
+        },
+        "4": {
+          "200": 32
+        },
+        "8": {
+          "200": 48
+        }
+      },
+      "authBusyDuringSerialAndWaves": 0,
+      "heldTransactions": {
+        "inbox": {
+          "passwordHttp": {
+            "200": 3
+          },
+          "committedSessions": 3,
+          "afterReleaseHttp": 200
+        },
+        "other_login": {
+          "passwordHttp": {
+            "200": 3
+          },
+          "committedSessions": 3,
+          "afterReleaseHttp": 200
+        },
+        "unrelated": {
+          "passwordHttp": {
+            "200": 3
+          },
+          "committedSessions": 3,
+          "afterReleaseHttp": 200
+        }
+      }
+    }
+  ]
+}

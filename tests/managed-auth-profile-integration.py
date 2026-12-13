@@ -19,6 +19,7 @@ from psycopg import sql
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'scripts'),str(ROOT/'tests/fixtures')]
+import managed_auth_locks
 from managed_auth_profile import managed_auth,role_matrix,denied_replica,auth_runtime_identity,require
 from fresh_update_bridge import load_plan,owned_database
 from fresh_baseline_stack import request
@@ -151,7 +152,7 @@ def main():
     save()
     try:
         manifest=json.loads((ROOT/MANIFEST).read_text());order=manifest['localInstallOrder'];require(len(order)==12,'managed_install_order_not12')
-        files=tuple(dict.fromkeys((*core.FILES,*ui.FILES,SELF,HELPER,PROFILE,MANIFEST,'scripts/build-managed-auth-transition.py',*[x['path'] for x in order])))
+        files=tuple(dict.fromkeys((*core.FILES,*ui.FILES,*managed_auth_locks.SOURCES,SELF,HELPER,PROFILE,MANIFEST,'scripts/build-managed-auth-transition.py',*[x['path'] for x in order])))
         pins={name:sha(ROOT/name) for name in files};proof['runnerSources']=pins;proof['managedManifestSha256']=sha(ROOT/MANIFEST)
         proof['reusedEvidence']=[{'path':name,'sha256':sha(ROOT/name),'scope':scope} for name,scope in [
           ('docs/evidence/sprint-18-erasure-file-checkpoint-20261207.json','Historical unchanged executor/file lease phase only; no managed Auth-role or new uploaded-file claim.'),
@@ -181,6 +182,9 @@ def main():
                     proof['catalogue']=catalogue(profile,manifest);require(proof['catalogue']['authOriginGuards']==6 and proof['catalogue']['applicationAlwaysGuards']==309,'managed_guard_counts_wrong')
                     proof['replicaRuntimeDenials']=denied_replica(profile)
                     check('restricted deployer installs12-input profile atomically with6ordinary Auth and309ALWAYS application coordination guards')
+                    actors=[auth_create(profile)[0] for _ in range(5)]
+                    snapshots=managed_auth_locks.exercise(profile,actors,first['programme'])
+                    check('original inbox conflict reproduced and follow-on admits concurrent password grants and refresh while fencing all commit paths')
                     signup,signup_reply=auth_create(profile,signup=True);created,_=auth_create(profile)
                     first_session=signin(profile.stack,signup);created_session=signin(profile.stack,created)
                     status,user=request(profile.stack['auth'],'GET','/user',token=first_session['access_token']);require(status==200 and user['id']==signup['id'],'managed_get_user_failed')
@@ -239,6 +243,8 @@ def main():
                             status,_=request(profile.stack['auth'],'POST','/logout?scope=global',token=token);require(status in(200,204),'managed_cleanup_logout_failed')
                         status,_=request(profile.stack['auth'],'POST','/logout?scope=global',token=refresh['access_token']);require(status in(200,204),'managed_signup_logout_failed')
                         with profile.connect() as c:require(c.execute('SELECT count(*) FROM auth.sessions').fetchone()==(0,),'managed_auth_sessions_survived')
+                    proof['authLocks']=managed_auth_locks.restore(profile,snapshots)
+                    check('follow-on survived managed lifecycle and emergency restore returned the exact original guards')
                     proof['finalRoleModel']=role_matrix(profile);proof['finalCatalogue']=catalogue(profile,manifest)
                     require(proof['finalRoleModel']==proof['roleModel'] and proof['finalCatalogue']==proof['catalogue'],'managed_runtime_altered_role_or_trigger_profile')
             proof['ownedCleanupVerified']=True
