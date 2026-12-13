@@ -1,7 +1,10 @@
 # Project status register
 
+<!-- student-loading-20261213 -->
+**13 December 2026 UTC — [Student loading update](student-loading-20261213.md).** Both production domains served [PR #587](https://github.com/johnvanesyan-arch/HaiEdu/pull/587) at `f5aa1d2f`. All five CI jobs passed before and after merge. We verified all 12 updated functions, the two public manifests and the Home and course assets. The request counts fell in isolated tests. Live lesson-start latency and remaining lock contention still need representative traffic. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- sprint-18-production-20261212 -->
-**12 December 2026 UTC — [Sprint 18 is live](sprint-18-production-20261212.md).** Both production domains serve the build from [PR #585](https://github.com/johnvanesyan-arch/HaiEdu/pull/585) at `2934bd17`. All five required jobs passed on the tested commit and on main. The managed Auth migration matched its pinned target and 69 affected Edge functions passed readback. No curriculum activation or learner migration occurred. Localization and human review remain open. Production QA not run (paused by owner). Owner usability acceptance: not given.
+**12 December 2026 UTC — [Sprint 18 is live](sprint-18-production-20261212.md).** Both production domains served the build from [PR #585](https://github.com/johnvanesyan-arch/HaiEdu/pull/585) at `2934bd17`. All five required jobs passed on the tested commit and on main. The managed Auth migration matched its pinned target and 69 affected Edge functions passed readback. No curriculum activation or learner migration occurred. Localization and human review remain open. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
 *The earlier preparation and deployment holds below are historical.*
 

@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform — Sprint Roadmap
 
+<!-- student-loading-20261213 -->
+**13 December 2026 UTC — [Student loading update](student-loading-20261213.md).** The shared student loading work following Sprint 18 is live. Context lookups used three requests in the scoped test and class labels used two. The next measurement is end-to-end production latency with comparable traffic. No release or learner eligibility gate changed.
+
 <!-- sprint-18-production-20261212 -->
 **12 December 2026 UTC — [Sprint 18 is live](sprint-18-production-20261212.md).** The approved Sprint 18 deployment is complete through Phase 5. Curriculum compatibility, operator tools, recovery, monitoring, MFA isolation and the first Armenian interface changes are live. Curriculum activation still needs a separate decision. Localization and human review remain open. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- student-loading-20261213 -->
+**13 December 2026 UTC — [Student loading update](student-loading-20261213.md).** Student context combines the enrollment and its related records in a scoped read, then checks the release snapshot and active teacher grant. Class membership reads include subject and grade labels. Access decisions remain per request. The browser sequences inbox and activity calls to `get-student-work` per client. Request and response formats are unchanged. Deployment verification covered the 12 affected bundles and public browser assets. Signed-in production behavior was not exercised.
+
 <!-- sprint-18-production-20261212 -->
 **12 December 2026 UTC — [Sprint 18 is live](sprint-18-production-20261212.md).** The authenticated curriculum and history endpoints are deployed. Readback verified the database metadata and function bundles, including the four new routes and updated privacy handler. Signed-in production behavior remains untested in this release. Localization and human review remain open. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

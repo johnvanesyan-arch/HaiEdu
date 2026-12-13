@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "pr": 587,
+  "prRun": 49081381425,
+  "edge": {
+    "head": "a9ea50e09790403986d993dc83248cb6e59cdfa4",
+    "base": "2934bd17a18d744d218f2c9b40130c005243430f",
+    "checked": "2026-12-13 08:23:34 UTC",
+    "inventory": 71,
+    "unchanged": 59,
+    "mismatch": [],
+    "comparedFiles": 114,
+    "functions": [
+      {
+        "slug": "get-student-classes",
+        "verify_jwt": true,
+        "files": 9,
+        "previousVersion": 22,
+        "previousArtifact": "b5dcc765a98e16eec435deecdff94a590ddd725faeeefcdb534718b4a6489f7d",
+        "version": 23,
+        "artifact": "687eff3a9881b516314239762bd4d318e553b5e39c4e96f9d59ca4e5918197ff",
+        "verified": true
+      },
+      {
+        "slug": "get-student-dashboard",
+        "verify_jwt": true,
+        "files": 12,
+        "previousVersion": 35,
+        "previousArtifact": "f0a66be33a19faf93c36f0518a31c0a962732a0962a44159959caa38e231a2e9",
+        "version": 36,
+        "artifact": "3cb07ce7bf5abb365d973ef0c42d0802a51e0e9bbb11719c6283efe370c49f00",
+        "verified": true
+      },
+      {
+        "slug": "get-learning-context",
+        "verify_jwt": true,
+        "files": 7,
+        "previousVersion": 12,
+        "previousArtifact": "76d89841dcfb636c5ecf074b7fd3ec2b8fc5dda94fb025bc788917c328b228cb",
+        "version": 13,
+        "artifact": "4391f74ff5221d6b4e3a6d597b6ec2c823f99205aeb318280bf4ec0bbe05d5c3",
+        "verified": true
+      },
+      {
+        "slug": "start-learning-session",
+        "verify_jwt": true,
+        "files": 13,
+        "previousVersion": 38,
+        "previousArtifact": "c4c50e262689a9429cdfb549812de9d2eaa6c4e05303f018a9b693f9c08195fd",
+        "version": 39,
+        "artifact": "62f26f8bcff8ae4c45871b8eccb8ac855c5e2e08952301f3b43f3fea5201b99f",
+        "verified": true
+      },
+      {
+        "slug": "get-session-item",
+        "verify_jwt": true,
+        "files": 11,
+        "previousVersion": 29,
+        "previousArtifact": "db59cb4f3f23d07793e27912bf63a8187e15558f2df1ff04606bceea1ba36e10",
+        "version": 30,
+        "artifact": "5e4ddca848ca80f5f1d77711b0c6a21e5bcddfad9d94e77af406df170142b9ff",
+        "verified": true
+      },
+      {
+        "slug": "get-mastery-check-status",
+        "verify_jwt": true,
+        "files": 9,
+        "previousVersion": 24,
+        "previousArtifact": "d4f6486ccaca856d68b42c74c790da4b080907e7b6e019479f9ac06916b1c06e",
+        "version": 25,
+        "artifact": "8f0de91ae32f14ed15498e286727997e3cf4ae07fed7a9c039f78b6288a6c2b0",
+        "verified": true
+      },
+      {
+        "slug": "get-remediation-help",
+        "verify_jwt": true,
+        "files": 9,
+        "previousVersion": 25,
+        "previousArtifact": "10cdbf26e6636bc33a2c2b3335e5da5d5d5704b5ad02eec8c893961e016d0110",
+        "version": 26,
+        "artifact": "eb0e1d3d7e2e8864ba9695019201577bbfeb0d0ba924e135a0128f11ddd84a09",
+        "verified": true
+      },
+      {
+        "slug": "get-chapter-mastery-lifecycle",
+        "verify_jwt": true,
+        "files": 9,
+        "previousVersion": 16,
+        "previousArtifact": "c556bfd49593e49e45c60842206aa44a68b2476168e2a5fb23a975d2a072a7d5",
+        "version": 17,
+        "artifact": "7158946de269bef00eec736f3c7eb832a855c3abe17362fc04040cb1251528db",
+        "verified": true
+      },
+      {
+        "slug": "record-recommendation-event",
+        "verify_jwt": true,
+        "files": 7,
+        "previousVersion": 16,
+        "previousArtifact": "144165f97bad88ef9733dbdeeaf517ed6fc395334a3e7d7baa87144aaf4d7561",
+        "version": 17,
+        "artifact": "5eb66596ee682277721a7c6fc6a29ec39c6ce416e8b99daffd0518ade12b718c",
+        "verified": true
+      },
+      {
+        "slug": "join-class",
+        "verify_jwt": true,
+        "files": 4,
+        "previousVersion": 12,
+        "previousArtifact": "e09efe305769987e04a7c3c88825b8696c002a2af9d8dc20a29b1a1ee84c0111",
+        "version": 13,
+        "artifact": "42f1e22bd43ea84ac3c3f5afae3baae7dee7eeef20d699b863c89cbdebc21a9c",
+        "verified": true
+      },
+      {
+        "slug": "submit-answer",
+        "verify_jwt": true,
+        "files": 15,
+        "previousVersion": 32,
+        "previousArtifact": "b6b95dd7f7df9c3d51e0586044a42a3e90ca352984b6b7fe79223281b4092567",
+        "version": 33,
+        "artifact": "f501ca0d562ae5f43ce5f0bbbb349db4671785c972d761330f36e120c9243438",
+        "verified": true
+      },
+      {
+        "slug": "submit-mastery-answer",
+        "verify_jwt": true,
+        "files": 9,
+        "previousVersion": 21,
+        "previousArtifact": "23b8f97012d310dd44ad4c65d0faec0a7334dcd545bbf2831d41055cf9c0c83a",
+        "version": 22,
+        "artifact": "25d2ca8ebc8cd6e2c857589844075aff5f9c104b7eb99c70ef00018e21299388",
+        "verified": true
+      }
+    ],
+    "omission": "submit-answer excludes _shared/types.ts from emitted files. It is a type-only dependency and was included in the upload, as for the previous release."
+  },
+  "publication": {
+    "asOf": "2026-12-13 08:47:51 UTC",
+    "main": "f5aa1d2ff797330b90184edbdf090438f8d7d742",
+    "mainRun": 49086825830,
+    "jobs": {
+      "institutional-concurrency": "success",
+      "phase3-postgres-17": "success",
+      "test": "success",
+      "role-layout-browser": "success",
+      "Platform release checks": "success"
+    },
+    "skippedQA": [
+      "Chapter II pilot read acceptance",
+      "Chapter III pilot read acceptance",
+      "Chapter IV pilot read acceptance",
+      "Chapter V pilot read acceptance",
+      "Chapter VI pilot read acceptance",
+      "English Unit 1 pilot read acceptance",
+      "English Unit 2 pilot read acceptance",
+      "English Unit 3 pilot read acceptance",
+      "Mobile browser QA",
+      "Resource assignment production acceptance",
+      "Sprint 14 authenticated action QA",
+      "Sprint 14D authenticated analytics QA",
+      "Sprint 15A.3 authenticated closure QA",
+      "Teacher feedback production acceptance",
+      "Teacher loading rollout acceptance",
+      "Teacher performance acceptance"
+    ],
+    "production": {
+      "state": "READY",
+      "id": "dpl_GUfh48rF15PUV8jD6jzE68o7wm2o",
+      "commit": "f5aa1d2ff797330b90184edbdf090438f8d7d742",
+      "url": "https://vercel.com/kupershtokh-7785/armenian-mastery-platform/GUfh48rF15PUV8jD6jzE68o7wm2o",
+      "aliases": {
+        "haiedu.am": "dpl_GUfh48rF15PUV8jD6jzE68o7wm2o",
+        "www.haiedu.am": "dpl_GUfh48rF15PUV8jD6jzE68o7wm2o"
+      },
+      "ok": true
+    },
+    "readbacks": [
+      {
+        "domain": "haiedu.am",
+        "at": "2026-12-13T08:47:43.228773+00:00",
+        "reads": [
+          {
+            "path": "/release.json",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "a003cc472daf098cf2f10e6ace01ec4b83dedebc18770ac7f5686d4127134375"
+          },
+          {
+            "path": "/asset-manifest.json",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "cd90dc0614ebc9de0effa64b9bd04d01090e32c71b9b6f7c7b23a70281e1cb93"
+          },
+          {
+            "path": "/",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "ac15e5f6dfafedc7e00fbf7618ca4edce2f6312425c7c008990434cd48738609"
+          },
+          {
+            "path": "/course",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "b46c74ed3cd9348dbec907c3ca836bf5c6e4a2af8945c25810c1d1a2bc4676b9"
+          },
+          {
+            "path": "/_assets/shared-2PBQDCTK.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "4d82232b6bd8ce751d1831da4b3809e666ea1d1c4b8e6a5a7b24286a853cf2bc"
+          },
+          {
+            "path": "/_assets/shared-3XY5JX6Q.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "8a944b8107272c29bfe6a3339419d858b0a9dbe75bbbd3260bec20436e5b4a90"
+          },
+          {
+            "path": "/_assets/shared-E6MFBAY2.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "d4a1a7ce0b301e3f4c30d67c99afe8d22397c2ca55612b4d050c4a6f336db29e"
+          },
+          {
+            "path": "/_assets/student-shell-SA2SUUIV.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "d0682a4b09e4489f6e854acca2d1ef411bed6a995adfc6f616c8f2a6f88e4f59"
+          },
+          {
+            "path": "/_assets/teacher-5DBRJ3MU.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "b585d53e4fc64099b3207781994c3085c7a010a3a53688c74f42710af28653da"
+          },
+          {
+            "path": "/_assets/course-page-5IYXQVNA.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "7c67a569b6a97b38e28a0feb9650f9ced2dcd3308b1a4b34f7dbc70d71a731e4"
+          }
+        ],
+        "release": {
+          "schemaVersion": 1,
+          "commit": "f5aa1d2ff797330b90184edbdf090438f8d7d742"
+        },
+        "identicalManifest": true,
+        "buildId": "271a1a6764b9433bcd998ab608443ce20dc8688976243249b1b462efc8b12bbf",
+        "ok": true
+      },
+      {
+        "domain": "www.haiedu.am",
+        "at": "2026-12-13T08:47:43.229089+00:00",
+        "reads": [
+          {
+            "path": "/release.json",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "a003cc472daf098cf2f10e6ace01ec4b83dedebc18770ac7f5686d4127134375"
+          },
+          {
+            "path": "/asset-manifest.json",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "cd90dc0614ebc9de0effa64b9bd04d01090e32c71b9b6f7c7b23a70281e1cb93"
+          },
+          {
+            "path": "/",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "ac15e5f6dfafedc7e00fbf7618ca4edce2f6312425c7c008990434cd48738609"
+          },
+          {
+            "path": "/course",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "b46c74ed3cd9348dbec907c3ca836bf5c6e4a2af8945c25810c1d1a2bc4676b9"
+          },
+          {
+            "path": "/_assets/shared-2PBQDCTK.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "4d82232b6bd8ce751d1831da4b3809e666ea1d1c4b8e6a5a7b24286a853cf2bc"
+          },
+          {
+            "path": "/_assets/shared-3XY5JX6Q.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "8a944b8107272c29bfe6a3339419d858b0a9dbe75bbbd3260bec20436e5b4a90"
+          },
+          {
+            "path": "/_assets/shared-E6MFBAY2.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "d4a1a7ce0b301e3f4c30d67c99afe8d22397c2ca55612b4d050c4a6f336db29e"
+          },
+          {
+            "path": "/_assets/student-shell-SA2SUUIV.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "d0682a4b09e4489f6e854acca2d1ef411bed6a995adfc6f616c8f2a6f88e4f59"
+          },
+          {
+            "path": "/_assets/teacher-5DBRJ3MU.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "b585d53e4fc64099b3207781994c3085c7a010a3a53688c74f42710af28653da"
+          },
+          {
+            "path": "/_assets/course-page-5IYXQVNA.js",
+            "http": "200",
+            "finalHost": "www.haiedu.am",
+            "sha256": "7c67a569b6a97b38e28a0feb9650f9ced2dcd3308b1a4b34f7dbc70d71a731e4"
+          }
+        ],
+        "release": {
+          "schemaVersion": 1,
+          "commit": "f5aa1d2ff797330b90184edbdf090438f8d7d742"
+        },
+        "identicalManifest": true,
+        "buildId": "271a1a6764b9433bcd998ab608443ce20dc8688976243249b1b462efc8b12bbf",
+        "ok": true
+      }
+    ]
+  },
+  "productionQA": "production QA not run (paused by owner)",
+  "ownerUsabilityAcceptance": "not given"
+}

@@ -1,5 +1,8 @@
 # Product backlog
 
+<!-- student-loading-20261213 -->
+**13 December 2026 UTC — [Student loading update](student-loading-20261213.md).** Deployment is complete. Compare median and tail timing for lesson starts, dashboards, class lists and student work as traffic returns. Track HTTP failures and lock conflicts. Investigate the remaining dashboard or launch query plans if the delays persist. Cross-client contention is still possible.
+
 <!-- sprint-18-production-20261212 -->
 **12 December 2026 UTC — [Sprint 18 is live](sprint-18-production-20261212.md).** The managed Auth migration, 69 affected Edge functions and both frontend domains passed deployment verification. Remaining work includes teacher, account, email and notification localization, human review and Armenian terminology review. Content approval and activation remain separate decisions. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- student-loading-20261213 -->
+**13 December 2026 UTC — [Student loading update](docs/student-loading-20261213.md).** Student context and class lookup use fewer database requests. Home sequences inbox and activity reads within each client. Both domains and all 12 affected Edge functions passed deployment checks. The live speedup has yet to be measured.
+
 <!-- sprint-18-production-20261212 -->
 **12 December 2026 UTC — [Sprint 18 is live](docs/sprint-18-production-20261212.md).** HaiEdu now serves the curriculum update tools, learner history safeguards, MFA isolation and the first Armenian interface changes on both production domains. This deployment left curriculum releases and learner assignments unchanged. Localization and human review remain open. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
