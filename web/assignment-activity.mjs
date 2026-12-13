@@ -1,3 +1,4 @@
+import {readStudentWork} from './student-work-reads.mjs';
 import {uiText} from './interface-locale.mjs';
 import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
@@ -66,7 +67,9 @@ export function mountAssignmentActivity({root,client,actorId,role,isCurrent=()=>
   if(!active())return;const version=epoch;
   try{
    await identity();if(!active()||version!==epoch)return;
-   const result=await invokeRateAware(client,role==='teacher'?'get-teacher-workspace':'get-student-work',{body:role==='teacher'?{activity:true}:{action:'activity',payload:{}}});
+   const result=role==='teacher'
+     ? await invokeRateAware(client,'get-teacher-workspace',{body:{activity:true}})
+     : await readStudentWork(client,{action:'activity',payload:{}},()=>active()&&version===epoch);
    await identity();if(!active()||version!==epoch)return;
    let code=result.data?.error,status=Number(result.error?.context?.status??0);
    if(result.error&&!code)try{code=(await result.error.context?.clone?.().json())?.error;}catch{}

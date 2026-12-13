@@ -1,3 +1,4 @@
+import {studentSqlProjection} from './student-embeds.mjs';
 import * as rateFeedbackBindings from '../../web/rate-budget-feedback.mjs';
 import * as rateBudgetBindings from '../../supabase/functions/_shared/rate-budget.mjs';
 import { verifyReadIdentity } from '../../supabase/functions/_shared/teacher-read-identity.mjs';
@@ -54,7 +55,7 @@ export function sqlAdmin(db) {
       table=tableName(table);const clauses=[],params=[],orders=[];let columns='*',limit=null,offset=0,single=false;
       const bind=value=>{params.push(value);return '$'+params.length;};
       const q={
-        select(value){columns=value==='*'?'*':value.split(',').map(x=>identifier(x.trim())).join(',');return q;},
+        select(value){columns=value.includes('!')?studentSqlProjection(table,value):value==='*'?'*':value.split(',').map(x=>identifier(x.trim())).join(',');return q;},
         eq(key,value){clauses.push(identifier(key)+'='+bind(value));return q;},
         in(key,values){clauses.push(identifier(key)+'=any('+bind(values)+')');return q;},
         order(key,{ascending=true}={}){orders.push(identifier(key)+(ascending?' asc':' desc'));return q;},

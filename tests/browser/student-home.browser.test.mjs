@@ -638,3 +638,15 @@ test('Home does not recognize foreign enrollment provenance or suggest repeating
  assert.doesNotMatch(await page.locator('.student-path li').first().innerText(),/ճանաչված|75%|76000000/);
  assert.deepEqual(errors,[]);
 });
+
+for(const view of ['','work'])test(`${view||'home'} keeps activity off the in-flight student inbox request`,async t=>{
+  const {page,errors}=await fixture(t,{view,selected:true,combinedWork:true,holdWorkInbox:true,activity:true});
+  await page.waitForFunction(()=>window.__homeFixture.pending.length===1);
+  if(!view)await page.locator('#studentPath li').first().waitFor();
+  const reads=()=>page.evaluate(()=>window.__homeFixture.calls.filter(c=>c.name==='get-student-work').map(c=>c.body.action));
+  assert.deepEqual(await reads(),['inbox']);
+  await page.evaluate(()=>window.__homeFixture.release());
+  await expect.poll(reads).toEqual(['inbox','activity']);
+  await expect(page.locator('[data-activity-counts]')).toContainText('Կատարելու՝ 1');
+  assert.deepEqual(errors,[]);
+});

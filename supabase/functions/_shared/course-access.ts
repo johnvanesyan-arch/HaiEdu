@@ -16,6 +16,13 @@ export const PHYSICS_7_SCOPE = {
   gradeNumber: 7,
 } as const;
 
+// Read class metadata in each membership snapshot. The same to-one joins
+// apply to both enrollment models, including the legacy class fallback.
+const classFields = `
+  id,name,academic_year,is_active,subject_id,grade_id,
+  subject:subjects!subject_id(id,code,name_hy),
+  grade:grades!grade_id(id,grade_number,label_hy)`;
+
 export async function getStudentCourseEntitlements(
   admin: any,
   studentId: string,
@@ -24,7 +31,7 @@ export async function getStudentCourseEntitlements(
   const [institutionalResult, legacyResult] = await Promise.all([
     admin
       .from("institutional_class_enrollments")
-      .select("class_id, valid_from")
+      .select(`class_id,valid_from,klass:classes!institutional_enrollment_class(${classFields})`)
       .eq("student_id", studentId)
       .eq("status", "active")
       .lte("valid_from", now)
@@ -32,7 +39,7 @@ export async function getStudentCourseEntitlements(
       .order("valid_from", { ascending: false }),
     admin
       .from("class_memberships")
-      .select("class_id, joined_at")
+      .select(`class_id,joined_at,klass:classes!class_id(${classFields})`)
       .eq("student_id", studentId)
       .order("joined_at", { ascending: false }),
   ]);
@@ -44,74 +51,28 @@ export async function getStudentCourseEntitlements(
     throw new Error(`class_memberships_unavailable:${legacyResult.error.message}`);
   }
 
-  const membershipsByClass = new Map<string, { class_id: string; joined_at: string }>();
-  for (const enrollment of institutionalResult.data ?? []) {
-    const classId = String(enrollment.class_id);
-    if (!membershipsByClass.has(classId)) {
-      membershipsByClass.set(classId, {
-        class_id: classId,
-        joined_at: String(enrollment.valid_from),
-      });
-    }
-  }
-  for (const membership of legacyResult.data ?? []) {
-    const classId = String(membership.class_id);
-    if (!membershipsByClass.has(classId)) {
-      membershipsByClass.set(classId, {
-        class_id: classId,
-        joined_at: String(membership.joined_at),
-      });
-    }
-  }
+  // Institutional membership wins. Rows are newest first within each source.
+  const courses = new Map<string, StudentCourseEntitlement>();
+  for (const membership of [...(institutionalResult.data ?? []), ...(legacyResult.data ?? [])]) {
+    const klass = membership.klass;
+    if (!klass || klass.is_active !== true || klass.id !== membership.class_id || courses.has(klass.id)) continue;
+    const { subject, grade } = klass;
+    if (!subject || !grade || subject.id !== klass.subject_id || grade.id !== klass.grade_id) continue;
 
-  const memberships = [...membershipsByClass.values()];
-  if (!memberships.length) return [];
-
-  const classIds = [...new Set(memberships.map((row: any) => String(row.class_id)))];
-  const { data: classes, error: classesError } = await admin
-    .from("classes")
-    .select("id, name, academic_year, is_active, subject_id, grade_id")
-    .in("id", classIds)
-    .eq("is_active", true);
-
-  if (classesError) throw new Error(`classes_unavailable:${classesError.message}`);
-  if (!classes?.length) return [];
-
-  const subjectIds = [...new Set(classes.map((row: any) => String(row.subject_id)))];
-  const gradeIds = [...new Set(classes.map((row: any) => String(row.grade_id)))];
-
-  const [{ data: subjects, error: subjectsError }, { data: grades, error: gradesError }] = await Promise.all([
-    admin.from("subjects").select("id, code, name_hy").in("id", subjectIds),
-    admin.from("grades").select("id, grade_number, label_hy").in("id", gradeIds),
-  ]);
-
-  if (subjectsError) throw new Error(`subjects_unavailable:${subjectsError.message}`);
-  if (gradesError) throw new Error(`grades_unavailable:${gradesError.message}`);
-
-  const classById = new Map(classes.map((row: any) => [String(row.id), row]));
-  const subjectById = new Map((subjects ?? []).map((row: any) => [String(row.id), row]));
-  const gradeById = new Map((grades ?? []).map((row: any) => [String(row.id), row]));
-
-  return memberships.flatMap((membership: any) => {
-    const klass = classById.get(String(membership.class_id));
-    if (!klass) return [];
-    const subject = subjectById.get(String(klass.subject_id));
-    const grade = gradeById.get(String(klass.grade_id));
-    if (!subject || !grade) return [];
-
-    return [{
+    courses.set(klass.id, {
       classId: String(klass.id),
       className: String(klass.name),
       academicYear: klass.academic_year ? String(klass.academic_year) : null,
-      joinedAt: String(membership.joined_at),
+      joinedAt: String(membership.valid_from ?? membership.joined_at),
       subjectId: String(subject.id),
       subjectCode: String(subject.code),
       subjectNameHy: String(subject.name_hy),
       gradeId: String(grade.id),
       gradeNumber: Number(grade.grade_number),
       gradeLabelHy: String(grade.label_hy),
-    }];
-  });
+    });
+  }
+  return [...courses.values()];
 }
 
 export async function hasCourseAccess(

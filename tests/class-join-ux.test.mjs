@@ -47,8 +47,8 @@ test("student class membership endpoint returns authenticated student's enriched
   assert.match(fn, /return json\(\{ classes, \.\.\.navigation \}\)/);
   assert.match(access, /from\("class_memberships"\)/);
   assert.match(access, /eq\("student_id", studentId\)/);
-  assert.match(access, /from\("classes"\)/);
-  assert.match(access, /eq\("is_active", true\)/);
+  assert.match(access, /klass:classes!institutional_enrollment_class/);
+  assert.match(access, /klass\.is_active !== true/);
 });
 
 test("Join Class utility page uses the shared student design system", async () => {

@@ -19096,7 +19096,7 @@
           "value": "<nav class=\"assignment-activity-queues\" aria-label=\"Գրավորի ստուգում\"><a data-home-review data-testid=\"teacher-home-course-queue\" href=\"./teacher.html?view=review&queue=course\">Դասընթացի գրավորները</a><a data-testid=\"teacher-home-custom-queue\" href=\"./teacher.html?view=review&taskKind=custom\">Իմ կազմած աշխատանքների ստուգում</a></nav>",
           "kind": "StringLiteral",
           "context": "function:mountAssignmentActivity",
-          "contextSha256": "54c089169b647fe68de2b4009acd2b459b06ef719da8f9b633b2687a3519a99c",
+          "contextSha256": "f94a0a76bdb62e9c578ade7be055c2b7cf2394fe3a2ee38c00324fbbc5bb269e",
           "parentSha256": "535b99a8dd503cc3031bbc70614ed89755bc382f5e1342b177e0ac14f9ef724b",
           "reason": "Teacher-only review queue/source/count/action wording; student and shared activity interface uses the dictionary.",
           "count": 1
@@ -19141,7 +19141,7 @@
           "value": "Ստուգման սպասող աշխատանքներ",
           "kind": "StringLiteral",
           "context": "function:mountAssignmentActivity",
-          "contextSha256": "54c089169b647fe68de2b4009acd2b459b06ef719da8f9b633b2687a3519a99c",
+          "contextSha256": "f94a0a76bdb62e9c578ade7be055c2b7cf2394fe3a2ee38c00324fbbc5bb269e",
           "parentSha256": "d6b3c62e4203219eae4b08dc21c7e2c9b801b1bcc5c07b304a7e95dfb9735258",
           "reason": "Teacher-only review queue/source/count/action wording; student and shared activity interface uses the dictionary.",
           "count": 1
