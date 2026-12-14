@@ -5,6 +5,8 @@ body[data-student-page="course"].amp-student-shell-active .topbar h1 {
 }
 #courseContent { gap: var(--amp-space-4); }
 #courseContent > p { margin: 0; }
+/* Long skill labels must not widen the player grid at enlarged text sizes. */
+#courseContent .assessment-skill-rules li { overflow-wrap: anywhere; }
 .unit-guides-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--amp-space-3); flex-wrap: wrap; }
 .unit-guides-heading h2 { margin: 0; }
 .unit-guide-list { padding-inline-start: 1.6rem; }
