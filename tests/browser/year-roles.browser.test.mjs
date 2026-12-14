@@ -7,7 +7,9 @@ import {chromium,expect} from '@playwright/test';
 import {serveWeb} from '../fixtures/built-web-server.mjs';
 import {installStudentHomeFixture} from '../fixtures/student-home-fixture.mjs';
 import {installTeacherPerformanceFixture} from '../fixtures/teacher-performance-browser.mjs';
-import {yearBrowserBackend} from '../fixtures/year-browser-backend.mjs';
+import {yearBrowserBackend,serviceRpc} from '../fixtures/year-browser-backend.mjs';
+import {installYearBackend,yearEdge,endpoint} from '../fixtures/year-edge.mjs';
+import {runYearWorker} from '../../supabase/releases/sprint-18-5/year-worker.mjs';
 import {id} from '../fixtures/year-lifecycle-db.mjs';
 
 let browser,server;
@@ -35,11 +37,18 @@ function installAdmin({actorId,schoolId}){
     }},
   };
 }
-function connect({actorId,schoolId,enabled}){
+function connect({actorId,schoolId,enabled,integrated}){
   const client=window.__haieduSupabaseClient;
   if(window.__teacherFixture)window.__teacherFixture.actor=actorId;
   const source=client.functions.invoke;
   client.functions.invoke=async(name,options)=>{
+    if(integrated){
+      if(!['academic-year-workspace','get-student-dashboard','get-teacher-dashboard','manage-school-academic-year'].includes(name))
+        return source(name,options);
+      const reply=await window.yearGateway(name,options.body);
+      if(reply.status===200)return {data:reply.body};
+      return {data:null,error:{context:new Response(JSON.stringify(reply.body),{status:reply.status})}};
+    }
     if(name==='academic-year-workspace')return {data:await window.yearRequest(options.body)};
     const result=await source(name,options);
     if(enabled&&result.data&&['get-student-dashboard','get-teacher-dashboard','get-student-classes','manage-school-academic-year'].includes(name)
@@ -49,14 +58,23 @@ function connect({actorId,schoolId,enabled}){
     return result;
   };
 }
-async function rolePage(t,actor,path,{enabled=true,conflict=true,override}={}){
-  const backend=await yearBrowserBackend({conflict});
+async function rolePage(t,actor,path,{enabled=true,conflict=true,override,school}={}){
+  const backend=school??await yearBrowserBackend({conflict});
   const context=await browser.newContext({viewport:{width:1280,height:1000},reducedMotion:'reduce',serviceWorkers:'block'});
   const page=await context.newPage();
-  const calls=[],errors=[],init={schoolId:id(1),actorId:id(actor),enabled};
+  const calls=[],errors=[],init={schoolId:id(1),actorId:id(actor),enabled,integrated:Boolean(school)};
+  if(school){
+    const api=yearEdge(backend.db,actor);
+    await page.exposeFunction('yearGateway',async(name,body)=>{
+      calls.push({name,body});
+      const result=await api.post(name,body);
+      if(result.status!==200)errors.push([name,result.status,result.body.error]);
+      return result;
+    });
+  }
   t.after(async()=>{
     await context.close();
-    await backend.close();
+    if(!school)await backend.close();
     assert.deepEqual(errors,[]);
   });
   page.on('pageerror',e=>errors.push(e.message));
@@ -66,7 +84,7 @@ async function rolePage(t,actor,path,{enabled=true,conflict=true,override}={}){
     errors.push('Nonlocal request');
     return route.abort();
   });
-  await page.exposeFunction('yearRequest',async body=>{
+  if(!school)await page.exposeFunction('yearRequest',async body=>{
     calls.push(body);
     const response=await backend.command(actor,body);
     return override?override(body,response):response;
@@ -246,4 +264,56 @@ test('a returning teacher loses the open year view when the school membership ex
   await expect(root.getByTestId('year-retry')).toBeVisible();
   await expect(root.getByTestId('year-create-class')).toHaveCount(0);
   await expect(root).not.toContainText('Մաթեմատիկա · 7A');
+});
+
+
+// Unlike the isolated view tests above, these pages must obtain yearAccess
+// through the dashboard handlers and dispatch each action through the HTTP
+// handler. Only provider identity and unrelated course records are simulated.
+test('dashboard discovery connects two schools, teacher creation, enrollment and rollover in one database',async t=>{
+  const school=await yearBrowserBackend({conflict:false});
+  t.after(()=>school.close());
+  await installYearBackend(school.db);
+  const approval=await yearEdge(school.db,11).post(endpoint,{action:'approveSubject',schoolId:id(1),placementId:id(71),subjectId:id(51)});
+  assert.equal(approval.status,200);
+  const rpc=serviceRpc(school.db);
+  assert.equal((await runYearWorker(rpc)).enrolled,0);
+  const student=await rolePage(t,16,'/index.html',{school});
+  await expect(student.root).toContainText('Ուսուցիչը դեռ չի ստեղծել դասարանը');
+  const other=await rolePage(t,19,'/index.html',{school});
+  await expect(other.root).toContainText('«Լույս» դպրոց');
+  await expect(other.root).not.toContainText('«Արև» դպրոց');
+  const staff=await rolePage(t,13,'/teacher.html?view=create',{school});
+  await staff.root.getByTestId('year-subject').selectOption(id(51));
+  await staff.root.getByTestId('year-create-class').click();
+  await expect(staff.root.locator('.year-row')).toContainText('Մաթեմատիկա · 7A');
+  assert.equal((await runYearWorker(rpc)).enrolled,1);
+  await student.page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+  await expect(student.root).toContainText('Հասանելի է');
+  const admin=await rolePage(t,11,'/school-admin.html#yearPanel',{school});
+  const control=name=>admin.root.getByTestId('year-'+name);
+  await control('progress').click();
+  await expect(control('outcome')).toHaveCount(3);
+  await control('preview').click();
+  await control('confirm').click();
+  await control('stage').click();
+  await control('activation-check').check();
+  await control('activate').click();
+  await expect(control('create')).toBeVisible();
+  for(const {page} of [student,staff,other])await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+  await expect(student.root.getByTestId('year-placement')).toHaveText('8A դասարան');
+  await student.root.getByTestId('year-history').click();
+  await expect(student.root.getByTestId('year-placement')).toHaveText('7A դասարան');
+  await expect(staff.root.locator('.year-row')).toHaveCount(0);
+  await staff.root.getByTestId('year-history').click();
+  await expect(staff.root.locator('.year-row')).toContainText('Մաթեմատիկա · 7A');
+  await staff.page.goto(server.origin+'/teacher.html?view=archive');
+  await expect(staff.root.locator('.year-row')).toContainText('Մաթեմատիկա · 7A');
+  await expect(staff.root.locator('form')).toHaveCount(0);
+  await expect(other.root.getByTestId('year-placement')).toHaveText('7A դասարան');
+  for(const role of [student,staff,admin,other]){
+    const commands=role.calls.filter(c=>c.name===endpoint);
+    assert.ok(commands.length>0);
+    assert.ok(commands.every(c=>c.body.schoolId===id(role===other?2:1)));
+  }
 });

@@ -1,3 +1,4 @@
+import { schoolYearAccess } from "../_shared/year-access.mjs";
 import { dashboardTextHy } from "../_shared/dashboard-copy.hy.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import {verifyTeacherReadIdentity} from '../_shared/teacher-read-identity.mjs';
@@ -71,11 +72,22 @@ Deno.serve(async (req) => {
     }
     const selection = hasSelection ? rawSelection as TeacherAcademicSelection : null;
 
+    const teacherId = userData.user.id;
+    // Opening a class or archive directly also bootstraps the dashboard.
+    // Later search and pagination requests do not replace that bootstrap.
+    const dashboardResponse = async (body: any, status: number, timings: string) => {
+      if (body.institutionalTeacher && !requestBody.offset && !requestBody.search?.trim() && Deno.env.get("HAIEDU_SCHOOL_YEAR_MODE") === "v1") {
+        const access = await schoolYearAccess(admin,token,teacherId);
+        if (!access) return json({error:"teacher_dashboard_unavailable"},503);
+        return json({...body,...access},status,timings);
+      }
+      return json(body,status,timings);
+    };
     if(readMode==='directory'||readMode==='class'){
       try{
         const dataStarted=Date.now();
-        const result=await readBatchedTeacherDashboard(admin,userData.user.id,token,{...requestBody,selection,readMode});
-        if(result)return json(result,200,`auth;dur=${authDuration},data;dur=${Date.now()-dataStarted},total;dur=${Date.now()-started}`);
+        const result=await readBatchedTeacherDashboard(admin,teacherId,token,{...requestBody,selection,readMode});
+        if(result)return dashboardResponse(result,200,`auth;dur=${authDuration},data;dur=${Date.now()-dataStarted},total;dur=${Date.now()-started}`);
       }catch(error){
         if(error instanceof TeacherDashboardReadError)return json({error:error.message},error.status);
         if(error instanceof AcademicContextDenied || error?.message==='academic_context_unavailable')return json({error:'academic_context_unavailable'},403);
@@ -83,7 +95,6 @@ Deno.serve(async (req) => {
       }
     }
     if (!(await hasActiveLiveSession(admin, token, userData.user.id))) return json({ error: "account_or_session_inactive" }, 403);
-    const teacherId = userData.user.id;
 
     const { data: teacherProfile } = await admin.from("profiles").select("id, role, display_name").eq("id", teacherId).maybeSingle();
     if (!teacherProfile || teacherProfile.role !== "teacher") {
@@ -105,7 +116,7 @@ Deno.serve(async (req) => {
       if(!(await hasActiveLiveSession(admin,token,teacherId)))return json({error:"account_or_session_inactive"},403);
       const current=await admin.from("profiles").select("role,account_status").eq("id",teacherId).maybeSingle();
       if(current.error||current.data?.role!=="teacher"||current.data?.account_status!=="active")return json({error:"teacher_role_required"},403);
-      return json({...result.data,teacher:{id:teacherId,displayName:teacherProfile.display_name?.trim()||dashboardTextHy.teacher},institutionalTeacher:Boolean(schoolMemberships?.length),progressive:true,
+      return dashboardResponse({...result.data,teacher:{id:teacherId,displayName:teacherProfile.display_name?.trim()||dashboardTextHy.teacher},institutionalTeacher:Boolean(schoolMemberships?.length),progressive:true,
         totals:{classes:result.data.directory.activeCount,students:null,studentsNeedingSupport:null}},200,`data;dur=${dataDuration},total;dur=${Date.now()-started}`);
     }
     if (schoolMemberships?.length) {
@@ -122,7 +133,7 @@ Deno.serve(async (req) => {
         if (!(await hasActiveLiveSession(admin,token,teacherId))) return json({error:"account_or_session_inactive"},403);
         const finalProfile=await admin.from("profiles").select("role,account_status").eq("id",teacherId).maybeSingle();
         if (finalProfile.error || finalProfile.data?.role!=="teacher" || finalProfile.data?.account_status!=="active") throw new AcademicContextDenied();
-        return json(dashboard,200,`data;dur=${dataDuration.toFixed(1)},total;dur=${(Date.now()-started).toFixed(1)}`);
+        return dashboardResponse(dashboard,200,`data;dur=${dataDuration.toFixed(1)},total;dur=${(Date.now()-started).toFixed(1)}`);
       } catch (error) {
         if (error instanceof AcademicContextDenied) return json({ error: "academic_context_unavailable" }, 403);
         console.error("get-institutional-teacher-dashboard", error);

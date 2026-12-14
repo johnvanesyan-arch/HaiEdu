@@ -11,11 +11,31 @@ export async function withYearPostgres(run) {
   const endpoint = '--host=unix:///var/run/docker.sock';
   const docker = (args,input) => execFileSync('docker',[endpoint,...args],{input,encoding:'utf8',env,timeout:30000}).trim();
   const container = docker(['run','--pull=never','--rm','--network=none','--tmpfs','/var/lib/postgresql/data',
-    '-d','-e','POSTGRES_HOST_AUTH_METHOD=trust','postgres:17.6','-c','listen_addresses=']);
+    '--tmpfs','/recovery:mode=1777','-d','-e','POSTGRES_HOST_AUTH_METHOD=trust','postgres:17.6','-c','listen_addresses=']);
   assert.match(container,/^[a-f0-9]{64}$/);
   const psql = ['exec','-i',container,'psql','-XqAt','-v','ON_ERROR_STOP=1','-U','postgres'];
   const sql = statement => docker(psql, statement);
   const uuid = n => "'"+id(n)+"'";
+  // A second data directory, process and socket in the same offline container.
+  // The fixture provisions only synthetic roles, never copies provider globals.
+  function restoreInFreshCluster(roles,verify) {
+    const run=(args,input)=>docker(['exec','-i','-u','postgres',container,...args],input);
+    const target=statement=>run(['psql','-h','/recovery','-XqAt','-v','ON_ERROR_STOP=1','postgres'],statement);
+    const dir='/recovery/cluster';
+    run(['pg_dump','-U','postgres','-Fc','-f','/recovery/year.dump','postgres']);
+    run(['initdb','-D',dir,'-A','trust','--no-instructions']);
+    run(['pg_ctl','-D',dir,'-o',"-k /recovery -c listen_addresses=''","-l","/recovery/log",'-w','start']);
+    try{
+      assert.equal(target('show listen_addresses;'),'');
+      assert.notEqual(target('select system_identifier from pg_control_system();'),
+        sql('select system_identifier from pg_control_system();'));
+      target(roles);
+      run(['pg_restore','-h','/recovery','--exit-on-error','--single-transaction','-d','postgres','/recovery/year.dump']);
+      verify(target);
+    }finally{
+      run(['pg_ctl','-D',dir,'-m','fast','-w','stop']);
+    }
+  }
   async function race(first,second,expectError) {
     const session = () => {
       const proc = spawn('docker',[endpoint,...psql],{env});
@@ -61,7 +81,7 @@ export async function withYearPostgres(run) {
       await delay(150);
     }
     assert.ok(ready,'PostgreSQL startup timed out');
-    await run({race,sql,uuid});
+    await run({race,sql,uuid,restoreInFreshCluster});
   } finally {
     docker(['stop','-t','3',container]);
   }

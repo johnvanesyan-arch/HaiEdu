@@ -12,6 +12,8 @@ on:
       - 'web/year-workspace-copy.hy.mjs'
       - 'web/year-workspace.css'
       - 'web/year-workspace.mjs'
+      - 'supabase/functions/_shared/year-access.mjs'
+      - 'supabase/functions/academic-year-workspace/**'
       - 'supabase/functions/_shared/dashboard-copy.hy.mjs'
       - 'web/service-feedback-copy.hy.mjs'
       - 'web/teacher-review-copy.hy.mjs'

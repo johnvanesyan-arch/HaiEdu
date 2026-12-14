@@ -51,11 +51,18 @@ test('five-role local demo preserves enrollment on handover and both years of st
   await actor(13);
   await expect(control('year-create-class')).toBeVisible();
   await expect(control('year-workspace')).not.toContainText('Մաթեմատիկա · 7A');
+  await control('year-subject').selectOption({label:'Բնագիտություն'});
+  await control('year-create-class').click();
+  await expect(control('year-workspace')).toContainText('Բնագիտություն · 7A');
   await actor(14);
   await expect(control('year-workspace')).toContainText('Մաթեմատիկա · 7A');
   await actor(16);
   await expect(control('year-placement')).toHaveText('7A դասարան');
-  await expect(control('year-workspace')).toContainText('Հասանելի է');
+  // The demo scheduler must deliver the second subject without a manual RPC.
+  await expect(async()=>{
+    await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+    await expect(page.getByText('Հասանելի է',{exact:true})).toHaveCount(2,{timeout:700});
+  }).toPass({timeout:10000});
 
   // The same student keeps their account while the school prepares the next year.
   await actor(11);

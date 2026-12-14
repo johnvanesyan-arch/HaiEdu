@@ -3,7 +3,12 @@
 begin;
 alter table private.placement_subject_intents
   add column approved_by uuid references public.profiles(id),
-  add column last_checked_at timestamptz;
+  add column last_checked_at timestamptz,
+  -- An independently reviewed invitation enrollment keeps its original
+  -- authority. This private backlink never reissues the invitation or grant.
+  add column legacy_enrollment_id uuid unique references public.institutional_class_enrollments(id),
+  add constraint mapped_intent_terminal_185 check (legacy_enrollment_id is null or
+    (status in ('fulfilled','ended') and approved_by is not null));
 create index pending_intent_queue_185 on private.placement_subject_intents
   (school_id,academic_year_id,subject_id,last_checked_at nulls first,id) where status='pending';
 
@@ -279,6 +284,7 @@ create or replace function private.reassign_subject_enrollments_185(
 ) returns void language plpgsql set search_path=pg_catalog,pg_temp as $$
 declare
   e public.institutional_class_enrollments%rowtype;
+  intent_id uuid;
   d private.delivery_check_185;
 begin
   if not exists(select 1 from private.subject_classrooms r
@@ -287,25 +293,37 @@ begin
   for e in select * from public.institutional_class_enrollments
       where school_id=p_school and class_id=p_class and status='active' order by student_id for update
   loop
-    if e.placement_intent_id is null or e.teacher_assignment_id<>p_from
+    intent_id:=e.placement_intent_id;
+    if intent_id is null then
+      select i.id into intent_id from private.placement_subject_intents i
+        join private.school_placements p on p.id=i.placement_id
+        where i.legacy_enrollment_id=e.id and i.status='fulfilled' and i.school_id=p_school
+          and p.student_id=e.student_id and p.student_membership_id=e.student_membership_id
+          and e.invitation_id is not null for update of i;
+    end if;
+    if intent_id is null or e.teacher_assignment_id<>p_from
        or e.valid_from>=p_effective or e.valid_to<=p_effective
        or exists(select 1 from public.learning_sessions where school_id=p_school and class_id=p_class
                  and student_id=e.student_id and status='active' for share)
     then raise exception 'enrollment_handover_review_required'; end if;
-    d:=private.check_placement_delivery_185(e.placement_intent_id);
+    d:=private.check_placement_delivery_185(intent_id);
     if d.reason is not null or d.assignment_id is distinct from p_to or d.class_id is distinct from p_class
       or d.student_id is distinct from e.student_id or d.program_id is distinct from e.subject_program_id
     then raise exception 'enrollment_handover_review_required'; end if;
+    -- A handover changes responsibility, never the approved access window.
+    d.valid_until:=least(d.valid_until,e.valid_to);
     update public.institutional_class_enrollments
       set status='ended',valid_to=p_effective,ended_by=p_actor,end_reason='transfer' where id=e.id;
-    perform private.write_placement_enrollment_185(e.placement_intent_id,d,p_actor,p_effective,e.id);
+    perform private.write_placement_enrollment_185(intent_id,d,p_actor,p_effective,e.id);
   end loop;
 end $$;
 
 create function private.guard_placement_enrollment_185() returns trigger
 language plpgsql security definer set search_path=pg_catalog,pg_temp as $$
 begin
-  if tg_op='UPDATE' and (old.placement_intent_id is not null or new.placement_intent_id is not null) then
+  if tg_op='UPDATE' and (old.placement_intent_id is not null or new.placement_intent_id is not null or exists(
+      select from private.placement_subject_intents i join private.school_year_context x on x.school_id=i.school_id
+      where i.legacy_enrollment_id=old.id and x.enabled)) then
     if (to_jsonb(old)-array['status','valid_to','ended_by','end_reason'])
        is distinct from (to_jsonb(new)-array['status','valid_to','ended_by','end_reason'])
        or old.status<>'active' or new.status='active' or new.valid_to is null
@@ -320,12 +338,16 @@ create trigger guard_placement_enrollment_185 before update on public.institutio
 -- terminal for this intent, including an end from an older membership service.
 create function private.validate_placement_enrollment_185() returns trigger
 language plpgsql security definer set search_path=pg_catalog,pg_temp as $$
-declare d private.delivery_check_185;
+declare d private.delivery_check_185; intent_id uuid:=new.placement_intent_id;
 begin
   if new.status<>'active' then
+    if intent_id is null then
+      select id into intent_id from private.placement_subject_intents where legacy_enrollment_id=new.id;
+      if not found then return null; end if;
+    end if;
     if not exists(select 1 from public.institutional_class_enrollments e
-                  where e.predecessor_id=new.id and e.placement_intent_id=new.placement_intent_id) then
-      update private.placement_subject_intents set status='ended',reason=null where id=new.placement_intent_id and status<>'ended';
+                  where e.predecessor_id=new.id and e.placement_intent_id=intent_id) then
+      update private.placement_subject_intents set status='ended',reason=null where id=intent_id and status<>'ended';
     end if;
     return null;
   end if;
@@ -340,7 +362,12 @@ begin
     or (new.predecessor_id is not null and not exists(
       select 1 from public.institutional_class_enrollments old_enrollment
         where old_enrollment.id=new.predecessor_id and old_enrollment.status='ended'
-          and old_enrollment.placement_intent_id=new.placement_intent_id
+          and (old_enrollment.placement_intent_id=new.placement_intent_id
+            or exists(select from private.placement_subject_intents i
+              where i.id=new.placement_intent_id and i.legacy_enrollment_id=old_enrollment.id))
+          and (old_enrollment.school_id,old_enrollment.academic_year_id,old_enrollment.class_id,
+            old_enrollment.student_id,old_enrollment.student_membership_id,old_enrollment.subject_program_id)
+            = (new.school_id,new.academic_year_id,new.class_id,new.student_id,new.student_membership_id,new.subject_program_id)
           and old_enrollment.teacher_assignment_id<>new.teacher_assignment_id
           and old_enrollment.end_reason='transfer' and old_enrollment.valid_to=new.valid_from))
   then raise exception 'enrollment_commit_rejected'; end if;
@@ -348,7 +375,7 @@ begin
 end $$;
 create constraint trigger validate_placement_enrollment_185
   after insert or update on public.institutional_class_enrollments deferrable initially deferred
-  for each row when (new.placement_intent_id is not null)
+  for each row when (new.placement_intent_id is not null or new.status<>'active')
   execute function private.validate_placement_enrollment_185();
 
 -- Parents already lock the affected rows before changing them. An earlier
@@ -367,7 +394,8 @@ begin
     -- Never scan a school's roster for an already closed individual grant.
     update public.institutional_class_enrollments set status='ended',end_reason='administrative',
       valid_to=greatest(valid_from+interval '1 microsecond',least(at_time,valid_to))
-      where placement_intent_id=changed_id and status='active';
+      where (placement_intent_id=changed_id or (id=(prior->>'legacy_enrollment_id')::uuid and exists(
+        select from private.school_year_context where school_id=affected_school and enabled))) and status='active';
     return null;
   elsif tg_table_name='school_placements' then
     update private.placement_subject_intents set status='ended',reason=null
@@ -377,7 +405,10 @@ begin
     set status='ended',end_reason=case when tg_table_name in ('academic_years','school_year_context')
       then 'year_end' else 'administrative' end,valid_to=greatest(e.valid_from+interval '1 microsecond',least(at_time,e.valid_to))
     from private.placement_subject_intents i,public.teacher_assignments a,public.institutional_memberships tm
-    where e.status='active' and e.placement_intent_id=i.id and e.teacher_assignment_id=a.id
+    where e.status='active' and (e.placement_intent_id=i.id or
+        (e.id=i.legacy_enrollment_id and exists(select from private.school_year_context ctx
+          where ctx.school_id=i.school_id and (ctx.enabled or tg_table_name='school_year_context'))))
+      and e.teacher_assignment_id=a.id
       and tm.id=a.teacher_membership_id and (affected_school is null or e.school_id=affected_school)
       and case tg_table_name
         when 'school_placements' then i.placement_id=changed_id

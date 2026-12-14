@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- sprint-18-5-backend-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 backend and recovery, local only](sprint-18-5-backend-20261214.md).** The candidate `academic-year-workspace` accepts authenticated JSON POST requests up to 2 MiB. It enforces an actor budget, validates the role and school, and requires administrator AAL2. Three dashboard entry points can return `yearAccess` with `actorId` and `schoolId`. Each operation rechecks authority. Neither roster migration nor queued enrollment is a browser command. There is no hosted API change.
+
 <!-- sprint-18-5-screens-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 role screens, local only](sprint-18-5-role-screens-20261214.md).** The internal `workspace` action accepts only `action` and `schoolId` in the body, alongside a separately verified identity. It returns current context and permitted years, with teacher choices or school administration data only for the relevant role. The local dashboard fixtures supply `yearAccess` and simulate `academic-year-workspace`. No hosted endpoint or production response has changed.
 

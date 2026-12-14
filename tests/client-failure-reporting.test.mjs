@@ -33,6 +33,8 @@ test('contract is shared verbatim and rejects text, surplus fields, getters and 
 test('fixed routing covers every shared server budget consumer except learning analytics',async()=>{
  const {RATE_BUDGET_ROUTES}=await import('../supabase/functions/_shared/rate-budget.mjs');
  for(const name of RATE_BUDGET_ROUTES)assert.equal(Boolean(failureOperation(name,{})),name!=='record-recommendation-event',name);
+ assert.equal(failureOperation('academic-year-workspace',{body:{action:'workspace'}}),'dashboard_load');
+ assert.equal(failureOperation('academic-year-workspace',{body:{action:'preview',get choices(){throw Error('private roster');}}}),'admin_action');
  assert.equal(failureOperation('manage-curriculum-transition',{get body(){throw Error('private transition manifest must not be read');}}),'admin_action');
  assert.equal(failureOperation('manage-baseline-compatibility',{get body(){throw Error('private mapping body must not be read');}}),'admin_action');
  assert.equal(failureOperation('get-student-history',{get body(){throw Error('private history selector must not be read');}}),'learning_load');

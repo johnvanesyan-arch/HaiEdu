@@ -1,3 +1,4 @@
+import { schoolYearAccess } from "../_shared/year-access.mjs";
 import { dashboardTextHy } from "../_shared/dashboard-copy.hy.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -19,7 +20,7 @@ const MASTERY_THRESHOLD = 0.72;
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
 }
 
@@ -73,6 +74,11 @@ Deno.serve(async (req) => {
   const studentId = userData.user.id;
 
   const routed = await routeStudentDashboard({ admin, studentId, token, request: req });
+  if (routed?.status === 200 && routed.body?.navigationVersion && Deno.env.get("HAIEDU_SCHOOL_YEAR_MODE") === "v1") {
+    const access = await schoolYearAccess(admin,token,studentId);
+    if (!access) return json({ error: "learning_context_service_unavailable" }, 503);
+    return json({ ...routed.body, ...access });
+  }
   if (routed) return json(routed.body, routed.status);
   // Empty-body compatibility belongs only to the registered legacy adapter.
 

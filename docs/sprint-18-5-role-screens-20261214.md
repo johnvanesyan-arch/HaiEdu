@@ -2,6 +2,8 @@
 
 14 December 2026 UTC · Local development on `codex/sprint18-5-year-lifecycle` following the [database rehearsal](sprint-18-5-progression-20261214.md) at `2bb9f7e`.
 
+> Later on 14 December, the [backend and recovery rehearsal](sprint-18-5-backend-20261214.md) connected the three entry points and worker. Its results supersede the local integration tasks listed below.
+
 John approved the three proposed interface changes after the [initial page review](sprint-18-5-progression-20261214.md#design-and-remaining-release-work). The screens and their Armenian copy are ready to review locally. No school has been switched over.
 
 Owner usability acceptance: not given.

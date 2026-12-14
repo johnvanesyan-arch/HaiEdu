@@ -7,7 +7,9 @@ import {guardStagingBrowser} from '../../scripts/local-staging-browser-network.m
 const build='a'.repeat(64);
 async function setup(t,{delay=0,deploymentDefault=false}={}){
  const reports=[];
- const modules=new Map(await Promise.all(['client-failure-config.mjs','client-failure-contract.mjs','client-failure-catalog.mjs','client-failure-reporter.mjs','rate-budget-feedback.mjs'].map(async name=>['/'+name,await readFile(new URL('../../web/'+name,import.meta.url),'utf8')])));
+ const modules=new Map(await Promise.all(['client-failure-config.mjs','client-failure-contract.mjs','client-failure-catalog.mjs','client-failure-reporter.mjs','rate-budget-feedback.mjs',
+   'service-feedback-copy.hy.mjs','interface-locale.mjs','interface-errors.hy.mjs','runtime-locale.hy.mjs',
+   'common-copy.hy.mjs','shared-chrome.hy.mjs','ux-copy.hy.mjs','terminology.hy.mjs'].map(async name=>['/'+name,await readFile(new URL('../../web/'+name,import.meta.url),'utf8')])));
  const server=createServer(async(req,res)=>{
   if(req.url==='/functions/v1/record-client-failure'){
    let body='';for await(const chunk of req)body+=chunk;reports.push(JSON.parse(body));
@@ -61,6 +63,18 @@ test('curriculum admin failures report a fixed operation without reading the pri
  assert.equal(await page.evaluate(()=>window.calls),1);
  assert.equal(reports.length,1);assert.equal(reports[0].operation,'admin_action');
  assert.doesNotMatch(JSON.stringify(reports),/canary|signature|student-a|session_id/);
+ await guard.drain();guard.verify();
+});
+test('academic-year failures report a fixed operation without sending a roster or case',async t=>{
+ const {page,reports,guard}=await setup(t);
+ await page.evaluate(async()=>{
+  await window.invoke(window.client,'academic-year-workspace',{body:{action:'preview',schoolId:'school-canary',
+   choices:[{placementId:'roster-canary'}],reason:'case-canary'}});
+  await window.reporter.settled();
+ });
+ assert.equal(reports.length,1);
+ assert.equal(reports[0].operation,'admin_action');
+ assert.doesNotMatch(JSON.stringify(reports),/canary|choices|schoolId|placementId|session_id/);
  await guard.drain();guard.verify();
 });
 test('owned exceptions and rejections report fixed categories without messages or stacks',async t=>{

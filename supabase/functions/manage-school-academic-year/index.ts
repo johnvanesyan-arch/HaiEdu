@@ -1,3 +1,4 @@
+import { schoolYearAccess } from "../_shared/year-access.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
@@ -8,7 +9,7 @@ const cors = {
 };
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
-  status, headers: { ...cors, "Content-Type": "application/json" },
+  status, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
 });
 
 Deno.serve(async (req) => {
@@ -49,12 +50,17 @@ Deno.serve(async (req) => {
       (m.valid_to == null || Date.parse(m.valid_to) > now)))
       return json({ error: "school_unavailable" }, 403);
 
+    const access = Deno.env.get("HAIEDU_SCHOOL_YEAR_MODE") === "v1"
+      ? await schoolYearAccess(admin, token, actor, body.schoolId) : {};
+    if (!access) return json({error:"school_years_unavailable"},503);
+    if ("yearAccess" in access && body.action !== "list")
+      return json({error:"year_controlled_change_required"},409);
     if (body.action === "list") {
       const { data, error } = await admin.from("academic_years")
         .select("id,label,starts_on,ends_on,status")
         .eq("school_id", body.schoolId).order("starts_on", { ascending: false });
       if (error) return json({ error: "school_years_unavailable" }, 503);
-      return json({ years: data ?? [] });
+      return json({ years: data ?? [], ...access });
     }
     if ((body.action === "archive" || body.action === "restore")
       && typeof body.yearId === "string" && uuid.test(body.yearId)) {

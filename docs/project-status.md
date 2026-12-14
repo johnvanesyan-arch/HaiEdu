@@ -1,5 +1,8 @@
 # Project status register
 
+<!-- sprint-18-5-backend-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 backend and recovery, local only](sprint-18-5-backend-20261214.md).** The backend integration, synthetic school migration and database recovery rehearsals are complete locally. All 188 application and fixture tables matched in a new cluster. The year endpoint and school switches remain off by default. Real school reviews, hosted identity and recovery, operational readiness, usability acceptance and release approval remain outstanding. Production sign-in and the hosted database rollout of #591 are separate.
+
 <!-- sprint-18-5-screens-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 role screens, local only](sprint-18-5-role-screens-20261214.md).** John approved the three designs. The Armenian school administrator, teacher and student screens now work with the local database candidate and simulated sign-in. Local checks cover year activation, classroom conflicts, interrupted requests and read-only history. The hosted service, verified data migration, recovery rehearsal, Armenian review and owner usability acceptance remain open. No production release or change to sign-in.
 

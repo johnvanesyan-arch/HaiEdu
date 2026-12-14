@@ -1,6 +1,7 @@
 // Server-only admission. Off until a separately approved rollout. Call after
 // verifying the bearer identity. Request fields never choose actor or policy.
 export const RATE_BUDGET_ROUTES = Object.freeze([
+  "academic-year-workspace",
   "accept-staff-account",
   "bootstrap-school",
   "complete-student-invitation",

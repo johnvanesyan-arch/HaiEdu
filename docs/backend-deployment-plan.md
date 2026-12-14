@@ -1,5 +1,8 @@
 # Controlled backend deployment — BF-20
 
+<!-- sprint-18-5-backend-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 backend and recovery, local only](sprint-18-5-backend-20261214.md).** The disposable rehearsal now includes 07 discovery, 08 reviewed mapping and 09 enrollment after 06 workspace. Restore validation covers both partial plans and a fresh PostgreSQL cluster. Keep this package outside active migrations. Before a hosted change, review each school’s records, compare all affected bundles, rehearse provider recovery and obtain explicit release approval.
+
 <!-- sprint-18-5-screens-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 role screens, local only](sprint-18-5-role-screens-20261214.md).** Install `06-workspace.sql` after `05-year-context.sql` in the disposable rehearsal. The new function is service-only. Keep school enablement off until the authenticated service, enrollment worker, rate limits, legacy mapping, recovery and acceptance checks are complete. The local simulation must stay outside the deployed web root.
 

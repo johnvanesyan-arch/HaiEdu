@@ -50,7 +50,7 @@ begin
             when exists(select 1 from public.institutional_class_enrollments e
               join private.subject_classrooms sc on sc.class_id=e.class_id and sc.current_assignment_id=e.teacher_assignment_id
               join public.classes c on c.id=sc.class_id and c.is_active
-              where e.placement_intent_id=i.id and e.student_id=p_actor and e.student_membership_id=member.id
+              where (e.placement_intent_id=i.id or e.id=i.legacy_enrollment_id) and e.student_id=p_actor and e.student_membership_id=member.id
                 and e.school_id=p_school and e.academic_year_id=y.id and e.status='active'
                 and e.valid_from<=clock_timestamp() and (e.valid_to is null or e.valid_to>clock_timestamp())
                 and sc.subject_id=i.subject_id and private.delivery_until_185(placement.grade_id,i.subject_id,sc.subject_program_id)>clock_timestamp())

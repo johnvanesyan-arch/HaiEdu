@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- sprint-18-5-backend-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 backend and recovery, local only](docs/sprint-18-5-backend-20261214.md).** The three Armenian role screens now use the school-year service. Local tests covered existing classes, automatic enrollment, a change of teacher and restoration into a fresh PostgreSQL cluster. The feature stays off for live schools.
+
 <!-- sprint-18-5-screens-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 role screens, local only](docs/sprint-18-5-role-screens-20261214.md).** School administrators can prepare a year and review progression and classroom conflicts. Teachers can create classrooms and see earlier classes. Students can see their grade, subject status and previous years. Run `node scripts/preview-school-year.mjs` with installed dependencies for a disposable school. The hosted dashboards are unchanged.
 

@@ -349,7 +349,18 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
     try{
       const now=await invoke('context',{historyYearId:null});
       if(!alive()||version!==v)return;
-      if(now?.revision!==workspace.context.revision||now?.yearId!==workspace.context.yearId)await load();
+      if(now?.schoolId!==schoolId||now.role!==role||now.readOnly!==false||!now.summary)
+        throw failure('year_unavailable',403);
+      const previous=workspace.context;
+      if(now.revision!==previous.revision||now.yearId!==previous.yearId){
+        await load();
+      }else if(role!=='school_admin'&&JSON.stringify(now.summary)!==JSON.stringify(previous.summary)){
+        // Fulfillment and handover can change access within one year. Reuse
+        // the checked context and refresh courses without a second year read.
+        workspace={...workspace,context:now};
+        if(screen!=='history')await render(screen,false);
+        if(alive()&&workspace?.context===now)onChange?.(now);
+      }
     }catch(error){if(alive()&&version===v)unavailable(error);}
   }
   document.addEventListener('visibilitychange',recheck);

@@ -2,7 +2,9 @@
 // shared, in-memory school. This development server is never part of web/.
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { yearBrowserBackend } from '../tests/fixtures/year-browser-backend.mjs';
+import { yearBrowserBackend, serviceRpc } from '../tests/fixtures/year-browser-backend.mjs';
+import { installYearBackend, yearEdge, endpoint } from '../tests/fixtures/year-edge.mjs';
+import { scheduleYearWorker } from '../supabase/releases/sprint-18-5/year-worker.mjs';
 import { id } from '../tests/fixtures/year-lifecycle-db.mjs';
 
 const actors = new Map([
@@ -79,6 +81,10 @@ main.shell{max-width:1120px}
 #simulation select{max-width:100%;min-width:0}`;
 
 const backend = await yearBrowserBackend();
+await installYearBackend(backend.db);
+const routes = new Map([...actors.keys()].map(path => [path, yearEdge(backend.db, Number(path.slice(1)))]));
+const controller = new AbortController();
+const worker = scheduleYearWorker(serviceRpc(backend.db), {signal:controller.signal,intervalMs:1000});
 const host = '127.0.0.1';
 const server = createServer(async (req, res) => {
   const authority = host + ':' + server.address().port;
@@ -110,8 +116,8 @@ const server = createServer(async (req, res) => {
     }
     let body;
     try { body = JSON.parse(text); } catch { return send(400); }
-    const result = await backend.command(Number(path.slice(1)), body);
-    send(result.status, 'application/json', JSON.stringify(result));
+    const result = await routes.get(path).post(endpoint, body);
+    send(result.status, 'application/json', JSON.stringify(result.body));
   } catch {
     send(500);
   }
@@ -120,4 +126,10 @@ server.listen(0, host, () => {
   console.log('HaiEdu local simulation · http://' + host + ':' + server.address().port + '/');
   console.log('Press Ctrl+C to stop and discard the synthetic school.');
 });
-for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => server.close(() => backend.close()));
+for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
+  controller.abort();
+  server.close(async () => {
+    await worker;
+    await backend.close();
+  });
+});

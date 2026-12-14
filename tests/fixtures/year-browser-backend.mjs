@@ -57,14 +57,14 @@ function identity(n) {
   return { actorId: id(n), sessionId: id(n + 100), role: n < 13 ? 'school_admin' : n < 16 ? 'teacher' : 'student' };
 }
 
-function serviceRpc(db) {
+export function serviceRpc(db) {
   return async (name, args) => {
     const names = Object.keys(args);
-    if (!/^service_[a-z_]+_185$/.test(name) || !names.every(key => /^p_[a-z_]+$/.test(key))) {
+    if ((!/^service_[a-z_]+_185$/.test(name) && !['service_validate_active_session','service_reserve_session_rate_budgets'].includes(name)) || !names.every(key => /^p_[a-z_]+$/.test(key))) {
       throw new Error('Unexpected year service signature');
     }
     const params = names.map((key, i) => key + ' => $' + (i + 1)).join(',');
-    const values = names.map(key => key === 'p_choices' ? JSON.stringify(args[key]) : args[key]);
+    const values = names.map(key => ['p_choices','p_costs'].includes(key) ? JSON.stringify(args[key]) : args[key]);
     try {
       const data = await db.transaction(async tx => {
         await tx.exec('set local role service_role');

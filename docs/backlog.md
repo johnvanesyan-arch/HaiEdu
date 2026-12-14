@@ -1,5 +1,8 @@
 # Product backlog
 
+<!-- sprint-18-5-backend-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 backend and recovery, local only](sprint-18-5-backend-20261214.md).** The local service, enrollment worker, roster migration and restore drills passed. Next, exercise inter-school transfers and offboarding across all history, analytics and write paths. Design the school-assisted recovery process and reconcile failures across provider and database operations. Real school review, usability acceptance and hosted work are still pending.
+
 <!-- sprint-18-5-screens-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 role screens, local only](sprint-18-5-role-screens-20261214.md).** The three approved views are implemented locally. Next, connect the authenticated role responses, enforce request limits and exercise the enrollment worker in isolation. Rehearse the full school migration, historical reads, recovery and cross-school behavior. Keep human language review, usability acceptance and deployment separate.
 
