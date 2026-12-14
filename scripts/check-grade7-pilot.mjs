@@ -6,8 +6,9 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
-const mastery=process.argv.length===3&&process.argv[2]==='--mastery';
-if(!mastery&&process.argv.length!==2)throw Error('Usage: node scripts/check-grade7-pilot.mjs [--mastery]');
+const present=process.argv.length===3&&process.argv[2]==='--present';
+const mastery=present||(process.argv.length===3&&process.argv[2]==='--mastery');
+if(!mastery&&process.argv.length!==2)throw Error('Usage: node scripts/check-grade7-pilot.mjs [--mastery|--present]');
 
 const nodeFiles=mastery
   ? ['algebra','armenian','mastery','preview'].map(name=>'tests/phase45-'+name+'.test.mjs')
@@ -16,6 +17,10 @@ const browserFiles=mastery
   ? ['tests/browser/phase45-mastery.browser.test.mjs']
   : ['phase4-algebra','phase4-physics','phase4-practice','phase3-subjects','phase3-course-return','written-work']
     .map(name=>'tests/browser/'+name+'.browser.test.mjs');
+if(present){
+  nodeFiles.push('tests/phase5-story.test.mjs');
+  browserFiles.push('tests/browser/phase5-presentation.browser.test.mjs');
+}
 const env={};
 for(const key of ['PATH','HOME','TMPDIR','LANG','XDG_CACHE_HOME','PLAYWRIGHT_BROWSERS_PATH'])
   if(process.env[key])env[key]=process.env[key];
@@ -31,5 +36,5 @@ const build=JSON.parse(readFileSync(new URL('../web-build/current.json',import.m
 run(['--test','--test-concurrency=1',...nodeFiles]);
 run(['--test','--test-concurrency=1',...browserFiles],true);
 console.log('Local Grade 7 technical checks passed for build '+build);
-const report=mastery?'phase-45-review-mastery-20261214':'phase-4-grade-7-20261214';
+const report=present?'phase-5-release-20261214':mastery?'phase-45-review-mastery-20261214':'phase-4-grade-7-20261214';
 console.log('The formal pilot remains on hold. See docs/'+report+'.md for coverage and missing evidence.');

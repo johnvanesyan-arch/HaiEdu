@@ -72,12 +72,13 @@ export function connectPreview(actorId){
   };
 }
 
-export function courseShell(html){
+export function courseShell(html,present=false){
+  const label=present?'<a href="/">← Վերադառնալ ցուցադրությանը</a>':'Տեղային փորձարկում · Փորձնական գնահատում';
   return html.replace('</head>',`<script src="/preview.js"></script>
     <style>
       body[data-student-page] :is(.amp-nav-utility,.student-account-link,.course-tabs-more,
         #courseCurriculumWork,#coursePreviousHistory,a[href*="view=work"],a[href*="materials.html"],a[href*="privacy.html"]) {display:none!important}
       #localPreview{margin:0 0 .75rem;color:var(--forest-hero-ink);font-weight:650;overflow-wrap:anywhere}
     </style></head>`)
-    .replace('<header class="topbar">','<p id="localPreview">Տեղային փորձարկում · Փորձնական գնահատում</p><header class="topbar">');
+    .replace('<header class="topbar">','<p id="localPreview">'+label+'</p><header class="topbar">');
 }

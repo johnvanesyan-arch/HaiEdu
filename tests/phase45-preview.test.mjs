@@ -42,7 +42,7 @@ test('The disposable preview lists just the two lessons and keeps the server ban
   assert.ok(html.includes('&lt;փորձ&gt;'));
   const script=await (await get('/preview.js')).text();
   assert.doesNotMatch(html+script,/private-test|<փորձ>|https?:\/\//);
-  for(const path of ['/local/grade7/armenian.mjs','/asset-manifest.json','/teacher.html',href(2),href(0)+'&tab=writing']){
+  for(const path of ['/local/grade7/armenian.mjs','/asset-manifest.json','/teacher.html','/teacher-summary','/school-summary',href(2),href(0)+'&tab=writing']){
     assert.equal((await get(path)).status,404);
   }
   assert.deepEqual(calls,[]);
