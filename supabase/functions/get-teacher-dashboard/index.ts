@@ -6,7 +6,7 @@ import {verifyTeacherReadIdentity} from '../_shared/teacher-read-identity.mjs';
 import {isTeacherWorkspaceRequest} from '../_shared/teacher-workspace-request.mjs';
 import {readBatchedTeacherDashboard,TeacherDashboardReadError} from '../_shared/teacher-dashboard-batch.ts';
 import { loadInitialDiagnostics } from "../_shared/initial-diagnostic.ts";
-import { createClient } from "npm:@supabase/supabase-js@2.118.0";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.118.0";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
 import { resolveActiveCurriculumRelease } from "../_shared/curriculum-release.ts";
 import { getInstitutionalTeacherDashboard } from "../_shared/institutional-teacher-dashboard.ts";
@@ -31,7 +31,7 @@ function fallbackName(id: string) {
 }
 
 // Reuse only the stateless service client/public JWKS cache; no user/session or authorization cache.
-let readAdmin: any = null;
+let readAdmin: SupabaseClient | null = null;
 Deno.serve(async (req) => {
   const started=Date.now();
   try {
@@ -94,7 +94,7 @@ Deno.serve(async (req) => {
         if(result)return dashboardResponse(result,200,`auth;dur=${authDuration},data;dur=${Date.now()-dataStarted},total;dur=${Date.now()-started}`);
       }catch(error){
         if(error instanceof TeacherDashboardReadError)return json({error:error.message},error.status);
-        if(error instanceof AcademicContextDenied || error?.message==='academic_context_unavailable')return json({error:'academic_context_unavailable'},403);
+        if(error instanceof AcademicContextDenied || (error as {message?: unknown} | null)?.message==='academic_context_unavailable')return json({error:'academic_context_unavailable'},403);
         console.error('batched-teacher-dashboard',error);return json({error:'teacher_dashboard_unavailable'},503);
       }
     }
@@ -259,7 +259,8 @@ Deno.serve(async (req) => {
           return rank(a.band) - rank(b.band) || (a.percent ?? -1) - (b.percent ?? -1) || a.code.localeCompare(b.code);
         });
 
-      let intervention = { action: "monitor", skillId: null as string | null, code: null as string | null, messageHy: dashboardTextHy.monitor };
+      let intervention: { action: string; skillId: string | null; code: string | null; messageHy: string } =
+        { action: "monitor", skillId: null, code: null, messageHy: dashboardTextHy.monitor };
       if (activeSession) {
         const target = skillRows.find((s) => s.id === activeSession.target_skill_id);
         intervention = { action: "finish_active_session", skillId: target?.id ?? null, code: target?.code ?? null, messageHy: dashboardTextHy.finishWork };
@@ -369,7 +370,7 @@ Deno.serve(async (req) => {
       },
     });
   } catch (err) {
-    if (err?.code === "auth_verification_unavailable") return json({error:"auth_verification_unavailable"},503);
+    if ((err as {code?: unknown} | null)?.code === "auth_verification_unavailable") return json({error:"auth_verification_unavailable"},503);
     console.error("get-teacher-dashboard", err);
     return json({ error: "teacher_dashboard_failed", detail: err instanceof Error ? err.message : String(err) }, 500);
   }

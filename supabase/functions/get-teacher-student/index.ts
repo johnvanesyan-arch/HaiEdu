@@ -6,7 +6,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
 import { resolveActiveCurriculumRelease } from "../_shared/curriculum-release.ts";
 import { AcademicContextDenied, resolveAuthorizedTeacherAcademicContext, type TeacherAcademicSelection } from "../_shared/academic-context.ts";
-import { loadExactInstitutionalClassAnalytics } from "../_shared/institutional-teacher-analytics.ts";
+import { loadExactInstitutionalClassAnalytics, type TeacherIntervention } from "../_shared/institutional-teacher-analytics.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -200,7 +200,7 @@ Deno.serve(async (req) => {
     const latestDiagnostic = (await loadInitialDiagnostics(admin, [body.studentId], UNIT_CODE)).get(body.studentId) ?? null;
     const latestMastery = sessionRows.find((s: any) => s.mode === "mastery_check" && s.status === "completed") ?? null;
 
-    let intervention = { action: "monitor", code: null as string | null, messageHy: dashboardTextHy.monitor };
+    let intervention: TeacherIntervention = { action: "monitor", code: null, messageHy: dashboardTextHy.monitor };
     if (active) intervention = { action: "finish_active_session", code: null, messageHy: dashboardTextHy.finishSession };
     else if (review?.lifecycle_state === "review_required_attempt_2" || review?.lifecycle_state === "review_required_attempt_3") intervention = { action: "required_chapter_review", code: null, messageHy: dashboardTextHy.finishReview };
     else if (review?.lifecycle_state === "mastery_retry_2_ready" || review?.lifecycle_state === "mastery_retry_3_ready") intervention = { action: "mastery_check_retry", code: null, messageHy: dashboardTextHy.retryReady };
@@ -287,7 +287,7 @@ Deno.serve(async (req) => {
       })),
     });
   } catch (err) {
-    if (err?.code === "auth_verification_unavailable") return json({ error: "auth_verification_unavailable" }, 503);
+    if ((err as { code?: unknown } | null | undefined)?.code === "auth_verification_unavailable") return json({ error: "auth_verification_unavailable" }, 503);
     console.error("get-teacher-student", err);
     return json({ error: "teacher_student_failed", detail: err instanceof Error ? err.message : String(err) }, 500);
   }

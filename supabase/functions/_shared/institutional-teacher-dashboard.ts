@@ -3,11 +3,47 @@ import {
   AcademicContextDenied,
   authorizeTeacherAcademicRows,
   resolveTeacherAcademicContextsBatch,
+  type AuthorizedTeacherAcademicContext,
   type TeacherAcademicSelection,
 } from "./academic-context.ts";
 import { loadExactInstitutionalClassAnalytics } from "./institutional-teacher-analytics.ts";
 
-function activeAt(row: any, now: number): boolean {
+// Both the direct reads and the batched RPC supply the same projections.
+// Preserve their shape here so lookups and assignment readers retain their row types.
+type DatedRow = { id: string; school_id: string; status: string; valid_from: string; valid_to: string | null };
+type Membership = DatedRow & { person_id: string };
+type Grant = DatedRow & { teacher_membership_id: string; subject_id: string };
+type ClassScope = DatedRow & { academic_year_id: string; class_id: string; subject_program_id: string };
+type Profile = { id: string; role: string; account_status: string };
+type DashboardRows = {
+  memberships: (Membership & { role: string })[];
+  grants: Grant[];
+  years: { id: string; school_id: string; label: string; starts_on: string; ends_on: string; status: string }[];
+  schools: { id: string; name: string }[];
+  assignments: (ClassScope & { teacher_membership_id: string })[];
+  profile: Profile | null;
+  programmes: { id: string; subject_id: string; grade_id: string; status: string }[];
+  subjects: { id: string; code: string; name_hy: string; status: string }[];
+  classes: { id: string; school_id: string; academic_year_id: string; name: string; is_active: boolean; subject_id: string; grade_id: string }[];
+  enrollments: (ClassScope & { student_id: string; student_membership_id: string; teacher_assignment_id: string })[];
+  studentMemberships: Membership[];
+  studentProfiles: (Profile & { display_name: string | null })[];
+  grades: { id: string; grade_number: number; label_hy: string | null }[];
+  releases: { id: string; subject_program_id: string; status: string; release_number: number; effective_from: string | null; effective_to: string | null }[];
+  units: { id: string; subject_program_id: string; title_hy: string }[];
+  releaseUnits: { curriculum_release_id: string; unit_id: string; unit_code_snapshot: string; title_hy_snapshot: string; sequence_order_snapshot: number }[];
+};
+type RosterStudent = { id: string; enrollmentId: string; displayName: string };
+type ClassAnalytics = Awaited<ReturnType<typeof loadExactInstitutionalClassAnalytics>>;
+type DashboardReadSource = {
+  rows: DashboardRows;
+  analytics(context: AuthorizedTeacherAcademicContext, students: RosterStudent[]): Promise<ClassAnalytics>;
+  final(selections: TeacherAcademicSelection[], classes: { id: string; assignmentId: string }[]): Promise<[
+    AuthorizedTeacherAcademicContext[], { data: DashboardRows["memberships"] }, { data: Grant[] }
+  ]>;
+};
+
+function activeAt(row: DatedRow, now: number): boolean {
   const start = Date.parse(String(row.valid_from));
   const end = row.valid_to == null ? Infinity : Date.parse(String(row.valid_to));
   return row.status === "active" && Number.isFinite(start) && start <= now && now < end;
@@ -46,13 +82,13 @@ async function rowsByIds(admin:any,table:string,columns:string,column:string,ids
   return {data,error:null};
 }
 
-function releaseIsCurrent(release: any, today: string): boolean {
+function releaseIsCurrent(release: DashboardRows["releases"][number], today: string): boolean {
   return ["pilot", "production"].includes(release.status)
     && (!release.effective_from || release.effective_from <= today)
     && (!release.effective_to || today <= release.effective_to);
 }
 
-async function loadDashboardRows(admin:any,teacherId:string,requestedSelection:TeacherAcademicSelection|null,requestedClassId:string|null,requestedAssignmentId:string|null) {
+async function loadDashboardRows(admin:any,teacherId:string,requestedSelection:TeacherAcademicSelection|null,requestedClassId:string|null,requestedAssignmentId:string|null): Promise<DashboardRows> {
   const now = Date.now();
   const today = new Date(now).toISOString().slice(0, 10);
   const memberships = requireRows(await admin.from("institutional_memberships")
@@ -133,12 +169,12 @@ export async function getInstitutionalTeacherDashboard(
   requestedSelection: TeacherAcademicSelection | null = null,
   requestedClassId: string | null = null,
   requestedAssignmentId: string | null = null,
-  readSource: any = null,
+  readSource: DashboardReadSource | null = null,
 ) {
   const now=Date.now(),today=new Date(now).toISOString().slice(0,10);
   const rows=readSource?.rows ?? await loadDashboardRows(admin,teacherId,requestedSelection,requestedClassId,requestedAssignmentId);
   const {memberships,grants,years,schools,assignments,profile,programmes,subjects,classes,enrollments,studentMemberships,studentProfiles,grades,releases,units,releaseUnits}=rows;
-  const membershipIds=memberships.map((m:any)=>m.id);
+  const membershipIds=memberships.map((m)=>m.id);
   if(!memberships.length)return {teacher:{id:teacherId,displayName},institutionalTeacher:true,institutionalOptions:[],classes:[],totals:{classes:0,students:0,studentsNeedingSupport:0}};
 
   const schoolById = new Map(schools.map((school) => [school.id, school]));
@@ -147,7 +183,7 @@ export async function getInstitutionalTeacherDashboard(
   const programmeById = new Map(programmes.map((programme) => [programme.id, programme]));
   const gradeById = new Map(grades.map((grade) => [grade.id, grade]));
   const classById = new Map(classes.map((klass) => [klass.id, klass]));
-  const studentById = new Map<string, any>(studentProfiles.map((profile) => [profile.id, profile]));
+  const studentById = new Map(studentProfiles.map((profile) => [profile.id, profile]));
   const releaseById = new Map(releases.map((release) => [release.id, release]));
   const unitById = new Map(units.map((unit) => [unit.id, unit]));
 
@@ -225,7 +261,7 @@ export async function getInstitutionalTeacherDashboard(
       : null;
     if (requestedSelection?.assignmentId === assignment.id && !requested) throw new Error("academic_context_unavailable");
     const selectedUnit = requested ?? unitOptions[0] ?? null;
-    let analytics = { skills: [] as any[], students };
+    let analytics: ClassAnalytics | { skills: never[]; students: RosterStudent[] } = { skills: [], students };
     let academicContext = null;
     if (selectedUnit) {
       academicContext = authorizeTeacherAcademicRows(teacherId,selectedUnit,{
