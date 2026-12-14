@@ -58,17 +58,24 @@ footer{margin-top:1rem}
 }
 `;
 
+const resumeLabels=new Map([
+  ['chapter_review',['Գլխի կրկնություն','Շարունակել կրկնությունը']],
+  ['mastery_check',['Յուրացման ստուգում','Շարունակել ստուգումը']],
+  ['practice',['Վարժանք','Շարունակել վարժանքը']],
+  ['diagnostic',['Սկզբնական ստուգում','Շարունակել ստուգումը']],
+]);
+
 function student(courses,rows){
   return `<p>Ընտրեք դասընթացը։ Արդյունքները կարող եք դիտել նաև ուսուցչի և դպրոցի էջերում։</p>
   <section aria-label="Դասընթացներ">${rows.map(row=>{
     const {slug,name,title,active,passed}=row;
     const course=courses.find(c=>c.slug===slug);
-    const href=active?course.href+'&action='+active.mode:course.href;
-    const review=active?.mode==='chapter_review';
-    const message=active
-      ?(review?'Գլխի կրկնություն':'Յուրացման ստուգում')+' · '+active.answered+'/'+active.total+' պատասխան'
-      :passed?'Ստուգարքն անցած է':'Բացեք դասընթացը՝ հաջորդ քայլն ընտրելու համար։';
-    const button=active?(review?'Շարունակել կրկնությունը':'Շարունակել ստուգումը'):'Բացել դասընթացը';
+    const resume=resumeLabels.get(active?.mode);
+    const href=resume?course.href+'&action='+active.mode:course.href;
+    const message=resume
+      ?resume[0]+' · '+active.answered+'/'+active.total+' պատասխան'
+      :!active&&passed?'Ստուգարքն անցած է':'Բացեք դասընթացը՝ հաջորդ քայլն ընտրելու համար։';
+    const button=resume?resume[1]:'Բացել դասընթացը';
     return `<article class="lesson" data-course="${esc(slug)}">
       ${subjectArtwork(slug==='algebra'?'mathematics':slug)}
       <h2>${esc(name)}</h2><p class="subtitle">${esc(title)}</p>

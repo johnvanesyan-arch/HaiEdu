@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {openStory,readReports} from '../local/grade7/story.mjs';
+import {presentationPage} from '../local/grade7/presentation.mjs';
 import {call,start} from './fixtures/phase45-journey.mjs';
 
 function checkInitial({teacher,school}) {
@@ -76,4 +77,16 @@ test('Starting again restores the initial rehearsal and report access requires b
   const unrelated=contexts.filter(c=>c.unitId!==f.courses[0].selection.unitId);
   await assert.rejects(readReports({...f,call:async()=>({status:200,body:{contexts:unrelated}})}),
     /enrollment is unavailable/);
+});
+
+test('A new Practice session after the retry has its own label and resume link',()=>{
+  const course={slug:'algebra',name:'Հանրահաշիվ',title:'Գլուխ 1',href:'/course.html?chapter=1'};
+  const render=mode=>presentationPage('/',[course],{
+    teacher:[{...course,passed:true,active:{mode,answered:1,total:3}}]
+  },'tokens.css');
+  const html=render('practice');
+  assert.match(html,/Վարժանք · 1\/3 պատասխան/);
+  assert.match(html,/&amp;action=practice">Շարունակել վարժանքը/);
+  assert.doesNotMatch(html,/Յուրացման ստուգում/);
+  assert.doesNotMatch(render('unrecognized'),/action=|Ստուգարքն անցած է/);
 });
