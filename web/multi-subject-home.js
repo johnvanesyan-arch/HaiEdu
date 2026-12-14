@@ -1,3 +1,4 @@
+import {focusRequestedSubjects} from './role-router.js';
 import {readStudentWork} from './student-work-reads.mjs';
 import {uiText} from './interface-locale.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
@@ -279,6 +280,7 @@ function updateAccess(detail = {}) {
   if ((selection || handoff) && selected) rememberLearningSelection(actorId, selected);
   requestedCourse = handoff !== undefined ? (handoff?.key ?? '') : selected ? courseKey(selected) : courses.length === 1 ? courses[0].key : '';
   render();
+  focusRequestedSubjects(root);
   if (recalled) syncSelectionUrl();
 }
 ensureRoot();

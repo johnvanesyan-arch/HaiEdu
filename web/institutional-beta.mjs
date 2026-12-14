@@ -97,12 +97,26 @@ function button(id,caption,run,primary=false){
   item.addEventListener('click',run);
   return item;
 }
+// Native selects keep their keyboard behavior and option names. When space is
+// tight the visual text wraps over the native single line, leaving its arrow.
+export function wrappingChoice(select){
+  const value=el('span');
+  value.dataset.testid=select.dataset.testid+'-value';
+  value.setAttribute('aria-hidden','true');
+  const sync=()=>{value.textContent=select.selectedOptions[0]?.textContent??''};
+  select.addEventListener('input',sync);
+  select.addEventListener('change',sync);
+  sync();
+  const wrapper=el('span',null,'beta-choice');
+  wrapper.append(select,value);
+  return wrapper;
+}
 function choice(name,title,options,submitName,caption,send){
   const select=hook(el('select'),name);
   select.add(new Option(text.choose,''));
   for(const option of options)select.add(new Option(labels[option],option));
   const label=el('label',title);
-  label.append(select);
+  label.append(wrappingChoice(select));
   const submit=button(submitName,caption,()=>{if(select.value)send(select.value)},true);
   submit.disabled=true;
   select.addEventListener('change',()=>{submit.disabled=!select.value});
@@ -176,13 +190,16 @@ export function mountBetaTools({anchor,client,role,actor,school}){
   root.append(el('h3',platform?text.queue:text.tools),note(platform?text.queueHint:text.about),nav,status,body);
   anchor.after(root);
   let version=0;
-  function reset(){
+  function reset(restore){
     ++version;
     nav.replaceChildren();
     body.replaceChildren();
     status.textContent='';
-    if(!platform)nav.append(button('configuration',text.setup,()=>open('configuration',school())));
-    nav.append(button('support',platform?text.queue:text.help,()=>open(platform?'supportSchools':'supportList',school())));
+    const setup=platform?null:button('configuration',text.setup,()=>open('configuration',school()));
+    const support=button('support',platform?text.queue:text.help,()=>open(platform?'supportSchools':'supportList',school()));
+    if(setup)nav.append(setup);
+    nav.append(support);
+    if(restore)(restore==='configuration'?setup:support).focus();
   }
   function open(action,selection,offset=0,write=null){
     const generation=++version;
@@ -192,10 +209,10 @@ export function mountBetaTools({anchor,client,role,actor,school}){
     const navigate=to=>open(action,selection,to);
     const heading=el('h4',selection?selection.name+' · '+selection.school_code:text.queue);
     heading.tabIndex=-1;
-    nav.replaceChildren(button('back',text.back,reset));
+    nav.replaceChildren(button('back',text.back,()=>reset(action)));
     if(platform&&selection)nav.append(button('schools',text.schools,()=>open('supportSchools',null)));
     body.replaceChildren(heading);
-    heading.focus({preventScroll:true});
+    heading.focus();
     status.classList.remove('is-error');
     const read={action,schoolId,...(action==='configuration'?{}:{offset})};
     function mutate(command,fields){

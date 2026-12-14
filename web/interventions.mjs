@@ -81,6 +81,16 @@ export function followUps(board){
 export function mountInterventions({root,role,api,notice,current,fields={},back,className}){
   let board,assistant,busy=false,disposed=false;
   let draftChanged;
+  function warnBeforeUnload(event){
+    if(live()&&draftChanged?.()){
+      event.preventDefault();
+      event.returnValue='';
+    }
+  }
+  function clearDraft(){
+    if(draftChanged)window.removeEventListener('beforeunload',warnBeforeUnload);
+    draftChanged=undefined;
+  }
   function canLeave(){
     if(!draftChanged)return true;
     if(busy)return false;
@@ -96,7 +106,7 @@ export function mountInterventions({root,role,api,notice,current,fields={},back,
   const lookup=id=>board.bank.find(item=>item.id===id);
   function screen(id,label,...contents){
     if(!live())return;
-    draftChanged=undefined;
+    clearDraft();
     const title=el('h3','',label);
     title.tabIndex=-1;
     notice('');
@@ -117,8 +127,10 @@ export function mountInterventions({root,role,api,notice,current,fields={},back,
         e.status===400&&surface.querySelector('[data-testid="work-worksheet"]')?
         uiText('work.numberError',undefined,interventionsTextHy):e.status?e.message:uiText('work.error',undefined,interventionsTextHy);
       if(e.status===409||e.status===403||e.status===401){
+        clearDraft();
         surface.replaceChildren(actions(refresh()));
       }else if(e.status!==400||!surface.childElementCount){
+        clearDraft();
         // Replay the exact command on an uncertain write, including its ID.
         surface.replaceChildren(actions(button('retry',uiText('work.retry',undefined,interventionsTextHy),()=>run(fn)),refresh()));
       }
@@ -473,9 +485,15 @@ export function mountInterventions({root,role,api,notice,current,fields={},back,
       });
     };
     screen('worksheet',p.title,note(due(p)),hint(uiText('work.once',undefined,interventionsTextHy)),form);
+    // Keep partial answers only in this form. A role or year change disposes
+    // the view unconditionally. Read radio state, not its always-present value.
+    if(!live())return;
+    draftChanged=()=>form.isConnected&&Array.from(form.querySelectorAll('input')).some(field=>
+      field.type==='radio'?field.checked:field.value.trim()!=='');
+    window.addEventListener('beforeunload',warnBeforeUnload);
   }
   void run(()=>read());
-  const dispose=()=>{disposed=true;draftChanged=undefined;surface.remove()};
+  const dispose=()=>{disposed=true;clearDraft();surface.remove()};
   dispose.canLeave=canLeave;
   return dispose;
 }

@@ -54,7 +54,8 @@ test('the local runner stops at the first failure and compiles before role journ
     'tests/beta-onboarding.mjs', 'tests/national-postgrest.mjs']) assert.ok(commands.includes(file));
   const compile = stages.findIndex(stage => stage.args.includes('scripts/build-web-assets.mjs'));
   assert.ok(compile >= 0);
-  for (const role of ['year-roles', 'beta-onboarding']) {
+  for (const role of ['year-roles', 'beta-onboarding', 'student-year-navigation', 'written-work',
+    'phase3-course-return', 'phase3-subjects', 'phase3-content', 'phase3-administration']) {
     const i = stages.findIndex(stage => stage.args.includes('tests/browser/' + role + '.browser.test.mjs'));
     assert.ok(i > compile && stages[i].compiled);
   }

@@ -864,7 +864,13 @@ test('interventions connect current class analytics to My work, a reviewed propo
   await expect(teach('cancel')).toBeVisible();
   await learn('return').click();
   await learn('open').click();
-  await learn('worksheet').getByRole('radio',{name:'1/6',exact:true}).check();
+  const choice=learn('worksheet').getByRole('radio',{name:'1/6',exact:true});
+  await choice.check();
+  let warned=false;
+  student.page.once('dialog',async prompt=>{warned=true;await prompt.dismiss()});
+  await learn('return').press('Enter');
+  assert.equal(warned,true);
+  await expect(choice).toBeChecked();
   await learn('submit').click();
   await expect(learn('score')).toContainText('1 / 1');
   await teach('return').click();
@@ -1006,4 +1012,111 @@ test('controlled AI delays and quota failures leave the original score, inbox an
   await expect(ctl('ai-hint')).toBeEnabled();
   await expect(ctl('ai-response')).toHaveCount(0);
   assert.equal(student.calls.filter(c=>c.body.action==='assistant').length,2);
+});
+
+// A year dashboard session and the server-side assignment record must agree
+// after an interruption. The accounts use separate browser contexts.
+async function interruptedAssignment(t,override){
+  const {interventionSchool}=await import('../fixtures/interventions.mjs');
+  const {practice}=await import('../fixtures/ai25.mjs');
+  const school=await interventionSchool();
+  t.after(()=>school.close());
+  const plan=await practice(school.db);
+  const options={school,analyticsMode,interventionMode:'rehearsal-v1'};
+  const student=await rolePage(t,2501,'/index.html?view=work',{...options,override});
+  const learn=key=>student.root.getByTestId('work-'+key);
+  const submissions=()=>student.calls.filter(c=>c.body.command?.op==='submit').map(c=>c.body.command);
+  const results=async()=>Number((await school.db.query(
+    'select count(*) as n from private.intervention_results_245 where plan_id=$1',[plan.planId])).rows[0].n);
+  await learn('open').press('Enter');
+  await expect(learn('worksheet')).toContainText('Մինչև հանձնելը դրանք չեն պահպանվում');
+  return {options,student,plan,learn,submissions,results};
+}
+
+test('student worksheet protects partial answers on both return paths and allows explicit discard',async t=>{
+  const {student,learn,submissions,results}=await interruptedAssignment(t);
+  const {page,root}=student;
+  await layout(page,'phase3-worksheet');
+  const dialogs=[];
+  let discard=false;
+  page.on('dialog',async d=>{
+    dialogs.push(d.message());
+    if(discard)await d.accept();
+    else await d.dismiss();
+  });
+  const first=learn('number-'+id(4011));
+  const back=root.getByTestId('year-tools-back');
+  const mayUnload=()=>page.evaluate(()=>window.dispatchEvent(new Event('beforeunload',{cancelable:true})));
+  assert.equal(await mayUnload(),true);
+  await learn('return').press('Enter');
+  await expect(learn('inbox')).toBeVisible();
+  assert.deepEqual(dialogs,[]);
+  await learn('open').click();
+  await first.fill('1,0');
+  await learn('return').press('Enter');
+  assert.equal(dialogs.length,1,'a keyboard user can keep the current worksheet');
+  await expect(first).toHaveValue('1,0');
+  assert.equal(await mayUnload(),false);
+  await back.click();
+  assert.equal(dialogs.length,2,'year navigation uses the same decision');
+  await expect(first).toHaveValue('1,0');
+  await first.clear();
+  assert.equal(await mayUnload(),true);
+  await learn('return').click();
+  await expect(learn('inbox')).toBeVisible();
+  assert.equal(dialogs.length,2);
+  await learn('open').press('Enter');
+  await first.fill('0');
+  discard=true;
+  await back.press('Enter');
+  await expect(root.getByTestId('year-assigned')).toBeVisible();
+  assert.equal(dialogs.length,3);
+  assert.equal(await mayUnload(),true);
+  await root.getByTestId('year-assigned').click();
+  await learn('open').click();
+  await expect(first).toHaveValue('');
+  assert.deepEqual(submissions(),[]);
+  assert.equal(await results(),0);
+});
+
+test('student worksheet retries a lost receipt once and both dashboards agree after reload',async t=>{
+  let lost=false;
+  const {options,student,plan,learn,submissions,results}=await interruptedAssignment(t,(body,result)=>{
+    // Only drop delivery after SQL and the handler have completed.
+    if(body.command?.op==='submit'&&result.status===200&&result.body.status===200&&!lost){
+      lost=true;
+      return {status:503,body:{error:'service_unavailable'}};
+    }
+    return result;
+  });
+  const first=learn('number-'+id(4011)),second=learn('number-'+id(4012));
+  await student.page.setViewportSize({width:390,height:780});
+  await first.fill('1');
+  await second.fill('3');
+  await learn('submit').press('Enter');
+  await expect(learn('retry')).toBeVisible();
+  assert.equal(lost,true);
+  assert.equal(await results(),1);
+  const decisions=[];
+  student.page.on('dialog',async d=>{decisions.push(d.message());await d.dismiss()});
+  await learn('retry').press('Enter');
+  await expect(learn('score')).toContainText('1 / 2');
+  assert.equal(submissions().length,2);
+  assert.deepEqual(submissions()[0],submissions()[1]);
+  assert.equal(await results(),1);
+  await learn('return').click();
+  await expect(learn('inbox')).toContainText('1 / 2');
+  await student.page.reload();
+  await expect(learn('inbox')).toContainText('1 / 2');
+  await expect(learn('open')).toHaveCount(0);
+  const teacher=await rolePage(t,13,'/teacher.html',options);
+  await teacher.root.locator('.year-row').filter({hasText:'7B'}).getByTestId('year-class-work').click();
+  await teacher.root.getByTestId('work-details').press('Enter');
+  const review=teacher.root.getByTestId('work-preview');
+  await expect(review).toContainText(plan.title);
+  await expect(review).toContainText('1 / 2');
+  await expect(review).toContainText('№ 7FB6-0673-68ED');
+  await expect(learn('inbox')).not.toContainText('№ 7FB6-0673-68ED');
+  assert.deepEqual(decisions,[]);
+  await layout(teacher.page,'phase3-teacher-receipt');
 });

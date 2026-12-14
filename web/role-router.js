@@ -12,6 +12,31 @@ let lastRouteKey = null;
 let lastRouteResult = null;
 let lastRouteAt = 0;
 
+// The course list is rendered after access resolves, too late for the
+// browser's initial fragment lookup. Fulfil that request once, unless the
+// learner has already started navigating or the account changed.
+const subjectLanding = document.body?.dataset.studentPage === 'home' && location.hash === '#mySubjects' &&
+  !['courses','work'].includes(new URLSearchParams(location.search).get('view')) ? new AbortController() : null;
+if (subjectLanding) {
+  for (const event of ['pointerdown','keydown','wheel','hashchange','pagehide']) {
+    window.addEventListener(event, () => subjectLanding.abort(), {
+      capture: true, passive: true, signal: subjectLanding.signal
+    });
+  }
+}
+export function focusRequestedSubjects(root) {
+  if (!subjectLanding || subjectLanding.signal.aborted) return;
+  const heading = root.querySelector('#mySubjectsTitle');
+  requestAnimationFrame(() => {
+    if (subjectLanding.signal.aborted || !heading?.isConnected) return;
+    subjectLanding.abort();
+    if (location.hash !== '#mySubjects' || document.activeElement !== document.body) return;
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'start',behavior:'instant'});
+  });
+}
+
 function markRoleRoutingPending() {
   document.body?.setAttribute("data-role-routing", "pending");
 }
@@ -109,6 +134,7 @@ document.getElementById("blockedSignOutBtn")?.addEventListener("click", async ()
 
 supabase.auth.onAuthStateChange((event, session) => {
   if (event === "TOKEN_REFRESHED" || event === "INITIAL_SESSION") return;
+  if (event === 'SIGNED_OUT' || session?.user?.id !== window.HaiEduStudentProfile?.accountId) subjectLanding?.abort();
   void routeSession(session);
 });
 

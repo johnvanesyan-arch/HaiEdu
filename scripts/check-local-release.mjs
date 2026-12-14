@@ -113,7 +113,7 @@ const nodeTest = ['--test', '--test-concurrency=1'];
 export const stages = [
   {name:'Switches and role handlers', args:[...nodeTest, 'tests/local-release.test.mjs',
     'tests/year-edge.test.mjs', 'tests/beta-edge.test.mjs', 'tests/national-edge.test.mjs',
-    'tests/phase3-content-workflows.test.mjs', 'tests/year-worker.test.mjs', 'tests/year-provider-recovery.test.mjs']},
+    'tests/phase3-content-workflows.test.mjs', 'tests/phase3-subjects.test.mjs', 'tests/year-worker.test.mjs', 'tests/year-provider-recovery.test.mjs']},
   {name:'Two offline builds of every handler', args:['tests/local-release-bundles.mjs']},
   {name:'Ordered candidate and restored school', args:['tests/local-release-ordered.mjs']},
   {name:'Managed and legacy admissions', args:['tests/beta-onboarding.mjs']},
@@ -123,7 +123,10 @@ export const stages = [
   })),
   {name:'Compile the reviewed web assets', args:['scripts/build-web-assets.mjs']},
   {name:'Compiled role journeys', compiled:true, args:[...nodeTest,
-    'tests/browser/student-year-navigation.browser.test.mjs', 'tests/browser/year-roles.browser.test.mjs', 'tests/browser/beta-onboarding.browser.test.mjs']},
+    'tests/browser/student-year-navigation.browser.test.mjs', 'tests/browser/year-roles.browser.test.mjs',
+    'tests/browser/beta-onboarding.browser.test.mjs', 'tests/browser/written-work.browser.test.mjs',
+    'tests/browser/phase3-course-return.browser.test.mjs', 'tests/browser/phase3-subjects.browser.test.mjs',
+    'tests/browser/phase3-content.browser.test.mjs', 'tests/browser/phase3-administration.browser.test.mjs']},
 ];
 
 export function runStages(run) {

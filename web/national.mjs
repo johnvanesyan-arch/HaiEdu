@@ -1,3 +1,4 @@
+import {wrappingChoice} from './institutional-beta.mjs';
 import {teacherDateTime as stamp} from './teacher-dates.mjs';
 import {uiText} from './interface-locale.mjs';
 import {nationalTextHy} from './national-copy.hy.mjs';
@@ -127,7 +128,8 @@ const heading=(...parts)=>node('h4','',describe(...parts));
 const bar=(...items)=>node('div','beta-actions',...items);
 const grid=(...items)=>node('div','beta-routes',...items);
 const card=(...items)=>node('div','beta-card',...items);
-const field=(caption,control)=>node('label','',node('span','',caption),control);
+const field=(caption,control)=>node('label','',node('span','',caption),
+  control.tagName==='SELECT'?wrappingChoice(control):control);
 const metric=(label,value)=>node('div','national-metric',node('span','',label),node('strong','',String(value)));
 function button(key,run,primary=false,label=t[key]){
   const el=mark(node('button',primary?'':'ghost',label),key);
@@ -155,7 +157,7 @@ export function mountNational({anchor,client,actor}){
   const open=button('open',()=>home());
   open.setAttribute('aria-expanded','false');
   const launch=bar(open);
-  const toolbar=bar(button('refresh',()=>home()),button('close',reset));
+  const toolbar=bar(button('refresh',()=>home()),button('close',()=>{reset();open.focus()}));
   const status=mark(node('p','beta-feedback'),'status');
   status.setAttribute('role','status');
   const menu=node('div','beta-list'),body=mark(node('div','beta-list'),'content');

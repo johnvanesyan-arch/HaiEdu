@@ -634,3 +634,16 @@
 @media(max-width:420px){
   .school-admin-page .national-tools{padding:10px;margin-inline:-8px}
 }
+
+/* Keep the native arrow, focus ring, hit area and menu. The visible copy can
+   wrap even on a phone with enlarged text. It cannot intercept clicks. */
+.beta-tools .beta-choice{display:grid;grid-template-columns:minmax(0,1fr)}
+.beta-tools .beta-choice > span{display:none}
+@container (max-width:32rem){
+  .beta-tools .beta-choice > select{grid-area:1/1;height:100%;padding-inline-end:max(1.5em,24px)}
+  .beta-tools .beta-choice > span{
+    grid-area:1/1;z-index:1;pointer-events:none;display:flex;align-items:center;
+    margin:3px max(1.25em,20px) 3px 3px;padding:.48em 0 .48em .4em;
+    background:white;color:#193b30;line-height:1.45;border-radius:8px;
+  }
+}

@@ -131,6 +131,9 @@ body.amp-student-shell-active .amp-side-nav {
   inset: 0 auto 0 0;
   z-index: 40;
   width: var(--amp-nav-width);
+  /* At large text sizes let the entire rail scroll, so the brand and
+     account actions cannot squeeze the destinations below one row. */
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: var(--amp-space-4);
@@ -175,8 +178,7 @@ body.amp-student-shell-active .amp-side-nav {
   grid-auto-rows: max-content;
   align-content: start;
   gap: 0.35rem;
-  min-height: 0;
-  overflow-y: auto;
+  flex-shrink: 0;
 }
 .amp-nav-link {
   min-height: 46px;

@@ -176,6 +176,7 @@ on:
       - web/responsive-qa.css
       - web/role-layout.css
       - web/role-layout.js
+      - web/role-router.js
       - web/staff-forest.css
       - web/baseline-recognition-presentation.mjs
       - web/student-course-presentation.mjs

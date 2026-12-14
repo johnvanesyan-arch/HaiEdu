@@ -310,3 +310,5 @@ body[data-student-page="home"].amp-multisubject-ready #noCoursesPanel {
 #learningPlayer fieldset { display: grid; gap: .5rem; border: 0; }
 #learningPlayer [data-help-content] { white-space: pre-line; }
 #learningPlayer button { margin: .5rem; }
+/* The native meter defaults to 10em, which can exceed the reading column. */
+.assessed-audio progress { width: min(10em, 100%); }
