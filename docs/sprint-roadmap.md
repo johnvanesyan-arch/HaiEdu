@@ -1,5 +1,22 @@
 # Armenian Curriculum Mastery Platform — Sprint Roadmap
 
+## What remains
+
+**14 December 2026 · After Sprint 26.6** — Sprint 26 is the last numbered sprint in the current plan. Phases 26.1–26.6 were tested locally.
+
+| Work | Status |
+| --- | --- |
+| Sprints 20–22 — Subject and content expansion | Postponed |
+| Phase 25.7 — Live AI integration | Postponed |
+| Phase 26.7 — Production infrastructure and capacity testing | Postponed |
+| Comprehensive platform audit | **Next** |
+| Final integration and usability testing | Pending |
+| Production deployment and access restoration | Pending |
+
+The audit should cover every role and include the [earlier open checks](#platform-work-while-expansion-is-paused). See the [project status register](project-status.md) for release evidence.
+
+## Sprint updates
+
 <!-- sprint-26-national-readiness-20261214 -->
 **14 December 2026 UTC — [Sprint 26, local rehearsal](sprint-26-national-readiness-20261214.md).** The local platform sequence through phase 26.6 now includes delegated administration, annual participation, curriculum policy, operations and recovery. Phase 26.7 remains deferred alongside 25.7 and the content expansion sprints. The next recommended step is an integrated platform audit.
 

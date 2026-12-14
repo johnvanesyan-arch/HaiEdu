@@ -1,7 +1,7 @@
 # Product backlog
 
 <!-- sprint-26-national-readiness-20261214 -->
-**14 December 2026 UTC — [Sprint 26, local rehearsal](sprint-26-national-readiness-20261214.md).** Phases 26.1–26.6 are implemented for local use. A cross-role platform audit and presentation rehearsal are the recommended next work. Content expansion in Sprints 20–22, live AI in 25.7 and hosted infrastructure and load testing in 26.7 remain deferred.
+**14 December 2026 UTC — [Sprint 26, local rehearsal](sprint-26-national-readiness-20261214.md).** Phases 26.1–26.6 are implemented for local use. Content expansion in Sprints 20–22, live AI in 25.7 and hosted infrastructure and load testing in 26.7 remain deferred. Start with the comprehensive platform audit. Final integration and usability testing, production deployment and access restoration remain pending. See [what remains](sprint-roadmap.md#what-remains).
 
 <!-- sprint-25-controlled-ai-20261214 -->
 **14 December 2026 UTC — [Sprint 25, local simulation](sprint-25-controlled-ai-20261214.md).** The simulator covers gateway, student help, teacher analysis, feedback, private authoring and budget controls. Phase 25.7 remains deferred until a provider, privacy terms, retention rules, Armenian evaluations and real spending limits are agreed. Sprints 20–22 remain on hold.
