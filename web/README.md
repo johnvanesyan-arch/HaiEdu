@@ -1,35 +1,29 @@
-# Student Web Prototype
+# HaiEdu web app
 
-This folder contains the first browser-based student interface for the Grade 7 Physics MVP.
+This directory contains the browser source for learners, teachers, content reviewers and administrators. The build compiles Armenian interface text and creates versioned JavaScript and CSS files.
 
-## What it does
+## Build and test locally
 
-1. Student signs up or signs in with Supabase Auth.
-2. The app calls the JWT-protected `get-practice-item` Edge Function.
-3. It renders multiple-choice, true/false, numeric and quantity items.
-4. Structured stimuli are rendered locally for measurement scales, displacement experiments, unit conversions and indirect-measurement tasks.
-5. The app sends the answer to the JWT-protected `submit-answer` Edge Function.
-6. The backend grades deterministically, records the attempt and updates skill mastery.
-7. The UI displays correctness, mastery estimate and recommendation.
+Run these commands from the repository root with Node.js 22 and npm. The last command runs one isolated browser suite.
 
-The answer key is never shipped to this frontend.
-
-## Run locally
-
-Serve this directory through any static HTTP server. For example, from the repository root:
-
-```bash
-npx serve web
+```sh
+npm ci
+npm run build:web
+npx playwright install chromium
+node --test tests/browser/built-web.browser.test.mjs
 ```
 
-Then open the localhost URL printed by the server.
+The build checks the source against the committed asset archive and writes the compiled site to `dist-web/`. Vercel runs `scripts/stamp-release.mjs` to add the release identifier before publishing that directory.
 
-Opening `index.html` directly through `file://` is not the recommended test path because browser module/CORS behavior can vary.
+**A local build still connects to the configured Supabase project.** For sign-in and classroom testing, follow `docs/qa/local-staging-20261115.md` in the repository. Keep privileged credentials out of the browser.
 
-## Supabase configuration
+## Changing browser files
 
-`config.js` contains only the project URL and the **publishable** browser key. It must never contain the service-role key.
+- Edit the source in `web/`. The build regenerates `dist-web/`.
+- If you change modules bundled into teacher pages, run `npm run build:teacher`. For the browser SDK, use `npm run build:browser-sdk`.
+- Run `npm run build:web-assets` to update the tracked manifest and add new assets. Keep previous files in `web-build/` so existing tabs can still load them.
+- Run `npm run check:teacher-bundle`, `npm run check:web-assets` and `node scripts/check-browser-qa-triggers.mjs`. The archive check compares against the parent commit, so a shallow checkout needs at least two commits. See `AGENTS.md` for the complete pre-release checks.
 
-## Content status
+## Learning sessions
 
-Current Chapter I content is development-only and tagged `provisional_no_sme_review`. It is suitable for engineering tests, not yet for a formal student pilot.
+Use `start-learning-session` and `get-session-item` to fetch work. Send the served item identity and the learner's response to `submit-answer` or `submit-mastery-answer`. The server handles grading. See the authentication and workflow section of `docs/api-contract.md` for request fields and session rules.

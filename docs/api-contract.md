@@ -1,5 +1,12 @@
 # Learning API contract
 
+Start with [authentication and the learning session](#authentication-and-workflow). The [status register](project-status.md) records which changes have reached production.
+
+- **Learners** — [Hints](#hint-requests) · [Answers](#answer-request) · [Success responses](#success-responses) · [Duplicates and failures](#duplicates-and-failures) · [Legacy clients](#legacy-endpoint-compatibility)
+- **Staff** — [Teacher dashboard](#teacher-dashboard-progressive-reads--165b7) · [Assignments](#assignment-activity--deployed-and-source-verified-25-november-2026) · [Content review](#content-reviewer-dashboard-reads) · [School creation](#direct-school-creation--bf-17-deployed-14-november-2026)
+
+## Dated updates
+
 <!-- auth-locks-20261213 -->
 **13 December 2026 UTC — [Sprint 18 sign-in locking fix](sprint-18-auth-locks-20261213.md).** The proposed database fix separates routine sign-in and refresh writes from unrelated dashboard operations. Real curriculum conflicts still return the existing busy error. No endpoint, authorization or response contract changes. Production still uses the original locking behaviour.
 
@@ -11,6 +18,9 @@
 
 <!-- sprint-18-production-20261212 -->
 **12 December 2026 UTC — [Sprint 18 is live](sprint-18-production-20261212.md).** The authenticated curriculum and history endpoints are deployed. Readback verified the database metadata and function bundles, including the four new routes and updated privacy handler. Signed-in production behavior remains untested in this release. Localization and human review remain open. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+<details>
+<summary>Sprint 18 preparation and testing, 7–12 December 2026</summary>
 
 *The earlier preparation and deployment holds below are historical.*
 
@@ -149,6 +159,11 @@ Local candidate API: `get-student-history` → service-only `service_student_his
 *Earlier backend checkpoint; disclosure and erasure follow-up is recorded above.*
 **7 December 2026 — Explicit starting-result compatibility implemented and qualified locally; unpublished.** Immutable versioned definitions, separate qualification/explicit MFA acceptance, exact learner/enrollment activation, private audit and revocation preserve original starting sessions/results without retesting or mastery transfer. All nine SQL consumers plus the saved-session gate use exact-context lookup; API responses preserve original provenance. Fifteen real-provider/SQL groups, 25 focused Node groups, generation checks and QA trigger guards pass, including real MFA, guides/writing, two observed lock races, drift and privacy isolation. Raw profile-deletion remains blocked by an existing enrollment FK; no full erasure claim. Mapped browser disclosure, real-content compatibility acceptance and rollout/CI remain open. No push, Actions or production write; production QA paused and human review deferred. [Implementation, evidence and limits](sprint-18-baseline-compatibility-20261207.md).
 
+</details>
+
+<details>
+<summary>Grade 7 subject pilots and integration, 28 November–6 December 2026</summary>
+
 <!-- sprint-16-4-isolated-20261206 -->
 **2026-12-06 — Sprint 16.4 source ledger and isolated four-subject contracts verified.** At application source `66f236f2`, 39 fresh owned-local check groups and independent SQL verify four shared synthetic programmes across two schools, 26 learning sessions, 50 unique answers and eight submitted/reviewed tasks. Older work, exact provenance, reciprocal tenant/subject boundaries and owned cleanup pass. Existing real-unit evidence is reused by source/hash scope; private accepted banks are not replayed. Algebra/Armenian Review/Mastery qualification, specialist dispositions, final production/browser acceptance and 16.5C owner usability remain open; Sprint 16.4 is not closed. No application, production or settings change. Production QA not run (paused by owner); affected production QA: none. [Ledger, checks and limits](sprint-16-4-isolated-integration-20261206.md).
 
@@ -225,6 +240,11 @@ Local candidate API: `get-student-history` → service-only `service_student_his
 
 **28 November 2026 — English 7 Units 4–5 non-audio delivery is live.** Existing authorized course/context, session, guide and writing APIs now expose two additional pilot releases, each with an 18-question reading/language Diagnostic and Practice. Each unit also has a separately teacher-assigned writing task. Mastery/Review remain unconfigured and audio remains absent. No route, payload, shared scoring threshold, Auth policy or Edge bundle changed. [Activation and verification](english-7-units-04-05-nonaudio-publication-20261127.md).
 
+</details>
+
+<details>
+<summary>Classroom and assignment workflows, 21–23 November 2026</summary>
+
 **23 November 2026 — Joined Mastery/review implementation under review; not released.** [PR542](https://github.com/johnvanesyan-arch/HaiEdu/pull/542) contains the continuous v12 acceptance sequence and a reproduced browser correction: course/assessment and Home now prioritize required review over ready skills before offering a Mastery start. Existing backend enforcement, scoring and learning-model rules remain unchanged. Local failing-before/passing-after controls qualify the correction within their isolated scope; exact reviewed-head CI, connected SQL/cleanup and later release evidence are recorded in PR542. New browser build `b6a4437156ecc1419834fd85549ad95540bb8598f4d4f197af7eaf9df910f006` contains the correction. Ten production QA suites are affected; production QA not run (paused by owner). Owner release approval and usability acceptance are not given. PR541 remains open/unapproved. [Scope, local evidence and pinned sources](class-mastery-review-20261123.md).
 
 **23 November 2026 — Learning after joining: reviewed-source qualification checkpoint.** [PR541](https://github.com/johnvanesyan-arch/HaiEdu/pull/541) adds test-only isolated profile v11 linking fresh class/code entry to native diagnostic/practice, logout/resume, saved history/readiness and teacher class-scoped progress in two synthetic schools/subjects. It also checks a second same-release enrollment: shared learner/release mastery, separate class session history. Qualified reviewed H4 `e964abc6b90a12991211aaba3bddb9db3a38edbe` follows the recorded isolated-registry, transport and synthetic-privacy-control failures. [CI 45167750582](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45167750582) passes all five required jobs; [CodeQL 45167741884](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/45167741884) passes all three analyses. No transport cause or application fix is claimed. All 1,928 code checks and 891 native browser checks pass, with zero failures/skips/cancellations. Both-school connected v11, explicit independent SQL validation and owned cleanup pass; retained v10 passes separately. Application build `74964beb` and existing APIs/scoring/content/model rules remain unchanged. [Scope, pinned sources and evidence](class-learning-progress-20261123.md). Production QA not run (paused by owner); this test-only change affects no production QA suite. Wider journey and owner usability remain open.
@@ -256,6 +276,11 @@ Local candidate API: `get-student-history` → service-only `service_student_his
 **Historical implementation checkpoint — 21 November 2026: Local browser candidate:** Review/Assign/My tasks/Sent orchestration reuses the existing teacher dashboard, course-writing, custom-task and resource services. No endpoint, schema or authorization contract changes. Service context remains the exact `assignmentId`, `curriculumReleaseId`, `unitId`; the UI also retains `classId`. Three Sent lists retain independent paging, own-task submission counts mean distinct learners, and course `changes_requested` is translated to custom-task `returned` only at the route boundary. [Candidate behavior and limits](teacher-review-assignment-workspace-20261121.md). Not yet released.
 
 **Previous navigation/Home reporting registration — 21 November 2026:** corrected navigation/Home build `fdbdc70fd0fbb25c9257412879255f144208879cb41b80b93cfb15568a2ca217` was specifically approved, registered and read back active through **21 December 2026, 20:25:09 Asia/Yerevan**. The existing enabled maintenance reminder is confirmed for **12 December, 20:25:09**. PR526 merged as `f73abe5e`; merged-source CI passes, and separate static receipts verify the intended commit and all current pages/assets on all three public addresses. Registration itself does not establish delivery or a fresh signed-in production capture. Older build registrations and reporting settings remain unchanged. [Corrected-build registration receipt](evidence/teacher-navigation-focus-registration-receipt-20261121.json).
+
+</details>
+
+<details>
+<summary>Reporting, staging and account controls, 12–17 November 2026</summary>
 
 **2026-11-17 — BF-22 signed-in failure reporting activated; renewal reminder set.** Owner-approved [PR517](https://github.com/johnvanesyan-arch/HaiEdu/pull/517) merged at `bc9487fdfcbd3bf2bbf25af846918321fea7651c`, preserving the reviewed tree. All five required PR/main checks and security analyses pass. The enabled build is registered through 17 December at 15:00 Asia/Yerevan; the maintenance reminder is set for 8 December at 15:00. Full static verification covers all 29 pages and 128 current assets, with twelve additional identity/manifest/file/header checks across all three public addresses. The live private summary connection and enabled jobs pass; the owner received the labelled synthetic test notification. Fresh signed-in production capture and wider BF-22 coverage remain open. Production QA not run (paused by owner). [Activation evidence and renewal receipt](qa/client-failure-activation-20261117.md).
 
@@ -336,6 +361,11 @@ Both functions depend on their corresponding shared helpers and the mirrored fix
 
 **2026-11-12 — BF-15 student-invitation delivery deployed and source verified.** Owner-approved [PR472](https://github.com/johnvanesyan-arch/HaiEdu/pull/472), source `4f3ff0d19596f2de2304d03d88f321f2c83ddba2`, deploys `provision-student-account` v5 with JWT verification retained. Its entrypoint and unchanged shared Auth helper read back byte-exact. Server-owned delivery preserves verified actor/session, teacher, assignment and recipient authorization, public request/response shape, recipient-creation restrictions, partial outcomes and quota handling. No schema or authorization boundary changes. Isolated service/browser fixtures verify compatibility; no fresh signed-in production invitation or live email delivery is claimed. CAPTCHA remains disabled. [Release scope and evidence](qa/auth-onboarding-release-20261112.md).
 
+</details>
+
+<details>
+<summary>Answers, progress and teacher tasks, late October and early November 2026</summary>
+
 **2026-11-05 Asia/Dubai — Live answer recovery and zero-answer Auth/isolation followup verified.** Both committed first/final reply-loss UI retries restore their original attempts/frozen results; completed-final replay and conflict/foreign denial pass. Independent SQL confirms one retained synthetic20-answer diagnostic,20 unique attempts/20 valid receipts and no duplicate grading. Original run41906362478 remains failed103/104 at its strict403 expectation after actual401; its original final isolation/page-error assertions were not reached. PR405/main `e63fc74350e21f9b23f8039d4441fbe4cb416c3b` corrects only the QA predicate and passes all-five PR/main jobs (1,715 unit/integration;420 native). Separate followup41911100007 passes19/19 plus54 before/54 after isolation: the valid no-answer probe returns400, then exactly401 unauthorized with only an error field after own local signout. It records no new answers/sessions; all five writer learning fingerprints and the other learner’s session/attempt fingerprints remain unchanged, and all six own main Auth sessions close204. Runtime/schema/grading are unchanged; seven app assets were verified and both live captures inspected. All12 BF-05 background suites separately pass1,933+810. [Execution and exact limits](evidence/live-answer-recovery-20261105.json) · [Procedure and owner review](qa/live-answer-recovery-20261104.md). Owner usability and independent gates remain open; BF-02 stays deferred.
 
 **2026-11-04 Asia/Dubai — BF-04 is live; all thirteen production QA suites completed.** PR401/main `c86564d428e1f6a694c42373dc896dc463e91398` passed all five PR/main gates (1,698 unit/integration,414 native,14 PostgreSQL17 recovery scenarios), the single additive migration,145 preserved application-table fingerprints, nine Edge consumers/82 returned files and seven public assets. Fresh guarded production QA passes2,024 main assertions and864 isolation controls on that exact source. The original Chapter IV source-wait timeout remains; attempt2 passed. No fresh live lost-response learner write is claimed. [Complete read/action/delivery QA](evidence/answer-recovery-qa-20261104.json) · [Rollout](qa/answer-response-recovery-20261104.md). The recovery fix remains in the current BF-05 release below. Main ruleset26520838 is active; BF-02 restoration is owner-deferred/unverified. Independent human review, B.12.3/B.12, EnglishC47 and full S2 remain open.
@@ -383,6 +413,8 @@ Both functions depend on their corresponding shared helpers and the mirrored fix
 **Learner custom-task contracts — deployed/source-verified; hosted acceptance pending.** `manage-teacher-task-student-work` (`teacher-task-student-work-v1`) supports bounded inbox, exact recipient-context open, CAS/idempotent private save and explicit nonce-idempotent submit. Open/inbox never create learner work. Submit pins the saved content, creates an immutable submission/audit receipt and locks editing; it does not change curriculum/mastery evidence. Source and required response remain independent. `manage-teacher-task-student-files` (`teacher-task-student-files-v1`) reserves and verifies immutable private PDF/DOCX response objects, authorizes exact frozen task-PDF and own response downloads, checks actual bounded document contents/CRC/hash and reconciles lost upload replies without upsert. No client storage paths or asserted learner identity are accepted. Teacher formats and ready-file ownership are enforced in SQL. All reads/mutations reauthorize the live recipient context; teacher access to private student drafts is denied. The canonical student/review/privacy migrations and all affected runtimes are installed and source-verified; positive hosted submission/review/erasure are not manufactured for acceptance. Guarded delivery acceptance remains pending. [Student migration](../supabase/migrations/20261030203408_teacher_task_student_work.sql).
 
 **Custom task delivery — deployed/source-verified; hosted acceptance pending.** `teacher-task-delivery-v1` is a teacher-only preview/assign/get/list service over immutable custom definitions, separate delivery and recipient rows and one sent audit event per confirmed request. A complete definition must match the exact saved draft revision; recipient intent pins a current authorized roster fingerprint. Replay returns the existing receipt before checking later draft changes. Student access, cancellation, review and privacy/retention/erasure are installed in separate canonical migrations/runtimes. Private source files remain owner/context bound. Guarded hosted delivery acceptance remains pending. [Delivery migration](../supabase/migrations/20261030203407_teacher_task_delivery.sql) · [Contract](teacher-assignment-authoring-contract.md).
+
+</details>
 
 ## B.12.3.2 teacher-task authoring — deployed/source-verified; hosted acceptance pending
 
