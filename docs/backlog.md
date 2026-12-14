@@ -1,7 +1,10 @@
 # Product backlog
 
+<!-- platform-priority-20261214 -->
+**14 December 2026 UTC — Content expansion postponed by the owner.** Sprints 20, 21 and 22 are on hold. Keep the Physics 8–12 source map for later. The [recommended next platform work](sprint-roadmap.md#platform-work-while-expansion-is-paused) starts with Sprint 23 learner history, then Sprint 24 analytics and Sprint 24.5 teacher actions. Keep existing Grade 7 acceptance and rollout work separate.
+
 <!-- sprint-20-physics-scope-20261214 -->
-**14 December 2026 UTC — [Sprint 20 Physics scope and working estimate](sprint-20-physics-scope-20261214.md).** The local source map covers 40 themes and 299 programme outcomes across Grades 8–12. Grade 8 kinematics is the first authoring and timing checkpoint. Skill reconciliation, materials, assessments, QA and release remain open.
+**14 December 2026 UTC — [Sprint 20 Physics scope and working estimate](sprint-20-physics-scope-20261214.md).** The local source map covers 40 themes and 299 programme outcomes across Grades 8–12. When expansion resumes, Grade 8 kinematics is the first authoring and timing checkpoint. Skill reconciliation, materials, assessments, QA and release remain open.
 
 <!-- sprint-19-institutional-beta-20261214 -->
 **14 December 2026 UTC — [Sprint 19 institutional beta rehearsal, local only](sprint-19-institutional-beta-20261214.md).** Before recruiting a school, complete the institution and privacy review, verify inventory and erasure for the new records, agree on support coverage, rehearse the operator steps with a trusted register and confirm the upstream pilot gates. After separate authorization, verify provider delivery, sign-in, performance, restoration, deployment and owner acceptance. No live cohort has been admitted.

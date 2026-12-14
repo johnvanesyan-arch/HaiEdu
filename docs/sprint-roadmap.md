@@ -1,7 +1,10 @@
 # Armenian Curriculum Mastery Platform — Sprint Roadmap
 
+<!-- platform-priority-20261214 -->
+**14 December 2026 UTC — Content expansion postponed by the owner.** Sprints 20, 21 and 22 are on hold. Keep the Physics 8–12 source map for later. The [platform work list](#platform-work-while-expansion-is-paused) separates remaining features from earlier acceptance and rollout work.
+
 <!-- sprint-20-physics-scope-20261214 -->
-**14 December 2026 UTC — [Sprint 20 Physics scope and working estimate](sprint-20-physics-scope-20261214.md).** The local source map covers 40 themes and 299 programme outcomes across Grades 8–12. Grade 8 kinematics is the first authoring and timing checkpoint. Skill reconciliation, materials, assessments, QA and release remain open.
+**14 December 2026 UTC — [Sprint 20 Physics scope and working estimate](sprint-20-physics-scope-20261214.md).** The local source map covers 40 themes and 299 programme outcomes across Grades 8–12. When expansion resumes, Grade 8 kinematics is the first authoring and timing checkpoint. Skill reconciliation, materials, assessments, QA and release remain open.
 
 <!-- sprint-19-institutional-beta-20261214 -->
 **14 December 2026 UTC — [Sprint 19 institutional beta rehearsal, local only](sprint-19-institutional-beta-20261214.md).** Two-school onboarding, an unmanaged control, late enrollment, explicit release review, support and recovery checks have local evidence. The school pilot and stable hosted release gates still apply.
@@ -894,9 +897,9 @@ Routing guidance before Sprint 11 technical handoff, preserved for history. That
 | 18 | Production Hardening & Curriculum-Change Operations | ⏳ | Address scale, performance, security, observability, incident response, backup/restore, data-integrity checks, controlled rollout, safe curriculum-version migration/rollback and centralized Armenian localization architecture. |
 | 18.5 | Academic-Year Lifecycle, Rollover & Continuity | ⏳ | Approved design; implementation and acceptance pending. Headmaster approves progression and activates the year, then teachers create subject classrooms with fixed selectors; preserve account identity, eligibility checks and read-only history. Documentation reconciliation is complete. |
 | 19 | Public / Institutional Beta | 🟡 | Local rehearsal passed. External adoption remains closed. Controlled external beta with repeatable school onboarding, support/escalation, tenant-isolated administration, controlled enrollment and explicit curriculum-release identity. |
-| 20 | Physics Grade Expansion — Physics 8–12 | 🟡 | Source map prepared. Expand Physics vertically by mapping each grade to its applicable current programme rather than copying Physics 7 upward. |
-| 21 | Post-MVP Subject / Grade Expansion | ⏳ | Onboard the next priority subject/grade combination using the four-subject Grade 7 evidence model and verify repeatability beyond the MVP bundle. |
-| 22 | Multi-Subject Expansion Across Grades | ⏳ | Apply a repeatable standards-driven subject-onboarding pipeline across multiple subjects and valid grade combinations. |
+| 20 | Physics Grade Expansion — Physics 8–12 | Postponed | Source map prepared. Expand Physics vertically by mapping each grade to its applicable current programme rather than copying Physics 7 upward. |
+| 21 | Post-MVP Subject / Grade Expansion | Postponed | Onboard the next priority subject/grade combination using the four-subject Grade 7 evidence model and verify repeatability beyond the MVP bundle. |
+| 22 | Multi-Subject Expansion Across Grades | Postponed | Apply a repeatable standards-driven subject-onboarding pipeline across multiple subjects and valid grade combinations. |
 | 23 | Cross-Grade / Cross-Subject Learner Profile | ⏳ | Build longitudinal, curriculum-version-aware learner state that survives grade/school changes and can support cross-grade/cross-subject prerequisites. |
 | 24 | Advanced Teacher, School & Curriculum Analytics | ⏳ | Add evidence-confidence-aware instructional, cohort, school, curriculum-implementation, growth, engagement, question-quality and explainable analytics. |
 | 24.5 | Teacher Assessment, Intervention & Remediation Workflows | ⏳ | Turn trusted analytics into teacher-controlled assessments, interventions, reassessment/retention queues, notifications and targeted remediation/homework. |
@@ -2368,6 +2371,22 @@ Controlled external institutions may begin adoption only after:
 - repeatable school onboarding/configuration;
 - structured support and issue-escalation workflow.
 
+## Platform work while expansion is paused
+
+The owner postponed Sprints 20–22 on 14 December 2026. Retain the [Physics programme map](sprint-20-physics-scope-20261214.md). Grade 8 kinematics is the point to resume when expansion returns. Existing Grade 7 work remains in scope.
+
+| Sprint | Remaining platform capability | Dependency |
+| --- | --- | --- |
+| 23 | Follow the learner across years, subjects, grades and permitted school transfers. Preserve the evidence and curriculum version for each result. | Build on [Sprint 18.5 history](sprint-18-5-continuity-closeout-20261214.md). Use fictional records to exercise missing grade combinations locally. |
+| 24 | Explain growth, gaps, coverage and confidence to teachers and schools. | Use the learner history. Show insufficient evidence when appropriate. Validate conclusions with enough real observations before relying on them. |
+| 24.5 | Let teachers build assessments, assign targeted practice, track interventions and schedule reassessment. | Teachers control decisions and can inspect the evidence behind a suggestion. |
+| 25 | Add AI assistance for feedback, explanations and teacher summaries. | Preserve the existing authority for grading, access, mastery and progress. |
+| 26 | Prepare for regional administration, larger deployments, recovery, governance and support. | Verify capacity and operating procedures in the intended environment. |
+
+**Recommended sequence.** Start with Sprint 23, then 24 and 24.5. Those three connect student history to a teacher decision and a follow-up result. AI and national-scale operations remain later roadmap work. This sequence does not authorize a deployment.
+
+**Earlier work still open.** The [four-subject rehearsal](sprint-16-4-isolated-integration-20261206.md) passed isolated checks. Complete 16.4 and 16.5C with the actual Grade 7 workflows, including Algebra and Armenian Review and Mastery qualification, browser checks and usability acceptance before the formal Sprint 17 school pilot. Verify hosted sign-in, performance and recovery under Sprint 18. Verify the hosted year lifecycle and provider operations under 18.5. The [Sprint 19 rehearsal](sprint-19-institutional-beta-20261214.md) leaves institutional privacy, support and live adoption open. The production QA pause remains in effect.
+
 ## Sprint 20 — Physics Grade Expansion — Physics 8–12
 
 For each grade:
@@ -2637,6 +2656,8 @@ Reviewed and implemented student dashboard design with browser/release acceptanc
 → controlled external adoption.
 
 ### Milestone H — Multi-grade Physics
+
+**Postponed.** The [revised sequence](#platform-work-while-expansion-is-paused) also pauses Sprints 21 and 22, while keeping Sprint 23 in scope.
 
 **Sprint 20**
 
