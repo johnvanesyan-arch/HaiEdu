@@ -582,7 +582,20 @@ async function loadTeacherSubjects(schoolId) {
   return true;
 }
 
+// The legacy management form stays available only on schools without the
+// controlled-year capability. Retire the old view before requesting another.
+let yearLoadVersion=0, disposeYear, controlledYear=false;
+function releaseYear(){
+  yearLoadVersion++;
+  disposeYear?.();
+  disposeYear=null;
+}
 async function loadYears() {
+  releaseYear();
+  const version=yearLoadVersion;
+  controlledYear=true;
+  const panel=$('yearPanel');
+  panel.classList.add('year-controlled');
   const schoolId = $("yearSchool").value;
   const list = $("yearList");
   list.replaceChildren();
@@ -590,12 +603,31 @@ async function loadYears() {
   const { data, error } = await invokeRateAware(supabase,"manage-school-academic-year", {
     body: { action: "list", schoolId },
   });
+  if(version!==yearLoadVersion||$('yearSchool').value!==schoolId)return;
   if (error || !Array.isArray(data?.years)) {
     message("yearMessage", (rateLimitMessage(error) ?? (uiText("admin.school_admin.loadYears",undefined,adminTextHy))), true);
     return;
   }
   dashboardState.years.set(schoolId, data.years);
   renderOverview();
+  controlledYear=Boolean(data.yearAccess);
+  panel.classList.toggle('year-controlled',controlledYear);
+  if(controlledYear){
+    const current=()=>version===yearLoadVersion&&$('yearSchool').value===schoolId;
+    try{
+      if(data.yearAccess.actorId!==id||data.yearAccess.schoolId!==schoolId)throw Error('year_unavailable');
+      const {attachYearWorkspace}=await import('./year-workspace.mjs');
+      if(current())disposeYear=attachYearWorkspace({
+        root:$('schoolYearWorkspace'),client:supabase,access:data.yearAccess,role:'school_admin',isCurrent:current,
+        onChange:context=>{
+          dashboardState.years.set(schoolId,[{id:context.yearId,label:context.label,status:'active'}]);
+          renderOverview();
+          if($('overviewSchool').value===schoolId)void loadSchoolAnalytics({resetFilters:true});
+        }
+      });
+    }catch{if(current())message('yearMessage',uiText('admin.school_admin.loadYears',undefined,adminTextHy),true);}
+    return;
+  }
   if (!data.years.length) {
     const empty = document.createElement("p");
     empty.className = "subtle";
@@ -698,6 +730,7 @@ $("analyticsUnitFilter").addEventListener("change", () => loadSchoolAnalytics())
 $("yearSchool").addEventListener("change", () => { message("yearMessage", ""); loadYears(); });
 $("yearForm").addEventListener("submit", async (event) => {
   event.preventDefault();
+  if(controlledYear)return;
   const button = event.currentTarget.querySelector("button[type=submit]");
   setButtonBusy(button, true, uiText("admin.school_admin.page.2",undefined,adminTextHy));
   message("yearMessage", "");
@@ -742,8 +775,10 @@ $("teacherSchool").addEventListener("change", async (event) => {
   const loaded = await loadTeacherSubjects(event.currentTarget.value);
   if (!loaded) message("teacherMessage", uiText("admin.school_admin.page",undefined,adminTextHy), true);
 });
-supabase.auth.onAuthStateChange((event) => {
-  if(event === "SIGNED_OUT") { ++analyticsLoadVersion; ++teacherRosterLoadVersion; $("analyticsEvidenceGroups").replaceChildren(); for(const id of ["overviewPanel","teachersPanel","yearPanel","teacherPanel","pendingPanel"]) $(id).classList.add("hidden"); }
+let schoolActor=null;
+supabase.auth.onAuthStateChange((event,session) => {
+  if(event === "SIGNED_OUT" || (schoolActor && session?.user?.id && session.user.id!==schoolActor)) {
+    releaseYear(); ++analyticsLoadVersion; ++teacherRosterLoadVersion; $("analyticsEvidenceGroups").replaceChildren(); for(const id of ["overviewPanel","teachersPanel","yearPanel","teacherPanel","pendingPanel"]) $(id).classList.add("hidden"); }
 });
 $("signOutBtn").addEventListener("click", async () => {
   await signOutAccount(supabase, { redirect: "./account-access" });
@@ -751,6 +786,7 @@ $("signOutBtn").addEventListener("click", async () => {
 
 const { data: sessionData } = await supabase.auth.getSession();
 const id = sessionData.session?.user?.id;
+schoolActor=id;
 const { data: profile } = id ? await supabase.from("profiles")
   .select("role,account_status").eq("id", id).maybeSingle() : { data: null };
 $("loading").classList.add("hidden");

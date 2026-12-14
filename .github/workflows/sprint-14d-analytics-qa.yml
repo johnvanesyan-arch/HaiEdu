@@ -5,6 +5,13 @@ on:
   push:
     branches: [main]
     paths:
+      - 'web/year-admin-copy.hy.mjs'
+      - 'web/year-admin.mjs'
+      - 'web/year-claims-copy.hy.mjs'
+      - 'web/year-claims.mjs'
+      - 'web/year-workspace-copy.hy.mjs'
+      - 'web/year-workspace.css'
+      - 'web/year-workspace.mjs'
       - 'web/service-feedback-copy.hy.mjs'
       - 'web/terminology.hy.mjs'
       - 'web/learning-copy.hy.mjs'

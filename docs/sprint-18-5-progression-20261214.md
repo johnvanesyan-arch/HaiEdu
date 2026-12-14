@@ -2,6 +2,8 @@
 
 14 December 2026 UTC · Isolated candidate on top of [Sprint 18 localization](sprint-18-localization-20261214.md) at `fc90850`
 
+**Follow-up on 14 December 2026.** The [role screens](sprint-18-5-role-screens-20261214.md) add a seventh installable SQL file after step 5 and a fifteenth adapter action. The evidence below describes the earlier six-file rehearsal.
+
 ## What changed
 
 The legacy setup path opens an active year immediately. Subject rosters alone cannot establish a school's permanent student placements. The [approved policy](academic-year-rollover-localization-policy.md) requires the school to stage and approve placements before activation. Teachers then create the subject classrooms. This candidate models those steps in a disposable database. No existing school was switched to it.
@@ -58,7 +60,7 @@ python3 tests/year-enrollment-concurrency.py
 
 ## Design and remaining release work
 
-The current role pages were checked locally with synthetic data at phone and desktop widths and enlarged text. Approval is pending for these proposed changes.
+The current role pages were checked locally with synthetic data at phone and desktop widths and enlarged text. John subsequently approved all three changes for local implementation.
 
 1. School administrators get setup and progression review, unresolved decisions and a separate classroom conflict list.
 2. Teachers get subject, grade and A–E selectors for the current year and a previous-classes view.

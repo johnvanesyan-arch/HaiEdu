@@ -6,11 +6,13 @@ import {withYearPostgres} from './fixtures/year-races.mjs';
 import {classroomSQL} from './fixtures/year-classrooms-db.mjs';
 const candidate=name=>readFileSync('supabase/releases/sprint-18-5/'+name+'.sql','utf8');
 await withYearPostgres(async({sql,uuid})=>{
-  const schema=fixtureSQL+candidate('02-progression')+candidate('02-setup')+classroomSQL+candidate('04-enrollment')+candidate('05-year-context');
+  const schema=fixtureSQL+candidate('02-progression')+candidate('02-setup')+classroomSQL+candidate('04-enrollment')+candidate('05-year-context')+candidate('06-workspace');
   sql(schema);
   const admin=[11,111,1].map(uuid).join(',');
   const call=(fn,args)=>JSON.parse(sql('set role service_role;select public.service_'+fn+'_185('+args+');'));
   const ctx=(actor,year)=>call('year_context',[actor,actor+100,1].map(uuid).join(',')+','+(year?uuid(year):'null'));
+  const workspace=actor=>call('year_workspace',[actor,actor+100,1].map(uuid).join(','));
+  for (const actor of [11,13,16]) assert.deepEqual(workspace(actor).context,ctx(actor));
   const out=ctx(16);assert.equal(out.yearId,id(31));assert.equal(out.summary.grade,7);
   const p=call('preview_progression',admin+','+uuid(32)+",'[]'");
   const plan=admin+",'"+p.planId+"'", signature=plan+",'"+p.revision+"'";
@@ -22,6 +24,8 @@ await withYearPostgres(async({sql,uuid})=>{
   assert.equal(ctx(16).summary.grade,7);
   const activation=call('activate_progression',signature);
   assert.deepEqual(call('activate_progression',signature),activation);
+  for (const actor of [11,13,16]) assert.deepEqual(workspace(actor).context,ctx(actor));
+  assert.equal(workspace(11).activePlan,null);
   assert.equal(ctx(16).summary.grade,8);
   assert.equal(ctx(16).yearId,id(32));
   assert.equal(ctx(16,31).summary.grade,7);
@@ -30,5 +34,5 @@ await withYearPostgres(async({sql,uuid})=>{
   assert.equal(sql("select count(*) from public.institutional_class_enrollments"),'0');
   assert.equal(sql("select count(*) from public.profiles"),'9');
   assert.equal(sql("select count(*) from private.progression_audit where event='activate'"),'1');
-  console.log('PASS isolated PostgreSQL 17.6 commit, replay, current and archived role reads with all six candidates');
+  console.log('PASS isolated PostgreSQL 17.6 commit, replay, current and archived role reads with all seven service candidates');
 });

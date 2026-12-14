@@ -1,3 +1,6 @@
+import {yearWorkspaceTextHy} from './year-workspace-copy.hy.mjs';
+import {yearClaimsTextHy} from './year-claims-copy.hy.mjs';
+import {yearAdminTextHy} from './year-admin-copy.hy.mjs';
 import {teacherHomeTextHy} from './teacher-home-copy.hy.mjs';
 import {teacherReviewTextHy} from './teacher-review-copy.hy.mjs';
 import {teacherTasksTextHy} from './teacher-tasks-copy.hy.mjs';
@@ -22,6 +25,9 @@ import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
 // scoped catalogue directly; feature copy stays outside common chrome imports.
 // No DOM, Auth, locale switching or provider side effects.
 export const scopedHyCatalogues=Object.freeze({
+  'web/year-workspace-copy.hy.mjs':Object.freeze({exportName:'yearWorkspaceTextHy',text:yearWorkspaceTextHy}),
+  'web/year-claims-copy.hy.mjs':Object.freeze({exportName:'yearClaimsTextHy',text:yearClaimsTextHy}),
+  'web/year-admin-copy.hy.mjs':Object.freeze({exportName:'yearAdminTextHy',text:yearAdminTextHy}),
   'web/learning-copy.hy.mjs':Object.freeze({exportName:'learningTextHy',text:learningTextHy}),
   'web/learning-pages-copy.hy.mjs':Object.freeze({exportName:'learningPagesTextHy',text:learningPagesTextHy}),
   'web/admin-copy.hy.mjs':Object.freeze({exportName:'adminTextHy',text:adminTextHy}),

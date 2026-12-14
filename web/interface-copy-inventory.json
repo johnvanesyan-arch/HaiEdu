@@ -8681,7 +8681,7 @@
         {
           "key": "home.coursesUnavailableBody",
           "parameters": [],
-          "count": 1
+          "count": 2
         },
         {
           "key": "home.coursesUnavailableTitle",
@@ -8908,6 +8908,1190 @@
         }
       ],
       "legacyIdentities": []
+    },
+    "web/year-workspace.mjs": {
+      "references": [
+        {
+          "key": "schoolYear.again",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "schoolYear.ambiguous",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.archive",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.back",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.changed",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.choose",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.classes",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 3
+        },
+        {
+          "key": "schoolYear.conflict",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.created",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.current",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.denied",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.details",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.empty",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.emptyHistory",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.ended",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.exists",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.failed",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.find",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.grade",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.group",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.history",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "schoolYear.inactive",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.interrupted",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.invalid",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.loading",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "schoolYear.mine",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.missing",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.name",
+          "parameters": [
+            "grade",
+            "group",
+            "subject"
+          ],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.new",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "schoolYear.noClasses",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.noMatch",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.noOlderSubjects",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.noOptions",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.noSubjects",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.overlap",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.pending",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.placement",
+          "parameters": [
+            "grade",
+            "group"
+          ],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.preview",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.readOnly",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "schoolYear.ready",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.review",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.rollover",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.saving",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.select",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.subject",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.subjects",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.teacher",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.unpublished",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.waiting",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.waitingHelp",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
+    "web/year-claims.mjs": {
+      "references": [
+        {
+          "key": "yearClaims.after",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.back",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.before",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.choice",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.choose",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.codes",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.confirm",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.correct",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.correction",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.created",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.decided",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.edit",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.emptyHistory",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.enrollments",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.group",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.handover",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.history",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.intro",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.invitations",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.keep",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.list",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.loading",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.more",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.noMatch",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.none",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.occupied",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.open",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.opened",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.others",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.preview",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.previewTitle",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.previousTeacher",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.reason",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.reasonHint",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.recheck",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.reference",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.related",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.requester",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.resolved",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.retain",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.retry",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.saved",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.saving",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.search",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.searchHint",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.status",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.subject",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.superseded",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.title",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.transfer",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.transferEffect",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.unavailable",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.unchanged",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.view",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearClaims.year",
+          "parameters": [],
+          "catalogue": "web/year-claims-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
+    "web/year-admin.mjs": {
+      "references": [
+        {
+          "key": "yearAdmin.activate",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.activated",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.activationCheck",
+          "parameters": [
+            "source",
+            "target"
+          ],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.addClass",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.all",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.bulk",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.bulkApply",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.cancelHint",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.choose",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.claims",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.classHint",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.classPair",
+          "parameters": [
+            "source",
+            "target"
+          ],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.classSaved",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.classTitle",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.confirm",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.confirmed",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.count",
+          "parameters": [
+            "count",
+            "label"
+          ],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.create",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.created",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.deliveryHint",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "yearAdmin.destination",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.done",
+          "parameters": [
+            "processed",
+            "total"
+          ],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.editHint",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.emptyClasses",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "yearAdmin.emptySearch",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.endsOn",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.error",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.grade",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "yearAdmin.graduate",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.group",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.inspect",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.label",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.leave",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.letter",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.missing",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.needYear",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.next",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.noName",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.noRoster",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.noSource",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.noSubjects",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.none",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.pending",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.pendingWarning",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.preserve",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.preserved",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.prev",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.preview",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.progress",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 3
+        },
+        {
+          "key": "yearAdmin.promote",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.range",
+          "parameters": [
+            "first",
+            "last",
+            "total"
+          ],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.ready",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.refresh",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.repeat",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.retry",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "yearAdmin.review",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.revise",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.search",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.selectStudent",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.setup",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.snapshot",
+          "parameters": [
+            "count",
+            "revision",
+            "source",
+            "target"
+          ],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.source",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.stage",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.stageHint",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.stageTitle",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.staged",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.stale",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 6
+        },
+        {
+          "key": "yearAdmin.startsOn",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.status",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "yearAdmin.student",
+          "parameters": [
+            "group",
+            "name",
+            "number"
+          ],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.subjectList",
+          "parameters": [
+            "subjects"
+          ],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.subjects",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.transfer",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.unavailable",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.unfinished",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.waiting",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.withdraw",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.withdrawCheck",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.withdrawn",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.year",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.yearHint",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "yearAdmin.yearTitle",
+          "parameters": [],
+          "catalogue": "web/year-admin-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
     },
     "web/learning-player.mjs": {
       "references": [
@@ -13938,7 +15122,7 @@
           "key": "admin.school_admin.loadYears",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "admin.school_admin.loadYears.2",
@@ -23158,7 +24342,7 @@
           "key": "teacherHome.teacher.loadDashboard.045",
           "parameters": [],
           "catalogue": "web/teacher-home-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "teacherHome.teacher.loadDirectory.003",

@@ -1,5 +1,8 @@
 # Project status register
 
+<!-- sprint-18-5-screens-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 role screens, local only](sprint-18-5-role-screens-20261214.md).** John approved the three designs. The Armenian school administrator, teacher and student screens now work with the local database candidate and simulated sign-in. Local checks cover year activation, classroom conflicts, interrupted requests and read-only history. The hosted service, verified data migration, recovery rehearsal, Armenian review and owner usability acceptance remain open. No production release or change to sign-in.
+
 <!-- sprint-18-5-lifecycle-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 academic-year rehearsal, local only](sprint-18-5-progression-20261214.md).** School setup, progression batches, conflict review, subject enrollment and role-specific reads passed isolated tests with synthetic data. The candidate stays outside active migrations. Page design approval, production-scale rehearsal, complete integration and review of legacy mappings remain open. Production QA not run (paused by owner).
 

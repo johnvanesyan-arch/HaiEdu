@@ -197,12 +197,41 @@ function teacherViewUrl(view,clearToday=false) {
   return `${url.pathname}${url.search}`;
 }
 
+let releaseTeacherYear,teacherYearVersion=0;
+function clearTeacherYear(){
+  ++teacherYearVersion;
+  releaseTeacherYear?.();
+  releaseTeacherYear=null;
+}
+async function showTeacherYear(view){
+  clearTeacherYear();
+  const access=dashboard?.yearAccess;
+  const slot={home:'teacherYearHome',create:'teacherYearCreate',archive:'teacherYearArchive'}[view];
+  if(!slot||!dashboard?.institutionalTeacher||!actorId||access?.actorId!==actorId||!access.schoolId)return;
+  const root=$(slot);
+  const version=teacherYearVersion;
+  const current=()=>version===teacherYearVersion&&actorId===access.actorId&&dashboard?.yearAccess===access;
+  try{
+    const {attachYearWorkspace}=await import('./year-workspace.mjs');
+    if(!current())return;
+    releaseTeacherYear=attachYearWorkspace({
+      root,access,role:'teacher',client:supabase,isCurrent:current,
+      initial:view==='archive'?'history':view==='create'?'create':'current',
+      openClass:room=>{
+        if(current())location.assign('./teacher.html?view=class&class='+encodeURIComponent(room.classId));
+      },
+      onChange:()=>{if(current())void loadDashboard();}
+    });
+  }catch{if(current())root.textContent=uiText('teacherHome.teacher.loadDashboard.045',undefined,teacherHomeTextHy);}
+}
+
 function renderTeacherView(view = navigationSelection().view,initialClass=null) {
   const selected = TEACHER_VIEWS.has(view) ? view : "home";
   if(document.body?.dataset)document.body.dataset.teacherView=selected;
   document.querySelectorAll("#dashboardPanel [data-teacher-view]").forEach((section) => {
     section.classList.toggle("hidden", section.dataset.teacherView !== selected);
   });
+  void showTeacherYear(selected);
   const [title, subtitle] = TEACHER_VIEW_META[selected];
   if ($("teacherPageTitle")) $("teacherPageTitle").textContent = title;
   if ($("teacherPageSubtitle")) $("teacherPageSubtitle").textContent = subtitle;
@@ -320,8 +349,8 @@ function renderInstitutionalClassCreator(data, institutional) {
   const hasClasses=(data.directory?.activeCount??data.classes?.filter(klass=>klass.isActive).length??0)>0;
   $("teacherLegacyOnboarding").classList.toggle("hidden", institutional||hasClasses);
   $("createClassCard").classList.toggle("hidden", institutional);
-  $("institutionalTeacherNotice").classList.toggle("hidden", !institutional||hasClasses);
-  $("institutionalCreateCard").classList.toggle("hidden", !institutional);
+  $("institutionalTeacherNotice").classList.toggle("hidden", Boolean(data.yearAccess)||!institutional||hasClasses);
+  $("institutionalCreateCard").classList.toggle("hidden", Boolean(data.yearAccess)||!institutional);
 
   const shortcut = $("createClassShortcut");
   shortcut.classList.remove("hidden");
@@ -330,6 +359,7 @@ function renderInstitutionalClassCreator(data, institutional) {
   $("teacherWelcomeText").textContent = !hasClasses && institutional
     ? uiText('teacherHome.teacher.renderInstitutionalClassCreator.040', undefined, teacherHomeTextHy)
     : !hasClasses ? uiText('teacherHome.teacher.renderInstitutionalClassCreator.041', undefined, teacherHomeTextHy) : "";
+  if(data.yearAccess){ $('teacherWelcomeText').textContent='';return; }
   if (!institutional) return;
   const options = Array.isArray(data.institutionalOptions) ? data.institutionalOptions : [];
   const select = $("institutionalClassOption");
@@ -367,6 +397,7 @@ async function signOut() {
 
 function showDashboardReadFailure(message) {
   assignmentActivity?.dispose();assignmentActivity=null;assignmentActivitySignature=null;
+  clearTeacherYear();
   clearDetail(); dashboard=null;
   $("teacherLoading")?.classList.add("hidden");
   const verified=Boolean(verifiedTeacherActor&&verifiedTeacherActor===actorId);
@@ -1500,6 +1531,7 @@ async function createClass() {
 
 async function createInstitutionalClass(event) {
   event.preventDefault();
+  if(dashboard?.yearAccess)return;
   if (!dashboard?.institutionalTeacher) return;
   const options = Array.isArray(dashboard.institutionalOptions) ? dashboard.institutionalOptions : [];
   const selectedKey = $("institutionalClassOption").value;
@@ -1744,6 +1776,7 @@ supabase.auth.onAuthStateChange((event, session) => {
     dashboardBootstrapPromise=null; actorId=null; verifiedTeacherActor=null;
     disposeWriting(); disposeWriting = () => {};
     closeDrawer();
+    clearTeacherYear();
     dashboard = null;
     $("dashboardPanel").classList.add("hidden");
     $("authPanel").classList.remove("hidden");

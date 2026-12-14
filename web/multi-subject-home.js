@@ -215,12 +215,38 @@ async function loadSelected() {
     }
   }
 }
+let disposeStudentYear, studentYearVersion=0, yearAccess;
+function clearStudentYear(){
+  studentYearVersion++;
+  disposeStudentYear?.();
+  disposeStudentYear=null;
+  yearAccess=null;
+}
+async function showStudentYear(access){
+  clearStudentYear();
+  if(view!=='home'||!access?.actorId||!access.schoolId)return;
+  yearAccess=access;
+  if(actorId!==access.actorId)return;
+  const version=studentYearVersion;
+  const current=()=>version===studentYearVersion&&actorId===access.actorId;
+  const target=document.getElementById('studentYearWorkspace');
+  try{
+    const {attachYearWorkspace}=await import('./year-workspace.mjs');
+    if(!current())return;
+    disposeStudentYear=attachYearWorkspace({
+      root:target,client:supabase,access,role:'student',isCurrent:current,
+      onChange:()=>{if(current())window.dispatchEvent(new CustomEvent('haiedu-refresh-courses'))}
+    });
+  }catch{if(current())target.textContent=uiText('home.coursesUnavailableBody');}
+}
 function updateAccess(detail = {}) {
   if (!ensureRoot()) return;
-  const signature = JSON.stringify([detail.accessStatus ?? '', detail.contexts ?? null]);
+  const signature = JSON.stringify([detail.accessStatus ?? '', detail.contexts ?? null,detail.yearAccess??null]);
   if (signature === accessSignature) return;
   if(customTaskView?.hasUnsaved()){deferredTaskAccess=detail;return;}
   accessSignature = signature; ++epoch; clearAssignments();
+  const controlled=view==='home'&&detail.yearAccess&&Array.isArray(detail.contexts)&&!['loading','unavailable'].includes(detail.accessStatus);
+  void showStudentYear(controlled?detail.yearAccess:null);
   contexts = Array.isArray(detail.contexts) ? detail.contexts : [];
   courses = groupLearningContexts(contexts);
   contexts = courses.flatMap(course => course.units);
@@ -232,6 +258,7 @@ function updateAccess(detail = {}) {
   }
   if (!courses.length) {
     selected = null; requestedCourse = '';
+    if(controlled){root.replaceChildren();return;}
     root.innerHTML = state(uiText('home.emptyCoursesTitle'), uiText('home.emptyCoursesBody')) + `<a class="button-link" href="./join.html">${esc(uiText('home.joinClass'))}</a>`+globalHistorySlot();void mountGlobalHistory();
     return;
   }
@@ -272,6 +299,7 @@ supabase.auth.onAuthStateChange((event, session) => {
   const next = session?.user?.id ?? null;
   if (event === 'INITIAL_SESSION') {
     actorId = next;
+    if(yearAccess&&!disposeStudentYear)void showStudentYear(yearAccess);
     // Course access can arrive before the session event; remember a linked unit, or apply
     // the remembered one, now that the account is known.
     if (view === 'home' && selected && readSelectionSafely()) rememberLearningSelection(actorId, selected);
@@ -281,6 +309,7 @@ supabase.auth.onAuthStateChange((event, session) => {
   }
   if (event === 'SIGNED_OUT') forgetLearningSelection();
   if (next === actorId && event !== 'SIGNED_OUT') return;
+  clearStudentYear();
   actorId = next; deferredTaskAccess=null; ++epoch; ++feedbackTicket; clearAssignments(); accessSignature = null; selected = null; contexts = []; courses = [];
   if (root){root.innerHTML = state(uiText('home.coursesLoadingTitle'), uiText('home.accessLoadingBody'))+globalHistorySlot();void mountGlobalHistory();}
 });

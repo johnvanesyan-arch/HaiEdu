@@ -1,5 +1,8 @@
 # Controlled backend deployment — BF-20
 
+<!-- sprint-18-5-screens-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 role screens, local only](sprint-18-5-role-screens-20261214.md).** Install `06-workspace.sql` after `05-year-context.sql` in the disposable rehearsal. The new function is service-only. Keep school enablement off until the authenticated service, enrollment worker, rate limits, legacy mapping, recovery and acceptance checks are complete. The local simulation must stay outside the deployed web root.
+
 <!-- sprint-18-5-lifecycle-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 academic-year rehearsal, local only](sprint-18-5-progression-20261214.md).** The ordered SQL candidates reside outside the migration chain. Start with the read-only inventory against a disposable copy. School contexts default to disabled. No backfill, production service, worker, migration or recovery action has run.
 

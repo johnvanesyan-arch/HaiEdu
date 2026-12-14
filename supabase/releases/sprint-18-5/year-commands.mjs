@@ -25,6 +25,7 @@ const admin = ['school_admin'];
 // Every argument is explicit, including nullable cursors. An omitted decision
 // or an unrecognized property cannot change the action or grant extra subjects.
 const routes = {
+  workspace: [['school_admin','teacher','student'],'year_workspace',{}],
   context: [['school_admin','teacher','student'],'year_context',{historyYearId:['history_year',nullableId]}],
   setupYear: [admin,'setup_year',{label:['label',text(4,32)],startsOn:['starts',date],endsOn:['ends',date]}],
   setupClass: [admin,'setup_school_class',{yearId:['target',uuid],gradeId:['grade',uuid],

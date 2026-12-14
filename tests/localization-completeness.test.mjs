@@ -14,8 +14,16 @@ test('every authored browser module containing Armenian belongs to the reviewed 
   }
 });
 
+// These four labels format only school data and punctuation. Pin each
+// pattern so a fallback word cannot masquerade as a formatting exception.
+const yearFormats={
+  'schoolYear.name':'{subject} · {grade}{group}',
+  'yearAdmin.classPair':'{source} → {target}',
+  'yearAdmin.student':'{number}. {name} · {group}',
+  'yearAdmin.range':'{first}–{last} / {total}',
+};
 const tables=['teacher-home','teacher-review','teacher-tasks','teacher-preview','content-editor',
-  'content-review','content-guides','dashboard','service-feedback'];
+  'content-review','content-guides','dashboard','service-feedback','year-admin','year-claims','year-workspace'];
 for(const name of tables)test(name+' has only used Armenian patterns and no unreviewed literal exceptions',()=>{
   const path='web/'+name+'-copy.hy.mjs', used=new Set();
   const {text}=scopedHyCatalogues[path];
@@ -30,7 +38,8 @@ for(const name of tables)test(name+' has only used Armenian patterns and no unre
   for(const [key,pattern] of Object.entries(text)){
     // Structural delimiters such as a closing attribute quote belong to markup.
     assert.doesNotMatch(pattern,/[<>"&]/,key);
-    assert.match(pattern,/[Ա-ֆ]/u,key);
+    if(Object.hasOwn(yearFormats,key))assert.equal(pattern,yearFormats[key]);
+    else assert.match(pattern,/[Ա-ֆ]/u,key);
     const params=Object.fromEntries(copyParameters(pattern).map(id=>[id,'{name} <Ա> & "']));
     const result=uiText(key,params,text);
     for(const token of Object.values(params))assert.ok(result.includes(token),key);
@@ -55,7 +64,7 @@ test('the remaining browser exceptions are authored topics and measurement stimu
   for(const [key,pattern] of Object.entries(hyText)){
     if(key.startsWith('learn.workspace.staff.'))assert.doesNotMatch(pattern,/[<>"&]/,key);
     if(!/[Ա-ֆ]/u.test(pattern))assert.equal(pattern,{
-      'html.content-bank.th.5':'QA','html.join.joinAuthLinks.fragment2':'·','admin.shared.provenance.sentenceSpace':'։ ',
+      ...yearFormats,'html.content-bank.th.5':'QA','html.join.joinAuthLinks.fragment2':'·','admin.shared.provenance.sentenceSpace':'։ ',
     }[key],key);
     assert.doesNotMatch(pattern,/master admin|school admin|content reviewer|mastery check|remediation|unit-completion|join code|worked example|platform staff/i,key);
   }

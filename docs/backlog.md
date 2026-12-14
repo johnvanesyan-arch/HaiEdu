@@ -1,5 +1,8 @@
 # Product backlog
 
+<!-- sprint-18-5-screens-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 role screens, local only](sprint-18-5-role-screens-20261214.md).** The three approved views are implemented locally. Next, connect the authenticated role responses, enforce request limits and exercise the enrollment worker in isolation. Rehearse the full school migration, historical reads, recovery and cross-school behavior. Keep human language review, usability acceptance and deployment separate.
+
 <!-- sprint-18-5-lifecycle-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 academic-year rehearsal, local only](sprint-18-5-progression-20261214.md).** Obtain approval for the three role designs. Exercise the full schema, review exact historical mappings and rehearse parity, rollback, recovery and stale writes. Connect the year services and reconciliation worker before live acceptance.
 

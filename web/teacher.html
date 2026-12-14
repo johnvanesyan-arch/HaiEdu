@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="./resource-assignments.css" />
   <link rel="stylesheet" href="./teacher-workspaces.css" />
   <link rel="stylesheet" href="./teacher-class-workspace.css" />
+  <link rel="stylesheet" href="./year-workspace.css" />
 </head>
 <body data-role-workspace="teacher">
   <a class="skip-link" href="#mainContent" data-ui-copy="a11y.skipToContent">Անցնել հիմնական բովանդակությանը</a>
@@ -77,6 +78,7 @@
         </div>
       </section>
 
+      <div class="year-slot" id="teacherYearHome"></div>
       <div id="teacherToday" aria-label="Այսօրվա աշխատանքները" data-ui-copy-aria-label="html.teacher.teacherToday.aria_label"></div>
 
       <section id="institutionalTeacherNotice" class="card hidden" role="status">
@@ -155,6 +157,7 @@
         <p id="classMessage" class="message" aria-live="polite"></p>
       </section>
 
+      <div class="year-slot" id="teacherYearCreate"></div>
       <section id="institutionalCreateCard" class="card teacher-create-card hidden" aria-labelledby="institutionalCreateTitle">
         <div class="teacher-card-copy">
           <span class="mode-kicker" data-ui-copy="html.teacher.span.8">ԴՊՐՈՑԻ ՆՈՐ ԴԱՍԱՐԱՆ</span>
@@ -195,6 +198,7 @@
         <section class="card teacher-collection-card">
           <div class="teacher-collection-heading"><h3 data-ui-copy="html.teacher.teacherArchiveViewTitle">Արխիվացված դասարաններ</h3><span id="archivedClassCount" class="teacher-archive-count" data-ui-copy-exempt="technical">0</span></div>
           <label id="serverArchiveSearch" class="hidden" data-ui-copy-text="html.teacher.serverArchiveSearch">Որոնել ամբողջ արխիվում<input id="archiveServerQuery" maxlength="120" type="search" /></label><p id="archiveLoadMessage" role="status"></p><button id="archiveRetry" type="button" class="ghost small-button" data-ui-copy="html.teacher.classesRetry">Թարմացնել ցանկը</button>
+      <div class="year-slot" id="teacherYearArchive"></div>
           <div id="archivedClassList" class="teacher-archive-browser"></div><button id="archiveLoadMore" class="ghost hidden" type="button" data-ui-copy="html.teacher.classesLoadMore">Բեռնել հաջորդ դասարանները</button>
         </section>
       </section>

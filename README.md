@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- sprint-18-5-screens-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 role screens, local only](docs/sprint-18-5-role-screens-20261214.md).** School administrators can prepare a year and review progression and classroom conflicts. Teachers can create classrooms and see earlier classes. Students can see their grade, subject status and previous years. Run `node scripts/preview-school-year.mjs` with installed dependencies for a disposable school. The hosted dashboards are unchanged.
+
 <!-- sprint-18-5-lifecycle-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 academic-year rehearsal, local only](docs/sprint-18-5-progression-20261214.md).** The database candidate stages student progression, separates year activation from subject delivery, and keeps previous years available for review. No school was enabled and the new role screens have not been built.
 

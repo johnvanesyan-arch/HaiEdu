@@ -366,6 +366,9 @@ begin
       v_invitations,v_codes,v_enrollments,v_others)::text,'UTF8')),'hex');
   end if;
   select coalesce(jsonb_agg(jsonb_build_object('event',a.event,'actorId',a.actor_id,
+      'actorName',(select display_name from public.profiles p where p.id=a.actor_id and exists (
+        select from public.institutional_memberships m where m.person_id=p.id and m.school_id=p_school
+          and m.role in ('teacher','school_admin'))),
       'time',a.created_at,'details',a.details) order by a.created_at,a.id),'[]')
     into v_history from private.progression_audit a
     where a.school_id=p_school and a.details->>'caseId'=p_case::text;
@@ -374,6 +377,8 @@ begin
     'yearId',yr.id,'year',yr.label,'subjectId',room.subject_id,'gradeId',grp.grade_id,
     'designation',grp.designation,'title',room.generated_title,'assignmentId',claim.assignment_id,
     'incumbentId',v_incumbent,'requesterId',v_requester,'createdAt',claim.created_at,
+    'incumbentName',(select display_name from public.profiles where id=v_incumbent),
+    'requesterName',(select display_name from public.profiles where id=v_requester),
     'reason','occupied_subject','decidedAt',claim.decided_at,'revision',v_rev,'history',v_history,
     'impact',case when v_rev is not null then jsonb_build_object('activeEnrollments',cardinality(v_enrollments),
       'pendingInvitations',cardinality(v_invitations),'pendingJoinCodes',cardinality(v_codes),
