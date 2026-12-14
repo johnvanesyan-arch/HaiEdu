@@ -1,5 +1,8 @@
 # Controlled backend deployment — BF-20
 
+<!-- sprint-18-5-lifecycle-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 academic-year rehearsal, local only](sprint-18-5-progression-20261214.md).** The ordered SQL candidates reside outside the migration chain. Start with the read-only inventory against a disposable copy. School contexts default to disabled. No backfill, production service, worker, migration or recovery action has run.
+
 <!-- sprint-18-localization-20261214 -->
 **14 December 2026 UTC — [Sprint 18 Armenian interface and messages, local only](sprint-18-localization-20261214.md).** The [function inventory and mail review](sprint-18-message-localization-20261214.md) covers both new shared catalogues. No provider, function, database or configuration changes were applied. Review each deployed bundle and mail setting at release time.
 

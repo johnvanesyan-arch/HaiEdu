@@ -1,0 +1,84 @@
+// Internal adapter for the isolated candidate. An authenticated server must
+// supply the verified identity and RPC client separately from the JSON body.
+// This module has no HTTP listener, environment access or worker entry point.
+const uuid = v => typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
+const revision = v => typeof v === 'string' && /^[0-9a-f]{64}$/.test(v);
+const date = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)
+  && Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0,10) === v;
+const nullableId = v => v === null || uuid(v);
+const text = (min,max) => v => typeof v === 'string' && v.trim().length >= min && v.length <= max;
+const oneOf = (...options) => v => options.includes(v);
+const plain = v => v !== null && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype;
+const uniqueIds = ids => Array.isArray(ids) && ids.every(uuid)
+  && new Set(ids.map(id => id.toLowerCase())).size === ids.length;
+const placements = choices => Array.isArray(choices) && choices.every(c => plain(c)
+  && Object.keys(c).every(k => ['placementId','outcome','subjectIds','targetClassId'].includes(k))
+  && Object.hasOwn(c,'placementId') && uuid(c.placementId)
+  && (!Object.hasOwn(c,'subjectIds') || uniqueIds(c.subjectIds))
+  && (!Object.hasOwn(c,'targetClassId') || uuid(c.targetClassId))
+  && (!Object.hasOwn(c,'outcome') || ['promote','repeat','transfer','leave','graduate','pending'].includes(c.outcome))
+  && (!['repeat','transfer'].includes(c.outcome) || uuid(c.targetClassId))
+  && (!['leave','graduate','pending'].includes(c.outcome) || (!c.targetClassId && !c.subjectIds?.length)))
+  && uniqueIds(choices.map(c => c.placementId));
+
+const admin = ['school_admin'];
+// Every argument is explicit, including nullable cursors. An omitted decision
+// or an unrecognized property cannot change the action or grant extra subjects.
+const routes = {
+  context: [['school_admin','teacher','student'],'year_context',{historyYearId:['history_year',nullableId]}],
+  setupYear: [admin,'setup_year',{label:['label',text(4,32)],startsOn:['starts',date],endsOn:['ends',date]}],
+  setupClass: [admin,'setup_school_class',{yearId:['target',uuid],gradeId:['grade',uuid],
+    designation:['designation',oneOf('A','B','C','D','E')],sourceClassId:['source_class',nullableId]}],
+  preview: [admin,'preview_progression',{yearId:['target',uuid],choices:['choices',placements]}],
+  page: [admin,'progression_page',{planId:['plan',uuid],after:['after',nullableId]}],
+  confirm: [admin,'confirm_progression',{planId:['plan',uuid],revision:['revision',revision],
+    preserveUnfinished:['preserve_unfinished',v => typeof v === 'boolean']}],
+  stage: [admin,'stage_progression',{planId:['plan',uuid],requestId:['request',uuid],
+    limit:['limit',v => Number.isInteger(v) && v >= 1 && v <= 250]}],
+  activate: [admin,'activate_progression',{planId:['plan',uuid],revision:['revision',revision]}],
+  withdraw: [admin,'withdraw_progression',{planId:['plan',uuid]}],
+  approveSubject: [admin,'approve_placement_subject',{placementId:['placement',uuid],subjectId:['subject',uuid]}],
+  createClassroom: [['teacher'],'create_subject_classroom',{yearId:['year',uuid],programmeId:['program',uuid],
+    designation:['designation',oneOf('A','B','C','D','E')]}],
+  claims: [admin,'list_teaching_claims',{status:['status',oneOf('open','retain','correction','handover','superseded')],
+    after:['after',nullableId]}],
+  reviewClaim: [admin,'review_teaching_claim',{caseId:['case',uuid]}],
+  resolveClaim: [admin,'resolve_teaching_claim',{caseId:['case',uuid],revision:['revision',revision],
+    decision:['decision',oneOf('retain','correction','handover')],reason:['reason',text(1,500)]}],
+};
+
+const invalid = () => ({status:400,error:'invalid_year_request'});
+const denied = () => ({status:403,error:'year_unavailable'});
+const unavailable = () => ({status:503,error:'year_service_unavailable'});
+const conflict = new Set(['preview_stale','confirmation_conflict','batch_replay_conflict','plan_not_ready',
+  'placement_roster_empty','unfinished_work_unresolved','staging_mismatch','setup_already_confirmed',
+  'year_setup_conflict','continuation_conflict','year_read_only','teaching_claim_changed',
+  'classroom_reconciliation_required','classroom_roster_reconciliation_required','enrollment_handover_review_required']);
+
+export async function yearCommand(identity,body,rpc) {
+  if (!identity || !uuid(identity.actorId) || !uuid(identity.sessionId)) return denied();
+  if (!plain(body) || typeof body.action !== 'string' || !Object.hasOwn(routes,body.action)
+      || !uuid(body.schoolId)) return invalid();
+  const [roles,operation,fields] = routes[body.action];
+  if (!roles.includes(identity.role)) return denied();
+  if (Object.keys(body).some(k => !['action','schoolId'].includes(k) && !Object.hasOwn(fields,k))) return invalid();
+  const args = {p_actor:identity.actorId,p_session:identity.sessionId,p_school:body.schoolId};
+  for (const [name,[argument,validate]] of Object.entries(fields)) {
+    if (!Object.hasOwn(body,name) || !validate(body[name])) return invalid();
+    args['p_'+argument] = body[name];
+  }
+  try {
+    const {data,error} = await rpc('service_'+operation+'_185',args);
+    if (!error) return data == null && operation !== 'withdraw_progression' ? unavailable() : {status:200,data:data ?? null};
+    if (error.code === '42501' || /_unavailable$|_denied$/.test(error.message)) return denied();
+    if (conflict.has(error.message)) return {status:409,error:error.message};
+    if (['22007','22P02','23514'].includes(error.code) ||
+        ['invalid_choices','year_setup_invalid','placement_invalid','classroom_selector_invalid','teaching_claim_decision_invalid'].includes(error.message))
+      return invalid();
+    return unavailable();
+  } catch {
+    // An unconfirmed result must be checked before retry. Never log a payload
+    // or expose provider diagnostics to a client.
+    return unavailable();
+  }
+}

@@ -1,5 +1,8 @@
 # Product backlog
 
+<!-- sprint-18-5-lifecycle-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 academic-year rehearsal, local only](sprint-18-5-progression-20261214.md).** Obtain approval for the three role designs. Exercise the full schema, review exact historical mappings and rehearse parity, rollback, recovery and stale writes. Connect the year services and reconciliation worker before live acceptance.
+
 <!-- sprint-18-localization-20261214 -->
 **14 December 2026 UTC — [Sprint 18 Armenian interface and messages, local only](sprint-18-localization-20261214.md).** Review Armenian terminology in context, including the five role options, mastery feedback and account mail. Compare all 13 Edge bundles and preserve provider templates before any separately approved release. Verify hosted sign-in before presentation.
 

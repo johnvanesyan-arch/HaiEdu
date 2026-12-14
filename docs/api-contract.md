@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- sprint-18-5-lifecycle-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 academic-year rehearsal, local only](sprint-18-5-progression-20261214.md).** New service-only SQL candidates cover school setup, progression, teaching conflicts, enrollment and current or archived summaries. No public HTTP endpoint or browser contract has changed. The review record links the operation and authorization boundaries.
+
 <!-- sprint-18-localization-20261214 -->
 **14 December 2026 UTC — [Sprint 18 Armenian interface and messages, local only](sprint-18-localization-20261214.md).** Role labels and human-readable messages use Armenian terms. The authentication and learning contracts, machine error codes, request fields, authorization and scoring are unchanged. The two shared Edge catalogues have 13 direct or transitive function consumers.
 

@@ -1,0 +1,34 @@
+// Independent committed transactions in an isolated PostgreSQL instance.
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {fixtureSQL,id} from './fixtures/year-lifecycle-db.mjs';
+import {withYearPostgres} from './fixtures/year-races.mjs';
+import {classroomSQL} from './fixtures/year-classrooms-db.mjs';
+const candidate=name=>readFileSync('supabase/releases/sprint-18-5/'+name+'.sql','utf8');
+await withYearPostgres(async({sql,uuid})=>{
+  const schema=fixtureSQL+candidate('02-progression')+candidate('02-setup')+classroomSQL+candidate('04-enrollment')+candidate('05-year-context');
+  sql(schema);
+  const admin=[11,111,1].map(uuid).join(',');
+  const call=(fn,args)=>JSON.parse(sql('set role service_role;select public.service_'+fn+'_185('+args+');'));
+  const ctx=(actor,year)=>call('year_context',[actor,actor+100,1].map(uuid).join(',')+','+(year?uuid(year):'null'));
+  const out=ctx(16);assert.equal(out.yearId,id(31));assert.equal(out.summary.grade,7);
+  const p=call('preview_progression',admin+','+uuid(32)+",'[]'");
+  const plan=admin+",'"+p.planId+"'", signature=plan+",'"+p.revision+"'";
+  call('confirm_progression',signature+',false');
+  const key=plan+','+uuid(789)+',250';
+  const receipt=call('stage_progression',key);
+  assert.equal(receipt.processed,3);
+  assert.deepEqual(call('stage_progression',key),receipt);
+  assert.equal(ctx(16).summary.grade,7);
+  const activation=call('activate_progression',signature);
+  assert.deepEqual(call('activate_progression',signature),activation);
+  assert.equal(ctx(16).summary.grade,8);
+  assert.equal(ctx(16).yearId,id(32));
+  assert.equal(ctx(16,31).summary.grade,7);
+  assert.equal(ctx(16,31).readOnly,true);
+  assert.equal(ctx(11).summary.classCount,0);
+  assert.equal(sql("select count(*) from public.institutional_class_enrollments"),'0');
+  assert.equal(sql("select count(*) from public.profiles"),'9');
+  assert.equal(sql("select count(*) from private.progression_audit where event='activate'"),'1');
+  console.log('PASS isolated PostgreSQL 17.6 commit, replay, current and archived role reads with all six candidates');
+});

@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- sprint-18-5-lifecycle-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 academic-year rehearsal, local only](docs/sprint-18-5-progression-20261214.md).** The database candidate stages student progression, separates year activation from subject delivery, and keeps previous years available for review. No school was enabled and the new role screens have not been built.
+
 <!-- sprint-18-localization-20261214 -->
 **14 December 2026 UTC — [Sprint 18 Armenian interface and messages, local only](docs/sprint-18-localization-20261214.md).** Teacher, content and administration tools now use the shared Armenian message system. Nine account mail drafts are available for review. Hosted sign-in remains unresolved.
 

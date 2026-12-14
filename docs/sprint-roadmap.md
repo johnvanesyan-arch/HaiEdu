@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform — Sprint Roadmap
 
+<!-- sprint-18-5-lifecycle-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 academic-year rehearsal, local only](sprint-18-5-progression-20261214.md).** The school-year model, progression, teaching claims, reconciliation and year summaries are available locally. Continue with reviewed role designs, authenticated adapters, historical access and rollout rehearsals before evaluating release.
+
 <!-- sprint-18-localization-20261214 -->
 **14 December 2026 UTC — [Sprint 18 Armenian interface and messages, local only](sprint-18-localization-20261214.md).** The local technical pass covers teacher workflows, authoring, shared messages, role names and mail drafts. Continue the separate Sprint 18.5 database rehearsal. Retain Armenian review and hosted release gates.
 
@@ -2305,7 +2308,7 @@ Bad curriculum releases must be reversible without corrupting historical learner
 
 ## Sprint 18.5 — Academic-Year Lifecycle, Rollover & Continuity
 
-**Status:** Approved design; implementation, migration execution and acceptance pending. The summary reconciliation is complete as of 2026-10-10. Current disposition is in the [status register](project-status.md); the [detailed rollover policy](academic-year-rollover-localization-policy.md), including final decisions dated 2026-10-05, governs implementation.
+**Status:** The [isolated implementation and rehearsal](sprint-18-5-progression-20261214.md) covers the school-year database and a local request adapter. The screens, hosted integration, reviewed migration and acceptance are still pending. Current disposition is in the [status register](project-status.md); the [detailed rollover policy](academic-year-rollover-localization-policy.md), including final decisions dated 2026-10-05, governs implementation.
 
 Core invariant: **students and teachers keep their accounts; academic structures change; history is never overwritten.**
 

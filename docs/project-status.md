@@ -1,5 +1,8 @@
 # Project status register
 
+<!-- sprint-18-5-lifecycle-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 academic-year rehearsal, local only](sprint-18-5-progression-20261214.md).** School setup, progression batches, conflict review, subject enrollment and role-specific reads passed isolated tests with synthetic data. The candidate stays outside active migrations. Page design approval, production-scale rehearsal, complete integration and review of legacy mappings remain open. Production QA not run (paused by owner).
+
 <!-- sprint-18-localization-20261214 -->
 **14 December 2026 UTC — [Sprint 18 Armenian interface and messages, local only](sprint-18-localization-20261214.md).** Local technical coverage now spans 99 browser modules and all 30 authored pages. Thirteen Edge Functions consume localized messages. The nine email drafts have no provider connection. Human Armenian review, hosted sign-in, deployment and owner acceptance remain open. Production QA not run (paused by owner).
 
