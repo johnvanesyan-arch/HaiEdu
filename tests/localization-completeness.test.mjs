@@ -14,9 +14,10 @@ test('every authored browser module containing Armenian belongs to the reviewed 
   }
 });
 
-// These four labels format only school data and punctuation. Pin each
+// These five labels format only school and assignment data and punctuation. Pin each
 // pattern so a fallback word cannot masquerade as a formatting exception.
-const yearFormats={
+const dataFormats={
+  'work.existingFollowUp':'«{title}» · {status}',
   'schoolYear.name':'{subject} · {grade}{group}',
   'yearAdmin.classPair':'{source} → {target}',
   'yearAdmin.student':'{number}. {name} · {group}',
@@ -38,7 +39,7 @@ for(const name of tables)test(name+' has only used Armenian patterns and no unre
   for(const [key,pattern] of Object.entries(text)){
     // Structural delimiters such as a closing attribute quote belong to markup.
     assert.doesNotMatch(pattern,/[<>"&]/,key);
-    if(Object.hasOwn(yearFormats,key))assert.equal(pattern,yearFormats[key]);
+    if(Object.hasOwn(dataFormats,key))assert.equal(pattern,dataFormats[key]);
     else assert.match(pattern,/[Ա-ֆ]/u,key);
     const params=Object.fromEntries(copyParameters(pattern).map(id=>[id,'{name} <Ա> & "']));
     const result=uiText(key,params,text);
@@ -64,7 +65,7 @@ test('the remaining browser exceptions are authored topics and measurement stimu
   for(const [key,pattern] of Object.entries(hyText)){
     if(key.startsWith('learn.workspace.staff.'))assert.doesNotMatch(pattern,/[<>"&]/,key);
     if(!/[Ա-ֆ]/u.test(pattern))assert.equal(pattern,{
-      ...yearFormats,'html.content-bank.th.5':'QA','html.join.joinAuthLinks.fragment2':'·','admin.shared.provenance.sentenceSpace':'։ ',
+      ...dataFormats,'html.content-bank.th.5':'QA','html.join.joinAuthLinks.fragment2':'·','admin.shared.provenance.sentenceSpace':'։ ',
     }[key],key);
     assert.doesNotMatch(pattern,/master admin|school admin|content reviewer|mastery check|remediation|unit-completion|join code|worked example|platform staff/i,key);
   }

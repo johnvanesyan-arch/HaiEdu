@@ -15,7 +15,7 @@ function harness(){
     appendRosterHistory:(_list,teachers)=>rows.push(...teachers.map(t=>t.person_id)),
     supabase:{functions:{invoke:()=>new Promise(resolve=>pending.push(resolve))}},
   },rateFeedbackBindings)));
-  vm.runInContext('let teacherRosterLoadVersion=0;\n'+source.slice(source.indexOf('async function loadTeacherRoster()'),source.indexOf('async function loadTeacherSubjects(')),context);
+  vm.runInContext('let teacherRosterLoadVersion=0,retired=false;\n'+source.slice(source.indexOf('function beginOverviewRead('),source.indexOf('async function loadTeacherSubjects(')),context);
   const resolve=(i,id)=>pending[i]({data:{teachers:[{person_id:id,membership_status:'active'}]}});
   return{context,rows,elements,state,resolve};
 }

@@ -891,7 +891,7 @@ test('current teacher can prepare a manual assessment before the first diagnosti
   const teacher=await rolePage(t,13,'/teacher.html',options);
   const ctl=key=>teacher.root.getByTestId('work-'+key);
   await teacher.root.locator('.year-row').filter({hasText:'7B'}).getByTestId('year-class-work').click();
-  await expect(ctl('board')).toContainText('Վերլուծությունը դեռ հասանելի չէ');
+  await expect(ctl('board')).toContainText('Վերլուծական առաջարկներն այժմ հասանելի չեն');
   await expect(ctl('suggest')).toHaveCount(0);
   await ctl('build').click();
   await ctl('title').fill('Անկախ վարժանք');
@@ -962,7 +962,7 @@ test('controlled AI is optional, uses current classroom evidence and cannot deli
   const pupil=await rolePage(t,2501,'/index.html?view=work',options);
   await expect(pupil.root.getByTestId('ai-hint')).toBeVisible();
   await expect(pupil.root.getByTestId('ai-author')).toHaveCount(0);
-  await expect(pupil.root.locator('.year-row')).toHaveCount(1);
+  await expect(pupil.root.getByTestId('work-inbox').locator('.year-row')).toHaveCount(1);
   await pupil.root.getByTestId('ai-explanation').press('Enter');
   await expect(pupil.root.getByTestId('ai-response')).toContainText('1 / 2');
   await layout(pupil.page,'ai-student');

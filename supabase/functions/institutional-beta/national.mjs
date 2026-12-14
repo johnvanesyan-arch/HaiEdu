@@ -42,8 +42,10 @@ function safe(c,d,role){
         typeof r.name==='string'&&(c.regionId===null?uuid(r.regionId)||(role==='admin'&&r.regionId===null):r.regionId===c.regionId));
     case 'delegates':
       return paged(d,'memberships')&&rows(d.memberships,25,
-        ['id','schoolId','schoolName','delegationId','regionId','expiresAt'],
-        r=>uuid(r.id)&&uuid(r.schoolId)&&matches.scope(r.delegationId)&&matches.scope(r.regionId));
+        ['id','schoolId','schoolName','delegationId','regionId','expiresAt','grantRegionId'],
+        r=>uuid(r.id)&&uuid(r.schoolId)&&typeof r.schoolName==='string'&&
+          (r.delegationId===null?r.regionId===null&&r.expiresAt===null&&matches.scope(r.grantRegionId):
+            uuid(r.delegationId)&&matches.scope(r.regionId)&&instant(r.expiresAt)&&r.grantRegionId===null));
     case 'releases':
       return paged(d,'releases')&&rows(d.releases,20,['releaseId','subject','grade','number','units'],
         r=>uuid(r.releaseId)&&typeof r.subject==='string'&&integer(r.grade)&&integer(r.number)&&integer(r.units));

@@ -11,10 +11,16 @@ export function roleDestination(role) {
   return Object.hasOwn(destinations, role) ? destinations[role] : null;
 }
 
-export function studentDestination(search = "") {
+// Only the class join is carried across account views. Drop unrelated link data.
+export function studentJoinRequest(search = "") {
   const params = new URLSearchParams(search);
+  if (params.get("next") !== "join") return null;
   const code = params.get("code")?.trim().toUpperCase() ?? "";
-  if (params.get("next") === "join")
-    return /^[A-Z0-9]{8}$/.test(code) ? `./join.html?code=${code}` : "./join.html";
-  return destinations.student;
+  return /^[A-Z0-9]{8}$/.test(code) ? { next: "join", code } : { next: "join" };
+}
+
+export function studentDestination(search = "") {
+  const join = studentJoinRequest(search);
+  if (!join) return destinations.student;
+  return join.code ? `./join.html?code=${join.code}` : "./join.html";
 }

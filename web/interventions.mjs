@@ -1,5 +1,7 @@
+import {readFocusPlanId} from './assignment-diagnostic.mjs';
 import {uiText} from './interface-locale.mjs';
 import {interventionsTextHy} from './interventions-copy.hy.mjs';
+import {contextHref,courseLabel,sameContext} from './learning-navigation.mjs';
 
 function el(tag,style,...children){
   const node=document.createElement(tag);
@@ -46,23 +48,30 @@ const questions=(item,n)=>group(el('strong','',String(n+1)+'. '+item.prompt),
   note(item.skill+' · '+item.code+' · '+uiText('work.version',{v:item.version},interventionsTextHy)));
 const details=(text,...children)=>el('details','work-fold',el('summary','',text),group(...children));
 
-// Only submitted learners who do not already have a live follow-up belong
-// in the retention queue. A cancelled follow-up reopens their reminder.
-export function followUps(board){
-  const due=[],pending=[];
+// Late submissions are allowed, but an expired draft or approval can no
+// longer be assigned. Editing a draft should not count the draft itself.
+function linkedPlans(board,editing){
   const linked=new Map();
   for(const p of board.plans){
-    if(!p.parentId||!['draft','approved','assigned'].includes(p.status))continue;
-    const ids=linked.get(p.parentId)??new Set();
-    for(const id of p.learners)ids.add(id);
-    linked.set(p.parentId,ids);
+    if(!p.parentId||p===editing||!['draft','approved','assigned'].includes(p.status))continue;
+    if(p.status!=='assigned'&&p.dueOn<board.today)continue;
+    const recipients=linked.get(p.parentId)??new Map();
+    // The board is newest first. Show the latest matching work for each pupil.
+    for(const id of p.learners)if(!recipients.has(id))recipients.set(id,p);
+    linked.set(p.parentId,recipients);
   }
+  return linked;
+}
+const uncovered=(p,covered)=>p.results.map(r=>r.learnerId).filter(id=>!covered?.has(id));
+
+export function followUps(board){
+  const due=[],pending=[],linked=linkedPlans(board);
   for(const p of board.plans){
     if(p.status!=='assigned')continue;
     const missing=p.learners.length-p.results.length;
     if(missing>0&&p.dueOn<=board.today)pending.push({p,missing});
     if(!p.reviewOn)continue;
-    const learners=p.results.map(r=>r.learnerId).filter(id=>!linked.get(p.planId)?.has(id));
+    const learners=uncovered(p,linked.get(p.planId));
     if(learners.length)due.push({p,learners});
   }
   return {pending:pending.sort((a,b)=>a.p.dueOn.localeCompare(b.p.dueOn)),
@@ -71,7 +80,15 @@ export function followUps(board){
 
 export function mountInterventions({root,role,api,notice,current,fields={},back,className}){
   let board,assistant,busy=false,disposed=false;
+  let draftChanged;
+  function canLeave(){
+    if(!draftChanged)return true;
+    if(busy)return false;
+    return !draftChanged()||window.confirm(uiText('work.discardDraft',undefined,interventionsTextHy));
+  }
   const teacher=role==='teacher';
+  let focusPlanId=teacher?null:readFocusPlanId(globalThis.location?.search)?.toLowerCase();
+  let pageOffset=0;
   const surface=el('fieldset','year-operation work-surface');
   root.replaceChildren(surface);
   const live=()=>!disposed&&current()&&root.contains(surface);
@@ -79,6 +96,7 @@ export function mountInterventions({root,role,api,notice,current,fields={},back,
   const lookup=id=>board.bank.find(item=>item.id===id);
   function screen(id,label,...contents){
     if(!live())return;
+    draftChanged=undefined;
     const title=el('h3','',label);
     title.tabIndex=-1;
     notice('');
@@ -95,7 +113,8 @@ export function mountInterventions({root,role,api,notice,current,fields={},back,
       await fn();
     }catch(e){
       if(!live())return;
-      const message=e.status===400&&surface.querySelector('[data-testid="work-worksheet"]')?
+      const message=e.status===413?uiText('work.limit',undefined,interventionsTextHy):
+        e.status===400&&surface.querySelector('[data-testid="work-worksheet"]')?
         uiText('work.numberError',undefined,interventionsTextHy):e.status?e.message:uiText('work.error',undefined,interventionsTextHy);
       if(e.status===409||e.status===403||e.status===401){
         surface.replaceChildren(actions(refresh()));
@@ -109,7 +128,7 @@ export function mountInterventions({root,role,api,notice,current,fields={},back,
       surface.removeAttribute('aria-busy');
     }
   }
-  async function read(planId){
+  async function read(planId,offset=pageOffset){
     if(teacher&&fields.classId){
       const directory=await request({op:'directory'});
       if(!live())return;
@@ -126,9 +145,15 @@ export function mountInterventions({root,role,api,notice,current,fields={},back,
       }
       choose(directory.choices[0]);
     }
-    const data=await request({op:teacher?'board':'inbox'});
+    const selector=focusPlanId?{focusPlanId}:offset?{offset}:{};
+    const data=await request(teacher?{op:'board'}:{op:'inbox',...selector});
     if(!live())return;
     if(data.role!==role||!Array.isArray(data.plans))throw Error();
+    if(!teacher){
+      if(data.nextOffset!==undefined&&data.nextOffset!==offset+50)throw Error();
+      if(focusPlanId&&(data.plans.length>1||data.plans.some(p=>p.planId!==focusPlanId)))throw Error();
+      pageOffset=offset;
+    }
     board=data;
     assistant=undefined;
     if(data.aiAvailable===true){
@@ -142,8 +167,11 @@ export function mountInterventions({root,role,api,notice,current,fields={},back,
     const plan=board.plans.find(p=>p.planId===planId);
     if(plan)preview(plan);else overview();
   }
-  const refresh=()=>button('refresh',uiText('work.refresh',undefined,interventionsTextHy),()=>run(()=>read()));
-  const returnList=()=>button('return',uiText('work.return',undefined,interventionsTextHy),()=>run(()=>read()));
+  const refresh=()=>button('refresh',teacher?uiText('work.refresh',undefined,interventionsTextHy):
+    uiText('work.refreshStudent',undefined,interventionsTextHy),()=>run(()=>read(undefined,0)));
+  const returnList=()=>button('return',uiText('work.return',undefined,interventionsTextHy),()=>{
+    if(canLeave())void run(()=>read());
+  });
   function persist(data){
     const command={...data,requestId:crypto.randomUUID()};
     void run(async()=>{
@@ -176,7 +204,7 @@ export function mountInterventions({root,role,api,notice,current,fields={},back,
       const now=p.reviewOn<=board.today;
       (now?signals:queue).append(el('div','year-row',el('div','',el('strong','',p.title),
         note(uiText('work.follow',{date:date(p.reviewOn),count:learners.length},interventionsTextHy))),
-        button('follow',uiText('work.followAction',undefined,interventionsTextHy),()=>builder({parent:p,recipients:learners}))));
+        button('follow',uiText('work.followAction',undefined,interventionsTextHy),()=>builder({parent:p}))));
     }
     if(queue.childElementCount===1)queue.append(note(uiText('work.noDue',undefined,interventionsTextHy)));
     const suggestions=board.suggestions.filter(s=>!board.plans.some(p=>p.evidence?.revision===s.revision&&p.status!=='cancelled'));
@@ -200,7 +228,7 @@ export function mountInterventions({root,role,api,notice,current,fields={},back,
       board.manualOnly?note(uiText('work.manual',undefined,interventionsTextHy)):null,
       assistant?.overview(),signals,queue,list);
   }
-  function builder({saved,suggestion,parent,recipients}={}){
+  function builder({saved,suggestion,parent}={}){
     const original=saved?.evidence??suggestion;
     const source=saved??suggestion??parent;
     const parentId=parent?.planId??saved?.parentId??null;
@@ -226,8 +254,10 @@ export function mountInterventions({root,role,api,notice,current,fields={},back,
     const initial=lookup(source?.items[0])?.blueprintId;
     if(initial)blueprints.value=initial;
     const chosen=new Set(parent?[]:source?.items);
-    const targets=new Set(recipients??source?.learners);
+    const covered=parentId?linkedPlans(board,saved).get(parentId):undefined;
+    const targets=new Set(parent?uncovered(parent,covered):source?.learners);
     const picker=el('fieldset','',el('legend','',uiText('work.targets',undefined,interventionsTextHy)));
+    if(covered?.size)picker.append(note(uiText('work.repeatHelp',undefined,interventionsTextHy)));
     const names=el('div','work-roster');
     const previous=board.plans.find(p=>p.planId===parentId);
     const roster=board.roster.filter(r=>!parentId||previous?.results.some(s=>s.learnerId===r.id));
@@ -249,9 +279,12 @@ export function mountInterventions({root,role,api,notice,current,fields={},back,
       const control=input(key+'-'+id,'checkbox',id);
       control.checked=selected.has(id);
       control.onchange=()=>{if(control.checked)selected.add(id);else selected.delete(id);sync()};
+      const prior=key==='learner'&&covered?.get(id);
+      if(prior)label=el('span','work-question',label,el('span','year-muted',
+        uiText('work.existingFollowUp',{title:prior.title,status:state[prior.status]},interventionsTextHy)));
       return el('label','',control,label);
     }
-    for(const r of roster)names.append(tick(r.id,'learner',el('span','',r.name),targets));
+    for(const r of roster)names.append(tick(r.id,'learner',el('span','',name(r.id)),targets));
     picker.append(names);
     const filter=input('search','search');
     function showQuestions(){
@@ -291,6 +324,12 @@ export function mountInterventions({root,role,api,notice,current,fields={},back,
     };
     screen('builder',parent?kind.reassessment:uiText('work.builder',undefined,interventionsTextHy),original?evidence(original):null,
       previous?note(uiText('work.source',{title:previous.title},interventionsTextHy)):null,form);
+    // Capture the actual selection, including questions hidden by search.
+    // Item order is meaningful, while recipient order and the filter are not.
+    const snapshot=()=>JSON.stringify([title.value,mode.value,blueprints.value,[...chosen],
+      [...targets].sort(),deadline.value,review.value,reason.value]);
+    const initialDraft=snapshot();
+    draftChanged=()=>form.isConnected&&snapshot()!==initialDraft;
   }
   function preview(p){
     const {status,planId,revision}=p;
@@ -348,21 +387,55 @@ export function mountInterventions({root,role,api,notice,current,fields={},back,
         note(proposal.learners.map(name).join(', ')),note(proposal.items.map(i=>lookup(i)?.code).filter(Boolean).join(', '))):null,
       group(el('h4','',uiText('work.selectedStudents',undefined,interventionsTextHy)),el('ul','year-list',...people)),
       follow?assistant?.feedback(p.planId):null,
-      follow?actions(button('reassess',uiText('work.followAction',undefined,interventionsTextHy),()=>builder({parent:p,recipients:[...responses.keys()]}))):null,
+      follow?actions(button('reassess',uiText('work.followAction',undefined,interventionsTextHy),()=>builder({parent:p}))):null,
       summary,details(uiText('work.history',undefined,interventionsTextHy),el('ol','',...history)),
       !ready&&['approved','draft'].includes(status)?hint(uiText('work.expired',undefined,interventionsTextHy)):null,
       status==='approved'?hint(uiText('work.check',undefined,interventionsTextHy)):null,
       controls.childElementCount?group(labelled(uiText('work.decision',undefined,interventionsTextHy),explanation),controls):null);
   }
+  function diagnostic(plan){
+    // A title is not unique. Only current navigation can supply a destination.
+    const match=window.HaiEduCourseAccess?.contexts?.find(c=>sameContext(c,plan.context));
+    const label=(match?[courseLabel(match),match.className,match.unitTitleHy]:
+      [plan.context?.subject,plan.context?.unitTitle]).filter(Boolean).join(' · ');
+    const details=el('div','',label?note(label):null,hint(uiText('work.diagnostic',undefined,interventionsTextHy)));
+    if(match){
+      const link=mark(el('a','button-link',uiText('work.diagnosticCourse',undefined,interventionsTextHy)),'diagnostic');
+      link.href=contextHref(match,'course',{focusPlanId:plan.planId});
+      link.setAttribute('aria-label',link.textContent+' · '+label);
+      details.append(link);
+    }else details.append(note(uiText('work.diagnosticUnavailable',undefined,interventionsTextHy)));
+    return details;
+  }
   function inbox(){
     const rows=board.plans.map(p=>el('li','year-row',el('div','',tag(kind[p.kind]),el('strong','',p.title),note(due(p))),
-      p.result?tag(score(p.result)):p.diagnosticRequired?hint(uiText('work.diagnostic',undefined,interventionsTextHy)):
+      p.result?tag(score(p.result)):p.diagnosticRequired?diagnostic(p):
         button('open',uiText('work.open',undefined,interventionsTextHy),()=>run(async()=>{
           const data=await request({op:'open',planId:p.planId});
           if(live())worksheet(data);
         }),''),p.result?assistant?.learner(p.planId):null));
-    screen('inbox',uiText('work.inbox',undefined,interventionsTextHy),actions(refresh()),rows.length?el('ul','year-list',...rows):
-      note(uiText('work.nothing',undefined,interventionsTextHy)));
+    const controls=actions(refresh());
+    if(focusPlanId){
+      controls.append(button('all',uiText('work.all',undefined,interventionsTextHy),()=>run(()=>{
+        const url=new URL(location.href);
+        url.searchParams.delete('focusPlanId');
+        history.replaceState(history.state,'',url);
+        focusPlanId=null;
+        return read(undefined,0);
+      })));
+    }
+    const paged=pageOffset>0||board.nextOffset!==undefined;
+    const pages=paged?actions(
+      pageOffset>0?button('previous',uiText('work.previousPage',undefined,interventionsTextHy),
+        ()=>run(()=>read(undefined,pageOffset-50))):null,
+      note(uiText('work.page',{number:1+pageOffset/50},interventionsTextHy)),
+      board.nextOffset!==undefined?button('next',uiText('work.next',undefined,interventionsTextHy),
+        ()=>run(()=>read(undefined,board.nextOffset))):null):null;
+    const empty=focusPlanId?uiText('work.removed',undefined,interventionsTextHy):
+      paged?uiText('work.emptyPage',undefined,interventionsTextHy):uiText('work.nothing',undefined,interventionsTextHy);
+    screen('inbox',focusPlanId?uiText('work.focused',undefined,interventionsTextHy):
+      uiText('work.inbox',undefined,interventionsTextHy),controls,
+      rows.length?el('ul','year-list',...rows):note(empty),pages);
   }
   function worksheet(p){
     if(p.result)return screen('received',uiText('work.done',undefined,interventionsTextHy),mark(tag(score(p.result)),'score'),assistant?.learner(p.planId),actions(returnList()));
@@ -402,5 +475,7 @@ export function mountInterventions({root,role,api,notice,current,fields={},back,
     screen('worksheet',p.title,note(due(p)),hint(uiText('work.once',undefined,interventionsTextHy)),form);
   }
   void run(()=>read());
-  return ()=>{disposed=true;surface.remove()};
+  const dispose=()=>{disposed=true;draftChanged=undefined;surface.remove()};
+  dispose.canLeave=canLeave;
+  return dispose;
 }

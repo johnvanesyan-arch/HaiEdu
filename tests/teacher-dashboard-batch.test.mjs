@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {acceptanceFixture,id,finishThroughAPI,selection as learnerSelection,compile} from './fixtures/learning-acceptance.mjs';
 import {getInstitutionalTeacherDashboard} from '../supabase/functions/_shared/institutional-teacher-dashboard.ts';
+import {teacherClassLabels} from '../supabase/functions/_shared/classroom-reference.mjs';
 import {readBatchedTeacherDashboard,TeacherDashboardReadError} from '../supabase/functions/_shared/teacher-dashboard-batch.ts';
 import {isTeacherWorkspaceRequest} from '../supabase/functions/_shared/teacher-workspace-request.mjs';
 import {verifyTeacherReadIdentity} from '../supabase/functions/_shared/teacher-read-identity.mjs';
@@ -73,12 +74,16 @@ test('service-only invoker functions add no browser execution or privileged defi
 
 test('real Edge handler uses the verified JWT actor, protects HTTP errors and marks reads no-store',async()=>{
  let handle;
- compile(readFileSync('supabase/functions/get-teacher-dashboard/index.ts','utf8'),{
+ compile(readFileSync('supabase/functions/get-teacher-dashboard/index.ts','utf8'),{teacherClassLabels,
   createClient:()=>f.admin,isTeacherWorkspaceRequest,verifyTeacherReadIdentity,readBatchedTeacherDashboard,TeacherDashboardReadError,AcademicContextDenied,
   Deno:{env:{get:()=> 'synthetic'},serve:fn=>handle=fn},
  },[]);
  const call=(body,credential=token)=>handle(new Request('https://fixture.invalid',{method:'POST',headers:{Authorization:'Bearer '+credential},body:JSON.stringify(body)}));
- const r=await call({...request,actorId:id(21)});assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');assert.equal((await r.json()).teacher.id,id(20));
+ const r=await call({...request,actorId:id(21)});assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');const dashboard=await r.json();
+ assert.equal(dashboard.teacher.id,id(20));
+ const pupils=dashboard.classes.find(c=>c.assignmentId===selection.assignmentId).students;
+ assert.ok(pupils.length>0);
+ assert.ok(pupils.every(s=>s.displayName.includes(' · № ')));
  const foreign=await call({...request,classId:id(322)});assert.equal(foreign.status,403);assert.deepEqual(await foreign.json(),{error:'academic_context_unavailable'});
  assert.equal((await call(request,'invalid')).status,401);
  await changed(`delete from auth.sessions where id='${id(420)}'`,async()=>assert.equal((await call(request)).status,403));

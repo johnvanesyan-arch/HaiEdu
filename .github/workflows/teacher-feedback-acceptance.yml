@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'web/assignment-diagnostic.mjs'
       - 'web/year-continuity-copy.hy.mjs'
       - 'web/year-continuity.mjs'
       - 'web/learner-profile.mjs'

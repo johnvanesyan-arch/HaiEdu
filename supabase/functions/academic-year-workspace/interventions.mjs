@@ -10,7 +10,9 @@ const draft=[...decision,'kind','title','items','learners','dueOn','reviewOn','p
 
 function valid(c,role,{uuid,nullableId,text,revision,date,uniqueIds,plain}){
   if(role==='student'){
-    if(c.op==='inbox')return keys(c,['op']);
+    if(c.op==='inbox')return keys(c,['op'])||
+      (keys(c,['op','offset'])&&Number.isSafeInteger(c.offset)&&c.offset>=0&&c.offset<=2147483550&&c.offset%50===0)||
+      (keys(c,['op','focusPlanId'])&&uuid(c.focusPlanId));
     if(!uuid(c.planId))return false;
     if(c.op==='open')return keys(c,['op','planId']);
     return c.op==='submit'&&keys(c,['op','planId','requestId','answers'])&&uuid(c.requestId)&&
@@ -85,13 +87,28 @@ function question({id,code,prompt,unitId,unitTitle,skillId,skill,blueprintId,ver
     options:type==='choice'?options.map(({id,text})=>({id,text})):[]};
 }
 const summary=({correct,total,submittedAt})=>({correct,total,submittedAt});
-const entry=({planId,kind,title,dueOn,result,diagnosticRequired})=>({planId,kind,title,dueOn,
-  result:result?summary(result):null,...(diagnosticRequired===true?{diagnosticRequired:true}:{})});
+function entry({planId,kind,title,dueOn,result,diagnosticRequired,context}){
+  const brief={planId,kind,title,dueOn,result:result?summary(result):null};
+  if(diagnosticRequired===true){
+    brief.diagnosticRequired=true;
+    if(context){
+      const {enrollmentId,curriculumReleaseId,unitId,subject,unitTitle}=context;
+      brief.context={enrollmentId,curriculumReleaseId,unitId,subject,unitTitle};
+    }
+  }
+  return brief;
+}
 function output(op,data,c){
   if(op==='directory'&&data.role==='teacher'&&data.classId===c.classId&&data.yearId===c.yearId)
     return {role:'teacher',classId:c.classId,yearId:c.yearId,
       choices:data.choices.map(({assignmentId,releaseId,releaseNumber})=>({assignmentId,releaseId,releaseNumber}))};
-  if(op==='inbox'&&data.role==='student')return {role:'student',today:data.today,plans:data.plans.map(entry)};
+  if(op==='inbox'&&data.role==='student'){
+    const {nextOffset}=data;
+    if(data.plans.length>50||nextOffset!==undefined&&nextOffset!==(c.offset??0)+50||
+      c.focusPlanId&&(nextOffset!==undefined||data.plans.length>1||data.plans.some(p=>p.planId!==c.focusPlanId)))
+      throw Error('unexpected_inbox_page');
+    return {role:'student',today:data.today,plans:data.plans.map(entry),...(nextOffset===undefined?{}:{nextOffset})};
+  }
   if(op==='open'&&data.planId===c.planId)return {...entry(data),items:data.items.map(question)};
   if(op==='submit'&&data.planId===c.planId)return {planId:data.planId,...summary(data)};
   if(['save','approve','reject','assign','cancel'].includes(op)&&data.planId&&(!c.planId||c.planId===data.planId))
@@ -118,10 +135,10 @@ export async function handleIntervention(identity,body,rpc,checks){
       if(board.role!=='teacher'||board.yearId!==yearId||board.assignmentId!==assignmentId||board.releaseId!==releaseId)
         return unavailable();
       const {data:facts,error}=await rpc('service_staff_evidence_24',{...actor,p_year:yearId,p_assignment:assignmentId,p_release:releaseId});
-      // Sprint 24 suppresses a report with no observed session. Independent
+      // A report can lack evidence or exceed the aggregation limits. Independent
       // current teaching authority can still support a manual assessment.
       // Recheck that authority after the report lookup, never use stale data.
-      const manual=c.op==='board'&&error?.code==='42501';
+      const manual=c.op==='board'&&['42501','54000'].includes(error?.code);
       if(manual){
         board=await call(query);
         if(board.role!=='teacher'||board.yearId!==yearId||board.assignmentId!==assignmentId||board.releaseId!==releaseId)
@@ -141,7 +158,7 @@ export async function handleIntervention(identity,body,rpc,checks){
     return {status:200,data:output(c.op,await call(command),c)};
   }catch(error){
     if(error?.code==='42501')return denied();
-    if(error?.code==='54000')return {status:413,error:'analytics_limit'};
+    if(error?.code==='54000')return {status:413,error:'intervention_limit'};
     if(['PT409','40001','23505','55P03'].includes(error?.code))return conflict();
     if(['22023','22007','22P02','23514'].includes(error?.code))return invalid();
     return unavailable();

@@ -39,6 +39,7 @@ const t={
   delegates:uiText('national.delegates',undefined,nationalTextHy),
   member:uiText('national.member',undefined,nationalTextHy),
   choose:uiText('national.choose',undefined,nationalTextHy),
+  grantUnavailable:uiText('national.grantUnavailable',undefined,nationalTextHy),
   delegate:uiText('national.delegate',undefined,nationalTextHy),
   days:uiText('national.days',undefined,nationalTextHy),
   daysUnit:uiText('national.daysUnit',undefined,nationalTextHy),
@@ -315,16 +316,16 @@ export function mountNational({anchor,client,actor}){
             confirm(t.revoke,describe(m.schoolName,m.id,area(m.regionId)),
               ()=>delegates(offset,mutation('revoke',{delegationId:m.delegationId})),()=>delegates(offset));
           })));
-        }else{
+        }else if(m.grantRegionId&&area(m.grantRegionId)){
           const days=number('days',30,1,365);
-          const dest=select('destination',[['',t.choose],['all',t.country],...directory.regions.map(r=>[r.id,r.name])]);
+          const dest=select('destination',[['',t.choose],['all',t.country],[m.grantRegionId,area(m.grantRegionId)]]);
           item.append(bar(field(t.scope,dest),field(t.days,days),button('delegate',()=>{
             if(!dest.value||!days.reportValidity())return tell(t.invalid,true);
             const params={membershipId:m.id,regionId:dest.value==='all'?null:dest.value,days:days.valueAsNumber};
             confirm(t.delegate,describe(m.schoolName,m.id,area(params.regionId),days.value,t.daysUnit),
               ()=>delegates(offset,mutation('delegate',params)),()=>delegates(offset));
           })));
-        }
+        }else item.append(line(t.grantUnavailable));
         list.append(item);
       }
       show(heading(t.delegates),line(t.rights),list.childElementCount?list:line(t.empty),pages(offset,data.hasMore,delegates));

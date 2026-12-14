@@ -224,7 +224,7 @@ function clearStudentYear(){
 }
 async function showStudentYear(access){
   clearStudentYear();
-  if((view!=='home'&&!(view==='work'&&access?.interventions===true))||!access?.actorId||(!access.schoolId&&access.historyOnly!==true))return;
+  if(!access?.actorId||(!access.schoolId&&access.historyOnly!==true))return;
   yearAccess=access;
   if(actorId!==access.actorId)return;
   const version=studentYearVersion;
@@ -234,7 +234,8 @@ async function showStudentYear(access){
     const {attachYearWorkspace}=await import('./year-workspace.mjs');
     if(!current())return;
     disposeStudentYear=attachYearWorkspace({
-      root:target,client:supabase,access,role:'student',isCurrent:current,initial:view==='work'?'work':'current',
+      root:target,client:supabase,access,role:'student',isCurrent:current,
+      initial:view==='work'&&access.interventions===true?'work':'current',showPlacement:!courses.length,
       onChange:()=>{if(current())window.dispatchEvent(new CustomEvent('haiedu-refresh-courses'))}
     });
   }catch{if(current())target.textContent=uiText('home.coursesUnavailableBody');}
@@ -245,11 +246,14 @@ function updateAccess(detail = {}) {
   if (signature === accessSignature) return;
   if(customTaskView?.hasUnsaved()){deferredTaskAccess=detail;return;}
   accessSignature = signature; ++epoch; clearAssignments();
-  const controlled=(view==='home'||(view==='work'&&detail.yearAccess?.interventions===true))&&detail.yearAccess&&Array.isArray(detail.contexts)&&!['loading','unavailable'].includes(detail.accessStatus);
-  void showStudentYear(controlled?detail.yearAccess:null);
   contexts = Array.isArray(detail.contexts) ? detail.contexts : [];
   courses = groupLearningContexts(contexts);
   contexts = courses.flatMap(course => course.units);
+  // A school-managed learner can have a placement before the first course
+  // exists. Each view should explain that placement instead of asking for a code.
+  const access=Array.isArray(detail.contexts)&&!['loading','unavailable'].includes(detail.accessStatus)?detail.yearAccess:null;
+  const placement=!courses.length&&access?.actorId&&access.schoolId&&!access.historyOnly;
+  void showStudentYear(view==='home'||placement||(view==='work'&&access?.interventions===true)?access:null);
   if (detail.accessStatus === 'unavailable') {
     selected = null; root.innerHTML = state(uiText('home.coursesUnavailableTitle'), uiText('home.coursesUnavailableBody'), true)+globalHistorySlot();void mountGlobalHistory(); return;
   }
@@ -258,7 +262,7 @@ function updateAccess(detail = {}) {
   }
   if (!courses.length) {
     selected = null; requestedCourse = '';
-    if(view==='home'&&controlled&&!detail.yearAccess.historyOnly){root.replaceChildren();return;}
+    if(placement){root.innerHTML=globalHistorySlot();void mountGlobalHistory();return;}
     root.innerHTML = state(uiText('home.emptyCoursesTitle'), uiText('home.emptyCoursesBody')) + `<a class="button-link" href="./join.html">${esc(uiText('home.joinClass'))}</a>`+globalHistorySlot();void mountGlobalHistory();
     return;
   }

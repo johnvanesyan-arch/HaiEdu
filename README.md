@@ -1,7 +1,10 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- phase-2-platform-repairs-20261214 -->
+**14 December 2026 UTC — [Phase 2, local repairs](docs/phase-2-platform-repairs-20261214.md).** The [roadmap](docs/sprint-roadmap.md#what-remains) moves to final integration and usability testing. Run `node scripts/check-local-release.mjs --plan` to inspect the [isolated rehearsal](docs/phase-2-local-release-20261214.md) after installing locked dependencies. The candidate is local and has no hosted activation. The 17 [workflow findings](docs/phase-2-repair-register-20261214.md) have regression coverage.
+
 <!-- phase-1-platform-audit-20261214 -->
-**14 December 2026 UTC — [Phase 1, local platform audit](docs/phase-1-platform-audit-20261214.md).** Start with the [repair register](docs/phase-2-repair-register-20261214.md) for reproducible student, teacher and administrator issues. With dependencies and local Chromium installed, run `npm run build:web` and `node tests/platform-routes.mjs` to check the built pages. Run `node tests/platform-assignment-volume.mjs` for the classroom limits. These diagnostics use synthetic data and report observations.
+**14 December 2026 UTC — [Phase 1, local platform audit](docs/phase-1-platform-audit-20261214.md).** See the original [repair register](docs/phase-2-repair-register-20261214.md) for reproducible student, teacher and administrator issues. With dependencies and local Chromium installed, run `npm run build:web` and `node tests/platform-routes.mjs` to check the built pages. Run `node tests/platform-assignment-volume.mjs` for the classroom limits. These diagnostics use synthetic data and report observations.
 
 <!-- sprint-26-national-readiness-20261214 -->
 **14 December 2026 UTC — [Sprint 26, local rehearsal](docs/sprint-26-national-readiness-20261214.md).** Run `node scripts/preview-institutional-beta.mjs --national` with project dependencies installed to explore eight fictional schools, regional and national reports, staged curriculum changes and support. The dashboard and rehearsals use local data. Hosted capacity and infrastructure work in 26.7 stays deferred.

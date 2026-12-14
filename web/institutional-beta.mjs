@@ -1,5 +1,6 @@
 import {uiText} from './interface-locale.mjs';
 import {betaTextHy} from './beta-copy.hy.mjs';
+import {teacherDateTime} from './teacher-dates.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 
 const text = {
@@ -72,7 +73,6 @@ const text = {
 const categories=['access','enrollment','content','technical','privacy','outage'];
 const solutions=['guidance','corrected','restored','duplicate'];
 const labels={...text,enrollment:text.enrol,stale:text.changed};
-const date=new Intl.DateTimeFormat('hy-AM',{dateStyle:'short',timeStyle:'short'});
 function el(tag,value,cls){
   const n=document.createElement(tag);
   if(value!=null)n.textContent=value;
@@ -148,7 +148,7 @@ function ticket(item,platform,mutate){
   const actions=bar(), heading=bar(el('h4',labels[item.category]));
   if(item.priority==='urgent')heading.append(el('strong',text.urgent,'beta-urgent'));
   const line=hook(card(heading,el('strong',labels[item.status],'beta-status'),
-    note(uiText('beta.time',{value:date.format(new Date(item.openedAt))},betaTextHy)),
+    note(uiText('beta.time',{value:teacherDateTime(item.openedAt)??'—'},betaTextHy)),
     note(uiText('beta.case',{value:item.caseId},betaTextHy))),'ticket');
   const send=(action,fields={})=>mutate(action,{caseId:item.caseId,revision:item.revision,...fields});
   if(item.resolution)line.append(el('p',labels[item.resolution]));

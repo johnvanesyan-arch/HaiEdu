@@ -7,6 +7,7 @@ import ts from 'typescript';
 import {uiText,copyParameters} from '../web/interface-locale.mjs';
 import {escapeHtml} from '../web/text-safety.mjs';
 import {learningPagesTextHy} from '../web/learning-pages-copy.hy.mjs';
+import {appendAssignmentReturn,readFocusPlanId} from '../web/assignment-diagnostic.mjs';
 
 // Each normalized digest is bound to the real archived pre-extraction module.
 // Expanding fixed copy is a source-equivalent control, not a browser/provider run.
@@ -79,6 +80,18 @@ function normalize(source,filename) {
   const transformed=ts.transform(sf,[transformer]);try{return ts.createPrinter({removeComments:true,newLine:ts.NewLineKind.LineFeed}).printFile(transformed.transformed[0]);}finally{transformed.dispose();}
 }
 
+// W4 added exactly one import and one result action after copy extraction.
+// Pin the whole updated program too, then compare the remaining program with
+// the original archive. No historical digest is replaced.
+function archivedControl(source,filename){
+  if(filename!=='diagnostic.js')return normalize(source,filename);
+  assert.equal(sha(normalize(source,filename)),'07af60904b657507a444c4f11f624e534c1087cb128b43a605d9e8386e120c54','diagnostic with assignment return');
+  const original=source
+    .replace("import {readFocusPlanId,appendAssignmentReturn} from './assignment-diagnostic.mjs';",'')
+    .replace(`appendAssignmentReturn($("resultPanel").querySelector('.assessment-result-actions'),readFocusPlanId(location.search));`,'');
+  return normalize(original,filename);
+}
+
 function controlledModule(source,filename,{review=false}={}) {
   const nodes=new Map();let created=0;
   function node(id){if(nodes.has(id))return nodes.get(id);const classes=new Set(),attributes={},children=[];let text='',html='';
@@ -91,7 +104,10 @@ function controlledModule(source,filename,{review=false}={}) {
     Object.defineProperties(n,{textContent:{get:()=>text,set:v=>{text=String(v??'');}},innerHTML:{get:()=>html,set:v=>{html=String(v??'');children.splice(0);}},parentElement:{get:()=>node(id+':parent')}});nodes.set(id,n);return n;}
   const client={auth:{onAuthStateChange(){return{data:{subscription:{unsubscribe(){}}}};}},functions:{invoke:async()=>({data:{}})}};
   const window={location:{search:review?'?mode=chapter_review':'?skill=skill1',replace(){},assign(){}},addEventListener(){},dispatchEvent(){},__haieduSupabaseClient:client};
-  const context=vm.createContext({window,document:{getElementById:node,createElement:tag=>node('created:'+tag+':'+created++),createElementNS:(_ns,tag)=>node('created:'+tag+':'+created++),querySelector:()=>null,querySelectorAll:()=>[],body:{dataset:{}}},
+  // This element is already in diagnostic.html. Pre-create it on both sides
+  // so reading the existing container doesn't appear to add a DOM node.
+  if(filename==='diagnostic.js')node('resultPanel').querySelector('.assessment-result-actions');
+  const context=vm.createContext({window,location:window.location,readFocusPlanId,appendAssignmentReturn,document:{getElementById:node,createElement:tag=>node('created:'+tag+':'+created++),createElementNS:(_ns,tag)=>node('created:'+tag+':'+created++),querySelector:()=>null,querySelectorAll:()=>[],body:{dataset:{}}},
     uiText,learningPagesTextHy,escapeHtml,createClient:()=>client,SUPABASE_URL:'https://fixture.invalid',SUPABASE_PUBLISHABLE_KEY:'fixture',URLSearchParams,URL,Intl,Date,Math,Number,String,Object,Array,Set,Map,JSON,Promise,
     learnerAccess:()=>({snapshot:()=>({}),refresh:async()=>({}),subscribe:()=>()=>{}}),publishLearnerAccess(){},roleRoutingReady:Promise.resolve(),routeSession:async()=>({}),
     rateLimitMessage:()=>null,recordRecommendationTelemetry:async()=>{},setRemediationQuestion(){},captureFocusHandoff:()=>()=>{},numericAnswerInput:label=>'<input aria-label="'+escapeHtml(label)+'">',
@@ -109,7 +125,7 @@ const skill={id:'skill1',code:'PHY7-U01-S01',nameHy:'<img src=x onerror=alert(1)
 const dashboard={latestDiagnostic:{correct:0,answered:2,percent:0,completedAt:'2026-12-12T00:00:00Z'},progress:{completedSkills:0,totalSkills:2,percent:0},skills:[skill],recommendation:{action:'practice_skill',skill}};
 
 test('all seven normalized modules match their real archived pre-extraction program fingerprints',()=>{
-  for(const filename of files)assert.equal(sha(normalize(read(filename),filename)),EXPECTED[filename].normalizedSha256,filename);
+  for(const filename of files)assert.equal(sha(archivedControl(read(filename),filename)),EXPECTED[filename].normalizedSha256,filename);
 });
 
 test('finite catalogue is plain copy and every key is used through its explicit scoped import',()=>{
@@ -119,7 +135,7 @@ test('finite catalogue is plain copy and every key is used through its explicit 
 });
 
 for(const filename of files)test(filename+' renders identically to its fingerprint-verified archived program control',()=>{
-  const source=read(filename),control=normalize(source,filename);assert.equal(sha(control),EXPECTED[filename].normalizedSha256);
+  const source=read(filename),control=archivedControl(source,filename);assert.equal(sha(control),EXPECTED[filename].normalizedSha256);
   for(const review of filename==='practice.js'?[false,true]:[false]){
     const before=controlledModule(control,filename,{review}),after=controlledModule(source,filename,{review});
     const commands=[];

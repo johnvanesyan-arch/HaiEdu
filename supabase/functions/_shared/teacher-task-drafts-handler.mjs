@@ -42,7 +42,7 @@ export function createTeacherTaskDraftsHandler({createAdmin,hasActiveLiveSession
   }catch(error){
    let code=String(error?.message??'').split('\n')[0].trim();
    if(['resource_forbidden','learning_context_unavailable','written_context_unavailable','written_read_only'].includes(code))code='assignment_forbidden';
-   const statuses={task_draft_invalid:400,task_draft_conflict:409,task_draft_unavailable:404,assignment_already_assigned:409,assignment_forbidden:403,assignment_unavailable:404,assignment_conflict:409,assignment_preview_stale:409,assignment_recipients_invalid:400,assignment_recipient_limit:400,task_draft_invalid:400,assignment_reason_required:400,assignment_storage_unavailable:503,assignment_file_invalid:503};
+   const statuses={task_draft_invalid:400,task_draft_conflict:409,task_draft_unavailable:404,assignment_already_assigned:409,assignment_forbidden:403,assignment_unavailable:404,assignment_conflict:409,assignment_preview_stale:409,assignment_recipients_invalid:400,assignment_recipient_limit:400,assignment_reason_required:400,assignment_storage_unavailable:503,assignment_file_invalid:503};
    return reply({error:statuses[code]?code:'service_unavailable'},statuses[code]??503);
   }
  };

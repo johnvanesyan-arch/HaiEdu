@@ -2,7 +2,9 @@
 
 14 December 2026 · [Phase 1 evidence](phase-1-platform-audit-20261214.md) · Baseline [a96fa02](https://github.com/johnvanesyan-arch/HaiEdu/commit/a96fa0208e10483a01c265ebb7d50e222d22beb4)
 
-All 17 workflow findings are open. Priority reflects the consequence if a user encounters the issue. The local fixtures cannot tell us how often this happens in a school. Four high priorities affect finding, assigning or managing work. Eleven medium priorities affect guidance, decisions or unsaved changes. Two low priorities affect error wording and date display. The four release requirements below are tracked separately.
+**Phase 2 status.** All 17 workflow findings were repaired and tested locally. See the [repair results](phase-2-platform-repairs-20261214.md) and [release rehearsal](phase-2-local-release-20261214.md) for evidence and remaining requirements. The [frozen register](https://github.com/johnvanesyan-arch/HaiEdu/blob/e2eccc5a77a6e1100857eb82f4e610c9adfff24c/docs/phase-2-repair-register-20261214.md) preserves the file and line references as they were during the audit.
+
+**At the audit checkpoint.** Priority reflects the consequence if a user encounters the issue. The local fixtures cannot tell us how often this happens in a school. Four high priorities affect finding, assigning or managing work. Eleven medium priorities affect guidance, decisions or unsaved changes. Two low priorities affect error wording and date display. The four release requirements below are tracked separately.
 
 For each repair, first convert its reproduction into a regression that fails against the baseline. Recheck other users of the same component. Test the compiled pages as well as the underlying service when both change. Use fictional records. Keep the existing subject, school and account boundaries intact.
 
@@ -101,7 +103,7 @@ The [worker](../supabase/releases/sprint-18-5/year-worker.mjs) needs a scheduler
 3. Qualify R1–R3 locally before final integration. Keep R4's hosted work and real provider verification deferred. Record each resolution against its ID, test evidence and commit.
 4. Run integrated student, teacher, content and administrator journeys on the same build. Validate the existing Grade 7 subject requirements before a formal school pilot.
 
-Affected production QA: none. This register records observations and proposed fixes only.
+Affected production QA: none for the original audit. The [Phase 2 report](phase-2-platform-repairs-20261214.md) lists affected suites for the changes.
 
 Production QA not run (paused by owner).
 

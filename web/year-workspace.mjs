@@ -233,7 +233,7 @@ function historyPanel({root,workspace,api,current,role,notice}) {
   list.firstElementChild.click();
 }
 
-export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>true,openClass,initial='current',historyOnly=false,onChange,departureMember,onMembershipChange}){
+export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>true,openClass,initial='current',historyOnly=false,showPlacement=false,onChange,departureMember,onMembershipChange}){
   if(historyOnly && (role!=='student'||schoolId!=null))throw failure('year_unavailable',403);
   const container=element('section','year-workspace');
   container.dataset.testid='year-workspace';
@@ -309,7 +309,13 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
     if(workspace.schoolName&&!(reports&&role==='student'))title.append(element('p','year-school',workspace.schoolName));
     head.append(title);
     const nav=element('div','year-actions year-tools');
-    const go=where=>()=>{notice('');void render(where)};
+    const go=where=>()=>{
+      // Only a user-initiated departure can be declined. A change of
+      // school year, account or classroom access must still reset the view.
+      if(work&&cleanup?.canLeave?.()===false)return;
+      notice('');
+      void render(where);
+    };
     if(work){
       nav.append(button(uiText('schoolYear.manage',undefined,yearWorkspaceTextHy),'year-tools-back',go('current')));
     }else if(reports||managing){
@@ -345,8 +351,15 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
       notice:(...args)=>{if(current())notice(...args)}};
     try{
       if(work){
+        // The intervention inbox may be empty while a school placement is
+        // pending. Keep the placement visible when the inbox replaces its list.
+        if(role==='student'&&showPlacement){
+          student(body,context);
+          props.root=element('div');
+          body.append(props.root);
+        }
         const {mountInterventions}=await import('./interventions.mjs');
-        if(current())mountInterventions({...props,...classWork,back:role==='teacher'?go('analytics'):undefined});
+        if(current())cleanup=mountInterventions({...props,...classWork,back:role==='teacher'?go('analytics'):undefined});
       }else if(reports||managing){
         const {mountYearContinuity}=await import('./year-continuity.mjs');
         if(current()){

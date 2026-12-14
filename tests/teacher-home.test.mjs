@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {fixture,id,context,token} from './fixtures/written-work-api.mjs';
 import {compile} from './fixtures/learning-acceptance.mjs';
+import {teacherClassLabels} from '../supabase/functions/_shared/classroom-reference.mjs';
 import {readBatchedTeacherDashboard,TeacherDashboardReadError} from '../supabase/functions/_shared/teacher-dashboard-batch.ts';
 import {AcademicContextDenied} from '../supabase/functions/_shared/academic-context.ts';
 import {verifyTeacherReadIdentity} from '../supabase/functions/_shared/teacher-read-identity.mjs';
@@ -15,7 +16,7 @@ before(async()=>{
  }
  for(const n of [0,1]){const body={context:context(n),payload:{taskId:id(1000+n)}};const opened=await(await f.request({action:'open',...body})).json();const submitted=await f.request({action:'submit',...body,payload:{...body.payload,expectedRevision:opened.work?.revision??0,text:Array(80).fill('synthetic').join(' ')}});assert.equal(submitted.status,200);}
  const original=f.admin.rpc;f.admin.rpc=async(name,args)=>{calls.push(name);return original(name,args);};
- compile(readFileSync('supabase/functions/get-teacher-dashboard/index.ts','utf8'),{
+ compile(readFileSync('supabase/functions/get-teacher-dashboard/index.ts','utf8'),{teacherClassLabels,
   createClient:()=>f.admin,verifyTeacherReadIdentity,isTeacherWorkspaceRequest,readBatchedTeacherDashboard,TeacherDashboardReadError,AcademicContextDenied,
   Deno:{env:{get:()=> 'https://fixture.invalid'},serve:fn=>handle=fn},
  },[]);

@@ -1417,7 +1417,8 @@ async function openStudent(studentId, skillId = null, opener = document.activeEl
     return;
   }
 
-  $("studentDrawerName").textContent = data.student.displayName;
+  const rosterName=dashboard?.institutionalTeacher ? klass.students?.find(s=>s.id===studentId)?.displayName : null;
+  $("studentDrawerName").textContent = rosterName || data.student.displayName;
   if (dashboard?.institutionalTeacher) { renderSchoolStudentPanel(data, klass, skillId, focusTarget); return; }
   const attempts = data.recentAttempts.map((a) => `
     <tr><td>${escapeHtml(a.itemCode ?? "—")}</td><td>${a.correct ? "✓" : "✗"}</td><td>${a.hintUsed ? uiText('teacherHome.teacher.attempts.177', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.attempts.178', undefined, teacherHomeTextHy)}</td><td>${teacherDateTime(a.createdAt) ?? "—"}</td></tr>`).join("");

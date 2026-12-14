@@ -1,0 +1,290 @@
+{
+  "formatVersion": 1,
+  "scope": "owned-disposable-local",
+  "prerequisite": {
+    "plan": "supabase/updates/plan.json",
+    "sha256": "abe1b6068ac0c769b2085bb5f3efeb49f22f8791cc39701f9eecc823afe7908d",
+    "lastUpdate": "20261201180239_practice_skill_selection"
+  },
+  "steps": [
+    {
+      "file": "sprint-18-managed-auth/forward.sql",
+      "purpose": "forward",
+      "sha256": "eb0a277001c2d31108506c7d5cbe84735124e2bb0f2dc9b2c435b1403b6210a8"
+    },
+    {
+      "file": "sprint-18-auth-locks/forward.sql",
+      "purpose": "forward",
+      "sha256": "834e7257497b6c9bd97b0bb9d0af6e6fe830fd6b35a834919f6e6f426ab6c956"
+    },
+    {
+      "file": "sprint-18-5/00-legacy-inventory.sql",
+      "purpose": "read-only",
+      "sha256": "06d07ddca7984c8317368b17329b0bba842e34f9752211db222ebe8f00d9c7fb"
+    },
+    {
+      "file": "sprint-18-5/01-foundation.sql",
+      "purpose": "forward",
+      "sha256": "17ef5ebddc77b550c2c9a18f78ff97efb1db8a8008b4acb1a2d86fed5603400a"
+    },
+    {
+      "file": "sprint-18-5/02-progression.sql",
+      "purpose": "forward",
+      "sha256": "56fbf0a3cc3b3fc3653c0d1da8fbe287a343238dd989381d525053c51caf279d"
+    },
+    {
+      "file": "sprint-18-5/02-setup.sql",
+      "purpose": "forward",
+      "sha256": "9e242ee0436e4b1adcb26ae15044ebee3e7ef87c3f3552bcb59733797b8adf45"
+    },
+    {
+      "file": "sprint-18-5/03-classrooms.sql",
+      "purpose": "forward",
+      "sha256": "5bab81f7d19cc1cb392367849c27b0f4ad498518e06067113cf2258635e0ac4b"
+    },
+    {
+      "file": "sprint-18-5/04-enrollment.sql",
+      "purpose": "forward",
+      "sha256": "06ca77404f62230b03b5796371042386e35df5104dc2b32e0fb97ab75685b30d"
+    },
+    {
+      "file": "sprint-18-5/05-year-context.sql",
+      "purpose": "forward",
+      "sha256": "f9d40967be2718b1d5ab0ef471ebc7a8aeb7e68445c54ee062778b0ecd53bb0b"
+    },
+    {
+      "file": "sprint-18-5/06-workspace.sql",
+      "purpose": "forward",
+      "sha256": "c930f3a5fafe6597e70ac92da05f1e2d0b32fff50ea09e0eef18bae4d710f45c"
+    },
+    {
+      "file": "sprint-18-5/07-backend.sql",
+      "purpose": "forward",
+      "sha256": "412be77fb68c8988b40387a2e055d4e338dfe011023fafac7a052d287388a031"
+    },
+    {
+      "file": "sprint-18-5/08-legacy-mapping.sql",
+      "purpose": "forward",
+      "sha256": "daf869101a5d912895913c2ba20e612789354dd3031a609d7ec11de3bb0830b9"
+    },
+    {
+      "file": "sprint-18-5/09-worker.sql",
+      "purpose": "forward",
+      "sha256": "7e2c1effe9e23c67ca01927d9ac90f932870f7eaea28b686939aa22f51f56975"
+    },
+    {
+      "file": "sprint-18-5/10-transitions.sql",
+      "purpose": "forward",
+      "sha256": "634d64ed9fc5e1e78d0b532ce74e4630c237944b40643fedcd2c8c0684aea6c0"
+    },
+    {
+      "file": "sprint-18-5/11-history.sql",
+      "purpose": "forward",
+      "sha256": "05d198a2bc353987e4270d4523ce1cde4c53a75490f3129366345faacf405bdd"
+    },
+    {
+      "file": "sprint-18-5/12-recovery.sql",
+      "purpose": "forward",
+      "sha256": "be9a2853b8be1658f1a87f9a017631b1befb36fb7cdd12af233c9013c22e6f82"
+    },
+    {
+      "file": "sprint-18-5/13-claim-closure.sql",
+      "purpose": "forward",
+      "sha256": "80f41c1fa7638a8a4943a5dfe04a6acb37c410634ed75c52b8f778b9883174c4"
+    },
+    {
+      "file": "sprint-19/00-assignment-window.sql",
+      "purpose": "forward",
+      "sha256": "2f81f7bb05302a1b72e79f7cf8d6720667f227737d8c036efb97fd35002d3d78"
+    },
+    {
+      "file": "sprint-19/01-configuration.sql",
+      "purpose": "forward",
+      "sha256": "f46d2eb4592a4ce3f90fb1eb3663cfc1ea5e5d332749edeed0c1162bfa6c1b21"
+    },
+    {
+      "file": "sprint-19/02-support.sql",
+      "purpose": "forward",
+      "sha256": "dab0680b5a134016c1560711e7a46049cf6d3ff7fa7eb30812642d49f02ae92f"
+    },
+    {
+      "file": "sprint-19/03-inbox.sql",
+      "purpose": "forward",
+      "sha256": "a291f341d3a76a03b296430d89740016ebfcb01705ba7399a93aaf96a1c5f815"
+    },
+    {
+      "file": "sprint-19/04-late-admission.sql",
+      "purpose": "forward",
+      "sha256": "2839a1821adee0729a2e4a65695e49e525c1988bc3ba1b8de2fdf415e99992ef"
+    },
+    {
+      "file": "sprint-23/00-profile.sql",
+      "purpose": "forward",
+      "sha256": "4d5b6fc4b44566aa7f4b516a352c5b9d4df7633bef31506cd69ecb1e853737ce"
+    },
+    {
+      "file": "sprint-23/01-links.sql",
+      "purpose": "forward",
+      "sha256": "829809f991cb670985b7cd7340739c865a52802ce64aa8a880bac67a9299fc17"
+    },
+    {
+      "file": "sprint-24/00-evidence.sql",
+      "purpose": "forward",
+      "sha256": "9fc0c2c9a8b3bed02332a68233733731a23f77b0c9ee5f03c988f4477d808cf5"
+    },
+    {
+      "file": "sprint-24/01-portability.sql",
+      "purpose": "forward",
+      "sha256": "5230d9e607694a2a290b676865eb96cde743e48b9a88ab6ab9e105aa3779b7c0"
+    },
+    {
+      "file": "sprint-24-5/00-bank.sql",
+      "purpose": "forward",
+      "sha256": "d61e1c352f47389f0b090f8bed1e2ea9de7da82fa534695f71667fb5dfdb8442"
+    },
+    {
+      "file": "sprint-24-5/01-plans.sql",
+      "purpose": "forward",
+      "sha256": "df9b6ecc2051470548000e93dd475cf2768d7353d72ef91ce62bb75e74b6b3db"
+    },
+    {
+      "file": "sprint-24-5/02-work.sql",
+      "purpose": "forward",
+      "sha256": "effca021c51bcf5ef35144460d00d736365e6b8811cc1fd2fb04092ff9561b51"
+    },
+    {
+      "file": "sprint-25/00-context.sql",
+      "purpose": "forward",
+      "sha256": "561fd9c078a36513446441fa518d574fd0ea0519fba9b5bee434eaef4267d0b0"
+    },
+    {
+      "file": "sprint-25/01-ledger.sql",
+      "purpose": "forward",
+      "sha256": "e9a4560a5695023004ba49579a95b8c15c5f3af6f435c364068709eba22f6c60"
+    },
+    {
+      "file": "sprint-26/00-hierarchy.sql",
+      "purpose": "forward",
+      "sha256": "792474d9c81459dfb0063901f3e9087c07383d6b568d0a1c6c36b36d8e833b02"
+    },
+    {
+      "file": "sprint-26/01-analytics.sql",
+      "purpose": "forward",
+      "sha256": "141b0a88c6b44be3f198bc6b2ae6a8177790553cd896fad5da4b6c7a631592f5"
+    },
+    {
+      "file": "sprint-26/02-curriculum.sql",
+      "purpose": "forward",
+      "sha256": "92dabaf3ac6868112fa4a106c8cc04f7d616b7e3f5b054b70376f88b64f743e5"
+    },
+    {
+      "file": "sprint-26/03-operations.sql",
+      "purpose": "forward",
+      "sha256": "0493d4b98fc5e91c3957981b45ea773d2e18f03a5e648ca558ea9d29246a061f"
+    },
+    {
+      "file": "sprint-26/05-api.sql",
+      "purpose": "forward",
+      "sha256": "4828e221f3e3267b1ed56720ca7455064eea171936e9989429c514715d67b88c"
+    },
+    {
+      "file": "phase-2/01-classroom-reference.sql",
+      "purpose": "forward",
+      "sha256": "50ae8e23f181ad427ddbf60663ecb3e81a2a2c72eb29a9df7703dd5ba2cfb197"
+    }
+  ],
+  "sdk": {
+    "lockSha256": "f5889c694cfaebff279c872775b17abab14b69b4e5fe78d85162ba4d80932a99",
+    "resolverSha256": "49b78d825d0f430268a873b05e56b12ee430fa8713c010ce6d007f3f7b097cfe",
+    "registrySha256": "80d1e7feab320d3898316c54fb5f2538e03c6a2dca90301346b7a4bdf9418d68",
+    "stagingResolution": {
+      "2": "2.118.0",
+      "2.118.0": "2.118.0",
+      "2.57.4": "2.57.4",
+      "2.95.0": "2.95.0"
+    },
+    "handlersBySourceVersion": {
+      "2": [
+        "accept-staff-account",
+        "bootstrap-school",
+        "complete-student-invitation",
+        "get-chapter-mastery-lifecycle",
+        "get-content-quality-dashboard",
+        "get-content-review-history",
+        "get-mastery-check-status",
+        "get-pilot-item-analytics",
+        "get-practice-item",
+        "get-remediation-help",
+        "get-school-admin-overview",
+        "get-school-performance-analytics",
+        "get-school-subject-options",
+        "get-school-teachers",
+        "get-session-item",
+        "get-student-dashboard",
+        "get-student-onboarding-options",
+        "join-class",
+        "manage-content-quality",
+        "manage-institutional-invitation",
+        "manage-institutional-membership",
+        "manage-institutional-teacher-class",
+        "manage-misconception-reviews",
+        "manage-remediation-guides",
+        "manage-resource-assignments",
+        "manage-school-academic-year",
+        "manage-school-teacher",
+        "manage-staff-invitation",
+        "manage-student-invitation",
+        "manage-teacher-class",
+        "manage-teacher-profile",
+        "manage-teacher-subject",
+        "provision-staff-account",
+        "provision-student-account",
+        "record-recommendation-event",
+        "redeem-institutional-invitation",
+        "start-learning-session",
+        "submit-answer",
+        "submit-mastery-answer"
+      ],
+      "2.118.0": [
+        "academic-year-workspace",
+        "get-client-failure-summary",
+        "get-student-classes",
+        "get-teacher-academic-context",
+        "get-teacher-dashboard",
+        "get-teacher-student",
+        "get-teacher-workspace",
+        "institutional-beta",
+        "record-client-failure"
+      ],
+      "2.57.4": [
+        "get-admin-dashboard",
+        "get-learning-audio",
+        "get-learning-task-set",
+        "get-my-privacy",
+        "get-student-history",
+        "get-student-work",
+        "get-unit-guides",
+        "manage-admin-account",
+        "manage-baseline-compatibility",
+        "manage-curriculum-transition",
+        "manage-curriculum-work",
+        "manage-my-privacy",
+        "manage-supplementary-resources",
+        "manage-teacher-feedback",
+        "manage-teacher-task-delivery",
+        "manage-teacher-task-drafts",
+        "manage-teacher-task-review",
+        "manage-teacher-task-review-files",
+        "manage-teacher-task-sources",
+        "manage-teacher-task-student-files",
+        "manage-teacher-task-student-work",
+        "manage-unit-materials",
+        "manage-writing-assignments",
+        "manage-written-work"
+      ],
+      "2.95.0": [
+        "get-learning-context"
+      ]
+    }
+  }
+}

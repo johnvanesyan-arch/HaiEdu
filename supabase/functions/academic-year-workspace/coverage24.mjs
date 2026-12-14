@@ -45,7 +45,7 @@ function quality(correct,n){
     review:high<=0.35?'difficult':low>=0.95?'easy':'monitor'};
 }
 
-export function coverageMetrics(facts,collectGap){
+export function coverageMetrics(facts,collectGap,classroomNames){
   const teacher=facts.role==='teacher';
   const unit=byId(facts.units),skill=byId(facts.skills),outcome=byId(facts.outcomes);
   const enrolled=byId(facts.learners);
@@ -214,7 +214,7 @@ export function coverageMetrics(facts,collectGap){
       collectGap?.({...group,sessions:id=>recent.get(group.skillId).get(id).map(row=>row.sessionId)});
       for(const id of group.members.keys()){
         const member=enrolled.get(id);
-        if(member?.name&&member.groupId===facts.assignmentId)names.push(member.name);
+        if(member?.name&&member.groupId===facts.assignmentId)names.push(classroomNames?.get(id)??member.name);
       }
     }
     return {skill:group.skill,learners:group.learners,names:limit(names.sort()),

@@ -17,7 +17,7 @@ import {resumeExactSession,curriculumContinueUnavailable} from './curriculum-wor
 const draftable=type=>['typed_fields','exact_number','matching','ordering'].includes(type);
 const collectResponse=(root,item)=>item.type==='exact_number'?collectExactNumberResponse(root,item.responseDefinition,{draft:true}):item.type==='typed_fields'?collectTypedResponse(root,item.responseDefinition):collectArrangementResponse(root,item.type,item.responseDefinition);
 // Server-owned counts, option presentation, scoring, help and original bound policy.
-export function mountLearningPlayer({root,supabase,context,skills=[],mode,targetSkillId,expectedSessionId,isCurrent,onComplete}) {
+export function mountLearningPlayer({root,supabase,context,skills=[],mode,targetSkillId,expectedSessionId,isCurrent,onComplete,onResult}) {
   let live=true, busy=false, session, current, started, serial=0, policy, saveTimer,disposeStimulus;
   const valid = () => live && isCurrent();
   const guardUnsaved = event => {
@@ -44,7 +44,7 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
     const request=++serial;
     const data=refreshed??await invoke('get-session-item',{sessionId:session.id});
     if(!valid() || request!==serial)return;
-    if(data.complete){ current=null;root.innerHTML=`<h2>${uiText('learning.player.serve.text.1', undefined, learningTextHy)}</h2>${assessmentResultMarkup(data.assessmentResult,{hideUnassessed:true}) || `<p>${data.summary.correct}/${data.summary.answered} · ${data.summary.percent}%</p>`}<button type="button">${uiText('learning.player.serve.text.2', undefined, learningTextHy)}</button>`;root.querySelector('button').onclick=onComplete;focusHandoff?.move(root.querySelector('h2'));return; }
+    if(data.complete){ current=null;root.innerHTML=`<h2>${uiText('learning.player.serve.text.1', undefined, learningTextHy)}</h2>${assessmentResultMarkup(data.assessmentResult,{hideUnassessed:true}) || `<p>${data.summary.correct}/${data.summary.answered} · ${data.summary.percent}%</p>`}<button type="button">${uiText('learning.player.serve.text.2', undefined, learningTextHy)}</button>`;root.querySelector('button').onclick=onComplete;onResult?.(root);focusHandoff?.move(root.querySelector('h2'));return; }
     current=data;started=performance.now();
     data.hintLevel=Number(data.remediation?.hintLevelUsed??0);
     const type=data.item.type;

@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'supabase/functions/_shared/classroom-reference.mjs'
+      - 'web/assignment-diagnostic.mjs'
       - 'web/year-continuity-copy.hy.mjs'
       - 'web/year-continuity.mjs'
       - 'web/learner-profile.mjs'

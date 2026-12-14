@@ -7,6 +7,8 @@ import {chromium,expect} from '@playwright/test';
 import {serveWeb} from '../fixtures/built-web-server.mjs';
 import {id} from '../fixtures/year-lifecycle-db.mjs';
 import {betaSchool,betaRoute} from '../fixtures/beta-school.mjs';
+import {rateLimitFallback} from '../../web/rate-budget-feedback.mjs';
+import {adminTextHy as adminCopy} from '../../web/admin-copy.hy.mjs';
 import {betaTextHy as hy} from '../../web/beta-copy.hy.mjs';
 let browser,server;
 before(async()=>{
@@ -266,6 +268,9 @@ test('master freezes a national report, reviews one school and stages a release 
   await click('view');
   await click('publishSnapshot');
   await expect(b('content')).toContainText(labels['national.freeze']);
+  assert.match(labels['national.freeze'],/միայն.*գործող.*աշակերտ/);
+  assert.match(labels['national.freeze'],/կրկին կազմել հնարավոր չէ/);
+  await checkLayout(page,'national-publication',b('tools'));
   await b('confirm').evaluate(n=>{n.click();n.click()});
   await click('retry');
   await expect(b('report-result')).toContainText('55%');
@@ -380,4 +385,207 @@ test('a master reviews an unlinked school before assigning it, and changing scop
   await expect(b('content')).toContainText('Նոր դպրոց');
   await expect(b('linkSchool')).toHaveCount(0);
   assert.equal((await fixture.call(10,{op:'directory'})).unmapped,0);
+});
+
+// Delay only the selected school operation. All other reads use the ordinary
+// dashboard mock so independent selectors and the overview can change freely.
+async function schoolControls(t,section){
+  const page=await dashboard(t,'school_admin');
+  await page.evaluate(section=>{
+    const gateway=window.__haieduSupabaseClient.functions,invoke=gateway.invoke;
+    const year={label:'2026–27',id:'current',starts_on:'2000-01-01',ends_on:'2199-12-31',status:'active'};
+    const member={membership_id:'teacher',display_name:'Fixture',subjects:[],classes:[],membership_status:'active'};
+    const fail=(status,code)=>({data:null,error:{context:new Response(JSON.stringify({error:code}),{status})}});
+    window.state={years:{},teachers:{},reads:[],hold:'',status:0};
+    gateway.invoke=async(name,options)=>{
+      const {schoolId,action}=options.body,s=window.state;
+      const roster=name==='get-school-teachers',years=name==='manage-school-academic-year';
+      if(!roster&&!years&&name!=='manage-school-teacher')return invoke(name,options);
+      const op=roster?'roster':action;
+      const status=s.status;
+      if(roster||op==='list')s.reads.push([op,schoolId]);
+      else window.requests.push([op,schoolId]);
+      if(op===s.hold)await new Promise(done=>window.delayed.push(done));
+      if(roster){
+        const account_status=s.teachers[schoolId];
+        if(account_status==='failed')return fail(503,'school_teachers_failed');
+        return {data:{teachers:account_status?[{...member,account_status}]:[]}};
+      }
+      if(op==='list'){
+        if(s.years[schoolId]==='failed')return fail(503,'school_years_unavailable');
+        return {data:{years:s.years[schoolId]?[{...year,status:s.years[schoolId]}]:[]}};
+      }
+      if(status)return fail(status,status===409?'school_year_overlap':status===429?'rate_limit_exceeded':'failed');
+      if(years)s.years[schoolId]=op==='archive'?'archived':'active';
+      return {data:op==='create'?{yearId:year.id}:{updated:true}};
+    };
+    location.hash=section;
+  },section);
+  await expect(page.locator('#'+section)).toBeVisible();
+  return page;
+}
+const configure=(page,state)=>page.evaluate(data=>Object.assign(window.state,data),state);
+const adminLabel=key=>adminCopy['admin.school_admin.'+key];
+const enterYear=async page=>{
+  await page.locator('#yearLabel').fill('2026–27');
+  await page.locator('#yearStart').fill('2026-09-01');
+  await page.locator('#yearEnd').fill('2027-06-30');
+};
+test('basic school readiness waits for both lists and counts usable teachers after a failed refresh',async t=>{
+  const p=await schoolControls(t,'overviewPanel'),school=p.locator('#overviewSchool');
+  const hint=p.locator('#overviewMessage'),count=p.locator('#overviewTeachers');
+  await configure(p,{years:{a:'failed',b:'active'},teachers:{a:'active',b:'active'},hold:'roster'});
+  await school.selectOption('b');
+  await expect(p.locator('#overviewYear')).toHaveText('2026–27');
+  await expect(hint).toHaveText(adminLabel('loadSchoolAnalytics'));
+  await settle(p,0);
+  await expect(hint).toHaveText(adminLabel('renderOverview.6'));
+  await expect(count).toHaveText('1');
+  await configure(p,{hold:'',teachers:{a:'active',b:'failed'}});
+  await p.evaluate(()=>location.hash='teachersPanel');
+  await p.locator('#refreshTeachersBtn').press('Enter');
+  await expect(p.locator('#rosterMessage')).toHaveText(adminLabel('loadTeacherRoster'));
+  await p.evaluate(()=>location.hash='overviewPanel');
+  await expect(count).toHaveText('—');
+  await expect(hint).toHaveText(adminLabel('loadTeacherRoster'));
+  await checkLayout(p,'overview-failed',p.locator('#overviewPanel'));
+  for(const account of [null,'suspended','active']){
+    await school.selectOption('a');
+    await expect(hint).toHaveText(adminLabel('loadYears'));
+    await configure(p,{teachers:{a:'active',b:account}});
+    await school.selectOption('b');
+    await expect(count).toHaveText(account==='active'?'1':'0');
+    await expect(hint).toHaveText(adminLabel(account==='active'?'renderOverview.6':'renderOverview.5'));
+  }
+});
+
+for(const back of [false,true])for(const status of [0,409])
+test('a delayed year create stays on its original view '+(back?'A→B→A':'A→B')+' status '+status,async t=>{
+  const p=await schoolControls(t,'yearPanel'),school=p.locator('#yearSchool');
+  await configure(p,{hold:'create',status});
+  await enterYear(p);
+  await p.locator('#yearForm button').press('Enter');
+  await school.selectOption('b');
+  if(back)await school.selectOption('a');
+  await expect(p.locator('#yearList')).toHaveText(adminLabel('loadYears.2'));
+  const reads=await p.evaluate(()=>window.state.reads);
+  await settle(p,0);
+  assert.deepEqual(await p.evaluate(()=>window.requests),[['create','a']]);
+  assert.deepEqual(await p.evaluate(()=>window.state.reads),reads);
+  await expect(p.locator('#yearMessage')).toBeEmpty();
+  await expect(p.locator('#yearForm button')).toBeEnabled();
+  if(back)await school.selectOption('b');
+  await school.selectOption('a');
+  await expect(p.locator('#yearList')).toContainText(status?adminLabel('loadYears.2'):'2026–27');
+});
+
+test('year creation distinguishes SDK overlap, throttling and other errors',async t=>{
+  const p=await schoolControls(t,'yearPanel');
+  await enterYear(p);
+  for(const [status,expected] of [[409,adminLabel('page.3')],[429,rateLimitFallback],[503,adminLabel('page.4')]]){
+    await configure(p,{status});
+    await p.locator('#yearForm button').press('Enter');
+    await expect(p.locator('#yearMessage')).toHaveText(expected);
+    if(status===409)await checkLayout(p,'year-overlap',p.locator('#yearPanel'));
+  }
+});
+
+for(const [panel,selector,list,messageId,action] of [
+  ['yearPanel','yearSchool','yearList','yearMessage','restore'],
+  ['teachersPanel','rosterSchool','teacherRoster','rosterMessage','archive'],
+])test('a delayed '+action+' cannot refresh another school’s '+panel,async t=>{
+  const p=await schoolControls(t,panel);
+  await configure(p,{years:{b:'archived'},teachers:{b:'active'},hold:action});
+  await p.locator('#'+selector).selectOption('b');
+  const rows=p.locator('#'+list);
+  if(action==='restore')await rows.locator('summary').press('Enter');
+  p.on('dialog',dialog=>dialog.accept());
+  await rows.getByRole('button',{name:adminCopy['admin.admin.actionButtons.'+(action==='restore'?'7':'4')],exact:true}).press('Enter');
+  await p.locator('#'+selector).selectOption('a');
+  const feedback=p.locator('#'+messageId);
+  if(action==='archive')await expect(feedback).toHaveText(adminLabel('loadTeacherRoster.2'));
+  const before=await feedback.textContent(),reads=await p.evaluate(()=>window.state.reads);
+  await settle(p,0);
+  assert.deepEqual(await p.evaluate(()=>window.requests),[[action,'b']]);
+  assert.deepEqual(await p.evaluate(()=>window.state.reads),reads);
+  await expect(feedback).toHaveText(before);
+});
+
+test('school and platform support show the same unambiguous local timestamp',async t=>{
+  const fixture=await betaSchool();
+  t.after(()=>fixture.close());
+  const intercept=(body,reply)=>{
+    if(body.action==='supportList')for(const ticket of reply.body.data.cases){
+      ticket.openedAt=new Date(2026,8,1,17,30).toISOString();
+    }
+    return reply;
+  };
+  const school=tools(await dashboard(t,'school_admin',{fixture,intercept}));
+  await school('support').click();
+  await school('category').selectOption('privacy');
+  await school('create').click();
+  await expect(school('ticket')).toBeVisible();
+  const platform=tools(await dashboard(t,'admin',{fixture,intercept}));
+  await platform('support').click();
+  await platform('school').click();
+  await expect(platform('ticket')).toBeVisible();
+  for(const ticket of [school('ticket'),platform('ticket')]){
+    assert.ok((await ticket.innerText()).includes(hy['beta.time'].replace('{value}','01.09.2026 17:30')));
+  }
+});
+
+test('delegation shows the home region and national option and recovers from a stale choice',async t=>{
+  const fixture=await nationalDemo();
+  t.after(()=>fixture.close());
+  const p=await dashboard(t,'admin',{fixture}),b=national(p);
+  await b('open').press('Enter');
+  await b('delegates').press('Enter');
+  for(const total of [1,0]){
+    await b('revoke').first().press('Enter');
+    await b('confirm').press('Enter');
+    await expect(b('revoke')).toHaveCount(total);
+  }
+  const destinations=b('destination');
+  assert.deepEqual(await destinations.evaluateAll(fields=>fields.map(el=>Array.from(el.options,o=>o.value))),
+    [['','all',fixture.regionA],['','all',fixture.regionB]]);
+  await checkLayout(p,'national-destinations',b('tools'));
+  await destinations.first().selectOption(fixture.regionA);
+  await b('delegate').first().press('Enter');
+  // A change after preview must not be mistaken for expiry of the operator.
+  await fixture.db.query("update public.profiles set account_status='suspended' where id=$1",[id(11)]);
+  await b('confirm').press('Enter');
+  await expect(b('status')).toHaveText(labels['national.conflict']);
+  await b('retry').press('Enter');
+  await b('delegates').press('Enter');
+  await expect(destinations).toHaveCount(1);
+  await expect(b('content')).toContainText(labels['national.grantUnavailable']);
+  await expect(b('revoke')).toHaveCount(0);
+});
+
+test('the one-time report counts only represented schools for the selected academic start year',async t=>{
+  const f=await nationalDemo();
+  t.after(()=>f.close());
+  const schoolId=id(70999),yearId=id(71999);
+  await f.db.query('insert into public.schools(id,name,school_code) values ($1,$2,$3)',[schoolId,'Synthetic 9','TEST26-9']);
+  await f.call(10,{op:'linkSchool',regionId:f.regionA,schoolId,requestId:crypto.randomUUID()});
+  const directory=await f.call(10,{op:'directory'});
+  assert.equal(directory.regions.reduce((total,r)=>total+r.schools,0),9);
+  // A current year with another start year and no placements is outside this census.
+  await f.db.query(`insert into public.academic_years(id,school_id,label,starts_on,ends_on,status,created_by)
+    values ($1,$2,'Other',make_date($3,12,31),current_date+10,'active',$4)`,[yearId,schoolId,f.year-1,id(10)]);
+  await f.db.query('insert into private.school_year_context(school_id,current_year_id,enabled) values ($1,$2,true)',[schoolId,yearId]);
+  const p=await dashboard(t,'admin',{fixture:f}),b=national(p);
+  await b('open').press('Enter');
+  await b('report').press('Enter');
+  await b('year').fill(String(f.year));
+  await b('view').press('Enter');
+  await expect(b('content')).toContainText(labels['national.freeze']);
+  await b('publishSnapshot').press('Enter');
+  await expect(b('content')).toContainText(labels['national.freeze']);
+  assert.doesNotMatch(labels['national.freeze'],/բոլոր կցված դպրոցները/);
+  await b('confirm').press('Enter');
+  await expect(b('status')).toHaveText(labels['national.saved']);
+  const report=year=>f.call(10,{op:'analytics',regionId:null,year});
+  assert.equal((await report(f.year)).schools,8);
+  assert.equal((await report(f.year-1)).state,'pending');
 });

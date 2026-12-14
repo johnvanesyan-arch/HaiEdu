@@ -30,7 +30,8 @@ const assets=new Map([
   ...styles.map(name=>['/'+name+'.css','text/css']),
   ['/assets/fonts/noto-sans-armenian-ui-ded672ae8d54.woff2','font/woff2'],
   ['/assets/fonts/noto-sans-armenian-variable.ttf','font/ttf'],
-  ...['interventions','interventions-copy.hy','ai-assistance','ai-assistance-copy.hy','interface-locale',
+  ...['interventions','interventions-copy.hy','assignment-diagnostic','learning-navigation','text-safety',
+    'ai-assistance','ai-assistance-copy.hy','interface-locale',
     'runtime-locale.hy','terminology.hy','interface-errors.hy','common-copy.hy','shared-chrome.hy','ux-copy.hy'
   ].map(name=>['/'+name+'.mjs','text/javascript']),
 ]);

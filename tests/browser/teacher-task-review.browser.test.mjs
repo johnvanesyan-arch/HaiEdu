@@ -85,3 +85,18 @@ test('a delayed return receipt reports a newer student submission without claimi
  await p.locator('[data-tr-back]').click();await open(p);await expect(p.locator('[data-tr-body]')).toContainText('Revised explanation with a new example.');
  assert.deepEqual(f.errors,[]);
 });
+
+test('a historical custom submission keeps its classroom label in the review action and opened work',async t=>{
+ const f=await reviewSurface(browser,t),p=f.teacher;
+ await f.db.query("update profiles set display_name='Նույն Անուն' where id in ($1,$2)",[id(10),id(12)]);
+ await f.db.exec(await readFile('supabase/releases/phase-2/01-classroom-reference.sql','utf8'));
+ await p.reload();
+ const openButton=p.locator('[data-tr-open]');
+ await openButton.waitFor();
+ const entry=await openButton.locator('..').innerText();
+ const pupil=entry.match(/Նույն Անուն · № [A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}/)?.[0];
+ assert.ok(pupil);
+ assert.ok((await openButton.ariaSnapshot()).includes(pupil));
+ await open(p);
+ await expect(p.locator('[data-tr-body]')).toContainText(pupil);
+});

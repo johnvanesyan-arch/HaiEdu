@@ -10,16 +10,19 @@
 | Phase 25.7 — Live AI integration | Postponed |
 | Phase 26.7 — Production infrastructure and capacity testing | Postponed |
 | Phase 1 — Comprehensive platform audit | [Completed locally](phase-1-platform-audit-20261214.md) |
-| Phase 2 — Bug fixes and optimization | **[Next](phase-2-repair-register-20261214.md)** |
-| Final integration and usability testing | Pending |
+| Phase 2 — Bug fixes and optimization | [Completed locally](phase-2-platform-repairs-20261214.md) |
+| Phase 3 — Final integration and usability testing | **Next** |
 | Production deployment and access restoration | Pending |
 
 The [earlier open checks](#platform-work-while-expansion-is-paused) still apply. The local audit covered all five account roles and delegated regional and national administration. See the [project status register](project-status.md) for release evidence.
 
 ## Sprint updates
 
+<!-- phase-2-platform-repairs-20261214 -->
+**14 December 2026 UTC — [Phase 2, local repairs](phase-2-platform-repairs-20261214.md).** All 17 workflow findings have local repairs and regression tests. The [release rehearsal](phase-2-local-release-20261214.md) records the remaining operating requirements. Phase 3 will follow complete workflows across the five roles and review usability on desktop and phone. Hosted access restoration and deployment remain separate.
+
 <!-- phase-1-platform-audit-20261214 -->
-**14 December 2026 UTC — [Phase 1, local platform audit](phase-1-platform-audit-20261214.md).** Reviewed the implemented platform through 26.6 and the earlier outstanding requirements. [Phase 2](phase-2-repair-register-20261214.md) starts with keeping assignment workflows available and making the intended learner and diagnostic clear. Integration and usability checks follow the repairs.
+**14 December 2026 UTC — [Phase 1, local platform audit](phase-1-platform-audit-20261214.md).** Reviewed the implemented platform through 26.6 and the earlier outstanding requirements. [Phase 2](phase-2-repair-register-20261214.md) prioritized keeping assignment workflows available and making the intended learner and diagnostic clear. Integration and usability checks follow the repairs.
 
 <!-- sprint-26-national-readiness-20261214 -->
 **14 December 2026 UTC — [Sprint 26, local rehearsal](sprint-26-national-readiness-20261214.md).** The local platform sequence through phase 26.6 now includes delegated administration, annual participation, curriculum policy, operations and recovery. Phase 26.7 remains deferred alongside 25.7 and the content expansion sprints. The integrated platform audit followed this checkpoint.

@@ -1,5 +1,6 @@
 import {handleAssistant} from './ai-commands.mjs';
 import {handleIntervention} from './interventions.mjs';
+import {classroomNames} from '../_shared/classroom-reference.mjs';
 import {staffReport} from './analytics24.mjs';
 import {validProfilePage,validHistoryExport} from './profile-commands.mjs';
 
@@ -87,6 +88,13 @@ export async function yearCommand(identity,body,rpc) {
   }
   if (plain(body) && body.action==='intervention') {
     const result=await handleIntervention(identity,body,rpc,{uuid,nullableId,text,revision,date,plain,uniqueIds,denied,invalid,unavailable});
+    if(identity.role==='teacher'&&result.status===200&&body.command.op==='board'){
+      try{
+        const roster=result.data.roster;
+        const names=await classroomNames(body.command.assignmentId,roster);
+        result.data.roster=roster.map(({id})=>({id,name:names.get(id)}));
+      }catch{return unavailable()}
+    }
     if(identity.ai===true&&result.status===200&&['board','inbox'].includes(body.command.op))result.data.aiAvailable=true;
     return result;
   }
@@ -107,7 +115,9 @@ export async function yearCommand(identity,body,rpc) {
       if(error?.code==='54000')return {status:413,error:'analytics_limit'};
       if(error)return unavailable();
       if(personal)return validHistoryExport(data)?{status:200,data:{version:'history-24-v1',...data}}:unavailable();
-      const report=staffReport(data,body,identity.role);
+      const named=body.action==='advancedAnalytics'&&identity.role==='teacher'&&data.scope==='current';
+      const names=named?await classroomNames(body.assignmentId,data.learners):undefined;
+      const report=staffReport(data,body,identity.role,names);
       if(report&&body.action==='advancedAnalytics'&&identity.interventions===true&&
           report.role==='teacher'&&report.scope==='current')report.canIntervene=true;
       return report?{status:200,data:report}:denied();

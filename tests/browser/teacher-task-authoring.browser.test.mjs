@@ -107,3 +107,27 @@ test('editing saved teacher instructions clears the saved indicator without send
  await p.locator('[data-editor-save]').click();await expect(p.getByTestId('teacher-task-draft-state')).toContainText('Պահպանված սևագիր');
  assert.equal((await f.db.query('select definition from teacher_task_drafts')).rows[0].definition.instructions,'A changed private instruction.');assert.deepEqual(f.errors,[]);
 });
+
+test('selected namesake remains visible when a custom task recipient search hides the checked row',async t=>{
+ const {addLearner}=await import('../fixtures/resource-assignments-db.mjs');
+ const f=await surface(t),p=f.page;
+ await addLearner(f.db);
+ await f.db.query("update profiles set display_name='Նույն Անուն' where id in ($1,$2)",[id(10),id(12)]);
+ for(const path of ['migrations/20261030203408_teacher_task_student_work.sql','migrations/20261030203409_teacher_task_review.sql','releases/phase-2/01-classroom-reference.sql']){
+   await f.db.exec(await readFile('supabase/'+path,'utf8'));
+ }
+ await fill(p);
+ await p.locator('[data-editor-prepare]').click();
+ await p.locator('[name=customAudience][value=selected]').click();
+ const recipients=p.getByRole('checkbox',{name:/Նույն Անուն · №/});
+ await expect(recipients).toHaveCount(2);
+ const labels=await recipients.evaluateAll(items=>items.map(n=>n.labels[0].innerText.trim()));
+ assert.notEqual(labels[0],labels[1]);
+ await recipients.last().check();
+ await p.locator('[data-send-search]').fill('Ուրիշ');
+ await expect(recipients).toHaveCount(0);
+ const summary=await p.locator('[data-send-summary]').innerText();
+ assert.ok(summary.includes(labels[1]));
+ assert.ok(!summary.includes(labels[0]));
+ assert.deepEqual(f.errors,[]);
+});

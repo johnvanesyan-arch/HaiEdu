@@ -525,3 +525,13 @@ body:is([data-haiedu-student],[data-forest-surface]) .amp-mobile-link { font-wei
  body[data-haiedu-student]:has(.student-work-home):not([data-student-utility]) main.shell > .topbar > div:first-child { flex: 1 1 12rem; }
  body[data-haiedu-student]:has(.student-work-home):not([data-student-utility]) main.shell > .topbar h1 { font-size: clamp(1rem,6.25vw,var(--student-text-title)); overflow-wrap: normal; word-break: normal; }
 }
+
+/* At narrow phone widths enlarged Armenian words can exceed the whole
+   content column. Allow a break only when an entire word cannot fit. */
+@media (max-width:389px) {
+ body[data-haiedu-student]:has(.student-work-home):not([data-student-utility]) main.shell > .topbar h1,
+ body[data-haiedu-student] .student-work-home #mySubjects h2,
+ body[data-haiedu-student] .student-work-home :is(h2,h3,h4,summary,label,button,.button-link) {
+   min-width: 0; overflow-wrap: anywhere;
+ }
+}

@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import {createHash,randomUUID} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {id} from './fixtures/year-lifecycle-db.mjs';
+import {localEdge} from './fixtures/local-edge.mjs';
+import {token} from './fixtures/session-rate-budget.mjs';
 import {withYearPostgres} from './fixtures/year-races.mjs';
 import {installBetaOnboarding} from './fixtures/beta-onboarding-db.mjs';
 
@@ -198,7 +200,7 @@ await withYearPostgres(async ({sql,uuid,race})=>{
   // Negative control before the new guard. Demonstrate the earlier mismatch in
   // a transaction which never commits, then repeat with the exact same offer.
   const late=digest();
-  result(invitation(a,a.late,late));
+  const lateId=result(invitation(a,a.late,late));
   const unmatched=sql(`begin; set local role service_role;
     do $$begin perform public.service_${redeem(a.late,late)};end$$;
     reset role;
@@ -226,6 +228,86 @@ await withYearPostgres(async ({sql,uuid,race})=>{
   };
   denied(redeem(a.late,late),'institutional_join_code_unavailable');
   noPlacement(a.late);
+  // The existing operator RPC is independent of dashboard discovery. Run the
+  // real Edge modules with simulated Auth, binding the SDK to this fixture.
+  // No network calls or browser-side operator controls are involved.
+  async function discovery(visible) {
+    const origin='https://isolated.invalid';
+    const actor=id(a.admin),session=id(a.admin+100);
+    const claims={sub:actor,session_id:session,aal:'aal2',aud:'authenticated',
+      iss:origin+'/auth/v1',exp:Math.floor(Date.now()/1000)+3600};
+    const bearer=token(a.admin,claims);
+    const client={
+      auth:{getUser:async()=>({data:{user:{id:actor}}}),getClaims:async()=>({data:{claims}})},
+      from(table){
+        assert.equal(table,'profiles');
+        return {select(){return this},eq(key,value){
+          assert.equal(key,'id');
+          assert.equal(value,actor);
+          return this;
+        },maybeSingle:async()=>({data:JSON.parse(sql(`select json_build_object('role',role,'account_status',account_status)
+          from public.profiles where id=${uuid(a.admin)}`))})};
+      },
+      async rpc(name,args){
+        if(name==='service_validate_active_session'){
+          assert.equal(args.p_user_id,actor);
+          assert.equal(args.p_session_id,session);
+          return {data:result(`validate_active_session(${quote(actor)},${quote(session)})`)==='t'};
+        }
+        assert.equal(args.p_actor,actor);
+        if(name==='service_list_staff_invites_14b')
+          return {data:JSON.parse(service(`select coalesce(json_agg(r),'[]') from public.service_list_staff_invites_14b(${quote(actor)}) r`))};
+        assert.equal(args.p_session,session);
+        if(name==='service_reserve_session_rate_budgets')
+          return {data:data(`reserve_session_rate_budgets(${quote(actor)},${quote(session)},${json(args.p_costs)})`)};
+        assert.equal(name,'service_beta_configuration_19');
+        assert.equal(args.p_school,a.schoolId);
+        assert.equal(args.p_action,'configuration');
+        assert.equal(Object.keys(args.p_fields).length,0);
+        return {data:configuration(a)};
+      },
+    };
+    async function request(route,body,status) {
+      const {handler,messages}=localEdge(route,client,{SUPABASE_URL:origin,SUPABASE_SERVICE_ROLE_KEY:'isolated-only',
+        HAIEDU_RATE_BUDGETS_MODE:'off',HAIEDU_INSTITUTIONAL_BETA_MODE:visible?'rehearsal-v1':'off'});
+      const response=await handler(new Request(origin+'/'+route,{method:'POST',
+        headers:{authorization:'Bearer '+bearer,'content-type':'application/json'},body:JSON.stringify(body)}));
+      assert.equal(response.status,status,route);
+      assert.deepEqual(messages,[]);
+      return response.json();
+    }
+    const list=await request('manage-staff-invitation',{action:'list'},200);
+    assert.deepEqual(list.betaTools,visible?{actorId:actor}:undefined);
+    const report=await request('institutional-beta',{action:'configuration',schoolId:a.schoolId},visible?200:503);
+    if(visible)assert.deepEqual(report.data,configuration(a));
+    else assert.equal(report.error,'beta_service_unavailable');
+    return list.invitations;
+  }
+  // Operational writes only go through the supported services. The fixture
+  // independently checks the original offers, admissions and immutable audit.
+  const receipts=()=>JSON.parse(sql(`select jsonb_object_agg(id,encode(sha256(convert_to(to_jsonb(r)::text,'UTF8')),'hex'))
+    from private.progression_audit r where event in ('admission_decision','admission_consumed')`));
+  const checkReceipts=(previous,added=0)=>{
+    const next=receipts();
+    assert.equal(Object.keys(next).length,Object.keys(previous).length+added);
+    for(const [key,hash] of Object.entries(previous))assert.equal(next[key],hash,'changed admission receipt');
+    return next;
+  };
+  function pending(s,offer,admissionId,expected) {
+    const invitation=s===a;
+    const table=invitation?'institutional_invitations':'institutional_join_codes';
+    const student=invitation?'recipient_user_id':'used_by';
+    const state=sql(`select o.used_at is not null, o.revoked_at is not null, o.expires_at>now(),
+      o.${student} is not distinct from ${!invitation&&expected!=='consumed'?'null':uuid(s.late)},
+      d.cancelled_at is not null, d.consumed_at is not null,
+      (select count(*) from public.institutional_class_enrollments e where e.student_id=d.student_id
+        and e.school_id=d.school_id and e.class_id=d.class_id and e.status='active'),
+      (select count(*) from private.school_placements p where p.student_id=d.student_id and p.school_id=d.school_id)
+      from public.${table} o join private.beta_admissions_19 d on d.class_id=o.class_id and d.school_id=o.school_id
+      where o.id=${quote(offer)} and d.id=${quote(admissionId)} and d.student_id=${uuid(s.late)}
+      and d.school_id=${s.school} and d.assignment_id=${s.assignment}`);
+    assert.equal(state,{pending:'f|f|t|t|f|f|0|0',cancelled:'f|f|t|t|t|f|0|0',consumed:'t|f|t|t|f|t|1|1'}[expected]);
+  }
   function approve(s,student) {
     const fields=admission(s,student);
     const preview=data(decision(s,'preview',fields));
@@ -239,32 +321,78 @@ await withYearPostgres(async ({sql,uuid,race})=>{
     assert.deepEqual(data(approved),record);
     assert.equal(record.status,'approved');
     assert.equal(Date.parse(record.expiresAt),Date.parse(deadline));
-    return record.admissionId;
+    return {approved,record,requestId};
   }
-  const cancelled=approve(a,a.late);
+  const first=approve(a,a.late);
+  const cancelled=first.record.admissionId;
+  const code=digest();
+  const codeId=result(join(b,code));
+  const second=approve(b,b.late);
+  const grant=second.record.admissionId;
+  const staff=await discovery(true);
+  pending(a,lateId,cancelled,'pending');
+  pending(b,codeId,grant,'pending');
+  const before=receipts();
+  assert.equal(Object.keys(before).length,2);
+  assert.deepEqual(await discovery(false),staff);
+  assert.deepEqual(data(first.approved),first.record);
+  assert.deepEqual(data(second.approved),second.record);
+  denied(decision(a,'cancel',{admissionId:cancelled,requestId:first.requestId}),'admission_conflict');
+  checkReceipts(before);
+  pending(a,lateId,cancelled,'pending');
+  pending(b,codeId,grant,'pending');
+  console.log('PASS disabling discovery hid beta tools and preserved both pending offers and original approval receipts');
+
+  // While hidden, A cancels an approval without revoking the underlying
+  // invitation. B completes its approved offer through the ordinary join.
   const withdrawal=decision(a,'cancel',{admissionId:cancelled,requestId:randomUUID()});
-  // The waiting redemption must observe the committed cancellation.
   await race(asService(withdrawal),asService(redeem(a.late,late)),/institutional_join_code_unavailable/);
   const status=data(withdrawal);
   assert.equal(status.status,'cancelled');
   assert.deepEqual(data(withdrawal),status);
   denied(redeem(a.late,late),'institutional_join_code_unavailable');
   noPlacement(a.late);
-  approve(a,a.late);
-  noPlacement(a.late);
-  checkEnrollment(a,a.late,data(redeem(a.late,late)));
-  assert.equal(configuration(a).status,'stale');
-  assert.equal(configuration(b).status,'reviewed');
-  const code=digest();
-  result(join(b,code));
-  const grant=approve(b,b.late);
+  pending(a,lateId,cancelled,'cancelled');
+  const withdrawn=checkReceipts(before,1);
   denied(joinWith(22,code),'institutional_join_code_unavailable');
   noPlacement(22);
-  // Existing curriculum transition gates can immediately reject simultaneous
-  // redemptions as busy. After commit, the same offer must stay unavailable.
   checkEnrollment(b,b.late,data(joinWith(b.late,code)));
   denied(joinWith(b.late,code),'institutional_join_code_unavailable');
   denied(decision(b,'cancel',{admissionId:grant,requestId:randomUUID()}),'42501');
+  pending(b,codeId,grant,'consumed');
+  const hidden=checkReceipts(withdrawn,1);
+  assert.equal(configuration(a).status,'reviewed');
+  assert.equal(configuration(b).status,'stale');
+  assert.deepEqual(await discovery(false),staff);
+  console.log('PASS hidden discovery retained the admission guard, cancelled A once and enrolled B once');
+
+  assert.deepEqual(await discovery(true),staff);
+  // An approval replay is a historical receipt. It must not reactivate an
+  // earlier cancellation or create a second grant for a completed enrollment.
+  assert.deepEqual(data(first.approved),first.record);
+  assert.deepEqual(data(withdrawal),status);
+  assert.deepEqual(data(second.approved),second.record);
+  denied(redeem(a.late,late),'institutional_join_code_unavailable');
+  pending(a,lateId,cancelled,'cancelled');
+  pending(b,codeId,grant,'consumed');
+  checkReceipts(hidden);
+  const replacement=approve(a,a.late);
+  assert.notEqual(replacement.record.admissionId,cancelled);
+  pending(a,lateId,replacement.record.admissionId,'pending');
+  noPlacement(a.late);
+  const reapproved=checkReceipts(hidden,1);
+  checkEnrollment(a,a.late,data(redeem(a.late,late)));
+  denied(redeem(a.late,late),'invitation_unavailable');
+  assert.equal(configuration(a).status,'stale');
+  const settled=checkReceipts(reapproved,1);
+  assert.deepEqual(data(replacement.approved),replacement.record);
+  assert.deepEqual(data(withdrawal),status);
+  pending(a,lateId,replacement.record.admissionId,'consumed');
+  pending(b,codeId,grant,'consumed');
+  checkReceipts(settled);
+  assert.equal(sql(`select count(*) from private.beta_admissions_19
+    where cancelled_at is null and consumed_at is null`),'0');
+  console.log('PASS restored discovery retained all six audit records, one placement per offer and no pending approval');
   for (const s of schools) {
     assert.equal(data(`year_workspace_185(${scope(s,s.late)})`).context.summary.subjects[0].state,'enrolled');
     reviewConfiguration(s,3);

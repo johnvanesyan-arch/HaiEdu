@@ -1,5 +1,14 @@
 # Learning API contract
 
+<!-- phase-2-platform-repairs-20261214 -->
+**14 December 2026 UTC — [Phase 2, local repairs](phase-2-platform-repairs-20261214.md).** The following changes apply together in the [local candidate](phase-2-local-release-20261214.md).
+
+- For `academic-year-workspace` action `intervention`, a teacher `board` can return `manualOnly: true` and `suggestions: []` when the evidence query has no usable history or exceeds its reporting limit. The command repeats the board check for the requested teaching assignment. The board's own size limit still returns 413 `intervention_limit`. Saving a recommendation still requires current, complete evidence.
+- Student `inbox` accepts `{op:'inbox'}`, the same command with `offset` (a nonnegative multiple of 50), or with a single UUID `focusPlanId`. The server processes up to 50 candidates per page. Follow the optional `nextOffset` even if eligibility checks remove every row on the current page. A focused return can yield one eligible row or none. Refresh starts again at the beginning. The result is a current view and can change between requests.
+- A row requiring a diagnostic carries `context` with `enrollmentId`, `curriculumReleaseId`, `unitId`, `subject` and `unitTitle`. The browser must match current navigation before offering the link. A return link requests the inbox again. Opening or submitting still checks the prerequisite.
+- Current institutional teacher labels include a [classroom reference](../supabase/functions/_shared/classroom-reference.mjs). This affects teacher dashboard names, gap lists, intervention rosters and teacher task projections. Commands use the existing identifiers. Aggregate exports exclude these labels.
+- In `institutional-beta`, national `delegates` returns `grantRegionId` (UUID or null) for each membership in the platform administrator view. Null means no new grant is available. `regionId` still describes the current grant. A changed target for `delegate` returns 409 `national_changed` after the administrator check. Missing authority is denied.
+
 <!-- sprint-26-national-readiness-20261214 -->
 **14 December 2026 UTC — [Sprint 26, local rehearsal](sprint-26-national-readiness-20261214.md).** With both rehearsal switches enabled, `institutional-beta` accepts `{action:'national',command}`. The [15-operation contract](sprint-26-national-readiness-20261214.md#request-contract) binds reads, decisions and retries to a current administrator session. `manage-staff-invitation` can signal dashboard availability. The signal grants no permission.
 

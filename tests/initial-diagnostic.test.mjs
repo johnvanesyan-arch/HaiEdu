@@ -1,3 +1,4 @@
+import {readFocusPlanId,appendAssignmentReturn} from '../web/assignment-diagnostic.mjs';
 import * as interfaceCopyBindings from './fixtures/interface-copy-bindings.mjs';
 import * as rateFeedbackBindings from '../web/rate-budget-feedback.mjs';
 import test from 'node:test';
@@ -56,7 +57,7 @@ function diagnosticUi(dashboard, startResponse={}) {
   function node(id){
     if(!nodes.has(id)){
       const classes=new Set(['hidden']);
-      nodes.set(id,{textContent:'',innerHTML:'',disabled:false,href:'',classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c)},addEventListener(){}});
+      nodes.set(id,{textContent:'',innerHTML:'',disabled:false,href:'',classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c)},addEventListener(){},querySelector(){return null}});
     }
     return nodes.get(id);
   }
@@ -64,6 +65,7 @@ function diagnosticUi(dashboard, startResponse={}) {
     .replace(/^import .*;\n/gm,'').replace('const supabase = window.__haieduSupabaseClient ||= createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);','').replace(/prepare\(\);\s*$/,'');
   const calls=[];
   const context=vm.createContext(Object.assign({},interfaceCopyBindings,Object.assign({document:{getElementById:node},window:{location:{replace(){},assign(){}}},
+    readFocusPlanId,appendAssignmentReturn,location:{search:''},URLSearchParams,
     invokeLearnerFunction,createAnswerRequest,showAnswerRecovery,clearAnswerRecovery,
     supabase:{auth:{getSession:async()=>({data:{session:{}}})},functions:{invoke:async name=>{calls.push(name);return {data:name==='get-student-dashboard'?dashboard:startResponse};}}},
     recordRecommendationTelemetry:async()=>{},performance:{now:()=>0}},rateFeedbackBindings)));

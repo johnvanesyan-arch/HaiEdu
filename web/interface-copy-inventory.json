@@ -9170,6 +9170,12 @@
     "web/interventions.mjs": {
       "references": [
         {
+          "key": "work.all",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "work.approve",
           "parameters": [],
           "catalogue": "web/interventions-copy.hy.mjs",
@@ -9294,6 +9300,24 @@
           "count": 1
         },
         {
+          "key": "work.diagnosticCourse",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.diagnosticUnavailable",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.discardDraft",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "work.done",
           "parameters": [],
           "catalogue": "web/interventions-copy.hy.mjs",
@@ -9326,6 +9350,12 @@
           "count": 1
         },
         {
+          "key": "work.emptyPage",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "work.emptySearch",
           "parameters": [],
           "catalogue": "web/interventions-copy.hy.mjs",
@@ -9338,7 +9368,22 @@
           "count": 1
         },
         {
+          "key": "work.existingFollowUp",
+          "parameters": [
+            "status",
+            "title"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "work.expired",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.focused",
           "parameters": [],
           "catalogue": "web/interventions-copy.hy.mjs",
           "count": 1
@@ -9409,6 +9454,12 @@
           "count": 1
         },
         {
+          "key": "work.limit",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "work.log",
           "parameters": [],
           "catalogue": "web/interventions-copy.hy.mjs",
@@ -9428,6 +9479,12 @@
         },
         {
           "key": "work.moderate",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.next",
           "parameters": [],
           "catalogue": "web/interventions-copy.hy.mjs",
           "count": 1
@@ -9507,6 +9564,14 @@
           "count": 1
         },
         {
+          "key": "work.page",
+          "parameters": [
+            "number"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "work.parent",
           "parameters": [
             "title"
@@ -9539,6 +9604,12 @@
           "parameters": [
             "value"
           ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.previousPage",
+          "parameters": [],
           "catalogue": "web/interventions-copy.hy.mjs",
           "count": 1
         },
@@ -9588,6 +9659,12 @@
           "count": 1
         },
         {
+          "key": "work.refreshStudent",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "work.reject",
           "parameters": [],
           "catalogue": "web/interventions-copy.hy.mjs",
@@ -9624,6 +9701,18 @@
           "parameters": [
             "date"
           ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.removed",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.repeatHelp",
+          "parameters": [],
           "catalogue": "web/interventions-copy.hy.mjs",
           "count": 1
         },
@@ -17562,7 +17651,7 @@
           "key": "admin.school_admin.loadSchoolAnalytics",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "admin.school_admin.loadSchoolAnalytics.2",
@@ -17610,7 +17699,7 @@
           "key": "admin.school_admin.loadTeacherRoster",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "admin.school_admin.loadTeacherRoster.2",
@@ -17628,7 +17717,7 @@
           "key": "admin.school_admin.loadYears",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 2
+          "count": 3
         },
         {
           "key": "admin.school_admin.loadYears.2",
@@ -17718,7 +17807,7 @@
           "key": "admin.school_admin.page.2",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 2
+          "count": 1
         },
         {
           "key": "admin.school_admin.page.3",
@@ -25566,7 +25655,7 @@
           "key": "access.login.pending",
           "parameters": [],
           "catalogue": "web/access-copy.hy.mjs",
-          "count": 4
+          "count": 3
         },
         {
           "key": "access.recovery.checkEmail",
@@ -37979,6 +38068,12 @@
           "count": 1
         },
         {
+          "key": "national.grantUnavailable",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "national.impact",
           "parameters": [],
           "catalogue": "web/national-copy.hy.mjs",
@@ -38396,6 +38491,18 @@
           "key": "national.yes",
           "parameters": [],
           "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
+    "web/assignment-diagnostic.mjs": {
+      "references": [
+        {
+          "key": "work.backToAssignment",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
           "count": 1
         }
       ],

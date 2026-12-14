@@ -70,7 +70,7 @@ export function validate(f,request,role){
   });
 }
 
-export function staffReport(facts,request,role){
+export function staffReport(facts,request,role,names){
   validate(facts,request,role);
   const exporting=request.action==='exportAnalytics';
   const {scope,schoolId,yearId,assignmentId,releaseId,yearLabel,subject,grade,releaseNumber}=facts;
@@ -82,7 +82,7 @@ export function staffReport(facts,request,role){
   // Apply school-level cell protection to downloads even for teachers.
   const safe=exporting?{...facts,role:'school_admin',learners:facts.learners.map(l=>({...l,name:null}))}:facts;
   const show=role==='teacher'||eligible;
-  const report={...context,progress:show?progressMetrics(safe):null,coverage:show?coverageMetrics(safe):null};
+  const report={...context,progress:show?progressMetrics(safe):null,coverage:show?coverageMetrics(safe,undefined,names):null};
   if(exporting)return report;
   return {...report,schoolId,yearId,assignmentId,releaseId,canExport:eligible,benchmark:show?schoolBenchmark(facts):null};
 }

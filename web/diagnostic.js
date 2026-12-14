@@ -1,5 +1,6 @@
 import {uiText} from './interface-locale.mjs';
 import {learningPagesTextHy} from './learning-pages-copy.hy.mjs';
+import {readFocusPlanId,appendAssignmentReturn} from './assignment-diagnostic.mjs';
 import {rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml} from './text-safety.mjs';
 import {invokeLearnerFunction,createAnswerRequest,showAnswerRecovery,clearAnswerRecovery,numericAnswerInput} from './answer-response-recovery.mjs';
@@ -295,6 +296,7 @@ function renderResults(data, fresh) {
   $("stateCard").classList.add("hidden");
   $("questionPanel").classList.add("hidden");
   $("resultPanel").classList.remove("hidden");
+  appendAssignmentReturn($("resultPanel").querySelector('.assessment-result-actions'),readFocusPlanId(location.search));
   $("resultScore").textContent = `${latest.correct}/${latest.answered} · ${latest.percent}%`;
   $("resultText").textContent = fresh
     ? uiText("learn.pages.diagnostic.renderResults.014",undefined,learningPagesTextHy)

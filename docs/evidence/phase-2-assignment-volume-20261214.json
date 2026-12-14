@@ -1,0 +1,86 @@
+{
+  "student": [
+    {
+      "assigned": 499,
+      "pages": 10,
+      "listed": 499,
+      "completed": 1
+    },
+    {
+      "assigned": 500,
+      "pages": 10,
+      "listed": 500,
+      "completed": 1,
+      "openNewest": 200
+    },
+    {
+      "assigned": 501,
+      "pages": 11,
+      "listed": 501,
+      "completed": 1,
+      "openNewest": 200
+    }
+  ],
+  "mixedHistory": [
+    {
+      "eligible": 499,
+      "pages": 11,
+      "listed": 499,
+      "excluded": 3
+    },
+    {
+      "eligible": 500,
+      "pages": 11,
+      "listed": 500,
+      "excluded": 3
+    },
+    {
+      "eligible": 501,
+      "pages": 11,
+      "listed": 501,
+      "excluded": 3
+    }
+  ],
+  "teacher": [
+    {
+      "completed": 9999,
+      "storedPlans": 0,
+      "roster": 10,
+      "items": 8,
+      "board": 200,
+      "manualOnly": false
+    },
+    {
+      "completed": 10000,
+      "storedPlans": 1,
+      "roster": 10,
+      "items": 8,
+      "board": 200,
+      "manualOnly": false
+    },
+    {
+      "completed": 10001,
+      "storedPlans": 2,
+      "roster": 10,
+      "items": 8,
+      "board": 200,
+      "manualOnly": true
+    }
+  ],
+  "answerLimit": [
+    {
+      "answers": 50000,
+      "roster": 10,
+      "items": 8,
+      "board": 200,
+      "manualOnly": false
+    },
+    {
+      "answers": 50001,
+      "roster": 10,
+      "items": 8,
+      "board": 200,
+      "manualOnly": true
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 # Student dashboard acceptance — 27 October 2026
 
+<!-- phase-2-platform-repairs-20261214 -->
+**14 December 2026 · [Phase 2 local checks](phase-2-platform-repairs-20261214.md).** Home, Courses and My Work agree while a promoted learner awaits a classroom. Assessments have a separate inbox, paging and a return link from the required diagnostic. [Navigation regressions](../tests/browser/student-year-navigation.browser.test.mjs) include ordinary work, assessments, both, neither and a partial source failure. Owner usability acceptance: not given.
+
 **14 December 2026 · Local coverage update.** The [platform audit](phase-1-platform-audit-20261214.md) distinguishes local implementations from earlier live checks. The [repair register](phase-2-repair-register-20261214.md) covers unresolved placement guidance, assignments and account navigation. Earlier approvals and the scope of the historical evidence are unchanged.
 
 **16.5B.4 follow-up:** owner-reported subject symbols and account first-paint defects are corrected and deployed together with the public Forest palette. PR/main CI passes 1,464 unit/integration tests and 177 native-browser checks; seven changed production files match and fresh English/analytics checks pass. This is an evidenced follow-up to available-scope technical acceptance; final owner usability sign-off is not claimed. [Correction record](student-visual-corrections.md).

@@ -62,6 +62,9 @@ test('the gated administrator route verifies both active session and delegation 
   assert.equal((await invoke(11,directory)).scope,'none');
   assert.equal((await invoke(10,directory)).scope,'master');
   const assign={op:'delegate',membershipId:id(21),regionId:regionA,days:2,requestId:id(2710)};
+  const candidates=await invoke(10,{op:'delegates',offset:0});
+  assert.deepEqual(candidates.memberships.map(m=>m.grantRegionId),[regionA,regionB]);
+  await invoke(10,{...assign,regionId:regionB,requestId:id(2709)},409);
   const grant=await invoke(10,assign);
   assert.deepEqual(await invoke(10,assign),grant);
   await invoke(10,{...assign,days:3},409);

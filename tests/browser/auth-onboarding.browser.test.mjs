@@ -83,7 +83,7 @@ async function fixture(t, { view = 'login', code = 'weak_password', thrown = fal
     if (name === 'account-access') name += '.html';
     if (name === 'config.js') return route.fulfill({ contentType: 'text/javascript', body: 'export const SUPABASE_URL="https://synthetic.invalid";export const SUPABASE_PUBLISHABLE_KEY="synthetic-key";' });
     if (name === 'auth-challenge-config.mjs' && configMode !== 'actual') return route.fulfill({ contentType: 'text/javascript', body: `export const AUTH_CHALLENGE={enabled:${challenge},provider:"turnstile",siteKey:${JSON.stringify(badConfig ? '' : 'synthetic-key')}};` });
-    if (['index.html', 'join.html', 'teacher.html', 'school-admin', 'content.html', 'admin.html'].includes(name)) return route.fulfill({ contentType: 'text/html', body: '<p>Authorized destination</p>' });
+    if (['index.html', 'teacher.html', 'school-admin', 'content.html', 'admin.html'].includes(name)) return route.fulfill({ contentType: 'text/html', body: '<p>Authorized destination</p>' });
     try {
       const path = resolve(root, name);
       if (!path.startsWith(resolve(root) + '/')) throw Error('Unexpected local path');
@@ -462,4 +462,49 @@ test('privacy inventory renders values as plain text beside localized labels', a
   const value = page.locator('#inventory dd').first();
   assert.equal(await value.textContent(), marker);
   await expect(value.locator('*')).toHaveCount(0);
+});
+
+for (const view of ['reset', 'register']) {
+  const open = view === 'reset' ? '#showResetBtn' : '#loginPanel a';
+  const back = view === 'reset' ? '#backBtn' : '#registerBackBtn';
+  test(`class join survives a ${view} round trip through sign-in`, async t => {
+    const p = await fixture(t, { view: 'join-login', code: null });
+    await p.locator(open).press('Enter');
+    await expect(p.locator(form(view))).toBeVisible();
+    const params = new URL(p.url()).searchParams;
+    assert.equal(params.get('next'), 'join');
+    assert.equal(params.get('code'), 'ABCD1234');
+    await p.locator(back).press('Enter');
+    await fill(p, 'login');
+    await p.evaluate(() => { window.__authFixture.session = { user: { id: 'synthetic-student' } }; });
+    await p.locator('#loginForm button[type=submit]').click();
+    await expect(p).toHaveURL(origin + '/join.html?code=ABCD1234');
+    await expect(p.locator('#joinCode')).toHaveValue('ABCD1234');
+  });
+
+  test(`keyboard navigation from ${view} returns focus to the login form`, async t => {
+    const p = await fixture(t, { challenge: true });
+    await p.locator(open).press('Enter');
+    await expect(p.locator(form(view))).toBeVisible();
+    if (view === 'reset') await expect(p.locator('#resetEmail')).toBeFocused();
+    await p.locator(back).press('Enter');
+    await expect(p.locator('#loginEmail')).toBeFocused();
+    await p.keyboard.press('Tab');
+    await expect(p.locator('#loginPassword')).toBeFocused();
+    await p.keyboard.press('Shift+Tab');
+    await expect(p.locator('#loginEmail')).toBeFocused();
+    await expect(p.locator('[data-auth-challenge]')).toHaveCount(1);
+  });
+}
+
+test('switching account views only carries the class-join destination, and staff keep their own route', async t => {
+  const p = await fixture(t, { code: null, role: 'teacher' });
+  await p.goto(origin + '/account-access?next=join&code=too-short&other=discard');
+  await p.locator('#showResetBtn').click();
+  assert.deepEqual(Object.fromEntries(new URL(p.url()).searchParams), { view: 'reset', next: 'join' });
+  await p.locator('#backBtn').click();
+  await fill(p, 'login');
+  await p.evaluate(() => { window.__authFixture.session = { user: { id: 'synthetic-staff' } }; });
+  await p.locator('#loginForm button[type=submit]').click();
+  await expect(p).toHaveURL(origin + '/teacher.html');
 });

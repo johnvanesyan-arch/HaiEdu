@@ -6,6 +6,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'web/assignment-diagnostic.mjs'
       - 'web/beta-copy.hy.mjs'
       - 'web/institutional-beta.mjs'
       - 'web/national.mjs'

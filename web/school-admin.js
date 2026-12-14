@@ -80,24 +80,27 @@ function renderOverview() {
   const school = dashboardState.schools.find((item) => item.id === schoolId);
   const years = dashboardState.years.get(schoolId);
   const teachers = dashboardState.teachers.get(schoolId);
+  const activeYear = Array.isArray(years) && years.find(year => year.status === "active");
+  const activeTeachers = Array.isArray(teachers) ? teachers.filter(teacher =>
+    teacher.membership_status === "active" && teacher.account_status === "active") : null;
   const invitations = dashboardState.invitations.filter((invite) => invite.school_id === schoolId);
   $("overviewSchoolCode").textContent = school?.school_code ? uiText("admin.school_admin.renderOverview",{value1:String(school.school_code)},adminTextHy) : "";
-  $("overviewYear").textContent = years
-    ? (years.find((year) => year.status === "active")?.label || uiText("admin.school_admin.renderOverview.2",undefined,adminTextHy)) : "—";
-  $("overviewTeachers").textContent = teachers
-    ? String(teachers.filter((teacher) => teacher.membership_status === "active"
-      && teacher.account_status === "active").length) : "—";
-  $("overviewClasses").textContent = teachers
-    ? String(teachers.filter((teacher) => teacher.membership_status === "active"
-      && teacher.account_status === "active")
-      .flatMap((teacher) => Array.isArray(teacher.classes) ? teacher.classes : [])
-      .filter((klass) => klass.isActive).length) : "—";
+  $("overviewYear").textContent = Array.isArray(years)
+    ? (activeYear?.label || uiText("admin.school_admin.renderOverview.2",undefined,adminTextHy)) : "—";
+  $("overviewTeachers").textContent = activeTeachers ? String(activeTeachers.length) : "—";
+  $("overviewClasses").textContent = activeTeachers
+    ? String(activeTeachers.flatMap(teacher => Array.isArray(teacher.classes) ? teacher.classes : [])
+      .filter(klass => klass.isActive).length) : "—";
   $("overviewInvites").textContent = dashboardState.invitations.length
     ? String(invitations.length) : (schoolId ? "0" : "—");
   if (!schoolId) return message("overviewMessage", uiText("admin.school_admin.renderOverview.3",undefined,adminTextHy), true);
-  if (years && !years.some((year) => year.status === "active"))
+  if (years === null) return message("overviewMessage", uiText("admin.school_admin.loadYears",undefined,adminTextHy), true);
+  if (teachers === null) return message("overviewMessage", uiText("admin.school_admin.loadTeacherRoster",undefined,adminTextHy), true);
+  if (!Array.isArray(years) || !activeTeachers)
+    return message("overviewMessage", uiText("admin.school_admin.loadSchoolAnalytics",undefined,adminTextHy));
+  if (!activeYear)
     return message("overviewMessage", uiText("admin.school_admin.renderOverview.4",undefined,adminTextHy));
-  if (teachers && !teachers.some((teacher) => teacher.membership_status === "active"))
+  if (!activeTeachers.length)
     return message("overviewMessage", uiText("admin.school_admin.renderOverview.5",undefined,adminTextHy));
   message("overviewMessage", uiText("admin.school_admin.renderOverview.6",undefined,adminTextHy));
 }
@@ -489,20 +492,21 @@ function teacherCard(teacher, schoolId) {
         if (!archived && !window.confirm(
           uiText("admin.school_admin.teacherCard.7",undefined,adminTextHy),
         )) return;
+        const version = teacherRosterLoadVersion;
         setButtonBusy(archiveButton, true, archived ? uiText("admin.school_admin.teacherCard.8",undefined,adminTextHy) : uiText("admin.school_admin.teacherCard.9",undefined,adminTextHy));
         const { data, error } = await invokeRateAware(supabase,"manage-school-teacher", {
           body: { action: archived ? "restore" : "archive", schoolId, membershipId: teacher.membership_id },
-        });
+        }).catch(error => ({error}));
+        if (retired || version !== teacherRosterLoadVersion || $("rosterSchool").value !== schoolId) return;
         if (error || data?.updated !== true) {
           setButtonBusy(archiveButton, false, "");
           return message("rosterMessage", (rateLimitMessage(error) ?? (archived
             ? uiText("admin.school_admin.teacherCard.10",undefined,adminTextHy)
             : uiText("admin.school_admin.teacherCard.11",undefined,adminTextHy))), true);
         }
-        await loadTeacherRoster();
-        message("rosterMessage", archived
+        await loadTeacherRoster({notice: archived
           ? uiText("admin.school_admin.teacherCard.12",undefined,adminTextHy)
-          : uiText("admin.school_admin.teacherCard.13",undefined,adminTextHy));
+          : uiText("admin.school_admin.teacherCard.13",undefined,adminTextHy)});
       });
       stateBox.append(archiveButton);
       const offboardButton = document.createElement("button");
@@ -572,7 +576,21 @@ function appendRosterHistory(container, teachers, schoolId) {
   container.append(details);
 }
 
-async function loadTeacherRoster() {
+// The roster and year selectors can move independently of the overview.
+// Keep each school's newest read, even if its panel has since moved on.
+// A unique token means loading, null means unavailable, [] means empty.
+function beginOverviewRead(cache, schoolId) {
+  const pending = Symbol();
+  cache.set(schoolId, pending);
+  renderOverview();
+  return rows => {
+    if (retired || cache.get(schoolId) !== pending) return;
+    cache.set(schoolId, Array.isArray(rows) ? rows : null);
+    renderOverview();
+  };
+}
+
+async function loadTeacherRoster({notice} = {}) {
   const version = ++teacherRosterLoadVersion;
   const schoolId = $("rosterSchool").value;
   const list = $("teacherRoster");
@@ -582,6 +600,7 @@ async function loadTeacherRoster() {
     setButtonBusy(refresh, false, "");
     return;
   }
+  const complete = beginOverviewRead(dashboardState.teachers, schoolId);
   message("rosterMessage", uiText("admin.school_admin.loadPendingInvites",undefined,adminTextHy));
   setButtonBusy(refresh, true, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
   let data, error;
@@ -594,15 +613,14 @@ async function loadTeacherRoster() {
   } finally {
     if (version === teacherRosterLoadVersion) setButtonBusy(refresh, false, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
   }
+  complete(error ? null : data?.teachers);
   if (version !== teacherRosterLoadVersion) return;
   if ($("rosterSchool").value !== schoolId) return;
   if (error || !Array.isArray(data?.teachers)) {
     message("rosterMessage", (rateLimitMessage(error) ?? (uiText("admin.school_admin.loadTeacherRoster",undefined,adminTextHy))), true);
     return;
   }
-  dashboardState.teachers.set(schoolId, data.teachers);
-  renderOverview();
-  message("rosterMessage", data.teachers.length ? "" : uiText("admin.school_admin.loadTeacherRoster.2",undefined,adminTextHy));
+  message("rosterMessage", notice ?? (data.teachers.length ? "" : uiText("admin.school_admin.loadTeacherRoster.2",undefined,adminTextHy)));
   appendRosterGroup(list, uiText("admin.admin.cards.3",undefined,adminTextHy),
     data.teachers.filter((teacher) => teacher.membership_status === "active"), schoolId);
   appendRosterGroup(list, uiText("admin.school_admin.loadTeacherRoster.3",undefined,adminTextHy),
@@ -652,30 +670,33 @@ function releaseYear(){
   disposeYear?.();
   disposeYear=null;
 }
-async function loadYears({departureMember} = {}) {
+async function loadYears({departureMember, notice} = {}) {
   releaseYear();
   const version=yearLoadVersion;
   controlledYear=true;
+  message("yearMessage", "");
+  setButtonBusy($("yearForm").querySelector("button[type=submit]"), false, "");
   const panel=$('yearPanel');
   panel.classList.add('year-controlled');
   const schoolId = $("yearSchool").value;
   const list = $("yearList");
   list.replaceChildren();
   if (!schoolId) return;
+  const current=()=>!retired&&version===yearLoadVersion&&$('yearSchool').value===schoolId;
+  const complete = beginOverviewRead(dashboardState.years, schoolId);
   const { data, error } = await invokeRateAware(supabase,"manage-school-academic-year", {
     body: { action: "list", schoolId },
-  });
-  if(version!==yearLoadVersion||$('yearSchool').value!==schoolId)return;
+  }).catch(error => ({error}));
+  complete(error ? null : data?.years);
+  if(!current())return;
   if (error || !Array.isArray(data?.years)) {
     message("yearMessage", (rateLimitMessage(error) ?? (uiText("admin.school_admin.loadYears",undefined,adminTextHy))), true);
     return;
   }
-  dashboardState.years.set(schoolId, data.years);
-  renderOverview();
+  if (notice) message("yearMessage", notice);
   controlledYear=Boolean(data.yearAccess);
   panel.classList.toggle('year-controlled',controlledYear);
   if(controlledYear){
-    const current=()=>version===yearLoadVersion&&$('yearSchool').value===schoolId;
     try{
       if(data.yearAccess.actorId!==id||data.yearAccess.schoolId!==schoolId)throw Error('year_unavailable');
       const {attachYearWorkspace}=await import('./year-workspace.mjs');
@@ -737,23 +758,21 @@ async function loadYears({departureMember} = {}) {
         setButtonBusy(button, true, archived ? uiText("admin.school_admin.teacherCard.8",undefined,adminTextHy) : uiText("admin.school_admin.teacherCard.9",undefined,adminTextHy));
         const { data: result, error: updateError } = await invokeRateAware(supabase,"manage-school-academic-year", {
           body: { action: archived ? "restore" : "archive", schoolId, yearId: year.id },
-        });
+        }).catch(error => ({error}));
+        if (!current()) return;
         if (updateError || result?.updated !== true) {
           setButtonBusy(button, false, "");
           return message("yearMessage", (rateLimitMessage(updateError) ?? (archived
             ? uiText("admin.school_admin.loadYears.5",undefined,adminTextHy)
             : uiText("admin.school_admin.loadYears.6",undefined,adminTextHy))), true);
         }
-        await loadYears();
-        if ($("rosterSchool").value === schoolId) await loadTeacherRoster();
-        else {
-          dashboardState.teachers.delete(schoolId);
-          renderOverview();
-        }
-        if ($("overviewSchool").value === schoolId) await loadSchoolAnalytics({ resetFilters: true });
-        message("yearMessage", archived
+        const notice = archived
           ? uiText("admin.school_admin.loadYears.7",undefined,adminTextHy)
-          : uiText("admin.school_admin.loadYears.8",undefined,adminTextHy));
+          : uiText("admin.school_admin.loadYears.8",undefined,adminTextHy);
+        if ($("rosterSchool").value === schoolId) void loadTeacherRoster();
+        else dashboardState.teachers.set(schoolId, null);
+        if ($("overviewSchool").value === schoolId) void loadSchoolAnalytics({ resetFilters: true });
+        await loadYears({notice});
       });
       item.append(details, button);
       group.append(item);
@@ -797,29 +816,33 @@ $("analyticsArchivedClasses").addEventListener("change", () => {
 $("analyticsClassFilter").addEventListener("change", () => { $("analyticsReleaseFilter").value="";$("analyticsUnitFilter").value="";loadSchoolAnalytics(); });
 $("analyticsReleaseFilter").addEventListener("change", () => { $("analyticsUnitFilter").value="";loadSchoolAnalytics(); });
 $("analyticsUnitFilter").addEventListener("change", () => loadSchoolAnalytics());
-$("yearSchool").addEventListener("change", () => { message("yearMessage", ""); loadYears(); });
+$("yearSchool").addEventListener("change", () => loadYears());
 $("yearForm").addEventListener("submit", async (event) => {
   event.preventDefault();
-  if(controlledYear)return;
   const button = event.currentTarget.querySelector("button[type=submit]");
+  if (retired || controlledYear || button.disabled) return;
+  const version = yearLoadVersion, schoolId = $("yearSchool").value;
+  const current = () => !retired && version === yearLoadVersion && $("yearSchool").value === schoolId;
   setButtonBusy(button, true, uiText("admin.school_admin.page.2",undefined,adminTextHy));
   message("yearMessage", "");
   const { data, error } = await invokeRateAware(supabase,"manage-school-academic-year", {
     body: {
-      action: "create", schoolId: $("yearSchool").value,
+      action: "create", schoolId,
       label: $("yearLabel").value.trim(), startsOn: $("yearStart").value, endsOn: $("yearEnd").value,
     },
-  });
-  setButtonBusy(button, false, uiText("admin.school_admin.page.2",undefined,adminTextHy));
+  }).catch(error => ({error}));
+  if (!current()) return;
   if (error || !data?.yearId) {
-    message("yearMessage", (rateLimitMessage(error) ?? (data?.error === "school_year_overlap"
+    const code = data?.error ?? await functionErrorCode(error);
+    if (!current()) return;
+    setButtonBusy(button, false, "");
+    message("yearMessage", rateLimitMessage(error) ?? (code === "school_year_overlap"
       ? uiText("admin.school_admin.page.3",undefined,adminTextHy)
-      : uiText("admin.school_admin.page.4",undefined,adminTextHy))), true);
+      : uiText("admin.school_admin.page.4",undefined,adminTextHy)), true);
     return;
   }
-  message("yearMessage", uiText("admin.school_admin.page.5",undefined,adminTextHy));
-  await loadYears();
-  if ($("overviewSchool").value === $("yearSchool").value) await loadSchoolAnalytics({ resetFilters: true });
+  if ($("overviewSchool").value === schoolId) void loadSchoolAnalytics({ resetFilters: true });
+  await loadYears({notice:uiText("admin.school_admin.page.5",undefined,adminTextHy)});
 });
 
 $("refreshTeachersBtn").addEventListener("click", loadTeacherRoster);

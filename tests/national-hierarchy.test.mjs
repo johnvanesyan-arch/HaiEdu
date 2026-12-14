@@ -50,7 +50,8 @@ test('national registry separates school administration, delegated oversight and
     await deny(master(directory));
     await db.query("update auth.sessions set aal='aal2' where id=$1",[id(110)]);
     await deny(schoolA(schools(null)));
-    await deny(master(grant(id(21),null)));
+    assert.deepEqual((await master(delegates())).memberships.map(m=>m.grantRegionId),[null,null]);
+    await deny(master(grant(id(21),null)),'PT409');
     await deny(master({...directory,actor:id(10)}),'22023');
     await deny(master({op:'schools',offset:0}),'22023');
   });
@@ -65,16 +66,18 @@ test('national registry separates school administration, delegated oversight and
     await deny(schoolA(link(1,regionA)));
     await deny(schoolA(delegates()));
     await deny(schoolA(grant(id(21),null)));
-    await deny(master(grant(id(21),regionB)));
-    await deny(master(grant(id(23),regionA)));
+    await deny(master(grant(id(21),regionB)),'PT409');
+    await deny(master(grant(id(23),regionA)),'PT409');
     for(const duration of [0,366])await deny(master(grant(id(21),regionA,duration)),'22023');
     await db.query("update public.profiles set account_status='suspended' where id=$1",[id(11)]);
-    await deny(master(grant(id(21),regionA)));
+    assert.deepEqual((await master(delegates())).memberships.map(m=>m.grantRegionId),[null,regionB]);
+    await deny(master(grant(id(21),regionA)),'PT409');
     await db.query("update public.profiles set account_status='active' where id=$1",[id(11)]);
     const {memberships}=await master(delegates());
     assert.deepEqual(memberships.map(m=>[m.id,m.delegationId]),[[id(21),null],[id(22),null]]);
     for(const m of memberships)assert.deepEqual(Object.keys(m).sort(),
-      ['delegationId','expiresAt','id','regionId','schoolId','schoolName']);
+      ['delegationId','expiresAt','grantRegionId','id','regionId','schoolId','schoolName']);
+    assert.deepEqual(memberships.map(m=>m.grantRegionId),[regionA,regionB]);
   });
 
   const commandA=grant(id(21),regionA), commandB=grant(id(22),null,365);
@@ -97,6 +100,7 @@ test('national registry separates school administration, delegated oversight and
     await deny(schoolA(schools(regionB)));
     await deny(schoolB(delegates()));
     await deny(schoolB(revoke(regional.delegationId)));
+    assert.deepEqual((await master(delegates())).memberships.map(m=>m.grantRegionId),[null,null]);
     assert.deepEqual((await master(delegates())).memberships.map(m=>m.delegationId),
       [regional.delegationId,national.delegationId]);
     // National visibility of School A must give no authority there.
@@ -127,6 +131,7 @@ test('national registry separates school administration, delegated oversight and
   await t.test('loss of membership and account suspension block existing grants, even on rehire',async()=>{
     await db.query("update public.profiles set account_status='suspended' where id=$1",[id(12)]);
     await deny(schoolB(schools(null)));
+    assert.equal((await master(delegates())).memberships[1].delegationId,national.delegationId);
     await db.query("update public.profiles set account_status='active' where id=$1",[id(12)]);
     await db.query("update public.institutional_memberships set status='ended',valid_to=now(),end_reason='role_change' where id=$1",[id(22)]);
     await db.query(`insert into public.institutional_memberships(id,school_id,person_id,role,valid_from,status,valid_to)
@@ -146,6 +151,7 @@ test('national registry separates school administration, delegated oversight and
       [id(11),id(21),id(1),regionA,id(10)]);
     assert.deepEqual(await schoolA(directory),empty);
     await deny(schoolA(schools(regionA)));
+    assert.equal((await master(delegates())).memberships[0].grantRegionId,regionA);
     await db.exec(`insert into public.schools(id,name,school_code)
       select gen_random_uuid(),'Synthetic '||i,'S'||i from generate_series(1,27) i`);
     const page1=await master(schools(null)),page2=await master(schools(null,25));

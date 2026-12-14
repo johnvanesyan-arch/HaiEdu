@@ -54,7 +54,8 @@ test('teacher-assigned practice preserves institutional evidence and isolates le
   await t.test('missing diagnostic blocks exposure, even with other matching chapter codes',async()=>{
     const before=await counts();
     await db.exec(`update public.learning_sessions set curriculum_release_id=${q(380)} where id=${q(5001)}`);
-    assert.deepEqual(await pending(),[{...summary,diagnosticRequired:true}]);
+    assert.deepEqual(await pending(),[{...summary,diagnosticRequired:true,context:{
+      enrollmentId:id(2901),curriculumReleaseId:id(381),unitId:id(281),unitTitle:'Հանրահաշիվ',subject:'Մաթեմատիկա'}}]);
     await assert.rejects(learner(open),forbidden);
     await assert.rejects(learner({...submit,answers:[]}),forbidden);
     assert.deepEqual(await counts(),before);

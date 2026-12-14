@@ -20,14 +20,13 @@ const files = new Map([
   ...[...styles,'staff-forest','forest-tokens'].map(name=>['/'+name+'.css','text/css']),
   ['/assets/fonts/noto-sans-armenian-ui-ded672ae8d54.woff2','font/woff2'],
   ['/assets/fonts/noto-sans-armenian-variable.ttf','font/ttf'],
-  ...['institutional-beta','beta-copy.hy','interface-locale','runtime-locale.hy','interface-errors.hy',
+  ...['institutional-beta','beta-copy.hy','teacher-dates','interface-locale','runtime-locale.hy','interface-errors.hy',
     'terminology.hy','common-copy.hy','shared-chrome.hy','ux-copy.hy','service-feedback-copy.hy',
     'rate-budget-feedback','client-failure-reporter','client-failure-config','client-failure-contract',
     'client-failure-catalog'].map(name=>['/'+name+'.mjs','text/javascript']),
 ]);
 
 if(national){
-  files.set('/teacher-dates.mjs','text/javascript');
   files.set('/national.mjs','text/javascript');
   files.set('/national-copy.hy.mjs','text/javascript');
 }

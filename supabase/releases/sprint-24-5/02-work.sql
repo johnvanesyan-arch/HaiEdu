@@ -122,12 +122,26 @@ set search_path=pg_catalog,pg_temp set timezone='UTC' as $$
 declare
   op text:=p_command->>'op'; ctx jsonb; requested uuid; p private.intervention_plans_245;
   roster_scope jsonb; scope_key uuid[]; enrollment uuid; pin jsonb; items jsonb; unit_code text;
-  ready boolean; prior jsonb; summary jsonb; receipt jsonb; inbox jsonb:='[]'; count_plans int:=0;
+  ready boolean; prior jsonb; summary jsonb; receipt jsonb; inbox jsonb:='[]';
+  page_start int:=0; has_more boolean:=false; candidate record; diagnostic_context jsonb;
 begin
   ctx:=public.service_year_context_185(p_actor,p_session,p_school,null);
   if ctx->>'role' is distinct from 'student' then raise exception 'intervention_unavailable' using errcode='42501'; end if;
-  if op='inbox' and p_command='{"op":"inbox"}' then
-    requested:=null;
+  if op='inbox' then
+    if p_command='{"op":"inbox"}' then
+      page_start:=0;
+    elsif p_command-'offset'='{"op":"inbox"}' and jsonb_typeof(p_command->'offset')='number'
+      and p_command->>'offset' ~ '^[0-9]{1,10}$' then
+      if (p_command->>'offset')::bigint>2147483550 or (p_command->>'offset')::bigint%50<>0
+        then raise exception 'intervention_invalid' using errcode='22023'; end if;
+      page_start:=(p_command->>'offset')::int;
+    elsif p_command-'focusPlanId'='{"op":"inbox"}'
+      and p_command->>'focusPlanId' ~ '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' then
+      -- A diagnostic return is still a personal list read, never a presentation.
+      requested:=(p_command->>'focusPlanId')::uuid;
+    else
+      raise exception 'intervention_invalid' using errcode='22023';
+    end if;
   elsif (op='open' and p_command-'planId'='{"op":"open"}')
      or (op='submit' and p_command-array['planId','answers','requestId']='{"op":"submit"}') then
     if (p_command->>'planId' ~ '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$') is not true
@@ -143,15 +157,25 @@ begin
     raise exception 'intervention_invalid' using errcode='22023';
   end if;
 
-  -- Cache one server-only board at a time per class/release. Never expose
-  -- another learner's identity, the roster, decisions or draft suggestions.
-  for p in select * from private.intervention_plans_245 where school_id=p_school
-      and year_id=(ctx->>'yearId')::uuid and status='assigned' and learners @> array[p_actor]
-      and (requested is null or id=requested)
-      order by teacher_id,assignment_id,release_id,id limit 501
+  -- Order the entire personal candidate list before paging. Fetch one
+  -- extra to signal continuation, then group this page for scope reuse.
+  -- An ineligible candidate never exposes its ID or blocks a later page.
+  for candidate in
+    with page as materialized (
+      select plan as item,r.plan_id is not null as finished
+        from private.intervention_plans_245 plan
+        left join private.intervention_results_245 r on r.plan_id=plan.id and r.learner_id=p_actor
+        where plan.school_id=p_school and plan.year_id=(ctx->>'yearId')::uuid
+          and plan.status='assigned' and plan.learners @> array[p_actor]
+          and (requested is null or plan.id=requested)
+        order by (r.plan_id is not null),plan.due_on,plan.id
+        limit 51 offset page_start
+    )
+    select item,row_number() over (order by finished,(item).due_on,(item).id) as position
+    from page order by (item).teacher_id,(item).assignment_id,(item).release_id
   loop
-    count_plans:=count_plans+1;
-    if count_plans>500 then raise exception 'intervention_limit' using errcode='54000'; end if;
+    if candidate.position>50 then has_more:=true; continue; end if;
+    p:=candidate.item;
     if scope_key is distinct from array[p.teacher_id,p.assignment_id,p.release_id] then
       scope_key:=array[p.teacher_id,p.assignment_id,p.release_id];
       roster_scope:=private.intervention_scope_245(p.teacher_id,p_school,p.year_id,p.assignment_id,p.release_id);
@@ -169,16 +193,23 @@ begin
       where d.student_id=p_actor and d.status='completed' and d.mode='diagnostic'
         and d.curriculum_release_id=p.release_id and d.unit_code=u.unit_code_snapshot
         and d.provenance_status='exact' and d.completed_at between d.started_at and clock_timestamp())
-      into unit_code,ready
+      ,jsonb_build_object('enrollmentId',enrollment,'curriculumReleaseId',p.release_id,
+        'unitId',u.unit_id,'unitTitle',u.title_hy_snapshot,'subject',sub.name_hy)
+      into unit_code,ready,diagnostic_context
       from public.assessment_blueprints bp join public.curriculum_release_units u
         on u.curriculum_release_id=bp.curriculum_release_id and u.unit_id=bp.unit_id
+      join public.curriculum_releases rel on rel.id=bp.curriculum_release_id
+      join public.subject_programs sp on sp.id=rel.subject_program_id
+      join public.subjects sub on sub.id=sp.subject_id
       where bp.id=p.blueprint_id and bp.curriculum_release_id=p.release_id and bp.purpose='practice';
     if unit_code is null then continue; end if;
     select jsonb_build_object('correct',r.correct,'total',r.total,'submittedAt',r.submitted_at)
       into prior from private.intervention_results_245 r where r.plan_id=p.id and r.learner_id=p_actor;
     summary:=jsonb_build_object('planId',p.id,'kind',p.kind,'title',p.title,'dueOn',p.due_on,'result',prior);
     if op='inbox' then
-      if not ready then summary:=summary||'{"diagnosticRequired":true}'::jsonb; end if;
+      if not ready then
+        summary:=summary||jsonb_build_object('diagnosticRequired',true,'context',diagnostic_context);
+      end if;
       inbox:=inbox||summary;
       continue;
     end if;
@@ -208,7 +239,8 @@ begin
   perform private.assert_year_actor_185(p_actor,p_session);
   return jsonb_build_object('role','student','today',current_date,'plans',coalesce((
     select jsonb_agg(plan order by (plan->'result'<>'null'::jsonb),plan->>'dueOn',plan->>'planId')
-      from jsonb_array_elements(inbox) plan),'[]'::jsonb));
+      from jsonb_array_elements(inbox) plan),'[]'::jsonb))
+    ||case when has_more then jsonb_build_object('nextOffset',page_start+50) else '{}'::jsonb end;
 end $$;
 revoke all on function private.intervention_submission_245(private.intervention_plans_245,uuid,uuid,jsonb,text,jsonb),
   private.intervention_student_245(uuid,uuid,uuid,jsonb) from public,anon,authenticated,service_role;

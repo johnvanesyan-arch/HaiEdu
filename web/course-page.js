@@ -11,6 +11,7 @@ import {mountCurriculumWork,readExpectedSessionId,readExpectedWritingWork} from 
 import { createClient } from './supabase-browser.bundle.mjs';
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js';
 import { readLearningSelection, sameContext, sameCourse, contextHref, studentHomeHref, courseLabel, rememberLearningSelection, escapeHtml as esc } from './learning-navigation.mjs';
+import {readFocusPlanId,assignmentReturnHref,appendAssignmentReturn} from './assignment-diagnostic.mjs';
 import { registeredExtensionHref } from './learning-extensions.mjs';
 import { mountLearningPlayer } from './learning-player.mjs';
 import { mountWrittenWork } from './written-work.mjs';
@@ -21,11 +22,11 @@ let loading=false,loadTimer;
 function scheduleLoad(){clearTimeout(loadTimer);loadTimer=setTimeout(load,0);}
 const root = document.getElementById('courseContent');
 let version = 0, accountId = null, lastCourseUrl = location.href, disposePlayer = () => {}, disposeWriting = () => {}, disposeGuides = () => {},historyView=null,curriculumView=null;
-function collectionNavigation(tab, context = null) {
-  const writing = tab === 'writing';
+function collectionNavigation(tab, context = null, planId = null) {
+  const writing = tab === 'writing' || Boolean(planId);
   const link = document.getElementById('courseCollectionLink');
   if (link) {
-    link.href = studentHomeHref(writing ? 'work' : 'courses', context);
+    link.href = planId ? assignmentReturnHref(planId) : studentHomeHref(writing ? 'work' : 'courses', context);
     link.textContent = writing ? uiText("learn.workspace.course-page.collectionNavigation.001",undefined,learnerWorkspaceTextHy) : uiText("learn.workspace.course-page.collectionNavigation.002",undefined,learnerWorkspaceTextHy);
   }
   const label = document.getElementById('courseCollectionLabel');
@@ -85,7 +86,8 @@ async function load() {
     if (accessError || !context) throw new Error(uiText("learn.workspace.course-page.load.011",undefined,learnerWorkspaceTextHy));
     publishLearnerAccess(navigation);
     rememberLearningSelection(accountId, context);
-    collectionNavigation(tab, context);
+    const planId = tab === 'course' ? readFocusPlanId(location.search) : null;
+    collectionNavigation(tab, context, planId);
     const { data, error } = await invokeRateAware(supabase,'get-student-dashboard',{body:selection});
     if (!valid()) return;
     if (error || !data?.dashboardVersion) throw (rateLimitMessage(error) ? error : (new Error(uiText("learn.workspace.course-page.load.012",undefined,learnerWorkspaceTextHy))));
@@ -97,7 +99,9 @@ async function load() {
     const action = (mode, spec, skillId) => {
       const legacy = registeredExtensionHref(spec.extensionKey,mode,context);
       if (legacy && skillId) { const url=new URL(legacy,location.href);url.searchParams.set('skill',skillId);return url.href; }
-      return legacy || contextHref(context,tab,{action:mode,skill:skillId});
+      const focusPlanId = mode === 'diagnostic' ? planId : null;
+      if (legacy && focusPlanId) return legacy+'&focusPlanId='+focusPlanId;
+      return legacy || contextHref(context,tab,{action:mode,skill:skillId,focusPlanId});
     };
     const active = data.activeSession;
     const activeSpec = active?.policyBindingId ? {status:'configured'} : data.modes[active?.mode];
@@ -183,10 +187,17 @@ async function load() {
       return;
     }
     const requestedMode = new URLSearchParams(location.search).get('action');
+    // Show the ordinary diagnostic action, including its existing availability
+    // rules. Arriving from an assignment never starts a session on its own.
+    if (planId && !requestedMode) {
+      const start=root.querySelector('a[href*="focusPlanId="]');
+      if(start)start.focus();
+    }
     if (requestedMode && Object.hasOwn(modes,requestedMode) && (data.modes[requestedMode]?.status==='configured' || active?.policyBindingId || expectedSessionId!==undefined)) {
       document.body.dataset.studentPlayer = 'active';
-      showPlayerExit(contextHref(context, tab));
-      disposePlayer = mountLearningPlayer({root:document.getElementById('learningPlayer'),supabase,context,skills:data.skills,mode:requestedMode,targetSkillId:new URLSearchParams(location.search).get('skill'),expectedSessionId,isCurrent:valid,onComplete:()=>{ const url=new URL(location.href);url.searchParams.delete('action');url.searchParams.delete('skill');url.searchParams.delete('expectedSessionId');window.history.replaceState({},'',url);load(); }});
+      showPlayerExit(contextHref(context, tab, {focusPlanId:planId}));
+      disposePlayer = mountLearningPlayer({root:document.getElementById('learningPlayer'),supabase,context,skills:data.skills,mode:requestedMode,targetSkillId:new URLSearchParams(location.search).get('skill'),expectedSessionId,isCurrent:valid,
+        onResult:requestedMode==='diagnostic'&&planId?target=>appendAssignmentReturn(target,planId):undefined,onComplete:()=>{ const url=new URL(location.href);url.searchParams.delete('action');url.searchParams.delete('skill');url.searchParams.delete('expectedSessionId');window.history.replaceState({},'',url);load(); }});
     }
   } catch(error) {
     if(valid())publishLearnerAccess({contexts:[],accessStatus:'unavailable'});

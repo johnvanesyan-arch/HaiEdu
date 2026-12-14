@@ -1,3 +1,4 @@
+import {teacherClassLabels} from "../_shared/classroom-reference.mjs";
 import { schoolYearAccess } from "../_shared/year-access.mjs";
 import { dashboardTextHy } from "../_shared/dashboard-copy.hy.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
@@ -76,6 +77,9 @@ Deno.serve(async (req) => {
     // Opening a class or archive directly also bootstraps the dashboard.
     // Later search and pagination requests do not replace that bootstrap.
     const dashboardResponse = async (body: any, status: number, timings: string) => {
+      if (body.institutionalTeacher && body.classes?.length) {
+        body = {...body, classes:await teacherClassLabels(body.classes)};
+      }
       if (body.institutionalTeacher && !requestBody.offset && !requestBody.search?.trim() && Deno.env.get("HAIEDU_SCHOOL_YEAR_MODE") === "v1") {
         const access = await schoolYearAccess(admin,token,teacherId);
         if (!access) return json({error:"teacher_dashboard_unavailable"},503);

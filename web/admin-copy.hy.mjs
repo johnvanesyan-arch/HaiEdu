@@ -197,7 +197,7 @@ export const adminTextHy=Object.freeze({
   "admin.school_admin.loadYears.8": "Ուսումնական տարին արխիվացված է։ Դասարանների պատմությունը պահպանված է։",
   "admin.school_admin.page": "Այս դպրոցի համար հրապարակված առարկա չի գտնվել։",
   "admin.school_admin.page.2": "Բացվում է…",
-  "admin.school_admin.page.3": "Այս դպրոցի համար այդ ժամանակահատվածում արդեն ակտիվ տարի կա։",
+  "admin.school_admin.page.3": "Նշված ժամկետը համընկնում է այս դպրոցի մեկ այլ բաց ուսումնական տարվա հետ։",
   "admin.school_admin.page.4": "Ուսումնական տարին չբացվեց։ Ստուգեք ամսաթվերը և թույլտվությունը։",
   "admin.school_admin.page.5": "Ուսումնական տարին բացվեց։ Ուսուցիչները կարող են ստեղծել համապատասխան դասարաններ։",
   "admin.school_teacher.appendSubjects": "Առարկա չի նշված",

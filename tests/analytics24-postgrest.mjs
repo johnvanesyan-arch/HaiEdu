@@ -155,7 +155,7 @@ await withYearPostgrest(schema.join('\n'),async({clients,sql})=>{
   assert.equal(result.progress.activeSeconds,3840);
   assert.deepEqual(result.progress.retention,{eligible:10,returned:10,percent:100});
   assert.equal(result.coverage.gaps.length,2);
-  assert.ok(result.coverage.gaps.every(g=>g.names.includes('Լիլիթ Ավետիսյան')));
+  assert.ok(result.coverage.gaps.every(g=>g.names.includes('Լիլիթ Ավետիսյան · № 7FB6-0673-68ED')));
   assert.equal(result.coverage.prerequisites.length,1);
   assert.ok(result.coverage.misconceptions.some(m=>m.title==='Հայտարարների գումարում'));
   for(const l of classroom.learners)assert.ok(!JSON.stringify(leadership).includes(l.name));
@@ -168,6 +168,7 @@ await withYearPostgrest(schema.join('\n'),async({clients,sql})=>{
     assert.equal(redacted.progress.completed,n===13?40:43);
     const encoded=JSON.stringify(redacted);
     assert.doesNotMatch(encoded,/[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}|"benchmark"|"learnerId"|"sessions"/i);
+    assert.doesNotMatch(encoded,/№ [0-9A-F]{4}(?:-[0-9A-F]{4}){2}/);
     for(const l of classroom.learners)assert.ok(!encoded.includes(l.name));
   }
   const archive=await post(16,own);

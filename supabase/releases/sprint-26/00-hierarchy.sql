@@ -186,7 +186,7 @@ begin
     -- master can still revoke it. Grants require a currently active account.
     -- delegates-query-begin
     with page as (
-      select m.id,s.id school_id,s.name from public.institutional_memberships m
+      select m.id,m.person_id,s.id school_id,s.name from public.institutional_memberships m
       join public.schools s on s.id=m.school_id
       where m.role='school_admin' and m.status='active'
         and m.valid_from<=stamp and (m.valid_to is null or m.valid_to>stamp)
@@ -196,9 +196,19 @@ begin
     )
     select jsonb_build_object('memberships',coalesce(jsonb_agg(jsonb_build_object(
       'id',m.id,'schoolId',m.school_id,'schoolName',m.name,'delegationId',d.id,
-      'regionId',d.region_id,'expiresAt',d.expires_at) order by m.n) filter(where m.n<=25),'[]'::jsonb),
+      'regionId',d.region_id,'expiresAt',d.expires_at,
+      -- An eligible home region also allows a national grant. Return no
+      -- reason or identity for unavailable rows. Writes recheck eligibility.
+      'grantRegionId',case when d.id is null and u.id is not null and home_region.region_id is not null
+        and (private.current_delegation_26(m.person_id)).id is null then home_region.region_id end)
+      order by m.n) filter(where m.n<=25),'[]'::jsonb),
       'hasMore',count(*)>25) into result
-    from numbered m left join private.delegations_26 d on d.membership_id=m.id
+    from numbered m
+    left join private.region_schools_26 home_region on home_region.school_id=m.school_id
+    left join public.profiles p on p.id=m.person_id and p.role='school_admin' and p.account_status='active'
+    left join auth.users u on u.id=p.id and u.is_anonymous is false and u.deleted_at is null
+      and (u.banned_until is null or u.banned_until<=stamp)
+    left join private.delegations_26 d on d.membership_id=m.id
       and d.school_id=m.school_id and d.starts_at<=stamp and d.expires_at>stamp
       and not exists(select from private.revocations_26 v where v.delegation_id=d.id);
     -- delegates-query-end
@@ -234,7 +244,7 @@ begin
     where m.id=member and m.role='school_admin' and m.status='active'
       and m.valid_from<=stamp and (m.valid_to is null or m.valid_to>stamp) for share of p,m;
     if not found or expiry<=clock_timestamp() or (region is not null and region<>home)
-      then raise exception 'membership_unavailable' using errcode='42501'; end if;
+      then raise exception 'membership_unavailable' using errcode='PT409'; end if;
     if (private.current_delegation_26(principal)).id is not null
       then raise exception 'delegation_conflict' using errcode='PT409'; end if;
     insert into private.delegations_26(actor_id,membership_id,school_id,region_id,granted_by,starts_at,expires_at)
