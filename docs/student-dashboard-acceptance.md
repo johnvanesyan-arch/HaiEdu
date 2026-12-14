@@ -1,5 +1,8 @@
 # Student dashboard acceptance — 27 October 2026
 
+<!-- phase-5-release-20261214 -->
+**14 December 2026 UTC — [Phase 5, local release and presentation preparation](phase-5-release-20261214.md).** The optional local launcher can resume Armenian Review and an Algebra retry. A student can open help in Review and see the result after independent submission. The [browser test](../tests/browser/phase5-presentation.browser.test.mjs) checks keyboard use, summary updates and seven states at four viewport and text combinations. The deployed dashboard and role navigation are unchanged. Owner usability acceptance: not given.
+
 <!-- phase-45-review-mastery-20261214 -->
 **14 December 2026 UTC — [Phase 4.5, local Grade 7 Review and Mastery](phase-45-review-mastery-20261214.md).** The compiled course player now wraps long skill names in expanded assessment rules, including at 320 px with doubled text. Two local browser journeys covered readiness, saved drafts, a failed skill, required Review, a new form and a pass. The exercise used fictional enrollment and local examples. Check scrolling and interpretation of the per-skill rule with learners before acceptance.
 

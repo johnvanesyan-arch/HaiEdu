@@ -1,5 +1,8 @@
 # Product backlog
 
+<!-- phase-5-release-20261214 -->
+**14 December 2026 UTC — [Phase 5, local release and presentation preparation](phase-5-release-20261214.md).** The [prepared demonstration](phase-5-presenter-20261214.md) is available. Remaining work includes the Grade 7 evidence and hands-on review, verification of hosted sign-in and the separate Sprint 18 SQL state, runtime dependency checks and a supervised recovery plan. Keep Phase 6 deferred until explicitly scheduled. No change to Sprints 20–22 or phases 25.7 and 26.7.
+
 <!-- phase-45-review-mastery-20261214 -->
 **14 December 2026 UTC — [Phase 4.5, local Grade 7 Review and Mastery](phase-45-review-mastery-20261214.md).** Algebra Chapter 1 and Armenian Unit 1 now support local Review and three distinct Mastery attempts. Next, prepare the Phase 5 demonstration, repeat the release and recovery checks and address the outstanding teacher dashboard diagnostics. For the school pilot, obtain the exact private lessons, commission separate protected forms, review whole-bank overlap and source fidelity, agree the criteria and observe students and staff. Keep the 154 repository examples out of protected forms.
 

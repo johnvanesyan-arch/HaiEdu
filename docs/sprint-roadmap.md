@@ -15,12 +15,15 @@
 | Phase 4 — Grade 7 pilot qualification | [Local checks complete, pilot on hold](phase-4-grade-7-20261214.md) |
 | Phase 4.5 — Algebra and Armenian Review and Mastery | [Implemented and tested locally](phase-45-review-mastery-20261214.md) for Algebra Chapter 1 and Armenian Language Unit 1. |
 | Grade 7 production content, specialist review and hands-on acceptance | [Open](phase-45-review-mastery-20261214.md#before-a-school-pilot) |
-| Phase 5 — Final release preparation | Planned locally. Prepare the demonstration and resolve remaining technical issues. |
+| Phase 5 — Final release and presentation preparation | [Completed locally](phase-5-release-20261214.md). [Present the Grade 7 example](phase-5-presenter-20261214.md). |
 | Phase 6 — Production deployment and access restoration | Deferred until the owner schedules activation. |
 
 The [earlier open checks](#platform-work-while-expansion-is-paused) still apply. The local audit covered all five account roles and delegated regional and national administration. See the [project status register](project-status.md) for release evidence.
 
 ## Sprint updates
+
+<!-- phase-5-release-20261214 -->
+**14 December 2026 UTC — [Phase 5, local release and presentation preparation](phase-5-release-20261214.md).** The [presentation guide and slides](phase-5-presenter-20261214.md) follow one learner through guided Review, an independent retry and updated reports. The two teacher services pass native type checks. Phase 6 remains the next deployment phase when the owner schedules it. The school pilot still needs separate evidence.
 
 <!-- phase-45-review-mastery-20261214 -->
 **14 December 2026 UTC — [Phase 4.5, local Grade 7 Review and Mastery](phase-45-review-mastery-20261214.md).** Two complete local student journeys now cover the missing assessment flows. The proposed thresholds and six Mastery forms are for rehearsal. Phase 5 can use the local demonstration while the content and school pilot requirements remain open. No change to the deferred expansion, AI, infrastructure or deployment work.

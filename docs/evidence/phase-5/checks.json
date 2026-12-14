@@ -1,0 +1,171 @@
+{
+  "dateUTC": "2026-12-14",
+  "scope": "Isolated rehearsals with fictional records",
+  "sourceCommit": "92345fd776282bae6f981aacb9b3a1348bccb2fc",
+  "runtimeCommit": "8add814596786c6ca62646c3dc883edee732e83d",
+  "buildId": "c66bc5baaa5486c1ec47a57c30a7a345de277949b1aa0b326ff67d5125d709c0",
+  "buildManifestSha256": "55f570ee1cabe64ae52b2df232b7bfdfabc7b7b86468c939b04b706977bd8349",
+  "publicBuild": {
+    "pages": 30,
+    "assets": 165,
+    "retainedReleases": 97,
+    "archivedAssets": 1902
+  },
+  "teacherTypeChecks": {
+    "baseline": "230f6269d3f331038fa12a2b4b0803a392dc69a7",
+    "deno": "2.5.6",
+    "dashboardBefore": 135,
+    "studentBefore": 36,
+    "distinctDiagnosticsBefore": 144,
+    "after": 0,
+    "equivalentEmittedJavaScriptSha256": {
+      "get-teacher-dashboard/index.ts": "de15f136dd12fc55bb030d3d529889126abb8c956254cb444738fce396fbf891",
+      "get-teacher-student/index.ts": "409f532f312d1c9ffa3aae681ce005e2441bb19257d1db356949433dc9432cd1",
+      "_shared/institutional-teacher-analytics.ts": "c5a381520c956f196ba98caaf541ec612c92c8cf9b9a4f475dcc1478f20e857b",
+      "_shared/institutional-teacher-dashboard.ts": "be582949c429068660b62209e62c7d73f965c0b44c669ba883a71ab9648ad4d3"
+    }
+  },
+  "packages": {
+    "handlers": 73,
+    "staged": 46,
+    "pinnedByOfflineResolverOnly": 39,
+    "equalToPhase2CsvSha256": "90d1e6efc2f1d7f40423e2e5ba5f4309eb3264bae8c0880583a67de298a5d38f",
+    "lockfileSha256": "f5889c694cfaebff279c872775b17abab14b69b4e5fe78d85162ba4d80932a99"
+  },
+  "sql": {
+    "manifestSha256": "e7c2c194c789367de47eb883daa01aa2a289372186a7fdf3dc8c0ad7b188a68a",
+    "files": {
+      "forward": 36,
+      "read-only": 1
+    },
+    "restoredTables": 218,
+    "comparedApplicationLayouts": 213,
+    "comparedRoutineDefinitions": 625
+  },
+  "twoSchools": {
+    "sourceCommit": "8add814596786c6ca62646c3dc883edee732e83d",
+    "fixtureVersion": "two-school-four-subject-v1",
+    "independentSqlProvenanceVerified": true,
+    "originalControlSessionsPreserved": 2,
+    "exactLearningSessions": 26,
+    "uniqueAnswers": 50,
+    "taskSubmissions": 8,
+    "publishedTaskReviews": 8,
+    "allAuthSessionsClosed": true,
+    "recommendationProvenanceVerified": true,
+    "ownedCleanupVerified": true,
+    "buildId": "a41fcce8b37dd943173538e610cf03343117fded0a4b30db35b95e1d1ffea3b4",
+    "schools": 2,
+    "accounts": 12,
+    "browserNetworkRefusals": 0,
+    "browserShutdownVerified": true,
+    "subjects": 4,
+    "checksPassed": 39
+  },
+  "presentation": {
+    "language": "hy",
+    "slides": 7,
+    "notes": 7,
+    "filesSha256": {
+      "HaiEdu-Grade-7.hy.html": "db7a397fca43794c81966f9f98d636ebbac4f73b2bd6901a9caa935a00316e89",
+      "HaiEdu-Grade-7.hy.pptx": "469944143c91fc5db1b4e9692c5db94403578ac6edb21768b993eab8e7c0cdaa"
+    },
+    "standaloneSlideViewports": [
+      [
+        1320,
+        750
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "freshInstallStarts": {
+      "prepared": 2,
+      "blank": 1
+    },
+    "initialAnswerReceipts": 105,
+    "preparedSubjects": [
+      "algebra",
+      "armenian"
+    ],
+    "schoolSubjectsPassed": [
+      0,
+      1
+    ],
+    "schoolSubjectsAttempted": 2,
+    "launcherStates": 7,
+    "layoutChecksAtWidthAndTextPercent": [
+      [
+        1280,
+        100
+      ],
+      [
+        1280,
+        200
+      ],
+      [
+        390,
+        100
+      ],
+      [
+        320,
+        200
+      ]
+    ]
+  },
+  "qa": {
+    "browserWorkflowDependencies": 12,
+    "serializationChecks": 20,
+    "productionRun": false
+  },
+  "decisions": {
+    "localDemonstration": true,
+    "formalSchoolPilot": false,
+    "ownerUsabilityAcceptance": false,
+    "hostedActivation": false,
+    "hostedSignInVerified": false
+  },
+  "verification": {
+    "npmTestPassed": 2756,
+    "releaseStages": [
+      "Switches and role handlers",
+      "Two offline builds of every handler",
+      "Ordered candidate and restored school",
+      "Managed and legacy admissions",
+      "Populated upgrade, reinstallation and restore",
+      "Local PostgREST / year",
+      "Local PostgREST / beta",
+      "Local PostgREST / analytics24",
+      "Local PostgREST / intervention",
+      "Local PostgREST / ai",
+      "Local PostgREST / national",
+      "Compile the reviewed web assets",
+      "Compiled role journeys"
+    ],
+    "initialChecksPassed": 52,
+    "compiledRoleJourneysPassed": 92,
+    "isolatedHttpRequests": {
+      "year": 254,
+      "beta": 81,
+      "analytics24": 105,
+      "intervention": 148,
+      "ai": 142,
+      "national": 227
+    },
+    "totalHttpRequests": 957,
+    "grade7Subjects": {
+      "node": 26,
+      "chromium": 37
+    },
+    "grade7PresentationAndMastery": {
+      "node": 20,
+      "chromium": 3
+    },
+    "counting": "Suites overlap. The extra Practice label regression ran in the final targeted suite, after the broad run started."
+  }
+}

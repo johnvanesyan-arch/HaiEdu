@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- phase-5-release-20261214 -->
+**14 December 2026 UTC — [Phase 5, local release and presentation preparation](docs/phase-5-release-20261214.md).** Use the [six-minute demonstration](docs/phase-5-presenter-20261214.md), [Armenian PowerPoint](docs/evidence/phase-5/HaiEdu-Grade-7.hy.pptx) or [offline browser slides](docs/evidence/phase-5/HaiEdu-Grade-7.hy.html). With Node 24 and dependencies installed, run `npm run build:web` and `node scripts/preview-grade7-mastery.mjs --present`. The local example starts with two lessons in progress and shows how a retry affects teacher and school summaries. Omit the flag to start with a blank student record. Production remains deferred.
+
 <!-- phase-45-review-mastery-20261214 -->
 **14 December 2026 UTC — [Phase 4.5, local Grade 7 Review and Mastery](docs/phase-45-review-mastery-20261214.md).** After installing locked dependencies with Node 24, run `npm run build:web` and `node scripts/preview-grade7-mastery.mjs`. The printed loopback URL opens an Armenian course picker for one disposable student. To verify both paths with Playwright Chromium, run `node scripts/check-grade7-pilot.mjs --mastery`. No real account is needed. Published lessons and production settings are unchanged.
 

@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- phase-5-release-20261214 -->
+**14 December 2026 UTC — [Phase 5, local release and presentation preparation](phase-5-release-20261214.md).** The two teacher handlers and shared readers gained explicit TypeScript types. Emitted JavaScript and the offline function hashes stayed identical. The disposable launcher adds loopback-only `GET /teacher-summary` and `GET /school-summary` in `--present` mode. Both render HTML for the same local learner, using existing analytics readers. Blank mode returns 404. No public route, role grant, schema, score, migration, hosted verification or response change.
+
 <!-- phase-45-review-mastery-20261214 -->
 **14 December 2026 UTC — [Phase 4.5, local Grade 7 Review and Mastery](phase-45-review-mastery-20261214.md).** In a disposable classroom, both example courses use the existing v5 assessment contract, ordered whole-form selection and chapter lifecycle. Choices, exact numbers and explicit Armenian spellings go through the existing graders. Review reuses Practice material. A completed required Review permits the next attempt. Optional Review cannot grant another attempt. The preview adds only a loopback transport for student requests. Hosted endpoints, migrations and published policies are unchanged. There was no live API verification.
 

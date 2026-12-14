@@ -1,5 +1,8 @@
 # Project status register
 
+<!-- phase-5-release-20261214 -->
+**14 December 2026 UTC — [Phase 5, local release and presentation preparation](phase-5-release-20261214.md).** [Presentation source 92345fd7](https://github.com/johnvanesyan-arch/HaiEdu/commit/92345fd776282bae6f981aacb9b3a1348bccb2fc) preserves public build `c66bc5baaa54`. The [evidence](evidence/phase-5/checks.json) separates the release rehearsal, two-school exercise and [local demonstration](phase-5-presenter-20261214.md). Both teacher services pass native type checks. The formal pilot remains on hold for curriculum, specialist and human evidence. Phase 6 remains deferred. No hosted access check, database rollout, release or activation. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- phase-45-review-mastery-20261214 -->
 **14 December 2026 UTC — [Phase 4.5, local Grade 7 Review and Mastery](phase-45-review-mastery-20261214.md).** The [test record](evidence/phase-45/checks.json) covers [source 283bc1c9](https://github.com/johnvanesyan-arch/HaiEdu/commit/283bc1c91a905fd8a261706f2e40ad7484eabf25) and browser build `c66bc5baaa54`. Both local courses reached Mastery through Diagnostic and Practice. A failed skill required Review before a different form could be attempted. Student, teacher and school results agreed. The original twelve publications remain learning-only. **The formal school pilot remains on hold.** The hosted sign-in issue remains open. No production changes. Production QA not run (paused by owner).
 
