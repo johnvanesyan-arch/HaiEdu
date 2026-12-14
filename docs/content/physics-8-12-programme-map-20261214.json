@@ -1,0 +1,3114 @@
+{
+  "schemaVersion": "haiedu-physics-8-12-source-plan-v1",
+  "status": "planning-only",
+  "sources": {
+    "standard": {
+      "act": "https://www.arlis.am/hy/acts/229259",
+      "attachment": "https://www.arlis.am/acts/files/367070/619a30f43ca972d138e738dbfff0797d17f8bb12ff533894490b88af99537397",
+      "sha256": "619a30f43ca972d138e738dbfff0797d17f8bb12ff533894490b88af99537397"
+    },
+    "programme": {
+      "act": "https://www.arlis.am/hy/acts/229331",
+      "attachment": "https://www.arlis.am/acts/files/367081/966f79b4570fa3c6cee0263bd3776ac4aff0fcea6242d2c48121256309f53478",
+      "sha256": "966f79b4570fa3c6cee0263bd3776ac4aff0fcea6242d2c48121256309f53478"
+    }
+  },
+  "locatorNote": "One-based DOCX table, row, paragraph and part. Whitespace normalized. Local IDs are editorial. Candidate standard rows are thematic leads only.",
+  "themes": [
+    {
+      "grade": 8,
+      "theme": 1,
+      "titleHy": "ԿԻՆԵՄԱՏԻԿԱ",
+      "themeTable": 9,
+      "themeRow": 1,
+      "standardBand": "7-9",
+      "candidateStandardRows": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/ՄՇ/ԱՇ-1 -",
+        "ՇՓ/ՄՇ/ԱՇ-2 -",
+        "ՇՓ/ՄՇ/ԱՇ-3 -",
+        "ՇՓ/ՄՇ/ԱՇ-4 -",
+        "ՇՓ/ՄՇ/ԱՇ-5 -",
+        "ՇՓ/ՄՇ/ԱՇ-6 -",
+        "ՇՓ/ՄՇ/ՇՇ-1 -",
+        "ՇՓ/ՄՇ/ՇՇ-2 -"
+      ],
+      "outcomeTable": 9,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY8-T01-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "ներկայացնել անհավասարաչափ շարժումը, բերել օրինակներ (Հ8, Հ9),"
+        },
+        {
+          "localId": "PHY8-T01-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "ներկայացնել միջին ճանապարհային արագության ֆիզիկական իմաստը, (Հ8, Հ9)"
+        },
+        {
+          "localId": "PHY8-T01-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "ներկայացնել ուղղագիծ հավասարաչափ արագացող և դանդաղող շարժումները, բերել օրինակներ, (Հ8, Հ9)"
+        },
+        {
+          "localId": "PHY8-T01-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "ներկայացնել արագացում մեծության ֆիզիկական իմաստը, միավորը ՄՀ-ում,(Հ9, Հ4)"
+        },
+        {
+          "localId": "PHY8-T01-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "կառուցել արագության՝ ժամանակից կախումն արտահայտող գրաֆիկը հավասարաչափ փոփոխական շարժման դեպքում,(Հ9)"
+        },
+        {
+          "localId": "PHY8-T01-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "սահմանել ազատ անկումը՝ որպես հավասարաչափ արագացող շարժման օրինակ, բերել օրինակներ, (Հ9)"
+        },
+        {
+          "localId": "PHY8-T01-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "7․նկարագրել հավասարաչափ շրջանագծային շարժումը՝ շարժման սահմանումը, պտտման պարբերություն, հաճախություն մեծությունների ֆիզիկական իմաստը, կապը նրանց միջև, միավորները ՄՀ-ում, բերել օրինակներ:(Հ8, Հ9)"
+        }
+      ]
+    },
+    {
+      "grade": 8,
+      "theme": 2,
+      "titleHy": "ԴԻՆԱՄԻԿԱՅԻ ՀԻՄՆԱԿԱՆ ՕՐԵՆՔՆԵՐԸ",
+      "themeTable": 10,
+      "themeRow": 1,
+      "standardBand": "7-9",
+      "candidateStandardRows": [
+        36,
+        37,
+        38,
+        41,
+        42,
+        43
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/Փ/ԴՄՕ-1 -",
+        "ՇՓ/Փ/ԴՄՕ-2 -",
+        "ՇՓ/Փ/ԴՄՕ-3 -",
+        "ՇՓ/Է/ՄԷ-1 -",
+        "ՇՓ/Է/ՄԷ-2 -",
+        "ՇՓ/Է/ՄԷ-3 -"
+      ],
+      "outcomeTable": 10,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY8-T02-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "սահմանել Նյուտոնի առաջին, երկրորդ և երրորդ օրենքները, (Հ9)"
+        },
+        {
+          "localId": "PHY8-T02-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "ներկայացնել Նյուտոնի օրենքների դրսևորման օրինակներ,(Հ9, Հ25)"
+        },
+        {
+          "localId": "PHY8-T02-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "սահմանել մարմնի իմպուլս մեծությունը, նրա չափման միավորը ՄՀ-ում, իմպուլսի պահպանման օրենքը,(Հ9)"
+        },
+        {
+          "localId": "PHY8-T02-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "բերել ռեակտիվ շարժման օրինակներ, բացատրել, թե ինչպես է շարժվում հրթիռը,(Հ9, Հ10, Հ30)"
+        },
+        {
+          "localId": "PHY8-T02-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "ներկայացնել օրինակներ, երբ մարմինն օժտված է կինետիկ և/կամ պոտենցիալ էներգիաներով, հաշվարկել դրանց արժեքները պարզ իրավիճակներում, (Հ8, Հ9)"
+        },
+        {
+          "localId": "PHY8-T02-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "սահմանել լրիվ մեխանիկական էներգիայի պահպանման և փոխակերպման օրենքը և կիրառել այն պարզ իրավիճակներում, (Հ4, Հ9)"
+        },
+        {
+          "localId": "PHY8-T02-A01",
+          "level": "additional",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "1)Ներկայացնել՝ ինչ նպատակներով են օգտագործում ջրի և քամու մեխանիկական էներգիաները:"
+        }
+      ]
+    },
+    {
+      "grade": 8,
+      "theme": 3,
+      "titleHy": "ՄԵԽԱՆԻԿԱԿԱՆ ՏԱՏԱՆՈՒՄՆԵՐ ԵՎ ԱԼԻՔՆԵՐ",
+      "themeTable": 11,
+      "themeRow": 1,
+      "standardBand": "7-9",
+      "candidateStandardRows": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/ՏԱ/ՄՏ-1 -",
+        "ՇՓ/ՏԱ/ՄՏ-2 -",
+        "ՇՓ/ՏԱ/ՄՏ-3 -",
+        "ՇՓ/ՏԱ/ՄՏ-4 -",
+        "ՇՓ/ՏԱ/ՄԱ-1 -",
+        "ՇՓ/ՏԱ/ՄԱ-2 -"
+      ],
+      "outcomeTable": 11,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY8-T03-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "բերել տատանողական շարժման օրինակներ, (Հ9, Հ11)"
+        },
+        {
+          "localId": "PHY8-T03-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "ներկայացնել տատանողական շարժումը բնութագրող մեծությունները և այդ մեծությունների չափման միավորները և հաշվարկման բանաձևերը, (Հ4, Հ9)"
+        },
+        {
+          "localId": "PHY8-T03-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "մեկնաբանել էներգիայի փոխակերպման օրինաչափությունները տատանողական շարժման ընթացքում, (Հ8, Հ9)"
+        },
+        {
+          "localId": "PHY8-T03-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "բերել ռեզոնանսի առաջացման օրինակներ,(Հ8, Հ29, Հ30)"
+        },
+        {
+          "localId": "PHY8-T03-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "բերել երկայնական և լայնական ալիքների օրինակներ, ներկայացնել ալիքի երկարության, պարբերության և տարածման արագության միջև կապը, (Հ9)"
+        },
+        {
+          "localId": "PHY8-T03-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "ներկայացնել ձայնային ալիքները՝ որպես մեխանիկական ալիքների տեսակ, (Հ9, Հ28)"
+        },
+        {
+          "localId": "PHY8-T03-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "օրինակներով հիմնավորել, որ ձայնային ալիքները կարող են տարածվել տարբեր միջավայրերում,(Հ9, Հ31)"
+        },
+        {
+          "localId": "PHY8-T03-M08",
+          "level": "mandatory",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "բացատրել արձագանքի երևույթը(Հ9, Հ20)"
+        },
+        {
+          "localId": "PHY8-T03-A01",
+          "level": "additional",
+          "paragraph": 12,
+          "part": 1,
+          "statementHy": "1) որակապես ներկայացնել ձայնային ալիքները բնութագրող մեծությունները,"
+        },
+        {
+          "localId": "PHY8-T03-A02",
+          "level": "additional",
+          "paragraph": 13,
+          "part": 1,
+          "statementHy": "2)բերել բնության մեջ ենթաձայնի և անդրաձայնի դրսևորման, առօրյայում, տեխնիկայում և բժշկության մեջ դրանց կիրառությունների օրինակներ։"
+        }
+      ]
+    },
+    {
+      "grade": 8,
+      "theme": 4,
+      "titleHy": "ՆԵՐՔԻՆ ԷՆԵՐԳԻԱ",
+      "themeTable": 12,
+      "themeRow": 1,
+      "standardBand": "7-9",
+      "candidateStandardRows": [
+        47,
+        54,
+        55,
+        56,
+        57
+      ],
+      "candidateStandardLabels": [
+        "ՆԿՀ/ՄԿ/ՄԿՏ-4 –",
+        "ՇՓ/Է/ՋԷ-1 -",
+        "ՇՓ/Է/ՋԷ-2 -",
+        "ՇՓ/Է/ՋԷ-3 -",
+        "ՇՓ/Է/ՋԷ-4 -"
+      ],
+      "outcomeTable": 13,
+      "outcomeRow": 2,
+      "outcomes": [
+        {
+          "localId": "PHY8-T04-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "ձևակերպել ներքին էներգիա հասկացությունը,(Հ8, Հ9)"
+        },
+        {
+          "localId": "PHY8-T04-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "ներկայացնել ներքին էներգիայի փոփոխման եղանակները (մեխանիկական աշխատանք և ջերմափոխանակություն), ջերմաքանակ և տեսակարար ջերմունակություն մեծությունները, (Հ8, Հ9)"
+        },
+        {
+          "localId": "PHY8-T04-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "թվարկել ջերմահաղորդման տեսակները, բերել օրինակներ, (Հ8, Հ9)"
+        },
+        {
+          "localId": "PHY8-T04-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "ներկայացնել ջերմային հաշվեկշռի հավասարումը և կիրառել այն պարզ իրավիճակներում։(Հ8, Հ29)"
+        },
+        {
+          "localId": "PHY8-T04-A01",
+          "level": "additional",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "1)իրականացնել չափումներ նյութերի տեսակարար ջերմունակության որոշման նպատակով, մեկնաբանել փորձի արդյունքները:"
+        }
+      ]
+    },
+    {
+      "grade": 8,
+      "theme": 5,
+      "titleHy": "ՆՅՈՒԹԻ ԱԳՐԵԳԱՏԱՅԻՆ ՎԻՃԱԿՆԵՐԻ ՓՈՓՈԽՈՒԹՅՈՒՆԸ",
+      "themeTable": 14,
+      "themeRow": 1,
+      "standardBand": "7-9",
+      "candidateStandardRows": [
+        58,
+        59,
+        60,
+        61
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/Է/ՋԷ-5 -",
+        "ՇՓ/Է/ՋԷ-6 -",
+        "ՆԿՀ/ՆՎ/ՓԱ-1 -",
+        "ՆԿՀ/ՆՎ/ՓԱ-2 -"
+      ],
+      "outcomeTable": 14,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY8-T05-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "վերլուծել տարբեր ագրեգատային վիճակներում նյութի հատկությունները և կառուցվածքային տարբերությունները, (Հ8, Հ29)"
+        },
+        {
+          "localId": "PHY8-T05-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "կիրառել համապատասխան քանակական առնչությունները հալման, բյուրեղացման, շոգեգոյացման և խտացման երևույթները բացատրելու և գործնական խնդիրներ լուծելու համար,(Հ8, Հ9)"
+        },
+        {
+          "localId": "PHY8-T05-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "ներկայացնել ջերմաշարժիչների աշխատանքի հիմնական սկզբունքը, ՕԳԳ հասկացությունը և հաշվարկել այն պարզ իրավիճակներում: (Հ10, Հ28, Հ30)"
+        },
+        {
+          "localId": "PHY8-T05-A01",
+          "level": "additional",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "1) վառելանյութի այրման ժամանակ ջերմաքանակի անջատումը ներկայացնել որպես բույսերի փոխակերպած և կուտակած արևային էներգիայի արգասիք,"
+        },
+        {
+          "localId": "PHY8-T05-A02",
+          "level": "additional",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "2)ներկայացնել ջերմաշարժիչների օգտագործման հավանական ազդեցությունները բնության և հասարակության վրա և արժևորել վառելանյութի բնական պաշարների խնայողաբար օգտագործման կարևորությունը բնապահպանական հիմնախնդիրների տեսանկյունից։"
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "theme": 1,
+      "titleHy": "ԷԼԵԿՏՐԱԿԱՆ ԵՐԵՎՈՒՅԹՆԵՐ",
+      "themeTable": 15,
+      "themeRow": 1,
+      "standardBand": "7-9",
+      "candidateStandardRows": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        70,
+        71
+      ],
+      "candidateStandardLabels": [
+        "ՆԿՀ/ՆՖՀ/ՆԷՄՀ-1 -",
+        "ՆԿՀ/ՆՖՀ/ՆԷՄՀ-2 -",
+        "ՆԿՀ/ՆՖՀ/ՆԷՄՀ-3 -",
+        "ՆԿՀ/ՆՖՀ/ՆԷՄՀ-4 -",
+        "ՆԿՀ/ՆՖՀ/ՆԷՄՀ-5 -",
+        "ՆԿՀ/ՆՖՀ/ՆԷՄՀ-6 -",
+        "ՖԴ/ԷՄԴ/ԷԴ-1 -",
+        "ՖԴ/ԷՄԴ/ԷԴ-2 -"
+      ],
+      "outcomeTable": 15,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY9-T01-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "փորձերով ներկայացնել մարմինների էլեկտրականացման երևույթները, լիցքավորված մարմինների փոխազդեցությունը (Հ4, Հ28),"
+        },
+        {
+          "localId": "PHY9-T01-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "էլեկտրաչափի միջոցով լուսաբանել էլեկտրական լիցքի բաժանելիությունը, ներկայացնել էլեկտրոնի լիցքը՝ որպես բնության մեջ հանդիպող ամենափոքր լիցք (Հ4, Հ29),"
+        },
+        {
+          "localId": "PHY9-T01-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "դասակարգել նյութերի տեսակները՝ ըստ էլեկտրահաղորդականության, բերել օրինակներ (Հ8, Հ30),"
+        },
+        {
+          "localId": "PHY9-T01-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "ներկայացնել էլեկտրական հոսանքի առաջացման պայմանները,(Հ8, Հ31)"
+        },
+        {
+          "localId": "PHY9-T01-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "ներկայացնել էլեկտրական հոսանքի ազդեցության տեսակները, բերել օրինակներ, (Հ8, Հ31)"
+        },
+        {
+          "localId": "PHY9-T01-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "ներկայացնել էլեկտրական հոսանքի աղբյուրների կառուցվածքը, աշխատանքի սկզբունքն ու տեսակները, բերել օրինակներ (Հ4, Հ8),"
+        },
+        {
+          "localId": "PHY9-T01-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "կիրառել էլեկտրական հոսանքը բնութագրող մեծությունները (հոսանքի ուժ, լարում, դիմադրություն, տեսակարար դիմադրություն, էլեկտրական հոսանքի աշխատանք, հզորություն) (Հ4, Հ30),"
+        },
+        {
+          "localId": "PHY9-T01-M08",
+          "level": "mandatory",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "թվարկել էլեկտրական շղթաների հիմնական բաղկացուցիչ մասերը, դրանց պայմանական նշանները (Հ6, Հ29),"
+        },
+        {
+          "localId": "PHY9-T01-M09",
+          "level": "mandatory",
+          "paragraph": 11,
+          "part": 1,
+          "statementHy": "փորձնական ճանապարհով ստուգել հոսանքի ուժի, լարման բաշխման օրինաչափությունները հաղորդիչների հաջորդական, զուգահեռ միացումների ժամանակ (Հ6, Հ28),"
+        },
+        {
+          "localId": "PHY9-T01-A01",
+          "level": "additional",
+          "paragraph": 13,
+          "part": 1,
+          "statementHy": "նկարագրել շիկացման լամպի, էլեկտրաջեռուցիչ սարքերի, ապահովիչների կառուցվածքը և կարճ միացման երևույթը։"
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "theme": 2,
+      "titleHy": "ԷԼԵԿՏՐԱՄԱԳՆԻՍԱԿԱՆ ԵՐԵՎՈՒՅԹՆԵՐ",
+      "themeTable": 16,
+      "themeRow": 1,
+      "standardBand": "7-9",
+      "candidateStandardRows": [
+        68,
+        69,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "candidateStandardLabels": [
+        "ՆԿՀ/ՆՖՀ/ՆԷՄՀ-7 -",
+        "ՆԿՀ/ՆՖՀ/ՆԷՄՀ-8 -",
+        "ՖԴ/ԷՄԴ/ՄԴ-1 -",
+        "ՖԴ/ԷՄԴ/ՄԴ-2 -",
+        "ՖԴ/ԷՄԴ/ԷՄ-1 -",
+        "ՖԴ/ԷՄԴ/ԷՄ-2 -",
+        "ՇՓ/ՏԱ/ԷԱ-1 -",
+        "ՇՓ/ՏԱ/ԷԱ-2 -"
+      ],
+      "outcomeTable": 16,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY9-T02-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "ներկայացնել, որ մագնիսների փոխազդեցությունն իրականացվում է մագնիսական դաշտի միջոցով (Հ9 ),"
+        },
+        {
+          "localId": "PHY9-T02-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "պատկերել պարզագույն մագնիսների մագնիսական գծերը (Հ6),"
+        },
+        {
+          "localId": "PHY9-T02-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "նկարագրել, թե ինչ է էլեկտրամագնիսական ալիքը (Հ4, Հ27),"
+        },
+        {
+          "localId": "PHY9-T02-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "ընդհանուր գծերով բացատրել ռադիոյի, հեռուստատեսության, բջջային հեռախոսի և ինտերնետային կապի իրականացման սկզբունքը (Հ10, Հ31)"
+        },
+        {
+          "localId": "PHY9-T02-A01",
+          "level": "additional",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "1) ներկայացնել էլեկտրամագնիսի աշխատանքի սկզբունքը և կիրառության ոլորտները։"
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "theme": 3,
+      "titleHy": "ՕՊՏԻԿԱԿԱՆ ԵՐԵՎՈՒՅԹՆԵՐ",
+      "themeTable": 17,
+      "themeRow": 1,
+      "standardBand": "7-9",
+      "candidateStandardRows": [
+        78,
+        79,
+        80
+      ],
+      "candidateStandardLabels": [
+        "ՆԿՀ/ՆՖՀ/ՆՕՀ-1 -",
+        "ՆԿՀ/ՆՖՀ/ՆՕՀ-2 -",
+        "ՆԿՀ/ՆՖՀ/ՆՕՀ-3 -"
+      ],
+      "outcomeTable": 17,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY9-T03-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "բերել լույսի ուղղագիծ տարածման օրենքն ապացուցող օրինակներ, (Հ5, Հ30)"
+        },
+        {
+          "localId": "PHY9-T03-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "փորձով ստուգել լույսի անդրադարձման և բեկման օրենքները, (Հ5, Հ29)"
+        },
+        {
+          "localId": "PHY9-T03-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "դասակարգել ոսպնյակները, ներկայացնել դրանց բնութագրող մեծությունները, բարակ ոսպնյակի բանաձևը, (Հ7, Հ28)"
+        },
+        {
+          "localId": "PHY9-T03-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "կառուցել բարակ ոսպնյակի պատկերը բարակ ոսպնյակում (Հ8, Հ31)"
+        },
+        {
+          "localId": "PHY9-T03-A01",
+          "level": "additional",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "1) ներկայացնել աչքը՝ որպես փոփոխական օպտիկական ուժով ոսպնյակի մոդել, կարճատեսության և հեռատեսության առաջացման պատճառները, ակնոցների և կոնտակտային ոսպնյակների ազդեցությունը տեսողության վրա:"
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "theme": 4,
+      "titleHy": "ԱՏՈՄԻ ՄԻՋՈՒԿԻ ԿԱՌՈՒՑՎԱԾՔԸ",
+      "themeTable": 18,
+      "themeRow": 1,
+      "standardBand": "7-9",
+      "candidateStandardRows": [
+        81,
+        82,
+        83
+      ],
+      "candidateStandardLabels": [
+        "ՆԿՀ/ՄԿ/ԱԿՄ-1 -",
+        "ՆԿՀ/ՄԿ/ԱՄ-1 -",
+        "ՆԿՀ/ՄԿ/ԱՄ-2 -"
+      ],
+      "outcomeTable": 18,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY9-T04-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "պատկերել ատոմի միջուկի կառուցվածքային մոդելը, (Հ6, Հ28)"
+        },
+        {
+          "localId": "PHY9-T04-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "հաշվարկել տվյալ քիմիական տարրի ատոմի միջուկում պարունակվող պրոտոնների և նեյտրոնների թիվը, (Հ4, Հ30)"
+        },
+        {
+          "localId": "PHY9-T04-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "նկարագրել ճառագայթաակտիվության երևույթը, α-, β- և γ-ճառագայթների բնույթը, (Հ27, Հ28)"
+        },
+        {
+          "localId": "PHY9-T04-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "ներկայացնել՝ ինչ է ատոմային էներգիան և կիրառության ոլորտները (Հ28, Հ31)"
+        },
+        {
+          "localId": "PHY9-T04-A01",
+          "level": "additional",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "ներկայացնել ատոմային էներգետիկայի հետ կապված բնապահպանական խնդիրները:"
+        },
+        {
+          "localId": "PHY9-T04-A02",
+          "level": "additional",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "ներկայացնել ճառագայթաակտիվության ազդեցությունը մարդու օրգանիզմի վրա"
+        }
+      ]
+    },
+    {
+      "grade": 9,
+      "theme": 5,
+      "titleHy": "ԱՍՏՂԱԳԻՏՈՒԹՅՈՒՆ",
+      "themeTable": 19,
+      "themeRow": 1,
+      "standardBand": "7-9",
+      "candidateStandardRows": [
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/Տ/ԱՀ-1 -",
+        "ՇՓ/Տ/ԱՀ-2 -",
+        "ՇՓ/Տ/ԱՀ-4 -",
+        "ՇՓ/Տ/ԱՀ-5 -",
+        "ՇՓ/Տ/ԱԳ-1 -",
+        "ՇՓ/Տ/ԱԳ-2 -",
+        "ՇՓ/Տ/ԱԳ-3 -",
+        "ՇՓ/Տ/ԱԳ-4 -"
+      ],
+      "outcomeTable": 19,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY9-T05-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "ընդհանուր գծերով ներկայացնել աստղագիտության զարգացման պատմությունը, հայ աստղագետների, Բյուրականի աստղադիտարանի գիտական ձեռքբերումները, (Հ29, Հ30)"
+        },
+        {
+          "localId": "PHY9-T05-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "ներկայացնել աստղադիտակի դերը աստղագիտության մեջ, դրա տեսակները,"
+        },
+        {
+          "localId": "PHY9-T05-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "ներկայացնել աստղադիտարանների գիտական նշանակությունը և դերը ժամանակակից կյանքում, (Հ8, Հ10, Հ30)"
+        },
+        {
+          "localId": "PHY9-T05-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "նկարագրել Արեգակնային համակարգի կառուցվածքը, (Հ7, Հ8, Հ30)"
+        },
+        {
+          "localId": "PHY9-T05-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "նկարագրել Երկիր մոլորակի տեղը Արեգակնային համակարգում և նրա շարժման հետևանքները, (Հ9, Հ30)"
+        },
+        {
+          "localId": "PHY9-T05-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "ներկայացնել Արեգակը՝ որպես Երկրին ամենամոտ աստղ, (Հ7, Հ30)"
+        },
+        {
+          "localId": "PHY9-T05-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "ներկայացնել համաստեղությունը՝ որպես աստղերի խումբ, աստղերի կառուցվածքը և դրանց դասակարգումը, (Հ8, Հ10, Հ29)"
+        },
+        {
+          "localId": "PHY9-T05-M08",
+          "level": "mandatory",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "ներկայացնել գալակտիկաների տեսակները, մեր գալակտիկայի կառուցվածքը,(Հ8, Հ30)"
+        },
+        {
+          "localId": "PHY9-T05-M09",
+          "level": "mandatory",
+          "paragraph": 11,
+          "part": 1,
+          "statementHy": "ներկայացնել տիեզերքի ծագման Մեծ պայթյունի վարկածը,(Հ29, Հ30, Հ31)"
+        },
+        {
+          "localId": "PHY9-T05-M10",
+          "level": "mandatory",
+          "paragraph": 12,
+          "part": 1,
+          "statementHy": "բացատրել Երկրից և տիեզերքից աստղագիտական հետազոտությունների տարբերություններն ու առավելությունները,(Հ29, Հ31)"
+        },
+        {
+          "localId": "PHY9-T05-A01",
+          "level": "additional",
+          "paragraph": 14,
+          "part": 1,
+          "statementHy": "1) նկարագրել արհեստական արբանյակների անհրաժեշտությունը և նշանակությունը գիտության և տնտեսության զարգացման գործում,"
+        },
+        {
+          "localId": "PHY9-T05-A02",
+          "level": "additional",
+          "paragraph": 15,
+          "part": 1,
+          "statementHy": "2) ներկայացնել միջմոլորակային թռիչքների պատմությունը և կանխատեսել դրանց նշանակությունն ապագայում:"
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "theme": 1,
+      "titleHy": "ԸՆԴՀԱՆՈՒՐ ՏԵՂԵԿՈՒԹՅՈՒՆՆԵՐ ՄԵԽԱՆԻԿԱԿԱՆ ՇԱՐԺՄԱՆ ՄԱՍԻՆ",
+      "themeTable": 20,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        1,
+        2,
+        3
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/ՄՇ/ՀՇ-1 -",
+        "ՇՓ/ՄՇ/ՀՇ-2 -",
+        "ՇՓ/ՄՇ/ՀՇ-3 -"
+      ],
+      "outcomeTable": 20,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY10-T01-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "ներկայացնել «հաշվարկման մարմին», «հաշվարկման համակարգ» և «մեխանիկական շարժում»հասկացությունները,(Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY10-T01-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "որոշել մարմնի դիրքը տարածության մեջ կոորդինատային և վեկտորական եղանակներով,(Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY10-T01-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "ձևակերպել մեխանիկայի հիմնական խնդիրը,(Մ6, Մ12)"
+        },
+        {
+          "localId": "PHY10-T01-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "տարբերակել «տեղափոխություն», և «մարմնի անցած ճանապարհ» հասկացությունները,(Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY10-T01-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "ներկայացնել նյութական կետը՝ որպես իրական մարմնի մոդել, (Մ5, Մ15)"
+        },
+        {
+          "localId": "PHY10-T01-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "դասակարգել մեխանիկական շարժումները՝ ըստ հետագծի տեսքի և շարժման օրենքի,(Մ6, Մ11)"
+        },
+        {
+          "localId": "PHY10-T01-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "ներկայացնել մեխանիկական շարժման հարաբերականությունը:(Մ5, Մ27)"
+        },
+        {
+          "localId": "PHY10-T01-A01",
+          "level": "additional",
+          "paragraph": 11,
+          "part": 1,
+          "statementHy": "1) բերել օրինակներ, երբ մարմնի առանձին մասերը փոխում են դիրքերը միմյանց նկատմամբ,"
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "theme": 2,
+      "titleHy": "ՈՒՂՂԱԳԻԾ ՀԱՎԱՍԱՐԱՉԱՓ ՇԱՐԺՈՒՄ",
+      "themeTable": 21,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        2,
+        3
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/ՄՇ/ՀՇ-2 -",
+        "ՇՓ/ՄՇ/ՀՇ-3 -"
+      ],
+      "outcomeTable": 21,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY10-T02-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "տարբերակել արագություն և ճանապարհային արագություն հասկացությունները, (Հ5, Հ6, Հ7)"
+        },
+        {
+          "localId": "PHY10-T02-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "սահմանել ուղղագիծ հավասարաչափ շարժման արագությունը և ճանապարհային արագությունը, (Մ5, Մ6, Մ7)"
+        },
+        {
+          "localId": "PHY10-T02-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "ներկայացնել ուղղագիծ հավասարաչափ շարժման հավասարումը և օրենքը վեկտորական և կոորդինատային եղանակով,(Մ5, Մ6, Մ7)"
+        },
+        {
+          "localId": "PHY10-T02-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "ներկայացնել ուղղագիծ հավասարաչափ շարժումը բնութագրող մեծությունների ժամանակից կախվածության գրաֆիկները, (Մ5, Մ11, Մ12)"
+        },
+        {
+          "localId": "PHY10-T02-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "հաշվարկել մարմնի արագությունը, դիրքը, տեղափոխությունը միմյանց նկատմամբ հավասարաչափ շարժվող մի համակարգից մյուսին անցնելիս։(Մ5, Մ27)"
+        },
+        {
+          "localId": "PHY10-T02-A01",
+          "level": "additional",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "1) կիրառել ուղղագիծ հավասարաչափ շարժման մասին ունեցած գիտելիքները բնության մեջ հանդիպող շարժումները բնութագրելու համար,"
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "theme": 3,
+      "titleHy": "ՈՒՂՂԱԳԻԾ ԱՆՀԱՎԱՍԱՐԱՉԱՓ ՇԱՐԺՈՒՄ",
+      "themeTable": 22,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        4,
+        5,
+        6
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/ՄՇ/ԱՇ-1 -",
+        "ՇՓ/ՄՇ/ԱՇ-2 -",
+        "ՇՓ/ՄՇ/ԱՇ-3 -"
+      ],
+      "outcomeTable": 22,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY10-T03-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "սահմանել ուղղագիծ անհավասարաչափ շարժումը և բերել օրինակներ, (Մ5, Մ6, Մ7)"
+        },
+        {
+          "localId": "PHY10-T03-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "սահմանել անհավասարաչափ շարժման միջին և ակնթարթային արագությունները(Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY10-T03-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "տարբերել միջին արագությունը միջին ճանապարհային արագությունից (Մ5, Մ11, Մ12)"
+        },
+        {
+          "localId": "PHY10-T03-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "որոշել շարժման միջին արագությունը և միջին ճանապարհային արագությունը,(Մ12, Մ15)"
+        },
+        {
+          "localId": "PHY10-T03-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "սահմանել հավասարաչափ փոփոխական շարժումը, (Մ5, Մ6, Մ7)"
+        },
+        {
+          "localId": "PHY10-T03-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "բացատրել հավասարաչափ փոփոխական շարժման արագացման ֆիզիկական իմաստը(Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY10-T03-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "կառուցել ուղղագիծ հավասարաչափ փոփոխական շարժման արագության մոդուլի գրաֆիկը և գրաֆիկի միջոցով որոշել մարմնի անցած ճանապարհը, (Մ6, Մ7)"
+        },
+        {
+          "localId": "PHY10-T03-M08",
+          "level": "mandatory",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "օգտագործել ուղղագիծ հավասարաչափ փոփոխական շարժման հիմնական հավասարումները՝ շարժումները ուսումնասիրելու համար:(Մ6, Մ11, Մ12)"
+        },
+        {
+          "localId": "PHY10-T03-A01",
+          "level": "additional",
+          "paragraph": 12,
+          "part": 1,
+          "statementHy": "1) համեմատել միջին արագությունը ակնթարթային արագության գաղափարի հետ,"
+        },
+        {
+          "localId": "PHY10-T03-A02",
+          "level": "additional",
+          "paragraph": 13,
+          "part": 1,
+          "statementHy": "2) հիմնավորել, որ հավասարաչափ փոփոխական շարժման դեպքում միջին արագությունը հավասար է սկզբնական և վերջնական արագությունների միջին թվաբանականին,"
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "theme": 4,
+      "titleHy": "ԿՈՐԱԳԻԾ ՇԱՐԺՈՒՄ։ ՀԱՎԱՍԱՐԱՉԱՓ ՇՐՋԱՆԱԳԾԱՅԻՆ ՇԱՐԺՈՒՄ",
+      "themeTable": 24,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        9,
+        10
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/ՄՇ/ՊՇ-1 -",
+        "ՇՓ/ՄՇ/ՊՇ-2 -"
+      ],
+      "outcomeTable": 24,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY10-T04-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "ներկայացնել կորագիծ շարժման դեպքում ակնթարթային արագության ֆիզիկական իմաստը և մեկնաբանել ուղղությունը,(Մ7, Մ27)"
+        },
+        {
+          "localId": "PHY10-T04-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "դասակարգել կորագիծ շարժումները՝ ըստ ճանապարհային արագության, (Մ5, Մ11, Մ15)"
+        },
+        {
+          "localId": "PHY10-T04-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "սահմանել գծային և անկյունային արագություն, կենտրոնաձիգ արագացում, պարբերություն և հաճախություն մեծությունները և ներկայացնել դրանց միջև եղած կապերը, (Մ5, Մ6, Մ11)"
+        },
+        {
+          "localId": "PHY10-T04-A01",
+          "level": "additional",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "ներկայացնել տանգենցիալ արագացման ֆիզիկական իմաստը:"
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "theme": 5,
+      "titleHy": "ԱԶԱՏ ԱՆԿՈՒՄԸ՝ ՈՐՊԵՍ ՀԱՎԱՍԱՐԱՉԱՓ ԱՐԱԳԱՑՈՂ ՇԱՐԺՄԱՆ ՏԵՍԱԿ",
+      "themeTable": 25,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/ՄՇ/ԱՇ-1 -",
+        "ՇՓ/ՄՇ/ԱՇ-2 -",
+        "ՇՓ/ՄՇ/ԱՇ-3 -",
+        "ՇՓ/ՄՇ/ԱՇ-4 -",
+        "ՇՓ/ՄՇ/ԱՇ-5 -"
+      ],
+      "outcomeTable": 25,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY10-T05-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "որոշել ուղղաձիգ նետված մարմնի դիրքը և արագությունը տարածության մեջ, ժամանակի կամայական պահին,(Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY10-T05-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "կիրառել ուղղագիծ հավասարաչափ փոփոխական շարժման օրինաչափությունները ազատ անկումն ուսումնասիրելիս, (Մ5, Մ6, Մ11)"
+        },
+        {
+          "localId": "PHY10-T05-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "բերել անկյան տակ և հորիզոնական ուղղությամբ նետված մարմինների շարժման օրինակներ, (Մ5, Մ7, Մ15)"
+        },
+        {
+          "localId": "PHY10-T05-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "ներկայացնել շարժումների անկախության սկզբունքը,(Մ11, Մ12)"
+        },
+        {
+          "localId": "PHY10-T05-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "որոշել անկյան տակ և հորիզոնական ուղղությամբ նետված մարմնի դիրքն ու արագությունը ժամանակի ցանկացած պահին, շարժման հեռահարությունը, թռիչքի առավելագույն բարձրության կախվածությունը սկզբնական արագությունից և նետման անկյան մեծությունից,(Մ5, Մ6, Մ27)"
+        },
+        {
+          "localId": "PHY10-T05-A01",
+          "level": "additional",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "1. հիմնավորել, որ անկյան տակ և հորիզոնական ուղղությամբ նետված մարմինների շարժման հետագիծը պարաբոլ է։"
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "theme": 6,
+      "titleHy": "ՆՅՈՒՏՈՆԻ ՕՐԵՆՔՆԵՐԸ",
+      "themeTable": 26,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        11,
+        12,
+        15,
+        16
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/Փ/ԴՄՕ-1 -",
+        "ՇՓ/Փ/ԴՄՕ-2 -",
+        "ՇՓ/Փ/ԴՄՕ-5 -",
+        "ՇՓ/Փ/ԴՄՕ-6 -"
+      ],
+      "outcomeTable": 27,
+      "outcomeRow": 2,
+      "outcomes": [
+        {
+          "localId": "PHY10-T06-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "օրինակներով հիմնավորել, որ եթե մարմնի վրա այլ մարմիններ չեն ազդում կամ դրանց ազդեցությունները համակշռում են, ապա մարմինը մնում է դադարի վիճակում կամ կատարում է ուղղագիծ հավասարաչափ շարժում, (Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY10-T06-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "բացատրել «իներտություն» հասկացությունը, (Մ7, Մ12)"
+        },
+        {
+          "localId": "PHY10-T06-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "բերել առօրյա կյանքում հանդիպող իներցիայի դրսևորման օրինակներ, (Մ6, Մ15)"
+        },
+        {
+          "localId": "PHY10-T06-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "ձևակերպել Նյուտոնի առաջին օրենքը, (Մ5, Մ12)"
+        },
+        {
+          "localId": "PHY10-T06-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "ներկայացնել, թե որ համակարգն է կոչվում իներցիալ, ինչ պայմանների դեպքում Երկրի հետ կապված հաշվարկման համակարգը կարելի է համարել իներցիալ,(Մ6, Մ7)"
+        },
+        {
+          "localId": "PHY10-T06-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "ձևակերպել Նյուտոնի երկրորդ օրենքը,(Մ5, Մ12)"
+        },
+        {
+          "localId": "PHY10-T06-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "ձևակերպել Նյուտոնի երրորդ օրենքը, լուսաբանել այն կոնկրետ օրինակներով,(Մ5, Մ12)"
+        },
+        {
+          "localId": "PHY10-T06-A01",
+          "level": "additional",
+          "paragraph": 11,
+          "part": 1,
+          "statementHy": "1) փորձով հիմնավորել, որ մարմնի արագացումն ուղիղ համեմատական է նրա վրա ազդող համազոր ուժին և հակադարձ համեմատական է նրա զանգվածին,"
+        },
+        {
+          "localId": "PHY10-T06-A02",
+          "level": "additional",
+          "paragraph": 12,
+          "part": 1,
+          "statementHy": "2) ներկայացնել Նյուտոնի օրենքների կիրառելիության սահմանները:"
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "theme": 7,
+      "titleHy": "ՓՈԽԱԶԴԵՑՈՒԹՅՈՒՆՆԵՐԻ ԴԱՍԱԿԱՐԳՈՒՄԸ: ԲՆՈՒԹՅԱՆ ՈՒԺԵՐ",
+      "themeTable": 29,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/Փ/ԲՈՒ-1 -",
+        "ՇՓ/Փ/ԲՈՒ-2 -",
+        "ՇՓ/Փ/ԲՈՒ-3 -",
+        "ՇՓ/Փ/ԲՈՒ-4 -"
+      ],
+      "outcomeTable": 29,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY10-T07-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "տարբերակել բնության մեջ հանդիպող չորս փոխազդեցությունները (գրավիտացիոն, էլեկտրամագնիսական, ուժեղ, թույլ), (Մ6, Մ7)"
+        },
+        {
+          "localId": "PHY10-T07-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "թվարկել դեֆորմացիայի տեսակները և բերել օրինակներ,սահմանել Հուկի օրենքը (Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY10-T07-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "սահմանել տիեզերական ձգողության օրենքը, ներկայացնել գրավիտացիոն հաստատունի ֆիզիկական իմաստը,սահմանել ծանրության ուժ հասկացությունը, (Մ5, Մ11, Մ27)"
+        },
+        {
+          "localId": "PHY10-T07-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "հաշվել ազատ անկման արագացման արժեքը երկրամերձ տիրույթում և Երկրի մակերևույթից H բարձրության վրա,(Մ5, Մ27)"
+        },
+        {
+          "localId": "PHY10-T07-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "որոշել մարմնի կշիռը արագացումով ուղղաձիգ դեպի վեր կամ վար շարժվող հաշվարկման համակարգում, նկարագրել անկշռութուն երևույթը, (Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY10-T07-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "տարբերել դադարի և սահքի շփումները, հաշվարկել դրանց արժեքները, բացատրել դրանց առաջացման մեխանիզմները,(Մ5, Մ7, Մ12)"
+        },
+        {
+          "localId": "PHY10-T07-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "կառուցել և մեկնաբանել շփման ուժի մոդուլի՝ մակերևույթի երկայնքով ուղղված քաշող ուժի մոդուլից կախումն արտահայտող գրաֆիկը: (Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY10-T07-A01",
+          "level": "additional",
+          "paragraph": 11,
+          "part": 1,
+          "statementHy": "1) սահմանել Հուկի օրենքը՝ հաշվի առնելով զսպանակի կոշտության կախումը նյութի տեսակից և չափերից,"
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "theme": 8,
+      "titleHy": "ՄԱՐՄՆԻ ՀԱՎԱՍԱՐԱԿՇՌՈՒԹՅՈՒՆԸ",
+      "themeTable": 30,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/Փ/ՄՀ-1 -",
+        "ՇՓ/Փ/ՄՀ-2 -",
+        "ՇՓ/Փ/ՄՀ-3 -",
+        "ՇՓ/Փ/ՄՀ-4 -"
+      ],
+      "outcomeTable": 30,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY10-T08-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "ներկայացնել մարմինների հավասարակշռության պայմանները և բերել օրինակներ, (Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY10-T08-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "ներկայացնել մոմենտը՝ որպես ուժի պտտական ազդեցության քանակական չափ, սահմանել ուժի բազուկը, պատկերել բազուկը գծագրի վրա, (Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY10-T08-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "հիմնավորել, որ հավասարակշռության համար անհրաժեշտ է, որ ազդող ուժերի և դրանց մոմենտների հանրահաշվական գումարը հավասար լինի զրոյի, (Մ5, Մ12)"
+        },
+        {
+          "localId": "PHY10-T08-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "սահմանել համակարգի զանգվածի կենտրոն և ծանրության կենտրոն հասկացությունները և բացատրել, թե որտեղ են գտնվում պարզ երկրաչափական համասեռ մարմինների զանգվածների կենտրոնները, (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY10-T08-A01",
+          "level": "additional",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "1) կիրառել մոմենտների կանոնը հավասարակշռության պայմանները որոշելու համար,"
+        },
+        {
+          "localId": "PHY10-T08-A02",
+          "level": "additional",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "2) հիմնավորել լծակի և ճախարակների աշխատանքի օրինաչափությունները մոմենտների կանոնի օգնությամբ,"
+        },
+        {
+          "localId": "PHY10-T08-A03",
+          "level": "additional",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "3) դասակարգել մարմինների հավասարակշռությունը՝ ըստ կայունության հայտանիշի, համակարգի կայունությունը հիմնավորել նրանում գործող ուժերի և էներգիայի տեսանկյունից:"
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "theme": 9,
+      "titleHy": "ԱՇԽԱՏԱՆՔ ԵՎ ՀԶՈՐՈՒԹՅՈՒՆ։ ԷՆԵՐԳԻԱՅԻ ՊԱՀՊԱՆՄԱՆ ՕՐԵՆՔԸ ՄԵԽԱՆԻԿԱՅՈՒՄ",
+      "themeTable": 31,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/Է/ԱՀ-1 -",
+        "ՇՓ/Է/ԱՀ-2 -",
+        "ՇՓ/Է/ԱՀ-3 -",
+        "(ՇՓ/Է/ԱՀ-4 -",
+        "ՇՓ/Է/ՄԷ-1 -",
+        "ՇՓ/Է/ՄԷ-2 -",
+        "ՇՓ/Է/ՄԷ-3 -",
+        "ՇՓ/Է/ՄԷ-4 -"
+      ],
+      "outcomeTable": 31,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY10-T09-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "մեկնաբանել մարմնի վրա ազդող հաստատուն ուժի կատարած աշխատանքի մեծության կախվածությունն այդ ուժի և դրա ազդեցությամբ մարմնի կատարած տեղափոխության վեկտորների կազմած անկյունից,(Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY10-T09-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "որոշել ծանրության և առաձգականության ուժերի կատարած աշխատանքը,(Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY10-T09-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "տարբերակել պոտենցիալային և ոչ պոտենցիալային ուժերը, բերել օրինակներ,(Մ5, Մ27)"
+        },
+        {
+          "localId": "PHY10-T09-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "ցույց տալ, որ պոտենցիալային ուժերի աշխատանքը կախված չէ ուժի կիրառման կետի հետագծի ձևից,(Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY10-T09-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "ներկայացնել հզորության, ուժի և արագության միջև կապը, բերել օրինակներ,(Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY10-T09-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "օգտագործել մեխանիկական էներգիայի պահպանման օրենքը տարբեր պրոցեսներ վերլուծելիս։(Մ5, Մ14)"
+        },
+        {
+          "localId": "PHY10-T09-A01",
+          "level": "additional",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "1) կիրառել աշխատանքի արտահայտության երկրաչափական մեկնաբանությունը գծային օրենքով փոփոխվող ուժի աշխատանքը հաշվելիս,"
+        },
+        {
+          "localId": "PHY10-T09-A02",
+          "level": "additional",
+          "paragraph": 11,
+          "part": 1,
+          "statementHy": "2)տարբերել միջին և ակնթարթային հզորությունները, ներկայացնել հզորության արտահամակարգային միավորները։"
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "theme": 10,
+      "titleHy": "ՀԵՂՈՒԿՆԵՐԻ ԵՎ ԳԱԶԵՐԻ ՄԵԽԱՆԻԿԱՅԻ ՏԱՐՐԵՐԸ",
+      "themeTable": 32,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        21,
+        22
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/Փ/ԲՈՒ-5 -",
+        "ՇՓ/Փ/ԲՈՒ-6 -"
+      ],
+      "outcomeTable": 32,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY10-T10-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "որոշել ճնշման մեծությունը և ուղղությունը հեղուկի տարբեր տեղամասերում,(Մ5, Մ12)"
+        },
+        {
+          "localId": "PHY10-T10-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "կիրառել Պասկալի օրենքը հեղուկների և գազերի օգտագործմամբ տարբեր մեխանիզմների վարքը վերլուծելիս, (Մ5, Մ6, Մ15)"
+        },
+        {
+          "localId": "PHY10-T10-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "բացատրել Արքիմեդի ուժի առաջացման պատճառները և որոշել դրա մեծությունը, (Մ5, Մ6, Մ11)"
+        },
+        {
+          "localId": "PHY10-T10-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "որոշել Արքիմեդի ուժի կիրառման կետը, (Մ5, Մ12)"
+        },
+        {
+          "localId": "PHY10-T10-A01",
+          "level": "additional",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "1) օգտվել ճնշման ՄՀ և սնդիկի սյան ճնշման միավորներից, կատարել փոխակերպումներ"
+        },
+        {
+          "localId": "PHY10-T10-A02",
+          "level": "additional",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "2) կիրառել Բեռնուլիի հավասարումը հեղուկի շարժման օրինաչափությունները պարզելու համար:"
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "theme": 11,
+      "titleHy": "ԻՄՊՈՒԼՍ։ ԻՄՊՈՒԼՍԻ ՊԱՀՊԱՆՄԱՆ ՕՐԵՆՔ",
+      "themeTable": 33,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        13,
+        14
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/Փ/ԴՄՕ-3 -",
+        "ՇՓ/Փ/ԴՄՕ-4 -"
+      ],
+      "outcomeTable": 33,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY10-T11-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "սահմանել մարմնի իմպուլսը, հիմնավորել իմպուլսի փոփոխության և մարմնի վրա ազդող ուժի իմպուլսի առնչությունը, (Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY10-T11-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "ձևակերպել իմպուլսի պահպանման օրենքը մարմինների փակ համակարգի համար, (Մ5, Մ15)"
+        },
+        {
+          "localId": "PHY10-T11-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "բացատրել ռեակտիվ շարժման օրինաչափությունները՝ հիմնվելով իմպուլսի պահպանման օրենքի վրա: (Մ10, Մ12)"
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "theme": 12,
+      "titleHy": "ՄԵԽԱՆԻԿԱԿԱՆ ՏԱՏԱՆՈՒՄՆԵՐ",
+      "themeTable": 34,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        35,
+        36,
+        37
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/ՏԱ/ՄՏ-1 -",
+        "ՇՓ/ՏԱ/ՄՏ-2 -",
+        "ՇՓ/ՏԱ/ՄՏ-3 -"
+      ],
+      "outcomeTable": 34,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY10-T12-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "մեկնաբանել պարբերականության գաղափարը և պարբերական երևույթների բնութագրերը (պարբերություն, հաճախություն), (Մ5, Մ6, Մ12)="
+        },
+        {
+          "localId": "PHY10-T12-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "ներկայացնել տատանումների տեսակները, (Մ5, Մ6, Մ27)"
+        },
+        {
+          "localId": "PHY10-T12-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "բացատրել մարող և հարկադրական տատանումների բնույթը, ռեզոնանսի երևույթը, (Մ5, Մ12, Մ29)"
+        },
+        {
+          "localId": "PHY10-T12-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "ներկայացնել էներգիայի փոխակերպումները տատանողական պրոցեսների ժամանակ: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY10-T12-A01",
+          "level": "additional",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "1) ներկայացնել քվազիկոշտության գաղափարը,"
+        },
+        {
+          "localId": "PHY10-T12-A02",
+          "level": "additional",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "2) կիրառել ներդաշնակ տատանումների հավասարումը քվազիառաձգական ուժի ազդեցությամբ կատարվող շարժումները նկարագրելու համար,"
+        }
+      ]
+    },
+    {
+      "grade": 10,
+      "theme": 13,
+      "titleHy": "ՄԵԽԱՆԻԿԱԿԱՆ ԱԼԻՔՆԵՐ",
+      "themeTable": 36,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        38,
+        39,
+        40,
+        41
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/ՏԱ/ՄԱ-1 -",
+        "ՇՓ/ՏԱ/ՄԱ-2 -",
+        "ՇՓ/ՏԱ/ՄԱ-3 -",
+        "ՇՓ/ՏԱ/ՄԱ-4 -"
+      ],
+      "outcomeTable": 36,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY10-T13-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "ներկայացնել մեխանիկական ալիքը որպես միջավայրում տատանումների տարածման երևույթ, նկարագրել տարբեր միջավայրերում ալիքների տարածման պրոցեսը, (Մ5, Մ11, Մ15)"
+        },
+        {
+          "localId": "PHY10-T13-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "նշել միջավայրերի հատկությունները, որոնցով կարող են տարածվել լայնական և երկայնական մեխանիկական ալիքներ, (Մ5, Մ12)"
+        },
+        {
+          "localId": "PHY10-T13-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "բացատրել ալիքը նկարագրող ֆիզիկական մեծությունների միջև կապերը,(Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY10-T13-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "բերել մեխանիկական ալիքների կիրառության օրինակներ,(Մ7, Մ10)"
+        },
+        {
+          "localId": "PHY10-T13-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "ներկայացնել ձայնը և ձայնի հատկությունները՝ որպես ալիքային երևույթ,(Մ5, Մ6, Մ12)"
+        },
+        {
+          "localId": "PHY10-T13-A01",
+          "level": "additional",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "1) մեկնաբանել ձայնի ուժգնության և տոնի բարձրության կապը մեխանիկական ալիքի լայնույթի և հաճախության հետ։"
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "theme": 1,
+      "titleHy": "ՄՈԼԵԿՈՒԼԱՅԻՆ-ԿԻՆԵՏԻԿ ՏԵՍՈՒԹՅՈՒՆ, ԳԱԶԱՅԻՆ ՕՐԵՆՔՆԵՐ",
+      "themeTable": 37,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "candidateStandardLabels": [
+        "ՆԿՀ/ԱՄ/ՄԿՏ-1 -",
+        "ՆԿՀ/ԱՄ/ՄԿՏ-2 -",
+        "ՆԿՀ/ԱՄ/ՄԿՏ-3 -",
+        "ՆԿՀ/ԱՄ/ՄԿՏ-4 -",
+        "ՆԿՀ/ՆՎ/Գ-1 -",
+        "ՆԿՀ/ՆՎ/Գ-2 -",
+        "ՆԿՀ/ՆՎ/Գ-3 -"
+      ],
+      "outcomeTable": 37,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY11-T01-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1) Ներկայացնել ՄԿՏ հիմնական դրույթները և առօրյա կյանքից բերված օրինակներով հիմնավորել դրանք: (Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY11-T01-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2) Սահմանել մոլը՝ որպես նյութի քանակի միավոր, արտահայտել նյութի զանգվածը նյութի քանակի և մոլային զանգվածի միջոցով, գտնել հայտնի մոլային զանգվածով նյութի մոլեկուլի զանգվածը: (Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY11-T01-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3) Ներկայացնել իդեալական գազը՝ որպես իրական գազի մոդել: (Մ5, Մ11, Մ14)"
+        },
+        {
+          "localId": "PHY11-T01-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4) Ներկայացնել իզոպրոցեսները բնութագրող օրենքները բանաձևերով և գրաֆիկներով, կիրառել այդ օրենքները և իդեալական գազի վիճակի հավասարումը գազի մակրոպարամետրերը հաշվելու համար: (Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY11-T01-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "5) Ներկայացնել ՄԿՏ հիմնական հավասարումը և կիրառել այն խնդիրներ լուծելիս: (Մ6)"
+        },
+        {
+          "localId": "PHY11-T01-A01",
+          "level": "additional",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "1) Կիրառել գազային օրենքները շրջապատում հանդիպող երևույթները որակապես բացատրելու համար (շնչառություն, մխոցավոր պոմպով գնդակի փչելը):"
+        },
+        {
+          "localId": "PHY11-T01-A02",
+          "level": "additional",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "2) Հիմնավորել գազի ճնշման կախվածությունը մոլեկուլների շարժման միջին քառակուսային արագությունից:"
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "theme": 2,
+      "titleHy": "ՋԵՐՄԱԴԻՆԱՄԻԿԱՅԻ ՀԻՄՈՒՆՔՆԵՐԸ",
+      "themeTable": 38,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        49,
+        50,
+        51
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/Է/ՋԷ-1 -",
+        "ՇՓ/Է/ՋԷ-2 -",
+        "ՇՓ/Է/ՋԷ-3 -"
+      ],
+      "outcomeTable": 38,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY11-T02-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1) Ներկայացնել ջերմաստիճանը՝ որպես մակրոհամակարգը նկարագրող մեծություն և մեկնաբանել այն որպես մոլեկուլների միջին կինետիկ էներգիայի չափ: (Մ6, Մ11)"
+        },
+        {
+          "localId": "PHY11-T02-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2) Սահմանել համակարգի ներքին էներգիան, ներկայացնել միատոմ իդեալական գազի ներքին էներգիան՝ որպես ֆունկցիա գազի բացարձակ ջերմաստիճանից: (Մ5, Մ12)"
+        },
+        {
+          "localId": "PHY11-T02-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3) Սահմանել ջերմադինամիկայի առաջին օրենքը, այն կիրառել իզոպրոցեսների և ադիաբատ պրոցեսի դեպքում: (Մ5, Մ29)"
+        },
+        {
+          "localId": "PHY11-T02-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4) Հաշվել պարզագույն դեպքերում գազի կատարած աշխատանքը պրոցեսը նկարագրող գրաֆիկի միջոցով: (Մ6)5."
+        },
+        {
+          "localId": "PHY11-T02-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "5)Ներկայացնել ջերմային շարժիչների հիմնական կառուցվածքային տարրերը և աշխատանքի սկզբունքը, հաշվել ՕԳԳ-ն: (Մ10, Մ29)"
+        },
+        {
+          "localId": "PHY11-T02-A01",
+          "level": "additional",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "1)Կատարել երևույթի հավանական ընթացքի վերաբերյալ կանխատեսումներ ջերմադինամիկայի առաջին և երկրորդ օրենքների հիման վրա:"
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "theme": 3,
+      "titleHy": "ՓՈՒԼԱՅԻՆ ԱՆՑՈՒՄՆԵՐ, ՀԵՂՈՒԿՆԵՐԻ ԵՎ ՊԻՆԴ ՄԱՐՄԻՆՆԵՐԻ ՀԱՏԿՈՒԹՅՈՒՆՆԵՐԸ",
+      "themeTable": 40,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61
+      ],
+      "candidateStandardLabels": [
+        "ՆԿՀ/ՆՎ/ՓԱ-1 -",
+        "ՆԿՀ/ՆՎ/ՓԱ-2 -",
+        "ՆԿՀ/ՆՎ/ՓԱ-3 -",
+        "ՆԿՀ/ՆՎ/ՓԱ-4 -",
+        "ՆԿՀ/ՆՎ/Հ-1 -",
+        "ՆԿՀ/ՆՎ/Հ-2 -",
+        "ՆԿՀ/ՆՎ/Հ-3 -",
+        "ՆԿՀ/ՆՎ/Հ-4 -",
+        "ՆԿՀ/ՆՎ/ՊՄ-1 -",
+        "ՆԿՀ/ՆՎ/ՊՄ-2 -"
+      ],
+      "outcomeTable": 40,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY11-T03-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1. Ներկայացնել ջերմաքանակի հաշվման բանաձևերը (Մ5)"
+        },
+        {
+          "localId": "PHY11-T03-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2. Ներկայացնել հագեցած գոլորշին՝ որպես իր հեղուկի հետ դինամիկ հավասարակշռության մեջ գտնվող համակարգ, հիմնավորել ջերմաստիճանի բարձրացմանը զուգընթաց հագեցած գոլորշու ճնշման աճը: (Մ6)"
+        },
+        {
+          "localId": "PHY11-T03-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3. Հիմնավորել եռման ջերմաստիճանի աճը արտաքին ճնշումը մեծացնելիս: (Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY11-T03-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4. Սահմանել օդի բացարձակ և հարաբերական խոնավությունները, ներկայացնել հարաբերական խոնավության կախումը ջերմաստիճանից: (Մ7)"
+        },
+        {
+          "localId": "PHY11-T03-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "5. Բացատրել մակերևութային լարվածության առաջացման մեխանիզմը, ներկայացնել մակերևույթի էներգիայի և մակերևութային լարվածության ուժի կախումը համապատասխանաբար հեղուկի ազատ մակերևույթի մակերեսից և եզրագծի երկարությունից: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY11-T03-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "6. Լուսաբանել թրջման երևույթը, հաշվել մազական խողովակում հեղուկի բարձրացման չափը: (Մ5)"
+        },
+        {
+          "localId": "PHY11-T03-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "7. Ներկայացնել առաձգական մարմնի մեխանիկական հատկությունները բնութագրող մեծությունների կախումը նյութի տեսակից և չափերից: (Մ5, Մ29)"
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "theme": 4,
+      "titleHy": "ԷԼԵԿՏՐԱՍՏԱՏԻԿԱ",
+      "themeTable": 41,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "candidateStandardLabels": [
+        "ՖԴ/ԷՄԴ/ԷԴ-1 -",
+        "ՖԴ/ԷՄԴ/ԷԴ-2 -",
+        "ՖԴ/ԷՄԴ/ԷԴ-3 -",
+        "ՖԴ/ԷՄԴ/ԷԴ-4 -",
+        "ՖԴ/ԷՄԴ/ԷԴ-5 -",
+        "ՆԿՀ/ՆՖՀ/ՆԷՀ-1 -"
+      ],
+      "outcomeTable": 41,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY11-T04-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1) Ներկայացնել լիցքի պահպանման օրենքը, հիմնավորել լիցքի ընդհատությունը: (Մ5)"
+        },
+        {
+          "localId": "PHY11-T04-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2) Բացատրել լիցքերի փոխազդեցության օրինաչափությունները Կուլոնի օրենքի օգնությամբ: (Մ5)"
+        },
+        {
+          "localId": "PHY11-T04-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3) Ներկայացնել, որ անշարժ լիցքերի փոխազդեցությունն իրականացվում է էլեկտրաստատիկ դաշտի միջոցով: (Մ5)"
+        },
+        {
+          "localId": "PHY11-T04-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4) Սահմանել դաշտի լարվածությունը՝ որպես դաշտի ուժային բնութագիր: (Մ5, Մ12)"
+        },
+        {
+          "localId": "PHY11-T04-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "5) Կիրառել դաշտերի վերադրման սկզբունքը լիցքերի պարզ համակարգերի արդյունարար դաշտի լարվածությունը գտնելու համար: (Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY11-T04-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "6) Ներկայացնել կետային լիցքի դաշտի լարվածությունը բանաձևով և պատկերել այդ դաշտի ուժագծերը: (Մ5, Մ12)"
+        },
+        {
+          "localId": "PHY11-T04-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "7) Կիրառել հաստատուն ուժի կատարած աշխատանքի բանաձևը համասեռ էլեկտրաստատիկ դաշտի աշխատանքը որոշելու նպատակով: (Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY11-T04-M08",
+          "level": "mandatory",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "8) Ներկայացնել պոտենցիալների տարբերության և դաշտի լարվածության կապը համասեռ դաշտի դեպքում: (Մ5)"
+        },
+        {
+          "localId": "PHY11-T04-M09",
+          "level": "mandatory",
+          "paragraph": 11,
+          "part": 1,
+          "statementHy": "9) Համեմատել հաղորդիչների և դիէլեկտրիկների վարքը էլեկտրաստատիկ դաշտում: (Մ7, Մ29)"
+        },
+        {
+          "localId": "PHY11-T04-M10",
+          "level": "mandatory",
+          "paragraph": 12,
+          "part": 1,
+          "statementHy": "10) Սահմանել հաղորդչի էլեկտրաունակություն մեծությունը, նկարագրել կոնդենսատորի կառուցվածքը: (Մ29)"
+        },
+        {
+          "localId": "PHY11-T04-M11",
+          "level": "mandatory",
+          "paragraph": 13,
+          "part": 1,
+          "statementHy": "11) Հաշվարկել լիցքավորված հարթ կոնդենսատորի էներգիան: (Մ11)"
+        },
+        {
+          "localId": "PHY11-T04-A01",
+          "level": "additional",
+          "paragraph": 16,
+          "part": 1,
+          "statementHy": "1) Կիրառել կոնդենսատորների զուգահեռ և հաջորդական միացումների օրինաչափությունները խնդիրներ լուծելու համար:"
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "theme": 5,
+      "titleHy": "ՀԱՍՏԱՏՈՒՆ ԷԼԵԿՏՐԱԿԱՆ ՀՈՍԱՆՔ",
+      "themeTable": 43,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        68,
+        69,
+        70
+      ],
+      "candidateStandardLabels": [
+        "ՆԿՀ/ՆՖՀ/ՆԷՀ-2 -",
+        "ՆԿՀ/ՆՖՀ/ՆԷՀ-3 -",
+        "ՆԿՀ/ՆՖՀ/ՆԷՀ-4 -"
+      ],
+      "outcomeTable": 43,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY11-T05-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1) Սահմանել հաստատուն հոսանքի ուժը և նրա չափման միավորը: (Մ5, Մ29)"
+        },
+        {
+          "localId": "PHY11-T05-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2) Ներկայացնել Օհմի օրենքը շղթայի տեղամասի և փակ շղթայի համար: (Մ5)"
+        },
+        {
+          "localId": "PHY11-T05-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3) Բացատրել հոսանքի աղբյուրի ԷԼՇՈՒ-ի առաջացման մեխանիզմը: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY11-T05-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4)Դրսևորել արդյունավետ համագործակցելու ունակություններ։(Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY11-T05-A01",
+          "level": "additional",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "1) Իրական կամ վիրտուալ լաբորատորիայում նախագծել և իրականացնել հոսանքը բնութագրող մեծությունների չափման փորձեր, հավաքել, մշակել և ներկայացնել արդյունքները:"
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "theme": 6,
+      "titleHy": "ԷԼԵԿՏՐԱԿԱՆ ՀՈՍԱՆՔԸ ՏԱՐԲԵՐ ՄԻՋԱՎԱՅՐԵՐՈՒՄ",
+      "themeTable": 45,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        71
+      ],
+      "candidateStandardLabels": [
+        "ՆԿՀ/ՆՖՀ/ՆԷՀ-5 -"
+      ],
+      "outcomeTable": 45,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY11-T06-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1) Ներկայացնել տարբեր միջավայրերով հոսանք անցնելու մեխանիզմները: (Մ5, Մ29)"
+        },
+        {
+          "localId": "PHY11-T06-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2) Ներկայացնել գազային պարպումները, էլեկտրական հոսանքը վակուումում: (Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY11-T06-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3) Հիմնավորել կիսահաղորդիչների դիմադրության նվազումը ջերմաստիճանը բարձրացնելիս: (Մ11, Մ14)"
+        },
+        {
+          "localId": "PHY11-T06-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4) Մեկնաբանել կիսահաղորդչային սարքերի այն առավելությունները, որոնց շնորհիվ դրանք ավելի կիրառական և արդյունավետ են տեխնիկայում և կենցաղում: (Մ7, Մ27)"
+        },
+        {
+          "localId": "PHY11-T06-A01",
+          "level": "additional",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "1) Ներկայացնել էլեկտրոլիզի կիրառությունները:"
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "theme": 7,
+      "titleHy": "ՄԱԳՆԻՍԱԿԱՆ ԴԱՇՏ",
+      "themeTable": 47,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "candidateStandardLabels": [
+        "ՖԴ/ԷՄԴ/ՄԴ-1 -",
+        "ՖԴ/ԷՄԴ/ՄԴ-2 -",
+        "ՖԴ/ԷՄԴ/ՄԴ-3-",
+        "ՖԴ/ԷՄԴ/ՄԴ-4 -",
+        "ՖԴ/ԷՄԴ/ՄԴ-5 -"
+      ],
+      "outcomeTable": 47,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY11-T07-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1) Ներկայացնել մագնիսական փոխազդեցությունը՝ որպես շարժվող լիցքերի միջև գործող ոչ էլեկտրական բնույթի փոխազդեցություն, մեկնաբանել այդ փոխազդեցությունը մագնիսական դաշտի գաղափարի միջոցով: (Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY11-T07-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2) Սահմանել մագնիսական դաշտի ինդուկցիայի վեկտորը: (Մ5, Մ14)"
+        },
+        {
+          "localId": "PHY11-T07-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3) Որոշել ուղիղ և շրջանաձև հոսանքների մագնիսական դաշտերի ուղղությունները: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY11-T07-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4) Կիրառել Լորենցի և Ամպերի ուժերի բանաձևերը մագնիսական դաշտի ազդող ուժի որոշման համար: (Մ5, Մ12)"
+        },
+        {
+          "localId": "PHY11-T07-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "5) Ներկայացնել լիցքավորված մասնիկի շարժման բնույթը մագնիսական դաշտում լարվածության գծերին ուղղահայաց և անկյան տակ շարժվելու դեպքերում: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY11-T07-A01",
+          "level": "additional",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "1)Նկարագրել պարա, դիա և ֆեռոմագնետիկների մագնիսական հատկությունները նյութի կառուցվածքի մասին արդի գիտական պատկերացումների հիման վրա:"
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "theme": 8,
+      "titleHy": "ԷԼԵԿՏՐԱՄԱԳՆԻՍԱԿԱՆ ՄԱԿԱԾՈՒՄ",
+      "themeTable": 47,
+      "themeRow": 13,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "candidateStandardLabels": [
+        "ՖԴ/ԷՄԴ/ԷՄ-1 -",
+        "ՖԴ/ԷՄԴ/ԷՄ-2 -",
+        "ՖԴ/ԷՄԴ/ԷՄ-3 -",
+        "ՖԴ/ԷՄԴ/ԷՄ-4 -"
+      ],
+      "outcomeTable": 47,
+      "outcomeRow": 18,
+      "outcomes": [
+        {
+          "localId": "PHY11-T08-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1) Բացատրել էլեկտրամագնիսական մակածման երևույթը՝ որպես մագնիսական վեկտորի հոսքի փոփոխության հետևանք: (Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY11-T08-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2) Կանխատեսել մակածման հոսանքի ուղղությունը Լենցի կանոնի օգնությամբ: (Մ7)"
+        },
+        {
+          "localId": "PHY11-T08-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3) Ձևակերպել էլեկտրամագնիսական մակածման օրենքը և կիրառել այն մակածման ԷԼՇՈՒ-ն որոշելու համար: (Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY11-T08-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4) Ներկայացնել մագնիսական դաշտում շարժվող հաղորդչի ծայրերի միջև մակածման ԷԼՇՈՒ-ի կախումը հաղորդչի երկարությունից և արագության վեկտորից: (Մ11)"
+        },
+        {
+          "localId": "PHY11-T08-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "5) Ներկայացնել ինդուկտիվությունը՝ որպես մագնիսական հոսքի և հոսանքի ուժի համեմատականության գործակից, կիրառել էլեկտրամագնիսական մակածման օրենքը ինքնամակածման ԷԼՇՈՒ-ն որոշելու համար: (Մ7, Մ29)"
+        },
+        {
+          "localId": "PHY11-T08-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "6) Ստանալ կոճի մագնիսական դաշտի էներգիայի բանաձևը՝ հիմնվելով մեխանիկական և էլեկտրամագնիսական երևույթների համանմանության վրա: (Մ11)"
+        },
+        {
+          "localId": "PHY11-T08-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "7)Ներկայացնել էլեկտրական և մագնիսական դաշտերը՝ որպես էլեկտրամագնիսական դաշտի տարբեր դրսևորումներ: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY11-T08-A01",
+          "level": "additional",
+          "paragraph": 11,
+          "part": 1,
+          "statementHy": "1) Ներկայացնել Մաքսվելի վարկածը:"
+        }
+      ]
+    },
+    {
+      "grade": 11,
+      "theme": 9,
+      "titleHy": "ԷԼԵԿՏՐԱՄԱԳՆԻՍԱԿԱՆ ՏԱՏԱՆՈՒՄՆԵՐ, ՓՈՓՈԽԱԿԱՆ ՀՈՍԱՆՔ",
+      "themeTable": 48,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        81,
+        82
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/ՏԱ/ԷՏ-1 -",
+        "ՇՓ/ՏԱ/ԷՏ-2 -"
+      ],
+      "outcomeTable": 48,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY11-T09-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1) Ներկայացնել տատանողական կոնտուրը և նրանում տեղի ունեցող երևույթները: (Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY11-T09-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2) Ներկայացնել տատանողական կոնտուրում էլեկտրամագնիսական տատանումների պարբերության և հաճախության բանաձևերը: (Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY11-T09-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3) Բնութագրել փոփոխական հոսանքը: (Մ5, Մ29)"
+        },
+        {
+          "localId": "PHY11-T09-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4) Ներկայացնել փոփոխական հոսանքի լարման ու հոսանքի ուժի լայնութային և գործող արժեքների միջև կապը: (Մ5, Մ14)"
+        },
+        {
+          "localId": "PHY11-T09-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "5) Ներկայացնել տրանսֆորմատորի կառուցվածքն ու աշխատանքի սկզբունքը: (Մ12)"
+        },
+        {
+          "localId": "PHY11-T09-A01",
+          "level": "additional",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "1) Ներկայացնել փոփոխական հոսանքի ստացումից մինչև սպառումն իրականացվող փոխակերպումները և հիմնավորել դրանք կորուստները նվազեցնելու տեսանկյունից:"
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "theme": 1,
+      "titleHy": "ԷԼԵԿՏՐԱՄԱԳՆԻՍԱԿԱՆ ԱԼԻՔՆԵՐ",
+      "themeTable": 49,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        83,
+        84,
+        85,
+        86
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/ՏԱ/ԷԱ-1 -",
+        "ՇՓ/ՏԱ/ԷԱ-2 -",
+        "ՇՓ/ՏԱ/ԷԱ-3 -",
+        "ՇՓ/ՏԱ/ԷԱ-4 -"
+      ],
+      "outcomeTable": 49,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY12-T01-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1) Ներկայացնել բաց տատանողական կոնտուրի մոդելը: (Մ11, Մ27)"
+        },
+        {
+          "localId": "PHY12-T01-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2) Սահմանել «էլեկտրամագնիսական ալիք» հասկացությունը: (Մ6, Մ27)"
+        },
+        {
+          "localId": "PHY12-T01-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3) Բացատրել Հերցի տատանակի աշխատանքի սկզբունքը: (Մ11, Մ27)4․"
+        },
+        {
+          "localId": "PHY12-T01-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4) Ներկայացնել, թե ինչպես է կախված էլեկտրամագնիսական ալիքի ուժգնությունը ալիքի հաճախությունից: (Մ5, Մ27)"
+        },
+        {
+          "localId": "PHY12-T01-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "5) Հիմնավորել, որ լույսը էլեկտրամագնիսական ալիք է: (Մ11, Մ12)"
+        },
+        {
+          "localId": "PHY12-T01-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "6)Դասակարգել էլեկտրամագնիսական ալիքները՝ ըստ հաճախության: (Մ6, Մ11)"
+        },
+        {
+          "localId": "PHY12-T01-A01",
+          "level": "additional",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "1) Նկարագրել ռադիոյի, հեռուստատեսության, բջջային հեռախոսի, համացանցի աշխատանքի սկզբունքը:"
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "theme": 2,
+      "titleHy": "ԵՐԿՐԱՉԱՓԱԿԱՆ ՕՊՏԻԿԱ",
+      "themeTable": 50,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        91,
+        92
+      ],
+      "candidateStandardLabels": [
+        "ՆԿՀ/ՆՖՀ/ՆՕՀ-1 -",
+        "ՆԿՀ/ՆՖՀ/ՆՕՀ-1 -"
+      ],
+      "outcomeTable": 50,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY12-T02-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1. Մեկնաբանել «լույսի ճառագայթ» հասկացությունը: (Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY12-T02-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2. Նկարագրել լույսի արագության որոշման փորձ: (Մ11, Մ12)"
+        },
+        {
+          "localId": "PHY12-T02-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3. Օրինակներով լուսաբանել լույսի հայելային և ցրիվ անդրադարձումները: (Մ5, Մ27)"
+        },
+        {
+          "localId": "PHY12-T02-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4. Սահմանել լույսի անդրադարձման օրենքը: (Մ5, Մ27)"
+        },
+        {
+          "localId": "PHY12-T02-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "5. Կառուցել առարկայի պատկերը հարթ հայելում, ապացուցել, որ այն կեղծ է, ունի առարկայի չափերը և գտնվում է հայելուց նույն հեռավորությամբ, ինչ առարկան: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T02-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "6. Սահմանել լույսի բեկման օրենքը: (Մ5, Մ12, Մ27)"
+        },
+        {
+          "localId": "PHY12-T02-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "7. Ներկայացնել բեկման ցուցիչի ֆիզիկական իմաստը: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T02-M08",
+          "level": "mandatory",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "8. Նկարագրել լույսի լրիվ անդրադարձման երևույթը: (Մ5, Մ12)"
+        },
+        {
+          "localId": "PHY12-T02-M09",
+          "level": "mandatory",
+          "paragraph": 11,
+          "part": 1,
+          "statementHy": "9. Կառուցել ճառագայթների ընթացքը և առարկայի պատկերը հավաքող և ցրող բարակ ոսպնյակներում: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T02-M10",
+          "level": "mandatory",
+          "paragraph": 12,
+          "part": 1,
+          "statementHy": "10. Ստանալ բարակ ոսպնյակի բանաձևը: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T02-M11",
+          "level": "mandatory",
+          "paragraph": 13,
+          "part": 1,
+          "statementHy": "11․ Ներկայացնել երկրաչափական օպտիկայի կիրառելիության սահմանները:"
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "theme": 3,
+      "titleHy": "ԱԼԻՔԱՅԻՆ ՕՊՏԻԿԱ",
+      "themeTable": 51,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        85,
+        87,
+        88,
+        89,
+        90
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/ՏԱ/ԷԱ-3 -",
+        "ՇՓ/ՏԱ/ԼԷԱ-1 -",
+        "ՇՓ/ՏԱ/ԼԷԱ-2 -",
+        "ՇՓ/ՏԱ/ԼԷԱ-3 -",
+        "ՇՓ/ՏԱ/ԼԷԱ-4 -"
+      ],
+      "outcomeTable": 51,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY12-T03-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1. Բացատրել լույսի դիսպերսիայի երևույթը, բերել օրինակներ: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T03-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2. Բացատրել մարմինների գույները: (Մ12, Մ12)"
+        },
+        {
+          "localId": "PHY12-T03-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3. Նկարագրել ինտերֆերենցի երևույթը, բերել օրինակներ: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T03-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4. Բացատրել, թե ինչ են կոհերենտ ալիքները: (Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY12-T03-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "5․Ստանալ ալիքների ինտերֆերենցային մաքսիմումների և մինիմումների պայմանները"
+        },
+        {
+          "localId": "PHY12-T03-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "6․Ներկայացնել Հյույգենսի սկզբունքը:(Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T03-M07",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 2,
+          "statementHy": "7․ Հյույգենսի սկզբունքի հիման վրա բացատրել լույսի դիֆրակցիայի երևույթը: (Մ5, Մ12)"
+        },
+        {
+          "localId": "PHY12-T03-M08",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "8․Նկարագրել դիֆրակտային ցանցի կառուցվածքը, ստանալ դիֆրակտային մաքսիմումների պայմանը: (Մ5, Մ15)"
+        },
+        {
+          "localId": "PHY12-T03-M09",
+          "level": "mandatory",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "9․ Բացատրել լույսի բևեռացման երևույթը:(Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T03-M10",
+          "level": "mandatory",
+          "paragraph": 11,
+          "part": 1,
+          "statementHy": "10․Ներկայացնել էլեկտրամագնիսական ալիքների սանդղակը:(Մ5, Մ11)"
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "theme": 4,
+      "titleHy": "ՀԱՐԱԲԵՐԱԿԱՆՈՒԹՅԱՆ ՀԱՏՈՒԿ ՏԵՍՈՒԹՅԱՆ ՏԱՐՐԵՐԸ",
+      "themeTable": 52,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        93,
+        94,
+        95,
+        96
+      ],
+      "candidateStandardLabels": [
+        "ՇՓ/ՌՄ/ՀՀՏ-1 -",
+        "ՇՓ/ՌՄ/ՀՀՏ-2-",
+        "ՇՓ/ՌՄ/ՀՀՏ-3 -",
+        "ՇՓ/ՌՄ/ՀՀՏ-4 -"
+      ],
+      "outcomeTable": 52,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY12-T04-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1) Օրինակներով հիմնավորել տարածության և ժամանակի հարաբերականությունը: (Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY12-T04-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2) Հիմնավորել, որ վակուումում լույսի արագությունը նույնն է հաշվարկման բոլոր իներցիալ համակարգերում, ներկայացնել Մայքեսոնի փորձը:(Մ10, Մ12)"
+        },
+        {
+          "localId": "PHY12-T04-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3) Ձևակերպել Այնշտայնի հարաբերականության սկզբունքը: (Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY12-T04-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4) Մեկնաբանել ժամանակի դանդաղման երևույթը: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T04-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "5) Մեկնաբանել հաշվարկման շարժվող համակարգում երկարության կրճատման երևույթը: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T04-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "6) Ներկայացնել արագությունների գումարման ռելյատիվիստական օրենքը: (Մ7, Մ11)"
+        },
+        {
+          "localId": "PHY12-T04-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "7) Գրել մարմնի զանգվածի և էներգիայի կապն արտահայտող բանաձևը: (Մ6, Մ12)"
+        },
+        {
+          "localId": "PHY12-T04-M08",
+          "level": "mandatory",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "8) Մեկնաբանել «հանգստի էներգիա» հասկացությունը: (Մ11, Մ27)"
+        },
+        {
+          "localId": "PHY12-T04-A01",
+          "level": "additional",
+          "paragraph": 12,
+          "part": 1,
+          "statementHy": "1) Լուսաբանել նյուտոնյան մեխանիկայի կիրառելիության սահմանները:"
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "theme": 5,
+      "titleHy": "ԼՈՒՅՍԻ ՔՎԱՆՏԱՅԻՆ ՀԱՏԿՈՒԹՅՈՒՆՆԵՐԸ",
+      "themeTable": 54,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        97,
+        98,
+        102
+      ],
+      "candidateStandardLabels": [
+        "ՆԿՀ/ԱՄ/ԱԿՄ-1 -",
+        "ՆԿՀ/ԱՄ/ԱԿՄ-2 -",
+        "ՆԿՀ/ԱՄ/ԱԿՄ-4 -"
+      ],
+      "outcomeTable": 54,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY12-T05-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1)Ներկայացնել Պլանկի վարկածը: (Մ7, Մ11)"
+        },
+        {
+          "localId": "PHY12-T05-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2) Մեկնաբանել «ֆոտոն» հասկացությունը, ֆոտոնի էներգիան և իմպուլսն արտահայտել լույսի հաճախությամբ կամ ալիքի երկարությամբ: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T05-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3)Ներկայացնել ֆոտոէֆեկտի երևույթը: (Մ10, Մ12)"
+        },
+        {
+          "localId": "PHY12-T05-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4) Կառուցել և մեկնաբանել ֆոտոէֆեկտը բնութագրող գրաֆիկները: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T05-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "5)Ներկայացնել ֆոտոէֆեկտը բնութագրող օրենքները: (Մ5, Մ12)"
+        },
+        {
+          "localId": "PHY12-T05-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "6)Մեկնաբանել «ելքի աշխատանք», «կարմիր սահման» հասկացությունները: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T05-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "7)Ֆոտոէֆեկտի համար Այնշտայնի բանաձևի օգնությամբ բացատրել ֆոտոէֆեկտի օրենքները: (Մ5, Մ27)"
+        },
+        {
+          "localId": "PHY12-T05-M08",
+          "level": "mandatory",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "8)Ներկայացնել լույսի ալիքային և մասնիկային բնույթը:(Մ7, Մ11)"
+        },
+        {
+          "localId": "PHY12-T05-A01",
+          "level": "additional",
+          "paragraph": 12,
+          "part": 1,
+          "statementHy": "1) Ներկայացնել ալիքային պատկերացումների շրջանակներում ջերմային ճառագայթման օրինաչափությունների մեկնաբանման անհնարինությունը:"
+        },
+        {
+          "localId": "PHY12-T05-A02",
+          "level": "additional",
+          "paragraph": 13,
+          "part": 1,
+          "statementHy": "2) Թվարկել ֆոտոէֆեկտի հիման վրա աշխատող սարքեր (ֆոտոտարր, ֆոտոդիոդ), ներկայացնել դրանց կառուցվածքն ու աշխատանքի սկզբունքը:"
+        },
+        {
+          "localId": "PHY12-T05-A03",
+          "level": "additional",
+          "paragraph": 14,
+          "part": 1,
+          "statementHy": "3)Նշել երևույթներ, որոնք կարող են բացատրվել լույսի թե՛ ալիքային, թե՛ մասնիկային տեսությամբ:"
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "theme": 6,
+      "titleHy": "ԱՏՈՄԻ ՖԻԶԻԿԱ",
+      "themeTable": 55,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        99,
+        100,
+        101,
+        102,
+        103,
+        104
+      ],
+      "candidateStandardLabels": [
+        "ՆԿՀ/ԱՄ/ԱԿՄ-1 -",
+        "ՆԿՀ/ԱՄ/ԱԿՄ-2 -",
+        "ՆԿՀ/ԱՄ/ԱԿՄ-3 -",
+        "ՆԿՀ/ԱՄ/ԱԿՄ-4 -",
+        "ՆԿՀ/ԱՄ/ԱԿՄ-5 -",
+        "ՆԿՀ/ԱՄ/ԱԿՄ-6 -"
+      ],
+      "outcomeTable": 55,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY12-T06-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1) Հայտնի փաստերով հիմնավորել ատոմի բարդ կառուցվածքը: (Մ11, Մ27)"
+        },
+        {
+          "localId": "PHY12-T06-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2) Ռեզերֆորդի փորձերի արդյունքների հիման վրա ներկայացնել ատոմի մոլորակային մոդելը: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T06-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3)Նշել ատոմի մոլորակային մոդելի և դասական մեխանիկայի հակասությունները: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T06-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4) Ձևակերպել Բորի քվանտային կանխադրույթները: (Մ6, Մ7)"
+        },
+        {
+          "localId": "PHY12-T06-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "5) Բացատրել ատոմի կողմից լույսի կլանման և առաքման երևույթները: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T06-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "6)Նշել Բորի տեսության դժվարությունները: (Մ7, Մ27)"
+        },
+        {
+          "localId": "PHY12-T06-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "7)Ներկայացնել «ալիքամասնիկային երկվություն» հասկացությունը: (Մ7, Մ11)"
+        },
+        {
+          "localId": "PHY12-T06-M08",
+          "level": "mandatory",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "8)Բացատրել միկրոաշխարհի օրինաչափությունների առանձնահատկությունները, մեկնաբանել Հայզենբերգի անորոշությունների առնչությունները: (Մ6, Մ7)"
+        },
+        {
+          "localId": "PHY12-T06-M09",
+          "level": "mandatory",
+          "paragraph": 10,
+          "part": 2,
+          "statementHy": "9․Ներկայացնել լազերների աշխատանքի սկզբունքը:(Մ5, Մ10)"
+        },
+        {
+          "localId": "PHY12-T06-A01",
+          "level": "additional",
+          "paragraph": 12,
+          "part": 1,
+          "statementHy": "1) Բորի կանխադրույթների օգնությամբ ստանալ ջրածնի ատոմում էլեկտրոնի ուղեծրի շառավիղների և էներգիաների բանաձևերը:"
+        },
+        {
+          "localId": "PHY12-T06-A02",
+          "level": "additional",
+          "paragraph": 13,
+          "part": 1,
+          "statementHy": "2) Ներկայացնել ատոմի կառուցվածքի մասին պատկերացումների զարգացման շղթան (Թոմսոնի մոդել – Ռեզերֆորդի մոլորակային մոդել – Բորի մոդել – քվանտային մոդել):"
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "theme": 7,
+      "titleHy": "ԱՏՈՄԻ ՄԻՋՈՒԿԻ ՖԻԶԻԿԱ",
+      "themeTable": 56,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "candidateStandardLabels": [
+        "ՆԿ-Հ/ՄԿ/ԱՄ-1 -",
+        "ՆԿՀ/ՄԿ/ԱՄ-2 -",
+        "ՆԿՀ/ՄԿ/ԱՄ-3 -",
+        "ՆԿՀ/ՄԿ/ԱՄ-4 -",
+        "ՆԿՀ/ՄԿ/ԱՄ-5 -",
+        "ՆԿՀ/ՄԿ/ԱՄ-6 -"
+      ],
+      "outcomeTable": 56,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY12-T07-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1) Ներկայացնել ատոմի միջուկի պրոտոն-նեյտրոնային մոդելը: (Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY12-T07-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2) Բնութագրել ատոմի միջուկը կազմող մասնիկները: (Մ5, Մ7)"
+        },
+        {
+          "localId": "PHY12-T07-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3) Ներկայացնել միջուկային ուժերի հատկությունները: (Մ11, Մ12)"
+        },
+        {
+          "localId": "PHY12-T07-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4) Հաշվարկել ատոմի միջուկի կապի էներգիան: (Մ5, Մ12)"
+        },
+        {
+          "localId": "PHY12-T07-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "5) Ներկայացնել ճառագայթաակտիվության երևույթը, α-, β-, γ-ճառագայթումների հատկությունները (Մ6, Մ27)"
+        },
+        {
+          "localId": "PHY12-T07-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "6) Ներկայացնել ճառագայթաակտիվ տրոհման օրենքը, հնագիտության մեջ նրա կիրառությունները: (Մ5, Մ12)"
+        },
+        {
+          "localId": "PHY12-T07-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "7) Ներկայացնել, թե միջուկային ռեակցիաներն ինչով են տարբերվում քիմիական ռեակցիաներից: (Մ7, Մ11)"
+        },
+        {
+          "localId": "PHY12-T07-M08",
+          "level": "mandatory",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "8) Նկարագրել շղթայական ռեակցիան:(Մ5, Մ6)"
+        },
+        {
+          "localId": "PHY12-T07-M09",
+          "level": "mandatory",
+          "paragraph": 11,
+          "part": 1,
+          "statementHy": "9)Ներկայացնել միջուկային ռեակտորի աշխատանքի սկզբունքները։ (Մ5, Մ10)"
+        },
+        {
+          "localId": "PHY12-T07-M10",
+          "level": "mandatory",
+          "paragraph": 12,
+          "part": 1,
+          "statementHy": "10)Նկարագրել ջերմամիջուկային ռեակցիան, կառավարվող ջերմամիջուկային ռեակցիաների ստացման դժվարությունները: (Մ5, Մ10)"
+        },
+        {
+          "localId": "PHY12-T07-A01",
+          "level": "additional",
+          "paragraph": 14,
+          "part": 1,
+          "statementHy": "1) Նկարագրել ճառագայթաակտիվության վտանգավոր ազդեցությունը կենդանի օրգանիզմների վրա:"
+        }
+      ]
+    },
+    {
+      "grade": 12,
+      "theme": 8,
+      "titleHy": "ՏԱՐՐԱԿԱՆ ՄԱՍՆԻԿՆԵՐ",
+      "themeTable": 57,
+      "themeRow": 1,
+      "standardBand": "10-12",
+      "candidateStandardRows": [
+        111,
+        112,
+        113,
+        114,
+        115
+      ],
+      "candidateStandardLabels": [
+        "ՆԿՀ/ՄԿ/ՏՄ-1 -",
+        "ՆԿՀ/ՄԿ/ՏՄ-2 -",
+        "ՆԿՀ/ՄԿ/ՏՄ-3 -",
+        "ՖԴ/ՀՓ/ԴՄՏ-1 -",
+        "ՖԴ/ՀՓ/ԴՄՏ- 2 -"
+      ],
+      "outcomeTable": 57,
+      "outcomeRow": 6,
+      "outcomes": [
+        {
+          "localId": "PHY12-T08-M01",
+          "level": "mandatory",
+          "paragraph": 3,
+          "part": 1,
+          "statementHy": "1. Թվարկել տարրական մասնիկների տեսակները: (Մ11, Մ12)"
+        },
+        {
+          "localId": "PHY12-T08-M02",
+          "level": "mandatory",
+          "paragraph": 4,
+          "part": 1,
+          "statementHy": "2. Գրել տարրական մասնիկների փոխակերպման ռեակցիաներ: (Մ5, Մ11)"
+        },
+        {
+          "localId": "PHY12-T08-M03",
+          "level": "mandatory",
+          "paragraph": 5,
+          "part": 1,
+          "statementHy": "3. Ներկայացնել, թե ինչով է մասնիկը տարբերվում հակամասնիկից, բերել օրինակներ: (Մ7, Մ11)"
+        },
+        {
+          "localId": "PHY12-T08-M04",
+          "level": "mandatory",
+          "paragraph": 6,
+          "part": 1,
+          "statementHy": "4. Գրել էլեկտրոնի և պոզիտրոնի անիհիլացման ռեակցիան և մեկնաբանել այն:(Մ7, Մ27)"
+        },
+        {
+          "localId": "PHY12-T08-M05",
+          "level": "mandatory",
+          "paragraph": 7,
+          "part": 1,
+          "statementHy": "5. Ներկայացնել պրոտոնի և նեյտրոնի քվարկային կառուցվածքը: (Մ7, Մ11)"
+        },
+        {
+          "localId": "PHY12-T08-M06",
+          "level": "mandatory",
+          "paragraph": 8,
+          "part": 1,
+          "statementHy": "6. Դասակարգել տարրական մասնիկները:(Մ6, Մ7)"
+        },
+        {
+          "localId": "PHY12-T08-M07",
+          "level": "mandatory",
+          "paragraph": 9,
+          "part": 1,
+          "statementHy": "7․Թվարկել հիմնարար փոխազդեցությունները, բնութագրել և համեմատել դրանք: (Մ6, Մ11, (Մ6, Մ7)"
+        },
+        {
+          "localId": "PHY12-T08-M08",
+          "level": "mandatory",
+          "paragraph": 10,
+          "part": 1,
+          "statementHy": "8․Ներկայացնել դաշտի միասնական տեսության ստեղծման հեռանկարները։ (Մ7, Մ11)"
+        }
+      ]
+    }
+  ]
+}

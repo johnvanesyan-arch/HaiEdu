@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- sprint-20-physics-scope-20261214 -->
+**14 December 2026 UTC — [Sprint 20 Physics scope and working estimate](docs/sprint-20-physics-scope-20261214.md).** The local source map covers 40 themes and 299 programme outcomes across Grades 8–12. Grade 8 kinematics is the first authoring and timing checkpoint. Skill reconciliation, materials, assessments, QA and release remain open.
+
 <!-- sprint-19-institutional-beta-20261214 -->
 **14 December 2026 UTC — [Sprint 19 institutional beta rehearsal, local only](docs/sprint-19-institutional-beta-20261214.md).** Two fictional schools completed setup and a third kept its existing enrollment flow. Use `node scripts/preview-institutional-beta.mjs` for the two school administrator views and platform escalations. External onboarding remains closed.
 

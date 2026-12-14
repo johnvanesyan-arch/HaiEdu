@@ -1,5 +1,8 @@
 # Product backlog
 
+<!-- sprint-20-physics-scope-20261214 -->
+**14 December 2026 UTC — [Sprint 20 Physics scope and working estimate](sprint-20-physics-scope-20261214.md).** The local source map covers 40 themes and 299 programme outcomes across Grades 8–12. Grade 8 kinematics is the first authoring and timing checkpoint. Skill reconciliation, materials, assessments, QA and release remain open.
+
 <!-- sprint-19-institutional-beta-20261214 -->
 **14 December 2026 UTC — [Sprint 19 institutional beta rehearsal, local only](sprint-19-institutional-beta-20261214.md).** Before recruiting a school, complete the institution and privacy review, verify inventory and erasure for the new records, agree on support coverage, rehearse the operator steps with a trusted register and confirm the upstream pilot gates. After separate authorization, verify provider delivery, sign-in, performance, restoration, deployment and owner acceptance. No live cohort has been admitted.
 
