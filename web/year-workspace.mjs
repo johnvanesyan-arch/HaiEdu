@@ -74,7 +74,7 @@ function student(root,{summary,readOnly}) {
   root.append(box);
 }
 
-function teaching(root,context,openClass) {
+function teaching(root,context,openClass,openWork) {
   const panel=element('section','year-panel');
   panel.append(element('h3','',context.readOnly?uiText('schoolYear.classes',undefined,yearWorkspaceTextHy)
     :uiText('schoolYear.mine',undefined,yearWorkspaceTextHy)));
@@ -83,6 +83,8 @@ function teaching(root,context,openClass) {
     const item=row(room.title);
     if(!context.readOnly&&openClass)item.append(button(uiText('schoolYear.details',undefined,yearWorkspaceTextHy),
       'year-class-open',()=>openClass(room)));
+    if(!context.readOnly&&openWork)item.append(button(uiText('schoolYear.interventions',undefined,yearWorkspaceTextHy),
+      'year-class-work',()=>openWork({yearId:context.yearId,classId:room.classId},room.title)));
     list.append(item);
   }
   panel.append(list.childElementCount?list:element('p','year-muted',uiText('schoolYear.noClasses',undefined,yearWorkspaceTextHy)));
@@ -245,6 +247,7 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
   root.replaceChildren(container);
   let disposed=false,version=0,cleanup,workspace,screen=initial;
   const state={};
+  let classWork;
   const alive=()=>!disposed&&isCurrent()&&root.contains(container);
   const notice=(text,kind='info')=>{
     status.dataset.kind=kind;
@@ -286,6 +289,9 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
     const {context}=workspace;
     const old=screen==='history';
     const reports=screen==='analytics';
+    const work=screen==='work'&&(role==='student'?workspace.interventions===true:role==='teacher'&&workspace.interventions===true&&
+      classWork?.fields.yearId===context.yearId);
+    if(screen==='work'&&!work)screen='current';
     const managing=role==='school_admin'&&(screen==='transfers'||screen==='recovery');
     const titles={
       analytics:uiText('schoolYear.results',undefined,yearWorkspaceTextHy),
@@ -293,7 +299,9 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
       recovery:uiText('schoolYear.recovery',undefined,yearWorkspaceTextHy),
     };
     const title=element('div','year-heading');
-    const heading=element('h2','',reports||managing?titles[screen]:old?(role==='teacher'?uiText('schoolYear.classes',undefined,yearWorkspaceTextHy)
+    const workTitle=role==='teacher'?uiText('schoolYear.interventions',undefined,yearWorkspaceTextHy)
+      :uiText('schoolYear.assigned',undefined,yearWorkspaceTextHy);
+    const heading=element('h2','',work?workTitle:reports||managing?titles[screen]:old?(role==='teacher'?uiText('schoolYear.classes',undefined,yearWorkspaceTextHy)
       :uiText('schoolYear.history',undefined,yearWorkspaceTextHy)):context.label);
     heading.tabIndex=-1;
     title.append(element('span','year-eyebrow',old||reports?uiText('schoolYear.readOnly',undefined,yearWorkspaceTextHy)
@@ -302,7 +310,9 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
     head.append(title);
     const nav=element('div','year-actions year-tools');
     const go=where=>()=>{notice('');void render(where)};
-    if(reports||managing){
+    if(work){
+      nav.append(button(uiText('schoolYear.manage',undefined,yearWorkspaceTextHy),'year-tools-back',go('current')));
+    }else if(reports||managing){
       if(!historyOnly)nav.append(button(uiText('schoolYear.manage',undefined,yearWorkspaceTextHy),'year-tools-back',go('current')));
     }else if(role!=='school_admin'){
       const link=button(old?uiText('schoolYear.back',undefined,yearWorkspaceTextHy)
@@ -312,7 +322,9 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
     }else if(screen!=='claims'){
       nav.append(button(titles.transfers,'year-transfers',go('transfers')),button(titles.recovery,'year-recovery',go('recovery')));
     }
-    if(!reports&&!managing&&screen!=='claims')nav.append(button(titles.analytics,'year-analytics',go('analytics')));
+    if(role==='student'&&screen==='current'&&workspace.interventions===true)
+      nav.prepend(button(workTitle,'year-assigned',go('work')));
+    if(!work&&!reports&&!managing&&screen!=='claims')nav.append(button(titles.analytics,'year-analytics',go('analytics')));
     if(nav.childElementCount)head.append(nav);
     if(focus)heading.focus({preventScroll:true});
     const api=async(action,fields)=>{
@@ -326,13 +338,19 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
         throw e;
       }
     };
+    const openWork=(fields,className)=>{
+      if(current()&&role==='teacher'&&workspace.interventions===true){classWork={fields,className};go('work')();}
+    };
     const props={root:body,workspace,role,api,current,state,refresh:()=>current()?load(true):undefined,
       notice:(...args)=>{if(current())notice(...args)}};
     try{
-      if(reports||managing){
+      if(work){
+        const {mountInterventions}=await import('./interventions.mjs');
+        if(current())mountInterventions({...props,...classWork,back:role==='teacher'?go('analytics'):undefined});
+      }else if(reports||managing){
         const {mountYearContinuity}=await import('./year-continuity.mjs');
         if(current()){
-          cleanup=mountYearContinuity({...props,screen,departureMember,onMembershipChange});
+          cleanup=mountYearContinuity({...props,screen,departureMember,onMembershipChange,openWork});
           departureMember=undefined;
         }
       }else if(role==='school_admin'){
@@ -347,7 +365,7 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
       else if(role==='student')student(body,context);
       else if(role==='teacher'){
         if(screen==='create')creator(props);
-        teaching(body,context,openClass);
+        teaching(body,context,openClass,workspace.interventions===true?openWork:null);
         if(screen!=='create')creator(props);
       }
     }catch{if(current())unavailable(failure('invalid_result',503));}

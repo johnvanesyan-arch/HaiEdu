@@ -63,7 +63,7 @@ const stages=new Map([
 
 // One operation owns the view at a time. Leaving the screen invalidates
 // callbacks. After an uncertain write a retry reuses the same request ID.
-export function mountYearContinuity({screen,role,workspace,root,api,notice,current,refresh,departureMember,onMembershipChange}){
+export function mountYearContinuity({screen,role,workspace,root,api,notice,current,refresh,departureMember,onMembershipChange,openWork}){
   let busy=false;
   const surface=element('fieldset',null,'year-operation');
   root.replaceChildren(surface);
@@ -125,7 +125,17 @@ export function mountYearContinuity({screen,role,workspace,root,api,notice,curre
         requireValid(data?.readOnly===true&&data.role===role&&matches(data)&&data.schoolId===scope&&
           data.yearId===fields.yearId&&data.assignmentId===fields.assignmentId&&data.releaseId===fields.releaseId);
         const {renderAnalytics}=await import('./advanced-analytics.mjs');
-        if(current())renderAnalytics({root:surface,data,className:role==='teacher'?row.title:null,
+        // A retired release can have a valid historical report but cannot
+        // receive new work. Keep the report usable when the directory is down.
+        let intervene=null;
+        if(current()&&role==='teacher'&&data.canIntervene===true&&target.scope==='current'){
+          try{
+            const result=await api('intervention',{command:{op:'directory',yearId:target.yearId,classId:row.classId}});
+            if(result.choices.some(c=>c.assignmentId===fields.assignmentId&&c.releaseId===fields.releaseId))
+              intervene=()=>openWork(fields,row.title);
+          }catch{ /* Optional action unavailable. */ }
+        }
+        if(current())renderAnalytics({root:surface,data,className:role==='teacher'?row.title:null,intervene,
           back:()=>page(target,offset,indexOffset,key),download:()=>download('exportAnalytics',fields,matches)});
       });
     };

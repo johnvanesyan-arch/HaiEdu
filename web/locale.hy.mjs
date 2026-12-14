@@ -1,4 +1,5 @@
 import {advancedAnalyticsTextHy} from './advanced-analytics-copy.hy.mjs';
+import {interventionsTextHy} from './interventions-copy.hy.mjs';
 import {learnerProfileTextHy} from './learner-profile-copy.hy.mjs';
 import {betaTextHy} from './beta-copy.hy.mjs';
 import {yearContinuityTextHy} from './year-continuity-copy.hy.mjs';
@@ -30,6 +31,7 @@ import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
 // No DOM, Auth, locale switching or provider side effects.
 export const scopedHyCatalogues=Object.freeze({
   'web/advanced-analytics-copy.hy.mjs':Object.freeze({exportName:'advancedAnalyticsTextHy',text:advancedAnalyticsTextHy}),
+  'web/interventions-copy.hy.mjs':Object.freeze({exportName:'interventionsTextHy',text:interventionsTextHy}),
   'web/learner-profile-copy.hy.mjs':Object.freeze({exportName:'learnerProfileTextHy',text:learnerProfileTextHy}),
   'web/beta-copy.hy.mjs':Object.freeze({exportName:'betaTextHy',text:betaTextHy}),
   'web/year-continuity-copy.hy.mjs':Object.freeze({exportName:'yearContinuityTextHy',text:yearContinuityTextHy}),

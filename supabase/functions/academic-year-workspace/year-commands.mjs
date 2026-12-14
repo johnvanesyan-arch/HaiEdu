@@ -1,3 +1,4 @@
+import {handleIntervention} from './interventions.mjs';
 import {staffReport} from './analytics24.mjs';
 import {validProfilePage,validHistoryExport} from './profile-commands.mjs';
 
@@ -80,6 +81,9 @@ const conflict = new Set(['preview_stale','confirmation_conflict','batch_replay_
 
 export async function yearCommand(identity,body,rpc) {
   if (!identity || !uuid(identity.actorId) || !uuid(identity.sessionId)) return denied();
+  if (plain(body) && body.action==='intervention') {
+    return handleIntervention(identity,body,rpc,{uuid,nullableId,text,revision,date,plain,uniqueIds,denied,invalid,unavailable});
+  }
   if (plain(body) && ['advancedAnalytics','exportAnalytics','exportHistory'].includes(body.action)) {
     const personal=body.action==='exportHistory';
     if (personal?identity.role!=='student':!['teacher','school_admin'].includes(identity.role)) return denied();
@@ -98,6 +102,8 @@ export async function yearCommand(identity,body,rpc) {
       if(error)return unavailable();
       if(personal)return validHistoryExport(data)?{status:200,data:{version:'history-24-v1',...data}}:unavailable();
       const report=staffReport(data,body,identity.role);
+      if(report&&body.action==='advancedAnalytics'&&identity.interventions===true&&
+          report.role==='teacher'&&report.scope==='current')report.canIntervene=true;
       return report?{status:200,data:report}:denied();
     } catch {
       return unavailable();
@@ -132,6 +138,10 @@ export async function yearCommand(identity,body,rpc) {
   }
   try {
     const {data,error} = await rpc('service_'+operation+'_185',args);
+    if (!error && operation==='year_workspace' && identity.interventions===true
+        && (identity.role==='student'||(identity.role==='teacher'&&identity.analytics===true))
+        && data?.context?.role===identity.role && data.context.readOnly===false && data.context.schoolId===body.schoolId)
+      return {status:200,data:{...data,interventions:true}};
     if (!error && operation==='year_analytics' && identity.analytics===true && ['teacher','school_admin'].includes(identity.role)
         && body.yearId!==null && data?.role===identity.role && data.readOnly===true && Array.isArray(data.rows))
       return {status:200,data:{...data,advancedAnalytics:true}};

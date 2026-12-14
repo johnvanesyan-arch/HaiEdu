@@ -1,7 +1,10 @@
 # Product backlog
 
+<!-- sprint-24-5-teacher-interventions-20261214 -->
+**14 December 2026 UTC — [Sprint 24.5, local only](sprint-24-5-teacher-interventions-20261214.md).** Teacher decisions, assignment delivery, submitted results and the follow-up queue have been exercised locally. Next in sequence is Sprint 25, controlled AI. Before a pilot, review the warning rules and workload with teachers, verify accessibility and assessment policy with realistic class sizes and measure the intended hosted configuration. Content expansion stays postponed.
+
 <!-- sprint-24-analytics-20261214 -->
-**14 December 2026 UTC — [Sprint 24 analytics, local only](sprint-24-analytics-20261214.md).** The next functional sprint is 24.5, covering teacher-controlled assessment, intervention and reassessment. Current suggestions are inspection only. Before any pilot, validate comparability, participation and privacy thresholds, representative concurrent loads and real staff usability. The subject expansion pause remains in force.
+**14 December 2026 UTC — [Sprint 24 analytics, local only](sprint-24-analytics-20261214.md).** At this checkpoint, teacher-controlled actions were still pending. Before any pilot, validate comparability, participation and privacy thresholds, representative concurrent loads and real staff usability. The subject expansion pause remains in force.
 
 <!-- sprint-23-learner-profile-20261214 -->
 **14 December 2026 UTC — [Sprint 23 learner profile, local only](sprint-23-learner-profile-20261214.md).** Student history and reviewed prerequisite links are available with fictional records. Before live use, verify representative volumes and access, review each curriculum link and confirm the hosted recovery plan. The next development step is Sprint 24 analytics with explicit insufficient-evidence cases. Content expansion stays on hold.

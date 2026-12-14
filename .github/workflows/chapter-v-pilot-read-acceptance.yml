@@ -9,6 +9,8 @@ on:
       - 'web/year-continuity.mjs'
       - 'web/learner-profile.mjs'
       - 'web/advanced-analytics.mjs'
+      - 'web/interventions.mjs'
+      - 'web/interventions-copy.hy.mjs'
       - 'web/advanced-analytics-copy.hy.mjs'
       - 'web/report-download.mjs'
       - 'web/learner-profile-copy.hy.mjs'

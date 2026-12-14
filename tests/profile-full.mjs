@@ -24,7 +24,7 @@ assert.equal(hash(sources.join('')),'d49a672b820b239adb288463056951a6364432ccdda
 
 // Later isolated candidates can add assertions at the existing transfer
 // and recovery checkpoints, with the same grants, constraints and fixtures.
-export const rehearseProfile=(extend,extraDraftItems='')=>withYearPostgres(async({sql:source,uuid,restoreInFreshCluster})=>{
+export const rehearseProfile=(extend,extraDraftItems='')=>withYearPostgres(async({sql:source,uuid,race,restoreInFreshCluster})=>{
   let sql=source;
   assert.equal(sql('show server_version_num'),'170006');
   assert.equal(sql('show listen_addresses'),'');
@@ -252,7 +252,10 @@ export const rehearseProfile=(extend,extraDraftItems='')=>withYearPostgres(async
   console.log('PASS only evidenced endpoints eligible, approval, withdrawal and renewed approval');
 
   // Resolve SQL lazily so history checks use the restored cluster too.
-  const extra=extend?.({sql:statement=>sql(statement),denied,fingerprint,release,yearId,unitId,first,blueprints});
+  const extra=await extend?.({sql:statement=>sql(statement),race,denied,fingerprint,release,yearId,unitId,first,blueprints});
+  // A later candidate may add practice evidence for the control student.
+  // The original event must still match before and after recovery.
+  const expectedControl=page({events:[...(extra?.controlPractice??[]),...control.events]});
   const draft=admin('preview_departure',uuid(26),"'SYN-2'");
   assert.equal(draft.blocked,false);
   const offer=admin('confirm_departure',uuid(26),quote(draft.destination),quote(draft.revision),uuid(916));
@@ -351,7 +354,7 @@ export const rehearseProfile=(extend,extraDraftItems='')=>withYearPostgres(async
     assert.deepEqual(profile(16),page({events:current.events.map(e=>({...e,scope:'history'}))},0,true));
     assert.deepEqual(profile(16,20),earlier);
     assert.deepEqual(profile(16,21),page({events:[]},21));
-    assert.deepEqual(profile(19),control);
+    assert.deepEqual(profile(19),expectedControl);
     assert.deepEqual(profile(17),page({events:[]}));
     assert.deepEqual(links(16),expectedLink(3));
     assert.deepEqual(links(19),page({links:[]}));

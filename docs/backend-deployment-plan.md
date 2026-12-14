@@ -1,5 +1,8 @@
 # Controlled backend deployment — BF-20
 
+<!-- sprint-24-5-teacher-interventions-20261214 -->
+**14 December 2026 UTC — [Sprint 24.5, local only](sprint-24-5-teacher-interventions-20261214.md).** After Sprint 24, install the [three intervention scripts in order](sprint-24-5-database-20261214.md#installation-and-recovery) only in the isolated rehearsal. A future rollout would need both `academic-year-workspace` and `get-student-dashboard`, matching browser assets and separate approval. Keep `HAIEDU_INTERVENTION_MODE` unset on hosted systems.
+
 <!-- sprint-24-analytics-20261214 -->
 **14 December 2026 UTC — [Sprint 24 analytics, local only](sprint-24-analytics-20261214.md).** The [database rehearsal](sprint-24-database-20261214.md) installs `supabase/releases/sprint-24/00-evidence.sql` then `01-portability.sql` after Sprint 23. Keep `HAIEDU_ADVANCED_ANALYTICS_MODE` unset in hosted environments. Existing school-year and learner profile settings remain independent. Restore, access and capacity checks still require validation in the intended environment.
 

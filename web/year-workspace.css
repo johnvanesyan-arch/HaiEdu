@@ -139,3 +139,23 @@
 .year-workspace .insight-week meter::-webkit-meter-optimum-value{background:var(--yr-leaf)}
 .year-workspace .insight-compare{display:grid;gap:.8rem;padding:1rem;border-radius:var(--yr-radius);background:var(--yr-paper)}
 .year-workspace .insight-compare .insight-week:first-child meter::-webkit-meter-optimum-value{background:#63788b}
+
+/* Formative work uses the current school-year controls at every width. */
+.year-workspace .work-surface :is(h3,h4,p,label,legend,summary,strong,li,span,button){overflow-wrap:anywhere}
+.year-workspace .work-surface :is(legend,summary){white-space:normal;max-width:100%}
+.year-workspace .work-fold{border:1px solid var(--yr-line);border-radius:.85rem;background:white}
+.year-workspace .work-fold>summary{padding:.85rem 1rem;font-weight:700;color:var(--yr-leaf);cursor:pointer}
+.year-workspace .work-fold>section{padding:0 1rem 1rem}
+.year-workspace .work-fold>summary:focus-visible{outline:3px solid #a9710e;border-radius:.85rem}
+.year-workspace :is(.work-signal,.work-evidence,.work-question,.work-questions,.work-roster){
+  display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem
+}
+.year-workspace .work-signal{padding:1rem;border-inline-start:4px solid var(--yr-leaf);background:var(--yr-paper);border-radius:.7rem;gap:.85rem}
+.year-workspace .work-roster{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.year-workspace .work-surface label:has(>input:is([type=checkbox],[type=radio])){
+  padding:.72rem;border-radius:.7rem;border:1px solid var(--yr-line);background:white
+}
+.year-workspace .work-surface label:has(>input:checked){background:var(--yr-paper);border-color:var(--yr-leaf)}
+.year-workspace .work-surface :is(ul:not(.year-list),ol){padding-inline-start:1.45rem}
+.year-workspace .work-surface input[type=date]{min-width:0;max-width:100%;line-height:1.4}
+.year-workspace .work-surface h3:focus{outline:2px solid #a9710e;outline-offset:3px}

@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- sprint-24-5-teacher-interventions-20261214 -->
+**14 December 2026 UTC — [Sprint 24.5, local only](sprint-24-5-teacher-interventions-20261214.md).** The [intervention commands](sprint-24-5-teacher-interventions-20261214.md#request-contract) share `academic-year-workspace`. Current roles and the server setting `HAIEDU_INTERVENTION_MODE=rehearsal-v1` gate access. `get-student-dashboard` advertises the optional My work entry for a current school. Rehearsal used local accounts and simulated identity only.
+
 <!-- sprint-24-analytics-20261214 -->
 **14 December 2026 UTC — [Sprint 24 analytics, local only](sprint-24-analytics-20261214.md).** The existing `academic-year-workspace` handler uses the server-only `HAIEDU_ADVANCED_ANALYTICS_MODE=rehearsal-v1` switch. The additional actions are `advancedAnalytics`, `exportAnalytics` and `exportHistory`. See the [selectors, limits and response rules](sprint-24-analytics-20261214.md#access-and-files). Only the server consumes the underlying staff evidence.
 

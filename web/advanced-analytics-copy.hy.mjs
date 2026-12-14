@@ -1,4 +1,5 @@
 export const advancedAnalyticsTextHy=Object.freeze({
+  "insight.intervene":"Հանձնարարել աշխատանք",
   "insight.missing": "Բավարար տվյալներ չկան",
   "insight.learners": "{n} աշակերտ",
   "insight.baseline": "Սկզբնական ստուգում",

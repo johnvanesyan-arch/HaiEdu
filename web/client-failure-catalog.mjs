@@ -13,6 +13,13 @@ export function failureOperation(route, options) {
     const body = own(options, 'body'), action = own(body, 'action');
     if (route === 'institutional-beta')
       return ['configuration','supportList','supportSchools'].includes(action) ? 'dashboard_load' : 'admin_action';
+    if (route === 'academic-year-workspace' && action==='intervention'){
+      const op=own(own(body,'command'),'op');
+      if(['directory','board','inbox','open'].includes(op))return 'dashboard_load';
+      if(op==='submit')return 'answer_submit';
+      if(op==='assign')return 'assignment_send';
+      return op==='save'?'draft_save':'admin_action';
+    }
     if (route === 'academic-year-workspace')
       return ['workspace','context','page','claims','reviewClaim','analytics','learnerProfile','learnerLinks','advancedAnalytics','exportAnalytics','exportHistory'].includes(action) ? 'dashboard_load' : 'admin_action';
     if (['submit-answer','submit-mastery-answer'].includes(route)) return own(body, 'saveDraft') === true ? 'draft_save' : 'answer_submit';

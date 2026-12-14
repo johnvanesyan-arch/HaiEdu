@@ -60,11 +60,11 @@ function identity(n) {
 export function serviceRpc(db) {
   return async (name, args) => {
     const names = Object.keys(args);
-    if ((!/^service_(?:[a-z_]+_185|learner_(?:profile|links)_23|staff_evidence_24|learner_export_24|beta_(?:configuration|support|inbox)_19)$/.test(name) && !['service_validate_active_session','service_reserve_session_rate_budgets'].includes(name)) || !names.every(key => /^p_[a-z_]+$/.test(key))) {
+    if ((!/^service_(?:[a-z_]+_185|learner_(?:profile|links)_23|staff_evidence_24|intervention_245|learner_export_24|beta_(?:configuration|support|inbox)_19)$/.test(name) && !['service_validate_active_session','service_reserve_session_rate_budgets'].includes(name)) || !names.every(key => /^p_[a-z_]+$/.test(key))) {
       throw new Error('Unexpected year service signature');
     }
     const params = names.map((key, i) => key + ' => $' + (i + 1)).join(',');
-    const values = names.map(key => ['p_choices','p_costs','p_fields'].includes(key) ? JSON.stringify(args[key]) : args[key]);
+    const values = names.map(key => ['p_choices','p_command','p_costs','p_fields'].includes(key) ? JSON.stringify(args[key]) : args[key]);
     try {
       const data = await db.transaction(async tx => {
         await tx.exec('set local role service_role');

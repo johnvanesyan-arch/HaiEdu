@@ -28,7 +28,7 @@ function collect(rows,keys,index){
 
 // The service role can read raw facts. A browser receives only the smaller
 // typed projection constructed below. Check scope and every join key first.
-function validate(f,request,role){
+export function validate(f,request,role){
   exact(f,['role','schoolId','yearId','assignmentId','releaseId','releaseNumber','subject','grade','yearLabel','scope',
     'learners','units','skills','outcomes','items','links','sessions']);
   check(f.role===role&&f.schoolId===request.schoolId&&f.assignmentId===request.assignmentId&&

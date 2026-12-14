@@ -70,6 +70,7 @@ Deno.serve(async (request) => {
         yearSession(token,identity.id,profile.role === "school_admin") !== identity.sessionId)
       return fail("year_unavailable",403);
     const result = await yearCommand({actorId:identity.id,sessionId:identity.sessionId,role:profile.role,
+      interventions:Deno.env.get("HAIEDU_INTERVENTION_MODE") === "rehearsal-v1",
       analytics:Deno.env.get("HAIEDU_ADVANCED_ANALYTICS_MODE") === "rehearsal-v1",
       learnerProfile:Deno.env.get("HAIEDU_LEARNER_PROFILE_MODE") === "rehearsal-v1"},
       body, (name: string, args: Record<string,unknown>) => client.rpc(name,args));

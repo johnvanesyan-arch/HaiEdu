@@ -224,7 +224,7 @@ function clearStudentYear(){
 }
 async function showStudentYear(access){
   clearStudentYear();
-  if(view!=='home'||!access?.actorId||(!access.schoolId&&access.historyOnly!==true))return;
+  if((view!=='home'&&!(view==='work'&&access?.interventions===true))||!access?.actorId||(!access.schoolId&&access.historyOnly!==true))return;
   yearAccess=access;
   if(actorId!==access.actorId)return;
   const version=studentYearVersion;
@@ -234,7 +234,7 @@ async function showStudentYear(access){
     const {attachYearWorkspace}=await import('./year-workspace.mjs');
     if(!current())return;
     disposeStudentYear=attachYearWorkspace({
-      root:target,client:supabase,access,role:'student',isCurrent:current,
+      root:target,client:supabase,access,role:'student',isCurrent:current,initial:view==='work'?'work':'current',
       onChange:()=>{if(current())window.dispatchEvent(new CustomEvent('haiedu-refresh-courses'))}
     });
   }catch{if(current())target.textContent=uiText('home.coursesUnavailableBody');}
@@ -245,7 +245,7 @@ function updateAccess(detail = {}) {
   if (signature === accessSignature) return;
   if(customTaskView?.hasUnsaved()){deferredTaskAccess=detail;return;}
   accessSignature = signature; ++epoch; clearAssignments();
-  const controlled=view==='home'&&detail.yearAccess&&Array.isArray(detail.contexts)&&!['loading','unavailable'].includes(detail.accessStatus);
+  const controlled=(view==='home'||(view==='work'&&detail.yearAccess?.interventions===true))&&detail.yearAccess&&Array.isArray(detail.contexts)&&!['loading','unavailable'].includes(detail.accessStatus);
   void showStudentYear(controlled?detail.yearAccess:null);
   contexts = Array.isArray(detail.contexts) ? detail.contexts : [];
   courses = groupLearningContexts(contexts);
@@ -258,7 +258,7 @@ function updateAccess(detail = {}) {
   }
   if (!courses.length) {
     selected = null; requestedCourse = '';
-    if(controlled&&!detail.yearAccess.historyOnly){root.replaceChildren();return;}
+    if(view==='home'&&controlled&&!detail.yearAccess.historyOnly){root.replaceChildren();return;}
     root.innerHTML = state(uiText('home.emptyCoursesTitle'), uiText('home.emptyCoursesBody')) + `<a class="button-link" href="./join.html">${esc(uiText('home.joinClass'))}</a>`+globalHistorySlot();void mountGlobalHistory();
     return;
   }

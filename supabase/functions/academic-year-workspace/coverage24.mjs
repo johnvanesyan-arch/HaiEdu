@@ -45,7 +45,7 @@ function quality(correct,n){
     review:high<=0.35?'difficult':low>=0.95?'easy':'monitor'};
 }
 
-export function coverageMetrics(facts){
+export function coverageMetrics(facts,collectGap){
   const teacher=facts.role==='teacher';
   const unit=byId(facts.units),skill=byId(facts.skills),outcome=byId(facts.outcomes);
   const enrolled=byId(facts.learners);
@@ -95,7 +95,7 @@ export function coverageMetrics(facts){
     }
     for(const [skillId,answers] of perSkill){
       const pair=get(get(recent,skillId,map),learner,list);
-      if(pair.length<2)pair.push({context:session.groupId+'|'+session.modelId,answers});
+      if(pair.length<2)pair.push({sessionId:session.id,context:session.groupId+'|'+session.modelId,answers});
     }
   }
 
@@ -209,6 +209,9 @@ export function coverageMetrics(facts){
   result.gaps=visible.map(group=>{
     const names=[];
     if(teacher&&facts.scope==='current'){
+      // A new pair of completed sessions can reopen a previously dismissed
+      // warning. Keep the identifiers inside the server's revision digest.
+      collectGap?.({...group,sessions:id=>recent.get(group.skillId).get(id).map(row=>row.sessionId)});
       for(const id of group.members.keys()){
         const member=enrolled.get(id);
         if(member?.name&&member.groupId===facts.assignmentId)names.push(member.name);

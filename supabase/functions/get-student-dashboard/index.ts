@@ -67,7 +67,10 @@ Deno.serve(async (req) => {
   const token = authHeader.replace(/^Bearer\s+/i, "");
   const { data: userData, error: userError } = await admin.auth.getUser(token);
   if (userError || !userData.user) return json({ error: "unauthorized" }, 401);
-  if (!(await hasActiveLiveSession(admin, token, userData.user.id))) return json({ error: "account_or_session_inactive" }, 403);
+  // The SDK RPC builder is awaitable. Adapt it to the shared session
+  // verifier's Promise contract without changing other endpoints.
+  const sessionClient = { rpc: async (fn: string, args: Record<string, unknown>) => await admin.rpc(fn, args) };
+  if (!(await hasActiveLiveSession(sessionClient, token, userData.user.id))) return json({ error: "account_or_session_inactive" }, 403);
     const rateDenied = await enforceRateBudget(req, admin, userData.user.id, token, "get-student-dashboard");
     if (rateDenied) return rateDenied;
 
@@ -77,6 +80,8 @@ Deno.serve(async (req) => {
   if (routed?.status === 200 && routed.body?.navigationVersion && Deno.env.get("HAIEDU_SCHOOL_YEAR_MODE") === "v1") {
     const access = await schoolYearAccess(admin,token,studentId);
     if (!access) return json({ error: "learning_context_service_unavailable" }, 503);
+    if (access.yearAccess?.schoolId && Deno.env.get("HAIEDU_INTERVENTION_MODE") === "rehearsal-v1")
+      return json({ ...routed.body, yearAccess:{ ...access.yearAccess, interventions:true } });
     return json({ ...routed.body, ...access });
   }
   if (routed) return json(routed.body, routed.status);

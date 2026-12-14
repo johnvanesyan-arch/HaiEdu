@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- sprint-24-5-teacher-interventions-20261214 -->
+**14 December 2026 UTC — [Sprint 24.5, local only](docs/sprint-24-5-teacher-interventions-20261214.md).** Teachers can build formative assessments, review a suggested group, assign practice and schedule a follow-up. Students can open their work under **Իմ աշխատանքները**. Try the two fictional accounts with `node scripts/preview-teacher-interventions.mjs`. Hosted access and production remain unchanged.
+
 <!-- sprint-24-analytics-20261214 -->
 **14 December 2026 UTC — [Sprint 24 analytics, local only](docs/sprint-24-analytics-20261214.md).** Teachers can inspect class progress, recurring difficulties and possible next steps. School administrators see protected summaries, and students can download their own eligible learning history. Try the two fictional staff reports with `node scripts/preview-advanced-analytics.mjs`. Hosted reporting stays off.
 

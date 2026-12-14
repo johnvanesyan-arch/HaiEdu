@@ -59,7 +59,7 @@ node tests/year-classrooms-concurrency.mjs
 python3 tests/year-enrollment-concurrency.py
 node tests/year-worker-postgres.mjs
 deno check --no-config --node-modules-dir=manual --no-lock supabase/functions/academic-year-workspace/index.ts
-deno run --no-config --node-modules-dir=manual --no-lock --allow-net=127.0.0.1 --allow-env=SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,HAIEDU_SCHOOL_YEAR_MODE,HAIEDU_LEARNER_PROFILE_MODE,HAIEDU_ADVANCED_ANALYTICS_MODE tests/year-edge-deno.mjs
+deno run --no-config --node-modules-dir=manual --no-lock --allow-net=127.0.0.1 --allow-env=SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,HAIEDU_SCHOOL_YEAR_MODE,HAIEDU_LEARNER_PROFILE_MODE,HAIEDU_ADVANCED_ANALYTICS_MODE,HAIEDU_INTERVENTION_MODE tests/year-edge-deno.mjs
 ```
 
 ## Build, QA and release status

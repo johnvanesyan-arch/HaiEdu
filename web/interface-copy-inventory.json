@@ -8909,6 +8909,633 @@
       ],
       "legacyIdentities": []
     },
+    "web/interventions.mjs": {
+      "references": [
+        {
+          "key": "work.approve",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.approveEvent",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.approved",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.assessment",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.assign",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.assignEvent",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.assigned",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.attention",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.back",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.blueprint",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.blueprintInfo",
+          "parameters": [
+            "count",
+            "ref",
+            "unit"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.build",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.builder",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.cancel",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.cancelEvent",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.cancelled",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.check",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.confidence",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.decision",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.diagnostic",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.done",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "work.draft",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.due",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.dueBy",
+          "parameters": [
+            "date"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.edit",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.emptySearch",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.error",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.expired",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.follow",
+          "parameters": [
+            "count",
+            "date"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.followAction",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "work.formative",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.former",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.gap",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.history",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.homework",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.inbox",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.inspect",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.kind",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.log",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.manual",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.missing",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.moderate",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.noAccess",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.noAlerts",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.noDue",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.noPlans",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.noRelease",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.nothing",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.numberError",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.numeric",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.once",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.open",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.optional",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.original",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.parent",
+          "parameters": [
+            "title"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.pending",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.plan",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.policy",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.previous",
+          "parameters": [
+            "value"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.prior",
+          "parameters": [
+            "skill"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.proposal",
+          "parameters": [
+            "items",
+            "kind",
+            "people"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.reason",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.reassessment",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.received",
+          "parameters": [
+            "done",
+            "total"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.refresh",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.reject",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.rejectEvent",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.rejected",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.release",
+          "parameters": [
+            "number"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.remediation",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.remind",
+          "parameters": [
+            "date"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.required",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.retention",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.retry",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.return",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.reused",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.review",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.save",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.saveEvent",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.score",
+          "parameters": [
+            "correct",
+            "total"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.search",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.selectRelease",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.selected",
+          "parameters": [
+            "items",
+            "people"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.selectedStudents",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.share",
+          "parameters": [
+            "count",
+            "skill"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.source",
+          "parameters": [
+            "title"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.strong",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.submit",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.targets",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.teacher",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.title",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.version",
+          "parameters": [
+            "v"
+          ],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.view",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "work.wait",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.waiting",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "work.why",
+          "parameters": [],
+          "catalogue": "web/interventions-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
     "web/advanced-analytics.mjs": {
       "references": [
         {
@@ -9067,6 +9694,12 @@
         },
         {
           "key": "insight.hypothesis",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.intervene",
           "parameters": [],
           "catalogue": "web/advanced-analytics-copy.hy.mjs",
           "count": 1
@@ -10503,6 +11136,12 @@
           "count": 1
         },
         {
+          "key": "schoolYear.assigned",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "schoolYear.back",
           "parameters": [],
           "catalogue": "web/year-workspace-copy.hy.mjs",
@@ -10623,6 +11262,12 @@
           "count": 1
         },
         {
+          "key": "schoolYear.interventions",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 2
+        },
+        {
           "key": "schoolYear.invalid",
           "parameters": [],
           "catalogue": "web/year-workspace-copy.hy.mjs",
@@ -10638,7 +11283,7 @@
           "key": "schoolYear.manage",
           "parameters": [],
           "catalogue": "web/year-workspace-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "schoolYear.mine",

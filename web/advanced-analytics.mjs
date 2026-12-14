@@ -143,11 +143,12 @@ function questions(c){
   return section;
 }
 
-export function renderAnalytics({root,data,className,back,download}){
+export function renderAnalytics({root,data,className,back,download,intervene}){
   const teacher=data.role==='teacher',p=data.progress,c=data.coverage;
   const title=el('h3','',teacher?uiText('insight.class',undefined,advancedAnalyticsTextHy):uiText('insight.school',undefined,advancedAnalyticsTextHy));
   title.tabIndex=-1;
   const buttons=el('div','year-actions',action('back',uiText('insight.back',undefined,advancedAnalyticsTextHy),back));
+  if(intervene)buttons.prepend(action('intervene',uiText('insight.intervene',undefined,advancedAnalyticsTextHy),intervene));
   if(data.canExport)buttons.append(action('export',uiText('insight.download',undefined,advancedAnalyticsTextHy),download));
   const origin=uiText('insight.scope',{subject:data.subject,grade:data.grade,year:data.yearLabel,release:data.releaseNumber},advancedAnalyticsTextHy);
   const panel=mark(el('section','year-panel',title,buttons,note(className?className+' · '+origin:origin)),'report');
