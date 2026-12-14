@@ -1,5 +1,8 @@
 # Project status register
 
+<!-- sprint-19-institutional-beta-20261214 -->
+**14 December 2026 UTC — [Sprint 19 institutional beta rehearsal, local only](sprint-19-institutional-beta-20261214.md).** School onboarding, readiness checks, controlled late admissions, escalations and a full restore were rehearsed on isolated data. The [school privacy brief](sprint-19-privacy-20261214.md) needs institutional review. Keep hosted sign-in, recovery, performance, school and owner acceptance, staffed support and production release open. Earlier curriculum and pilot gates remain in place.
+
 <!-- sprint-18-5-continuity-closeout-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 transfer, departure, history and recovery checks, local only](sprint-18-5-continuity-closeout-20261214.md).** The four remaining workflows have local implementations and synthetic two-school evidence. All 25 workspace commands ran through PostgREST, and a fresh PostgreSQL cluster matched all 193 table digests. The owner approved local designs. Final usability, language review, provider integration, real school mappings and hosted acceptance are outstanding. The production sign-in incident and #591 remain separate. Keep Sprint 19 external adoption gated.
 

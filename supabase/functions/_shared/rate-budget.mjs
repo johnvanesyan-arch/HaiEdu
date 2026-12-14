@@ -32,6 +32,7 @@ export const RATE_BUDGET_ROUTES = Object.freeze([
   "get-teacher-student",
   "get-teacher-workspace",
   "get-unit-guides",
+  "institutional-beta",
   "join-class",
   "manage-admin-account",
   "manage-baseline-compatibility",

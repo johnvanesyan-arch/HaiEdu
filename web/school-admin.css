@@ -572,3 +572,43 @@
   .analytics-filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
   .analytics-metrics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 }
+
+/* School setup is a single-column flow in narrow or zoomed workspaces. */
+.school-admin-page .admin-panel :is(.panel-header>div,.form-field,.form-field input,.form-field select,.form-actions,.form-actions button,.overview-actions>a){
+  min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;white-space:normal;
+}
+.school-admin-page .admin-panel :is(.form-actions button,.panel-header h2){height:auto}
+.school-admin-page .form-actions{flex-wrap:wrap}
+.school-admin-page .overview-extension-grid{grid-template-columns:minmax(0,1fr)}
+.beta-tools{
+  border:1px solid var(--forest-divider);border-radius:18px;margin:1.4rem 0;
+  padding:clamp(14px,2.4vw,26px);background:linear-gradient(115deg,#eff6ee,#f8faf6);
+  color:#1b4235;display:grid;gap:.85rem;grid-template-columns:minmax(0,1fr);
+  container-type:inline-size;line-height:1.55;
+}
+.beta-tools *{min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;box-sizing:border-box}
+.beta-tools :is(h3,h4,p,ul,label){margin:0}
+.beta-tools :is(h3,h4){line-height:1.35;color:#163c2e}
+.beta-tools h3{font-size:1.22rem}
+.beta-tools h4{font-size:1.04rem}
+.beta-tools :is(.beta-list,.beta-card,.beta-routes){display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr)}
+.beta-tools .beta-routes{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.beta-tools .beta-card{background:white;border:1px solid #cedfd3;border-radius:14px;padding:clamp(12px,3cqi,20px);align-content:start}
+.beta-tools .beta-actions{display:flex;align-items:end;gap:.7rem;flex-wrap:wrap}
+.beta-tools .beta-actions label{display:grid;gap:.35rem;grid-template-columns:minmax(0,1fr);flex:1 1 15rem;font-weight:600}
+.beta-tools :is(button,select){font:inherit;line-height:1.45;font-weight:600;white-space:normal;padding:.58rem .86rem;min-height:46px;height:auto;margin:0}
+.beta-tools :is(button,select,summary,input):focus-visible{outline:3px solid #a26502;outline-offset:3px}
+.beta-tools select{width:100%;background:white;color:#193b30;border:1px solid #799889;border-radius:12px}
+.beta-tools summary{color:#235d47;font-weight:650;cursor:pointer}
+.beta-tools details p{font-variant-numeric:tabular-nums;font-size:.94rem;margin-top:.5rem}
+.beta-tools .beta-check{display:flex;gap:.6rem;align-items:flex-start;font-weight:600}
+.beta-tools .beta-check input{flex:none;width:1.3rem;height:1.3rem;margin:.17rem 0;accent-color:#235d47}
+.beta-tools :is(.beta-warning,.beta-urgent){background:#fff1dd;color:#734014;padding:.8rem;border-radius:12px}
+.beta-tools .beta-urgent{padding:.25rem .62rem}
+.beta-tools .beta-status{justify-self:start;color:#205535;border-left:4px solid #599069;padding-left:.6rem}
+.beta-tools .beta-feedback{font-weight:600;color:#265c44}
+.beta-tools .beta-feedback.is-error{color:#8f2937}
+.beta-tools :is(.beta-feedback,.beta-list,.beta-routes):empty{display:none}
+@container(max-width:32rem){
+  .beta-tools .beta-actions>button{flex:1 1 13rem}
+}

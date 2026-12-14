@@ -8909,6 +8909,461 @@
       ],
       "legacyIdentities": []
     },
+    "web/institutional-beta.mjs": {
+      "references": [
+        {
+          "key": "beta.about",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.access",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.back",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.case",
+          "parameters": [
+            "value"
+          ],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.category",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.changed",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.check",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.choose",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.claim",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.claimCase",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.classroom",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.close",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.closed",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.content",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.corrected",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.counts",
+          "parameters": [
+            "pending",
+            "urgent"
+          ],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.create",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.denied",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.duplicate",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.empty",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.enrol",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.enrollment",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.escalate",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.escalated",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.failed",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.guidance",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.held",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.help",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.hold",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.identifiers",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.investigating",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.loading",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.mine",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.missing",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.next",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.noRelease",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.open",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.outage",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.previous",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.privacy",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.private",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.programmeId",
+          "parameters": [
+            "value"
+          ],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.queue",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.queueHint",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.ready",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.refresh",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.release",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.releaseId",
+          "parameters": [
+            "value"
+          ],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.releaseLine",
+          "parameters": [
+            "count",
+            "version"
+          ],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.reopen",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.resolve",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.resolved",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.restored",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.retry",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.review",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.reviewed",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.roster",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.saved",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.saving",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.schools",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.seats",
+          "parameters": [
+            "approved",
+            "enrolled"
+          ],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.setup",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.solution",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.stale",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.teacher",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.technical",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.time",
+          "parameters": [
+            "value"
+          ],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.tools",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.triaged",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.uncertain",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.unreviewed",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "beta.urgent",
+          "parameters": [],
+          "catalogue": "web/beta-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
     "web/year-continuity.mjs": {
       "references": [
         {
@@ -15480,7 +15935,7 @@
           "key": "admin.school_admin.loadPendingInvites.2",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "admin.school_admin.loadPendingInvites.3",

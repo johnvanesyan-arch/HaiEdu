@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- sprint-19-institutional-beta-20261214 -->
+**14 December 2026 UTC — [Sprint 19 institutional beta rehearsal, local only](docs/sprint-19-institutional-beta-20261214.md).** Two fictional schools completed setup and a third kept its existing enrollment flow. Use `node scripts/preview-institutional-beta.mjs` for the two school administrator views and platform escalations. External onboarding remains closed.
+
 <!-- sprint-18-5-continuity-closeout-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 transfer, departure, history and recovery checks, local only](docs/sprint-18-5-continuity-closeout-20261214.md).** Administrators can review transfers at both schools, end student and teacher memberships and manage verified recovery cases. All three roles can open year-specific reports. Run `node scripts/preview-school-year.mjs` with dependencies installed for a disposable two-school demonstration. The identities and recovery provider are simulated. School enablement and hosted access remain deferred.
 

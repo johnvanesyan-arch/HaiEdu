@@ -15,6 +15,28 @@ const dashboardState = {
 };
 let teacherRosterLoadVersion = 0;
 let analyticsLoadVersion = 0;
+let invitationVersion = 0, subjectVersion = 0;
+let retired = false, betaTools;
+async function syncBetaTools(hint, version) {
+  const current=()=>!retired && invitationVersion===version;
+  if(!current())return;
+  if(!id || hint?.actorId!==id) {
+    betaTools?.dispose();
+    betaTools=null;
+    return;
+  }
+  if(betaTools)return;
+  try {
+    const {mountBetaTools}=await import('./institutional-beta.mjs');
+    if(!current()||betaTools)return;
+    const school=profile.role==='school_admin';
+    const anchor=school?$('overviewMessage'):$('schoolForm');
+    betaTools=mountBetaTools({anchor,client:supabase,role:profile.role,actor:id,
+      school:()=>school?dashboardState.schools.find(s=>s.id===$('overviewSchool').value):null});
+  }catch{
+    if(current())message('pendingMessage',uiText('admin.school_admin.loadPendingInvites.2',undefined,adminTextHy),true);
+  }
+}
 
 
 function message(id, text, error = false) {
@@ -182,6 +204,13 @@ async function loadSchoolAnalytics({ resetFilters = false } = {}) {
 
 async function invite(kind, values, messageId, form) {
   const button = form.querySelector("button[type=submit]");
+  const teacher=kind==='teacher';
+  if (retired || button.disabled || (teacher && ($('teacherSubject').disabled || !values.subjectId))) return;
+  const version=subjectVersion;
+  const current=()=>!retired && (teacher
+    ? version===subjectVersion && $('teacherSchool').value===values.schoolId &&
+      $('teacherSubject').value===values.subjectId && $('teacherEmail').value.trim()===values.email
+    : $('schoolAdminEmail').value.trim()===values.email && $('schoolName').value.trim()===values.schoolName);
   setButtonBusy(button, true, uiText("admin.school_admin.invite",undefined,adminTextHy));
   message(messageId, "");
 
@@ -196,25 +225,31 @@ async function invite(kind, values, messageId, form) {
     setButtonBusy(button, false, uiText("admin.school_admin.invite",undefined,adminTextHy));
   }
 
+  if (!current())return;
   if (error) {
-    if (await functionErrorCode(error) === "mfa_required") {
+    const code=await functionErrorCode(error);
+    if (!current())return;
+    if (code === "mfa_required") {
       message(messageId, (rateLimitMessage(error) ?? (uiText("admin.school_admin.invite.2",undefined,adminTextHy))), true);
-      window.setTimeout(() => location.assign("./admin-security.html"), 700);
+      window.setTimeout(() => current() && location.assign("./admin-security.html"), 700);
       return;
     }
-    if (await emailLimitExceeded(error))
+    if (error?.context?.status === 429 && code === "email_rate_limited")
       return message(messageId,
         (rateLimitMessage(error) ?? (uiText("admin.school_admin.invite.3",undefined,adminTextHy))), true);
     return message(messageId,
       (rateLimitMessage(error) ?? (uiText("admin.school_admin.invite.4",undefined,adminTextHy))), true);
   }
 
-  form.reset();
+  if(teacher)$("teacherEmail").value="";
+  else form.reset();
   message(messageId, uiText("admin.school_admin.invite.5",undefined,adminTextHy));
   await loadPendingInvites();
 }
 
 async function loadPendingInvites() {
+  if(retired)return;
+  const version=++invitationVersion;
   const list = $("pendingInvites");
   const refreshButton = $("refreshInvitesBtn");
   list.replaceChildren();
@@ -230,14 +265,17 @@ async function loadPendingInvites() {
   } catch (requestError) {
     error = requestError;
   } finally {
-    setButtonBusy(refreshButton, false, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
+    if(version===invitationVersion)setButtonBusy(refreshButton, false, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
   }
 
+  if(retired||version!==invitationVersion)return;
   if (error || !Array.isArray(data?.invitations)) {
+    void syncBetaTools(null,version);
     message("pendingMessage", (rateLimitMessage(error) ?? (uiText("admin.school_admin.loadPendingInvites.2",undefined,adminTextHy))), true);
     return;
   }
 
+  void syncBetaTools(data.betaTools,version);
   const invitations = data.invitations;
   dashboardState.invitations = invitations;
   renderOverview();
@@ -564,6 +602,7 @@ async function loadTeacherRoster() {
 }
 
 async function loadTeacherSubjects(schoolId) {
+  const version=++subjectVersion;
   const subjectSelect = $("teacherSubject");
   subjectSelect.replaceChildren();
   subjectSelect.disabled = true;
@@ -572,9 +611,11 @@ async function loadTeacherSubjects(schoolId) {
   loadingOption.selected = true;
   subjectSelect.add(loadingOption);
 
-  const { data: options, error } = await invokeRateAware(supabase,"get-school-subject-options", {
-    body: { schoolId },
-  });
+  let options,error;
+  try {
+    ({data:options,error}=await invokeRateAware(supabase,"get-school-subject-options",{body:{schoolId}}));
+  }catch(e){ error=e; }
+  if(retired || version!==subjectVersion || $("teacherSchool").value!==schoolId)return null;
   const subjects = options?.subjects;
   subjectSelect.replaceChildren();
 
@@ -713,12 +754,14 @@ async function loadYears({departureMember} = {}) {
 
 $("overviewSchool").addEventListener("change", async (event) => {
   const schoolId = event.currentTarget.value;
+  betaTools?.reset();
+  message("teacherMessage","");
   for (const id of ["yearSchool", "rosterSchool", "teacherSchool"]) $(id).value = schoolId;
   message("overviewMessage", uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
   const [subjectsLoaded] = await Promise.all([
     loadTeacherSubjects(schoolId), loadYears(), loadTeacherRoster(), loadSchoolAnalytics({ resetFilters: true }),
   ]);
-  if (!subjectsLoaded) message("teacherMessage", uiText("admin.school_admin.page",undefined,adminTextHy), true);
+  if (subjectsLoaded===false) message("teacherMessage", uiText("admin.school_admin.page",undefined,adminTextHy), true);
   renderOverview();
 });
 $("refreshAnalyticsBtn").addEventListener("click", () => loadSchoolAnalytics());
@@ -789,12 +832,26 @@ $("teacherForm").addEventListener("submit", async (event) => {
 $("teacherSchool").addEventListener("change", async (event) => {
   message("teacherMessage", "");
   const loaded = await loadTeacherSubjects(event.currentTarget.value);
-  if (!loaded) message("teacherMessage", uiText("admin.school_admin.page",undefined,adminTextHy), true);
+  if (loaded===false) message("teacherMessage", uiText("admin.school_admin.page",undefined,adminTextHy), true);
 });
 let schoolActor=null;
 supabase.auth.onAuthStateChange((event,session) => {
   if(event === "SIGNED_OUT" || (schoolActor && session?.user?.id && session.user.id!==schoolActor)) {
-    releaseYear(); ++analyticsLoadVersion; ++teacherRosterLoadVersion; $("analyticsEvidenceGroups").replaceChildren(); for(const id of ["overviewPanel","teachersPanel","yearPanel","teacherPanel","pendingPanel"]) $(id).classList.add("hidden"); }
+    retired=true;
+    releaseYear();
+    betaTools?.dispose();
+    ++analyticsLoadVersion;
+    ++teacherRosterLoadVersion;
+    ++invitationVersion;
+    ++subjectVersion;
+    for(const key of ["masterPanel","overviewPanel","teachersPanel","yearPanel","teacherPanel","pendingPanel"])
+      $(key).classList.add("hidden");
+    for(const key of ["analyticsEvidenceGroups","teacherRoster","yearList","pendingInvites","teacherSubject"])
+      $(key).replaceChildren();
+    $("teacherForm").reset();
+    $("schoolForm").reset();
+    $("denied").classList.remove("hidden");
+  }
 });
 $("signOutBtn").addEventListener("click", async () => {
   await signOutAccount(supabase, { redirect: "./account-access" });
@@ -807,7 +864,7 @@ const { data: profile } = id ? await supabase.from("profiles")
   .select("role,account_status").eq("id", id).maybeSingle() : { data: null };
 $("loading").classList.add("hidden");
 
-if (profile?.account_status !== "active" || !["admin", "school_admin"].includes(profile?.role)) {
+if (retired || profile?.account_status !== "active" || !["admin", "school_admin"].includes(profile?.role)) {
   $("denied").classList.remove("hidden");
 } else {
   $("accountAccessLink").classList.add("hidden");
@@ -815,9 +872,9 @@ if (profile?.account_status !== "active" || !["admin", "school_admin"].includes(
 
   if (profile.role === "admin") {
     const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (assurance?.currentLevel !== "aal2") {
+    if (!retired && assurance?.currentLevel !== "aal2") {
       location.replace("./admin-security.html");
-    } else {
+    } else if(!retired) {
       $("masterPanel").classList.remove("hidden");
     }
   }
@@ -826,7 +883,7 @@ if (profile?.account_status !== "active" || !["admin", "school_admin"].includes(
     const { data: schools, error: schoolError } = await supabase.from("schools")
       .select("id,name,school_code").order("name");
 
-    if (schoolError || !schools?.length) {
+    if (retired || schoolError || !schools?.length) {
       $("denied").classList.remove("hidden");
     } else {
       dashboardState.schools = schools;
@@ -846,11 +903,11 @@ if (profile?.account_status !== "active" || !["admin", "school_admin"].includes(
         loadTeacherRoster(),
         loadSchoolAnalytics({ resetFilters: true }),
       ]);
-      if (!subjectsLoaded) message("teacherMessage", uiText("admin.school_admin.page",undefined,adminTextHy), true);
+      if (subjectsLoaded===false) message("teacherMessage", uiText("admin.school_admin.page",undefined,adminTextHy), true);
     }
   }
 
-  if (profile.role === "admin" || !$("teacherPanel").classList.contains("hidden")) {
+  if (!retired && (profile.role === "admin" || !$("teacherPanel").classList.contains("hidden"))) {
     $("pendingPanel").classList.remove("hidden");
     void loadPendingInvites();
   }

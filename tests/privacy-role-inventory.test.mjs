@@ -241,5 +241,8 @@ test("privacy interface has role-specific inventory copy and anchors", () => {
   assert.ok(teacher.rows.some(([label, value]) => label === 'Դասավանդման նշանակումներ' && value === 7));
   const content = inventoryPresentation('content_admin', {contentReviews: 3});
   assert.ok(content.rows.some(([label, value]) => label === 'Բովանդակության ստուգումներ' && value === 3));
-  assert.match(inventoryPresentation('admin', {}).description, /Հարթակի ադմինիստրատորի պրոֆիլում/);
+  const admin = inventoryPresentation('admin', {});
+  assert.equal(admin.title, 'Ինչ տվյալներ ենք պահում հարթակի ադմինի մասին');
+  assert.match(admin.description, /Հարթակի ադմինի պրոֆիլում պահվում են հաշվի տվյալները/);
+  assert.match(admin.description, /անվտանգության ու վարչական գործողությունների աուդիտային գրառումները/);
 });

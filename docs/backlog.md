@@ -1,5 +1,8 @@
 # Product backlog
 
+<!-- sprint-19-institutional-beta-20261214 -->
+**14 December 2026 UTC — [Sprint 19 institutional beta rehearsal, local only](sprint-19-institutional-beta-20261214.md).** Before recruiting a school, complete the institution and privacy review, verify inventory and erasure for the new records, agree on support coverage, rehearse the operator steps with a trusted register and confirm the upstream pilot gates. After separate authorization, verify provider delivery, sign-in, performance, restoration, deployment and owner acceptance. No live cohort has been admitted.
+
 <!-- sprint-18-5-continuity-closeout-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 transfer, departure, history and recovery checks, local only](sprint-18-5-continuity-closeout-20261214.md).** Two-school student transfers, student and teacher departures, scoped year results and school-assisted recovery cases are implemented locally. Remaining release work includes owner and language review, real provider delivery and session verification, school-specific migration reviews, hosted scheduler and restore checks and signed-in acceptance. A standalone return after final withdrawal is outside the transfer flow.
 

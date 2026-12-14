@@ -1,10 +1,10 @@
 import {readFile} from 'node:fs/promises';
 // Actual staff pages with synthetic roles and DTOs; no hosted services.
-export async function staffFixture(browser,t,file,{width=1280,large=false,evidence=false}={}){
+export async function staffFixture(browser,t,file,{width=1280,large=false,evidence=false,subjects=[]}={}){
  const role=file==='admin'?'admin':'school_admin';
  const context=await browser.newContext({viewport:{width,height:1000},reducedMotion:'reduce'});t.after(()=>context.close());
  const page=await context.newPage(),errors=[];page.setDefaultTimeout(8000);page.on('pageerror',e=>errors.push(e.message));
- await page.addInitScript(({role,large,evidence})=>{
+ await page.addInitScript(({role,large,evidence,subjects})=>{
   const classes=[{id:'archived-a',name:'Պահպանված դասարան Ա',isActive:false,subjectProgramIds:['a']},{id:'current-b',name:'Ընթացիկ դասարան Բ',isActive:true,subjectProgramIds:['b']},{id:'current-a',name:'Ընթացիկ դասարան Ա',isActive:true,subjectProgramIds:['a']}];
   const school={id:'school-a',name:'Փորձնական դպրոց',schoolCode:'SYNTHETIC'};
   window.__calls=[];window.__held=[];
@@ -21,7 +21,7 @@ export async function staffFixture(browser,t,file,{width=1280,large=false,eviden
    if(name==='get-school-teachers')return{data:{teachers:[{membership_id:'teacher-a',display_name:'Փորձնական ուսուցիչ',email:'synthetic@example.test',membership_status:'active',account_status:'active',subjects:[],classes}]}};
    if(name==='get-school-admin-overview')return{data:{schools:[{...school,teachers:[{membershipId:'teacher-a',displayName:'Փորձնական ուսուցիչ',subjects:[],classes:classes.map(c=>({...c,academicYear:'2026–2027',students:[]}))}]}]}};
    if(name==='manage-school-academic-year')return{data:{years:[]}};
-   if(name==='get-school-subject-options')return{data:{subjects:[]}};
+   if(name==='get-school-subject-options')return{data:{subjects}};
    if(name==='manage-staff-invitation')return{data:{invitations:[]}};
    if(name==='get-admin-dashboard'){
     const actor={id:'actor',role:'admin'};
@@ -32,7 +32,7 @@ export async function staffFixture(browser,t,file,{width=1280,large=false,eviden
    throw Error('Unexpected isolated endpoint '+name);
   }}};
   if(large)document.addEventListener('DOMContentLoaded',()=>document.documentElement.style.fontSize='32px');
- },{role,large,evidence});
+ },{role,large,evidence,subjects});
  await context.route('**/*',async route=>{
   const u=new URL(route.request().url());
   if(u.pathname==='/supabase-browser.bundle.mjs')return route.fulfill({contentType:'text/javascript',body:"export const createClient=()=>window.__haieduSupabaseClient;\nexport {sessionOwner as accountSessionIdentity} from './auth-session-publication.mjs';\nexport function createReadOnlyClient(_url,_key,{accessToken}){\n return {from(table){if(table!=='profiles')throw Error('Unexpected read-only fixture table');\n  const query=window.__haieduSupabaseClient.from(table);let actor;\n  return {select(columns){query.select(columns);return this;},eq(key,value){if(key!=='id')throw Error('Unexpected profile selector');actor=value;query.eq(key,value);return this;},\n   async maybeSingle(){const session=(await window.__haieduSupabaseClient.auth.getSession()).data.session;\n    if(!session||actor!==session.user.id||await accessToken()!==session.access_token)throw Error('Captured profile identity changed');\n    return query.maybeSingle();}};}};\n}"});

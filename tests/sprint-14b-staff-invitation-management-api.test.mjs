@@ -12,7 +12,7 @@ const recipient = '323e4567-e89b-42d3-a456-426614174000';
 
 async function invoke(body, { active = true, revoked = true,
   claim = [{ recipient_id: recipient, recipient_email: 'invitee@example.test' }],
-  inviteError = null, invitedId = recipient, actorRole = 'school_admin', aal = 'aal2' } = {}) {
+  inviteError = null, invitedId = recipient, actorRole = 'school_admin', aal = 'aal2', betaMode = 'off' } = {}) {
   let handler;
   const calls = [];
   const token = `x.${Buffer.from(JSON.stringify({ aal })).toString('base64url')}.x`;
@@ -45,7 +45,7 @@ async function invoke(body, { active = true, revoked = true,
     .replace(/^import .*;\n/gm, '');
   vm.runInNewContext(stripTypeScriptTypes(source), Object.assign({...rateBudgetBindings,
     createClient: () => admin, hasActiveLiveSession: async () => active,
-    Deno: { env: { get: () => 'configured' }, serve: fn => { handler = fn; } },
+    Deno: { env: { get: key => key === 'HAIEDU_INSTITUTIONAL_BETA_MODE' ? betaMode : 'configured' }, serve: fn => { handler = fn; } },
     Response, console, atob,
   },rateFeedbackBindings));
   const response = await handler(new Request('https://test.invalid', {
@@ -114,4 +114,15 @@ test('resend denies invalid, unauthorized and failed deliveries without claiming
   const mismatch = await invoke({ action: 'resend', invitationId: invitation },
     { invitedId: actor });
   assert.equal(mismatch.status, 503);
+});
+
+test('beta controls are opt-in and only an authorized AAL2 list carries the current actor hint',async()=>{
+  for(const actorRole of ['admin','school_admin']){
+    const list={action:'list'};
+    assert.equal((await invoke(list,{actorRole})).body.betaTools,undefined);
+    const optIn={actorRole,betaMode:'rehearsal-v1'};
+    assert.deepEqual((await invoke(list,optIn)).body.betaTools,{actorId:actor});
+    assert.equal((await invoke(list,{...optIn,aal:'aal1'})).body.betaTools,undefined);
+    assert.equal((await invoke(list,{...optIn,active:false})).body.betaTools,undefined);
+  }
 });

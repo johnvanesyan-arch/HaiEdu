@@ -5,7 +5,7 @@ import { hasActiveLiveSession } from "../_shared/auth.ts";
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" };
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
-  status, headers: { ...cors, "Content-Type": "application/json" },
+  status, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
 });
 
 function jwtPayload(token: string): Record<string, unknown> {
@@ -46,7 +46,11 @@ Deno.serve(async (req) => {
     if (body.action === "list") {
       const { data, error } = await admin.rpc("service_list_staff_invites_14b", { p_actor: actor });
       if (error) throw error;
-      return json({ invitations: data ?? [] });
+      // Reuse the authorized dashboard read. No extra discovery request on
+      // schools where the local institutional tools are disabled.
+      const rehearsal = Deno.env.get("HAIEDU_INSTITUTIONAL_BETA_MODE") === "rehearsal-v1"
+        && ["admin", "school_admin"].includes(actorProfile.role) && jwtPayload(token).aal === "aal2";
+      return json({ invitations: data ?? [], ...(rehearsal ? {betaTools: {actorId:actor}} : {}) });
     }
     if (body.action === "resend") {
       if (typeof body.invitationId !== "string" || !uuid.test(body.invitationId))

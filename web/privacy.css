@@ -42,3 +42,8 @@ body[data-student-utility="account"] .privacy-shell :is(input,select,textarea){m
  body[data-student-utility="account"] .privacy-shell :is(button,.button-link){padding-inline:12px}
  body[data-student-utility="account"] .privacy-shell .mode-kicker{max-width:100%;white-space:normal}
 }
+/* Keep the platform role on a whole word at 320px with doubled text.
+   The semi-bold face needs 306px in a 304px column. Keep the text size. */
+@media(max-width:340px){
+ body[data-student-utility="account"] .privacy-shell .privacy-list #accountRole{font-weight:500}
+}

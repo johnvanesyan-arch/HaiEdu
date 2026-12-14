@@ -1,5 +1,8 @@
 # Controlled backend deployment — BF-20
 
+<!-- sprint-19-institutional-beta-20261214 -->
+**14 December 2026 UTC — [Sprint 19 institutional beta rehearsal, local only](sprint-19-institutional-beta-20261214.md).** The five [Sprint 19 candidates](../supabase/releases/sprint-19/) follow the full Sprint 18.5 package through step 13 on disposable databases only. Step 04 changes invitation redemption in every managed school even with the dashboard flag off. A service operator must be ready first. Keep hosted application, runtime comparison, provider tests, restore and external admission on hold.
+
 <!-- sprint-18-5-continuity-closeout-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 transfer, departure, history and recovery checks, local only](sprint-18-5-continuity-closeout-20261214.md).** Rehearse on a fresh disposable database with the current steps 00–13, including both step 02 files and the revised steps 03 and 09. Check the linked SQL digest, restore and grant evidence. Do not append the four new files to an earlier installation without a reviewed upgrade. Keep the feature switch and individual school gates off. Real school mapping, worker scheduling, private recovery delivery, provider and backup checks and a separate release decision are pending.
 

@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform — Sprint Roadmap
 
+<!-- sprint-19-institutional-beta-20261214 -->
+**14 December 2026 UTC — [Sprint 19 institutional beta rehearsal, local only](sprint-19-institutional-beta-20261214.md).** Two-school onboarding, an unmanaged control, late enrollment, explicit release review, support and recovery checks have local evidence. The school pilot and stable hosted release gates still apply.
+
 <!-- sprint-18-5-continuity-closeout-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 transfer, departure, history and recovery checks, local only](sprint-18-5-continuity-closeout-20261214.md).** The final four local workstreams now have synthetic two-school coverage, including the approved Armenian screens. Keep live school onboarding gated until the owner, identity provider, migration and release checks in the report are complete.
 
@@ -887,7 +890,7 @@ Routing guidance before Sprint 11 technical handoff, preserved for history. That
 | 17 | Grade 7 Four-Subject School MVP Pilot | ⏳ | Run the formal school-level MVP pilot only after Sprint 16.4 four-subject integration and Sprint 16.5 design/usability acceptance pass; technical QA may continue earlier. |
 | 18 | Production Hardening & Curriculum-Change Operations | ⏳ | Address scale, performance, security, observability, incident response, backup/restore, data-integrity checks, controlled rollout, safe curriculum-version migration/rollback and centralized Armenian localization architecture. |
 | 18.5 | Academic-Year Lifecycle, Rollover & Continuity | ⏳ | Approved design; implementation and acceptance pending. Headmaster approves progression and activates the year, then teachers create subject classrooms with fixed selectors; preserve account identity, eligibility checks and read-only history. Documentation reconciliation is complete. |
-| 19 | Public / Institutional Beta | ⏳ | Controlled external beta with repeatable school onboarding, support/escalation, tenant-isolated administration, controlled enrollment and explicit curriculum-release identity. |
+| 19 | Public / Institutional Beta | 🟡 | Local rehearsal passed. External adoption remains closed. Controlled external beta with repeatable school onboarding, support/escalation, tenant-isolated administration, controlled enrollment and explicit curriculum-release identity. |
 | 20 | Physics Grade Expansion — Physics 8–12 | ⏳ | Expand Physics vertically by mapping each grade to its applicable current programme rather than copying Physics 7 upward. |
 | 21 | Post-MVP Subject / Grade Expansion | ⏳ | Onboard the next priority subject/grade combination using the four-subject Grade 7 evidence model and verify repeatability beyond the MVP bundle. |
 | 22 | Multi-Subject Expansion Across Grades | ⏳ | Apply a repeatable standards-driven subject-onboarding pipeline across multiple subjects and valid grade combinations. |
@@ -2344,6 +2347,8 @@ The School Admin / Headmaster authorizes teaching subjects, manages academic yea
 - Complete reviewed migration evidence, isolated concurrency/retry/cutover checks, authenticated two-school denials and role-specific browser acceptance before implementation closure. The approved policy alone is not a deployed feature.
 
 ## Sprint 19 — Public / Institutional Beta
+
+The [local rehearsal](sprint-19-institutional-beta-20261214.md) maps the twelve entry conditions below to implementation evidence and open decisions. A reviewed school configuration always returns `launchAllowed: false`.
 
 Controlled external institutions may begin adoption only after:
 

@@ -11,6 +11,8 @@ export function failureOperation(route, options) {
     if (adminRoutes.has(route)) return 'admin_action';
     if (contentRoutes.has(route)) return 'content_action';
     const body = own(options, 'body'), action = own(body, 'action');
+    if (route === 'institutional-beta')
+      return ['configuration','supportList','supportSchools'].includes(action) ? 'dashboard_load' : 'admin_action';
     if (route === 'academic-year-workspace')
       return ['workspace','context','page','claims','reviewClaim'].includes(action) ? 'dashboard_load' : 'admin_action';
     if (['submit-answer','submit-mastery-answer'].includes(route)) return own(body, 'saveDraft') === true ? 'draft_save' : 'answer_submit';

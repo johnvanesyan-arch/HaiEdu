@@ -11,7 +11,7 @@ async function fixture(t){const db=await sessionDatabase();t.after(()=>db.close(
 test('every Edge entrypoint is explicitly inventoried and connected, including aliases',()=>{
   const names=readdirSync('supabase/functions').filter(x=>x!=='_shared').sort();
   const independent=['get-client-failure-summary','record-client-failure'];
-  assert.equal(names.length,72);assert.deepEqual([...RATE_BUDGET_ROUTES,...independent].sort(),names);
+  assert.equal(names.length,73);assert.deepEqual([...RATE_BUDGET_ROUTES,...independent].sort(),names);
   assert.match(readFileSync('supabase/functions/record-client-failure/index.ts','utf8'),/createClientFailureHandler/);
   assert.match(readFileSync('supabase/functions/get-client-failure-summary/index.ts','utf8'),/createClientSummaryHandler/);
   for(const name of RATE_BUDGET_ROUTES){const source=readFileSync(`supabase/functions/${name}/index.ts`,'utf8');
@@ -20,7 +20,7 @@ test('every Edge entrypoint is explicitly inventoried and connected, including a
   }
 });
 
-test('off is inert for all 70 registered routes; configuration errors cannot silently disable enforcement',async()=>{
+test('off is inert for all 71 registered routes; configuration errors cannot silently disable enforcement',async()=>{
   let calls=0;const admin={rpc(){calls++;throw Error('should not run');}};
   for(const mode of [undefined,null,'','off'])for(const route of RATE_BUDGET_ROUTES)
     assert.equal(await createRateBudgetGate(()=>mode)(request('{'),admin,'invalid','invalid',route),null);

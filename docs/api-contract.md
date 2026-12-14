@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- sprint-19-institutional-beta-20261214 -->
+**14 December 2026 UTC — [Sprint 19 institutional beta rehearsal, local only](sprint-19-institutional-beta-20261214.md).** The opt-in [institutional-beta handler](../supabase/functions/institutional-beta/index.ts) accepts eleven typed POST actions for verified administrators with AAL2. The invitation list can supply a matching actor hint. The [configuration](sprint-19-configuration-20261214.md) and [support](sprint-19-support-20261214.md) services never grant launch authority. [Assignment dates and late admission](sprint-19-onboarding-20261214.md) are operator services only. No hosted endpoint was changed.
+
 <!-- sprint-18-5-continuity-closeout-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 transfer, departure, history and recovery checks, local only](sprint-18-5-continuity-closeout-20261214.md).** The disabled-by-default `academic-year-workspace` now accepts 25 actions. Six manage the transition directory, reviewed departures and two-school decisions, three manage recovery cases and `analytics` returns authorized year lists or single-year summaries. A student can discover personal history with null school and year. An exited student can receive `yearAccess: {actorId, historyOnly: true}` without a current school. Managed teacher exit previews redirect to the reviewed flow, and old confirmations return 409. The existing school analytics API requires explicit selection of historical years. See the linked request contracts for parameters, permissions and scheduler boundaries.
 
