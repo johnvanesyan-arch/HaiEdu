@@ -304,3 +304,35 @@ test('explicit stale recognition hides attributed scores while native and legacy
  }
  assert.deepEqual(bad.errors,[]);
 });
+
+for(const tab of ['course','progress']){
+  test(tab+' keeps the status, evidence and practice cells separate at enlarged text sizes',async t=>{
+    const {page,errors}=await course(t,{tab,active:false,fewAnswers:true});
+    for(const [width,scale] of [[320,200],[390,200],[640,200],[768,200],[1024,200],[1280,200],[375,100],[1280,100]]){
+      await page.setViewportSize({width,height:860});
+      await page.evaluate(size=>{document.documentElement.style.fontSize=size+'%'},scale);
+      const result=await page.locator('.course-table tbody tr').evaluateAll(rows=>{
+        const problems=[];
+        rows.forEach((row,n)=>{
+          const cells=[...row.cells];
+          const box=row.getBoundingClientRect();
+          const badge=row.querySelector('.student-evidence-badge');
+          const meter=row.querySelector('meter');
+          if(!badge || !meter){problems.push({n,reason:'missing evidence'});return}
+          const controls=[badge,meter,...row.querySelectorAll('a')].map(el=>el.getBoundingClientRect());
+          if(cells.some(c=>c.scrollWidth>c.clientWidth+1))problems.push({n,reason:'cell overflow'});
+          for(const [i,a] of controls.entries()){
+            if(a.left<box.left-1||a.right>box.right+1||a.width<1)problems.push({n,i,reason:'outside row'});
+            if(controls.slice(i+1).some(b=>Math.min(a.right,b.right)>Math.max(a.left,b.left)+1 &&
+              Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)+1))problems.push({n,i,reason:'overlap'});
+          }
+        });
+        return {count:rows.length,problems};
+      });
+      assert.ok(result.count>=4);
+      assert.deepEqual(result.problems,[],tab+' at '+width+'px and '+scale+'%');
+    }
+    assert.deepEqual(errors,[]);
+    assert.equal(await noLearningWrites(page),false);
+  });
+}

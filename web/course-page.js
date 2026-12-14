@@ -111,7 +111,7 @@ async function load() {
     const modeCards = Object.entries(modes).map(([mode,label]) => {
       const spec = data.modes[mode];
       const enabled = spec?.status === 'configured' || spec?.status === 'registered_legacy';
-      const locked = mode !== 'diagnostic' && !data.practiceAccess.unlocked;
+      const locked = enabled && mode !== 'diagnostic' && !data.practiceAccess.unlocked;
       const done = mode === 'diagnostic' && data.baseline;
       const recognized = mode === 'diagnostic' && baselineView.kind === 'recognized';
       const unavailableBaseline = mode === 'diagnostic' && baselineView.kind === 'unavailable';
@@ -119,7 +119,7 @@ async function load() {
       const state = data.lifecycle?.state;
       const retryReady = /^mastery_retry_\d+_ready$/.test(state ?? '');
       const reviewRequired = /^review_required_attempt_\d+$/.test(state ?? '');
-      const masteryBlocked = mode === 'mastery_check' && !active && (reviewRequired || (!retryReady && !masteryReady));
+      const masteryBlocked = enabled && mode === 'mastery_check' && !active && (reviewRequired || (!retryReady && !masteryReady));
       const final = ['mastery_passed','mastery_failed_final'].includes(state);
       const disabled = Boolean(active) || !enabled || locked || done || (mode === 'mastery_check' && (masteryBlocked || final));
       const rules = assessmentRules(spec,data.skills) || assessmentSkillRules(spec,data.skills);

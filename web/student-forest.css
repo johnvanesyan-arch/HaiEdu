@@ -216,14 +216,19 @@ body:is([data-haiedu-student],[data-forest-surface]) .course-session-bar > span 
 body:is([data-haiedu-student],[data-forest-surface]) .course-data-section .student-course-readiness { width: auto; margin: 0 0 1rem; padding: 0; background: none; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: .75rem; }
 body:is([data-haiedu-student],[data-forest-surface]) .course-data-section .student-course-readiness strong { font-size: 1.5rem; }
 body:is([data-haiedu-student],[data-forest-surface]) .course-data-section .student-course-readiness meter { grid-column: 1 / -1; width: 100%; }
-@media (max-width: 640px) {
+/* A wide screen can still leave little room for the course table at large
+   text sizes. Base the row layout on the available reading width. */
+body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-data-section { container: course-section / inline-size; }
+@container course-section (max-width: 45rem) {
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .matrix-wrap { overflow: visible; border: 0; border-radius: 0; }
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table { min-width: 0; table-layout: auto; }
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table :is(tbody,tr,td) { display: block; width: auto; }
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tbody { display: grid; gap: .75rem; }
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem .75rem; padding: .875rem 1rem; border: 1px solid var(--student-divider); border-radius: 1rem; background: var(--student-surface); }
-  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table td { padding: 0; border: 0; }
+  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table td { padding: 0; border: 0; min-width: 0; }
+  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table .student-skill-evidence { min-width: 0; }
+  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table :is(.student-evidence-badge, meter, a) { max-width: 100%; }
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table td:nth-child(-n+2) { grid-column: 1 / -1; }
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table td:first-child { color: var(--student-ink); font-size: 1rem; font-weight: 600; line-height: 1.5; }
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table td:empty { display: none; }
@@ -462,7 +467,7 @@ body:is([data-haiedu-student],[data-forest-surface]) meter[data-evidence-state=d
 body:is([data-haiedu-student],[data-forest-surface]) .student-skill-note { display: block; margin-top: .25rem; color: var(--student-muted); font-size: .8125rem; font-weight: 400; line-height: 1.4; }
 /* R2: on phones the Progress skill name has its own line; the status and the evidence share
    the next. Course-tab rows (with a practice link, four cells) keep their existing layout. */
-@media (max-width: 640px) {
+@container course-section (max-width: 45rem) {
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tr:not(:has(> td:nth-child(4))) { grid-template-columns: auto minmax(0, 1fr); padding: .75rem .875rem; gap: .375rem .75rem; align-items: center; }
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tr:not(:has(> td:nth-child(4))) > td:first-child { grid-column: 1 / -1; grid-row: 1; }
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tr:not(:has(> td:nth-child(4))) > td:nth-child(3) { grid-column: 1; grid-row: 2; }
@@ -470,9 +475,12 @@ body:is([data-haiedu-student],[data-forest-surface]) .student-skill-note { displ
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tr:not(:has(> td:nth-child(4))) > td:first-child { font-size: .9375rem; }
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tr:not(:has(> td:nth-child(4))) .student-evidence-badge { padding: .25rem .5rem; font-size: .8125rem; white-space: nowrap; }
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tr:not(:has(> td:nth-child(4))) meter { margin-top: .25rem; height: .5rem; width: 100%; }
-  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tr:not(:has(> td:nth-child(4))) > td { min-width: 0; }
-  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tr:not(:has(> td:nth-child(4))) .student-skill-evidence { min-width: 0; }
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tr:not(:has(> td:nth-child(4))) .student-evidence-badge { white-space: normal; max-width: 100%; }
+}
+/* Put each cell on its own line when the status and action cannot share one. */
+@container course-section (max-width: 18rem) {
+  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tbody tr[role="row"] { grid-template-columns: minmax(0, 1fr); padding: .625rem; }
+  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tbody tr:not(:has(> td:nth-child(4))) > td:nth-child(n) { grid-column: 1; grid-row: auto; }
 }
 /* R5: the Progress banner carries the baseline result; on phones it drops the decorative icon. */
 body:is([data-haiedu-student],[data-forest-surface]) .student-course-hero-summary { color: var(--student-hero-muted); }
