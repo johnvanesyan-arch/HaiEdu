@@ -1,5 +1,8 @@
 # Project status register
 
+<!-- phase-45-review-mastery-20261214 -->
+**14 December 2026 UTC — [Phase 4.5, local Grade 7 Review and Mastery](phase-45-review-mastery-20261214.md).** The [test record](evidence/phase-45/checks.json) covers [source 283bc1c9](https://github.com/johnvanesyan-arch/HaiEdu/commit/283bc1c91a905fd8a261706f2e40ad7484eabf25) and browser build `c66bc5baaa54`. Both local courses reached Mastery through Diagnostic and Practice. A failed skill required Review before a different form could be attempted. Student, teacher and school results agreed. The original twelve publications remain learning-only. **The formal school pilot remains on hold.** The hosted sign-in issue remains open. No production changes. Production QA not run (paused by owner).
+
 <!-- phase-4-grade-7-20261214 -->
 **14 December 2026 UTC — [Phase 4, Grade 7 qualification](phase-4-grade-7-20261214.md).** The [local evidence](evidence/phase-4/checks.json) applies to browser build `72d5397e0eb4` and [source 5e0adaa5](https://github.com/johnvanesyan-arch/HaiEdu/commit/5e0adaa57d5802bdbc5dc760bd1e348f61e3e743). **The formal four-subject school pilot remains on hold.** All six Algebra and all six Armenian units lack configured chapter Review and Mastery. Some original materials, specialist review and hands-on acceptance remain outstanding. The local course display now separates unavailable modes from prerequisites and avoids status overlap. Phase 5 can prepare a bounded demonstration. The hosted sign-in incident remains open. No deployment or live policy change. Production QA not run (paused by owner).
 

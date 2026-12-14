@@ -13,13 +13,17 @@
 | Phase 2 — Bug fixes and optimization | [Completed locally](phase-2-platform-repairs-20261214.md) |
 | Phase 3 — Final integration and usability testing | [Technical checks completed locally](phase-3-integration-usability-20261214.md) |
 | Phase 4 — Grade 7 pilot qualification | [Local checks complete, pilot on hold](phase-4-grade-7-20261214.md) |
-| Grade 7 assessment gaps, review and hands-on acceptance | [Open](phase-4-grade-7-20261214.md#what-would-change-the-decision) |
+| Phase 4.5 — Algebra and Armenian Review and Mastery | [Implemented and tested locally](phase-45-review-mastery-20261214.md) for Algebra Chapter 1 and Armenian Language Unit 1. |
+| Grade 7 production content, specialist review and hands-on acceptance | [Open](phase-45-review-mastery-20261214.md#before-a-school-pilot) |
 | Phase 5 — Final release preparation | Planned locally. Prepare the demonstration and resolve remaining technical issues. |
 | Phase 6 — Production deployment and access restoration | Deferred until the owner schedules activation. |
 
 The [earlier open checks](#platform-work-while-expansion-is-paused) still apply. The local audit covered all five account roles and delegated regional and national administration. See the [project status register](project-status.md) for release evidence.
 
 ## Sprint updates
+
+<!-- phase-45-review-mastery-20261214 -->
+**14 December 2026 UTC — [Phase 4.5, local Grade 7 Review and Mastery](phase-45-review-mastery-20261214.md).** Two complete local student journeys now cover the missing assessment flows. The proposed thresholds and six Mastery forms are for rehearsal. Phase 5 can use the local demonstration while the content and school pilot requirements remain open. No change to the deferred expansion, AI, infrastructure or deployment work.
 
 <!-- phase-4-grade-7-20261214 -->
 **14 December 2026 UTC — [Phase 4, Grade 7 qualification](phase-4-grade-7-20261214.md).** Local exercises covered all four subjects. [The twelve-unit comparison](phase-4-inventory-20261214.md) rules out switching chapters as a solution for the missing assessments. Keep the school pilot on hold while completing the outstanding evidence and preparing a limited demonstration. Deployment remains separate.
@@ -937,8 +941,8 @@ Routing guidance before Sprint 11 technical handoff, preserved for history. That
 | 15 | Grade 7 Physics Expansion — Chapters II–VI | ✅ provisional-pilot technical scope | All six chapters are active provisional pilots. 15F.6 exact activation and authenticated production acceptance 231/231 are verified. Specialist/exposure/performance limits and Sprint 16 integration remain separate. [Current status](project-status.md). |
 | 16 | Physics 7 Course Integration | 🟡 | Six provisional Physics chapters are recorded. Verify course aggregation and cross-unit journeys on the current build. |
 | 16.1 | English 7 Six-Unit Course Delivery | 🟡 | [Units 1–2](english-7-unit-02-learner-acceptance.md) have bounded learner evidence. [Unit 3](english-7-unit-03-pilot-activation.md) still needs the complete learner journey. [Units 4–5](english-7-units-04-05-nonaudio-publication-20261127.md) are non-audio learning pilots. Unit 6 is planned. Existing review, source and whole-bank requirements remain. |
-| 16.2 | Mathematics 7 MVP Vertical Slice | 🟡 | [Algebra 1–6](algebra-7-chapter-06-publication-20261203.md) are learning pilots. Qualify Review and Mastery for a complete Grade 7 unit. Whole-subject qualification remains open. |
-| 16.3 | Armenian Language 7 MVP Vertical Slice | 🟡 | [Armenian Language 1–6](armenian-7-unit-06-publication-20261205.md) are learning pilots. Qualify Review and Mastery for a complete Grade 7 unit. |
+| 16.2 | Mathematics 7 MVP Vertical Slice | 🟡 | [Algebra 1–6](algebra-7-chapter-06-publication-20261203.md) are learning pilots. [Local Chapter 1 Review and Mastery](phase-45-review-mastery-20261214.md) work with demonstration content. Protected qualification remains open. Whole-subject qualification remains open. |
+| 16.3 | Armenian Language 7 MVP Vertical Slice | 🟡 | [Armenian Language 1–6](armenian-7-unit-06-publication-20261205.md) are learning pilots. [Local Unit 1 Review and Mastery](phase-45-review-mastery-20261214.md) work with demonstration content. Protected qualification remains open. |
 | 16.4 | Grade 7 Four-Subject MVP Integration | 🟡 | [Isolated fixtures](sprint-16-4-isolated-integration-20261206.md) passed. Rehearse actual approved units across subjects, schools and roles before Sprint 17. |
 | 16.5 | Student dashboard and cross-role workspace usability | 🟡 | The design and earlier workspace deliveries have separate evidence. Complete 16.5C on the integrated build, including browser checks and owner usability acceptance. See the [earlier QA register](comprehensive-qa-20261102.md). |
 | 17 | Grade 7 Four-Subject School MVP Pilot | ⏳ | Run the formal school-level MVP pilot only after Sprint 16.4 four-subject integration and Sprint 16.5 design/usability acceptance pass; technical QA may continue earlier. |
@@ -2187,6 +2191,8 @@ The Physics 7 course includes:
 Course-level progress summarizes unit evidence. A future cumulative/final course assessment, if added, remains a separate assessment type.
 
 ## Grade 7 four-subject MVP gate
+
+[Phase 4.5 local evidence](phase-45-review-mastery-20261214.md) — A student can now complete both missing assessment paths in an isolated classroom. The source examples are visible to developers and the scoring rules are provisional. Published course coverage has not changed.
 
 [14 December Phase 4 decision](phase-4-grade-7-20261214.md) — The formal pilot is on hold. All twelve published Algebra and Armenian units have Diagnostic and Practice only. The local assessment review and the presentation preparation plan do not waive any of the following conditions.
 

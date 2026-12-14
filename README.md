@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- phase-45-review-mastery-20261214 -->
+**14 December 2026 UTC — [Phase 4.5, local Grade 7 Review and Mastery](docs/phase-45-review-mastery-20261214.md).** After installing locked dependencies with Node 24, run `npm run build:web` and `node scripts/preview-grade7-mastery.mjs`. The printed loopback URL opens an Armenian course picker for one disposable student. To verify both paths with Playwright Chromium, run `node scripts/check-grade7-pilot.mjs --mastery`. No real account is needed. Published lessons and production settings are unchanged.
+
 <!-- phase-4-grade-7-20261214 -->
 **14 December 2026 UTC — [Phase 4, Grade 7 qualification](docs/phase-4-grade-7-20261214.md).** Run `node scripts/check-grade7-pilot.mjs` with locked dependencies and Playwright Chromium for the focused local checks. See the [pilot decision and next steps](docs/phase-4-grade-7-20261214.md#what-would-change-the-decision) before using results for planning. The formal school pilot, hosted sign-in recovery and deployment remain pending.
 

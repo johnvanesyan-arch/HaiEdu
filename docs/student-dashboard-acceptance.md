@@ -1,5 +1,8 @@
 # Student dashboard acceptance — 27 October 2026
 
+<!-- phase-45-review-mastery-20261214 -->
+**14 December 2026 UTC — [Phase 4.5, local Grade 7 Review and Mastery](phase-45-review-mastery-20261214.md).** The compiled course player now wraps long skill names in expanded assessment rules, including at 320 px with doubled text. Two local browser journeys covered readiness, saved drafts, a failed skill, required Review, a new form and a pass. The exercise used fictional enrollment and local examples. Check scrolling and interpretation of the per-skill rule with learners before acceptance.
+
 <!-- phase-4-grade-7-20261214 -->
 **14 December 2026 UTC — [Phase 4, Grade 7 qualification](phase-4-grade-7-20261214.md).** The Course and Progress skill tables now wrap according to their available width at the chosen font size. Unconfigured Review and Mastery cards no longer direct learners to complete prerequisites. [Algebra checks](phase-4-algebra-20261214.md#learner-interface) verify the distinction before and after a baseline. Test the long Armenian labels with real users before acceptance.
 

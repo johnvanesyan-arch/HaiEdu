@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- phase-45-review-mastery-20261214 -->
+**14 December 2026 UTC — [Phase 4.5, local Grade 7 Review and Mastery](phase-45-review-mastery-20261214.md).** In a disposable classroom, both example courses use the existing v5 assessment contract, ordered whole-form selection and chapter lifecycle. Choices, exact numbers and explicit Armenian spellings go through the existing graders. Review reuses Practice material. A completed required Review permits the next attempt. Optional Review cannot grant another attempt. The preview adds only a loopback transport for student requests. Hosted endpoints, migrations and published policies are unchanged. There was no live API verification.
+
 <!-- phase-4-grade-7-20261214 -->
 **14 December 2026 UTC — [Phase 4, Grade 7 qualification](phase-4-grade-7-20261214.md).** The course page distinguishes unavailable assessments from configured ones with unmet prerequisites. It continues to use the existing mode status, baseline and lifecycle fields. The layout and copy conditions do not change service contracts, eligibility, question delivery, storage or scoring. The local classroom tests use existing application handlers and isolated SQL. No live API verification.
 

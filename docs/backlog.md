@@ -1,5 +1,8 @@
 # Product backlog
 
+<!-- phase-45-review-mastery-20261214 -->
+**14 December 2026 UTC — [Phase 4.5, local Grade 7 Review and Mastery](phase-45-review-mastery-20261214.md).** Algebra Chapter 1 and Armenian Unit 1 now support local Review and three distinct Mastery attempts. Next, prepare the Phase 5 demonstration, repeat the release and recovery checks and address the outstanding teacher dashboard diagnostics. For the school pilot, obtain the exact private lessons, commission separate protected forms, review whole-bank overlap and source fidelity, agree the criteria and observe students and staff. Keep the 154 repository examples out of protected forms.
+
 <!-- phase-4-grade-7-20261214 -->
 **14 December 2026 UTC — [Phase 4, Grade 7 qualification](phase-4-grade-7-20261214.md).** Prepare the two missing assessment plans within the existing Grade 7 scope. Establish independent evidence, scoring and retry rules for one Algebra chapter and one Armenian unit. Reconcile lesson versions and protected recordings with the [subject checklists](phase-4-grade-7-20261214.md#what-would-change-the-decision). Schedule observed learner and teacher tasks. In parallel, Phase 5 can tackle the existing teacher dashboard diagnostics, recovery rehearsal and presentation preparation locally. No change to deferred expansion or activation.
 

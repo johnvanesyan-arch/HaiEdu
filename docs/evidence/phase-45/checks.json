@@ -1,0 +1,317 @@
+{
+  "dateUtc": "2026-12-14",
+  "sourceCommit": "283bc1c91a905fd8a261706f2e40ad7484eabf25",
+  "baseCommit": "d3eae9c3c64384cb228fd90d82695740112ec79f",
+  "browserBuild": "c66bc5baaa5486c1ec47a57c30a7a345de277949b1aa0b326ff67d5125d709c0",
+  "environment": "Node 24, compiled Chromium and in-memory PGlite. Synthetic enrollment and identity, real project student handlers and analytics readers. Test counts overlap.",
+  "formalSchoolPilot": "hold",
+  "ownerUsabilityAcceptance": false,
+  "productionQaDispatched": false,
+  "productionChanged": false,
+  "courses": {
+    "algebra": {
+      "version": 1,
+      "sourceMap": "docs/content/algebra-7-chapter-01-source-map-20261128.json",
+      "sourceFileSha256": "3c176bfa9a91b9488d36109a3f2ace1e554fae12d961a45e12df2ff3849d05f1",
+      "exampleModuleSha256": "d52702be50ea7ca0d76d3734e012d5d93c64a3969fda60c3585931bf0daf0141",
+      "fixtureContractsSha256": "b1d3996a71235dfb58162d94634bb9149fbbc2845cd6f3308d2219ab74db9b25",
+      "required": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S07",
+        "S08"
+      ],
+      "additional": [
+        "S06"
+      ],
+      "examples": 88,
+      "byPurpose": {
+        "application": 35,
+        "core_understanding": 19,
+        "transfer_reasoning": 19,
+        "misconception_diagnosis": 15
+      },
+      "byResponse": {
+        "exact_number": 44,
+        "single_choice": 44
+      },
+      "byMode": {
+        "diagnostic": 14,
+        "practice": 32,
+        "mastery_check": 42
+      },
+      "reviewFromPractice": 14,
+      "masteryForms": [
+        14,
+        14,
+        14
+      ],
+      "proposedCriteria": {
+        "percent": 75,
+        "minimumTotal": 11,
+        "minimumPerRequiredPair": 1
+      },
+      "browserSubmissions": {
+        "diagnostic": 14,
+        "practice": 14,
+        "first": 14,
+        "review": 14,
+        "second": 14
+      },
+      "localOnly": true,
+      "protectedFormsReady": false,
+      "originalMaterialReplayed": false
+    },
+    "armenian": {
+      "version": 1,
+      "sourceMap": "docs/content/armenian-7-unit-01-source-map-20261203.json",
+      "sourceFileSha256": "5426509e1f31afef2c8a52a49e8320fa7420e85c95cf5259287741b265b4300f",
+      "exampleModuleSha256": "5e307511da031ab03b3ceeeab438d1eef74d35a6baef27ac141f6c27523c35d7",
+      "fixtureContractsSha256": "83c68c20ae54ac89c4f14a3f8f5b7908ed2cca40803ecfe83aa453b49d90de00",
+      "required": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06"
+      ],
+      "additional": [],
+      "examples": 66,
+      "byPurpose": {
+        "core_understanding": 11,
+        "application": 32,
+        "misconception_diagnosis": 14,
+        "transfer_reasoning": 9
+      },
+      "byResponse": {
+        "single_choice": 58,
+        "typed_fields": 8
+      },
+      "byMode": {
+        "diagnostic": 6,
+        "practice": 24,
+        "mastery_check": 36
+      },
+      "reviewFromPractice": 12,
+      "masteryForms": [
+        12,
+        12,
+        12
+      ],
+      "proposedCriteria": {
+        "percent": 75,
+        "minimumTotal": 9,
+        "minimumPerRequiredPair": 1
+      },
+      "browserSubmissions": {
+        "diagnostic": 6,
+        "practice": 18,
+        "first": 12,
+        "review": 12,
+        "second": 12
+      },
+      "localOnly": true,
+      "protectedFormsReady": false,
+      "originalMaterialReplayed": false
+    }
+  },
+  "testRuns": {
+    "phase45Node": {
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "phase45CompiledChromium": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "previousGrade7Node": {
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "previousGrade7CompiledChromium": {
+      "tests": 37,
+      "pass": 37,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "relatedSourceBrowser": {
+      "tests": 170,
+      "pass": 170,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "projectNode": {
+      "tests": 2754,
+      "pass": 2754,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "focusedCases": [
+    "Algebra rehearsal follows the eight mapped lessons and keeps additional work optional",
+    "Algebra has distinct local prompts and restricts worked explanations to practice",
+    "Every exact Algebra response matches a separate computation, including fractional roots",
+    "Each Algebra choice has its intended key in author order",
+    "Only one option meets the mathematical condition in power and scale comparisons",
+    "Armenian local examples stay within Unit 1 and keep prerequisite skills distinct",
+    "Distinct Armenian examples use one key each and provide help only on familiar work",
+    "Armenian finite spellings and near misses agree with the local SQL grader",
+    "Armenian frequency examples count only words inside the quoted passage",
+    "Armenian choice keys retain the intended answers after compilation",
+    "algebra compiles independent whole forms, gradeable keys and familiar Review material",
+    "armenian compiles independent whole forms, gradeable keys and familiar Review material",
+    "One learner in two subjects earns readiness, fails each independent criterion, passes at the boundary and receives separate reports",
+    "Three unsuccessful whole forms leave only voluntary Review, even with a perfect baseline",
+    "Practice gives graduated help, a perfect baseline alone does not earn admission, and assessment answers stay deferred",
+    "The disposable preview lists just the two lessons and keeps the server bank out of the browser",
+    "Only local lesson calls starting from an offered selection can reach the student fixture",
+    "algebra · earn readiness, resume a draft, fail one skill, complete required Review and pass a different form",
+    "armenian · earn readiness, resume a draft, fail one skill, complete required Review and pass a different form"
+  ],
+  "viewportChecks": {
+    "states": 13,
+    "widthPxAndTextPercent": [
+      [
+        1280,
+        100
+      ],
+      [
+        1280,
+        200
+      ],
+      [
+        390,
+        100
+      ],
+      [
+        320,
+        200
+      ]
+    ],
+    "total": 52
+  },
+  "browserDependencies": {
+    ".github/workflows/mobile-browser-qa.yml": {
+      "imports": [
+        "web/course-workspace.css"
+      ],
+      "trigger": [
+        "web/course-workspace.css",
+        "web-build/current.json"
+      ]
+    },
+    ".github/workflows/teacher-feedback-acceptance.yml": {
+      "imports": [
+        "web/course-workspace.css"
+      ],
+      "trigger": [
+        "web/course-workspace.css",
+        "web-build/current.json"
+      ]
+    },
+    ".github/workflows/resource-assignments-acceptance.yml": {
+      "imports": [],
+      "trigger": [
+        "web/course-workspace.css",
+        "web-build/current.json"
+      ]
+    },
+    ".github/workflows/english-unit3-pilot-read-acceptance.yml": {
+      "imports": [
+        "web/course-workspace.css"
+      ],
+      "trigger": [
+        "web/course-workspace.css",
+        "web-build/current.json"
+      ]
+    },
+    ".github/workflows/english-unit2-pilot-read-acceptance.yml": {
+      "imports": [
+        "web/course-workspace.css"
+      ],
+      "trigger": [
+        "web/course-workspace.css",
+        "web-build/current.json"
+      ]
+    },
+    ".github/workflows/english-unit1-pilot-read-acceptance.yml": {
+      "imports": [
+        "web/course-workspace.css"
+      ],
+      "trigger": [
+        "web/course-workspace.css",
+        "web-build/current.json"
+      ]
+    },
+    ".github/workflows/chapter-vi-pilot-read-acceptance.yml": {
+      "imports": [
+        "web/course-workspace.css"
+      ],
+      "trigger": [
+        "web/course-workspace.css",
+        "web-build/current.json"
+      ]
+    },
+    ".github/workflows/chapter-v-pilot-read-acceptance.yml": {
+      "imports": [
+        "web/course-workspace.css"
+      ],
+      "trigger": [
+        "web/course-workspace.css",
+        "web-build/current.json"
+      ]
+    },
+    ".github/workflows/chapter-iv-pilot-read-acceptance.yml": {
+      "imports": [
+        "web/course-workspace.css"
+      ],
+      "trigger": [
+        "web/course-workspace.css",
+        "web-build/current.json"
+      ]
+    },
+    ".github/workflows/chapter-iii-pilot-read-acceptance.yml": {
+      "imports": [
+        "web/course-workspace.css"
+      ],
+      "trigger": [
+        "web/course-workspace.css",
+        "web-build/current.json"
+      ]
+    },
+    ".github/workflows/sprint-14-actions-qa.yml": {
+      "imports": [],
+      "trigger": [
+        "web-build/current.json"
+      ]
+    },
+    ".github/workflows/sprint-14d-analytics-qa.yml": {
+      "imports": [],
+      "trigger": [
+        "web-build/current.json"
+      ]
+    }
+  }
+}
