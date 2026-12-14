@@ -7,8 +7,10 @@ import {chromium,expect} from '@playwright/test';
 import {serveWeb} from '../fixtures/built-web-server.mjs';
 import {installStudentHomeFixture} from '../fixtures/student-home-fixture.mjs';
 import {installTeacherPerformanceFixture} from '../fixtures/teacher-performance-browser.mjs';
-import {yearBrowserBackend,serviceRpc} from '../fixtures/year-browser-backend.mjs';
+import {yearBrowserBackend,serviceRpc,seedYearDiagnostic} from '../fixtures/year-browser-backend.mjs';
 import {installYearBackend,yearEdge,endpoint} from '../fixtures/year-edge.mjs';
+import {runYearRecovery} from '../../supabase/releases/sprint-18-5/year-recovery.mjs';
+import {simulatedProvider} from '../fixtures/year-provider-recovery.mjs';
 import {runYearWorker} from '../../supabase/releases/sprint-18-5/year-worker.mjs';
 import {id} from '../fixtures/year-lifecycle-db.mjs';
 
@@ -62,14 +64,14 @@ async function rolePage(t,actor,path,{enabled=true,conflict=true,override,school
   const backend=school??await yearBrowserBackend({conflict});
   const context=await browser.newContext({viewport:{width:1280,height:1000},reducedMotion:'reduce',serviceWorkers:'block'});
   const page=await context.newPage();
-  const calls=[],errors=[],init={schoolId:id(1),actorId:id(actor),enabled,integrated:Boolean(school)};
+  const calls=[],errors=[],init={schoolId:id(actor===12?2:1),actorId:id(actor),enabled,integrated:Boolean(school)};
   if(school){
     const api=yearEdge(backend.db,actor);
     await page.exposeFunction('yearGateway',async(name,body)=>{
       calls.push({name,body});
       const result=await api.post(name,body);
       if(result.status!==200)errors.push([name,result.status,result.body.error]);
-      return result;
+      return override?override(body,result):result;
     });
   }
   t.after(async()=>{
@@ -89,7 +91,7 @@ async function rolePage(t,actor,path,{enabled=true,conflict=true,override,school
     const response=await backend.command(actor,body);
     return override?override(body,response):response;
   });
-  const startup=actor===11?'('+installAdmin.toString()+')(args);':actor<=15
+  const startup=actor<=12?'('+installAdmin.toString()+')(args);':actor<=15
     ?'('+installTeacherPerformanceFixture.toString()+')({archives:0});'
     :'window.__haieduSupabaseClient=window.__client=('+installStudentHomeFixture.toString()+')({actorId:args.actorId,empty:true});';
   await page.addInitScript('(()=>{const args='+JSON.stringify(init)+';'+startup+'('+connect.toString()+')(args);})();');
@@ -106,7 +108,7 @@ async function layout(page,label){
     await page.evaluate(px=>document.documentElement.style.fontSize=px+'px',font);
     await page.evaluate(()=>document.fonts.ready);
     const failures=await root.evaluate(el=>[el,...el.querySelectorAll('label,button,.year-row,.year-header,.year-content,.year-panel,.year-grid')]
-      .filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.className,n.scrollWidth,n.clientWidth]));
+      .filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.tagName,n.className,n.dataset.testid,n.scrollWidth,n.clientWidth]));
     assert.deepEqual(failures,[],label+' '+width+'px '+font);
     if(process.env.YEAR_SCREENSHOTS){
       await mkdir(process.env.YEAR_SCREENSHOTS,{recursive:true});
@@ -316,4 +318,199 @@ test('dashboard discovery connects two schools, teacher creation, enrollment and
     assert.ok(commands.length>0);
     assert.ok(commands.every(c=>c.body.schoolId===id(role===other?2:1)));
   }
+});
+
+const ctl=(role,name)=>role.root.getByTestId('year-'+name);
+const roleSchool=async t=>{
+  const school=await yearBrowserBackend();
+  t.after(()=>school.close());
+  await installYearBackend(school.db);
+  return school;
+};
+const confirmAction=async(role,name)=>{
+  await expect(ctl(role,name)).toBeDisabled();
+  await ctl(role,name+'-check').check();
+  await ctl(role,name).click();
+};
+const pickMember=async(role,membership)=>{
+  await ctl(role,'member').selectOption(membership);
+  await expect(role.root).toContainText(membership);
+};
+
+test('two administrators review a transfer, then a departure preserves only the learner’s personal results',async t=>{
+  const school=await roleSchool(t);
+  const origin=await rolePage(t,11,'/school-admin.html#yearPanel',{school});
+  const destination=await rolePage(t,12,'/school-admin.html#yearPanel',{school});
+  await ctl(origin,'transfers').click();
+  await pickMember(origin,id(27));
+  await ctl(origin,'departure-kind').selectOption('transfer');
+  await ctl(origin,'destination').fill('TWO');
+  await ctl(origin,'departure-preview').click();
+  await expect(ctl(origin,'departure-confirm')).toBeVisible();
+  await layout(origin.page,'transfer-offer');
+  await ctl(origin,'destination').fill('THREE');
+  await expect(ctl(origin,'departure-confirm')).toHaveCount(0);
+  await ctl(origin,'destination').fill('TWO');
+  await ctl(origin,'departure-preview').click();
+  await confirmAction(origin,'departure-confirm');
+  await expect(ctl(origin,'transfer-stop')).toBeVisible();
+  await ctl(destination,'transfers').click();
+  await expect(ctl(destination,'receive-group')).toBeVisible();
+  await expect(destination.root).not.toContainText('Դավիթ');
+  await ctl(destination,'receive-group').selectOption(id(65));
+  await ctl(destination,'receive-preview').click();
+  await expect(ctl(destination,'receive-confirm')).toBeVisible();
+  await layout(destination.page,'transfer-inbox');
+  await confirmAction(destination,'receive-confirm');
+  await expect(destination.root).toContainText('Աշակերտն ընդունվել է');
+  const newMember=await ctl(destination,'member').locator('option').filter({hasText:'Դավիթ'}).getAttribute('value');
+  assert.ok(newMember&&newMember!==id(27));
+  const student=await rolePage(t,17,'/index.html',{school});
+  await expect(student.root).toContainText('«Լույս» դպրոց');
+  await expect(student.root).toContainText('Դպրոցը դեռ չի հաստատել');
+  await pickMember(destination,newMember);
+  await ctl(destination,'placement-subject').selectOption(id(51));
+  await ctl(destination,'subject-approve').click();
+  await expect(destination.root).toContainText('Առարկան հաստատվել է');
+  await expect(ctl(destination,'placement-subject')).toHaveCount(0);
+  await expect(ctl(destination,'member')).toBeEnabled();
+  await student.page.reload();
+  await expect(student.root).toContainText('Ուսուցիչը դեռ չի ստեղծել դասարանը');
+  await pickMember(destination,newMember);
+  await ctl(destination,'departure-kind').selectOption('leave');
+  await ctl(destination,'departure-preview').click();
+  await confirmAction(destination,'departure-confirm');
+  await expect(destination.root).toContainText('Անդամակցությունը դադարեցվել է');
+  await expect(ctl(destination,'member')).toBeEnabled();
+  await expect(ctl(destination,'member').locator('option[value="'+newMember+'"]')).toHaveCount(0);
+  await student.page.reload();
+  await expect(ctl(student,'result-year')).toHaveCount(2);
+  await expect(ctl(student,'current')).toHaveCount(0);
+  await expect(ctl(student,'member')).toHaveCount(0);
+  await expect(ctl(student,'placement')).toHaveCount(0);
+  await ctl(student,'result-year').filter({hasText:'Արև'}).click();
+  await expect(student.root).toContainText('հաստատված արդյունքներ դեռ չկան');
+  await expect(student.root).not.toContainText('«Լույս» դպրոց');
+  assert.equal(origin.calls.filter(c=>c.body.action==='confirmDeparture').length,1);
+  assert.equal(destination.calls.filter(c=>c.body.action==='acceptTransfer').length,1);
+});
+
+test('an active teacher needs handover before offboarding, and a withdrawn claimant loses access',async t=>{
+  const school=await roleSchool(t);
+  const admin=await rolePage(t,11,'/school-admin.html#yearPanel',{school});
+  await ctl(admin,'transfers').click();
+  await pickMember(admin,id(23));
+  await ctl(admin,'departure-kind').selectOption('leave');
+  await ctl(admin,'departure-preview').click();
+  await expect(admin.root).toContainText('կազմակերպեք ուսուցչի փոխարինումը');
+  await expect(ctl(admin,'departure-confirm')).toHaveCount(0);
+  await pickMember(admin,id(24));
+  await ctl(admin,'departure-kind').selectOption('leave');
+  await ctl(admin,'departure-preview').click();
+  await confirmAction(admin,'departure-confirm');
+  await expect(admin.root).toContainText('Անդամակցությունը դադարեցվել է');
+  await expect(ctl(admin,'member')).toBeEnabled();
+  await expect(ctl(admin,'member').locator('option[value="'+id(24)+'"]')).toHaveCount(0);
+  await expect(admin.root).toContainText('Անդամակցությունը դադարեցվել է');
+  const old=await yearEdge(school.db,14).post(endpoint,{schoolId:id(1),action:'workspace'});
+  assert.equal(old.status,403);
+  const claims=await yearEdge(school.db,11).post(endpoint,{schoolId:id(1),action:'claims',status:'open',after:null});
+  assert.deepEqual(claims.body.data,[]);
+});
+
+test('assisted recovery shows only the case status, and completion stays with the learner',async t=>{
+  const school=await roleSchool(t);
+  const admin=await rolePage(t,11,'/school-admin.html#yearPanel',{school});
+  await ctl(admin,'recovery').click();
+  await expect(ctl(admin,'member').locator('option')).toHaveCount(3);
+  await pickMember(admin,id(26));
+  await expect(ctl(admin,'recovery-open')).toBeVisible();
+  await layout(admin.page,'recovery');
+  await confirmAction(admin,'recovery-open');
+  await expect(admin.root).toContainText('Հայտը գրանցվել է');
+  await expect(admin.root.locator('input[type=password],input[type=email],a')).toHaveCount(0);
+  const rpc=serviceRpc(school.db);
+  const fixture=simulatedProvider({student:id(16),school:id(1),
+    expireSessions:()=>school.db.query('update auth.sessions set not_after=clock_timestamp() where user_id=$1',[id(16)]),
+    remainingSessions:async()=>Number((await school.db.query('select count(*) n from auth.sessions where user_id=$1 and not_after is null',[id(16)])).rows[0].n)});
+  await runYearRecovery(rpc,fixture.provider);
+  await ctl(admin,'recovery-refresh').click();
+  await expect(admin.root).toContainText('Աշակերտը կարող է մեկ անգամ');
+  assert.equal(await fixture.studentInbox[0].complete(),true);
+  await school.db.exec('update private.recovery_cases_185 set next_attempt_at=clock_timestamp()');
+  await runYearRecovery(rpc,fixture.provider);
+  await ctl(admin,'recovery-refresh').click();
+  await expect(admin.root).toContainText('Ծանուցումն ուղարկվել է');
+  await pickMember(admin,id(27));
+  await confirmAction(admin,'recovery-open');
+  await confirmAction(admin,'recovery-stop');
+  await expect(admin.root).toContainText('հնարավոր է արդյոք չեղարկել');
+  assert.equal(admin.calls.filter(c=>c.body.action==='openRecovery').length,2);
+  assert.ok(admin.calls.every(c=>!Object.keys(c.body).some(k=>/password|email|contact|code/i.test(k))));
+});
+
+test('each role selects year-specific results with exact evidence and no rollover rights from history',async t=>{
+  const school=await roleSchool(t);
+  await seedYearDiagnostic(school.db);
+  for(const [n,path] of [[16,'/index.html'],[13,'/teacher.html'],[11,'/school-admin.html#yearPanel']]){
+    const view=await rolePage(t,n,path,{school});
+    await ctl(view,'analytics').click();
+    await expect(ctl(view,'result-year')).toHaveCount(2);
+    await ctl(view,'result-year').first().click();
+    await expect(ctl(view,'result-row')).toContainText('Առաջին բաժին');
+    await expect(ctl(view,'result-row').locator('strong')).toHaveText(['1','1','0']);
+    await expect(ctl(view,'create-class')).toHaveCount(0);
+    await expect(ctl(view,'activate')).toHaveCount(0);
+    if(n===16)await layout(view.page,'results');
+    await ctl(view,'result-years').click();
+    await ctl(view,'result-year').last().click();
+    await expect(view.root).toContainText('հաստատված արդյունքներ դեռ չկան');
+    await expect(ctl(view,'result-row')).toHaveCount(0);
+    await ctl(view,'tools-back').click();
+    await expect(ctl(view,'analytics')).toBeVisible();
+  }
+});
+
+test('leaving a pending case ignores its reply and retrying a lost transfer receipt sends the same decision once',async t=>{
+  const school=await roleSchool(t);
+  const pending=Promise.withResolvers();
+  const started=Promise.withResolvers();
+  t.after(()=>pending.resolve());
+  let lost=false;
+  const admin=await rolePage(t,11,'/school-admin.html#yearPanel',{school,override:async(body,result)=>{
+    if(body.action==='recoveryStatus'){
+      started.resolve();
+      await pending.promise;
+    }
+    if(body.action==='confirmDeparture'&&!lost){
+      lost=true;
+      return {status:503,body:{error:'year_service_unavailable'}};
+    }
+    return result;
+  }});
+  await ctl(admin,'recovery').click();
+  await pickMember(admin,id(27));
+  await Promise.race([started.promise, admin.page.waitForTimeout(5000).then(()=>{throw Error('status request missing')})]);
+  await ctl(admin,'tools-back').click();
+  await ctl(admin,'transfers').click();
+  await pickMember(admin,id(27));
+  pending.resolve();
+  await ctl(admin,'departure-kind').selectOption('transfer');
+  await ctl(admin,'destination').fill('TWO');
+  await ctl(admin,'departure-preview').click();
+  await ctl(admin,'departure-confirm-check').check();
+  await ctl(admin,'departure-confirm').evaluate(button=>{button.click();button.click()});
+  await expect(ctl(admin,'operation-retry')).toBeVisible();
+  const decisions=()=>admin.calls.filter(c=>c.body.action==='confirmDeparture').map(c=>c.body);
+  assert.equal(decisions().length,1);
+  await ctl(admin,'operation-retry').click();
+  await expect(ctl(admin,'transfer-stop')).toHaveCount(1);
+  assert.equal(decisions().length,2);
+  assert.deepEqual(decisions()[0],decisions()[1]);
+  await expect(ctl(admin,'recovery-open')).toHaveCount(0);
+  await confirmAction(admin,'transfer-stop');
+  await expect(admin.root).toContainText('Հայտը չեղարկվել է');
+  await expect(ctl(admin,'member')).toBeEnabled();
+  await expect(ctl(admin,'transfer-stop')).toHaveCount(0);
+  await pickMember(admin,id(27));
 });

@@ -1,5 +1,8 @@
 # Product backlog
 
+<!-- sprint-18-5-continuity-closeout-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 transfer, departure, history and recovery checks, local only](sprint-18-5-continuity-closeout-20261214.md).** Two-school student transfers, student and teacher departures, scoped year results and school-assisted recovery cases are implemented locally. Remaining release work includes owner and language review, real provider delivery and session verification, school-specific migration reviews, hosted scheduler and restore checks and signed-in acceptance. A standalone return after final withdrawal is outside the transfer flow.
+
 <!-- sprint-18-5-backend-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 backend and recovery, local only](sprint-18-5-backend-20261214.md).** The local service, enrollment worker, roster migration and restore drills passed. Next, exercise inter-school transfers and offboarding across all history, analytics and write paths. Design the school-assisted recovery process and reconcile failures across provider and database operations. Real school review, usability acceptance and hosted work are still pending.
 

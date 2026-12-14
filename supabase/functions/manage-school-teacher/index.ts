@@ -1,3 +1,4 @@
+import { schoolYearAccess } from "../_shared/year-access.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
@@ -8,7 +9,7 @@ const cors = {
 };
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
-  status, headers: { ...cors, "Content-Type": "application/json" },
+  status, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
 });
 
 Deno.serve(async (req) => {
@@ -49,6 +50,12 @@ Deno.serve(async (req) => {
       if (!["withdrawn", "transfer", "year_end", "role_change", "administrative"].includes(String(reason))
         || (body.action === "offboard" && (typeof body.revision !== "string" || !/^[0-9a-f]{32}$/.test(body.revision)))) {
         return json({ error: "invalid_offboarding_request" }, 400);
+      }
+      if (Deno.env.get("HAIEDU_SCHOOL_YEAR_MODE") === "v1") {
+        const access = await schoolYearAccess(admin, token, actor, body.schoolId);
+        if (!access) return json({ error: "teacher_offboarding_unavailable" }, 503);
+        if ("yearAccess" in access) return body.action === "preview_offboard"
+          ? json(access) : json({ error: "year_controlled_change_required" }, 409);
       }
       const { data, error } = await admin.rpc("service_offboard_school_teacher_14b", {
         p_actor: actor, p_school: body.schoolId, p_membership: body.membershipId,

@@ -8909,6 +8909,456 @@
       ],
       "legacyIdentities": []
     },
+    "web/year-continuity.mjs": {
+      "references": [
+        {
+          "key": "continuity.accept",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.accepted",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.approve",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.assignments",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.blocked",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.cancelled",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.cancelling",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.case",
+          "parameters": [
+            "id"
+          ],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.changed",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "continuity.check",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "continuity.choose",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.code",
+          "parameters": [
+            "code"
+          ],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.completed",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.current",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.departed",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.destination",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.empty",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.endHint",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.enrollments",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.finished",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.grants",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.group",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.history",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.incoming",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.invalidCode",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.invites",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.issued",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.leave",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 3
+        },
+        {
+          "key": "continuity.loading",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "continuity.mastered",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.member",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.next",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.noYear",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.none",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.notified",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.notifying",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.offered",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.open",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.outgoing",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.pending",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.placements",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.preview",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "continuity.previous",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.private",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.receiveHint",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.recoverHint",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.reference",
+          "parameters": [
+            "id"
+          ],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.retry",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.review",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.school",
+          "parameters": [
+            "code"
+          ],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.scope",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.securing",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.selectAction",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.send",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.sessions",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.stop",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "continuity.stopCheck",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "continuity.stopped",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.student",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.subject",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.subjectDone",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.teacher",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.transfer",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.transferHint",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.unavailable",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.unfinished",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.until",
+          "parameters": [
+            "time"
+          ],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.update",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 3
+        },
+        {
+          "key": "continuity.verified",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.version",
+          "parameters": [
+            "number"
+          ],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.wait",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.years",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 2
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
     "web/year-workspace.mjs": {
       "references": [
         {
@@ -9062,6 +9512,12 @@
           "count": 2
         },
         {
+          "key": "schoolYear.manage",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "schoolYear.mine",
           "parameters": [],
           "catalogue": "web/year-workspace-copy.hy.mjs",
@@ -9159,6 +9615,18 @@
           "count": 1
         },
         {
+          "key": "schoolYear.recovery",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.results",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "schoolYear.review",
           "parameters": [],
           "catalogue": "web/year-workspace-copy.hy.mjs",
@@ -9196,6 +9664,12 @@
         },
         {
           "key": "schoolYear.teacher",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.transfers",
           "parameters": [],
           "catalogue": "web/year-workspace-copy.hy.mjs",
           "count": 1

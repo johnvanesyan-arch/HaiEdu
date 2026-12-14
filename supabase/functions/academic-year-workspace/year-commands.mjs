@@ -22,11 +22,29 @@ const placements = choices => Array.isArray(choices) && choices.every(c => plain
   && uniqueIds(choices.map(c => c.placementId));
 
 const admin = ['school_admin'];
+const destination = v => v === null || typeof v === 'string' && /^[A-Z0-9][A-Z0-9-]{2,31}$/.test(v);
+const departure = {membershipId:['membership',uuid],destination:['destination',destination]};
+const transfer = {caseId:['case',uuid],groupId:['group',uuid]};
+const confirmed = {revision:['revision',revision],requestId:['request',uuid]};
+const learner = {studentId:['student',uuid]};
 // Every argument is explicit, including nullable cursors. An omitted decision
 // or an unrecognized property cannot change the action or grant extra subjects.
 const routes = {
   workspace: [['school_admin','teacher','student'],'year_workspace',{}],
   context: [['school_admin','teacher','student'],'year_context',{historyYearId:['history_year',nullableId]}],
+  // The only cross-school selector is discovery of the caller's own years.
+  analytics: [['school_admin','teacher','student'],'year_analytics',{
+    yearId:['year',nullableId],offset:['offset',v => Number.isInteger(v) && v>=0 && v<=100000]}],
+  transitionDirectory: [admin,'transition_directory',{}],
+  previewDeparture: [admin,'preview_departure',departure],
+  confirmDeparture: [admin,'confirm_departure',{...departure,...confirmed}],
+  previewTransfer: [admin,'preview_transfer',transfer],
+  acceptTransfer: [admin,'accept_transfer',{...transfer,...confirmed}],
+  cancelTransfer: [admin,'cancel_transfer',{caseId:['case',uuid],requestId:['request',uuid]}],
+  recoveryStatus: [admin,'recovery_status',learner],
+  openRecovery: [admin,'open_recovery',{...learner,requestId:['request',uuid],
+    verificationConfirmed:['verified',v => v===true]}],
+  cancelRecovery: [admin,'cancel_recovery',{...learner,caseId:['case',uuid]}],
   setupYear: [admin,'setup_year',{label:['label',text(4,32)],startsOn:['starts',date],endsOn:['ends',date]}],
   setupClass: [admin,'setup_school_class',{yearId:['target',uuid],gradeId:['grade',uuid],
     designation:['designation',oneOf('A','B','C','D','E')],sourceClassId:['source_class',nullableId]}],
@@ -52,6 +70,7 @@ const invalid = () => ({status:400,error:'invalid_year_request'});
 const denied = () => ({status:403,error:'year_unavailable'});
 const unavailable = () => ({status:503,error:'year_service_unavailable'});
 const conflict = new Set(['preview_stale','confirmation_conflict','batch_replay_conflict','plan_not_ready',
+  'transition_changed','transition_blocked','transition_conflict','recovery_pending','recovery_conflict',
   'placement_roster_empty','unfinished_work_unresolved','staging_mismatch','setup_already_confirmed',
   'year_setup_conflict','continuation_conflict','year_read_only','teaching_claim_changed',
   'classroom_reconciliation_required','classroom_roster_reconciliation_required','enrollment_handover_review_required']);
@@ -59,7 +78,8 @@ const conflict = new Set(['preview_stale','confirmation_conflict','batch_replay_
 export async function yearCommand(identity,body,rpc) {
   if (!identity || !uuid(identity.actorId) || !uuid(identity.sessionId)) return denied();
   if (!plain(body) || typeof body.action !== 'string' || !Object.hasOwn(routes,body.action)
-      || !uuid(body.schoolId)) return invalid();
+      || !(uuid(body.schoolId) || (body.action==='analytics' && identity.role==='student'
+        && body.schoolId===null && body.yearId===null))) return invalid();
   const [roles,operation,fields] = routes[body.action];
   if (!roles.includes(identity.role)) return denied();
   if (Object.keys(body).some(k => !['action','schoolId'].includes(k) && !Object.hasOwn(fields,k))) return invalid();
@@ -74,7 +94,7 @@ export async function yearCommand(identity,body,rpc) {
     if (error.code === '42501' || /_unavailable$|_denied$/.test(error.message)) return denied();
     if (conflict.has(error.message)) return {status:409,error:error.message};
     if (['22007','22P02','23514'].includes(error.code) ||
-        ['invalid_choices','year_setup_invalid','placement_invalid','classroom_selector_invalid','teaching_claim_decision_invalid'].includes(error.message))
+        ['transition_invalid','analytics_invalid','invalid_choices','year_setup_invalid','placement_invalid','classroom_selector_invalid','teaching_claim_decision_invalid'].includes(error.message))
       return invalid();
     return unavailable();
   } catch {

@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- sprint-18-5-continuity-closeout-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 transfer, departure, history and recovery checks, local only](docs/sprint-18-5-continuity-closeout-20261214.md).** Administrators can review transfers at both schools, end student and teacher memberships and manage verified recovery cases. All three roles can open year-specific reports. Run `node scripts/preview-school-year.mjs` with dependencies installed for a disposable two-school demonstration. The identities and recovery provider are simulated. School enablement and hosted access remain deferred.
+
 <!-- sprint-18-5-backend-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 backend and recovery, local only](docs/sprint-18-5-backend-20261214.md).** The three Armenian role screens now use the school-year service. Local tests covered existing classes, automatic enrollment, a change of teacher and restoration into a fresh PostgreSQL cluster. The feature stays off for live schools.
 

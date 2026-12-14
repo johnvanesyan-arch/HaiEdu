@@ -224,7 +224,7 @@ function clearStudentYear(){
 }
 async function showStudentYear(access){
   clearStudentYear();
-  if(view!=='home'||!access?.actorId||!access.schoolId)return;
+  if(view!=='home'||!access?.actorId||(!access.schoolId&&access.historyOnly!==true))return;
   yearAccess=access;
   if(actorId!==access.actorId)return;
   const version=studentYearVersion;
@@ -258,7 +258,7 @@ function updateAccess(detail = {}) {
   }
   if (!courses.length) {
     selected = null; requestedCourse = '';
-    if(controlled){root.replaceChildren();return;}
+    if(controlled&&!detail.yearAccess.historyOnly){root.replaceChildren();return;}
     root.innerHTML = state(uiText('home.emptyCoursesTitle'), uiText('home.emptyCoursesBody')) + `<a class="button-link" href="./join.html">${esc(uiText('home.joinClass'))}</a>`+globalHistorySlot();void mountGlobalHistory();
     return;
   }

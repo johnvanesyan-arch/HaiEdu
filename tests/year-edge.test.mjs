@@ -121,3 +121,50 @@ test('admin approval, teacher creation, automatic fulfillment and student access
   assert.equal(await state(),'enrolled');
   assert.equal((await db.query('select count(*)::int n from institutional_class_enrollments')).rows[0].n,1);
 });
+
+test('school changes and assisted recovery stay behind the approved roles and explicit command shapes',async()=>{
+  const admin=yearEdge(db,11),learner=yearEdge(db,16),staff=yearEdge(db,13);
+  const schoolId=id(1), studentId=id(17),membershipId=id(27);
+  const open={schoolId,action:'openRecovery',studentId,requestId:id(920),verificationConfirmed:true};
+  const offer={schoolId,action:'previewDeparture',membershipId,destination:'TWO'};
+  const report={schoolId:null,action:'analytics',yearId:null,offset:0};
+  const request=async(client,body,expected)=>{
+    const result=await client.post(endpoint,body);
+    assert.equal(result.status,expected,body.action+' '+result.body.error);
+    return result.body.data;
+  };
+  for(const patch of [{verificationConfirmed:false},{email:'unused'},{provider:'external'},{caseId:id(501)},
+    {action:'reportRecovery'},{action:'leaseRecovery'},{action:'recoveryEligible'}])
+    await request(admin,{...open,...patch},400);
+  for(const dest of ['one','ABC ',true,null+1,[],{},'---',''])await request(admin,{...offer,destination:dest},400);
+  for(const client of [staff,learner]){
+    for(const body of [open,offer,{action:'transitionDirectory',schoolId}])await request(client,body,403);
+  }
+  await request(yearEdge(db,11,{aal:'aal1'}),open,403);
+  await request(admin,{...open,studentId:id(18)},403);
+  await request(admin,{...open,studentId:id(19)},403);
+  await request(admin,report,400);
+  for(const patch of [{offset:1.5},{offset:-1},{offset:100001},{studentId},{yearId:id(30)}])
+    await request(learner,{...report,...patch},400);
+  assert.equal((await request(learner,report,200)).role,'student');
+  const directory=await request(admin,{schoolId,action:'transitionDirectory'},200);
+  assert.equal(directory.members.find(m=>m.studentId===id(18)).recoveryEligible,false);
+  assert.ok(!directory.members.some(m=>m.studentId===id(19)));
+  const pending=await request(admin,open,200);
+  assert.deepEqual(Object.keys(pending).sort(),['caseId','expiresAt','notice','status']);
+  assert.deepEqual(await request(admin,open,200),pending);
+  assert.equal((await request(admin,{schoolId,action:'cancelRecovery',studentId,caseId:pending.caseId},200)).status,'cancelling');
+  assert.equal((await request(admin,offer,200)).destination,'TWO');
+});
+
+test('a managed roster redirects the former offboard action before it can change an assignment',async()=>{
+  const schoolId=id(1), actor=yearEdge(db,11);
+  const body={schoolId,membershipId:id(23),reason:'administrative'};
+  const preview=await actor.post('manage-school-teacher',{...body,action:'preview_offboard'});
+  assert.deepEqual(preview,{status:200,body:{yearAccess:{actorId:id(11),schoolId}}});
+  const old=await actor.post('manage-school-teacher',{...body,action:'offboard',revision:'a'.repeat(32)});
+  assert.equal(old.status,409);
+  assert.ok(!actor.calls.includes('service_offboard_school_teacher_14b'));
+  const active=await actor.post(endpoint,{...workspace,action:'previewDeparture',membershipId:id(23),destination:null});
+  assert.equal(active.body.data.blocked,true);
+});

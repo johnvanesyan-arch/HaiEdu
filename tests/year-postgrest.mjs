@@ -31,6 +31,8 @@ const schema=[
        now()-interval '1 day',current_date+265,'${id(12)}');`,
   candidate('02-progression'),candidate('02-setup'),classroomSQL,candidate('04-enrollment'),
   candidate('05-year-context'),candidate('06-workspace'),candidate('07-backend'),candidate('08-legacy-mapping'),candidate('09-worker'),
+  candidate('10-transitions'),readFileSync('tests/fixtures/year-analytics-columns.sql','utf8'),
+  candidate('11-history'),candidate('12-recovery'),candidate('13-claim-closure'),
 ].join('\n');
 // Auth verification alone is synthetic. The handler, session checks,
 // actor budget, profile query and command use their actual implementations.
@@ -79,6 +81,9 @@ await withYearPostgrest(schema,async({clients,sql})=>{
     for(const [name,args] of [
       ['service_year_access_185',access(11,1)],
       ['service_year_workspace_185',access(11,1)],
+      ['service_transition_directory_185',access(11,1)],
+      ['service_year_analytics_185',{...access(11,1),p_year:id(31),p_offset:0}],
+      ['service_recovery_status_185',{...access(11,1),p_student:id(16)}],
       ['service_reserve_session_rate_budgets',budget(11)],
       ['service_run_year_enrollment_185',{p_limit:50}],
       ['service_year_mapping_185',{...access(12,2),p_year:id(33),p_action:'preview',p_request:id(800),p_body:{}}],
@@ -222,12 +227,65 @@ await withYearPostgrest(schema,async({clients,sql})=>{
   assert.equal(actions.size,15);
   // Verify a command is rejected before posting when the independently
   // committed application budget is consumed. Use a fresh synthetic actor.
-  sql("update private.actor_rate_policies set capacity=1,token_interval_us=3600000000 where policy_key='app'");
+  sql("update private.actor_rate_policies set capacity=1,token_interval_us=15000000 where policy_key='app'");
   assert.equal((await rpc('service_reserve_session_rate_budgets',budget(12))).data.allowed,true);
   const blocked=await invoke(12,{action:'workspace',schoolId:id(2)});
   assert.equal(blocked.status,429);
   assert.equal(blocked.body.error,'rate_limit_exceeded');
   assert.ok(Number(blocked.wait)>0);
-  console.log('PASS all 15 Edge commands and mandatory admission despite other routes being off');
+  console.log('PASS mandatory admission despite other routes being off');
+  sql("update private.actor_rate_policies set capacity=60,token_interval_us=500000 where policy_key='app'");
+  // The destination receives only a reference. Its administrator must choose
+  // a valid group before the original enrollment can be retired.
+  const destination=id(2);
+  const atTwo=(action,fields={},status=200)=>request(12,action,{schoolId:destination,...fields},status);
+  const leave={membershipId:id(26),destination:'TWO'};
+  const offer=async key=>{
+    const check=await request(11,'previewDeparture',leave);
+    assert.equal(check.blocked,false);
+    const decision={...leave,revision:check.revision,requestId:id(key)};
+    const result=await request(11,'confirmDeparture',decision);
+    assert.equal(result.status,'offered');
+    assert.deepEqual(await request(11,'confirmDeparture',decision),result);
+    return result.caseId;
+  };
+  const refused=await offer(907);
+  const reject={caseId:refused,requestId:id(908)};
+  assert.equal((await atTwo('cancelTransfer',reject)).status,'cancelled');
+  assert.equal((await context(16)).summary.subjects[0].state,'enrolled');
+  const second=await offer(909);
+  const inbox=await atTwo('transitionDirectory');
+  assert.ok(inbox.incoming.some(x=>x.caseId===second));
+  assert.ok(!JSON.stringify(inbox.incoming).includes(id(16)));
+  const choice={caseId:second,groupId:id(65)};
+  const check=await atTwo('previewTransfer',choice);
+  const accept={...choice,revision:check.revision,requestId:id(910)};
+  assert.equal((await atTwo('acceptTransfer',accept)).status,'accepted');
+  assert.equal((await atTwo('acceptTransfer',accept)).status,'accepted');
+  await request(16,'workspace',{},403);
+  const moved=await request(16,'workspace',{schoolId:destination});
+  assert.equal(moved.context.summary.grade,7);
+  assert.deepEqual(moved.context.summary.subjects,[]);
+  const report={yearId:id(31),offset:0};
+  assert.equal((await request(16,'analytics',report)).scope,'history');
+  await atTwo('analytics',report,403);
+  await request(11,'analytics',{...report,schoolId:destination,yearId:id(33)},403);
+  const person={studentId:id(16)};
+  await request(11,'recoveryStatus',person,403);
+  assert.equal((await atTwo('recoveryStatus',person)).status,'none');
+  const open={...person,verificationConfirmed:true,requestId:id(911)};
+  const recovery=await atTwo('openRecovery',open);
+  assert.equal(recovery.status,'pending');
+  assert.equal((await atTwo('openRecovery',open)).caseId,recovery.caseId);
+  const cancelled=await atTwo('cancelRecovery',{...person,caseId:recovery.caseId});
+  assert.ok(['cancelled','cancelling'].includes(cancelled.status));
+  console.log('PASS two-school decision, original learner history, recipient-only recovery and replay');
+  const teacherExit={membershipId:id(23),destination:null};
+  const handover=await request(11,'previewDeparture',teacherExit);
+  assert.equal(handover.assignments,0);
+  assert.equal((await request(11,'confirmDeparture',{...teacherExit,revision:handover.revision,requestId:id(912)})).status,'ended');
+  await request(13,'workspace',{},403);
+  assert.equal(actions.size,25);
+  console.log('PASS all 25 human commands over PostgREST and post-handover teacher exit');
   console.log('PASS worker waits, wakes, enrolls once and preserves student continuity after handover');
 });

@@ -1,6 +1,10 @@
 import {terminologyHy} from './terminology.hy.mjs';
 
 export const yearWorkspaceTextHy=Object.freeze({
+  'schoolYear.transfers': 'Տեղափոխում և հեռացում',
+  'schoolYear.recovery': terminologyHy['year.accountRecovery'],
+  'schoolYear.results': 'Արդյունքներն ըստ տարիների',
+  'schoolYear.manage': 'Վերադառնալ ուսումնական տարի',
   'schoolYear.mine': terminologyHy['year.currentAssignments'],
   'schoolYear.history': terminologyHy['year.previousYears'],
   'schoolYear.classes': terminologyHy['year.previousClasses'],

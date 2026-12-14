@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform — Sprint Roadmap
 
+<!-- sprint-18-5-continuity-closeout-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 transfer, departure, history and recovery checks, local only](sprint-18-5-continuity-closeout-20261214.md).** The final four local workstreams now have synthetic two-school coverage, including the approved Armenian screens. Keep live school onboarding gated until the owner, identity provider, migration and release checks in the report are complete.
+
 <!-- sprint-18-5-backend-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 backend and recovery, local only](sprint-18-5-backend-20261214.md).** The three role screens, authenticated request handling, enrollment worker, reviewed synthetic mapping and restore drills run together locally. Hosted verification, actual school approvals and operational acceptance remain open.
 
@@ -2314,7 +2317,7 @@ Bad curriculum releases must be reversible without corrupting historical learner
 
 ## Sprint 18.5 — Academic-Year Lifecycle, Rollover & Continuity
 
-The [database rehearsal](sprint-18-5-progression-20261214.md), [approved role screens](sprint-18-5-role-screens-20261214.md) and [backend, migration and recovery tests](sprint-18-5-backend-20261214.md) run locally with synthetic accounts. Individual school migration reviews, provider verification and release acceptance are pending. See the [status register](project-status.md) and the [rollover policy](academic-year-rollover-localization-policy.md), including the final decisions of 5 October 2026.
+The [database rehearsal](sprint-18-5-progression-20261214.md), [role screens](sprint-18-5-role-screens-20261214.md), [migration and restore tests](sprint-18-5-backend-20261214.md) and [transfer, departure, historical analytics and assisted recovery flows](sprint-18-5-continuity-closeout-20261214.md) run locally with synthetic accounts. The recovery provider is simulated. See the [status register](project-status.md) for outstanding acceptance and the [rollover policy](academic-year-rollover-localization-policy.md) for scope.
 
 Core invariant: **students and teachers keep their accounts; academic structures change; history is never overwritten.**
 

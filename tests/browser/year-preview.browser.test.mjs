@@ -6,12 +6,13 @@ import {chromium,expect} from '@playwright/test';
 import assert from 'node:assert/strict';
 
 // Only the disposable school simulation is allowed to switch roles by route.
-test('five-role local demo preserves enrollment on handover and both years of student history on activation',async t=>{
-  const proc=spawn(process.execPath,['scripts/preview-school-year.mjs'],{stdio:['ignore','pipe','inherit']});
+test('six-account demo preserves enrollment and history through handover, activation and simulated recovery',async t=>{
+  const proc=spawn(process.execPath,['scripts/preview-school-year.mjs'],{stdio:['pipe','pipe','inherit']});
   const stopped=once(proc,'close');
   const lines=createInterface({input:proc.stdout});
   t.after(async()=>{
     lines.close();
+    proc.stdin.end();
     proc.kill('SIGTERM');
     await stopped;
   });
@@ -85,5 +86,34 @@ test('five-role local demo preserves enrollment on handover and both years of st
   await expect(control('year-history-year')).toHaveCount(2);
   await control('year-history-year').last().click();
   await expect(control('year-placement')).toHaveText('6A դասարան');
+  await actor(12);
+  await control('year-transfers').click();
+  await expect(control('year-workspace')).toContainText('TWO');
+  await actor(11);
+  await control('year-recovery').click();
+  const student = await control('year-member').locator('option').filter({hasText:'Անի Կարապետյան'}).getAttribute('value');
+  await control('year-member').selectOption(student);
+  await control('year-recovery-open-check').check();
+  const nextLine = () => once(lines,'line',{signal:AbortSignal.timeout(15000)}).then(([line])=>line);
+  const delivery = nextLine();
+  await control('year-recovery-open').click();
+  assert.match(await delivery,/confirm 16/);
+  const accepted = nextLine();
+  proc.stdin.write('confirm 16\n');
+  assert.match(await accepted,/student confirmed/);
+  const denied = nextLine();
+  proc.stdin.write('confirm 16\n');
+  assert.match(await denied,/No available/);
+  await expect(async()=>{
+    await control('year-recovery-refresh').click();
+    await expect(control('year-workspace')).toContainText('Ծանուցումն ուղարկվել է',{timeout:1200});
+  }).toPass({timeout:22000});
+  await actor(16);
+  await expect(control('year-placement')).toHaveText('8A դասարան');
+  await control('year-analytics').click();
+  await expect(control('year-result-year')).toHaveCount(3);
+  await control('year-result-year').nth(1).click();
+  await expect(control('year-result-row')).toContainText('Առաջին բաժին');
+  await expect(control('year-result-row').locator('strong')).toHaveText(['1','1','0']);
   assert.deepEqual(errors,[]);
 });

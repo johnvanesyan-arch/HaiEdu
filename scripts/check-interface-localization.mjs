@@ -11,6 +11,7 @@ import {compileInterfaceHtml} from './interface-localization-html.mjs';
 
 export const commonInterfaceFiles=Object.freeze(['web/ux.js','web/role-layout.js','web/student-shell.js','web/student-courses.js','web/multi-subject-home.js','web/home-class.js']);
 const scopedGroups={
+  'web/year-continuity-copy.hy.mjs':['year-continuity.mjs'],
   'web/year-workspace-copy.hy.mjs':['year-workspace.mjs'],
   'web/year-claims-copy.hy.mjs':['year-claims.mjs'],
   'web/year-admin-copy.hy.mjs':['year-admin.mjs'],
@@ -34,7 +35,7 @@ const scopedGroups={
 };
 export const scopedInterfaceCatalogues=Object.freeze(Object.fromEntries(Object.entries(scopedGroups).flatMap(([catalogue,files])=>files.map(file=>['web/'+file,catalogue]))));
 export const governedInterfaceFiles=Object.freeze([...commonInterfaceFiles,...Object.keys(scopedInterfaceCatalogues)]);
-if(governedInterfaceFiles.length!==102||new Set(governedInterfaceFiles).size!==102)throw Error('interface_copy_governed_scope_invalid');
+if(governedInterfaceFiles.length!==103||new Set(governedInterfaceFiles).size!==103)throw Error('interface_copy_governed_scope_invalid');
 const projectRoot=fileURLToPath(new URL('../',import.meta.url));
 const plainName=node=>ts.isIdentifier(node)||ts.isStringLiteralLike(node)?node.text:null;
 const digest=value=>createHash('sha256').update(value).digest('hex');

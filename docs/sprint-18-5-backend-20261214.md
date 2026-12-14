@@ -1,5 +1,7 @@
 # Sprint 18.5 backend, migration and recovery rehearsal
 
+> Earlier checkpoint at `f106bf7`. The [extended rehearsal](sprint-18-5-continuity-closeout-20261214.md) supersedes the installation order, SQL digests and test counts below. Its candidate revises steps 03 and 09 and adds 10–13.
+
 14 December 2026 UTC · Local development on `codex/sprint18-5-year-lifecycle` following the [role screens](sprint-18-5-role-screens-20261214.md) at `6fd61b9`.
 
 The three Armenian school-year screens now reach the backend through the dashboard handlers. An isolated school can adopt a verified roster, switch years, enroll students as classrooms become available and recover from an interrupted change. The local rehearsals passed. All school data was synthetic. No production change or school activation took place.

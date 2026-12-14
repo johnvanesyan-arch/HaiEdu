@@ -11,7 +11,9 @@ export const endpoint='academic-year-workspace';
 const origin='https://isolated.invalid';
 const sql=name=>readFileSync('supabase/releases/sprint-18-5/'+name+'.sql','utf8');
 export async function installYearBackend(db){
-  await db.exec(readFileSync(migrationPath,'utf8')+sql('07-backend')+sql('09-worker'));
+  await db.exec(readFileSync(migrationPath,'utf8')+sql('07-backend')+sql('08-legacy-mapping')+sql('09-worker')+
+    sql('10-transitions')+readFileSync('tests/fixtures/year-analytics-columns.sql','utf8')+
+    sql('11-history')+sql('12-recovery')+sql('13-claim-closure'));
 }
 export function yearEdge(db,n,{mode='v1',aal='aal2',fail,session=n+100}={}){
   const calls=[],messages=[],routes=new Map(),sqlRpc=serviceRpc(db);

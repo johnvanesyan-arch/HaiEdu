@@ -345,6 +345,17 @@ async function offboardTeacher(teacher, schoolId, button) {
     const preview = await invokeRateAware(supabase,"manage-school-teacher", {
       body: { ...body, action: "preview_offboard" },
     });
+    if (!preview.error && preview.data?.yearAccess) {
+      const access = preview.data.yearAccess;
+      if ($("rosterSchool").value !== schoolId) return;
+      if (access.actorId !== id || access.schoolId !== schoolId) throw new Error("preview_failed");
+      $("yearSchool").value = schoolId;
+      if ($("yearSchool").value !== schoolId) throw new Error("preview_failed");
+      await loadYears({departureMember: teacher.membership_id});
+      if ($("yearSchool").value === schoolId && $("rosterSchool").value === schoolId)
+        $("yearPanel").scrollIntoView({block:"start"});
+      return;
+    }
     const impact = preview.data?.offboarding;
     if (preview.error || !impact?.revision) throw (rateLimitMessage(preview.error) ? preview.error : (new Error("preview_failed")));
     if ($("rosterSchool").value !== schoolId) return;
@@ -590,7 +601,7 @@ function releaseYear(){
   disposeYear?.();
   disposeYear=null;
 }
-async function loadYears() {
+async function loadYears({departureMember} = {}) {
   releaseYear();
   const version=yearLoadVersion;
   controlledYear=true;
@@ -619,6 +630,11 @@ async function loadYears() {
       const {attachYearWorkspace}=await import('./year-workspace.mjs');
       if(current())disposeYear=attachYearWorkspace({
         root:$('schoolYearWorkspace'),client:supabase,access:data.yearAccess,role:'school_admin',isCurrent:current,
+        initial:departureMember?'transfers':'current',departureMember,
+        onMembershipChange:()=>{
+          if(current()&&$('rosterSchool').value===schoolId)void loadTeacherRoster();
+          if(current()&&$('overviewSchool').value===schoolId)void loadSchoolAnalytics({resetFilters:true});
+        },
         onChange:context=>{
           dashboardState.years.set(schoolId,[{id:context.yearId,label:context.label,status:'active'}]);
           renderOverview();

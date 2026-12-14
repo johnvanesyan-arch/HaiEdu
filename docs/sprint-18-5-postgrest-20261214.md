@@ -1,5 +1,7 @@
 # Sprint 18.5 local PostgREST transaction rehearsal
 
+> Earlier checkpoint at `f106bf7`. The [extended rehearsal](sprint-18-5-continuity-closeout-20261214.md) supersedes the installation order, SQL digests and test counts below. Its candidate revises steps 03 and 09 and adds 10–13.
+
 14 December 2026 UTC · Two synthetic schools · PostgreSQL 17.6 and PostgREST v14.1
 
 ## What ran

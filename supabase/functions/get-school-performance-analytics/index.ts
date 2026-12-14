@@ -116,17 +116,38 @@ Deno.serve(async (req) => {
       if (!school.length) return json({ error: "analytics_scope_unavailable" }, 403);
     }
 
+    // Even the empty view returns scoped year labels. Recheck the live
+    // principal and current school entitlement before either response.
+    const recheck = async () => {
+      if (!(await hasActiveLiveSession(admin, token, actorId))) return json({error:"account_or_session_inactive"},403);
+      const finalActor = await admin.from("profiles").select("role,account_status").eq("id",actorId).maybeSingle();
+      if (finalActor.error || finalActor.data?.role !== actor.role || finalActor.data?.account_status !== "active") return json({error:"analytics_scope_unavailable"},403);
+      if (actor.role === "school_admin") {
+        const finalMemberships = requireRows(await admin.from("institutional_memberships").select("school_id,status,valid_from,valid_to").eq("person_id",actorId).eq("role","school_admin"));
+        if (!finalMemberships.some(row=>row.school_id===schoolId && isCurrent(row))) return json({error:"analytics_scope_unavailable"},403);
+      }
+      return null;
+    };
     const years = requireRows(await admin.from("academic_years")
       .select("id,label,status,starts_on,ends_on").eq("school_id", schoolId)
-      .order("starts_on", { ascending: false }));
+      .order("starts_on", { ascending: false }))
+      .filter((row: any) => ["active", "closed", "archived"].includes(row.status));
+    const academicYears = years.map((row: any) => ({ id: row.id, label: row.label, status: row.status }));
+    // A past year is only visible by explicit selection. Never infer it
+    // from sort order or combine it with the active cohort.
+    const activeYears = years.filter((row: any) => row.status === "active");
     const selectedYear = requestedYearId
       ? years.find((row: any) => row.id === requestedYearId)
-      : years.find((row: any) => row.status === "active") ?? years[0] ?? null;
+      : activeYears.length === 1 ? activeYears[0] : null;
     if (requestedYearId && !selectedYear) return json({ error: "analytics_scope_unavailable" }, 403);
     if (!selectedYear) {
+      if (requestedProgrammeId || requestedClassId || requestedReleaseId || requestedUnitId)
+        return json({ error: "analytics_scope_unavailable" }, 403);
+      const lostAccess = await recheck();
+      if (lostAccess) return lostAccess;
       return json({
         generatedAt: new Date().toISOString(), scope: { schoolId, academicYearId: null, subjectProgramId: null, classId: null },
-        options: { academicYears: [], programmes: [], classes: [] },
+        options: { academicYears, programmes: [], classes: [], releases: [], units: [] },
         analytics: aggregateSchoolPerformanceAnalytics({ enrollments: [], sessions: [], reviewSessions: [] }),
       });
     }
@@ -232,14 +253,8 @@ Deno.serve(async (req) => {
       subjectProgramIds: [...(classProgrammeIds.get(row.id) ?? new Set<string>())],
     })).sort((a: any, b: any) => a.name.localeCompare(b.name, "hy"));
 
-    // Revalidate the account, live session and current school entitlement after all reads.
-    if (!(await hasActiveLiveSession(admin, token, actorId))) return json({error:"account_or_session_inactive"},403);
-    const finalActor = await admin.from("profiles").select("role,account_status").eq("id",actorId).maybeSingle();
-    if (finalActor.error || finalActor.data?.role !== actor.role || finalActor.data?.account_status !== "active") return json({error:"analytics_scope_unavailable"},403);
-    if (actor.role === "school_admin") {
-      const finalMemberships = requireRows(await admin.from("institutional_memberships").select("school_id,status,valid_from,valid_to").eq("person_id",actorId).eq("role","school_admin"));
-      if (!finalMemberships.some(row=>row.school_id===schoolId && isCurrent(row))) return json({error:"analytics_scope_unavailable"},403);
-    }
+    const lostAccess = await recheck();
+    if (lostAccess) return lostAccess;
     return json({
       generatedAt: new Date().toISOString(),
       scope: {
@@ -251,7 +266,7 @@ Deno.serve(async (req) => {
         history: selectedYear.status !== "active", denominator: "enrollments_in_selected_academic_year",
       },
       options: {
-        academicYears: years.map((row: any) => ({ id: row.id, label: row.label, status: row.status })),
+        academicYears,
         programmes: programmeOptions,
         classes: classOptions,
         releases: permittedReleases.map(row=>({id:row.id,label:dashboardTextHy.release(row.release_number),subjectProgramId:row.subject_program_id,status:row.status})),

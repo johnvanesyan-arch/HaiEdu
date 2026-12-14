@@ -1,5 +1,8 @@
 # Project status register
 
+<!-- sprint-18-5-continuity-closeout-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 transfer, departure, history and recovery checks, local only](sprint-18-5-continuity-closeout-20261214.md).** The four remaining workflows have local implementations and synthetic two-school evidence. All 25 workspace commands ran through PostgREST, and a fresh PostgreSQL cluster matched all 193 table digests. The owner approved local designs. Final usability, language review, provider integration, real school mappings and hosted acceptance are outstanding. The production sign-in incident and #591 remain separate. Keep Sprint 19 external adoption gated.
+
 <!-- sprint-18-5-backend-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 backend and recovery, local only](sprint-18-5-backend-20261214.md).** The backend integration, synthetic school migration and database recovery rehearsals are complete locally. All 188 application and fixture tables matched in a new cluster. The year endpoint and school switches remain off by default. Real school reviews, hosted identity and recovery, operational readiness, usability acceptance and release approval remain outstanding. Production sign-in and the hosted database rollout of #591 are separate.
 

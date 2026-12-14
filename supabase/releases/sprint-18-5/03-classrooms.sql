@@ -42,9 +42,9 @@ create table private.teaching_claims (
   preview_revision text,
   replacement_id uuid references public.teacher_assignments(id),
   check ((status='open')=(decided_at is null)),
-  check ((status='open')=(decided_by is null)),
+  constraint teaching_claim_actor_185 check ((status='open')=(decided_by is null)),
   check ((status='handover')=(replacement_id is not null)),
-  unique (class_id,assignment_id,requester_membership_id),
+  constraint teaching_claim_once_185 unique (class_id,assignment_id,requester_membership_id),
   foreign key (requester_membership_id,school_id) references public.institutional_memberships(id,school_id),
   foreign key (class_id,school_id,academic_year_id) references private.subject_classrooms(class_id,school_id,academic_year_id)
 );
@@ -225,10 +225,11 @@ begin
     -- Never disclose an incumbent, classroom, assignment, roster or evidence to the claimant.
     insert into private.teaching_claims(school_id,academic_year_id,class_id,assignment_id,requester_membership_id)
       values(p_school,p_year,room.class_id,room.current_assignment_id,v_member)
-      on conflict(class_id,assignment_id,requester_membership_id) do nothing returning id into v_case;
+      on conflict(class_id,assignment_id,requester_membership_id) where status<>'superseded'
+      do nothing returning id into v_case;
     if v_case is null then
       select id into strict v_case from private.teaching_claims
-        where class_id=room.class_id and assignment_id=room.current_assignment_id and requester_membership_id=v_member;
+        where class_id=room.class_id and assignment_id=room.current_assignment_id and requester_membership_id=v_member and status<>'superseded';
     else
       insert into private.progression_audit(school_id,event,actor_id,details)
         values(p_school,'teaching_claim_opened',p_actor,

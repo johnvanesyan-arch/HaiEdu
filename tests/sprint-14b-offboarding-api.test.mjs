@@ -56,13 +56,66 @@ test('activation unbans before granting profile access; master admin MFA still e
  const failed=await invoke('manage-admin-account',{action:'activate',targetUserId:target},{target:{account_status:'suspended'},authChangeError:true});assert.equal(failed.status,500);assert.equal(failed.calls.filter(c=>c.type==='profile').length,0);
  for(const opts of [{aal:'aal1'},{actor:{role:'school_admin'}},{live:false}]){const r=await invoke('manage-admin-account',{action:'suspend',targetUserId:target},opts);assert.equal(r.status,403);assert.equal(r.calls.length,0);}
 });
-async function ui({confirm=true,changed=false,error=null}={}){
+async function ui({confirm=true,changed=false,error=null,yearAccess=null,missingSchool=false,changedDuringLoad=false}={}){
  const source=readFileSync('web/school-admin.js','utf8').split('async function offboardTeacher')[1].split('\nfunction teacherCard')[0];
- const calls=[],busy=[],messages=[];let current=school,refresh=0,confirmations=0;
- const ctx={supabase:{functions:{invoke:async(_name,{body})=>{calls.push(body);if(body.action==='preview_offboard'){if(changed)current='other';return {data:{offboarding:{revision,activeAssignments:2,activeSubjectGrants:1,unusedInvitations:3,unusedJoinCodes:4}}};}return error?{error:{context:new Response(JSON.stringify({error}))}}:{data:{offboarding:{ended:true}}};}}},setButtonBusy:(_b,v)=>busy.push(v),$ :()=>({value:current}),window:{confirm:()=>{confirmations++;return confirm;}},message:(...args)=>messages.push(args),loadTeacherRoster:async()=>{refresh++;}};
+ const calls=[],busy=[],messages=[],loads=[];
+ let refresh=0,confirmations=0,scrolls=0;
+ const rosterSchool={value:school};
+ const yearSchool=missingSchool?{get value(){return ''},set value(_v){}}:{value:'other'};
+ const nodes={rosterSchool,yearSchool,yearPanel:{scrollIntoView(){scrolls++;}}};
+ const ctx={
+  id:actor,
+  supabase:{functions:{invoke:async(_name,{body})=>{
+   calls.push(body);
+   if(body.action==='preview_offboard'){
+    if(changed)rosterSchool.value='other';
+    if(yearAccess)return {data:{yearAccess}};
+    return {data:{offboarding:{revision,activeAssignments:2,activeSubjectGrants:1,unusedInvitations:3,unusedJoinCodes:4}}};
+   }
+   return error?{error:{context:new Response(JSON.stringify({error}))}}:{data:{offboarding:{ended:true}}};
+  }}},
+  setButtonBusy:(_b,v)=>busy.push(v), $:key=>nodes[key],
+  window:{confirm:()=>{confirmations++;return confirm;}},
+  message:(...args)=>messages.push(args),loadTeacherRoster:async()=>{refresh++;},
+  loadYears:async({departureMember})=>{
+   loads.push({schoolId:yearSchool.value,departureMember});
+   if(changedDuringLoad)rosterSchool.value='other';
+  },
+ };
  vm.runInNewContext('async function offboardTeacher'+source+';this.run=offboardTeacher;',Object.assign(ctx,rateFeedbackBindings,interfaceCopyBindings));await ctx.run({membership_id:target,display_name:'Test Teacher'},school,{});
- return {calls,busy,messages,refresh,confirmations};
+ return {calls,busy,messages,refresh,confirmations,loads,scrolls,selected:yearSchool.value};
 }
+test('controlled roster preview opens the correct school and teacher in the year workspace without a legacy write',async()=>{
+ const yearAccess={actorId:actor,schoolId:school};
+ const r=await ui({yearAccess});
+ assert.deepEqual(r.calls.map(c=>c.action),['preview_offboard']);
+ assert.equal(r.calls[0].membershipId,target);
+ assert.deepEqual(r.loads,[{schoolId:school,departureMember:target}]);
+ assert.equal(r.scrolls,1);
+ assert.equal(r.confirmations,0);
+ assert.equal(r.refresh,0);
+ assert.deepEqual(r.messages,[]);
+ assert.deepEqual(r.busy,[true,false]);
+ const stale=await ui({yearAccess,changedDuringLoad:true});
+ assert.deepEqual(stale.loads,r.loads);
+ assert.equal(stale.scrolls,0);
+ assert.equal(stale.calls.length,1);
+ assert.equal(stale.busy.at(-1),false);
+});
+test('a stale roster, unavailable school or mismatched year access cannot redirect or offboard a teacher',async()=>{
+ const yearAccess={actorId:actor,schoolId:school};
+ for(const opts of [{changed:true},{missingSchool:true},{yearAccess:{...yearAccess,actorId:target}},{yearAccess:{...yearAccess,schoolId:target}}]){
+  const r=await ui({yearAccess,...opts});
+  assert.deepEqual(r.calls.map(c=>c.action),['preview_offboard']);
+  assert.deepEqual(r.loads,[]);
+  assert.notEqual(r.selected,school);
+  assert.equal(r.scrolls,0);
+  assert.equal(r.confirmations,0);
+  assert.equal(r.busy.at(-1),false);
+  if(opts.changed)assert.deepEqual(r.messages,[]);
+  else assert.equal(r.messages.at(-1)[2],true);
+ }
+});
 test('dashboard cancellation or context change cannot offboard',async()=>{
  for(const opts of [{confirm:false},{changed:true}]){const r=await ui(opts);assert.equal(r.calls.length,1);assert.equal(r.refresh,0);assert.equal(r.busy.at(-1),false);}
 });

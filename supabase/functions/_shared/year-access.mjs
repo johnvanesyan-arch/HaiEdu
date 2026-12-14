@@ -24,7 +24,10 @@ export async function schoolYearAccess(client,token,actor,schoolId) {
     if(error||!data||typeof data!=='object'||Array.isArray(data))return null;
     if(!Object.keys(data).length)return {};
     const hint=data.yearAccess;
-    if(hint?.actorId!==actor||!uuid(hint.schoolId))return null;
+    if(hint?.actorId!==actor)return null;
+    if(hint.historyOnly===true && !schoolId && !hint.schoolId)
+      return {yearAccess:{actorId:actor,historyOnly:true}};
+    if(!uuid(hint.schoolId)||hint.historyOnly!==undefined)return null;
     if(schoolId&&(hint.schoolId!==schoolId||!yearSession(token,actor,true)))return null;
     return {yearAccess:{actorId:actor,schoolId:hint.schoolId}};
   }catch{return null;}

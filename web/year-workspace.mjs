@@ -230,7 +230,8 @@ function historyPanel({root,workspace,api,current,role,notice}) {
   list.firstElementChild.click();
 }
 
-export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>true,openClass,initial='current',onChange}){
+export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>true,openClass,initial='current',historyOnly=false,onChange,departureMember,onMembershipChange}){
+  if(historyOnly && (role!=='student'||schoolId!=null))throw failure('year_unavailable',403);
   const container=element('section','year-workspace');
   container.dataset.testid='year-workspace';
   container.dataset.role=role;
@@ -252,7 +253,11 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
   async function invoke(action,fields={}){
     if(!alive())throw failure('year_unavailable',403);
     let result;
-    try{ result=await command({...fields,action,schoolId}); }
+    try{
+      // Only the learner's read-only report can select a previous school.
+      const scope=action==='analytics'&&role==='student'?fields.schoolId:schoolId;
+      result=await command({...fields,action,schoolId:scope});
+    }
     catch{throw failure('year_service_unavailable',503);}
     if(!alive())throw failure('year_unavailable',403);
     if(result?.status!==200)throw failure(result?.error,result?.status,result?.rate);
@@ -279,19 +284,35 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
     screen=next;
     const {context}=workspace;
     const old=screen==='history';
+    const reports=screen==='analytics';
+    const managing=role==='school_admin'&&(screen==='transfers'||screen==='recovery');
+    const titles={
+      analytics:uiText('schoolYear.results',undefined,yearWorkspaceTextHy),
+      transfers:uiText('schoolYear.transfers',undefined,yearWorkspaceTextHy),
+      recovery:uiText('schoolYear.recovery',undefined,yearWorkspaceTextHy),
+    };
     const title=element('div','year-heading');
-    const heading=element('h2','',old?(role==='teacher'?uiText('schoolYear.classes',undefined,yearWorkspaceTextHy)
+    const heading=element('h2','',reports||managing?titles[screen]:old?(role==='teacher'?uiText('schoolYear.classes',undefined,yearWorkspaceTextHy)
       :uiText('schoolYear.history',undefined,yearWorkspaceTextHy)):context.label);
     heading.tabIndex=-1;
-    title.append(element('span','year-eyebrow',old?uiText('schoolYear.readOnly',undefined,yearWorkspaceTextHy)
-      :uiText('schoolYear.current',undefined,yearWorkspaceTextHy)),heading,element('p','year-school',workspace.schoolName));
+    title.append(element('span','year-eyebrow',old||reports?uiText('schoolYear.readOnly',undefined,yearWorkspaceTextHy)
+      :uiText('schoolYear.current',undefined,yearWorkspaceTextHy)),heading);
+    if(workspace.schoolName&&!(reports&&role==='student'))title.append(element('p','year-school',workspace.schoolName));
     head.append(title);
-    if(role!=='school_admin'){
+    const nav=element('div','year-actions year-tools');
+    const go=where=>()=>{notice('');void render(where)};
+    if(reports||managing){
+      if(!historyOnly)nav.append(button(uiText('schoolYear.manage',undefined,yearWorkspaceTextHy),'year-tools-back',go('current')));
+    }else if(role!=='school_admin'){
       const link=button(old?uiText('schoolYear.back',undefined,yearWorkspaceTextHy)
         :role==='teacher'?uiText('schoolYear.classes',undefined,yearWorkspaceTextHy):uiText('schoolYear.history',undefined,yearWorkspaceTextHy),
         old?'year-current':'year-history',()=>{notice('');void render(old?'current':'history')});
-      head.append(link);
+      nav.append(link);
+    }else if(screen!=='claims'){
+      nav.append(button(titles.transfers,'year-transfers',go('transfers')),button(titles.recovery,'year-recovery',go('recovery')));
     }
+    if(!reports&&!managing&&screen!=='claims')nav.append(button(titles.analytics,'year-analytics',go('analytics')));
+    if(nav.childElementCount)head.append(nav);
     if(focus)heading.focus({preventScroll:true});
     const api=async(action,fields)=>{
       if(!current())throw failure('year_unavailable',403);
@@ -307,7 +328,13 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
     const props={root:body,workspace,role,api,current,state,refresh:()=>current()?load(true):undefined,
       notice:(...args)=>{if(current())notice(...args)}};
     try{
-      if(role==='school_admin'){
+      if(reports||managing){
+        const {mountYearContinuity}=await import('./year-continuity.mjs');
+        if(current()){
+          cleanup=mountYearContinuity({...props,screen,departureMember,onMembershipChange});
+          departureMember=undefined;
+        }
+      }else if(role==='school_admin'){
         if(screen==='claims'){
           const {mountYearClaims}=await import('./year-claims.mjs');
           if(current())cleanup=mountYearClaims({...props,back:()=>{notice('');void render('current')}});
@@ -327,6 +354,10 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
   async function load(preserve=false){
     const v=reset();
     if(!preserve)notice('');
+    if(historyOnly){
+      workspace={context:null};
+      return render('analytics',false);
+    }
     body.append(element('p','year-muted',uiText('schoolYear.loading',undefined,yearWorkspaceTextHy)));
     try{
       const data=await invoke('workspace');
@@ -346,6 +377,7 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
   async function recheck(){
     if(!alive()||!workspace||document.hidden)return;
     const v=version;
+    if(historyOnly)return render('analytics',false);
     try{
       const now=await invoke('context',{historyYearId:null});
       if(!alive()||version!==v)return;
@@ -354,6 +386,8 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
       const previous=workspace.context;
       if(now.revision!==previous.revision||now.yearId!==previous.yearId){
         await load();
+      }else if(screen==='analytics'){
+        await render(screen,false);
       }else if(role!=='school_admin'&&JSON.stringify(now.summary)!==JSON.stringify(previous.summary)){
         // Fulfillment and handover can change access within one year. Reuse
         // the checked context and refresh courses without a second year read.
@@ -361,7 +395,12 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
         if(screen!=='history')await render(screen,false);
         if(alive()&&workspace?.context===now)onChange?.(now);
       }
-    }catch(error){if(alive()&&version===v)unavailable(error);}
+    }catch(error){
+      if(alive()&&version===v){
+        unavailable(error);
+        if(role==='student'&&error.status===403)onChange?.(null);
+      }
+    }
   }
   document.addEventListener('visibilitychange',recheck);
   void load();
@@ -386,5 +425,5 @@ export function attachYearWorkspace({client,access,...props}){
     try{problem=await error.context?.clone?.().json();}catch{}
     return {status:error.context?.status||error.status||503,error:problem?.error,rate:rateLimitMessage(error)};
   }
-  return mountYearWorkspace({...props,schoolId:access.schoolId,command});
+  return mountYearWorkspace({...props,schoolId:access.schoolId,historyOnly:access.historyOnly===true,command});
 }

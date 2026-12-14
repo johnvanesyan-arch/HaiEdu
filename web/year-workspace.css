@@ -36,6 +36,12 @@
 .year-workspace .year-panel+.year-panel{border-top:1px solid var(--yr-line);padding-top:1.2rem}
 .year-workspace .year-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:1rem;align-items:end}
 .year-workspace .year-actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.year-workspace .year-tools{flex:0 1 auto}
+.year-workspace .year-tools button{font-size:.94rem}
+.year-workspace .year-case{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.year-workspace .year-results{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.year-workspace .year-stat{padding:1rem;background:var(--yr-paper);border-radius:.85rem;display:grid;gap:.35rem}
+.year-workspace .year-stat strong{font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums}
 .year-workspace .year-list{padding:0;list-style:none;margin:0;gap:.55rem}
 .year-workspace .year-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1rem;padding:.85rem 1rem;background:var(--yr-paper);border:1px solid var(--yr-line);border-radius:var(--yr-radius)}
 .year-workspace .year-row>div{gap:.38rem}
@@ -93,3 +99,6 @@
 .year-workspace label:has(>input:is([type=checkbox],[type=radio])){overflow-wrap:anywhere}
 .year-workspace summary{cursor:pointer;font-weight:600;color:var(--yr-leaf);padding-block:.35rem}
 .year-workspace summary:focus-visible{outline:3px solid #a9710e;outline-offset:3px}
+.year-workspace fieldset.year-operation{border:0;padding:0}
+.year-workspace .year-operation label{grid-template-columns:minmax(0,1fr)}
+.year-workspace .year-operation :is(strong,label,span,.year-stat){overflow-wrap:anywhere}

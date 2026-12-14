@@ -124,3 +124,16 @@ export async function yearBrowserBackend({ history = true, conflict = true } = {
     throw error;
   }
 }
+
+// One completed diagnostic for the original assignment. The same evidence
+// must remain attached to that assignment through handover and rollover.
+export async function seedYearDiagnostic(db) {
+  await db.exec(`
+    insert into assessment_blueprints values ('${id(601)}','${id(381)}','${id(281)}','diagnostic');
+    insert into learning_sessions(id,student_id,school_id,academic_year_id,class_id,teacher_assignment_id,
+      subject_program_id,institutional_class_enrollment_id,academic_context_status,curriculum_release_id,
+      assessment_blueprint_id,provenance_status,unit_code,governed_unit_id,mode,status,started_at,completed_at)
+    select '${id(602)}',e.student_id,e.school_id,e.academic_year_id,e.class_id,e.teacher_assignment_id,
+      e.subject_program_id,e.id,'exact','${id(381)}','${id(601)}','exact','sample','${id(281)}','diagnostic',
+      'completed',clock_timestamp(),clock_timestamp() from institutional_class_enrollments e where e.status='active' and e.student_id='${id(16)}' and e.subject_program_id='${id(81)}';`);
+}

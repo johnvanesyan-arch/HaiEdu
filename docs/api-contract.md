@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- sprint-18-5-continuity-closeout-20261214 -->
+**14 December 2026 UTC — [Sprint 18.5 transfer, departure, history and recovery checks, local only](sprint-18-5-continuity-closeout-20261214.md).** The disabled-by-default `academic-year-workspace` now accepts 25 actions. Six manage the transition directory, reviewed departures and two-school decisions, three manage recovery cases and `analytics` returns authorized year lists or single-year summaries. A student can discover personal history with null school and year. An exited student can receive `yearAccess: {actorId, historyOnly: true}` without a current school. Managed teacher exit previews redirect to the reviewed flow, and old confirmations return 409. The existing school analytics API requires explicit selection of historical years. See the linked request contracts for parameters, permissions and scheduler boundaries.
+
 <!-- sprint-18-5-backend-20261214 -->
 **14 December 2026 UTC — [Sprint 18.5 backend and recovery, local only](sprint-18-5-backend-20261214.md).** The candidate `academic-year-workspace` accepts authenticated JSON POST requests up to 2 MiB. It enforces an actor budget, validates the role and school, and requires administrator AAL2. Three dashboard entry points can return `yearAccess` with `actorId` and `schoolId`. Each operation rechecks authority. Neither roster migration nor queued enrollment is a browser command. There is no hosted API change.
 

@@ -63,6 +63,11 @@ insert into private.year_enrollment_queue_185(school_class_id,school_id,academic
     from private.classroom_reconciliation q join private.subject_classrooms r on r.class_id=q.class_id
     where q.pending;
 
+-- Step 13 supplies bounded claim expiry. Earlier candidates have no such work.
+create function private.expire_one_claim_185() returns boolean language sql
+set search_path=pg_catalog,pg_temp as $$ select false $$;
+revoke all on function private.expire_one_claim_185() from public,anon,authenticated,service_role;
+
 create function public.service_run_year_enrollment_185(p_limit integer default 50)
 returns jsonb language plpgsql security definer
 set search_path=pg_catalog,pg_temp set timezone='UTC' set lock_timeout='150ms' as $$
@@ -75,6 +80,10 @@ declare
   due_count integer;
 begin
   if p_limit is null or p_limit not between 1 and 100 then raise exception 'enrollment_limit_invalid'; end if;
+  if private.expire_one_claim_185() then
+    -- Commit this scope before the next RPC picks up its enrollment work.
+    return jsonb_build_object('status','processed','checked',0,'enrolled',0,'pending',true);
+  end if;
   -- Skip other workers' scopes. Never hold locks for multiple schools in one
   -- request. The existing reconciliation service rechecks these conditions.
   select q.* into job

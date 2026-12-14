@@ -67,9 +67,12 @@ function endpointFixture(role = 'school_admin') {
   };
 }
 
-async function invokeEndpoint({ schoolId = schoolA, role = 'school_admin', aal = 'aal1' } = {}) {
+async function invokeEndpoint({ schoolId = schoolA, role = 'school_admin', aal = 'aal1', years, academicYearId } = {}) {
   let handler;
   const rows = endpointFixture(role);
+  if (years) rows.academic_years = years.map((status,i) => ({
+    ...rows.academic_years[0], status, id:i ? 'other-'+i : yearA,
+  }));
   const admin = {
     auth: { getUser: async () => ({ data: { user: { id: actor } }, error: null }) },
     from: (table) => new Query(table, rows, rows.actorProfile),
@@ -86,7 +89,7 @@ async function invokeEndpoint({ schoolId = schoolA, role = 'school_admin', aal =
   const payload = Buffer.from(JSON.stringify({ aal })).toString('base64url');
   const response = await handler(new Request('https://test.invalid', {
     method: 'POST', headers: { Authorization: `Bearer x.${payload}.y`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ schoolId }),
+    body: JSON.stringify({ schoolId, academicYearId }),
   }));
   return { status: response.status, body: await response.json() };
 }
@@ -185,4 +188,22 @@ test('school admin cannot select another school and platform admin requires AAL2
   const weakAdmin = await invokeEndpoint({ role: 'admin', aal: 'aal1' });
   assert.equal(weakAdmin.status, 403);
   assert.equal(weakAdmin.body.error, 'mfa_required');
+});
+
+test('closed cohorts need explicit selection, drafts stay hidden and ambiguous years do not default',async()=>{
+  for(const years of [['closed','draft'],['archived'],['active','active']]){
+    const {status,body}=await invokeEndpoint({years});
+    assert.equal(status,200);
+    assert.equal(body.scope.academicYearId,null);
+    assert.equal(body.analytics.enrollment.students,0);
+    assert.deepEqual(body.options.academicYears.map(y=>y.status),years.filter(s=>s!=='draft'));
+    const past=await invokeEndpoint({years,academicYearId:yearA});
+    assert.equal(past.body.scope.academicYearId,yearA);
+    assert.equal(past.body.scope.history,years[0]!=='active');
+    assert.equal(past.body.analytics.diagnostic.completionRate,100);
+  }
+  const current=await invokeEndpoint({years:['closed','active']});
+  assert.equal(current.body.scope.academicYearId,'other-1');
+  assert.equal(current.body.analytics.enrollment.students,0);
+  assert.equal((await invokeEndpoint({years:['draft'],academicYearId:yearA})).status,403);
 });
