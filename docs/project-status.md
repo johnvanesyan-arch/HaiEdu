@@ -1,5 +1,8 @@
 # Project status register
 
+<!-- sprint-18-localization-20261214 -->
+**14 December 2026 UTC — [Sprint 18 Armenian interface and messages, local only](sprint-18-localization-20261214.md).** Local technical coverage now spans 99 browser modules and all 30 authored pages. Thirteen Edge Functions consume localized messages. The nine email drafts have no provider connection. Human Armenian review, hosted sign-in, deployment and owner acceptance remain open. Production QA not run (paused by owner).
+
 <!-- sprint-18-account-copy-20261214 -->
 **14 December 2026 UTC — [Sprint 18 account messages, local only](sprint-18-account-copy-20261214.md).** John chose to continue development locally on Supabase Free and revisit paid capacity when preparing to present. Six additional modules use the Armenian catalogue. The sign-in incident, separate deployment of the #591 database change and hosted acceptance remain open.
 

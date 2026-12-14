@@ -1,3 +1,6 @@
+import {uiText} from './interface-locale.mjs';
+import {teacherHomeTextHy} from './teacher-home-copy.hy.mjs';
+import {escapeHtml as escapeCopy} from './text-safety.mjs';
 // The teacher shell owns routing; the existing Library owns permissions,
 // resources and publication. Context labels are never authorization evidence.
 export function teacherLibraryUrl(current, context) {
@@ -20,7 +23,7 @@ export function mountTeacherLibrary({root, client, isCurrent, onRoute = () => {}
   const current = () => !disposed && isCurrent();
   async function start() {
     const run = ++attempt;
-    root.innerHTML = '<p role="status">Նյութերը բեռնվում են…</p>';
+    root.innerHTML = `<p role="status">${escapeCopy(uiText('teacherHome.teacher-library-workspace.start.001', undefined, teacherHomeTextHy))}</p>`;
     try {
       const {mountResourceLibrary} = await import('./supplementary-resources.mjs');
       if (!current() || run !== attempt) return;
@@ -40,7 +43,7 @@ export function mountTeacherLibrary({root, client, isCurrent, onRoute = () => {}
       });
     } catch {
       if (!current() || run !== attempt) return;
-      root.innerHTML = '<section class="card" role="alert"><p>Նյութերը հասանելի չեն։ Փորձեք կրկին։</p><button type="button" data-teacher-library-retry>Փորձել կրկին</button></section>';
+      root.innerHTML = `<section class="card" role="alert"><p>${escapeCopy(uiText('teacherHome.teacher-library-workspace.start.002', undefined, teacherHomeTextHy))}</p><button type="button" data-teacher-library-retry>${escapeCopy(uiText('teacherHome.teacher-library-workspace.start.003', undefined, teacherHomeTextHy))}</button></section>`;
     }
   }
   root.addEventListener('click', event => {

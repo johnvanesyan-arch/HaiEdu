@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {dashboardTextHy} from './dashboard-copy.hy.mjs';
 import {errorTextHy} from './interface-errors.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import { createClient } from "./supabase-browser.bundle.mjs";
@@ -8,7 +10,7 @@ const $ = (id) => document.getElementById(id);
 let busy = false;
 let resumeHandled = false;
 
-function setAssessment(title, text, tone = "neutral", href = "./assessment.html", cta = "Դիտել գնահատումը") {
+function setAssessment(title, text, tone = "neutral", href = "./assessment.html", cta = uiText('dashboard.home-dashboard.setAssessment.001', undefined, dashboardTextHy)) {
   const titleEl = $("homeAssessmentTitle");
   const textEl = $("homeAssessmentText");
   const badge = $("homeAssessmentBadge");
@@ -32,57 +34,57 @@ function patchPrimaryForMastery(data) {
   delete resume.dataset.masteryRemediationSkill;
 
   if (data.lifecycleState === "review_required_attempt_2" || data.lifecycleState === "review_required_attempt_3") {
-    $("nextStepLabel").textContent = "Պահանջվող Գլխի կրկնություն";
-    $("nextStepSkill").textContent = "Յուրացման հաջորդ փորձից առաջ";
-    $("recommendationTitle").textContent = "Ավարտեք Գլխի կրկնությունը";
-    $("recommendationText").textContent = "Այս կրկնությունը պարտադիր է՝ յուրացման ստուգումը կրկին անցնելու համար։";
+    $("nextStepLabel").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.002', undefined, dashboardTextHy);
+    $("nextStepSkill").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.003', undefined, dashboardTextHy);
+    $("recommendationTitle").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.004', undefined, dashboardTextHy);
+    $("recommendationText").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.005', undefined, dashboardTextHy);
     resume.disabled = false;
-    resume.textContent = "Անցնել Գլխի կրկնություն";
+    resume.textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.006', undefined, dashboardTextHy);
     resume.dataset.masteryRoute = "review";
     return;
   }
 
   if (data.lifecycleState === "mastery_retry_2_ready" || data.lifecycleState === "mastery_retry_3_ready") {
     const attempt = data.nextAttemptNumber ?? "—";
-    $("nextStepLabel").textContent = "Յուրացման ստուգումը հասանելի է";
-    $("nextStepSkill").textContent = `Փորձ ${attempt} / 3`;
-    $("recommendationTitle").textContent = "Կրկին անցեք յուրացման ստուգումը";
-    $("recommendationText").textContent = "Պահանջվող Գլխի կրկնությունն ավարտված է։";
+    $("nextStepLabel").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.007', undefined, dashboardTextHy);
+    $("nextStepSkill").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.008', {attempt: String(attempt)}, dashboardTextHy);
+    $("recommendationTitle").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.009', undefined, dashboardTextHy);
+    $("recommendationText").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.010', undefined, dashboardTextHy);
     resume.disabled = false;
-    resume.textContent = `Սկսել փորձ ${attempt} / 3`;
+    resume.textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.011', {attempt: String(attempt)}, dashboardTextHy);
     resume.dataset.masteryRoute = "mastery";
     return;
   }
 
   if (data.lifecycleState === "mastery_failed_final") {
-    $("nextStepLabel").textContent = "Յուրացման փորձերն ավարտված են";
-    $("nextStepSkill").textContent = "Փորձեր՝ 3 / 3";
-    $("recommendationTitle").textContent = "Շարունակեք Գլխի կրկնությունը";
-    $("recommendationText").textContent = "Նոր յուրացման փորձ հասանելի չէ, բայց կրկնությունը միշտ բաց է։";
+    $("nextStepLabel").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.012', undefined, dashboardTextHy);
+    $("nextStepSkill").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.013', undefined, dashboardTextHy);
+    $("recommendationTitle").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.014', undefined, dashboardTextHy);
+    $("recommendationText").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.015', undefined, dashboardTextHy);
     resume.disabled = false;
-    resume.textContent = "Կրկնել գլուխը";
+    resume.textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.016', undefined, dashboardTextHy);
     resume.dataset.masteryRoute = "review";
     return;
   }
 
   if (data.unitComplete) {
-    $("nextStepLabel").textContent = "Գլուխ I-ը հաստատված է";
-    $("nextStepSkill").textContent = "Mastery check · հաջող";
-    $("recommendationTitle").textContent = "Գլուխ I-ը ավարտված է";
-    $("recommendationText").textContent = "Անկախ յուրացման ստուգումը հաջողությամբ անցել եք։";
+    $("nextStepLabel").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.017', undefined, dashboardTextHy);
+    $("nextStepSkill").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.018', undefined, dashboardTextHy);
+    $("recommendationTitle").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.019', undefined, dashboardTextHy);
+    $("recommendationText").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.020', undefined, dashboardTextHy);
     resume.disabled = false;
-    resume.textContent = "Դիտել արդյունքը";
+    resume.textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.021', undefined, dashboardTextHy);
     resume.dataset.masteryRoute = "true";
     return;
   }
 
   if (data.activeSession?.mode === "mastery_check") {
-    $("nextStepLabel").textContent = "Շարունակել յուրացման ստուգումը";
-    $("nextStepSkill").textContent = `Mastery check · ${data.activeSession.answered_count ?? 0}/${data.activeSession.planned_item_count ?? 20}`;
-    $("recommendationTitle").textContent = "Շարունակել յուրացման ստուգումը";
-    $("recommendationText").textContent = "Դուք ունեք չավարտված անկախ ստուգում։";
+    $("nextStepLabel").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.022', undefined, dashboardTextHy);
+    $("nextStepSkill").textContent = uiText('dashboard.mastery.progress', {answered: String(data.activeSession.answered_count ?? 0), planned: String(data.activeSession.planned_item_count ?? 20)}, dashboardTextHy);
+    $("recommendationTitle").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.022', undefined, dashboardTextHy);
+    $("recommendationText").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.023', undefined, dashboardTextHy);
     resume.disabled = false;
-    resume.textContent = "Շարունակել ստուգումը";
+    resume.textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.024', undefined, dashboardTextHy);
     resume.dataset.masteryRoute = "true";
     return;
   }
@@ -91,74 +93,74 @@ function patchPrimaryForMastery(data) {
   if (data.activeSession) return;
 
   if (data.eligible) {
-    $("nextStepLabel").textContent = "Պատրաստ եք յուրացման ստուգմանը";
-    $("nextStepSkill").textContent = "Գլուխ I · 20 հարց";
-    $("recommendationTitle").textContent = "Անցեք Գլուխ I-ի յուրացման ստուգումը";
-    $("recommendationText").textContent = "Բոլոր ընթացիկ հմտությունները պատրաստ են անկախ ստուգման։ Անցողիկ կանոնը դեռ փորձնական է։";
+    $("nextStepLabel").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.025', undefined, dashboardTextHy);
+    $("nextStepSkill").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.026', undefined, dashboardTextHy);
+    $("recommendationTitle").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.027', undefined, dashboardTextHy);
+    $("recommendationText").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.028', undefined, dashboardTextHy);
     resume.disabled = false;
-    resume.textContent = data.latestCheck?.result === "failed" ? "Կրկին փորձել" : "Սկսել ստուգումը";
+    resume.textContent = data.latestCheck?.result === "failed" ? uiText('dashboard.home-dashboard.patchPrimaryForMastery.029', undefined, dashboardTextHy) : uiText('dashboard.home-dashboard.patchPrimaryForMastery.030', undefined, dashboardTextHy);
     resume.dataset.masteryRoute = "true";
     return;
   }
 
   if (data.retryBlocked && data.requiredSkills?.length) {
     const first = data.requiredSkills[0];
-    $("nextStepLabel").textContent = `Վարժանք՝ ${first.code}`;
+    $("nextStepLabel").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.031', {code: String(first.code)}, dashboardTextHy);
     $("nextStepSkill").textContent = first.nameHy;
     $("recommendationTitle").textContent = `${first.code} — ${first.nameHy}`;
-    $("recommendationText").textContent = "Յուրացման ստուգման կրկնակի փորձից առաջ ավարտեք պահանջվող վերականգնողական վարժանքը։";
+    $("recommendationText").textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.032', undefined, dashboardTextHy);
     resume.disabled = false;
-    resume.textContent = `Սկսել ${first.code} վարժանքը`;
+    resume.textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.033', {code: String(first.code)}, dashboardTextHy);
     resume.dataset.masteryRemediationSkill = first.id;
   }
 }
 
 function renderAssessment(data) {
   if (data.lifecycleState === "mastery_failed_final") {
-    setAssessment("Փորձերն ավարտված են", "Յուրացման երեք փորձերն ավարտված են։ Գլխի կրկնությունը հասանելի է։", "warning", "./practice.html?mode=chapter_review", "Կրկնել գլուխը");
+    setAssessment(uiText('dashboard.home-dashboard.renderAssessment.034', undefined, dashboardTextHy), uiText('dashboard.home-dashboard.renderAssessment.035', undefined, dashboardTextHy), "warning", "./practice.html?mode=chapter_review", uiText('dashboard.home-dashboard.patchPrimaryForMastery.016', undefined, dashboardTextHy));
   } else if (data.lifecycleState === "review_required_attempt_2" || data.lifecycleState === "review_required_attempt_3") {
-    setAssessment("Կրկնություն է պահանջվում", "Ավարտեք Գլխի կրկնությունը՝ հաջորդ փորձը բացելու համար։", "warning", "./practice.html?mode=chapter_review", "Անցնել կրկնություն");
+    setAssessment(uiText('dashboard.home-dashboard.renderAssessment.036', undefined, dashboardTextHy), uiText('dashboard.home-dashboard.renderAssessment.037', undefined, dashboardTextHy), "warning", "./practice.html?mode=chapter_review", uiText('dashboard.home-dashboard.renderAssessment.038', undefined, dashboardTextHy));
   } else if (data.lifecycleState === "mastery_retry_2_ready" || data.lifecycleState === "mastery_retry_3_ready") {
-    setAssessment("Հաջորդ փորձը հասանելի է", `Յուրացման ստուգում · Փորձ ${data.nextAttemptNumber ?? "—"} / 3`, "info", "./mastery.html", "Բացել ստուգումը");
+    setAssessment(uiText('dashboard.home-dashboard.renderAssessment.039', undefined, dashboardTextHy), `${uiText('dashboard.home-dashboard.renderAssessment.040', undefined, dashboardTextHy)} ${data.nextAttemptNumber ?? "—"} / 3`, "info", "./mastery.html", uiText('dashboard.home-dashboard.renderAssessment.041', undefined, dashboardTextHy));
   } else if (data.unitComplete || data.lifecycleState === "mastery_passed") {
     setAssessment(
-      "Ստուգարքն անցած է",
-      `Գլուխ I-ի յուրացման ստուգարքն անցած է${data.latestCheck?.percent != null ? ` · ${data.latestCheck.percent}%` : ""}։`,
+      uiText('dashboard.home-dashboard.renderAssessment.042', undefined, dashboardTextHy),
+      `${uiText('dashboard.home-dashboard.renderAssessment.043', undefined, dashboardTextHy)}${data.latestCheck?.percent != null ? ` · ${data.latestCheck.percent}%` : ""}։`,
       "success",
       "./assessment.html",
-      "Դիտել գնահատումը",
+      uiText('dashboard.home-dashboard.setAssessment.001', undefined, dashboardTextHy),
     );
   } else if (data.activeSession?.mode === "mastery_check") {
     setAssessment(
-      "Ընթացքի մեջ",
-      `Յուրացման ստուգում՝ ${data.activeSession.answered_count ?? 0}/${data.activeSession.planned_item_count ?? 20} հարց։`,
+      uiText('dashboard.home-dashboard.renderAssessment.044', undefined, dashboardTextHy),
+      `${uiText('dashboard.home-dashboard.renderAssessment.045', undefined, dashboardTextHy)} ${data.activeSession.answered_count ?? 0}/${data.activeSession.planned_item_count ?? 20} ${uiText('dashboard.home-dashboard.renderAssessment.046', undefined, dashboardTextHy)}`,
       "info",
       "./assessment.html",
-      "Բացել գնահատումը",
+      uiText('dashboard.home-dashboard.renderAssessment.047', undefined, dashboardTextHy),
     );
   } else if (data.eligible) {
     setAssessment(
-      "Պատրաստ է",
-      "Գլուխ I-ի 20-հարցանոց անկախ ստուգումը հասանելի է։ Անցողիկ շեմը փորձնական է։",
+      uiText('dashboard.home-dashboard.renderAssessment.048', undefined, dashboardTextHy),
+      uiText('dashboard.home-dashboard.renderAssessment.049', undefined, dashboardTextHy),
       "info",
       "./assessment.html",
-      "Բացել գնահատումը",
+      uiText('dashboard.home-dashboard.renderAssessment.047', undefined, dashboardTextHy),
     );
   } else if (data.retryBlocked) {
     setAssessment(
-      "Վերականգնում է պետք",
-      data.messageHy ?? "Կրկնակի փորձից առաջ պետք է ավարտել նշված վարժանքները։",
+      uiText('dashboard.home-dashboard.renderAssessment.050', undefined, dashboardTextHy),
+      data.messageHy ?? uiText('dashboard.home-dashboard.renderAssessment.051', undefined, dashboardTextHy),
       "warning",
       "./assessment.html",
-      "Դիտել պահանջները",
+      uiText('dashboard.home-dashboard.renderAssessment.052', undefined, dashboardTextHy),
     );
   } else {
     setAssessment(
-      "Դեռ փակ է",
-      data.messageHy ?? "Ամրապնդեք բոլոր հմտությունները՝ յուրացման ստուգումը բացելու համար։",
+      uiText('dashboard.home-dashboard.renderAssessment.053', undefined, dashboardTextHy),
+      data.messageHy ?? uiText('dashboard.home-dashboard.renderAssessment.054', undefined, dashboardTextHy),
       "neutral",
       "./assessment.html",
-      "Դիտել գնահատումը",
+      uiText('dashboard.home-dashboard.setAssessment.001', undefined, dashboardTextHy),
     );
   }
   patchPrimaryForMastery(data);
@@ -197,7 +199,7 @@ async function refreshAssessment() {
   ]);
   busy = false;
   if (statusError || lifecycleError) {
-    setAssessment("Չհաջողվեց բեռնել", (rateLimitMessage(statusError) ?? ("Յուրացման ստուգման վիճակը հիմա հասանելի չէ։")), "danger", "./assessment.html", "Բացել");
+    setAssessment(uiText('dashboard.home-dashboard.refreshAssessment.055', undefined, dashboardTextHy), (rateLimitMessage(statusError) ?? (uiText('dashboard.home-dashboard.refreshAssessment.056', undefined, dashboardTextHy))), "danger", "./assessment.html", uiText('dashboard.home-dashboard.refreshAssessment.057', undefined, dashboardTextHy));
     handleRequestedResume();
     return;
   }

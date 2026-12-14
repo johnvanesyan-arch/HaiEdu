@@ -1,3 +1,4 @@
+import { responseTextHy } from '../supabase/functions/_shared/response-copy.hy.mjs';
 import * as rateFeedbackBindings from '../web/rate-budget-feedback.mjs';
 import * as interfaceCopyBindings from './fixtures/interface-copy-bindings.mjs';
 import * as rateBudgetBindings from '../supabase/functions/_shared/rate-budget.mjs';
@@ -18,7 +19,7 @@ async function invoke(endpoint,body,opts={}){
  from(table){let key,mutation;const q={select(){return q;},eq(k,v){if(k==='id')key=v;return q;},update(value){mutation=value;return q;},insert(value){calls.push({type:'audit',value});return Promise.resolve({error:null});},async maybeSingle(){if(mutation){calls.push({type:'profile',mutation});return {data:opts.dbError?null:{id:key,...mutation},error:opts.dbError?{message:opts.dbError}:null};}return {data:key===actor?actorProfile:targetProfile};},async single(){return q.maybeSingle();},then(resolve){return Promise.resolve({count:2,error:null}).then(resolve);}};return q;},
  async rpc(name,params){calls.push({type:'rpc',name,params});return {data:name.includes('blockers')?[]:opts.rpcData??{revision,ended:true},error:opts.rpcError?{message:opts.rpcError}:null};}};
  const source=readFileSync(`supabase/functions/${endpoint}/index.ts`,'utf8').replace(/^import .*;\n/gm,'');
- vm.runInNewContext(stripTypeScriptTypes(source),Object.assign({...rateBudgetBindings,createClient:()=>client,hasActiveLiveSession:async()=>opts.live!==false,Deno:{env:{get:()=> 'configured'},serve:fn=>{handler=fn;}},Response,atob,console:{error(){}}},rateFeedbackBindings));
+ vm.runInNewContext(stripTypeScriptTypes(source),Object.assign({...rateBudgetBindings,responseTextHy,createClient:()=>client,hasActiveLiveSession:async()=>opts.live!==false,Deno:{env:{get:()=> 'configured'},serve:fn=>{handler=fn;}},Response,atob,console:{error(){}}},rateFeedbackBindings));
  const token=`x.${Buffer.from(JSON.stringify({aal:opts.aal??'aal2'})).toString('base64url')}.x`;
  const response=await handler(new Request('https://test.invalid',{method:'POST',headers:opts.header===false?{}:{Authorization:`Bearer ${token}`},body:JSON.stringify(body)}));
  return {status:response.status,data:await response.json(),calls};

@@ -1,3 +1,4 @@
+import {staticInterfaceSource} from "./fixtures/static-interface-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -5,7 +6,7 @@ import { readFileSync } from "node:fs";
 const activation = readFileSync("supabase/migrations/0032_sprint_11d_activate_reviewed_bank.sql", "utf8");
 const analyticsMigration = readFileSync("supabase/migrations/0033_sprint_11e_pilot_item_analytics.sql", "utf8");
 const endpoint = readFileSync("supabase/functions/get-pilot-item-analytics/index.ts", "utf8");
-const ui = readFileSync("web/content-evidence-page.js", "utf8");
+const ui = staticInterfaceSource("web/content-evidence-page.js");
 const html = readFileSync("web/content-evidence.html", "utf8");
 
 function has(text, pattern, message) {

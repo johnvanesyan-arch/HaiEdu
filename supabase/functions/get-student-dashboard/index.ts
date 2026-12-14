@@ -1,3 +1,4 @@
+import { dashboardTextHy } from "../_shared/dashboard-copy.hy.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
@@ -79,7 +80,7 @@ Deno.serve(async (req) => {
     return json({
       error: "course_access_required",
       courseKey: "physics:7",
-      messageHy: "Ֆիզիկա 7-ը հասանելի կդառնա համապատասխան դասարանին միանալուց հետո։",
+      messageHy: dashboardTextHy.legacyAccess,
     }, 403);
   }
 
@@ -213,18 +214,18 @@ Deno.serve(async (req) => {
   else recommendedAction = "unit_complete";
 
   const reasonHy = recommendedAction === "resume_session"
-    ? "Դուք ունեք չավարտված սեսիա։ Շարունակեք այնտեղից, որտեղ կանգ եք առել։"
+    ? dashboardTextHy.resumeSession
     : recommendedAction === "required_chapter_review"
-      ? "Յուրացման ստուգման հաջորդ փորձից առաջ պետք է ավարտեք պահանջվող Գլխի կրկնությունը։"
+      ? dashboardTextHy.reviewRequired
     : recommendedAction === "mastery_check_retry"
-      ? "Պահանջվող Գլխի կրկնությունն ավարտված է։ Յուրացման ստուգման հաջորդ փորձը հասանելի է։"
+      ? dashboardTextHy.retryAvailable
     : recommendedAction === "review_chapter"
-      ? "Յուրացման ստուգման երեք փորձերն ավարտված են։ Շարունակեք Գլխի կրկնությունը՝ հմտությունները ամրապնդելու համար։"
+      ? dashboardTextHy.attemptsEnded
     : recommendedAction === "take_diagnostic"
-      ? "Սկսեք ախտորոշիչից, որպեսզի համակարգը կազմի հմտությունների քարտեզ։"
+      ? dashboardTextHy.diagnostic
       : recommendedAction === "practice_skill"
-        ? `Խորհուրդ է տրվում սկսել ${recommended?.code} հմտությունից՝ հաշվի առնելով ախտորոշիչ արդյունքը և նախապայմանները։`
-        : "Այս բաժնի ընթացիկ հմտությունները ամրապնդված են։";
+        ? dashboardTextHy.startSkill(recommended?.code)
+        : dashboardTextHy.skillsReady;
 
   const recommendationSkill = recommendedAction === "practice_skill" ? recommended : null;
   const recommendationSnapshot = {

@@ -1,3 +1,4 @@
+import { dashboardTextHy } from "../_shared/dashboard-copy.hy.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2.57.4";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
@@ -125,16 +126,16 @@ async function overview(admin: any, actor: any, actorId: string) {
   const coveredSchools = new Set(effectiveAdmins.map((row: any) => row.school_id));
   const unstaffed = schools.filter((school: any) => !coveredSchools.has(school.id));
   const attention: any[] = [];
-  if (unstaffed.length) attention.push({ severity:"critical", label:`${unstaffed.length} դպրոց չունի ակտիվ ադմին`, detail:unstaffed.slice(0, 3).map((school: any) => school.name).join(", "), href:"#schoolsSection" });
-  if ((masterCount.count ?? 0) < 2) attention.push({ severity:"warning", label:"Վերականգնման երկրորդ master admin չկա", detail:"Ավելացրեք առանձին պատասխանատու հաշիվ, որպեսզի մեկ հաշվի կորուստը չփակի կառավարումը։", href:"./admin-security.html" });
-  if ((pendingInvites.count ?? 0) > 0) attention.push({ severity:"warning", label:`${pendingInvites.count} սպասվող հրավեր`, detail:"Ստուգեք չընդունված կամ շուտով ժամկետանց հրավերները։", href:"./school-admin.html#pendingPanel" });
-  if ((pendingDeletions.count ?? 0) > 0) attention.push({ severity:"warning", label:`${pendingDeletions.count} բաց ջնջման հարցում`, detail:"Վերանայեք յուրաքանչյուր հարցումը նախքան հետադարձելի չլինող քայլը։", href:"#deletionsSection" });
-  if ((archivedCount.count ?? 0) > 0) attention.push({ severity:"", label:`${archivedCount.count} արխիվացված հաշիվ`, detail:"Արխիվը պահպանում է պատմությունը և չի ծանրաբեռնում ընթացիկ ցանկը։", href:"#archiveSection" });
+  if (unstaffed.length) attention.push({ severity:"critical", label:dashboardTextHy.schoolsMissingAdmin(unstaffed.length), detail:unstaffed.slice(0, 3).map((school: any) => school.name).join(", "), href:"#schoolsSection" });
+  if ((masterCount.count ?? 0) < 2) attention.push({ severity:"warning", label:dashboardTextHy.secondAdmin, detail:dashboardTextHy.secondAdminDetail, href:"./admin-security.html" });
+  if ((pendingInvites.count ?? 0) > 0) attention.push({ severity:"warning", label:dashboardTextHy.invites(pendingInvites.count), detail:dashboardTextHy.invitesDetail, href:"./school-admin.html#pendingPanel" });
+  if ((pendingDeletions.count ?? 0) > 0) attention.push({ severity:"warning", label:dashboardTextHy.deletions(pendingDeletions.count), detail:dashboardTextHy.deletionsDetail, href:"#deletionsSection" });
+  if ((archivedCount.count ?? 0) > 0) attention.push({ severity:"", label:dashboardTextHy.archived(archivedCount.count), detail:dashboardTextHy.archivedDetail, href:"#archiveSection" });
   const auditIds = (auditResult.data ?? []).flatMap((event: any) => [event.actor_user_id, event.target_user_id]).filter(Boolean);
   const auditUsers = await profileUsersByIds(admin, auditIds);
   const userById = new Map(auditUsers.map((user: any) => [user.id, user]));
   return {
-    actor: { id:actorId, role:actor.role, displayName:actor.display_name ?? "Admin" },
+    actor: { id:actorId, role:actor.role, displayName:actor.display_name ?? dashboardTextHy.adminFallback },
     summary: {
       activeSchools: schools.length,
       activeSchoolAdmins: effectiveAdmins.length,
@@ -220,7 +221,7 @@ async function schoolDetail(admin: any, actor: any, actorId: string, body: any) 
   if (subjectResult.error) throw subjectResult.error;
   if (gradeResult.error) throw gradeResult.error;
   const subjects = new Map((subjectResult.data ?? []).map((row: any) => [row.id, row.name_hy || row.code]));
-  const grades = new Map((gradeResult.data ?? []).map((row: any) => [row.id, row.label_hy || `${row.grade_number}-րդ դասարան`]));
+  const grades = new Map((gradeResult.data ?? []).map((row: any) => [row.id, row.label_hy || dashboardTextHy.grade(row.grade_number)]));
   const studentsByClass = new Map<string, Set<string>>();
   for (const enrollment of enrollmentResult.data ?? []) {
     if (!studentsByClass.has(enrollment.class_id)) studentsByClass.set(enrollment.class_id, new Set());
@@ -229,7 +230,7 @@ async function schoolDetail(admin: any, actor: any, actorId: string, body: any) 
   const subjectsByMembership = new Map<string, string[]>();
   for (const authorization of authorizationResult.data ?? []) {
     const list = subjectsByMembership.get(authorization.teacher_membership_id) ?? [];
-    list.push(subjects.get(authorization.subject_id) || "Առարկա");
+    list.push(subjects.get(authorization.subject_id) || dashboardTextHy.subject);
     subjectsByMembership.set(authorization.teacher_membership_id, list);
   }
   const classesByMembership = new Map<string, any[]>();

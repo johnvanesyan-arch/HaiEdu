@@ -1,3 +1,5 @@
+import { responseTextHy } from '../../supabase/functions/_shared/response-copy.hy.mjs';
+import { dashboardTextHy } from '../../supabase/functions/_shared/dashboard-copy.hy.mjs';
 import {studentSqlProjection} from './student-embeds.mjs';
 import * as rateFeedbackBindings from '../../web/rate-budget-feedback.mjs';
 import * as rateBudgetBindings from '../../supabase/functions/_shared/rate-budget.mjs';
@@ -44,7 +46,7 @@ export async function postgresClient() {
 
 export function compile(source, bindings, names) {
   const code=ts.transpile(source.replace(/^import[\s\S]*?;\n/gm,'').replace(/^export /gm,''),{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None});
-  return vm.runInNewContext(code+'\n({'+names.join(',')+'})',Object.assign({...rateBudgetBindings,Response,Request,atob,URL,console,...bindings},rateFeedbackBindings));
+  return vm.runInNewContext(code+'\n({'+names.join(',')+'})',Object.assign({dashboardTextHy,responseTextHy,...rateBudgetBindings,Response,Request,atob,URL,console,...bindings},rateFeedbackBindings));
 }
 
 export function sqlAdmin(db) {

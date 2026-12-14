@@ -1,3 +1,4 @@
+import { responseTextHy } from "../_shared/response-copy.hy.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2.57.4";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
@@ -213,7 +214,7 @@ Deno.serve(async (req) => {
       if (blockerError) return json({ error: "offboarding_check_failed", detail: blockerError.message }, 500);
       if (blockers?.length) return json({
         error: "staff_offboarding_required",
-        detail: `Նախ փոխանցեք կամ կարգավորեք կապված գրառումները՝ ${blockers.join(", ")}`,
+        detail: responseTextHy.accountBlockers(blockers.join(", ")),
       }, 409);
       const { data: openRequest } = await admin.from("account_deletion_requests").select("id")
         .eq("user_id", targetUserId).in("status", ["pending", "processing"]).maybeSingle();
@@ -222,7 +223,7 @@ Deno.serve(async (req) => {
       const deleted = await admin.auth.admin.deleteUser(targetUserId, false);
       if (deleted.error) return json({
         error: "staff_offboarding_required",
-        detail: "Կապված գրառումները փոխվել են կամ մուտքի ծառայությունը մերժել է ջնջումը։ Թարմացրեք ցանկը և ստուգեք հաշիվը։",
+        detail: responseTextHy.failedDeletion,
       }, 409);
       await writeAudit(admin, {
         actor_user_id: actorId, actor_role: "admin", action: "admin.staff_account_erased",
@@ -344,7 +345,7 @@ Deno.serve(async (req) => {
       // execute the resumable protocol and understand its pending response.
       if (body.executionProtocol !== "teacher-task-privacy-v1") return json({
         error: "deletion_client_update_required",
-        detail: "Թարմացրեք էջը՝ ջնջման ընթացքն ու ավարտը ճիշտ տեսնելու համար։",
+        detail: responseTextHy.refreshDeletion,
       }, 409);
       const requestId = String(body.requestId ?? "");
       if (!/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(requestId)) return json({ error: "request_id_required" }, 400);

@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {dashboardTextHy} from './dashboard-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
@@ -84,7 +86,7 @@ resumeBtn?.addEventListener("click", async (event) => {
     data = result.data;
     if (result.error || !data) {
       window.dispatchEvent(new CustomEvent("amp-status", {
-        detail: { message: "Չհաջողվեց որոշել հաջորդ ուսուցման քայլը։", error: true },
+        detail: { message: uiText('dashboard.home-practice-router.view.001', undefined, dashboardTextHy), error: true },
       }));
       return;
     }

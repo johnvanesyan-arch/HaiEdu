@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform — Sprint Roadmap
 
+<!-- sprint-18-localization-20261214 -->
+**14 December 2026 UTC — [Sprint 18 Armenian interface and messages, local only](sprint-18-localization-20261214.md).** The local technical pass covers teacher workflows, authoring, shared messages, role names and mail drafts. Continue the separate Sprint 18.5 database rehearsal. Retain Armenian review and hosted release gates.
+
 <!-- sprint-18-account-copy-20261214 -->
 **14 December 2026 UTC — [Sprint 18 account messages, local only](sprint-18-account-copy-20261214.md).** Continue Sprint 18 implementation locally while hosted access is deferred. The account, privacy and class-joining messages are centralized on this branch. Teacher interfaces, email and notification templates, terminology and human review remain open.
 

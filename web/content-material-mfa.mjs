@@ -1,3 +1,6 @@
+import {uiText} from './interface-locale.mjs';
+import {contentReviewTextHy} from './content-review-copy.hy.mjs';
+import {escapeHtml as escapeCopy} from './text-safety.mjs';
 import {accountSessionIdentity,createAccountMfaScope} from './supabase-browser.bundle.mjs';
 
 // Used only by unit-material review. Supabase verifies the factor and issues the AAL2 session.
@@ -84,16 +87,16 @@ export async function ensureMaterialMfa(client,isCurrent){
   if(security.aal?.currentLevel==='aal2')return complete(true);
   let factors=(security.factors?.totp??[]).filter(f=>f.status==='verified'&&(!f.factor_type||f.factor_type==='totp')),enrollment=null;
   if(!factors.length){
-   enrollment=await scope.enroll({factorType:'totp',friendlyName:'HaiEdu բովանդակության ստուգում'});
+   enrollment=await scope.enroll({factorType:'totp',friendlyName:uiText('contentReview.content-material-mfa.start.001', undefined, contentReviewTextHy)});
    if(!run.current())return complete(false);
    run.enrollmentId=enrollment.id;factors=[enrollment];
   }
-  const dialog=document.createElement('dialog');run.dialog=dialog;dialog.className='material-mfa';dialog.setAttribute('aria-label','Բազմագործոն հաստատում');
-  dialog.innerHTML='<h2>Բազմագործոն հաստատում</h2><p>Մուտքագրեք ձեր հաստատող հավելվածի կոդը։</p><div data-enrollment></div><label>Հաստատման եղանակ<select></select></label><label>Հաստատման կոդ<input inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label><p role="status"></p><div class="material-actions"><button type="button" data-verify>Հաստատել</button><button type="button" data-cancel class="ghost">Չեղարկել</button></div>';
+  const dialog=document.createElement('dialog');run.dialog=dialog;dialog.className='material-mfa';dialog.setAttribute('aria-label',uiText('contentReview.content-material-mfa.start.002', undefined, contentReviewTextHy));
+  dialog.innerHTML=`<h2>${escapeCopy(uiText('contentReview.content-material-mfa.start.002', undefined, contentReviewTextHy))}</h2><p>${escapeCopy(uiText('contentReview.content-material-mfa.start.003', undefined, contentReviewTextHy))}</p><div data-enrollment></div><label>${escapeCopy(uiText('contentReview.content-material-mfa.start.004', undefined, contentReviewTextHy))}<select></select></label><label>${escapeCopy(uiText('contentReview.content-material-mfa.start.005', undefined, contentReviewTextHy))}<input inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label><p role="status"></p><div class="material-actions"><button type="button" data-verify>${escapeCopy(uiText('contentReview.content-material-mfa.start.006', undefined, contentReviewTextHy))}</button><button type="button" data-cancel class="ghost">${escapeCopy(uiText('contentReview.content-material-mfa.start.007', undefined, contentReviewTextHy))}</button></div>`;
   const select=dialog.querySelector('select'),input=dialog.querySelector('input'),status=dialog.querySelector('[role=status]'),verify=dialog.querySelector('[data-verify]'),cancel=dialog.querySelector('[data-cancel]');
   run.input=input;run.status=status;run.select=select;
-  for(const [i,f]of factors.entries()){const o=document.createElement('option');o.value=f.id;o.textContent=f.friendly_name||`Հաստատման եղանակ ${i+1}`;select.append(o);}
-  if(enrollment){const box=dialog.querySelector('[data-enrollment]'),p=document.createElement('p');p.textContent='Սկանավորեք QR կոդը հաստատող հավելվածով կամ մուտքագրեք բանալին։';box.append(p);const qr=String(enrollment.totp?.qr_code??'');if(/^data:image\/(?:svg\+xml|png)(?:;[^,]+)?,/i.test(qr)){const img=document.createElement('img');img.src=qr;img.alt='Հաստատող հավելվածի QR կոդ';box.append(img);run.qr=img;}const secret=document.createElement('code');secret.textContent=enrollment.totp?.secret??'';box.append(secret);run.secret=secret;}
+  for(const [i,f]of factors.entries()){const o=document.createElement('option');o.value=f.id;o.textContent=f.friendly_name||`${uiText('contentReview.content-material-mfa.start.004', undefined, contentReviewTextHy)} ${i+1}`;select.append(o);}
+  if(enrollment){const box=dialog.querySelector('[data-enrollment]'),p=document.createElement('p');p.textContent=uiText('contentReview.content-material-mfa.start.008', undefined, contentReviewTextHy);box.append(p);const qr=String(enrollment.totp?.qr_code??'');if(/^data:image\/(?:svg\+xml|png)(?:;[^,]+)?,/i.test(qr)){const img=document.createElement('img');img.src=qr;img.alt=uiText('contentReview.content-material-mfa.start.009', undefined, contentReviewTextHy);box.append(img);run.qr=img;}const secret=document.createElement('code');secret.textContent=enrollment.totp?.secret??'';box.append(secret);run.secret=secret;}
   document.body.append(dialog);dialog.showModal();input.focus();
   dialog.addEventListener('cancel',event=>{event.preventDefault();if(!run.busy)void finish(false,true);});
   cancel.onclick=()=>{if(!run.busy)void finish(false,true);};
@@ -102,15 +105,15 @@ export async function ensureMaterialMfa(client,isCurrent){
    if(run.busy||run.done||run.finishing)return;
    if(!run.current())return complete(false);
    const code=input.value.trim();
-   if(!/^\d{6,8}$/.test(code)){status.textContent='Մուտքագրեք հավելվածում երևացող կոդը։';return;}
-   run.busy=true;run.verificationAttempted=true;verify.disabled=cancel.disabled=true;status.textContent='Կոդը ստուգվում է…';
+   if(!/^\d{6,8}$/.test(code)){status.textContent=uiText('contentReview.content-material-mfa.start.010', undefined, contentReviewTextHy);return;}
+   run.busy=true;run.verificationAttempted=true;verify.disabled=cancel.disabled=true;status.textContent=uiText('contentReview.content-material-mfa.start.011', undefined, contentReviewTextHy);
    try{
     await scope.verify({factorId:select.value,code});
     if(!run.current())return complete(false);
     return finish(true);
    }catch(error){
     if(!run.current()||changed(error))return complete(false);
-    status.textContent='Կոդը չի հաստատվել։ Փորձեք նորից։';run.busy=false;verify.disabled=cancel.disabled=false;
+    status.textContent=uiText('contentReview.content-material-mfa.start.012', undefined, contentReviewTextHy);run.busy=false;verify.disabled=cancel.disabled=false;
    }
   };
  };

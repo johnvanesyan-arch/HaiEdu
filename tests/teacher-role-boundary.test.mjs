@@ -1,3 +1,5 @@
+import { dashboardTextHy } from '../supabase/functions/_shared/dashboard-copy.hy.mjs';
+import * as interfaceCopyBindings from './fixtures/interface-copy-bindings.mjs';
 import * as rateFeedbackBindings from '../web/rate-budget-feedback.mjs';
 import * as rateBudgetBindings from '../supabase/functions/_shared/rate-budget.mjs';
 import {escapeHtml} from '../web/text-safety.mjs';
@@ -28,7 +30,7 @@ async function callEndpoint(name, role, active = true, authenticated = true, ins
     },
   };
   const source = readFileSync(`supabase/functions/${name}/index.ts`, 'utf8').replace(/^import .*;\n/gm, '');
-  vm.runInNewContext(stripTypeScriptTypes(source), Object.assign({...rateBudgetBindings,
+  vm.runInNewContext(stripTypeScriptTypes(source), Object.assign({...rateBudgetBindings,dashboardTextHy,
     AcademicContextDenied, createClient: () => client, hasActiveLiveSession: async () => active,
     loadInitialDiagnostics,
     resolveActiveCurriculumRelease: async () => 'release-test',
@@ -103,7 +105,7 @@ async function openTeacherPage(profile, profileError = null) {
   };
   let source = readFileSync('web/teacher.js', 'utf8').replace(/^import .*;\n/gm, '');
   source = source.slice(0, source.indexOf('$("signOutBtn").addEventListener'));
-  const context = vm.createContext(Object.assign({ createClient: () => client, SUPABASE_URL: '', SUPABASE_PUBLISHABLE_KEY: '',
+  const context = vm.createContext(Object.assign({}, interfaceCopyBindings, { createClient: () => client, SUPABASE_URL: '', SUPABASE_PUBLISHABLE_KEY: '',
     // This import-stripping VM checks routing, not DOM focus. Native Chromium
     // keyboard-focus cases exercise the actual drawer controller separately.
     createModalFocus:()=>({open(){},close(){}}),

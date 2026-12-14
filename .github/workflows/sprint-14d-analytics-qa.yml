@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'web/service-feedback-copy.hy.mjs'
+      - 'web/terminology.hy.mjs'
       - 'web/learning-copy.hy.mjs'
       - 'web/learning-pages-copy.hy.mjs'
       - 'web/admin-copy.hy.mjs'

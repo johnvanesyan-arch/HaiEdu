@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {contentReviewTextHy} from './content-review-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml as esc} from './text-safety.mjs';
 import { signOutAccount } from './account-signout.mjs';
@@ -107,7 +109,7 @@ export async function invokeContent(name, body = {}) {
     const payload = response instanceof Response ? await response.clone().json().catch(() => null) : null;
     if (version !== contentSessionVersion) throw new Error("content_session_ended");
     if (name === "get-content-quality-dashboard" && (!payload?.error || payload.error === "content_quality_dashboard_failed" || payload.error.endsWith("_query_failed"))) {if(rateLimitMessage(payload?.error))throw payload?.error;
-      throw new Error("Չհաջողվեց թարմացնել հարցերի և QA-ի տվյալները։ Սեղմեք «Թարմացնել»․ կրկին QA գործարկելու կարիք չկա, եթե հարցը չեք փոխել։");
+      throw new Error(uiText('contentReview.content-workspace.invokeContent.001', undefined, contentReviewTextHy));
     }
     throw new Error(payload?.detail || payload?.error || data?.detail || data?.error || error.message);
   }
@@ -117,9 +119,9 @@ export async function invokeContent(name, body = {}) {
 
 export function curriculumContext(item) {
   const context = item?.curriculum;
-  if (!context) return "Չկապակցված ուսումնական համատեքստ";
+  if (!context) return uiText('contentReview.content-workspace.curriculumContext.002', undefined, contentReviewTextHy);
   return [
-    context.grade?.labelHy || (context.grade?.number ? `${context.grade.number}-րդ դասարան` : ""),
+    context.grade?.labelHy || (context.grade?.number ? uiText('contentReview.content-curriculum.gradeValue.003', {number: String(context.grade.number)}, contentReviewTextHy) : ""),
     context.subject?.nameHy || context.subject?.nameEn || "",
     context.unit?.titleHy || context.unit?.code || "",
   ].filter(Boolean).join(" · ");
@@ -127,19 +129,19 @@ export function curriculumContext(item) {
 
 export function reviewLabel(status) {
   return ({
-    unreviewed: "Չստուգված",
-    needs_review: "Ստուգման է սպասում",
-    in_review: "Ստուգման փուլում",
-    changes_requested: "Փոփոխություն է պահանջվում",
-    approved: "Հաստատված",
+    unreviewed: uiText('contentReview.content-home.cards.015', undefined, contentReviewTextHy),
+    needs_review: uiText('contentReview.content-workspace.reviewLabel.003', undefined, contentReviewTextHy),
+    in_review: uiText('contentReview.content-workspace.reviewLabel.004', undefined, contentReviewTextHy),
+    changes_requested: uiText('contentReview.content-home.cards.011', undefined, contentReviewTextHy),
+    approved: uiText('contentReview.content-curriculum-map.render.011', undefined, contentReviewTextHy),
   })[status] || status || "—";
 }
 
 export function qaLabel(item) {
-  if (!item?.latestQa) return { text: "QA չի գործարկվել", key: "missing" };
+  if (!item?.latestQa) return { text: uiText('contentReview.content-materials.qaLabel.022', undefined, contentReviewTextHy), key: "missing" };
   return item.latestQa.passed
-    ? { text: "QA անցած", key: "pass" }
-    : { text: "QA խնդիր", key: "fail" };
+    ? { text: uiText('contentReview.content-materials.qaLabel.021', undefined, contentReviewTextHy), key: "pass" }
+    : { text: uiText('contentReview.content-curriculum-map.render.007', undefined, contentReviewTextHy), key: "fail" };
 }
 
 export async function mountContentWorkspace(render, { gateId = "console", authPanelId = "authPanel", authMessageId = "authMessage" } = {}) {
@@ -183,7 +185,7 @@ export async function mountContentWorkspace(render, { gateId = "console", authPa
         gate?.classList.remove("hidden");
       } catch(rateError) {
         if (current !== version) return;
-        if (authMessage) authMessage.textContent = (rateLimitMessage(rateError) ?? ("Այս բաժինը հասանելի չէ այս հաշվին կամ տվյալները ժամանակավորապես չեն բեռնվում։"));
+        if (authMessage) authMessage.textContent = (rateLimitMessage(rateError) ?? (uiText('contentReview.content-workspace.show.005', undefined, contentReviewTextHy)));
         authPanel?.classList.remove("hidden");
       }
     })().finally(() => {

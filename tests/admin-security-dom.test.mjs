@@ -125,7 +125,7 @@ test('challenge options preserve hostile text and exact IDs without parsing HTML
   assert.equal(options[0].value, hostileId);
   assert.equal(options[0].textContent, hostileName);
   assert.equal(options[0].children.length, 0);
-  assert.equal(options[1].textContent, 'Authenticator 2');
+  assert.equal(options[1].textContent, 'Հաստատող հավելված 2');
   h.get('challengeFactor').value = hostileId;
   h.get('challengeCode').value = ' 123456 ';
   await h.api.verifyChallenge({ preventDefault() {} });
@@ -145,7 +145,7 @@ test('factor rows use text and dataset, retain labels and remove the exact selec
   assert.equal(rows[0].className, 'factor-row');
   assert.equal(rows[0].children[0].children[0].textContent, hostileName);
   assert.equal(rows[0].children[0].children[0].children.length, 0);
-  assert.match(rows[0].children[0].children[1].textContent, /Authenticator հավելված/);
+  assert.match(rows[0].children[0].children[1].textContent, /Հաստատող հավելված/);
   assert.match(rows[1].children[0].children[1].textContent, /Հեռախոս/);
   const button = rows[1].children[1];
   assert.equal(button.type, 'button');

@@ -1,3 +1,4 @@
+import {staticInterfaceSource} from "./fixtures/static-interface-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -12,7 +13,7 @@ const endpoint = read("supabase/functions/manage-remediation-guides/index.ts");
 const validation = read("supabase/functions/_shared/remediation-authoring-validation.mjs");
 const resolver = read("supabase/functions/get-remediation-help/index.ts");
 const html = read("web/content-guides.html");
-const ui = read("web/content-guides.js");
+const ui = staticInterfaceSource("web/content-guides.js");
 const styles = read("web/content-guides.css");
 const nav = read("web/role-layout.js");
 

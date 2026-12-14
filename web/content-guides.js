@@ -1,3 +1,6 @@
+import {uiText} from './interface-locale.mjs';
+import {contentGuidesTextHy} from './content-guides-copy.hy.mjs';
+import {escapeHtml as escapeCopy} from './text-safety.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {errorTextHy,mappedErrorLabel,ownErrorLabel} from './interface-errors.hy.mjs';
 import {escapeHtml as esc} from './text-safety.mjs';
@@ -24,57 +27,57 @@ let previewToken = 0;
 const workflowsInFlight = new Map();
 
 const statusLabels = {
-  draft: "Սևագիր",
-  review: "Ստուգված",
-  published: "Հրապարակված",
-  archived: "Արխիվացված",
+  draft: uiText('contentGuides.content-guides.statusLabels.001', undefined, contentGuidesTextHy),
+  review: uiText('contentGuides.content-guides.statusLabels.002', undefined, contentGuidesTextHy),
+  published: uiText('contentGuides.content-guides.statusLabels.003', undefined, contentGuidesTextHy),
+  archived: uiText('contentGuides.content-guides.statusLabels.004', undefined, contentGuidesTextHy),
 };
 
 const variantBucketLabels = {
-  diagnostic: "Ախտորոշիչ",
-  practice: "Վարժանք",
-  mastery_check: "Յուրացման ստուգում",
-  chapter_review: "Բաժնի ամփոփում",
-  fixed: "Ֆիքսված հարց",
-  other: "Այլ",
+  diagnostic: uiText('contentGuides.content-guides.variantBucketLabels.005', undefined, contentGuidesTextHy),
+  practice: uiText('contentGuides.content-guides.variantBucketLabels.006', undefined, contentGuidesTextHy),
+  mastery_check: uiText('contentGuides.content-guides.variantBucketLabels.007', undefined, contentGuidesTextHy),
+  chapter_review: uiText('contentGuides.content-guides.variantBucketLabels.008', undefined, contentGuidesTextHy),
+  fixed: uiText('contentGuides.content-guides.variantBucketLabels.009', undefined, contentGuidesTextHy),
+  other: uiText('contentGuides.content-guides.variantBucketLabels.010', undefined, contentGuidesTextHy),
 };
 
 const difficultyBandLabels = {
-  foundation: "Հիմքային",
-  core: "Հիմնական",
-  challenge: "Առաջադեմ",
+  foundation: uiText('contentGuides.content-guides.difficultyBandLabels.011', undefined, contentGuidesTextHy),
+  core: uiText('contentGuides.content-guides.difficultyBandLabels.012', undefined, contentGuidesTextHy),
+  challenge: uiText('contentGuides.content-guides.difficultyBandLabels.013', undefined, contentGuidesTextHy),
 };
 
 const errorLabels = {
-  mfa_required: "Այս գործողության համար հաստատեք բազմագործոն մուտքը (MFA)։",
-  stale_authoring_version: "Ուղեցույցը մինչ այդ փոխվել է։ Թարմացրեք տվյալները և նորից փորձեք։",
-  draft_required_before_review: "Նախ պահպանեք սևագիրը, ապա ուղարկեք ստուգման։",
-  review_required_before_publish: "Հրապարակելուց առաջ ուղեցույցը պետք է անցնի ստուգման փուլ։",
-  published_content_must_match_review: "Հրապարակվող բովանդակությունը չի համընկնում ստուգված տարբերակին։ Փոփոխությունները նորից պահպանեք որպես սևագիր և ուղարկեք ստուգման։",
-  unsaved_changes_must_be_saved: "Ստուգված նշելուց առաջ պահպանեք բովանդակության փոփոխությունները։",
-  published_guide_required_before_archive: "Արխիվացվում է միայն հրապարակված ուղեցույցը։",
-  skill_fallback_still_required: "Այս հմտության ուղեցույցը դեռ անհրաժեշտ պահուստային ուղի է և չի կարող արխիվացվել։",
-  skill_fallback_missing: "Այս ձևանմուշի համար հրապարակված հմտության պահուստային ուղեցույց չկա։",
-  change_rationale_required: "Նշեք փոփոխության պատճառը։",
-  guide_validation_failed: "Ստուգումը սխալներ է գտել։ Ուղղեք դրանք և նորից փորձեք։",
-  account_or_session_inactive: "Հաշիվը կամ սեսիան ակտիվ չէ։ Նորից մուտք գործեք։",
-  content_authoring_role_required: "Այս բաժինը հասանելի է միայն բովանդակության ստուգողին կամ հարթակի ադմինիստրատորին։",
-  mfa_enrollment_cancelled: "Բազմագործոն մուտքի կարգավորումը չավարտվեց։",
-  mfa_verification_failed: "Հաստատման կոդը չընդունվեց։ Ստուգեք կոդը և նորից փորձեք։",
-  expected_authoring_version_required: "Ուղեցույցի խմբագրվող տարբերակի համարը բացակայում է։ Թարմացրեք էջը և կրկին փորձեք։",
-  guide_catalog_failed: "Չհաջողվեց բեռնել ուղեցույցների ցանկը։",
-  guide_create_failed: "Չհաջողվեց ստեղծել ուղեցույցի սևագիրը։",
-  guide_history_failed: "Չհաջողվեց բեռնել ուղեցույցի տարբերակների պատմությունը։",
-  guide_identity_required: "Ուղեցույցը չի նույնականացվել։ Վերադարձեք ցանկ և նորից բացեք այն։",
-  guide_not_found: "Ուղեցույցը չի գտնվել։ Թարմացրեք ցանկը։",
-  guide_scope_required: "Ուղեցույցի մակարդակը նշված չէ։",
-  guide_target_required: "Ուղեցույցի հմտությունը կամ հարցի ձևանմուշը նշված չէ։",
-  guide_workflow_failed: "Ուղեցույցի գործողությունը չհաջողվեց։",
-  invalid_action: "Այս գործողությունը չի աջակցվում։",
-  invalid_json: "Ուղարկված տվյալները վավեր չեն։",
-  method_not_allowed: "Այս հարցումը չի աջակցվում։",
-  server_not_configured: "Սերվերի կարգավորումը թերի է։ Դիմեք հարթակի ադմինիստրատորին։",
-  unauthorized: "Սեսիան վավեր չէ։ Նորից մուտք գործեք։",
+  mfa_required: uiText('contentGuides.content-guides.errorLabels.014', undefined, contentGuidesTextHy),
+  stale_authoring_version: uiText('contentGuides.content-guides.errorLabels.015', undefined, contentGuidesTextHy),
+  draft_required_before_review: uiText('contentGuides.content-guides.errorLabels.016', undefined, contentGuidesTextHy),
+  review_required_before_publish: uiText('contentGuides.content-guides.errorLabels.017', undefined, contentGuidesTextHy),
+  published_content_must_match_review: uiText('contentGuides.content-guides.errorLabels.018', undefined, contentGuidesTextHy),
+  unsaved_changes_must_be_saved: uiText('contentGuides.content-guides.errorLabels.019', undefined, contentGuidesTextHy),
+  published_guide_required_before_archive: uiText('contentGuides.content-guides.errorLabels.020', undefined, contentGuidesTextHy),
+  skill_fallback_still_required: uiText('contentGuides.content-guides.errorLabels.021', undefined, contentGuidesTextHy),
+  skill_fallback_missing: uiText('contentGuides.content-guides.errorLabels.022', undefined, contentGuidesTextHy),
+  change_rationale_required: uiText('contentGuides.content-guides.errorLabels.023', undefined, contentGuidesTextHy),
+  guide_validation_failed: uiText('contentGuides.content-guides.errorLabels.024', undefined, contentGuidesTextHy),
+  account_or_session_inactive: uiText('contentGuides.content-guides.errorLabels.025', undefined, contentGuidesTextHy),
+  content_authoring_role_required: uiText('contentGuides.content-guides.errorLabels.026', undefined, contentGuidesTextHy),
+  mfa_enrollment_cancelled: uiText('contentGuides.content-guides.errorLabels.027', undefined, contentGuidesTextHy),
+  mfa_verification_failed: uiText('contentGuides.content-guides.errorLabels.028', undefined, contentGuidesTextHy),
+  expected_authoring_version_required: uiText('contentGuides.content-guides.errorLabels.029', undefined, contentGuidesTextHy),
+  guide_catalog_failed: uiText('contentGuides.content-guides.errorLabels.030', undefined, contentGuidesTextHy),
+  guide_create_failed: uiText('contentGuides.content-guides.errorLabels.031', undefined, contentGuidesTextHy),
+  guide_history_failed: uiText('contentGuides.content-guides.errorLabels.032', undefined, contentGuidesTextHy),
+  guide_identity_required: uiText('contentGuides.content-guides.errorLabels.033', undefined, contentGuidesTextHy),
+  guide_not_found: uiText('contentGuides.content-guides.errorLabels.034', undefined, contentGuidesTextHy),
+  guide_scope_required: uiText('contentGuides.content-guides.errorLabels.035', undefined, contentGuidesTextHy),
+  guide_target_required: uiText('contentGuides.content-guides.errorLabels.036', undefined, contentGuidesTextHy),
+  guide_workflow_failed: uiText('contentGuides.content-guides.errorLabels.037', undefined, contentGuidesTextHy),
+  invalid_action: uiText('contentGuides.content-guides.errorLabels.038', undefined, contentGuidesTextHy),
+  invalid_json: uiText('contentGuides.content-guides.errorLabels.039', undefined, contentGuidesTextHy),
+  method_not_allowed: uiText('contentGuides.content-guides.errorLabels.040', undefined, contentGuidesTextHy),
+  server_not_configured: uiText('contentGuides.content-guides.errorLabels.041', undefined, contentGuidesTextHy),
+  unauthorized: uiText('contentGuides.content-guides.errorLabels.042', undefined, contentGuidesTextHy),
 };
 
 
@@ -117,7 +120,7 @@ function uniqueBy(items, key, label) {
   return [...values.entries()].sort((a, b) => String(a[1]).localeCompare(String(b[1]), "hy"));
 }
 
-function fillSelect(id, values, allLabel = "Բոլորը") {
+function fillSelect(id, values, allLabel = uiText('contentGuides.content-guides.fillSelect.043', undefined, contentGuidesTextHy)) {
   const select = $(id);
   const current = select.value;
   select.innerHTML = `<option value="">${esc(allLabel)}</option>${values.map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`).join("")}`;
@@ -147,13 +150,13 @@ function matchesAcademicSelection(guide, through = "template") {
 function populateFilters() {
   fillSelect("subjectFilter", uniqueBy(catalog, (g) => g.subjectId, (g) => g.subjectNameHy));
   const bySubject = catalog.filter((g) => matchesAcademicSelection(g, "subject"));
-  fillSelect("gradeFilter", uniqueBy(bySubject, (g) => g.gradeId, (g) => g.gradeLabelHy || `${g.gradeNumber}-րդ դասարան`));
+  fillSelect("gradeFilter", uniqueBy(bySubject, (g) => g.gradeId, (g) => g.gradeLabelHy || uiText('contentGuides.content-guides.populateFilters.044', {gradeNumber: String(g.gradeNumber)}, contentGuidesTextHy)));
 
   const byGrade = catalog.filter((g) => matchesAcademicSelection(g, "grade"));
   const programmes = [];
   for (const guide of byGrade) {
     for (const programme of guide.programmes ?? []) {
-      programmes.push({ ...programme, context: `${guide.subjectNameHy} · ${guide.gradeLabelHy || `${guide.gradeNumber}-րդ դասարան`}` });
+      programmes.push({ ...programme, context: `${guide.subjectNameHy} · ${guide.gradeLabelHy || uiText('contentGuides.content-guides.populateFilters.044', {gradeNumber: String(guide.gradeNumber)}, contentGuidesTextHy)}` });
     }
   }
   fillSelect("programmeFilter", uniqueBy(programmes, (p) => p.id, (p) => `${p.context} · ${p.versionLabel || p.id}`));
@@ -221,30 +224,30 @@ function renderStats(actor) {
 }
 
 function renderAssurance() {
-  $("assuranceLevel").textContent = currentActor?.aal === "aal2" ? "AAL2 · հաստատված" : "AAL1 · լրացուցիչ հաստատում";
+  $("assuranceLevel").textContent = currentActor?.aal === "aal2" ? uiText('contentGuides.content-guides.renderAssurance.045', undefined, contentGuidesTextHy) : uiText('contentGuides.content-guides.renderAssurance.046', undefined, contentGuidesTextHy);
 }
 
 function renderRows() {
   const guides = filteredGuides();
-  $("guideCount").textContent = `${guides.length} ուղեցույց`;
+  $("guideCount").textContent = uiText('contentGuides.content-guides.renderRows.047', {length: String(guides.length)}, contentGuidesTextHy);
   const labels = selectedFilterLabels();
   $("activeScopeSummary").textContent = labels.length
-    ? `Ընտրված ուսումնական շրջանակ՝ ${labels.join(" → ")}`
-    : "Ցուցադրվում են բոլոր հասանելի ուսումնական շրջանակները։";
+    ? `${uiText('contentGuides.content-guides.renderRows.048', undefined, contentGuidesTextHy)} ${labels.join(" → ")}`
+    : uiText('contentGuides.content-guides.renderRows.049', undefined, contentGuidesTextHy);
   $("guideRows").innerHTML = guides.map((guide) => {
     const id = `${guide.guideScope}:${guide.guideSourceId}`;
     const code = guide.guideScope === "template" ? guide.itemTemplateCode : guide.skillCode;
-    const scope = guide.guideScope === "template" ? "Ձևանմուշ" : "Հմտություն";
+    const scope = guide.guideScope === "template" ? uiText('contentGuides.content-guides.scope.050', undefined, contentGuidesTextHy) : uiText('contentGuides.content-guides.scope.051', undefined, contentGuidesTextHy);
     const programme = (guide.programmes ?? []).map((entry) => entry.versionLabel).filter(Boolean).join(" · ") || "—";
     const units = (guide.units ?? []).map((entry) => `${entry.code || ""} ${entry.titleHy || ""}`.trim()).filter(Boolean).join(" · ") || "—";
     return `<tr data-guide-id="${esc(id)}" class="${selectedId === id ? "selected" : ""}">
       <td><span class="guide-chip">${scope}</span></td>
-      <td><strong>${esc(guide.subjectNameHy)}</strong><div class="subtle small">${esc(guide.gradeLabelHy || `${guide.gradeNumber}-րդ դասարան`)}</div></td>
+      <td><strong>${esc(guide.subjectNameHy)}</strong><div class="subtle small">${esc(guide.gradeLabelHy || uiText('contentGuides.content-guides.populateFilters.044', {gradeNumber: String(guide.gradeNumber)}, contentGuidesTextHy))}</div></td>
       <td><strong>${esc(programme)}</strong><div class="subtle small">${esc(units)}</div></td>
       <td><strong>${esc(code)}</strong><div class="subtle small">${esc(guide.content?.titleHy || guide.skillNameHy)}</div></td>
-      <td>${esc(guide.specializationCode || "Ընդհանուր")}</td>
+      <td>${esc(guide.specializationCode || uiText('contentGuides.content-guides.renderRows.052', undefined, contentGuidesTextHy))}</td>
       <td><span class="status-chip" data-status="${esc(guide.lifecycleStatus)}">${esc(statusLabels[guide.lifecycleStatus] || guide.lifecycleStatus)}</span></td>
-      <td>հեղ. ${esc(guide.authoringVersion)} · գործ. ${esc(guide.runtimeVersion)}</td>
+      <td>${escapeCopy(uiText('contentGuides.content-guides.renderRows.053', undefined, contentGuidesTextHy))} ${esc(guide.authoringVersion)} ${uiText('contentGuides.content-guides.renderRows.054', undefined, contentGuidesTextHy)} ${esc(guide.runtimeVersion)}</td>
     </tr>`;
   }).join("");
   document.querySelectorAll("#guideRows tr[data-guide-id]").forEach((row) => {
@@ -278,7 +281,7 @@ function setWorkspaceMode(mode) {
 
 async function openGuide(id, { replace = false, force = false } = {}) {
   if (!id) return;
-  if (!force && id !== selectedId && editorDirty && !confirm("Չպահպանված փոփոխությունները չեղարկե՞լ։")) {
+  if (!force && id !== selectedId && editorDirty && !confirm(uiText('contentGuides.content-guides.openGuide.055', undefined, contentGuidesTextHy))) {
     renderRows();
     return;
   }
@@ -290,7 +293,7 @@ async function openGuide(id, { replace = false, force = false } = {}) {
 }
 
 function returnToGuideList({ replace = false, force = false } = {}) {
-  if (!force && editorDirty && !confirm("Չպահպանված փոփոխությունները չեղարկե՞լ և վերադառնալ ցանկին։")) return;
+  if (!force && editorDirty && !confirm(uiText('contentGuides.content-guides.returnToGuideList.056', undefined, contentGuidesTextHy))) return;
   invalidateGuidePreview();
   ++loadToken;
   editorDirty = false;
@@ -304,27 +307,27 @@ function returnToGuideList({ replace = false, force = false } = {}) {
 
 function validationLabel(code) {
   const translations = {
-    source_title_missing: "Աղբյուրի վերնագիրը նշված չէ։",
-    source_locator_missing: "Աղբյուրի էջը կամ բաժինը նշված չէ։",
-    source_url_missing: "Աղբյուրի հղումը նշված չէ։",
-    source_url_invalid: "Աղբյուրի հղումը պետք է սկսվի http:// կամ https:// ձևով։",
-    preview_variant_missing: "Նախադիտման համար գործող հարցի տարբերակ չի գտնվել։",
-    invalid_placeholder_syntax: "Տեղապահի գրությունը սխալ է։ Օգտագործեք {{parameterName}} ձևը։",
-    skill_guide_placeholders_not_allowed: "Հմտության մակարդակի ուղեցույցում տեղապահեր չեն թույլատրվում։",
-    worked_example_duplicates_live_item: "Նմանատիպ օրինակը կրկնում է գործող հարցը։",
-    worked_example_reuses_live_task: "Նմանատիպ օրինակը կրկնում է հարցի տրված արժեքներն ու համատեքստը։ Փոխեք օրինակի տվյալները։",
-    worked_example_too_similar_to_live_item: "Նմանատիպ օրինակը չափազանց նման է գործող հարցին։ Փոխեք արժեքները կամ համատեքստը։",
-    hint_1_obvious_answer_leakage: "Առաջին հուշումը ակնհայտորեն հայտնում է պատասխանը։",
-    hint_2_obvious_answer_leakage: "Երկրորդ հուշումը ակնհայտորեն հայտնում է պատասխանը։",
-    misconception_code_required: "Հմտության ուղեցույցի սխալ պատկերացման կոդը պարտադիր է։",
+    source_title_missing: uiText('contentGuides.content-guides.translations.057', undefined, contentGuidesTextHy),
+    source_locator_missing: uiText('contentGuides.content-guides.translations.058', undefined, contentGuidesTextHy),
+    source_url_missing: uiText('contentGuides.content-guides.translations.059', undefined, contentGuidesTextHy),
+    source_url_invalid: uiText('contentGuides.content-guides.translations.060', undefined, contentGuidesTextHy),
+    preview_variant_missing: uiText('contentGuides.content-guides.translations.061', undefined, contentGuidesTextHy),
+    invalid_placeholder_syntax: uiText('contentGuides.content-guides.translations.062', undefined, contentGuidesTextHy),
+    skill_guide_placeholders_not_allowed: uiText('contentGuides.content-guides.translations.063', undefined, contentGuidesTextHy),
+    worked_example_duplicates_live_item: uiText('contentGuides.content-guides.translations.064', undefined, contentGuidesTextHy),
+    worked_example_reuses_live_task: uiText('contentGuides.content-guides.translations.065', undefined, contentGuidesTextHy),
+    worked_example_too_similar_to_live_item: uiText('contentGuides.content-guides.translations.066', undefined, contentGuidesTextHy),
+    hint_1_obvious_answer_leakage: uiText('contentGuides.content-guides.translations.067', undefined, contentGuidesTextHy),
+    hint_2_obvious_answer_leakage: uiText('contentGuides.content-guides.translations.068', undefined, contentGuidesTextHy),
+    misconception_code_required: uiText('contentGuides.content-guides.translations.069', undefined, contentGuidesTextHy),
   };
   const translated = ownErrorLabel(translations, code);
   if (translated !== undefined) return translated;
-  if (code.startsWith("missing_")) return "Պարտադիր դաշտը լրացված չէ։";
-  if (code.startsWith("placeholder_not_allowed:")) return `Չթույլատրված տեղապահ՝ ${code.split(":")[1]}։`;
-  if (code.startsWith("variant_parameter_missing:")) return `Ընտրված հարցում չկա ${code.split(":")[1]} պարամետրը։`;
-  if (code.startsWith("answer_like_")) return "Պատասխան հիշեցնող տեղապահ կամ պարամետր չի թույլատրվում։";
-  if (code.startsWith("worked_example_reuses_live_numeric_value:")) return `Նմանատիպ օրինակը կրկին օգտագործում է գործող թվային պարամետրը՝ ${code.split(":")[1]}։`;
+  if (code.startsWith("missing_")) return uiText('contentGuides.content-guides.validationLabel.070', undefined, contentGuidesTextHy);
+  if (code.startsWith("placeholder_not_allowed:")) return `${uiText('contentGuides.content-guides.validationLabel.071', undefined, contentGuidesTextHy)} ${code.split(":")[1]}։`;
+  if (code.startsWith("variant_parameter_missing:")) return `${uiText('contentGuides.content-guides.validationLabel.072', undefined, contentGuidesTextHy)} ${code.split(":")[1]} ${uiText('contentGuides.content-guides.validationLabel.073', undefined, contentGuidesTextHy)}`;
+  if (code.startsWith("answer_like_")) return uiText('contentGuides.content-guides.validationLabel.074', undefined, contentGuidesTextHy);
+  if (code.startsWith("worked_example_reuses_live_numeric_value:")) return `${uiText('contentGuides.content-guides.validationLabel.075', undefined, contentGuidesTextHy)} ${code.split(":")[1]}։`;
   return code;
 }
 
@@ -332,17 +335,17 @@ function renderValidation(validation) {
   const errors = validation?.errors ?? [];
   const warnings = validation?.warnings ?? [];
   const items = [
-    ...errors.map((code) => `<li><strong>Սխալ.</strong> ${esc(validationLabel(code))}</li>`),
-    ...warnings.map((code) => `<li><strong>Նշում.</strong> ${esc(validationLabel(code))}</li>`),
+    ...errors.map((code) => `<li><strong>${escapeCopy(uiText('contentGuides.content-guides.items.076', undefined, contentGuidesTextHy))}</strong> ${esc(validationLabel(code))}</li>`),
+    ...warnings.map((code) => `<li><strong>${escapeCopy(uiText('contentGuides.content-guides.items.077', undefined, contentGuidesTextHy))}</strong> ${esc(validationLabel(code))}</li>`),
   ];
   $("validationPanel").classList.toggle("has-errors", Boolean(errors.length));
-  $("validationPanel").innerHTML = `<strong>${errors.length ? "Հրապարակման ստուգումը չի անցել" : "Պարտադիր սխալ չի հայտնաբերվել"}</strong>${items.length ? `<ul>${items.join("")}</ul>` : ""}`;
+  $("validationPanel").innerHTML = `<strong>${errors.length ? uiText('contentGuides.content-guides.renderValidation.078', undefined, contentGuidesTextHy) : uiText('contentGuides.content-guides.renderValidation.079', undefined, contentGuidesTextHy)}</strong>${items.length ? `<ul>${items.join("")}</ul>` : ""}`;
   if (Number.isInteger(validation?.checkedVariantCount)) {
-    $("validationPanel").innerHTML += `<p>Ստուգվել է ${esc(validation.checkedVariantCount)} հարցի տարբերակ։</p>`;
+    $("validationPanel").innerHTML += `<p>${escapeCopy(uiText('contentGuides.content-guides.renderValidation.080', undefined, contentGuidesTextHy))} ${esc(validation.checkedVariantCount)} ${escapeCopy(uiText('contentGuides.content-guides.renderValidation.081', undefined, contentGuidesTextHy))}</p>`;
   }
   const failures = validation?.variantFailures ?? [];
   if (failures.length) {
-    $("validationPanel").innerHTML += `<details><summary>Խնդիր ունեցող հարցերը՝ ${esc(failures.length)}</summary><ul>${failures.map((failure) => `<li><strong>${esc(failure.itemCode || failure.variantId)}</strong><ul>${(failure.errors ?? []).map((code) => `<li>${esc(validationLabel(code))}</li>`).join("")}</ul></li>`).join("")}</ul></details>`;
+    $("validationPanel").innerHTML += `<details><summary>${escapeCopy(uiText('contentGuides.content-guides.renderValidation.082', undefined, contentGuidesTextHy))} ${esc(failures.length)}</summary><ul>${failures.map((failure) => `<li><strong>${esc(failure.itemCode || failure.variantId)}</strong><ul>${(failure.errors ?? []).map((code) => `<li>${esc(validationLabel(code))}</li>`).join("")}</ul></li>`).join("")}</ul></details>`;
   }
 }
 
@@ -406,52 +409,52 @@ function referencesFromEditor() {
 function canonicalProvenanceHtml(value) {
   const refs = referenceEditorValues(value);
   const rows = [
-    ["Դասագրքի հղում", refs.textbookLocator],
-    ["Ծրագրային վերջնարդյունք", refs.programmeOutcomeLocator],
-    ["Աղբյուրի SHA-256", refs.textbookSha256],
+    [uiText('contentGuides.content-guides.rows.083', undefined, contentGuidesTextHy), refs.textbookLocator],
+    [uiText('contentGuides.content-guides.rows.084', undefined, contentGuidesTextHy), refs.programmeOutcomeLocator],
+    [uiText('contentGuides.content-guides.rows.085', undefined, contentGuidesTextHy), refs.textbookSha256],
   ].filter(([, value]) => value);
   if (!rows.length) return "";
   return `<div class="guide-provenance-block">
-    <strong>Գրանցված աղբյուրային հետագծելիություն</strong>
+    <strong>${escapeCopy(uiText('contentGuides.content-guides.canonicalProvenanceHtml.086', undefined, contentGuidesTextHy))}</strong>
     <dl>${rows.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
-    <p class="subtle small">Այս տվյալները պահպանվում են անփոփոխ, եթե դուք դրանք հատուկ չեք փոխում։</p>
+    <p class="subtle small">${escapeCopy(uiText('contentGuides.content-guides.canonicalProvenanceHtml.087', undefined, contentGuidesTextHy))}</p>
   </div>`;
 }
 
 function renderHistory(history) {
   const entries = history ?? [];
-  if (!entries.length) return `<p class="subtle">Տարբերակների պատմություն չկա։</p>`;
-  const option = (entry) => `<option value="${esc(entry.authoring_version)}">Տարբերակ ${esc(entry.authoring_version)} · ${esc(statusLabels[entry.lifecycle_status] || entry.lifecycle_status)}</option>`;
+  if (!entries.length) return `<p class="subtle">${escapeCopy(uiText('contentGuides.content-guides.renderHistory.088', undefined, contentGuidesTextHy))}</p>`;
+  const option = (entry) => `<option value="${esc(entry.authoring_version)}">${escapeCopy(uiText('contentGuides.content-guides.option.089', undefined, contentGuidesTextHy))} ${esc(entry.authoring_version)} · ${esc(statusLabels[entry.lifecycle_status] || entry.lifecycle_status)}</option>`;
   const leftDefault = entries[1]?.authoring_version ?? entries[0].authoring_version;
   const rightDefault = entries[0].authoring_version;
   return `<div class="history-compare-controls">
-      <label>Համեմատվող տարբերակ Ա<select id="historyVersionA">${entries.map(option).join("")}</select></label>
-      <label>Համեմատվող տարբերակ Բ<select id="historyVersionB">${entries.map(option).join("")}</select></label>
+      <label>${escapeCopy(uiText('contentGuides.content-guides.renderHistory.090', undefined, contentGuidesTextHy))}<select id="historyVersionA">${entries.map(option).join("")}</select></label>
+      <label>${escapeCopy(uiText('contentGuides.content-guides.renderHistory.091', undefined, contentGuidesTextHy))}<select id="historyVersionB">${entries.map(option).join("")}</select></label>
     </div>
-    <label class="changed-only-toggle"><input id="historyChangedOnly" type="checkbox" checked /> Ցուցադրել միայն փոփոխված դաշտերը</label>
-    <p class="subtle small">Համեմատությունը միայն դիտման համար է և չի փոխում խմբագրվող կամ սովորողին ցուցադրվող տարբերակը։</p>
+    <label class="changed-only-toggle"><input id="historyChangedOnly" type="checkbox" checked /> ${escapeCopy(uiText('contentGuides.content-guides.renderHistory.092', undefined, contentGuidesTextHy))}</label>
+    <p class="subtle small">${escapeCopy(uiText('contentGuides.content-guides.renderHistory.093', undefined, contentGuidesTextHy))}</p>
     <div id="historyComparison" class="history-comparison" data-left="${esc(leftDefault)}" data-right="${esc(rightDefault)}"></div>
     <ul class="history-list">${entries.map((entry) => `<li>
-    <div class="history-head"><strong>Տարբերակ ${esc(entry.authoring_version)} · ${esc(statusLabels[entry.lifecycle_status] || entry.lifecycle_status)}</strong><span class="subtle small">${esc(new Date(entry.created_at).toLocaleString("hy-AM"))}</span></div>
+    <div class="history-head"><strong>${escapeCopy(uiText('contentGuides.content-guides.option.089', undefined, contentGuidesTextHy))} ${esc(entry.authoring_version)} · ${esc(statusLabels[entry.lifecycle_status] || entry.lifecycle_status)}</strong><span class="subtle small">${esc(new Date(entry.created_at).toLocaleString("hy-AM"))}</span></div>
     <p>${esc(entry.change_rationale)}</p>
-    <p class="subtle small">Դեր՝ ${esc(entry.actor_role)} · ${esc(entry.actor_aal)}${entry.published_runtime_version ? ` · գործող տարբերակ ${esc(entry.published_runtime_version)}` : ""}</p>
+    <p class="subtle small">${escapeCopy(uiText('contentGuides.content-guides.renderHistory.094', undefined, contentGuidesTextHy))} ${esc(entry.actor_role)} · ${esc(entry.actor_aal)}${entry.published_runtime_version ? ` ${uiText('contentGuides.content-guides.renderHistory.095', undefined, contentGuidesTextHy)} ${esc(entry.published_runtime_version)}` : ""}</p>
   </li>`).join("")}</ul>`;
 }
 
 const comparisonFields = [
-  ["titleHy", "Հայերեն վերնագիր"],
-  ["strategyHy", "Ռազմավարություն"],
-  ["hint1Hy", "Հուշում 1"],
-  ["hint2Hy", "Հուշում 2"],
-  ["workedExampleHy", "Նմանատիպ լուծված օրինակ"],
-  ["specialization", "Սխալի / սխալ պատկերացման կոդ"],
-  ["allowedParameterKeys", "Թույլատրելի պարամետրեր"],
-  ["sourceTitle", "Աղբյուրի վերնագիր"],
-  ["sourceLocator", "Էջ / բաժին"],
-  ["sourceUrl", "Աղբյուրի հղում"],
-  ["textbookLocator", "Դասագրքի հղում"],
-  ["programmeOutcomeLocator", "Ծրագրային վերջնարդյունք"],
-  ["textbookSha256", "Աղբյուրի SHA-256"],
+  ["titleHy", uiText('contentGuides.content-guides.comparisonFields.096', undefined, contentGuidesTextHy)],
+  ["strategyHy", uiText('contentGuides.content-guides.comparisonFields.097', undefined, contentGuidesTextHy)],
+  ["hint1Hy", uiText('contentGuides.content-guides.comparisonFields.098', undefined, contentGuidesTextHy)],
+  ["hint2Hy", uiText('contentGuides.content-guides.comparisonFields.099', undefined, contentGuidesTextHy)],
+  ["workedExampleHy", uiText('contentGuides.content-guides.comparisonFields.100', undefined, contentGuidesTextHy)],
+  ["specialization", uiText('contentGuides.content-guides.comparisonFields.101', undefined, contentGuidesTextHy)],
+  ["allowedParameterKeys", uiText('contentGuides.content-guides.comparisonFields.102', undefined, contentGuidesTextHy)],
+  ["sourceTitle", uiText('contentGuides.content-guides.comparisonFields.103', undefined, contentGuidesTextHy)],
+  ["sourceLocator", uiText('contentGuides.content-guides.comparisonFields.104', undefined, contentGuidesTextHy)],
+  ["sourceUrl", uiText('contentGuides.content-guides.comparisonFields.105', undefined, contentGuidesTextHy)],
+  ["textbookLocator", uiText('contentGuides.content-guides.rows.083', undefined, contentGuidesTextHy)],
+  ["programmeOutcomeLocator", uiText('contentGuides.content-guides.rows.084', undefined, contentGuidesTextHy)],
+  ["textbookSha256", uiText('contentGuides.content-guides.rows.085', undefined, contentGuidesTextHy)],
 ];
 
 function historyField(entry, key) {
@@ -475,17 +478,17 @@ function renderHistoryComparison() {
   const left = history.find((entry) => entry.authoring_version === leftVersion);
   const right = history.find((entry) => entry.authoring_version === rightVersion);
   if (!left || !right) {
-    panel.innerHTML = `<p class="message bad">Համեմատվող տարբերակները չեն գտնվել։</p>`;
+    panel.innerHTML = `<p class="message bad">${escapeCopy(uiText('contentGuides.content-guides.renderHistoryComparison.106', undefined, contentGuidesTextHy))}</p>`;
     return;
   }
   const changedOnly = $("historyChangedOnly")?.checked ?? true;
   const fields = comparisonFields.filter(([key]) => !changedOnly || String(historyField(left, key)) !== String(historyField(right, key)));
   if (!fields.length) {
-    panel.innerHTML = `<p class="history-empty">Ընտրված տարբերակների միջև փոփոխված դաշտ չկա։</p>`;
+    panel.innerHTML = `<p class="history-empty">${escapeCopy(uiText('contentGuides.content-guides.renderHistoryComparison.107', undefined, contentGuidesTextHy))}</p>`;
     return;
   }
   panel.innerHTML = `<table class="comparison-table">
-    <thead><tr><th>Դաշտ</th><th>Տարբերակ ${esc(leftVersion)}</th><th>Տարբերակ ${esc(rightVersion)}</th></tr></thead>
+    <thead><tr><th>${escapeCopy(uiText('contentGuides.content-guides.renderHistoryComparison.108', undefined, contentGuidesTextHy))}</th><th>${escapeCopy(uiText('contentGuides.content-guides.option.089', undefined, contentGuidesTextHy))} ${esc(leftVersion)}</th><th>${escapeCopy(uiText('contentGuides.content-guides.option.089', undefined, contentGuidesTextHy))} ${esc(rightVersion)}</th></tr></thead>
     <tbody>${fields.map(([key, label]) => {
       const leftValue = String(historyField(left, key));
       const rightValue = String(historyField(right, key));
@@ -517,7 +520,7 @@ function renderVariantOptions() {
       const shortPrompt = prompt.length > 95 ? `${prompt.slice(0, 92)}…` : prompt;
       return `<option value="${esc(variant.id)}">${esc(variant.code || variant.variant_key)} · ${esc(variantBucketLabels[variantBucket(variant)] || variantBucket(variant))} · ${esc(shortPrompt)}</option>`;
     }).join("")
-    : `<option value="">Համապատասխան հարցի տարբերակ չկա</option>`;
+    : `<option value="">${escapeCopy(uiText('contentGuides.content-guides.renderVariantOptions.109', undefined, contentGuidesTextHy))}</option>`;
   if (variants.some((variant) => variant.id === current)) select.value = current;
   $("previewGuideBtn").disabled = !select.value;
   renderVariantDetails();
@@ -529,16 +532,16 @@ function renderVariantDetails() {
   if (!panel) return;
   const variant = (detail?.variants ?? []).find((entry) => entry.id === $("previewVariant").value);
   if (!variant) {
-    panel.innerHTML = `<p>Ընտրված զտիչներով իրական հարց չի գտնվել։</p>`;
+    panel.innerHTML = `<p>${escapeCopy(uiText('contentGuides.content-guides.renderVariantDetails.110', undefined, contentGuidesTextHy))}</p>`;
     return;
   }
   const params = variant.variant_parameters ?? {};
   const parameterEntries = Object.entries(params);
   panel.innerHTML = `<p><strong>${esc(variant.code || variant.variant_key)}</strong> · ${esc(variantBucketLabels[variantBucket(variant)] || variantBucket(variant))}${variant.difficulty_band ? ` · ${esc(difficultyBandLabels[variant.difficulty_band] || variant.difficulty_band)}` : ""}</p>
     <p>${esc(variant.prompt_hy || "—")}</p>
-    <div class="variant-parameters"><strong>Սկզբնական պարամետրեր</strong><div class="parameter-chip-list">${parameterEntries.length
+    <div class="variant-parameters"><strong>${escapeCopy(uiText('contentGuides.content-guides.renderVariantDetails.111', undefined, contentGuidesTextHy))}</strong><div class="parameter-chip-list">${parameterEntries.length
       ? parameterEntries.map(([key, value]) => `<span class="parameter-chip"><span>${esc(key)}</span><strong>${esc(value)}</strong></span>`).join("")
-      : `<span class="subtle small">Պարամետրեր չկան։</span>`}</div></div>`;
+      : `<span class="subtle small">${escapeCopy(uiText('contentGuides.content-guides.renderVariantDetails.112', undefined, contentGuidesTextHy))}</span>`}</div></div>`;
 }
 
 function invalidateGuidePreview() {
@@ -550,28 +553,28 @@ function invalidateGuidePreview() {
   }
   const validation = $("validationPanel");
   if (validation) {
-    validation.innerHTML = "Ստուգումը դեռ չի գործարկվել։";
+    validation.innerHTML = uiText('contentGuides.content-guides.invalidateGuidePreview.113', undefined, contentGuidesTextHy);
     validation.classList.remove("has-errors");
   }
   setMessage("");
 }
 
 function runtimeSummaryHtml(guide) {
-  const version = guide.runtimeStatus === "published" ? esc(guide.runtimeVersion || "—") : "Չի հրապարակվել";
-  return `<span><strong>Սովորողին ցուցադրվող տարբերակ</strong><br>${version}</span>`;
+  const version = guide.runtimeStatus === "published" ? esc(guide.runtimeVersion || "—") : uiText('contentGuides.content-guides.version.114', undefined, contentGuidesTextHy);
+  return `<span><strong>${escapeCopy(uiText('contentGuides.content-guides.runtimeSummaryHtml.115', undefined, contentGuidesTextHy))}</strong><br>${version}</span>`;
 }
 
 function lifecycleSteps(status) {
   const steps = [
-    ["draft", "Սևագիր"],
-    ["review", "Ստուգված"],
-    ["published", "Հրապարակված"],
+    ["draft", uiText('contentGuides.content-guides.statusLabels.001', undefined, contentGuidesTextHy)],
+    ["review", uiText('contentGuides.content-guides.statusLabels.002', undefined, contentGuidesTextHy)],
+    ["published", uiText('contentGuides.content-guides.statusLabels.003', undefined, contentGuidesTextHy)],
   ];
   const activeIndex = steps.findIndex(([key]) => key === status);
-  return `<ol class="lifecycle-steps" aria-label="Ուղեցույցի կենսափուլ">${steps.map(([key, label], index) => {
+  return `<ol class="lifecycle-steps" aria-label="${escapeCopy(uiText('contentGuides.content-guides.lifecycleSteps.116', undefined, contentGuidesTextHy))}">${steps.map(([key, label], index) => {
     const state = status === "archived" ? "" : index < activeIndex ? "complete" : index === activeIndex ? "current" : "";
     return `<li class="${state}"${state === "current" ? ` aria-current="step"` : ""}><span>${index + 1}</span>${label}</li>`;
-  }).join("")}</ol>${status === "archived" ? `<p class="archive-state-note">Այս ուղեցույցն արխիվացված է և սովորողներին չի ցուցադրվում։</p>` : ""}`;
+  }).join("")}</ol>${status === "archived" ? `<p class="archive-state-note">${escapeCopy(uiText('contentGuides.content-guides.lifecycleSteps.117', undefined, contentGuidesTextHy))}</p>` : ""}`;
 }
 
 function activateGuideTab(tab) {
@@ -641,24 +644,24 @@ function updateLifecycleActionState() {
   rationalePanel?.classList.toggle("hidden", !showRationale);
   if (rationaleLabel && rationaleInput) {
     if (status === "archived") {
-      rationaleLabel.textContent = "Վերաբացման պատճառ (պարտադիր)";
-      rationaleInput.placeholder = "Օրինակ՝ ուղեցույցը պետք է վերանայել և նորից հրապարակել";
+      rationaleLabel.textContent = uiText('contentGuides.content-guides.updateLifecycleActionState.118', undefined, contentGuidesTextHy);
+      rationaleInput.placeholder = uiText('contentGuides.content-guides.updateLifecycleActionState.119', undefined, contentGuidesTextHy);
     } else if (status === "published") {
-      rationaleLabel.textContent = "Գործողության պատճառ (պարտադիր)";
-      rationaleInput.placeholder = "Նշեք նոր սևագիր ստեղծելու կամ արխիվացնելու պատճառը";
+      rationaleLabel.textContent = uiText('contentGuides.content-guides.updateLifecycleActionState.120', undefined, contentGuidesTextHy);
+      rationaleInput.placeholder = uiText('contentGuides.content-guides.updateLifecycleActionState.121', undefined, contentGuidesTextHy);
     } else {
-      rationaleLabel.textContent = "Փոփոխության պատճառ (պարտադիր)";
-      rationaleInput.placeholder = "Օրինակ՝ հստակեցվել է երկրորդ հուշումը";
+      rationaleLabel.textContent = uiText('contentGuides.content-guides.updateLifecycleActionState.122', undefined, contentGuidesTextHy);
+      rationaleInput.placeholder = uiText('contentGuides.content-guides.updateLifecycleActionState.123', undefined, contentGuidesTextHy);
     }
   }
 
   const state = $("editorSaveState");
   if (!state) return;
-  if (status === "review" && editorDirty) state.textContent = "Փոփոխված տարբերակը հրապարակելուց առաջ պահպանեք և նորից նշեք որպես ստուգված։";
-  else if (status === "draft" && editorDirty) state.textContent = "Ստուգված նշելուց առաջ պահպանեք փոփոխությունները։";
-  else if (editorDirty) state.textContent = "Կան չպահպանված փոփոխություններ։";
-  else if (status === "draft") state.textContent = "Սևագիրը պատրաստ է ստուգված նշելու համար։";
-  else state.textContent = "Բոլոր փոփոխությունները պահպանված են։";
+  if (status === "review" && editorDirty) state.textContent = uiText('contentGuides.content-guides.updateLifecycleActionState.124', undefined, contentGuidesTextHy);
+  else if (status === "draft" && editorDirty) state.textContent = uiText('contentGuides.content-guides.updateLifecycleActionState.125', undefined, contentGuidesTextHy);
+  else if (editorDirty) state.textContent = uiText('contentGuides.content-guides.updateLifecycleActionState.126', undefined, contentGuidesTextHy);
+  else if (status === "draft") state.textContent = uiText('contentGuides.content-guides.updateLifecycleActionState.127', undefined, contentGuidesTextHy);
+  else state.textContent = uiText('contentGuides.content-guides.updateLifecycleActionState.128', undefined, contentGuidesTextHy);
   state.classList.toggle("has-unsaved", editorDirty);
   state.classList.toggle("needs-rationale", showRationale && !rationaleReady);
 }
@@ -674,19 +677,19 @@ function lifecycleActionsHtml(guide) {
   const fallbackReady = Boolean(detail.fallback?.available);
   let actions = "";
   if (status === "draft") {
-    actions = `<button id="saveDraftBtn" type="button" class="ghost">Պահպանել փոփոխությունները</button><button id="submitReviewBtn" type="button">Նշել որպես ստուգված</button>`;
+    actions = `<button id="saveDraftBtn" type="button" class="ghost">${escapeCopy(uiText('contentGuides.content-guides.lifecycleActionsHtml.129', undefined, contentGuidesTextHy))}</button><button id="submitReviewBtn" type="button">${escapeCopy(uiText('contentGuides.content-guides.lifecycleActionsHtml.130', undefined, contentGuidesTextHy))}</button>`;
   } else if (status === "review") {
-    actions = `<button id="saveDraftBtn" type="button" class="ghost">Պահպանել փոփոխությունները</button><button id="publishGuideBtn" type="button">Հրապարակել</button>`;
+    actions = `<button id="saveDraftBtn" type="button" class="ghost">${escapeCopy(uiText('contentGuides.content-guides.lifecycleActionsHtml.129', undefined, contentGuidesTextHy))}</button><button id="publishGuideBtn" type="button">${escapeCopy(uiText('contentGuides.content-guides.lifecycleActionsHtml.131', undefined, contentGuidesTextHy))}</button>`;
   } else if (status === "published") {
-    actions = `<button id="saveDraftBtn" type="button">Պահպանել որպես նոր սևագիր</button>`;
+    actions = `<button id="saveDraftBtn" type="button">${escapeCopy(uiText('contentGuides.content-guides.lifecycleActionsHtml.132', undefined, contentGuidesTextHy))}</button>`;
   } else if (status === "archived") {
-    actions = `<button id="saveDraftBtn" type="button">Վերաբացել որպես սևագիր</button>`;
+    actions = `<button id="saveDraftBtn" type="button">${escapeCopy(uiText('contentGuides.content-guides.lifecycleActionsHtml.133', undefined, contentGuidesTextHy))}</button>`;
   }
-  const archiveMenu = status === "published" ? `<details class="guide-more-menu"><summary>Այլ գործողություններ</summary><div class="guide-more-menu-panel">${fallbackReady
-    ? `<button id="archiveGuideBtn" type="button" class="danger">Արխիվացնել ուղեցույցը</button><p>Արխիվացումը կպահանջի լրացուցիչ հաստատում։</p>`
-    : `<p>Արխիվացումը հասանելի չէ, քանի դեռ գործող հարցերի համար անվտանգ պահուստային ուղի չկա։</p>`}</div></details>` : "";
+  const archiveMenu = status === "published" ? `<details class="guide-more-menu"><summary>${escapeCopy(uiText('contentGuides.content-guides.archiveMenu.134', undefined, contentGuidesTextHy))}</summary><div class="guide-more-menu-panel">${fallbackReady
+    ? `<button id="archiveGuideBtn" type="button" class="danger">${escapeCopy(uiText('contentGuides.content-guides.archiveMenu.135', undefined, contentGuidesTextHy))}</button><p>${escapeCopy(uiText('contentGuides.content-guides.archiveMenu.136', undefined, contentGuidesTextHy))}</p>`
+    : `<p>${escapeCopy(uiText('contentGuides.content-guides.archiveMenu.137', undefined, contentGuidesTextHy))}</p>`}</div></details>` : "";
   return `<div class="guide-action-bar">
-    <div id="actionRationale" class="action-rationale"><label><span id="changeRationaleLabel">Փոփոխության պատճառ (պարտադիր)</span><input id="changeRationale" placeholder="Օրինակ՝ հստակեցվել է երկրորդ հուշումը" /></label><span id="editorSaveState" class="editor-save-state" aria-live="polite"></span></div>
+    <div id="actionRationale" class="action-rationale"><label><span id="changeRationaleLabel">${escapeCopy(uiText('contentGuides.content-guides.updateLifecycleActionState.122', undefined, contentGuidesTextHy))}</span><input id="changeRationale" placeholder="${escapeCopy(uiText('contentGuides.content-guides.updateLifecycleActionState.123', undefined, contentGuidesTextHy))}" /></label><span id="editorSaveState" class="editor-save-state" aria-live="polite"></span></div>
     <div class="guide-actions">${actions}${archiveMenu}</div>
   </div>`;
 }
@@ -704,60 +707,60 @@ function renderEditorLegacy() {
   const variantBuckets = [...new Set(variants.map((variant) => variant.variant_parameters?.bucket || (String(variant.variant_key || "").startsWith("fixed:") ? "fixed" : "other")))];
 
   $("guideEditor").innerHTML = `
-    <div class="section-heading"><div><p class="eyebrow">${isTemplate ? "ՀԱՐՑԻ ՁԵՎԱՆՄՈՒՇ" : "ՀՄՏՈՒԹՅԱՆ ՈՒՂԵՑՈՒՅՑ"}</p><h2>${esc(code)}</h2></div><span class="status-chip" data-status="${esc(guide.lifecycleStatus)}">${esc(statusLabels[guide.lifecycleStatus])}</span></div>
-    <p class="subtle">${esc(guide.subjectNameHy)} · ${esc(guide.gradeLabelHy || `${guide.gradeNumber}-րդ դասարան`)} · ${esc(guide.skillNameHy)}</p>
-    <div class="editor-summary"><span><strong>Հեղինակային տարբերակ</strong><br>${esc(guide.authoringVersion)}</span>${runtimeSummaryHtml(guide)}<span><strong>Պահուստային ուղի</strong><br>${detail.fallback?.available ? "Առկա է" : "Պաշտպանված է"}</span></div>
+    <div class="section-heading"><div><p class="eyebrow">${isTemplate ? uiText('contentGuides.content-guides.renderEditorLegacy.138', undefined, contentGuidesTextHy) : uiText('contentGuides.content-guides.renderEditorLegacy.139', undefined, contentGuidesTextHy)}</p><h2>${esc(code)}</h2></div><span class="status-chip" data-status="${esc(guide.lifecycleStatus)}">${esc(statusLabels[guide.lifecycleStatus])}</span></div>
+    <p class="subtle">${esc(guide.subjectNameHy)} · ${esc(guide.gradeLabelHy || uiText('contentGuides.content-guides.populateFilters.044', {gradeNumber: String(guide.gradeNumber)}, contentGuidesTextHy))} · ${esc(guide.skillNameHy)}</p>
+    <div class="editor-summary"><span><strong>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.140', undefined, contentGuidesTextHy))}</strong><br>${esc(guide.authoringVersion)}</span>${runtimeSummaryHtml(guide)}<span><strong>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.141', undefined, contentGuidesTextHy))}</strong><br>${detail.fallback?.available ? uiText('contentGuides.content-guides.renderEditorLegacy.142', undefined, contentGuidesTextHy) : uiText('contentGuides.content-guides.renderEditorLegacy.143', undefined, contentGuidesTextHy)}</span></div>
 
     <section class="guide-form-section">
-      <h3>Ուղեցույցի բովանդակություն</h3>
-      <label>Հայերեն վերնագիր<input id="guideTitleHy" value="${esc(content.titleHy)}" /></label>
-      <label>Ռազմավարություն<textarea id="guideStrategyHy" rows="3">${esc(content.strategyHy)}</textarea></label>
-      <label>Հուշում 1<textarea id="guideHint1Hy" rows="3">${esc(content.hint1Hy)}</textarea></label>
-      <label>Հուշում 2<textarea id="guideHint2Hy" rows="3">${esc(content.hint2Hy)}</textarea></label>
-      <label>Նմանատիպ լուծված օրինակ<textarea id="guideWorkedExampleHy" rows="4">${esc(content.workedExampleHy)}</textarea></label>
+      <h3>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.144', undefined, contentGuidesTextHy))}</h3>
+      <label>${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.096', undefined, contentGuidesTextHy))}<input id="guideTitleHy" value="${esc(content.titleHy)}" /></label>
+      <label>${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.097', undefined, contentGuidesTextHy))}<textarea id="guideStrategyHy" rows="3">${esc(content.strategyHy)}</textarea></label>
+      <label>${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.098', undefined, contentGuidesTextHy))}<textarea id="guideHint1Hy" rows="3">${esc(content.hint1Hy)}</textarea></label>
+      <label>${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.099', undefined, contentGuidesTextHy))}<textarea id="guideHint2Hy" rows="3">${esc(content.hint2Hy)}</textarea></label>
+      <label>${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.100', undefined, contentGuidesTextHy))}<textarea id="guideWorkedExampleHy" rows="4">${esc(content.workedExampleHy)}</textarea></label>
       <div class="guide-form-grid">
-        <label>${isTemplate ? "Սխալի կոդ (ըստ ցանկության)" : "Սխալ պատկերացման կոդ"}<input id="specializationCode" value="${esc(isTemplate ? (content.triggerErrorCode || "") : content.misconceptionCode)}" /></label>
-        <label>Թույլատրելի սկզբնական պարամետրեր<input id="allowedParameterKeys" value="${esc((content.allowedParameterKeys ?? []).join(", "))}" ${isTemplate ? "" : "disabled"} placeholder="sourceValue, sourceUnit" /></label>
+        <label>${isTemplate ? uiText('contentGuides.content-guides.renderEditorLegacy.145', undefined, contentGuidesTextHy) : uiText('contentGuides.content-guides.renderEditorLegacy.146', undefined, contentGuidesTextHy)}<input id="specializationCode" value="${esc(isTemplate ? (content.triggerErrorCode || "") : content.misconceptionCode)}" /></label>
+        <label>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.147', undefined, contentGuidesTextHy))}<input id="allowedParameterKeys" value="${esc((content.allowedParameterKeys ?? []).join(", "))}" ${isTemplate ? "" : "disabled"} placeholder="sourceValue, sourceUnit" /></label>
       </div>
     </section>
 
     <section class="guide-form-section">
-      <h3>Աղբյուր և հղումներ</h3>
+      <h3>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.148', undefined, contentGuidesTextHy))}</h3>
       <div class="guide-form-grid">
-        <label>Աղբյուրի վերնագիր<input id="sourceTitle" value="${esc(refs.sourceTitle)}" /></label>
-        <label>Էջ / բաժին<input id="sourceLocator" value="${esc(refs.sourceLocator)}" /></label>
-        <label class="wide">Աղբյուրի հղում<input id="sourceUrl" type="url" value="${esc(refs.sourceUrl)}" /></label>
-        <label class="wide">Նշումներ<textarea id="sourceNotes" rows="2">${esc(refs.notes)}</textarea></label>
+        <label>${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.103', undefined, contentGuidesTextHy))}<input id="sourceTitle" value="${esc(refs.sourceTitle)}" /></label>
+        <label>${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.104', undefined, contentGuidesTextHy))}<input id="sourceLocator" value="${esc(refs.sourceLocator)}" /></label>
+        <label class="wide">${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.105', undefined, contentGuidesTextHy))}<input id="sourceUrl" type="url" value="${esc(refs.sourceUrl)}" /></label>
+        <label class="wide">${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.149', undefined, contentGuidesTextHy))}<textarea id="sourceNotes" rows="2">${esc(refs.notes)}</textarea></label>
       </div>
     </section>
 
     <section class="guide-form-section">
-      <h3>Իրական հարցով նախադիտում</h3>
+      <h3>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.150', undefined, contentGuidesTextHy))}</h3>
       <div class="variant-tools">
-        <label>Փնտրել հարցի տարբերակ<input id="variantSearch" type="search" placeholder="Հարցի կոդ կամ տեքստ…" /></label>
-        <label>Հարցի կիրառման փուլ<select id="variantBucketFilter"><option value="">Բոլորը</option>${variantBuckets.map((bucket) => `<option value="${esc(bucket)}">${esc(variantBucketLabels[bucket] || bucket)}</option>`).join("")}</select></label>
+        <label>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.151', undefined, contentGuidesTextHy))}<input id="variantSearch" type="search" placeholder="${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.152', undefined, contentGuidesTextHy))}" /></label>
+        <label>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.153', undefined, contentGuidesTextHy))}<select id="variantBucketFilter"><option value="">${escapeCopy(uiText('contentGuides.content-guides.fillSelect.043', undefined, contentGuidesTextHy))}</option>${variantBuckets.map((bucket) => `<option value="${esc(bucket)}">${esc(variantBucketLabels[bucket] || bucket)}</option>`).join("")}</select></label>
       </div>
-      <label>Հարցի տարբերակ<select id="previewVariant"></select></label>
+      <label>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.154', undefined, contentGuidesTextHy))}<select id="previewVariant"></select></label>
       <div id="variantDetails" class="variant-details subtle small"></div>
-      <p class="subtle small">Ախտորոշիչ և յուրացման ստուգման հարցերը կարող են օգտագործվել միայն բովանդակության նախադիտման համար․ այս էջը դրանցում հուշումներ չի ակտիվացնում։</p>
-      <button id="previewGuideBtn" type="button" class="ghost">Ստուգել և նախադիտել</button>
-      <div id="validationPanel" class="validation-panel"><strong>Գործարկեք նախադիտումը։</strong></div>
+      <p class="subtle small">${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.155', undefined, contentGuidesTextHy))}</p>
+      <button id="previewGuideBtn" type="button" class="ghost">${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.156', undefined, contentGuidesTextHy))}</button>
+      <div id="validationPanel" class="validation-panel"><strong>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.157', undefined, contentGuidesTextHy))}</strong></div>
       <div id="previewPanel" class="preview-panel hidden"></div>
     </section>
 
     <section class="guide-form-section">
-      <h3>Կենսափուլի գործողություններ</h3>
-      <label>Փոփոխության պատճառ<textarea id="changeRationale" rows="2" placeholder="Ինչ է փոխվել և ինչու"></textarea></label>
+      <h3>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.158', undefined, contentGuidesTextHy))}</h3>
+      <label>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.159', undefined, contentGuidesTextHy))}<textarea id="changeRationale" rows="2" placeholder="${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.160', undefined, contentGuidesTextHy))}"></textarea></label>
       <div class="guide-actions">
-        <button id="saveDraftBtn" type="button">Պահպանել որպես սևագիր</button>
-        <button id="submitReviewBtn" type="button" class="ghost" ${canReview ? "" : "disabled"}>Ուղարկել ստուգման</button>
-        <button id="publishGuideBtn" type="button" class="ghost" ${canPublish ? "" : "disabled"}>Հրապարակել (MFA)</button>
-        <button id="archiveGuideBtn" type="button" class="danger" ${canArchive ? "" : "disabled"}>Արխիվացնել (MFA)</button>
+        <button id="saveDraftBtn" type="button">${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.161', undefined, contentGuidesTextHy))}</button>
+        <button id="submitReviewBtn" type="button" class="ghost" ${canReview ? "" : "disabled"}>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.162', undefined, contentGuidesTextHy))}</button>
+        <button id="publishGuideBtn" type="button" class="ghost" ${canPublish ? "" : "disabled"}>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.163', undefined, contentGuidesTextHy))}</button>
+        <button id="archiveGuideBtn" type="button" class="danger" ${canArchive ? "" : "disabled"}>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.164', undefined, contentGuidesTextHy))}</button>
       </div>
-      ${guide.lifecycleStatus === "published" && !detail.fallback?.available ? `<p class="subtle small">Արխիվացումը արգելափակված է, քանի դեռ բոլոր գործող հարցերի համար անվտանգ պահուստային ուղի չկա։</p>` : ""}
+      ${guide.lifecycleStatus === "published" && !detail.fallback?.available ? `<p class="subtle small">${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.165', undefined, contentGuidesTextHy))}</p>` : ""}
     </section>
 
-    <section class="guide-form-section"><h3>Անփոփոխ պատմություն և տարբերակների համեմատություն</h3>${renderHistory(detail.history)}</section>`;
+    <section class="guide-form-section"><h3>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.166', undefined, contentGuidesTextHy))}</h3>${renderHistory(detail.history)}</section>`;
 
   ["guideTitleHy","guideStrategyHy","guideHint1Hy","guideHint2Hy","guideWorkedExampleHy","specializationCode","allowedParameterKeys","sourceTitle","sourceLocator","sourceUrl","sourceNotes"]
     .forEach((id) => $(id)?.addEventListener("input", () => { editorDirty = true; }));
@@ -789,80 +792,80 @@ function renderEditor() {
   const archivedDisabled = guide.lifecycleStatus === "archived" ? "disabled" : "";
 
   $("guideEditor").innerHTML = `
-    <button id="backToGuideListBtn" type="button" class="guide-back-button">← Վերադառնալ ուղեցույցների ցանկին</button>
+    <button id="backToGuideListBtn" type="button" class="guide-back-button">${escapeCopy(uiText('contentGuides.content-guides.renderEditor.167', undefined, contentGuidesTextHy))}</button>
     <header class="guide-editor-header">
       <div>
-        <p class="eyebrow">${isTemplate ? "ՀԱՐՑԻ ՁԵՎԱՆՄՈՒՇ" : "ՀՄՏՈՒԹՅԱՆ ՈՒՂԵՑՈՒՅՑ"}</p>
+        <p class="eyebrow">${isTemplate ? uiText('contentGuides.content-guides.renderEditorLegacy.138', undefined, contentGuidesTextHy) : uiText('contentGuides.content-guides.renderEditorLegacy.139', undefined, contentGuidesTextHy)}</p>
         <h2>${esc(code)}</h2>
-        <p class="subtle">${esc(guide.subjectNameHy)} · ${esc(guide.gradeLabelHy || `${guide.gradeNumber}-րդ դասարան`)} · ${esc(guide.skillNameHy)}</p>
+        <p class="subtle">${esc(guide.subjectNameHy)} · ${esc(guide.gradeLabelHy || uiText('contentGuides.content-guides.populateFilters.044', {gradeNumber: String(guide.gradeNumber)}, contentGuidesTextHy))} · ${esc(guide.skillNameHy)}</p>
       </div>
       <span class="status-chip" data-status="${esc(guide.lifecycleStatus)}">${esc(statusLabels[guide.lifecycleStatus])}</span>
     </header>
     ${lifecycleSteps(guide.lifecycleStatus)}
     <div class="editor-summary">
-      <span><strong>Խմբագրվող տարբերակ</strong><br>${esc(guide.authoringVersion)}</span>
+      <span><strong>${escapeCopy(uiText('contentGuides.content-guides.renderEditor.168', undefined, contentGuidesTextHy))}</strong><br>${esc(guide.authoringVersion)}</span>
       ${runtimeSummaryHtml(guide)}
-      <span><strong>Պահուստային ուղի</strong><br>${detail.fallback?.available ? "Առկա է" : "Պաշտպանված է"}</span>
+      <span><strong>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.141', undefined, contentGuidesTextHy))}</strong><br>${detail.fallback?.available ? uiText('contentGuides.content-guides.renderEditorLegacy.142', undefined, contentGuidesTextHy) : uiText('contentGuides.content-guides.renderEditorLegacy.143', undefined, contentGuidesTextHy)}</span>
     </div>
 
-    <nav class="guide-tab-nav" aria-label="Ուղեցույցի աշխատանքային բաժիններ" role="tablist">
-      <button type="button" data-guide-tab-button="content" role="tab">Բովանդակություն</button>
-      <button type="button" data-guide-tab-button="preview" role="tab">Նախադիտում և ստուգում</button>
-      <button type="button" data-guide-tab-button="sources" role="tab">Աղբյուրներ</button>
-      <button type="button" data-guide-tab-button="history" role="tab">Պատմություն</button>
+    <nav class="guide-tab-nav" aria-label="${escapeCopy(uiText('contentGuides.content-guides.renderEditor.169', undefined, contentGuidesTextHy))}" role="tablist">
+      <button type="button" data-guide-tab-button="content" role="tab">${escapeCopy(uiText('contentGuides.content-guides.renderEditor.170', undefined, contentGuidesTextHy))}</button>
+      <button type="button" data-guide-tab-button="preview" role="tab">${escapeCopy(uiText('contentGuides.content-guides.renderEditor.171', undefined, contentGuidesTextHy))}</button>
+      <button type="button" data-guide-tab-button="sources" role="tab">${escapeCopy(uiText('contentGuides.content-guides.renderEditor.172', undefined, contentGuidesTextHy))}</button>
+      <button type="button" data-guide-tab-button="history" role="tab">${escapeCopy(uiText('contentGuides.content-guides.renderEditor.173', undefined, contentGuidesTextHy))}</button>
     </nav>
 
     <div class="guide-tab-panel" data-guide-tab="content" role="tabpanel">
       <section class="guide-form-section guide-content-fields">
-        <div class="section-heading"><div><h3>Ուղեցույցի բովանդակություն</h3><p class="subtle small">Գրեք սովորողին ուղղված կարճ, հստակ և քայլային օգնություն։</p></div></div>
-        <label>Հայերեն վերնագիր<input id="guideTitleHy" value="${esc(content.titleHy)}" ${archivedDisabled} /></label>
-        <label>Ռազմավարություն<textarea id="guideStrategyHy" rows="3" ${archivedDisabled}>${esc(content.strategyHy)}</textarea></label>
-        <label>Հուշում 1<textarea id="guideHint1Hy" rows="3" ${archivedDisabled}>${esc(content.hint1Hy)}</textarea></label>
-        <label>Հուշում 2<textarea id="guideHint2Hy" rows="3" ${archivedDisabled}>${esc(content.hint2Hy)}</textarea></label>
-        <label>Նմանատիպ լուծված օրինակ<textarea id="guideWorkedExampleHy" rows="5" ${archivedDisabled}>${esc(content.workedExampleHy)}</textarea></label>
+        <div class="section-heading"><div><h3>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.144', undefined, contentGuidesTextHy))}</h3><p class="subtle small">${escapeCopy(uiText('contentGuides.content-guides.renderEditor.174', undefined, contentGuidesTextHy))}</p></div></div>
+        <label>${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.096', undefined, contentGuidesTextHy))}<input id="guideTitleHy" value="${esc(content.titleHy)}" ${archivedDisabled} /></label>
+        <label>${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.097', undefined, contentGuidesTextHy))}<textarea id="guideStrategyHy" rows="3" ${archivedDisabled}>${esc(content.strategyHy)}</textarea></label>
+        <label>${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.098', undefined, contentGuidesTextHy))}<textarea id="guideHint1Hy" rows="3" ${archivedDisabled}>${esc(content.hint1Hy)}</textarea></label>
+        <label>${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.099', undefined, contentGuidesTextHy))}<textarea id="guideHint2Hy" rows="3" ${archivedDisabled}>${esc(content.hint2Hy)}</textarea></label>
+        <label>${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.100', undefined, contentGuidesTextHy))}<textarea id="guideWorkedExampleHy" rows="5" ${archivedDisabled}>${esc(content.workedExampleHy)}</textarea></label>
       </section>
       <details class="advanced-settings guide-form-section">
-        <summary>Ընդլայնված կարգավորումներ</summary>
-        <p class="subtle small">Այս դաշտերը փոխեք միայն այն դեպքում, երբ փոխվում է ուղեցույցի կապը հարցի կամ սխալ պատկերացման հետ։</p>
+        <summary>${escapeCopy(uiText('contentGuides.content-guides.renderEditor.175', undefined, contentGuidesTextHy))}</summary>
+        <p class="subtle small">${escapeCopy(uiText('contentGuides.content-guides.renderEditor.176', undefined, contentGuidesTextHy))}</p>
         <div class="guide-form-grid">
-          <label>${isTemplate ? "Սխալի կոդ (ըստ ցանկության)" : "Սխալ պատկերացման կոդ"}<input id="specializationCode" value="${esc(isTemplate ? (content.triggerErrorCode || "") : content.misconceptionCode)}" ${archivedDisabled} /></label>
-          <label>Թույլատրելի սկզբնական պարամետրեր<input id="allowedParameterKeys" value="${esc((content.allowedParameterKeys ?? []).join(", "))}" ${isTemplate ? archivedDisabled : "disabled"} placeholder="sourceValue, sourceUnit" /></label>
+          <label>${isTemplate ? uiText('contentGuides.content-guides.renderEditorLegacy.145', undefined, contentGuidesTextHy) : uiText('contentGuides.content-guides.renderEditorLegacy.146', undefined, contentGuidesTextHy)}<input id="specializationCode" value="${esc(isTemplate ? (content.triggerErrorCode || "") : content.misconceptionCode)}" ${archivedDisabled} /></label>
+          <label>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.147', undefined, contentGuidesTextHy))}<input id="allowedParameterKeys" value="${esc((content.allowedParameterKeys ?? []).join(", "))}" ${isTemplate ? archivedDisabled : "disabled"} placeholder="sourceValue, sourceUnit" /></label>
         </div>
       </details>
     </div>
 
     <div class="guide-tab-panel hidden" data-guide-tab="preview" role="tabpanel">
       <section class="guide-form-section">
-        <div class="section-heading"><div><h3>Նախադիտում և ստուգում</h3><p class="subtle small">Տեսեք, թե ընտրված հարցի հետ ինչպես կերևա այս ուղեցույցը սովորողին։</p></div></div>
+        <div class="section-heading"><div><h3>${escapeCopy(uiText('contentGuides.content-guides.renderEditor.171', undefined, contentGuidesTextHy))}</h3><p class="subtle small">${escapeCopy(uiText('contentGuides.content-guides.renderEditor.177', undefined, contentGuidesTextHy))}</p></div></div>
         <div class="variant-tools">
-          <label>Փնտրել հարց<input id="variantSearch" type="search" placeholder="Հարցի կոդ կամ տեքստ…" /></label>
-          <label>Հարցի կիրառման փուլ<select id="variantBucketFilter"><option value="">Բոլորը</option>${variantBuckets.map((bucket) => `<option value="${esc(bucket)}">${esc(variantBucketLabels[bucket] || bucket)}</option>`).join("")}</select></label>
+          <label>${escapeCopy(uiText('contentGuides.content-guides.renderEditor.178', undefined, contentGuidesTextHy))}<input id="variantSearch" type="search" placeholder="${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.152', undefined, contentGuidesTextHy))}" /></label>
+          <label>${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.153', undefined, contentGuidesTextHy))}<select id="variantBucketFilter"><option value="">${escapeCopy(uiText('contentGuides.content-guides.fillSelect.043', undefined, contentGuidesTextHy))}</option>${variantBuckets.map((bucket) => `<option value="${esc(bucket)}">${esc(variantBucketLabels[bucket] || bucket)}</option>`).join("")}</select></label>
         </div>
-        <label>Հարց<select id="previewVariant"></select></label>
+        <label>${escapeCopy(uiText('contentGuides.content-guides.renderEditor.179', undefined, contentGuidesTextHy))}<select id="previewVariant"></select></label>
         <div id="variantDetails" class="variant-details subtle small"></div>
-        <p class="subtle small">Ախտորոշիչ և յուրացման ստուգման հարցերը այստեղ օգտագործվում են միայն նախադիտման համար․ հուշումները գնահատման ընթացքում չեն ակտիվանում։</p>
-        <button id="previewGuideBtn" type="button">Նախադիտել և ստուգել</button>
-        <div id="validationPanel" class="validation-panel"><strong>Ստուգումը դեռ չի գործարկվել։</strong></div>
+        <p class="subtle small">${escapeCopy(uiText('contentGuides.content-guides.renderEditor.180', undefined, contentGuidesTextHy))}</p>
+        <button id="previewGuideBtn" type="button">${escapeCopy(uiText('contentGuides.content-guides.renderEditor.181', undefined, contentGuidesTextHy))}</button>
+        <div id="validationPanel" class="validation-panel"><strong>${escapeCopy(uiText('contentGuides.content-guides.invalidateGuidePreview.113', undefined, contentGuidesTextHy))}</strong></div>
         <div id="previewPanel" class="preview-panel hidden"></div>
       </section>
     </div>
 
     <div class="guide-tab-panel hidden" data-guide-tab="sources" role="tabpanel">
       <section class="guide-form-section">
-        <div class="section-heading"><div><h3>Աղբյուրներ և նշումներ</h3><p class="subtle small">Գրանցեք այն աղբյուրը, որի հիման վրա կազմվել կամ ստուգվել է ուղեցույցը։</p></div></div>
+        <div class="section-heading"><div><h3>${escapeCopy(uiText('contentGuides.content-guides.renderEditor.182', undefined, contentGuidesTextHy))}</h3><p class="subtle small">${escapeCopy(uiText('contentGuides.content-guides.renderEditor.183', undefined, contentGuidesTextHy))}</p></div></div>
         ${canonicalProvenanceHtml(refs)}
         <div class="guide-form-grid">
-          <label>Աղբյուրի վերնագիր<input id="sourceTitle" value="${esc(referenceView.sourceTitle)}" ${archivedDisabled} /></label>
-          <label>Էջ կամ բաժին<input id="sourceLocator" value="${esc(referenceView.sourceLocator)}" ${archivedDisabled} /></label>
-          <label class="wide">Աղբյուրի հղում<input id="sourceUrl" type="url" value="${esc(referenceView.sourceUrl)}" ${archivedDisabled} /></label>
-          <label class="wide">Նշումներ<textarea id="sourceNotes" rows="4" ${archivedDisabled}>${esc(referenceView.notes)}</textarea></label>
+          <label>${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.103', undefined, contentGuidesTextHy))}<input id="sourceTitle" value="${esc(referenceView.sourceTitle)}" ${archivedDisabled} /></label>
+          <label>${escapeCopy(uiText('contentGuides.content-guides.renderEditor.184', undefined, contentGuidesTextHy))}<input id="sourceLocator" value="${esc(referenceView.sourceLocator)}" ${archivedDisabled} /></label>
+          <label class="wide">${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.105', undefined, contentGuidesTextHy))}<input id="sourceUrl" type="url" value="${esc(referenceView.sourceUrl)}" ${archivedDisabled} /></label>
+          <label class="wide">${escapeCopy(uiText('contentGuides.content-guides.renderEditorLegacy.149', undefined, contentGuidesTextHy))}<textarea id="sourceNotes" rows="4" ${archivedDisabled}>${esc(referenceView.notes)}</textarea></label>
         </div>
       </section>
     </div>
 
     <div class="guide-tab-panel hidden" data-guide-tab="history" role="tabpanel">
       <section class="guide-form-section history-section">
-        <div class="section-heading"><div><h3>Տարբերակների պատմություն</h3><p class="subtle small">Պատմությունը միայն դիտման համար է և չի փոխում հրապարակված տարբերակը։</p></div></div>
+        <div class="section-heading"><div><h3>${escapeCopy(uiText('contentGuides.content-guides.renderEditor.185', undefined, contentGuidesTextHy))}</h3><p class="subtle small">${escapeCopy(uiText('contentGuides.content-guides.renderEditor.186', undefined, contentGuidesTextHy))}</p></div></div>
         ${renderHistory(detail.history)}
       </section>
     </div>
@@ -892,7 +895,7 @@ function renderEditor() {
 }
 
 async function selectGuide(id, force = false) {
-  if (!force && id !== selectedId && editorDirty && !confirm("Չպահպանված փոփոխությունները չեղարկե՞լ։")) {
+  if (!force && id !== selectedId && editorDirty && !confirm(uiText('contentGuides.content-guides.openGuide.055', undefined, contentGuidesTextHy))) {
     renderRows();
     return;
   }
@@ -902,7 +905,7 @@ async function selectGuide(id, force = false) {
   renderRows();
   const [guideScope, guideSourceId] = id.split(":");
   const token = ++loadToken;
-  $("guideEditor").innerHTML = `<h2>Բեռնվում է…</h2><p class="subtle">Ուղեցույցի պատմությունը և հարցերի տարբերակները ստացվում են։</p>`;
+  $("guideEditor").innerHTML = `<h2>${escapeCopy(uiText('contentGuides.content-guides.selectGuide.187', undefined, contentGuidesTextHy))}</h2><p class="subtle">${escapeCopy(uiText('contentGuides.content-guides.selectGuide.188', undefined, contentGuidesTextHy))}</p>`;
   try {
     const response = await invoke({ action: "get", guideScope, guideSourceId });
     if (token !== loadToken) return;
@@ -910,7 +913,7 @@ async function selectGuide(id, force = false) {
     renderEditor();
   } catch (error) {
     if (token !== loadToken) return;
-    $("guideEditor").innerHTML = `<h2>Չհաջողվեց բեռնել</h2><p class="message bad">${esc(messageFor(error))}</p>`;
+    $("guideEditor").innerHTML = `<h2>${escapeCopy(uiText('contentGuides.content-guides.selectGuide.189', undefined, contentGuidesTextHy))}</h2><p class="message bad">${esc(messageFor(error))}</p>`;
   }
 }
 
@@ -920,10 +923,10 @@ async function previewGuide() {
   const variantId = $("previewVariant")?.value;
   try {
     if (!variantId) {
-      setMessage("Նախ ընտրեք իրական հարցի տարբերակ։", true);
+      setMessage(uiText('contentGuides.content-guides.previewGuide.190', undefined, contentGuidesTextHy), true);
       return;
     }
-    setMessage("Ուղեցույցը ստուգվում է…");
+    setMessage(uiText('contentGuides.content-guides.previewGuide.191', undefined, contentGuidesTextHy));
     const guide = detail.guide;
     const response = await invoke({
       action: "preview",
@@ -937,13 +940,13 @@ async function previewGuide() {
     renderValidation(response.validation);
     const preview = response.preview;
     $("previewPanel").classList.remove("hidden");
-    $("previewPanel").innerHTML = `<strong>Նախադիտում · ${esc(preview.itemCode || "հարց չկա")}</strong>
-      <p class="subtle small"><strong>Հարց.</strong> ${esc(preview.itemPromptHy || "—")}</p>
+    $("previewPanel").innerHTML = `<strong>${escapeCopy(uiText('contentGuides.content-guides.previewGuide.192', undefined, contentGuidesTextHy))} ${esc(preview.itemCode || uiText('contentGuides.content-guides.previewGuide.193', undefined, contentGuidesTextHy))}</strong>
+      <p class="subtle small"><strong>${escapeCopy(uiText('contentGuides.content-guides.previewGuide.194', undefined, contentGuidesTextHy))}</strong> ${esc(preview.itemPromptHy || "—")}</p>
       <div class="preview-card"><strong>${esc(preview.titleHy)}</strong><p>${esc(preview.strategyHy)}</p></div>
-      <div class="preview-card"><strong>Հուշում 1</strong><p>${esc(preview.hint1Hy)}</p></div>
-      <div class="preview-card"><strong>Հուշում 2</strong><p>${esc(preview.hint2Hy)}</p></div>
-      <div class="preview-card"><strong>Նմանատիպ օրինակ</strong><p>${esc(preview.workedExampleHy)}</p></div>`;
-    setMessage(response.validation.errors.length ? "Ստուգումը սխալներ է գտել։" : "Նախադիտումը պատրաստ է։", Boolean(response.validation.errors.length));
+      <div class="preview-card"><strong>${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.098', undefined, contentGuidesTextHy))}</strong><p>${esc(preview.hint1Hy)}</p></div>
+      <div class="preview-card"><strong>${escapeCopy(uiText('contentGuides.content-guides.comparisonFields.099', undefined, contentGuidesTextHy))}</strong><p>${esc(preview.hint2Hy)}</p></div>
+      <div class="preview-card"><strong>${escapeCopy(uiText('contentGuides.content-guides.previewGuide.195', undefined, contentGuidesTextHy))}</strong><p>${esc(preview.workedExampleHy)}</p></div>`;
+    setMessage(response.validation.errors.length ? uiText('contentGuides.content-guides.previewGuide.196', undefined, contentGuidesTextHy) : uiText('contentGuides.content-guides.previewGuide.197', undefined, contentGuidesTextHy), Boolean(response.validation.errors.length));
   } catch (error) {
     if (token !== previewToken || selectedId !== guideId || $("previewVariant")?.value !== variantId) return;
     setMessage((rateLimitMessage(error) ?? (messageFor(error))), true);
@@ -1022,32 +1025,32 @@ function markAal2() {
 }
 
 async function challengeVerifiedFactor(verifiedFactors, run) {
-  if (!openMfaDialog("Հաստատեք բազմագործոն մուտքը", run)) return;
+  if (!openMfaDialog(uiText('contentGuides.content-guides.challengeVerifiedFactor.198', undefined, contentGuidesTextHy), run)) return;
   const body = $("mfaDialogBody");
   body.className = "mfa-dialog-body";
-  body.innerHTML = `<p>Հրապարակելու կամ արխիվացնելու համար մուտքագրեք ձեր հաստատող հավելվածի ընթացիկ 6-նիշ կոդը։</p>
-    <label>Հաստատման եղանակ<select id="mfaFactorSelect"></select></label>
-    <label>6-նիշ կոդ<input id="mfaVerificationCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" /></label>
-    <div class="mfa-dialog-actions"><button id="verifyMfaBtn" type="button">Հաստատել</button><button id="cancelMfaBtn" type="button" class="ghost">Չեղարկել</button></div>`;
+  body.innerHTML = `<p>${escapeCopy(uiText('contentGuides.content-guides.challengeVerifiedFactor.199', undefined, contentGuidesTextHy))}</p>
+    <label>${escapeCopy(uiText('contentGuides.content-guides.challengeVerifiedFactor.200', undefined, contentGuidesTextHy))}<select id="mfaFactorSelect"></select></label>
+    <label>${escapeCopy(uiText('contentGuides.content-guides.challengeVerifiedFactor.201', undefined, contentGuidesTextHy))}<input id="mfaVerificationCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" /></label>
+    <div class="mfa-dialog-actions"><button id="verifyMfaBtn" type="button">${escapeCopy(uiText('contentGuides.content-guides.challengeVerifiedFactor.202', undefined, contentGuidesTextHy))}</button><button id="cancelMfaBtn" type="button" class="ghost">${escapeCopy(uiText('contentGuides.content-guides.challengeVerifiedFactor.203', undefined, contentGuidesTextHy))}</button></div>`;
   const select = $("mfaFactorSelect");
   select.replaceChildren(...verifiedFactors.map((factor, index) => {
     const option = document.createElement("option");
     option.value = factor.id;
-    option.textContent = factor.friendly_name || factor.phone || `Հաստատման եղանակ ${index + 1}`;
+    option.textContent = factor.friendly_name || factor.phone || `${uiText('contentGuides.content-guides.challengeVerifiedFactor.200', undefined, contentGuidesTextHy)} ${index + 1}`;
     return option;
   }));
   $("verifyMfaBtn").addEventListener("click", async () => {
     if (!guideMfaUiCurrent(run) || run.verifying) return;
     const code = $("mfaVerificationCode").value.trim();
     if (!/^\d{6,8}$/.test(code)) {
-      setMfaDialogMessage("Մուտքագրեք հաստատող հավելվածում երևացող կոդը։", true);
+      setMfaDialogMessage(uiText('contentGuides.content-guides.challengeVerifiedFactor.204', undefined, contentGuidesTextHy), true);
       return;
     }
     const button = $("verifyMfaBtn"), factorId = select.value;
     run.verifying = true;
     run.verificationAttempted = true;
     button.disabled = true;
-    setMfaDialogMessage("Կոդը ստուգվում է…");
+    setMfaDialogMessage(uiText('contentGuides.content-guides.challengeVerifiedFactor.205', undefined, contentGuidesTextHy));
     try {
       await run.scope.verify({ factorId, code });
       if (!guideMfaUiCurrent(run)) return;
@@ -1070,24 +1073,24 @@ async function enrollTotpFactor(existingFactors, run) {
   // capability may cancel only the enrollment it creates itself.
   const data = await run.scope.enroll({
     factorType: "totp",
-    friendlyName: "HaiEdu բովանդակության աշխատասեղան",
+    friendlyName: uiText('contentGuides.content-guides.data.206', undefined, contentGuidesTextHy),
   });
   if (!guideMfaUiCurrent(run)) return;
   run.pendingFactor = data.id;
 
-  if (!openMfaDialog("Կարգավորեք բազմագործոն մուտքը", run)) return;
+  if (!openMfaDialog(uiText('contentGuides.content-guides.enrollTotpFactor.207', undefined, contentGuidesTextHy), run)) return;
   const body = $("mfaDialogBody");
   body.className = "mfa-dialog-body";
   body.innerHTML = `<ol>
-      <li>Բացեք ձեր հաստատող հավելվածը (օրինակ՝ Google Authenticator կամ Microsoft Authenticator)։</li>
-      <li>Սկանավորեք ստորև ներկայացված QR կոդը կամ ձեռքով մուտքագրեք գաղտնի բանալին։</li>
-      <li>Մուտքագրեք հավելվածում երևացող 6-նիշ կոդը։</li>
+      <li>${escapeCopy(uiText('contentGuides.content-guides.enrollTotpFactor.208', undefined, contentGuidesTextHy))}</li>
+      <li>${escapeCopy(uiText('contentGuides.content-guides.enrollTotpFactor.209', undefined, contentGuidesTextHy))}</li>
+      <li>${escapeCopy(uiText('contentGuides.content-guides.enrollTotpFactor.210', undefined, contentGuidesTextHy))}</li>
     </ol>
-    <img id="mfaQrImage" class="mfa-qr" alt="Բազմագործոն մուտքի QR կոդ" />
-    <span class="subtle small">Ձեռքով մուտքագրվող գաղտնի բանալի</span>
+    <img id="mfaQrImage" class="mfa-qr" alt="${escapeCopy(uiText('contentGuides.content-guides.enrollTotpFactor.211', undefined, contentGuidesTextHy))}" />
+    <span class="subtle small">${escapeCopy(uiText('contentGuides.content-guides.enrollTotpFactor.212', undefined, contentGuidesTextHy))}</span>
     <code id="mfaSecret" class="mfa-secret"></code>
-    <label>6-նիշ կոդ<input id="mfaEnrollmentCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" /></label>
-    <div class="mfa-dialog-actions"><button id="completeMfaEnrollmentBtn" type="button">Ավարտել կարգավորումը</button><button id="cancelMfaBtn" type="button" class="ghost">Չեղարկել</button></div>`;
+    <label>${escapeCopy(uiText('contentGuides.content-guides.challengeVerifiedFactor.201', undefined, contentGuidesTextHy))}<input id="mfaEnrollmentCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" /></label>
+    <div class="mfa-dialog-actions"><button id="completeMfaEnrollmentBtn" type="button">${escapeCopy(uiText('contentGuides.content-guides.enrollTotpFactor.213', undefined, contentGuidesTextHy))}</button><button id="cancelMfaBtn" type="button" class="ghost">${escapeCopy(uiText('contentGuides.content-guides.challengeVerifiedFactor.203', undefined, contentGuidesTextHy))}</button></div>`;
   const qr = String(data.totp?.qr_code || "");
   if (/^data:image\/(?:svg\+xml|png)(?:;[^,]+)?,/i.test(qr)) $("mfaQrImage").src = qr;
   else $("mfaQrImage").classList.add("hidden");
@@ -1096,14 +1099,14 @@ async function enrollTotpFactor(existingFactors, run) {
     if (!guideMfaUiCurrent(run) || run.verifying) return;
     const code = $("mfaEnrollmentCode").value.trim();
     if (!/^\d{6,8}$/.test(code)) {
-      setMfaDialogMessage("Մուտքագրեք հաստատող հավելվածում երևացող կոդը։", true);
+      setMfaDialogMessage(uiText('contentGuides.content-guides.challengeVerifiedFactor.204', undefined, contentGuidesTextHy), true);
       return;
     }
     const button = $("completeMfaEnrollmentBtn");
     run.verifying = true;
     run.verificationAttempted = true;
     button.disabled = true;
-    setMfaDialogMessage("Կարգավորումը հաստատվում է…");
+    setMfaDialogMessage(uiText('contentGuides.content-guides.enrollTotpFactor.214', undefined, contentGuidesTextHy));
     try {
       await run.scope.verify({ factorId: data.id, code });
       if (!guideMfaUiCurrent(run)) return;
@@ -1156,7 +1159,7 @@ async function configureMfa() {
   const epoch = guideMfaEpoch;
   try {
     const completed = await ensureAal2();
-    if (completed && epoch === guideMfaEpoch) setMessage("Բազմագործոն մուտքը հաստատված է այս սեսիայի համար։");
+    if (completed && epoch === guideMfaEpoch) setMessage(uiText('contentGuides.content-guides.configureMfa.215', undefined, contentGuidesTextHy));
   } catch (error) {
     if (epoch === guideMfaEpoch) setMessage((rateLimitMessage(error) ?? (messageFor(error))), true);
   }
@@ -1172,7 +1175,7 @@ async function runWorkflow(action) {
     if (rationaleRequired && rationale.length < 3) {
       const state = $("editorSaveState");
       if (state) {
-        state.textContent = "Գործողությունը շարունակելու համար նշեք առնվազն 3 նիշից բաղկացած պատճառ։";
+        state.textContent = uiText('contentGuides.content-guides.runWorkflow.216', undefined, contentGuidesTextHy);
         state.classList.add("needs-rationale");
       }
       rationaleInput?.focus();
@@ -1180,7 +1183,7 @@ async function runWorkflow(action) {
     }
     if (["publish", "archive"].includes(action) && !(await ensureAal2())) return;
     if (check !== sessionCheck) return;
-    setMessage("Գործողությունը կատարվում է…");
+    setMessage(uiText('contentGuides.content-guides.runWorkflow.217', undefined, contentGuidesTextHy));
     const guide = detail.guide;
     await invoke({
       action,
@@ -1196,7 +1199,7 @@ async function runWorkflow(action) {
     editorDirty = false;
     await refreshCatalog(selectedId);
     if (check !== sessionCheck) return;
-    setMessage("Գործողությունը հաջողությամբ ավարտվեց։");
+    setMessage(uiText('contentGuides.content-guides.runWorkflow.218', undefined, contentGuidesTextHy));
   } catch (error) {
     if (check !== sessionCheck) return;
     if (error.validation && $("validationPanel")) renderValidation(error.validation);
@@ -1236,7 +1239,7 @@ async function refreshCatalog(reselect = selectedId, { preserveDirtyEditor = fal
   } else if (!catalog.length) {
     selectedId = null;
     setWorkspaceMode("catalog");
-    $("guideEditor").innerHTML = `<h2>Ուղեցույց չկա</h2><p class="subtle">Հրապարակված կամ սևագիր ուղեցույցներ չեն գտնվել։</p>`;
+    $("guideEditor").innerHTML = `<h2>${escapeCopy(uiText('contentGuides.content-guides.refreshCatalog.219', undefined, contentGuidesTextHy))}</h2><p class="subtle">${escapeCopy(uiText('contentGuides.content-guides.refreshCatalog.220', undefined, contentGuidesTextHy))}</p>`;
   } else {
     selectedId = null;
     detail = null;
@@ -1300,9 +1303,9 @@ async function showForSession(session) {
   }
 }
 
-$("signOutBtn").addEventListener("click", () => signOutAccount(supabase, { canLeave: () => !workflowsInFlight.get(sessionCheck) && (!editorDirty || confirm("Չպահպանված փոփոխությունները կկորչեն։ Դուրս գա՞լ։")) }));
+$("signOutBtn").addEventListener("click", () => signOutAccount(supabase, { canLeave: () => !workflowsInFlight.get(sessionCheck) && (!editorDirty || confirm(uiText('contentGuides.content-guides.view.221', undefined, contentGuidesTextHy))) }));
 $("refreshGuidesBtn").addEventListener("click", () => {
-  if (editorDirty && !confirm("Չպահպանված փոփոխությունները չեղարկե՞լ և թարմացնել ցանկը։")) return;
+  if (editorDirty && !confirm(uiText('contentGuides.content-guides.view.222', undefined, contentGuidesTextHy))) return;
   editorDirty = false;
   refreshCatalog().catch((error) => setMessage(messageFor(error), true));
 });
@@ -1328,7 +1331,7 @@ $("mfaDialog").addEventListener("cancel", (event) => {
 window.addEventListener("popstate", () => {
   if (editorDirty) {
     updateGuideUrl(selectedId, true);
-    setMessage("Կան չպահպանված փոփոխություններ։ Ցանկ վերադառնալու համար օգտագործեք էջի «Վերադառնալ ուղեցույցների ցանկին» կոճակը։", true);
+    setMessage(uiText('contentGuides.content-guides.view.223', undefined, contentGuidesTextHy), true);
     return;
   }
   const requested = guideIdFromUrl();

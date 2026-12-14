@@ -1,3 +1,4 @@
+import { dashboardTextHy } from '../supabase/functions/_shared/dashboard-copy.hy.mjs';
 import * as rateFeedbackBindings from '../web/rate-budget-feedback.mjs';
 import * as rateBudgetBindings from '../supabase/functions/_shared/rate-budget.mjs';
 import test from 'node:test';
@@ -75,7 +76,7 @@ async function invokeEndpoint({ schoolId = schoolA, role = 'school_admin', aal =
   };
   const source = readFileSync('supabase/functions/get-school-performance-analytics/index.ts', 'utf8')
     .replace(/^import .*;\n/gm, '');
-  vm.runInNewContext(stripTypeScriptTypes(source), Object.assign({...rateBudgetBindings,
+  vm.runInNewContext(stripTypeScriptTypes(source), Object.assign({dashboardTextHy,...rateBudgetBindings,
     createClient: () => admin,
     hasActiveLiveSession: async () => true,
     aggregateSchoolPerformanceAnalytics,

@@ -36,7 +36,7 @@ async function fixture(t,{width=1280,authorized=true,view='home',resizeDelay=0}=
     if(url.origin!=='https://teacher-nav.test'){remote.push(url.href);return route.abort();}
     try {
       const name=url.pathname;
-      const blocked=/\.m?js$/.test(name)&&!['/role-layout.js','/navigation-focus.mjs','/text-safety.mjs','/interface-locale.mjs','/runtime-locale.hy.mjs','/common-copy.hy.mjs','/shared-chrome.hy.mjs','/ux-copy.hy.mjs','/interface-errors.hy.mjs'].includes(name);
+      const blocked=/\.m?js$/.test(name)&&!['/role-layout.js','/navigation-focus.mjs','/text-safety.mjs','/interface-locale.mjs','/runtime-locale.hy.mjs','/terminology.hy.mjs','/service-feedback-copy.hy.mjs','/common-copy.hy.mjs','/shared-chrome.hy.mjs','/ux-copy.hy.mjs','/interface-errors.hy.mjs'].includes(name);
       const source=name==='/role-layout.js'&&process.env.TEACHER_NAVIGATION_SOURCE?process.env.TEACHER_NAVIGATION_SOURCE:new URL('../../web'+name,import.meta.url);
       const body=blocked?'':await readFile(source);
       await route.fulfill({body,contentType:name.endsWith('.html')?'text/html':/\.m?js$/.test(name)?'text/javascript':name.endsWith('.css')?'text/css':name.endsWith('.svg')?'image/svg+xml':'application/octet-stream'});

@@ -1,5 +1,8 @@
 # Product backlog
 
+<!-- sprint-18-localization-20261214 -->
+**14 December 2026 UTC — [Sprint 18 Armenian interface and messages, local only](sprint-18-localization-20261214.md).** Review Armenian terminology in context, including the five role options, mastery feedback and account mail. Compare all 13 Edge bundles and preserve provider templates before any separately approved release. Verify hosted sign-in before presentation.
+
 <!-- sprint-18-account-copy-20261214 -->
 **14 December 2026 UTC — [Sprint 18 account messages, local only](sprint-18-account-copy-20261214.md).** Continue teacher, email and notification localization locally. Before presenting, revisit capacity and the #591 database change, then verify student sign-in, Home, lesson progress and sign-out. Hosted recovery is still unconfirmed.
 

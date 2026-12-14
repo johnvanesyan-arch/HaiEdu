@@ -27,14 +27,14 @@
 
     <section id="authPanel" class="card admin-auth hidden">
       <h2 data-ui-copy="html.admin.h2">Պաշտպանված աշխատասեղան</h2>
-      <p class="subtle" data-ui-copy="html.admin.p.2">Մուտք գործեք master admin հաշվով։ Հարթակը կստուգի դերը, հաշվի վիճակը և անվտանգության երկրորդ քայլը։</p>
+      <p class="subtle" data-ui-copy="html.admin.p.2">Մուտք գործեք հարթակի ադմինիստրատորի հաշվով։ Հարթակը կստուգի դերը, հաշվի վիճակը և անվտանգության երկրորդ քայլը։</p>
       <a class="button-link" href="./account-access" data-ui-copy="control.signIn">Մուտք գործել</a>
       <p id="authMessage" class="message" aria-live="polite"></p>
     </section>
 
     <section id="mfaPanel" class="card admin-auth hidden">
       <span class="mode-kicker" data-ui-copy="html.admin.span.2">Անվտանգության պարտադիր քայլ</span>
-      <h2 data-ui-copy="html.admin.h2.2">Հաստատեք master admin մուտքը</h2>
+      <h2 data-ui-copy="html.admin.h2.2">Հաստատեք հարթակի ադմինիստրատորի մուտքը</h2>
       <p class="subtle" data-ui-copy="html.admin.p.3">Կառավարման տվյալները և գործողությունները հասանելի են միայն MFA-ով հաստատված սեսիայից։</p>
       <a class="button-link" href="./admin-security.html" data-ui-copy="html.admin.a">Շարունակել անվտանգության ստուգումը</a>
     </section>
@@ -105,7 +105,7 @@
         </div>
         <form id="accountFilterForm" class="admin-filter-bar admin-filter-grid">
           <label><span data-ui-copy="html.admin.span.10">Որոնում</span><input id="accountSearch" type="search" placeholder="Անուն կամ էլ. հասցե" autocomplete="off"  data-ui-copy-placeholder="html.admin.accountSearch.placeholder"/></label>
-          <label><span data-ui-copy="html.admin.span.11">Դեր</span><select id="accountRole"><option value="" data-ui-copy="html.admin.option">Բոլոր դերերը</option><option value="admin" data-ui-copy="html.admin.option.2">Master admin</option><option value="content_admin" data-ui-copy="html.admin.option.3">Content reviewer</option><option value="school_admin" data-ui-copy="html.admin.option.4">School admin</option><option value="teacher" data-ui-copy="html.admin.option.5">Teacher</option><option value="student" data-ui-copy="html.admin.option.6">Student</option></select></label>
+          <label><span data-ui-copy="html.admin.span.11">Դեր</span><select id="accountRole"><option value="" data-ui-copy="html.admin.option">Բոլոր դերերը</option><option value="admin" data-ui-copy="html.admin.option.2">Հարթակի ադմինիստրատոր</option><option value="content_admin" data-ui-copy="html.admin.option.3">Բովանդակության ստուգող</option><option value="school_admin" data-ui-copy="html.admin.option.4">Դպրոցի ադմին</option><option value="teacher" data-ui-copy="html.admin.option.5">Ուսուցիչ</option><option value="student" data-ui-copy="html.admin.option.6">Աշակերտ</option></select></label>
           <label><span data-ui-copy="html.admin.span.12">Վիճակ</span><select id="accountStatus"><option value="" data-ui-copy="html.admin.option.7">Բոլոր ընթացիկները</option><option value="active" data-ui-copy="html.admin.option.8">Ակտիվ</option><option value="suspended" data-ui-copy="html.admin.option.9">Կասեցված</option><option value="deletion_pending" data-ui-copy="html.admin.option.10">Ջնջման սպասող</option></select></label>
           <button type="submit" data-ui-copy="html.admin.button.2">Կիրառել</button>
         </form>
@@ -118,7 +118,7 @@
           <div>
             <span class="mode-kicker" data-ui-copy="html.admin.span.13">ԱՐԽԻՎ</span>
             <h2 id="archiveTitle" data-ui-copy="html.admin.archiveTitle">Արխիվացված հաշիվներ</h2>
-            <p class="subtle" data-ui-copy="html.admin.p.7">Արխիվացումը հետադարձելի է։ Master admin հաշիվները երբեք վերջնականապես չեն ջնջվում։</p>
+            <p class="subtle" data-ui-copy="html.admin.p.7">Արխիվացումը հետադարձելի է։ Հարթակի ադմինիստրատորների հաշիվները երբեք վերջնականապես չեն ջնջվում։</p>
           </div>
           <button type="button" class="ghost" data-refresh-view data-ui-copy="control.refresh">Թարմացնել</button>
         </div>
@@ -135,7 +135,7 @@
           <div>
             <span class="mode-kicker" data-ui-copy="html.admin.span.14">ԳԱՂՏՆԻՈՒԹՅՈՒՆ</span>
             <h2 id="deletionsTitle" data-ui-copy="html.admin.deletionsTitle">Ջնջման հարցումներ</h2>
-            <p class="subtle" data-ui-copy="html.admin.p.8">Վերջնական ջնջումը առանձին հաստատվող գործընթաց է։ Master admin հաշիվների ջնջումը արգելված է։</p>
+            <p class="subtle" data-ui-copy="html.admin.p.8">Վերջնական ջնջումը առանձին հաստատվող գործընթաց է։ Հարթակի ադմինիստրատորների հաշիվների ջնջումը արգելված է։</p>
           </div>
           <button type="button" class="ghost" data-refresh-view data-ui-copy="control.refresh">Թարմացնել</button>
         </div>

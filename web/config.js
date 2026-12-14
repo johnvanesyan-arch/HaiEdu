@@ -1,9 +1,11 @@
+import {uiText} from './interface-locale.mjs';
+import {serviceFeedbackTextHy} from './service-feedback-copy.hy.mjs';
 import {ownErrorLabel} from './interface-errors.hy.mjs';
 export const SUPABASE_URL = "https://xzyjvwiiibuarpotppid.supabase.co";
 export const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LGAvf2LEm55ZSvSUnLK_rQ_LqXvZ8Vi";
 
 const AUTH_ERROR_MESSAGES_HY = {
-  "email rate limit exceeded": "Էլ. նամակների ուղարկման ժամանակավոր սահմանաչափը լրացել է։ Խնդրում ենք փորձել ավելի ուշ։"
+  "email rate limit exceeded": uiText('serviceFeedback.config.AUTH_ERROR_MESSAGES_HY.001', undefined, serviceFeedbackTextHy)
 };
 
 function localizeAuthMessage(node) {

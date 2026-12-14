@@ -1,3 +1,4 @@
+import { responseTextHy } from '../supabase/functions/_shared/response-copy.hy.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -53,8 +54,9 @@ test("Chapter Review hides internal item identifiers and uses natural Armenian h
   assert.match(practice, /\$\("skillCode"\)\.classList\.toggle\("hidden", isChapterReview\)/);
   assert.match(practice, /\$\("itemCode"\)\.dataset\.itemCode = item\.code/);
   assert.match(practice, /\$\("itemCode"\)\.classList\.toggle\("hidden", isChapterReview\)/);
-  assert.doesNotMatch(remediationHelp, /mastery-ն/);
-  assert.match(remediationHelp, /յուրացումը հետագայում պետք է հաստատվի նաև ինքնուրույն պատասխաններով/);
+  assert.match(remediationHelp, /noteHy:\s*postAnswer\s*\? responseTextHy\.afterMistake\s*: responseTextHy\.independentCheck/);
+  assert.doesNotMatch(remediationHelp + responseTextHy.afterMistake + responseTextHy.independentCheck, /mastery-ն/);
+  assert.match(responseTextHy.independentCheck, /յուրացումը հետագայում պետք է հաստատվի նաև ինքնուրույն պատասխաններով/);
 });
 
 test("no casual attempt reset or fourth-attempt learner control exists", () => {

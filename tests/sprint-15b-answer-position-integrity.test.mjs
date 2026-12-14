@@ -1,3 +1,4 @@
+import {staticInterfaceSource} from "./fixtures/static-interface-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -10,7 +11,7 @@ const qualityFunction = readFileSync(
   "supabase/functions/manage-content-quality/index.ts",
   "utf8",
 );
-const reviewerUi = readFileSync("web/content.js", "utf8");
+const reviewerUi = staticInterfaceSource("web/content.js");
 
 test("Chapter II rebalances exactly seven canonical answer positions", () => {
   const expected = [

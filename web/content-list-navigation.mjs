@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {contentReviewTextHy} from './content-review-copy.hy.mjs';
 // Tab-local navigation metadata only. Never authorizes an item or stores its content.
 const prefix='haiedu:review-navigation:v1:';
 const ttl=8*60*60*1000;
@@ -33,7 +35,7 @@ export function returnHref(context){return `./content-${context.source==='bank'?
 export function restoreFields(context,ids){
  if(!context)return;
  for(const id of ids){const control=document.getElementById(id),value=context.filters[id];if(!control||typeof value!=='string')continue;
-  if(control.tagName==='SELECT'&&value&&![...control.options].some(o=>o.value===value)){const option=new Option('Նախկին ընտրությունն այլևս հասանելի չէ',value);control.add(option);}
+  if(control.tagName==='SELECT'&&value&&![...control.options].some(o=>o.value===value)){const option=new Option(uiText('contentReview.content-curriculum.setOptions.001', undefined, contentReviewTextHy),value);control.add(option);}
   control.value=value;
  }
  const advanced=document.querySelector('.advanced-filter-box');if(advanced)advanced.open=!!context.advanced;

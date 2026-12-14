@@ -1,3 +1,4 @@
+import {staticInterfaceSource} from "./fixtures/static-interface-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -7,8 +8,8 @@ const migration = read("supabase/migrations/0072_sprint_12_5_review_analytics_an
 const teacherDashboard = read("supabase/functions/get-teacher-dashboard/index.ts");
 const teacherStudent = read("supabase/functions/get-teacher-student/index.ts");
 const studentDashboard = read("supabase/functions/get-student-dashboard/index.ts");
-const teacherUi = read("web/teacher.js");
-const homeUi = read("web/home-dashboard.js");
+const teacherUi = staticInterfaceSource("web/teacher.js");
+const homeUi = staticInterfaceSource("web/home-dashboard.js");
 
 test("Review analytics views are service-only and security-invoker", () => {
   for (const view of ["chapter_review_summary_v", "chapter_review_skill_attention_inputs_v", "learning_evidence_stream_v"]) {

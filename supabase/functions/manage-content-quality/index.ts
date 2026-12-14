@@ -1,3 +1,4 @@
+import { responseTextHy } from "../_shared/response-copy.hy.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import {validateArrangementKey} from '../_shared/arrangement-responses.mjs';
 import {validateExactNumberKey} from '../_shared/exact-number.mjs';
@@ -537,7 +538,7 @@ Deno.serve(async (req) => {
       if (body.validationState !== undefined) {
         return json({
           error: "sme_validation_managed_separately",
-          detail: "Մասնագիտական (SME) վավերացման կարգավիճակը Content Reviewer-ի մետատվյալների գործողությամբ չի փոխվում։",
+          detail: responseTextHy.validationSeparate,
         }, 409);
       }
       const patch: Record<string, unknown> = {};

@@ -1,3 +1,4 @@
+import { responseTextHy } from "./response-copy.hy.mjs";
 // Chapter identity includes subject and grade. A score threshold is intentionally absent.
 export function isPracticeMode(mode: string): boolean {
   return mode === "practice" || mode === "chapter_review";
@@ -12,6 +13,6 @@ export async function getPracticeDiagnosticBlock(admin: any, studentId: string, 
   if (data) return null;
   return { status: 403, body: {
     error: "chapter_diagnostic_required", unitCode, diagnosticRequired: true,
-    messageHy: "Վարժանքները բացելու համար նախ ավարտեք այս գլխի սկզբնական ախտորոշիչը։ Ցանկացած արդյունք բացում է վարժանքները։",
+    messageHy: responseTextHy.initialDiagnostic,
   } };
 }

@@ -1,3 +1,4 @@
+import {terminologyHy} from './terminology.hy.mjs';
 // Existing shared interface wording, extracted without a language or design rewrite.
 // Dynamic values remain plain parameters; consumers keep their original escaping.
 export const sharedChromeTextHy = Object.freeze({
@@ -29,8 +30,8 @@ export const sharedChromeTextHy = Object.freeze({
   "nav.misconceptions": "Թյուր պատկերացումներ",
   "nav.curriculumChanges": "Ծրագրի փոփոխություններ",
   "nav.contentWorkspace": "Բովանդակության աշխատասեղան",
-  "roles.teacher": "Ուսուցիչ",
-  "roles.schoolAdmin": "Դպրոցի ադմին",
+  "roles.teacher": terminologyHy['role.teacher'],
+  "roles.schoolAdmin": terminologyHy['role.school_admin'],
   "roles.platformAdmin": "Հարթակի ադմին",
   "roles.contentTeam": "Բովանդակության թիմ",
   "shell.more": "Ավելին",

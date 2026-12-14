@@ -1,3 +1,6 @@
+import {uiText} from './interface-locale.mjs';
+import {contentReviewTextHy} from './content-review-copy.hy.mjs';
+import {escapeHtml as escapeCopy} from './text-safety.mjs';
 import * as reviewNavigation from './content-list-navigation.mjs';
 import { $, esc, contentSupabase, curriculumContext, mountContentWorkspace, qaLabel, reviewLabel } from "./content-workspace.js";
 
@@ -31,15 +34,15 @@ function renderRows() {
     return [item.code,item.promptHy,item.skill?.code,item.skill?.nameHy,curriculumContext(item)].join(" ").toLocaleLowerCase("hy").includes(query);
   }).sort((a,b) => rank(a)-rank(b) || String(a.code).localeCompare(String(b.code)));
   visibleItemIds = items.map(item => item.id);
-  $("queueCount").textContent = `${items.length} հարց`;
+  $("queueCount").textContent = uiText('contentReview.content-review.renderRows.001', {length: String(items.length)}, contentReviewTextHy);
   $("queueList").innerHTML = items.length ? items.map((item) => {
     const qa = qaLabel(item);
     return `<article class="content-list-row">
-      <div class="content-list-main"><strong>${esc(item.code)}</strong><p>${esc(item.promptHy || "Հարցի տեքստ չկա")}</p></div>
-      <div class="content-list-meta"><span>${esc(curriculumContext(item))}</span><span>Հմտություն՝ ${esc(item.skill?.code || "—")} · v${esc(item.versionNo)}</span><div class="content-status-line"><span class="content-chip">${esc(reviewLabel(item.reviewStatus))}</span><span class="content-chip ${qa.key === "fail" ? "fail" : qa.key === "pass" ? "good" : ""}">${esc(qa.text)}</span></div></div>
-      <a class="button-link" data-review-item="${esc(item.id)}" href="./content-item.html?id=${encodeURIComponent(item.id)}&from=review">Բացել հարցը</a>
+      <div class="content-list-main"><strong>${esc(item.code)}</strong><p>${esc(item.promptHy || uiText('contentReview.content-home.renderResume.002', undefined, contentReviewTextHy))}</p></div>
+      <div class="content-list-meta"><span>${esc(curriculumContext(item))}</span><span>${escapeCopy(uiText('contentReview.content-review.renderRows.002', undefined, contentReviewTextHy))} ${esc(item.skill?.code || "—")} · v${esc(item.versionNo)}</span><div class="content-status-line"><span class="content-chip">${esc(reviewLabel(item.reviewStatus))}</span><span class="content-chip ${qa.key === "fail" ? "fail" : qa.key === "pass" ? "good" : ""}">${esc(qa.text)}</span></div></div>
+      <a class="button-link" data-review-item="${esc(item.id)}" href="./content-item.html?id=${encodeURIComponent(item.id)}&from=review">${escapeCopy(uiText('contentReview.content-evidence-page.renderAnalytics.026', undefined, contentReviewTextHy))}</a>
     </article>`;
-  }).join("") : '<div class="card content-work-card"><strong>Այս հերթում հարց չկա։</strong><p class="subtle">Փոխեք հերթը կամ որոնման պայմանը։</p></div>';
+  }).join("") : `<div class="card content-work-card"><strong>${escapeCopy(uiText('contentReview.content-review.renderRows.003', undefined, contentReviewTextHy))}</strong><p class="subtle">${escapeCopy(uiText('contentReview.content-review.renderRows.004', undefined, contentReviewTextHy))}</p></div>`;
   document.querySelectorAll("[data-queue]").forEach((button) => button.classList.toggle("active", button.dataset.queue === queue));
 }
 

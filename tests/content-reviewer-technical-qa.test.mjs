@@ -1,8 +1,11 @@
+import {staticInterfaceSource} from "./fixtures/static-interface-source.mjs";
 import test from "node:test";
+import vm from "node:vm";
+import {uiText, contentEditorTextHy, contentReviewTextHy} from "./fixtures/interface-copy-bindings.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const read = (path) => readFileSync(path, "utf8");
+const read = (path) => path.startsWith("web/") ? staticInterfaceSource(path) : readFileSync(path, "utf8");
 
 test("Content Reviewer item editor does not expose known legacy English workflow labels", () => {
   const editor = read("web/content.js");
@@ -57,7 +60,9 @@ test("Review-history helper reuses the platform Supabase client and avoids dead 
 
 
 test("every known technical QA code has an Armenian reviewer message", () => {
-  const editor = read("web/content.js");
+  const editor = readFileSync("web/content.js", "utf8");
+  const labels = editor.slice(editor.indexOf("const QA_MESSAGE_HY ="), editor.indexOf("function renderDetail()"));
+  const qaMessageHy = vm.runInNewContext(labels + "\nqaMessageHy", {uiText, contentEditorTextHy});
   const backend = read("supabase/functions/manage-content-quality/index.ts");
   const core = read("backend/core/content-quality.ts");
   const codes = new Set(
@@ -66,9 +71,11 @@ test("every known technical QA code has an Armenian reviewer message", () => {
   );
   assert.ok(codes.size >= 20, "QA-code extraction should cover the technical evaluator");
   for (const code of codes) {
-    assert.ok(editor.includes(code + ': "'), "missing Armenian QA label for " + code);
+    const label = qaMessageHy(code);
+    assert.match(label, /[Ա-ֆ]/, "missing Armenian QA label for " + code);
+    assert.doesNotMatch(label, /Տեխնիկական QA հաղորդագրություն՝/, "generic QA fallback for " + code);
   }
-  assert.match(editor, /Տեխնիկական QA հաղորդագրություն՝/);
+  assert.equal(qaMessageHy("new_code"), "Տեխնիկական QA հաղորդագրություն՝ new_code");
 });
 
 
@@ -83,7 +90,7 @@ test("Content Reviewer cannot mutate SME validation state through item editing",
   const endpoint = read("supabase/functions/manage-content-quality/index.ts");
   assert.doesNotMatch(editor, /id="metaValidation"/, "SME status must not be an editable field");
   assert.doesNotMatch(editor, /validationState:\s*\$\("metaValidation"\)/, "revision payload must not carry SME state");
-  assert.match(editor, /Content Reviewer-ը չի փոխում/, "UI must explain the separate SME workflow");
+  assert.match(editor, /բովանդակության ստուգողը չի փոխում/, "UI must explain the separate SME workflow");
   assert.match(endpoint, /delete payload\.validationState/, "server must strip legacy/open-tab SME state from revisions");
   assert.match(endpoint, /sme_validation_managed_separately/, "direct metadata mutation must be rejected");
   assert.doesNotMatch(endpoint, /patch\.validation_state\s*=/, "metadata action must not write SME state");
@@ -129,7 +136,7 @@ test("question workflow localizes every explicit manage-content-quality error", 
 
 
 test("evidence page localizes every explicit analytics API error", () => {
-  const ui = read("web/content-evidence-page.js");
+  const ui = readFileSync("web/content-evidence-page.js", "utf8");
   const endpoint = read("supabase/functions/get-pilot-item-analytics/index.ts");
   const mapStart = ui.indexOf("const EVIDENCE_ERROR_HY = {");
   const mapEnd = ui.indexOf("};", mapStart);
@@ -138,7 +145,9 @@ test("evidence page localizes every explicit analytics API error", () => {
   for (const code of codes) {
     assert.ok(mapBlock.includes(code + ":"), "missing Armenian evidence error label for " + code);
   }
-  assert.match(ui, /Այլ գործառնական ազդակ/);
+  const flags = ui.slice(ui.indexOf("function flagLabel("), ui.indexOf("function renderAnalytics("));
+  const flagLabel = vm.runInNewContext(flags + "\nflagLabel", {uiText, contentReviewTextHy});
+  assert.equal(flagLabel("new_flag"), "Այլ գործառնական ազդակ (new_flag)");
 });
 
 

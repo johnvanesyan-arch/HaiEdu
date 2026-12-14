@@ -1,3 +1,4 @@
+import { dashboardTextHy } from "./dashboard-copy.hy.mjs";
 import {
   AcademicContextDenied,
   authorizeTeacherAcademicRows,
@@ -197,7 +198,7 @@ export async function getInstitutionalTeacherDashboard(
     const students = classEnrollments.map((enrollment) => ({
       id: enrollment.student_id,
       enrollmentId: enrollment.id,
-      displayName: studentById.get(enrollment.student_id)?.display_name?.trim() || "Աշակերտ",
+      displayName: studentById.get(enrollment.student_id)?.display_name?.trim() || dashboardTextHy.student,
     }));
     const unitOptionsById = new Map<string, any>();
     for (const link of releaseUnits) {

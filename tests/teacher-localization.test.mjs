@@ -1,9 +1,11 @@
+import {staticInterfaceSource} from "./fixtures/static-interface-source.mjs";
+import {dashboardTextHy} from "../supabase/functions/_shared/dashboard-copy.hy.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const teacherUi = read("web/teacher.js");
+const teacherUi = staticInterfaceSource("web/teacher.js");
 const teacherDashboard = read("supabase/functions/get-teacher-dashboard/index.ts");
 const teacherStudent = read("supabase/functions/get-teacher-student/index.ts");
 
@@ -23,8 +25,16 @@ test("teacher Review and Mastery labels are fully learner-facing Armenian", () =
 });
 
 test("teacher-facing recommendations do not leak Chapter or mastery check English", () => {
-  const copy = teacherDashboard + teacherStudent;
-  assert.match(copy, /Բաժին I-ի յուրացման ստուգ/);
+  const consumers = teacherDashboard + teacherStudent;
+  const messages = [...consumers.matchAll(/messageHy:\s*dashboardTextHy\.(\w+)/g)].map(([, key]) => {
+    const value = dashboardTextHy[key];
+    return typeof value === 'function' ? value('S-1') : value;
+  });
+  const copy = [consumers, ...messages].join('\n');
+  assert.match(teacherDashboard, /messageHy:\s*dashboardTextHy\.legacyReady/);
+  assert.match(teacherStudent, /messageHy:\s*dashboardTextHy\.legacyAssessment/);
+  assert.match(dashboardTextHy.legacyReady, /Բաժին I-ի յուրացման ստուգ/);
+  assert.match(dashboardTextHy.legacyAssessment, /Բաժին I-ի յուրացման ստուգ/);
   assert.doesNotMatch(copy, /Chapter I/);
   assert.doesNotMatch(copy, /mastery check-ը/);
 });

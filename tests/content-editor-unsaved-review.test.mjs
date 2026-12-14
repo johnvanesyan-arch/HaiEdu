@@ -1,8 +1,8 @@
+import {staticInterfaceSource} from "./fixtures/static-interface-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 
-const editor = readFileSync("web/content.js", "utf8");
+const editor = staticInterfaceSource("web/content.js");
 
 function has(pattern, message) {
   assert.match(editor, pattern, message);

@@ -15,9 +15,9 @@ export const joinTextHy = Object.freeze({
   "join.checkList": "Չհաջողվեց հաստատել դասարանին միացումը։ Ստուգեք դասարանների ցանկը՝ նորից փորձելուց առաջ։",
   "join.card.kicker": "Դասարան",
   "join.card.heading": "Միանալ ուսուցչի դասարանին",
-  "join.card.hint": "Մուտքագրեք ուսուցչի տրամադրած 8-նիշ join code-ը։",
+  "join.card.hint": "Մուտքագրեք դասարանին միանալու 8-նիշ կոդը, որը տրամադրել է ուսուցիչը։",
   "join.card.placeholder": "Օր.՝ A7K9M2QX",
   "join.card.submit": "Միանալ",
-  "join.requiredLegacy": "Մուտքագրեք join code-ը։",
+  "join.requiredLegacy": "Մուտքագրեք միանալու կոդը։",
   "join.failedLegacy": "Չհաջողվեց միանալ։ Ստուգեք կոդը։"
 });

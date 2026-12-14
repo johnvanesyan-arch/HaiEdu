@@ -1,3 +1,6 @@
+import {uiText} from './interface-locale.mjs';
+import {teacherHomeTextHy} from './teacher-home-copy.hy.mjs';
+import {escapeHtml as escapeCopy} from './text-safety.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml} from './text-safety.mjs';
 import {classNavigationHandoff} from './teacher-class-handoff.mjs';
@@ -33,10 +36,10 @@ let todayBoot=null;
 let lastTeacherUrl=(window.location?.pathname??"")+(window.location?.search??"");
 function hasUnsavedWork(){return Boolean(classMutation||classWorkspace?.hasUnsaved?.()||disposeLibrary.hasUnsaved?.()||disposeWriting.hasUnsaved?.()||disposeToday.hasUnsaved?.()||disposeReview.hasUnsaved?.());}
 function allowTeacherLeave(){
- if(classMutation){classWorkspace?.status('Գործողությունն ընթացքի մեջ է։ Սպասեք ավարտին։');history.replaceState({},"",lastTeacherUrl);return false;}
+ if(classMutation){classWorkspace?.status(uiText('teacherHome.teacher.allowTeacherLeave.001', undefined, teacherHomeTextHy));history.replaceState({},"",lastTeacherUrl);return false;}
  if(classWorkspace?.canLeave?.()===false){history.replaceState({},"",lastTeacherUrl);return false;}
  for(const controller of [disposeLibrary,disposeAssignments,disposeReview,disposeToday,disposeWriting]){
-  if(controller.canLeave?!controller.canLeave():controller.hasUnsaved?.()&&!window.confirm("Չպահպանված գնահատականը չեղարկե՞լ։")){history.replaceState({},"",lastTeacherUrl);return false;}
+  if(controller.canLeave?!controller.canLeave():controller.hasUnsaved?.()&&!window.confirm(uiText('teacherHome.teacher.allowTeacherLeave.002', undefined, teacherHomeTextHy))){history.replaceState({},"",lastTeacherUrl);return false;}
  }
  return true;
 }
@@ -106,7 +109,7 @@ function confirmSchoolClassAction(message, trigger) {
 }
 function classActionBlocked() {
   if (!classMutation) return false;
-  classWorkspace?.status('Գործողությունն ընթացքի մեջ է։ Սպասեք ավարտին։');
+  classWorkspace?.status(uiText('teacherHome.teacher.allowTeacherLeave.001', undefined, teacherHomeTextHy));
   return true;
 }
 function directoryKey(archive) { return archive ? "archive" : "active"; }
@@ -116,10 +119,10 @@ async function loadDirectory(archive=false,{more=false,search=""}={}) {
   const request=++directoryRequestVersion, version=dashboardLoadVersion;
   const offset=more ? previous?.nextOffset??0 : 0;
   const message=$(archive?"archiveLoadMessage":"classesLoadMessage");
-  message.textContent="Դասարանները բեռնվում են…";
+  message.textContent=uiText('teacherHome.teacher.loadDirectory.003', undefined, teacherHomeTextHy);
   const {data,error}=await dashboardRead({readMode:"directory",archive,offset,search});
   if(request!==directoryRequestVersion || version!==dashboardLoadVersion || !dashboard)return;
-  if(error||!data?.directory) {message.textContent=(rateLimitMessage(error) ?? ("Դասարանները չբեռնվեցին։ Փորձեք կրկին։"));return;}
+  if(error||!data?.directory) {message.textContent=(rateLimitMessage(error) ?? (uiText('teacherHome.teacher.loadDirectory.004', undefined, teacherHomeTextHy)));return;}
   const prior=more ? previous?.items??[] : [];
   directoryPages[key]={...data.directory,items:[...prior,...data.classes],nextOffset:offset+data.classes.length};
   dashboard.classes=[...dashboard.classes.filter(c=>c.isActive===archive),...directoryPages[key].items];
@@ -142,19 +145,19 @@ const MAX_STUDENT_INVITE_BATCH = 20;
 const institutionalStudentEmailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TEACHER_VIEWS = new Set(["home", "profile", "classes", "archive", "create", "class", "review", "assign-writing", "assign", "tasks", "sent", "assignments", "library"]);
 const TEACHER_VIEW_META = {
-  home: ["Գլխավոր", ""],
-  library: ["Նյութերի գրադարան", "Լրացուցիչ նյութեր՝ դասարանի ինքնուրույն աշխատանքի համար։"],
-  assignments: ["Առաջադրանքներ", "Սևագրեր և ուղարկված աշխատանքներ՝ ըստ դասարանի և բաժնի։"],
-  assign: ["Առաջադրանքներ", "Ընտրեք դասարանը, բաժինը և աշխատանքի տեսակը։"],
-  tasks: ["Առաջադրանքներ", "Ստեղծեք կամ շարունակեք ձեր առաջադրանքները՝ ընտրված դասարանի և բաժնի համար։"],
-  sent: ["Առաջադրանքներ", "Ձեր ուղարկած գրավորները, առաջադրանքներն ու նյութերը՝ ըստ դասարանի և բաժնի։"],
-  "assign-writing": ["Հանձնարարել գրավոր աշխատանք", "Ընտրեք առաջադրանքը, ստացողներին և հաստատեք ուղարկումը։"],
-  review: ["Ստուգում", "Ներկայացված աշխատանքներ, գնահատում և մեկնաբանություններ՝ ըստ դասարանի ու բաժնի։"],
-  profile: ["Իմ պրոֆիլը", "Ցուցադրվող անունը և մուտքի պաշտպանված կարգավորումները։"],
-  classes: ["Իմ դասարանները", "Միայն ակտիվ դասարանները՝ աշակերտներով, հրավերներով և առաջընթացով։"],
-  archive: ["Արխիվացված դասարաններ", "Ավարտված դասարանների պատմությունը՝ ընթացիկ աշխատանքից առանձին։"],
-  create: ["Նոր դասարան", "Ստեղծեք դասարան ձեր թույլատրված դպրոցի, տարվա և առարկայի շրջանակում։"],
-  class: ["Դասարանի աշխատատարածք", "Աշակերտներ, հրավերներ և իրական առաջընթացի տվյալներ մեկ տեղում։"],
+  home: [uiText('teacherHome.teacher.TEACHER_VIEW_META.005', undefined, teacherHomeTextHy), ""],
+  library: [uiText('teacherHome.teacher.TEACHER_VIEW_META.006', undefined, teacherHomeTextHy), uiText('teacherHome.teacher.TEACHER_VIEW_META.007', undefined, teacherHomeTextHy)],
+  assignments: [uiText('teacherHome.teacher.TEACHER_VIEW_META.008', undefined, teacherHomeTextHy), uiText('teacherHome.teacher.TEACHER_VIEW_META.009', undefined, teacherHomeTextHy)],
+  assign: [uiText('teacherHome.teacher.TEACHER_VIEW_META.008', undefined, teacherHomeTextHy), uiText('teacherHome.teacher.TEACHER_VIEW_META.010', undefined, teacherHomeTextHy)],
+  tasks: [uiText('teacherHome.teacher.TEACHER_VIEW_META.008', undefined, teacherHomeTextHy), uiText('teacherHome.teacher.TEACHER_VIEW_META.011', undefined, teacherHomeTextHy)],
+  sent: [uiText('teacherHome.teacher.TEACHER_VIEW_META.008', undefined, teacherHomeTextHy), uiText('teacherHome.teacher.TEACHER_VIEW_META.012', undefined, teacherHomeTextHy)],
+  "assign-writing": [uiText('teacherHome.teacher.TEACHER_VIEW_META.013', undefined, teacherHomeTextHy), uiText('teacherHome.teacher.TEACHER_VIEW_META.014', undefined, teacherHomeTextHy)],
+  review: [uiText('teacherHome.teacher.TEACHER_VIEW_META.015', undefined, teacherHomeTextHy), uiText('teacherHome.teacher.TEACHER_VIEW_META.016', undefined, teacherHomeTextHy)],
+  profile: [uiText('teacherHome.teacher.TEACHER_VIEW_META.017', undefined, teacherHomeTextHy), uiText('teacherHome.teacher.TEACHER_VIEW_META.018', undefined, teacherHomeTextHy)],
+  classes: [uiText('teacherHome.teacher.TEACHER_VIEW_META.019', undefined, teacherHomeTextHy), uiText('teacherHome.teacher.TEACHER_VIEW_META.020', undefined, teacherHomeTextHy)],
+  archive: [uiText('teacherHome.teacher.TEACHER_VIEW_META.021', undefined, teacherHomeTextHy), uiText('teacherHome.teacher.TEACHER_VIEW_META.022', undefined, teacherHomeTextHy)],
+  create: [uiText('teacherHome.teacher.TEACHER_VIEW_META.023', undefined, teacherHomeTextHy), uiText('teacherHome.teacher.TEACHER_VIEW_META.024', undefined, teacherHomeTextHy)],
+  class: [uiText('teacherHome.teacher.TEACHER_VIEW_META.025', undefined, teacherHomeTextHy), uiText('teacherHome.teacher.TEACHER_VIEW_META.026', undefined, teacherHomeTextHy)],
 };
 
 function navigationSelection() {
@@ -267,8 +270,8 @@ function syncNavigation(klass, push = false) {
   if ($("classDetailBackLink")) {
     $("classDetailBackLink").href = klass.isActive ? "?view=classes" : "?view=archive";
     $("classDetailBackLink").textContent = klass.isActive
-      ? "Վերադառնալ ակտիվ դասարաններին"
-      : "Վերադառնալ արխիվին";
+      ? uiText('teacherHome.teacher.syncNavigation.027', undefined, teacherHomeTextHy)
+      : uiText('teacherHome.teacher.syncNavigation.028', undefined, teacherHomeTextHy);
   }
 }
 
@@ -292,17 +295,17 @@ function setMessage(id, text, bad = false) {
 
 function friendlyError(error, fallback) {if(rateLimitMessage(error))return rateLimitMessage(error);
   const message = String(error?.message ?? "");
-  if (message.includes("teacher_role_required")) return "Այս հաշիվը ուսուցչի դեր չունի։";
-  if (message.includes("display_name_too_short")) return "Անունը պետք է պարունակի առնվազն 2 նիշ։";
-  if (message.includes("display_name_too_long")) return "Անունը չափազանց երկար է։";
-  if (message.includes("class_name_required")) return "Մուտքագրեք դասարանի անունը։";
-  if (message.includes("class_name_too_short")) return "Դասարանի անունը պետք է պարունակի առնվազն 2 նիշ։";
-  if (message.includes("class_name_too_long")) return "Դասարանի անունը կարող է պարունակել առավելագույնը 120 նիշ։";
-  if (message.includes("school_year_unavailable")) return "Դպրոցի ընթացիկ ուսումնական տարին հասանելի չէ։";
-  if (message.includes("subject_program_unavailable")) return "Ընտրված առարկայի ծրագիրը հասանելի չէ։";
-  if (message.includes("teacher_subject_unavailable")) return "Այս առարկայի ձեր թույլտվությունը հասանելի չէ։";
-  if (message.includes("teacher_class_unavailable")) return "Այս դասարանի կառավարումը հասանելի չէ այս հաշվին։";
-  return fallback || message || "Գործողությունը չհաջողվեց։";
+  if (message.includes("teacher_role_required")) return uiText('teacherHome.teacher.friendlyError.029', undefined, teacherHomeTextHy);
+  if (message.includes("display_name_too_short")) return uiText('teacherHome.teacher.friendlyError.030', undefined, teacherHomeTextHy);
+  if (message.includes("display_name_too_long")) return uiText('teacherHome.teacher.friendlyError.031', undefined, teacherHomeTextHy);
+  if (message.includes("class_name_required")) return uiText('teacherHome.teacher.friendlyError.032', undefined, teacherHomeTextHy);
+  if (message.includes("class_name_too_short")) return uiText('teacherHome.teacher.friendlyError.033', undefined, teacherHomeTextHy);
+  if (message.includes("class_name_too_long")) return uiText('teacherHome.teacher.friendlyError.034', undefined, teacherHomeTextHy);
+  if (message.includes("school_year_unavailable")) return uiText('teacherHome.teacher.friendlyError.035', undefined, teacherHomeTextHy);
+  if (message.includes("subject_program_unavailable")) return uiText('teacherHome.teacher.friendlyError.036', undefined, teacherHomeTextHy);
+  if (message.includes("teacher_subject_unavailable")) return uiText('teacherHome.teacher.friendlyError.037', undefined, teacherHomeTextHy);
+  if (message.includes("teacher_class_unavailable")) return uiText('teacherHome.teacher.friendlyError.038', undefined, teacherHomeTextHy);
+  return fallback || message || uiText('teacherHome.teacher.friendlyError.039', undefined, teacherHomeTextHy);
 }
 
 function institutionalOptionKey(option) {
@@ -325,8 +328,8 @@ function renderInstitutionalClassCreator(data, institutional) {
   shortcut.href = "?view=create";
 
   $("teacherWelcomeText").textContent = !hasClasses && institutional
-    ? "Ստեղծեք դասարան ձեր հասանելի դպրոցի, ուսումնական տարվա և առարկայի շրջանակում։"
-    : !hasClasses ? "Սկսեք դասարանի ստեղծումից, տվեք աշակերտներին միանալու կոդը, ապա հետևեք նրանց առաջընթացին այստեղից։" : "";
+    ? uiText('teacherHome.teacher.renderInstitutionalClassCreator.040', undefined, teacherHomeTextHy)
+    : !hasClasses ? uiText('teacherHome.teacher.renderInstitutionalClassCreator.041', undefined, teacherHomeTextHy) : "";
   if (!institutional) return;
   const options = Array.isArray(data.institutionalOptions) ? data.institutionalOptions : [];
   const select = $("institutionalClassOption");
@@ -337,7 +340,7 @@ function renderInstitutionalClassCreator(data, institutional) {
     item.textContent = [
       option.schoolName,
       option.academicYearLabel,
-      option.gradeNumber ? `${option.gradeNumber}-րդ դասարան` : "",
+      option.gradeNumber ? uiText('teacherHome.teacher.renderInstitutionalClassCreator.042', {gradeNumber: String(option.gradeNumber)}, teacherHomeTextHy) : "",
       option.subjectName,
     ].filter(Boolean).join(" · ");
     select.appendChild(item);
@@ -345,7 +348,7 @@ function renderInstitutionalClassCreator(data, institutional) {
   if (!options.length) {
     const item = document.createElement("option");
     item.value = "";
-    item.textContent = "Հասանելի ուսումնական համատեքստ չկա";
+    item.textContent = uiText('teacherHome.teacher.renderInstitutionalClassCreator.043', undefined, teacherHomeTextHy);
     item.disabled = true;
     item.selected = true;
     select.appendChild(item);
@@ -354,7 +357,7 @@ function renderInstitutionalClassCreator(data, institutional) {
   $("institutionalCreateBtn").disabled = !options.length;
   setMessage("institutionalCreateMessage", options.length
     ? ""
-    : "Դասարան ստեղծելու համար դպրոցը պետք է ունենա ընթացիկ ուսումնական տարի, իսկ ձեր առարկան՝ հրապարակված ծրագիր։",
+    : uiText('teacherHome.teacher.renderInstitutionalClassCreator.044', undefined, teacherHomeTextHy),
     !options.length);
 }
 
@@ -388,7 +391,7 @@ async function loadDashboard(sessionOverride = null) {
     // An old failure cannot replace the next account/context's workspace.
     if(request!==dashboardLoadVersion)return;
     window.__haieduTeacherHomeStartup?.cancel();
-    showDashboardReadFailure("Չհաջողվեց բեռնել աշխատասեղանը։ Փորձեք կրկին։");
+    showDashboardReadFailure(uiText('teacherHome.teacher.loadDashboard.045', undefined, teacherHomeTextHy));
   }
 }
 async function readTeacherDashboard(sessionOverride = null) {
@@ -413,7 +416,7 @@ async function readTeacherDashboard(sessionOverride = null) {
       $("teacherLoading")?.classList.add("hidden");
       $("authPanel").classList.remove("hidden");
       $("teacherSignInLink").classList.toggle("hidden",Boolean(sessionError));
-      if(sessionError){setMessage("authMessage","Չհաջողվեց ստուգել մուտքի տվյալները։ Փորձեք կրկին։",true);$("teacherDashboardRetry").classList.remove("hidden");}
+      if(sessionError){setMessage("authMessage",uiText('teacherHome.teacher.readTeacherDashboard.046', undefined, teacherHomeTextHy),true);$("teacherDashboardRetry").classList.remove("hidden");}
       return;
     }
     startup=window.__haieduTeacherHomeStartup?.claim(sessionData.session)??null;
@@ -432,7 +435,7 @@ async function readTeacherDashboard(sessionOverride = null) {
       if (destination) window.location.replace(destination);
       else {
         $("authPanel").classList.remove("hidden");
-        setMessage("authMessage", "Այս հաշիվը ուսուցչի դեր չունի։", true);
+        setMessage("authMessage", uiText('teacherHome.teacher.friendlyError.029', undefined, teacherHomeTextHy), true);
       }
       return;
     }
@@ -441,7 +444,7 @@ async function readTeacherDashboard(sessionOverride = null) {
     $("teacherLoading")?.classList.add("hidden");
     $("authPanel").classList.remove("hidden");
     $("teacherSignInLink").classList.add("hidden");
-    setMessage("authMessage", (rateLimitMessage(rateError) ?? ("Չհաջողվեց ստուգել հաշվի դերը։ Փորձեք կրկին։")), true);
+    setMessage("authMessage", (rateLimitMessage(rateError) ?? (uiText('teacherHome.teacher.readTeacherDashboard.047', undefined, teacherHomeTextHy))), true);
     $("teacherDashboardRetry")?.classList.remove("hidden");
     return;
   }
@@ -459,7 +462,7 @@ async function readTeacherDashboard(sessionOverride = null) {
   const {data:loaded,error}=(await startup?.dashboard(body))??await dashboardRead(body);
   if (version !== dashboardLoadVersion) return;
   if (error) {
-    return showDashboardReadFailure(rateLimitMessage(error) ?? friendlyError(error,"Չհաջողվեց բեռնել ուսուցչի աշխատասեղանը։"));
+    return showDashboardReadFailure(rateLimitMessage(error) ?? friendlyError(error,uiText('teacherHome.teacher.readTeacherDashboard.048', undefined, teacherHomeTextHy)));
   }
 
   const {workspace,workspaceError,...data}=loaded;
@@ -488,9 +491,9 @@ async function readTeacherDashboard(sessionOverride = null) {
   }
   renderInstitutionalClassCreator(data, institutional);
 
-  const displayName = data.teacher?.displayName || "Ուսուցիչ";
+  const displayName = data.teacher?.displayName || uiText('teacherHome.teacher.displayName.049', undefined, teacherHomeTextHy);
   $("teacherName").textContent = displayName;
-  $("teacherDisplayNameInput").value = displayName === "Ուսուցիչ" ? "" : displayName;
+  $("teacherDisplayNameInput").value = displayName === uiText('teacherHome.teacher.displayName.049', undefined, teacherHomeTextHy) ? "" : displayName;
   $("teacherEmail").value = sessionData.session?.user?.email ?? "";
 
   const classes = Array.isArray(data.classes) ? data.classes : [];
@@ -522,7 +525,7 @@ function createClassListButton(klass) {
     ${subjectArtwork(klass.subjectCode)}
     <strong>${escapeHtml(klass.name)}</strong>
     <span>${escapeHtml([klass.subjectName, klass.schoolName, klass.academicYear].filter(Boolean).join(" · "))}</span>
-    <span class="class-list-meta"><span>${klass.studentCount==null?"Բացել դասարանը":klass.studentCount+" աշակերտ"}</span><span class="class-list-status">${klass.isActive ? "Ակտիվ" : "Արխիվացված"}</span></span>`;
+    <span class="class-list-meta"><span>${klass.studentCount==null?uiText('teacherHome.teacher.createClassListButton.050', undefined, teacherHomeTextHy):klass.studentCount+uiText('teacherHome.teacher.createClassListButton.051', undefined, teacherHomeTextHy)}</span><span class="class-list-status">${klass.isActive ? uiText('teacherHome.teacher.createClassListButton.052', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.createClassListButton.053', undefined, teacherHomeTextHy)}</span></span>`;
   btn.addEventListener("click", () => selectClass(klass.id, { pushNavigation: true, navigate: true, assignmentId:klass.assignmentId }));
   return btn;
 }
@@ -539,7 +542,7 @@ function renderClassList() {
   activeClasses.forEach((klass) => activeList.appendChild(createClassListButton(klass)));
   if (archivedClasses.length) renderArchive(archivedList, {
     items: archivedClasses,
-    groupLabel: klass => klass.academicYear || "Տարին նշված չէ",
+    groupLabel: klass => klass.academicYear || uiText('teacherHome.teacher.renderClassList.054', undefined, teacherHomeTextHy),
     searchText: klass => [klass.name, klass.academicYear, klass.subjectName, klass.schoolName].filter(Boolean).join(" "),
     renderItem: createClassListButton,
   });
@@ -551,11 +554,11 @@ function renderClassList() {
 
   if (!activeClasses.length) {
     activeList.innerHTML = dashboard?.institutionalTeacher
-      ? '<div class="teacher-empty-state"><strong>Ակտիվ դասարան դեռ չկա</strong><p class="subtle small">Ստեղծեք դասարան ձեր հասանելի դպրոցի, ուսումնական տարվա և առարկայի շրջանակում։</p><a class="button-link" href="?view=create">+ Ստեղծել դասարան</a></div>'
-      : '<div class="teacher-empty-state"><strong>Ակտիվ դասարան դեռ չկա</strong><p class="subtle small">Ստեղծեք ձեր առաջին դասարանը, հետո աշակերտներին տվեք միանալու կոդը։</p><a class="button-link" href="?view=create">+ Ստեղծել դասարան</a></div>';
+      ? `<div class="teacher-empty-state"><strong>${escapeCopy(uiText('teacherHome.teacher.renderClassList.055', undefined, teacherHomeTextHy))}</strong><p class="subtle small">${escapeCopy(uiText('teacherHome.teacher.renderInstitutionalClassCreator.040', undefined, teacherHomeTextHy))}</p><a class="button-link" href="?view=create">${escapeCopy(uiText('teacherHome.teacher.renderClassList.056', undefined, teacherHomeTextHy))}</a></div>`
+      : `<div class="teacher-empty-state"><strong>${escapeCopy(uiText('teacherHome.teacher.renderClassList.055', undefined, teacherHomeTextHy))}</strong><p class="subtle small">${escapeCopy(uiText('teacherHome.teacher.renderClassList.057', undefined, teacherHomeTextHy))}</p><a class="button-link" href="?view=create">${escapeCopy(uiText('teacherHome.teacher.renderClassList.056', undefined, teacherHomeTextHy))}</a></div>`;
   }
   if (!archivedClasses.length) {
-    archivedList.innerHTML = '<div class="teacher-empty-state"><strong>Արխիվացված դասարաններ չկան</strong><p class="subtle small">Արխիվացված դասարանները կհայտնվեն միայն այս էջում և չեն ծանրաբեռնի ակտիվ դասարանների ցանկը։</p></div>';
+    archivedList.innerHTML = `<div class="teacher-empty-state"><strong>${escapeCopy(uiText('teacherHome.teacher.renderClassList.058', undefined, teacherHomeTextHy))}</strong><p class="subtle small">${escapeCopy(uiText('teacherHome.teacher.renderClassList.059', undefined, teacherHomeTextHy))}</p></div>`;
   }
 }
 
@@ -594,16 +597,16 @@ async function renameSelectedClass(event, institutional) {
   const saveId = institutional ? "institutionalRenameClassSaveBtn" : "renameClassSaveBtn";
   const messageId = institutional ? "institutionalRenameClassMessage" : "renameClassMessage";
   const name = $(inputId).value.trim();
-  if (name.length < 2) return setMessage(messageId, "Դասարանի անունը պետք է պարունակի առնվազն 2 նիշ։", true);
-  if (name.length > 120) return setMessage(messageId, "Դասարանի անունը կարող է պարունակել առավելագույնը 120 նիշ։", true);
+  if (name.length < 2) return setMessage(messageId, uiText('teacherHome.teacher.friendlyError.033', undefined, teacherHomeTextHy), true);
+  if (name.length > 120) return setMessage(messageId, uiText('teacherHome.teacher.friendlyError.034', undefined, teacherHomeTextHy), true);
   if (name === klass.name) {
     setClassRenameEditor(institutional ? "institutional" : "legacy", false);
-    return setMessage(messageId, "Անունը չի փոխվել։");
+    return setMessage(messageId, uiText('teacherHome.teacher.renameSelectedClass.060', undefined, teacherHomeTextHy));
   }
 
   const button = $(saveId);
   button.disabled = true;
-  setMessage(messageId, "Անունը պահպանվում է…");
+  setMessage(messageId, uiText('teacherHome.teacher.renameSelectedClass.061', undefined, teacherHomeTextHy));
   const functionName = institutional ? "manage-institutional-teacher-class" : "manage-teacher-class";
   const { data, error, stale } = await runClassAction(klass,functionName, {
     body: { action: "rename", classId: klass.id, name },
@@ -611,11 +614,11 @@ async function renameSelectedClass(event, institutional) {
   if (stale) return;
   button.disabled = false;
   if (error) {
-    return setMessage(messageId, (rateLimitMessage(error) ?? (friendlyError(error, "Դասարանի անունը չհաջողվեց փոխել։"))), true);
+    return setMessage(messageId, (rateLimitMessage(error) ?? (friendlyError(error, uiText('teacherHome.teacher.renameSelectedClass.062', undefined, teacherHomeTextHy)))), true);
   }
   const savedName = data?.class?.name ?? data?.name;
   if (typeof savedName !== "string" || !savedName.trim()) {
-    return setMessage(messageId, "Դասարանի անունը չհաջողվեց փոխել։", true);
+    return setMessage(messageId, uiText('teacherHome.teacher.renameSelectedClass.062', undefined, teacherHomeTextHy), true);
   }
 
   klass.name = savedName;
@@ -626,7 +629,7 @@ async function renameSelectedClass(event, institutional) {
   else $("selectedClassName").textContent = savedName;
   renderClassList();
   setClassRenameEditor(institutional ? "institutional" : "legacy", false);
-  setMessage(messageId, "Դասարանի անունը փոխված է։");
+  setMessage(messageId, uiText('teacherHome.teacher.renameSelectedClass.063', undefined, teacherHomeTextHy));
 }
 
 async function selectClass(id, { pushNavigation = false, navigate = true, detailReady=false, selection=null, assignmentId=null } = {}) {
@@ -671,13 +674,13 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
     $("institutionalEmpty").classList.add("hidden");
     $("classView").classList.add("hidden");
     $("classLoading").classList.remove("hidden");
-    $("classLoadingMessage").textContent="Դասարանի տվյալները բեռնվում են…";
+    $("classLoadingMessage").textContent=uiText('teacherHome.teacher.selectClass.064', undefined, teacherHomeTextHy);
     $("teacherClassRetry").classList.add("hidden");
     const {data,error}=await dashboardRead({readMode:"class",classId:id,...(selectedAssignment?{assignmentId:selectedAssignment}:{}),...(selection?{selection}:{})});
     if(request!==institutionalUnitLoadVersion || version!==dashboardLoadVersion || selectedClassId!==id || !dashboard)return;
     const detail=data?.classes?.find(c=>c.id===id && (!selectedAssignment || c.assignmentId===selectedAssignment));
     if(error || !detail) {
-      $("classLoadingMessage").textContent=(rateLimitMessage(error) ?? ("Դասարանի տվյալները հասանելի չեն։ Թարմացրեք կամ փորձեք կրկին։"));
+      $("classLoadingMessage").textContent=(rateLimitMessage(error) ?? (uiText('teacherHome.teacher.selectClass.065', undefined, teacherHomeTextHy)));
       $("teacherClassRetry").classList.remove("hidden");
       return;
     }
@@ -699,12 +702,12 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
     $("institutionalSelectedMeta").textContent = [
       klass.schoolName,
       klass.academicYear,
-      klass.gradeNumber ? `${klass.gradeNumber}-րդ դասարան` : "",
+      klass.gradeNumber ? uiText('teacherHome.teacher.renderInstitutionalClassCreator.042', {gradeNumber: String(klass.gradeNumber)}, teacherHomeTextHy) : "",
       klass.subjectName,
     ].filter(Boolean).join(" · ");
-    $("institutionalClassBadge").textContent = klass.isActive ? "Ակտիվ" : "Արխիվացված";
+    $("institutionalClassBadge").textContent = klass.isActive ? uiText('teacherHome.teacher.createClassListButton.052', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.createClassListButton.053', undefined, teacherHomeTextHy);
     $("institutionalClassBadge").className = `status-badge ${klass.isActive ? "success" : "neutral"}`;
-    $("institutionalClassToggle").textContent = klass.isActive ? "Արխիվացնել դասարանը" : "Վերակտիվացնել դասարանը";
+    $("institutionalClassToggle").textContent = klass.isActive ? uiText('teacherHome.teacher.selectClass.066', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.selectClass.067', undefined, teacherHomeTextHy);
     $("institutionalStudentInviteBtn").disabled = !klass.isActive;
     $("institutionalStudentEmail").disabled = !klass.isActive;
     $("institutionalStudentEmail").value = "";
@@ -714,18 +717,18 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
     $("institutionalGeneratedJoinCode").classList.add("hidden");
     setMessage("institutionalJoinCodeMessage", klass.isActive
       ? ""
-      : "Արխիվացված դասարանի համար նոր կոդ ստեղծել հնարավոր չէ։", !klass.isActive);
+      : uiText('teacherHome.teacher.selectClass.068', undefined, teacherHomeTextHy), !klass.isActive);
     updateInstitutionalStudentEmailCount();
     renderInstitutionalStudentInviteResults([]);
     setMessage("institutionalStudentInviteMessage", klass.isActive
       ? ""
-      : "Արխիվացված դասարանին նոր աշակերտ հրավիրել հնարավոր չէ։", !klass.isActive);
-    $("rosterDescription").textContent = "Բացեք աշակերտի առաջընթացը՝ ախտորոշիչի, վարժությունների, կրկնության և յուրացման ստուգման ճշգրիտ տվյալները տեսնելու համար։";
+      : uiText('teacherHome.teacher.selectClass.069', undefined, teacherHomeTextHy), !klass.isActive);
+    $("rosterDescription").textContent = uiText('teacherHome.teacher.selectClass.070', undefined, teacherHomeTextHy);
     const unitFilter = $("teacherUnitFilter");
     unitFilter.replaceChildren(...(klass.unitOptions ?? []).map((unit) => {
       const option = document.createElement("option");
       option.value = `${unit.curriculumReleaseId}:${unit.unitId}`;
-      option.textContent = `${unit.unitSequence}. ${unit.unitTitleHy} · Թողարկում ${unit.releaseNumber}`;
+      option.textContent = uiText('teacherHome.teacher.selectClass.071', {unitSequence: String(unit.unitSequence), unitTitleHy: String(unit.unitTitleHy), releaseNumber: String(unit.releaseNumber)}, teacherHomeTextHy);
       option.selected = unit.unitId === klass.selectedUnit?.unitId
         && unit.curriculumReleaseId === klass.selectedUnit?.curriculumReleaseId;
       return option;
@@ -737,7 +740,7 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
     $("rosterAnalyticsCard").classList.toggle("hidden", !analyticsAvailable);
     $("matrixAnalyticsCard").classList.toggle("hidden", !analyticsAvailable);
     if (analyticsAvailable) {
-      $("matrixContextKicker").textContent = [klass.subjectName, klass.gradeNumber ? `${klass.gradeNumber}-րդ դասարան` : "", klass.selectedUnit?.unitSequence ? `Գլուխ ${klass.selectedUnit.unitSequence}` : ""].filter(Boolean).join(" · ");
+      $("matrixContextKicker").textContent = [klass.subjectName, klass.gradeNumber ? uiText('teacherHome.teacher.renderInstitutionalClassCreator.042', {gradeNumber: String(klass.gradeNumber)}, teacherHomeTextHy) : "", klass.selectedUnit?.unitSequence ? uiText('teacherHome.teacher.selectClass.072', {unitSequence: String(klass.selectedUnit.unitSequence)}, teacherHomeTextHy) : ""].filter(Boolean).join(" · ");
       $("matrixUnitTitle").textContent = klass.selectedUnit?.unitTitleHy ?? "—";
       renderMatrix(klass);
       renderRoster(klass);
@@ -749,7 +752,7 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
       $("teacherResourcesLink").href='./teacher.html?view=library&'+resourceParams;
       $("teacherAssignResourceLink").href='./teacher.html?view=library&'+resourceParams+'&intent=assign';
       $("teacherAssignWritingLink").href='./teacher.html?view=assign-writing&class='+encodeURIComponent(klass.id)+'&'+resourceParams+(klass.isActive?'':'&source=archive');
-      $("teacherAssignWritingLink").textContent=klass.isActive?'Ընտրել գրավոր առաջադրանքը':'Դիտել ուղարկված գրավորները';
+      $("teacherAssignWritingLink").textContent=klass.isActive?uiText('teacherHome.teacher.selectClass.073', undefined, teacherHomeTextHy):uiText('teacherHome.teacher.selectClass.074', undefined, teacherHomeTextHy);
       $("teacherWorkflowContext").textContent=[klass.name,klass.subjectName,klass.selectedUnit.unitTitleHy,klass.schoolName,klass.academicYear].filter(Boolean).join(' · ');
       $("teacherOpenWrittenWork").onclick = () => {
         if (!allowTeacherLeave()) return;
@@ -787,20 +790,20 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
   $("rosterAnalyticsCard").classList.remove("hidden");
   $("matrixAnalyticsCard").classList.remove("hidden");
   $("teacherUnitFilterLabel").classList.add("hidden");
-  $("rosterDescription").textContent = "Բացեք աշակերտի առաջընթացը կամ հեռացրեք նրան այս դասարանից։ Նույն հաշվով կրկին միանալիս նրա նախկին տվյալները կպահպանվեն։";
-  $("matrixContextKicker").textContent = "ՖԻԶԻԿԱ 7 · ԳԼՈՒԽ I";
-  $("matrixUnitTitle").textContent = "Բնության ուսումնասիրության ֆիզիկական մեթոդները";
+  $("rosterDescription").textContent = uiText('teacherHome.teacher.selectClass.075', undefined, teacherHomeTextHy);
+  $("matrixContextKicker").textContent = uiText('teacherHome.teacher.selectClass.076', undefined, teacherHomeTextHy);
+  $("matrixUnitTitle").textContent = uiText('teacherHome.teacher.selectClass.077', undefined, teacherHomeTextHy);
   $("selectedClassName").textContent = klass.name;
   $("renameClassNameInput").value = klass.name;
   $("renameClassSaveBtn").disabled = false;
-  $("selectedClassMeta").textContent = `${klass.academicYear ?? ""} · ${klass.studentCount} աշակերտ · ${klass.needingSupport} աջակցություն է պետք`;
+  $("selectedClassMeta").textContent = `${klass.academicYear ?? ""} · ${klass.studentCount} ${uiText('teacherHome.teacher.selectClass.078', undefined, teacherHomeTextHy)} ${klass.needingSupport} ${uiText('teacherHome.teacher.selectClass.079', undefined, teacherHomeTextHy)}`;
   $("joinCode").textContent = klass.joinCode ?? "—";
   $("copyCodeStatus").textContent = "";
 
   const badge = $("classStatusBadge");
-  badge.textContent = klass.isActive ? "Ակտիվ" : "Արխիվացված";
+  badge.textContent = klass.isActive ? uiText('teacherHome.teacher.createClassListButton.052', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.createClassListButton.053', undefined, teacherHomeTextHy);
   badge.className = `status-badge ${klass.isActive ? "success" : "neutral"}`;
-  $("toggleClassBtn").textContent = klass.isActive ? "Արխիվացնել դասարանը" : "Վերակտիվացնել դասարանը";
+  $("toggleClassBtn").textContent = klass.isActive ? uiText('teacherHome.teacher.selectClass.066', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.selectClass.067', undefined, teacherHomeTextHy);
 
   const invite = buildInviteUrl(klass.joinCode);
   if ($("openJoinBtn")) $("openJoinBtn").href = invite || "./join.html";
@@ -829,20 +832,20 @@ async function changeInstitutionalUnit(event) {
 
 function renderInstitutionalRoster(klass) {
   const students = Array.isArray(klass.students) ? klass.students : [];
-  $("institutionalRosterCount").textContent = `${students.length} աշակերտ`;
+  $("institutionalRosterCount").textContent = uiText('teacherHome.teacher.renderInstitutionalRoster.080', {length: String(students.length)}, teacherHomeTextHy);
   const list = $("institutionalRoster");
   list.replaceChildren();
   if (!students.length) {
     const empty = document.createElement("li");
     empty.className = "institutional-student-empty";
-    empty.textContent = "Այս դասարանում հաստատված աշակերտ դեռ չկա։";
+    empty.textContent = uiText('teacherHome.teacher.renderInstitutionalRoster.081', undefined, teacherHomeTextHy);
     list.append(empty);
     return;
   }
   for (const student of students) {
     const item = document.createElement("li");
     const name = document.createElement("strong");
-    name.textContent = student.displayName || "Աշակերտ";
+    name.textContent = student.displayName || uiText('teacherHome.teacher.renderInstitutionalRoster.082', undefined, teacherHomeTextHy);
     item.append(name);
     list.append(item);
   }
@@ -854,7 +857,7 @@ function renderInstitutionalStudentInvitations(invitations) {
   if (!invitations.length) {
     const empty = document.createElement("li");
     empty.className = "institutional-invitation-empty";
-    empty.textContent = "Այս դասարանի համար սպասվող հրավեր չկա։";
+    empty.textContent = uiText('teacherHome.teacher.renderInstitutionalStudentInvitations.083', undefined, teacherHomeTextHy);
     list.append(empty);
     return;
   }
@@ -863,14 +866,14 @@ function renderInstitutionalStudentInvitations(invitations) {
     const copy = document.createElement("div");
     copy.className = "institutional-invitation-copy";
     const email = document.createElement("strong");
-    email.textContent = invitation.email || "Աշակերտի էլ. հասցեն անհասանելի է";
+    email.textContent = invitation.email || uiText('teacherHome.teacher.renderInstitutionalStudentInvitations.084', undefined, teacherHomeTextHy);
     const expiry = document.createElement("span");
     expiry.className = "subtle small";
-    expiry.textContent = `Վավեր է մինչև ${teacherDateTime(invitation.expiresAt) ?? "—"}`;
+    expiry.textContent = `${uiText('teacherHome.teacher.renderInstitutionalStudentInvitations.085', undefined, teacherHomeTextHy)} ${teacherDateTime(invitation.expiresAt) ?? "—"}`;
     const revoke = document.createElement("button");
     revoke.type = "button";
     revoke.className = "ghost small-button";
-    revoke.textContent = "Չեղարկել";
+    revoke.textContent = uiText('teacherHome.teacher.renderInstitutionalStudentInvitations.086', undefined, teacherHomeTextHy);
     revoke.dataset.revokeInstitutionalInvite = invitation.id;
     copy.append(email, expiry);
     item.append(copy, revoke);
@@ -887,15 +890,15 @@ async function loadInstitutionalStudentInvitations(klass = selectedClass()) {
   const request=++invitationRequestVersion,version=dashboardLoadVersion;
   const list = $("institutionalPendingInvites");
   const codeList = $("institutionalJoinCodeList");
-  list.innerHTML = '<li class="institutional-invitation-empty">Բեռնվում է…</li>';
-  codeList.innerHTML = '<li class="institutional-invitation-empty">Բեռնվում է…</li>';
+  list.innerHTML = `<li class="institutional-invitation-empty">${escapeCopy(uiText('teacherHome.teacher.loadInstitutionalStudentInvitations.087', undefined, teacherHomeTextHy))}</li>`;
+  codeList.innerHTML = `<li class="institutional-invitation-empty">${escapeCopy(uiText('teacherHome.teacher.loadInstitutionalStudentInvitations.087', undefined, teacherHomeTextHy))}</li>`;
   const {data,error}=await readOnce("manage-student-invitation",{
     action:"list",schoolId:klass.schoolId,classId:klass.id,assignmentId:klass.assignmentId,
   });
   if (selectedClassId !== requestedClassId || request!==invitationRequestVersion || version!==dashboardLoadVersion || !dashboard) return;
   if (error || !Array.isArray(data?.invitations) || !Array.isArray(data?.joinCodes)) {
-    list.innerHTML = '<li class="institutional-invitation-empty">Հրավերների ցանկը հասանելի չէ։</li>';
-    codeList.innerHTML = '<li class="institutional-invitation-empty">Կոդերի ցանկը հասանելի չէ։</li>';
+    list.innerHTML = `<li class="institutional-invitation-empty">${escapeCopy(uiText('teacherHome.teacher.loadInstitutionalStudentInvitations.088', undefined, teacherHomeTextHy))}</li>`;
+    codeList.innerHTML = `<li class="institutional-invitation-empty">${escapeCopy(uiText('teacherHome.teacher.loadInstitutionalStudentInvitations.089', undefined, teacherHomeTextHy))}</li>`;
     return;
   }
   renderInstitutionalStudentInvitations(data.invitations);
@@ -935,8 +938,8 @@ function renderInstitutionalStudentInviteResults(results) {
     email.textContent = result.email || "—";
     const status = document.createElement("span");
     status.textContent = result.status === "sent"
-      ? "Ուղարկված է"
-      : result.status === "not_attempted" ? "Չի փորձարկվել" : "Չի ուղարկվել";
+      ? uiText('teacherHome.teacher.renderInstitutionalStudentInviteResults.090', undefined, teacherHomeTextHy)
+      : result.status === "not_attempted" ? uiText('teacherHome.teacher.renderInstitutionalStudentInviteResults.091', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.renderInstitutionalStudentInviteResults.092', undefined, teacherHomeTextHy);
     item.append(email, status);
     list.append(item);
   }
@@ -952,19 +955,19 @@ async function submitInstitutionalStudentInvitation(event) {
   const emails = updateInstitutionalStudentEmailCount();
   renderInstitutionalStudentInviteResults([]);
   if (!emails.length) {
-    return setMessage("institutionalStudentInviteMessage", "Մուտքագրեք առնվազն մեկ էլ. հասցե։", true);
+    return setMessage("institutionalStudentInviteMessage", uiText('teacherHome.teacher.submitInstitutionalStudentInvitation.093', undefined, teacherHomeTextHy), true);
   }
   if (emails.length > MAX_STUDENT_INVITE_BATCH) {
-    return setMessage("institutionalStudentInviteMessage", "Մեկ խմբով կարելի է ուղարկել առավելագույնը 20 հրավեր։", true);
+    return setMessage("institutionalStudentInviteMessage", uiText('teacherHome.teacher.submitInstitutionalStudentInvitation.094', undefined, teacherHomeTextHy), true);
   }
   const invalidEmails = emails.filter((email) => email.length > 320
     || !institutionalStudentEmailPattern.test(email));
   if (invalidEmails.length) {
     return setMessage("institutionalStudentInviteMessage",
-      `Սխալ էլ. հասցե՝ ${invalidEmails.join(", ")}։ Ոչ մի հրավեր չի ուղարկվել։`, true);
+      `${uiText('teacherHome.teacher.submitInstitutionalStudentInvitation.095', undefined, teacherHomeTextHy)} ${invalidEmails.join(", ")}${uiText('teacherHome.teacher.submitInstitutionalStudentInvitation.096', undefined, teacherHomeTextHy)}`, true);
   }
   button.disabled = true;
-  setMessage("institutionalStudentInviteMessage", `${emails.length} հրավեր է ուղարկվում…`);
+  setMessage("institutionalStudentInviteMessage", uiText('teacherHome.teacher.submitInstitutionalStudentInvitation.097', {length: String(emails.length)}, teacherHomeTextHy));
   const { data, error, stale } = await runClassAction(klass,"provision-student-account", {
     body: {
       schoolId: klass.schoolId, classId: klass.id,
@@ -975,7 +978,7 @@ async function submitInstitutionalStudentInvitation(event) {
   button.disabled = false;
   if (error) {
     return setMessage("institutionalStudentInviteMessage",
-      (rateLimitMessage(error) ?? ("Հրավերները չուղարկվեցին։ Ստուգեք հասցեները և դասարանի ձեր գործող նշանակումը։")), true);
+      (rateLimitMessage(error) ?? (uiText('teacherHome.teacher.submitInstitutionalStudentInvitation.098', undefined, teacherHomeTextHy))), true);
   }
   const results = Array.isArray(data?.results) ? data.results : [];
   renderInstitutionalStudentInviteResults(results);
@@ -990,14 +993,14 @@ async function submitInstitutionalStudentInvitation(event) {
   const notAttempted = Number(data?.notAttempted ?? 0);
   if (failed || notAttempted) {
     const quotaNote = data?.rateLimited
-      ? " Էլ. փոստի ուղարկման սահմանաչափը սպառվել է. փորձեք մնացածը ավելի ուշ։"
-      : " Չուղարկված հասցեները մնացել են դաշտում։";
+      ? uiText('teacherHome.teacher.quotaNote.099', undefined, teacherHomeTextHy)
+      : uiText('teacherHome.teacher.quotaNote.100', undefined, teacherHomeTextHy);
     setMessage("institutionalStudentInviteMessage",
-      `${succeeded} ուղարկվեց, ${failed} չուղարկվեց, ${notAttempted} չփորձարկվեց։${quotaNote}`, true);
+      uiText('teacherHome.teacher.submitInstitutionalStudentInvitation.101', {succeeded: String(succeeded), failed: String(failed), notAttempted: String(notAttempted), quotaNote: String(quotaNote)}, teacherHomeTextHy), true);
   } else {
     const duplicateNote = Number(data?.duplicatesRemoved ?? 0) > 0
-      ? ` ${data.duplicatesRemoved} կրկնվող հասցե բաց է թողնվել։` : "";
-    setMessage("institutionalStudentInviteMessage", `${succeeded} հրավեր ուղարկվեց։${duplicateNote}`);
+      ? uiText('teacherHome.teacher.duplicateNote.102', {duplicatesRemoved: String(data.duplicatesRemoved)}, teacherHomeTextHy) : "";
+    setMessage("institutionalStudentInviteMessage", uiText('teacherHome.teacher.submitInstitutionalStudentInvitation.103', {succeeded: String(succeeded), duplicateNote: String(duplicateNote)}, teacherHomeTextHy));
   }
   if (succeeded > 0) await loadInstitutionalStudentInvitations(klass);
 }
@@ -1007,7 +1010,7 @@ async function revokeInstitutionalStudentInvitation(button) {
   const klass = selectedClass();
   const invitationId = button?.dataset?.revokeInstitutionalInvite;
   if (!klass || !invitationId || !klass.isActive) return;
-  if (!await confirmSchoolClassAction("Չեղարկե՞լ այս աշակերտի սպասվող հրավերը։", button)) return;
+  if (!await confirmSchoolClassAction(uiText('teacherHome.teacher.revokeInstitutionalStudentInvitation.104', undefined, teacherHomeTextHy), button)) return;
   button.disabled = true;
   const { data, error, stale } = await runClassAction(klass,"manage-student-invitation", {
     body: {
@@ -1018,9 +1021,9 @@ async function revokeInstitutionalStudentInvitation(button) {
   if (stale) return;
   if (error || data?.revoked !== true) {
     button.disabled = false;
-    return setMessage("institutionalStudentInviteMessage", (rateLimitMessage(error) ?? ("Հրավերը չեղարկելը չհաջողվեց։")), true);
+    return setMessage("institutionalStudentInviteMessage", (rateLimitMessage(error) ?? (uiText('teacherHome.teacher.revokeInstitutionalStudentInvitation.105', undefined, teacherHomeTextHy))), true);
   }
-  setMessage("institutionalStudentInviteMessage", "Հրավերը չեղարկված է։");
+  setMessage("institutionalStudentInviteMessage", uiText('teacherHome.teacher.revokeInstitutionalStudentInvitation.106', undefined, teacherHomeTextHy));
   await loadInstitutionalStudentInvitations(klass);
 }
 
@@ -1030,7 +1033,7 @@ function renderInstitutionalJoinCodes(codes) {
   if (!codes.length) {
     const empty = document.createElement("li");
     empty.className = "institutional-invitation-empty";
-    empty.textContent = "Չօգտագործված կոդ չկա։";
+    empty.textContent = uiText('teacherHome.teacher.renderInstitutionalJoinCodes.107', undefined, teacherHomeTextHy);
     list.append(empty);
     return;
   }
@@ -1039,14 +1042,14 @@ function renderInstitutionalJoinCodes(codes) {
     const copy = document.createElement("div");
     copy.className = "institutional-invitation-copy";
     const title = document.createElement("strong");
-    title.textContent = "Մեկանգամյա կոդ";
+    title.textContent = uiText('teacherHome.teacher.renderInstitutionalJoinCodes.108', undefined, teacherHomeTextHy);
     const expiry = document.createElement("span");
     expiry.className = "subtle small";
-    expiry.textContent = `Ստեղծվել է ${teacherDateTime(code.createdAt) ?? "—"} · վավեր է մինչև ${teacherDateTime(code.expiresAt) ?? "—"}`;
+    expiry.textContent = `${uiText('teacherHome.teacher.renderInstitutionalJoinCodes.109', undefined, teacherHomeTextHy)} ${teacherDateTime(code.createdAt) ?? "—"} ${uiText('teacherHome.teacher.renderInstitutionalJoinCodes.110', undefined, teacherHomeTextHy)} ${teacherDateTime(code.expiresAt) ?? "—"}`;
     const revoke = document.createElement("button");
     revoke.type = "button";
     revoke.className = "ghost small-button";
-    revoke.textContent = "Չեղարկել";
+    revoke.textContent = uiText('teacherHome.teacher.renderInstitutionalStudentInvitations.086', undefined, teacherHomeTextHy);
     revoke.dataset.revokeInstitutionalCode = code.id;
     copy.append(title, expiry);
     item.append(copy, revoke);
@@ -1063,7 +1066,7 @@ async function generateInstitutionalJoinCode() {
   if (!klass || !dashboard?.institutionalTeacher || !klass.isActive) return;
   const button = $("institutionalGenerateJoinCodeBtn");
   button.disabled = true;
-  setMessage("institutionalJoinCodeMessage", "Մեկանգամյա կոդը ստեղծվում է…");
+  setMessage("institutionalJoinCodeMessage", uiText('teacherHome.teacher.generateInstitutionalJoinCode.111', undefined, teacherHomeTextHy));
   const { data, error, stale } = await runClassAction(klass,"manage-student-invitation", {
     body: {
       action: "create_code", schoolId: klass.schoolId, classId: klass.id,
@@ -1074,25 +1077,25 @@ async function generateInstitutionalJoinCode() {
   button.disabled = false;
   if (error || typeof data?.joinCode !== "string") {
     return setMessage("institutionalJoinCodeMessage",
-      (rateLimitMessage(error) ?? ("Կոդը չստեղծվեց։ Ստուգեք դասարանի ձեր գործող նշանակումը։")), true);
+      (rateLimitMessage(error) ?? (uiText('teacherHome.teacher.generateInstitutionalJoinCode.112', undefined, teacherHomeTextHy))), true);
   }
   latestInstitutionalJoinCode = data.joinCode;
   $("institutionalJoinCodeValue").textContent = latestInstitutionalJoinCode;
   $("institutionalGeneratedJoinCode").classList.remove("hidden");
   setMessage("institutionalJoinCodeMessage",
-    "Կոդը պատրաստ է։ Այն ցուցադրվում է միայն հիմա, գործում է 72 ժամ և կարող է օգտագործվել մեկ անգամ։");
+    uiText('teacherHome.teacher.generateInstitutionalJoinCode.113', undefined, teacherHomeTextHy));
   await loadInstitutionalStudentInvitations(klass);
 }
 
 async function copyInstitutionalJoinCode() {
   if (!latestInstitutionalJoinCode) return;
-  await copyText(latestInstitutionalJoinCode, "Կոդը պատճենված է։", "institutionalJoinCodeMessage");
+  await copyText(latestInstitutionalJoinCode, uiText('teacherHome.teacher.copyInstitutionalJoinCode.114', undefined, teacherHomeTextHy), "institutionalJoinCodeMessage");
 }
 
 async function copyInstitutionalJoinLink() {
   const invite = buildInviteUrl(latestInstitutionalJoinCode);
   if (!invite) return;
-  await copyText(invite, "Հղումը պատճենված է։", "institutionalJoinCodeMessage");
+  await copyText(invite, uiText('teacherHome.teacher.copyInstitutionalJoinLink.115', undefined, teacherHomeTextHy), "institutionalJoinCodeMessage");
 }
 
 async function revokeInstitutionalJoinCode(button) {
@@ -1100,7 +1103,7 @@ async function revokeInstitutionalJoinCode(button) {
   const klass = selectedClass();
   const codeId = button?.dataset?.revokeInstitutionalCode;
   if (!klass || !codeId || !klass.isActive) return;
-  if (!await confirmSchoolClassAction("Չեղարկե՞լ այս չօգտագործված կոդը։", button)) return;
+  if (!await confirmSchoolClassAction(uiText('teacherHome.teacher.revokeInstitutionalJoinCode.116', undefined, teacherHomeTextHy), button)) return;
   button.disabled = true;
   const { data, error, stale } = await runClassAction(klass,"manage-student-invitation", {
     body: {
@@ -1111,9 +1114,9 @@ async function revokeInstitutionalJoinCode(button) {
   if (stale) return;
   if (error || data?.revoked !== true) {
     button.disabled = false;
-    return setMessage("institutionalJoinCodeMessage", (rateLimitMessage(error) ?? ("Կոդը չեղարկելը չհաջողվեց։")), true);
+    return setMessage("institutionalJoinCodeMessage", (rateLimitMessage(error) ?? (uiText('teacherHome.teacher.revokeInstitutionalJoinCode.117', undefined, teacherHomeTextHy))), true);
   }
-  setMessage("institutionalJoinCodeMessage", "Կոդը չեղարկված է։");
+  setMessage("institutionalJoinCodeMessage", uiText('teacherHome.teacher.revokeInstitutionalJoinCode.118', undefined, teacherHomeTextHy));
   await loadInstitutionalStudentInvitations(klass);
 }
 
@@ -1175,9 +1178,9 @@ function renderMatrixSummary(klass) {
     ? attention.map((row) => `
         <span class="matrix-attention-chip" title="${escapeHtml(row.nameHy)}">
           <strong>${escapeHtml(row.code)}</strong>
-          <span>${row.needsSupport} աջակցություն · ${row.developing} զարգացող</span>
+          <span>${row.needsSupport} ${uiText('teacherHome.teacher.renderMatrixSummary.119', undefined, teacherHomeTextHy)} ${row.developing} ${escapeCopy(uiText('teacherHome.teacher.renderMatrixSummary.120', undefined, teacherHomeTextHy))}</span>
         </span>`).join("")
-    : '<span class="subtle small">Կարմիր կամ դեղին դասակարգված ցուցանիշ չկա։ Առանձին արդյունքներն ու չգնահատված տվյալները բացեք աղյուսակից։</span>';
+    : `<span class="subtle small">${escapeCopy(uiText('teacherHome.teacher.renderMatrixSummary.121', undefined, teacherHomeTextHy))}</span>`;
 }
 
 function renderMatrix(klass) {
@@ -1201,17 +1204,17 @@ function renderMatrix(klass) {
     </tr>`).join("");
 
   $("matrixVisibleCount").textContent = matrixStudentFilter === "all"
-    ? `${students.length} աշակերտ`
-    : `Ցուցադրվում է ${students.length} / ${allStudents.length} աշակերտ`;
+    ? uiText('teacherHome.teacher.renderInstitutionalRoster.080', {length: String(students.length)}, teacherHomeTextHy)
+    : uiText('teacherHome.teacher.renderMatrix.122', {length: String(students.length), value2: String(allStudents.length)}, teacherHomeTextHy);
 
   if (!allStudents.length) {
     $("matrixWrap").innerHTML = dashboard?.institutionalTeacher
-      ? '<div class="teacher-empty-state"><strong>Աշակերտ դեռ չկա</strong><p class="subtle small">Աշակերտին հրավիրեք այս դասարանի հրավերի ձևով։</p></div>'
-      : '<div class="teacher-empty-state"><strong>Աշակերտ դեռ չկա</strong><p class="subtle small">Պատճենեք վերևի կոդը կամ հրավերի հղումը և ուղարկեք աշակերտներին։</p></div>';
+      ? `<div class="teacher-empty-state"><strong>${escapeCopy(uiText('teacherHome.teacher.renderMatrix.123', undefined, teacherHomeTextHy))}</strong><p class="subtle small">${escapeCopy(uiText('teacherHome.teacher.renderMatrix.124', undefined, teacherHomeTextHy))}</p></div>`
+      : `<div class="teacher-empty-state"><strong>${escapeCopy(uiText('teacherHome.teacher.renderMatrix.123', undefined, teacherHomeTextHy))}</strong><p class="subtle small">${escapeCopy(uiText('teacherHome.teacher.renderMatrix.125', undefined, teacherHomeTextHy))}</p></div>`;
   } else if (!students.length) {
-    $("matrixWrap").innerHTML = '<div class="matrix-empty-filter">Այս ֆիլտրին համապատասխանող աշակերտ չկա։</div>';
+    $("matrixWrap").innerHTML = `<div class="matrix-empty-filter">${escapeCopy(uiText('teacherHome.teacher.renderMatrix.126', undefined, teacherHomeTextHy))}</div>`;
   } else {
-    $("matrixWrap").innerHTML = `<table class="skill-matrix"><thead><tr><th>Աշակերտ</th>${header}</tr></thead><tbody>${rows}</tbody></table>`;
+    $("matrixWrap").innerHTML = `<table class="skill-matrix"><thead><tr><th>${escapeCopy(uiText('teacherHome.teacher.renderInstitutionalRoster.082', undefined, teacherHomeTextHy))}</th>${header}</tr></thead><tbody>${rows}</tbody></table>`;
   }
 
   $("matrixWrap").querySelectorAll("[data-student]").forEach((el) => el.addEventListener("click", () => openStudent(el.dataset.student, el.dataset.skill, el)));
@@ -1224,8 +1227,8 @@ function renderRoster(klass) {
   const query = rosterQuery.trim().toLocaleLowerCase("hy-AM");
   const students = (klass.students ?? []).filter((student) => !query || String(student.displayName).toLocaleLowerCase("hy-AM").includes(query));
   $("rosterCount").textContent = query
-    ? `Ցուցադրվում է ${students.length} / ${klass.students.length} աշակերտ`
-    : `${klass.students.length} աշակերտ`;
+    ? uiText('teacherHome.teacher.renderMatrix.122', {length: String(students.length), value2: String(klass.students.length)}, teacherHomeTextHy)
+    : uiText('teacherHome.teacher.renderInstitutionalRoster.080', {length: String(klass.students.length)}, teacherHomeTextHy);
 
   for (const student of students) {
     const card = document.createElement("article");
@@ -1234,15 +1237,15 @@ function renderRoster(klass) {
     const weak = attentionSkills.map((s) => shortSkillCode(s.code, klass.selectedUnit?.unitCode)).join(", ") || "—";
     const review = student.chapterReview;
     const reviewSummary = review
-      ? `${review.totalReviewsCompleted} կրկնություն · պարտադիր ${review.requiredReviewsCompleted} · լրացուցիչ ${review.optionalReviewsCompleted}`
-      : "Գլխի կրկնության տվյալ դեռ չկա";
+      ? uiText('teacherHome.teacher.reviewSummary.127', {totalReviewsCompleted: String(review.totalReviewsCompleted), requiredReviewsCompleted: String(review.requiredReviewsCompleted), optionalReviewsCompleted: String(review.optionalReviewsCompleted)}, teacherHomeTextHy)
+      : uiText('teacherHome.teacher.reviewSummary.128', undefined, teacherHomeTextHy);
     card.innerHTML = `
-      <div><button class="link-button roster-name" data-open-student="${student.id}">${escapeHtml(student.displayName)}</button><span class="subtle small">${student.latestActivityAt ? `Վերջին ակտիվություն՝ ${teacherDateTime(student.latestActivityAt) ?? "—"}` : "Գործունեություն դեռ չկա"}</span></div>
-      <div><span class="stat-label">Վերջին պատասխանների ընդհանուր ճշգրտություն</span><strong>${student.recentAccuracy === null ? "—" : `${student.recentAccuracy}%`}</strong></div>
-      <div><span class="stat-label">Ուշադրության հմտություններ</span><strong>${escapeHtml(weak)}</strong></div>
-      <div><span class="stat-label">Գլուխ I-ի կրկնություն</span><strong>${escapeHtml(reviewSummary)}</strong></div>
-      <div class="intervention-cell"><span class="stat-label">Հաջորդ առաջարկություն</span><strong>${escapeHtml(student.intervention?.messageHy ?? "—")}</strong></div>
-      <div class="roster-actions"><button class="secondary small-button" type="button" data-open-student="${student.id}">Դիտել</button>${dashboard?.institutionalTeacher ? "" : `<button class="ghost small-button roster-remove" type="button" data-remove-student="${student.id}" data-student-name="${escapeHtml(student.displayName)}">Հեռացնել</button>`}</div>`;
+      <div><button class="link-button roster-name" data-open-student="${student.id}">${escapeHtml(student.displayName)}</button><span class="subtle small">${student.latestActivityAt ? `${uiText('teacherHome.teacher.renderRoster.129', undefined, teacherHomeTextHy)} ${teacherDateTime(student.latestActivityAt) ?? "—"}` : uiText('teacherHome.teacher.renderRoster.130', undefined, teacherHomeTextHy)}</span></div>
+      <div><span class="stat-label">${escapeCopy(uiText('teacherHome.teacher.renderRoster.131', undefined, teacherHomeTextHy))}</span><strong>${student.recentAccuracy === null ? "—" : `${student.recentAccuracy}%`}</strong></div>
+      <div><span class="stat-label">${escapeCopy(uiText('teacherHome.teacher.renderRoster.132', undefined, teacherHomeTextHy))}</span><strong>${escapeHtml(weak)}</strong></div>
+      <div><span class="stat-label">${escapeCopy(uiText('teacherHome.teacher.renderRoster.133', undefined, teacherHomeTextHy))}</span><strong>${escapeHtml(reviewSummary)}</strong></div>
+      <div class="intervention-cell"><span class="stat-label">${escapeCopy(uiText('teacherHome.teacher.renderRoster.134', undefined, teacherHomeTextHy))}</span><strong>${escapeHtml(student.intervention?.messageHy ?? "—")}</strong></div>
+      <div class="roster-actions"><button class="secondary small-button" type="button" data-open-student="${student.id}">${escapeCopy(uiText('teacherHome.teacher.renderRoster.135', undefined, teacherHomeTextHy))}</button>${dashboard?.institutionalTeacher ? "" : `<button class="ghost small-button roster-remove" type="button" data-remove-student="${student.id}" data-student-name="${escapeHtml(student.displayName)}">${escapeCopy(uiText('teacherHome.teacher.renderRoster.136', undefined, teacherHomeTextHy))}</button>`}</div>`;
     roster.appendChild(card);
   }
 
@@ -1251,20 +1254,20 @@ function renderRoster(klass) {
 
   if (!students.length) {
     roster.innerHTML = query
-      ? '<div class="teacher-empty-state"><strong>Աշակերտ չի գտնվել</strong><p class="subtle small">Փորձեք այլ անուն կամ մաքրեք որոնումը։</p></div>'
-      : '<div class="teacher-empty-state"><strong>Ցուցակը դեռ դատարկ է</strong><p class="subtle small">Աշակերտները այստեղ կհայտնվեն միանալու կոդը օգտագործելուց հետո։</p></div>';
+      ? `<div class="teacher-empty-state"><strong>${escapeCopy(uiText('teacherHome.teacher.renderRoster.137', undefined, teacherHomeTextHy))}</strong><p class="subtle small">${escapeCopy(uiText('teacherHome.teacher.renderRoster.138', undefined, teacherHomeTextHy))}</p></div>`
+      : `<div class="teacher-empty-state"><strong>${escapeCopy(uiText('teacherHome.teacher.renderRoster.139', undefined, teacherHomeTextHy))}</strong><p class="subtle small">${escapeCopy(uiText('teacherHome.teacher.renderRoster.140', undefined, teacherHomeTextHy))}</p></div>`;
   }
 }
 
 // ---- School teacher roster row and student panel (V12/V13; provisionally accepted 20–21 Nov 2026) ----
 // Presentation of the class read's saved results and server classifications. The personal-account
 // teacher keeps renderRoster/openStudent's original rendering above and below.
-const SCHOOL_MODE_LABELS = { diagnostic: "Ախտորոշիչ", practice: "Վարժություն", chapter_review: "Գլխի կրկնություն", mastery_check: "Յուրացման ստուգում" };
+const SCHOOL_MODE_LABELS = { diagnostic: uiText('teacherHome.teacher.SCHOOL_MODE_LABELS.141', undefined, teacherHomeTextHy), practice: uiText('teacherHome.teacher.SCHOOL_MODE_LABELS.142', undefined, teacherHomeTextHy), chapter_review: uiText('teacherHome.teacher.SCHOOL_MODE_LABELS.143', undefined, teacherHomeTextHy), mastery_check: uiText('teacherHome.teacher.SCHOOL_MODE_LABELS.144', undefined, teacherHomeTextHy) };
 const schoolDate = teacherDate;
 const schoolCheckPassed = (check) => schoolCheckStatus(check) === true;
 function schoolSupportMeta(item, check) {
-  return [item.kind, `Հաշվարկում ներառված վերջին պատասխանը՝ ${schoolDate(item.lastAttemptAt) ?? "—"}`].filter(Boolean).join(" · ")
-    + (answeredBeforeCheck(item.lastAttemptAt, check) ? " · ստուգման ավարտից առաջ" : "");
+  return [item.kind, `${uiText('teacherHome.teacher.schoolSupportMeta.145', undefined, teacherHomeTextHy)} ${schoolDate(item.lastAttemptAt) ?? "—"}`].filter(Boolean).join(" · ")
+    + (answeredBeforeCheck(item.lastAttemptAt, check) ? uiText('teacherHome.teacher.schoolSupportMeta.146', undefined, teacherHomeTextHy) : "");
 }
 
 function renderSchoolRoster(klass) {
@@ -1273,7 +1276,7 @@ function renderSchoolRoster(klass) {
   const students = (klass.students ?? []).filter((student) => (!classWorkspace || classWorkspace.matches(student))
     && (!query || String(student.displayName).toLocaleLowerCase("hy-AM").includes(query)));
   $("rosterCount").textContent = query || classWorkspace?.filter !== 'all' && classWorkspace
-    ? `Ցուցադրվում է ${students.length} / ${klass.students.length} աշակերտ` : `${klass.students.length} աշակերտ`;
+    ? uiText('teacherHome.teacher.renderMatrix.122', {length: String(students.length), value2: String(klass.students.length)}, teacherHomeTextHy) : uiText('teacherHome.teacher.renderInstitutionalRoster.080', {length: String(klass.students.length)}, teacherHomeTextHy);
   roster.innerHTML = students.map((student) => {
     const check = student.latestMasteryCheck ?? null;
     const checkStatus = schoolCheckStatus(check);
@@ -1281,24 +1284,24 @@ function renderSchoolRoster(klass) {
     const progress = activeWorkProgress(student.activeSession);
     const next = schoolNextStep(student.intervention);
     const checkCell = check
-      ? `<span><span class="school-pill ${checkStatus === null ? "neutral" : checkStatus ? "passed" : "not-passed"}">${checkStatus === null ? "Տվյալը հասանելի չէ" : checkStatus ? "Անցած է" : "Չի անցել"}</span></span>${schoolDate(check.completedAt) ? `<span class="subtle small">Ավարտի ամսաթիվը՝ ${escapeHtml(schoolDate(check.completedAt))}</span>` : ""}`
-      : '<span>Այս դասարանում ստուգման արդյունք դեռ չի գրանցվել։</span>';
+      ? `<span><span class="school-pill ${checkStatus === null ? "neutral" : checkStatus ? "passed" : "not-passed"}">${checkStatus === null ? uiText('teacherHome.teacher.checkCell.147', undefined, teacherHomeTextHy) : checkStatus ? uiText('teacherHome.teacher.checkCell.148', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.checkCell.149', undefined, teacherHomeTextHy)}</span></span>${schoolDate(check.completedAt) ? `<span class="subtle small">${escapeCopy(uiText('teacherHome.teacher.checkCell.150', undefined, teacherHomeTextHy))} ${escapeHtml(schoolDate(check.completedAt))}</span>` : ""}`
+      : `<span>${escapeCopy(uiText('teacherHome.teacher.checkCell.151', undefined, teacherHomeTextHy))}</span>`;
     const supportCell = flag
-      ? `<span><span class="school-pill needs_support">${escapeHtml(flag.row.nameHy ?? flag.row.code)}</span></span><span class="subtle small">${escapeHtml(schoolSupportMeta(flag, check))}</span>${flag.moreSkills ? `<button class="link-button school-more-support" type="button" data-open-student="${escapeHtml(student.id)}" data-focus-support="true">Դիտել ևս ${flag.moreSkills} հմտություն</button>` : ""}`
+      ? `<span><span class="school-pill needs_support">${escapeHtml(flag.row.nameHy ?? flag.row.code)}</span></span><span class="subtle small">${escapeHtml(schoolSupportMeta(flag, check))}</span>${flag.moreSkills ? `<button class="link-button school-more-support" type="button" data-open-student="${escapeHtml(student.id)}" data-focus-support="true">${escapeCopy(uiText('teacherHome.teacher.supportCell.152', undefined, teacherHomeTextHy))} ${flag.moreSkills} ${escapeCopy(uiText('teacherHome.teacher.supportCell.153', undefined, teacherHomeTextHy))}</button>` : ""}`
       : '<span class="subtle small">—</span>';
     return `<article class="roster-row school-roster-row" data-testid="school-roster-row" aria-label="${escapeHtml(student.displayName)}">
-      <div><button class="link-button roster-name" type="button" data-open-student="${escapeHtml(student.id)}">${escapeHtml(student.displayName)}</button><span class="subtle small">${student.latestActivityAt ? `Վերջին ակտիվություն՝ ${teacherDateTime(student.latestActivityAt) ?? "—"}` : "Գործունեություն դեռ չկա"}</span></div>
-      <div data-testid="school-check-cell"><span class="stat-label">Յուրացման ստուգում՝ այս դասարանում</span>${checkCell}</div>
-      <div data-testid="school-support-cell"><span class="stat-label">Աջակցության կարիք</span>${supportCell}</div>
-      <div class="intervention-cell" data-testid="school-next-cell"><span class="stat-label">Հաջորդ քայլը</span>${progress ? `<span>${escapeHtml(progress)}</span>` : ""}<span>${escapeHtml(next ?? "—")}</span></div>
-      <div class="roster-actions"><button class="secondary small-button" type="button" data-open-student="${escapeHtml(student.id)}">Դիտել</button></div>
+      <div><button class="link-button roster-name" type="button" data-open-student="${escapeHtml(student.id)}">${escapeHtml(student.displayName)}</button><span class="subtle small">${student.latestActivityAt ? `${uiText('teacherHome.teacher.renderRoster.129', undefined, teacherHomeTextHy)} ${teacherDateTime(student.latestActivityAt) ?? "—"}` : uiText('teacherHome.teacher.renderRoster.130', undefined, teacherHomeTextHy)}</span></div>
+      <div data-testid="school-check-cell"><span class="stat-label">${escapeCopy(uiText('teacherHome.teacher.renderSchoolRoster.154', undefined, teacherHomeTextHy))}</span>${checkCell}</div>
+      <div data-testid="school-support-cell"><span class="stat-label">${escapeCopy(uiText('teacherHome.teacher.renderSchoolRoster.155', undefined, teacherHomeTextHy))}</span>${supportCell}</div>
+      <div class="intervention-cell" data-testid="school-next-cell"><span class="stat-label">${escapeCopy(uiText('teacherHome.teacher.renderSchoolRoster.156', undefined, teacherHomeTextHy))}</span>${progress ? `<span>${escapeHtml(progress)}</span>` : ""}<span>${escapeHtml(next ?? "—")}</span></div>
+      <div class="roster-actions"><button class="secondary small-button" type="button" data-open-student="${escapeHtml(student.id)}">${escapeCopy(uiText('teacherHome.teacher.renderRoster.135', undefined, teacherHomeTextHy))}</button></div>
     </article>`;
   }).join("");
   roster.querySelectorAll("[data-open-student]").forEach((el) => el.addEventListener("click", () => openStudent(el.dataset.openStudent, null, el, el.dataset.focusSupport ? "support" : null)));
   if (!students.length) {
     roster.innerHTML = query
-      ? '<div class="teacher-empty-state"><strong>Աշակերտ չի գտնվել</strong><p class="subtle small">Փորձեք այլ անուն կամ մաքրեք որոնումը։</p></div>'
-      : '<div class="teacher-empty-state"><strong>Ցուցակը դեռ դատարկ է</strong><p class="subtle small">Աշակերտները այստեղ կհայտնվեն միանալու կոդը օգտագործելուց հետո։</p></div>';
+      ? `<div class="teacher-empty-state"><strong>${escapeCopy(uiText('teacherHome.teacher.renderRoster.137', undefined, teacherHomeTextHy))}</strong><p class="subtle small">${escapeCopy(uiText('teacherHome.teacher.renderRoster.138', undefined, teacherHomeTextHy))}</p></div>`
+      : `<div class="teacher-empty-state"><strong>${escapeCopy(uiText('teacherHome.teacher.renderRoster.139', undefined, teacherHomeTextHy))}</strong><p class="subtle small">${escapeCopy(uiText('teacherHome.teacher.renderRoster.140', undefined, teacherHomeTextHy))}</p></div>`;
   }
 }
 
@@ -1311,42 +1314,42 @@ function renderSchoolStudentPanel(data, klass, skillId, focusTarget) {
   const progress = activeWorkProgress(data.activeSession);
   const accuracy = recentAccuracySummary(data);
   const unitTitle = data.selectedUnit?.unitTitleHy ?? klass?.selectedUnit?.unitTitleHy ?? null;
-  const box1 = `<section class="school-fact" aria-labelledby="schoolCheckTitle"><h3 id="schoolCheckTitle">Յուրացման ստուգում</h3>${schoolCheckResultMarkup(check, sessions)}</section>`;
-  const box2 = `<section class="school-fact" aria-labelledby="schoolNextTitle"><h3 id="schoolNextTitle">Հաջորդ քայլը</h3>${progress ? `<p>${escapeHtml(progress)}</p>` : ""}<p>${escapeHtml(schoolNextStep(data.intervention ?? data.recommendation) ?? "—")}</p>${check && schoolCheckPassed(check) ? "<p>Գլխի կրկնությունը պարտադիր չէ։</p>" : ""}<p class="subtle small">Այս դասարանում ավարտված կրկնություններ՝ ${Number(review?.requiredReviewsCompleted ?? 0) + Number(review?.optionalReviewsCompleted ?? 0)}</p><button class="link-button" type="button" data-school-jump="schoolReviewHistory">Կրկնությունների պատմություն</button></section>`;
-  const box3 = evidence.length ? `<section class="school-fact" id="schoolSupportEvidence" tabindex="-1" aria-labelledby="schoolSupportTitle" data-testid="school-support-evidence"><h3 id="schoolSupportTitle">${onlyPractice ? "Վարժության տվյալներ" : "Աջակցության հիմքերը"}</h3>${evidence.map((item) => `<div class="school-flagged"><span><span class="school-pill needs_support">${escapeHtml(item.estimate.percent == null ? "Աջակցություն է պետք" : `Աջակցություն է պետք · ${item.estimate.percent}%`)}</span></span><span>${escapeHtml(item.row.nameHy ?? item.row.code)}</span><span class="subtle small">${escapeHtml([item.kind, `${item.estimate.evidenceCount} պատասխան`, `Հաշվարկում ներառված վերջին պատասխանը՝ ${schoolDate(item.lastAttemptAt) ?? "—"}`].filter(Boolean).join(" · ") + (answeredBeforeCheck(item.lastAttemptAt, check) ? " · ստուգման ավարտից առաջ" : ""))}</span></div>`).join("")}${evidence.some((item) => item.estimate.contract?.mode === "practice") ? '<p class="subtle small">Ավելի վաղ տրված պատասխանները նույնպես կարող են ազդել վարժության ցուցանիշի վրա։ Ստուգման արդյունքը ներկայացվում է առանձին։</p>' : ""}</section>` : "";
-  const accuracyLine = accuracy ? `<p class="school-recent-accuracy" data-testid="school-recent-accuracy"><span class="stat-label">Վերջին պատասխանների ընդհանուր ճշգրտություն</span><span>${escapeHtml(`${accuracy.kind} · վերջին ${accuracy.count} պատասխաններից ${accuracy.percent}%-ը ճիշտ է`)}</span></p>` : "";
-  const reviewRows = (review?.history ?? []).map((row) => `<li><span>${row.qualifying ? "Պարտադիր" : "Լրացուցիչ"}</span><span class="subtle small">${row.completedAt ? `Ավարտված · ${escapeHtml(schoolDate(row.completedAt) ?? "—")}` : "Ընթացքի մեջ"}</span></li>`).join("");
-  const reviewTableRows = (review?.history ?? []).map((row) => `<tr><td>${row.qualifying ? "Պարտադիր" : "Լրացուցիչ"}</td><td>${escapeHtml(row.cycleNumber ?? "—")} / ${escapeHtml(row.sessionNumber ?? "—")}</td><td>${escapeHtml(row.targetQuestions ?? "—")}</td><td>${row.completedAt ? teacherDateTime(row.completedAt) ?? "—" : "Ընթացքի մեջ"}</td></tr>`).join("");
+  const box1 = `<section class="school-fact" aria-labelledby="schoolCheckTitle"><h3 id="schoolCheckTitle">${escapeCopy(uiText('teacherHome.teacher.SCHOOL_MODE_LABELS.144', undefined, teacherHomeTextHy))}</h3>${schoolCheckResultMarkup(check, sessions)}</section>`;
+  const box2 = `<section class="school-fact" aria-labelledby="schoolNextTitle"><h3 id="schoolNextTitle">${escapeCopy(uiText('teacherHome.teacher.renderSchoolRoster.156', undefined, teacherHomeTextHy))}</h3>${progress ? `<p>${escapeHtml(progress)}</p>` : ""}<p>${escapeHtml(schoolNextStep(data.intervention ?? data.recommendation) ?? "—")}</p>${check && schoolCheckPassed(check) ? `<p>${escapeCopy(uiText('teacherHome.teacher.box2.157', undefined, teacherHomeTextHy))}</p>` : ""}<p class="subtle small">${escapeCopy(uiText('teacherHome.teacher.box2.158', undefined, teacherHomeTextHy))} ${Number(review?.requiredReviewsCompleted ?? 0) + Number(review?.optionalReviewsCompleted ?? 0)}</p><button class="link-button" type="button" data-school-jump="schoolReviewHistory">${escapeCopy(uiText('teacherHome.teacher.box2.159', undefined, teacherHomeTextHy))}</button></section>`;
+  const box3 = evidence.length ? `<section class="school-fact" id="schoolSupportEvidence" tabindex="-1" aria-labelledby="schoolSupportTitle" data-testid="school-support-evidence"><h3 id="schoolSupportTitle">${onlyPractice ? uiText('teacherHome.teacher.box3.160', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.box3.161', undefined, teacherHomeTextHy)}</h3>${evidence.map((item) => `<div class="school-flagged"><span><span class="school-pill needs_support">${escapeHtml(item.estimate.percent == null ? uiText('teacherHome.teacher.box3.162', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.box3.163', {percent: String(item.estimate.percent)}, teacherHomeTextHy))}</span></span><span>${escapeHtml(item.row.nameHy ?? item.row.code)}</span><span class="subtle small">${escapeHtml([item.kind, uiText('teacherHome.teacher.box3.164', {evidenceCount: String(item.estimate.evidenceCount)}, teacherHomeTextHy), `${uiText('teacherHome.teacher.schoolSupportMeta.145', undefined, teacherHomeTextHy)} ${schoolDate(item.lastAttemptAt) ?? "—"}`].filter(Boolean).join(" · ") + (answeredBeforeCheck(item.lastAttemptAt, check) ? uiText('teacherHome.teacher.schoolSupportMeta.146', undefined, teacherHomeTextHy) : ""))}</span></div>`).join("")}${evidence.some((item) => item.estimate.contract?.mode === "practice") ? `<p class="subtle small">${escapeCopy(uiText('teacherHome.teacher.box3.165', undefined, teacherHomeTextHy))}</p>` : ""}</section>` : "";
+  const accuracyLine = accuracy ? `<p class="school-recent-accuracy" data-testid="school-recent-accuracy"><span class="stat-label">${escapeCopy(uiText('teacherHome.teacher.renderRoster.131', undefined, teacherHomeTextHy))}</span><span>${escapeHtml(uiText('teacherHome.teacher.accuracyLine.166', {kind: String(accuracy.kind), count: String(accuracy.count), percent: String(accuracy.percent)}, teacherHomeTextHy))}</span></p>` : "";
+  const reviewRows = (review?.history ?? []).map((row) => `<li><span>${row.qualifying ? uiText('teacherHome.teacher.reviewRows.167', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.reviewRows.168', undefined, teacherHomeTextHy)}</span><span class="subtle small">${row.completedAt ? `${uiText('teacherHome.teacher.reviewRows.169', undefined, teacherHomeTextHy)} ${escapeHtml(schoolDate(row.completedAt) ?? "—")}` : uiText('teacherHome.teacher.reviewRows.170', undefined, teacherHomeTextHy)}</span></li>`).join("");
+  const reviewTableRows = (review?.history ?? []).map((row) => `<tr><td>${row.qualifying ? uiText('teacherHome.teacher.reviewRows.167', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.reviewRows.168', undefined, teacherHomeTextHy)}</td><td>${escapeHtml(row.cycleNumber ?? "—")} / ${escapeHtml(row.sessionNumber ?? "—")}</td><td>${escapeHtml(row.targetQuestions ?? "—")}</td><td>${row.completedAt ? teacherDateTime(row.completedAt) ?? "—" : uiText('teacherHome.teacher.reviewRows.170', undefined, teacherHomeTextHy)}</td></tr>`).join("");
   const sessionRows = sessions.map((session) => {
-    const status = ({ completed: "Ավարտված", active: "Ընթացքի մեջ", abandoned: "Դադարեցված" })[session.status] ?? "Վիճակը հասանելի չէ";
+    const status = ({ completed: uiText('teacherHome.teacher.status.171', undefined, teacherHomeTextHy), active: uiText('teacherHome.teacher.reviewRows.170', undefined, teacherHomeTextHy), abandoned: uiText('teacherHome.teacher.status.172', undefined, teacherHomeTextHy) })[session.status] ?? uiText('teacherHome.teacher.status.173', undefined, teacherHomeTextHy);
     const result = session.mode === "mastery_check" && session.status === "completed" ? schoolAttemptMarkup(session)
       : `<p>${assessmentResultMarkup(session.reporting, { includeScope: false }) || escapeHtml(`${session.correct ?? "—"} / ${session.answered}`)}</p>`;
-    return `<li><div class="assessment-record-heading"><h4>${escapeHtml(SCHOOL_MODE_LABELS[session.mode] ?? session.mode)} · ${escapeHtml(status)}</h4><span>${session.completedAt ? escapeHtml(schoolDate(session.completedAt) ?? "—") : "Ընթացքի մեջ"}</span></div>${result}${contractMarkup(session.contract)}</li>`;
+    return `<li><div class="assessment-record-heading"><h4>${escapeHtml(SCHOOL_MODE_LABELS[session.mode] ?? session.mode)} · ${escapeHtml(status)}</h4><span>${session.completedAt ? escapeHtml(schoolDate(session.completedAt) ?? "—") : uiText('teacherHome.teacher.reviewRows.170', undefined, teacherHomeTextHy)}</span></div>${result}${contractMarkup(session.contract)}</li>`;
   }).join("");
   const coverage = review?.currentCycleEligiblePoolSize ? `${review.currentCycleUniqueSeen ?? 0} / ${review.currentCycleEligiblePoolSize}` : "—";
   const mini = (label, value) => `<div class="mini-card"><span>${label}</span><strong>${escapeHtml(String(value))}</strong></div>`;
-  const reviewSkills = (review?.skills ?? []).map((s) => `<tr><td>${escapeHtml(shortSkillCode(s.code, data.unitCode))}</td><td>${s.reviewObservations}</td><td>${s.independentCorrect} / ${s.independentObservations}</td><td>${s.hintAssistedResponses}</td><td>${s.failedLatestMastery ? "Այո" : "Ոչ"}</td><td>Շեմերը դեռ սահմանված չեն</td></tr>`).join("");
-  const attempts = (data.recentAttempts ?? []).map((a) => `<tr><td>${escapeHtml(a.itemCode ?? "—")}</td><td>${a.correct ? "✓" : "✗"}</td><td>${a.hintUsed ? "այո" : "ոչ"}</td><td>${teacherDateTime(a.createdAt) ?? "—"}</td></tr>`).join("");
+  const reviewSkills = (review?.skills ?? []).map((s) => `<tr><td>${escapeHtml(shortSkillCode(s.code, data.unitCode))}</td><td>${s.reviewObservations}</td><td>${s.independentCorrect} / ${s.independentObservations}</td><td>${s.hintAssistedResponses}</td><td>${s.failedLatestMastery ? uiText('teacherHome.teacher.reviewSkills.174', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.reviewSkills.175', undefined, teacherHomeTextHy)}</td><td>${escapeCopy(uiText('teacherHome.teacher.reviewSkills.176', undefined, teacherHomeTextHy))}</td></tr>`).join("");
+  const attempts = (data.recentAttempts ?? []).map((a) => `<tr><td>${escapeHtml(a.itemCode ?? "—")}</td><td>${a.correct ? "✓" : "✗"}</td><td>${a.hintUsed ? uiText('teacherHome.teacher.attempts.177', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.attempts.178', undefined, teacherHomeTextHy)}</td><td>${teacherDateTime(a.createdAt) ?? "—"}</td></tr>`).join("");
   $("studentDrawerContent").innerHTML = `
     <div class="school-panel" data-teacher-view="school">
-    <p class="subtle small">${escapeHtml(["Այս դասարանի գրառումները", klass?.name, unitTitle].filter(Boolean).join(" · "))}</p>
+    <p class="subtle small">${escapeHtml([uiText('teacherHome.teacher.renderSchoolStudentPanel.179', undefined, teacherHomeTextHy), klass?.name, unitTitle].filter(Boolean).join(" · "))}</p>
     <div class="school-facts">${box1}${box2}${box3}</div>
     ${check?.assessmentResult ? assessmentScopeMarkup({ disclosure: true }) : ""}
     ${accuracyLine}
     ${schoolSkillCardsMarkup(data.matrix ?? data.skills ?? [], data.academicContext ?? {})}
-    <section class="school-section" id="schoolReviewHistory" tabindex="-1" aria-labelledby="schoolReviewHistoryTitle"><h3 id="schoolReviewHistoryTitle">Կրկնությունների պատմություն</h3>${reviewRows ? `<ul class="school-list">${reviewRows}</ul>` : '<p class="subtle small">Այս դասարանում ավարտված կրկնություն դեռ չկա։</p>'}</section>
-    <section class="school-section teacher-assessment-history" aria-labelledby="schoolWorkHistoryTitle"><h3 id="schoolWorkHistoryTitle">Աշխատանքների պատմություն</h3>
-      ${sessionRows ? `<p class="subtle small" data-testid="history-recent-notice">Ցուցադրվում են այս դասարանի վերջին աշխատանքները։</p>${assessmentScopeMarkup({ disclosure: true })}<ol class="assessment-history-list">${sessionRows}</ol>` : "<p>Աշխատանքների պատմությունը դեռ դատարկ է։</p>"}</section>
-    <p class="subtle small" data-testid="review-thresholds-note">Գլխի կրկնության «ուշադրության» շեմերը դեռ չեն հաստատվել։ Ստորև ցուցադրվում են միայն դիտարկելի փաստերը, ոչ վերջնական դասակարգում։</p>
-    <details class="school-more-details" data-testid="more-details"><summary>Լրացուցիչ մանրամասներ</summary>
-      <h4>Յուրացման ստուգում և կրկնություն</h4>
-      <section class="drawer-summary-grid">${mini("Պարտադիր կրկնություններ", review?.requiredReviewsCompleted ?? 0)}${mini("Լրացուցիչ կրկնություններ", review?.optionalReviewsCompleted ?? 0)}${mini("Ընթացիկ ծածկույթ", coverage)}${mini("Ծածկույթի տոկոս", review?.currentCycleCoveragePercent == null ? "—" : `${review.currentCycleCoveragePercent}%`)}${mini("Տեսած տարբեր հարցեր", review?.lifetimeUniqueItemsSeen ?? 0)}${mini("Նույն հարցի կրկնություններ", review?.exactRepeatCount ?? 0)}${mini("Դեպքեր, երբ նոր հարց չէր մնացել", review?.poolExhaustionEventCount ?? "—")}${mini("Ինքնուրույն ճիշտ պատասխանների տոկոս", review?.independentAccuracyPercent == null ? "—" : `${review.independentAccuracyPercent}%`)}${mini("Օգնություն օգտագործած պատասխաններ", review?.hintAssistedResponses ?? 0)}</section>
-      <h4>Կրկնությունների պատմություն</h4>
-      <div class="matrix-wrap" tabindex="0" role="region" aria-label="Կրկնությունների պատմություն"><table class="attempt-table" data-testid="school-review-history-details"><thead><tr><th>Տեսակ</th><th>Ցիկլ / սեսիա</th><th>Հարցեր</th><th>Ավարտ</th></tr></thead><tbody>${reviewTableRows || '<tr><td colspan="4">Տվյալ չկա</td></tr>'}</tbody></table></div>
-      <h4>Գլխի կրկնության հմտությունների տվյալներ</h4>
-      <div class="matrix-wrap"><table class="attempt-table"><thead><tr><th>Հմտություն</th><th>Դիտարկումներ</th><th>Ինքնուրույն ճիշտ</th><th>Օգնություն օգտագործած</th><th>Սխալ՝ վերջին յուրացման ստուգման ժամանակ</th><th>Վիճակ</th></tr></thead><tbody>${reviewSkills || '<tr><td colspan="6">Գլխի կրկնության բավարար տվյալ դեռ չկա</td></tr>'}</tbody></table></div>
-      <h4>Վերջին փորձերը</h4>
-      <div class="matrix-wrap"><table class="attempt-table"><thead><tr><th>Հարց</th><th>Արդյունք</th><th>Օգնություն</th><th>Ժամանակ</th></tr></thead><tbody>${attempts || '<tr><td colspan="4">Տվյալ չկա</td></tr>'}</tbody></table></div>
+    <section class="school-section" id="schoolReviewHistory" tabindex="-1" aria-labelledby="schoolReviewHistoryTitle"><h3 id="schoolReviewHistoryTitle">${escapeCopy(uiText('teacherHome.teacher.box2.159', undefined, teacherHomeTextHy))}</h3>${reviewRows ? `<ul class="school-list">${reviewRows}</ul>` : `<p class="subtle small">${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.180', undefined, teacherHomeTextHy))}</p>`}</section>
+    <section class="school-section teacher-assessment-history" aria-labelledby="schoolWorkHistoryTitle"><h3 id="schoolWorkHistoryTitle">${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.181', undefined, teacherHomeTextHy))}</h3>
+      ${sessionRows ? `<p class="subtle small" data-testid="history-recent-notice">${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.182', undefined, teacherHomeTextHy))}</p>${assessmentScopeMarkup({ disclosure: true })}<ol class="assessment-history-list">${sessionRows}</ol>` : `<p>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.183', undefined, teacherHomeTextHy))}</p>`}</section>
+    <p class="subtle small" data-testid="review-thresholds-note">${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.184', undefined, teacherHomeTextHy))}</p>
+    <details class="school-more-details" data-testid="more-details"><summary>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.185', undefined, teacherHomeTextHy))}</summary>
+      <h4>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.186', undefined, teacherHomeTextHy))}</h4>
+      <section class="drawer-summary-grid">${mini(uiText('teacherHome.teacher.renderSchoolStudentPanel.187', undefined, teacherHomeTextHy), review?.requiredReviewsCompleted ?? 0)}${mini(uiText('teacherHome.teacher.renderSchoolStudentPanel.188', undefined, teacherHomeTextHy), review?.optionalReviewsCompleted ?? 0)}${mini(uiText('teacherHome.teacher.renderSchoolStudentPanel.189', undefined, teacherHomeTextHy), coverage)}${mini(uiText('teacherHome.teacher.renderSchoolStudentPanel.190', undefined, teacherHomeTextHy), review?.currentCycleCoveragePercent == null ? "—" : `${review.currentCycleCoveragePercent}%`)}${mini(uiText('teacherHome.teacher.renderSchoolStudentPanel.191', undefined, teacherHomeTextHy), review?.lifetimeUniqueItemsSeen ?? 0)}${mini(uiText('teacherHome.teacher.renderSchoolStudentPanel.192', undefined, teacherHomeTextHy), review?.exactRepeatCount ?? 0)}${mini(uiText('teacherHome.teacher.renderSchoolStudentPanel.193', undefined, teacherHomeTextHy), review?.poolExhaustionEventCount ?? "—")}${mini(uiText('teacherHome.teacher.renderSchoolStudentPanel.194', undefined, teacherHomeTextHy), review?.independentAccuracyPercent == null ? "—" : `${review.independentAccuracyPercent}%`)}${mini(uiText('teacherHome.teacher.renderSchoolStudentPanel.195', undefined, teacherHomeTextHy), review?.hintAssistedResponses ?? 0)}</section>
+      <h4>${escapeCopy(uiText('teacherHome.teacher.box2.159', undefined, teacherHomeTextHy))}</h4>
+      <div class="matrix-wrap" tabindex="0" role="region" aria-label="${escapeCopy(uiText('teacherHome.teacher.box2.159', undefined, teacherHomeTextHy))}"><table class="attempt-table" data-testid="school-review-history-details"><thead><tr><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.196', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.197', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.198', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.199', undefined, teacherHomeTextHy))}</th></tr></thead><tbody>${reviewTableRows || `<tr><td colspan="4">${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.200', undefined, teacherHomeTextHy))}</td></tr>`}</tbody></table></div>
+      <h4>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.201', undefined, teacherHomeTextHy))}</h4>
+      <div class="matrix-wrap"><table class="attempt-table"><thead><tr><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.202', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.203', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.204', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.205', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.206', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.207', undefined, teacherHomeTextHy))}</th></tr></thead><tbody>${reviewSkills || `<tr><td colspan="6">${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.208', undefined, teacherHomeTextHy))}</td></tr>`}</tbody></table></div>
+      <h4>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.209', undefined, teacherHomeTextHy))}</h4>
+      <div class="matrix-wrap"><table class="attempt-table"><thead><tr><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.210', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.211', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.212', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.213', undefined, teacherHomeTextHy))}</th></tr></thead><tbody>${attempts || `<tr><td colspan="4">${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.200', undefined, teacherHomeTextHy))}</td></tr>`}</tbody></table></div>
     </details>
     </div>`;
   $("studentDrawerContent").querySelectorAll("[data-school-jump]").forEach((button) => button.addEventListener("click", () => $(button.dataset.schoolJump)?.focus()));
@@ -1364,8 +1367,8 @@ async function openStudent(studentId, skillId = null, opener = document.activeEl
   const drawer = $("studentDrawer");
   drawer.classList.remove("hidden");
   drawer.setAttribute("aria-hidden", "false");
-  $("studentDrawerName").textContent = "Բեռնվում է…";
-  $("studentDrawerContent").innerHTML = '<p class="subtle">Տվյալները բեռնվում են…</p>';
+  $("studentDrawerName").textContent = uiText('teacherHome.teacher.loadInstitutionalStudentInvitations.087', undefined, teacherHomeTextHy);
+  $("studentDrawerContent").innerHTML = `<p class="subtle">${escapeCopy(uiText('teacherHome.teacher.openStudent.214', undefined, teacherHomeTextHy))}</p>`;
   drawerFocus.open(opener);
 
   const klass = selectedClass();
@@ -1379,74 +1382,74 @@ async function openStudent(studentId, skillId = null, opener = document.activeEl
   });
   if (request!==drawerLoadVersion || dashboardVersion!==dashboardLoadVersion || $("studentDrawer").classList.contains("hidden"))return;
   if (error) {
-    $("studentDrawerContent").innerHTML = `<p class="message bad">${escapeHtml(friendlyError(error, "Չհաջողվեց բեռնել աշակերտի տվյալները։"))}</p>`;
+    $("studentDrawerContent").innerHTML = `<p class="message bad">${escapeHtml(friendlyError(error, uiText('teacherHome.teacher.openStudent.215', undefined, teacherHomeTextHy)))}</p>`;
     return;
   }
 
   $("studentDrawerName").textContent = data.student.displayName;
   if (dashboard?.institutionalTeacher) { renderSchoolStudentPanel(data, klass, skillId, focusTarget); return; }
   const attempts = data.recentAttempts.map((a) => `
-    <tr><td>${escapeHtml(a.itemCode ?? "—")}</td><td>${a.correct ? "✓" : "✗"}</td><td>${a.hintUsed ? "այո" : "ոչ"}</td><td>${teacherDateTime(a.createdAt) ?? "—"}</td></tr>`).join("");
+    <tr><td>${escapeHtml(a.itemCode ?? "—")}</td><td>${a.correct ? "✓" : "✗"}</td><td>${a.hintUsed ? uiText('teacherHome.teacher.attempts.177', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.attempts.178', undefined, teacherHomeTextHy)}</td><td>${teacherDateTime(a.createdAt) ?? "—"}</td></tr>`).join("");
   const review = data.chapterReview;
   const reviewHistory = (review?.history ?? []).map((row) => `
-    <tr><td>${row.qualifying ? "Պարտադիր" : "Լրացուցիչ"}</td><td>${row.cycleNumber ?? "—"} / ${row.sessionNumber ?? "—"}</td><td>${row.targetQuestions}</td><td>${row.completedAt ? teacherDateTime(row.completedAt) ?? "—" : "Ընթացքի մեջ"}</td></tr>`).join("");
+    <tr><td>${row.qualifying ? uiText('teacherHome.teacher.reviewRows.167', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.reviewRows.168', undefined, teacherHomeTextHy)}</td><td>${row.cycleNumber ?? "—"} / ${row.sessionNumber ?? "—"}</td><td>${row.targetQuestions}</td><td>${row.completedAt ? teacherDateTime(row.completedAt) ?? "—" : uiText('teacherHome.teacher.reviewRows.170', undefined, teacherHomeTextHy)}</td></tr>`).join("");
   const reviewSkills = (review?.skills ?? []).map((s) => `
-    <tr><td>${escapeHtml(shortSkillCode(s.code, data.unitCode))}</td><td>${s.reviewObservations}</td><td>${s.independentCorrect} / ${s.independentObservations}</td><td>${s.hintAssistedResponses}</td><td>${s.failedLatestMastery ? "Այո" : "Ոչ"}</td><td>Շեմերը դեռ սահմանված չեն</td></tr>`).join("");
-  const masteryStatus = review?.masteryStatus === "confirmed" ? "Ստուգարքն անցած է"
-    : review?.masteryStatus === "not_demonstrated" ? "Ստուգարքը չի անցել" : "Ընթացքի մեջ";
-  const masteryResult = data.latestMasteryCheck?.result === "passed" ? "Անցած է"
-    : data.latestMasteryCheck?.result === "failed" ? "Չի անցել"
+    <tr><td>${escapeHtml(shortSkillCode(s.code, data.unitCode))}</td><td>${s.reviewObservations}</td><td>${s.independentCorrect} / ${s.independentObservations}</td><td>${s.hintAssistedResponses}</td><td>${s.failedLatestMastery ? uiText('teacherHome.teacher.reviewSkills.174', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.reviewSkills.175', undefined, teacherHomeTextHy)}</td><td>${escapeCopy(uiText('teacherHome.teacher.reviewSkills.176', undefined, teacherHomeTextHy))}</td></tr>`).join("");
+  const masteryStatus = review?.masteryStatus === "confirmed" ? uiText('teacherHome.teacher.masteryStatus.216', undefined, teacherHomeTextHy)
+    : review?.masteryStatus === "not_demonstrated" ? uiText('teacherHome.teacher.masteryStatus.217', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.reviewRows.170', undefined, teacherHomeTextHy);
+  const masteryResult = data.latestMasteryCheck?.result === "passed" ? uiText('teacherHome.teacher.checkCell.148', undefined, teacherHomeTextHy)
+    : data.latestMasteryCheck?.result === "failed" ? uiText('teacherHome.teacher.checkCell.149', undefined, teacherHomeTextHy)
     : data.latestMasteryCheck?.result ?? null;
   const coverage = review?.currentCycleEligiblePoolSize
     ? `${review.currentCycleUniqueSeen ?? 0} / ${review.currentCycleEligiblePoolSize}` : "—";
   const modeSummary = data.modeSummary ?? {};
   const recentSessions = (data.sessions ?? []).map((session) => {
-    const labels = { diagnostic: "Ախտորոշիչ", practice: "Վարժություն", chapter_review: "Գլխի կրկնություն", mastery_check: "Յուրացման ստուգում" };
-    return `<li><div class="assessment-record-heading"><h4>${escapeHtml(labels[session.mode] ?? session.mode)} · ${escapeHtml(({completed:"Ավարտված",active:"Ընթացքի մեջ",abandoned:"Դադարեցված"})[session.status] ?? "Վիճակը հասանելի չէ")}</h4><span>${session.completedAt ? teacherDateTime(session.completedAt) ?? "—" : "Ընթացքի մեջ"}</span></div><div>${assessmentResultMarkup(session.reporting,{includeScope:false}) || `${session.correct ?? "—"} / ${session.answered}`}</div>${contractMarkup(session.contract)}</li>`;
+    const labels = { diagnostic: uiText('teacherHome.teacher.SCHOOL_MODE_LABELS.141', undefined, teacherHomeTextHy), practice: uiText('teacherHome.teacher.SCHOOL_MODE_LABELS.142', undefined, teacherHomeTextHy), chapter_review: uiText('teacherHome.teacher.SCHOOL_MODE_LABELS.143', undefined, teacherHomeTextHy), mastery_check: uiText('teacherHome.teacher.SCHOOL_MODE_LABELS.144', undefined, teacherHomeTextHy) };
+    return `<li><div class="assessment-record-heading"><h4>${escapeHtml(labels[session.mode] ?? session.mode)} · ${escapeHtml(({completed:uiText('teacherHome.teacher.status.171', undefined, teacherHomeTextHy),active:uiText('teacherHome.teacher.reviewRows.170', undefined, teacherHomeTextHy),abandoned:uiText('teacherHome.teacher.status.172', undefined, teacherHomeTextHy)})[session.status] ?? uiText('teacherHome.teacher.status.173', undefined, teacherHomeTextHy))}</h4><span>${session.completedAt ? teacherDateTime(session.completedAt) ?? "—" : uiText('teacherHome.teacher.reviewRows.170', undefined, teacherHomeTextHy)}</span></div><div>${assessmentResultMarkup(session.reporting,{includeScope:false}) || `${session.correct ?? "—"} / ${session.answered}`}</div>${contractMarkup(session.contract)}</li>`;
   }).join("");
   const unitTitle = data.selectedUnit?.unitTitleHy ?? klass?.selectedUnit?.unitTitleHy ?? "—";
   const contextKicker = dashboard?.institutionalTeacher
-    ? [klass?.subjectName, klass?.gradeNumber ? `${klass.gradeNumber}-րդ դասարան` : "", klass?.selectedUnit?.unitSequence ? `Գլուխ ${klass.selectedUnit.unitSequence}` : ""].filter(Boolean).join(" · ")
-    : "Ֆիզիկա 7 · Գլուխ I";
+    ? [klass?.subjectName, klass?.gradeNumber ? uiText('teacherHome.teacher.renderInstitutionalClassCreator.042', {gradeNumber: String(klass.gradeNumber)}, teacherHomeTextHy) : "", klass?.selectedUnit?.unitSequence ? uiText('teacherHome.teacher.selectClass.072', {unitSequence: String(klass.selectedUnit.unitSequence)}, teacherHomeTextHy) : ""].filter(Boolean).join(" · ")
+    : uiText('teacherHome.teacher.contextKicker.218', undefined, teacherHomeTextHy);
   $("studentDrawerContent").innerHTML = `
     <section class="drawer-summary-grid">
-      <div class="mini-card"><span>Սկզբնական ախտորոշիչ</span><div class="drawer-assessment-result">${data.latestDiagnostic?.assessmentResult ? assessmentResultMarkup(data.latestDiagnostic.assessmentResult,{includeScope:false}) : data.latestDiagnostic ? `${data.latestDiagnostic.percent}%` : "—"}</div></div>
-      <div class="mini-card"><span>Վարժություն</span><strong>${modeSummary.practice?.completed ?? 0} ավարտված</strong></div>
-      <div class="mini-card"><span>Գլխի կրկնություն</span><strong>${modeSummary.chapter_review?.completed ?? review?.totalReviewsCompleted ?? 0} ավարտված</strong></div>
-      <div class="mini-card"><span>Յուրացման ստուգում</span><div class="drawer-assessment-result">${data.latestMasteryCheck?.assessmentResult ? assessmentResultMarkup(data.latestMasteryCheck.assessmentResult,{includeScope:false}) : data.latestMasteryCheck ? `${escapeHtml(masteryResult ?? "—")} · ${data.latestMasteryCheck.percent}%` : "—"}</div></div>
+      <div class="mini-card"><span>${escapeCopy(uiText('teacherHome.teacher.openStudent.219', undefined, teacherHomeTextHy))}</span><div class="drawer-assessment-result">${data.latestDiagnostic?.assessmentResult ? assessmentResultMarkup(data.latestDiagnostic.assessmentResult,{includeScope:false}) : data.latestDiagnostic ? `${data.latestDiagnostic.percent}%` : "—"}</div></div>
+      <div class="mini-card"><span>${escapeCopy(uiText('teacherHome.teacher.SCHOOL_MODE_LABELS.142', undefined, teacherHomeTextHy))}</span><strong>${modeSummary.practice?.completed ?? 0} ${escapeCopy(uiText('teacherHome.teacher.openStudent.220', undefined, teacherHomeTextHy))}</strong></div>
+      <div class="mini-card"><span>${escapeCopy(uiText('teacherHome.teacher.SCHOOL_MODE_LABELS.143', undefined, teacherHomeTextHy))}</span><strong>${modeSummary.chapter_review?.completed ?? review?.totalReviewsCompleted ?? 0} ${escapeCopy(uiText('teacherHome.teacher.openStudent.220', undefined, teacherHomeTextHy))}</strong></div>
+      <div class="mini-card"><span>${escapeCopy(uiText('teacherHome.teacher.SCHOOL_MODE_LABELS.144', undefined, teacherHomeTextHy))}</span><div class="drawer-assessment-result">${data.latestMasteryCheck?.assessmentResult ? assessmentResultMarkup(data.latestMasteryCheck.assessmentResult,{includeScope:false}) : data.latestMasteryCheck ? `${escapeHtml(masteryResult ?? "—")} · ${data.latestMasteryCheck.percent}%` : "—"}</div></div>
     </section>
     ${data.latestDiagnostic?.assessmentResult||data.latestMasteryCheck?.assessmentResult?assessmentScopeMarkup({disclosure:true}):''}
-    <section class="teacher-intervention"><strong>Առաջարկվող միջամտություն</strong><p>${escapeHtml(data.recommendation?.messageHy ?? "—")}</p></section>
+    <section class="teacher-intervention"><strong>${escapeCopy(uiText('teacherHome.teacher.openStudent.221', undefined, teacherHomeTextHy))}</strong><p>${escapeHtml(data.recommendation?.messageHy ?? "—")}</p></section>
     <p class="mode-kicker">${escapeHtml(contextKicker)}</p>
     <p class="subtle small">${escapeHtml(unitTitle)}</p>
     ${skillEvidenceMarkup(data.matrix ?? data.skills ?? [], data.unitCode, data.academicContext)}
-    <h3>Յուրացման ստուգում և կրկնություն</h3>
+    <h3>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.186', undefined, teacherHomeTextHy))}</h3>
     <section class="drawer-summary-grid">
-      <div class="mini-card"><span>Յուրացման ստուգման արդյունք</span><strong>${escapeHtml(masteryStatus)}</strong></div>
-      <div class="mini-card"><span>Փորձեր</span><strong>${review ? `${review.attemptsUsed} / ${review.maximumAttempts}` : "—"}</strong></div>
-      <div class="mini-card"><span>Անցած փորձ</span><strong>${review?.passedOnAttempt ?? "—"}</strong></div>
-      <div class="mini-card"><span>Պարտադիր կրկնություններ</span><strong>${review?.requiredReviewsCompleted ?? 0}</strong></div>
-      <div class="mini-card"><span>Լրացուցիչ կրկնություններ</span><strong>${review?.optionalReviewsCompleted ?? 0}</strong></div>
-      <div class="mini-card"><span>Ընթացիկ ծածկույթ</span><strong>${escapeHtml(coverage)}</strong></div>
-      <div class="mini-card"><span>Ծածկույթի տոկոս</span><strong>${review?.currentCycleCoveragePercent == null ? "—" : `${review.currentCycleCoveragePercent}%`}</strong></div>
-      <div class="mini-card"><span>Տեսած տարբեր հարցեր</span><strong>${review?.lifetimeUniqueItemsSeen ?? 0}</strong></div>
-      <div class="mini-card"><span>Նույն հարցի կրկնություններ</span><strong>${review?.exactRepeatCount ?? 0}</strong></div>
-      <div class="mini-card"><span>Դեպքեր, երբ նոր հարց չէր մնացել</span><strong>${review?.poolExhaustionEventCount ?? "—"}</strong></div>
-      <div class="mini-card"><span>Ինքնուրույն ճիշտ պատասխանների տոկոս</span><strong>${review?.independentAccuracyPercent == null ? "—" : `${review.independentAccuracyPercent}%`}</strong></div>
-      <div class="mini-card"><span>Օգնություն օգտագործած պատասխաններ</span><strong>${review?.hintAssistedResponses ?? 0}</strong></div>
+      <div class="mini-card"><span>${escapeCopy(uiText('teacherHome.teacher.openStudent.222', undefined, teacherHomeTextHy))}</span><strong>${escapeHtml(masteryStatus)}</strong></div>
+      <div class="mini-card"><span>${escapeCopy(uiText('teacherHome.teacher.openStudent.223', undefined, teacherHomeTextHy))}</span><strong>${review ? `${review.attemptsUsed} / ${review.maximumAttempts}` : "—"}</strong></div>
+      <div class="mini-card"><span>${escapeCopy(uiText('teacherHome.teacher.openStudent.224', undefined, teacherHomeTextHy))}</span><strong>${review?.passedOnAttempt ?? "—"}</strong></div>
+      <div class="mini-card"><span>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.187', undefined, teacherHomeTextHy))}</span><strong>${review?.requiredReviewsCompleted ?? 0}</strong></div>
+      <div class="mini-card"><span>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.188', undefined, teacherHomeTextHy))}</span><strong>${review?.optionalReviewsCompleted ?? 0}</strong></div>
+      <div class="mini-card"><span>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.189', undefined, teacherHomeTextHy))}</span><strong>${escapeHtml(coverage)}</strong></div>
+      <div class="mini-card"><span>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.190', undefined, teacherHomeTextHy))}</span><strong>${review?.currentCycleCoveragePercent == null ? "—" : `${review.currentCycleCoveragePercent}%`}</strong></div>
+      <div class="mini-card"><span>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.191', undefined, teacherHomeTextHy))}</span><strong>${review?.lifetimeUniqueItemsSeen ?? 0}</strong></div>
+      <div class="mini-card"><span>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.192', undefined, teacherHomeTextHy))}</span><strong>${review?.exactRepeatCount ?? 0}</strong></div>
+      <div class="mini-card"><span>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.193', undefined, teacherHomeTextHy))}</span><strong>${review?.poolExhaustionEventCount ?? "—"}</strong></div>
+      <div class="mini-card"><span>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.194', undefined, teacherHomeTextHy))}</span><strong>${review?.independentAccuracyPercent == null ? "—" : `${review.independentAccuracyPercent}%`}</strong></div>
+      <div class="mini-card"><span>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.195', undefined, teacherHomeTextHy))}</span><strong>${review?.hintAssistedResponses ?? 0}</strong></div>
     </section>
-    <p class="subtle small">Գլխի կրկնության «ուշադրության» շեմերը դեռ չեն հաստատվել։ Ստորև ցուցադրվում են միայն դիտարկելի փաստերը, ոչ վերջնական դասակարգում։</p>
-    <h3>Կրկնությունների պատմություն</h3>
-    <div class="matrix-wrap"><table class="attempt-table"><thead><tr><th>Տեսակ</th><th>Ցիկլ / սեսիա</th><th>Հարցեր</th><th>Ավարտ</th></tr></thead><tbody>${reviewHistory || '<tr><td colspan="4">Տվյալ չկա</td></tr>'}</tbody></table></div>
-    <h3>Գլխի կրկնության հմտությունների տվյալներ</h3>
-    <div class="matrix-wrap"><table class="attempt-table"><thead><tr><th>Հմտություն</th><th>Դիտարկումներ</th><th>Ինքնուրույն ճիշտ</th><th>Օգնություն օգտագործած</th><th>Սխալ՝ վերջին յուրացման ստուգման ժամանակ</th><th>Վիճակ</th></tr></thead><tbody>${reviewSkills || '<tr><td colspan="6">Գլխի կրկնության բավարար տվյալ դեռ չկա</td></tr>'}</tbody></table></div>
+    <p class="subtle small">${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.184', undefined, teacherHomeTextHy))}</p>
+    <h3>${escapeCopy(uiText('teacherHome.teacher.box2.159', undefined, teacherHomeTextHy))}</h3>
+    <div class="matrix-wrap"><table class="attempt-table"><thead><tr><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.196', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.197', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.198', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.199', undefined, teacherHomeTextHy))}</th></tr></thead><tbody>${reviewHistory || `<tr><td colspan="4">${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.200', undefined, teacherHomeTextHy))}</td></tr>`}</tbody></table></div>
+    <h3>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.201', undefined, teacherHomeTextHy))}</h3>
+    <div class="matrix-wrap"><table class="attempt-table"><thead><tr><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.202', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.203', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.204', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.205', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.206', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.207', undefined, teacherHomeTextHy))}</th></tr></thead><tbody>${reviewSkills || `<tr><td colspan="6">${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.208', undefined, teacherHomeTextHy))}</td></tr>`}</tbody></table></div>
     <section class="teacher-assessment-history" aria-labelledby="teacherHistoryTitle">
-    <h3 id="teacherHistoryTitle">Աշխատանքների պատմություն</h3>
+    <h3 id="teacherHistoryTitle">${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.181', undefined, teacherHomeTextHy))}</h3>
     ${recentSessions?assessmentScopeMarkup({disclosure:true}):''}
-    <ol class="assessment-history-list">${recentSessions || '<li>Աշխատանքների պատմությունը դեռ դատարկ է։</li>'}</ol>
+    <ol class="assessment-history-list">${recentSessions || `<li>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.183', undefined, teacherHomeTextHy))}</li>`}</ol>
     </section>
-    <h3>Վերջին փորձերը</h3>
-    <div class="matrix-wrap"><table class="attempt-table"><thead><tr><th>Հարց</th><th>Արդյունք</th><th>Օգնություն</th><th>Ժամանակ</th></tr></thead><tbody>${attempts || '<tr><td colspan="4">Տվյալ չկա</td></tr>'}</tbody></table></div>`;
+    <h3>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.209', undefined, teacherHomeTextHy))}</h3>
+    <div class="matrix-wrap"><table class="attempt-table"><thead><tr><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.210', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.211', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.212', undefined, teacherHomeTextHy))}</th><th>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.213', undefined, teacherHomeTextHy))}</th></tr></thead><tbody>${attempts || `<tr><td colspan="4">${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.200', undefined, teacherHomeTextHy))}</td></tr>`}</tbody></table></div>`;
   if (skillId) {
     const evidence = [...$("studentDrawerContent").querySelectorAll("[data-skill-evidence]")]
       .find(node => node.dataset.skillEvidence === skillId);
@@ -1465,32 +1468,32 @@ function closeDrawer({restoreFocus = true} = {}) {
 
 async function saveProfile() {
   const displayName = $("teacherDisplayNameInput").value.trim();
-  if (displayName.length < 2) return setMessage("profileMessage", "Մուտքագրեք ձեր անունն ու ազգանունը։", true);
+  if (displayName.length < 2) return setMessage("profileMessage", uiText('teacherHome.teacher.saveProfile.225', undefined, teacherHomeTextHy), true);
   $("saveProfileBtn").disabled = true;
-  setMessage("profileMessage", "Պահպանում ենք…");
+  setMessage("profileMessage", uiText('teacherHome.teacher.saveProfile.226', undefined, teacherHomeTextHy));
   const { data, error } = await invokeRateAware(supabase,"manage-teacher-profile", { body: { displayName } });
   $("saveProfileBtn").disabled = false;
-  if (error) return setMessage("profileMessage", (rateLimitMessage(error) ?? (friendlyError(error, "Չհաջողվեց պահպանել անունը։"))), true);
+  if (error) return setMessage("profileMessage", (rateLimitMessage(error) ?? (friendlyError(error, uiText('teacherHome.teacher.saveProfile.227', undefined, teacherHomeTextHy)))), true);
   const savedName = data?.profile?.displayName || displayName;
   $("teacherName").textContent = savedName;
   $("teacherDisplayNameInput").value = savedName;
   if (dashboard?.teacher) dashboard.teacher.displayName = savedName;
-  setMessage("profileMessage", "Անունը պահպանված է։");
+  setMessage("profileMessage", uiText('teacherHome.teacher.saveProfile.228', undefined, teacherHomeTextHy));
 }
 
 async function createClass() {
   const name = $("classNameInput").value.trim();
-  if (!name) return setMessage("classMessage", "Մուտքագրեք դասարանի անունը։", true);
+  if (!name) return setMessage("classMessage", uiText('teacherHome.teacher.friendlyError.032', undefined, teacherHomeTextHy), true);
   $("createClassBtn").disabled = true;
-  setMessage("classMessage", "Դասարանը ստեղծվում է…");
+  setMessage("classMessage", uiText('teacherHome.teacher.createClass.229', undefined, teacherHomeTextHy));
   const { data, error } = await invokeRateAware(supabase,"manage-teacher-class", {
     body: { action: "create", name, academicYear: $("academicYearInput").value.trim() },
   });
   $("createClassBtn").disabled = false;
-  if (error) return setMessage("classMessage", (rateLimitMessage(error) ?? (friendlyError(error, "Չհաջողվեց ստեղծել դասարանը։"))), true);
+  if (error) return setMessage("classMessage", (rateLimitMessage(error) ?? (friendlyError(error, uiText('teacherHome.teacher.createClass.230', undefined, teacherHomeTextHy)))), true);
   selectedClassId = data.class.id;
   $("classNameInput").value = "";
-  setMessage("classMessage", `Դասարանը ստեղծվեց։ Միանալու կոդ՝ ${data.class.join_code}`);
+  setMessage("classMessage", uiText('teacherHome.teacher.createClass.231', {join_code: String(data.class.join_code)}, teacherHomeTextHy));
   showTeacherClassAfterMutation(data.class.id);
   await loadDashboard();
 }
@@ -1503,15 +1506,15 @@ async function createInstitutionalClass(event) {
   const option = options.find((candidate) => institutionalOptionKey(candidate) === selectedKey);
   const name = $("institutionalClassName").value.trim();
   if (!option) {
-    return setMessage("institutionalCreateMessage", "Ընտրեք հասանելի դպրոցական համատեքստը։", true);
+    return setMessage("institutionalCreateMessage", uiText('teacherHome.teacher.createInstitutionalClass.232', undefined, teacherHomeTextHy), true);
   }
   if (name.length < 2) {
-    return setMessage("institutionalCreateMessage", "Դասարանի անունը պետք է պարունակի առնվազն 2 նիշ։", true);
+    return setMessage("institutionalCreateMessage", uiText('teacherHome.teacher.friendlyError.033', undefined, teacherHomeTextHy), true);
   }
 
   const button = $("institutionalCreateBtn");
   button.disabled = true;
-  setMessage("institutionalCreateMessage", "Դպրոցի դասարանը ստեղծվում է…");
+  setMessage("institutionalCreateMessage", uiText('teacherHome.teacher.createInstitutionalClass.233', undefined, teacherHomeTextHy));
   const { data, error } = await invokeRateAware(supabase,"manage-institutional-teacher-class", {
     body: {
       action: "create",
@@ -1524,12 +1527,12 @@ async function createInstitutionalClass(event) {
   button.disabled = false;
   if (error || !data?.classId) {
     return setMessage("institutionalCreateMessage",
-      (rateLimitMessage(error) ?? (friendlyError(error, "Չհաջողվեց ստեղծել դպրոցի դասարանը։"))), true);
+      (rateLimitMessage(error) ?? (friendlyError(error, uiText('teacherHome.teacher.createInstitutionalClass.234', undefined, teacherHomeTextHy)))), true);
   }
 
   selectedClassId = data.classId;
   $("institutionalClassName").value = "";
-  setMessage("institutionalCreateMessage", "Դպրոցի դասարանը ստեղծված է։ Այժմ կարող եք հրավիրել աշակերտներին։");
+  setMessage("institutionalCreateMessage", uiText('teacherHome.teacher.createInstitutionalClass.235', undefined, teacherHomeTextHy));
   showTeacherClassAfterMutation(data.classId);
   await loadDashboard();
 }
@@ -1558,7 +1561,7 @@ async function copyText(value, successMessage, statusElementId = "copyCodeStatus
     const copied = document.execCommand("copy");
     textarea.remove();
     setMessage(statusElementId,
-      (rateLimitMessage(rateError) ?? (copied ? successMessage : "Չհաջողվեց պատճենել։ Ընտրեք արժեքը ձեռքով։")), !copied);
+      (rateLimitMessage(rateError) ?? (copied ? successMessage : uiText('teacherHome.teacher.copyText.236', undefined, teacherHomeTextHy))), !copied);
     return copied;
   }
 }
@@ -1566,40 +1569,40 @@ async function copyText(value, successMessage, statusElementId = "copyCodeStatus
 async function copyJoinCode() {
   const klass = selectedClass();
   if (!klass?.joinCode) return;
-  await copyText(klass.joinCode, "Կոդը պատճենված է։");
+  await copyText(klass.joinCode, uiText('teacherHome.teacher.copyInstitutionalJoinCode.114', undefined, teacherHomeTextHy));
 }
 
 async function copyInviteLink() {
   const klass = selectedClass();
   const invite = buildInviteUrl(klass?.joinCode);
   if (!invite) return;
-  await copyText(invite, "Հրավերի հղումը պատճենված է։");
+  await copyText(invite, uiText('teacherHome.teacher.copyInviteLink.237', undefined, teacherHomeTextHy));
 }
 
 async function rotateCode() {
   if (!selectedClassId) return;
   const klass = selectedClass();
   if (!klass?.isActive) return;
-  if (!window.confirm("Ստեղծե՞լ նոր միանալու կոդ։ Նախորդ կոդը այլևս չի աշխատի։")) return;
+  if (!window.confirm(uiText('teacherHome.teacher.rotateCode.238', undefined, teacherHomeTextHy))) return;
   $("rotateCodeBtn").disabled = true;
   const { data, error } = await invokeRateAware(supabase,"manage-teacher-class", { body: { action: "rotate_join_code", classId: selectedClassId } });
   $("rotateCodeBtn").disabled = false;
-  if (error) return setMessage("copyCodeStatus", (rateLimitMessage(error) ?? ("Չհաջողվեց ստեղծել նոր կոդ։")), true);
+  if (error) return setMessage("copyCodeStatus", (rateLimitMessage(error) ?? (uiText('teacherHome.teacher.rotateCode.239', undefined, teacherHomeTextHy))), true);
   if (klass) klass.joinCode = data.class.join_code;
   $("joinCode").textContent = data.class.join_code;
   if ($("openJoinBtn")) $("openJoinBtn").href = buildInviteUrl(data.class.join_code);
-  $("copyCodeStatus").textContent = "Նոր կոդը պատրաստ է։";
+  $("copyCodeStatus").textContent = uiText('teacherHome.teacher.rotateCode.240', undefined, teacherHomeTextHy);
 }
 
 async function toggleClassStatus() {
   const klass = selectedClass();
   if (!klass) return;
   const action = klass.isActive ? "archive" : "activate";
-  if (klass.isActive && !window.confirm("Արխիվացնե՞լ դասարանը։ Արխիվացված դասարանի կոդով նոր աշակերտներ չեն կարող միանալ։")) return;
+  if (klass.isActive && !window.confirm(uiText('teacherHome.teacher.toggleClassStatus.241', undefined, teacherHomeTextHy))) return;
   $("toggleClassBtn").disabled = true;
   const { error } = await invokeRateAware(supabase,"manage-teacher-class", { body: { action, classId: klass.id } });
   $("toggleClassBtn").disabled = false;
-  if (error) return setMessage("copyCodeStatus", (rateLimitMessage(error) ?? ("Դասարանի կարգավիճակը չհաջողվեց փոխել։")), true);
+  if (error) return setMessage("copyCodeStatus", (rateLimitMessage(error) ?? (uiText('teacherHome.teacher.toggleClassStatus.242', undefined, teacherHomeTextHy))), true);
   await loadDashboard();
 }
 
@@ -1608,18 +1611,18 @@ async function toggleInstitutionalClassStatus() {
   const klass = selectedClass();
   if (!klass || !dashboard?.institutionalTeacher) return;
   const action = klass.isActive ? "archive" : "activate";
-  if (klass.isActive && !await confirmSchoolClassAction("Արխիվացնե՞լ դպրոցի այս դասարանը։ Աշակերտների և դասարանի պատմությունը կպահպանվի։", $("institutionalClassToggle"))) return;
+  if (klass.isActive && !await confirmSchoolClassAction(uiText('teacherHome.teacher.toggleInstitutionalClassStatus.243', undefined, teacherHomeTextHy), $("institutionalClassToggle"))) return;
   $("institutionalClassToggle").disabled = true;
-  setMessage("institutionalClassMessage", action === "archive" ? "Արխիվացվում է…" : "Վերակտիվացվում է…");
+  setMessage("institutionalClassMessage", action === "archive" ? uiText('teacherHome.teacher.toggleInstitutionalClassStatus.244', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.toggleInstitutionalClassStatus.245', undefined, teacherHomeTextHy));
   const { data, error, stale } = await runClassAction(klass,"manage-institutional-teacher-class", {
     body: { action, classId: klass.id },
   });
   if (stale) return;
   $("institutionalClassToggle").disabled = false;
   if (error || data?.updated !== true) {
-    return setMessage("institutionalClassMessage", (rateLimitMessage(error) ?? ("Դասարանի կարգավիճակը չփոխվեց։ Ստուգեք թույլտվությունները և ուսումնական տարին։")), true);
+    return setMessage("institutionalClassMessage", (rateLimitMessage(error) ?? (uiText('teacherHome.teacher.toggleInstitutionalClassStatus.246', undefined, teacherHomeTextHy))), true);
   }
-  setMessage("institutionalClassMessage", action === "archive" ? "Դասարանն արխիվացված է։" : "Դասարանը վերակտիվացված է։");
+  setMessage("institutionalClassMessage", action === "archive" ? uiText('teacherHome.teacher.toggleInstitutionalClassStatus.247', undefined, teacherHomeTextHy) : uiText('teacherHome.teacher.toggleInstitutionalClassStatus.248', undefined, teacherHomeTextHy));
   // Archived classes have no active evidence context. Update the URL before reload.
   klass.isActive = action === "activate";
   syncNavigation(klass);
@@ -1628,12 +1631,12 @@ async function toggleInstitutionalClassStatus() {
 
 async function removeStudent(studentId, studentName) {
   if (!studentId || !selectedClassId) return;
-  const name = studentName || "այս աշակերտին";
-  if (!window.confirm(`Հեռացնե՞լ ${name}-ին այս դասարանից։ Ուսանողի հաշիվը և ուսումնական տվյալները չեն ջնջվի։`)) return;
+  const name = studentName || uiText('teacherHome.teacher.name.249', undefined, teacherHomeTextHy);
+  if (!window.confirm(uiText('teacherHome.teacher.removeStudent.250', {name: String(name)}, teacherHomeTextHy))) return;
   const { error } = await invokeRateAware(supabase,"manage-teacher-class", {
     body: { action: "remove_student", classId: selectedClassId, studentId },
   });
-  if (error) return alert((rateLimitMessage(error) ?? ("Չհաջողվեց հեռացնել աշակերտին դասարանից։")));
+  if (error) return alert((rateLimitMessage(error) ?? (uiText('teacherHome.teacher.removeStudent.251', undefined, teacherHomeTextHy))));
   await loadDashboard();
 }
 
@@ -1767,6 +1770,6 @@ try {
 } catch {
   if(initialAuthGeneration===teacherAuthGeneration&&!dashboard&&!dashboardBootstrapPromise){
     window.__haieduTeacherHomeStartup?.cancel();
-    showDashboardReadFailure("Չհաջողվեց ստուգել մուտքի տվյալները։ Փորձեք կրկին։");
+    showDashboardReadFailure(uiText('teacherHome.teacher.readTeacherDashboard.046', undefined, teacherHomeTextHy));
   }
 }

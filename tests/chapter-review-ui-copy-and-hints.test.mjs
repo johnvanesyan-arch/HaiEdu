@@ -1,3 +1,4 @@
+import {staticInterfaceSource} from "./fixtures/static-interface-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -5,7 +6,7 @@ import {uiText} from "../web/interface-locale.mjs";
 import {learnerWorkspaceTextHy} from "../web/learner-workspace-copy.hy.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const teacherUi = read("web/teacher.js");
+const teacherUi = staticInterfaceSource("web/teacher.js");
 const remediation = read("web/remediation.js");
 
 test("Chapter Review teacher analytics use natural Armenian labels", () => {

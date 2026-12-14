@@ -13,7 +13,7 @@ before(async()=>{
  server=createServer(async(req,res)=>{try{
   const path=new URL(req.url,'http://isolated.invalid').pathname;
   if(path==='/practice-selection.mjs'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(await readFile('web/practice-selection.mjs','utf8'));return;}
-  if(['/interface-locale.mjs','/runtime-locale.hy.mjs','/common-copy.hy.mjs','/shared-chrome.hy.mjs','/ux-copy.hy.mjs','/interface-errors.hy.mjs','/learning-copy.hy.mjs','/learning-pages-copy.hy.mjs'].includes(path)){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(await readFile('web'+path,'utf8'));return;}
+  if(['/interface-locale.mjs','/runtime-locale.hy.mjs','/terminology.hy.mjs','/service-feedback-copy.hy.mjs','/common-copy.hy.mjs','/shared-chrome.hy.mjs','/ux-copy.hy.mjs','/interface-errors.hy.mjs','/learning-copy.hy.mjs','/learning-pages-copy.hy.mjs'].includes(path)){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(await readFile('web'+path,'utf8'));return;}
   res.writeHead(200,{'Content-Type':'text/html'});res.end('<!doctype html><html lang="hy"><meta charset="utf-8"><style>.hidden{display:none}</style><main><section id="practiceGate" class="hidden"></section><section id="practicePanel"></section><section id="completionPanel" class="hidden"></section></main></html>');
  }catch(error){res.writeHead(500);res.end(error.message);}});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));base='http://127.0.0.1:'+server.address().port;

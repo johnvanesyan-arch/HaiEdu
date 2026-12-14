@@ -1,10 +1,11 @@
+import {staticInterfaceSource} from "./fixtures/static-interface-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const reviewUi = readFileSync("web/content-review-workflow.js", "utf8");
+const reviewUi = staticInterfaceSource("web/content-review-workflow.js");
 const reviewQueueUi = readFileSync("web/content-review.js", "utf8");
-const itemUi = readFileSync("web/content.js", "utf8");
+const itemUi = staticInterfaceSource("web/content.js");
 const historyFn = readFileSync("supabase/functions/get-content-review-history/index.ts", "utf8");
 const html = readFileSync("web/content-item.html", "utf8");
 

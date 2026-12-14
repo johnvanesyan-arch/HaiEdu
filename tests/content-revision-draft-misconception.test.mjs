@@ -1,3 +1,4 @@
+import {staticInterfaceSource} from "./fixtures/static-interface-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -5,7 +6,7 @@ import {mappedErrorLabel,errorTextHy} from '../web/interface-errors.hy.mjs';
 import {isTerminalAuthError} from '../web/account-signout.mjs';
 
 const migration = readFileSync("supabase/migrations/20261001070000_content_revision_preserve_draft_misconceptions.sql", "utf8");
-const editor = readFileSync("web/content.js", "utf8");
+const editor = staticInterfaceSource("web/content.js");
 const ux = readFileSync("web/ux.js", "utf8");
 
 test("content revisions preserve an already-attached draft misconception", () => {

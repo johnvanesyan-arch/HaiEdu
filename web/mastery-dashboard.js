@@ -1,3 +1,6 @@
+import {uiText} from './interface-locale.mjs';
+import {dashboardTextHy} from './dashboard-copy.hy.mjs';
+import {escapeHtml as escapeCopy} from './text-safety.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
@@ -16,10 +19,10 @@ function ensureCard() {
   card.id = "masteryCheckCard";
   card.className = "card mode-card";
   card.innerHTML = `
-    <span class="mode-kicker">Mastery check</span>
-    <h3 id="masteryCheckTitle">Բեռնվում է…</h3>
-    <p id="masteryCheckText">Ստուգվում է պատրաստվածությունը։</p>
-    <button id="masteryCheckBtn" disabled>Բացել mastery check-ը</button>`;
+    <span class="mode-kicker">${escapeCopy(uiText('dashboard.mastery.label', undefined, dashboardTextHy))}</span>
+    <h3 id="masteryCheckTitle">${escapeCopy(uiText('dashboard.mastery-dashboard.ensureCard.001', undefined, dashboardTextHy))}</h3>
+    <p id="masteryCheckText">${escapeCopy(uiText('dashboard.mastery-dashboard.ensureCard.002', undefined, dashboardTextHy))}</p>
+    <button id="masteryCheckBtn" disabled>${escapeCopy(uiText('dashboard.mastery-dashboard.ensureCard.003', undefined, dashboardTextHy))}</button>`;
   grid.appendChild(card);
   document.getElementById("masteryCheckBtn").addEventListener("click", () => {
     window.location.href = "./mastery.html";
@@ -32,11 +35,11 @@ async function startRequiredRemediation(skillId) {
     body: { mode: "practice", targetSkillId: skillId },
   });
   if (error) {
-    alert((rateLimitMessage(error) ?? (`Չհաջողվեց սկսել remediation վարժանքը․ ${error.message}`)));
+    alert((rateLimitMessage(error) ?? (uiText('dashboard.mastery-dashboard.startRequiredRemediation.004', {message: String(error.message)}, dashboardTextHy))));
     return;
   }
   if (!data?.session) {
-    alert(data?.messageHy ?? "Չհաջողվեց սկսել remediation վարժանքը։");
+    alert(data?.messageHy ?? uiText('dashboard.mastery-dashboard.startRequiredRemediation.005', undefined, dashboardTextHy));
     return;
   }
   window.location.reload();
@@ -57,48 +60,48 @@ function render(data) {
   }
 
   if (data.unitComplete) {
-    title.textContent = `Անցած է · ${data.latestCheck?.percent ?? 0}%`;
-    text.textContent = "Բաժնի unit-completion չափանիշը կատարված է։";
+    title.textContent = `${uiText('dashboard.mastery-dashboard.render.006', undefined, dashboardTextHy)} ${data.latestCheck?.percent ?? 0}%`;
+    text.textContent = uiText('dashboard.mastery-dashboard.render.007', undefined, dashboardTextHy);
     btn.disabled = false;
-    btn.textContent = "Դիտել արդյունքը";
-    patchRecommendation("Բաժինը ավարտված է", "Mastery check-ը հաջողությամբ անցել եք։", false);
+    btn.textContent = uiText('dashboard.home-dashboard.patchPrimaryForMastery.021', undefined, dashboardTextHy);
+    patchRecommendation(uiText('dashboard.mastery-dashboard.render.008', undefined, dashboardTextHy), uiText('dashboard.mastery-dashboard.render.009', undefined, dashboardTextHy), false);
     return;
   }
 
   if (data.activeSession?.mode === "mastery_check") {
-    title.textContent = `Շարունակել · ${data.activeSession.answered_count ?? 0}/${data.activeSession.planned_item_count ?? 20}`;
-    text.textContent = "Mastery check-ը դեռ ավարտված չէ։";
+    title.textContent = `${uiText('dashboard.mastery-dashboard.render.010', undefined, dashboardTextHy)} ${data.activeSession.answered_count ?? 0}/${data.activeSession.planned_item_count ?? 20}`;
+    text.textContent = uiText('dashboard.mastery-dashboard.render.011', undefined, dashboardTextHy);
     btn.disabled = false;
-    btn.textContent = "Շարունակել mastery check-ը";
-    patchRecommendation("Շարունակել mastery check-ը", "Դուք ունեք չավարտված անկախ ստուգում։", true);
+    btn.textContent = uiText('dashboard.mastery-dashboard.render.012', undefined, dashboardTextHy);
+    patchRecommendation(uiText('dashboard.mastery-dashboard.render.012', undefined, dashboardTextHy), uiText('dashboard.home-dashboard.patchPrimaryForMastery.023', undefined, dashboardTextHy), true);
     return;
   }
 
   if (data.eligible) {
-    title.textContent = "Պատրաստ է · 20 հարց";
-    text.textContent = "Անցողիկ կանոն՝ ≥80% ընդհանուր արդյունք և յուրաքանչյուր հմտությունից առնվազն 1/2։";
+    title.textContent = uiText('dashboard.mastery-dashboard.render.013', undefined, dashboardTextHy);
+    text.textContent = uiText('dashboard.mastery-dashboard.render.014', undefined, dashboardTextHy);
     btn.disabled = false;
-    btn.textContent = data.latestCheck?.result === "failed" ? "Կրկին փորձել" : "Սկսել mastery check-ը";
-    patchRecommendation("Սկսել mastery check-ը", "Բոլոր ընթացիկ հմտությունները պատրաստ են անկախ ստուգման։", true);
+    btn.textContent = data.latestCheck?.result === "failed" ? uiText('dashboard.home-dashboard.patchPrimaryForMastery.029', undefined, dashboardTextHy) : uiText('dashboard.mastery-dashboard.render.015', undefined, dashboardTextHy);
+    patchRecommendation(uiText('dashboard.mastery-dashboard.render.015', undefined, dashboardTextHy), uiText('dashboard.mastery-dashboard.render.016', undefined, dashboardTextHy), true);
     return;
   }
 
   const required = (data.requiredSkills ?? []).map((s) => s.code).join(", ");
-  title.textContent = data.retryBlocked ? "Remediation է պետք" : "Դեռ փակ է";
-  text.textContent = `${data.messageHy ?? "Նախ շարունակեք վարժանքը։"}${required ? ` Պետք է աշխատել՝ ${required}.` : ""}`;
+  title.textContent = data.retryBlocked ? uiText('dashboard.mastery-dashboard.render.017', undefined, dashboardTextHy) : uiText('dashboard.home-dashboard.renderAssessment.053', undefined, dashboardTextHy);
+  text.textContent = `${data.messageHy ?? uiText('dashboard.mastery-dashboard.render.018', undefined, dashboardTextHy)}${required ? uiText('dashboard.mastery-dashboard.render.019', {required: String(required)}, dashboardTextHy) : ""}`;
   btn.disabled = true;
-  btn.textContent = "Դեռ հասանելի չէ";
+  btn.textContent = uiText('dashboard.mastery-dashboard.render.020', undefined, dashboardTextHy);
 
   if (data.retryBlocked && data.requiredSkills?.length) {
     const first = data.requiredSkills[0];
     patchRecommendation(
-      `Վարժանք՝ ${first.code}`,
-      "Mastery check-ի կրկնակի փորձից առաջ պետք է ավարտել պահանջվող remediation սեսիաները։",
+      uiText('dashboard.home-dashboard.patchPrimaryForMastery.031', {code: String(first.code)}, dashboardTextHy),
+      uiText('dashboard.mastery-dashboard.render.021', undefined, dashboardTextHy),
       false,
     );
     if (resume) {
       resume.disabled = false;
-      resume.textContent = `Սկսել ${first.code} remediation-ը`;
+      resume.textContent = uiText('dashboard.mastery-dashboard.render.022', {code: String(first.code)}, dashboardTextHy);
       resume.dataset.masteryRemediationSkill = first.id;
     }
   }
@@ -111,7 +114,7 @@ function patchRecommendation(title, text, routeToMastery) {
   const recommendationText = $("recommendationText");
   const resume = $("resumeLearningBtn");
   if (nextStepLabel) nextStepLabel.textContent = title;
-  if (nextStepSkill && routeToMastery) nextStepSkill.textContent = "PHY7-U01 · Mastery check";
+  if (nextStepSkill && routeToMastery) nextStepSkill.textContent = uiText('dashboard.mastery.unit', {code: 'PHY7-U01'}, dashboardTextHy);
   if (recommendationTitle) recommendationTitle.textContent = title;
   if (recommendationText) recommendationText.textContent = text;
   if (resume) {
@@ -135,12 +138,12 @@ async function refresh() {
     lastStatus = null;
     const title = $("masteryCheckTitle");
     const text = $("masteryCheckText");
-    if (title) title.textContent = "Mastery check-ի վիճակը չբեռնվեց";
-    if (text) text.textContent = (rateLimitMessage(error) ?? ("Յուրացման ստուգման կարգավիճակը ժամանակավորապես հասանելի չէ։"));
+    if (title) title.textContent = uiText('dashboard.mastery-dashboard.refresh.023', undefined, dashboardTextHy);
+    if (text) text.textContent = (rateLimitMessage(error) ?? (uiText('dashboard.mastery-dashboard.refresh.024', undefined, dashboardTextHy)));
     const btn = $("masteryCheckBtn");
     if (btn) {
       btn.disabled = false;
-      btn.textContent = "Կրկին ստուգել պատրաստվածությունը";
+      btn.textContent = uiText('dashboard.mastery-dashboard.refresh.025', undefined, dashboardTextHy);
     }
     const resume = $("resumeLearningBtn");
     if (resume) {

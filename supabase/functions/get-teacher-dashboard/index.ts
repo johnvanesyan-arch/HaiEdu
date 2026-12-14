@@ -1,3 +1,4 @@
+import { dashboardTextHy } from "../_shared/dashboard-copy.hy.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import {verifyTeacherReadIdentity} from '../_shared/teacher-read-identity.mjs';
 import {isTeacherWorkspaceRequest} from '../_shared/teacher-workspace-request.mjs';
@@ -24,7 +25,7 @@ function json(body: unknown, status = 200, timings = "") {
 }
 
 function fallbackName(id: string) {
-  return `Ուսանող ${id.slice(0, 6).toUpperCase()}`;
+  return dashboardTextHy.unnamedStudent(id.slice(0, 6).toUpperCase());
 }
 
 // Reuse only the stateless service client/public JWKS cache; no user/session or authorization cache.
@@ -104,7 +105,7 @@ Deno.serve(async (req) => {
       if(!(await hasActiveLiveSession(admin,token,teacherId)))return json({error:"account_or_session_inactive"},403);
       const current=await admin.from("profiles").select("role,account_status").eq("id",teacherId).maybeSingle();
       if(current.error||current.data?.role!=="teacher"||current.data?.account_status!=="active")return json({error:"teacher_role_required"},403);
-      return json({...result.data,teacher:{id:teacherId,displayName:teacherProfile.display_name?.trim()||"Ուսուցիչ"},institutionalTeacher:Boolean(schoolMemberships?.length),progressive:true,
+      return json({...result.data,teacher:{id:teacherId,displayName:teacherProfile.display_name?.trim()||dashboardTextHy.teacher},institutionalTeacher:Boolean(schoolMemberships?.length),progressive:true,
         totals:{classes:result.data.directory.activeCount,students:null,studentsNeedingSupport:null}},200,`data;dur=${dataDuration},total;dur=${Date.now()-started}`);
     }
     if (schoolMemberships?.length) {
@@ -113,7 +114,7 @@ Deno.serve(async (req) => {
         let dashboard;
         const selectedContext=selection ? await resolveAuthorizedTeacherAcademicContext(admin, teacherId, selection) : null;
         dashboard = await getInstitutionalTeacherDashboard(
-          admin, teacherId, teacherProfile.display_name?.trim() || "Ուսուցիչ",
+          admin, teacherId, teacherProfile.display_name?.trim() || dashboardTextHy.teacher,
           selection,readMode==="class"?requestBody.classId??selectedContext?.classId??null:null,
           readMode==="class"?requestBody.assignmentId??selection?.assignmentId??null:null,
         );
@@ -243,25 +244,25 @@ Deno.serve(async (req) => {
           return rank(a.band) - rank(b.band) || (a.percent ?? -1) - (b.percent ?? -1) || a.code.localeCompare(b.code);
         });
 
-      let intervention = { action: "monitor", skillId: null as string | null, code: null as string | null, messageHy: "Շարունակել վերահսկել առաջընթացը։" };
+      let intervention = { action: "monitor", skillId: null as string | null, code: null as string | null, messageHy: dashboardTextHy.monitor };
       if (activeSession) {
         const target = skillRows.find((s) => s.id === activeSession.target_skill_id);
-        intervention = { action: "finish_active_session", skillId: target?.id ?? null, code: target?.code ?? null, messageHy: "Աշակերտն ունի չավարտված սեսիա. նախ ավարտել ընթացիկ աշխատանքը։" };
+        intervention = { action: "finish_active_session", skillId: target?.id ?? null, code: target?.code ?? null, messageHy: dashboardTextHy.finishWork };
       } else if (review?.lifecycle_state === "review_required_attempt_2" || review?.lifecycle_state === "review_required_attempt_3") {
-        intervention = { action: "required_chapter_review", skillId: null, code: null, messageHy: "Առաջնահերթ քայլ՝ ավարտել պահանջվող Գլխի կրկնությունը։" };
+        intervention = { action: "required_chapter_review", skillId: null, code: null, messageHy: dashboardTextHy.reviewFirst };
       } else if (review?.lifecycle_state === "mastery_retry_2_ready" || review?.lifecycle_state === "mastery_retry_3_ready") {
-        intervention = { action: "mastery_check_retry", skillId: null, code: null, messageHy: "Պահանջվող կրկնությունն ավարտված է. յուրացման ստուգման հաջորդ փորձը հասանելի է։" };
+        intervention = { action: "mastery_check_retry", skillId: null, code: null, messageHy: dashboardTextHy.reviewDone };
       } else if (review?.lifecycle_state === "mastery_failed_final") {
-        intervention = { action: "review_chapter", skillId: null, code: null, messageHy: "Յուրացման երեք փորձերն ավարտված են. շարունակել Գլխի կրկնությունը։" };
+        intervention = { action: "review_chapter", skillId: null, code: null, messageHy: dashboardTextHy.legacyReview };
       } else if (review?.lifecycle_state === "mastery_passed" || passedMastery) {
-        intervention = { action: "unit_complete", skillId: null, code: null, messageHy: "Բաժին I-ն ավարտված է․ յուրացման ստուգումն անցած է։" };
+        intervention = { action: "unit_complete", skillId: null, code: null, messageHy: dashboardTextHy.legacyComplete };
       } else if (!studentAttempts.length) {
-        intervention = { action: "take_diagnostic", skillId: null, code: null, messageHy: "Առաջին քայլ՝ անցնել Բաժին I-ի ախտորոշիչը։" };
+        intervention = { action: "take_diagnostic", skillId: null, code: null, messageHy: dashboardTextHy.legacyStart };
       } else if (weak.length) {
         const first = weak[0];
-        intervention = { action: "practice_skill", skillId: first.skillId, code: first.code, messageHy: `Առաջարկվող միջամտություն՝ աշխատել ${first.code} հմտության վրա։` };
+        intervention = { action: "practice_skill", skillId: first.skillId, code: first.code, messageHy: dashboardTextHy.practiceSkill(first.code) };
       } else {
-        intervention = { action: "mastery_check", skillId: null, code: null, messageHy: "Հմտությունները կայուն են․ աշակերտը պատրաստ է Բաժին I-ի յուրացման ստուգմանը։" };
+        intervention = { action: "mastery_check", skillId: null, code: null, messageHy: dashboardTextHy.legacyReady };
       }
 
       return {
@@ -341,7 +342,7 @@ Deno.serve(async (req) => {
     if(legacyProfile.error||legacyProfile.data?.role!=="teacher"||legacyProfile.data?.account_status!=="active")return json({error:"teacher_role_required"},403);
     return json({
       progressive:readMode==="class",
-      teacher: { id: teacherId, displayName: teacherProfile.display_name?.trim() || "Ուսուցիչ" },
+      teacher: { id: teacherId, displayName: teacherProfile.display_name?.trim() || dashboardTextHy.teacher },
       unitCode: UNIT_CODE,
       curriculumReleaseId,
       skills: skillRows.map((s) => ({ id: s.id, code: s.code, nameHy: s.name_hy })),

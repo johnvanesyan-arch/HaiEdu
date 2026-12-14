@@ -1,8 +1,11 @@
+import {uiText} from './interface-locale.mjs';
+import {teacherReviewTextHy} from './teacher-review-copy.hy.mjs';
+import {escapeHtml as escapeCopy} from './text-safety.mjs';
 import { escapeHtml as esc } from './learning-navigation.mjs';
 import { contractMarkup, evidencePurposeGroups, evidenceSeparationMarkup, evidenceVersionsMarkup } from './analytics-provenance.mjs';
 
 const bands = {
-  secure: 'Կայուն', developing: 'Զարգացող', needs_support: 'Աջակցություն է պետք',
+  secure: uiText('teacherReview.teacher-skill-evidence.bands.001', undefined, teacherReviewTextHy), developing: uiText('teacherReview.teacher-skill-evidence.bands.002', undefined, teacherReviewTextHy), needs_support: uiText('teacherReview.teacher-skill-evidence.bands.003', undefined, teacherReviewTextHy),
 };
 
 
@@ -10,20 +13,20 @@ const bands = {
 // derive a skill classification from an assessment's overall pass decision.
 export function skillEvidenceState(row = {}) {
   if (row.status === 'mixed_contracts' || row.estimates?.length > 1) {
-    return { kind: 'separate', label: 'Առանձին արդյունքներ', band: 'separate' };
+    return { kind: 'separate', label: uiText('teacherReview.teacher-skill-evidence.skillEvidenceState.004', undefined, teacherReviewTextHy), band: 'separate' };
   }
   if (row.status === 'provenance_unavailable') {
-    return { kind: 'unavailable', label: 'Ցուցանիշը հասանելի չէ', band: 'not_assessed' };
+    return { kind: 'unavailable', label: uiText('teacherReview.teacher-skill-evidence.skillEvidenceState.005', undefined, teacherReviewTextHy), band: 'not_assessed' };
   }
   if (row.status === 'insufficient_evidence') {
-    return { kind: 'insufficient', label: 'Դիտարկումները դեռ քիչ են', band: 'not_assessed' };
+    return { kind: 'insufficient', label: uiText('teacherReview.teacher-skill-evidence.skillEvidenceState.006', undefined, teacherReviewTextHy), band: 'not_assessed' };
   }
   if (Object.hasOwn(bands, row.band) && Number.isFinite(row.percent)) {
     return { kind: 'classified', label: `${bands[row.band]} · ${row.percent}%`, band: row.band };
   }
   return Number(row.evidenceCount) > 0 || Number(row.observedEvidenceCount) > 0 || Number(row.excludedEvidenceCount) > 0
-    ? { kind: 'unavailable', label: 'Ցուցանիշը հասանելի չէ', band: 'not_assessed' }
-    : { kind: 'none', label: 'Տվյալ դեռ չկա', band: 'not_assessed' };
+    ? { kind: 'unavailable', label: uiText('teacherReview.teacher-skill-evidence.skillEvidenceState.005', undefined, teacherReviewTextHy), band: 'not_assessed' }
+    : { kind: 'none', label: uiText('teacherReview.teacher-skill-evidence.skillEvidenceState.007', undefined, teacherReviewTextHy), band: 'not_assessed' };
 }
 
 export function skillAttentionBand(row = {}) {
@@ -47,9 +50,9 @@ export function skillMatrixCell(row, studentId) {
 export function skillEvidenceMarkup(rows = [], unitCode = '', context = {}) {
   const prefix = unitCode ? `${unitCode}-` : '';
   const scope = [context.subjectNameHy, context.gradeLabelHy, context.unitTitleHy].filter(Boolean);
-  return `<section class="teacher-skill-evidence" aria-label="Հմտությունների տվյալներ"><h3>Հմտությունների տվյալներ</h3>
+  return `<section class="teacher-skill-evidence" aria-label="${escapeCopy(uiText('teacherReview.teacher-skill-evidence.skillEvidenceMarkup.008', undefined, teacherReviewTextHy))}"><h3>${escapeCopy(uiText('teacherReview.teacher-skill-evidence.skillEvidenceMarkup.008', undefined, teacherReviewTextHy))}</h3>
     ${scope.length ? `<p class="evidence-context-label">${scope.map(esc).join(' · ')}</p>` : ''}
-    <p class="subtle small">Ցուցադրվում են ընտրված դասարանի տվյալները։ Տարբեր աշխատանքների կամ կանոնների արդյունքները ներկայացված են առանձին։ Գույները ուսումնական ցուցանիշներ են, ոչ ստուգարքի գնահատական։</p>
+    <p class="subtle small">${escapeCopy(uiText('teacherReview.teacher-skill-evidence.skillEvidenceMarkup.009', undefined, teacherReviewTextHy))}</p>
     ${rows.map(row => {
       const state = skillEvidenceState(row);
       const code = prefix && String(row.code).startsWith(prefix) ? String(row.code).slice(prefix.length) : row.code;
@@ -61,14 +64,14 @@ export function skillEvidenceMarkup(rows = [], unitCode = '', context = {}) {
 // One skill's evidence, every estimate separate with its own contract. Shared by both teacher views.
 function skillEvidenceBody(row) {
       const estimates = row.estimates?.length ? row.estimates : Number(row.evidenceCount) > 0 ? [row] : [];
-      return `${Number(row.excludedEvidenceCount) > 0 ? `<p class="subtle small" data-evidence-coverage>Գրանցված պատասխաններ՝ ${esc(row.observedEvidenceCount)}։ Ցուցանիշի հաշվարկին մասնակցող պատասխաններ՝ ${esc(row.evidenceCount)}։ Պատասխանները պահպանված են, սակայն հարցերի նախկին տարբերակների տվյալները բավարար չեն բոլոր պատասխաններով ցուցանիշ հաշվարկելու համար։</p>` : ''}
-        ${estimates.length ? evidencePurposeGroups(estimates).map(purpose=>`<section class="evidence-purpose" data-evidence-purpose="${esc(purpose.mode)}"><h4>${esc(purpose.label)}</h4><p class="subtle small">${esc(purpose.description)}${purpose.entries.length>1?` ${purpose.entries.length} առանձին ցուցանիշ։`:''}</p>${evidenceSeparationMarkup(purpose.entries)}${evidenceVersionsMarkup(purpose.entries,(estimate,index)=>{
+      return `${Number(row.excludedEvidenceCount) > 0 ? `<p class="subtle small" data-evidence-coverage>${escapeCopy(uiText('teacherReview.teacher-skill-evidence.skillEvidenceBody.010', undefined, teacherReviewTextHy))} ${esc(row.observedEvidenceCount)}${uiText('teacherReview.teacher-skill-evidence.skillEvidenceBody.011', undefined, teacherReviewTextHy)} ${esc(row.evidenceCount)}${escapeCopy(uiText('teacherReview.teacher-skill-evidence.skillEvidenceBody.012', undefined, teacherReviewTextHy))}</p>` : ''}
+        ${estimates.length ? evidencePurposeGroups(estimates).map(purpose=>`<section class="evidence-purpose" data-evidence-purpose="${esc(purpose.mode)}"><h4>${esc(purpose.label)}</h4><p class="subtle small">${esc(purpose.description)}${purpose.entries.length>1?uiText('teacherReview.teacher-skill-evidence.skillEvidenceBody.013', {length: String(purpose.entries.length)}, teacherReviewTextHy):''}</p>${evidenceSeparationMarkup(purpose.entries)}${evidenceVersionsMarkup(purpose.entries,(estimate,index)=>{
           const presentation = skillEvidenceState(estimate);
-          return `<article class="skill-estimate ${presentation.band}"><h5>${esc(purpose.label)}${purpose.entries.length > 1 ? ` · արդյունք ${index + 1}` : ''}</h5>
-            <p>${esc(presentation.label)} · ${esc(estimate.evidenceCount)} պատասխան${Number.isInteger(estimate.sessionCount)?` · ${estimate.sessionCount} աշխատանք`:''}</p>
-            ${presentation.kind !== 'classified' && Number.isFinite(estimate.percent) ? `<p class="subtle small">Նախնական ցուցանիշ՝ ${estimate.percent}%․ դասակարգման համար դիտարկումները դեռ բավարար չեն։</p>` : ''}
+          return `<article class="skill-estimate ${presentation.band}"><h5>${esc(purpose.label)}${purpose.entries.length > 1 ? ` ${uiText('teacherReview.teacher-skill-evidence.skillEvidenceBody.014', undefined, teacherReviewTextHy)} ${index + 1}` : ''}</h5>
+            <p>${esc(presentation.label)} · ${esc(estimate.evidenceCount)} ${uiText('teacherReview.teacher-skill-evidence.skillEvidenceBody.015', undefined, teacherReviewTextHy)}${Number.isInteger(estimate.sessionCount)?uiText('teacherReview.teacher-skill-evidence.skillEvidenceBody.016', {sessionCount: String(estimate.sessionCount)}, teacherReviewTextHy):''}</p>
+            ${presentation.kind !== 'classified' && Number.isFinite(estimate.percent) ? `<p class="subtle small">${escapeCopy(uiText('teacherReview.teacher-skill-evidence.skillEvidenceBody.017', undefined, teacherReviewTextHy))} ${estimate.percent}${escapeCopy(uiText('teacherReview.teacher-skill-evidence.skillEvidenceBody.018', undefined, teacherReviewTextHy))}</p>` : ''}
             ${estimate.contract ? contractMarkup(estimate.contract) : ''}</article>`;
-        })}</section>`).join('') : Number(row.excludedEvidenceCount) > 0 ? '<p>Ցուցանիշը հասանելի չէ։</p>' : '<p>Այս հմտության համար ուսումնական տվյալ դեռ չկա։</p>'}`;
+        })}</section>`).join('') : Number(row.excludedEvidenceCount) > 0 ? `<p>${escapeCopy(uiText('teacherReview.teacher-skill-evidence.skillEvidenceBody.019', undefined, teacherReviewTextHy))}</p>` : `<p>${escapeCopy(uiText('teacherReview.teacher-skill-evidence.skillEvidenceBody.020', undefined, teacherReviewTextHy))}</p>`}`;
 }
 
 // ---- School teacher roster and panel (V12/V13, provisionally accepted 20–21 Nov 2026) ----
@@ -121,8 +124,8 @@ export function skillCardOrder(rows = []) {
 
 // School-only wording for two class-based actions (approved in V12); every other action keeps the server text.
 const SCHOOL_NEXT_STEP = Object.freeze({
-  mastery_check_retry: 'Այս դասարանում ավարտվել է գլխի պարտադիր կրկնություն։',
-  review_chapter: 'Առաջարկվում է կրկնել գլուխը։',
+  mastery_check_retry: uiText('teacherReview.teacher-skill-evidence.SCHOOL_NEXT_STEP.021', undefined, teacherReviewTextHy),
+  review_chapter: uiText('teacherReview.teacher-skill-evidence.SCHOOL_NEXT_STEP.022', undefined, teacherReviewTextHy),
 });
 export const schoolNextStep = (intervention = null) => SCHOOL_NEXT_STEP[intervention?.action] ?? intervention?.messageHy ?? null;
 
@@ -130,8 +133,8 @@ export const schoolNextStep = (intervention = null) => SCHOOL_NEXT_STEP[interven
 export function activeWorkProgress(active = null) {
   const answered = Number(active?.answered_count), planned = Number(active?.planned_item_count);
   if (!active || !Number.isInteger(answered) || !Number.isInteger(planned) || planned < 1) return null;
-  if (active.mode === 'practice') return `Վարժությունն ընթացքի մեջ է · պատասխանել է ${planned} հարցից ${answered}-ին`;
-  if (active.mode === 'chapter_review') return `Գլխի կրկնությունն ընթացքի մեջ է · պատասխանել է ${planned} հարցից ${answered}-ին`;
+  if (active.mode === 'practice') return uiText('teacherReview.teacher-skill-evidence.activeWorkProgress.023', {planned: String(planned), answered: String(answered)}, teacherReviewTextHy);
+  if (active.mode === 'chapter_review') return uiText('teacherReview.teacher-skill-evidence.activeWorkProgress.024', {planned: String(planned), answered: String(answered)}, teacherReviewTextHy);
   return null;
 }
 
@@ -158,16 +161,16 @@ export function schoolSkillCardsMarkup(rows = [], context = {}) {
     const strongest = classified[0];
     const neutral = skillEvidenceState(estimates.length > 1 ? { ...row, status: 'mixed_contracts', estimates: [] } : estimates[0] ?? row);
     const cue = strongest
-      ? `<span class="school-pill ${esc(strongest.state.band)}">${esc([workKindLabel(strongest.estimate), strongest.state.label].filter(Boolean).join('՝ '))}</span>`
-      : `<span class="school-pill neutral">${esc(neutral.kind === 'separate' ? 'Առանձին արդյունքներ' : neutral.label)}</span>`;
+      ? `<span class="school-pill ${esc(strongest.state.band)}">${esc([workKindLabel(strongest.estimate), strongest.state.label].filter(Boolean).join(uiText('teacherReview.teacher-skill-evidence.cue.025', undefined, teacherReviewTextHy)))}</span>`
+      : `<span class="school-pill neutral">${esc(neutral.kind === 'separate' ? uiText('teacherReview.teacher-skill-evidence.skillEvidenceState.004', undefined, teacherReviewTextHy) : neutral.label)}</span>`;
     const several = evidencePurposeGroups(estimates).find(group => group.entries.length > 1);
-    const separate = several ? `<span class="school-pill separate">${esc(several.label)}՝ Առանձին արդյունքներ · ${several.entries.length}</span>` : '';
+    const separate = several ? `<span class="school-pill separate">${esc(several.label)}${uiText('teacherReview.teacher-skill-evidence.separate.026', undefined, teacherReviewTextHy)} ${several.entries.length}</span>` : '';
     return `<details class="school-skill-card" data-skill-evidence="${esc(row.skillId ?? row.id)}" data-testid="school-skill-card"><summary><span class="school-skill-name">${esc(row.nameHy)}</span><span class="school-cues">${cue}${separate}</span></summary>
       ${row.code ? `<p class="subtle small school-skill-code" data-testid="school-skill-code">${esc(row.code)}</p>` : ''}
       ${skillEvidenceBody(row)}</details>`;
   }).join('');
-  return `<section class="teacher-skill-evidence school-skill-evidence" aria-labelledby="schoolSkillCardsTitle"><h3 id="schoolSkillCardsTitle">Տվյալներ ըստ հմտության</h3>
+  return `<section class="teacher-skill-evidence school-skill-evidence" aria-labelledby="schoolSkillCardsTitle"><h3 id="schoolSkillCardsTitle">${escapeCopy(uiText('teacherReview.teacher-skill-evidence.schoolSkillCardsMarkup.027', undefined, teacherReviewTextHy))}</h3>
     ${scope.length ? `<p class="evidence-context-label">${scope.map(esc).join(' · ')}</p>` : ''}
-    <p class="subtle small">Ցուցադրվում են ընտրված դասարանի տվյալները։ Տարբեր աշխատանքների կամ կանոնների արդյունքները ներկայացված են առանձին։ Գույները ուսումնական ցուցանիշներ են, ոչ ստուգարքի գնահատական։</p>
+    <p class="subtle small">${escapeCopy(uiText('teacherReview.teacher-skill-evidence.skillEvidenceMarkup.009', undefined, teacherReviewTextHy))}</p>
     <div class="school-skill-cards">${cards}</div></section>`;
 }

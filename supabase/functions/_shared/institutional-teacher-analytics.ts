@@ -1,3 +1,4 @@
+import { dashboardTextHy } from "./dashboard-copy.hy.mjs";
 import { firstCompletedDiagnostic } from "./initial-diagnostic.ts";
 import type { AuthorizedTeacherAcademicContext } from "./academic-context.ts";
 import { evidenceContract, evidenceContractKey, estimateScopedEvidence } from "./analytics-evidence.mjs";
@@ -24,7 +25,7 @@ async function paged(factory: (from: number, to: number) => any): Promise<any[]>
 }
 
 function fallbackName(id: string): string {
-  return `Ուսանող ${id.slice(0, 6).toUpperCase()}`;
+  return dashboardTextHy.unnamedStudent(id.slice(0, 6).toUpperCase());
 }
 
 function latest<T>(rows: T[], getDate: (row: T) => unknown): T | null {
@@ -216,15 +217,15 @@ export function buildExactInstitutionalStudentAnalytics(args: {
   const recentCorrect = recentAttempts.filter((row) => row.correct === true).length;
 
   const knownWeak = weak.find(row => ["needs_support","developing"].includes(row.band));
-  let intervention = { action: "monitor", skillId: null as string | null, code: null as string | null, messageHy: "Շարունակել վերահսկել առաջընթացը։" };
-  if (activeSession) intervention = { action: "finish_active_session", skillId: null, code: null, messageHy: "Աշակերտն ունի չավարտված սեսիա. նախ ավարտել ընթացիկ աշխատանքը։" };
-  else if (["review_required_attempt_2", "review_required_attempt_3"].includes(review?.lifecycleState)) intervention = { action: "required_chapter_review", skillId: null, code: null, messageHy: "Առաջնահերթ քայլ՝ ավարտել պահանջվող Գլխի կրկնությունը։" };
-  else if (["mastery_retry_2_ready", "mastery_retry_3_ready"].includes(review?.lifecycleState)) intervention = { action: "mastery_check_retry", skillId: null, code: null, messageHy: "Պահանջվող կրկնությունն ավարտված է. յուրացման ստուգման հաջորդ փորձը հասանելի է։" };
-  else if (review?.lifecycleState === "mastery_failed_final") intervention = { action: "review_chapter", skillId: null, code: null, messageHy: "Յուրացման թույլատրված փորձերն ավարտված են. շարունակել Գլխի կրկնությունը։" };
-  else if (review?.lifecycleState === "mastery_passed" || passedMastery) intervention = { action: "unit_complete", skillId: null, code: null, messageHy: passedMastery?.metadata?.assessmentResultReporting ? "Ստուգարքի պահանջները կատարված են։" : "Գլուխն ավարտված է․ յուրացման ստուգումն անցած է։" };
-  else if (!latestDiagnostic) intervention = { action: "take_diagnostic", skillId: null, code: null, messageHy: "Առաջին քայլ՝ անցնել ընտրված գլխի ախտորոշիչը։" };
-  else if (knownWeak) intervention = { action: "practice_skill", skillId: knownWeak.skillId, code: knownWeak.code, messageHy: `Առաջարկվող միջամտություն՝ աշխատել ${knownWeak.code} հմտության վրա։` };
-  else intervention = { action: "monitor", skillId: null, code: null, messageHy: "Համեմատեք ընտրված գլխի արդյունքները և ուսումնական ապացույցները։ Յուրացման ստուգման հասանելիությունը որոշվում է ուսումնական կանոններով։" };
+  let intervention = { action: "monitor", skillId: null as string | null, code: null as string | null, messageHy: dashboardTextHy.monitor };
+  if (activeSession) intervention = { action: "finish_active_session", skillId: null, code: null, messageHy: dashboardTextHy.finishWork };
+  else if (["review_required_attempt_2", "review_required_attempt_3"].includes(review?.lifecycleState)) intervention = { action: "required_chapter_review", skillId: null, code: null, messageHy: dashboardTextHy.reviewFirst };
+  else if (["mastery_retry_2_ready", "mastery_retry_3_ready"].includes(review?.lifecycleState)) intervention = { action: "mastery_check_retry", skillId: null, code: null, messageHy: dashboardTextHy.reviewDone };
+  else if (review?.lifecycleState === "mastery_failed_final") intervention = { action: "review_chapter", skillId: null, code: null, messageHy: dashboardTextHy.reviewAfterAttempts };
+  else if (review?.lifecycleState === "mastery_passed" || passedMastery) intervention = { action: "unit_complete", skillId: null, code: null, messageHy: passedMastery?.metadata?.assessmentResultReporting ? dashboardTextHy.creditComplete : dashboardTextHy.chapterComplete };
+  else if (!latestDiagnostic) intervention = { action: "take_diagnostic", skillId: null, code: null, messageHy: dashboardTextHy.chapterDiagnostic };
+  else if (knownWeak) intervention = { action: "practice_skill", skillId: knownWeak.skillId, code: knownWeak.code, messageHy: dashboardTextHy.practiceSkill(knownWeak.code) };
+  else intervention = { action: "monitor", skillId: null, code: null, messageHy: dashboardTextHy.compareEvidence };
 
   const sessionsByMode = Object.fromEntries(["diagnostic", "practice", "chapter_review", "mastery_check"].map((mode) => {
     const rows = studentSessions.filter((row) => row.mode === mode);

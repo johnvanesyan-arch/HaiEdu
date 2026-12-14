@@ -1,3 +1,4 @@
+import { responseTextHy } from "../_shared/response-copy.hy.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { routeGovernedLearning } from "../_shared/governed-learning-runtime.mjs";
 import { getPracticeDiagnosticBlock } from "../_shared/practice-diagnostic-gate.ts";
@@ -97,7 +98,7 @@ Deno.serve(async (req) => {
     return json({
       error: "course_access_required",
       courseKey: "physics:7",
-      messageHy: "Ֆիզիկա 7-ի ուսուցման գործողությունները հասանելի են միայն համապատասխան դասարանին միացած աշակերտներին։",
+      messageHy: responseTextHy.legacyAccess,
     }, 403);
   }
 
@@ -147,7 +148,7 @@ Deno.serve(async (req) => {
       error: "active_session_conflict",
       requestedMode: body.mode,
       activeSession: active,
-      messageHy: "Սկզբում շարունակեք կամ ավարտեք արդեն ընթացիկ ուսուցման գործողությունը։",
+      messageHy: responseTextHy.activeLearning,
     }, 409);
   }
 
@@ -260,7 +261,7 @@ Deno.serve(async (req) => {
     if (sessionError || !diagnosticStart) return json({ error: "diagnostic_start_failed" }, 409);
     if (diagnosticStart.diagnosticCompleted) return json(diagnosticStart);
     if (diagnosticStart.activeSession) return json({ ...diagnosticStart,
-      error: "active_session_conflict", messageHy: "Նախ ավարտեք ընթացիկ սեսիան։",
+      error: "active_session_conflict", messageHy: responseTextHy.activeSession,
     }, 409);
     const session = diagnosticStart.session;
     if (!session) return json({ error: "session_create_failed" }, 500);
@@ -527,20 +528,20 @@ Deno.serve(async (req) => {
     const unitComplete = lifecycleState === "mastery_passed" || latestCheck?.assessment_result === "passed";
 
     if (unitComplete) {
-      return json({ unitComplete: true, unitCode: UNIT_CODE, messageHy: "Բաժնի mastery check-ը արդեն հաջողությամբ անցել եք։" });
+      return json({ unitComplete: true, unitCode: UNIT_CODE, messageHy: responseTextHy.passedAlready });
     }
     if (finalFailure) {
       return json({
         masteryEligible: false,
         reason: "mastery_failed_final",
-        messageHy: "Յուրացման ստուգման բոլոր երեք փորձերն ավարտված են։ Գլխի կրկնությունը մնում է հասանելի։",
+        messageHy: responseTextHy.finalAttempt,
       }, 409);
     }
     if (reviewRequired) {
       return json({
         masteryEligible: false,
         reason: "chapter_review_required",
-        messageHy: "Յուրացման ստուգումը կրկնելուց առաջ պետք է ավարտեք Գլխի կրկնությունը։",
+        messageHy: responseTextHy.requiredReview,
       }, 409);
     }
 
@@ -550,7 +551,7 @@ Deno.serve(async (req) => {
         masteryEligible: false,
         reason: "skills_not_ready",
         requiredSkills: incompleteSkills.map((s) => ({ id: s.id, code: s.code, nameHy: s.name_hy })),
-        messageHy: "Mastery check-ից առաջ ավարտեք դեռ չամրապնդված հմտությունների վարժանքը։",
+        messageHy: responseTextHy.practiseFirst,
       });
     }
 
@@ -677,7 +678,7 @@ Deno.serve(async (req) => {
     practiceSelectionComplete: true,
     selectionPolicyVersion: "haiedu-practice-skill-order-v1",
     unitCode: UNIT_CODE,
-    messageHy: "Կարող եք ընտրել հմտություն և շարունակել վարժվել։",
+    messageHy: responseTextHy.chooseSkill,
   });
 
   const { data: session, error: sessionError } = await admin.from("learning_sessions").insert({

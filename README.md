@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- sprint-18-localization-20261214 -->
+**14 December 2026 UTC — [Sprint 18 Armenian interface and messages, local only](docs/sprint-18-localization-20261214.md).** Teacher, content and administration tools now use the shared Armenian message system. Nine account mail drafts are available for review. Hosted sign-in remains unresolved.
+
 <!-- sprint-18-account-copy-20261214 -->
 **14 December 2026 UTC — [Sprint 18 account messages, local only](docs/sprint-18-account-copy-20261214.md).** Development continues locally on Supabase Free. Account, class joining and privacy pages now use the shared Armenian message system on this branch. Hosted student sign-in remains unresolved.
 

@@ -1,3 +1,4 @@
+import { responseTextHy } from "../_shared/response-copy.hy.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { isHintStateConflict, routeGovernedLearning, validHintState } from "../_shared/governed-learning-runtime.mjs";
 import { getPracticeDiagnosticBlock } from "../_shared/practice-diagnostic-gate.ts";
@@ -265,7 +266,7 @@ Deno.serve(async (req) => {
     moreHelpAvailable: nextLevel < 3,
     postAnswer,
     noteHy: postAnswer
-      ? "Այս բացատրությունը տրվում է սխալ պատասխանից հետո։ Հաջորդ հարցը կլինի հարմարեցված, որպեսզի կարողանաք նորից փորձել նույն հմտությունը այլ ձևով։"
-      : "Օգնության օգտագործումը գրանցվում է, և յուրացումը հետագայում պետք է հաստատվի նաև ինքնուրույն պատասխաններով։",
+      ? responseTextHy.afterMistake
+      : responseTextHy.independentCheck,
   });
 });

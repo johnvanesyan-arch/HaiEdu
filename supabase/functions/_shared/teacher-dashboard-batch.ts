@@ -1,3 +1,4 @@
+import { dashboardTextHy } from "./dashboard-copy.hy.mjs";
 import {getInstitutionalTeacherDashboard} from './institutional-teacher-dashboard.ts';
 import {loadExactInstitutionalClassAnalytics} from './institutional-teacher-analytics.ts';
 import {authorizeTeacherAcademicRows,AcademicContextDenied,type TeacherAcademicSelection} from './academic-context.ts';
@@ -49,7 +50,7 @@ export async function readBatchedTeacherDashboard(admin:any,actor:string,token:s
   if(finalActor.institutionalTeacher!==data.institutionalTeacher)throw new AcademicContextDenied();
   // No evidence is returned by this metadata-only path.
   const {profile:_profile,...directory}=data;
-  return {...directory,teacher:{id:actor,displayName:finalActor.profile.display_name?.trim()||'Ուսուցիչ'},institutionalTeacher:finalActor.institutionalTeacher,progressive:true,
+  return {...directory,teacher:{id:actor,displayName:finalActor.profile.display_name?.trim()||dashboardTextHy.teacher},institutionalTeacher:finalActor.institutionalTeacher,progressive:true,
    totals:{classes:data.directory.activeCount,students:null,studentsNeedingSupport:null}};
  }
  const selection=request.selection??null;
@@ -60,7 +61,7 @@ export async function readBatchedTeacherDashboard(admin:any,actor:string,token:s
  if(!rows.institutionalTeacher)return null; // Preserve the isolated schoolless adapter.
  if(!rows.assignments.length)throw new AcademicContextDenied();
  if(classId&&!assignmentId)rows.assignments=rows.assignments.slice(0,1);
- return getInstitutionalTeacherDashboard(admin,actor,rows.profile.display_name?.trim()||'Ուսուցիչ',selection,classId,assignmentId,{
+ return getInstitutionalTeacherDashboard(admin,actor,rows.profile.display_name?.trim()||dashboardTextHy.teacher,selection,classId,assignmentId,{
   rows,
   analytics:async(context:any,students:any[])=>{
    if(!students.length)return {skills:[],students:[]};

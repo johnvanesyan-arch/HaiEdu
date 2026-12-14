@@ -1,3 +1,4 @@
+import { dashboardTextHy } from "../_shared/dashboard-copy.hy.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
@@ -152,7 +153,7 @@ Deno.serve(async (req) => {
       const authUser: any = authById.get(personId);
       return {
         id: personId,
-        displayName: profile?.display_name || authUser?.email || "Անանուն հաշիվ",
+        displayName: profile?.display_name || authUser?.email || dashboardTextHy.unnamedAccount,
         email: authUser?.email ?? null,
         accountStatus: profile?.account_status ?? "unknown",
       };
@@ -178,7 +179,7 @@ Deno.serve(async (req) => {
         return {
           id: assignment.class_id,
           assignmentId: assignment.id,
-          name: klass?.name || "Անվանում չունեցող դասարան",
+          name: klass?.name || dashboardTextHy.unnamedClass,
           isActive: Boolean(klass?.is_active),
           subject: subject ? { id: subject.id, code: subject.code, name: subject.name_hy || subject.name_en || subject.code } : null,
           grade: grade ? { id: grade.id, number: grade.grade_number, label: grade.label_hy || grade.label_en || `${grade.grade_number}` } : null,

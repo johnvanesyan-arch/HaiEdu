@@ -1,3 +1,4 @@
+import {staticInterfaceSource} from "./fixtures/static-interface-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -11,7 +12,7 @@ const help = read("supabase/functions/get-remediation-help/index.ts");
 const teacherDashboard = read("supabase/functions/get-teacher-dashboard/index.ts");
 const teacherStudent = read("supabase/functions/get-teacher-student/index.ts");
 const practiceUi = read("web/practice.js");
-const teacherUi = read("web/teacher.js");
+const teacherUi = staticInterfaceSource("web/teacher.js");
 
 test("Attempts 2 and 3 require the correct completed qualifying Review at database level", () => {
   assert.match(migration, /create trigger mastery_attempt_integrity_guard/);

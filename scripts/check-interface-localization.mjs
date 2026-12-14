@@ -19,10 +19,19 @@ const scopedGroups={
   'web/access-copy.hy.mjs':['account-access.js','auth-feedback.mjs','auth-challenge.mjs'],
   'web/join-copy.hy.mjs':['join.js','class-join.js'],
   'web/privacy-copy.hy.mjs':['privacy.js'],
+  'web/teacher-home-copy.hy.mjs':['teacher.js','teacher-class-workspace.mjs','teacher-today.mjs','teacher-library-workspace.mjs'],
+  'web/teacher-review-copy.hy.mjs':['teacher-review.mjs','teacher-skill-evidence.mjs','teacher-feedback.mjs','teacher-task-review.mjs'],
+  'web/teacher-tasks-copy.hy.mjs':['teacher-assignment-workspace.mjs','teacher-material-choice.mjs','teacher-sent-work.mjs','teacher-task-draft-workspace.mjs','teacher-task-editor.mjs','teacher-task-send.mjs','teacher-task-text.mjs'],
+  'web/teacher-preview-copy.hy.mjs':['teacher-workspace-preview.mjs'],
+  'web/content-editor-copy.hy.mjs':['content.js','arrangement-editor.mjs','exact-number-editor.mjs','typed-fields-editor.mjs'],
+  'web/content-guides-copy.hy.mjs':['content-guides.js'],
+  'web/content-review-copy.hy.mjs':['content-curriculum-map.js','content-curriculum.js','content-evidence-page.js','content-home.js','content-list-navigation.mjs','content-material-mfa.mjs','content-materials.js','content-misconceptions.js','content-review-workflow.js','content-review.js','content-workspace.js'],
+  'web/dashboard-copy.hy.mjs':['home-dashboard.js','mastery-dashboard.js','home-practice-router.js','materials-page.js'],
+  'web/service-feedback-copy.hy.mjs':['config.js','rate-budget-feedback.mjs','archive-browser.mjs'],
 };
 export const scopedInterfaceCatalogues=Object.freeze(Object.fromEntries(Object.entries(scopedGroups).flatMap(([catalogue,files])=>files.map(file=>['web/'+file,catalogue]))));
 export const governedInterfaceFiles=Object.freeze([...commonInterfaceFiles,...Object.keys(scopedInterfaceCatalogues)]);
-if(governedInterfaceFiles.length!==60||new Set(governedInterfaceFiles).size!==60)throw Error('interface_copy_governed_scope_invalid');
+if(governedInterfaceFiles.length!==99||new Set(governedInterfaceFiles).size!==99)throw Error('interface_copy_governed_scope_invalid');
 const projectRoot=fileURLToPath(new URL('../',import.meta.url));
 const plainName=node=>ts.isIdentifier(node)||ts.isStringLiteralLike(node)?node.text:null;
 const digest=value=>createHash('sha256').update(value).digest('hex');

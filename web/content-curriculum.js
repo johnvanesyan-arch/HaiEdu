@@ -1,3 +1,6 @@
+import {uiText} from './interface-locale.mjs';
+import {contentReviewTextHy} from './content-review-copy.hy.mjs';
+import {escapeHtml as escapeCopy} from './text-safety.mjs';
 import {errorTextHy} from './interface-errors.hy.mjs';
 import {rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml as esc} from './text-safety.mjs';
@@ -21,7 +24,7 @@ function setOptions(select, rows, allLabel, current, labelFn) {
   const values = new Set(rows.map((row) => String(row.id)));
   const next = current && (values.has(String(current)) || restoringNavigation) ? String(current) : "";
   select.innerHTML = optionHtml("", allLabel, !next) + rows.map((row) => optionHtml(row.id, labelFn(row), String(row.id) === next)).join("");
-  if (next && !values.has(next)) select.insertAdjacentHTML("beforeend", optionHtml(next,"Նախկին ընտրությունն այլևս հասանելի չէ",true));
+  if (next && !values.has(next)) select.insertAdjacentHTML("beforeend", optionHtml(next,uiText('contentReview.content-curriculum.setOptions.001', undefined, contentReviewTextHy),true));
   select.value = next;
   return next;
 }
@@ -94,26 +97,26 @@ function rebuildSelectors(source = "") {
   const currentGrade = grade.value || grade.dataset.preferred || "";
   const usedGradeIds = new Set((data.catalog.programs ?? []).map((p) => p.gradeId));
   const gradeRows = (data.catalog.grades ?? []).filter((g) => usedGradeIds.has(g.id));
-  const gradeValue = setOptions(grade, gradeRows, "Բոլոր դասարանները", currentGrade, (g) => g.labelHy || `${g.number}-րդ դասարան`);
+  const gradeValue = setOptions(grade, gradeRows, uiText('contentReview.content-curriculum.gradeValue.002', undefined, contentReviewTextHy), currentGrade, (g) => g.labelHy || uiText('contentReview.content-curriculum.gradeValue.003', {number: String(g.number)}, contentReviewTextHy));
 
   const currentSubject = subject.value || subject.dataset.preferred || "";
   const allowedProgramsForSubjects = programsFor(gradeValue, "");
   const usedSubjectIds = new Set(allowedProgramsForSubjects.map((p) => p.subjectId));
   const subjectRows = (data.catalog.subjects ?? []).filter((s) => usedSubjectIds.has(s.id));
-  const subjectValue = setOptions(subject, subjectRows, "Բոլոր առարկաները", currentSubject, (s) => s.nameHy || s.nameEn || s.code);
+  const subjectValue = setOptions(subject, subjectRows, uiText('contentReview.content-curriculum.subjectValue.004', undefined, contentReviewTextHy), currentSubject, (s) => s.nameHy || s.nameEn || s.code);
 
   const currentProgram = program.value || program.dataset.preferred || "";
   const programRows = programsFor(gradeValue, subjectValue);
-  const programValue = setOptions(program, programRows, "Բոլոր ծրագրերը", currentProgram, (p) => {
-    const subjectName = p.subjectNameHy || p.subjectNameEn || "Ծրագիր";
-    const gradeName = p.gradeLabelHy || (p.gradeNumber ? `${p.gradeNumber}-րդ դասարան` : "Դասարան");
-    return `${gradeName} · ${subjectName} · ${p.versionLabel || "գործող"}`;
+  const programValue = setOptions(program, programRows, uiText('contentReview.content-curriculum.programValue.005', undefined, contentReviewTextHy), currentProgram, (p) => {
+    const subjectName = p.subjectNameHy || p.subjectNameEn || uiText('contentReview.content-curriculum.subjectName.006', undefined, contentReviewTextHy);
+    const gradeName = p.gradeLabelHy || (p.gradeNumber ? uiText('contentReview.content-curriculum-map.render.001', {gradeNumber: String(p.gradeNumber)}, contentReviewTextHy) : uiText('contentReview.content-curriculum-map.render.002', undefined, contentReviewTextHy));
+    return `${gradeName} · ${subjectName} · ${p.versionLabel || uiText('contentReview.content-curriculum.programValue.007', undefined, contentReviewTextHy)}`;
   });
 
   const currentUnit = unit.value || unit.dataset.preferred || "";
   const eligibleProgramIds = programValue ? [programValue] : programRows.map((p) => p.id);
   const unitRows = unitsFor(eligibleProgramIds);
-  setOptions(unit, unitRows, "Բոլոր բաժինները / գլուխները", currentUnit, (u) => `${u.code} · ${u.titleHy || u.titleEn || "Բաժին"}`);
+  setOptions(unit, unitRows, uiText('contentReview.content-curriculum.rebuildSelectors.008', undefined, contentReviewTextHy), currentUnit, (u) => `${u.code} · ${u.titleHy || u.titleEn || uiText('contentReview.content-curriculum-map.render.008', undefined, contentReviewTextHy)}`);
 
   delete grade.dataset.preferred;
   delete subject.dataset.preferred;
@@ -145,12 +148,12 @@ function contextItems() {
 function scopedStats(items) {
   const active = items.filter((item) => !item.retiredAt);
   return [
-    ["Հարցեր", items.length],
-    ["Հրապարակված", active.filter((item) => item.lifecycleStatus === "published").length],
-    ["Ստուգման հերթ", active.filter((item) => ["needs_review", "in_review", "changes_requested", "unreviewed"].includes(item.reviewStatus)).length],
-    ["Հաստատված", active.filter((item) => item.reviewStatus === "approved").length],
-    ["QA խնդիր", active.filter((item) => item.latestQa && !item.latestQa.passed).length],
-    ["Արխիվացված", items.filter((item) => Boolean(item.retiredAt)).length],
+    [uiText('contentReview.content-curriculum-map.render.009', undefined, contentReviewTextHy), items.length],
+    [uiText('contentReview.content-curriculum.scopedStats.009', undefined, contentReviewTextHy), active.filter((item) => item.lifecycleStatus === "published").length],
+    [uiText('contentReview.content-curriculum.scopedStats.010', undefined, contentReviewTextHy), active.filter((item) => ["needs_review", "in_review", "changes_requested", "unreviewed"].includes(item.reviewStatus)).length],
+    [uiText('contentReview.content-curriculum-map.render.011', undefined, contentReviewTextHy), active.filter((item) => item.reviewStatus === "approved").length],
+    [uiText('contentReview.content-curriculum-map.render.007', undefined, contentReviewTextHy), active.filter((item) => item.latestQa && !item.latestQa.passed).length],
+    [uiText('contentReview.content-curriculum.scopedStats.011', undefined, contentReviewTextHy), items.filter((item) => Boolean(item.retiredAt)).length],
   ];
 }
 
@@ -166,7 +169,7 @@ function updateSkillFilter(items) {
   const current = select.value;
   const skills = [...new Map(items.map((item) => [item.skill?.code, item.skill])).values()].filter((skill) => skill?.code).sort((a, b) => String(a.code).localeCompare(String(b.code)));
   const valid = skills.some((skill) => skill.code === current);
-  select.innerHTML = `<option value="">Բոլոր հմտությունները</option>${skills.map((skill) => `<option value="${esc(skill.code)}">${esc(skill.code)}${skill.nameHy ? ` · ${esc(skill.nameHy)}` : ""}</option>`).join("")}`;
+  select.innerHTML = `<option value="">${escapeCopy(uiText('contentReview.content-curriculum.updateSkillFilter.012', undefined, contentReviewTextHy))}</option>${skills.map((skill) => `<option value="${esc(skill.code)}">${esc(skill.code)}${skill.nameHy ? ` · ${esc(skill.nameHy)}` : ""}</option>`).join("")}`;
   select.value = valid ? current : "";
   return Boolean(current && !valid);
 }
@@ -177,7 +180,7 @@ function scopeSummary() {
   const program = $("programFilter");
   const unit = $("unitFilter");
   const labels = [grade, subject, program, unit].filter((select) => select?.value).map((select) => select.options[select.selectedIndex]?.textContent).filter(Boolean);
-  return labels.length ? labels.join("  →  ") : "Բոլոր դասարանները · առարկաները · ծրագրերը · բաժինները";
+  return labels.length ? labels.join("  →  ") : uiText('contentReview.content-curriculum.scopeSummary.013', undefined, contentReviewTextHy);
 }
 
 function addContextToDetail() {
@@ -198,9 +201,9 @@ function addContextToDetail() {
   card.dataset.itemId = item.id;
   card.className = "curriculum-context-card";
   card.innerHTML = `
-    <div><span class="curriculum-context-kicker">Ուսումնական համատեքստ</span><strong>${esc(context.subject?.nameHy || context.subject?.nameEn || "—")} · ${esc(context.grade?.labelHy || (context.grade?.number ? `${context.grade.number}-րդ դասարան` : "—"))}</strong></div>
-    <div><span class="curriculum-context-kicker">Ծրագիր</span><span>${esc(context.program?.versionLabel || "—")}</span></div>
-    <div><span class="curriculum-context-kicker">Բաժին</span><span>${esc(context.unit?.code || "—")} · ${esc(context.unit?.titleEn || context.unit?.titleHy || "—")}</span></div>`;
+    <div><span class="curriculum-context-kicker">${escapeCopy(uiText('contentReview.content-curriculum.addContextToDetail.014', undefined, contentReviewTextHy))}</span><strong>${esc(context.subject?.nameHy || context.subject?.nameEn || "—")} · ${esc(context.grade?.labelHy || (context.grade?.number ? uiText('contentReview.content-curriculum.gradeValue.003', {number: String(context.grade.number)}, contentReviewTextHy) : "—"))}</strong></div>
+    <div><span class="curriculum-context-kicker">${escapeCopy(uiText('contentReview.content-curriculum.subjectName.006', undefined, contentReviewTextHy))}</span><span>${esc(context.program?.versionLabel || "—")}</span></div>
+    <div><span class="curriculum-context-kicker">${escapeCopy(uiText('contentReview.content-curriculum-map.render.008', undefined, contentReviewTextHy))}</span><span>${esc(context.unit?.code || "—")} · ${esc(context.unit?.titleEn || context.unit?.titleHy || "—")}</span></div>`;
   panel.querySelector(".detail-heading")?.insertAdjacentElement("afterend", card);
 }
 
@@ -221,7 +224,7 @@ function applyScope({ ensureSelection = false } = {}) {
   });
 
   renderScopedStats(items);
-  if ($("resultCount")) $("resultCount").textContent = `${visibleRendered} ցուցադրված · ${items.length} հարց ընտրված ուսումնական շրջանակում`;
+  if ($("resultCount")) $("resultCount").textContent = uiText('contentReview.content-curriculum.applyScope.015', {visibleRendered: String(visibleRendered), length: String(items.length)}, contentReviewTextHy);
   if ($("curriculumSummary")) $("curriculumSummary").textContent = scopeSummary();
   $("allContentBtn")?.classList.toggle("active", !$("gradeFilter")?.value && !$("subjectFilter")?.value && !$("programFilter")?.value && !$("unitFilter")?.value);
 
@@ -230,7 +233,7 @@ function applyScope({ ensureSelection = false } = {}) {
     if (!selected || selected.hidden) {
       const first = [...document.querySelectorAll("#itemRows tr[data-id]")].find((row) => !row.hidden);
       if (first) first.click();
-      else if ($("detailPanel")) $("detailPanel").innerHTML = `<h2>Այս շրջանակում հարց չկա</h2><p class="subtle">Ընտրեք այլ դասարան, առարկա, ծրագիր կամ բաժին։</p>`;
+      else if ($("detailPanel")) $("detailPanel").innerHTML = `<h2>${escapeCopy(uiText('contentReview.content-curriculum.applyScope.016', undefined, contentReviewTextHy))}</h2><p class="subtle">${escapeCopy(uiText('contentReview.content-curriculum.applyScope.017', undefined, contentReviewTextHy))}</p>`;
     }
   }
   addContextToDetail();

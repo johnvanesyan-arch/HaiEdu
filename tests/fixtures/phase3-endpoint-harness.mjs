@@ -1,3 +1,4 @@
+import { responseTextHy } from '../../supabase/functions/_shared/response-copy.hy.mjs';
 import * as rateFeedbackBindings from '../../web/rate-budget-feedback.mjs';
 import * as rateBudgetBindings from '../../supabase/functions/_shared/rate-budget.mjs';
 import { readFileSync } from 'node:fs';
@@ -75,7 +76,7 @@ export async function endpoint(db, name = 'manage-remediation-guides', bindings 
   };
   let source = readFileSync(`supabase/functions/${name}/index.ts`, 'utf8').replace(/^import[\s\S]*?;\n/gm, '');
   source = ts.transpile(source, { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None });
-  vm.runInNewContext(source, Object.assign({...rateBudgetBindings,
+  vm.runInNewContext(source, Object.assign({...rateBudgetBindings,responseTextHy,
     ...validation, legacyAnswerReceipt, finishLegacyAnswer, verifiedSessionClaim, ...bindings, createClient: () => admin, hasActiveLiveSession: async () => active,
     Deno: { env: { get: n => n === 'SUPABASE_URL' ? 'http://isolated.invalid' : 'fixture-only' }, serve: fn => { handler = fn; } },
     Response, Request, atob, URL, console: { error: (...args) => logs.push(args) },

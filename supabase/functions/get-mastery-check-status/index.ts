@@ -1,3 +1,4 @@
+import { responseTextHy } from "../_shared/response-copy.hy.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { routeGovernedLearning } from "../_shared/governed-learning-runtime.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -54,7 +55,7 @@ Deno.serve(async (req) => {
       return json({
         error: "course_access_required",
         courseKey: "physics:7",
-        messageHy: "Յուրացման ստուգումը հասանելի կդառնա Ֆիզիկա 7 դասարանին միանալուց հետո։",
+        messageHy: responseTextHy.legacyMasteryAccess,
       }, 403);
     }
 
@@ -175,20 +176,20 @@ Deno.serve(async (req) => {
         skillResults: latestSkillResults,
       } : null,
       messageHy: unitComplete
-        ? "Բաժինը ավարտված է․ mastery check-ը հաջողությամբ անցել եք։"
+        ? responseTextHy.unitComplete
         : active?.mode === "mastery_check"
-          ? "Ունեք չավարտված mastery check։"
+          ? responseTextHy.unfinished
           : finalFailure
-            ? "Յուրացման ստուգման բոլոր երեք փորձերն ավարտված են։ Գլխի կրկնությունը մնում է հասանելի։"
+            ? responseTextHy.finalAttempt
             : reviewRequired
-              ? "Յուրացման ստուգումը կրկնելուց առաջ պետք է ավարտեք Գլխի կրկնությունը։"
+              ? responseTextHy.requiredReview
               : retryReady
-                ? "Պահանջվող Գլխի կրկնությունն ավարտված է։ Կարող եք կրկին անցնել յուրացման ստուգումը։"
+                ? responseTextHy.retryReady
                 : retryBlocked
-                  ? "Կրկնակի փորձից առաջ ավարտեք պահանջվող Գլխի կրկնությունը։"
+                  ? responseTextHy.retryBlocked
                   : incompleteSkills.length
-                    ? "Mastery check-ը կբացվի, երբ բոլոր հմտությունները ամրապնդվեն։"
-                    : "Պատրաստ եք mastery check-ին։",
+                    ? responseTextHy.incompleteSkills
+                    : responseTextHy.ready,
     });
   } catch (err) {
     console.error("get-mastery-check-status", err);

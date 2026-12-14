@@ -1,0 +1,42 @@
+{
+  "language": "hy",
+  "review": "pending",
+  "templates": {
+    "confirmation": {
+      "subject": "HaiEdu — Հաստատել էլ. հասցեն",
+      "html": "<div lang=\"hy\" dir=\"ltr\" style=\"font-family:sans-serif;line-height:1.5;overflow-wrap:anywhere\">\n  <h1 style=\"font-size:1.25em\">HaiEdu — Հաստատել էլ. հասցեն</h1>\n  <p>Գրանցումն ավարտելու համար հաստատեք ձեր էլ. հասցեն։</p>\n  <p><a href=\"{{ .ConfirmationURL }}\">Հաստատել էլ. հասցեն</a></p>\n  <p>Եթե այս նամակին չէիք սպասում, մի՛ բացեք հղումը։</p>\n</div>"
+    },
+    "invite": {
+      "subject": "HaiEdu — Հրավեր",
+      "html": "<div lang=\"hy\" dir=\"ltr\" style=\"font-family:sans-serif;line-height:1.5;overflow-wrap:anywhere\">\n  <h1 style=\"font-size:1.25em\">HaiEdu — Հրավեր</h1>\n  <p>Բացեք ամենավերջին հրավերի հղումը և սահմանեք ձեր գաղտնաբառը։ Առանձին գրանցում պետք չէ։</p>\n  <p><a href=\"{{ .ConfirmationURL }}\">Սահմանել գաղտնաբառ</a></p>\n  <p>Եթե այս նամակին չէիք սպասում, մի՛ բացեք հղումը։</p>\n</div>"
+    },
+    "magic_link": {
+      "subject": "HaiEdu — Մուտք գործել",
+      "html": "<div lang=\"hy\" dir=\"ltr\" style=\"font-family:sans-serif;line-height:1.5;overflow-wrap:anywhere\">\n  <h1 style=\"font-size:1.25em\">HaiEdu — Մուտք գործել</h1>\n  <p>Այս հղումով կարող եք մուտք գործել ձեր հաշիվ։</p>\n  <p><a href=\"{{ .ConfirmationURL }}\">Մուտք գործել</a></p>\n  <p>Եթե այս նամակին չէիք սպասում, մի՛ բացեք հղումը։</p>\n</div>"
+    },
+    "recovery": {
+      "subject": "HaiEdu — Վերականգնել գաղտնաբառը",
+      "html": "<div lang=\"hy\" dir=\"ltr\" style=\"font-family:sans-serif;line-height:1.5;overflow-wrap:anywhere\">\n  <h1 style=\"font-size:1.25em\">HaiEdu — Վերականգնել գաղտնաբառը</h1>\n  <p>Հղումով սահմանեք նոր գաղտնաբառ։</p>\n  <p><a href=\"{{ .ConfirmationURL }}\">Վերականգնել գաղտնաբառը</a></p>\n  <p>Եթե այս նամակին չէիք սպասում, մի՛ բացեք հղումը։</p>\n</div>"
+    },
+    "email_change": {
+      "subject": "HaiEdu — Փոխել մուտքի էլ. հասցեն",
+      "html": "<div lang=\"hy\" dir=\"ltr\" style=\"font-family:sans-serif;line-height:1.5;overflow-wrap:anywhere\">\n  <h1 style=\"font-size:1.25em\">HaiEdu — Փոխել մուտքի էլ. հասցեն</h1>\n  <p>Հաստատեք ձեր հաշվի էլ. հասցեի փոփոխությունը։</p>\n  <p><a href=\"{{ .ConfirmationURL }}\">Հաստատել փոփոխությունը</a></p>\n  <p>Եթե այս նամակին չէիք սպասում, մի՛ բացեք հղումը։</p>\n</div>"
+    },
+    "password_changed_notification": {
+      "subject": "HaiEdu — Գաղտնաբառի փոփոխություն",
+      "html": "<div lang=\"hy\" dir=\"ltr\" style=\"font-family:sans-serif;line-height:1.5;overflow-wrap:anywhere\">\n  <h1 style=\"font-size:1.25em\">HaiEdu — Գաղտնաբառի փոփոխություն</h1>\n  <p>Ձեր հաշվի գաղտնաբառը փոխվել է։</p>\n  <p>Եթե այս փոփոխությունը դուք չեք կատարել, անմիջապես կապվեք ձեր ադմինիստրատորի հետ։</p>\n</div>"
+    },
+    "email_changed_notification": {
+      "subject": "HaiEdu — Էլ. հասցեի փոփոխություն",
+      "html": "<div lang=\"hy\" dir=\"ltr\" style=\"font-family:sans-serif;line-height:1.5;overflow-wrap:anywhere\">\n  <h1 style=\"font-size:1.25em\">HaiEdu — Էլ. հասցեի փոփոխություն</h1>\n  <p>Ձեր հաշվի մուտքի էլ. հասցեն փոխվել է։</p>\n  <p>Եթե այս փոփոխությունը դուք չեք կատարել, անմիջապես կապվեք ձեր ադմինիստրատորի հետ։</p>\n</div>"
+    },
+    "mfa_factor_enrolled_notification": {
+      "subject": "HaiEdu — Հաստատման նոր գործոն",
+      "html": "<div lang=\"hy\" dir=\"ltr\" style=\"font-family:sans-serif;line-height:1.5;overflow-wrap:anywhere\">\n  <h1 style=\"font-size:1.25em\">HaiEdu — Հաստատման նոր գործոն</h1>\n  <p>Ձեր հաշվին ավելացվել է մուտքի հաստատման նոր գործոն։</p>\n  <p>Եթե այս փոփոխությունը դուք չեք կատարել, անմիջապես կապվեք ձեր ադմինիստրատորի հետ։</p>\n</div>"
+    },
+    "mfa_factor_unenrolled_notification": {
+      "subject": "HaiEdu — Հաստատման գործոնի հեռացում",
+      "html": "<div lang=\"hy\" dir=\"ltr\" style=\"font-family:sans-serif;line-height:1.5;overflow-wrap:anywhere\">\n  <h1 style=\"font-size:1.25em\">HaiEdu — Հաստատման գործոնի հեռացում</h1>\n  <p>Ձեր հաշվից հեռացվել է մուտքի հաստատման գործոն։</p>\n  <p>Եթե այս փոփոխությունը դուք չեք կատարել, անմիջապես կապվեք ձեր ադմինիստրատորի հետ։</p>\n</div>"
+    }
+  }
+}

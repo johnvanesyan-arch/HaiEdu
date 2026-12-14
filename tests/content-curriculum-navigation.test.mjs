@@ -1,3 +1,4 @@
+import {staticInterfaceSource} from "./fixtures/static-interface-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -5,7 +6,7 @@ import { readFileSync } from "node:fs";
 const migration = readFileSync("supabase/migrations/0031_content_curriculum_scopes.sql", "utf8");
 const dashboard = readFileSync("supabase/functions/get-content-quality-dashboard/index.ts", "utf8");
 const html = readFileSync("web/content-bank.html", "utf8");
-const ui = readFileSync("web/content-curriculum.js", "utf8");
+const ui = staticInterfaceSource("web/content-curriculum.js");
 const css = readFileSync("web/content-curriculum.css", "utf8");
 
 function has(text, pattern, message) {

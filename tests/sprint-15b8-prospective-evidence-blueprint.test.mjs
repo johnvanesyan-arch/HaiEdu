@@ -1,3 +1,4 @@
+import {staticInterfaceSource} from "./fixtures/static-interface-source.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -19,7 +20,7 @@ const atomicApprovalMigration = readFileSync(
   "utf8",
 );
 const policy = readFileSync("docs/assessment-evidence-blueprint-policy.md", "utf8");
-const reviewerUi = readFileSync("web/content.js", "utf8");
+const reviewerUi = staticInterfaceSource("web/content.js");
 const spec = readFileSync(
   "docs/sprint-15b8-physics7-chapter-ii-sixth-item-family.md",
   "utf8",

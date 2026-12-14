@@ -1,3 +1,4 @@
+import {responseTextHy} from '../supabase/functions/_shared/response-copy.hy.mjs';
 import {studentEmbeds} from './fixtures/student-embeds.mjs';
 import * as interfaceCopyBindings from './fixtures/interface-copy-bindings.mjs';
 import * as rateFeedbackBindings from '../web/rate-budget-feedback.mjs';
@@ -73,7 +74,7 @@ test('enrolment lookup failure fails closed', async () => {
 async function endpoint(name, db) {
   let handler;
   const source = (await read(`supabase/functions/${name}/index.ts`)).replace(/^import .*;\n/gm, '');
-  vm.runInNewContext(`${accessSource}\n${authSource}\n${stripTypeScriptTypes(source)}`, Object.assign({...rateBudgetBindings,
+  vm.runInNewContext(`${accessSource}\n${authSource}\n${stripTypeScriptTypes(source)}`, Object.assign({responseTextHy,...rateBudgetBindings,
     routeGovernedLearning, createClient: () => db, resolveActiveCurriculumRelease: async () => 'release',
     Deno: { env: { get: () => 'configured' }, serve: fn => { handler = fn; } },
     Response, atob, console,

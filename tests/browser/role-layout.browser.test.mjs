@@ -45,7 +45,7 @@ async function fixture(t, workspace = "school", initialView = "") {
       return route.fulfill({ status: 200, contentType: "text/html", body: html });
     }
     const name=new URL(request.url()).pathname.slice(1);
-    if (['navigation-focus.mjs','text-safety.mjs','interface-locale.mjs','locale.hy.mjs','runtime-locale.hy.mjs','common-copy.hy.mjs','shared-chrome.hy.mjs','static-interface.hy.mjs','ux-copy.hy.mjs','interface-errors.hy.mjs'].includes(name)) {
+    if (['navigation-focus.mjs','text-safety.mjs','interface-locale.mjs','locale.hy.mjs','runtime-locale.hy.mjs','terminology.hy.mjs','service-feedback-copy.hy.mjs','common-copy.hy.mjs','shared-chrome.hy.mjs','static-interface.hy.mjs','ux-copy.hy.mjs','interface-errors.hy.mjs'].includes(name)) {
       return route.fulfill({status:200,contentType:'text/javascript',body:await readFile(new URL('../../web/'+name,import.meta.url),'utf8')});
     }
     return route.abort("blockedbyclient");

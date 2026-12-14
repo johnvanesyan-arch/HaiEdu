@@ -1,7 +1,8 @@
+import {terminologyHy} from './terminology.hy.mjs';
 // Existing interface wording. Context variants remain explicit pending human
 // Armenian review; technical centralization does not approve new terminology.
 export const commonTextHy=Object.freeze({
-  'control.signIn':'Մուտք գործել',
+  'control.signIn':terminologyHy['account.signIn'],
   'control.signOut':'Դուրս գալ',
   'control.refresh':'Թարմացնել',
   'control.cancel':'Չեղարկել',

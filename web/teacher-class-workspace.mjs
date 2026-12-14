@@ -1,3 +1,6 @@
+import {uiText} from './interface-locale.mjs';
+import {teacherHomeTextHy} from './teacher-home-copy.hy.mjs';
+import {escapeHtml as escapeCopy} from './text-safety.mjs';
 import { escapeHtml as esc } from './text-safety.mjs';
 
 const WEEK = 7 * 24 * 60 * 60 * 1000;
@@ -40,12 +43,12 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
   host.classList.add('teacher-class-workspace-active');
   byId('teacherClassDetailTitle').textContent = klass.name;
   const root = doc.createElement('div'); root.className = 'teacher-class-workspace';
-  const tabs = [['students', 'Աշակերտներ'], ['skills', 'Հմտություններ'], ['assignments', 'Հանձնարարություններ'], ['invites', 'Հրավերներ']];
+  const tabs = [['students', uiText('teacherHome.teacher-class-workspace.tabs.001', undefined, teacherHomeTextHy)], ['skills', uiText('teacherHome.teacher-class-workspace.tabs.002', undefined, teacherHomeTextHy)], ['assignments', uiText('teacherHome.teacher-class-workspace.tabs.003', undefined, teacherHomeTextHy)], ['invites', uiText('teacherHome.teacher-class-workspace.tabs.004', undefined, teacherHomeTextHy)]];
   const total = students.length, support = students.filter(isSupport).length, inactive = students.filter(s => isClassInactive(s, clock)).length;
-  const filterButtons = () => [['all', 'Բոլորը', total], ...(available ? [['support', 'Աջակցության կարիք', support], ['inactive', 'Ոչ ակտիվ 7+ օր', inactive]] : [])]
+  const filterButtons = () => [['all', uiText('teacherHome.teacher-class-workspace.filterButtons.005', undefined, teacherHomeTextHy), total], ...(available ? [['support', uiText('teacherHome.teacher.renderSchoolRoster.155', undefined, teacherHomeTextHy), support], ['inactive', uiText('teacherHome.teacher-class-workspace.filterButtons.006', undefined, teacherHomeTextHy), inactive]] : [])]
     .map(([key, label, count]) => `<button type="button" class="ghost" data-class-roster-filter="${key}" aria-pressed="${key === filter}">${label} · ${count}</button>`).join('');
-  root.innerHTML = `<div class="teacher-class-summary" role="group" aria-label="Դասարանի ամփոփում"${total ? '' : ' hidden'}>${filterButtons()}</div>
-    <div class="teacher-class-tabs" role="tablist" aria-label="Դասարանի բաժիններ" data-testid="teacher-class-tabs">${tabs.map(([key, label]) => `<button type="button" role="tab" id="teacherClassTab-${key}" data-class-tab="${key}" aria-controls="teacherClassPanel-${key}" aria-selected="${key === active}" tabindex="${key === active ? '0' : '-1'}"${!total && ['students', 'skills'].includes(key) ? ' hidden' : ''}${key === 'skills' && !available ? ' disabled aria-disabled="true"' : ''}>${label}</button>`).join('')}</div>
+  root.innerHTML = `<div class="teacher-class-summary" role="group" aria-label="${escapeCopy(uiText('teacherHome.teacher-class-workspace.mountTeacherClassWorkspace.007', undefined, teacherHomeTextHy))}"${total ? '' : ' hidden'}>${filterButtons()}</div>
+    <div class="teacher-class-tabs" role="tablist" aria-label="${escapeCopy(uiText('teacherHome.teacher-class-workspace.mountTeacherClassWorkspace.008', undefined, teacherHomeTextHy))}" data-testid="teacher-class-tabs">${tabs.map(([key, label]) => `<button type="button" role="tab" id="teacherClassTab-${key}" data-class-tab="${key}" aria-controls="teacherClassPanel-${key}" aria-selected="${key === active}" tabindex="${key === active ? '0' : '-1'}"${!total && ['students', 'skills'].includes(key) ? ' hidden' : ''}${key === 'skills' && !available ? ' disabled aria-disabled="true"' : ''}>${label}</button>`).join('')}</div>
     ${tabs.map(([key]) => `<section id="teacherClassPanel-${key}" role="tabpanel" aria-labelledby="teacherClassTab-${key}" data-testid="teacher-class-panel-${key}"${key === active ? '' : ' hidden'}></section>`).join('')}`;
   header.after(root);
   const panel = key => root.querySelector(`#teacherClassPanel-${key}`);
@@ -55,28 +58,28 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
   const invitationBox = header.querySelector('.institutional-invite-box');
   move(invitationBox, panel('invites'));
   move(byId('institutionalInvitationHistory'), panel('invites'));
-  if (!total) panel('invites').insertAdjacentHTML('afterbegin', '<p class="subtle">Դասարանում դեռ աշակերտ չկա։</p>');
+  if (!total) panel('invites').insertAdjacentHTML('afterbegin', `<p class="subtle">${escapeCopy(uiText('teacherHome.teacher-class-workspace.mountTeacherClassWorkspace.009', undefined, teacherHomeTextHy))}</p>`);
   if (!available && total) {
     const list = doc.createElement('section'); list.className = 'card';
-    list.innerHTML = `<h3>Դասարանի ցուցակ</h3><ul>${students.map(s => `<li>${esc(s.displayName || 'Աշակերտ')}</li>`).join('')}</ul>`;
+    list.innerHTML = `<h3>${escapeCopy(uiText('teacherHome.teacher-class-workspace.mountTeacherClassWorkspace.010', undefined, teacherHomeTextHy))}</h3><ul>${students.map(s => `<li>${esc(s.displayName || uiText('teacherHome.teacher.renderInstitutionalRoster.082', undefined, teacherHomeTextHy))}</li>`).join('')}</ul>`;
     panel('students').append(list);
   }
   if (available) {
     const chips = doc.createElement('div'); chips.className = 'teacher-class-roster-filters';
-    chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Ֆիլտր'); chips.innerHTML = filterButtons();
+    chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', uiText('teacherHome.teacher-class-workspace.mountTeacherClassWorkspace.011', undefined, teacherHomeTextHy)); chips.innerHTML = filterButtons();
     byId('rosterCount').before(chips); cleanups.push(() => chips.remove());
     const note = doc.createElement('p'); note.className = 'subtle small';
-    note.textContent = 'Ոչ ակտիվ 7+ օր՝ ըստ այս դասարանի ընտրված բաժնի վերջին ակտիվության։ Գործունեություն չունեցող աշակերտները այս խմբում չեն հաշվվում։';
+    note.textContent = uiText('teacherHome.teacher-class-workspace.mountTeacherClassWorkspace.012', undefined, teacherHomeTextHy);
     chips.after(note); cleanups.push(() => note.remove());
   }
   const sentRoot = doc.createElement('div'); sentRoot.dataset.testid = 'teacher-class-sent'; panel('assignments').append(sentRoot);
   const legacy = doc.createElement('details'); legacy.dataset.testid = 'teacher-class-legacy-workflows';
-  legacy.innerHTML = '<summary>Լրացուցիչ մանրամասներ</summary>'; panel('assignments').append(legacy);
+  legacy.innerHTML = `<summary>${escapeCopy(uiText('teacherHome.teacher.renderSchoolStudentPanel.185', undefined, teacherHomeTextHy))}</summary>`; panel('assignments').append(legacy);
   move(byId('teacherWorkflowEntries'), legacy);
-  if (!klass.selectedUnit) { sentRoot.innerHTML = '<p role="status">Ընտրեք հասանելի դասարանն ու բաժինը։</p>'; legacy.hidden = true; }
+  if (!klass.selectedUnit) { sentRoot.innerHTML = `<p role="status">${escapeCopy(uiText('teacherHome.teacher-class-workspace.mountTeacherClassWorkspace.013', undefined, teacherHomeTextHy))}</p>`; legacy.hidden = true; }
 
   const tools = doc.createElement('div'); tools.className = 'teacher-class-tools';
-  tools.innerHTML = `<div class="teacher-class-unit"></div><div class="teacher-class-actions"><a id="teacherClassAssignLink" class="button-link" data-testid="teacher-class-assign">Հանձնարարել</a><a id="teacherClassLibraryLink" class="button-link ghost" data-testid="teacher-class-library">Նյութերի գրադարան</a><div class="teacher-class-more"><button type="button" class="ghost" id="teacherClassMore" data-testid="teacher-class-more" aria-expanded="false" aria-controls="teacherClassMoreMenu">Ավելին</button><div id="teacherClassMoreMenu" hidden><button type="button" class="ghost" data-class-invites>Հրավիրել աշակերտներ</button></div></div></div><p data-class-operation-status role="status" aria-live="polite"></p><div data-class-confirm-host></div>`;
+  tools.innerHTML = `<div class="teacher-class-unit"></div><div class="teacher-class-actions"><a id="teacherClassAssignLink" class="button-link" data-testid="teacher-class-assign">${escapeCopy(uiText('teacherHome.teacher-class-workspace.mountTeacherClassWorkspace.014', undefined, teacherHomeTextHy))}</a><a id="teacherClassLibraryLink" class="button-link ghost" data-testid="teacher-class-library">${escapeCopy(uiText('teacherHome.teacher.TEACHER_VIEW_META.006', undefined, teacherHomeTextHy))}</a><div class="teacher-class-more"><button type="button" class="ghost" id="teacherClassMore" data-testid="teacher-class-more" aria-expanded="false" aria-controls="teacherClassMoreMenu">${escapeCopy(uiText('teacherHome.teacher-class-workspace.mountTeacherClassWorkspace.015', undefined, teacherHomeTextHy))}</button><div id="teacherClassMoreMenu" hidden><button type="button" class="ghost" data-class-invites>${escapeCopy(uiText('teacherHome.teacher-class-workspace.mountTeacherClassWorkspace.016', undefined, teacherHomeTextHy))}</button></div></div></div><p data-class-operation-status role="status" aria-live="polite"></p><div data-class-confirm-host></div>`;
   header.querySelector('.class-header-main').append(tools);
   move(byId('teacherUnitFilterLabel'), tools.querySelector('.teacher-class-unit'));
   const menu = byId('teacherClassMoreMenu'), more = byId('teacherClassMore');
@@ -111,16 +114,16 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
   function stopSent() { sentEpoch++; sent?.dispose(); sent = null; sentRoot.replaceChildren(); }
   async function loadSent() {
     if (!current()) return;
-    if (!klass.selectedUnit) { sentRoot.innerHTML = '<p role="status">Ընտրեք հասանելի դասարանն ու բաժինը։</p>'; return; }
+    if (!klass.selectedUnit) { sentRoot.innerHTML = `<p role="status">${escapeCopy(uiText('teacherHome.teacher-class-workspace.mountTeacherClassWorkspace.013', undefined, teacherHomeTextHy))}</p>`; return; }
     const version = ++sentEpoch;
-    sentRoot.innerHTML = '<p role="status">Ուղարկված առաջադրանքները բեռնվում են…</p>';
+    sentRoot.innerHTML = `<p role="status">${escapeCopy(uiText('teacherHome.teacher-class-workspace.loadSent.017', undefined, teacherHomeTextHy))}</p>`;
     try {
       const {mountTeacherSentWork} = await import('./teacher-sent-work.mjs');
       if (!current() || active !== 'assignments' || version !== sentEpoch) return;
       sent = mountTeacherSentWork({root: sentRoot, client, actorId, context,
         isCurrent: () => current() && active === 'assignments' && version === sentEpoch,
         onRoute: ({view, taskKind}) => { const url = routeUrl(view); if (taskKind) url.searchParams.set('taskKind', taskKind); onRoute(url); }});
-    } catch { if (current() && version === sentEpoch) sentRoot.innerHTML = '<p role="status">Ցանկը չբեռնվեց։ Փորձեք կրկին։</p>'; }
+    } catch { if (current() && version === sentEpoch) sentRoot.innerHTML = `<p role="status">${escapeCopy(uiText('teacherHome.teacher-class-workspace.loadSent.018', undefined, teacherHomeTextHy))}</p>`; }
   }
   function activate(key) {
     const button = root.querySelector(`[data-class-tab="${key}"]`);
@@ -174,7 +177,7 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
     confirm(message, trigger) {
       if (!current()) return Promise.resolve(false);
       settleConfirmation(false, false); closeMenu();
-      tools.querySelector('[data-class-confirm-host]').innerHTML = `<section class="teacher-class-confirmation" role="alertdialog" aria-labelledby="teacherClassConfirmTitle" data-testid="teacher-class-confirmation"><strong id="teacherClassConfirmTitle">${esc(message)}</strong><div class="teacher-class-actions"><button type="button" data-class-confirm="accept" data-testid="teacher-class-confirm-accept">Հաստատել</button><button type="button" class="ghost" data-class-confirm="cancel" data-testid="teacher-class-confirm-cancel">Չեղարկել</button></div></section>`;
+      tools.querySelector('[data-class-confirm-host]').innerHTML = `<section class="teacher-class-confirmation" role="alertdialog" aria-labelledby="teacherClassConfirmTitle" data-testid="teacher-class-confirmation"><strong id="teacherClassConfirmTitle">${esc(message)}</strong><div class="teacher-class-actions"><button type="button" data-class-confirm="accept" data-testid="teacher-class-confirm-accept">${escapeCopy(uiText('teacherHome.teacher-class-workspace.mountTeacherClassWorkspace.019', undefined, teacherHomeTextHy))}</button><button type="button" class="ghost" data-class-confirm="cancel" data-testid="teacher-class-confirm-cancel">${escapeCopy(uiText('teacherHome.teacher.renderInstitutionalStudentInvitations.086', undefined, teacherHomeTextHy))}</button></div></section>`;
       const result = new Promise(resolve => { confirmation = {resolve, trigger}; });
       tools.querySelector('[data-class-confirm="cancel"]').focus(); return result;
     },

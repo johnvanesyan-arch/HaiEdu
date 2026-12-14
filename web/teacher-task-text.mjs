@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {teacherTasksTextHy} from './teacher-tasks-copy.hy.mjs';
 import {isSafeHttpsUrl as taskTextHttps} from './text-safety.mjs';
 import {escapeHtml as esc} from './learning-navigation.mjs';
 
@@ -37,7 +39,7 @@ export function renderTeacherTaskText(value,format){
 export function taskTextEdit(text,start,end,action,url){
  if(action==='link'){
   if(!taskTextHttps(url))return null;
-  const label=(text.slice(start,end).replaceAll('\n',' ').replace(/\\([\\#*\[\]()\-.])/g,'$1')||'Հղում').replace(/[\[\]\\]/g,'\\$&');
+  const label=(text.slice(start,end).replaceAll('\n',' ').replace(/\\([\\#*\[\]()\-.])/g,'$1')||uiText('teacherTasks.teacher-material-choice.draw.005', undefined, teacherTasksTextHy)).replace(/[\[\]\\]/g,'\\$&');
   const href=url.replaceAll('(','%28').replaceAll(')','%29');
   return {text:text.slice(0,start)+`[${label}](${href})`+text.slice(end),start:start+1,end:start+1+label.length};
  }

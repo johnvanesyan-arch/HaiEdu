@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
     paths:
+      - 'supabase/functions/_shared/dashboard-copy.hy.mjs'
+      - 'web/service-feedback-copy.hy.mjs'
+      - 'web/teacher-review-copy.hy.mjs'
+      - 'web/teacher-tasks-copy.hy.mjs'
+      - 'web/terminology.hy.mjs'
       - 'web/learning-copy.hy.mjs'
       - 'web/learning-pages-copy.hy.mjs'
       - 'web/admin-copy.hy.mjs'

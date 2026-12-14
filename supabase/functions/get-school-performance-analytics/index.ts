@@ -1,3 +1,4 @@
+import { dashboardTextHy } from "../_shared/dashboard-copy.hy.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
@@ -58,8 +59,8 @@ function jwtPayload(token: string): Record<string, unknown> {
 }
 
 function programmeLabel(programme: any, subject: any, grade: any): string {
-  const subjectName = subject?.name_hy || subject?.name_en || subject?.code || "Առարկա";
-  const gradeName = grade?.label_hy || grade?.label_en || (grade?.grade_number ? `${grade.grade_number}-րդ դասարան` : "");
+  const subjectName = subject?.name_hy || subject?.name_en || subject?.code || dashboardTextHy.subject;
+  const gradeName = grade?.label_hy || grade?.label_en || (grade?.grade_number ? dashboardTextHy.grade(grade.grade_number) : "");
   return [subjectName, gradeName].filter(Boolean).join(" · ");
 }
 
@@ -226,7 +227,7 @@ Deno.serve(async (req) => {
     })).sort((a: any, b: any) => a.label.localeCompare(b.label, "hy"));
     const classOptions = classRows.map((row: any) => ({
       id: row.id,
-      name: row.name || "Անվանում չունեցող դասարան",
+      name: row.name || dashboardTextHy.unnamedClass,
       isActive: Boolean(row.is_active),
       subjectProgramIds: [...(classProgrammeIds.get(row.id) ?? new Set<string>())],
     })).sort((a: any, b: any) => a.name.localeCompare(b.name, "hy"));
@@ -253,7 +254,7 @@ Deno.serve(async (req) => {
         academicYears: years.map((row: any) => ({ id: row.id, label: row.label, status: row.status })),
         programmes: programmeOptions,
         classes: classOptions,
-        releases: permittedReleases.map(row=>({id:row.id,label:`Թողարկում ${row.release_number}`,subjectProgramId:row.subject_program_id,status:row.status})),
+        releases: permittedReleases.map(row=>({id:row.id,label:dashboardTextHy.release(row.release_number),subjectProgramId:row.subject_program_id,status:row.status})),
         units: releasedUnits.map(row=>({id:row.unit_id,unitCode:row.unit_code_snapshot,curriculumReleaseId:row.curriculum_release_id,label:row.title_hy_snapshot,sequenceOrder:row.sequence_order_snapshot})),
       },
       analytics: aggregateSchoolPerformanceAnalytics({

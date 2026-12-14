@@ -1,3 +1,4 @@
+import { responseTextHy } from '../supabase/functions/_shared/response-copy.hy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -22,7 +23,7 @@ function endpoint({ready=false,active=null,diagnosticBlocked=false}={}){
     return Promise.resolve({data,error:null}).then(resolve,reject);
    }};return q;
  }};
- vm.runInNewContext(code,{
+ vm.runInNewContext(code,{responseTextHy,
   Deno:{env:{get:()=> 'fixture'},serve:fn=>handler=fn},createClient:()=>admin,Response,
   hasActiveLiveSession:async()=>true,enforceRateBudget:async()=>null,routeGovernedLearning:async()=>null,hasPhysics7Access:async()=>true,
   getPracticeDiagnosticBlock:async()=>diagnosticBlocked?{status:403,body:{error:'chapter_diagnostic_required'}}:null,

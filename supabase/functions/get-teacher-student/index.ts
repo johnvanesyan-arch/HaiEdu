@@ -1,3 +1,4 @@
+import { dashboardTextHy } from "../_shared/dashboard-copy.hy.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { verifyReadIdentity } from "../_shared/teacher-read-identity.mjs";
 import { loadInitialDiagnostics } from "../_shared/initial-diagnostic.ts";
@@ -199,20 +200,20 @@ Deno.serve(async (req) => {
     const latestDiagnostic = (await loadInitialDiagnostics(admin, [body.studentId], UNIT_CODE)).get(body.studentId) ?? null;
     const latestMastery = sessionRows.find((s: any) => s.mode === "mastery_check" && s.status === "completed") ?? null;
 
-    let intervention = { action: "monitor", code: null as string | null, messageHy: "Շարունակել վերահսկել առաջընթացը։" };
-    if (active) intervention = { action: "finish_active_session", code: null, messageHy: "Ավարտել ընթացիկ ուսումնական սեսիան։" };
-    else if (review?.lifecycle_state === "review_required_attempt_2" || review?.lifecycle_state === "review_required_attempt_3") intervention = { action: "required_chapter_review", code: null, messageHy: "Առաջնահերթ ավարտել պահանջվող Գլխի կրկնությունը։" };
-    else if (review?.lifecycle_state === "mastery_retry_2_ready" || review?.lifecycle_state === "mastery_retry_3_ready") intervention = { action: "mastery_check_retry", code: null, messageHy: "Յուրացման ստուգման հաջորդ փորձը հասանելի է։" };
-    else if (review?.lifecycle_state === "mastery_failed_final") intervention = { action: "review_chapter", code: null, messageHy: "Երեք փորձերն ավարտված են. շարունակել Գլխի կրկնությունը։" };
-    else if (review?.lifecycle_state === "mastery_passed" || latestMastery?.assessment_result === "passed") intervention = { action: "unit_complete", code: null, messageHy: "Բաժին I-ը ավարտված է։" };
-    else if (!(attempts ?? []).length) intervention = { action: "take_diagnostic", code: null, messageHy: "Անցկացնել Բաժին I-ի ախտորոշիչը։" };
-    else if (weakSkills.length) intervention = { action: "practice_skill", code: weakSkills[0].code, messageHy: `Առաջնահերթ աշխատել ${weakSkills[0].code} հմտության վրա։` };
-    else intervention = { action: "mastery_check", code: null, messageHy: "Անցկացնել Բաժին I-ի յուրացման ստուգումը։" };
+    let intervention = { action: "monitor", code: null as string | null, messageHy: dashboardTextHy.monitor };
+    if (active) intervention = { action: "finish_active_session", code: null, messageHy: dashboardTextHy.finishSession };
+    else if (review?.lifecycle_state === "review_required_attempt_2" || review?.lifecycle_state === "review_required_attempt_3") intervention = { action: "required_chapter_review", code: null, messageHy: dashboardTextHy.finishReview };
+    else if (review?.lifecycle_state === "mastery_retry_2_ready" || review?.lifecycle_state === "mastery_retry_3_ready") intervention = { action: "mastery_check_retry", code: null, messageHy: dashboardTextHy.retryReady };
+    else if (review?.lifecycle_state === "mastery_failed_final") intervention = { action: "review_chapter", code: null, messageHy: dashboardTextHy.continueReview };
+    else if (review?.lifecycle_state === "mastery_passed" || latestMastery?.assessment_result === "passed") intervention = { action: "unit_complete", code: null, messageHy: dashboardTextHy.legacyUnitComplete };
+    else if (!(attempts ?? []).length) intervention = { action: "take_diagnostic", code: null, messageHy: dashboardTextHy.legacyDiagnostic };
+    else if (weakSkills.length) intervention = { action: "practice_skill", code: weakSkills[0].code, messageHy: dashboardTextHy.prioritySkill(weakSkills[0].code) };
+    else intervention = { action: "mastery_check", code: null, messageHy: dashboardTextHy.legacyAssessment };
 
     return json({
       student: {
         id: profile.id,
-        displayName: profile.display_name?.trim() || `Ուսանող ${profile.id.slice(0, 6).toUpperCase()}`,
+        displayName: profile.display_name?.trim() || dashboardTextHy.unnamedStudent(profile.id.slice(0, 6).toUpperCase()),
         memberOf: (memberships ?? []).filter((m: any) =>
           m.classes?.teacher_id === teacherId && m.classes?.school_id === null)
           .map((m: any) => ({ id: m.class_id, name: m.classes?.name })),

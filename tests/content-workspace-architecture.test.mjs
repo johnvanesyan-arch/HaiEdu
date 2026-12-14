@@ -1,3 +1,4 @@
+import {staticInterfaceSource} from "./fixtures/static-interface-source.mjs";
 import {uiText} from '../web/interface-locale.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -35,7 +36,7 @@ test("content sidebar exposes the streamlined task hierarchy", () => {
 });
 
 test("dedicated item workspace keeps the editor workflow and separates tabs", () => {
-  const editor = read("web/content.js");
+  const editor = staticInterfaceSource("web/content.js");
   assert.match(editor, /data-item-tab-button="preview"/);
   assert.match(editor, /data-item-tab-button="content"/);
   assert.match(editor, /data-item-tab-button="metadata"/);
@@ -46,7 +47,7 @@ test("dedicated item workspace keeps the editor workflow and separates tabs", ()
 
 
 test("dedicated item workspace uses the MVP Model A reviewer decision flow", () => {
-  const editor = read("web/content.js");
+  const editor = staticInterfaceSource("web/content.js");
   assert.match(editor, /Բովանդակային որոշում/);
   assert.match(editor, /id="editQuestionBtn"/);
   assert.match(editor, /id="approveBtn"/);

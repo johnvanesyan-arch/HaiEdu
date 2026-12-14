@@ -1,3 +1,6 @@
+import {uiText} from './interface-locale.mjs';
+import {contentReviewTextHy} from './content-review-copy.hy.mjs';
+import {escapeHtml as escapeCopy} from './text-safety.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {errorTextHy,mappedErrorLabel,ownErrorLabel} from './interface-errors.hy.mjs';
 import {escapeHtml as esc} from './text-safety.mjs';
@@ -14,16 +17,16 @@ let reviewSessionEnded = false;
 let reviewUserId = null;
 
 const REVIEW_HISTORY_ERROR_HY = {
-  account_or_session_inactive: "Հաշիվը կամ սեսիան ակտիվ չէ։ Նորից մուտք գործեք։",
-  content_admin_required: "Այս բաժինը հասանելի է միայն բովանդակության ստուգողին կամ հարթակի ադմինիստրատորին։",
-  content_review_history_failed: "Չհաջողվեց բեռնել հարցի ստուգման պատմությունը։",
-  invalid_json: "Ուղարկված տվյալները վավեր չեն։",
-  item_id_required: "Հարցը չի նույնականացվել։",
-  item_not_found: "Հարցը չի գտնվել։",
-  method_not_allowed: "Այս հարցումը չի աջակցվում։",
-  review_history_failed: "Չհաջողվեց բեռնել հարցի ստուգման պատմությունը։",
-  server_not_configured: "Սերվերի կարգավորումը թերի է։ Դիմեք հարթակի ադմինիստրատորին։",
-  unauthorized: "Սեսիան վավեր չէ։ Նորից մուտք գործեք։",
+  account_or_session_inactive: uiText('contentReview.content-evidence-page.EVIDENCE_ERROR_HY.001', undefined, contentReviewTextHy),
+  content_admin_required: uiText('contentReview.content-evidence-page.EVIDENCE_ERROR_HY.002', undefined, contentReviewTextHy),
+  content_review_history_failed: uiText('contentReview.content-review-workflow.REVIEW_HISTORY_ERROR_HY.001', undefined, contentReviewTextHy),
+  invalid_json: uiText('contentReview.content-review-workflow.REVIEW_HISTORY_ERROR_HY.002', undefined, contentReviewTextHy),
+  item_id_required: uiText('contentReview.content-review-workflow.REVIEW_HISTORY_ERROR_HY.003', undefined, contentReviewTextHy),
+  item_not_found: uiText('contentReview.content-review-workflow.REVIEW_HISTORY_ERROR_HY.004', undefined, contentReviewTextHy),
+  method_not_allowed: uiText('contentReview.content-evidence-page.EVIDENCE_ERROR_HY.004', undefined, contentReviewTextHy),
+  review_history_failed: uiText('contentReview.content-review-workflow.REVIEW_HISTORY_ERROR_HY.001', undefined, contentReviewTextHy),
+  server_not_configured: uiText('contentReview.content-evidence-page.EVIDENCE_ERROR_HY.007', undefined, contentReviewTextHy),
+  unauthorized: uiText('contentReview.content-evidence-page.EVIDENCE_ERROR_HY.008', undefined, contentReviewTextHy),
 };
 
 function reviewHistoryErrorHy(...values) {
@@ -69,28 +72,28 @@ function formatDate(value) {
 }
 
 function reviewerLabel(review) {
-  if (!review?.reviewer) return "Համակարգ / պատմական ստուգում";
-  return review.reviewer.displayName || review.reviewer.role || "Ստուգող";
+  if (!review?.reviewer) return uiText('contentReview.content-review-workflow.reviewerLabel.005', undefined, contentReviewTextHy);
+  return review.reviewer.displayName || review.reviewer.role || uiText('contentReview.content-review-workflow.reviewerLabel.006', undefined, contentReviewTextHy);
 }
 
 function decisionLabel(decision) {
   const labels = {
-    changes_requested: "Փոփոխություն է պահանջվում",
-    submitted: "Ուղարկվել է ստուգման",
-    approved: "Հաստատված",
+    changes_requested: uiText('contentReview.content-home.cards.011', undefined, contentReviewTextHy),
+    submitted: uiText('contentReview.content-review-workflow.labels.007', undefined, contentReviewTextHy),
+    approved: uiText('contentReview.content-curriculum-map.render.011', undefined, contentReviewTextHy),
   };
-  return labels[decision] || decision || "Ստուգման իրադարձություն";
+  return labels[decision] || decision || uiText('contentReview.content-review-workflow.decisionLabel.008', undefined, contentReviewTextHy);
 }
 
 function reviewHistoryHtml(reviews) {
-  if (!reviews?.length) return `<p class="subtle tiny">Ստուգման պատմություն դեռ չկա։</p>`;
+  if (!reviews?.length) return `<p class="subtle tiny">${escapeCopy(uiText('contentReview.content-review-workflow.reviewHistoryHtml.009', undefined, contentReviewTextHy))}</p>`;
   return `<ol class="review-history-list">${reviews.map((review) => `
     <li class="review-history-entry ${review.decision === "changes_requested" ? "is-change-request" : ""}">
       <div class="review-history-head">
         <strong>${esc(decisionLabel(review.decision))}</strong>
         <span>v${esc(review.versionNo)} · ${esc(formatDate(review.createdAt))}</span>
       </div>
-      <div class="subtle tiny">${esc(reviewerLabel(review))} · ${esc(review.reviewType === "content" ? "բովանդակային ստուգում" : (review.reviewType || "բովանդակային ստուգում"))}</div>
+      <div class="subtle tiny">${esc(reviewerLabel(review))} · ${esc(review.reviewType === "content" ? uiText('contentReview.content-review-workflow.reviewHistoryHtml.010', undefined, contentReviewTextHy) : (review.reviewType || uiText('contentReview.content-review-workflow.reviewHistoryHtml.010', undefined, contentReviewTextHy)))}</div>
       ${review.notes ? `<p class="review-history-note">${esc(review.notes)}</p>` : ""}
     </li>`).join("")}</ol>`;
 }
@@ -111,24 +114,24 @@ function injectReviewUi(data, expectedItemId) {
     callout.setAttribute("role", "status");
     callout.dataset.itemTab = "review";
     callout.innerHTML = `
-      <div class="change-request-title"><strong>Փոփոխություն է պահանջվում</strong><span>v${esc(request.versionNo)}</span></div>
-      <p>${esc(request.notes || "Փոփոխության նշում չի տրամադրվել։")}</p>
-      <div class="tiny">Պահանջել է՝ ${esc(reviewerLabel(request))} · ${esc(formatDate(request.createdAt))}</div>
-      <div class="tiny change-request-help">Ուղղեք հարցը, պահպանեք նոր տարբերակը, ապա կրկին գործարկեք QA-ն և ստուգումը։</div>`;
+      <div class="change-request-title"><strong>${escapeCopy(uiText('contentReview.content-home.cards.011', undefined, contentReviewTextHy))}</strong><span>v${esc(request.versionNo)}</span></div>
+      <p>${esc(request.notes || uiText('contentReview.content-review-workflow.injectReviewUi.011', undefined, contentReviewTextHy))}</p>
+      <div class="tiny">${escapeCopy(uiText('contentReview.content-review-workflow.injectReviewUi.012', undefined, contentReviewTextHy))} ${esc(reviewerLabel(request))} · ${esc(formatDate(request.createdAt))}</div>
+      <div class="tiny change-request-help">${escapeCopy(uiText('contentReview.content-review-workflow.injectReviewUi.013', undefined, contentReviewTextHy))}</div>`;
     const anchor = panel.querySelector(".immutable-summary") || panel.querySelector(".detail-heading");
     anchor.insertAdjacentElement("afterend", callout);
   }
 
   const workflowSection = panel.querySelector("#contentDecisionSection")
     || [...panel.querySelectorAll('.detail-section[data-item-tab="review"]')].find((section) =>
-      section.querySelector("h3")?.textContent.trim() === "Բովանդակային որոշում");
+      section.querySelector("h3")?.textContent.trim() === uiText('contentReview.content-review-workflow.workflowSection.014', undefined, contentReviewTextHy));
   if (workflowSection) {
     const history = document.createElement("section");
     history.id = "reviewHistorySection";
     history.className = "detail-section review-history-section";
     history.dataset.itemTab = "history";
     history.innerHTML = `
-      <div class="section-heading"><div><h3>Ստուգման պատմություն</h3><p class="subtle tiny">Փոփոխության պահանջները, ներկայացումները և հաստատումները պահպանվում են տարբերակների միջև։</p></div></div>
+      <div class="section-heading"><div><h3>${escapeCopy(uiText('contentReview.content-review-workflow.injectReviewUi.015', undefined, contentReviewTextHy))}</h3><p class="subtle tiny">${escapeCopy(uiText('contentReview.content-review-workflow.injectReviewUi.016', undefined, contentReviewTextHy))}</p></div></div>
       ${reviewHistoryHtml(data.reviews ?? [])}`;
     workflowSection.insertAdjacentElement("afterend", history);
   }
@@ -150,13 +153,13 @@ async function enhanceSelectedItem() {
     if (token !== renderToken || selectedItemId() !== itemId) return;
     const workflowSection = panel.querySelector("#contentDecisionSection")
       || [...panel.querySelectorAll('.detail-section[data-item-tab="review"]')].find((section) =>
-        section.querySelector("h3")?.textContent.trim() === "Բովանդակային որոշում");
+        section.querySelector("h3")?.textContent.trim() === uiText('contentReview.content-review-workflow.workflowSection.014', undefined, contentReviewTextHy));
     if (workflowSection && !$("reviewHistorySection")) {
       const error = document.createElement("section");
       error.id = "reviewHistorySection";
       error.className = "detail-section review-history-section";
       error.dataset.itemTab = "history";
-      error.innerHTML = `<h3>Ստուգման պատմություն</h3><p class="message bad">${esc(rateLimitMessage(err) ?? reviewHistoryErrorHy(err?.code, err?.message, err))}</p>`;
+      error.innerHTML = `<h3>${escapeCopy(uiText('contentReview.content-review-workflow.injectReviewUi.015', undefined, contentReviewTextHy))}</h3><p class="message bad">${esc(rateLimitMessage(err) ?? reviewHistoryErrorHy(err?.code, err?.message, err))}</p>`;
       workflowSection.insertAdjacentElement("afterend", error);
       window.dispatchEvent(new CustomEvent("haiedu:content-tab-refresh"));
     }

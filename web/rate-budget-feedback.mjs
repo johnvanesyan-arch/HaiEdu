@@ -1,8 +1,10 @@
+import {uiText} from './interface-locale.mjs';
+import {serviceFeedbackTextHy} from './service-feedback-copy.hy.mjs';
 import {beginServiceFailure} from './client-failure-reporter.mjs';
 // Owner-approved Armenian copy, 2026-11-12. No timer, shared classroom state,
 // input clearing, automatic retry, or authorization decision belongs here.
-export const rateLimitFallback = 'Չափազանց շատ փորձեր են կատարվել։ Խնդրում ենք քիչ անց կրկին փորձել։';
-const waitMessage = seconds => `Խնդրում ենք սպասել ${seconds} վայրկյան և կրկին փորձել։`;
+export const rateLimitFallback = uiText('serviceFeedback.rate-budget-feedback.rateLimitFallback.001', undefined, serviceFeedbackTextHy);
+const waitMessage = seconds => uiText('serviceFeedback.rate-budget-feedback.waitMessage.002', {seconds: String(seconds)}, serviceFeedbackTextHy);
 const validWait = value => Number.isSafeInteger(value) && value > 0 && value <= 259200 ? value : null;
 // This server code guarantees admission stopped before business work. A
 // provider email quota error can follow partial work and is not this guarantee.

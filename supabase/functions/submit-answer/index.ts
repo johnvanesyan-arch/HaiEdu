@@ -1,3 +1,4 @@
+import { responseTextHy } from "../_shared/response-copy.hy.mjs";
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { routeGovernedLearning, verifiedSessionClaim } from "../_shared/governed-learning-runtime.mjs";
 import { legacyAnswerReceipt, finishLegacyAnswer } from "../_shared/answer-response-recovery.mjs";
@@ -402,10 +403,10 @@ Deno.serve(async (req) => {
           independentCheckNeeded: grade.correct && serverHintUsed,
           helpAvailableAfterMistake: !grade.correct,
           messageHy: !grade.correct
-            ? "Սխալը գրանցվեց։ Օգտագործեք օգնությունը կամ անցեք հաջորդ՝ հարմարեցված հարցին։"
+            ? responseTextHy.incorrect
             : serverHintUsed
-              ? "Պատասխանը ճիշտ է օգնությամբ։ Հմտությունը հետագայում կստուգվի նաև առանց օգնության։"
-              : "Պատասխանը ճիշտ է ինքնուրույն։",
+              ? responseTextHy.assisted
+              : responseTextHy.independent,
         }
       : null,
   };

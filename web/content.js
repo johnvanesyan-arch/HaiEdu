@@ -1,3 +1,6 @@
+import {uiText} from './interface-locale.mjs';
+import {contentEditorTextHy} from './content-editor-copy.hy.mjs';
+import {escapeHtml as escapeCopy} from './text-safety.mjs';
 import {beginClientFailure} from './client-failure-reporter.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {errorTextHy,mappedErrorLabel} from './interface-errors.hy.mjs';
@@ -46,8 +49,8 @@ function updateReviewNavigation() {
   document.querySelectorAll('.content-back-row a').forEach(link => link.classList.toggle('hidden', !!context));
   if (!context) return;
   $('returnToReviewList').href = reviewNavigation.returnHref(context);
-  $('returnToReviewList').textContent = context.source === 'bank' ? '← Վերադառնալ ընտրված բանկին' : '← Վերադառնալ ստուգման հերթին';
-  $('reviewListPosition').textContent = index < 0 ? 'Հարցն այլևս ընտրված ցանկում չէ' : `${index + 1} / ${ids.length} · ընտրված ցանկ`;
+  $('returnToReviewList').textContent = context.source === 'bank' ? uiText('contentEditor.content.updateReviewNavigation.001', undefined, contentEditorTextHy) : uiText('contentEditor.content.updateReviewNavigation.002', undefined, contentEditorTextHy);
+  $('reviewListPosition').textContent = index < 0 ? uiText('contentEditor.content.updateReviewNavigation.003', undefined, contentEditorTextHy) : `${index + 1} / ${ids.length} ${uiText('contentEditor.content.updateReviewNavigation.004', undefined, contentEditorTextHy)}`;
   for (const [control,offset] of [['previousReviewItem',-1],['nextReviewItem',1]]) {
     const button = $(control), id = index < 0 ? null : ids[index + offset];
     button.disabled = workflowBusy || !selectedDetail || !id;
@@ -86,119 +89,119 @@ function setMessage(text, bad = false) {
 
 function itemTypeLabel(value) {
   return ({
-    single_choice: "Ընտրովի պատասխան",
-    typed_fields: "Մուտքագրվող պատասխան / բացթողումներ",
-    exact_number: "Ճշգրիտ թվային պատասխան / կոտորակ",
-    matching: "Համապատասխանեցում / խմբավորում",
-    ordering: "Հերթականության որոշում",
-    true_false: "Ճիշտ / սխալ",
-    numeric: "Թվային պատասխան",
-    quantity: "Թվային պատասխան և միավոր",
+    single_choice: uiText('contentEditor.content.itemTypeLabel.005', undefined, contentEditorTextHy),
+    typed_fields: uiText('contentEditor.content.itemTypeLabel.006', undefined, contentEditorTextHy),
+    exact_number: uiText('contentEditor.content.itemTypeLabel.007', undefined, contentEditorTextHy),
+    matching: uiText('contentEditor.content.itemTypeLabel.008', undefined, contentEditorTextHy),
+    ordering: uiText('contentEditor.content.itemTypeLabel.009', undefined, contentEditorTextHy),
+    true_false: uiText('contentEditor.content.itemTypeLabel.010', undefined, contentEditorTextHy),
+    numeric: uiText('contentEditor.content.itemTypeLabel.011', undefined, contentEditorTextHy),
+    quantity: uiText('contentEditor.content.itemTypeLabel.012', undefined, contentEditorTextHy),
   })[value] || value || "—";
 }
 
 function difficultyBandLabel(value) {
   return ({
-    foundation: "Հիմքային",
-    core: "Հիմնական",
-    challenge: "Առաջադեմ",
+    foundation: uiText('contentEditor.content.difficultyBandLabel.013', undefined, contentEditorTextHy),
+    core: uiText('contentEditor.content.difficultyBandLabel.014', undefined, contentEditorTextHy),
+    challenge: uiText('contentEditor.content.difficultyBandLabel.015', undefined, contentEditorTextHy),
   })[value] || value || "—";
 }
 
 function lifecycleLabel(value) {
   return ({
-    draft: "Սևագիր",
-    review: "Ստուգման փուլ",
-    published: "Հրապարակված",
-    archived: "Արխիվացված",
+    draft: uiText('contentEditor.content.lifecycleLabel.016', undefined, contentEditorTextHy),
+    review: uiText('contentEditor.content.lifecycleLabel.017', undefined, contentEditorTextHy),
+    published: uiText('contentEditor.content.lifecycleLabel.018', undefined, contentEditorTextHy),
+    archived: uiText('contentEditor.content.lifecycleLabel.019', undefined, contentEditorTextHy),
   })[value] || value || "—";
 }
 
 function reviewDecisionLabel(value) {
   return ({
-    approved: "Հաստատված",
-    submitted: "Ուղարկված է ստուգման",
-    changes_requested: "Փոփոխություն է պահանջվում",
+    approved: uiText('contentEditor.content.reviewDecisionLabel.020', undefined, contentEditorTextHy),
+    submitted: uiText('contentEditor.content.reviewDecisionLabel.021', undefined, contentEditorTextHy),
+    changes_requested: uiText('contentEditor.content.reviewDecisionLabel.022', undefined, contentEditorTextHy),
   })[value] || value || "—";
 }
 
 function reviewTypeLabel(value) {
-  return value === "content" ? "բովանդակային ստուգում" : (value || "—");
+  return value === "content" ? uiText('contentEditor.content.reviewTypeLabel.023', undefined, contentEditorTextHy) : (value || "—");
 }
 
 function purposeLabel(value) {
   return ({
-    diagnostic: "Ախտորոշիչ",
-    practice: "Վարժանք",
-    mastery_check: "Յուրացման ստուգում",
-    chapter_review: "Բաժնի կրկնություն",
+    diagnostic: uiText('contentEditor.content.purposeLabel.024', undefined, contentEditorTextHy),
+    practice: uiText('contentEditor.content.purposeLabel.025', undefined, contentEditorTextHy),
+    mastery_check: uiText('contentEditor.content.purposeLabel.026', undefined, contentEditorTextHy),
+    chapter_review: uiText('contentEditor.content.purposeLabel.027', undefined, contentEditorTextHy),
   })[value] || value || "—";
 }
 
 function smeValidationLabel(value) {
   return ({
-    provisional_no_sme_review: "Սպասում է մասնագիտական (SME) ստուգման",
-    sme_reviewed: "✓ Մասնագիտական (SME) ստուգումը գրանցված է",
-  })[value] || "Մասնագիտական (SME) կարգավիճակը կառավարվում է առանձին գործընթացով";
+    provisional_no_sme_review: uiText('contentEditor.content.smeValidationLabel.028', undefined, contentEditorTextHy),
+    sme_reviewed: uiText('contentEditor.content.smeValidationLabel.029', undefined, contentEditorTextHy),
+  })[value] || uiText('contentEditor.content.smeValidationLabel.030', undefined, contentEditorTextHy);
 }
 
 const CONTENT_ERROR_HY = {
-  account_or_session_inactive: "Հաշիվը կամ սեսիան ակտիվ չէ։ Նորից մուտք գործեք։",
-  changes_request_failed: "Չհաջողվեց գրանցել փոփոխության պահանջը։",
-  content_admin_required: "Այս բաժինը հասանելի է միայն բովանդակության ստուգողին կամ հարթակի ադմինիստրատորին։",
-  content_revision_failed: "Չհաջողվեց պահպանել հարցի նոր տարբերակը։",
-  invalid_action: "Այս գործողությունը չի աջակցվում։",
-  invalid_difficulty: "Դժվարության արժեքը վավեր չէ։",
-  invalid_json: "Ուղարկված տվյալները վավեր չեն։",
-  invalid_misconception_code: "Սխալ պատկերացման կապակցման կոդը վավեր չէ այս հմտության համար։",
-  item_approval_failed: "Չհաջողվեց հաստատել հարցը։",
-  item_id_required: "Հարցը չի նույնականացվել։ Վերադարձեք ցանկ և նորից բացեք այն։",
-  item_restore_failed: "Չհաջողվեց վերականգնել հարցը։",
-  item_retirement_failed: "Չհաջողվեց արխիվացնել հարցը։",
-  metadata_update_failed: "Չհաջողվեց պահպանել հարցի մետատվյալները։",
-  method_not_allowed: "Այս հարցումը չի աջակցվում։",
-  misconception_mapping_failed: "Չհաջողվեց պահպանել սխալ պատկերացումների կապակցումները։",
-  qa_record_failed: "Տեխնիկական QA-ի արդյունքը չհաջողվեց պահպանել։",
-  replacement_cannot_be_same_item: "Հարցը չի կարող ինքն իրեն փոխարինել։",
-  replacement_not_active_published: "Փոխարինող հարցը պետք է լինի գործող և հրապարակված։",
-  replacement_qa_not_passed: "Փոխարինող հարցի ընթացիկ տարբերակը դեռ չի անցել տեխնիկական QA-ն։",
-  replacement_skill_mismatch: "Փոխարինող հարցը պետք է պատկանի նույն հմտությանը։",
-  retirement_reason_required: "Արխիվացման պատճառը պարտադիր է։",
-  review_submit_failed: "Չհաջողվեց գրանցել հարցի ստուգման իրադարձությունը։",
-  revision_payload_required: "Պահպանվող տարբերակի տվյալները բացակայում են։",
-  server_not_configured: "Սերվերի կարգավորումը թերի է։ Դիմեք հարթակի ադմինիստրատորին։",
-  authoring_review_unavailable: "Հարցի նախագծային նյութերը չհաջողվեց բեռնել։ Թարմացրեք էջը կամ դիմեք բովանդակության պատասխանատուին։",
-  sme_validation_managed_separately: "Մասնագիտական (SME) կարգավիճակը կառավարվում է առանձին գործընթացով։",
-  technical_qa_must_pass_before_approval: "Հաստատելուց առաջ ընթացիկ տարբերակը պետք է անցնի տեխնիկական QA-ն։",
-  technical_qa_must_pass_before_review: "Ստուգման հաջորդ փուլից առաջ ընթացիկ տարբերակը պետք է անցնի տեխնիկական QA-ն։",
-  template_code_required: "Հարցի ձևանմուշի կոդը բացակայում է։",
-  unauthorized: "Սեսիան վավեր չէ։ Նորից մուտք գործեք։",
-  variant_materialization_failed: "Չհաջողվեց ստեղծել գեներացված հարցի տարբերակը։",
-  variant_preview_failed: "Չհաջողվեց նախադիտել գեներացված հարցի տարբերակը։",
-  variant_seed_required: "Գեներացված հարցի seed-ը բացակայում է։",
-  version_increment_failed: "Չհաջողվեց թարմացնել հարցի տարբերակի համարը։",
-  version_snapshot_failed: "Չհաջողվեց պահպանել հարցի տարբերակի պատմական պատճենը։",
+  account_or_session_inactive: uiText('contentEditor.content.CONTENT_ERROR_HY.031', undefined, contentEditorTextHy),
+  changes_request_failed: uiText('contentEditor.content.CONTENT_ERROR_HY.032', undefined, contentEditorTextHy),
+  content_admin_required: uiText('contentEditor.content.CONTENT_ERROR_HY.033', undefined, contentEditorTextHy),
+  content_revision_failed: uiText('contentEditor.content.CONTENT_ERROR_HY.034', undefined, contentEditorTextHy),
+  invalid_action: uiText('contentEditor.content.CONTENT_ERROR_HY.035', undefined, contentEditorTextHy),
+  invalid_difficulty: uiText('contentEditor.content.CONTENT_ERROR_HY.036', undefined, contentEditorTextHy),
+  invalid_json: uiText('contentEditor.content.CONTENT_ERROR_HY.037', undefined, contentEditorTextHy),
+  invalid_misconception_code: uiText('contentEditor.content.CONTENT_ERROR_HY.038', undefined, contentEditorTextHy),
+  item_approval_failed: uiText('contentEditor.content.CONTENT_ERROR_HY.039', undefined, contentEditorTextHy),
+  item_id_required: uiText('contentEditor.content.CONTENT_ERROR_HY.040', undefined, contentEditorTextHy),
+  item_restore_failed: uiText('contentEditor.content.CONTENT_ERROR_HY.041', undefined, contentEditorTextHy),
+  item_retirement_failed: uiText('contentEditor.content.CONTENT_ERROR_HY.042', undefined, contentEditorTextHy),
+  metadata_update_failed: uiText('contentEditor.content.CONTENT_ERROR_HY.043', undefined, contentEditorTextHy),
+  method_not_allowed: uiText('contentEditor.content.CONTENT_ERROR_HY.044', undefined, contentEditorTextHy),
+  misconception_mapping_failed: uiText('contentEditor.content.CONTENT_ERROR_HY.045', undefined, contentEditorTextHy),
+  qa_record_failed: uiText('contentEditor.content.CONTENT_ERROR_HY.046', undefined, contentEditorTextHy),
+  replacement_cannot_be_same_item: uiText('contentEditor.content.CONTENT_ERROR_HY.047', undefined, contentEditorTextHy),
+  replacement_not_active_published: uiText('contentEditor.content.CONTENT_ERROR_HY.048', undefined, contentEditorTextHy),
+  replacement_qa_not_passed: uiText('contentEditor.content.CONTENT_ERROR_HY.049', undefined, contentEditorTextHy),
+  replacement_skill_mismatch: uiText('contentEditor.content.CONTENT_ERROR_HY.050', undefined, contentEditorTextHy),
+  retirement_reason_required: uiText('contentEditor.content.CONTENT_ERROR_HY.051', undefined, contentEditorTextHy),
+  review_submit_failed: uiText('contentEditor.content.CONTENT_ERROR_HY.052', undefined, contentEditorTextHy),
+  revision_payload_required: uiText('contentEditor.content.CONTENT_ERROR_HY.053', undefined, contentEditorTextHy),
+  server_not_configured: uiText('contentEditor.content.CONTENT_ERROR_HY.054', undefined, contentEditorTextHy),
+  authoring_review_unavailable: uiText('contentEditor.content.CONTENT_ERROR_HY.055', undefined, contentEditorTextHy),
+  sme_validation_managed_separately: uiText('contentEditor.content.CONTENT_ERROR_HY.056', undefined, contentEditorTextHy),
+  technical_qa_must_pass_before_approval: uiText('contentEditor.content.CONTENT_ERROR_HY.057', undefined, contentEditorTextHy),
+  technical_qa_must_pass_before_review: uiText('contentEditor.content.CONTENT_ERROR_HY.058', undefined, contentEditorTextHy),
+  template_code_required: uiText('contentEditor.content.CONTENT_ERROR_HY.059', undefined, contentEditorTextHy),
+  unauthorized: uiText('contentEditor.content.CONTENT_ERROR_HY.060', undefined, contentEditorTextHy),
+  variant_materialization_failed: uiText('contentEditor.content.CONTENT_ERROR_HY.061', undefined, contentEditorTextHy),
+  variant_preview_failed: uiText('contentEditor.content.CONTENT_ERROR_HY.062', undefined, contentEditorTextHy),
+  variant_seed_required: uiText('contentEditor.content.CONTENT_ERROR_HY.063', undefined, contentEditorTextHy),
+  version_increment_failed: uiText('contentEditor.content.CONTENT_ERROR_HY.064', undefined, contentEditorTextHy),
+  version_snapshot_failed: uiText('contentEditor.content.CONTENT_ERROR_HY.065', undefined, contentEditorTextHy),
 };
 
 // These are fixed validation messages created locally by this editor and its
 // imported answer/stimulus editors, not arbitrary provider-supplied Armenian.
 const LOCAL_CONTENT_ERROR_HY = new Set([
-  "Մուտքագրեք ճիշտ թվային արժեքը։",
-  "Թույլատրելի շեղումը պետք է լինի 0 կամ ավելի մեծ։",
-  "Նշեք հիմնական չափման միավորը։",
-  "Ընդունվող միավորների ցանկը պետք է ներառի հիմնական միավորը։",
-  "Խթանիչ տվյալների JSON-ը վավեր չէ։ Ուղղեք այն «Ընդլայնված» բաժնում։",
-  "Սխալ պատկերացումների կապակցումները պահպանվեցին։",
-  "Հարցի տեքստը պարտադիր է։",
-  "Հարցերի ընտանիքը պարտադիր է։ Լրացրեք այն մետատվյալների «Ընդլայնված» բաժնում։",
-  "Հարց ընտրված չէ։",
-  "Ստուգեք դաշտերի կոդերը, պիտակները, նիշերի սահմանները և ընդունվող պատասխանները։ Կարճ պատասխանի համար անհրաժեշտ է մեկ դաշտ։",
-  "Ստուգեք կոդերը, տեքստերը և ճիշտ պատասխանները։ Յուրաքանչյուր ցանկում անհրաժեշտ է 2–12 մաս։ Հերթականությունը պետք է ներառի բոլոր հատվածները՝ առանց կրկնության։",
-  "Ստուգեք պիտակը, լեզվի կոդը, նիշերի սահմանը և ճիշտ թվային արժեքը։ Օգտագործեք ամբողջ թիվ, տասնորդական թիվ կամ կոտորակ՝ ոչ զրոյական հայտարարով։",
-  "Ընդհանուր նյութը հասանելի չէ։",
-  "Ձայնագրությունը հասանելի չէ այս աշխատավայրում։",
-  "Պատկերը հասանելի չէ։",
-  "Հարցի պատկերումը դեռ չի աջակցվում այս դասընթացի աշխատավայրում։",
+  uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.066', undefined, contentEditorTextHy),
+  uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.067', undefined, contentEditorTextHy),
+  uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.068', undefined, contentEditorTextHy),
+  uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.069', undefined, contentEditorTextHy),
+  uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.070', undefined, contentEditorTextHy),
+  uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.071', undefined, contentEditorTextHy),
+  uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.072', undefined, contentEditorTextHy),
+  uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.073', undefined, contentEditorTextHy),
+  uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.074', undefined, contentEditorTextHy),
+  uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.075', undefined, contentEditorTextHy),
+  uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.076', undefined, contentEditorTextHy),
+  uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.077', undefined, contentEditorTextHy),
+  uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.078', undefined, contentEditorTextHy),
+  uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.079', undefined, contentEditorTextHy),
+  uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.080', undefined, contentEditorTextHy),
+  uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.081', undefined, contentEditorTextHy),
 ]);
 const localWorkflowErrors = new WeakSet();
 function contentErrorHy(...values) {
@@ -223,7 +226,7 @@ async function invoke(name, body = {}) {
         ? payload.errors.map(qaMessageHy).filter(Boolean).join(" ")
         : "";
       const workflowError = new Error(
-        `Հարցերի ընտանիքը փոխվել է վերջին QA-ից հետո։ Կրկին գործարկեք QA-ն, ուսումնասիրեք ընթացիկ խնդիրները և միայն դրանից հետո հաստատեք հարցը։${problems ? ` ${problems}` : ""}`,
+        `${uiText('contentEditor.content.workflowError.082', undefined, contentEditorTextHy)}${problems ? ` ${problems}` : ""}`,
       );
       workflowError.requiresQaRerun = true;
       localWorkflowErrors.add(workflowError);
@@ -239,8 +242,8 @@ function renderStats(stats) {
   const host = $("stats");
   if (!host) return;
   const cards = [
-    ["Հարցեր", stats.totalItems], ["Հրապարակված", stats.published], ["Ստուգման հերթ", stats.reviewQueue],
-    ["Հաստատված", stats.approved], ["QA խնդիր", stats.qaFailed], ["Արխիվացված", stats.retired],
+    [uiText('contentEditor.content.cards.083', undefined, contentEditorTextHy), stats.totalItems], [uiText('contentEditor.content.lifecycleLabel.018', undefined, contentEditorTextHy), stats.published], [uiText('contentEditor.content.cards.084', undefined, contentEditorTextHy), stats.reviewQueue],
+    [uiText('contentEditor.content.reviewDecisionLabel.020', undefined, contentEditorTextHy), stats.approved], [uiText('contentEditor.content.cards.085', undefined, contentEditorTextHy), stats.qaFailed], [uiText('contentEditor.content.lifecycleLabel.019', undefined, contentEditorTextHy), stats.retired],
   ];
   host.innerHTML = cards.map(([label, value]) => `<article class="card quality-stat"><span class="stat-label">${esc(label)}</span><strong>${esc(value)}</strong></article>`).join("");
 }
@@ -250,7 +253,7 @@ function populateSkillFilter(items) {
   if (!select) return;
   const current = select.value;
   const skills = [...new Map(items.map((i) => [i.skill.code, i.skill])).values()].filter((s) => s.code);
-  select.innerHTML = `<option value="">Բոլոր հմտությունները</option>${skills.map((s) => `<option value="${esc(s.code)}">${esc(s.code)}</option>`).join("")}`;
+  select.innerHTML = `<option value="">${escapeCopy(uiText('contentEditor.content.populateSkillFilter.086', undefined, contentEditorTextHy))}</option>${skills.map((s) => `<option value="${esc(s.code)}">${esc(s.code)}</option>`).join("")}`;
   if (skills.some((s) => s.code === current)) select.value = current;
 }
 
@@ -275,12 +278,12 @@ function renderRows() {
   const body = $("itemRows");
   if (!body) return;
   const items = filteredItems();
-  if ($("resultCount")) $("resultCount").textContent = `${items.length} հարց`;
+  if ($("resultCount")) $("resultCount").textContent = uiText('contentEditor.content.renderRows.087', {length: String(items.length)}, contentEditorTextHy);
   body.innerHTML = items.map((item) => {
-    const qa = !item.latestQa ? '<span class="qa-missing">QA չկա</span>' : item.latestQa.passed ? '<span class="qa-pass">QA անցած</span>' : '<span class="qa-fail">QA խնդիր</span>';
+    const qa = !item.latestQa ? `<span class="qa-missing">${escapeCopy(uiText('contentEditor.content.qa.088', undefined, contentEditorTextHy))}</span>` : item.latestQa.passed ? `<span class="qa-pass">${escapeCopy(uiText('contentEditor.content.qa.089', undefined, contentEditorTextHy))}</span>` : `<span class="qa-fail">${escapeCopy(uiText('contentEditor.content.cards.085', undefined, contentEditorTextHy))}</span>`;
     if (contentMode === "bank") {
-      const context = [item.curriculum?.grade?.labelHy || (item.curriculum?.grade?.number ? `${item.curriculum.grade.number}-րդ դասարան` : ""), item.curriculum?.subject?.nameHy || item.curriculum?.subject?.nameEn || "", item.curriculum?.unit?.titleHy || item.curriculum?.unit?.code || ""].filter(Boolean).join(" · ") || "Չկապակցված";
-      const review = ({ unreviewed:"Չստուգված", needs_review:"Ստուգման է սպասում", in_review:"Ստուգման փուլում", changes_requested:"Փոփոխություն է պահանջվում", approved:"Հաստատված" })[item.reviewStatus] || item.reviewStatus;
+      const context = [item.curriculum?.grade?.labelHy || (item.curriculum?.grade?.number ? uiText('contentEditor.content.context.090', {number: String(item.curriculum.grade.number)}, contentEditorTextHy) : ""), item.curriculum?.subject?.nameHy || item.curriculum?.subject?.nameEn || "", item.curriculum?.unit?.titleHy || item.curriculum?.unit?.code || ""].filter(Boolean).join(" · ") || uiText('contentEditor.content.context.091', undefined, contentEditorTextHy);
+      const review = ({ unreviewed:uiText('contentEditor.content.review.092', undefined, contentEditorTextHy), needs_review:uiText('contentEditor.content.review.093', undefined, contentEditorTextHy), in_review:uiText('contentEditor.content.review.094', undefined, contentEditorTextHy), changes_requested:uiText('contentEditor.content.reviewDecisionLabel.022', undefined, contentEditorTextHy), approved:uiText('contentEditor.content.reviewDecisionLabel.020', undefined, contentEditorTextHy) })[item.reviewStatus] || item.reviewStatus;
       return `<tr data-id="${item.id}" class="${item.retiredAt ? "retired-row" : ""}">
         <td><strong>${esc(item.code)}</strong><div class="subtle tiny">${esc(itemTypeLabel(item.type))}</div></td>
         <td>${esc(context)}</td>
@@ -298,7 +301,7 @@ function renderRows() {
       <td><span class="review-chip">${esc(item.reviewStatus)}</span></td>
       <td>${qa}</td>
       <td>v${esc(item.versionNo)}</td>
-      <td><span class="life-chip">${item.retiredAt ? "Արխիվացված" : esc(lifecycleLabel(item.lifecycleStatus))}</span></td>
+      <td><span class="life-chip">${item.retiredAt ? uiText('contentEditor.content.lifecycleLabel.019', undefined, contentEditorTextHy) : esc(lifecycleLabel(item.lifecycleStatus))}</span></td>
     </tr>`;
   }).join("");
   body.querySelectorAll("tr[data-id]").forEach((row) => {
@@ -318,12 +321,12 @@ function renderRows() {
 }
 function renderLoadingDetail() {
   disposePreviewStimulus?.();disposePreviewStimulus=null;
-  if ($("detailPanel")) $("detailPanel").innerHTML = `<h2>Բեռնվում է…</h2><p class="subtle">Հարցի աշխատանքային էջը բեռնվում է։</p>`;
+  if ($("detailPanel")) $("detailPanel").innerHTML = `<h2>${escapeCopy(uiText('contentEditor.content.renderLoadingDetail.095', undefined, contentEditorTextHy))}</h2><p class="subtle">${escapeCopy(uiText('contentEditor.content.renderLoadingDetail.096', undefined, contentEditorTextHy))}</p>`;
 }
 
 async function selectItem(id) {
   if (id !== selectedId && editorDirty) {
-    const discard = confirm("Այս հարցում կան չպահպանված փոփոխություններ։ Չեղարկե՞լ դրանք և բացել մեկ այլ հարց։");
+    const discard = confirm(uiText('contentEditor.content.discard.097', undefined, contentEditorTextHy));
     if (!discard) {
       renderRows();
       return;
@@ -349,7 +352,7 @@ async function selectItem(id) {
     }
   } catch (err) {
     if (token !== detailLoadToken) return;
-    $("detailPanel").innerHTML = `<h2>Չհաջողվեց բեռնել</h2><p class="message bad">${esc(contentErrorMessage(err))}</p>`;
+    $("detailPanel").innerHTML = `<h2>${escapeCopy(uiText('contentEditor.content.selectItem.098', undefined, contentEditorTextHy))}</h2><p class="message bad">${esc(contentErrorMessage(err))}</p>`;
   } finally {
     if (token === detailLoadToken) updateReviewNavigation();
   }
@@ -357,10 +360,10 @@ async function selectItem(id) {
 
 function optionRowsHtml(options, disabled) {
   return (options ?? []).map((o) => `<div class="option-editor-row" data-option-row>
-    <label class="option-key-field">Կոդ<input class="option-key" value="${esc(o.key)}" ${disabled ? "disabled" : ""} /></label>
-    <label>Տարբերակի տեքստ<textarea class="option-hy" rows="2" ${disabled ? "disabled" : ""}>${esc(o.contentHy ?? "")}</textarea></label>
-    <label>Անգլերեն<input class="option-en" value="${esc(o.contentEn ?? "")}" ${disabled ? "disabled" : ""} /></label>
-    <button type="button" class="ghost remove-option-btn" ${disabled ? "disabled" : ""}>Հեռացնել</button>
+    <label class="option-key-field">${escapeCopy(uiText('contentEditor.content.optionRowsHtml.099', undefined, contentEditorTextHy))}<input class="option-key" value="${esc(o.key)}" ${disabled ? "disabled" : ""} /></label>
+    <label>${escapeCopy(uiText('contentEditor.content.optionRowsHtml.100', undefined, contentEditorTextHy))}<textarea class="option-hy" rows="2" ${disabled ? "disabled" : ""}>${esc(o.contentHy ?? "")}</textarea></label>
+    <label>${escapeCopy(uiText('contentEditor.content.optionRowsHtml.101', undefined, contentEditorTextHy))}<input class="option-en" value="${esc(o.contentEn ?? "")}" ${disabled ? "disabled" : ""} /></label>
+    <button type="button" class="ghost remove-option-btn" ${disabled ? "disabled" : ""}>${escapeCopy(uiText('contentEditor.content.optionRowsHtml.102', undefined, contentEditorTextHy))}</button>
   </div>`).join("");
 }
 
@@ -371,13 +374,13 @@ function misconceptionRowsHtml(detail, disabled) {
     const choices = available.some((x) => x.code === m.code)
       ? available
       : m.code
-        ? [{ code: m.code, title_hy: m.titleHy || "Ընթացիկ կապակցում", existingOnly: true }, ...available]
+        ? [{ code: m.code, title_hy: m.titleHy || uiText('contentEditor.content.choices.103', undefined, contentEditorTextHy), existingOnly: true }, ...available]
         : available;
     return `<div class="misconception-editor-row" data-misconception-row>
-    <label>Կոդ<select class="misconception-code" ${disabled ? "disabled" : ""}>${choices.map((x) => `<option value="${esc(x.code)}" ${x.code === m.code ? "selected" : ""}>${esc(x.code)} — ${esc(x.title_hy)}${x.existingOnly ? " · ընթացիկ" : ""}</option>`).join("")}</select></label>
-    <label>Պատասխանի կոդ<input class="misconception-response" value="${esc(m.responseKey ?? "*")}" ${disabled ? "disabled" : ""} /></label>
-    <label class="wide">Նշում<input class="misconception-note" value="${esc(m.mappingNote ?? "")}" ${disabled ? "disabled" : ""} /></label>
-    <button type="button" class="ghost remove-misconception-btn" ${disabled ? "disabled" : ""}>Հեռացնել</button>
+    <label>${escapeCopy(uiText('contentEditor.content.optionRowsHtml.099', undefined, contentEditorTextHy))}<select class="misconception-code" ${disabled ? "disabled" : ""}>${choices.map((x) => `<option value="${esc(x.code)}" ${x.code === m.code ? "selected" : ""}>${esc(x.code)} — ${esc(x.title_hy)}${x.existingOnly ? uiText('contentEditor.content.misconceptionRowsHtml.104', undefined, contentEditorTextHy) : ""}</option>`).join("")}</select></label>
+    <label>${escapeCopy(uiText('contentEditor.content.misconceptionRowsHtml.105', undefined, contentEditorTextHy))}<input class="misconception-response" value="${esc(m.responseKey ?? "*")}" ${disabled ? "disabled" : ""} /></label>
+    <label class="wide">${escapeCopy(uiText('contentEditor.content.misconceptionRowsHtml.106', undefined, contentEditorTextHy))}<input class="misconception-note" value="${esc(m.mappingNote ?? "")}" ${disabled ? "disabled" : ""} /></label>
+    <button type="button" class="ghost remove-misconception-btn" ${disabled ? "disabled" : ""}>${escapeCopy(uiText('contentEditor.content.optionRowsHtml.102', undefined, contentEditorTextHy))}</button>
   </div>`;
   }).join("");
 }
@@ -389,16 +392,16 @@ function answerEditorHtml(detail, disabled) {
   if (item.type === 'typed_fields') return typedEditorMarkup(detail,disabled);
   if (item.type === 'exact_number') return exactNumberEditorMarkup(detail,disabled);
   if (item.type === "single_choice") {
-    return `<div class="answer-grid"><label>Ճիշտ տարբերակ<select id="answerSingleChoice" ${disabled ? "disabled" : ""}></select></label></div>`;
+    return `<div class="answer-grid"><label>${escapeCopy(uiText('contentEditor.content.answerEditorHtml.107', undefined, contentEditorTextHy))}<select id="answerSingleChoice" ${disabled ? "disabled" : ""}></select></label></div>`;
   }
   if (item.type === "true_false") {
-    return `<div class="answer-grid"><label>Ճիշտ պատասխան<select id="answerTrueFalse" ${disabled ? "disabled" : ""}><option value="true" ${key.answer === true ? "selected" : ""}>Ճիշտ է</option><option value="false" ${key.answer === false ? "selected" : ""}>Սխալ է</option></select></label></div>`;
+    return `<div class="answer-grid"><label>${escapeCopy(uiText('contentEditor.content.answerEditorHtml.108', undefined, contentEditorTextHy))}<select id="answerTrueFalse" ${disabled ? "disabled" : ""}><option value="true" ${key.answer === true ? "selected" : ""}>${escapeCopy(uiText('contentEditor.content.answerEditorHtml.109', undefined, contentEditorTextHy))}</option><option value="false" ${key.answer === false ? "selected" : ""}>${escapeCopy(uiText('contentEditor.content.answerEditorHtml.110', undefined, contentEditorTextHy))}</option></select></label></div>`;
   }
   const quantity = item.type === "quantity";
   return `<div class="answer-grid">
-    <label>Ճիշտ արժեք<input id="answerNumeric" type="number" step="any" value="${esc(key.answer ?? "")}" ${disabled ? "disabled" : ""} /></label>
-    <label>Թույլատրելի շեղում<input id="answerTolerance" type="number" min="0" step="any" value="${esc(key.tolerance ?? 0)}" ${disabled ? "disabled" : ""} /></label>
-    ${quantity ? `<label>Հիմնական միավոր<input id="answerCanonicalUnit" value="${esc(key.canonicalUnit ?? "")}" ${disabled ? "disabled" : ""} /></label><label>Ընդունվող միավորներ<input id="answerAcceptedUnits" value="${esc((key.acceptedUnits ?? []).join(", "))}" placeholder="m, cm, mm" ${disabled ? "disabled" : ""} /></label>` : ""}
+    <label>${escapeCopy(uiText('contentEditor.content.answerEditorHtml.111', undefined, contentEditorTextHy))}<input id="answerNumeric" type="number" step="any" value="${esc(key.answer ?? "")}" ${disabled ? "disabled" : ""} /></label>
+    <label>${escapeCopy(uiText('contentEditor.content.answerEditorHtml.112', undefined, contentEditorTextHy))}<input id="answerTolerance" type="number" min="0" step="any" value="${esc(key.tolerance ?? 0)}" ${disabled ? "disabled" : ""} /></label>
+    ${quantity ? `<label>${escapeCopy(uiText('contentEditor.content.answerEditorHtml.113', undefined, contentEditorTextHy))}<input id="answerCanonicalUnit" value="${esc(key.canonicalUnit ?? "")}" ${disabled ? "disabled" : ""} /></label><label>${escapeCopy(uiText('contentEditor.content.answerEditorHtml.114', undefined, contentEditorTextHy))}<input id="answerAcceptedUnits" value="${esc((key.acceptedUnits ?? []).join(", "))}" placeholder="m, cm, mm" ${disabled ? "disabled" : ""} /></label>` : ""}
 
   </div>`;
 }
@@ -408,9 +411,9 @@ function learnerPreviewHtml(detail) {
   const options = item.type === "single_choice"
     ? (detail.options ?? []).map((option) => `<div class="learner-preview-option"><strong>${esc(option.key)}.</strong> ${esc(option.contentHy || "")}</div>`).join("")
     : item.type === "true_false"
-      ? '<div class="learner-preview-option">Ճիշտ</div><div class="learner-preview-option">Սխալ</div>'
-      : ['matching','ordering'].includes(item.type) ? arrangementMarkup(item.type,item.config.responseDefinition,null,true) : item.type === 'typed_fields' ? typedFieldsMarkup(item.config.responseDefinition,null,true) : item.type === 'exact_number' ? exactNumberMarkup(item.config.responseDefinition,null,true) : '<div class="learner-preview-option subtle">Սովորողը այստեղ մուտքագրում է իր պատասխանը։</div>';
-  return `<section class="detail-section learner-preview" data-item-tab="preview"><h3>Սովորողի տեսքը</h3><p class="learner-preview-prompt">${esc(item.promptHy || "Հարցի տեքստ չկա")}</p><div id="learnerPreviewStimulus"></div><div class="learner-preview-options">${options}</div></section>`;
+      ? `<div class="learner-preview-option">${escapeCopy(uiText('contentEditor.content.options.115', undefined, contentEditorTextHy))}</div><div class="learner-preview-option">${escapeCopy(uiText('contentEditor.content.options.116', undefined, contentEditorTextHy))}</div>`
+      : ['matching','ordering'].includes(item.type) ? arrangementMarkup(item.type,item.config.responseDefinition,null,true) : item.type === 'typed_fields' ? typedFieldsMarkup(item.config.responseDefinition,null,true) : item.type === 'exact_number' ? exactNumberMarkup(item.config.responseDefinition,null,true) : `<div class="learner-preview-option subtle">${escapeCopy(uiText('contentEditor.content.options.117', undefined, contentEditorTextHy))}</div>`;
+  return `<section class="detail-section learner-preview" data-item-tab="preview"><h3>${escapeCopy(uiText('contentEditor.content.learnerPreviewHtml.118', undefined, contentEditorTextHy))}</h3><p class="learner-preview-prompt">${esc(item.promptHy || uiText('contentEditor.content.learnerPreviewHtml.119', undefined, contentEditorTextHy))}</p><div id="learnerPreviewStimulus"></div><div class="learner-preview-options">${options}</div></section>`;
 }
 
 function authoringReviewHtml(detail) {
@@ -420,14 +423,14 @@ function authoringReviewHtml(detail) {
   const inherited = draft.version !== detail.item.versionNo;
   const paragraphs = text => String(text || "").split(/\n\n+/).map(p => `<p style="white-space:pre-wrap">${esc(p)}</p>`).join("");
   return `<section class="detail-section authoring-review-context" data-item-tab="preview">
-    <h3>Նախագծային նյութեր՝ ստուգողի համար</h3>
-    <p class="subtle">Լեզու՝ <strong>${esc(draft.locale)}</strong> · սկզբնական նախագիծ՝ v${esc(draft.version)}։ Այս բաժինը սովորողներին չի ցուցադրվում։</p>
-    ${inherited ? '<p class="editor-warning">Ստորև սկզբնական նախագծի նշումներն են։ Հարցի խմբագրումից հետո համեմատեք դրանք ընթացիկ տեքստի և ճիշտ պատասխանի հետ։</p>' : ''}
-    ${source ? `${draft.sourceRegistered ? '<p class="subtle">Գրանցված աղբյուրը կապակցված է։ Ստորև պահպանված է սկզբնական նախագծային նյութը։</p>' : `<div class="editor-warning"><strong>${source.kind === 'listening' ? 'Լսելու առաջադրանք․ ձայնագրության ստուգումն ու գրանցումը դեռ ավարտված չեն։' : 'Ընթերցանության նյութ․ աղբյուրի ստուգումն ու գրանցումը դեռ ավարտված չեն։'}</strong><p>Ստուգեք հարցը ստորև ներկայացված նյութի հետ։ Հաստատումը հնարավոր կլինի համապատասխան աղբյուրը գրանցելուց և հարցին կապակցելուց հետո։</p></div>`}<h4>${source.format === 'summary' ? 'Տպագիր սցենարի ամփոփում' : source.kind === 'listening' ? 'Սցենարի նախագիծ' : 'Տեքստի նախագիծ'} · ${esc(source.title)}</h4>${paragraphs(source.text)}` : ''}
-    ${draft.hint ? `<h4>Հուշման նախագիծ</h4>${paragraphs(draft.hint)}` : ''}
-    ${draft.feedback ? `<h4>Պատասխանի հիմնավորում</h4>${paragraphs(draft.feedback)}` : ''}
-    ${draft.optionFeedback?.length ? `<h4>Տարբերակների բացատրություններ</h4><ul>${draft.optionFeedback.map(o => `<li><strong>${esc(o.key)}</strong> — ${esc(o.text)}</li>`).join('')}</ul>` : ''}
-    ${draft.fieldFeedback?.length ? `<h4>Դաշտերի բացատրություններ</h4><ul>${draft.fieldFeedback.map(f => `<li><strong>${esc(f.id)}</strong> — ${esc(f.text)}</li>`).join('')}</ul>` : ''}
+    <h3>${escapeCopy(uiText('contentEditor.content.authoringReviewHtml.120', undefined, contentEditorTextHy))}</h3>
+    <p class="subtle">${escapeCopy(uiText('contentEditor.content.authoringReviewHtml.121', undefined, contentEditorTextHy))} <strong>${esc(draft.locale)}</strong> ${escapeCopy(uiText('contentEditor.content.authoringReviewHtml.122', undefined, contentEditorTextHy))}${esc(draft.version)}${escapeCopy(uiText('contentEditor.content.authoringReviewHtml.123', undefined, contentEditorTextHy))}</p>
+    ${inherited ? `<p class="editor-warning">${escapeCopy(uiText('contentEditor.content.authoringReviewHtml.124', undefined, contentEditorTextHy))}</p>` : ''}
+    ${source ? `${draft.sourceRegistered ? `<p class="subtle">${escapeCopy(uiText('contentEditor.content.authoringReviewHtml.125', undefined, contentEditorTextHy))}</p>` : `<div class="editor-warning"><strong>${source.kind === 'listening' ? uiText('contentEditor.content.authoringReviewHtml.126', undefined, contentEditorTextHy) : uiText('contentEditor.content.authoringReviewHtml.127', undefined, contentEditorTextHy)}</strong><p>${escapeCopy(uiText('contentEditor.content.authoringReviewHtml.128', undefined, contentEditorTextHy))}</p></div>`}<h4>${source.format === 'summary' ? uiText('contentEditor.content.authoringReviewHtml.129', undefined, contentEditorTextHy) : source.kind === 'listening' ? uiText('contentEditor.content.authoringReviewHtml.130', undefined, contentEditorTextHy) : uiText('contentEditor.content.authoringReviewHtml.131', undefined, contentEditorTextHy)} · ${esc(source.title)}</h4>${paragraphs(source.text)}` : ''}
+    ${draft.hint ? `<h4>${escapeCopy(uiText('contentEditor.content.authoringReviewHtml.132', undefined, contentEditorTextHy))}</h4>${paragraphs(draft.hint)}` : ''}
+    ${draft.feedback ? `<h4>${escapeCopy(uiText('contentEditor.content.authoringReviewHtml.133', undefined, contentEditorTextHy))}</h4>${paragraphs(draft.feedback)}` : ''}
+    ${draft.optionFeedback?.length ? `<h4>${escapeCopy(uiText('contentEditor.content.authoringReviewHtml.134', undefined, contentEditorTextHy))}</h4><ul>${draft.optionFeedback.map(o => `<li><strong>${esc(o.key)}</strong> — ${esc(o.text)}</li>`).join('')}</ul>` : ''}
+    ${draft.fieldFeedback?.length ? `<h4>${escapeCopy(uiText('contentEditor.content.authoringReviewHtml.135', undefined, contentEditorTextHy))}</h4><ul>${draft.fieldFeedback.map(f => `<li><strong>${esc(f.id)}</strong> — ${esc(f.text)}</li>`).join('')}</ul>` : ''}
     <p class="subtle">${esc(draft.sourceReference || '')}</p>
   </section>`;
 }
@@ -455,50 +458,50 @@ function wireItemTabs() {
 window.addEventListener("haiedu:content-tab-refresh", () => activateItemTab(itemTab));
 
 const QA_MESSAGE_HY = {
-  missing_item_code: "Հարցի կոդը բացակայում է։",
-  empty_prompt: "Հարցի տեքստը բացակայում է։",
-  authoring_source_registration_pending: "Նախագծային աղբյուրը դեռ գրանցված և հարցին կապակցված չէ։ Նախադիտման բաժնում կարող եք ստուգել տեքստը կամ սցենարը։",
-  invalid_difficulty: "Դժվարության արժեքը պետք է լինի 1-ից 5 միջակայքում։",
-  difficulty_band_mismatch: "Դժվարության մակարդակը չի համապատասխանում թվային դժվարությանը։",
-  missing_answer_key: "Ճիշտ պատասխանը նշված չէ։",
-  insufficient_options: "Ընտրովի հարցը պետք է ունենա առնվազն երկու պատասխանային տարբերակ։",
-  answer_not_in_options: "Նշված ճիշտ պատասխանը չկա պատասխանային տարբերակների մեջ։",
-  true_false_answer_not_boolean: "Ճիշտ/սխալ հարցի պատասխանը պետք է լինի «ճիշտ է» կամ «սխալ է»։",
-  numeric_answer_not_number: "Թվային հարցի ճիշտ պատասխանը թվային արժեք չէ։",
-  numeric_tolerance_missing: "Թվային հարցի թույլատրելի շեղումը նշված չէ կամ վավեր չէ։",
-  quantity_unit_metadata_missing: "Չափման հարցի համար չափման միավորների տվյալները ամբողջական չեն։",
-  canonical_unit_not_in_accepted_units: "Հիմնական չափման միավորը ներառված չէ ընդունվող միավորների ցանկում։",
-  unsupported_item_type: "Այս հարցի տեսակը տեխնիկական QA-ն դեռ չի սպասարկում։",
-  arrangement_contract_invalid: "Համապատասխանեցման կամ հերթականության տվյալները վավեր չեն։ Ստուգեք կոդերը, տարբերակները և ճիշտ պատասխանները։",
-  typed_fields_contract_invalid: "Պատասխանի դաշտերը կամ ընդունվող տարբերակները վավեր չեն։ Ստուգեք կայուն կոդերը, պիտակները և գնահատման կանոնները։",
-  exact_number_contract_invalid: "Թվային պատասխանի տվյալները վավեր չեն։ Ստուգեք պիտակը, լեզվի կոդը, նիշերի սահմանը և ճիշտ թվային արժեքը։",
-  source_reference_missing: "Հարցի աղբյուրի հղումը կամ նշումը բացակայում է։",
-  item_family_unspecified: "Հարցերի ընտանիքը նշված չէ։",
-  misconception_mapping_missing: "Հարցի համար սխալ պատկերացման կապակցում նշված չէ։",
-  misconception_mapping_incomplete: "Սխալ պատկերացումների կապակցումները ամբողջական չեն։",
-  duplicate_prompt_in_skill: "Նույն հմտության մեջ հայտնաբերվել է նույն կամ կրկնվող հարցի ձևակերպում։",
-  generated_variant_seed_missing: "Գեներացված հարցի seed-ը բացակայում է։",
-  generated_variant_preview_failed: "Չհաջողվեց վերարտադրել գեներացված հարցի նախադիտումը։",
-  generated_variant_generator_qa_failed: "Գեներացված հարցի աղբյուրային ձևանմուշը չի անցել գեներատորի QA-ն։",
-  generated_prompt_not_reproducible: "Գեներացված հարցի ձևակերպումը չի վերարտադրվում նույն ձևանմուշից և seed-ից։",
-  generated_answer_not_reproducible: "Գեներացված հարցի ճիշտ պատասխանը չի վերարտադրվում նույն ձևանմուշից և seed-ից։",
-  generated_parameters_not_reproducible: "Գեներացված հարցի պարամետրերը չեն վերարտադրվում նույն ձևանմուշից և seed-ից։",
-  generated_fingerprint_not_reproducible: "Գեներացված հարցի բովանդակային մատնահետքը չի համընկնում վերարտադրված տարբերակին։",
-  answer_position_distribution_imbalanced: "Այս հարցի ընտանիքում ճիշտ պատասխանների դիրքերը անհամաչափ են բաշխված։ Վերանայեք տարբերակների հերթականությունը։",
-  answer_position_distribution_check_failed: "Չհաջողվեց ստուգել ճիշտ պատասխանների դիրքերի բաշխումը։ Կրկին գործարկեք QA-ն։",
-  shuffle_disabled_without_option_order_rationale: "Տարբերակների խառնումն անջատված է, սակայն հաստատուն հերթականության պատճառը նշված չէ։",
-  evidence_purpose_missing: "Հարցի ապացուցողական նպատակը նշված չէ։",
-  evidence_purpose_invalid: "Հարցի ապացուցողական նպատակը թույլատրելի չէ։",
-  family_evidence_blueprint_invalid: "Հարցերի ընտանիքի ապացուցողական սխեման վավեր չէ։",
-  family_evidence_blueprint_check_failed: "Չհաջողվեց ստուգել հարցերի ընտանիքի ապացուցողական սխեման։",
-  family_evidence_purpose_missing: "Ընտանիքի առնվազն մեկ հարց չունի ապացուցողական նպատակ։",
-  family_evidence_purpose_invalid: "Ընտանիքի առնվազն մեկ հարց ունի անթույլատրելի ապացուցողական նպատակ։",
-  family_evidence_blueprint_incomplete: "Ընտանիքում բացակայում է պարտադիր ապացուցողական նպատակներից առնվազն մեկը։",
-  family_evidence_purpose_duplicate: "Այս ընտանիքում յուրաքանչյուր պարտադիր ապացուցողական նպատակը պետք է օգտագործվի մեկ անգամ։",
+  missing_item_code: uiText('contentEditor.content.QA_MESSAGE_HY.136', undefined, contentEditorTextHy),
+  empty_prompt: uiText('contentEditor.content.QA_MESSAGE_HY.137', undefined, contentEditorTextHy),
+  authoring_source_registration_pending: uiText('contentEditor.content.QA_MESSAGE_HY.138', undefined, contentEditorTextHy),
+  invalid_difficulty: uiText('contentEditor.content.QA_MESSAGE_HY.139', undefined, contentEditorTextHy),
+  difficulty_band_mismatch: uiText('contentEditor.content.QA_MESSAGE_HY.140', undefined, contentEditorTextHy),
+  missing_answer_key: uiText('contentEditor.content.QA_MESSAGE_HY.141', undefined, contentEditorTextHy),
+  insufficient_options: uiText('contentEditor.content.QA_MESSAGE_HY.142', undefined, contentEditorTextHy),
+  answer_not_in_options: uiText('contentEditor.content.QA_MESSAGE_HY.143', undefined, contentEditorTextHy),
+  true_false_answer_not_boolean: uiText('contentEditor.content.QA_MESSAGE_HY.144', undefined, contentEditorTextHy),
+  numeric_answer_not_number: uiText('contentEditor.content.QA_MESSAGE_HY.145', undefined, contentEditorTextHy),
+  numeric_tolerance_missing: uiText('contentEditor.content.QA_MESSAGE_HY.146', undefined, contentEditorTextHy),
+  quantity_unit_metadata_missing: uiText('contentEditor.content.QA_MESSAGE_HY.147', undefined, contentEditorTextHy),
+  canonical_unit_not_in_accepted_units: uiText('contentEditor.content.QA_MESSAGE_HY.148', undefined, contentEditorTextHy),
+  unsupported_item_type: uiText('contentEditor.content.QA_MESSAGE_HY.149', undefined, contentEditorTextHy),
+  arrangement_contract_invalid: uiText('contentEditor.content.QA_MESSAGE_HY.150', undefined, contentEditorTextHy),
+  typed_fields_contract_invalid: uiText('contentEditor.content.QA_MESSAGE_HY.151', undefined, contentEditorTextHy),
+  exact_number_contract_invalid: uiText('contentEditor.content.QA_MESSAGE_HY.152', undefined, contentEditorTextHy),
+  source_reference_missing: uiText('contentEditor.content.QA_MESSAGE_HY.153', undefined, contentEditorTextHy),
+  item_family_unspecified: uiText('contentEditor.content.QA_MESSAGE_HY.154', undefined, contentEditorTextHy),
+  misconception_mapping_missing: uiText('contentEditor.content.QA_MESSAGE_HY.155', undefined, contentEditorTextHy),
+  misconception_mapping_incomplete: uiText('contentEditor.content.QA_MESSAGE_HY.156', undefined, contentEditorTextHy),
+  duplicate_prompt_in_skill: uiText('contentEditor.content.QA_MESSAGE_HY.157', undefined, contentEditorTextHy),
+  generated_variant_seed_missing: uiText('contentEditor.content.CONTENT_ERROR_HY.063', undefined, contentEditorTextHy),
+  generated_variant_preview_failed: uiText('contentEditor.content.QA_MESSAGE_HY.158', undefined, contentEditorTextHy),
+  generated_variant_generator_qa_failed: uiText('contentEditor.content.QA_MESSAGE_HY.159', undefined, contentEditorTextHy),
+  generated_prompt_not_reproducible: uiText('contentEditor.content.QA_MESSAGE_HY.160', undefined, contentEditorTextHy),
+  generated_answer_not_reproducible: uiText('contentEditor.content.QA_MESSAGE_HY.161', undefined, contentEditorTextHy),
+  generated_parameters_not_reproducible: uiText('contentEditor.content.QA_MESSAGE_HY.162', undefined, contentEditorTextHy),
+  generated_fingerprint_not_reproducible: uiText('contentEditor.content.QA_MESSAGE_HY.163', undefined, contentEditorTextHy),
+  answer_position_distribution_imbalanced: uiText('contentEditor.content.QA_MESSAGE_HY.164', undefined, contentEditorTextHy),
+  answer_position_distribution_check_failed: uiText('contentEditor.content.QA_MESSAGE_HY.165', undefined, contentEditorTextHy),
+  shuffle_disabled_without_option_order_rationale: uiText('contentEditor.content.QA_MESSAGE_HY.166', undefined, contentEditorTextHy),
+  evidence_purpose_missing: uiText('contentEditor.content.QA_MESSAGE_HY.167', undefined, contentEditorTextHy),
+  evidence_purpose_invalid: uiText('contentEditor.content.QA_MESSAGE_HY.168', undefined, contentEditorTextHy),
+  family_evidence_blueprint_invalid: uiText('contentEditor.content.QA_MESSAGE_HY.169', undefined, contentEditorTextHy),
+  family_evidence_blueprint_check_failed: uiText('contentEditor.content.QA_MESSAGE_HY.170', undefined, contentEditorTextHy),
+  family_evidence_purpose_missing: uiText('contentEditor.content.QA_MESSAGE_HY.171', undefined, contentEditorTextHy),
+  family_evidence_purpose_invalid: uiText('contentEditor.content.QA_MESSAGE_HY.172', undefined, contentEditorTextHy),
+  family_evidence_blueprint_incomplete: uiText('contentEditor.content.QA_MESSAGE_HY.173', undefined, contentEditorTextHy),
+  family_evidence_purpose_duplicate: uiText('contentEditor.content.QA_MESSAGE_HY.174', undefined, contentEditorTextHy),
 }
 
 function qaMessageHy(code) {
-  return QA_MESSAGE_HY[code] || `Տեխնիկական QA հաղորդագրություն՝ ${code}`;
+  return QA_MESSAGE_HY[code] || uiText('contentEditor.content.qaMessageHy.175', {code: String(code)}, contentEditorTextHy);
 }
 
 function renderDetail() {
@@ -517,126 +520,126 @@ function renderDetail() {
   const contentReviewApproved = item.reviewStatus === "approved";
   const smeReviewPending = item.validationState === "provisional_no_sme_review";
   const reviewStatusLabel = ({
-    unreviewed: "Չստուգված",
-    needs_review: "Ստուգման է սպասում",
-    in_review: "Ստուգման փուլում",
-    changes_requested: "Փոփոխություն է պահանջվում",
-    approved: "Հաստատված",
+    unreviewed: uiText('contentEditor.content.review.092', undefined, contentEditorTextHy),
+    needs_review: uiText('contentEditor.content.review.093', undefined, contentEditorTextHy),
+    in_review: uiText('contentEditor.content.review.094', undefined, contentEditorTextHy),
+    changes_requested: uiText('contentEditor.content.reviewDecisionLabel.022', undefined, contentEditorTextHy),
+    approved: uiText('contentEditor.content.reviewDecisionLabel.020', undefined, contentEditorTextHy),
   })[item.reviewStatus] || item.reviewStatus || "—";
 
-  const purposes = (detail.pools ?? []).map((p) => `${purposeLabel(p.purpose)}${p.protected ? " (պաշտպանված)" : ""}${p.enabled ? "" : " · փուլային"}`).join(" · ") || purposeLabel(detail.item.config?.sprint11dBucket) || "—";
+  const purposes = (detail.pools ?? []).map((p) => `${purposeLabel(p.purpose)}${p.protected ? uiText('contentEditor.content.purposes.176', undefined, contentEditorTextHy) : ""}${p.enabled ? "" : uiText('contentEditor.content.purposes.177', undefined, contentEditorTextHy)}`).join(" · ") || purposeLabel(detail.item.config?.sprint11dBucket) || "—";
   const generatedWarning = detail.editing?.reason === "generated_variant_requires_template_edit"
-    ? `<div class="editor-warning"><strong>Գեներացված տարբերակ։</strong> Այս հարցը վերարտադրվում է ձևանմուշից և seed-ից, ուստի հարցի և պատասխանի ուղղակի խմբագրումն արգելափակված է։ Փոխեք կամ վերագեներացրեք սկզբնական ձևանմուշը․ մետատվյալների և ստուգման գործողությունները հասանելի են։</div>`
-    : detail.item.retiredAt ? `<div class="editor-warning"><strong>Արխիվացված հարց։</strong> Խմբագրելուց առաջ վերականգնեք այն։</div>` : "";
+    ? `<div class="editor-warning"><strong>${escapeCopy(uiText('contentEditor.content.generatedWarning.178', undefined, contentEditorTextHy))}</strong> ${escapeCopy(uiText('contentEditor.content.generatedWarning.179', undefined, contentEditorTextHy))}</div>`
+    : detail.item.retiredAt ? `<div class="editor-warning"><strong>${escapeCopy(uiText('contentEditor.content.generatedWarning.180', undefined, contentEditorTextHy))}</strong> ${escapeCopy(uiText('contentEditor.content.generatedWarning.181', undefined, contentEditorTextHy))}</div>` : "";
 
   $("detailPanel").innerHTML = `
     <div class="detail-heading">
       <div><p class="eyebrow">${esc(item.skill?.code)}</p><h2>${esc(item.code)}</h2></div>
       <span class="review-chip">v${esc(item.versionNo)}</span>
     </div>
-    <div class="immutable-summary"><span><strong>Տեսակ՝</strong> ${esc(itemTypeLabel(item.type))}</span><span><strong>Հմտություն՝</strong> ${esc(item.skill?.code)}</span><span><strong>Նպատակ՝</strong> ${esc(purposes)}</span></div>
+    <div class="immutable-summary"><span><strong>${escapeCopy(uiText('contentEditor.content.renderDetail.182', undefined, contentEditorTextHy))}</strong> ${esc(itemTypeLabel(item.type))}</span><span><strong>${escapeCopy(uiText('contentEditor.content.renderDetail.183', undefined, contentEditorTextHy))}</strong> ${esc(item.skill?.code)}</span><span><strong>${escapeCopy(uiText('contentEditor.content.renderDetail.184', undefined, contentEditorTextHy))}</strong> ${esc(purposes)}</span></div>
     <section id="actionStatusPanel" class="action-status-panel" aria-labelledby="actionStatusTitle">
-      <div class="action-status-heading"><div><p class="eyebrow">ՀԱՐՑԻ ԸՆԹԱՑԻԿ ՎԻՃԱԿԸ</p><h3 id="actionStatusTitle" role="status" aria-live="polite"></h3><p id="actionStatusHint"></p></div><button id="actionStatusDetails" type="button" class="ghost hidden"></button></div>
-      <div id="unsavedChangesNotice" class="hidden">Չպահպանված փոփոխություններ կան։</div>
+      <div class="action-status-heading"><div><p class="eyebrow">${escapeCopy(uiText('contentEditor.content.renderDetail.185', undefined, contentEditorTextHy))}</p><h3 id="actionStatusTitle" role="status" aria-live="polite"></h3><p id="actionStatusHint"></p></div><button id="actionStatusDetails" type="button" class="ghost hidden"></button></div>
+      <div id="unsavedChangesNotice" class="hidden">${escapeCopy(uiText('contentEditor.content.renderDetail.186', undefined, contentEditorTextHy))}</div>
       <div class="action-status-steps">
-        <div id="saveStatusStep" class="action-status-step"><strong>1. Պահպանել</strong><p id="saveStatusReason"></p><button id="saveRevisionBtn" type="button" aria-describedby="saveStatusReason">Պահպանել նոր տարբերակը</button></div>
-        <div id="qaStatusStep" class="action-status-step"><strong>2. Տեխնիկական QA</strong><p id="qaStatusReason"></p><button id="runQaBtn" type="button" class="secondary" aria-describedby="qaStatusReason">Գործարկել QA</button></div>
-        <div id="reviewStatusStep" class="action-status-step"><strong>3. Բովանդակային ստուգում</strong><p id="reviewStatusReason"></p><button id="approveBtn" type="button" aria-describedby="reviewStatusReason">Հաստատել</button></div>
+        <div id="saveStatusStep" class="action-status-step"><strong>${escapeCopy(uiText('contentEditor.content.renderDetail.187', undefined, contentEditorTextHy))}</strong><p id="saveStatusReason"></p><button id="saveRevisionBtn" type="button" aria-describedby="saveStatusReason">${escapeCopy(uiText('contentEditor.content.renderDetail.188', undefined, contentEditorTextHy))}</button></div>
+        <div id="qaStatusStep" class="action-status-step"><strong>${escapeCopy(uiText('contentEditor.content.renderDetail.189', undefined, contentEditorTextHy))}</strong><p id="qaStatusReason"></p><button id="runQaBtn" type="button" class="secondary" aria-describedby="qaStatusReason">${escapeCopy(uiText('contentEditor.content.renderDetail.190', undefined, contentEditorTextHy))}</button></div>
+        <div id="reviewStatusStep" class="action-status-step"><strong>${escapeCopy(uiText('contentEditor.content.renderDetail.191', undefined, contentEditorTextHy))}</strong><p id="reviewStatusReason"></p><button id="approveBtn" type="button" aria-describedby="reviewStatusReason">${escapeCopy(uiText('contentEditor.content.renderDetail.192', undefined, contentEditorTextHy))}</button></div>
       </div>
       <p id="actionStatusGovernance" class="subtle tiny"></p>
       <p id="actionStatusFeedback" class="message" role="status" aria-live="polite"></p>
     </section>
     ${generatedWarning}
-    <nav class="item-tab-nav" aria-label="Հարցի աշխատանքային բաժիններ">
-      <button type="button" class="item-tab-button" data-item-tab-button="preview">Նախադիտում</button>
-      <button type="button" class="item-tab-button" data-item-tab-button="content">Բովանդակություն</button>
-      <button type="button" class="item-tab-button" data-item-tab-button="metadata">Մետատվյալներ</button>
-      <button type="button" class="item-tab-button" data-item-tab-button="review">QA և ստուգում</button>
-      <button type="button" class="item-tab-button" data-item-tab-button="history">Պատմություն</button>
+    <nav class="item-tab-nav" aria-label="${escapeCopy(uiText('contentEditor.content.renderDetail.193', undefined, contentEditorTextHy))}">
+      <button type="button" class="item-tab-button" data-item-tab-button="preview">${escapeCopy(uiText('contentEditor.content.renderDetail.194', undefined, contentEditorTextHy))}</button>
+      <button type="button" class="item-tab-button" data-item-tab-button="content">${escapeCopy(uiText('contentEditor.content.renderDetail.195', undefined, contentEditorTextHy))}</button>
+      <button type="button" class="item-tab-button" data-item-tab-button="metadata">${escapeCopy(uiText('contentEditor.content.renderDetail.196', undefined, contentEditorTextHy))}</button>
+      <button type="button" class="item-tab-button" data-item-tab-button="review">${escapeCopy(uiText('contentEditor.content.renderDetail.197', undefined, contentEditorTextHy))}</button>
+      <button type="button" class="item-tab-button" data-item-tab-button="history">${escapeCopy(uiText('contentEditor.content.renderDetail.198', undefined, contentEditorTextHy))}</button>
     </nav>
     ${learnerPreviewHtml(detail)}
     ${authoringReviewHtml(detail)}
 
     <section class="detail-section editor-section" data-item-tab="content">
-      <div class="section-heading"><div><h3>Հարցի բովանդակություն</h3><p class="subtle tiny">Հարցի կոդը, հմտությունը և հարցի տեսակը այստեղ չեն փոխվում։</p></div></div>
-      <label>Հարցի տեքստ<textarea id="editPromptHy" rows="4" ${disabled ? "disabled" : ""}>${esc(detail.item.promptHy ?? "")}</textarea></label>
-      <label>Անգլերեն հարց <span class="subtle tiny">ըստ ցանկության</span><textarea id="editPromptEn" rows="3" ${disabled ? "disabled" : ""}>${esc(detail.item.promptEn ?? "")}</textarea></label>
-      ${editable ? '<button type="button" id="chooseAudioBtn" class="secondary">Ընտրել ձայնագրություն</button><div id="audioCatalog" role="status"></div><button type="button" id="chooseTaskSetBtn" class="secondary">Ընտրել ընդհանուր նյութով առաջադրանքաշար</button><div id="taskSetCatalog" role="status"></div>' : ''}
+      <div class="section-heading"><div><h3>${escapeCopy(uiText('contentEditor.content.renderDetail.199', undefined, contentEditorTextHy))}</h3><p class="subtle tiny">${escapeCopy(uiText('contentEditor.content.renderDetail.200', undefined, contentEditorTextHy))}</p></div></div>
+      <label>${escapeCopy(uiText('contentEditor.content.renderDetail.201', undefined, contentEditorTextHy))}<textarea id="editPromptHy" rows="4" ${disabled ? "disabled" : ""}>${esc(detail.item.promptHy ?? "")}</textarea></label>
+      <label>${escapeCopy(uiText('contentEditor.content.renderDetail.202', undefined, contentEditorTextHy))} <span class="subtle tiny">${escapeCopy(uiText('contentEditor.content.renderDetail.203', undefined, contentEditorTextHy))}</span><textarea id="editPromptEn" rows="3" ${disabled ? "disabled" : ""}>${esc(detail.item.promptEn ?? "")}</textarea></label>
+      ${editable ? `<button type="button" id="chooseAudioBtn" class="secondary">${escapeCopy(uiText('contentEditor.content.renderDetail.204', undefined, contentEditorTextHy))}</button><div id="audioCatalog" role="status"></div><button type="button" id="chooseTaskSetBtn" class="secondary">${escapeCopy(uiText('contentEditor.content.renderDetail.205', undefined, contentEditorTextHy))}</button><div id="taskSetCatalog" role="status"></div>` : ''}
     </section>
 
-    ${item.type === "single_choice" ? `<section class="detail-section editor-section" data-item-tab="content"><div class="section-heading"><div><h3>Պատասխանի տարբերակներ</h3><p class="subtle tiny">Տարբերակների կոդերը պետք է լինեն եզակի, և յուրաքանչյուր տարբերակ պետք է ունենա տեքստ՝ հարցի լեզվով։</p></div>${editable ? `<button type="button" id="addOptionBtn" class="ghost">Ավելացնել տարբերակ</button>` : ""}</div><div id="optionEditor">${optionRowsHtml(detail.options, disabled)}</div></section>` : ""}
+    ${item.type === "single_choice" ? `<section class="detail-section editor-section" data-item-tab="content"><div class="section-heading"><div><h3>${escapeCopy(uiText('contentEditor.content.renderDetail.206', undefined, contentEditorTextHy))}</h3><p class="subtle tiny">${escapeCopy(uiText('contentEditor.content.renderDetail.207', undefined, contentEditorTextHy))}</p></div>${editable ? `<button type="button" id="addOptionBtn" class="ghost">${escapeCopy(uiText('contentEditor.content.renderDetail.208', undefined, contentEditorTextHy))}</button>` : ""}</div><div id="optionEditor">${optionRowsHtml(detail.options, disabled)}</div></section>` : ""}
 
-    <section class="detail-section editor-section" data-item-tab="content"><h3>Ճիշտ պատասխան</h3>${answerEditorHtml(detail, disabled)}</section>
+    <section class="detail-section editor-section" data-item-tab="content"><h3>${escapeCopy(uiText('contentEditor.content.answerEditorHtml.108', undefined, contentEditorTextHy))}</h3>${answerEditorHtml(detail, disabled)}</section>
 
     <section class="detail-section editor-section" data-item-tab="metadata">
-      <h3>Մետատվյալներ</h3>
+      <h3>${escapeCopy(uiText('contentEditor.content.renderDetail.196', undefined, contentEditorTextHy))}</h3>
       <div class="metadata-grid">
-        <label>Դժվարություն<select id="metaDifficulty" ${disabled ? "disabled" : ""}>${[1,2,3,4,5].map((n)=>`<option value="${n}" ${n===item.difficulty?"selected":""}>${n}</option>`).join("")}</select></label>
-        <label class="wide">Աղբյուրի հղում / նշում<input id="metaSource" value="${esc(item.sourceReference ?? "")}" ${disabled ? "disabled" : ""} /></label>
-        <div class="wide metadata-governance-field"><span>Մասնագիտական (SME) կարգավիճակ</span><strong>${esc(smeValidationLabel(item.validationState))}</strong><small>Այս կարգավիճակը Content Reviewer-ը չի փոխում։ Այն գրանցվում է առանձին SME գործընթացով։</small></div>
+        <label>${escapeCopy(uiText('contentEditor.content.renderDetail.209', undefined, contentEditorTextHy))}<select id="metaDifficulty" ${disabled ? "disabled" : ""}>${[1,2,3,4,5].map((n)=>`<option value="${n}" ${n===item.difficulty?"selected":""}>${n}</option>`).join("")}</select></label>
+        <label class="wide">${escapeCopy(uiText('contentEditor.content.renderDetail.210', undefined, contentEditorTextHy))}<input id="metaSource" value="${esc(item.sourceReference ?? "")}" ${disabled ? "disabled" : ""} /></label>
+        <div class="wide metadata-governance-field"><span>${escapeCopy(uiText('contentEditor.content.renderDetail.211', undefined, contentEditorTextHy))}</span><strong>${esc(smeValidationLabel(item.validationState))}</strong><small>${escapeCopy(uiText('contentEditor.content.renderDetail.212', undefined, contentEditorTextHy))}</small></div>
       </div>
     </section>
 
     <details class="detail-section editor-section editor-advanced" data-item-tab="metadata">
-      <summary>Ընդլայնված · ընտանիք և սխալ պատկերացումների կապակցումներ</summary>
-      <label>Հարցերի ընտանիք<input id="metaFamily" value="${esc(item.itemFamily)}" ${disabled ? "disabled" : ""} /></label>
-      <div class="section-heading"><div><h3>Սխալ պատկերացումների կապակցում</h3><p class="subtle tiny">Կապակցումները սահմանափակված են ${esc(item.skill?.code)} հմտության գործող սխալ պատկերացումներով։</p></div>${editable && (detail.availableMisconceptions ?? []).length ? `<button type="button" id="addMisconceptionBtn" class="ghost">Ավելացնել կապակցում</button>` : ""}</div>
-      <div id="misconceptionEditor">${misconceptionRowsHtml(detail, disabled) || `<p class="subtle tiny">Կապակցումներ չկան։</p>`}</div>
+      <summary>${escapeCopy(uiText('contentEditor.content.renderDetail.213', undefined, contentEditorTextHy))}</summary>
+      <label>${escapeCopy(uiText('contentEditor.content.renderDetail.214', undefined, contentEditorTextHy))}<input id="metaFamily" value="${esc(item.itemFamily)}" ${disabled ? "disabled" : ""} /></label>
+      <div class="section-heading"><div><h3>${escapeCopy(uiText('contentEditor.content.renderDetail.215', undefined, contentEditorTextHy))}</h3><p class="subtle tiny">${escapeCopy(uiText('contentEditor.content.renderDetail.216', undefined, contentEditorTextHy))} ${esc(item.skill?.code)} ${escapeCopy(uiText('contentEditor.content.renderDetail.217', undefined, contentEditorTextHy))}</p></div>${editable && (detail.availableMisconceptions ?? []).length ? `<button type="button" id="addMisconceptionBtn" class="ghost">${escapeCopy(uiText('contentEditor.content.renderDetail.218', undefined, contentEditorTextHy))}</button>` : ""}</div>
+      <div id="misconceptionEditor">${misconceptionRowsHtml(detail, disabled) || `<p class="subtle tiny">${escapeCopy(uiText('contentEditor.content.renderDetail.219', undefined, contentEditorTextHy))}</p>`}</div>
     </details>
 
     <details id="contentAdvanced" class="detail-section editor-section editor-advanced" data-item-tab="content">
-      <summary>Ընդլայնված · տեխնիկական տվյալներ</summary>
-      <p class="subtle tiny">Սովորական խմբագրման համար այս դաշտերը փոխելու կարիք չկա։ Բաժինը փակելիս դաշտերի արժեքները չեն փոխվում։</p>
-      <label>Խթանիչ տվյալներ (JSON)<textarea id="editStimulus" class="code-field" rows="6" spellcheck="false" ${disabled ? "disabled" : ""}>${esc(JSON.stringify(detail.item.stimulus ?? {}, null, 2))}</textarea></label>
-      ${!['matching','ordering','typed_fields','exact_number'].includes(item.type) ? `<label>Հետադարձ կապի կոդ<input id="answerFeedbackCode" value="${esc(detail.answerKey?.feedbackCode ?? "")}" ${disabled ? "disabled" : ""} /></label>` : ''}
+      <summary>${escapeCopy(uiText('contentEditor.content.renderDetail.220', undefined, contentEditorTextHy))}</summary>
+      <p class="subtle tiny">${escapeCopy(uiText('contentEditor.content.renderDetail.221', undefined, contentEditorTextHy))}</p>
+      <label>${escapeCopy(uiText('contentEditor.content.renderDetail.222', undefined, contentEditorTextHy))}<textarea id="editStimulus" class="code-field" rows="6" spellcheck="false" ${disabled ? "disabled" : ""}>${esc(JSON.stringify(detail.item.stimulus ?? {}, null, 2))}</textarea></label>
+      ${!['matching','ordering','typed_fields','exact_number'].includes(item.type) ? `<label>${escapeCopy(uiText('contentEditor.content.renderDetail.223', undefined, contentEditorTextHy))}<input id="answerFeedbackCode" value="${esc(detail.answerKey?.feedbackCode ?? "")}" ${disabled ? "disabled" : ""} /></label>` : ''}
     </details>
 
-    ${editable ? `<section class="detail-section save-revision-section" data-item-tab="content"><label>Փոփոխության ամփոփում<input id="changeSummary" placeholder="Օրինակ՝ հստակեցվել է ձևակերպումը և ուղղվել է B տարբերակը" /></label><p class="subtle tiny">Պահպանումը ատոմային է։ Հարցն անմիջապես վերադառնում է <strong>ստուգման սպասող</strong> վիճակին․ հրապարակումից կամ ակտիվացումից առաջ ընթացիկ տարբերակի QA-ն և հաստատումը պետք է նորից կատարվեն։</p></section>` : ""}
+    ${editable ? `<section class="detail-section save-revision-section" data-item-tab="content"><label>${escapeCopy(uiText('contentEditor.content.renderDetail.224', undefined, contentEditorTextHy))}<input id="changeSummary" placeholder="${escapeCopy(uiText('contentEditor.content.renderDetail.225', undefined, contentEditorTextHy))}" /></label><p class="subtle tiny">${escapeCopy(uiText('contentEditor.content.renderDetail.226', undefined, contentEditorTextHy))} <strong>${escapeCopy(uiText('contentEditor.content.renderDetail.227', undefined, contentEditorTextHy))}</strong> ${escapeCopy(uiText('contentEditor.content.renderDetail.228', undefined, contentEditorTextHy))}</p></section>` : ""}
 
     <section id="technicalQaSection" class="detail-section" data-item-tab="review">
-      <h3>Տեխնիկական QA</h3>
-      <p><strong>${!item.latestQa ? "Ընթացիկ տարբերակի համար QA դեռ չի գործարկվել։" : qaPassed ? "✓ QA անցած" : "✕ QA չի անցել"}</strong>${item.latestQa ? ` · v${esc(item.latestQa.versionNo)}` : ""}</p>
+      <h3>${escapeCopy(uiText('contentEditor.content.renderDetail.229', undefined, contentEditorTextHy))}</h3>
+      <p><strong>${!item.latestQa ? uiText('contentEditor.content.renderDetail.230', undefined, contentEditorTextHy) : qaPassed ? uiText('contentEditor.content.renderDetail.231', undefined, contentEditorTextHy) : uiText('contentEditor.content.renderDetail.232', undefined, contentEditorTextHy)}</strong>${item.latestQa ? ` · v${esc(item.latestQa.versionNo)}` : ""}</p>
       ${qaErrors.length ? `<ul class="error-list">${qaErrors.map((x)=>`<li>${esc(qaMessageHy(x))}</li>`).join("")}</ul>` : ""}
       ${qaWarnings.length ? `<ul class="warning-list">${qaWarnings.map((x)=>`<li>${esc(qaMessageHy(x))}</li>`).join("")}</ul>` : ""}
 
     </section>
     <section class="detail-section governance-status-section" data-item-tab="review">
-      <h3>Կառավարման կարգավիճակ</h3>
+      <h3>${escapeCopy(uiText('contentEditor.content.renderDetail.233', undefined, contentEditorTextHy))}</h3>
       <div class="governance-status-grid">
         <div>
-          <span>Բովանդակային հաստատում</span>
-          <strong class="${contentReviewApproved ? "governance-ok" : "governance-pending"}">${contentReviewApproved ? "✓ Հաստատված" : "Սպասում է"}</strong>
+          <span>${escapeCopy(uiText('contentEditor.content.renderDetail.234', undefined, contentEditorTextHy))}</span>
+          <strong class="${contentReviewApproved ? "governance-ok" : "governance-pending"}">${contentReviewApproved ? uiText('contentEditor.content.renderDetail.235', undefined, contentEditorTextHy) : uiText('contentEditor.content.renderDetail.236', undefined, contentEditorTextHy)}</strong>
         </div>
         <div>
-          <span>Մասնագիտական (SME) ստուգում</span>
-          <strong class="${smeReviewPending ? "governance-pending" : "governance-ok"}">${smeReviewPending ? "Սպասում է" : "✓ Գրանցված է"}</strong>
+          <span>${escapeCopy(uiText('contentEditor.content.renderDetail.237', undefined, contentEditorTextHy))}</span>
+          <strong class="${smeReviewPending ? "governance-pending" : "governance-ok"}">${smeReviewPending ? uiText('contentEditor.content.renderDetail.236', undefined, contentEditorTextHy) : uiText('contentEditor.content.renderDetail.238', undefined, contentEditorTextHy)}</strong>
         </div>
       </div>
-      <p class="subtle tiny">Այս կարգավիճակները կառավարման փուլեր են և տեխնիկական QA-ի արդյունք չեն։</p>
+      <p class="subtle tiny">${escapeCopy(uiText('contentEditor.content.renderDetail.239', undefined, contentEditorTextHy))}</p>
     </section>
     <section id="contentDecisionSection" class="detail-section" data-item-tab="review">
-      <h3>Բովանդակային որոշում</h3>
-      <p>Կարգավիճակ՝ <strong>${esc(reviewStatusLabel)}</strong> · տարբերակ <strong>v${esc(item.versionNo)}</strong></p>
+      <h3>${escapeCopy(uiText('contentEditor.content.renderDetail.240', undefined, contentEditorTextHy))}</h3>
+      <p>${escapeCopy(uiText('contentEditor.content.renderDetail.241', undefined, contentEditorTextHy))} <strong>${esc(reviewStatusLabel)}</strong> ${escapeCopy(uiText('contentEditor.content.renderDetail.242', undefined, contentEditorTextHy))} <strong>v${esc(item.versionNo)}</strong></p>
       <p class="subtle">${qaPassed
         ? (item.reviewStatus === "approved"
-          ? "Այս տարբերակն արդեն հաստատված է։ Նոր բովանդակային փոփոխությունը կստեղծի նոր տարբերակ և նորից կպահանջի QA։"
-          : "Եթե հարցը բովանդակային առումով ճիշտ է, կարող եք հաստատել այն։ Եթե փոփոխություն է պետք, խմբագրեք հարցը և պահպանեք նոր տարբերակ։")
-        : "Հաստատումը հասանելի կլինի միայն ընթացիկ տարբերակի հաջող QA-ից հետո։"}</p>
+          ? uiText('contentEditor.content.renderDetail.243', undefined, contentEditorTextHy)
+          : uiText('contentEditor.content.renderDetail.244', undefined, contentEditorTextHy))
+        : uiText('contentEditor.content.renderDetail.245', undefined, contentEditorTextHy)}</p>
       <div class="workflow-actions">
-        ${editable ? `<button id="editQuestionBtn" class="secondary">Խմբագրել հարցը</button>` : ""}
+        ${editable ? `<button id="editQuestionBtn" class="secondary">${escapeCopy(uiText('contentEditor.content.renderDetail.246', undefined, contentEditorTextHy))}</button>` : ""}
 
       </div>
     </section>
     <section class="detail-section" data-item-tab="history">
-      <h3>Կենսափուլ</h3>
-      <p>${item.retiredAt ? `Արխիվացված է․ ${esc(item.retiredReason || "—")}` : `Կարգավիճակ՝ ${esc(lifecycleLabel(item.lifecycleStatus))}`}</p>
-      <div class="workflow-actions">${item.retiredAt ? `<button id="restoreBtn" class="secondary">Վերականգնել ստուգման համար</button>` : `<button id="retireBtn" class="danger-btn">Արխիվացնել / փոխարինել</button>`}</div>
+      <h3>${escapeCopy(uiText('contentEditor.content.renderDetail.247', undefined, contentEditorTextHy))}</h3>
+      <p>${item.retiredAt ? `${uiText('contentEditor.content.renderDetail.248', undefined, contentEditorTextHy)} ${esc(item.retiredReason || "—")}` : `${uiText('contentEditor.content.renderDetail.241', undefined, contentEditorTextHy)} ${esc(lifecycleLabel(item.lifecycleStatus))}`}</p>
+      <div class="workflow-actions">${item.retiredAt ? `<button id="restoreBtn" class="secondary">${escapeCopy(uiText('contentEditor.content.renderDetail.249', undefined, contentEditorTextHy))}</button>` : `<button id="retireBtn" class="danger-btn">${escapeCopy(uiText('contentEditor.content.renderDetail.250', undefined, contentEditorTextHy))}</button>`}</div>
     </section>
     <section class="detail-section tiny subtle" data-item-tab="history">
-      Ձևանմուշ՝ ${esc(detail.template?.code ?? "—")} · ${esc(detail.template?.kind ?? "—")}<br/>
-      Տարբերակ՝ ${esc(detail.item.variantKey ?? "—")}${detail.item.variantSeed ? ` · seed ${esc(detail.item.variantSeed)}` : ""}<br/>
-      Վերջին տարբերակի գրառում՝ ${item.latestSnapshot ? `v${esc(item.latestSnapshot.versionNo)} · ${esc(item.latestSnapshot.changeSummary || "")}` : "—"}<br/>
-      Վերջին ստուգում՝ ${item.latestReview ? `${esc(reviewDecisionLabel(item.latestReview.decision))} · ${esc(reviewTypeLabel(item.latestReview.type))}` : "—"}
+      ${escapeCopy(uiText('contentEditor.content.renderDetail.251', undefined, contentEditorTextHy))} ${esc(detail.template?.code ?? "—")} · ${esc(detail.template?.kind ?? "—")}<br/>
+      ${escapeCopy(uiText('contentEditor.content.renderDetail.252', undefined, contentEditorTextHy))} ${esc(detail.item.variantKey ?? "—")}${detail.item.variantSeed ? ` · seed ${esc(detail.item.variantSeed)}` : ""}<br/>
+      ${escapeCopy(uiText('contentEditor.content.renderDetail.253', undefined, contentEditorTextHy))} ${item.latestSnapshot ? `v${esc(item.latestSnapshot.versionNo)} · ${esc(item.latestSnapshot.changeSummary || "")}` : "—"}<br/>
+      ${escapeCopy(uiText('contentEditor.content.renderDetail.254', undefined, contentEditorTextHy))} ${item.latestReview ? `${esc(reviewDecisionLabel(item.latestReview.decision))} · ${esc(reviewTypeLabel(item.latestReview.type))}` : "—"}
     </section>`;
 
   const stimulusRoot = $("learnerPreviewStimulus");
@@ -650,33 +653,33 @@ function renderDetail() {
 
   $("runQaBtn")?.addEventListener("click", runQaCurrent);
   $("chooseAudioBtn")?.addEventListener("click",async()=>{
-    const button=$("chooseAudioBtn"),host=$("audioCatalog");button.disabled=true;host.textContent='Ձայնագրությունները բեռնվում են…';
+    const button=$("chooseAudioBtn"),host=$("audioCatalog");button.disabled=true;host.textContent=uiText('contentEditor.content.renderDetail.255', undefined, contentEditorTextHy);
     try{
       const result=await invoke('get-learning-audio',{action:'catalog',itemId:detail.item.id});
       if(selectedDetail!==detail||!activeSession)return;
-      if(!result.versions?.length){host.textContent='Այս բաժնի համար ստուգված ձայնագրություն դեռ չկա։';return;}
-      const label=document.createElement('label');label.textContent='Ստուգված ձայնագրություն';
-      const select=document.createElement('select');const empty=document.createElement('option');empty.value='';empty.textContent='Ընտրեք ձայնագրությունը';select.append(empty);
-      for(const audio of result.versions){const option=document.createElement('option');option.value=audio.id;option.textContent=`${audio.title} · ${Math.round(audio.durationMs/1000)} վ`;select.append(option);}
+      if(!result.versions?.length){host.textContent=uiText('contentEditor.content.renderDetail.256', undefined, contentEditorTextHy);return;}
+      const label=document.createElement('label');label.textContent=uiText('contentEditor.content.renderDetail.257', undefined, contentEditorTextHy);
+      const select=document.createElement('select');const empty=document.createElement('option');empty.value='';empty.textContent=uiText('contentEditor.content.renderDetail.258', undefined, contentEditorTextHy);select.append(empty);
+      for(const audio of result.versions){const option=document.createElement('option');option.value=audio.id;option.textContent=`${audio.title} · ${Math.round(audio.durationMs/1000)} ${uiText('contentEditor.content.renderDetail.259', undefined, contentEditorTextHy)}`;select.append(option);}
       select.value=detail.item.stimulus?.audioVersionId||'';
       select.onchange=()=>{if(!select.value)return;const field=$("editStimulus");field.value=JSON.stringify({kind:'audio',schemaVersion:'haiedu-audio-v1',audioVersionId:select.value},null,2);field.dispatchEvent(new Event('input',{bubbles:true}));};
       label.append(select);host.replaceChildren(label);
-    }catch{if(selectedDetail===detail)host.textContent='Չհաջողվեց բեռնել ձայնագրությունները։ Կրկին փորձեք։';}
+    }catch{if(selectedDetail===detail)host.textContent=uiText('contentEditor.content.renderDetail.260', undefined, contentEditorTextHy);}
     finally{if(selectedDetail===detail)button.disabled=false;}
   });
   $("chooseTaskSetBtn")?.addEventListener("click",async()=>{
-    const button=$("chooseTaskSetBtn"),host=$("taskSetCatalog");button.disabled=true;host.textContent='Առաջադրանքաշարերը բեռնվում են…';
+    const button=$("chooseTaskSetBtn"),host=$("taskSetCatalog");button.disabled=true;host.textContent=uiText('contentEditor.content.renderDetail.261', undefined, contentEditorTextHy);
     try{
       const result=await invoke('get-learning-task-set',{action:'catalog',itemId:detail.item.id});
       if(selectedDetail!==detail||!activeSession)return;
-      if(!result.versions?.length){host.textContent='Այս հարցի համար ստուգված առաջադրանքաշար դեռ չկա։';return;}
-      const label=document.createElement('label');label.textContent='Ընդհանուր նյութով առաջադրանքաշար';
-      const select=document.createElement('select'),empty=document.createElement('option');empty.value='';empty.textContent='Ընտրեք առաջադրանքաշարը';select.append(empty);
-      for(const set of result.versions){const option=document.createElement('option');option.value=set.id;option.textContent=`${set.title} · ${set.total} հարց`;select.append(option);}
+      if(!result.versions?.length){host.textContent=uiText('contentEditor.content.renderDetail.262', undefined, contentEditorTextHy);return;}
+      const label=document.createElement('label');label.textContent=uiText('contentEditor.content.renderDetail.263', undefined, contentEditorTextHy);
+      const select=document.createElement('select'),empty=document.createElement('option');empty.value='';empty.textContent=uiText('contentEditor.content.renderDetail.264', undefined, contentEditorTextHy);select.append(empty);
+      for(const set of result.versions){const option=document.createElement('option');option.value=set.id;option.textContent=uiText('contentEditor.content.renderDetail.265', {title: String(set.title), total: String(set.total)}, contentEditorTextHy);select.append(option);}
       select.value=detail.item.stimulus?.taskSetVersionId||'';
       select.onchange=()=>{if(!select.value)return;const field=$("editStimulus");field.value=JSON.stringify({kind:'task_set',schemaVersion:'haiedu-task-set-v1',taskSetVersionId:select.value},null,2);field.dispatchEvent(new Event('input',{bubbles:true}));};
       label.append(select);host.replaceChildren(label);
-    }catch{if(selectedDetail===detail&&activeSession)host.textContent='Չհաջողվեց բեռնել առաջադրանքաշարերը։ Կրկին փորձեք։';}
+    }catch{if(selectedDetail===detail&&activeSession)host.textContent=uiText('contentEditor.content.renderDetail.266', undefined, contentEditorTextHy);}
     finally{if(selectedDetail===detail&&activeSession)button.disabled=false;}
   });
   $("approveBtn")?.addEventListener("click", approveCurrent);
@@ -710,21 +713,21 @@ function questionActionStatus(item, detail) {
   const passed = currentQaPassed(item);
   const stale = qaRerunRequired || (item?.latestQa?.versionNo != null && item?.versionNo != null && Number(item.latestQa.versionNo) !== Number(item.versionNo));
   const approved = item?.reviewStatus === "approved";
-  const busy = ({save:"Նոր տարբերակը պահպանվում է…",qa:"Տեխնիկական QA-ն գործարկվում է…",approve:"Հարցը հաստատվում է…",retire:"Հարցն արխիվացվում է…",restore:"Հարցը վերականգնվում է…"})[workflowAction] || "Գործողությունը կատարվում է…";
-  const locked = archived ? "Նախ վերականգնեք հարցը «Պատմություն» բաժնում։" : detail?.editing?.reason === "generated_variant_requires_template_edit" ? "Այս հարցը ստեղծվում է ձևանմուշից։ Փոփոխությունը կատարեք սկզբնական ձևանմուշում։" : "Այս հարցի բովանդակությունն այստեղ խմբագրման համար հասանելի չէ։";
-  const pending = workflowBusy ? busy : workflowNeedsRefresh ? "Վերջին գործողությունից հետո տվյալները չեն թարմացվել։ Թարմացրեք էջի տվյալները՝ շարունակելու համար։" : !detail ? "Հարցի տվյալները դեռ չեն բեռնվել։" : "";
-  const qaIssue = item?.latestQa?.errors?.[0] ? qaMessageHy(item.latestQa.errors[0]) : "Բացեք խնդիրների ցանկը՝ պատճառները տեսնելու համար։";
-  const qaReason = editorDirty ? "Նախ պահպանեք փոփոխությունները։ QA-ն ստուգում է միայն պահպանված տարբերակը։" : stale ? "Նախորդ QA-ն այլևս արդիական չէ։ Կրկին գործարկեք QA-ն։" : !item?.latestQa ? "Ընթացիկ տարբերակի համար QA դեռ չի գործարկվել։" : passed ? "Ընթացիկ տարբերակն անցել է QA-ն։ Ստուգումը կարող եք կրկնել։" : `QA չի անցել․ ${qaIssue}${item.latestQa.errors?.length > 1 ? ` Կա ևս ${item.latestQa.errors.length - 1} խնդիր։` : ""}`;
+  const busy = ({save:uiText('contentEditor.content.busy.267', undefined, contentEditorTextHy),qa:uiText('contentEditor.content.busy.268', undefined, contentEditorTextHy),approve:uiText('contentEditor.content.busy.269', undefined, contentEditorTextHy),retire:uiText('contentEditor.content.busy.270', undefined, contentEditorTextHy),restore:uiText('contentEditor.content.busy.271', undefined, contentEditorTextHy)})[workflowAction] || uiText('contentEditor.content.busy.272', undefined, contentEditorTextHy);
+  const locked = archived ? uiText('contentEditor.content.locked.273', undefined, contentEditorTextHy) : detail?.editing?.reason === "generated_variant_requires_template_edit" ? uiText('contentEditor.content.locked.274', undefined, contentEditorTextHy) : uiText('contentEditor.content.locked.275', undefined, contentEditorTextHy);
+  const pending = workflowBusy ? busy : workflowNeedsRefresh ? uiText('contentEditor.content.pending.276', undefined, contentEditorTextHy) : !detail ? uiText('contentEditor.content.pending.277', undefined, contentEditorTextHy) : "";
+  const qaIssue = item?.latestQa?.errors?.[0] ? qaMessageHy(item.latestQa.errors[0]) : uiText('contentEditor.content.qaIssue.278', undefined, contentEditorTextHy);
+  const qaReason = editorDirty ? uiText('contentEditor.content.qaReason.279', undefined, contentEditorTextHy) : stale ? uiText('contentEditor.content.qaReason.280', undefined, contentEditorTextHy) : !item?.latestQa ? uiText('contentEditor.content.renderDetail.230', undefined, contentEditorTextHy) : passed ? uiText('contentEditor.content.qaReason.281', undefined, contentEditorTextHy) : `${uiText('contentEditor.content.qaReason.282', undefined, contentEditorTextHy)} ${qaIssue}${item.latestQa.errors?.length > 1 ? ` ${uiText('contentEditor.content.qaReason.283', undefined, contentEditorTextHy)} ${item.latestQa.errors.length - 1} ${uiText('contentEditor.content.qaReason.284', undefined, contentEditorTextHy)}` : ""}`;
   let next = editorDirty ? "save" : !passed ? "qa" : !approved ? "review" : "done";
-  let title = editorDirty ? "Հաջորդ քայլը՝ պահպանել փոփոխությունները" : stale ? "Հաջորդ քայլը՝ կրկին գործարկել QA-ն" : !item?.latestQa ? "Հաջորդ քայլը՝ գործարկել QA-ն" : !passed ? "Հաջորդ քայլը՝ ուսումնասիրել QA-ի խնդիրները" : !approved ? "Հաջորդ քայլը՝ ստուգել և հաստատել հարցը" : "Ընթացիկ տարբերակը բովանդակային հաստատում ունի";
-  let hint = editorDirty ? "Պահպանելուց հետո նոր տարբերակի համար կրկին անհրաժեշտ կլինեն QA և բովանդակային հաստատում։" : !passed ? qaReason : approved ? "Նոր խմբագրումը կպահանջի նոր տարբերակ, QA և հաստատում։" : item?.reviewStatus === "changes_requested" ? "«QA և ստուգում» բաժնում ուսումնասիրեք պահանջված փոփոխությունները, ապա որոշեք՝ հարցը պատրաստ է հաստատման, թե խմբագրման կարիք ունի։" : "Ուսումնասիրեք հարցը, պատասխանը և հուշումները։ QA-ի հաջող արդյունքը չի փոխարինում բովանդակային ստուգմանը։";
+  let title = editorDirty ? uiText('contentEditor.content.title.285', undefined, contentEditorTextHy) : stale ? uiText('contentEditor.content.title.286', undefined, contentEditorTextHy) : !item?.latestQa ? uiText('contentEditor.content.title.287', undefined, contentEditorTextHy) : !passed ? uiText('contentEditor.content.title.288', undefined, contentEditorTextHy) : !approved ? uiText('contentEditor.content.title.289', undefined, contentEditorTextHy) : uiText('contentEditor.content.title.290', undefined, contentEditorTextHy);
+  let hint = editorDirty ? uiText('contentEditor.content.hint.291', undefined, contentEditorTextHy) : !passed ? qaReason : approved ? uiText('contentEditor.content.hint.292', undefined, contentEditorTextHy) : item?.reviewStatus === "changes_requested" ? uiText('contentEditor.content.hint.293', undefined, contentEditorTextHy) : uiText('contentEditor.content.hint.294', undefined, contentEditorTextHy);
   let destination = archived ? "history" : editorDirty ? "content" : !passed ? (item?.latestQa && !stale ? "review" : "") : !approved ? "review" : "";
-  if (archived) { next="restore"; title="Հարցն արխիվացված է"; hint=locked; }
-  if (pending) { next="pending"; title=workflowBusy ? busy : "Հաջորդ քայլը՝ թարմացնել տվյալները"; hint=pending; destination=workflowNeedsRefresh && !workflowBusy ? "refresh" : ""; }
+  if (archived) { next="restore"; title=uiText('contentEditor.content.questionActionStatus.295', undefined, contentEditorTextHy); hint=locked; }
+  if (pending) { next="pending"; title=workflowBusy ? busy : uiText('contentEditor.content.questionActionStatus.296', undefined, contentEditorTextHy); hint=pending; destination=workflowNeedsRefresh && !workflowBusy ? "refresh" : ""; }
   return {next,title,hint,destination,
-    save:{disabled:!!pending || !editable || !editorDirty || archived,reason:pending || (!editable || archived ? locked : editorDirty ? "Կան չպահպանված փոփոխություններ։ Պահպանեք դրանք որպես նոր տարբերակ։" : "Չպահպանված փոփոխություններ չկան։")},
+    save:{disabled:!!pending || !editable || !editorDirty || archived,reason:pending || (!editable || archived ? locked : editorDirty ? uiText('contentEditor.content.questionActionStatus.297', undefined, contentEditorTextHy) : uiText('contentEditor.content.questionActionStatus.298', undefined, contentEditorTextHy))},
     qa:{disabled:!!pending || editorDirty || archived,reason:pending || (archived ? locked : qaReason)},
-    review:{disabled:!!pending || editorDirty || !passed || approved || archived,reason:pending || (archived ? locked : editorDirty ? "Նախ պահպանեք փոփոխությունները և գործարկեք նոր տարբերակի QA-ն։" : !passed ? stale ? "Հաստատումն անհասանելի է․ նախորդ QA-ն այլևս արդիական չէ։" : "Հաստատումն անհասանելի է, քանի դեռ ընթացիկ տարբերակը չի անցել QA-ն։" : approved ? "Այս տարբերակն արդեն հաստատված է։ Կրկնակի հաստատում պետք չէ։" : "QA-ն անցած է։ Բովանդակությունը ստուգելուց հետո կարող եք հաստատել հարցը։")}};
+    review:{disabled:!!pending || editorDirty || !passed || approved || archived,reason:pending || (archived ? locked : editorDirty ? uiText('contentEditor.content.questionActionStatus.299', undefined, contentEditorTextHy) : !passed ? stale ? uiText('contentEditor.content.questionActionStatus.300', undefined, contentEditorTextHy) : uiText('contentEditor.content.questionActionStatus.301', undefined, contentEditorTextHy) : approved ? uiText('contentEditor.content.questionActionStatus.302', undefined, contentEditorTextHy) : uiText('contentEditor.content.questionActionStatus.303', undefined, contentEditorTextHy))}};
 }
 
 function updateEditorDirtyUi() {
@@ -740,13 +743,13 @@ function updateEditorDirtyUi() {
     text(reason,state[key].reason);
     $(step)?.classList.toggle("is-next",state.next===key);
   }
-  text("runQaBtn",item?.latestQa ? "Կրկին գործարկել QA" : "Գործարկել QA");
-  text("approveBtn",item?.reviewStatus === "approved" ? "Հաստատված" : "Հաստատել");
-  text("actionStatusGovernance",item?.validationState === "provisional_no_sme_review" ? "Մասնագիտական (SME) ստուգումը դեռ սպասում է առանձին գործընթացի։ Այն տեխնիկական QA-ի սխալ չէ։ Բովանդակային հաստատումը ինքնին չի ակտիվացնում ուսումնական թողարկումը։" : "Բովանդակային հաստատումը ինքնին չի ակտիվացնում ուսումնական թողարկումը։");
+  text("runQaBtn",item?.latestQa ? uiText('contentEditor.content.updateEditorDirtyUi.304', undefined, contentEditorTextHy) : uiText('contentEditor.content.renderDetail.190', undefined, contentEditorTextHy));
+  text("approveBtn",item?.reviewStatus === "approved" ? uiText('contentEditor.content.reviewDecisionLabel.020', undefined, contentEditorTextHy) : uiText('contentEditor.content.renderDetail.192', undefined, contentEditorTextHy));
+  text("actionStatusGovernance",item?.validationState === "provisional_no_sme_review" ? uiText('contentEditor.content.updateEditorDirtyUi.305', undefined, contentEditorTextHy) : uiText('contentEditor.content.updateEditorDirtyUi.306', undefined, contentEditorTextHy));
   const details=$("actionStatusDetails");
   if(details){
     details.classList.toggle("hidden",!state.destination);
-    text("actionStatusDetails",({content:"Բացել խմբագրումը",review:"Բացել QA-ն և ստուգումը",history:"Բացել պատմությունը",refresh:"Թարմացնել տվյալները"})[state.destination] || "");
+    text("actionStatusDetails",({content:uiText('contentEditor.content.updateEditorDirtyUi.307', undefined, contentEditorTextHy),review:uiText('contentEditor.content.updateEditorDirtyUi.308', undefined, contentEditorTextHy),history:uiText('contentEditor.content.updateEditorDirtyUi.309', undefined, contentEditorTextHy),refresh:uiText('contentEditor.content.updateEditorDirtyUi.310', undefined, contentEditorTextHy)})[state.destination] || "");
     details.onclick=()=>{ if(workflowBusy)return; if(state.destination==="refresh"){$("refreshBtn")?.click();return;} activateItemTab(state.destination); const target=state.destination==="content" ? $("editPromptHy") : state.destination==="history" ? $("restoreBtn") : $("technicalQaSection"); target?.scrollIntoView?.({block:"nearest"}); target?.focus?.(); };
   }
   // Freeze fields during a write; editing them then could otherwise be lost on refresh.
@@ -783,7 +786,7 @@ function updateOptionKey() {
 
 function removeMisconceptionRow(event) {
   event.currentTarget.closest("[data-misconception-row]")?.remove();
-  if (!document.querySelector("[data-misconception-row]")) $("misconceptionEditor").innerHTML = `<p class="subtle tiny">Կապակցումներ չկան։</p>`;
+  if (!document.querySelector("[data-misconception-row]")) $("misconceptionEditor").innerHTML = `<p class="subtle tiny">${escapeCopy(uiText('contentEditor.content.renderDetail.219', undefined, contentEditorTextHy))}</p>`;
   markEditorDirty();
 }
 
@@ -860,13 +863,13 @@ function collectAnswerKey(type) {
   if (type === "true_false") return { answer: $("answerTrueFalse").value === "true", feedbackCode };
   const answer = Number($("answerNumeric").value);
   const tolerance = Number($("answerTolerance").value);
-  if (!Number.isFinite(answer)) throw new Error("Մուտքագրեք ճիշտ թվային արժեքը։");
-  if (!Number.isFinite(tolerance) || tolerance < 0) throw new Error("Թույլատրելի շեղումը պետք է լինի 0 կամ ավելի մեծ։");
+  if (!Number.isFinite(answer)) throw new Error(uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.066', undefined, contentEditorTextHy));
+  if (!Number.isFinite(tolerance) || tolerance < 0) throw new Error(uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.067', undefined, contentEditorTextHy));
   if (type === "quantity") {
     const canonicalUnit = $("answerCanonicalUnit").value.trim();
     const acceptedUnits = $("answerAcceptedUnits").value.split(",").map((x) => x.trim()).filter(Boolean);
-    if (!canonicalUnit) throw new Error("Նշեք հիմնական չափման միավորը։");
-    if (!acceptedUnits.includes(canonicalUnit)) throw new Error("Ընդունվող միավորների ցանկը պետք է ներառի հիմնական միավորը։");
+    if (!canonicalUnit) throw new Error(uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.068', undefined, contentEditorTextHy));
+    if (!acceptedUnits.includes(canonicalUnit)) throw new Error(uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.069', undefined, contentEditorTextHy));
     return { answer, tolerance, canonicalUnit, acceptedUnits, feedbackCode };
   }
   return { answer, tolerance, feedbackCode };
@@ -875,14 +878,14 @@ function collectAnswerKey(type) {
 function buildRevisionPayload(item, defaultSummary = "Content editor revision") {
   let stimulus;
   try { stimulus = JSON.parse($("editStimulus").value || "{}"); }
-  catch { const error = new Error("Խթանիչ տվյալների JSON-ը վավեր չէ։ Ուղղեք այն «Ընդլայնված» բաժնում։"); error.fieldId="editStimulus"; throw error; }
+  catch { const error = new Error(uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.070', undefined, contentEditorTextHy)); error.fieldId="editStimulus"; throw error; }
   const misconceptions = collectMisconceptions();
   const removedAllMisconceptions = (selectedDetail?.misconceptions?.length ?? 0) > 0 && misconceptions.length === 0;
   if (
     removedAllMisconceptions
-    && !window.confirm("Այս փոփոխությունը կհեռացնի հարցի բոլոր սխալ պատկերացումների կապակցումները։ Շարունակե՞լ։")
+    && !window.confirm(uiText('contentEditor.content.buildRevisionPayload.311', undefined, contentEditorTextHy))
   ) {
-    throw new Error("Սխալ պատկերացումների կապակցումները պահպանվեցին։");
+    throw new Error(uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.071', undefined, contentEditorTextHy));
   }
 
   const payload = {
@@ -901,12 +904,12 @@ function buildRevisionPayload(item, defaultSummary = "Content editor revision") 
     confirmEmptyMisconceptions: removedAllMisconceptions,
     changeSummary: $("changeSummary")?.value.trim() || defaultSummary,
   };
-  if (!payload.promptHy) throw new Error("Հարցի տեքստը պարտադիր է։");
-  if (!payload.itemFamily) { const error=new Error("Հարցերի ընտանիքը պարտադիր է։ Լրացրեք այն մետատվյալների «Ընդլայնված» բաժնում։"); error.fieldId="metaFamily"; throw error; }
+  if (!payload.promptHy) throw new Error(uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.072', undefined, contentEditorTextHy));
+  if (!payload.itemFamily) { const error=new Error(uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.073', undefined, contentEditorTextHy)); error.fieldId="metaFamily"; throw error; }
   return payload;
 }
 
-async function persistCurrentRevision(defaultSummary = "Բովանդակության խմբագրում") {
+async function persistCurrentRevision(defaultSummary = uiText('contentEditor.content.persistCurrentRevision.312', undefined, contentEditorTextHy)) {
   const check = sessionCheck;
   const item = dashboard.items.find((i) => i.id === selectedId);
   if (!item || !selectedDetail?.editing?.contentEditable) return false;
@@ -935,13 +938,13 @@ async function saveRevision() {
   const check = sessionCheck;
   try {
     setWorkflowBusy(true,"save");
-    setMessage("Նոր տարբերակը պահպանվում է…");
+    setMessage(uiText('contentEditor.content.busy.267', undefined, contentEditorTextHy));
     if (!(await persistCurrentRevision())) return;
     workflowNeedsRefresh = true;
     clearContentDashboardCache(activeSession?.user?.id);
     if (!(await refresh(selectedId, { force: true }))) return;
     if (check !== sessionCheck || !activeSession) return;
-    setMessage(`${item.code}: պահպանվեց որպես նոր տարբերակ։ Այժմ գործարկեք QA-ն, ապա հաստատեք հարցը։`);
+    setMessage(uiText('contentEditor.content.saveRevision.313', {code: String(item.code)}, contentEditorTextHy));
   } catch (err) {
     if (check !== sessionCheck || !activeSession) return;
     invalidField = err.fieldId ?? null;
@@ -953,7 +956,7 @@ async function saveRevision() {
 
 async function ensureQaPassed({ force = false } = {}) {
   const item = dashboard.items.find((i) => i.id === selectedId);
-  if (!item) throw new Error("Հարց ընտրված չէ։");
+  if (!item) throw new Error(uiText('contentEditor.content.LOCAL_CONTENT_ERROR_HY.074', undefined, contentEditorTextHy));
   if (!force && item.latestQa?.passed === true) return true;
   const result = await invoke("manage-content-quality", { action: "run_qa", itemId: selectedId });
   return result.qa?.passed === true;
@@ -966,12 +969,12 @@ async function runQaCurrent() {
   const check = sessionCheck;
   if (editorDirty) {
     activateItemTab("content");
-    setMessage("Նախ պահպանեք փոփոխությունները որպես նոր տարբերակ, ապա գործարկեք QA-ն։", true);
+    setMessage(uiText('contentEditor.content.runQaCurrent.314', undefined, contentEditorTextHy), true);
     return;
   }
   try {
     setWorkflowBusy(true,"qa");
-    setMessage("Տեխնիկական QA-ն գործարկվում է…");
+    setMessage(uiText('contentEditor.content.busy.268', undefined, contentEditorTextHy));
     const passed = await ensureQaPassed({ force: true });
     if (check !== sessionCheck || !activeSession) return;
     qaRerunRequired = false;
@@ -981,8 +984,8 @@ async function runQaCurrent() {
     if (check !== sessionCheck || !activeSession) return;
     setMessage(
       passed
-        ? `${item.code}: QA-ն հաջողությամբ անցավ։`
-        : `${item.code}: QA-ն խնդիրներ գտավ։ Ուղղեք բովանդակությունը, պահպանեք նոր տարբերակ և կրկին գործարկեք QA-ն։`,
+        ? uiText('contentEditor.content.runQaCurrent.315', {code: String(item.code)}, contentEditorTextHy)
+        : uiText('contentEditor.content.runQaCurrent.316', {code: String(item.code)}, contentEditorTextHy),
       !passed,
     );
   } catch (err) {
@@ -1000,28 +1003,28 @@ async function approveCurrent() {
   const check = sessionCheck;
   if (editorDirty) {
     activateItemTab("content");
-    setMessage("Նախ պահպանեք փոփոխությունները որպես նոր տարբերակ։ Հաստատումը հնարավոր է միայն պահպանված և QA անցած տարբերակի համար։", true);
+    setMessage(uiText('contentEditor.content.approveCurrent.317', undefined, contentEditorTextHy), true);
     return;
   }
   if (item.latestQa?.passed !== true || !currentQaPassed(item)) {
     activateItemTab("review");
-    setMessage("Հաստատելուց առաջ ընթացիկ տարբերակը պետք է հաջողությամբ անցնի տեխնիկական QA-ն։", true);
+    setMessage(uiText('contentEditor.content.approveCurrent.318', undefined, contentEditorTextHy), true);
     return;
   }
   if (item.reviewStatus === "approved") {
-    setMessage("Այս տարբերակն արդեն հաստատված է։");
+    setMessage(uiText('contentEditor.content.approveCurrent.319', undefined, contentEditorTextHy));
     return;
   }
   try {
     setWorkflowBusy(true,"approve");
-    setMessage("Հարցը հաստատվում է…");
+    setMessage(uiText('contentEditor.content.busy.269', undefined, contentEditorTextHy));
     await invoke("manage-content-quality", { action: "approve", itemId: selectedId, reviewType: "content" });
     if (check !== sessionCheck || !activeSession) return;
     workflowNeedsRefresh = true;
     clearContentDashboardCache(activeSession?.user?.id);
     if (!(await refresh(selectedId, { force: true }))) return;
     if (check !== sessionCheck || !activeSession) return;
-    setMessage(`${item.code}: հարցը հաստատված է։`);
+    setMessage(uiText('contentEditor.content.approveCurrent.320', {code: String(item.code)}, contentEditorTextHy));
   } catch (err) {
     if (check !== sessionCheck || !activeSession) return;
     if (err.requiresQaRerun) { qaRerunRequired=true; activateItemTab("review"); }
@@ -1032,13 +1035,13 @@ async function approveCurrent() {
 }
 
 async function retireItem() {
-  const reason = prompt("Նշեք արխիվացման պատճառը");
+  const reason = prompt(uiText('contentEditor.content.reason.321', undefined, contentEditorTextHy));
   if (!reason?.trim()) return;
-  const replacementCode = (prompt("Փոխարինող հարցի կոդը (ըստ ցանկության)", "") ?? "").trim();
+  const replacementCode = (prompt(uiText('contentEditor.content.replacementCode.322', undefined, contentEditorTextHy), "") ?? "").trim();
   let replacementItemId = null;
   if (replacementCode) {
     const replacement = dashboard.items.find((i) => i.code === replacementCode);
-    if (!replacement) return setMessage("Փոխարինող հարցի կոդը չի գտնվել։", true);
+    if (!replacement) return setMessage(uiText('contentEditor.content.retireItem.323', undefined, contentEditorTextHy), true);
     replacementItemId = replacement.id;
   }
   await action("retire", { reason, replacementItemId });
@@ -1049,14 +1052,14 @@ async function action(name, extra = {}) {
   const check = sessionCheck;
   try {
     setWorkflowBusy(true,name);
-    setMessage("Գործողությունը կատարվում է…");
+    setMessage(uiText('contentEditor.content.busy.272', undefined, contentEditorTextHy));
     await invoke("manage-content-quality", { action: name, itemId: selectedId, ...extra });
     if (check !== sessionCheck || !activeSession) return;
     workflowNeedsRefresh = true;
     clearContentDashboardCache(activeSession?.user?.id);
     if (!(await refresh(selectedId, { force: true }))) return;
     if (check !== sessionCheck || !activeSession) return;
-    setMessage("Պատրաստ է։");
+    setMessage(uiText('contentEditor.content.action.324', undefined, contentEditorTextHy));
   } catch (err) {
     if (check !== sessionCheck || !activeSession) return;
     setMessage(contentErrorMessage(err), true);
@@ -1071,7 +1074,7 @@ async function refresh(reselect = selectedId, { force = false } = {}) {
     const nextDashboard = await loadContentDashboard(activeSession, { force });
     if (check !== sessionCheck || !activeSession) return false;
     if (editorDirty) {
-      setMessage("Թարմացումը չի կիրառվել․ կան չպահպանված փոփոխություններ։ Պահպանեք կամ չեղարկեք դրանք, ապա նորից թարմացրեք։");
+      setMessage(uiText('contentEditor.content.refresh.325', undefined, contentEditorTextHy));
       return true;
     }
     dashboard = nextDashboard;
@@ -1081,7 +1084,7 @@ async function refresh(reselect = selectedId, { force = false } = {}) {
       const requested = new URLSearchParams(location.search).get("id") || reselect;
       if (!requested || !dashboard.items.some((item) => item.id === requested)) {
         selectedDetail = null; updateReviewNavigation();
-        if ($("detailPanel")) $("detailPanel").innerHTML = '<h2>Հարցը չի գտնվել</h2><p class="subtle">Վերադարձեք ստուգման հերթ կամ հարցերի բանկ։</p>';
+        if ($("detailPanel")) $("detailPanel").innerHTML = `<h2>${escapeCopy(uiText('contentEditor.content.refresh.326', undefined, contentEditorTextHy))}</h2><p class="subtle">${escapeCopy(uiText('contentEditor.content.refresh.327', undefined, contentEditorTextHy))}</p>`;
         return true;
       }
       selectedId = requested;
@@ -1104,7 +1107,7 @@ async function refresh(reselect = selectedId, { force = false } = {}) {
     selectedId = nextId;
     renderRows();
     if (selectedId) await selectItem(selectedId);
-    else if ($("detailPanel")) $("detailPanel").innerHTML = '<h2>Ընտրեք հարց</h2><p class="subtle">Հարցերի բանկը դատարկ է։</p>';
+    else if ($("detailPanel")) $("detailPanel").innerHTML = `<h2>${escapeCopy(uiText('contentEditor.content.refresh.328', undefined, contentEditorTextHy))}</h2><p class="subtle">${escapeCopy(uiText('contentEditor.content.refresh.329', undefined, contentEditorTextHy))}</p>`;
     return true;
   } catch (err) {
     if (check !== sessionCheck || !activeSession) return false;
@@ -1148,7 +1151,7 @@ async function showForSession(session, { force = false } = {}) {
   const allowed = await refresh(selectedId, { force });
   if (check !== sessionCheck) return;
   if (!allowed) {
-    $("authMessage").textContent = "Չհաջողվեց հաստատել այս բաժնի հասանելիությունը։ Թարմացրեք էջը կամ մուտք գործեք համապատասխան հաշվով։";
+    $("authMessage").textContent = uiText('contentEditor.content.showForSession.330', undefined, contentEditorTextHy);
     $("authPanel").classList.remove("hidden");
     return;
   }
@@ -1163,10 +1166,10 @@ function bootstrapSession(session, options) {
   return pending.finally(() => { if (bootstrapPromise === pending) bootstrapPromise = null; });
 }
 
-$("signOutBtn")?.addEventListener("click", () => signOutAccount(supabase, { canLeave: () => !workflowBusy && (!editorDirty || confirm("Չպահպանված փոփոխությունները կկորչեն։ Դուրս գա՞լ։")) }));
+$("signOutBtn")?.addEventListener("click", () => signOutAccount(supabase, { canLeave: () => !workflowBusy && (!editorDirty || confirm(uiText('contentEditor.content.view.331', undefined, contentEditorTextHy))) }));
 $("refreshBtn")?.addEventListener("click", () => {
   if (workflowBusy) return;
-  if (editorDirty && !confirm("Չեղարկե՞լ չպահպանված փոփոխությունները և թարմացնել հարցերի բանկը։")) return;
+  if (editorDirty && !confirm(uiText('contentEditor.content.view.332', undefined, contentEditorTextHy))) return;
   editorDirty = false;
   clearContentDashboardCache(activeSession?.user?.id);
   void refresh(selectedId, { force: true });

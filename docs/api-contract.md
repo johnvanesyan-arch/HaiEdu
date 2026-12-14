@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- sprint-18-localization-20261214 -->
+**14 December 2026 UTC — [Sprint 18 Armenian interface and messages, local only](sprint-18-localization-20261214.md).** Role labels and human-readable messages use Armenian terms. The authentication and learning contracts, machine error codes, request fields, authorization and scoring are unchanged. The two shared Edge catalogues have 13 direct or transitive function consumers.
+
 <!-- sprint-18-account-copy-20261214 -->
 **14 December 2026 UTC — [Sprint 18 account messages, local only](sprint-18-account-copy-20261214.md).** Browser-only change. Existing authentication error codes, response shapes, role checks, membership verification and privacy APIs are unchanged. No hosted API verification was performed.
 
