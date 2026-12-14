@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- sprint-25-controlled-ai-20261214 -->
+**14 December 2026 UTC — [Sprint 25, local simulation](docs/sprint-25-controlled-ai-20261214.md).** Try the teacher and student views with `node scripts/preview-controlled-ai.mjs`. The local simulator helps teachers review evidence and draft activities, and gives students study guidance after they submit practice. No live model or paid service is connected.
+
 <!-- sprint-24-5-teacher-interventions-20261214 -->
 **14 December 2026 UTC — [Sprint 24.5, local only](docs/sprint-24-5-teacher-interventions-20261214.md).** Teachers can build formative assessments, review a suggested group, assign practice and schedule a follow-up. Students can open their work under **Իմ աշխատանքները**. Try the two fictional accounts with `node scripts/preview-teacher-interventions.mjs`. Hosted access and production remain unchanged.
 

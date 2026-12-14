@@ -63,13 +63,13 @@ function connect({actorId,schoolId,enabled,integrated}){
     return result;
   };
 }
-async function rolePage(t,actor,path,{enabled=true,conflict=true,override,school,profileMode,analyticsMode,interventionMode}={}){
+async function rolePage(t,actor,path,{enabled=true,conflict=true,override,school,profileMode,analyticsMode,interventionMode,aiMode}={}){
   const backend=school??await yearBrowserBackend({conflict});
   const context=await browser.newContext({viewport:{width:1280,height:1000},reducedMotion:'reduce',serviceWorkers:'block'});
   const page=await context.newPage();
   const calls=[],errors=[],init={schoolId:id(actor===12?2:1),actorId:id(actor),enabled,integrated:Boolean(school)};
   if(school){
-    const api=yearEdge(backend.db,actor,{profileMode,analyticsMode,interventionMode});
+    const api=yearEdge(backend.db,actor,{profileMode,analyticsMode,interventionMode,aiMode});
     await page.exposeFunction('yearGateway',async(name,body)=>{
       calls.push({name,body});
       const result=await api.post(name,body);
@@ -912,4 +912,98 @@ test('current teacher can prepare a manual assessment before the first diagnosti
   await expect(ctl('preview')).toContainText('Չեղարկված');
   await student.root.getByTestId('work-refresh').click();
   await expect(inbox).not.toContainText('Անկախ վարժանք');
+});
+
+test('controlled AI is optional, uses current classroom evidence and cannot deliver the teacher draft',async t=>{
+  const {aiSchool,practice}=await import('../fixtures/ai25.mjs');
+  const school=await aiSchool();
+  t.after(()=>school.close());
+  await practice(school.db,{submitted:true});
+  const options={school,analyticsMode,interventionMode:analyticsMode,aiMode:'simulation-v1'};
+  const view=await rolePage(t,13,'/teacher.html',options);
+  const ai=key=>view.root.getByTestId('ai-'+key);
+  const work=key=>view.root.getByTestId('work-'+key);
+  const calls=()=>view.calls.filter(c=>c.body.action==='assistant');
+  await view.root.locator('.year-row').filter({hasText:'7B'}).getByTestId('year-class-work').click();
+  await expect(ai('summary')).toBeVisible();
+  assert.equal(calls().length,0);
+  await ai('summary').dblclick();
+  await expect(ai('response')).toContainText('10');
+  assert.equal(calls().length,1);
+  await ai('remediation').first().press('Enter');
+  await expect(ai('response')).toHaveCount(2);
+  await expect(ai('response').last()).toContainText('Կոտորակ');
+  await layout(view.page,'ai-intervention');
+  await ai('author').click();
+  await expect(ai('text')).toBeVisible();
+  await layout(view.page,'ai-authoring');
+  const generated=await ai('text').inputValue();
+  await ai('text').fill(generated+'\nԱմփոփեք զույգերով։');
+  await ai('reason').fill('Համատեղ քննարկում։');
+  await ai('edit').click();
+  await expect(ai('draft')).toContainText('Տարբերակ 2');
+  await ai('reason').fill('Պետք է ճշտել օրինակը։');
+  await ai('reject').click();
+  await expect(ai('draft')).toContainText('Մերժված');
+  await expect(ai('text')).toHaveCount(0);
+  await ai('drafts').click();
+  await expect(ai('draft')).toContainText('Ամփոփեք զույգերով։');
+  await work('details').click();
+  await ai('feedback').click();
+  await expect(ai('response')).toContainText('1');
+  await layout(view.page,'ai-feedback');
+  await expect(work('reassess')).toBeEnabled();
+  assert.ok(view.calls.filter(c=>c.body.action==='intervention').every(c=>['board','directory'].includes(c.body.command.op)));
+  assert.ok(calls().every(c=>!('prompt' in c.body.command)&&!('facts' in c.body.command)));
+  const inactive=await rolePage(t,2501,'/index.html?view=work',{...options,aiMode:'off'});
+  await expect(inactive.root.getByTestId('work-inbox')).toBeVisible();
+  await expect(inactive.root.getByTestId('ai-panel')).toHaveCount(0);
+  assert.ok(!inactive.calls.some(c=>c.body.action==='assistant'));
+  const pupil=await rolePage(t,2501,'/index.html?view=work',options);
+  await expect(pupil.root.getByTestId('ai-hint')).toBeVisible();
+  await expect(pupil.root.getByTestId('ai-author')).toHaveCount(0);
+  await expect(pupil.root.locator('.year-row')).toHaveCount(1);
+  await pupil.root.getByTestId('ai-explanation').press('Enter');
+  await expect(pupil.root.getByTestId('ai-response')).toContainText('1 / 2');
+  await layout(pupil.page,'ai-student');
+  await pupil.root.getByTestId('ai-hint').click();
+  await expect(pupil.root.getByTestId('ai-response')).toContainText('Դասի հուշում');
+  await expect(pupil.root).not.toContainText('Ամփոփեք զույգերով։');
+  await expect(pupil.root.getByTestId('work-submit')).toHaveCount(0);
+});
+
+test('controlled AI delays and quota failures leave the original score, inbox and navigation usable',async t=>{
+  const {aiSchool,practice}=await import('../fixtures/ai25.mjs');
+  const school=await aiSchool();
+  t.after(()=>school.close());
+  await practice(school.db,{submitted:true});
+  let release,started;
+  const observed=new Promise(resolve=>{started=resolve});
+  const pending=new Promise(resolve=>{release=resolve});
+  const student=await rolePage(t,2501,'/index.html?view=work',{
+    school,interventionMode:analyticsMode,aiMode:'simulation-v1',override:async(body,result)=>{
+      if(body.action!=='assistant')return result;
+      if(body.command.task==='hint'){
+        started();
+        await pending;
+        return result;
+      }
+      return {status:429,body:{status:429,error:'ai_budget_exhausted'}};
+    }
+  });
+  const ctl=key=>student.root.getByTestId(key);
+  await ctl('ai-explanation').click();
+  await expect(ctl('ai-panel')).toContainText('սահմանը սպառվել է');
+  await expect(ctl('work-inbox')).toContainText('1 / 2');
+  await ctl('ai-hint').click();
+  await observed;
+  await expect(ctl('ai-hint')).toBeDisabled();
+  await ctl('year-tools-back').click();
+  await expect(ctl('year-placement')).toBeVisible();
+  release();
+  await ctl('year-assigned').click();
+  await expect(ctl('work-inbox')).toContainText('1 / 2');
+  await expect(ctl('ai-hint')).toBeEnabled();
+  await expect(ctl('ai-response')).toHaveCount(0);
+  assert.equal(student.calls.filter(c=>c.body.action==='assistant').length,2);
 });

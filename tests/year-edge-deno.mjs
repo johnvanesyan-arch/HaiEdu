@@ -36,6 +36,13 @@ const mock = serve(options, async req => {
       if (url.pathname === "/rest/v1/rpc/service_intervention_245" && body.p_school===school &&
           body.p_actor===actor && body.p_session===session && body.p_command.op==="board")
         return Response.json({...body.p_command,role:"teacher",today:"2026-12-14",endsOn:"2027-07-01",roster:[],bank:[],plans:[]});
+      if (url.pathname === "/rest/v1/rpc/service_ai_context_25" && body.p_school===school && body.p_selector?.task==="summary")
+        return Response.json({role,task:"summary",scopeKey:"a".repeat(64)});
+      if (url.pathname === "/rest/v1/rpc/service_ai_ledger_25" && body.p_school===school &&
+          body.p_command?.selector?.task==="summary" && body.p_command?.scopeKey==="a".repeat(64)) {
+        if (body.p_command.op==="reserve")return Response.json({state:"reserved",remaining:23});
+        if (body.p_command.op==="finish")return Response.json({state:"done",remaining:23,text:body.p_command.text});
+      }
       if (url.pathname === "/rest/v1/rpc/service_year_workspace_185" && body.p_school === school)
         return Response.json({context:{schoolId:school}});
     }
@@ -51,6 +58,7 @@ try {
     aud:"authenticated",aal:"aal1",exp:Math.floor(Date.now()/1000)+60}),encode("synthetic")].join(".");
   Deno.env.set("SUPABASE_URL",origin(mock));
   Deno.env.set("SUPABASE_SERVICE_ROLE_KEY","isolated-fixture");
+  Deno.env.set("HAIEDU_AI_MODE","off");
   Deno.env.set("HAIEDU_INTERVENTION_MODE","off");
   Deno.env.set("HAIEDU_ADVANCED_ANALYTICS_MODE","off");
   Deno.env.set("HAIEDU_SCHOOL_YEAR_MODE","off");
@@ -116,13 +124,28 @@ try {
   assert.deepEqual((await board.json()).data.suggestions,[]);
   assert.deepEqual(calls,[...admission,"/rest/v1/profiles","/rest/v1/rpc/service_intervention_245","/rest/v1/rpc/service_staff_evidence_24"]);
   calls.length=0;
+  const advice={action:"assistant",schoolId:school,command:{op:"generate",task:"summary",yearId,assignmentId,releaseId,
+    requestId:crypto.randomUUID()}};
+  assert.equal((await (await post(advice)).json()).status,503);
+  assert.deepEqual(calls,[...admission,"/rest/v1/profiles"]);
+  calls.length=0;
+  Deno.env.set("HAIEDU_AI_MODE","simulation-v1");
+  const summary=await post(advice);
+  assert.equal(summary.status,200);
+  const generated=(await summary.json()).data;
+  assert.equal(generated.simulated,true);
+  assert.equal(generated.remaining,23);
+  assert.ok(generated.text.length>0);
+  assert.deepEqual(calls,[...admission,"/rest/v1/profiles","/rest/v1/rpc/service_ai_context_25",
+    "/rest/v1/rpc/service_staff_evidence_24","/rest/v1/rpc/service_ai_ledger_25","/rest/v1/rpc/service_ai_ledger_25"]);
+  calls.length=0;
   busy = true;
   const deferred = await post(selection);
   assert.equal(deferred.status,429);
   assert.equal(deferred.headers.get("retry-after"),"45");
   await deferred.body.cancel();
   assert.deepEqual(calls,admission);
-  console.log("PASS native Deno and SDK with loopback fixtures, disabled route, workspace, gated learner history, personal download, staff analytics, intervention gates and deferred admission");
+  console.log("PASS native Deno and SDK with loopback fixtures, disabled route, workspace, gated learner history, personal download, staff analytics, intervention gates, simulated assistance and deferred admission");
 } finally {
   Deno.serve = serve;
   await app?.shutdown();

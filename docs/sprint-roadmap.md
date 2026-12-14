@@ -1,7 +1,10 @@
 # Armenian Curriculum Mastery Platform — Sprint Roadmap
 
+<!-- sprint-25-controlled-ai-20261214 -->
+**14 December 2026 UTC — [Sprint 25, local simulation](sprint-25-controlled-ai-20261214.md).** Phases 25.1–25.6 now connect controlled assistance to the local teacher and learner workflows. A simulator chooses from bounded teaching strategies. Live AI integration and evaluation in 25.7 stay deferred. Sprint 26 remains next in the local platform sequence.
+
 <!-- sprint-24-5-teacher-interventions-20261214 -->
-**14 December 2026 UTC — [Sprint 24.5, local only](sprint-24-5-teacher-interventions-20261214.md).** Teachers can choose current approved practice, review data-backed suggestions, record overrides and inspect follow-up results. Students receive work only after an explicit assignment. The next functional sprint is 25. Sprints 20–22 remain postponed.
+**14 December 2026 UTC — [Sprint 24.5, local only](sprint-24-5-teacher-interventions-20261214.md).** Teachers can choose current approved practice, review data-backed suggestions, record overrides and inspect follow-up results. Students receive work only after an explicit assignment. The local AI rehearsal follows in Sprint 25. Sprints 20–22 remain postponed.
 
 <!-- sprint-24-analytics-20261214 -->
 **14 December 2026 UTC — [Sprint 24 analytics, local only](sprint-24-analytics-20261214.md).** The local teacher and school reports connect class progress, curriculum coverage, question review and recurring difficulties. Sprint 24.5 follows with assessment decisions, assignments and follow-up workflows. The analytics rules have been exercised with fictional records only.
@@ -912,7 +915,7 @@ Routing guidance before Sprint 11 technical handoff, preserved for history. That
 | 23 | Cross-Grade / Cross-Subject Learner Profile | ⏳ | Build longitudinal, curriculum-version-aware learner state that survives grade/school changes and can support cross-grade/cross-subject prerequisites. |
 | 24 | Advanced Teacher, School & Curriculum Analytics | ⏳ | Add evidence-confidence-aware instructional, cohort, school, curriculum-implementation, growth, engagement, question-quality and explainable analytics. |
 | 24.5 | Teacher Assessment, Intervention & Remediation Workflows | 🟡 | [Teacher and student rehearsal](sprint-24-5-teacher-interventions-20261214.md) passed locally. Hosted access and pilot validation remain gated. |
-| 25 | Controlled AI Layer | ⏳ | Introduce provider-independent, bounded AI assistance while keeping official curriculum identity, grading, mastery evidence, permissions and progress deterministic/auditable. |
+| 25 | Controlled AI Layer | 🟡 | [Phases 25.1–25.6](sprint-25-controlled-ai-20261214.md) rehearsed with simulated responses. Live provider work in 25.7 is deferred. The gateway provides bounded assistance while keeping official curriculum identity, grading, mastery evidence, permissions and progress deterministic/auditable. |
 | 26 | National-Scale Readiness | ⏳ | Prepare multi-school governance, large-scale operations, curriculum-update governance, regional/national administration, security and support for national deployment. |
 
 ## Historical delivery record — Sprint 11
@@ -2392,7 +2395,7 @@ The owner postponed Sprints 20–22 on 14 December 2026. Retain the [Physics pro
 | 25 | Add AI assistance for feedback, explanations and teacher summaries. | Preserve the existing authority for grading, access, mastery and progress. |
 | 26 | Prepare for regional administration, larger deployments, recovery, governance and support. | Verify capacity and operating procedures in the intended environment. |
 
-**Recommended sequence.** Sprints 23, 24 and 24.5 connect student history to a teacher decision and a follow-up result in local development. Continue with controlled AI in Sprint 25, then national-scale readiness in Sprint 26. This sequence does not authorize a deployment.
+**Recommended sequence.** Sprints 23, 24 and 24.5 connect student history to a teacher decision and a follow-up result in local development. Sprint 25 adds local assistance. Continue with national-scale readiness in Sprint 26. Phase 25.7 is deferred. This sequence does not authorize a deployment.
 
 **Earlier work still open.** The [four-subject rehearsal](sprint-16-4-isolated-integration-20261206.md) passed isolated checks. Complete 16.4 and 16.5C with the actual Grade 7 workflows, including Algebra and Armenian Review and Mastery qualification, browser checks and usability acceptance before the formal Sprint 17 school pilot. Verify hosted sign-in, performance and recovery under Sprint 18. Verify the hosted year lifecycle and provider operations under 18.5. The [Sprint 19 rehearsal](sprint-19-institutional-beta-20261214.md) leaves institutional privacy, support and live adoption open. The production QA pause remains in effect.
 
@@ -2497,6 +2500,8 @@ The [local workflow](sprint-24-5-teacher-interventions-20261214.md) connects tea
 AI-generated assessment items or remediation content remain unreviewed unless explicitly approved under content governance.
 
 ## Sprint 25 — Controlled AI Layer
+
+[Local rehearsal for 25.1–25.6](sprint-25-controlled-ai-20261214.md) covers a replaceable gateway, post-practice explanations and hints, evidence-based remediation, teacher summaries and feedback, private activity drafts with human decisions, and privacy and usage limits. Phase 25.7 is deferred. The possibilities below describe the wider design. No real provider, external free-form feedback, or official curriculum mapping was enabled.
 
 Implement a provider-independent AI service/model gateway so platform functions are not coupled throughout the codebase to one vendor/model. AI receives only task-relevant context and remains subordinate to curriculum, evidence, permissions and deterministic governance.
 

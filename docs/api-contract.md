@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- sprint-25-controlled-ai-20261214 -->
+**14 December 2026 UTC — [Sprint 25, local simulation](sprint-25-controlled-ai-20261214.md).** The [assistance contract](sprint-25-controlled-ai-20261214.md#request-contract) extends `academic-year-workspace` with `action: "assistant"` and `generate`, `drafts` and `review` commands. `HAIEDU_AI_MODE=simulation-v1` enables simulated suggestions only under the existing school-year, intervention and role gates. The server resolves context and reserves an allowance before invoking the simulator.
+
 <!-- sprint-24-5-teacher-interventions-20261214 -->
 **14 December 2026 UTC — [Sprint 24.5, local only](sprint-24-5-teacher-interventions-20261214.md).** The [intervention commands](sprint-24-5-teacher-interventions-20261214.md#request-contract) share `academic-year-workspace`. Current roles and the server setting `HAIEDU_INTERVENTION_MODE=rehearsal-v1` gate access. `get-student-dashboard` advertises the optional My work entry for a current school. Rehearsal used local accounts and simulated identity only.
 

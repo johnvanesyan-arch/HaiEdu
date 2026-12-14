@@ -1,5 +1,8 @@
 # Controlled backend deployment — BF-20
 
+<!-- sprint-25-controlled-ai-20261214 -->
+**14 December 2026 UTC — [Sprint 25, local simulation](sprint-25-controlled-ai-20261214.md).** Install the [context and ledger scripts](sprint-25-database-20261214.md#installation-and-recovery) in order after Sprint 24.5 for isolated tests. `academic-year-workspace` is the only changed runtime entry point. Keep `HAIEDU_AI_MODE` unset in hosted environments. A live provider and operational rollout remain separate future decisions.
+
 <!-- sprint-24-5-teacher-interventions-20261214 -->
 **14 December 2026 UTC — [Sprint 24.5, local only](sprint-24-5-teacher-interventions-20261214.md).** After Sprint 24, install the [three intervention scripts in order](sprint-24-5-database-20261214.md#installation-and-recovery) only in the isolated rehearsal. A future rollout would need both `academic-year-workspace` and `get-student-dashboard`, matching browser assets and separate approval. Keep `HAIEDU_INTERVENTION_MODE` unset on hosted systems.
 

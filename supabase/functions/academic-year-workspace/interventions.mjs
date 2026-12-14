@@ -39,11 +39,11 @@ async function digest(data){
 // The very same missed-item pairs drive Sprint 24 reports. Names are labels,
 // never join keys. An approved prerequisite also needs its own repeated gap
 // in the same group/model. Keep all selected items on one released blueprint.
-export async function suggestions(board,facts,selection){
+export async function suggestions(board,facts,selection,collectGap){
   validate(facts,selection,'teacher');
   if(facts.scope!=='current')throw Error('history');
   const roster=new Set(board.roster.map(r=>r.id)),groups=new Map(),bank=new Map();
-  coverageMetrics(facts,g=>groups.set(g.skillId,g));
+  coverageMetrics(facts,g=>{groups.set(g.skillId,g);collectGap?.(g)});
   for(const item of board.bank){
     if(!bank.has(item.skillId))bank.set(item.skillId,[]);
     bank.get(item.skillId).push(item);

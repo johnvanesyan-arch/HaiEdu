@@ -5,6 +5,8 @@ import {terminologyHy} from '../web/terminology.hy.mjs';
 import {dashboardTextHy} from '../supabase/functions/_shared/dashboard-copy.hy.mjs';
 import {responseTextHy} from '../supabase/functions/_shared/response-copy.hy.mjs';
 
+import {adviceTextHy} from '../supabase/functions/academic-year-workspace/ai-simulation-copy.hy.mjs';
+
 const root = new URL('../supabase/functions/', import.meta.url);
 const source = file => readFileSync(new URL(file, root), 'utf8');
 const entries = names => names.map(fn => fn + '/index.ts');
@@ -60,11 +62,18 @@ test('Edge labels, numbers and dynamic explanations preserve terms and parameter
   assert.equal(responseTextHy.accountBlockers(literal), 'Նախ փոխանցեք կամ կարգավորեք կապված գրառումները՝ ' + literal);
 });
 
+test('the assistance catalogue exposes only the six simulated feedback renderers',()=>{
+  assert.ok(Object.isFrozen(adviceTextHy));
+  assert.deepEqual(Object.keys(adviceTextHy).sort(),['author','explanation','feedback','hint','remediation','summary']);
+  for(const render of Object.values(adviceTextHy))assert.equal(typeof render,'function');
+});
+
 test('Edge Armenian text outside the catalogues is limited to grading, authoring rules and durable audit records', () => {
   const exceptions = {};
   for (const name of readdirSync(root, {recursive: true})) {
     const file = name.replaceAll('\\', '/');
-    if (!/\.(js|mjs|ts)$/.test(file) || ['_shared/dashboard-copy.hy.mjs', '_shared/response-copy.hy.mjs'].includes(file)) continue;
+    if (!/\.(js|mjs|ts)$/.test(file) || ['_shared/dashboard-copy.hy.mjs', '_shared/response-copy.hy.mjs',
+        'academic-year-workspace/ai-simulation-copy.hy.mjs'].includes(file)) continue;
     const matches = source(file).split('\n').filter(line => /[Ա-ֆ]/u.test(line));
     if (matches.length) exceptions[file] = matches.length;
   }

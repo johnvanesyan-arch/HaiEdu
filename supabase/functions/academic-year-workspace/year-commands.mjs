@@ -1,3 +1,4 @@
+import {handleAssistant} from './ai-commands.mjs';
 import {handleIntervention} from './interventions.mjs';
 import {staffReport} from './analytics24.mjs';
 import {validProfilePage,validHistoryExport} from './profile-commands.mjs';
@@ -81,8 +82,13 @@ const conflict = new Set(['preview_stale','confirmation_conflict','batch_replay_
 
 export async function yearCommand(identity,body,rpc) {
   if (!identity || !uuid(identity.actorId) || !uuid(identity.sessionId)) return denied();
+  if (plain(body) && body.action==='assistant') {
+    return handleAssistant(identity,body,rpc,{uuid,text,revision,plain,denied,invalid,unavailable});
+  }
   if (plain(body) && body.action==='intervention') {
-    return handleIntervention(identity,body,rpc,{uuid,nullableId,text,revision,date,plain,uniqueIds,denied,invalid,unavailable});
+    const result=await handleIntervention(identity,body,rpc,{uuid,nullableId,text,revision,date,plain,uniqueIds,denied,invalid,unavailable});
+    if(identity.ai===true&&result.status===200&&['board','inbox'].includes(body.command.op))result.data.aiAvailable=true;
+    return result;
   }
   if (plain(body) && ['advancedAnalytics','exportAnalytics','exportHistory'].includes(body.action)) {
     const personal=body.action==='exportHistory';

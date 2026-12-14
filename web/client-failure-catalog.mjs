@@ -13,6 +13,8 @@ export function failureOperation(route, options) {
     const body = own(options, 'body'), action = own(body, 'action');
     if (route === 'institutional-beta')
       return ['configuration','supportList','supportSchools'].includes(action) ? 'dashboard_load' : 'admin_action';
+    if (route === 'academic-year-workspace' && action==='assistant')
+      return own(own(body,'command'),'op')==='review'?'content_action':'dashboard_load';
     if (route === 'academic-year-workspace' && action==='intervention'){
       const op=own(own(body,'command'),'op');
       if(['directory','board','inbox','open'].includes(op))return 'dashboard_load';

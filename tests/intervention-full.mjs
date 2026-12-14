@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import {id} from './fixtures/year-lifecycle-db.mjs';
 import {rehearseProfile} from './profile-full.mjs';
 
@@ -59,7 +60,7 @@ const practiceItems=`
 `;
 
 const files=candidates();
-await rehearseProfile(async({sql,race,denied,fingerprint,release,yearId,blueprints})=>{
+export const rehearseIntervention=extend=>rehearseProfile(async({sql,race,denied,fingerprint,release,yearId,blueprints})=>{
   sql(previous.join('\n'));
   sql("update profiles set display_name='Learner '||right(id::text,2) where role='student';");
   const original=fingerprint().split('\n');
@@ -258,6 +259,9 @@ await rehearseProfile(async({sql,race,denied,fingerprint,release,yearId,blueprin
   apply();
   assert.equal(fingerprint(),populated);
   console.log('PASS reciprocal attempts, exposure, profile and staff evidence. Reinstallation preserved populated records');
+  // Exercise later features against committed classroom work. The returned
+  // check runs on both the original and the restored database.
+  const verify=await extend?.({sql,race,denied,fingerprint,boardA,boardB,planId,followupId:repeat.planId,openId:issued.planId});
   return {
     controlPractice,
     beforeMastery(){
@@ -270,8 +274,11 @@ await rehearseProfile(async({sql,race,denied,fingerprint,release,yearId,blueprin
       console.log('PASS old work no longer accessible after transfer, no assignment inherited by receiving school');
     },
     beforeDeparture(){evidence();},
-    afterDeparture(){privileges();evidence();},
+    afterDeparture(){privileges();evidence();verify?.();},
   };
-},practiceItems);
-assert.equal(hash(files),hash(candidates()),'Sprint 24.5 SQL changed during rehearsal');
-console.log('PASS Sprint 24.5 SQL SHA-256',hash(files));
+},practiceItems).then(()=>{
+  assert.equal(hash(files),hash(candidates()),'Sprint 24.5 SQL changed during rehearsal');
+  console.log('PASS Sprint 24.5 SQL SHA-256',hash(files));
+});
+
+if(process.argv[1]===fileURLToPath(import.meta.url))await rehearseIntervention();

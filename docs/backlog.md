@@ -1,7 +1,10 @@
 # Product backlog
 
+<!-- sprint-25-controlled-ai-20261214 -->
+**14 December 2026 UTC — [Sprint 25, local simulation](sprint-25-controlled-ai-20261214.md).** The simulator covers gateway, student help, teacher analysis, feedback, private authoring and budget controls. Phase 25.7 remains deferred until a provider, privacy terms, retention rules, Armenian evaluations and real spending limits are agreed. Sprint 26 is the next functional sprint. Sprints 20–22 remain on hold.
+
 <!-- sprint-24-5-teacher-interventions-20261214 -->
-**14 December 2026 UTC — [Sprint 24.5, local only](sprint-24-5-teacher-interventions-20261214.md).** Teacher decisions, assignment delivery, submitted results and the follow-up queue have been exercised locally. Next in sequence is Sprint 25, controlled AI. Before a pilot, review the warning rules and workload with teachers, verify accessibility and assessment policy with realistic class sizes and measure the intended hosted configuration. Content expansion stays postponed.
+**14 December 2026 UTC — [Sprint 24.5, local only](sprint-24-5-teacher-interventions-20261214.md).** Teacher decisions, assignment delivery, submitted results and the follow-up queue have been exercised locally. At that checkpoint, controlled AI followed in Sprint 25. Before a pilot, review the warning rules and workload with teachers, verify accessibility and assessment policy with realistic class sizes and measure the intended hosted configuration. Content expansion stays postponed.
 
 <!-- sprint-24-analytics-20261214 -->
 **14 December 2026 UTC — [Sprint 24 analytics, local only](sprint-24-analytics-20261214.md).** At this checkpoint, teacher-controlled actions were still pending. Before any pilot, validate comparability, participation and privacy thresholds, representative concurrent loads and real staff usability. The subject expansion pause remains in force.

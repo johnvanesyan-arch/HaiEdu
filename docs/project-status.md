@@ -1,5 +1,8 @@
 # Project status register
 
+<!-- sprint-25-controlled-ai-20261214 -->
+**14 December 2026 UTC — [Sprint 25, local simulation](sprint-25-controlled-ai-20261214.md).** Phases 25.1–25.6 are implemented in the local rehearsal. Teachers can inspect class patterns, draft feedback and review private activities. Students can request guidance on completed assigned practice. The [PostgreSQL rehearsal](sprint-25-database-20261214.md) covers permissions, concurrent reservations, budget ceilings, review history and recovery. Phase 25.7 remains deferred. No hosted release, real-model assessment or school pilot.
+
 <!-- sprint-24-5-teacher-interventions-20261214 -->
 **14 December 2026 UTC — [Sprint 24.5, local only](sprint-24-5-teacher-interventions-20261214.md).** The local teacher assessment builder, early warnings, intervention history, targeted homework, remediation and reassessment workflow passed the two-role rehearsal. The [database rehearsal](sprint-24-5-database-20261214.md) verifies concurrent decisions, assignments, answer evidence, transfers and recovery. Recommendations and review intervals are provisional. No school rollout, production access check or owner usability acceptance.
 

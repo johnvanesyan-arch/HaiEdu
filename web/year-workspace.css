@@ -159,3 +159,32 @@
 .year-workspace .work-surface :is(ul:not(.year-list),ol){padding-inline-start:1.45rem}
 .year-workspace .work-surface input[type=date]{min-width:0;max-width:100%;line-height:1.4}
 .year-workspace .work-surface h3:focus{outline:2px solid #a9710e;outline-offset:3px}
+
+/* Assistance stays visually separate from recorded results and teacher actions. */
+.year-workspace fieldset.ai-panel{
+  display:grid;gap:.62rem;grid-template-columns:minmax(0,1fr);flex:1 1 100%;width:100%;
+  padding:clamp(.75rem,2cqi,1rem);background:#f1f6fb;border:1px solid #c6d9e8;color:#193955;
+}
+.year-workspace .ai-panel :is(.ai-status,.ai-output,.ai-response,.ai-draft){display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
+.year-workspace .ai-panel :is(.ai-status,.ai-output):empty{display:none}
+.year-workspace .ai-panel .ai-badge{font-size:.9rem;line-height:1.4;font-weight:700;color:#24557e}
+.year-workspace .ai-panel .year-actions{align-items:center}
+.year-workspace .ai-panel .year-actions>label{flex:1 1 14rem}
+.year-workspace .ai-panel .ai-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;color:#193955}
+.year-workspace .ai-panel .ai-response,.year-workspace .ai-panel .ai-draft{background:#fff;padding:.85rem;border-radius:.75rem}
+.year-workspace .ai-panel .ai-response .ai-draft{padding:0}
+.year-workspace .ai-panel details .ai-body{padding:0 .8rem .8rem}
+.year-workspace .ai-panel :is(.ai-response,.ai-draft):focus{outline:2px solid #376c9b;outline-offset:3px}
+.year-workspace .ai-panel .year-muted{color:#425e70}
+.year-workspace .ai-panel button.ghost{border-color:#83a8c7;color:#244f74}
+.year-workspace .ai-panel button.ghost:not(:disabled):hover{background:#244f74;color:#fff}
+@container(max-width:25rem){
+  .year-workspace :is(.year-row,.work-signal):has(.ai-panel),
+  .year-workspace fieldset.ai-panel,
+  .year-workspace .ai-panel :is(.ai-response,.ai-draft,button,input,textarea){
+    padding-inline:clamp(4px,2cqi,8px)
+  }
+  .year-workspace .ai-panel .ai-response .ai-draft{padding-inline:0}
+  .year-workspace .ai-panel .year-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+  .year-workspace .year-content:has(.ai-panel){padding-inline:clamp(6px,2.5cqi,10px)}
+}

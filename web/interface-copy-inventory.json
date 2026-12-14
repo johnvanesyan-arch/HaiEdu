@@ -8909,6 +8909,264 @@
       ],
       "legacyIdentities": []
     },
+    "web/ai-assistance.mjs": {
+      "references": [
+        {
+          "key": "assist.author",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.changed",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.created",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.draftText",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.edit",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.empty",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.explanation",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.feedback",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.hint",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.human",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.idea",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.invalid",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.keep",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.kept",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.lastReason",
+          "parameters": [
+            "reason"
+          ],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.later",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.list",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.next",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.original",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.pending",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.prev",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.privacy",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.quota",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.reason",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.reasonNeeded",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.reject",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.rejected",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.remaining",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.remediate",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.retry",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.revision",
+          "parameters": [
+            "number"
+          ],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.saveFirst",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.score",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.simulation",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.skill",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.stored",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.summary",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.teacher",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.unavailable",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.unchanged",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "assist.wait",
+          "parameters": [],
+          "catalogue": "web/ai-assistance-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
     "web/interventions.mjs": {
       "references": [
         {
