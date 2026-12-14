@@ -1,5 +1,8 @@
 # Project status register
 
+<!-- sprint-26-national-readiness-20261214 -->
+**14 December 2026 UTC — [Sprint 26, local rehearsal](sprint-26-national-readiness-20261214.md).** Phases 26.1–26.6 link schools and regions, grant time-limited oversight, publish privacy-filtered participation totals, govern programme versions and monitor escalations and recovery. The [scale rehearsal](sprint-26-scale-20261214.md) checked 25,000 synthetic learners across 250 schools. The [isolated restore](sprint-26-recovery-20261214.md) matched 218 tables. Phase 26.7 is deferred. No hosted capacity, availability, live sign-in, real-school acceptance or production deployment is claimed.
+
 <!-- sprint-25-controlled-ai-20261214 -->
 **14 December 2026 UTC — [Sprint 25, local simulation](sprint-25-controlled-ai-20261214.md).** Phases 25.1–25.6 are implemented in the local rehearsal. Teachers can inspect class patterns, draft feedback and review private activities. Students can request guidance on completed assigned practice. The [PostgreSQL rehearsal](sprint-25-database-20261214.md) covers permissions, concurrent reservations, budget ceilings, review history and recovery. Phase 25.7 remains deferred. No hosted release, real-model assessment or school pilot.
 

@@ -1,5 +1,8 @@
 # Controlled backend deployment — BF-20
 
+<!-- sprint-26-national-readiness-20261214 -->
+**14 December 2026 UTC — [Sprint 26, local rehearsal](sprint-26-national-readiness-20261214.md).** Use the [isolated rehearsal and recovery sequence](sprint-26-recovery-20261214.md) after Sprint 25. Install the five candidate scripts under `supabase/releases/sprint-26/` in numeric order. Leave `HAIEDU_NATIONAL_MODE` unset on hosted systems. These local checks give no release approval.
+
 <!-- sprint-25-controlled-ai-20261214 -->
 **14 December 2026 UTC — [Sprint 25, local simulation](sprint-25-controlled-ai-20261214.md).** Install the [context and ledger scripts](sprint-25-database-20261214.md#installation-and-recovery) in order after Sprint 24.5 for isolated tests. `academic-year-workspace` is the only changed runtime entry point. Keep `HAIEDU_AI_MODE` unset in hosted environments. A live provider and operational rollout remain separate future decisions.
 

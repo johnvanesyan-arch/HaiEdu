@@ -1,5 +1,5 @@
 type AdminClient = {
-  rpc: (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }>;
+  rpc: (fn: string, args: Record<string, unknown>) => PromiseLike<{ data: unknown; error: unknown }>;
 };
 
 function parseJwtPayload(token: string): Record<string, unknown> | null {

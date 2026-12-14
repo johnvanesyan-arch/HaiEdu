@@ -37765,6 +37765,642 @@
       ],
       "legacyIdentities": [],
       "rawArmenianExceptions": []
+    },
+    "web/national.mjs": {
+      "references": [
+        {
+          "key": "national.acknowledge",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.acknowledged",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.addition",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.allow",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.area",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.asOf",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.baseline",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.cancel",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.cases",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.changed",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.choose",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.classes",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.close",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.confirm",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.conflict",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.country",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.createRegion",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.current",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.curriculum",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.days",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.daysUnit",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.delegate",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.delegates",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.denied",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.drill",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.effective",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.empty",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.error",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.escalate",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.escalated",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.escalations",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.failed",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.freeze",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.governance",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.grade",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.impact",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.initial",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.intro",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.invalid",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.lastDrill",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.learners",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.linkSchool",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.loading",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.manual",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.master",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.member",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.missing",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.more",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.name",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.national",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.no",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.none",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.number",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.observe",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.open",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.operations",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.overdue",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.participation",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.passed",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.pause",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.paused",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.pending",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.permanent",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.pilot",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.previous",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.privacy",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.promote",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.publishSnapshot",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.recovery",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.refresh",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.regional",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.remove",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.report",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.resolve",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.result",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.resume",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.retry",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.revoke",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.rights",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.rollback",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.rolledBack",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.saved",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.saving",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.schools",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.scope",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.seconds",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.source",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.stage",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.stageLabel",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.stale",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.support",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.suppressed",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.tables",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.title",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.unavailable",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.units",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.unmapped",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.unseen",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.until",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.urgent",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.version",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.versions",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.view",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.year",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "national.yes",
+          "parameters": [],
+          "catalogue": "web/national-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
     }
   }
 }

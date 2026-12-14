@@ -45,7 +45,9 @@ function curriculum() {
     'commit;',
   ].join('\n');
 }
-export function installBetaOnboarding(sql) {
+// Optional additional fictional curriculum joins this historical fixture
+// before later release transitions and school onboarding are installed.
+export function installBetaOnboarding(sql,extraProgramme='') {
   assert.equal(sql('show server_version_num'),'170006');
   assert.equal(sql('show listen_addresses'),'');
   const baseline=checked('supabase/baseline/schema.sql');
@@ -64,7 +66,7 @@ export function installBetaOnboarding(sql) {
     `with seed as (insert into auth.users(id,created_at,email_confirmed_at)
       values ('${id(10)}',now(),now()) returning id)
       insert into public.profiles(id,role) select id,'admin' from seed;`,
-    curriculum(),
+    curriculum()+extraProgramme,
   ].join('\n'));
   for(const name of ['sprint-18-managed-auth','sprint-18-auth-locks']){
     sql('set client_min_messages=warning;\n'+read('supabase/releases/'+name+'/forward.sql'));

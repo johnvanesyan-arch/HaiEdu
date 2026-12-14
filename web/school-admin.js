@@ -16,23 +16,33 @@ const dashboardState = {
 let teacherRosterLoadVersion = 0;
 let analyticsLoadVersion = 0;
 let invitationVersion = 0, subjectVersion = 0;
-let retired = false, betaTools;
+let retired = false, betaTools, nationalTools;
 async function syncBetaTools(hint, version) {
   const current=()=>!retired && invitationVersion===version;
   if(!current())return;
   if(!id || hint?.actorId!==id) {
     betaTools?.dispose();
     betaTools=null;
+    nationalTools?.dispose();
+    nationalTools=null;
     return;
   }
-  if(betaTools)return;
+  const school=profile.role==='school_admin';
+  const anchor=school?$('overviewMessage'):$('schoolForm');
+  if(hint.national!==true){
+    nationalTools?.dispose();
+    nationalTools=null;
+  }
+  if(betaTools&&(!hint.national||nationalTools))return;
   try {
     const {mountBetaTools}=await import('./institutional-beta.mjs');
-    if(!current()||betaTools)return;
-    const school=profile.role==='school_admin';
-    const anchor=school?$('overviewMessage'):$('schoolForm');
-    betaTools=mountBetaTools({anchor,client:supabase,role:profile.role,actor:id,
+    if(!current())return;
+    betaTools??=mountBetaTools({anchor,client:supabase,role:profile.role,actor:id,
       school:()=>school?dashboardState.schools.find(s=>s.id===$('overviewSchool').value):null});
+    if(hint.national===true&&!nationalTools){
+      const {mountNational}=await import('./national.mjs');
+      if(current()&&!nationalTools)nationalTools=mountNational({anchor,client:supabase,actor:id});
+    }
   }catch{
     if(current())message('pendingMessage',uiText('admin.school_admin.loadPendingInvites.2',undefined,adminTextHy),true);
   }
@@ -755,6 +765,7 @@ async function loadYears({departureMember} = {}) {
 $("overviewSchool").addEventListener("change", async (event) => {
   const schoolId = event.currentTarget.value;
   betaTools?.reset();
+  nationalTools?.reset();
   message("teacherMessage","");
   for (const id of ["yearSchool", "rosterSchool", "teacherSchool"]) $(id).value = schoolId;
   message("overviewMessage", uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
@@ -840,6 +851,7 @@ supabase.auth.onAuthStateChange((event,session) => {
     retired=true;
     releaseYear();
     betaTools?.dispose();
+    nationalTools?.dispose();
     ++analyticsLoadVersion;
     ++teacherRosterLoadVersion;
     ++invitationVersion;

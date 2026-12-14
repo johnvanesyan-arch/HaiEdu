@@ -6,8 +6,8 @@ import {once} from 'node:events';
 import {createInterface} from 'node:readline';
 import {chromium,expect} from '@playwright/test';
 
-test('local beta demo shares only escalated work and keeps school reviews between simulated visits',async t=>{
-  const server=spawn(process.execPath,['scripts/preview-institutional-beta.mjs'],{stdio:['ignore','pipe','inherit']});
+async function start(t,national=false){
+  const server=spawn(process.execPath,['scripts/preview-institutional-beta.mjs',...(national?['--national']:[])],{stdio:['ignore','pipe','inherit']});
   const stopped=once(server,'close');
   const stdout=createInterface({input:server.stdout});
   let browser;
@@ -20,7 +20,7 @@ test('local beta demo shares only escalated work and keeps school reviews betwee
     }
   });
   const [line]=await Promise.race([
-    once(stdout,'line',{signal:AbortSignal.timeout(30000)}),
+    once(stdout,'line',{signal:AbortSignal.timeout(60000)}),
     stopped.then(()=>{throw Error('Local demo exited before startup');}),
   ]);
   const url=line.match(/http:\/\/127\.0\.0\.1:\d+\//)?.[0];
@@ -46,6 +46,10 @@ test('local beta demo shares only escalated work and keeps school reviews betwee
   };
   page.setDefaultTimeout(7000);
   await page.goto(url);
+  return {page,actor,ctl,errors};
+}
+test('local beta demo shares only escalated work and keeps school reviews between simulated visits',async t=>{
+  const {page,actor,ctl,errors}=await start(t);
   await ctl('configuration').click();
   await expect(ctl('route')).toHaveCount(2);
   await expect(ctl('review')).toBeDisabled();
@@ -91,5 +95,35 @@ test('local beta demo shares only escalated work and keeps school reviews betwee
   await expect(ctl('school')).toContainText('ONE');
   await ctl('school').click();
   await expect(ctl('ticket')).toContainText('Հաշվի մուտք');
+  assert.deepEqual(errors,[]);
+});
+
+test('national rehearsal shares one frozen report across master, regional and national visits',async t=>{
+  const {page,actor,errors}=await start(t,true);
+  const tool=key=>page.getByTestId('national-'+key);
+  const year=new Date(Date.now()-100*86400000).getUTCFullYear();
+  const report=async()=>{
+    await tool('open').click();
+    await tool('report').click();
+    await tool('year').fill(String(year));
+    await tool('view').click();
+  };
+  await report();
+  await tool('publishSnapshot').click();
+  await tool('confirm').click();
+  await expect(tool('report-result')).toContainText('55%');
+  await actor(11);
+  await report();
+  await expect(tool('report-result')).toContainText('60%');
+  await expect(tool('scope').locator('option')).toHaveCount(1);
+  await expect(tool('delegates')).toHaveCount(0);
+  await actor(12);
+  await report();
+  await expect(tool('report-result')).toContainText('55%');
+  await expect(tool('scope').locator('option')).toHaveCount(3);
+  await expect(tool('delegates')).toHaveCount(0);
+  await tool('operations').click();
+  await expect(tool('drill')).toHaveCount(0);
+  await expect(tool('acknowledge')).toHaveCount(2);
   assert.deepEqual(errors,[]);
 });

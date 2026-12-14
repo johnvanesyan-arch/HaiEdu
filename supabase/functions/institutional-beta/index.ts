@@ -2,6 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 import { verifyReadIdentity } from "../_shared/teacher-read-identity.mjs";
 import { createRateBudgetGate } from "../_shared/rate-budget.mjs";
 import { yearSession } from "../_shared/year-access.mjs";
+import { nationalCommand } from "./national.mjs";
 import { betaCommand } from "./commands.mjs";
 
 // Rollout is opt-in. Once this endpoint is enabled its actor budget is
@@ -69,7 +70,10 @@ Deno.serve(async (request) => {
     if (!profile || profile.account_status !== "active" ||
         !["admin","school_admin"].includes(profile.role) || yearSession(token,identity.id,true) !== identity.sessionId)
       return fail("beta_unavailable",403);
-    const result = await betaCommand({actorId:identity.id,sessionId:identity.sessionId,role:profile.role},
+    const national = body?.action === "national";
+    if (national && Deno.env.get("HAIEDU_NATIONAL_MODE") !== "rehearsal-v1") return unavailable();
+    const dispatch = national ? nationalCommand : betaCommand;
+    const result = await dispatch({actorId:identity.id,sessionId:identity.sessionId,role:profile.role},
       body, (name: string, args: Record<string,unknown>) => client.rpc(name,args));
     return new Response(JSON.stringify(result), {status:result.status,headers});
   } catch {

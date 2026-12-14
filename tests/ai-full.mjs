@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import {id} from './fixtures/year-lifecycle-db.mjs';
 import {rehearseIntervention} from './intervention-full.mjs';
 
@@ -14,7 +15,8 @@ const packageSql=()=>['00-context','01-ledger']
   .map(name=>readFileSync('supabase/releases/sprint-25/'+name+'.sql','utf8')).join('');
 const source=packageSql();
 
-await rehearseIntervention(async({sql,race,denied,fingerprint,boardA,boardB,planId,followupId,openId})=>{
+export const rehearseAI=extend=>rehearseIntervention(async fixture=>{
+  const {sql,race,denied,fingerprint,boardA,boardB,planId,followupId,openId}=fixture;
   const scope=({yearId,assignmentId,releaseId})=>({yearId,assignmentId,releaseId});
   const a=scope(boardA),b=scope(boardB);
   const context=(actor,selector,school=2,owner=actor)=>
@@ -215,6 +217,8 @@ await rehearseIntervention(async({sql,race,denied,fingerprint,boardA,boardB,plan
   assert.equal(fingerprint(),populated);
   console.log('PASS separate school capacity, revoked completion, disabled mode, expiry and populated reinstallation');
 
+  // Later candidates can verify both the original and the restored database.
+  const verify=await extend?.(fixture);
   return ()=>{
     grants();
     assert.equal(total(),5);
@@ -228,7 +232,11 @@ await rehearseIntervention(async({sql,race,denied,fingerprint,boardA,boardB,plan
     assert.equal(usage.reduce((sum,row)=>sum+row.cost,0),11);
     assert.equal(usage.filter(row=>row.state==='failed').reduce((sum,row)=>sum+row.calls,0),2);
     console.log('PASS permissions, private draft, student replay, usage and policy boundaries');
+    verify?.();
   };
+}).then(()=>{
+  assert.equal(digest(source),digest(packageSql()),'Sprint 25 candidate changed during rehearsal');
+  console.log('PASS Sprint 25 SQL SHA-256',digest(source));
 });
-assert.equal(digest(source),digest(packageSql()),'Sprint 25 candidate changed during rehearsal');
-console.log('PASS Sprint 25 SQL SHA-256',digest(source));
+
+if(process.argv[1]===fileURLToPath(import.meta.url))await rehearseAI();

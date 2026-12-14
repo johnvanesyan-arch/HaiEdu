@@ -612,3 +612,25 @@
 @container(max-width:32rem){
   .beta-tools .beta-actions>button{flex:1 1 13rem}
 }
+
+/* Keep oversight controls in the existing administrator workspace. */
+.national-tools .national-metric{
+  display:grid;gap:.25rem;align-content:start;background:#fff;
+  border:1px solid #d5e1d9;border-radius:12px;padding:.8rem 1rem;
+}
+.national-tools .national-metric strong{font-size:1.25rem;line-height:1.35;font-variant-numeric:tabular-nums}
+.national-tools input{width:100%;min-height:46px;padding:.6rem .75rem;border:1px solid #799889;border-radius:12px;font:inherit}
+.national-tools h4:focus{outline:none}
+@container(max-width:24rem){
+  .national-tools .beta-card,.national-tools .national-metric{padding:.55rem}
+  .national-tools :is(button,input,select){padding:.5rem .4rem}
+}
+@container(max-width:11rem){
+  .national-tools .beta-card{padding:10px 6px}
+  .national-tools .national-metric{padding:8px 5px}
+  .national-tools .beta-card .national-metric{border:0;border-top:1px solid #d5e1d9;border-radius:0;padding-inline:0}
+  .national-tools .beta-card .national-metric strong{font-size:1.12rem}
+}
+@media(max-width:420px){
+  .school-admin-page .national-tools{padding:10px;margin-inline:-8px}
+}

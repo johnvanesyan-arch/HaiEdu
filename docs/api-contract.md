@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- sprint-26-national-readiness-20261214 -->
+**14 December 2026 UTC — [Sprint 26, local rehearsal](sprint-26-national-readiness-20261214.md).** With both rehearsal switches enabled, `institutional-beta` accepts `{action:'national',command}`. The [15-operation contract](sprint-26-national-readiness-20261214.md#request-contract) binds reads, decisions and retries to a current administrator session. `manage-staff-invitation` can signal dashboard availability. The signal grants no permission.
+
 <!-- sprint-25-controlled-ai-20261214 -->
 **14 December 2026 UTC — [Sprint 25, local simulation](sprint-25-controlled-ai-20261214.md).** The [assistance contract](sprint-25-controlled-ai-20261214.md#request-contract) extends `academic-year-workspace` with `action: "assistant"` and `generate`, `drafts` and `review` commands. `HAIEDU_AI_MODE=simulation-v1` enables simulated suggestions only under the existing school-year, intervention and role gates. The server resolves context and reserves an allowance before invoking the simulator.
 

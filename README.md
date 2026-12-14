@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- sprint-26-national-readiness-20261214 -->
+**14 December 2026 UTC — [Sprint 26, local rehearsal](docs/sprint-26-national-readiness-20261214.md).** Run `node scripts/preview-institutional-beta.mjs --national` with project dependencies installed to explore eight fictional schools, regional and national reports, staged curriculum changes and support. The dashboard and rehearsals use local data. Hosted capacity and infrastructure work in 26.7 stays deferred.
+
 <!-- sprint-25-controlled-ai-20261214 -->
 **14 December 2026 UTC — [Sprint 25, local simulation](docs/sprint-25-controlled-ai-20261214.md).** Try the teacher and student views with `node scripts/preview-controlled-ai.mjs`. The local simulator helps teachers review evidence and draft activities, and gives students study guidance after they submit practice. No live model or paid service is connected.
 

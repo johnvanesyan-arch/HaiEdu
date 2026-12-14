@@ -5,11 +5,16 @@ import {readFile} from 'node:fs/promises';
 import {betaSchool,betaRoute} from '../tests/fixtures/beta-school.mjs';
 import {id} from '../tests/fixtures/year-lifecycle-db.mjs';
 
+const national=process.argv.includes('--national');
 const roles = new Map([
   ['/11', {actor:11, label:'«Արև» դպրոց · ադմինիստրատոր', name:'«Արև» դպրոց', code:'ONE'}],
   ['/12', {actor:12, label:'«Լույս» դպրոց · ադմինիստրատոր', name:'«Լույս» դպրոց', code:'TWO'}],
   ['/10', {actor:10, label:'Հարթակի ադմինիստրատոր'}],
 ]);
+if(national){
+  roles.get('/11').label='Մարզային կառավարիչ · Հյուսիս';
+  roles.get('/12').label='Համապետական կառավարիչ';
+}
 const styles = ['styles','ux','school-admin','role-layout'];
 const files = new Map([
   ...[...styles,'staff-forest','forest-tokens'].map(name=>['/'+name+'.css','text/css']),
@@ -20,6 +25,12 @@ const files = new Map([
     'rate-budget-feedback','client-failure-reporter','client-failure-config','client-failure-contract',
     'client-failure-catalog'].map(name=>['/'+name+'.mjs','text/javascript']),
 ]);
+
+if(national){
+  files.set('/teacher-dates.mjs','text/javascript');
+  files.set('/national.mjs','text/javascript');
+  files.set('/national-copy.hy.mjs','text/javascript');
+}
 
 function page(path, account) {
   return `<!doctype html><html lang="hy"><head>
@@ -58,20 +69,24 @@ const client={
   }},
 };
 picker.addEventListener('change',()=>location.assign(picker.value));
-window.addEventListener('pageshow',()=>{
+window.addEventListener('pageshow',async()=>{
   picker.value=path;
+  ${national?"const {mountNational}=await import('/national.mjs');":""}
   const tools=mountBetaTools({anchor,actor,client,role:school?'school_admin':'admin',school:()=>school});
-  window.addEventListener('pagehide',()=>tools.dispose(),{once:true});
+  ${national?"const panel=mountNational({anchor,actor,client});":'const panel=null;'}
+  window.addEventListener('pagehide',()=>{tools.dispose();panel?.dispose()},{once:true});
 });`;
 
-const demo=await betaSchool();
-await demo.prepare();
-await demo.request(11,'supportOpen',{category:'access',requestId:crypto.randomUUID()});
-await demo.request(12,'supportOpen',{category:'outage',requestId:crypto.randomUUID()},2);
+const demo=national?await (await import('../tests/fixtures/national-demo.mjs')).nationalDemo():await betaSchool();
+if(!national){
+  await demo.prepare();
+  await demo.request(11,'supportOpen',{category:'access',requestId:crypto.randomUUID()});
+  await demo.request(12,'supportOpen',{category:'outage',requestId:crypto.randomUUID()},2);
+}
 const host='127.0.0.1';
 const server=createServer(async(req,res)=>{
   const authority=host+':'+server.address().port;
-  const path=req.url==='/'?'/11':req.url, account=roles.get(path);
+  const path=req.url==='/'?(national?'/10':'/11'):req.url, account=roles.get(path);
   function send(status,type='text/plain',body=''){
     res.writeHead(status,{
       'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',
@@ -104,6 +119,6 @@ const server=createServer(async(req,res)=>{
 });
 server.listen(0,host,()=>{
   console.log('HaiEdu institutional beta demo · http://'+host+':'+server.address().port+'/');
-  console.log('Press Ctrl+C to stop and discard both synthetic schools.');
+  console.log('Press Ctrl+C to stop and discard the synthetic schools.');
 });
 for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>server.close(()=>demo.close()));

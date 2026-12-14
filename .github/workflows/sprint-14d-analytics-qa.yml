@@ -7,6 +7,8 @@ on:
     paths:
       - 'web/beta-copy.hy.mjs'
       - 'web/institutional-beta.mjs'
+      - 'web/national.mjs'
+      - 'web/national-copy.hy.mjs'
       - 'web/year-continuity-copy.hy.mjs'
       - 'web/year-continuity.mjs'
       - 'web/learner-profile.mjs'

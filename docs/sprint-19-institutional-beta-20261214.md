@@ -101,7 +101,7 @@ node tests/beta-support-concurrency.mjs
 node tests/beta-support-full.mjs
 node tests/beta-postgrest.mjs
 deno check --no-config --node-modules-dir=manual --no-lock supabase/functions/institutional-beta/index.ts
-deno run --no-config --node-modules-dir=manual --no-lock --allow-net=127.0.0.1 --allow-env=SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,HAIEDU_INSTITUTIONAL_BETA_MODE tests/beta-edge-deno.mjs
+deno run --no-config --node-modules-dir=manual --no-lock --allow-net=127.0.0.1 --allow-env=SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,HAIEDU_INSTITUTIONAL_BETA_MODE,HAIEDU_NATIONAL_MODE tests/beta-edge-deno.mjs
 ```
 
 The branch is a development checkpoint. Production login recovery, actual Supabase capacity, hosted deployment, provider messaging, human usability acceptance, live school operations and approval to launch remain open. No merge, hosted change or external roadmap update is part of this rehearsal.

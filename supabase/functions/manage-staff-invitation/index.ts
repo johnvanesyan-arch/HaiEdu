@@ -50,7 +50,8 @@ Deno.serve(async (req) => {
       // schools where the local institutional tools are disabled.
       const rehearsal = Deno.env.get("HAIEDU_INSTITUTIONAL_BETA_MODE") === "rehearsal-v1"
         && ["admin", "school_admin"].includes(actorProfile.role) && jwtPayload(token).aal === "aal2";
-      return json({ invitations: data ?? [], ...(rehearsal ? {betaTools: {actorId:actor}} : {}) });
+      return json({ invitations: data ?? [], ...(rehearsal ? {betaTools: {actorId:actor,
+        ...(Deno.env.get("HAIEDU_NATIONAL_MODE") === "rehearsal-v1" ? {national:true} : {})}} : {}) });
     }
     if (body.action === "resend") {
       if (typeof body.invitationId !== "string" || !uuid.test(body.invitationId))

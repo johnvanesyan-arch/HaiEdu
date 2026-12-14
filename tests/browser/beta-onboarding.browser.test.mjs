@@ -1,4 +1,6 @@
 // Existing onboarding screens with synthetic SDK responses and no mail transport.
+import {nationalDemo} from '../fixtures/national-demo.mjs';
+import {nationalTextHy as labels} from '../../web/national-copy.hy.mjs';
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import {chromium,expect} from '@playwright/test';
@@ -26,7 +28,7 @@ async function dashboard(t,role,{fixture,n=role==='admin'?10:11,intercept,multi=
     const reply=await fixture.actor(n).post(betaRoute,body);
     return intercept?intercept(body,reply):reply;
   });
-  await page.addInitScript(({role,actor,campuses,enabled})=>{
+  await page.addInitScript(({role,actor,campuses,enabled,national})=>{
     const login=id=>({user:{id},access_token:'isolated-only'});
     let session=login(actor);
     const listeners=[];
@@ -53,7 +55,7 @@ async function dashboard(t,role,{fixture,n=role==='admin'?10:11,intercept,multi=
           await new Promise(r=>window.delayed.push(r));
           return {data:{}};
         }
-        if(name==='manage-staff-invitation')return {data:{invitations:[],...(enabled?{betaTools:{actorId:actor}}:{})}};
+        if(name==='manage-staff-invitation')return {data:{invitations:[],...(enabled?{betaTools:{actorId:actor,national}}:{})}};
         if(name==='institutional-beta'){
           const r=await window.betaGateway(body);
           return r.status===200?{data:r.body}:{data:null,error:{context:new Response(JSON.stringify(r.body),{status:r.status})}};
@@ -64,12 +66,13 @@ async function dashboard(t,role,{fixture,n=role==='admin'?10:11,intercept,multi=
         throw Error('Unexpected operation');
       }},
     };
-  },{role,actor:fixture?id(n):'initial',enabled:Boolean(fixture),campuses:fixture?
+  },{role,actor:fixture?id(n):'initial',enabled:Boolean(fixture),national:fixture?.national===true,campuses:fixture?
     (multi?[1,2]:[n===12?2:1]).map(i=>({id:id(i),name:i===1?'«Արև» դպրոց':'«Լույս» դպրոց',school_code:i===1?'ONE':'TWO'})):null});
   await page.goto(server.origin+'/school-admin.html'+(role==='admin'||fixture?'':'#teacherPanel'));
   await expect(page.locator(role==='admin'?'#masterPanel':fixture?'#overviewPanel':'#teacherPanel')).toBeVisible();
   if(fixture)await expect(page.getByTestId('beta-tools')).toBeVisible();
   else await expect(page.getByTestId('beta-tools')).toHaveCount(0);
+  if(!fixture?.national)await expect(page.getByTestId('national-tools')).toHaveCount(0);
   return page;
 }
 const fill=async(p,field)=>p.locator('#'+field).fill('fictional'+String.fromCharCode(64)+'example.invalid');
@@ -125,8 +128,7 @@ test('a platform account change retires the first-school controls and ignores ou
 });
 
 const tools=page=>name=>page.getByTestId('beta-'+name);
-async function checkLayout(page,name){
-  const root=tools(page)('tools');
+async function checkLayout(page,name,root=tools(page)('tools')){
   for(const [width,size] of [[1280,16],[1280,32],[320,32],[390,16]]){
     await page.setViewportSize({width,height:860});
     await page.evaluate(async px=>{
@@ -142,7 +144,12 @@ async function checkLayout(page,name){
     // A fixed skip link belongs above the viewport until it receives focus.
     const link=page.locator('.skip-link');
     await expect.poll(()=>link.evaluate(a=>a.getBoundingClientRect().bottom)).toBeLessThanOrEqual(0);
-    if(dir)await page.screenshot({path:dir+'/'+name+'-'+width+'-'+size+'.png'});
+    if(dir){
+      if(await root.getAttribute('data-testid')==='national-tools'){
+        await page.getByTestId('national-content').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+      }
+      await page.screenshot({path:dir+'/'+name+'-'+width+'-'+size+'.png'});
+    }
   }
 }
 
@@ -235,4 +242,142 @@ test('a late school reply is discarded after changing scope and a changed identi
   await expect(b('hold')).toHaveCount(0);
   await p.evaluate(()=>window.changeActor());
   await expect(b('tools')).toHaveCount(0);
+});
+
+const national=page=>key=>page.getByTestId('national-'+key);
+test('master freezes a national report, reviews one school and stages a release without granting access',async t=>{
+  const fixture=await nationalDemo();
+  t.after(()=>fixture.close());
+  const requests=[];
+  const page=await dashboard(t,'admin',{fixture,intercept(body,reply){
+    const c=body.command;
+    if(c?.op==='publishSnapshot'){
+      requests.push(c);
+      if(requests.length===1)return {status:503,body:{error:'national_service_unavailable'}};
+    }
+    return reply;
+  }});
+  const b=national(page),click=k=>b(k).click();
+  await b('open').press('Enter');
+  await expect(b('scope')).toHaveValue('');
+  await checkLayout(page,'regions',b('tools'));
+  await click('report');
+  await b('year').fill(String(fixture.year));
+  await click('view');
+  await click('publishSnapshot');
+  await expect(b('content')).toContainText(labels['national.freeze']);
+  await b('confirm').evaluate(n=>{n.click();n.click()});
+  await click('retry');
+  await expect(b('report-result')).toContainText('55%');
+  await expect(b('report-result')).toContainText(/\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}/);
+  assert.equal(requests.length,2);
+  assert.deepEqual(requests[0],requests[1]);
+  await expect(b('publishSnapshot')).toHaveCount(0);
+  await checkLayout(page,'metrics',b('tools'));
+  await click('schools');
+  await b('curriculum').first().click();
+  await b('content').locator('button[data-testid="national-view"]').first().click();
+  await expect(b('observe')).toBeVisible();
+  for(const decision of ['observe','stage','pause','resume','promote']){
+    await click(decision);
+    await click('confirm');
+  }
+  await expect(b('rollback')).toBeVisible();
+  await checkLayout(page,'policy',b('tools'));
+  await click('rollback');
+  await click('confirm');
+  await expect(b('policy')).toContainText(labels['national.rolledBack']);
+  await click('delegates');
+  await expect(b('revoke')).toHaveCount(2);
+  await checkLayout(page,'delegates',b('tools'));
+  await b('revoke').first().click();
+  await click('confirm');
+  await expect(b('revoke')).toHaveCount(1);
+  await b('destination').first().selectOption(fixture.regionA);
+  await b('delegate').first().click();
+  await click('confirm');
+  await expect(b('revoke')).toHaveCount(2);
+  await click('operations');
+  await click('drill');
+  await b('result').selectOption('passed');
+  await b('seconds').fill('25');
+  await b('tables').fill('10');
+  await click('confirm');
+  await expect(b('content')).toContainText(labels['national.passed']);
+  await checkLayout(page,'operations',b('tools'));
+});
+
+test('regional oversight respects scope, escalation, account changes and late reports',async t=>{
+  const fixture=await nationalDemo({publish:true});
+  t.after(()=>fixture.close());
+  let release,requested;
+  const arrived=new Promise(r=>requested=r),block=new Promise(r=>release=r);
+  let delay=false;
+  const page=await dashboard(t,'school_admin',{fixture,intercept:async(body,reply)=>{
+    if(delay&&body.command?.op==='analytics'){requested();await block}
+    return reply;
+  }});
+  const b=national(page),click=k=>b(k).click();
+  await click('open');
+  await expect(b('scope')).toHaveValue(fixture.regionA);
+  await expect(b('scope').locator('option')).toHaveCount(1);
+  await expect(b('delegates')).toHaveCount(0);
+  await click('schools');
+  await expect(b('content')).toContainText('«Արև»');
+  await expect(b('content')).not.toContainText('«Լույս»');
+  await expect(b('curriculum')).toHaveCount(0);
+  await click('operations');
+  await click('acknowledge');
+  await click('confirm');
+  await click('escalate');
+  await click('confirm');
+  await expect(b('content')).toContainText(labels['national.escalated']);
+  await expect(b('drill')).toHaveCount(0);
+  await click('report');
+  await b('year').fill(String(fixture.year));
+  await click('view');
+  await expect(b('report-result')).toContainText('60%');
+  await checkLayout(page,'regional',b('tools'));
+  delay=true;
+  await click('report');
+  await arrived;
+  await click('close');
+  release();
+  await click('open');
+  await expect(b('scope')).toHaveValue(fixture.regionA);
+  await expect(b('report-result')).toHaveCount(0);
+  await page.evaluate(()=>window.changeActor());
+  await expect(b('tools')).toHaveCount(0);
+});
+
+test('a master reviews an unlinked school before assigning it, and changing scope clears the pending review',async t=>{
+  const fixture=await nationalDemo();
+  t.after(()=>fixture.close());
+  await fixture.db.query('insert into public.schools(id,name,school_code) values($1,$2,$3)',[id(2680),'Նոր դպրոց','NEW']);
+  const page=await dashboard(t,'admin',{fixture});
+  const b=national(page),click=k=>b(k).click();
+  await click('open');
+  await b('name').fill('Արևելք');
+  await click('createRegion');
+  await click('confirm');
+  await expect(b('scope').locator('option')).toHaveCount(4);
+  const east=(await fixture.call(10,{op:'directory'})).regions.find(r=>r.name==='Արևելք').id;
+  await click('schools');
+  await b('link').selectOption(east);
+  await click('linkSchool');
+  await expect(b('content')).toContainText('Նոր դպրոց');
+  await b('scope').selectOption(east);
+  await expect(b('confirm')).toHaveCount(0);
+  assert.equal((await fixture.call(10,{op:'directory'})).unmapped,1);
+  await b('scope').selectOption('');
+  await click('schools');
+  await b('link').selectOption(east);
+  await click('linkSchool');
+  await click('confirm');
+  await expect(b('status')).toHaveText(labels['national.saved']);
+  await b('scope').selectOption(east);
+  await click('schools');
+  await expect(b('content')).toContainText('Նոր դպրոց');
+  await expect(b('linkSchool')).toHaveCount(0);
+  assert.equal((await fixture.call(10,{op:'directory'})).unmapped,0);
 });
