@@ -23,7 +23,7 @@ const yearFormats={
   'yearAdmin.range':'{first}–{last} / {total}',
 };
 const tables=['teacher-home','teacher-review','teacher-tasks','teacher-preview','content-editor',
-  'content-review','content-guides','dashboard','service-feedback','year-admin','year-claims','year-workspace','year-continuity','beta','learner-profile'];
+  'content-review','content-guides','dashboard','service-feedback','year-admin','year-claims','year-workspace','year-continuity','beta','learner-profile','advanced-analytics'];
 for(const name of tables)test(name+' has only used Armenian patterns and no unreviewed literal exceptions',()=>{
   const path='web/'+name+'-copy.hy.mjs', used=new Set();
   const {text}=scopedHyCatalogues[path];

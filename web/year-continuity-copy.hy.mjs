@@ -1,4 +1,7 @@
 export const yearContinuityTextHy=Object.freeze({
+  'continuity.classReport':'Դասարանի վերլուծություն',
+  'continuity.schoolReport':'Դպրոցի վերլուծություն',
+  'continuity.download':'Ներբեռնումը սկսվել է։ Ֆայլը պահեք ապահով տեղում։',
   'continuity.profile':'Իմ ուսման պատմությունը',
   'continuity.loading':'Տվյալները բեռնվում են…',
   'continuity.retry':'Փորձել կրկին',

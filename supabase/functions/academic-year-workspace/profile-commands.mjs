@@ -30,3 +30,8 @@ export function validProfilePage(action,offset,result){
       (!result.hasMore||rows.length===20)&&rows.every(timeline?event:link),
   });
 }
+
+export function validHistoryExport(result){
+  return shape(result,{role:v=>v==='student',readOnly:v=>v===true,
+    events:rows=>Array.isArray(rows)&&rows.length<=1000&&rows.every(event)});
+}

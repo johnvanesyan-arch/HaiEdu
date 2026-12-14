@@ -100,14 +100,35 @@ export function mountYearContinuity({screen,role,workspace,root,api,notice,curre
   }
   if(screen==='analytics'){
     const scope=role==='student'?null:workspace.context.schoolId;
+    const download=(action,fields,accept)=>run(action,fields,async data=>{
+      requireValid(data?.readOnly===true&&data.role===role&&accept(data));
+      const {downloadReport}=await import('./report-download.mjs');
+      if(!current())return;
+      downloadReport(data);
+      notice(uiText('continuity.download',undefined,yearContinuityTextHy),'success');
+    });
+    const historyDownload=()=>download('exportHistory',{schoolId:null},data=>
+      data.version==='history-24-v1'&&Array.isArray(data.events));
     let timelineOffset=0;
     const profile=(action,offset,indexOffset)=>run(action,{schoolId:null,offset},async result=>{
       requireValid(role==='student'&&result?.role===role&&result.readOnly===true&&result.offset===offset);
       const {renderLearnerProfile}=await import('./learner-profile.mjs');
       if(action==='learnerProfile')timelineOffset=offset;
-      if(current())renderLearnerProfile({root:surface,action,result,timelineOffset,back:()=>page(null,indexOffset,0,true),
+      if(current())renderLearnerProfile({root:surface,action,result,timelineOffset,historyDownload,back:()=>page(null,indexOffset,0,true),
         navigate:(next,start)=>profile(next,start,indexOffset)});
     });
+    const advanced=(target,row,offset,indexOffset,key)=>{
+      const fields={yearId:target.yearId,releaseId:row.releaseId,assignmentId:role==='teacher'?row.assignmentId:null};
+      const matches=data=>data.version==='analytics-24-v1'&&data.scope===target.scope&&
+        data.yearLabel===target.label&&data.subject===row.subject&&data.grade===row.grade&&data.releaseNumber===row.releaseNumber;
+      return run('advancedAnalytics',fields,async data=>{
+        requireValid(data?.readOnly===true&&data.role===role&&matches(data)&&data.schoolId===scope&&
+          data.yearId===fields.yearId&&data.assignmentId===fields.assignmentId&&data.releaseId===fields.releaseId);
+        const {renderAnalytics}=await import('./advanced-analytics.mjs');
+        if(current())renderAnalytics({root:surface,data,className:role==='teacher'?row.title:null,
+          back:()=>page(target,offset,indexOffset,key),download:()=>download('exportAnalytics',fields,matches)});
+      });
+    };
     const page=(target,offset=0,indexOffset=0,returning=false)=>{
       const schoolId=target?.schoolId??scope;
       const yearId=target?.yearId??null;
@@ -138,12 +159,23 @@ export function mountYearContinuity({screen,role,workspace,root,api,notice,curre
         const list=panel(actions(button('result-years',uiText('continuity.years',undefined,yearContinuityTextHy),()=>page(null,indexOffset))),
           element('h3',result.schoolName+' · '+result.label),note(uiText('continuity.scope',undefined,yearContinuityTextHy)));
         if(!result.rows.length)list.append(note(uiText('continuity.empty',undefined,yearContinuityTextHy)));
+        const reports=new Set();
         for(const row of result.rows){
           requireValid(row.classId&&row.assignmentId&&row.programmeId&&row.releaseId&&row.unitId&&
             [row.sessions,row.completed,row.mastered].every(n=>Number.isSafeInteger(n)&&n>=0));
           const card=panel(element('h4',row.title+' · '+row.subject+' · '+row.unitTitle),
             note(uiText('continuity.version',{number:row.releaseNumber},yearContinuityTextHy)),
             box('year-results',stat(uiText('continuity.sessions',undefined,yearContinuityTextHy),row.sessions),stat(uiText('continuity.finished',undefined,yearContinuityTextHy),row.completed),stat(uiText('continuity.mastered',undefined,yearContinuityTextHy),row.mastered)));
+          if(result.advancedAnalytics===true&&['teacher','school_admin'].includes(role)){
+            const key=(role==='teacher'?row.assignmentId+'/':'')+row.releaseId;
+            if(!reports.has(key)){
+              reports.add(key);
+              const open=button('advanced',role==='teacher'?uiText('continuity.classReport',undefined,yearContinuityTextHy)
+                :uiText('continuity.schoolReport',undefined,yearContinuityTextHy),()=>advanced(target,row,offset,indexOffset,key));
+              card.append(actions(open));
+              if(returning===key)requestAnimationFrame(()=>{if(current()&&open.isConnected)open.focus()});
+            }
+          }
           card.dataset.testid='year-result-row';
           list.append(card);
         }

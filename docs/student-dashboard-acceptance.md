@@ -24,7 +24,7 @@ All 45 stable IDs in the [coverage matrix](student-dashboard-function-coverage.m
 | S36 | Longitudinal profile | [Local Sprint 23 checks](sprint-23-learner-profile-20261214.md) cover two years, transfers, scope loss, individual attempts and skill links. Hosted acceptance remains open. |
 | S37–S38 | Notifications/assignments and teacher assessment/intervention | Sprint17/24.5 governed assignment and teacher workflows required; no fabricated inbox/deadline/count |
 | S39 | Accommodations | Existing foundation retained; configured policy and owning acceptance still required |
-| S40 | Learning growth/confidence/portability | Sprint18/24 versioned analytics and export contracts required |
+| S40 | Learning growth, confidence and portability | [Local checks](sprint-24-analytics-20261214.md) cover the student’s authorized history download. Staff projections keep cohort growth and confidence separate from personal results. |
 | S41 | Controlled AI feedback | Sprint25 gateway, labels and subject governance required; no live AI control |
 | S42 | Future subjects/grades/response types | Existing registered capability hooks retained; four-subject integration and new releases not implied |
 | S43 | Armenian UI and future support/localization | Current Armenian messages retained; future support/ticket/localization remains Sprint18/19 |

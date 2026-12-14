@@ -77,7 +77,7 @@ test('academic-year failures report a fixed operation without sending a roster o
  assert.doesNotMatch(JSON.stringify(reports),/canary|choices|schoolId|placementId|session_id/);
  await guard.drain();guard.verify();
 });
-for(const action of ['learnerProfile','learnerLinks'])test(action+' failures disclose only the dashboard operation',async t=>{
+for(const action of ['learnerProfile','learnerLinks','advancedAnalytics','exportAnalytics','exportHistory'])test(action+' failures disclose only the dashboard operation',async t=>{
  const {page,reports,guard}=await setup(t);
  await page.evaluate(async action=>{
   await window.invoke(window.client,'academic-year-workspace',{body:{action,schoolId:null,offset:63427,

@@ -1,4 +1,5 @@
-import {validProfilePage} from './profile-commands.mjs';
+import {staffReport} from './analytics24.mjs';
+import {validProfilePage,validHistoryExport} from './profile-commands.mjs';
 
 // Internal adapter for the isolated candidate. An authenticated server must
 // supply the verified identity and RPC client separately from the JSON body.
@@ -79,6 +80,29 @@ const conflict = new Set(['preview_stale','confirmation_conflict','batch_replay_
 
 export async function yearCommand(identity,body,rpc) {
   if (!identity || !uuid(identity.actorId) || !uuid(identity.sessionId)) return denied();
+  if (plain(body) && ['advancedAnalytics','exportAnalytics','exportHistory'].includes(body.action)) {
+    const personal=body.action==='exportHistory';
+    if (personal?identity.role!=='student':!['teacher','school_admin'].includes(identity.role)) return denied();
+    if (identity.analytics!==true || (personal&&identity.learnerProfile!==true)) return unavailable();
+    const keys=personal?['action','schoolId']:['action','schoolId','yearId','assignmentId','releaseId'];
+    if (Object.keys(body).length!==keys.length || !keys.every(key=>Object.hasOwn(body,key))) return invalid();
+    if (personal?body.schoolId!==null:!uuid(body.schoolId)||!uuid(body.yearId)||!uuid(body.releaseId)||
+        (identity.role==='teacher'?!uuid(body.assignmentId):body.assignmentId!==null)) return invalid();
+    const verified={p_actor:identity.actorId,p_session:identity.sessionId};
+    try {
+      const {data,error}=personal?await rpc('service_learner_export_24',verified):
+        await rpc('service_staff_evidence_24',{...verified,p_school:body.schoolId,p_year:body.yearId,
+          p_assignment:body.assignmentId,p_release:body.releaseId});
+      if(error?.code==='42501')return denied();
+      if(error?.code==='54000')return {status:413,error:'analytics_limit'};
+      if(error)return unavailable();
+      if(personal)return validHistoryExport(data)?{status:200,data:{version:'history-24-v1',...data}}:unavailable();
+      const report=staffReport(data,body,identity.role);
+      return report?{status:200,data:report}:denied();
+    } catch {
+      return unavailable();
+    }
+  }
   if (plain(body) && (body.action==='learnerProfile' || body.action==='learnerLinks')) {
     if (identity.role!=='student') return denied();
     if (identity.learnerProfile!==true) return unavailable();
@@ -89,6 +113,7 @@ export async function yearCommand(identity,body,rpc) {
       const {data,error}=await rpc(operation,{p_actor:identity.actorId,p_session:identity.sessionId,p_offset:body.offset});
       if (error?.code==='42501') return denied();
       if (error || !validProfilePage(body.action,body.offset,data)) return unavailable();
+      if(identity.analytics===true&&body.action==='learnerProfile')return {status:200,data:{...data,historyExport:true}};
       return {status:200,data};
     } catch {
       return unavailable();
@@ -107,6 +132,9 @@ export async function yearCommand(identity,body,rpc) {
   }
   try {
     const {data,error} = await rpc('service_'+operation+'_185',args);
+    if (!error && operation==='year_analytics' && identity.analytics===true && ['teacher','school_admin'].includes(identity.role)
+        && body.yearId!==null && data?.role===identity.role && data.readOnly===true && Array.isArray(data.rows))
+      return {status:200,data:{...data,advancedAnalytics:true}};
     // Advertise the extra views only when the student's year index is already being read.
     if (!error && operation==='year_analytics' && identity.role==='student' && identity.learnerProfile===true
         && body.schoolId===null && body.yearId===null && data?.role==='student' && data.readOnly===true

@@ -59,7 +59,7 @@ function connection(link){
 
 // The server owns authorisation, chronology and every relationship. Never
 // infer connections or current mastery from a partial page of past results.
-export function renderLearnerProfile({root,action,result,navigate,back,timelineOffset}){
+export function renderLearnerProfile({root,action,result,navigate,back,timelineOffset,historyDownload}){
   const history=action==='learnerProfile';
   const entries=history?result.events:result.links;
   const timeline=uiText('profile.timeline',undefined,learnerProfileTextHy);
@@ -69,6 +69,9 @@ export function renderLearnerProfile({root,action,result,navigate,back,timelineO
   const actions=element('div','year-actions',
     button('back',uiText('profile.back',undefined,learnerProfileTextHy),back),
     history?button('links',links,()=>navigate('learnerLinks',0)):button('timeline',timeline,()=>navigate('learnerProfile',timelineOffset)));
+  if(history&&result.historyExport===true&&entries.length){
+    actions.append(button('export',uiText('profile.export',undefined,learnerProfileTextHy),historyDownload));
+  }
   const intro=note(history?uiText('profile.intro',undefined,learnerProfileTextHy)
     :uiText('profile.linkIntro',undefined,learnerProfileTextHy));
   const list=entries.length?element(history?'ol':'ul','profile-list',...entries.map(history?activity:connection))

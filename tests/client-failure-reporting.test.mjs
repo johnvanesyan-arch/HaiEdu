@@ -35,7 +35,7 @@ test('fixed routing covers every shared server budget consumer except learning a
  for(const name of RATE_BUDGET_ROUTES)assert.equal(Boolean(failureOperation(name,{})),name!=='record-recommendation-event',name);
  assert.equal(failureOperation('institutional-beta',{body:{action:'supportList'}}),'dashboard_load');
  assert.equal(failureOperation('institutional-beta',{body:{action:'supportOpen',get category(){throw Error('private case');}}}),'admin_action');
- for (const action of ['workspace','analytics','learnerProfile','learnerLinks'])
+ for (const action of ['workspace','analytics','learnerProfile','learnerLinks','advancedAnalytics','exportAnalytics','exportHistory'])
    assert.equal(failureOperation('academic-year-workspace',{body:{action}}),'dashboard_load');
  assert.equal(failureOperation('academic-year-workspace',{body:{action:'preview',get choices(){throw Error('private roster');}}}),'admin_action');
  assert.equal(failureOperation('manage-curriculum-transition',{get body(){throw Error('private transition manifest must not be read');}}),'admin_action');

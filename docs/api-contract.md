@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- sprint-24-analytics-20261214 -->
+**14 December 2026 UTC — [Sprint 24 analytics, local only](sprint-24-analytics-20261214.md).** The existing `academic-year-workspace` handler uses the server-only `HAIEDU_ADVANCED_ANALYTICS_MODE=rehearsal-v1` switch. The additional actions are `advancedAnalytics`, `exportAnalytics` and `exportHistory`. See the [selectors, limits and response rules](sprint-24-analytics-20261214.md#access-and-files). Only the server consumes the underlying staff evidence.
+
 <!-- sprint-23-learner-profile-20261214 -->
 **14 December 2026 UTC — [Sprint 23 learner profile, local only](sprint-23-learner-profile-20261214.md).** The existing `academic-year-workspace` student year index can advertise `learnerProfile: true`. The gated read actions `learnerProfile` and `learnerLinks` require exactly `action`, `schoolId: null` and an integer `offset` from 0 to 100000. The server supplies the current student and session. Both return up to 20 rows and a continuation flag. The linked record defines fields, availability and privacy.
 

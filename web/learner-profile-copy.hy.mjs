@@ -1,4 +1,5 @@
 export const learnerProfileTextHy=Object.freeze({
+  'profile.export':'Ներբեռնել իմ ուսման պատմությունը (JSON)',
   'profile.timeline':'Իմ ուսման պատմությունը',
   'profile.links':'Հմտությունների կապերը',
   'profile.back':'Վերադառնալ տարիների ցանկին',

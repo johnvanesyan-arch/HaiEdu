@@ -8909,6 +8909,481 @@
       ],
       "legacyIdentities": []
     },
+    "web/advanced-analytics.mjs": {
+      "references": [
+        {
+          "key": "insight.active",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.activeRule",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.answers",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.assessment",
+          "parameters": [
+            "n",
+            "review",
+            "total"
+          ],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.back",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.baseline",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.baselineValue",
+          "parameters": [
+            "n",
+            "rate"
+          ],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.benchmark",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.benchmarkRule",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.check",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.checkFirst",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.class",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.clusters",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.completed",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.confidence",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.coverage",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.definition",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.diagnostic",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.difficult",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.download",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.easy",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.enrolled",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.growth",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.growthValue",
+          "parameters": [
+            "change",
+            "n"
+          ],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.hypothesis",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.later",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.learners",
+          "parameters": [
+            "n"
+          ],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.limited",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.limits",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.mapCount",
+          "parameters": [
+            "mapped",
+            "total"
+          ],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.mapping",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.mastery",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.masteryValue",
+          "parameters": [
+            "high",
+            "low",
+            "n",
+            "passed",
+            "rate"
+          ],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.members",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.method",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.missing",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.mistakes",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.monitor",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.observed",
+          "parameters": [
+            "seen",
+            "total"
+          ],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.outcomes",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.participation",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.practice",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.prior",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.privacy",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.quality",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.qualityRule",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.qualityValue",
+          "parameters": [
+            "high",
+            "low",
+            "n",
+            "rate"
+          ],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.questionRule",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.range",
+          "parameters": [
+            "high",
+            "low",
+            "n"
+          ],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.rapid",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.rapidRule",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.results",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.retention",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.returnRule",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.returnValue",
+          "parameters": [
+            "eligible",
+            "rate",
+            "returned"
+          ],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.review",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.reviewSkill",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.school",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.scope",
+          "parameters": [
+            "grade",
+            "release",
+            "subject",
+            "year"
+          ],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.scoresRule",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.skills",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.support",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.supportRule",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.time",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.timeRule",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.timeValue",
+          "parameters": [
+            "n",
+            "seconds"
+          ],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.units",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.unmapped",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.unseen",
+          "parameters": [],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "insight.week",
+          "parameters": [
+            "active",
+            "completed",
+            "date"
+          ],
+          "catalogue": "web/advanced-analytics-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
     "web/learner-profile.mjs": {
       "references": [
         {
@@ -8945,6 +9420,12 @@
         },
         {
           "key": "profile.empty",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.export",
           "parameters": [],
           "catalogue": "web/learner-profile-copy.hy.mjs",
           "count": 1
@@ -9598,6 +10079,12 @@
           "count": 1
         },
         {
+          "key": "continuity.classReport",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "continuity.code",
           "parameters": [
             "code"
@@ -9625,6 +10112,12 @@
         },
         {
           "key": "continuity.destination",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.download",
           "parameters": [],
           "catalogue": "web/year-continuity-copy.hy.mjs",
           "count": 1
@@ -9840,6 +10333,12 @@
           "parameters": [
             "code"
           ],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.schoolReport",
+          "parameters": [],
           "catalogue": "web/year-continuity-copy.hy.mjs",
           "count": 1
         },
@@ -10240,6 +10739,12 @@
         },
         {
           "key": "schoolYear.recovery",
+          "parameters": [],
+          "catalogue": "web/year-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "schoolYear.reportLimit",
           "parameters": [],
           "catalogue": "web/year-workspace-copy.hy.mjs",
           "count": 1

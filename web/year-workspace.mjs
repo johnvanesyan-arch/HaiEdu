@@ -39,6 +39,7 @@ const messages={
 function failure(code,status,rate) {
   let text=uiText('schoolYear.failed',undefined,yearWorkspaceTextHy);
   if(status===403||status===401)text=uiText('schoolYear.denied',undefined,yearWorkspaceTextHy);
+  else if(code==='analytics_limit')text=uiText('schoolYear.reportLimit',undefined,yearWorkspaceTextHy);
   else if(status===400)text=uiText('schoolYear.invalid',undefined,yearWorkspaceTextHy);
   else if(code==='year_setup_conflict')text=uiText('schoolYear.overlap',undefined,yearWorkspaceTextHy);
   else if(code==='unfinished_work_unresolved')text=uiText('schoolYear.interrupted',undefined,yearWorkspaceTextHy);
@@ -255,7 +256,7 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
     let result;
     try{
       // Only the learner's read-only report can select a previous school.
-      const scope=role==='student'&&['analytics','learnerProfile','learnerLinks'].includes(action)?fields.schoolId:schoolId;
+      const scope=role==='student'&&['analytics','learnerProfile','learnerLinks','exportHistory'].includes(action)?fields.schoolId:schoolId;
       result=await command({...fields,action,schoolId:scope});
     }
     catch{throw failure('year_service_unavailable',503);}

@@ -4,7 +4,7 @@ import {hyText,scopedHyCatalogues} from '../web/locale.hy.mjs';
 import {uiText,copyParameters} from '../web/interface-locale.mjs';
 
 test('feature copy is canonical plain text with valid named templates and no global registration',()=>{
-  assert.equal(Object.keys(scopedHyCatalogues).length,23);
+  assert.equal(Object.keys(scopedHyCatalogues).length,24);
   const canary='<img src=x onerror="private()"> mastery {value}';
   for(const [file,{text}]of Object.entries(scopedHyCatalogues)) {
     assert.equal(Object.isFrozen(text),true,file);

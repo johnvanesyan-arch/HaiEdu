@@ -1,5 +1,8 @@
 # Project status register
 
+<!-- sprint-24-analytics-20261214 -->
+**14 December 2026 UTC — [Sprint 24 analytics, local only](sprint-24-analytics-20261214.md).** Class, school and curriculum reports, redacted staff downloads and personal student history downloads have been exercised locally. The working thresholds require representative evidence and privacy review. The [database rehearsal](sprint-24-database-20261214.md) covers access, transfers, capacity limits and fresh-cluster recovery. No live user data, hosted change, production QA or school rollout.
+
 <!-- sprint-23-learner-profile-20261214 -->
 **14 December 2026 UTC — [Sprint 23 learner profile, local only](sprint-23-learner-profile-20261214.md).** The controlled student view preserves individual results and their original curriculum versions through a permitted transfer or departure. Local checks cover the compiled dashboard, database access, HTTP service, upgrade and restore. No hosted changes. The login incident, capacity, live curriculum decisions and launch gates remain separate.
 

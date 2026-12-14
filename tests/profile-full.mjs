@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import {id} from './fixtures/year-lifecycle-db.mjs';
 import {withYearPostgres} from './fixtures/year-races.mjs';
 
@@ -21,7 +22,9 @@ const beta=()=>['00-assignment-window','01-configuration','02-support','03-inbox
 const sources=beta();
 assert.equal(hash(sources.join('')),'d49a672b820b239adb288463056951a6364432ccdda91439f650950b91b17276');
 
-await withYearPostgres(async({sql:source,uuid,restoreInFreshCluster})=>{
+// Later isolated candidates can add assertions at the existing transfer
+// and recovery checkpoints, with the same grants, constraints and fixtures.
+export const rehearseProfile=(extend,extraDraftItems='')=>withYearPostgres(async({sql:source,uuid,restoreInFreshCluster})=>{
   let sql=source;
   assert.equal(sql('show server_version_num'),'170006');
   assert.equal(sql('show listen_addresses'),'');
@@ -36,8 +39,11 @@ await withYearPostgres(async({sql:source,uuid,restoreInFreshCluster})=>{
   const drafts='  foreach purpose_value';
   const gates='  insert into curriculum_release_gate_checks';
   for(const marker of [drafts,gates])assert.equal(seed.split(marker).length,2);
+  const items=read('tests/fixtures/profile-full-items.sql');
+  const publish='  update assessment_blueprints set status=';
+  assert.equal(items.split(publish).length,2);
   const withItems=seed.slice(0,seed.indexOf(drafts))
-    +read('tests/fixtures/profile-full-items.sql')+seed.slice(seed.indexOf(gates));
+    +items.replace(publish,()=>extraDraftItems+publish)+seed.slice(seed.indexOf(gates));
   sql([
     'set client_min_messages=warning;',
     read('tests/fixtures/fresh-baseline-provider.sql'),
@@ -245,6 +251,8 @@ await withYearPostgres(async({sql:source,uuid,restoreInFreshCluster})=>{
   assert.deepEqual(links(16,1),page({links:[]},1));
   console.log('PASS only evidenced endpoints eligible, approval, withdrawal and renewed approval');
 
+  // Resolve SQL lazily so history checks use the restored cluster too.
+  const extra=extend?.({sql:statement=>sql(statement),denied,fingerprint,release,yearId,unitId,first,blueprints});
   const draft=admin('preview_departure',uuid(26),"'SYN-2'");
   assert.equal(draft.blocked,false);
   const offer=admin('confirm_departure',uuid(26),quote(draft.destination),quote(draft.revision),uuid(916));
@@ -281,6 +289,7 @@ await withYearPostgres(async({sql:source,uuid,restoreInFreshCluster})=>{
     values (${uuid(821)},${uuid(16)},'SYN_U1','mastery_check','completed',1,${quote(release)},
       ${quote(blueprints.mastery_check)},'exact',now(),${uuid(820)},1,'passed');`);
   assertEvent(profile(16).events[0],2,'current','mastery_check',[]);
+  extra?.beforeMastery();
   sql(`insert into chapter_mastery_states(id,student_id,curriculum_release_id,unit_code,academic_mastery_policy_id,
       lifecycle_state,attempts_used,passed_on_attempt)
     values (${uuid(822)},${uuid(16)},${quote(release)},'SYN_U1',${uuid(820)},'mastery_passed',1,1);
@@ -330,12 +339,14 @@ await withYearPostgres(async({sql:source,uuid,restoreInFreshCluster})=>{
   }
   assert.deepEqual(profile(16,20),earlier);
 
+  extra?.beforeDeparture({practiceRows});
   const active=quote(sql(`select id from institutional_memberships
     where person_id=${uuid(16)} and school_id=${uuid(2)} and status='active';`));
   const review=schoolB('preview_departure',active,'null');
   assert.equal(review.blocked,false);
   assert.equal(schoolB('confirm_departure',active,'null',quote(review.revision),uuid(925)).status,'ended');
   function historyOnly(){
+    extra?.afterDeparture();
     assert.equal(access(16).yearAccess.historyOnly,true);
     assert.deepEqual(profile(16),page({events:current.events.map(e=>({...e,scope:'history'}))},0,true));
     assert.deepEqual(profile(16,20),earlier);
@@ -361,3 +372,5 @@ await withYearPostgres(async({sql:source,uuid,restoreInFreshCluster})=>{
   console.log('PASS restored',beforeRead.split('\n').length,'table counts and digests, grants and service queries');
   console.log('PASS Sprint 23 SQL SHA-256',hash(packageSql.join('')));
 });
+
+if(process.argv[1]===fileURLToPath(import.meta.url))await rehearseProfile();

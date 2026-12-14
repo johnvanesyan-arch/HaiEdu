@@ -1,5 +1,8 @@
 # Controlled backend deployment — BF-20
 
+<!-- sprint-24-analytics-20261214 -->
+**14 December 2026 UTC — [Sprint 24 analytics, local only](sprint-24-analytics-20261214.md).** The [database rehearsal](sprint-24-database-20261214.md) installs `supabase/releases/sprint-24/00-evidence.sql` then `01-portability.sql` after Sprint 23. Keep `HAIEDU_ADVANCED_ANALYTICS_MODE` unset in hosted environments. Existing school-year and learner profile settings remain independent. Restore, access and capacity checks still require validation in the intended environment.
+
 <!-- sprint-23-learner-profile-20261214 -->
 **14 December 2026 UTC — [Sprint 23 learner profile, local only](sprint-23-learner-profile-20261214.md).** After the school year package, rehearse `supabase/releases/sprint-23/00-profile.sql` then `01-links.sql` on a disposable copy. Keep `HAIEDU_LEARNER_PROFILE_MODE` unset on hosted systems. The private relationship table starts empty. The local restore and rollback scope are in the linked record.
 

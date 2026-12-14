@@ -1,6 +1,7 @@
 import {terminologyHy} from './terminology.hy.mjs';
 
 export const yearWorkspaceTextHy=Object.freeze({
+  'schoolYear.reportLimit':'Տվյալները շատ են։ Ամբողջական հաշվետվությունը հասանելի չէ։ Դիմեք դպրոցի պատասխանատուին։',
   'schoolYear.transfers': 'Տեղափոխում և հեռացում',
   'schoolYear.recovery': terminologyHy['year.accountRecovery'],
   'schoolYear.results': 'Արդյունքներն ըստ տարիների',

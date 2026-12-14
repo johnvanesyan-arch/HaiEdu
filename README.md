@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- sprint-24-analytics-20261214 -->
+**14 December 2026 UTC — [Sprint 24 analytics, local only](docs/sprint-24-analytics-20261214.md).** Teachers can inspect class progress, recurring difficulties and possible next steps. School administrators see protected summaries, and students can download their own eligible learning history. Try the two fictional staff reports with `node scripts/preview-advanced-analytics.mjs`. Hosted reporting stays off.
+
 <!-- sprint-23-learner-profile-20261214 -->
 **14 December 2026 UTC — [Sprint 23 learner profile, local only](docs/sprint-23-learner-profile-20261214.md).** Students can follow their own work across school years, grades and subjects, then inspect reviewed connections between skills. Try the fictional two-year history with `node scripts/preview-learner-profile.mjs`. The feature is off by default. Content expansion remains paused.
 

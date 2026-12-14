@@ -2,7 +2,7 @@
 // command handler. No network request is allowed outside the local web root.
 import {after,before,test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,readFile} from 'node:fs/promises';
 import {chromium,expect} from '@playwright/test';
 import {serveWeb} from '../fixtures/built-web-server.mjs';
 import {installStudentHomeFixture} from '../fixtures/student-home-fixture.mjs';
@@ -13,6 +13,7 @@ import {runYearRecovery} from '../../supabase/releases/sprint-18-5/year-recovery
 import {simulatedProvider} from '../fixtures/year-provider-recovery.mjs';
 import {runYearWorker} from '../../supabase/releases/sprint-18-5/year-worker.mjs';
 import {id} from '../fixtures/year-lifecycle-db.mjs';
+import {analyticsSchool,analyticsAssignmentId} from '../fixtures/analytics24.mjs';
 import {profileSchool} from '../fixtures/profile-events.mjs';
 import {installProfileLinks} from '../fixtures/profile-links.mjs';
 
@@ -62,13 +63,13 @@ function connect({actorId,schoolId,enabled,integrated}){
     return result;
   };
 }
-async function rolePage(t,actor,path,{enabled=true,conflict=true,override,school,profileMode}={}){
+async function rolePage(t,actor,path,{enabled=true,conflict=true,override,school,profileMode,analyticsMode}={}){
   const backend=school??await yearBrowserBackend({conflict});
   const context=await browser.newContext({viewport:{width:1280,height:1000},reducedMotion:'reduce',serviceWorkers:'block'});
   const page=await context.newPage();
   const calls=[],errors=[],init={schoolId:id(actor===12?2:1),actorId:id(actor),enabled,integrated:Boolean(school)};
   if(school){
-    const api=yearEdge(backend.db,actor,{profileMode});
+    const api=yearEdge(backend.db,actor,{profileMode,analyticsMode});
     await page.exposeFunction('yearGateway',async(name,body)=>{
       calls.push({name,body});
       const result=await api.post(name,body);
@@ -109,7 +110,7 @@ async function layout(page,label){
     await page.setViewportSize({width,height:1000});
     await page.evaluate(px=>document.documentElement.style.fontSize=px+'px',font);
     await page.evaluate(()=>document.fonts.ready);
-    const failures=await root.evaluate(el=>[el,...el.querySelectorAll('label,button,.year-row,.year-header,.year-content,.year-panel,.year-grid,.profile-entry,.profile-details,summary,.profile-body,.profile-line')]
+    const failures=await root.evaluate(el=>[el,...el.querySelectorAll('label,button,.year-row,.year-header,.year-content,.year-panel,.year-grid,.profile-entry,.profile-details,summary,.profile-body,.profile-line,.insight-section,.insight-row,.insight-content,.insight-week')]
       .filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.tagName,n.className,n.dataset.testid,n.scrollWidth,n.clientWidth]));
     assert.deepEqual(failures,[],label+' '+width+'px '+font);
     if(process.env.YEAR_SCREENSHOTS){
@@ -462,6 +463,7 @@ test('each role selects year-specific results with exact evidence and no rollove
     assert.ok(!view.calls.some(c=>c.body.action==='learnerProfile'));
     await ctl(view,'result-year').first().click();
     await expect(ctl(view,'result-row')).toContainText('Առաջին բաժին');
+    await expect(ctl(view,'advanced')).toHaveCount(0);
     await expect(ctl(view,'result-row').locator('strong')).toHaveText(['1','1','0']);
     await expect(ctl(view,'create-class')).toHaveCount(0);
     await expect(ctl(view,'activate')).toHaveCount(0);
@@ -652,4 +654,138 @@ test('learner profile remains paged and read-only after a confirmed school depar
   await expect(ctl(view,'profile')).toBeVisible();
   await expect(events).toHaveCount(0);
   await expect(ctl(view,'tools-back')).toHaveCount(0);
+});
+
+const analyticsMode='rehearsal-v1';
+async function reportingSchool(t){
+  const school=await analyticsSchool();
+  t.after(()=>school.close());
+  return school;
+}
+async function openReport(view,teacher){
+  await ctl(view,'analytics').click();
+  await ctl(view,'result-year').first().click();
+  const launch=ctl(view,'result-row').filter({hasText:teacher?'7B':'Մաթեմատիկա',has:view.page.getByTestId('year-advanced')})
+    .first().getByTestId('year-advanced');
+  await launch.press('Enter');
+  return launch;
+}
+async function downloadJson(page,button,filename){
+  const pending=page.waitForEvent('download');
+  await button.press('Enter');
+  const file=await pending;
+  assert.equal(file.suggestedFilename(),filename);
+  return JSON.parse(await readFile(await file.path(),'utf8'));
+}
+
+test('advanced analytics compares matched work and covers every assessment in the live dashboard controllers',async t=>{
+  const school=await reportingSchool(t);
+  for(const [actor,path] of [[13,'/teacher.html'],[11,'/school-admin.html#yearPanel']]){
+    const teacher=actor===13;
+    const view=await rolePage(t,actor,path,{school,analyticsMode});
+    const {root,page,calls}=view;
+    assert.ok(!calls.some(c=>c.body.action==='advancedAnalytics'));
+    const open=await openReport(view,teacher);
+    const report=root.getByTestId('analytics-report');
+    await expect(report).toBeVisible();
+    await expect(report.getByRole('heading',{level:3})).toBeFocused();
+    await expect(report.getByTestId('analytics-gap')).toHaveCount(2);
+    await expect(report.getByTestId('analytics-question')).toHaveCount(20);
+    await expect(report.getByTestId('analytics-assessment')).toHaveCount(4);
+    await expect(report).toContainText('ՄԱԹ-7.3');
+    await expect(report).not.toContainText('undefined');
+    await expect(report).not.toContainText('NaN');
+    if(teacher){
+      await expect(report.getByTestId('analytics-paired').locator('meter')).toHaveCount(2);
+      await expect(report).toContainText('+37,5');
+      await expect(report).toContainText('23,7%');
+      await expect(report).toContainText('76,3%');
+      await expect(report).toContainText('3840');
+      await expect(report).toContainText('Լիլիթ Ավետիսյան');
+    }else{
+      await expect(report).not.toContainText('Լիլիթ Ավետիսյան');
+      await expect(report.getByTestId('analytics-paired')).toHaveCount(0);
+      await expect(report.getByTestId('analytics-scores')).toContainText('Բավարար տվյալներ չկան');
+    }
+    await layout(page,teacher?'analytics-teacher':'analytics-school');
+    await report.locator('details').evaluateAll(sections=>sections.forEach(d=>d.open=true));
+    await layout(page,teacher?'analytics-teacher-open':'analytics-school-open');
+    const file=await downloadJson(page,report.getByTestId('analytics-export'),'haiedu-analytics.json');
+    assert.equal(file.progress.completed,teacher?40:43);
+    assert.equal(file.coverage.assessments.reduce((n,a)=>n+a.total,0),25);
+    assert.doesNotMatch(JSON.stringify(file),/00000000-|Լիլիթ|learnerId|response|groupId|sessionId/);
+    assert.deepEqual(calls.filter(c=>['advancedAnalytics','exportAnalytics'].includes(c.body.action)).map(c=>c.body),
+      ['advancedAnalytics','exportAnalytics'].map(action=>({action,assignmentId:teacher?analyticsAssignmentId:null,
+        yearId:id(31),schoolId:id(1),releaseId:id(381)})));
+    await report.getByTestId('analytics-back').click();
+    await expect(open).toBeFocused();
+    await expect(report).toHaveCount(0);
+  }
+});
+
+test('advanced analytics refuses a mismatched report, handles a retry, and clears revoked exports',async t=>{
+  const school=await reportingSchool(t);
+  let n=0;
+  const teacher=await rolePage(t,13,'/teacher.html',{school,analyticsMode,override:(body,result)=>{
+    if(body.action==='advancedAnalytics'){
+      if(++n===1)return {status:503,body:{error:'year_service_unavailable'}};
+      if(n===2)result.body.data.assignmentId=id(86);
+    }
+    if(body.action==='exportAnalytics')return {status:403,body:{error:'year_unavailable'}};
+    return result;
+  }});
+  const files=[];
+  teacher.page.on('download',d=>files.push(d));
+  await openReport(teacher,true);
+  await ctl(teacher,'operation-retry').click();
+  await expect(ctl(teacher,'operation-update')).toBeVisible();
+  await expect(teacher.root.getByTestId('analytics-report')).toHaveCount(0);
+  await ctl(teacher,'tools-back').click();
+  await openReport(teacher,true);
+  await expect(teacher.root.getByTestId('analytics-report')).toBeVisible();
+  await teacher.root.getByTestId('analytics-export').click();
+  await expect(ctl(teacher,'retry')).toBeVisible();
+  await expect(teacher.root.getByTestId('analytics-report')).toHaveCount(0);
+  await expect(teacher.root).not.toContainText('Լիլիթ');
+  assert.equal(files.length,0);
+});
+
+test('advanced analytics gives students only their own fresh history, and never starts a download after a switch',async t=>{
+  const school=await reportingSchool(t);
+  const started=Promise.withResolvers(),pending=Promise.withResolvers(),ready=Promise.withResolvers();
+  let downloads=0;
+  t.after(()=>pending.resolve());
+  const student=await rolePage(t,16,'/index.html',{school,analyticsMode,profileMode,override:async(body,result)=>{
+    if(body.action==='exportHistory'&&++downloads===2){
+      started.resolve();
+      await pending.promise;
+      ready.resolve();
+    }
+    return result;
+  }});
+  const {page,root,calls}=student;
+  await ctl(student,'analytics').click();
+  await ctl(student,'result-year').first().click();
+  await expect(ctl(student,'result-row').first()).toBeVisible();
+  await expect(ctl(student,'advanced')).toHaveCount(0);
+  await ctl(student,'result-years').click();
+  await ctl(student,'profile').click();
+  const button=root.getByTestId('profile-export');
+  const file=await downloadJson(page,button,'haiedu-history.json');
+  assert.equal(file.version,'history-24-v1');
+  assert.equal(file.events.length,5);
+  assert.deepEqual(file.events.map(e=>e.passed),[null,true,null,false,null]);
+  assert.doesNotMatch(JSON.stringify(file),/learnerId|response|sessionId|studentId|Լիլիթ/);
+  const late=[];
+  page.on('download',d=>late.push(d));
+  await button.evaluate(btn=>{btn.click();btn.click()});
+  await started.promise;
+  await page.evaluate(()=>window.__homeFixture.switchAccount());
+  await expect(root).toHaveCount(0);
+  pending.resolve();
+  await ready.promise;
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+  assert.equal(late.length,0);
+  assert.deepEqual(calls.filter(c=>c.body.action==='exportHistory').map(c=>c.body),
+    Array.from({length:2},()=>({schoolId:null,action:'exportHistory'})));
 });

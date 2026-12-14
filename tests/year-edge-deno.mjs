@@ -10,7 +10,7 @@ const actor = "11000000-0000-4000-8000-000000000001";
 const session = "22000000-0000-4000-8000-000000000002";
 const school = "33000000-0000-4000-8000-000000000003";
 const calls = [];
-let app, fixtureIdentity, busy = false;
+let app, fixtureIdentity, busy = false, role = "student";
 const mock = serve(options, async req => {
   const url = new URL(req.url);
   calls.push(url.pathname);
@@ -19,7 +19,7 @@ const mock = serve(options, async req => {
     return Response.json({id:actor});
   if (url.pathname === "/rest/v1/profiles" && req.method === "GET"
     && url.searchParams.get("id") === "eq." + actor)
-    return Response.json([{role:"student", account_status:"active"}]);
+    return Response.json([{role, account_status:"active"}]);
   if (req.method === "POST") {
     const body = await req.json();
     if (body.p_actor === actor && body.p_session === session) {
@@ -27,6 +27,12 @@ const mock = serve(options, async req => {
         return Response.json({allowed:!busy, retryAfterSeconds:busy ? 45 : 0});
       if (url.pathname === "/rest/v1/rpc/service_learner_profile_23" && body.p_offset === 0)
         return Response.json({role:"student",readOnly:true,events:[],offset:0,hasMore:false});
+      if (url.pathname === "/rest/v1/rpc/service_learner_export_24" && Object.keys(body).length===2)
+        return Response.json({role:"student",readOnly:true,events:[]});
+      if (url.pathname === "/rest/v1/rpc/service_staff_evidence_24" && body.p_school===school)
+        return Response.json({role,schoolId:school,yearId:body.p_year,assignmentId:body.p_assignment,
+          releaseId:body.p_release,releaseNumber:1,yearLabel:"2026",subject:"Math",grade:7,scope:"current",
+          learners:[],units:[],skills:[],links:[],outcomes:[],items:[],sessions:[]});
       if (url.pathname === "/rest/v1/rpc/service_year_workspace_185" && body.p_school === school)
         return Response.json({context:{schoolId:school}});
     }
@@ -42,6 +48,7 @@ try {
     aud:"authenticated",aal:"aal1",exp:Math.floor(Date.now()/1000)+60}),encode("synthetic")].join(".");
   Deno.env.set("SUPABASE_URL",origin(mock));
   Deno.env.set("SUPABASE_SERVICE_ROLE_KEY","isolated-fixture");
+  Deno.env.set("HAIEDU_ADVANCED_ANALYTICS_MODE","off");
   Deno.env.set("HAIEDU_SCHOOL_YEAR_MODE","off");
   Deno.serve = handler => app = serve(options,handler);
   await import("../supabase/functions/academic-year-workspace/index.ts");
@@ -72,13 +79,35 @@ try {
   assert.deepEqual(await profile.json(),{status:200,data:{role:"student",readOnly:true,events:[],offset:0,hasMore:false}});
   assert.deepEqual(calls,[...admission,"/rest/v1/profiles","/rest/v1/rpc/service_learner_profile_23"]);
   calls.length=0;
+  const selection={action:"advancedAnalytics",schoolId:school,assignmentId:crypto.randomUUID(),
+    releaseId:crypto.randomUUID(),yearId:crypto.randomUUID()};
+  const personal={action:"exportHistory",schoolId:null};
+  const inactive=await post(personal);
+  assert.equal(inactive.status,503);
+  await inactive.body.cancel();
+  assert.deepEqual(calls,[...admission,"/rest/v1/profiles"]);
+  calls.length=0;
+  Deno.env.set("HAIEDU_ADVANCED_ANALYTICS_MODE","rehearsal-v1");
+  const history=await post(personal);
+  assert.deepEqual(await history.json(),{status:200,data:{version:"history-24-v1",role,readOnly:true,events:[]}});
+  assert.deepEqual(calls,[...admission,"/rest/v1/profiles","/rest/v1/rpc/service_learner_export_24"]);
+  calls.length=0;
+  role="teacher";
+  const staff=await post(selection);
+  assert.equal(staff.status,200);
+  const report=(await staff.json()).data;
+  assert.equal(report.canExport,false);
+  assert.equal(report.version,"analytics-24-v1");
+  assert.equal(report.progress.growth,null);
+  assert.deepEqual(calls,[...admission,"/rest/v1/profiles","/rest/v1/rpc/service_staff_evidence_24"]);
+  calls.length=0;
   busy = true;
-  const deferred = await post(query);
+  const deferred = await post(selection);
   assert.equal(deferred.status,429);
   assert.equal(deferred.headers.get("retry-after"),"45");
   await deferred.body.cancel();
   assert.deepEqual(calls,admission);
-  console.log("PASS native Deno and SDK with loopback fixtures, disabled route, workspace, gated learner history and deferred admission");
+  console.log("PASS native Deno and SDK with loopback fixtures, disabled route, workspace, gated learner history, personal download, staff analytics and deferred admission");
 } finally {
   Deno.serve = serve;
   await app?.shutdown();

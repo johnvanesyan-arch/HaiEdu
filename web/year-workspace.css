@@ -117,3 +117,25 @@
 .year-workspace .profile-details summary:focus-visible{outline:3px solid var(--yr-leaf);outline-offset:2px}
 .year-workspace .profile-details ul{padding-inline-start:1.25rem}
 .year-workspace .profile-details p{overflow-wrap:anywhere}
+
+/* Reports can also live inside a narrow sidebar on the school dashboard. */
+.year-workspace .insight-section{
+  border:1px solid var(--yr-line);border-radius:var(--yr-radius);
+  background:white;overflow-wrap:anywhere
+}
+.year-workspace .insight-section summary{
+  padding:.82rem 1rem;cursor:pointer;color:var(--yr-leaf);font-weight:680;
+  background:var(--yr-paper);border-radius:inherit;min-height:44px
+}
+.year-workspace .insight-section[open]>summary{border-radius:var(--yr-radius) var(--yr-radius) 0 0}
+.year-workspace .insight-section summary:focus-visible{outline:3px solid var(--yr-leaf);outline-offset:2px}
+.year-workspace :is(.insight-content,.insight-row,.insight-week){display:grid;grid-template-columns:minmax(0,1fr);gap:.64rem;overflow-wrap:anywhere}
+.year-workspace .insight-section>.insight-content{padding:.9rem}
+.year-workspace .insight-section ul{padding-inline-start:1.1rem}
+.year-workspace .insight-row{gap:.25rem;padding:.35rem 0}
+.year-workspace .insight-row+.insight-row{padding-top:.85rem;border-top:1px solid var(--yr-line)}
+.year-workspace .insight-week{gap:.1rem}
+.year-workspace .insight-week meter{display:block;width:100%;height:1.1rem}
+.year-workspace .insight-week meter::-webkit-meter-optimum-value{background:var(--yr-leaf)}
+.year-workspace .insight-compare{display:grid;gap:.8rem;padding:1rem;border-radius:var(--yr-radius);background:var(--yr-paper)}
+.year-workspace .insight-compare .insight-week:first-child meter::-webkit-meter-optimum-value{background:#63788b}
