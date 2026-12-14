@@ -1,7 +1,10 @@
 # Product backlog
 
+<!-- phase-3-integration-usability-20261214 -->
+**14 December 2026 UTC — [Phase 3, local integration and usability](phase-3-integration-usability-20261214.md).** The technical pass covered five roles. Next, qualify one real Grade 7 unit per subject against the [pilot requirements](sprint-roadmap.md#grade-7-four-subject-mvp-gate). Include unsent drafts, listening recovery, writing feedback, long Armenian labels and the four-subject teacher and school views in usability sessions. Track the existing dashboard Deno errors, service activation, scheduler and provider validation, account restoration and live rollout separately. Sprints 20–22 and phases 25.7 and 26.7 remain deferred.
+
 <!-- phase-2-platform-repairs-20261214 -->
-**14 December 2026 UTC — [Phase 2, local repairs](phase-2-platform-repairs-20261214.md).** Next is Phase 3, final integration and usability testing. Carry forward the interrupted worksheet behavior, Grade 7 subject prerequisites and five-role workflow review. Track the 135 baseline teacher dashboard Deno diagnostics and the [remaining release requirements](phase-2-local-release-20261214.md) separately. Access restoration, pilot approval, provider setup and capacity testing require later decisions.
+**14 December 2026 UTC — [Phase 2, local repairs](phase-2-platform-repairs-20261214.md).** Phase 3 was the next planned step. Carry forward the interrupted worksheet behavior, Grade 7 subject prerequisites and five-role workflow review. Track the 135 baseline teacher dashboard Deno diagnostics and the [remaining release requirements](phase-2-local-release-20261214.md) separately. Access restoration, pilot approval, provider setup and capacity testing require later decisions.
 
 <!-- phase-1-platform-audit-20261214 -->
 **14 December 2026 UTC — [Phase 1, local platform audit](phase-1-platform-audit-20261214.md).** The audit produced the [Phase 2 repair register](phase-2-repair-register-20261214.md). Four high priorities affect assigning, managing and finding work. Eleven medium and two low priorities follow. Track four release requirements separately. Leave content expansion, live AI and hosted capacity work postponed.

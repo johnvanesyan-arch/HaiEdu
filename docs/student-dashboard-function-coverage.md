@@ -1,5 +1,8 @@
 # Student function coverage — Sprint 16.5A
 
+<!-- phase-3-integration-usability-20261214 -->
+**14 December 2026 UTC — [Phase 3, local integration and usability](phase-3-integration-usability-20261214.md).** Direct course links now settle on the requested heading. Enlarged-text course cards use the available width. The worksheet asks before discarding entered answers through its return actions. Browser unload warnings depend on browser behavior. See [the subject checks](phase-3-grade-7-20261214.md) for the distinct saved-draft behavior in learning activities. Owner usability acceptance: not given.
+
 <!-- phase-2-platform-repairs-20261214 -->
 **14 December 2026 · [Phase 2 local checks](phase-2-platform-repairs-20261214.md).** Home, Courses and My Work agree while a promoted learner awaits a classroom. Assessments have a separate inbox, paging and a return link from the required diagnostic. [Navigation regressions](../tests/browser/student-year-navigation.browser.test.mjs) include ordinary work, assessments, both, neither and a partial source failure. Owner usability acceptance: not given.
 

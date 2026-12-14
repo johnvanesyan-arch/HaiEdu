@@ -1,0 +1,76 @@
+{
+  "build": "8c0fb906b747c61c0e4b82c84ada27c7b83d16db9b339b12ff11bf40b44c6e2a",
+  "pages": 30,
+  "anchors": 136,
+  "labels": 6,
+  "duplicateIds": [],
+  "orphanLabels": [],
+  "missingPages": [],
+  "missingFragments": [
+    [
+      "course.html",
+      "./index.html#mySubjects"
+    ],
+    [
+      "teacher-workspace-preview.html",
+      "#home"
+    ],
+    [
+      "teacher-workspace-preview.html",
+      "#home"
+    ],
+    [
+      "teacher-workspace-preview.html",
+      "#classes"
+    ],
+    [
+      "teacher-workspace-preview.html",
+      "#review"
+    ],
+    [
+      "teacher-workspace-preview.html",
+      "#home"
+    ]
+  ],
+  "signedOut": {
+    "account-access.html": "account-access.html",
+    "admin-security.html": "admin-security.html",
+    "admin.html": "admin.html",
+    "assessment.html": "index.html",
+    "content-bank.html": "content-bank.html",
+    "content-curriculum.html": "content-curriculum.html",
+    "content-evidence.html": "content-evidence.html",
+    "content-guides.html": "content-guides.html",
+    "content-item.html": "content-item.html",
+    "content-materials.html": "content-materials.html",
+    "content-misconceptions.html": "content-misconceptions.html",
+    "content-review.html": "content-review.html",
+    "content.html": "content.html",
+    "course.html": "course.html",
+    "curriculum-transition.html": "curriculum-transition.html",
+    "diagnostic.html": "index.html",
+    "index.html": "index.html",
+    "join.html": "join.html",
+    "mastery.html": "index.html",
+    "materials.html": "materials.html",
+    "physics-7.html": "index.html",
+    "practice.html": "index.html",
+    "privacy.html": "privacy.html",
+    "progress.html": "index.html",
+    "resource-library.html": "resource-library.html",
+    "school-admin.html": "school-admin.html",
+    "school-teacher.html": "school-teacher.html",
+    "teacher-workflows.html": "teacher-workflows.html",
+    "teacher-workspace-preview.html": "teacher-workspace-preview.html",
+    "teacher.html": "teacher.html"
+  },
+  "pageErrors": [],
+  "destinations": {
+    "student": "/index.html",
+    "teacher": "/teacher.html",
+    "admin": "/admin.html",
+    "school_admin": "/school-admin",
+    "content_admin": "/content.html"
+  },
+  "missingResources": []
+}

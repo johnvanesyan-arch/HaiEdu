@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- phase-3-integration-usability-20261214 -->
+**14 December 2026 UTC — [Phase 3, local integration and usability](phase-3-integration-usability-20261214.md).** These interface fixes do not change service requests, responses, grants or storage. The worksheet keeps partial responses in its form until a user leaves. Retrying an uncertain submission uses the original request ID and answer payload. The support case test also replays its original request and rejects a stale closure. [Local release rehearsal](phase-2-local-release-20261214.md).
+
 <!-- phase-2-platform-repairs-20261214 -->
 **14 December 2026 UTC — [Phase 2, local repairs](phase-2-platform-repairs-20261214.md).** The following changes apply together in the [local candidate](phase-2-local-release-20261214.md).
 

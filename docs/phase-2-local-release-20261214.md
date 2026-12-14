@@ -6,7 +6,7 @@
 
 All five [focused tests](../tests/local-release.test.mjs) passed. The isolated PostgreSQL 17.6 run restored the database in a second cluster. All 218 table digests, 213 application table layouts and 625 routine definitions matched. The legacy inventory, three admission triggers, classroom navigation and teacher labels matched after restore. The SQL label also matched the Edge implementation. Browser QA trigger coverage passed.
 
-The evidence comes from individual runs of the stages. The combined command has not been timed or certified as a single run. See the [repair report](phase-2-platform-repairs-20261214.md) for the separate native Deno checks and open issues.
+Phase 2 checked the stages individually. [Phase 3](phase-3-integration-usability-20261214.md#verification) then passed all thirteen together on the Phase 2 checkpoint and expanded the compiled role checks on the updated build. See the [repair report](phase-2-platform-repairs-20261214.md) for the separate native Deno checks and open issues.
 
 ## Reproduce locally
 

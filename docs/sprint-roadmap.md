@@ -11,15 +11,19 @@
 | Phase 26.7 — Production infrastructure and capacity testing | Postponed |
 | Phase 1 — Comprehensive platform audit | [Completed locally](phase-1-platform-audit-20261214.md) |
 | Phase 2 — Bug fixes and optimization | [Completed locally](phase-2-platform-repairs-20261214.md) |
-| Phase 3 — Final integration and usability testing | **Next** |
+| Phase 3 — Final integration and usability testing | [Technical checks completed locally](phase-3-integration-usability-20261214.md) |
+| Grade 7 pilot qualification and hands-on usability acceptance | [Open](phase-3-grade-7-20261214.md) |
 | Production deployment and access restoration | Pending |
 
 The [earlier open checks](#platform-work-while-expansion-is-paused) still apply. The local audit covered all five account roles and delegated regional and national administration. See the [project status register](project-status.md) for release evidence.
 
 ## Sprint updates
 
+<!-- phase-3-integration-usability-20261214 -->
+**14 December 2026 UTC — [Phase 3, local integration and usability](phase-3-integration-usability-20261214.md).** The student, teacher, school administrator, platform administrator and content administrator journeys ran on one browser build. Follow-up work includes real course qualification and human usability review. Keep the hosted access incident and deployment decision separate. The [Grade 7 prerequisites](#grade-7-four-subject-mvp-gate) still apply.
+
 <!-- phase-2-platform-repairs-20261214 -->
-**14 December 2026 UTC — [Phase 2, local repairs](phase-2-platform-repairs-20261214.md).** All 17 workflow findings have local repairs and regression tests. The [release rehearsal](phase-2-local-release-20261214.md) records the remaining operating requirements. Phase 3 will follow complete workflows across the five roles and review usability on desktop and phone. Hosted access restoration and deployment remain separate.
+**14 December 2026 UTC — [Phase 2, local repairs](phase-2-platform-repairs-20261214.md).** All 17 workflow findings have local repairs and regression tests. The [release rehearsal](phase-2-local-release-20261214.md) records the remaining operating requirements. Phase 3 was planned to follow complete workflows across the five roles and review usability on desktop and phone. Hosted access restoration and deployment remain separate.
 
 <!-- phase-1-platform-audit-20261214 -->
 **14 December 2026 UTC — [Phase 1, local platform audit](phase-1-platform-audit-20261214.md).** Reviewed the implemented platform through 26.6 and the earlier outstanding requirements. [Phase 2](phase-2-repair-register-20261214.md) prioritized keeping assignment workflows available and making the intended learner and diagnostic clear. Integration and usability checks follow the repairs.
@@ -2418,7 +2422,7 @@ The owner postponed Sprints 20–22 on 14 December 2026. Retain the [Physics pro
 | --- | --- | --- |
 | 23 | [Local student profile](sprint-23-learner-profile-20261214.md) covers years, subjects, grades, permitted transfers and curriculum versions. | Built on [Sprint 18.5 history](sprint-18-5-continuity-closeout-20261214.md). Real mappings, capacity and hosted acceptance remain open. |
 | 24 | [Local reports](sprint-24-analytics-20261214.md) explain growth, gaps, coverage and confidence to teachers and schools. | Validate with enough representative observations before relying on any conclusion. |
-| 24.5 | [Local assessment and follow-up workflows](sprint-24-5-teacher-interventions-20261214.md) need the [Phase 2 repairs](phase-2-repair-register-20261214.md). | Teachers control decisions and can inspect the evidence behind a suggestion. |
+| 24.5 | [Local assessment and follow-up workflows](sprint-24-5-teacher-interventions-20261214.md) include the [Phase 2 repairs](phase-2-platform-repairs-20261214.md) and [Phase 3 checks](phase-3-integration-usability-20261214.md). | Teachers control decisions and can inspect the evidence behind a suggestion. |
 | 25 | [Local simulations](sprint-25-controlled-ai-20261214.md) cover assistance with feedback, explanations and teacher summaries. Live integration stays deferred. | Preserve the existing authority for grading, access, mastery and progress. |
 | 26 | Regional administration, curriculum controls, aggregate reports, database scale, support and recovery rehearsed locally. | 26.7 deferred. Verify hosted capacity, availability and recovery separately. |
 

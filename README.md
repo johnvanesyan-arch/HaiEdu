@@ -1,7 +1,10 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- phase-3-integration-usability-20261214 -->
+**14 December 2026 UTC — [Phase 3, local integration and usability](docs/phase-3-integration-usability-20261214.md).** The [five-role results](docs/phase-3-integration-usability-20261214.md#journeys-on-the-same-build) and [Grade 7 checks](docs/phase-3-grade-7-20261214.md) distinguish technical coverage from school pilot approval. Run `node scripts/check-local-release.mjs --plan` to see the current test sequence. Hosted access and deployment remain pending.
+
 <!-- phase-2-platform-repairs-20261214 -->
-**14 December 2026 UTC — [Phase 2, local repairs](docs/phase-2-platform-repairs-20261214.md).** The [roadmap](docs/sprint-roadmap.md#what-remains) moves to final integration and usability testing. Run `node scripts/check-local-release.mjs --plan` to inspect the [isolated rehearsal](docs/phase-2-local-release-20261214.md) after installing locked dependencies. The candidate is local and has no hosted activation. The 17 [workflow findings](docs/phase-2-repair-register-20261214.md) have regression coverage.
+**14 December 2026 UTC — [Phase 2, local repairs](docs/phase-2-platform-repairs-20261214.md).** The [roadmap](docs/sprint-roadmap.md#what-remains) identified final integration and usability testing as the next step. Run `node scripts/check-local-release.mjs --plan` to inspect the [isolated rehearsal](docs/phase-2-local-release-20261214.md) after installing locked dependencies. The candidate is local and has no hosted activation. The 17 [workflow findings](docs/phase-2-repair-register-20261214.md) have regression coverage.
 
 <!-- phase-1-platform-audit-20261214 -->
 **14 December 2026 UTC — [Phase 1, local platform audit](docs/phase-1-platform-audit-20261214.md).** See the original [repair register](docs/phase-2-repair-register-20261214.md) for reproducible student, teacher and administrator issues. With dependencies and local Chromium installed, run `npm run build:web` and `node tests/platform-routes.mjs` to check the built pages. Run `node tests/platform-assignment-volume.mjs` for the classroom limits. These diagnostics use synthetic data and report observations.
