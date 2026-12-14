@@ -1,0 +1,74 @@
+entryPoint,directlyChanged,stagingIncluded,supabaseImport,changedSourcesRelativeToFunctions
+academic-year-workspace,true,false,supabase-js@2.118.0,_shared/rate-budget.mjs | _shared/year-access.mjs | academic-year-workspace/ai-commands.mjs | academic-year-workspace/ai-gateway.mjs | academic-year-workspace/ai-simulation-copy.hy.mjs | academic-year-workspace/analytics24.mjs | academic-year-workspace/benchmark24.mjs | academic-year-workspace/coverage24.mjs | academic-year-workspace/index.ts | academic-year-workspace/interventions.mjs | academic-year-workspace/profile-commands.mjs | academic-year-workspace/progress24.mjs | academic-year-workspace/year-commands.mjs
+accept-staff-account,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+bootstrap-school,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+complete-student-invitation,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+get-admin-dashboard,true,false,supabase-js@2.57.4,_shared/auth.ts | _shared/dashboard-copy.hy.mjs | _shared/rate-budget.mjs | get-admin-dashboard/index.ts
+get-chapter-mastery-lifecycle,false,true,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+get-client-failure-summary,false,true,supabase-js@2.118.0,
+get-content-quality-dashboard,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+get-content-review-history,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+get-learning-audio,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+get-learning-context,false,false,supabase-js@2.95.0,_shared/auth.ts | _shared/rate-budget.mjs
+get-learning-task-set,false,false,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+get-mastery-check-status,true,true,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs | _shared/response-copy.hy.mjs | get-mastery-check-status/index.ts
+get-my-privacy,false,true,supabase-js@2.57.4,_shared/rate-budget.mjs
+get-pilot-item-analytics,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+get-practice-item,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+get-remediation-help,true,true,supabase-js@2,_shared/auth.ts | _shared/practice-diagnostic-gate.ts | _shared/rate-budget.mjs | _shared/response-copy.hy.mjs | get-remediation-help/index.ts
+get-school-admin-overview,true,true,supabase-js@2,_shared/auth.ts | _shared/dashboard-copy.hy.mjs | _shared/rate-budget.mjs | get-school-admin-overview/index.ts
+get-school-performance-analytics,true,true,supabase-js@2,_shared/auth.ts | _shared/dashboard-copy.hy.mjs | _shared/rate-budget.mjs | get-school-performance-analytics/index.ts
+get-school-subject-options,false,true,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+get-school-teachers,false,true,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+get-session-item,false,true,supabase-js@2,_shared/auth.ts | _shared/practice-diagnostic-gate.ts | _shared/rate-budget.mjs | _shared/response-copy.hy.mjs
+get-student-classes,false,true,supabase-js@2.118.0,_shared/auth.ts | _shared/rate-budget.mjs
+get-student-dashboard,true,true,supabase-js@2,_shared/auth.ts | _shared/dashboard-copy.hy.mjs | _shared/rate-budget.mjs | _shared/year-access.mjs | get-student-dashboard/index.ts
+get-student-history,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+get-student-onboarding-options,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+get-student-work,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+get-teacher-academic-context,false,false,supabase-js@2.118.0,_shared/auth.ts | _shared/rate-budget.mjs
+get-teacher-dashboard,true,true,supabase-js@2.118.0,_shared/auth.ts | _shared/dashboard-copy.hy.mjs | _shared/institutional-teacher-analytics.ts | _shared/institutional-teacher-dashboard.ts | _shared/rate-budget.mjs | _shared/teacher-dashboard-batch.ts | _shared/year-access.mjs | get-teacher-dashboard/index.ts
+get-teacher-student,true,true,supabase-js@2.118.0,_shared/auth.ts | _shared/dashboard-copy.hy.mjs | _shared/institutional-teacher-analytics.ts | _shared/rate-budget.mjs | get-teacher-student/index.ts
+get-teacher-workspace,false,true,supabase-js@2.118.0,_shared/rate-budget.mjs
+get-unit-guides,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+institutional-beta,true,false,supabase-js@2.118.0,_shared/rate-budget.mjs | _shared/year-access.mjs | institutional-beta/commands.mjs | institutional-beta/index.ts | institutional-beta/national-contract.mjs | institutional-beta/national.mjs
+join-class,false,true,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+manage-admin-account,true,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs | _shared/response-copy.hy.mjs | manage-admin-account/index.ts
+manage-baseline-compatibility,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+manage-content-quality,true,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs | _shared/response-copy.hy.mjs | manage-content-quality/index.ts
+manage-curriculum-transition,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+manage-curriculum-work,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+manage-institutional-invitation,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+manage-institutional-membership,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+manage-institutional-teacher-class,false,true,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+manage-misconception-reviews,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+manage-my-privacy,false,true,supabase-js@2.57.4,_shared/rate-budget.mjs
+manage-remediation-guides,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+manage-resource-assignments,false,true,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+manage-school-academic-year,true,true,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs | _shared/year-access.mjs | manage-school-academic-year/index.ts
+manage-school-teacher,true,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs | _shared/year-access.mjs | manage-school-teacher/index.ts
+manage-staff-invitation,true,true,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs | manage-staff-invitation/index.ts
+manage-student-invitation,false,true,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+manage-supplementary-resources,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+manage-teacher-class,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+manage-teacher-feedback,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+manage-teacher-profile,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+manage-teacher-subject,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+manage-teacher-task-delivery,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+manage-teacher-task-drafts,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+manage-teacher-task-review-files,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+manage-teacher-task-review,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+manage-teacher-task-sources,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+manage-teacher-task-student-files,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+manage-teacher-task-student-work,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+manage-unit-materials,false,false,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+manage-writing-assignments,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+manage-written-work,false,true,supabase-js@2.57.4,_shared/auth.ts | _shared/rate-budget.mjs
+provision-staff-account,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+provision-student-account,false,true,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+record-client-failure,false,true,supabase-js@2.118.0,_shared/auth.ts
+record-recommendation-event,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+redeem-institutional-invitation,false,false,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs
+start-learning-session,true,true,supabase-js@2,_shared/auth.ts | _shared/practice-diagnostic-gate.ts | _shared/rate-budget.mjs | _shared/response-copy.hy.mjs | start-learning-session/index.ts
+submit-answer,true,true,supabase-js@2,_shared/auth.ts | _shared/practice-diagnostic-gate.ts | _shared/rate-budget.mjs | _shared/response-copy.hy.mjs | submit-answer/index.ts
+submit-mastery-answer,false,true,supabase-js@2,_shared/auth.ts | _shared/rate-budget.mjs

@@ -1,5 +1,7 @@
 # Student dashboard acceptance — 27 October 2026
 
+**14 December 2026 · Local coverage update.** The [platform audit](phase-1-platform-audit-20261214.md) distinguishes local implementations from earlier live checks. The [repair register](phase-2-repair-register-20261214.md) covers unresolved placement guidance, assignments and account navigation. Earlier approvals and the scope of the historical evidence are unchanged.
+
 **16.5B.4 follow-up:** owner-reported subject symbols and account first-paint defects are corrected and deployed together with the public Forest palette. PR/main CI passes 1,464 unit/integration tests and 177 native-browser checks; seven changed production files match and fresh English/analytics checks pass. This is an evidenced follow-up to available-scope technical acceptance; final owner usability sign-off is not claimed. [Correction record](student-visual-corrections.md).
 
 The complete implemented dashboard, including S45 «Հավելյալ նյութեր», has passed technical acceptance for the currently available Physics/English programmes and designated institutional fixtures. The deployed source is `ace33de8d0f82795614ed7b49ea4eef816be4baa` ([PR311](https://github.com/johnvanesyan-arch/HaiEdu/pull/311)). [Release evidence](evidence/student-supplementary-release-20261027.json) contains exact CI, backend, asset and authenticated-run receipts.
@@ -20,14 +22,14 @@ All 45 stable IDs in the [coverage matrix](student-dashboard-function-coverage.m
 | S21–S22 | Course-scoped Progress/readiness and historical results | Workspace and preserved legacy route regressions; existing evidence models/history retained; duplicate main Progress stays removed |
 | S23 | Speaking remains classroom-assessed | Existing disposition unchanged; broader human evidence is Sprint24.5 |
 | S24–S30 | Privacy/deletion, denied access, deep links, no enrollment, loading/error and responsive/focus/motion | B.2 utility/workspace suites, all current 169 native checks, stale-account/editor regressions; no new deletion/auth policy |
-| S31–S35 | Placement/progression, delivery-pending, previous-year history, recovery/transfer | Sprint18.5 owns APIs, migration and current/history fences; no live controls added |
+| S31–S35 | Placement/progression, delivery-pending, previous-year history, recovery/transfer | [Local year and continuity checks](sprint-18-5-continuity-closeout-20261214.md). Waiting guidance across views, real provider delivery and hosted acceptance remain open. |
 | S36 | Longitudinal profile | [Local Sprint 23 checks](sprint-23-learner-profile-20261214.md) cover two years, transfers, scope loss, individual attempts and skill links. Hosted acceptance remains open. |
-| S37–S38 | Notifications/assignments and teacher assessment/intervention | Sprint17/24.5 governed assignment and teacher workflows required; no fabricated inbox/deadline/count |
+| S37–S38 | Notifications/assignments and teacher assessment/intervention | [Local assignment, submission and review](sprint-24-5-teacher-interventions-20261214.md). Resolve W1–W8 and verify integrated flows. Broader notifications remain open. |
 | S39 | Accommodations | Existing foundation retained; configured policy and owning acceptance still required |
 | S40 | Learning growth, confidence and portability | [Local checks](sprint-24-analytics-20261214.md) cover the student’s authorized history download. Staff projections keep cohort growth and confidence separate from personal results. |
-| S41 | Controlled AI feedback | Sprint25 gateway, labels and subject governance required; no live AI control |
+| S41 | Controlled AI feedback | [Local simulator](sprint-25-controlled-ai-20261214.md) only. Phase 25.7 is postponed. |
 | S42 | Future subjects/grades/response types | Existing registered capability hooks retained; four-subject integration and new releases not implied |
-| S43 | Armenian UI and future support/localization | Current Armenian messages retained; future support/ticket/localization remains Sprint18/19 |
+| S43 | Armenian UI and future support/localization | [Local Armenian catalogs](sprint-18-localization-20261214.md) and [school support](sprint-19-institutional-beta-20261214.md). Live support and final language review are open. |
 | S44 | Optional goals/avatar/preferences | Proposal only; persistent account/event contract and separate owner decision remain |
 | S45 | Complete supplementary-material library and authoring | New service, versioned QA/publication, private PDF/link delivery, native UI, PostgreSQL races and live two-school publication/revision/withdrawal |
 

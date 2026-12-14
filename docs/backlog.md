@@ -1,5 +1,8 @@
 # Product backlog
 
+<!-- phase-1-platform-audit-20261214 -->
+**14 December 2026 UTC — [Phase 1, local platform audit](phase-1-platform-audit-20261214.md).** Next, work through the [Phase 2 repair register](phase-2-repair-register-20261214.md). Four high priorities affect assigning, managing and finding work. Eleven medium and two low priorities follow. Track four release requirements separately. Leave content expansion, live AI and hosted capacity work postponed.
+
 <!-- sprint-26-national-readiness-20261214 -->
 **14 December 2026 UTC — [Sprint 26, local rehearsal](sprint-26-national-readiness-20261214.md).** Phases 26.1–26.6 are implemented for local use. Content expansion in Sprints 20–22, live AI in 25.7 and hosted infrastructure and load testing in 26.7 remain deferred. Start with the comprehensive platform audit. Final integration and usability testing, production deployment and access restoration remain pending. See [what remains](sprint-roadmap.md#what-remains).
 

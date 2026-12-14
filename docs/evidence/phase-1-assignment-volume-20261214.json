@@ -1,0 +1,65 @@
+{
+  "student": [
+    {
+      "assigned": 499,
+      "inbox": 200,
+      "listed": 499,
+      "completed": 1
+    },
+    {
+      "assigned": 500,
+      "inbox": 200,
+      "listed": 500,
+      "completed": 1,
+      "openNewest": 200
+    },
+    {
+      "assigned": 501,
+      "inbox": 413,
+      "error": "analytics_limit",
+      "openNewest": 200
+    }
+  ],
+  "teacher": [
+    {
+      "completed": 9999,
+      "storedPlans": 0,
+      "roster": 10,
+      "items": 8,
+      "board": 200,
+      "manualOnly": false
+    },
+    {
+      "completed": 10000,
+      "storedPlans": 1,
+      "roster": 10,
+      "items": 8,
+      "board": 200,
+      "manualOnly": false
+    },
+    {
+      "completed": 10001,
+      "storedPlans": 2,
+      "roster": 10,
+      "items": 8,
+      "board": 413,
+      "error": "analytics_limit"
+    }
+  ],
+  "answerLimit": [
+    {
+      "answers": 50000,
+      "roster": 10,
+      "items": 8,
+      "board": 200,
+      "manualOnly": false
+    },
+    {
+      "answers": 50001,
+      "roster": 10,
+      "items": 8,
+      "board": 413,
+      "error": "analytics_limit"
+    }
+  ]
+}

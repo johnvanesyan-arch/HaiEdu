@@ -61,16 +61,24 @@ test('new teacher submissions arrive on the visible timer, preserve editor text/
 });
 
 test('focus/visibility coalesce, hidden/pagehide suspend, and disposal/remount remove old timers and listeners',async t=>{
- const {page:p,requests,errors}=await surface(t);await p.clock.fastForward(1001);
+ const {page:p,requests,errors}=await surface(t);
+ // The route records each request before its response arrives. The next
+ // refresh timer starts only after onUpdate. Advance time from that point.
+ const completed=async count=>{
+  await expect.poll(()=>p.evaluate(()=>window.__activity.updates.length)).toBe(count);
+  assert.equal(requests.length,count);
+ };
+ await completed(1);
+ await p.clock.fastForward(1001);
  await p.evaluate(()=>{window.dispatchEvent(new Event('focus'));document.dispatchEvent(new Event('visibilitychange'));});
- await expect.poll(()=>requests.length).toBe(2);
+ await completed(2);
  await p.evaluate(()=>Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'}));
  await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await p.clock.fastForward(120000);assert.equal(requests.length,2);
- await p.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});document.dispatchEvent(new Event('visibilitychange'));});await expect.poll(()=>requests.length).toBe(3);
+ await p.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});document.dispatchEvent(new Event('visibilitychange'));});await completed(3);
  await p.evaluate(()=>window.dispatchEvent(new Event('pagehide')));await p.clock.fastForward(120000);assert.equal(requests.length,3);
- await p.evaluate(()=>window.dispatchEvent(new Event('pageshow')));await expect.poll(()=>requests.length).toBe(4);
- await p.evaluate(()=>window.__mount());await expect.poll(()=>requests.length).toBe(5);
- await p.clock.fastForward(30000);await expect.poll(()=>requests.length).toBe(6);
+ await p.evaluate(()=>window.dispatchEvent(new Event('pageshow')));await completed(4);
+ await p.evaluate(()=>window.__mount());await completed(5);
+ await p.clock.fastForward(30000);await completed(6);
  await p.evaluate(()=>window.__view.dispose());await p.clock.fastForward(120000);await p.evaluate(()=>window.dispatchEvent(new Event('focus')));assert.equal(requests.length,6);assert.deepEqual(errors,[]);
 });
 
