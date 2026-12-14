@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- phase-4-grade-7-20261214 -->
+**14 December 2026 UTC — [Phase 4, Grade 7 qualification](phase-4-grade-7-20261214.md).** The course page distinguishes unavailable assessments from configured ones with unmet prerequisites. It continues to use the existing mode status, baseline and lifecycle fields. The layout and copy conditions do not change service contracts, eligibility, question delivery, storage or scoring. The local classroom tests use existing application handlers and isolated SQL. No live API verification.
+
 <!-- phase-3-integration-usability-20261214 -->
 **14 December 2026 UTC — [Phase 3, local integration and usability](phase-3-integration-usability-20261214.md).** These interface fixes do not change service requests, responses, grants or storage. The worksheet keeps partial responses in its form until a user leaves. Retrying an uncertain submission uses the original request ID and answer payload. The support case test also replays its original request and rejects a stale closure. [Local release rehearsal](phase-2-local-release-20261214.md).
 

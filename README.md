@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- phase-4-grade-7-20261214 -->
+**14 December 2026 UTC — [Phase 4, Grade 7 qualification](docs/phase-4-grade-7-20261214.md).** Run `node scripts/check-grade7-pilot.mjs` with locked dependencies and Playwright Chromium for the focused local checks. See the [pilot decision and next steps](docs/phase-4-grade-7-20261214.md#what-would-change-the-decision) before using results for planning. The formal school pilot, hosted sign-in recovery and deployment remain pending.
+
 <!-- phase-3-integration-usability-20261214 -->
 **14 December 2026 UTC — [Phase 3, local integration and usability](docs/phase-3-integration-usability-20261214.md).** The [five-role results](docs/phase-3-integration-usability-20261214.md#journeys-on-the-same-build) and [Grade 7 checks](docs/phase-3-grade-7-20261214.md) distinguish technical coverage from school pilot approval. Run `node scripts/check-local-release.mjs --plan` to see the current test sequence. Hosted access and deployment remain pending.
 

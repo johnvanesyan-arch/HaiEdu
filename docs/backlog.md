@@ -1,5 +1,8 @@
 # Product backlog
 
+<!-- phase-4-grade-7-20261214 -->
+**14 December 2026 UTC — [Phase 4, Grade 7 qualification](phase-4-grade-7-20261214.md).** Prepare the two missing assessment plans within the existing Grade 7 scope. Establish independent evidence, scoring and retry rules for one Algebra chapter and one Armenian unit. Reconcile lesson versions and protected recordings with the [subject checklists](phase-4-grade-7-20261214.md#what-would-change-the-decision). Schedule observed learner and teacher tasks. In parallel, Phase 5 can tackle the existing teacher dashboard diagnostics, recovery rehearsal and presentation preparation locally. No change to deferred expansion or activation.
+
 <!-- phase-3-integration-usability-20261214 -->
 **14 December 2026 UTC — [Phase 3, local integration and usability](phase-3-integration-usability-20261214.md).** The technical pass covered five roles. Next, qualify one real Grade 7 unit per subject against the [pilot requirements](sprint-roadmap.md#grade-7-four-subject-mvp-gate). Include unsent drafts, listening recovery, writing feedback, long Armenian labels and the four-subject teacher and school views in usability sessions. Track the existing dashboard Deno errors, service activation, scheduler and provider validation, account restoration and live rollout separately. Sprints 20–22 and phases 25.7 and 26.7 remain deferred.
 

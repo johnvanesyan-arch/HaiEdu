@@ -1,5 +1,8 @@
 # Student function coverage — Sprint 16.5A
 
+<!-- phase-4-grade-7-20261214 -->
+**14 December 2026 UTC — [Phase 4, Grade 7 qualification](phase-4-grade-7-20261214.md).** The Course and Progress skill tables now wrap according to their available width at the chosen font size. Unconfigured Review and Mastery cards no longer direct learners to complete prerequisites. [Algebra checks](phase-4-algebra-20261214.md#learner-interface) verify the distinction before and after a baseline. Test the long Armenian labels with real users before acceptance.
+
 <!-- phase-3-integration-usability-20261214 -->
 **14 December 2026 UTC — [Phase 3, local integration and usability](phase-3-integration-usability-20261214.md).** Direct course links now settle on the requested heading. Enlarged-text course cards use the available width. The worksheet asks before discarding entered answers through its return actions. Browser unload warnings depend on browser behavior. See [the subject checks](phase-3-grade-7-20261214.md) for the distinct saved-draft behavior in learning activities. Owner usability acceptance: not given.
 

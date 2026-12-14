@@ -12,12 +12,17 @@
 | Phase 1 — Comprehensive platform audit | [Completed locally](phase-1-platform-audit-20261214.md) |
 | Phase 2 — Bug fixes and optimization | [Completed locally](phase-2-platform-repairs-20261214.md) |
 | Phase 3 — Final integration and usability testing | [Technical checks completed locally](phase-3-integration-usability-20261214.md) |
-| Grade 7 pilot qualification and hands-on usability acceptance | [Open](phase-3-grade-7-20261214.md) |
-| Production deployment and access restoration | Pending |
+| Phase 4 — Grade 7 pilot qualification | [Local checks complete, pilot on hold](phase-4-grade-7-20261214.md) |
+| Grade 7 assessment gaps, review and hands-on acceptance | [Open](phase-4-grade-7-20261214.md#what-would-change-the-decision) |
+| Phase 5 — Final release preparation | Planned locally. Prepare the demonstration and resolve remaining technical issues. |
+| Phase 6 — Production deployment and access restoration | Deferred until the owner schedules activation. |
 
 The [earlier open checks](#platform-work-while-expansion-is-paused) still apply. The local audit covered all five account roles and delegated regional and national administration. See the [project status register](project-status.md) for release evidence.
 
 ## Sprint updates
+
+<!-- phase-4-grade-7-20261214 -->
+**14 December 2026 UTC — [Phase 4, Grade 7 qualification](phase-4-grade-7-20261214.md).** Local exercises covered all four subjects. [The twelve-unit comparison](phase-4-inventory-20261214.md) rules out switching chapters as a solution for the missing assessments. Keep the school pilot on hold while completing the outstanding evidence and preparing a limited demonstration. Deployment remains separate.
 
 <!-- phase-3-integration-usability-20261214 -->
 **14 December 2026 UTC — [Phase 3, local integration and usability](phase-3-integration-usability-20261214.md).** The student, teacher, school administrator, platform administrator and content administrator journeys ran on one browser build. Follow-up work includes real course qualification and human usability review. Keep the hosted access incident and deployment decision separate. The [Grade 7 prerequisites](#grade-7-four-subject-mvp-gate) still apply.
@@ -2182,6 +2187,8 @@ The Physics 7 course includes:
 Course-level progress summarizes unit evidence. A future cumulative/final course assessment, if added, remains a separate assessment type.
 
 ## Grade 7 four-subject MVP gate
+
+[14 December Phase 4 decision](phase-4-grade-7-20261214.md) — The formal pilot is on hold. All twelve published Algebra and Armenian units have Diagnostic and Practice only. The local assessment review and the presentation preparation plan do not waive any of the following conditions.
 
 Technical, content and browser QA may continue before this gate. The **formal school MVP pilot must not start** until the production-qualified Grade 7 bundle contains:
 

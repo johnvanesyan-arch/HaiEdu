@@ -1,5 +1,8 @@
 # Project status register
 
+<!-- phase-4-grade-7-20261214 -->
+**14 December 2026 UTC — [Phase 4, Grade 7 qualification](phase-4-grade-7-20261214.md).** The [local evidence](evidence/phase-4/checks.json) applies to browser build `72d5397e0eb4` and [source 5e0adaa5](https://github.com/johnvanesyan-arch/HaiEdu/commit/5e0adaa57d5802bdbc5dc760bd1e348f61e3e743). **The formal four-subject school pilot remains on hold.** All six Algebra and all six Armenian units lack configured chapter Review and Mastery. Some original materials, specialist review and hands-on acceptance remain outstanding. The local course display now separates unavailable modes from prerequisites and avoids status overlap. Phase 5 can prepare a bounded demonstration. The hosted sign-in incident remains open. No deployment or live policy change. Production QA not run (paused by owner).
+
 <!-- phase-3-integration-usability-20261214 -->
 **14 December 2026 UTC — [Phase 3, local integration and usability](phase-3-integration-usability-20261214.md).** The five roles passed their compiled journeys on `8c0fb906b747`. A [two-school local rehearsal](phase-3-integration-usability-20261214.md#two-schools-using-local-services) verified 50 distinct answers and eight published task reviews. Local changes protect unsent work, keyboard navigation and enlarged text. The [Grade 7 matrix](phase-3-grade-7-20261214.md) records what remains for a formal pilot. Human usability acceptance, the [hosted login incident](auth-timeouts-20261213.md), provider operations and production release remain open. No hosted change. Production QA not run (paused by owner).
 

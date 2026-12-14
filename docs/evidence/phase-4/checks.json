@@ -1,0 +1,281 @@
+{
+  "dateUtc": "2026-12-14",
+  "sourceCommit": "5e0adaa57d5802bdbc5dc760bd1e348f61e3e743",
+  "compiledBuild": "72d5397e0eb4b3dcaf03bf63e510662f8c2d9bfef505489eef99b361533baaf3",
+  "scope": "Local verification only. Counts overlap. Historical release IDs and hashes do not constitute new content approval or an authenticated production check.",
+  "formalSchoolPilot": "hold",
+  "ownerUsabilityAcceptance": false,
+  "productionQaDispatched": false,
+  "productionChanged": false,
+  "tests": {
+    "nodeProject": {
+      "tests": 2737,
+      "pass": 2737,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "focusedGrade7": {
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "focusedCompiledBrowser": {
+      "tests": 37,
+      "pass": 37,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "relatedBrowser": {
+      "tests": 170,
+      "pass": 170,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "grade7NodeCases": [
+    "Algebra lesson, programme, approval, registration and policy receipts agree on scope",
+    "All 80 public metadata entries match lesson quotas, response capabilities and the two disjoint forms",
+    "Each accepted v5 policy parses unmodified and the empty Mastery catalogue cannot confer eligibility",
+    "Form DA unlocks practice on completion alone and keeps reporting separate",
+    "Form DB unlocks practice on completion alone and keeps reporting separate",
+    "Restricted replay rejects project-local or mismatched packets without disclosing inputs",
+    "Armenian 7 Unit 1 links four programme paragraphs to the textbook, published identity and bounded acceptance",
+    "All 28 Armenian slots map to an approved version and exactly one of two learning modes",
+    "Armenian packet command refuses a wrong digest even at the expected size and never echoes the input",
+    "Armenian Unit 1 distribution with synthetic payloads unlocks Practice at zero and preserves mode limits after 62 answers",
+    "English 7 Unit 3 · connected baseline, practice, required reviews and three distinct mastery forms",
+    "English 7 Unit 3 · persistent audio failure consumes a form without scoring it and the alternate baseline completes",
+    "English 7 Unit 3 · the current-programme, outcome, source and version records join all 160 questions",
+    "English 7 Unit 3 · each published policy matches the core allocation and the five retained forms",
+    "English 7 Unit 3 · W01 contract supports private revision and separate teacher assessment",
+    "Grade 7 inventory includes every recorded Algebra and Armenian final publication",
+    "ALG Grade 7 published modes, starting forms, practice, guides and response counts agree with the report",
+    "ARM Grade 7 published modes, starting forms, practice, guides and response counts agree with the report",
+    "a new policy, incomplete binding, stale manifest or inconsistent item count requires rechecking the conclusion",
+    "Chapter III practice archive, skill budgets, sources, review receipts and provisional gates agree",
+    "Chapter III earns readiness, uses published hints and review, and reports a change from failed to passed",
+    "English U1 | owner-approved scope, 200 curriculum families, nine guides and one separate writing task",
+    "English U1 | 59 v2 source attachments preserve the authored options and scoring rules across 27 sets",
+    "English U1 | four policies use the accepted pools, five disjoint forms and exact ordered version receipts",
+    "English U1 | current deterministic graders handle all 200 authored definitions, alternatives and negative controls",
+    "English U1 | nine guides and the writing rubric pass SQL validation only with their curriculum mappings"
+  ],
+  "compiledBrowserCases": [
+    "a delayed Home fragment lands at the course heading and Tab enters the list at 390px/16px",
+    "a delayed Home fragment lands at the course heading and Tab enters the list at 320px/32px",
+    "a delayed Home fragment lands at the course heading and Tab enters the list at 1280px/16px",
+    "a delayed Home fragment lands at the course heading and Tab enters the list at 1280px/32px",
+    "the active keyboard course return keeps the validated enrollment, release and second unit while the dashboard is pending",
+    "a pending subject fragment cannot take focus after keyboard activity",
+    "a pending subject fragment cannot take focus after touch activity",
+    "a pending subject fragment cannot take focus after account activity",
+    "enlarging text gives course names room to wrap on a narrow home page",
+    "enlarging text gives course names room to wrap on a narrow courses page",
+    "enlarging text gives course names room to wrap on a narrow work page",
+    "keyboard focus can reveal every sidebar link after doubling text on index",
+    "keyboard focus can reveal every sidebar link after doubling text on course",
+    "Algebra response path restores a draft and credits equivalent fractions and comma decimals",
+    "Armenian typed fields retain Armenian input through reload and score only the declared spelling",
+    "English listening recovers a paused recording and offers an unscored exit after storage loss",
+    "Physics reporting preserves mandatory, supporting and additional groups through mastery and history",
+    "Algebra 7 retains a 14-item baseline through reload and allows lesson 1.6 without a mastery link",
+    "Chapter III practice shows archived Armenian questions and hints, then records selected answers",
+    "English 7 Unit 1 · authored Practice in classroom 1",
+    "English 7 Unit 1 · authored Practice in classroom 2",
+    "English 7 Unit 1 · authored Practice in classroom 3",
+    "English 7 Unit 1 · all nine registered guides open in sequence after the baseline",
+    "English 7 Unit 1 · linked reading passage 1 retains all three questions in order",
+    "English 7 Unit 1 · linked reading passage 2 retains all three questions in order",
+    "English 7 Unit 1 · linked reading passage 3 retains all three questions in order",
+    "actual student and teacher workspaces complete draft, submit, return, revision, grading and feedback against SQL",
+    "late autosave responses cannot restore private work after sign-out; draft HTML remains inert",
+    "lost committed submission reply recovers immutable history without replaying the submission",
+    "unknown submission outcome preserves text, blocks duplicate sends and navigation, then recovers by read only",
+    "returned work with identical earlier text is not mistaken for a newly submitted revision",
+    "submission that never reaches SQL offers an explicit retry and creates only one version",
+    "concurrent submitted text is not falsely confirmed; local text stays selectable until explicit reload",
+    "late submission recovery cannot repaint private work after an account change",
+    "accepted English writing definition completes separately from automatic evidence in a synthetic governed scope",
+    "learner logout waits for actual-SQL draft save before ending the session",
+    "BF16 confirmed refusal: written submission retains text without a status-recovery read"
+  ],
+  "observations": {
+    "publishedLearningOnlyUnits": {
+      "algebra": 6,
+      "armenian": 6,
+      "configuredModes": [
+        "diagnostic",
+        "practice"
+      ],
+      "questionVersions": 691,
+      "guideCount": 95
+    },
+    "algebraChapter1": {
+      "practiceRows": 52,
+      "startingForms": [
+        14,
+        14
+      ],
+      "originalQuestionsReplayed": false
+    },
+    "armenianUnit1": {
+      "practiceSlots": 22,
+      "diagnosticSlots": 6,
+      "originalQuestionsReplayed": false,
+      "repeatedItemEndedPractice": true,
+      "chapterMasteryAwarded": false
+    },
+    "physicsChapterIII": {
+      "archivedPracticeItems": 80,
+      "matchedPublishedGuides": 62,
+      "excludedOlderGuides": 18,
+      "assessmentItems": "synthetic"
+    },
+    "englishUnit1": {
+      "authoredItemsChecked": 200,
+      "corePractice": 58,
+      "distinctItemsShownInBrowser": 48,
+      "distinctReadingPracticeSets": 3,
+      "guidesOpened": 9,
+      "listeningPracticeItemsWithoutRecordings": 10
+    },
+    "englishUnit3": {
+      "versionRecords": 160,
+      "configuredAssessmentLength": 20,
+      "reviewLength": 12,
+      "questionsAndPlayback": "synthetic",
+      "progressionResponses": 119
+    }
+  },
+  "triggerCheck": {
+    "mobile-browser-qa.yml": {
+      "trigger": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ],
+      "imports": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ]
+    },
+    "teacher-feedback-acceptance.yml": {
+      "trigger": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ],
+      "imports": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ]
+    },
+    "resource-assignments-acceptance.yml": {
+      "trigger": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ],
+      "imports": [
+        "web/student-forest.css"
+      ]
+    },
+    "english-unit3-pilot-read-acceptance.yml": {
+      "trigger": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ],
+      "imports": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ]
+    },
+    "english-unit2-pilot-read-acceptance.yml": {
+      "trigger": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ],
+      "imports": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ]
+    },
+    "english-unit1-pilot-read-acceptance.yml": {
+      "trigger": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ],
+      "imports": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ]
+    },
+    "chapter-vi-pilot-read-acceptance.yml": {
+      "trigger": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ],
+      "imports": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ]
+    },
+    "chapter-v-pilot-read-acceptance.yml": {
+      "trigger": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ],
+      "imports": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ]
+    },
+    "chapter-iv-pilot-read-acceptance.yml": {
+      "trigger": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ],
+      "imports": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ]
+    },
+    "chapter-iii-pilot-read-acceptance.yml": {
+      "trigger": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ],
+      "imports": [
+        "web/course-page.js",
+        "web/student-forest.css"
+      ]
+    },
+    "sprint-14-actions-qa.yml": {
+      "trigger": [
+        "web/student-forest.css"
+      ],
+      "imports": [
+        "web/student-forest.css"
+      ]
+    },
+    "sprint-14d-analytics-qa.yml": {
+      "trigger": [
+        "web/student-forest.css"
+      ],
+      "imports": [
+        "web/student-forest.css"
+      ]
+    }
+  },
+  "additionalTrigger": "chapter-ii-pilot-read-acceptance.yml includes web/course-page.js and web-build/**",
+  "screenshots": {
+    "course-after.png": "02a8e5c1989828b17f42bf6213f3c0c609d8f4d74c4a3e9b4e1118826b3d65e8",
+    "course-before.png": "d43729855e2df462379b6d6726c3876fcaed1e34b5113798e951b9104665fbd9"
+  }
+}
