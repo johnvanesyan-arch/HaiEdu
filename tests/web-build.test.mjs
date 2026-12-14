@@ -158,11 +158,21 @@ test('all page dependencies are local hashed files; teacher startup and student 
   assert.ok(!early.has('web/supabase-browser.mjs'));
   assert.ok(![...early].some(name => name.startsWith('node_modules/@supabase/')));
   const chrome = reachable([manifest.entries['ux.js'].slice(1)]);
-  for(const name of ['admin-copy.hy.mjs','learning-copy.hy.mjs','learning-pages-copy.hy.mjs','learner-workspace-copy.hy.mjs']) {
+  for(const name of ['admin-copy.hy.mjs','learning-copy.hy.mjs','learning-pages-copy.hy.mjs','learner-workspace-copy.hy.mjs','access-copy.hy.mjs','privacy-copy.hy.mjs','join-copy.hy.mjs']) {
     assert.ok(manifest.inputs['web/'+name], `${name} is bound to the release`);
     assert.ok(!chrome.has('web/'+name), `${name} must stay outside shared UX startup`);
   }
   assert.ok(!chrome.has('web/locale.hy.mjs'), 'the canonical aggregate is for build/server consumers');
+  for (const [page, expected] of Object.entries({
+    'account-access.html': ['access'],
+    'privacy.html': ['access', 'privacy'],
+    'join.html': ['join'],
+  })) {
+    const inputs = reachable(manifest.pages[page].assets.map(name => name.slice(1)));
+    for (const scope of ['access', 'privacy', 'join']) {
+      assert.equal(inputs.has('web/' + scope + '-copy.hy.mjs'), expected.includes(scope), page + ' / ' + scope);
+    }
+  }
   const heavy = ['web/teacher-review.mjs', 'web/teacher-today.mjs', 'web/writing-assignments.mjs', 'web/teacher-task-review.mjs'];
   const teacherInitial = reachable(manifest.pages['teacher.html'].assets.map(name => name.slice(1)));
   for (const module of ['web/teacher-assignment-workspace.mjs', 'web/teacher-sent-work.mjs']) {

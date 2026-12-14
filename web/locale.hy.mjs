@@ -1,3 +1,6 @@
+import {accessTextHy} from './access-copy.hy.mjs';
+import {joinTextHy} from './join-copy.hy.mjs';
+import {privacyTextHy} from './privacy-copy.hy.mjs';
 import {runtimeHyText} from './runtime-locale.hy.mjs';
 import {staticTextHy} from './static-interface.hy.mjs';
 import {learningTextHy} from './learning-copy.hy.mjs';
@@ -15,6 +18,9 @@ export const scopedHyCatalogues=Object.freeze({
   'web/admin-copy.hy.mjs':Object.freeze({exportName:'adminTextHy',text:adminTextHy}),
   'web/admin-shared-copy.hy.mjs':Object.freeze({exportName:'adminSharedTextHy',text:adminSharedTextHy}),
   'web/learner-workspace-copy.hy.mjs':Object.freeze({exportName:'learnerWorkspaceTextHy',text:learnerWorkspaceTextHy}),
+  'web/access-copy.hy.mjs':Object.freeze({exportName:'accessTextHy',text:accessTextHy}),
+  'web/join-copy.hy.mjs':Object.freeze({exportName:'joinTextHy',text:joinTextHy}),
+  'web/privacy-copy.hy.mjs':Object.freeze({exportName:'privacyTextHy',text:privacyTextHy}),
 });
 const entries=Object.create(null);
 for(const catalogue of [runtimeHyText,staticTextHy,...Object.values(scopedHyCatalogues).map(scope=>scope.text)]) {

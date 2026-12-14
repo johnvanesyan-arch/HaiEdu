@@ -37,6 +37,8 @@ async function fixture(t,{file=null,mode='returnedActive',readsFail=0,held=false
  },{mode,readsFail,held,role,privacyFailure});
  const code=file?await binding(file):`document.getElementById('signOutBtn').addEventListener('click',()=>{window.__result=signOutAccount(supabase,{${redirect?"redirect:'./account-access',":''}canLeave:()=>window.__logout.canLeave});});`;
  const setup=`import {signOutAccount,showSignOutNotice} from './account-signout.mjs';
+ import {uiText} from './interface-locale.mjs';
+ import {privacyTextHy} from './privacy-copy.hy.mjs';
  const supabase=window.__client,client=supabase,contentSupabase=supabase,$=id=>document.getElementById(id);
  const state={account:{displayName:'Synthetic name'},preferences:{product_analytics_opt_in:false,research_use_opt_in:false}};
  const workflowBusy=false,workflowsInFlight=new Map(),sessionCheck=0,busy=false,editorDirty=false,currentUserId='actor-A',userId='actor-A';

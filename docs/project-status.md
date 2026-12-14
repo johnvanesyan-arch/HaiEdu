@@ -1,5 +1,8 @@
 # Project status register
 
+<!-- sprint-18-account-copy-20261214 -->
+**14 December 2026 UTC — [Sprint 18 account messages, local only](sprint-18-account-copy-20261214.md).** John chose to continue development locally on Supabase Free and revisit paid capacity when preparing to present. Six additional modules use the Armenian catalogue. The sign-in incident, separate deployment of the #591 database change and hosted acceptance remain open.
+
 <!-- auth-locks-20261213 -->
 **13 December 2026 UTC — [Sprint 18 sign-in locking fix](sprint-18-auth-locks-20261213.md).** The local follow-on passed 100/100 concurrent sign-ins twice. Restoring the original locks reproduced 69 failures in 100 attempts. Production still uses the released Sprint 18 guards. A separate approved database rollout and live verification remain pending. Same-account row waits and the Supabase timeout investigation remain open.
 

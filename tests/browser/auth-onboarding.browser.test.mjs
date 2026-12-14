@@ -12,11 +12,11 @@ before(async () => { browser = await chromium.launch({ headless: true }); });
 after(async () => { await browser?.close(); });
 
 async function fixture(t, { view = 'login', code = 'weak_password', thrown = false, held = false,
-  challenge = false, role = 'student', badConfig = false, providerLoad = 'ready', configMode = 'fixture', heldSession = false } = {}) {
+  challenge = false, role = 'student', badConfig = false, providerLoad = 'ready', configMode = 'fixture', heldSession = false, dataInventory = {} } = {}) {
   const context = await browser.newContext({ viewport: { width: 375, height: 900 }, reducedMotion: 'reduce' });
   t.after(() => context.close());
   const unexpected = [];
-  await context.addInitScript(({ view, code, thrown, held, challenge, role, providerLoad, heldSession }) => {
+  await context.addInitScript(({ view, code, thrown, held, challenge, role, providerLoad, heldSession, dataInventory }) => {
     const actor = '00000000-0000-4000-8000-000000000001';
     const initial = ['recovery', 'invitation', 'privacy'].includes(view);
     const listeners = [];
@@ -47,7 +47,7 @@ async function fixture(t, { view = 'login', code = 'weak_password', thrown = fal
       updateUser: args => reply('password', args),
       resetPasswordForEmail: (email, options) => reply('reset', { email, options }),
     }, from: () => query, functions: { async invoke(name, args) {
-      if (name === 'get-my-privacy') return { data: { account: { role: state.role, status: 'active', displayName: 'Synthetic account', email: 'synthetic@example.invalid' }, preferences: {}, dataInventory: {} }, error: null };
+      if (name === 'get-my-privacy') return { data: { account: { role: state.role, status: 'active', displayName: 'Synthetic account', email: 'synthetic@example.invalid' }, preferences: {}, dataInventory }, error: null };
       state.calls.push({ method: name, args });
       return { data: { completed: true }, error: null };
     } } };
@@ -66,7 +66,7 @@ async function fixture(t, { view = 'login', code = 'weak_password', thrown = fal
       };
     };
     if (challenge && providerLoad === 'ready') window.__installSyntheticChallenge();
-  }, { view, code, thrown, held, challenge, role, providerLoad, heldSession });
+  }, { view, code, thrown, held, challenge, role, providerLoad, heldSession, dataInventory });
   let providerRequests = 0, releaseProvider;
   const csp = JSON.parse(await readFile(new URL('../../vercel.json', import.meta.url))).headers
     .find(h => h.source === '/(.*)').headers.find(h => h.key === 'Content-Security-Policy').value;
@@ -454,4 +454,12 @@ test('login: a rate limit remains visible after a new check and a later explicit
   });
   await submit.click();
   await p.waitForURL('**/index.html');
+});
+
+test('privacy inventory renders values as plain text beside localized labels', async t => {
+  const marker = '<b>Example &amp; {name}</b>';
+  const page = await fixture(t, { view: 'privacy', dataInventory: { classMemberships: marker } });
+  const value = page.locator('#inventory dd').first();
+  assert.equal(await value.textContent(), marker);
+  await expect(value.locator('*')).toHaveCount(0);
 });

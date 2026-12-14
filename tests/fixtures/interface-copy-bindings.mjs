@@ -6,3 +6,6 @@ export {learningPagesTextHy} from '../../web/learning-pages-copy.hy.mjs';
 export {adminTextHy} from '../../web/admin-copy.hy.mjs';
 export {adminSharedTextHy} from '../../web/admin-shared-copy.hy.mjs';
 export {learnerWorkspaceTextHy} from '../../web/learner-workspace-copy.hy.mjs';
+export {accessTextHy} from '../../web/access-copy.hy.mjs';
+export {joinTextHy} from '../../web/join-copy.hy.mjs';
+export {privacyTextHy} from '../../web/privacy-copy.hy.mjs';

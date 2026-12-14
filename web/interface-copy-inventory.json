@@ -22709,6 +22709,862 @@
           "count": 1
         }
       ]
+    },
+    "web/account-access.js": {
+      "references": [
+        {
+          "key": "access.account.inactive",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.invitation.activationFailed",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.invitation.details",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.invitation.pending",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.invitation.studentOnly",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.invitation.unavailable",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.link.expired",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.link.failed",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.login.pending",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 4
+        },
+        {
+          "key": "access.recovery.checkEmail",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.register.checkEmail",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.role.failed",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.session.failed",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
+    "web/auth-feedback.mjs": {
+      "references": [
+        {
+          "key": "access.challenge.requiredRetry",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.challenge.unavailable",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.feedback.emailRateLimit",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.feedback.network",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.feedback.rateLimit",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.feedback.timeout",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.password.hint",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.password.mismatch",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.password.reauthenticate",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.password.same",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.password.tooShort",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.password.weak",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
+    "web/auth-challenge.mjs": {
+      "references": [
+        {
+          "key": "access.challenge.complete",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.challenge.expired",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.challenge.failed",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.challenge.incomplete",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.challenge.label",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.challenge.required",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.challenge.retry",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.challenge.retryReady",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "access.challenge.unavailable",
+          "parameters": [],
+          "catalogue": "web/access-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
+    "web/join.js": {
+      "references": [
+        {
+          "key": "join.alreadyMember",
+          "parameters": [
+            "className"
+          ],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.checkList",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.course",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.opening",
+          "parameters": [
+            "courseName"
+          ],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.pending",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.pendingMembership",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.prefilled",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.required",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.sessionFailed",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.signIn",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.stale",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.success",
+          "parameters": [
+            "className"
+          ],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.unconfirmed",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
+    "web/class-join.js": {
+      "references": [
+        {
+          "key": "join.alreadyMember",
+          "parameters": [
+            "className"
+          ],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.card.heading",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.card.hint",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.card.kicker",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.card.placeholder",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.card.submit",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.failedLegacy",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.pending",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.requiredLegacy",
+          "parameters": [],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "join.success",
+          "parameters": [
+            "className"
+          ],
+          "catalogue": "web/join-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
+    "web/privacy.js": {
+      "references": [
+        {
+          "key": "privacy.account.title",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.admin.description",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.admin.title",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.contentAdmin.description",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.contentAdmin.title",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.deletion.cancelled",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.deletion.cancelledNotice",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.deletion.cancelling",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.deletion.completed",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.deletion.confirm",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.deletion.confirmCancel",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.deletion.executionStarted",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.deletion.inProgress",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.deletion.none",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.deletion.pending",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.deletion.processing",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.deletion.rejected",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.deletion.sending",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.deletion.sent",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.email.required",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.email.sending",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.email.sent",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.generic.description",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.generic.title",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.loadFailed",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.loading",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.minimization",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "privacy.name.saved",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.password.noEmail",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.password.sending",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.password.sent",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.preferences.saved",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.role.admin",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.role.content_admin",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.role.parent",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.role.school_admin",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.role.student",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.role.teacher",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.assessedAudioRecordings",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.attempts",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.audioDeliveries",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.auditEvents",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 5
+        },
+        {
+          "key": "privacy.row.classMemberships",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.contentReviews",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.createdInvitations",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.feedbackDrafts",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.feedbackReceipts",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.feedbackSnippets",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.institutionalMemberships",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "privacy.row.invitationsReceived",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.learningSessions",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.masteryRows",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.materialAssignmentsReceived",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.materialAssignmentsSent",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.materialEvents",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "privacy.row.materialReviews",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "privacy.row.materialVersions",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "privacy.row.remediationEvents",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.responseDrafts",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.sentInvitations",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.sourceFamilyExposures",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.teachingAssignments",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.writingAssignmentsReceived",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.writingAssignmentsSent",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.writtenReviews",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.row.writtenTaskReviews",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "privacy.row.writtenWork",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.saving",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "privacy.schoolAdmin.description",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.schoolAdmin.title",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.signOut.unsaved",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.status.active",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.status.deletion_pending",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.status.suspended",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.student.description",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.student.title",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.teacher.description",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "privacy.teacher.title",
+          "parameters": [],
+          "catalogue": "web/privacy-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
     }
   }
 }

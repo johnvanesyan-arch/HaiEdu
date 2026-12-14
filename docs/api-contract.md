@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- sprint-18-account-copy-20261214 -->
+**14 December 2026 UTC — [Sprint 18 account messages, local only](sprint-18-account-copy-20261214.md).** Browser-only change. Existing authentication error codes, response shapes, role checks, membership verification and privacy APIs are unchanged. No hosted API verification was performed.
+
 <!-- auth-locks-20261213 -->
 **13 December 2026 UTC — [Sprint 18 sign-in locking fix](sprint-18-auth-locks-20261213.md).** The proposed database fix separates routine sign-in and refresh writes from unrelated dashboard operations. Real curriculum conflicts still return the existing busy error. No endpoint, authorization or response contract changes. Production still uses the original locking behaviour.
 

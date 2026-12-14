@@ -1,12 +1,14 @@
+import {uiText} from './interface-locale.mjs';
+import {accessTextHy} from './access-copy.hy.mjs';
 import {errorTextHy,ownErrorLabel} from './interface-errors.hy.mjs';
 export const MIN_PASSWORD_CHARACTERS = 6;
-export const PASSWORD_HINT_HY = "Օգտագործեք առնվազն 6 նիշ։";
+export const PASSWORD_HINT_HY = uiText('access.password.hint', undefined, accessTextHy);
 
 export function newPasswordProblem(password, confirmation) {
   if (typeof password !== "string" || [...password].length < MIN_PASSWORD_CHARACTERS) {
-    return "Գաղտնաբառը պետք է պարունակի առնվազն 6 նիշ։";
+    return uiText('access.password.tooShort', undefined, accessTextHy);
   }
-  if (password !== confirmation) return "Գաղտնաբառերը չեն համընկնում։";
+  if (password !== confirmation) return uiText('access.password.mismatch', undefined, accessTextHy);
   return "";
 }
 
@@ -26,32 +28,32 @@ export function authErrorMessage(error, action = "login") {
   if (error?.message === "account_session_changed") return "account_session_changed";
   const code = typeof error?.code === "string" ? error.code : "";
   if (code === "over_email_send_rate_limit") {
-    return "Էլ. նամակների ուղարկման սահմանաչափը լրացել է։ Խնդրում ենք փորձել ավելի ուշ։";
+    return uiText('access.feedback.emailRateLimit', undefined, accessTextHy);
   }
   if (code === "over_request_rate_limit" || error?.status === 429) {
-    return "Փորձերը չափազանց շատ են։ Մի փոքր սպասեք և փորձեք կրկին։";
+    return uiText('access.feedback.rateLimit', undefined, accessTextHy);
   }
   if (code === "request_timeout" || error?.status === 504) {
-    return "Ծառայությունը ժամանակին չպատասխանեց։ Մի փոքր սպասեք և կրկին փորձեք։";
+    return uiText('access.feedback.timeout', undefined, accessTextHy);
   }
   if (["captcha_failed", "captcha_required", "captcha_expired"].includes(code)) {
-    return "Ավարտեք անվտանգության ստուգումը և փորձեք կրկին։";
+    return uiText('access.challenge.requiredRetry', undefined, accessTextHy);
   }
   if (code === "captcha_unavailable") {
-    return "Անվտանգության ստուգումը չբեռնվեց։ Կրկին փորձեք բեռնել այն։";
+    return uiText('access.challenge.unavailable', undefined, accessTextHy);
   }
   if (code === "weak_password") {
-    return "Գաղտնաբառը չի ընդունվել։ Օգտագործեք առնվազն 6 նիշ և փորձեք այլ գաղտնաբառ։";
+    return uiText('access.password.weak', undefined, accessTextHy);
   }
   if (code === "same_password") {
-    return "Նոր գաղտնաբառը պետք է տարբերվի ներկայիս գաղտնաբառից։";
+    return uiText('access.password.same', undefined, accessTextHy);
   }
   if (["reauthentication_needed", "reauthentication_not_valid"].includes(code)) {
-    return "Գաղտնաբառը փոխելու համար նորից հաստատեք մուտքը կամ խնդրեք վերականգնման նոր հղում։";
+    return uiText('access.password.reauthenticate', undefined, accessTextHy);
   }
   if (error?.name === "AuthRetryableFetchError" || error?.name === "AbortError" ||
       error?.name === "TypeError" && /fetch|network/i.test(error.message || "")) {
-    return "Կապը չհաստատվեց։ Ստուգեք ինտերնետային կապը և փորձեք կրկին։";
+    return uiText('access.feedback.network', undefined, accessTextHy);
   }
   // Provider messages may be English or contain account data. Keep fallbacks local.
   return ownErrorLabel(fallback, action) ?? fallback.login;

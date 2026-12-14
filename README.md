@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- sprint-18-account-copy-20261214 -->
+**14 December 2026 UTC — [Sprint 18 account messages, local only](docs/sprint-18-account-copy-20261214.md).** Development continues locally on Supabase Free. Account, class joining and privacy pages now use the shared Armenian message system on this branch. Hosted student sign-in remains unresolved.
+
 <!-- auth-locks-20261213 -->
 **13 December 2026 UTC — [Sprint 18 sign-in locking fix](docs/sprint-18-auth-locks-20261213.md).** A database fix let unrelated students sign in together in isolated tests. The current production database still uses the original locks. The sign-in timeout investigation remains open.
 

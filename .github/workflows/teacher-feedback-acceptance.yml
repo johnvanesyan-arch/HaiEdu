@@ -59,6 +59,7 @@ on:
       - 'web/auth-session-publication.mjs'
       - 'scripts/patch-browser-auth.mjs'
       - 'web/client-failure-*.mjs'
+      - web/access-copy.hy.mjs
       - web/auth-challenge-config.mjs
       - web/auth-challenge.css
       - web/auth-challenge.mjs
@@ -144,6 +145,7 @@ on:
       - web/learning-task-set.mjs
       - web/multi-subject-home.js
       - web/multi-subject.css
+      - web/privacy-copy.hy.mjs
       - web/privacy.css
       - web/privacy.html
       - web/privacy.js

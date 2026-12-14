@@ -155,3 +155,34 @@ for(const single of [true,false])test(`joined ${single?'sole':'multiple'} unit H
   assert.ok(result.scroll<=width+1,JSON.stringify(result));assert.deepEqual(result.clipped,[]);
  }assert.deepEqual(errors,[]);
 });
+
+test('both join controls preserve literal class names and the localized membership message', async t => {
+  const {page, errors} = await fixture(t, {join: true});
+  const className = '7Ա <b> & {courseName}';
+  await page.evaluate(async className => {
+    const client = window.__client;
+    const invoke = client.functions.invoke;
+    client.functions.invoke = async (name, args) => {
+      const response = await invoke(name, args);
+      if (name === 'join-class') {
+        response.data.alreadyMember = true;
+        response.data.class.name = className;
+      }
+      return response;
+    };
+    // The separate dashboard card is retained for older consumers.
+    const host = document.createElement('div');
+    host.id = 'dashboardContent';
+    document.body.append(host);
+    await import('./class-join.js');
+  }, className);
+  const text = `Դուք արդեն ${className} դասարանի անդամ եք։`;
+  await expect(page.locator('#joinClassCode')).toHaveAttribute('placeholder', 'Օր.՝ A7K9M2QX');
+  await page.locator('#joinClassCode').fill('ABCD2345');
+  await page.locator('#joinClassBtn').click();
+  await expect(page.locator('#joinClassMessage')).toHaveText(text);
+  await page.locator('#joinCode').fill('ABCD2345');
+  await page.locator('#joinBtn').click();
+  await expect(page.locator('#message')).toHaveText(text + ' Բացվում է Անգլերեն · 7-րդ դասարան։');
+  assert.deepEqual(errors, []);
+});

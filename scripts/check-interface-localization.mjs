@@ -16,10 +16,13 @@ const scopedGroups={
   'web/admin-copy.hy.mjs':['admin.js','school-admin.js','school-teacher.js','admin-security.js','curriculum-transition.js'],
   'web/admin-shared-copy.hy.mjs':['account-signout.mjs','school-membership-status.js','class-history.mjs','task-privacy-view.mjs','school-analytics-view.mjs','analytics-provenance.mjs'],
   'web/learner-workspace-copy.hy.mjs':['course-page.js','student-course-presentation.mjs','student-home-model.mjs','baseline-recognition-presentation.mjs','curriculum-work.mjs','student-history.mjs','written-work.mjs','unit-guides.mjs','student-work-hub.mjs','student-work-list.mjs','student-teacher-tasks.mjs','assignment-activity.mjs','resource-learner-view.mjs','session-watchdog.js','remediation.js','resource-assignments.mjs','writing-assignments.mjs','supplementary-resources.mjs'],
+  'web/access-copy.hy.mjs':['account-access.js','auth-feedback.mjs','auth-challenge.mjs'],
+  'web/join-copy.hy.mjs':['join.js','class-join.js'],
+  'web/privacy-copy.hy.mjs':['privacy.js'],
 };
 export const scopedInterfaceCatalogues=Object.freeze(Object.fromEntries(Object.entries(scopedGroups).flatMap(([catalogue,files])=>files.map(file=>['web/'+file,catalogue]))));
 export const governedInterfaceFiles=Object.freeze([...commonInterfaceFiles,...Object.keys(scopedInterfaceCatalogues)]);
-if(governedInterfaceFiles.length!==54||new Set(governedInterfaceFiles).size!==54)throw Error('interface_copy_governed_scope_invalid');
+if(governedInterfaceFiles.length!==60||new Set(governedInterfaceFiles).size!==60)throw Error('interface_copy_governed_scope_invalid');
 const projectRoot=fileURLToPath(new URL('../',import.meta.url));
 const plainName=node=>ts.isIdentifier(node)||ts.isStringLiteralLike(node)?node.text:null;
 const digest=value=>createHash('sha256').update(value).digest('hex');

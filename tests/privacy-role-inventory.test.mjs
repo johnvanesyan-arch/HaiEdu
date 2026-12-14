@@ -4,6 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
+import {uiText, privacyTextHy} from "./fixtures/interface-copy-bindings.mjs";
 import { stripTypeScriptTypes } from "node:module";
 
 const studentTables = [
@@ -230,9 +231,15 @@ test("privacy interface has role-specific inventory copy and anchors", () => {
   assert.match(html, /id="inventoryTitle"/);
   assert.match(html, /id="inventoryDescription"/);
   assert.match(html, /id="inventoryMinimization"/);
-  assert.match(js, /school_admin: "Դպրոցի ադմին"/);
-  assert.match(js, /Աշակերտների արդյունքները այստեղ չեն ներկայացվում/);
-  assert.match(js, /Դասավանդման նշանակումներ/);
-  assert.match(js, /Բովանդակության ստուգումներ/);
-  assert.match(js, /Master admin-ի պրոֆիլում/);
+  const functions = js.slice(js.indexOf('function roleLabel('), js.indexOf('function deletionLabel('));
+  const {roleLabel, inventoryPresentation} = vm.runInNewContext(
+    functions + '\n({roleLabel, inventoryPresentation})', {uiText, privacyTextHy}
+  );
+  assert.equal(roleLabel('school_admin'), 'Դպրոցի ադմին');
+  const teacher = inventoryPresentation('teacher', {teachingAssignments: 7});
+  assert.match(teacher.description, /Աշակերտների արդյունքները այստեղ չեն ներկայացվում/);
+  assert.ok(teacher.rows.some(([label, value]) => label === 'Դասավանդման նշանակումներ' && value === 7));
+  const content = inventoryPresentation('content_admin', {contentReviews: 3});
+  assert.ok(content.rows.some(([label, value]) => label === 'Բովանդակության ստուգումներ' && value === 3));
+  assert.match(inventoryPresentation('admin', {}).description, /Master admin-ի պրոֆիլում/);
 });

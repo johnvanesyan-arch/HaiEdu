@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform — Sprint Roadmap
 
+<!-- sprint-18-account-copy-20261214 -->
+**14 December 2026 UTC — [Sprint 18 account messages, local only](sprint-18-account-copy-20261214.md).** Continue Sprint 18 implementation locally while hosted access is deferred. The account, privacy and class-joining messages are centralized on this branch. Teacher interfaces, email and notification templates, terminology and human review remain open.
+
 <!-- auth-locks-20261213 -->
 **13 December 2026 UTC — [Sprint 18 sign-in locking fix](sprint-18-auth-locks-20261213.md).** The post-release locking fix passed isolated sign-in and transition conflict tests. Deployment requires a separate database approval. The original curriculum scope and activation gates stay in effect.
 

@@ -47,6 +47,7 @@ on:
       - web/rate-budget-feedback.mjs
       - 'web/interface-errors.hy.mjs'
       - 'web/client-failure-*.mjs'
+      - web/access-copy.hy.mjs
       - web/auth-challenge-config.mjs
       - web/auth-challenge.css
       - web/auth-challenge.mjs

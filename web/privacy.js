@@ -1,3 +1,6 @@
+import {uiText} from './interface-locale.mjs';
+import {privacyTextHy} from './privacy-copy.hy.mjs';
+import {escapeHtml} from './text-safety.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {taskPrivacyRows,erasurePresentation} from './task-privacy-view.mjs';
 import { signOutAccount, showSessionReadFailure, clearSessionReadFailure } from './account-signout.mjs';
@@ -36,7 +39,7 @@ function clearAccount(signedOut = false) {
   $("signOutBtn").classList.add("hidden");
   $("signedOut").classList.toggle("hidden", !signedOut);
   $("loading").classList.toggle("hidden", signedOut);
-  $("loading").textContent = "Տվյալները բեռնվում են…";
+  $("loading").textContent = uiText('privacy.loading', undefined, privacyTextHy);
 }
 
 
@@ -51,7 +54,7 @@ function setMessage(id, text, bad = false, cause) {
 function privacyErrorText(error) {
   if (error?.message === 'account_session_changed') return 'account_session_changed';
   const labels = {
-    deletion_execution_started: 'Վերջնական ջնջումն արդեն սկսված է։ Այն հնարավոր չէ չեղարկել։',
+    deletion_execution_started: uiText('privacy.deletion.executionStarted', undefined, privacyTextHy),
   };
   return rateLimitMessage(error) ?? ownErrorLabel(labels,error?.code)
     ?? ownErrorLabel(labels,error?.message) ?? errorTextHy.operationRetry;
@@ -94,98 +97,109 @@ async function invoke(name, body = {}) {
 }
 
 function roleLabel(role) {
-  return ({ student: "Աշակերտ", teacher: "Ուսուցիչ", school_admin: "Դպրոցի ադմին", content_admin: "Բովանդակության ստուգող", admin: "Master admin", parent: "Ծնող" })[role] || role;
+  return ({
+    student: uiText('privacy.role.student', undefined, privacyTextHy),
+    teacher: uiText('privacy.role.teacher', undefined, privacyTextHy),
+    school_admin: uiText('privacy.role.school_admin', undefined, privacyTextHy),
+    content_admin: uiText('privacy.role.content_admin', undefined, privacyTextHy),
+    admin: uiText('privacy.role.admin', undefined, privacyTextHy),
+    parent: uiText('privacy.role.parent', undefined, privacyTextHy),
+  })[role] || role;
 }
 
 function statusLabel(status) {
-  return ({ active: "Ակտիվ", suspended: "Կասեցված", deletion_pending: "Ջնջման հաստատման փուլում" })[status] || status;
+  return ({
+    active: uiText('privacy.status.active', undefined, privacyTextHy),
+    suspended: uiText('privacy.status.suspended', undefined, privacyTextHy),
+    deletion_pending: uiText('privacy.status.deletion_pending', undefined, privacyTextHy),
+  })[status] || status;
 }
 
 function inventoryPresentation(role, inventory) {
-  const minimization = "Ծննդյան ամսաթիվ, տան հասցե, հեռախոսահամար, ծնողի էլ. հասցե և պետական նույնականացուցիչ այս պրոֆիլում չենք պահում։ Հաշվի էլ. հասցեն պահվում է Supabase Auth-ում։";
+  const minimization = uiText('privacy.minimization', undefined, privacyTextHy);
   const views = {
     student: {
-      title: "Ինչ տվյալներ ենք պահում աշակերտի մասին",
-      description: "Աշակերտի պրոֆիլում պահվում են հաշվի տվյալները և ուսուցման համար անհրաժեշտ դասարանային, հրավերների ու առաջընթացի գրառումները։",
+      title: uiText('privacy.student.title', undefined, privacyTextHy),
+      description: uiText('privacy.student.description', undefined, privacyTextHy),
       rows: [
-        ["Դասարաններ", inventory.classMemberships ?? 0],
-        ["Ստացված հրավերների գրառումներ", inventory.invitationsReceived ?? 0],
-        ["Ուսուցչից ստացված նյութային առաջադրանքներ", inventory.materialAssignmentsReceived ?? 0],
-        ["Ուսուցչից ստացված գրավոր առաջադրանքներ", inventory.writingAssignmentsReceived ?? 0],
-        ["Պատասխանների փորձեր", inventory.attempts ?? 0],
-        ["Ուսուցման սեսիաներ", inventory.learningSessions ?? 0],
-        ["Հմտությունների առաջընթացի գրառումներ", inventory.masteryRows ?? 0],
-        ["Ամրապնդման գրառումներ", inventory.remediationEvents ?? 0],
-        ["Գրավոր աշխատանքներ՝ սևագրեր, պատասխաններ, ստուգումներ", inventory.writtenWork ?? 0],
-        ["Չուղարկված պատասխանների սևագրեր", inventory.responseDrafts ?? 0],
-        ["Ձայնանյութերի օգտագործման գրառումներ", inventory.audioDeliveries ?? 0],
-        ["Գնահատման ընթացքում ձայնանյութերի օգտագործման գրառումներ", inventory.assessedAudioRecordings ?? 0],
-        ["Ընդհանուր նյութերի դիտման գրառումներ", inventory.sourceFamilyExposures ?? 0],
+        [uiText('privacy.row.classMemberships', undefined, privacyTextHy), inventory.classMemberships ?? 0],
+        [uiText('privacy.row.invitationsReceived', undefined, privacyTextHy), inventory.invitationsReceived ?? 0],
+        [uiText('privacy.row.materialAssignmentsReceived', undefined, privacyTextHy), inventory.materialAssignmentsReceived ?? 0],
+        [uiText('privacy.row.writingAssignmentsReceived', undefined, privacyTextHy), inventory.writingAssignmentsReceived ?? 0],
+        [uiText('privacy.row.attempts', undefined, privacyTextHy), inventory.attempts ?? 0],
+        [uiText('privacy.row.learningSessions', undefined, privacyTextHy), inventory.learningSessions ?? 0],
+        [uiText('privacy.row.masteryRows', undefined, privacyTextHy), inventory.masteryRows ?? 0],
+        [uiText('privacy.row.remediationEvents', undefined, privacyTextHy), inventory.remediationEvents ?? 0],
+        [uiText('privacy.row.writtenWork', undefined, privacyTextHy), inventory.writtenWork ?? 0],
+        [uiText('privacy.row.responseDrafts', undefined, privacyTextHy), inventory.responseDrafts ?? 0],
+        [uiText('privacy.row.audioDeliveries', undefined, privacyTextHy), inventory.audioDeliveries ?? 0],
+        [uiText('privacy.row.assessedAudioRecordings', undefined, privacyTextHy), inventory.assessedAudioRecordings ?? 0],
+        [uiText('privacy.row.sourceFamilyExposures', undefined, privacyTextHy), inventory.sourceFamilyExposures ?? 0],
       ],
     },
     teacher: {
-      title: "Ինչ տվյալներ ենք պահում ուսուցչի մասին",
-      description: "Ուսուցչի պրոֆիլում պահվում են հաշվի տվյալները, դպրոցի անդամակցության պատմությունը, դասավանդման նշանակումները, ստեղծված հրավերներն ու կոդերը և գործողությունների աուդիտը։ Աշակերտների արդյունքները այստեղ չեն ներկայացվում։",
+      title: uiText('privacy.teacher.title', undefined, privacyTextHy),
+      description: uiText('privacy.teacher.description', undefined, privacyTextHy),
       rows: [
-        ["Դպրոցի անդամակցության գրառումներ", inventory.institutionalMemberships ?? 0],
-        ["Դասավանդման նշանակումներ", inventory.teachingAssignments ?? 0],
-        ["Ուղարկված նյութային առաջադրանքներ", inventory.materialAssignmentsSent ?? 0],
-        ["Ուղարկված գրավոր առաջադրանքներ", inventory.writingAssignmentsSent ?? 0],
-        ["Գրավոր աշխատանքների գնահատումներ ու նշումներ", inventory.writtenReviews ?? 0],
-        ["Գնահատման անձնական սևագրեր", inventory.feedbackDrafts ?? 0],
-        ["Պատրաստի անձնական գրառումներ՝ ներառյալ արխիվը", inventory.feedbackSnippets ?? 0],
-        ["Գնահատման ուղարկման հաստատումներ", inventory.feedbackReceipts ?? 0],
-        ["Ստեղծված հրավերներ և կոդեր", inventory.invitationRecords ?? 0],
-        ["Աուդիտային գործողություններ", inventory.auditEvents ?? 0],
+        [uiText('privacy.row.institutionalMemberships', undefined, privacyTextHy), inventory.institutionalMemberships ?? 0],
+        [uiText('privacy.row.teachingAssignments', undefined, privacyTextHy), inventory.teachingAssignments ?? 0],
+        [uiText('privacy.row.materialAssignmentsSent', undefined, privacyTextHy), inventory.materialAssignmentsSent ?? 0],
+        [uiText('privacy.row.writingAssignmentsSent', undefined, privacyTextHy), inventory.writingAssignmentsSent ?? 0],
+        [uiText('privacy.row.writtenReviews', undefined, privacyTextHy), inventory.writtenReviews ?? 0],
+        [uiText('privacy.row.feedbackDrafts', undefined, privacyTextHy), inventory.feedbackDrafts ?? 0],
+        [uiText('privacy.row.feedbackSnippets', undefined, privacyTextHy), inventory.feedbackSnippets ?? 0],
+        [uiText('privacy.row.feedbackReceipts', undefined, privacyTextHy), inventory.feedbackReceipts ?? 0],
+        [uiText('privacy.row.createdInvitations', undefined, privacyTextHy), inventory.invitationRecords ?? 0],
+        [uiText('privacy.row.auditEvents', undefined, privacyTextHy), inventory.auditEvents ?? 0],
       ],
     },
     school_admin: {
-      title: "Ինչ տվյալներ ենք պահում դպրոցի ադմինի մասին",
-      description: "Դպրոցի ադմինի պրոֆիլում պահվում են հաշվի տվյալները, դպրոցի անդամակցության պատմությունը, ուղարկված հրավերները և վարչական գործողությունների աուդիտը։",
+      title: uiText('privacy.schoolAdmin.title', undefined, privacyTextHy),
+      description: uiText('privacy.schoolAdmin.description', undefined, privacyTextHy),
       rows: [
-        ["Դպրոցի անդամակցության գրառումներ", inventory.institutionalMemberships ?? 0],
-        ["Ուղարկված հրավերներ", inventory.invitationRecords ?? 0],
-        ["Աուդիտային գործողություններ", inventory.auditEvents ?? 0],
+        [uiText('privacy.row.institutionalMemberships', undefined, privacyTextHy), inventory.institutionalMemberships ?? 0],
+        [uiText('privacy.row.sentInvitations', undefined, privacyTextHy), inventory.invitationRecords ?? 0],
+        [uiText('privacy.row.auditEvents', undefined, privacyTextHy), inventory.auditEvents ?? 0],
       ],
     },
     content_admin: {
-      title: "Ինչ տվյալներ ենք պահում բովանդակության ստուգողի մասին",
-      description: "Բովանդակության ստուգողի պրոֆիլում պահվում են հաշվի տվյալները, կատարված ստուգումների և գործողությունների աուդիտային գրառումները։",
+      title: uiText('privacy.contentAdmin.title', undefined, privacyTextHy),
+      description: uiText('privacy.contentAdmin.description', undefined, privacyTextHy),
       rows: [
-        ["Բովանդակության ստուգումներ", inventory.contentReviews ?? 0],
-        ["Գրավորի ստուգումներ", inventory.writtenTaskReviews ?? 0],
-        ["Ուսումնական նյութերի տարբերակներ", inventory.materialVersions ?? 0],
-        ["Ուսումնական նյութերի հաստատումներ", inventory.materialReviews ?? 0],
-        ["Նյութերի ստուգման գործողություններ", inventory.materialEvents ?? 0],
-        ["Աուդիտային գործողություններ", inventory.auditEvents ?? 0],
+        [uiText('privacy.row.contentReviews', undefined, privacyTextHy), inventory.contentReviews ?? 0],
+        [uiText('privacy.row.writtenTaskReviews', undefined, privacyTextHy), inventory.writtenTaskReviews ?? 0],
+        [uiText('privacy.row.materialVersions', undefined, privacyTextHy), inventory.materialVersions ?? 0],
+        [uiText('privacy.row.materialReviews', undefined, privacyTextHy), inventory.materialReviews ?? 0],
+        [uiText('privacy.row.materialEvents', undefined, privacyTextHy), inventory.materialEvents ?? 0],
+        [uiText('privacy.row.auditEvents', undefined, privacyTextHy), inventory.auditEvents ?? 0],
       ],
     },
     admin: {
-      title: "Ինչ տվյալներ ենք պահում Master admin-ի մասին",
-      description: "Master admin-ի պրոֆիլում պահվում են հաշվի տվյալները և անվտանգության ու վարչական գործողությունների աուդիտային գրառումները։",
-      rows: [["Գրավորի ստուգումներ", inventory.writtenTaskReviews ?? 0],
-        ["Ուսումնական նյութերի տարբերակներ", inventory.materialVersions ?? 0],
-        ["Ուսումնական նյութերի հաստատումներ", inventory.materialReviews ?? 0],
-        ["Նյութերի ստուգման գործողություններ", inventory.materialEvents ?? 0], ["Աուդիտային գործողություններ", inventory.auditEvents ?? 0]],
+      title: uiText('privacy.admin.title', undefined, privacyTextHy),
+      description: uiText('privacy.admin.description', undefined, privacyTextHy),
+      rows: [[uiText('privacy.row.writtenTaskReviews', undefined, privacyTextHy), inventory.writtenTaskReviews ?? 0],
+        [uiText('privacy.row.materialVersions', undefined, privacyTextHy), inventory.materialVersions ?? 0],
+        [uiText('privacy.row.materialReviews', undefined, privacyTextHy), inventory.materialReviews ?? 0],
+        [uiText('privacy.row.materialEvents', undefined, privacyTextHy), inventory.materialEvents ?? 0], [uiText('privacy.row.auditEvents', undefined, privacyTextHy), inventory.auditEvents ?? 0]],
     },
   };
   return views[role] || {
-    title: "Ինչ տվյալներ ենք պահում հաշվի մասին",
-    description: "Պահվում են հաշվի հիմնական տվյալները և անվտանգության համար անհրաժեշտ աուդիտային գրառումները։",
-    rows: [["Աուդիտային գործողություններ", inventory.auditEvents ?? 0]],
+    title: uiText('privacy.generic.title', undefined, privacyTextHy),
+    description: uiText('privacy.generic.description', undefined, privacyTextHy),
+    rows: [[uiText('privacy.row.auditEvents', undefined, privacyTextHy), inventory.auditEvents ?? 0]],
     minimization,
   };
 }
 
 function deletionLabel(request) {
-  if (!request) return "Ակտիվ ջնջման հարցում չկա։";
+  if (!request) return uiText('privacy.deletion.none', undefined, privacyTextHy);
   if(request.status==="processing"&&erasurePresentation(request).started)return erasurePresentation(request).progress;
   const labels = {
-    pending: "Հարցումն ուղարկված է և սպասում է ադմինի ստուգմանը։ Մինչև վերջնական ջնջումը կարող եք չեղարկել այն։",
-    processing: "Ադմինը հաստատել է հարցումը, բայց վերջնական ջնջումը դեռ չի իրականացվել։ Դուք դեռ կարող եք չեղարկել այն։",
-    completed: "Վերջին ջնջման հարցումն ավարտվել է։",
-    rejected: "Վերջին ջնջման հարցումը մերժվել է։",
-    cancelled: "Վերջին ջնջման հարցումը չեղարկվել է։",
+    pending: uiText('privacy.deletion.pending', undefined, privacyTextHy),
+    processing: uiText('privacy.deletion.processing', undefined, privacyTextHy),
+    completed: uiText('privacy.deletion.completed', undefined, privacyTextHy),
+    rejected: uiText('privacy.deletion.rejected', undefined, privacyTextHy),
+    cancelled: uiText('privacy.deletion.cancelled', undefined, privacyTextHy),
   };
   return labels[request.status] || request.status;
 }
@@ -204,10 +218,10 @@ function render(data) {
   $("content").classList.remove("hidden");
   $("signOutBtn").classList.remove("hidden");
 
-  $("accountTitle").textContent = data.account.displayName || "Իմ հաշիվը";
+  $("accountTitle").textContent = data.account.displayName || uiText('privacy.account.title', undefined, privacyTextHy);
   $("accountRole").textContent = roleLabel(data.account.role);
   $("accountStatus").textContent = erasurePresentation(data.latestDeletionRequest).started && data.account.status === "deletion_pending"
-    ? "Ջնջումն ընթացքի մեջ է" : statusLabel(data.account.status);
+    ? uiText('privacy.deletion.inProgress', undefined, privacyTextHy) : statusLabel(data.account.status);
   $("accountEmail").textContent = data.account.email || "—";
   $("displayNameInput").value = data.account.displayName || "";
 
@@ -218,8 +232,8 @@ function render(data) {
   const presentation = inventoryPresentation(data.account.role, inventory);
   $("inventoryTitle").textContent = presentation.title;
   $("inventoryDescription").textContent = presentation.description;
-  $("inventoryMinimization").textContent = presentation.minimization || "Ծննդյան ամսաթիվ, տան հասցե, հեռախոսահամար, ծնողի էլ. հասցե և պետական նույնականացուցիչ այս պրոֆիլում չենք պահում։ Հաշվի էլ. հասցեն պահվում է Supabase Auth-ում։";
-  $("inventory").innerHTML = [...presentation.rows,...taskPrivacyRows(inventory.teacherTasks)].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("");
+  $("inventoryMinimization").textContent = presentation.minimization || uiText('privacy.minimization', undefined, privacyTextHy);
+  $("inventory").innerHTML = [...presentation.rows,...taskPrivacyRows(inventory.teacherTasks)].map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("");
 
   const request = data.latestDeletionRequest;
   $("deletionState").textContent = deletionLabel(request);
@@ -253,16 +267,16 @@ async function refresh() {
   } catch (err) {
     if (!current()) return;
     clearAccount();
-    $("loading").textContent = "Հաշվի տվյալները չբեռնվեցին։";
+    $("loading").textContent = uiText('privacy.loadFailed', undefined, privacyTextHy);
     showSessionReadFailure(refresh);
   }
 }
 
 $("saveNameBtn").addEventListener("click", async () => {
   try {
-    setMessage("nameMessage", "Պահվում է…");
+    setMessage("nameMessage", uiText('privacy.saving', undefined, privacyTextHy));
     const result = await invoke("manage-my-privacy", { action: "update_display_name", displayName: $("displayNameInput").value });
-    setMessage("nameMessage", "Անունը պահպանվեց։");
+    setMessage("nameMessage", uiText('privacy.name.saved', undefined, privacyTextHy));
     if (state) state.account.displayName = result.profile.display_name;
   } catch (err) { setMessage("nameMessage", privacyErrorText(err), true); }
 });
@@ -273,11 +287,11 @@ $("changeEmailForm").addEventListener("submit", async (event) => {
   const email = $("newEmailInput").value.trim();
   const button = $("changeEmailBtn");
   if (!email || email.toLowerCase() === state?.account?.email?.toLowerCase()) {
-    setMessage("emailChangeMessage", "Մուտքագրեք նոր էլ. հասցե։", true);
+    setMessage("emailChangeMessage", uiText('privacy.email.required', undefined, privacyTextHy), true);
     return;
   }
   button.disabled = true;
-  setMessage("emailChangeMessage", "Հաստատման նամակն ուղարկվում է…");
+  setMessage("emailChangeMessage", uiText('privacy.email.sending', undefined, privacyTextHy));
   try {
     const { error } = await withinAccount(() => supabase.auth.updateUser(
       { email },
@@ -285,7 +299,7 @@ $("changeEmailForm").addEventListener("submit", async (event) => {
     ));
     if (error) throw error;
     $("newEmailInput").value = "";
-    setMessage("emailChangeMessage", "Ստուգեք նոր և ներկայիս էլ. հասցեների փոստարկղերը և հաստատեք փոփոխությունը։ Մինչ այդ մուտք գործեք ներկայիս հասցեով։");
+    setMessage("emailChangeMessage", uiText('privacy.email.sent', undefined, privacyTextHy));
   } catch (err) {
     setMessage("emailChangeMessage", (rateLimitMessage(err) ?? (authErrorMessage(err, "email"))), true);
   } finally {
@@ -298,20 +312,20 @@ $("changePasswordBtn").addEventListener("click", async () => {
   const button = $("changePasswordBtn");
   if (button.disabled) return;
   button.disabled = true;
-  setMessage("passwordChangeMessage", "Հղումն ուղարկվում է…");
+  setMessage("passwordChangeMessage", uiText('privacy.password.sending', undefined, privacyTextHy));
   let challenge;
   try {
     const feedback = $("passwordChangeMessage");
     passwordChallenge.mount(button.parentElement, { before: feedback, messageElement: feedback });
     challenge = passwordChallenge.take();
     const { data, error: userError } = await withinAccount(() => supabase.auth.getUser());
-    if (userError || !data.user?.email) throw userError || new Error("Մուտքի էլ. հասցեն չի գտնվել։");
+    if (userError || !data.user?.email) throw userError || new Error(uiText('privacy.password.noEmail', undefined, privacyTextHy));
     const { error } = await withinAccount(() => supabase.auth.resetPasswordForEmail(data.user.email, {
       redirectTo: `${location.origin}/account-access`,
       ...(challenge.token ? { captchaToken: challenge.token } : {}),
     }));
     if (error) throw error;
-    setMessage("passwordChangeMessage", "Հղումն ուղարկվեց ձեր ընթացիկ էլ. հասցեին։ Ստուգեք վերջին նամակը։");
+    setMessage("passwordChangeMessage", uiText('privacy.password.sent', undefined, privacyTextHy));
   } catch (err) {
     setMessage("passwordChangeMessage", (rateLimitMessage(err) ?? (authErrorMessage(err, "reset"))), true, err);
   } finally {
@@ -323,32 +337,32 @@ $("changePasswordBtn").addEventListener("click", async () => {
 $("savePrivacyBtn").addEventListener("click", async () => {
   const preferences = { productAnalytics: $("analyticsOptIn").checked, researchUse: $("researchOptIn").checked };
   try {
-    setMessage("privacyMessage", "Պահվում է…");
+    setMessage("privacyMessage", uiText('privacy.saving', undefined, privacyTextHy));
     await invoke("manage-my-privacy", {
       action: "save_preferences",
       ...preferences,
     });
     if (state) state.preferences = { ...state.preferences, product_analytics_opt_in: preferences.productAnalytics, research_use_opt_in: preferences.researchUse };
-    setMessage("privacyMessage", "Ընտրությունները պահպանվեցին։");
+    setMessage("privacyMessage", uiText('privacy.preferences.saved', undefined, privacyTextHy));
   } catch (err) { setMessage("privacyMessage", privacyErrorText(err), true); }
 });
 
 $("requestDeletionBtn").addEventListener("click", async () => {
-  if (!confirm("Ուղարկե՞լ հաշվի ջնջման հարցում։ Այն նախ կստուգվի ադմինի կողմից, և մինչև վերջնական ջնջումը դուք կարող եք չեղարկել հարցումը։")) return;
+  if (!confirm(uiText('privacy.deletion.confirm', undefined, privacyTextHy))) return;
   try {
-    setMessage("deletionMessage", "Հարցումն ուղարկվում է…");
+    setMessage("deletionMessage", uiText('privacy.deletion.sending', undefined, privacyTextHy));
     await invoke("manage-my-privacy", { action: "request_deletion" });
-    setMessage("deletionMessage", "Ջնջման հարցումն ուղարկվեց։");
+    setMessage("deletionMessage", uiText('privacy.deletion.sent', undefined, privacyTextHy));
     await refresh();
   } catch (err) { setMessage("deletionMessage", privacyErrorText(err), true); }
 });
 
 $("cancelDeletionBtn").addEventListener("click", async () => {
-  if (!confirm("Չեղարկե՞լ հաշվի ջնջման հարցումը։")) return;
+  if (!confirm(uiText('privacy.deletion.confirmCancel', undefined, privacyTextHy))) return;
   try {
-    setMessage("deletionMessage", "Հարցումը չեղարկվում է…");
+    setMessage("deletionMessage", uiText('privacy.deletion.cancelling', undefined, privacyTextHy));
     await invoke("manage-my-privacy", { action: "cancel_deletion" });
-    setMessage("deletionMessage", "Ջնջման հարցումը չեղարկվեց։");
+    setMessage("deletionMessage", uiText('privacy.deletion.cancelledNotice', undefined, privacyTextHy));
     await refresh();
   } catch (err) { setMessage("deletionMessage", privacyErrorText(err), true); }
 });
@@ -358,7 +372,7 @@ $("signOutBtn").addEventListener("click", async () => {
     const dirty = state && ($("displayNameInput").value !== (state.account.displayName || "")
       || $("newEmailInput").value.trim() || $("analyticsOptIn").checked !== (state.preferences?.product_analytics_opt_in === true)
       || $("researchOptIn").checked !== (state.preferences?.research_use_opt_in === true));
-    return !dirty || window.confirm("Հաշվի չպահպանված փոփոխությունները կկորչեն։ Դուրս գա՞լ։");
+    return !dirty || window.confirm(uiText('privacy.signOut.unsaved', undefined, privacyTextHy));
   } });
 });
 

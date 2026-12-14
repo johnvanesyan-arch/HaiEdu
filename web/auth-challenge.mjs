@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {accessTextHy} from './access-copy.hy.mjs';
 const SCRIPT_URL = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 const loads = new WeakMap();
 const unavailable = () => Object.assign(new Error("captcha_unavailable"), { code: "captcha_unavailable" });
@@ -78,7 +80,7 @@ export function createAuthChallenge(config, { document: doc, window: win } = {})
     busy = false;
     failed = false;
     removeWidget();
-    notice("Ավարտեք անվտանգության ստուգումը։");
+    notice(uiText('access.challenge.required', undefined, accessTextHy));
     const current = () => generation === epoch && root?.isConnected;
     try {
       if (!validConfig || !doc || !win) throw unavailable();
@@ -102,31 +104,31 @@ export function createAuthChallenge(config, { document: doc, window: win } = {})
             feedback.textContent = "";
           }
           notice(prompted === "captcha_failed"
-            ? "Նախորդ փորձը չհաջողվեց։ Նոր ստուգումն ավարտված է։ Կրկին փորձեք։"
-            : "Անվտանգության ստուգումն ավարտված է։");
+            ? uiText('access.challenge.retryReady', undefined, accessTextHy)
+            : uiText('access.challenge.complete', undefined, accessTextHy));
         },
         "expired-callback"() {
           if (!current()) return;
           token = "";
-          notice("Անվտանգության ստուգման ժամկետը լրացել է։ Կրկնեք ստուգումը։", true);
+          notice(uiText('access.challenge.expired', undefined, accessTextHy), true);
         },
         "timeout-callback"() {
           if (!current()) return;
           token = "";
-          notice("Անվտանգության ստուգումը չի ավարտվել։ Կրկնեք այն։", true);
+          notice(uiText('access.challenge.incomplete', undefined, accessTextHy), true);
         },
         "error-callback"() {
           if (!current()) return;
           token = "";
           failed = true;
-          notice("Անվտանգության ստուգումը չհաջողվեց։ Կրկնեք այն։", true);
+          notice(uiText('access.challenge.failed', undefined, accessTextHy), true);
         },
       });
     } catch {
       if (!current()) return;
       token = "";
       failed = true;
-      notice("Անվտանգության ստուգումը չբեռնվեց։ Կրկին փորձեք բեռնել այն։", true);
+      notice(uiText('access.challenge.unavailable', undefined, accessTextHy), true);
     }
   }
   function destroy() {
@@ -151,7 +153,7 @@ export function createAuthChallenge(config, { document: doc, window: win } = {})
       root.dataset.authChallenge = "";
       const label = doc.createElement("p");
       label.className = "subtle small";
-      label.textContent = "Անվտանգության ստուգում";
+      label.textContent = uiText('access.challenge.label', undefined, accessTextHy);
       widgetRoot = doc.createElement("div");
       widgetRoot.className = "auth-challenge__widget";
       status = doc.createElement("p");
@@ -161,7 +163,7 @@ export function createAuthChallenge(config, { document: doc, window: win } = {})
       retry = doc.createElement("button");
       retry.type = "button";
       retry.className = "ghost";
-      retry.textContent = "Կրկնել ստուգումը";
+      retry.textContent = uiText('access.challenge.retry', undefined, accessTextHy);
       retry.hidden = true;
       retry.addEventListener("click", () => { void render(); });
       root.append(label, widgetRoot, status, retry);

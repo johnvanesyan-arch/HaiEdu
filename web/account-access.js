@@ -1,3 +1,5 @@
+import {uiText} from './interface-locale.mjs';
+import {accessTextHy} from './access-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import { showSignOutNotice } from './account-signout.mjs';
 import { createClient } from "./supabase-browser.bundle.mjs";
@@ -49,8 +51,8 @@ if (linkError) {
 function messageForLinkError() {
   const notice = $("linkErrorMessage");
   notice.textContent = linkError === "otp_expired"
-    ? "Էլ. փոստի հղումը չի գործում կամ ժամկետանց է։ Հրավերի դեպքում բացեք ամենավերջին նամակի հղումը. վերաուղարկելուց հետո հինը չի գործում։ Եթե նոր նամակ չկա, խնդրեք հրավիրող ադմինիստրատորին վերաուղարկել հրավերը։"
-    : "Էլ. փոստի հղումը չհաստատվեց։ Հրավերի համար խնդրեք նոր հղում, իսկ գաղտնաբառը վերականգնելու համար նորից ուղարկեք վերականգնման հղումը։";
+    ? uiText('access.link.expired', undefined, accessTextHy)
+    : uiText('access.link.failed', undefined, accessTextHy);
   notice.classList.remove("hidden");
 }
 function show(panel) {
@@ -73,14 +75,14 @@ function message(id, text, error = false, cause) {
 async function routeByRole(messageId = "loginMessage") {
   const { data: auth, error: authError } = await supabase.auth.getUser();
   const id = auth.user?.id;
-  if (authError || !id) { show("loginPanel"); return message("loginMessage", (rateLimitMessage(authError) ?? ("Չհաջողվեց հաստատել մուտքը։ Փորձեք կրկին։")), true); }
+  if (authError || !id) { show("loginPanel"); return message("loginMessage", (rateLimitMessage(authError) ?? (uiText('access.session.failed', undefined, accessTextHy))), true); }
   const { data: profile, error: profileError } = await supabase.from("profiles")
     .select("role,account_status").eq("id", id).maybeSingle();
   if (profileError || !profile || !roleDestination(profile.role)) {
-    message(messageId, "Չհաջողվեց հաստատել հաշվի դերը։ Փորձեք կրկին կամ կապվեք ադմինիստրատորի հետ։", true); return;
+    message(messageId, uiText('access.role.failed', undefined, accessTextHy), true); return;
   }
   if (profile.account_status !== "active") {
-    message(messageId, "Հաշիվն ակտիվ չէ։ Կապվեք ադմինիստրատորի հետ։", true); return;
+    message(messageId, uiText('access.account.inactive', undefined, accessTextHy), true); return;
   }
   location.replace(profile.role === "student" ? studentDestination(location.search) : roleDestination(profile.role));
 }
@@ -102,7 +104,7 @@ async function prepareStudentInvitation() {
     .select("role,account_status,display_name").eq("id", auth.user.id).maybeSingle();
   if (profileError || profile?.role !== "student" || profile.account_status !== "active") {
     show("loginPanel");
-    message("loginMessage", "Այս հրավերը կարող է ընդունել միայն ակտիվ աշակերտի հաշիվը։", true);
+    message("loginMessage", uiText('access.invitation.studentOnly', undefined, accessTextHy), true);
     return true;
   }
   storeAndHideStudentInvitation();
@@ -123,7 +125,7 @@ $("loginForm").addEventListener("submit", async (event) => {
   let challenge;
   try {
     challenge = authChallenge.take();
-    message("loginMessage", "Մուտքը ստուգվում է…");
+    message("loginMessage", uiText('access.login.pending', undefined, accessTextHy));
     const { error } = await supabase.auth.signInWithPassword({
       email: $("loginEmail").value.trim(), password: $("loginPassword").value,
       ...(challenge.token ? { options: { captchaToken: challenge.token } } : {}),
@@ -150,14 +152,14 @@ $("registerForm").addEventListener("submit", async (event) => {
       options: { emailRedirectTo: redirect, ...(challenge.token ? { captchaToken: challenge.token } : {}) },
     });
     if (error) throw error;
-    if (!data.session) return message("registerMessage", "Եթե այս հասցեով հաստատման նամակ եք ստացել, բացեք այն, ապա մուտք գործեք։");
+    if (!data.session) return message("registerMessage", uiText('access.register.checkEmail', undefined, accessTextHy));
     await routeByRole("registerMessage");
   } catch (error) {
     message("registerMessage", (rateLimitMessage(error) ?? (authErrorMessage(error, "register"))), true, error);
   } finally { challenge?.finish(); button.disabled = false; }
 });
 $("registerBackBtn").addEventListener("click", () => {
-  if (!initialAuthReady) return message("registerMessage", "Մուտքը ստուգվում է…");
+  if (!initialAuthReady) return message("registerMessage", uiText('access.login.pending', undefined, accessTextHy));
   searchParams.delete("view");
   history.replaceState(null, "", `${location.pathname}${searchParams.size ? `?${searchParams}` : ""}`);
   show("loginPanel");
@@ -167,7 +169,7 @@ $("studentInviteForm").addEventListener("submit", async (event) => {
   const enrollmentToken = sessionStorage.getItem(studentInvitationKey);
   const displayName = $("studentDisplayName").value.trim().replace(/\s+/g, " ");
   if (!enrollmentToken || displayName.length < 2 || displayName.length > 80 || !$("studentConsent").checked) {
-    return message("studentInviteMessage", "Լրացրեք անունը և հաստատեք հաշվի պայմանները։", true);
+    return message("studentInviteMessage", uiText('access.invitation.details', undefined, accessTextHy), true);
   }
   const requiresPassword = !$("studentPasswordFields").classList.contains("hidden");
   if (requiresPassword) {
@@ -178,7 +180,7 @@ $("studentInviteForm").addEventListener("submit", async (event) => {
   const button = event.currentTarget.querySelector('button[type="submit"]');
   if (button.disabled) return;
   button.disabled = true;
-  message("studentInviteMessage", "Հրավերը հաստատվում է…");
+  message("studentInviteMessage", uiText('access.invitation.pending', undefined, accessTextHy));
   let stage = "password";
   try {
     if (requiresPassword) {
@@ -190,7 +192,7 @@ $("studentInviteForm").addEventListener("submit", async (event) => {
       body: { token: enrollmentToken, displayName, acceptanceVersion: "student-school-access-v1" },
     });
     if (error || data?.completed !== true) {
-      return message("studentInviteMessage", (rateLimitMessage(error) ?? ("Հրավերը չի գործում, ժամկետանց է կամ արդեն օգտագործվել է։ Խնդրեք դպրոցին ուղարկել նոր հրավեր։")), true);
+      return message("studentInviteMessage", (rateLimitMessage(error) ?? (uiText('access.invitation.unavailable', undefined, accessTextHy))), true);
     }
     sessionStorage.removeItem(studentInvitationKey);
     await routeByRole("studentInviteMessage");
@@ -199,13 +201,13 @@ $("studentInviteForm").addEventListener("submit", async (event) => {
   } finally { button.disabled = false; }
 });
 $("showResetBtn").addEventListener("click", () => {
-  if (!initialAuthReady) return message("loginMessage", "Մուտքը ստուգվում է…");
+  if (!initialAuthReady) return message("loginMessage", uiText('access.login.pending', undefined, accessTextHy));
   $("resetEmail").value = $("loginEmail").value;
   history.replaceState(null, "", `${location.pathname}?view=reset`);
   show("resetPanel");
 });
 $("backBtn").addEventListener("click", () => {
-  if (!initialAuthReady) return message("resetMessage", "Մուտքը ստուգվում է…");
+  if (!initialAuthReady) return message("resetMessage", uiText('access.login.pending', undefined, accessTextHy));
   history.replaceState(null, "", location.pathname);
   show("loginPanel");
 });
@@ -221,7 +223,7 @@ $("resetForm").addEventListener("submit", async (event) => {
       redirectTo: redirect, ...(challenge.token ? { captchaToken: challenge.token } : {}),
     });
     if (error) throw error;
-    message("resetMessage", "Եթե այս էլ. հասցեով հաշիվ կա, ստուգեք փոստը՝ վերականգնման հղման համար։");
+    message("resetMessage", uiText('access.recovery.checkEmail', undefined, accessTextHy));
   } catch (error) {
     message("resetMessage", (rateLimitMessage(error) ?? (authErrorMessage(error, "reset"))), true, error);
   } finally { challenge?.finish(); button.disabled = false; }
@@ -243,7 +245,7 @@ $("passwordForm").addEventListener("submit", async (event) => {
       const { data: profile } = await supabase.from("profiles").select("role")
         .eq("id", auth.user?.id ?? "00000000-0000-0000-0000-000000000000").maybeSingle();
       if (flowHint === "invite" || (flowHint !== "recovery" && profile?.role === "student")) {
-        return message("passwordMessage", (rateLimitMessage(activationError) ?? ("Գաղտնաբառը պահվեց, բայց հրավերը չի ակտիվացել։ Կապվեք հրավիրող ադմինիստրատորի հետ։")), true);
+        return message("passwordMessage", (rateLimitMessage(activationError) ?? (uiText('access.invitation.activationFailed', undefined, accessTextHy))), true);
       }
     }
     await routeByRole("passwordMessage");

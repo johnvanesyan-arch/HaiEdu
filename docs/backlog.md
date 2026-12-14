@@ -1,5 +1,8 @@
 # Product backlog
 
+<!-- sprint-18-account-copy-20261214 -->
+**14 December 2026 UTC — [Sprint 18 account messages, local only](sprint-18-account-copy-20261214.md).** Continue teacher, email and notification localization locally. Before presenting, revisit capacity and the #591 database change, then verify student sign-in, Home, lesson progress and sign-out. Hosted recovery is still unconfirmed.
+
 <!-- auth-locks-20261213 -->
 **13 December 2026 UTC — [Sprint 18 sign-in locking fix](sprint-18-auth-locks-20261213.md).** Review the isolated locking fix and obtain database rollout approval. After rollout, verify concurrent sign-ins and monitor lock errors separately from provider timeouts and slow same-account transactions. Keep the Supabase case open.
 
