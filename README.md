@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform
 
+<!-- sprint-23-learner-profile-20261214 -->
+**14 December 2026 UTC — [Sprint 23 learner profile, local only](docs/sprint-23-learner-profile-20261214.md).** Students can follow their own work across school years, grades and subjects, then inspect reviewed connections between skills. Try the fictional two-year history with `node scripts/preview-learner-profile.mjs`. The feature is off by default. Content expansion remains paused.
+
 <!-- platform-priority-20261214 -->
 **14 December 2026 UTC — Content expansion postponed by the owner.** Sprints 20, 21 and 22 are on hold. Keep the Physics 8–12 source map for later. See [remaining platform capabilities and rollout work](docs/sprint-roadmap.md#platform-work-while-expansion-is-paused).
 

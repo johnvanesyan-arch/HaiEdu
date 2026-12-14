@@ -13,6 +13,8 @@ import {runYearRecovery} from '../../supabase/releases/sprint-18-5/year-recovery
 import {simulatedProvider} from '../fixtures/year-provider-recovery.mjs';
 import {runYearWorker} from '../../supabase/releases/sprint-18-5/year-worker.mjs';
 import {id} from '../fixtures/year-lifecycle-db.mjs';
+import {profileSchool} from '../fixtures/profile-events.mjs';
+import {installProfileLinks} from '../fixtures/profile-links.mjs';
 
 let browser,server;
 before(async()=>{
@@ -60,13 +62,13 @@ function connect({actorId,schoolId,enabled,integrated}){
     return result;
   };
 }
-async function rolePage(t,actor,path,{enabled=true,conflict=true,override,school}={}){
+async function rolePage(t,actor,path,{enabled=true,conflict=true,override,school,profileMode}={}){
   const backend=school??await yearBrowserBackend({conflict});
   const context=await browser.newContext({viewport:{width:1280,height:1000},reducedMotion:'reduce',serviceWorkers:'block'});
   const page=await context.newPage();
   const calls=[],errors=[],init={schoolId:id(actor===12?2:1),actorId:id(actor),enabled,integrated:Boolean(school)};
   if(school){
-    const api=yearEdge(backend.db,actor);
+    const api=yearEdge(backend.db,actor,{profileMode});
     await page.exposeFunction('yearGateway',async(name,body)=>{
       calls.push({name,body});
       const result=await api.post(name,body);
@@ -107,7 +109,7 @@ async function layout(page,label){
     await page.setViewportSize({width,height:1000});
     await page.evaluate(px=>document.documentElement.style.fontSize=px+'px',font);
     await page.evaluate(()=>document.fonts.ready);
-    const failures=await root.evaluate(el=>[el,...el.querySelectorAll('label,button,.year-row,.year-header,.year-content,.year-panel,.year-grid')]
+    const failures=await root.evaluate(el=>[el,...el.querySelectorAll('label,button,.year-row,.year-header,.year-content,.year-panel,.year-grid,.profile-entry,.profile-details,summary,.profile-body,.profile-line')]
       .filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>[n.tagName,n.className,n.dataset.testid,n.scrollWidth,n.clientWidth]));
     assert.deepEqual(failures,[],label+' '+width+'px '+font);
     if(process.env.YEAR_SCREENSHOTS){
@@ -456,6 +458,8 @@ test('each role selects year-specific results with exact evidence and no rollove
     const view=await rolePage(t,n,path,{school});
     await ctl(view,'analytics').click();
     await expect(ctl(view,'result-year')).toHaveCount(2);
+    await expect(ctl(view,'profile')).toHaveCount(0);
+    assert.ok(!view.calls.some(c=>c.body.action==='learnerProfile'));
     await ctl(view,'result-year').first().click();
     await expect(ctl(view,'result-row')).toContainText('Առաջին բաժին');
     await expect(ctl(view,'result-row').locator('strong')).toHaveText(['1','1','0']);
@@ -513,4 +517,139 @@ test('leaving a pending case ignores its reply and retrying a lost transfer rece
   await expect(ctl(admin,'member')).toBeEnabled();
   await expect(ctl(admin,'transfer-stop')).toHaveCount(0);
   await pickMember(admin,id(27));
+});
+
+const profileMode='rehearsal-v1';
+const learnerSchool=async t=>{
+  const school=await profileSchool();
+  t.after(()=>school.close());
+  await installProfileLinks(school.db);
+  return school;
+};
+
+test('learner profile keeps dated attempts separate and presents only direct reviewed links on demand',async t=>{
+  const school=await learnerSchool(t);
+  const view=await rolePage(t,16,'/index.html',{school,profileMode});
+  const {page,root,calls}=view;
+  const events=root.getByTestId('profile-event');
+  await ctl(view,'analytics').click();
+  await expect(ctl(view,'profile')).toBeVisible();
+  assert.equal(calls.filter(c=>c.body.action==='learnerProfile').length,0);
+  await ctl(view,'profile').evaluate(button=>{button.click();button.click()});
+  await expect(events).toHaveCount(5);
+  assert.deepEqual(calls.filter(c=>c.body.action==='learnerProfile').map(c=>c.body),
+    [{action:'learnerProfile',schoolId:null,offset:0}]);
+  assert.equal(calls.filter(c=>c.body.action==='learnerLinks').length,0);
+  await expect(events.first()).toContainText('Բնություն');
+  await expect(events.nth(1)).toContainText('Այս ստուգումն անցել ես');
+  await expect(events.nth(3)).toContainText('Այս ստուգումը չես անցել');
+  await expect(events.last()).toContainText('6-րդ դասարան');
+  await expect(events.last()).toContainText('Բնական թվեր');
+  await expect(root.getByRole('heading',{name:'Իմ ուսման պատմությունը'})).toBeFocused();
+  await events.first().locator('summary').press('Enter');
+  await expect(events.first().getByText('Չափումներ',{exact:true})).toBeVisible();
+  await expect(events.first().locator('time')).toHaveText(/^\d{2}\.\d{2}\.\d{4}$/);
+  await expect(events.first()).not.toContainText(id(382));
+  await expect(events.first()).toContainText('Ծրագրի տարբերակ');
+  await expect(events.first()).toContainText('v3');
+  await layout(page,'profile');
+  await root.getByTestId('profile-links').click();
+  const links=root.getByTestId('profile-link');
+  await expect(events).toHaveCount(0);
+  await expect(links).toHaveCount(2);
+  await expect(links.first()).toContainText('Բաժանում');
+  await expect(links.first()).toContainText('Կոտորակներ');
+  await expect(links.first()).not.toContainText('Չափումներ');
+  await expect(links.last()).toContainText('Չափումներ');
+  await layout(page,'connections');
+  await root.getByTestId('profile-timeline').click();
+  await expect(events).toHaveCount(5);
+  await root.getByTestId('profile-back').click();
+  await expect(ctl(view,'profile')).toBeFocused();
+  await expect(ctl(view,'result-year')).toHaveCount(2);
+  await expect(events).toHaveCount(0);
+  await ctl(view,'tools-back').click();
+  await expect(ctl(view,'analytics')).toBeVisible();
+});
+
+test('learner profile stays private on empty and denied states and discards replies after leaving',async t=>{
+  const school=await learnerSchool(t);
+  const empty=await rolePage(t,17,'/index.html',{school,profileMode});
+  await ctl(empty,'analytics').click();
+  await ctl(empty,'profile').click();
+  await expect(empty.root).toContainText('Դեռ չկան ավարտած աշխատանքներ');
+  await empty.root.getByTestId('profile-links').click();
+  await expect(empty.root).toContainText('հաստատված կապեր դեռ չկան');
+  const staff=await rolePage(t,13,'/teacher.html',{school,profileMode});
+  await ctl(staff,'analytics').click();
+  await expect(ctl(staff,'result-year').first()).toBeVisible();
+  await expect(ctl(staff,'profile')).toHaveCount(0);
+  const pending=Promise.withResolvers(),started=Promise.withResolvers(),delivered=Promise.withResolvers();
+  t.after(()=>pending.resolve());
+  let attempts=0;
+  const view=await rolePage(t,16,'/index.html',{school,profileMode,override:async(body,response)=>{
+    if(body.action==='learnerProfile'&&++attempts===1)return {status:503,body:{error:'year_service_unavailable'}};
+    if(body.action==='learnerLinks'){
+      if(attempts===2){
+        started.resolve();
+        await pending.promise;
+        delivered.resolve();
+      }else return {status:403,body:{error:'year_unavailable'}};
+    }
+    return response;
+  }});
+  await ctl(view,'analytics').click();
+  await ctl(view,'profile').click();
+  await ctl(view,'operation-retry').click();
+  await expect(view.root.getByTestId('profile-event')).toHaveCount(5);
+  await view.root.getByTestId('profile-links').click();
+  await started.promise;
+  await ctl(view,'tools-back').click();
+  pending.resolve();
+  await delivered.promise;
+  await expect(ctl(view,'analytics')).toBeVisible();
+  await expect(view.root.getByTestId('profile-link')).toHaveCount(0);
+  await ctl(view,'analytics').click();
+  await ctl(view,'profile').click();
+  await view.root.getByTestId('profile-links').click();
+  await expect(ctl(view,'retry')).toBeVisible();
+  await expect(view.root.getByTestId('profile-event')).toHaveCount(0);
+  await expect(view.root).not.toContainText('Բնական թվեր');
+});
+
+test('learner profile remains paged and read-only after a confirmed school departure',async t=>{
+  const school=await learnerSchool(t);
+  await school.db.exec(`
+    insert into assessment_blueprints
+      select ('00000000-0000-4000-8000-'||lpad((4000+n)::text,12,'0'))::uuid,
+        '${id(382)}','${id(282)}','practice','pilot' from generate_series(1,17) n;
+    insert into learning_sessions
+      select (jsonb_populate_record(l,jsonb_build_object('id',b.id,'assessment_blueprint_id',b.id,
+        'completed_at',now()))).*
+      from learning_sessions l cross join assessment_blueprints b where l.id='${id(505)}' and b.id>'${id(4000)}';`);
+  const admin=yearEdge(school.db,11);
+  const departure={schoolId:id(1),membershipId:id(26),destination:null};
+  const review=await admin.post(endpoint,{...departure,action:'previewDeparture'});
+  assert.equal(review.body.data.blocked,false);
+  const ended=await admin.post(endpoint,{...departure,action:'confirmDeparture',revision:review.body.data.revision,requestId:id(950)});
+  assert.equal(ended.body.data.status,'ended');
+  const view=await rolePage(t,16,'/index.html',{school,profileMode});
+  await ctl(view,'profile').click();
+  const events=view.root.getByTestId('profile-event');
+  await expect(events).toHaveCount(20);
+  await expect(ctl(view,'tools-back')).toHaveCount(0);
+  await view.root.getByTestId('profile-next').click();
+  await expect(events).toHaveCount(2);
+  await expect(events.last()).toContainText('Բնական թվեր');
+  await view.root.getByTestId('profile-links').click();
+  await expect(view.root.getByTestId('profile-link')).toHaveCount(2);
+  await view.root.getByTestId('profile-timeline').click();
+  await expect(events).toHaveCount(2);
+  await view.root.getByTestId('profile-prev').click();
+  await expect(events).toHaveCount(20);
+  assert.deepEqual(view.calls.filter(c=>c.body.action==='learnerProfile').map(c=>c.body.offset),[0,20,20,0]);
+  await view.page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+  await expect(ctl(view,'profile')).toBeVisible();
+  await expect(events).toHaveCount(0);
+  await expect(ctl(view,'tools-back')).toHaveCount(0);
 });

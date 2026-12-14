@@ -255,7 +255,7 @@ export function mountYearWorkspace({root,schoolId,role,command,isCurrent=()=>tru
     let result;
     try{
       // Only the learner's read-only report can select a previous school.
-      const scope=action==='analytics'&&role==='student'?fields.schoolId:schoolId;
+      const scope=role==='student'&&['analytics','learnerProfile','learnerLinks'].includes(action)?fields.schoolId:schoolId;
       result=await command({...fields,action,schoolId:scope});
     }
     catch{throw failure('year_service_unavailable',503);}

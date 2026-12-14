@@ -14,7 +14,7 @@ export function failureOperation(route, options) {
     if (route === 'institutional-beta')
       return ['configuration','supportList','supportSchools'].includes(action) ? 'dashboard_load' : 'admin_action';
     if (route === 'academic-year-workspace')
-      return ['workspace','context','page','claims','reviewClaim'].includes(action) ? 'dashboard_load' : 'admin_action';
+      return ['workspace','context','page','claims','reviewClaim','analytics','learnerProfile','learnerLinks'].includes(action) ? 'dashboard_load' : 'admin_action';
     if (['submit-answer','submit-mastery-answer'].includes(route)) return own(body, 'saveDraft') === true ? 'draft_save' : 'answer_submit';
     if (route === 'get-learning-audio') return 'audio_load';
     if (route === 'manage-written-work') return action === 'save' ? 'draft_save' : action === 'submit' ? 'writing_submit' : 'learning_load';

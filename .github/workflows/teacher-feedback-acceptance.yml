@@ -6,6 +6,8 @@ on:
     paths:
       - 'web/year-continuity-copy.hy.mjs'
       - 'web/year-continuity.mjs'
+      - 'web/learner-profile.mjs'
+      - 'web/learner-profile-copy.hy.mjs'
       - 'web/year-admin-copy.hy.mjs'
       - 'web/year-admin.mjs'
       - 'web/year-claims-copy.hy.mjs'

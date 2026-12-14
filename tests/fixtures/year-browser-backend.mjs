@@ -14,7 +14,7 @@ const people = [
 ];
 
 // Model the prior school year before installing the current-year write guards.
-const historySQL = `
+export const historySQL = `
 insert into public.grades values (${uuid(40)},6,'6-րդ դասարան');
 insert into public.subject_programs(id,subject_id,grade_id,status)
   values (${uuid(80)},${uuid(51)},${uuid(40)},'archived');
@@ -35,7 +35,7 @@ insert into public.teacher_assignments(id,school_id,academic_year_id,class_id,te
     current_date-465,current_date-100,'ended',${uuid(13)},current_date-465,${uuid(11)},'year_end');
 `;
 
-const labelsSQL = `
+export const labelsSQL = `
 update public.schools set name=case when id=${uuid(1)} then '«Արև» դպրոց' else '«Լույս» դպրոց' end;
 update public.subjects set name_hy=case when id=${uuid(51)} then 'Մաթեմատիկա' else 'Բնագիտություն' end;
 update public.grades set label_hy=grade_number||'-րդ դասարան';
@@ -44,7 +44,7 @@ update public.classes c set academic_year=y.label from public.academic_years y w
 `;
 
 // The subject-classroom link is introduced by 03-classrooms.
-const historyLinkSQL = `
+export const historyLinkSQL = `
 insert into private.subject_classrooms(class_id,school_id,academic_year_id,school_class_id,grade_id,subject_id,
     subject_program_id,creator_id,current_teacher_id,current_assignment_id,generated_title)
   select c.id,c.school_id,c.academic_year_id,${uuid(60)},c.grade_id,c.subject_id,a.subject_program_id,
@@ -60,7 +60,7 @@ function identity(n) {
 export function serviceRpc(db) {
   return async (name, args) => {
     const names = Object.keys(args);
-    if ((!/^service_(?:[a-z_]+_185|beta_(?:configuration|support|inbox)_19)$/.test(name) && !['service_validate_active_session','service_reserve_session_rate_budgets'].includes(name)) || !names.every(key => /^p_[a-z_]+$/.test(key))) {
+    if ((!/^service_(?:[a-z_]+_185|learner_(?:profile|links)_23|beta_(?:configuration|support|inbox)_19)$/.test(name) && !['service_validate_active_session','service_reserve_session_rate_budgets'].includes(name)) || !names.every(key => /^p_[a-z_]+$/.test(key))) {
       throw new Error('Unexpected year service signature');
     }
     const params = names.map((key, i) => key + ' => $' + (i + 1)).join(',');

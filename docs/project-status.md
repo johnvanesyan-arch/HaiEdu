@@ -1,5 +1,8 @@
 # Project status register
 
+<!-- sprint-23-learner-profile-20261214 -->
+**14 December 2026 UTC — [Sprint 23 learner profile, local only](sprint-23-learner-profile-20261214.md).** The controlled student view preserves individual results and their original curriculum versions through a permitted transfer or departure. Local checks cover the compiled dashboard, database access, HTTP service, upgrade and restore. No hosted changes. The login incident, capacity, live curriculum decisions and launch gates remain separate.
+
 <!-- platform-priority-20261214 -->
 **14 December 2026 UTC — Content expansion postponed by the owner.** Sprints 20, 21 and 22 are on hold. Keep the Physics 8–12 source map for later. The [five remaining platform sprints](sprint-roadmap.md#platform-work-while-expansion-is-paused) are 23, 24, 24.5, 25 and 26. Grade 7 acceptance, school pilot and production verification remain open. The pause supersedes the earlier plan to start authoring kinematics next.
 

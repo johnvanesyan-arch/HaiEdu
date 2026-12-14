@@ -1,5 +1,8 @@
 # Controlled backend deployment — BF-20
 
+<!-- sprint-23-learner-profile-20261214 -->
+**14 December 2026 UTC — [Sprint 23 learner profile, local only](sprint-23-learner-profile-20261214.md).** After the school year package, rehearse `supabase/releases/sprint-23/00-profile.sql` then `01-links.sql` on a disposable copy. Keep `HAIEDU_LEARNER_PROFILE_MODE` unset on hosted systems. The private relationship table starts empty. The local restore and rollback scope are in the linked record.
+
 <!-- sprint-19-institutional-beta-20261214 -->
 **14 December 2026 UTC — [Sprint 19 institutional beta rehearsal, local only](sprint-19-institutional-beta-20261214.md).** The five [Sprint 19 candidates](../supabase/releases/sprint-19/) follow the full Sprint 18.5 package through step 13 on disposable databases only. Step 04 changes invitation redemption in every managed school even with the dashboard flag off. A service operator must be ready first. Keep hosted application, runtime comparison, provider tests, restore and external admission on hold.
 

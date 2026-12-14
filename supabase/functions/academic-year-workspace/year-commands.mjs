@@ -1,3 +1,5 @@
+import {validProfilePage} from './profile-commands.mjs';
+
 // Internal adapter for the isolated candidate. An authenticated server must
 // supply the verified identity and RPC client separately from the JSON body.
 // This module has no HTTP listener, environment access or worker entry point.
@@ -77,6 +79,21 @@ const conflict = new Set(['preview_stale','confirmation_conflict','batch_replay_
 
 export async function yearCommand(identity,body,rpc) {
   if (!identity || !uuid(identity.actorId) || !uuid(identity.sessionId)) return denied();
+  if (plain(body) && (body.action==='learnerProfile' || body.action==='learnerLinks')) {
+    if (identity.role!=='student') return denied();
+    if (identity.learnerProfile!==true) return unavailable();
+    if (body.schoolId!==null || !Number.isSafeInteger(body.offset) || body.offset<0 || body.offset>100000
+        || Object.keys(body).some(key=>!['action','schoolId','offset'].includes(key))) return invalid();
+    const operation=body.action==='learnerProfile'?'service_learner_profile_23':'service_learner_links_23';
+    try {
+      const {data,error}=await rpc(operation,{p_actor:identity.actorId,p_session:identity.sessionId,p_offset:body.offset});
+      if (error?.code==='42501') return denied();
+      if (error || !validProfilePage(body.action,body.offset,data)) return unavailable();
+      return {status:200,data};
+    } catch {
+      return unavailable();
+    }
+  }
   if (!plain(body) || typeof body.action !== 'string' || !Object.hasOwn(routes,body.action)
       || !(uuid(body.schoolId) || (body.action==='analytics' && identity.role==='student'
         && body.schoolId===null && body.yearId===null))) return invalid();
@@ -90,6 +107,10 @@ export async function yearCommand(identity,body,rpc) {
   }
   try {
     const {data,error} = await rpc('service_'+operation+'_185',args);
+    // Advertise the extra views only when the student's year index is already being read.
+    if (!error && operation==='year_analytics' && identity.role==='student' && identity.learnerProfile===true
+        && body.schoolId===null && body.yearId===null && data?.role==='student' && data.readOnly===true
+        && Array.isArray(data.years)) return {status:200,data:{...data,learnerProfile:true}};
     if (!error) return data == null && operation !== 'withdraw_progression' ? unavailable() : {status:200,data:data ?? null};
     if (error.code === '42501' || /_unavailable$|_denied$/.test(error.message)) return denied();
     if (conflict.has(error.message)) return {status:409,error:error.message};

@@ -1,4 +1,5 @@
 export const yearContinuityTextHy=Object.freeze({
+  'continuity.profile':'Իմ ուսման պատմությունը',
   'continuity.loading':'Տվյալները բեռնվում են…',
   'continuity.retry':'Փորձել կրկին',
   'continuity.update':'Թարմացնել',

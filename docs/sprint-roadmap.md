@@ -1,5 +1,8 @@
 # Armenian Curriculum Mastery Platform — Sprint Roadmap
 
+<!-- sprint-23-learner-profile-20261214 -->
+**14 December 2026 UTC — [Sprint 23 learner profile, local only](sprint-23-learner-profile-20261214.md).** The student timeline and reviewed skill connections have been implemented in isolation. Sprint 24 can develop against synthetic evidence. Conclusions about real learners still require sufficient observations.
+
 <!-- platform-priority-20261214 -->
 **14 December 2026 UTC — Content expansion postponed by the owner.** Sprints 20, 21 and 22 are on hold. Keep the Physics 8–12 source map for later. The [platform work list](#platform-work-while-expansion-is-paused) separates remaining features from earlier acceptance and rollout work.
 
@@ -2377,13 +2380,13 @@ The owner postponed Sprints 20–22 on 14 December 2026. Retain the [Physics pro
 
 | Sprint | Remaining platform capability | Dependency |
 | --- | --- | --- |
-| 23 | Follow the learner across years, subjects, grades and permitted school transfers. Preserve the evidence and curriculum version for each result. | Build on [Sprint 18.5 history](sprint-18-5-continuity-closeout-20261214.md). Use fictional records to exercise missing grade combinations locally. |
+| 23 | [Local student profile](sprint-23-learner-profile-20261214.md) covers years, subjects, grades, permitted transfers and curriculum versions. | Built on [Sprint 18.5 history](sprint-18-5-continuity-closeout-20261214.md). Real mappings, capacity and hosted acceptance remain open. |
 | 24 | Explain growth, gaps, coverage and confidence to teachers and schools. | Use the learner history. Show insufficient evidence when appropriate. Validate conclusions with enough real observations before relying on them. |
 | 24.5 | Let teachers build assessments, assign targeted practice, track interventions and schedule reassessment. | Teachers control decisions and can inspect the evidence behind a suggestion. |
 | 25 | Add AI assistance for feedback, explanations and teacher summaries. | Preserve the existing authority for grading, access, mastery and progress. |
 | 26 | Prepare for regional administration, larger deployments, recovery, governance and support. | Verify capacity and operating procedures in the intended environment. |
 
-**Recommended sequence.** Start with Sprint 23, then 24 and 24.5. Those three connect student history to a teacher decision and a follow-up result. AI and national-scale operations remain later roadmap work. This sequence does not authorize a deployment.
+**Recommended sequence.** Continue from the Sprint 23 local profile to Sprint 24 and then 24.5. Those three connect student history to a teacher decision and a follow-up result. AI and national-scale operations remain later roadmap work. This sequence does not authorize a deployment.
 
 **Earlier work still open.** The [four-subject rehearsal](sprint-16-4-isolated-integration-20261206.md) passed isolated checks. Complete 16.4 and 16.5C with the actual Grade 7 workflows, including Algebra and Armenian Review and Mastery qualification, browser checks and usability acceptance before the formal Sprint 17 school pilot. Verify hosted sign-in, performance and recovery under Sprint 18. Verify the hosted year lifecycle and provider operations under 18.5. The [Sprint 19 rehearsal](sprint-19-institutional-beta-20261214.md) leaves institutional privacy, support and live adoption open. The production QA pause remains in effect.
 
@@ -2438,7 +2441,7 @@ The standards registry determines valid subject/grade combinations rather than a
 
 ## Sprint 23 — Cross-Grade / Cross-Subject Learner Profile
 
-Build a longitudinal profile in which historical evidence persists across:
+The [local implementation and rehearsal](sprint-23-learner-profile-20261214.md) connect a student’s completed work across:
 
 - academic years;
 - grades;

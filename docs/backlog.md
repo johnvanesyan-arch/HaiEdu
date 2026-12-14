@@ -1,5 +1,8 @@
 # Product backlog
 
+<!-- sprint-23-learner-profile-20261214 -->
+**14 December 2026 UTC — [Sprint 23 learner profile, local only](sprint-23-learner-profile-20261214.md).** Student history and reviewed prerequisite links are available with fictional records. Before live use, verify representative volumes and access, review each curriculum link and confirm the hosted recovery plan. The next development step is Sprint 24 analytics with explicit insufficient-evidence cases. Content expansion stays on hold.
+
 <!-- platform-priority-20261214 -->
 **14 December 2026 UTC — Content expansion postponed by the owner.** Sprints 20, 21 and 22 are on hold. Keep the Physics 8–12 source map for later. The [recommended next platform work](sprint-roadmap.md#platform-work-while-expansion-is-paused) starts with Sprint 23 learner history, then Sprint 24 analytics and Sprint 24.5 teacher actions. Keep existing Grade 7 acceptance and rollout work separate.
 

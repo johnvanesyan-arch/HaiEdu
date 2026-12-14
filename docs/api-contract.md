@@ -1,5 +1,8 @@
 # Learning API contract
 
+<!-- sprint-23-learner-profile-20261214 -->
+**14 December 2026 UTC — [Sprint 23 learner profile, local only](sprint-23-learner-profile-20261214.md).** The existing `academic-year-workspace` student year index can advertise `learnerProfile: true`. The gated read actions `learnerProfile` and `learnerLinks` require exactly `action`, `schoolId: null` and an integer `offset` from 0 to 100000. The server supplies the current student and session. Both return up to 20 rows and a continuation flag. The linked record defines fields, availability and privacy.
+
 <!-- sprint-19-institutional-beta-20261214 -->
 **14 December 2026 UTC — [Sprint 19 institutional beta rehearsal, local only](sprint-19-institutional-beta-20261214.md).** The opt-in [institutional-beta handler](../supabase/functions/institutional-beta/index.ts) accepts eleven typed POST actions for verified administrators with AAL2. The invitation list can supply a matching actor hint. The [configuration](sprint-19-configuration-20261214.md) and [support](sprint-19-support-20261214.md) services never grant launch authority. [Assignment dates and late admission](sprint-19-onboarding-20261214.md) are operator services only. No hosted endpoint was changed.
 

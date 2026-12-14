@@ -8909,6 +8909,169 @@
       ],
       "legacyIdentities": []
     },
+    "web/learner-profile.mjs": {
+      "references": [
+        {
+          "key": "profile.back",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.chapterReview",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.connection",
+          "parameters": [
+            "version"
+          ],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.details",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.diagnostic",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.empty",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.failed",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.firstGrade",
+          "parameters": [
+            "subject"
+          ],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.foundation",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.intro",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.lesson",
+          "parameters": [
+            "grade",
+            "subject"
+          ],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.linkIntro",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.links",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.mastery",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.model",
+          "parameters": [
+            "version"
+          ],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.next",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.noLinks",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.page",
+          "parameters": [
+            "page"
+          ],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.passed",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.practice",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.prev",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.target",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.timeline",
+          "parameters": [],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "profile.version",
+          "parameters": [
+            "version"
+          ],
+          "catalogue": "web/learner-profile-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
     "web/institutional-beta.mjs": {
       "references": [
         {
@@ -9630,6 +9793,12 @@
         },
         {
           "key": "continuity.private",
+          "parameters": [],
+          "catalogue": "web/year-continuity-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "continuity.profile",
           "parameters": [],
           "catalogue": "web/year-continuity-copy.hy.mjs",
           "count": 1

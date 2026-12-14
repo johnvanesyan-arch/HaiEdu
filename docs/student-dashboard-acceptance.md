@@ -21,7 +21,7 @@ All 45 stable IDs in the [coverage matrix](student-dashboard-function-coverage.m
 | S23 | Speaking remains classroom-assessed | Existing disposition unchanged; broader human evidence is Sprint24.5 |
 | S24–S30 | Privacy/deletion, denied access, deep links, no enrollment, loading/error and responsive/focus/motion | B.2 utility/workspace suites, all current 169 native checks, stale-account/editor regressions; no new deletion/auth policy |
 | S31–S35 | Placement/progression, delivery-pending, previous-year history, recovery/transfer | Sprint18.5 owns APIs, migration and current/history fences; no live controls added |
-| S36 | Longitudinal profile | Sprint23 authorized comparison/provenance projection required |
+| S36 | Longitudinal profile | [Local Sprint 23 checks](sprint-23-learner-profile-20261214.md) cover two years, transfers, scope loss, individual attempts and skill links. Hosted acceptance remains open. |
 | S37–S38 | Notifications/assignments and teacher assessment/intervention | Sprint17/24.5 governed assignment and teacher workflows required; no fabricated inbox/deadline/count |
 | S39 | Accommodations | Existing foundation retained; configured policy and owning acceptance still required |
 | S40 | Learning growth/confidence/portability | Sprint18/24 versioned analytics and export contracts required |

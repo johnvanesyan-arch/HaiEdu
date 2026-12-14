@@ -15,12 +15,12 @@ export async function installYearBackend(db){
     sql('10-transitions')+readFileSync('tests/fixtures/year-analytics-columns.sql','utf8')+
     sql('11-history')+sql('12-recovery')+sql('13-claim-closure'));
 }
-export function yearEdge(db,n,{mode='v1',aal='aal2',fail,session=n+100,betaMode='off'}={}){
+export function yearEdge(db,n,{mode='v1',aal='aal2',fail,session=n+100,profileMode='off',betaMode='off'}={}){
   const calls=[],messages=[],routes=new Map(),sqlRpc=serviceRpc(db);
   const claims={sub:id(n),session_id:id(session),aal,iss:origin+'/auth/v1',aud:'authenticated',exp:Math.floor(Date.now()/1000)+3600};
   const bearer=token(n,claims);
   const env={SUPABASE_URL:origin,SUPABASE_SERVICE_ROLE_KEY:'isolated-only',
-    HAIEDU_RATE_BUDGETS_MODE:'off',HAIEDU_SCHOOL_YEAR_MODE:mode,HAIEDU_INSTITUTIONAL_BETA_MODE:betaMode};
+    HAIEDU_RATE_BUDGETS_MODE:'off',HAIEDU_SCHOOL_YEAR_MODE:mode,HAIEDU_LEARNER_PROFILE_MODE:profileMode,HAIEDU_INSTITUTIONAL_BETA_MODE:betaMode};
   const client={
     auth:{
       getClaims:async value=>value===bearer?{data:{claims}}:{error:{status:401}},

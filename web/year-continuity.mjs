@@ -100,7 +100,15 @@ export function mountYearContinuity({screen,role,workspace,root,api,notice,curre
   }
   if(screen==='analytics'){
     const scope=role==='student'?null:workspace.context.schoolId;
-    const page=(target,offset=0,indexOffset=0)=>{
+    let timelineOffset=0;
+    const profile=(action,offset,indexOffset)=>run(action,{schoolId:null,offset},async result=>{
+      requireValid(role==='student'&&result?.role===role&&result.readOnly===true&&result.offset===offset);
+      const {renderLearnerProfile}=await import('./learner-profile.mjs');
+      if(action==='learnerProfile')timelineOffset=offset;
+      if(current())renderLearnerProfile({root:surface,action,result,timelineOffset,back:()=>page(null,indexOffset,0,true),
+        navigate:(next,start)=>profile(next,start,indexOffset)});
+    });
+    const page=(target,offset=0,indexOffset=0,returning=false)=>{
       const schoolId=target?.schoolId??scope;
       const yearId=target?.yearId??null;
       const fields={schoolId,yearId,offset};
@@ -118,7 +126,12 @@ export function mountYearContinuity({screen,role,workspace,root,api,notice,curre
               element('span',year.scope==='current'?uiText('continuity.current',undefined,yearContinuityTextHy):uiText('continuity.history',undefined,yearContinuityTextHy),'year-tag is-muted')));
           }
           if(!result.years.length)list.append(note(uiText('continuity.noYear',undefined,yearContinuityTextHy)));
-          surface.replaceChildren(list,controls);
+          if(role==='student'&&result.learnerProfile===true){
+            const open=button('profile',uiText('continuity.profile',undefined,yearContinuityTextHy),
+              ()=>profile('learnerProfile',0,offset),'primary');
+            surface.replaceChildren(actions(open),list,controls);
+            if(returning)requestAnimationFrame(()=>{if(current()&&open.isConnected)open.focus()});
+          }else surface.replaceChildren(list,controls);
           return;
         }
         requireValid(result.schoolId===schoolId&&result.yearId===yearId&&result.scope===target.scope);

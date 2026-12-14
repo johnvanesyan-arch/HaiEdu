@@ -77,6 +77,18 @@ test('academic-year failures report a fixed operation without sending a roster o
  assert.doesNotMatch(JSON.stringify(reports),/canary|choices|schoolId|placementId|session_id/);
  await guard.drain();guard.verify();
 });
+for(const action of ['learnerProfile','learnerLinks'])test(action+' failures disclose only the dashboard operation',async t=>{
+ const {page,reports,guard}=await setup(t);
+ await page.evaluate(async action=>{
+  await window.invoke(window.client,'academic-year-workspace',{body:{action,schoolId:null,offset:63427,
+   get events(){throw Error('profile-canary')}}});
+  await window.reporter.settled();
+ },action);
+ assert.equal(reports.length,1);
+ assert.equal(reports[0].operation,'dashboard_load');
+ assert.doesNotMatch(JSON.stringify(reports),/canary|63427|learnerProfile|learnerLinks|offset|schoolId|session_id/);
+ await guard.drain();guard.verify();
+});
 test('owned exceptions and rejections report fixed categories without messages or stacks',async t=>{
  const {page,reports,guard}=await setup(t);
  await page.evaluate(()=>{setTimeout(()=>window.failOwned(),0);setTimeout(()=>window.rejectOwned(),10);});
