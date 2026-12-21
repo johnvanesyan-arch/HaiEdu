@@ -21,10 +21,10 @@
     "build:web": "node scripts/build-web-assets.mjs"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "0.5.8",
-    "@playwright/test": "^1.63.0",
-    "@supabase/functions-js": "2.118.0",
-    "@supabase/supabase-js": "2.118.0",
+    "@electric-sql/pglite": "0.6.3",
+    "@playwright/test": "^1.66.1",
+    "@supabase/functions-js": "2.120.1",
+    "@supabase/supabase-js": "2.120.1",
     "esbuild": "0.28.2",
     "supabase-staging-2-57-4": "npm:@supabase/supabase-js@2.57.4",
     "typescript": "^5.9.2"
