@@ -1,6 +1,6 @@
 # Teacher action lock fix, 23 December 2026
 
-**Installed in production on 23 December 2026, 17:49 UTC, with John's approval. No teacher action has been checked on the live site since then.**
+**Installed in production on 23 December 2026, 17:49 UTC, with John's approval. Reviewing a submission and sending a writing assignment were then confirmed live. Sending a teacher-made task and simultaneous live use were not.**
 
 ## Problem
 
@@ -28,7 +28,18 @@ Everyday teacher actions ask for the global transition lock in exclusive mode an
 
 At 17:48:41 UTC all sixteen starting hashes and five guard hashes matched and no advisory lock or active client query was present. The last site request was at 17:24:26 UTC. The only running workflow was this pull request's own CI, which does not use production. The installer ran once as migration `20261223174939`, moving the ledger from 224 to 225 entries.
 
-Readback at 17:49:59 UTC matched: 16 of 16 function hashes, 16 of 16 binding hashes, 7 Auth triggers, 309 application guards, no browser role access and no advisory locks left behind. No database errors were logged between 17:45 UTC and the readback. Live teacher use is not yet verified.
+Readback at 17:49:59 UTC matched: 16 of 16 function hashes, 16 of 16 binding hashes, 7 Auth triggers, 309 application guards, no browser role access and no advisory locks left behind. No database errors were logged between 17:45 UTC and the readback. 
+## Live check
+
+John used the live site after the installation. Production logs and records show:
+
+- two versions of a review published at 17:59:34 and 17:59:50 UTC, both stored;
+- one writing assignment sent to a class at 18:04:16 UTC and stored;
+- no `curriculum_transition_busy` error or deadlock between the installation and 18:04 UTC.
+
+Two requests were refused, neither by a lock. At 17:58:52 UTC a student work list returned 403 in the same second as a sign-out, which is the likely cause. At 18:00:07 UTC a further change to the published review was refused because its required reason was empty; the change is stored as an unpublished draft.
+
+No teacher-made task was created or sent after the installation. The review and the sending did not overlap student requests, so simultaneous use is verified locally only.
 
 ## Local evidence
 
@@ -64,7 +75,7 @@ Read-only production checks on 23 December found that all sixteen starting hashe
 
 ## Install steps used
 
-Step 6 is still pending.
+Step 6 is partly complete; see the live check above.
 
 1. Confirm that no other agent or workflow is releasing and the site is quiet.
 2. Check that the sixteen starting hashes and five guard hashes still match.
