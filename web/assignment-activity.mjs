@@ -33,32 +33,46 @@ export function validActivity(data,role){
 
 // State counts are actionable work, not an unread count. A per-mount event-ID
 // set deduplicates announcements; no learner data goes into browser storage.
-export function mountAssignmentActivity({root,client,actorId,role,isCurrent=()=>true,onUpdate=()=>{},interval=30000}){
+export function mountAssignmentActivity({root,client,actorId,role,isCurrent=()=>true,onUpdate=()=>{},onUnavailable=()=>{},interval=30000,surface='full'}){
  mounts.get(root)?.dispose();
- let alive=true,revoked=false,epoch=0,snapshot=null,seen=null,unsubscribe=null,poll=null;
+ let alive=true,revoked=false,failed=false,epoch=0,snapshot=null,seen=null,unsubscribe=null,poll=null;
  const active=()=>alive&&!revoked&&root.isConnected&&isCurrent();
  const $=s=>root.querySelector(s);
  root.classList.add('assignment-activity');
  root.innerHTML=`<section class="card assignment-activity-card" data-testid="assignment-activity"><div class="assignment-activity-heading"><h2>${role==='teacher'?'Ստուգման սպասող աշխատանքներ':uiText("learn.workspace.assignment-activity.mountAssignmentActivity.498",undefined,learnerWorkspaceTextHy)}</h2><button type="button" class="ghost" data-activity-refresh data-testid="assignment-activity-refresh">${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.499",undefined,learnerWorkspaceTextHy)}</button></div><p data-activity-counts data-testid="assignment-activity-counts"></p><p class="subtle small" data-activity-time data-testid="assignment-activity-time"></p><p data-activity-status role="status" aria-live="polite"></p><details data-activity-details><summary>${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.500",undefined,learnerWorkspaceTextHy)}</summary><div data-activity-items></div></details>${role==='teacher'?'<nav class="assignment-activity-queues" aria-label="Գրավորի ստուգում"><a data-home-review data-testid="teacher-home-course-queue" href="./teacher.html?view=review&queue=course">Դասընթացի գրավորները</a><a data-testid="teacher-home-custom-queue" href="./teacher.html?view=review&taskKind=custom">Իմ կազմած աշխատանքների ստուգում</a></nav>':''}</section>`;
- function invalidate(){if(!alive)return;revoked=true;epoch++;snapshot=null;seen=null;root.replaceChildren();poll?.dispose();unsubscribe?.();}
+ // Teacher surfaces: Home keeps the full card. Review already lists course writing,
+ // so there the card only adds the teacher's own tasks, which that queue omits.
+ // Every other view relies on the count beside Review in the menu.
+ function place(){
+  const review=surface==='review',custom=snapshot?.counts?.custom??0;
+  root.dataset.activitySurface=surface;
+  if(role!=='teacher')return;
+  if(failed)root.dataset.activityFailed='';else delete root.dataset.activityFailed;
+  const summary=$('[data-activity-details] summary');
+  if(summary)summary.textContent=review?`Ձեր կազմած աշխատանքներ՝ ${custom}${snapshot?.countsComplete===false?'+':''} սպասում է ստուգման`:uiText("learn.workspace.assignment-activity.mountAssignmentActivity.500",undefined,learnerWorkspaceTextHy);
+  const wanted=surface==='full'||review&&(custom>0||failed);
+  root.hidden=snapshot?.supported===false||!wanted&&!(review&&root.contains(document.activeElement));
+ }
+ function invalidate(){if(!alive)return;onUnavailable();revoked=true;epoch++;snapshot=null;seen=null;root.replaceChildren();poll?.dispose();unsubscribe?.();}
  const auth=client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||session?.user?.id!==actorId){invalidate();poll?.dispose();}});
  unsubscribe=()=>auth.data.subscription.unsubscribe();
  if(revoked)unsubscribe();
  async function identity(){const {data,error}=await client.auth.getSession();if(!active()||error||data?.session?.user?.id!==actorId){invalidate();throw Error('stale');}}
  function render(data){
   if(!data.supported){root.hidden=true;return;}
+  const items=surface==='review'?data.items.filter(i=>i.source==='custom'):data.items;
   // Keep a now-empty card visible while its reader still has keyboard focus.
   // The next unfocused refresh may hide it without removing the focus target.
-  root.hidden=role==='student'&&data.items.length===0&&data.counts.todo===0&&data.counts.feedback===0&&data.countsComplete!==false&&!root.contains(document.activeElement);
+  if(role==='student')root.hidden=data.items.length===0&&data.counts.todo===0&&data.counts.feedback===0&&data.countsComplete!==false&&!root.contains(document.activeElement);
   const plus=data.countsComplete===false?'+':'';
   $('[data-activity-counts]').textContent=role==='teacher'?`${data.counts.course+data.counts.custom}${plus} աշխատանք է սպասում ստուգման · դասընթացի գրավորներ՝ ${data.counts.course}${plus} · ձեր կազմած աշխատանքներ՝ ${data.counts.custom}${plus}`:`${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.501",undefined,learnerWorkspaceTextHy)}${data.counts.todo}${plus}${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.502",undefined,learnerWorkspaceTextHy)}${data.counts.feedback}${plus}`;
   $('[data-activity-time]').textContent=uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.503",undefined,learnerWorkspaceTextHy)+teacherDateTime(data.snapshotAt);
-  const signature=JSON.stringify(data.items);
+  const signature=JSON.stringify([surface==='review',items,data.complete]);
   // Do not rebuild links while the reader is navigating the same results.
   if(root.dataset.activitySignature!==signature){
    const focused=$('[data-activity-items]')?.contains(document.activeElement)?{eventId:document.activeElement.dataset.activityEvent,href:document.activeElement.getAttribute('href')}:null;
-   $('[data-activity-items]').innerHTML=data.items.map(item=>`<article class="assignment-activity-item"><p class="subtle">${esc(sources[item.source])} · ${esc(labels[item.kind])}</p><a data-activity-event="${esc(item.eventId)}" href="${esc(activityHref(item,role))}">${esc(item.title)}</a><p>${esc([item.studentName,item.teacherName,item.className,item.subjectName,item.unitTitle,item.schoolName].filter(Boolean).join(' · '))}</p><small>${esc(teacherDateTime(item.at))}</small></article>`).join('')||`<p>${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.504",undefined,learnerWorkspaceTextHy)}</p>`;
-   if(!data.complete)$('[data-activity-items]').insertAdjacentHTML('beforeend',`<p class="subtle">${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.505",undefined,learnerWorkspaceTextHy)}</p><a href="${role==='teacher'?'./teacher.html?view=review':'./index.html?view=work'}">${role==='teacher'?'Բացել ստուգումը':uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.506",undefined,learnerWorkspaceTextHy)}</a>`);
+   $('[data-activity-items]').innerHTML=items.map(item=>`<article class="assignment-activity-item"><p class="subtle">${esc(sources[item.source])} · ${esc(labels[item.kind])}</p><a data-activity-event="${esc(item.eventId)}" href="${esc(activityHref(item,role))}">${esc(item.title)}</a><p>${esc([item.studentName,item.teacherName,item.className,item.subjectName,item.unitTitle,item.schoolName].filter(Boolean).join(' · '))}</p><small>${esc(teacherDateTime(item.at))}</small></article>`).join('')||`<p>${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.504",undefined,learnerWorkspaceTextHy)}</p>`;
+   if(!data.complete)$('[data-activity-items]').insertAdjacentHTML('beforeend',`<p class="subtle">${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.505",undefined,learnerWorkspaceTextHy)}</p><a href="${surface==='review'?'./teacher.html?view=review&taskKind=custom':role==='teacher'?'./teacher.html?view=review':'./index.html?view=work'}">${role==='teacher'?'Բացել ստուգումը':uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.506",undefined,learnerWorkspaceTextHy)}</a>`);
    if(focused){const target=[...$('[data-activity-items]').querySelectorAll('a')].find(e=>focused.eventId?e.dataset.activityEvent===focused.eventId:e.getAttribute('href')===focused.href);if(target)target.focus();else $('[data-activity-details] summary').focus();}
    root.dataset.activitySignature=signature;
   }
@@ -75,25 +89,26 @@ export function mountAssignmentActivity({root,client,actorId,role,isCurrent=()=>
    if(result.error&&!code)try{code=(await result.error.context?.clone?.().json())?.error;}catch{}
    if(['unauthorized','student_work_forbidden','workspace_context_unavailable','account_or_session_inactive'].includes(code)||[401,403].includes(status)){invalidate();poll?.dispose();return;}
    if(result.error||code||!validActivity(result.data,role))throw result.error??Error('activity_unavailable');
-   const next=result.data;render(next);
+   const next=result.data;failed=false;render(next);
    const increase=Object.values(next.counts??{}).reduce((sum,n)=>sum+n,0)-Object.values(snapshot?.counts??{}).reduce((sum,n)=>sum+n,0);
    const fresh=seen===null?0:Math.max(0,increase,next.items.filter(i=>!seen.has(i.eventId)).length);
    if(next.supported)$('[data-activity-status]').textContent=fresh?`${fresh}${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.read.507",undefined,learnerWorkspaceTextHy)}`:'';
    seen??=new Set();for(const i of next.items)seen.add(i.eventId);
    // Bound memory to current and recently observed IDs; never persist content.
    if(seen.size>2000)seen=new Set(next.items.map(i=>i.eventId));
-   snapshot=next;onUpdate(next);
+   snapshot=next;place();onUpdate(next);
   }catch(error){
    if(!active()||version!==epoch||!$('[data-activity-status]'))return;
-   root.hidden=false;
+   failed=true;if(role==='teacher')place();else root.hidden=false;
    $('[data-activity-status]').textContent=rateLimitMessage(error)??(snapshot?uiText("learn.workspace.assignment-activity.mountAssignmentActivity.read.508",undefined,learnerWorkspaceTextHy):uiText("learn.workspace.assignment-activity.mountAssignmentActivity.read.509",undefined,learnerWorkspaceTextHy));
    throw error;
   }
  }
  // Defer initial read until poll is assigned: fixture auth may fire immediately.
  poll=watchVisibleRefresh({read,isCurrent:active,interval,initial:false});
+ place();
  const click=e=>{if(e.target.closest('[data-activity-refresh]'))void poll.refresh();};
  root.addEventListener('click',click);void poll.refresh();
- const controller={get snapshot(){return snapshot;},get active(){return active();},refresh:()=>poll.refresh(),dispose(){if(!alive)return;alive=false;epoch++;poll.dispose();unsubscribe?.();root.removeEventListener('click',click);root.replaceChildren();seen=null;snapshot=null;delete root.dataset.activitySignature;if(mounts.get(root)===controller)mounts.delete(root);}};
+ const controller={get snapshot(){return snapshot;},get active(){return active();},refresh:()=>poll.refresh(),setSurface(next){if(!alive||revoked||next===surface)return;surface=next;if(snapshot)render(snapshot);place();},dispose(){if(!alive)return;alive=false;onUnavailable();epoch++;poll.dispose();unsubscribe?.();root.removeEventListener('click',click);root.replaceChildren();seen=null;snapshot=null;delete root.dataset.activitySignature;delete root.dataset.activitySurface;delete root.dataset.activityFailed;if(mounts.get(root)===controller)mounts.delete(root);}};
  mounts.set(root,controller);return controller;
 }

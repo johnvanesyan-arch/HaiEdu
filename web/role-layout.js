@@ -317,10 +317,30 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
     link.dataset.testid = `teacher-nav-${key}`;
     primary.append(link);
   }
-  const compactLinks = ["home", "assignments", "review"].map(key => desktopLinks.find(link => link.dataset.testid === `teacher-nav-${key}`));
+  const compactLinks = ["home", "classes", "review", "assignments"].map(key => desktopLinks.find(link => link.dataset.testid === `teacher-nav-${key}`));
   primary.append(more);
+  // The count supplements the link: its name stays "Review" and the number is its description.
+  const reviewLink = desktopLinks.find(link => link.dataset.testid === "teacher-nav-review");
+  const reviewCount = document.createElement("span");
+  reviewCount.className = "hm-teacher-review-count";
+  reviewCount.dataset.testid = "teacher-nav-review-count";
+  reviewCount.setAttribute("aria-hidden", "true");
+  const reviewCountText = document.createElement("span");
+  reviewCountText.id = "teacherReviewCountText";
+  reviewCountText.hidden = true;
+  function syncReviewCount() {
+    const waiting = document.body.dataset.teacherReviewWaiting || "";
+    reviewCount.textContent = waiting;
+    reviewCount.hidden = !waiting;
+    reviewCountText.textContent = waiting ? `${waiting} աշխատանք է սպասում ստուգման` : "";
+    if (waiting) reviewLink?.setAttribute("aria-describedby", reviewCountText.id);
+    else reviewLink?.removeAttribute("aria-describedby");
+  }
+  reviewLink?.append(reviewCount);
   panel.append(secondary, footer);
-  nav.append(primary, panel);
+  nav.append(primary, panel, reviewCountText);
+  syncReviewCount();
+  window.addEventListener("haiedu:teacher-review-waiting", syncReviewCount);
   const header = document.createElement("div");
   header.className = "hm-teacher-nav-header";
   caption.textContent = uiText('shell.workspaceTeacher');
@@ -360,7 +380,7 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
     if (nextCompact !== compact) {
       compact = nextCompact; open = false;
       // Keep desktop reading and Tab order together. Reuse the same anchors
-      // when the compact menu groups its existing three primary destinations.
+      // when the compact menu groups its four primary destinations.
       for (const link of compact ? compactLinks : desktopLinks) primary.insertBefore(link, more);
       if (compact) for (const link of desktopLinks) if (!compactLinks.includes(link)) secondary.append(link);
     }
@@ -422,6 +442,7 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
     document.removeEventListener("click", outside);
     document.removeEventListener("focusin", outsideFocus);
     window.removeEventListener("resize", layout);
+    window.removeEventListener("haiedu:teacher-review-waiting", syncReviewCount);
     fontObserver.disconnect();
     if (pilot && originalPilotParent?.isConnected) originalPilotParent.insertBefore(pilot, originalPilotNext?.parentNode === originalPilotParent ? originalPilotNext : null);
     document.body.classList.remove("hm-teacher-shell", "hm-teacher-compact-shell", "hm-teacher-reflow-shell");
@@ -508,7 +529,7 @@ function syncWorkspaceBreadcrumb() {
   }
   const current = page === "teacher" && new URLSearchParams(location.search).get("view") === "class"
     ? uiText('shell.selectedClass')
-    : sidebar.querySelector('.hm-role-nav [aria-current="page"]')?.textContent || config.links[0][0];
+    : sidebar.querySelector('.hm-role-nav [aria-current="page"]')?.firstChild?.textContent || config.links[0][0];
   // Only rebuild when the presentation changes; never observe or change auth state.
   if (breadcrumb.dataset.current === `${config.label}:${current}`) return;
   breadcrumb.dataset.current = `${config.label}:${current}`;

@@ -19027,7 +19027,7 @@
           "key": "learn.workspace.assignment-activity.mountAssignmentActivity.500",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "learn.workspace.assignment-activity.mountAssignmentActivity.read.507",
@@ -19090,7 +19090,7 @@
           "value": " · ձեր կազմած աշխատանքներ՝ ",
           "kind": "TemplateMiddle",
           "context": "function:render",
-          "contextSha256": "5c767aa33664f40fc9ba9a900480129c165a9d9069990332ca152dd56f8c6b34",
+          "contextSha256": "21f7c1109db0d6675de33ce684fa941356b54f528502a4e58b8fef838a3b7ff0",
           "parentSha256": "9ae1b82620f9d2cd91680e651ebc1d8215bbb57bcaafc688cb1e4a49e82213ff",
           "reason": "Teacher-only review queue/source/count/action wording; student and shared activity interface uses the dictionary.",
           "count": 1
@@ -19099,16 +19099,25 @@
           "value": " աշխատանք է սպասում ստուգման · դասընթացի գրավորներ՝ ",
           "kind": "TemplateMiddle",
           "context": "function:render",
-          "contextSha256": "5c767aa33664f40fc9ba9a900480129c165a9d9069990332ca152dd56f8c6b34",
+          "contextSha256": "21f7c1109db0d6675de33ce684fa941356b54f528502a4e58b8fef838a3b7ff0",
           "parentSha256": "065657463a3be40967eccde21449e65221661cf99f1410d7f7e43b4c3305d721",
           "reason": "Teacher-only review queue/source/count/action wording; student and shared activity interface uses the dictionary.",
+          "count": 1
+        },
+        {
+          "value": " սպասում է ստուգման",
+          "kind": "LastTemplateToken",
+          "context": "function:place",
+          "contextSha256": "d04674a2305a96ab62b376f3c8cf5e9724e55972882f9d6bb9d422bbc0c4bd06",
+          "parentSha256": "82484b252c99c341f8e20c2252ee1077cda4712b7c656f5003b257bb1637489d",
+          "reason": "Reviewed teacher-only summary of the teacher's own waiting work on Review; retained outside the learner catalogue.",
           "count": 1
         },
         {
           "value": "<nav class=\"assignment-activity-queues\" aria-label=\"Գրավորի ստուգում\"><a data-home-review data-testid=\"teacher-home-course-queue\" href=\"./teacher.html?view=review&queue=course\">Դասընթացի գրավորները</a><a data-testid=\"teacher-home-custom-queue\" href=\"./teacher.html?view=review&taskKind=custom\">Իմ կազմած աշխատանքների ստուգում</a></nav>",
           "kind": "StringLiteral",
           "context": "function:mountAssignmentActivity",
-          "contextSha256": "f94a0a76bdb62e9c578ade7be055c2b7cf2394fe3a2ee38c00324fbbc5bb269e",
+          "contextSha256": "6f7667c507bff21f558b344421edb24e15308d37a3d014c52bfc175fdef2ff01",
           "parentSha256": "535b99a8dd503cc3031bbc70614ed89755bc382f5e1342b177e0ac14f9ef724b",
           "reason": "Teacher-only review queue/source/count/action wording; student and shared activity interface uses the dictionary.",
           "count": 1
@@ -19117,7 +19126,7 @@
           "value": "Բացել ստուգումը",
           "kind": "StringLiteral",
           "context": "function:render",
-          "contextSha256": "5c767aa33664f40fc9ba9a900480129c165a9d9069990332ca152dd56f8c6b34",
+          "contextSha256": "21f7c1109db0d6675de33ce684fa941356b54f528502a4e58b8fef838a3b7ff0",
           "parentSha256": "aa301e9071bb818931d5e6188b572984d9e1fa78582eafa86c25d01cf150b515",
           "reason": "Teacher-only review queue/source/count/action wording; student and shared activity interface uses the dictionary.",
           "count": 1
@@ -19141,6 +19150,15 @@
           "count": 1
         },
         {
+          "value": "Ձեր կազմած աշխատանքներ՝ ",
+          "kind": "TemplateHead",
+          "context": "function:place",
+          "contextSha256": "d04674a2305a96ab62b376f3c8cf5e9724e55972882f9d6bb9d422bbc0c4bd06",
+          "parentSha256": "288861f97d956f78a9d7bd585829fe988116d4ae5f0f0413de9cedc94e553637",
+          "reason": "Reviewed teacher-only summary of the teacher's own waiting work on Review; retained outside the learner catalogue.",
+          "count": 1
+        },
+        {
           "value": "Ստուգման է սպասում",
           "kind": "StringLiteral",
           "context": "variable:labels",
@@ -19153,7 +19171,7 @@
           "value": "Ստուգման սպասող աշխատանքներ",
           "kind": "StringLiteral",
           "context": "function:mountAssignmentActivity",
-          "contextSha256": "f94a0a76bdb62e9c578ade7be055c2b7cf2394fe3a2ee38c00324fbbc5bb269e",
+          "contextSha256": "6f7667c507bff21f558b344421edb24e15308d37a3d014c52bfc175fdef2ff01",
           "parentSha256": "d6b3c62e4203219eae4b08dc21c7e2c9b801b1bcc5c07b304a7e95dfb9735258",
           "reason": "Teacher-only review queue/source/count/action wording; student and shared activity interface uses the dictionary.",
           "count": 1

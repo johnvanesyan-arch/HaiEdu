@@ -194,9 +194,20 @@ function teacherViewUrl(view,clearToday=false) {
   return `${url.pathname}${url.search}`;
 }
 
+const activitySurface=view=>view==="home"?"full":view==="review"?"review":"none";
+// The menu owns its own markup and may be rebuilt, so it reads this value instead of being edited here.
+function publishReviewCount(value) {
+  if(!document.body?.dataset)return;
+  const text=value?.total>0?`${value.total}${value.partial?"+":""}`:"";
+  if((document.body.dataset.teacherReviewWaiting??"")===text)return;
+  document.body.dataset.teacherReviewWaiting=text;
+  window.dispatchEvent(new CustomEvent("haiedu:teacher-review-waiting"));
+}
+
 function renderTeacherView(view = navigationSelection().view,initialClass=null) {
   const selected = TEACHER_VIEWS.has(view) ? view : "home";
   if(document.body?.dataset)document.body.dataset.teacherView=selected;
+  assignmentActivity?.setSurface(activitySurface(selected));
   document.querySelectorAll("#dashboardPanel [data-teacher-view]").forEach((section) => {
     section.classList.toggle("hidden", section.dataset.teacherView !== selected);
   });
@@ -477,9 +488,11 @@ async function readTeacherDashboard(sessionOverride = null) {
   if(assignmentActivity&&(!institutional||!assignmentActivity.active)){assignmentActivity.dispose();assignmentActivity=null;assignmentActivitySignature=null;}
   if(institutional&&!assignmentActivity){
     const activityActor=actorId;
-    assignmentActivity=mountAssignmentActivity({root:$("teacherAssignmentActivity"),client:supabase,actorId:activityActor,role:'teacher',
+    assignmentActivity=mountAssignmentActivity({root:$("teacherAssignmentActivity"),client:supabase,actorId:activityActor,role:'teacher',surface:activitySurface(navigationSelection().view),
+      onUnavailable:()=>publishReviewCount(null),
       isCurrent:()=>actorId===activityActor&&dashboard?.institutionalTeacher===true&&!$("dashboardPanel").classList.contains('hidden'),
       onUpdate:activity=>{
+        publishReviewCount(activity.counts?{total:activity.counts.course+activity.counts.custom,partial:activity.countsComplete===false}:null);
         const signature=JSON.stringify([activity.counts,activity.items.map(i=>i.eventId)]);
         const changed=assignmentActivitySignature!==null&&assignmentActivitySignature!==signature;
         assignmentActivitySignature=signature;
@@ -1707,6 +1720,8 @@ $("teacherDashboardRetry").addEventListener("click",()=>loadDashboard());
 $("teacherReadErrorRetry").addEventListener("click",()=>loadDashboard());
 $("classesLoadMore").addEventListener("click",()=>loadDirectory(false,{more:true}));
 $("archiveLoadMore").addEventListener("click",()=>loadDirectory(true,{more:true,search:$("archiveServerQuery").value.trim()}));
+// Review has one refresh button; it also rereads the teacher's own waiting work.
+$("teacherReviewRoot")?.addEventListener("click",event=>{if(event.target.closest?.("[data-today-refresh]"))void assignmentActivity?.refresh();});
 $("classesRetry").addEventListener("click",()=>loadDirectory(false));
 $("archiveRetry").addEventListener("click",()=>loadDirectory(true,{search:$("archiveServerQuery").value.trim()}));
 $("archiveServerQuery").addEventListener("input",()=>{

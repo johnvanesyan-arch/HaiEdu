@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- teacher-screen-clarity-20261223 -->
+**23 December 2026 UTC — [Teacher screen clarity prepared; not live](teacher-screen-clarity-20261223.md).** The full review card stays on Home; other teacher screens show a number beside Review. Review keeps one line for the teacher's own waiting tasks, and Classes joins the phone menu. Merge and release await John's approval. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- page-role-audit-20261223 -->
 **23 December 2026 UTC — [Page and role audit complete; changes not approved](page-role-audit-20261223.md).** The read-only audit covers all 30 pages and five roles. Main clutter: a review card on every teacher screen and a five-screen school admin Home. Missing links: no page creates a content team account or shows recorded failures. Content team page verdicts are provisional and role handoffs were traced in code, not performed live. Six ranked changes await John's decision. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

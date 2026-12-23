@@ -183,7 +183,8 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
     }
     for(const s of fixture.schools){
       await signin(account(s,'teacher'));await openTeacherNavigation(page,'review');
-      await expect(page.locator('[data-activity-counts]')).toContainText('դասընթացի գրավորներ՝ 1 · ձեր կազմած աշխատանքներ՝ 1');
+      await expect(page.getByTestId('teacher-nav-review-count').filter({visible:true})).toHaveText('2');
+      await expect(page.locator('[data-activity-details] summary')).toHaveText('Ձեր կազմած աշխատանքներ՝ 1 սպասում է ստուգման');
       await page.locator('[data-activity-details] summary').click();
       await page.getByRole('link',{name:records.get(s.label).title,exact:true}).click();
       await expect(page.locator('[data-tr-feedback]')).toBeVisible();

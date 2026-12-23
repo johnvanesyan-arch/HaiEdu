@@ -59,7 +59,7 @@ async function moreOpen(page) {
 test('teacher navigation preserves working destinations, one pilot disclosure, and readable compact/enlarged layouts',async t=>{
   const {page,errors,remote}=await fixture(t);
   const destinations={home:'./teacher.html?view=home',classes:'./teacher.html?view=classes',review:'./teacher.html?view=review&queue=course',assignments:'./teacher.html?view=assignments&tab=drafts',library:'./teacher.html?view=library',guide:'./teacher-workflows.html',profile:'./teacher.html?view=profile',archive:'./teacher.html?view=archive'};
-  const desktopOrder=Object.keys(destinations),compactPrimary=['home','assignments','review'];
+  const desktopOrder=Object.keys(destinations),compactPrimary=['home','classes','review','assignments'];
   for(const [key,href] of Object.entries(destinations)){
     await expect(nav(page,key)).toHaveCount(1);
     await expect(nav(page,key)).toHaveAttribute('href',href);
@@ -98,22 +98,22 @@ test('teacher More opens by keyboard, returns focus on Escape, and follows succe
   const more=nav(page,'more'),panel=page.locator('#teacherMorePanel');
   await more.focus();await page.keyboard.press('Enter');
   await expect(more).toHaveAttribute('aria-expanded','true');
-  await page.keyboard.press('Tab');await expect(nav(page,'classes')).toBeFocused();
+  await page.keyboard.press('Tab');await expect(nav(page,'library')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(more).toBeFocused();await expect(panel).toBeHidden();
   await page.keyboard.press('Space');await expect(panel).toBeVisible();
   // The application may cancel navigation for unsaved work. A click alone must
   // not hide the destination or move focus away from its pending confirmation.
-  await nav(page,'classes').evaluate(el=>el.addEventListener('click',event=>event.preventDefault(),{once:true}));
-  await nav(page,'classes').click();await expect(panel).toBeVisible();
+  await nav(page,'library').evaluate(el=>el.addEventListener('click',event=>event.preventDefault(),{once:true}));
+  await nav(page,'library').click();await expect(panel).toBeVisible();
   await page.evaluate(()=>window.dispatchEvent(new CustomEvent('haiedu:teacher-view')));
   await expect(panel).toBeVisible();
   await page.evaluate(()=>{
-    history.pushState({},'', '?view=classes');
+    history.pushState({},'', '?view=library');
     window.dispatchEvent(new CustomEvent('haiedu:teacher-view'));
   });
   await expect(panel).toBeHidden();await expect(more).toBeFocused();
-  await expect(nav(page,'classes')).toHaveAttribute('aria-current','page');
+  await expect(nav(page,'library')).toHaveAttribute('aria-current','page');
   await expect(more).toHaveClass(/hm-teacher-more-current/);
   await more.click();await expect(panel).toBeVisible();
   await page.locator('#teacherPageTitle').click();await expect(panel).toBeHidden();

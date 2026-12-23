@@ -19,3 +19,9 @@
  #multiSubjectHome.student-home-grid:has(> .assignment-activity:not([hidden])) > .student-selection { grid-row: 3; }
  #multiSubjectHome.student-home-grid:has(> .assignment-activity:not([hidden])) > :is(#mySubjects, #studentFeedback) { grid-row: 4; }
 }
+/* Review already shows its own course queue, count and refresh. Only the
+   teacher's own tasks are added there; a failed read keeps its retry button. */
+.assignment-activity[data-activity-surface="review"] :is(h2, [data-activity-counts], [data-activity-time], .assignment-activity-queues) { display: none; }
+.assignment-activity[data-activity-surface="review"]:not([data-activity-failed]) .assignment-activity-heading { display: none; }
+#teacherAssignmentActivity[data-activity-surface="review"] .assignment-activity-card { padding-block: .5rem; }
+.assignment-activity[data-activity-surface="review"] [data-activity-status]:empty { display: none; }
