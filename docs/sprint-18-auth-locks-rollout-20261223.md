@@ -1,14 +1,22 @@
 # Sign-in lock fix: production rollout runbook, 23 December 2026 UTC
 
-**Prepared, not installed.** Production still runs the original Sprint 18 locks. Installation needs John's explicit approval. Background: [Sprint 18 sign-in locking fix](sprint-18-auth-locks-20261213.md).
+**Installed in production on 23 December 2026, 14:18 UTC, with John's approval. A real sign-in after installation is not yet verified.** Background: [Sprint 18 sign-in locking fix](sprint-18-auth-locks-20261213.md).
 
-## What will be installed
+## What was installed
 
 One database change, [forward.sql](../supabase/releases/sprint-18-auth-locks/forward.sql), merged in [PR #591](https://github.com/johnvanesyan-arch/HaiEdu/pull/591). SHA-256 `834e7257497b6c9bd97b0bb9d0af6e6fe830fd6b35a834919f6e6f426ab6c956`. It replaces three private functions and adds one private function and one empty private table. It changes no learner data, curriculum content, Auth table, permission, Edge Function or browser file.
 
 It applies to every school, subject and role. It does not address the unexplained timeouts of [13 December](auth-timeouts-20261213.md).
 
-## Evidence, 23 December
+## Installation record
+
+Preconditions were repeated at 14:14 UTC and matched. No release workflow was running or queued and the 14:15 scheduled jobs had passed. The installer ran once and Supabase recorded migration `20261223141813`, moving the ledger from 221 to 222 entries.
+
+Readback at 14:18:25 UTC matched the expected result: 4 of 4 function hashes, the empty fence table with row-level security, 7 Auth triggers, 309 application guards, no runtime role access to the new objects and no advisory locks left behind.
+
+Still open: a normal sign-in after installation, and several people signing in at the same moment.
+
+## Evidence before installation, 23 December
 
 | Check | Result |
 | --- | --- |
