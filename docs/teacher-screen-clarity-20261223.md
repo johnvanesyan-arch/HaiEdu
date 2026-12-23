@@ -30,15 +30,24 @@ Shared code: `web/assignment-activity.mjs` also serves the student pages, whose 
 5. **Menu:** five daily links. Archive is the second half of an Active/Archive switch in Classes. Guide and Profile join the account area, or “More” on phones. Old `?view=archive` links still work.
 6. **Classes:** one introduction, and space between the refresh button and the first class.
 
+## Two further fixes before release
+
+John approved both on 23 December.
+
+- **Assignments** no longer opens on two empty selectors. It opens the last class and unit used, or the only class. With several classes and no history the teacher still chooses. If the remembered unit is gone, the page says so and one retry opens the class. The class and unit stay visible above the work, including on Assign. The memory holds four record identifiers for one account in one browser tab, and is cleared at sign-out; the server still checks every opened class. Opening Assignments this way makes the same class read that choosing by hand made.
+- **Review** shows waiting course writing first, then the teacher's own tasks, then the filter. An empty course queue moves below them. A failed queue read stays at the top.
+
+Limit: drafts are read one class and unit at a time, so there is still no single list across classes. A new browser tab starts without history.
+
 Trade-off: changing class or unit on Review now takes one extra tap.
 
 ## Verification
 
-- `tests/browser/teacher-screen-clarity.browser.test.mjs` has seven regressions, all of which fail on the live source.
+- `tests/browser/teacher-screen-clarity.browser.test.mjs` has ten regressions. Each fails on the source before its change.
 - Existing tests that pressed moved controls now follow the same visible steps as a teacher.
-- All 90 browser test files pass, counting reruns after test updates. The previous commit's CI browser job failed one test that expected the old card on Review; that test is corrected.
+- After the six changes, all 90 browser test files passed, counting reruns after test updates. The previous commit's CI browser job failed one test that expected the old card on Review; that test is corrected.
 - The recorded menu snapshot changed only by the approved Archive removal and the new order.
-- Standard suite rerun on the final source: 2,303 tests passed and one failed because it pinned the old count of labelled page texts (1,233, now 1,227). That count was updated and its file then passed.
+- After the two further fixes: the standard suite passed (2,304 tests) and the 52 browser files that touch these screens passed (778 tests). The other 38 browser files passed before those fixes and were not rerun locally; CI runs them all.
 - They cover 320, 384, 390, 430, 768 and 1280 px and enlarged text, with synthetic data. No live account was used.
 - Defects found in screenshots and fixed: the page path repeated the number, the Drafts/Sent switch stacked on computers, and the Archive refresh button touched the list.
 

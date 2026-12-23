@@ -1,44 +1,44 @@
 /* School teacher Review / Assign / My tasks / Sent. Keep these rules inside
    the new workspace roots; the released class roster and student panel have
    their own layout and evidence styles. */
-:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) {
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot, #teacherReviewLead) {
   min-inline-size: 0;
   max-inline-size: 100%;
   color: var(--forest-ink);
   overflow-wrap: anywhere;
 }
 
-:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) :is(section, article, fieldset, .wa-heading, .wa-actions, .row, [data-assignment-workspace]) {
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot, #teacherReviewLead) :is(section, article, fieldset, .wa-heading, .wa-actions, .row, [data-assignment-workspace]) {
   min-inline-size: 0;
   max-inline-size: 100%;
   box-sizing: border-box;
 }
 
-:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) :is(button, select, input:not([type="checkbox"]):not([type="radio"]), textarea) {
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot, #teacherReviewLead) :is(button, select, input:not([type="checkbox"]):not([type="radio"]), textarea) {
   min-inline-size: 0;
   max-inline-size: 100%;
   box-sizing: border-box;
   font: inherit;
 }
 
-:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) :is(button, select, input:not([type="checkbox"]):not([type="radio"])) {
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot, #teacherReviewLead) :is(button, select, input:not([type="checkbox"]):not([type="radio"])) {
   min-block-size: 44px;
 }
 
-:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) button {
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot, #teacherReviewLead) button {
   white-space: normal;
   overflow-wrap: anywhere;
   font-weight: 700;
   line-height: 1.5;
 }
 
-:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) :focus-visible {
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot, #teacherReviewLead) :focus-visible {
   outline: 3px solid var(--forest-focus);
   outline-offset: 3px;
 }
 
 /* Native hidden state takes precedence over grid/flex presentation. */
-:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) [hidden] {
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot, #teacherReviewLead) [hidden] {
   display: none !important;
 }
 
@@ -107,31 +107,31 @@
 /* Existing assignment controllers keep their actions and data. Explicit
    shrinkable tracks prevent a long Armenian title or action from expanding
    the catalogue or draft cards at enlarged text sizes. */
-:is(.teacher-assignment-area, .teacher-sent-work, #teacherReviewRoot) .wa-panel {
+:is(.teacher-assignment-area, .teacher-sent-work, #teacherReviewRoot, #teacherReviewLead) .wa-panel {
   inline-size: 100%;
   max-inline-size: 58rem;
 }
 
-:is(.teacher-assignment-area, .teacher-sent-work, #teacherReviewRoot) :is(.wa-tasks, .written-list) {
+:is(.teacher-assignment-area, .teacher-sent-work, #teacherReviewRoot, #teacherReviewLead) :is(.wa-tasks, .written-list) {
   grid-template-columns: minmax(0, 1fr);
 }
 
-:is(.teacher-assignment-area, .teacher-sent-work, #teacherReviewRoot) :is(.wa-tasks > article, .wa-history-item, .written-list > article) {
+:is(.teacher-assignment-area, .teacher-sent-work, #teacherReviewRoot, #teacherReviewLead) :is(.wa-tasks > article, .wa-history-item, .written-list > article) {
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
 
-:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) :is(.wa-heading, .wa-actions, .row) > * {
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot, #teacherReviewLead) :is(.wa-heading, .wa-actions, .row) > * {
   min-inline-size: 0;
   max-inline-size: 100%;
 }
 
-:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) :is(summary, .wa-audience label, .wa-roster label, .wa-history-filter) {
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot, #teacherReviewLead) :is(summary, .wa-audience label, .wa-roster label, .wa-history-filter) {
   min-block-size: 44px;
   box-sizing: border-box;
 }
 
-:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) summary {
+:is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot, #teacherReviewLead) summary {
   padding-block: .65rem;
   cursor: pointer;
 }
@@ -342,22 +342,22 @@ body[data-role-workspace="teacher"] .teacher-assignments-navigation > div button
   body[data-role-workspace="teacher"].hm-teacher-reflow-shell .teacher-shell > .teacher-topbar { padding-inline: 0; }
   body[data-role-workspace="teacher"] #teacherPageTitle,
   body[data-role-workspace="teacher"] .teacher-view-heading :is(h1,h2),
-  :is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot) :is(h2,h3,h4) {
+  :is(.teacher-assignment-area, .teacher-sent-work, .teacher-material-choice, #teacherReviewRoot, #teacherReviewLead) :is(h2,h3,h4) {
     font-size: 1em;
     line-height: 1.5;
   }
   .teacher-assignments-navigation { display: grid; grid-template-columns: minmax(0,1fr); inline-size: 100%; }
   .teacher-assignments-navigation > div { inline-size: 100%; }
   .teacher-assignments-navigation button { inline-size: 100%; }
-  :is(.teacher-assignment-area,.teacher-sent-work,.teacher-material-choice,#teacherReviewRoot) :is(.wa-heading,.wa-actions,.row) {
+  :is(.teacher-assignment-area,.teacher-sent-work,.teacher-material-choice,#teacherReviewRoot, #teacherReviewLead) :is(.wa-heading,.wa-actions,.row) {
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch;
   }
-  :is(.teacher-assignment-area,.teacher-sent-work,.teacher-material-choice,#teacherReviewRoot) :is(.wa-panel,.teacher-assignment-choice,.teacher-assignment-kind),
+  :is(.teacher-assignment-area,.teacher-sent-work,.teacher-material-choice,#teacherReviewRoot, #teacherReviewLead) :is(.wa-panel,.teacher-assignment-choice,.teacher-assignment-kind),
   .teacher-review-picker { padding-inline: .5rem; }
   /* Course-writing rubric panels retain their own wrapping within nested controls. */
-  :is(.teacher-assignment-area,.teacher-sent-work,.teacher-material-choice,#teacherReviewRoot) :is(button,summary,h2,h3,h4):not(.written-work *) { overflow-wrap: normal; }
+  :is(.teacher-assignment-area,.teacher-sent-work,.teacher-material-choice,#teacherReviewRoot, #teacherReviewLead) :is(button,summary,h2,h3,h4):not(.written-work *) { overflow-wrap: normal; }
 }
 
 /* The page title already names the place, and the phone menu marks it. */
@@ -377,3 +377,7 @@ body.hm-teacher-compact-shell .teacher-class-scope { flex: 1 1 100%; }
 #classesLoadMessage:empty, #archiveLoadMessage:empty { display: none; }
 #teacherClassesView .teacher-class-list,
 #teacherArchiveView .teacher-archive-browser { margin-block-start: 1rem; }
+
+/* Waiting course writing leads Review; it is empty on every other view. */
+#teacherReviewLead:is([hidden], :empty) { display: none; }
+#teacherReviewLead { margin-block: 0 1rem; }

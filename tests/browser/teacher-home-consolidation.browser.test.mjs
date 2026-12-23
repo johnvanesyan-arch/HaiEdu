@@ -48,7 +48,7 @@ test('institutional Home has one pending-work summary for the custom-only submis
  await p.evaluate(()=>document.documentElement.style.fontSize='100%');
  await expect(summary.locator('[data-activity-event="synthetic-custom-submission"]')).toHaveAttribute('href',/taskKind=custom.*taskSubmission=/);
  await course.click();
- await expect(p.locator('#teacherReviewRoot [data-today-summary]')).toContainText('0 դասընթացի գրավոր');
+ await expect(p.locator('[data-today-summary]')).toContainText('0 դասընթացի գրավոր');
  await expect(p.getByRole('heading',{name:'Ստուգում',exact:true})).toHaveCount(1);
  assert.equal(new URL(p.url()).searchParams.get('queue'),'course');
  assert.deepEqual(errors,[]);

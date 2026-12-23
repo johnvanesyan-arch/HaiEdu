@@ -2,12 +2,12 @@ import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml as esc} from './learning-navigation.mjs';
 import {mountWrittenWork} from './written-work.mjs';
 import {mountTeacherToday} from './teacher-today.mjs';
-import {rememberTeacherClass} from './teacher-home-request.mjs';
+import {rememberTeacherClass,recentTeacherClasses,lastTeacherContext,rememberTeacherContext,forgetTeacherContext} from './teacher-home-request.mjs';
 const states=new Set(['submitted','changes_requested','reviewed','all']);
 
 // Discovery only. The existing class and writing services authorize every exact
 // assignment/release/unit; a menu choice never confers permission.
-export function mountTeacherReview({root,supabase,actorId,initialDirectory=null,initialClass=null,initialWorkspace=null,readDashboard=body=>invokeRateAware(supabase,"get-teacher-dashboard",{body}),isCurrent=()=>true,onRoute=()=>{},assignmentMode=false,workspaceMode=null,institutionalTeacher=true,onNavigate=()=>{}}){
+export function mountTeacherReview({root,lead=null,supabase,actorId,initialDirectory=null,initialClass=null,initialWorkspace=null,readDashboard=body=>invokeRateAware(supabase,"get-teacher-dashboard",{body}),isCurrent=()=>true,onRoute=()=>{},assignmentMode=false,workspaceMode=null,institutionalTeacher=true,onNavigate=()=>{}}){
  let alive=true,ticket=0,directoryTicket=0,writing=()=>{},rows=[],directory=null,chosen=null,context=null;
  const q=new URLSearchParams(location.search);
  const mode=workspaceMode||(assignmentMode?'legacy-assign':'review'),assignmentTabs=['tasks','sent','assign'].includes(mode),assigning=['assign','tasks','legacy-assign'].includes(mode),scopedOnly=mode!=='review';
@@ -60,6 +60,18 @@ export function mountTeacherReview({root,supabase,actorId,initialDirectory=null,
   $('[data-review-more]').classList.toggle('hidden',!directory?.hasMore);filterState();
  }
  let retry=()=>{};
+ // Assignments starts where the teacher left off, or on their only class. With
+ // several classes and no history the teacher still chooses.
+ function startingClass(){
+  if(!assignmentTabs||archive||q.get('class'))return null;
+  for(const id of recentTeacherClasses(actorId)){
+   const matches=rows.filter(c=>c.id===id);if(!matches.length)continue;
+   const last=lastTeacherContext(actorId),klass=last?.classId===id?matches.find(c=>c.assignmentId===last.assignmentId):null;
+   if(klass)return {klass,selection:{assignmentId:last.assignmentId,curriculumReleaseId:last.curriculumReleaseId,unitId:last.unitId}};
+   return matches.length===1?{klass:matches[0],selection:null}:null;
+  }
+  return rows.length===1&&!directory?.hasMore?{klass:rows[0],selection:null}:null;
+ }
  async function loadDirectory({more=false,initial=false}={}){
   const request=++directoryTicket,offset=more?directory?.nextOffset??0:0;
   $('[data-review-more]').disabled=true;$('[data-review-retry]').classList.add('hidden');message('Դասարանները բեռնվում են…');
@@ -71,6 +83,9 @@ export function mountTeacherReview({root,supabase,actorId,initialDirectory=null,
    rows=more?[...new Map([...rows,...data.classes].map(c=>[JSON.stringify([c.id,c.assignmentId]),c])).values()]:data.classes;directory={...data.directory,nextOffset:offset+data.classes.length};options();message(rows.length?'':'Այս ցանկում հասանելի դասարան չկա։');
    if(initial&&q.get('class'))await loadClass({id:q.get('class'),assignmentId:q.get('assignment')},q.get('release')&&q.get('unit')?{assignmentId:q.get('assignment'),curriculumReleaseId:q.get('release'),unitId:q.get('unit')}:null,true);
    else if(initial&&workspaceMode==='review'&&q.get('queue')==='course'&&!archive){const queued=rows.find(c=>c.assignmentId===q.get('queueAssignment'));if(queued)await loadClass(queued,null,true,true);else if(!q.get('queueAssignment'))openAllUnits(true);else{openAllUnits(true);const option=document.createElement('option');option.value='linked';option.textContent='Հղումով ընտրված դասարան';option.disabled=true;option.selected=true;$('[data-review-class]').append(option);}}
+   else if(initial){const start=startingClass();if(start){await loadClass(start.klass,start.selection,true);
+    // A remembered unit may have left the course; the retry then opens the class itself.
+    if(active()&&!context&&start.selection&&chosen?.id===start.klass.id){forgetTeacherContext(actorId);retry=()=>loadClass(start.klass,null,true);}}}
    if(request===directoryTicket)askForChoice();
   }catch(rateError){if(active()&&request===directoryTicket){message((rateLimitMessage(rateError) ?? ('Դասարանների ցանկը չբեռնվեց։ Փորձեք կրկին։')));$('[data-review-retry]').classList.remove('hidden');}}
   finally{if(active()&&request===directoryTicket)$('[data-review-more]').disabled=false;}
@@ -113,7 +128,7 @@ export function mountTeacherReview({root,supabase,actorId,initialDirectory=null,
   if(scopedOnly||archive||!institutionalTeacher)return;
   ticket++;clearWork();allUnits=true;taskKind='course';state='submitted';
   if(!initial)route();
-  const request=ticket;writing=mountTeacherToday({root:$('[data-review-writing]'),supabase,actorId,institutionalTeacher,embedded:true,initialResponse:initial?initialWorkspace:null,isCurrent:()=>active()&&request===ticket,onRoute:()=>{onRoute();}});initialWorkspace=null;
+  const request=ticket;writing=mountTeacherToday({root:$('[data-review-writing]'),lead,supabase,actorId,institutionalTeacher,embedded:true,initialResponse:initial?initialWorkspace:null,isCurrent:()=>active()&&request===ticket,onRoute:()=>{onRoute();}});initialWorkspace=null;
   message('');filterState();
  }
  async function loadClass(klass,selection=null,initial=false,wantAll=false){
@@ -133,7 +148,7 @@ export function mountTeacherReview({root,supabase,actorId,initialDirectory=null,
    unit.innerHTML=(workspaceMode==='review'&&!archive?'<option value="all">Բոլոր գործող բաժինները · սպասող գրավորներ</option>':'')+(detail.unitOptions??[]).map((u,i)=>`<option value="${i}">${esc(`${u.unitSequence}. ${u.unitTitleHy} · Թողարկում ${u.releaseNumber}`)}</option>`).join('');
    const index=detail.unitOptions.findIndex(u=>u.unitId===detail.selectedUnit.unitId&&u.curriculumReleaseId===detail.selectedUnit.curriculumReleaseId);
    if(index<0)throw Error('unit_unavailable');unit.value=String(index);unit.disabled=detail.unitOptions.length<2&&!(workspaceMode==='review'&&!archive);
-   rememberTeacherClass(actorId,detail.id);message(detail.isActive?'':'Արխիվացված համատեքստում աշխատանքները հասանելի են միայն դիտման համար։');if(wantAll||initial&&q.get('queue')==='course'){unit.value='all';openAllUnits(initial);}else{void openQueue(detail,detail.selectedUnit);route(true);}
+   rememberTeacherClass(actorId,detail.id);if(detail.isActive)rememberTeacherContext(actorId,{classId:detail.id,assignmentId:detail.assignmentId,curriculumReleaseId:detail.selectedUnit.curriculumReleaseId,unitId:detail.selectedUnit.unitId});message(detail.isActive?'':'Արխիվացված համատեքստում աշխատանքները հասանելի են միայն դիտման համար։');if(wantAll||initial&&q.get('queue')==='course'){unit.value='all';openAllUnits(initial);}else{void openQueue(detail,detail.selectedUnit);route(true);}
   }catch(rateError){if(active()&&request===ticket){clearWork();unit.innerHTML='<option value="">Բաժինները հասանելի չեն</option>';message((rateLimitMessage(rateError) ?? ('Դասարանը կամ ընտրված բաժինը չբեռնվեց։ Փորձեք կրկին կամ ընտրեք այլ դասարան։')));$('[data-review-retry]').classList.remove('hidden');askForChoice();}}
  }
  const change=e=>{

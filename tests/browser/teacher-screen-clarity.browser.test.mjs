@@ -55,7 +55,7 @@ test('Review keeps teacher-made submissions reachable without a second count or 
  const {page:p,errors}=await todayFixture(browser,t,{count:2});
  const state=await activity(p,{course:2,custom:1});const card=p.getByTestId('assignment-activity');
  await p.setViewportSize({width:390,height:844});await nav(p,'review').click();
- await expect(p.locator('#teacherReviewRoot [data-today-summary]')).toContainText('2 դասընթացի գրավոր');
+ await expect(p.locator('#teacherReviewLead [data-today-summary]')).toContainText('2 դասընթացի գրավոր');
  await expect(p.locator('[data-activity-refresh]')).toBeHidden();await expect(p.locator('[data-activity-counts]')).toBeHidden();
  await expect(p.locator('[data-today-refresh]').filter({visible:true})).toHaveCount(1);
  const summary=card.locator('summary');await expect(summary).toHaveText('Ձեր կազմած աշխատանքներ՝ 1 սպասում է ստուգման');
@@ -155,4 +155,74 @@ test('phone pages name themselves once, switches sit side by side, and Archive l
  const again=await p.locator('#archiveRetry').boundingBox(),archived=await p.locator('#archivedClassList').boundingBox();
  assert.ok(archived.y-(again.y+again.height)>=8,'the archive refresh button does not touch the list');
  assert.deepEqual(errors,[]);
+});
+
+// Two units per class and a draft list, so the restored unit is observable.
+async function assignmentReads(p,{classes=null}={}){
+ const install=({classes})=>{
+  const client=window.__haieduSupabaseClient,original=client.functions.invoke,log=window.__assignmentReads={classReads:[],drafts:[],missing:null};
+  const units=[1,2].map(n=>({curriculumReleaseId:'71000000-0000-4000-8000-000000000501',unitId:`71000000-0000-4000-8000-00000000051${n}`,unitSequence:n,unitTitleHy:'Բաժին '+n,releaseNumber:1}));
+  client.functions.invoke=async(fn,{body})=>{
+   if(fn==='manage-teacher-task-drafts'){log.drafts.push(body.context);return{data:{version:'teacher-task-drafts-v1',drafts:[],readOnly:false,hasMore:false,nextOffset:50}};}
+   if(fn!=='get-teacher-dashboard')return original(fn,{body});
+   if(body.readMode==='class'){
+    log.classReads.push(body);
+    if(body.selection&&body.selection.unitId===log.missing)return{data:{error:'class_unavailable'},error:{}};
+    const r=await original(fn,{body:{...body,selection:undefined}});
+    r.data.classes=r.data.classes.map(c=>({...c,unitOptions:units,selectedUnit:units.find(u=>u.unitId===body.selection?.unitId)??units[0]}));return r;
+   }
+   const r=await original(fn,{body});if(classes&&Array.isArray(r.data?.classes))r.data.classes=r.data.classes.slice(0,classes);return r;
+  };
+ };
+ await p.addInitScript(install,{classes});await p.reload();await expect(p.locator('#dashboardPanel')).toBeVisible();
+}
+const picked=p=>p.locator('#teacherAssignmentsRoot [data-review-class] option:checked');
+const unit=p=>p.locator('#teacherAssignmentsRoot [data-review-unit]');
+
+test('Assignments reopens the last class and unit, and still asks when there is no history',async t=>{
+ const {page:p,errors}=await todayFixture(browser,t,{count:0,schoolClasses:3});await assignmentReads(p);
+ // Several classes and no history: the teacher still chooses, and nothing is read for them.
+ await nav(p,'assignments').click();await expect(p.locator('#teacherAssignmentsRoot [data-review-class]')).toBeEnabled();
+ await expect(picked(p)).toHaveText('Ընտրեք դասարանը');assert.equal(await p.evaluate(()=>window.__assignmentReads.classReads.length),0);
+ await p.locator('#teacherAssignmentsRoot [data-review-class]').selectOption({index:2});await unit(p).selectOption('1');
+ await expect.poll(()=>p.evaluate(()=>window.__assignmentReads.drafts.at(-1)?.unitId)).toMatch(/512$/);const name=await picked(p).textContent();
+ // Leaving through the menu drops the address, not the place.
+ await nav(p,'home').click();await nav(p,'assignments').click();
+ await expect(picked(p)).toHaveText(name);await expect(unit(p)).toHaveValue('1');await expect(p).toHaveURL(/class=.*unit=/);
+ // Back returns to Home instead of being trapped by the restored choice.
+ await p.goBack();await expect(p).toHaveURL(/view=home/);
+ // A unit that is no longer offered is stated, and one retry opens the class itself.
+ await p.evaluate(()=>{window.__assignmentReads.missing='71000000-0000-4000-8000-000000000512';});await nav(p,'assignments').click();
+ const retry=p.locator('#teacherAssignmentsRoot [data-review-retry]');await expect(retry).toBeVisible();await retry.click();
+ await expect(picked(p)).toHaveText(name);await expect(unit(p)).toHaveValue('0');await expect(retry).toBeHidden();
+ // The starting point belongs to this account only.
+ await p.evaluate(()=>window.__today.switchActor(null));
+ await expect.poll(()=>p.evaluate(()=>Object.keys(sessionStorage).filter(k=>k.startsWith('haiedu:teacher-last-unit:')).length)).toBe(0);
+ assert.deepEqual(errors,[]);
+});
+
+test('a teacher with one class goes straight to its drafts',async t=>{
+ const {page:p,errors}=await todayFixture(browser,t,{count:0});await assignmentReads(p,{classes:1});
+ await nav(p,'assignments').click();await expect(picked(p)).not.toHaveText('Ընտրեք դասարանը');
+ await expect.poll(()=>p.evaluate(()=>window.__assignmentReads.drafts.length)).toBe(1);
+ assert.deepEqual(errors,[]);
+});
+
+test('Review orders course writing, own tasks, then the filter; own tasks lead an empty queue',async t=>{
+ for(const count of [2,0]){
+  const {page:p,errors}=await todayFixture(browser,t,{count});await activity(p,{course:count,custom:1});await p.setViewportSize({width:390,height:844});
+  await nav(p,'review').click();await expect(p.locator('[data-today-summary]')).toContainText(count+' դասընթացի գրավոր');
+  const box=p.locator('.today-overview:visible'),own=p.getByTestId('assignment-activity'),filter=p.getByTestId('teacher-review-filter');await expect(own).toBeVisible();
+  const order=[box,own,filter],tops=[];for(const e of order)tops.push((await e.boundingBox()).y);
+  if(count)assert.ok(tops[0]<tops[1]&&tops[1]<tops[2],JSON.stringify(tops));else assert.ok(tops[1]<tops[2]&&tops[2]<tops[0],JSON.stringify(tops));
+  await expect(p.locator('.today-overview:visible')).toHaveCount(1);
+  if(count){
+   // The moved box still refreshes, opens work, and leaves with its page.
+   await p.locator('#teacherReviewLead [data-today-refresh]').click();await expect(p.locator('#teacherReviewLead [data-today-refresh]')).toBeEnabled();
+   await p.locator('#teacherReviewLead [data-today-continue] button').click();await expect(p.locator('[data-writing-feedback]')).toBeVisible();
+   await nav(p,'classes').click();await expect(p.locator('#teacherReviewLead')).toBeHidden();
+   await nav(p,'review').click();await filter.locator('summary').click();await p.locator('[data-review-class]').selectOption({index:1});await p.locator('[data-review-unit]').selectOption('0');await expect(p.locator('#teacherReviewLead')).toBeEmpty();
+  }
+  assert.deepEqual(errors,[]);
+ }
 });

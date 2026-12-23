@@ -208,6 +208,7 @@ function renderTeacherView(view = navigationSelection().view,initialClass=null) 
   const selected = TEACHER_VIEWS.has(view) ? view : "home";
   if(document.body?.dataset)document.body.dataset.teacherView=selected;
   assignmentActivity?.setSurface(activitySurface(selected));
+  if($("teacherReviewLead"))$("teacherReviewLead").hidden=selected!=="review";
   document.querySelectorAll("#dashboardPanel [data-teacher-view]").forEach((section) => {
     section.classList.toggle("hidden", section.dataset.teacherView !== selected);
   });
@@ -231,7 +232,7 @@ function renderTeacherView(view = navigationSelection().view,initialClass=null) 
    const version=dashboardLoadVersion,page=directoryPages[directoryKey(navigationSelection().source==="archive")];
    const roots={"assign-writing":"teacherAssignWritingRoot",assign:"teacherAssignRoot",tasks:"teacherTasksRoot",sent:"teacherSentRoot",assignments:"teacherAssignmentsRoot",review:"teacherReviewRoot"};
    if(selected==='review'){disposeReview();disposeReview=()=>{};}else{disposeAssignments();disposeAssignments=()=>{};}
-   const controller=mountTeacherReview({root:$(roots[selected]),supabase,actorId,readDashboard:dashboardRead,initialClass,initialWorkspace:todayBoot,
+   const controller=mountTeacherReview({root:$(roots[selected]),lead:selected==='review'?$("teacherReviewLead"):null,supabase,actorId,readDashboard:dashboardRead,initialClass,initialWorkspace:todayBoot,
     assignmentMode:selected==='assign-writing',workspaceMode:selected==='assign-writing'?null:selected==='assignments'?({sent:'sent',assign:'assign'}[new URLSearchParams(location.search).get('tab')]??'tasks'):selected,institutionalTeacher:dashboard.institutionalTeacher===true,
     initialDirectory:page?{classes:page.items,directory:page}:null,isCurrent:()=>Boolean(dashboard)&&version===dashboardLoadVersion,
     onNavigate:url=>navigateTeacherView(url.searchParams.get('view'),true,url),onRoute:()=>{lastTeacherUrl=window.location.pathname+window.location.search;}});
@@ -1721,7 +1722,7 @@ $("teacherReadErrorRetry").addEventListener("click",()=>loadDashboard());
 $("classesLoadMore").addEventListener("click",()=>loadDirectory(false,{more:true}));
 $("archiveLoadMore").addEventListener("click",()=>loadDirectory(true,{more:true,search:$("archiveServerQuery").value.trim()}));
 // Review has one refresh button; it also rereads the teacher's own waiting work.
-$("teacherReviewRoot")?.addEventListener("click",event=>{if(event.target.closest?.("[data-today-refresh]"))void assignmentActivity?.refresh();});
+for(const id of ["teacherReviewLead","teacherReviewRoot"])$(id)?.addEventListener("click",event=>{if(event.target.closest?.("[data-today-refresh]"))void assignmentActivity?.refresh();});
 $("classesRetry").addEventListener("click",()=>loadDirectory(false));
 $("archiveRetry").addEventListener("click",()=>loadDirectory(true,{search:$("archiveServerQuery").value.trim()}));
 $("archiveServerQuery").addEventListener("input",()=>{
