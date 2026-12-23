@@ -82,7 +82,8 @@ function syncHelpVisibility() {
 
 function showHelp(data) {
   setText(helpTitle, data.titleHy ?? uiText("learn.workspace.remediation.showHelp.534",undefined,learnerWorkspaceTextHy));
-  setText(helpStrategy, data.strategyHy ?? "");
+  // Some guides repeat the strategy as the first hint; show the sentence once.
+  setText(helpStrategy, data.strategyHy?.trim() === data.contentHy?.trim() ? "" : data.strategyHy ?? "");
   setText(helpContent, data.contentHy ?? "");
   setText(helpNote, data.noteHy ?? "");
   helpPanel.classList.remove("hidden");

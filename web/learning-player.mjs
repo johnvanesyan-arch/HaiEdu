@@ -112,7 +112,7 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
       item.answerAccepted=true;
       const helpButton=root.querySelector('[data-help]');
       if(helpButton){
-        const afterMistake=data.grading?.correct===false&&data.session?.status==='active';
+        const afterMistake=data.grading?.correct===false&&data.session?.status==='active'&&!item.helpMissing;
         helpButton.hidden=!afterMistake;
         helpButton.disabled=!afterMistake||(!item.refreshHint&&item.hintLevel>=3);
         root.querySelector('[data-help-content]').hidden=true;
@@ -135,7 +135,7 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
   }
   function displayHelp({titleHy,strategyHy,contentHy,noteHy}) {
     const panel=root.querySelector('[data-help-content]');
-    panel.innerHTML=`<h3 id="governedHelpTitle">${esc(titleHy||uiText('learning.player.displayHelp.literal.1', undefined, learningTextHy))}</h3>${[strategyHy,contentHy,noteHy].filter(Boolean).map(text=>`<p>${esc(text)}</p>`).join('')}`;
+    panel.innerHTML=`<h3 id="governedHelpTitle">${esc(titleHy||uiText('learning.player.displayHelp.literal.1', undefined, learningTextHy))}</h3>${[...new Set([strategyHy,contentHy,noteHy].map(text=>text?.trim()).filter(Boolean))].map(text=>`<p>${esc(text)}</p>`).join('')}`;
     panel.hidden=false;
     focusHint(panel);
   }
@@ -188,6 +188,12 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
       button.textContent=item.hintLevel===1?uiText('learning.player.help.literal.1', undefined, learningTextHy):item.hintLevel===2?uiText('learning.player.help.literal.2', undefined, learningTextHy):item.hintLevel>=3?uiText('learning.player.help.literal.3', undefined, learningTextHy):uiText('learning.player.help.literal.4', undefined, learningTextHy);
     }catch(error){
       if(!(await sameActor()))return;
+      // No authored help exists for this question; retrying cannot succeed.
+      if(error?.code==='remediation_guide_missing'){
+        item.helpMissing=true;button.hidden=true;
+        displayHelp({titleHy:uiText('learning.player.help.titleHy.literal.5', undefined, learningTextHy),contentHy:uiText('learning.player.help.contentHy.literal.4', undefined, learningTextHy)});
+        return;
+      }
       const blankDraftRequired=error?.code==='pre_answer_help_requires_blank_draft';
       item.refreshHint ||= error?.code==='hint_state_conflict';
       displayHelp({
@@ -202,7 +208,7 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
         // Audio may become ready (or unavailable) while help has the controls
         // frozen. Preserve that later readiness instead of restoring stale UI.
         if(freshPreAnswer&&item.audioReady!==priorAudioReady)root.querySelector('button[type="submit"]').disabled=!item.audioReady||Boolean(item.answerAccepted);
-        button.disabled=!item.refreshHint&&item.hintLevel>=3;
+        button.disabled=Boolean(item.helpMissing)||(!item.refreshHint&&item.hintLevel>=3);
       }
       busy=false;
     }

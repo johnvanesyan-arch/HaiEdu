@@ -8995,6 +8995,12 @@
           "count": 1
         },
         {
+          "key": "learning.player.help.contentHy.literal.4",
+          "parameters": [],
+          "catalogue": "web/learning-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "learning.player.help.literal.1",
           "parameters": [],
           "catalogue": "web/learning-copy.hy.mjs",
@@ -9044,6 +9050,12 @@
         },
         {
           "key": "learning.player.help.titleHy.literal.4",
+          "parameters": [],
+          "catalogue": "web/learning-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learning.player.help.titleHy.literal.5",
           "parameters": [],
           "catalogue": "web/learning-copy.hy.mjs",
           "count": 1

@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- practice-help-fixes-20261223 -->
+**23 December 2026 UTC — [Practice help fixes prepared, not released](practice-help-fixes-20261223.md).** All 157 active practice questions in English 7 Units 1–3 have no published help. The practice page now shows repeated hint text once and states plainly when a question has no help. Draft Armenian help for the 58 English Unit 1 questions awaits John's approval; Units 2–3 and shorter hints for other subjects remain. No production change was made. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- teacher-action-locks-20261223 -->
 **23 December 2026 UTC — [Teacher action lock fix installed](sprint-18-teacher-action-locks-20261223.md).** John approved the installation. Migration `20261223174939` was applied at 17:49 UTC and the readback matched. Reviewing and sending a writing assignment were confirmed live; sending a teacher-made task and simultaneous live use were not. Teachers can create, send, review and cancel work while students and dashboards are active, and curriculum changes stay excluded. In a local lesson with nine students and two teachers, refused teacher actions fell from 60 to 0. Class, roster, account and platform-material administration keep the exclusive lock. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
