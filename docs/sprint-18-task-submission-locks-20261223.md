@@ -1,6 +1,6 @@
 # Student submission lock fix, 23 December 2026
 
-**Installed in production on 23 December 2026, 15:01 UTC, with John's approval. No student has opened, saved or submitted a task on the live site since then.**
+**Installed in production on 23 December 2026, 15:01 UTC, with John's approval. One live student submission succeeded afterwards.**
 
 ## Problem
 
@@ -28,7 +28,10 @@ This was reproduced locally. No refused save or submission has been confirmed in
 
 At 15:01:15 UTC all seven starting hashes and four guard hashes matched, no advisory lock or active client query was present, and no workflow was running or queued. The last site request was at 14:40:45 UTC. The installer ran once as migration `20261223150144`, moving the ledger from 223 to 224 entries.
 
-Readback at 15:02:34 UTC matched: 7 of 7 function hashes, 6 of 6 binding hashes, 7 Auth triggers, 309 application guards, no browser role access and no advisory locks left behind. No database errors were logged between 14:40 UTC and the readback. Live student use is not yet verified.
+Readback at 15:02:34 UTC matched: 7 of 7 function hashes, 6 of 6 binding hashes, 7 Auth triggers, 309 application guards, no browser role access and no advisory locks left behind. No database errors were logged between 14:40 UTC and the readback. 
+The owner then sent a new text task as a teacher at 17:01:45 UTC and submitted it as the student. Logs show the student's open, save and submit calls at 17:03:54, 17:04:01 and 17:04:01 UTC. All returned 200 in 354 to 415 ms and no database error was logged. The database holds one submission for that student, its content matches the saved work, and no advisory lock was left behind.
+
+These calls did not overlap a dashboard or another student, so the overlap this fix addresses is verified locally only.
 
 ## Local evidence
 
@@ -60,7 +63,7 @@ Read-only production checks on 23 December found that all seven starting hashes 
 
 ## Install steps used
 
-Step 6 is still pending.
+All steps are complete.
 
 1. Confirm that no other agent or workflow is releasing and the site is quiet.
 2. Check that the seven starting hashes still match.
