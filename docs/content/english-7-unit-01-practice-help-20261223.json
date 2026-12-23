@@ -3,9 +3,15 @@
  "date": "2026-12-23",
  "unit": "ENG7-U01",
  "pool": "ENG7-U01-PRACTICE-20261022",
- "status": "draft_pending_owner_approval",
+ "status": "owner_approved",
  "productionWritePerformed": false,
  "note": "Armenian help with English examples for the approved practice questions. Questions, answers and scoring are unchanged.",
+ "approval": {
+  "date": "2026-12-23",
+  "by": "owner",
+  "scope": "Wording of the 58 help entries. Installation needs separate approval. No separate teacher or language review."
+ },
+ "questionSetSha256": "dde9309921644de40f58909b2d3cd98d09f55b878fa2d598a613e78d11d01ca9",
  "guides": [
   {
    "itemCode": "ENG7-U01-P01",

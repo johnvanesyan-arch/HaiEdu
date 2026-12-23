@@ -14,20 +14,23 @@ John approved preparing these fixes after a review of the student journey. **Not
 ## Prepared in this change
 
 1. **Shared practice page (all subjects).** `web/learning-player.mjs` and the older `web/remediation.js` show a repeated sentence once. When a question has no help, `web/learning-player.mjs` says so, removes the button and offers no retry. Grading, hint levels and hint records are unchanged.
-2. **English 7 Unit 1 help.** `docs/content/english-7-unit-01-practice-help-20261223.json` holds a title, strategy, two hints and a similar example for each of the 58 active practice questions, in Armenian with English examples. It is a draft pending owner approval. Questions, answers and scoring are unchanged.
+2. **English 7 Unit 1 help.** `docs/content/english-7-unit-01-practice-help-20261223.json` holds a title, strategy, two hints and a similar example for each of the 58 active practice questions, in Armenian with English examples. John approved the wording on 23 December 2026. Questions, answers and scoring are unchanged.
+
+3. **Unit 1 install script, not run.** `supabase/releases/english-7-unit-01-help/forward.sql` adds and publishes the 58 entries in one step. It stops without writing if any question changed, left the practice set or already has help. `restore.sql` withdraws the entries and keeps their history. Both need separate approval to run.
 
 ## Not included
 
 - Help for English Units 2 and 3 (99 questions).
 - Shorter second hints for Algebra, Armenian and English 4–6.
 - Removing the “Adapted from the textbook” note: it is part of approved question text, so it needs new question versions and John's decision.
-- The production script that installs the Unit 1 help. It is written after the wording is approved, and needs separate approval.
 
 ## Verification
 
 - Browser regressions: 19 of 19 pass in `tests/browser/pre-answer-help-draft.browser.test.mjs`; four of the five new cases fail on the previous source, and the fifth guards that two different sentences both stay visible.
 - `tests/english-7-practice-help-packet.test.mjs`: complete coverage, the platform's authoring validator, length limits, mixed-script words, and typed answers not given away by the hints.
 - The listening help was checked against the recorded script for the three-speaker recording, and only against the script summary for Emmie, Gordon and Miriam. The recordings were not listened to.
+- `tests/practice-help-install.test.mjs`: exact text, history, repeat refusal, undo and changed-question refusal, in an isolated database with synthetic question text. The live question set matched the approved set in a read-only check.
+- Installing does not use the reviewed authoring screens. It is an owner-approved script, and the history records that no separate teacher or language review took place.
 - The Armenian wording has not been reviewed by a language specialist or teacher.
 
 Affected production QA: `mobile-browser-qa`, `teacher-feedback-acceptance`, `english-unit1`, `english-unit2`, `english-unit3` and `chapter-iii` to `chapter-vi` pilot read acceptance (they load the shared course page). No acceptance script matches the changed wording. Production QA not run (paused by owner).
