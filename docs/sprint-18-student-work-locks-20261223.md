@@ -1,6 +1,6 @@
 # Student work lock fix, 23 December 2026
 
-**Installed in production on 23 December 2026, 14:38 UTC, with John's approval. A student page load after installation is not yet verified.**
+**Installed in production on 23 December 2026, 14:38 UTC, with John's approval. One live student page load succeeded afterwards.**
 
 ## Problem
 
@@ -22,6 +22,8 @@ The dashboard holds the global transition lock in shared mode. The four reads re
 At 14:38:00 UTC all nine starting hashes and both sign-in fix hashes matched, no advisory lock was held, and no workflow was running or queued. The last site request was at 14:20:20 UTC. The installer ran once as migration `20261223143852`, moving the ledger from 222 to 223 entries.
 
 Readback at 14:39:20 UTC matched: 9 of 9 function hashes, 8 of 8 binding hashes, 7 Auth triggers, 309 application guards, no browser role access and no advisory locks left behind. No database errors were logged in that interval.
+
+The owner then reported that the student work list loads. Logs show one page load at 14:40:43 UTC. All four work reads returned 200 in 118 to 348 ms and no database error was logged. Request timestamps and durations indicate that the three inbox reads overlapped the 950 ms dashboard call, the condition that failed at 14:20. The activity read started after it. No new password sign-in appears in that interval, and simultaneous use by several students remains unverified.
 
 ## Local evidence
 
