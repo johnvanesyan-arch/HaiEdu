@@ -1,6 +1,6 @@
 # Teacher action lock fix, 23 December 2026
 
-**Prepared and tested locally. Not installed. Installation needs John's separate approval.**
+**Installed in production on 23 December 2026, 17:49 UTC, with John's approval. No teacher action has been checked on the live site since then.**
 
 ## Problem
 
@@ -23,6 +23,12 @@ Everyday teacher actions ask for the global transition lock in exclusive mode an
 - One teacher's own draft, source file and sending steps now wait for each other. Without this, opening a source PDF while its draft saves can deadlock; the regression fails with a deadlock when this line is removed.
 - Sixteen function bodies change: the public and private forms of eight services. Sixteen recorded binding hashes are updated.
 - No table definition, trigger, grant, Edge Function, web page, content or learner data changes. The behaviour is the same for every subject and grade.
+
+## Installation record
+
+At 17:48:41 UTC all sixteen starting hashes and five guard hashes matched and no advisory lock or active client query was present. The last site request was at 17:24:26 UTC. The only running workflow was this pull request's own CI, which does not use production. The installer ran once as migration `20261223174939`, moving the ledger from 224 to 225 entries.
+
+Readback at 17:49:59 UTC matched: 16 of 16 function hashes, 16 of 16 binding hashes, 7 Auth triggers, 309 application guards, no browser role access and no advisory locks left behind. No database errors were logged between 17:45 UTC and the readback. Live teacher use is not yet verified.
 
 ## Local evidence
 
@@ -56,7 +62,9 @@ Read-only production checks on 23 December found that all sixteen starting hashe
 - Some learning functions, including lesson audio and older answer and session-start functions, also keep the exclusive lock. They were not analysed for this fix.
 - Real PDF bytes, hosted latency and class-sized production load were not tested.
 
-## Install steps
+## Install steps used
+
+Step 6 is still pending.
 
 1. Confirm that no other agent or workflow is releasing and the site is quiet.
 2. Check that the sixteen starting hashes and five guard hashes still match.
