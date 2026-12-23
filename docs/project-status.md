@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- page-role-audit-20261223 -->
+**23 December 2026 UTC — [Page and role audit complete; changes not approved](page-role-audit-20261223.md).** The read-only audit covers all 30 pages and five roles. Main clutter: a review card on every teacher screen and a five-screen school admin Home. Missing links: no page creates a content team account or shows recorded failures. Content team page verdicts are provisional and role handoffs were traced in code, not performed live. Six ranked changes await John's decision. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- practice-help-fixes-20261223 -->
 **23 December 2026 UTC — [English Unit 1 help installed; practice page fix not released](practice-help-fixes-20261223.md).** All 157 active practice questions in English 7 Units 1–3 had no published help. With John's approval, help was installed for the 58 Unit 1 questions at 19:53 UTC, and the readback matched. Live student use is not yet confirmed. An unreleased practice page change shows repeated hint text once and states plainly when a question has no help. Units 2–3 and shorter hints for other subjects remain. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
