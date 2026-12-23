@@ -196,6 +196,9 @@ jobs:
       - name: Verify student task submissions during dashboards and curriculum changes
         timeout-minutes: 8
         run: python tests/task-submission-locks-integration.py
+      - name: Verify teacher actions during lessons and curriculum changes
+        timeout-minutes: 8
+        run: python tests/teacher-action-locks-integration.py
       - name: Install Chromium for owned local staging
         run: npx playwright install --with-deps chromium
       - name: Verify pinned gateway success and denial response integrity
