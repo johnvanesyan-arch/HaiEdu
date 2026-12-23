@@ -17728,7 +17728,7 @@
           "value": "<p>Այս աշխատանքն այլևս հասանելի չէ։ Նորից բացեք ձեր հասանելի դասարանի աշխատանքները։</p>",
           "kind": "StringLiteral",
           "context": "function:render",
-          "contextSha256": "7bf5a09deae58d01cac1b5b7cca4b4006aa197236f9a30d0df8ddd702050dce2",
+          "contextSha256": "202c9ad9eddf3f7cae17f122474ca71ffea9a0360dc8281d9c0114b3ca2d07a3",
           "parentSha256": "89b22f1f91867fc3e03697cbc7dd8b1ac184ff594691d67a2342523bfe7a271f",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -17755,7 +17755,7 @@
           "value": "<section class=\"written-feedback\"><h3>Ձեր անձնական սևագիրը · Միայն դիտման համար</h3><p>Աշակերտին չի ուղարկվել։</p><p class=\"written-text\">",
           "kind": "TemplateHead",
           "context": "function:render",
-          "contextSha256": "7bf5a09deae58d01cac1b5b7cca4b4006aa197236f9a30d0df8ddd702050dce2",
+          "contextSha256": "202c9ad9eddf3f7cae17f122474ca71ffea9a0360dc8281d9c0114b3ca2d07a3",
           "parentSha256": "89adbad4b25c2498581f8febb114ca28a871b908140931ad851ca40d3ce33a60",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -17791,7 +17791,7 @@
           "value": "Աշխատանքը վերադարձվել է աշակերտին։",
           "kind": "StringLiteral",
           "context": "function:render",
-          "contextSha256": "7bf5a09deae58d01cac1b5b7cca4b4006aa197236f9a30d0df8ddd702050dce2",
+          "contextSha256": "202c9ad9eddf3f7cae17f122474ca71ffea9a0360dc8281d9c0114b3ca2d07a3",
           "parentSha256": "bf870bbccd61869beb9db42d5a68d5fe07c2104166d87bc20ac8895d436b67db",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -17809,7 +17809,7 @@
           "value": "Գնահատումն ու մեկնաբանությունն ուղարկված են աշակերտին։",
           "kind": "StringLiteral",
           "context": "function:render",
-          "contextSha256": "7bf5a09deae58d01cac1b5b7cca4b4006aa197236f9a30d0df8ddd702050dce2",
+          "contextSha256": "202c9ad9eddf3f7cae17f122474ca71ffea9a0360dc8281d9c0114b3ca2d07a3",
           "parentSha256": "bf870bbccd61869beb9db42d5a68d5fe07c2104166d87bc20ac8895d436b67db",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -17818,7 +17818,7 @@
           "value": "Գրավոր աշխատանքների ստուգում",
           "kind": "StringLiteral",
           "context": "function:shell",
-          "contextSha256": "85d1b47c961f3c11fe8d9c630c1f33fcdd57d3df7d5fd29e171833a710de63c7",
+          "contextSha256": "192f53dc9d8f98600c6405989d5d6e9227e3e66527f011765eecba4a869d2365",
           "parentSha256": "aa01c87a04102863a8a81192fa6b85133971d1c23c4335f20b926238f8ed1918",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1

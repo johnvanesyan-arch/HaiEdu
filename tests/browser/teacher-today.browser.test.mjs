@@ -129,8 +129,9 @@ test('Today handles pagination, unknown and denied states, unsaved navigation, a
  await p.evaluate(()=>window.__today.fail=[]);await p.locator('[data-today-refresh]').click();await expect(summary(p)).toContainText('14 դասընթացի գրավոր');
  await p.locator('[data-today-continue] button').click();await p.evaluate(()=>window.__today.holds.push('manage-teacher-feedback:save_draft'));await p.locator('[data-writing-feedback]').fill('Unsaved synthetic feedback');
  const reviewURL=p.url();
- // The visible queue refresh keeps the open editor, including unsaved text.
- await p.locator('[data-today-refresh]').click();await expect(p.locator('[data-today-refresh]')).toBeEnabled();
+ // The queue waits behind Back while a work is open. Refreshing it from code still
+ // keeps the open editor, including unsaved text.
+ await expect(p.locator('[data-today-refresh]')).toBeHidden();await p.locator('[data-today-refresh]').evaluate(e=>e.click());await expect(p.locator('[data-today-refresh]')).toBeEnabled();
  assert.equal(await p.locator('[data-writing-feedback]').inputValue(),'Unsaved synthetic feedback');
  // Preserve the legacy full-dashboard refresh guard even though Home no longer
  // presents a second refresh control. Invoke its actual event handler locally.

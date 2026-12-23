@@ -112,7 +112,8 @@ test('Home leads with one number and one action; the rest opens under Details',a
  const card=p.getByTestId('assignment-activity'),review=p.getByTestId('teacher-home-review-open'),refresh=p.locator('[data-activity-refresh]');
  await p.setViewportSize({width:390,height:844});
  await expect(review).toBeVisible();await expect(refresh).toBeHidden();await expect(p.getByTestId('teacher-home-course-queue')).toBeHidden();
- assert.ok((await card.boundingBox()).height<320,'the card leaves room for the rest of Home');
+ // Previously about 450 px. The limit allows one more wrapped line where fonts differ.
+ assert.ok((await card.boundingBox()).height<360,'the card leaves room for the rest of Home');
  assert.ok((await p.locator('#createClassShortcut').boundingBox()).y<700,'New class is on the first phone screen');
  // An unread failure must offer its retry without opening Details.
  state.fail=true;await card.locator('summary').click();await refresh.click();await expect(p.locator('[data-activity-status]')).toContainText('Չհաջողվեց թարմացնել');
@@ -225,4 +226,32 @@ test('Review orders course writing, own tasks, then the filter; own tasks lead a
   }
   assert.deepEqual(errors,[]);
  }
+});
+
+test('marking shows one work, one way back, no learner notice, and actions that are readable and in reach',async t=>{
+ const {page:p,errors}=await todayFixture(browser,t,{count:3});await activity(p,{course:3,custom:1});
+ const work=p.locator('[data-today-review]'),clutter=['.today-overview','.today-queue','.teacher-review-picker','#teacherAssignmentActivity'];
+ for(const [width,scale] of [[390,100],[768,100],[1280,100],[390,200]]){
+  await p.setViewportSize({width,height:844});await p.evaluate(scale=>document.documentElement.style.fontSize=scale+'%',scale);
+  if(new URL(p.url()).searchParams.get('view')!=='review')await p.getByTestId('teacher-home-review-open').click();
+  await p.locator('[data-today-continue] button').click();await expect(p.locator('[data-writing-feedback]')).toBeEnabled();
+  await expect(work).toBeFocused();for(const s of clutter)await expect(p.locator('#dashboardPanel '+s).filter({visible:true})).toHaveCount(0);
+  await expect(work.getByRole('button',{name:/^Վերադառնալ/})).toHaveCount(1);await expect(work).not.toContainText('Կարող եք շարունակել մյուս առաջադրանքները');
+  await expect(work.locator('[data-writing-scope]')).toContainText('չի որոշում դրա արդյունքը');
+  assert.deepEqual(await work.locator('button:visible').evaluateAll(all=>all.filter(e=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)),[],`${width}/${scale}: no clipped action`);
+  if(width===1280){
+   // The panel scrolls by itself; its send action is on screen before and after scrolling to it.
+   await work.locator('[data-feedback-editor]').scrollIntoViewIfNeeded();await work.locator('[data-feedback-editor]').evaluate(e=>window.scrollTo(0,e.getBoundingClientRect().top+scrollY-16));
+   await expect(work.locator('[data-writing-grade]')).toBeInViewport({ratio:1});
+   for(const field of await work.locator('[data-writing-score],[data-writing-feedback]').all()){await field.focus();assert.ok(await field.evaluate(e=>{const r=e.getBoundingClientRect(),bar=document.querySelector('.feedback-actions').getBoundingClientRect();return r.top+44<=bar.top;}),'a focused field is not under the actions');}
+  }
+  await work.locator('[data-today-back]').click();await expect(work).toBeHidden();await expect(p.locator('.today-queue')).toBeVisible();await expect(p.locator('.today-queue')).toBeFocused();await expect(p.locator('.today-overview')).toBeVisible();
+ }
+ // Sending from the bottom of a phone page returns to the confirmation and the next work.
+ await p.evaluate(()=>document.documentElement.style.fontSize='100%');await p.locator('[data-today-continue] button').click();
+ for(const s of await p.locator('[data-writing-score]').all())await s.selectOption('2');await p.locator('[data-writing-feedback]').fill('Clear work.');await p.locator('[data-writing-grade]').click();
+ await expect(work.locator('[data-writing-message]')).toHaveText('Գնահատումն ու մեկնաբանությունն ուղարկված են աշակերտին։');await expect(work.locator('[data-writing-message]')).toBeInViewport();
+ await expect(p.locator('[data-today-next]')).toBeInViewport();const before=await work.locator('[data-today-context]').textContent();assert.ok(before);
+ await p.locator('[data-today-next]').click();await expect(work.locator('[data-feedback-progress]')).toContainText('0/4');await expect(p.locator('.today-queue')).toBeHidden();
+ assert.deepEqual(errors,[]);
 });

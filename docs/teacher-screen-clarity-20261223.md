@@ -39,15 +39,27 @@ John approved both on 23 December.
 
 Limit: drafts are read one class and unit at a time, so there is still no single list across classes. A new browser tab starts without history.
 
+## Marking page
+
+John approved five fixes on 23 December after a closer look at the page behind “Review”. All five problems are also on the live site.
+
+1. The send button cut off its second line on phones. Stacked actions now keep their own height.
+2. The queue, its summary and the Review controls stayed above the open work. While one work is open, only that work is shown; “Back to queue” or the browser's Back returns to the rest.
+3. Two back buttons did the same thing. One remains, beside “Next work”. Lists that open work without a queue keep their own.
+4. The learner notice “waiting for the teacher's review; you can continue with other tasks” no longer appears to the teacher. Students still see it.
+5. Less scrolling: on a 390 px phone the test work takes 3,760 px instead of 6,528 on the live site. The note that writing does not count toward the automatic check moved below the work, and keyboard hints are hidden on phones. On wide screens the send actions stay in view inside the scoring panel.
+
+Also added: focus moves into the opened work, and after sending the page returns to the confirmation and “Next work”. Scores, saved drafts, sending and what students receive are unchanged. `web/written-work.mjs` also serves the student page, whose content is unchanged.
+
 Trade-off: changing class or unit on Review now takes one extra tap.
 
 ## Verification
 
-- `tests/browser/teacher-screen-clarity.browser.test.mjs` has ten regressions. Each fails on the source before its change.
+- `tests/browser/teacher-screen-clarity.browser.test.mjs` has eleven regressions. Each fails on the source before its change.
 - Existing tests that pressed moved controls now follow the same visible steps as a teacher.
-- After the six changes, all 90 browser test files passed, counting reruns after test updates. The previous commit's CI browser job failed one test that expected the old card on Review; that test is corrected.
+- On the final source: the standard suite passes (2,304 tests) and all 90 browser test files pass. Four of those files passed on a rerun after their tests were updated, and one slow file passed when run alone after hitting a time limit.
+- CI's browser job failed on two earlier commits. `3624e66f` had one test that expected the old Review card. `9e702b1d` had two tests that depended on that machine: one measured during a smooth scroll, one used a height limit 5 px above the real height. The tests were corrected; the pages were not at fault.
 - The recorded menu snapshot changed only by the approved Archive removal and the new order.
-- After the two further fixes: the standard suite passed (2,304 tests) and the 52 browser files that touch these screens passed (778 tests). The other 38 browser files passed before those fixes and were not rerun locally; CI runs them all.
 - They cover 320, 384, 390, 430, 768 and 1280 px and enlarged text, with synthetic data. No live account was used.
 - Defects found in screenshots and fixed: the page path repeated the number, the Drafts/Sent switch stacked on computers, and the Archive refresh button touched the list.
 
@@ -57,6 +69,7 @@ Affected production QA: every suite that uses the teacher menu helper `scripts/t
 
 - The menu helper reaches Archive through Classes.
 - The Today check opens Details before using the queue link.
+- The teacher feedback check reads the queue time from the page even while an open work hides it.
 - The local staging journeys open Details and Filter first. They were not run.
 
 The Archive timing in the performance suite now includes one more click, so it is not directly comparable with earlier results.

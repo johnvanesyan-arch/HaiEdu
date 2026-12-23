@@ -131,8 +131,8 @@ test('teacher More opens by keyboard, returns focus on Escape, and follows succe
   await expect(nav(page,'signout')).toBeFocused();
   assert.ok((await more.boundingBox()).y<0,'enlarged in-flow menu has scrolled past its opener');
   await page.keyboard.press('Escape');await expect(more).toBeFocused();
-  const returned=await more.boundingBox();
-  assert.ok(returned.y>=-1&&returned.y+returned.height<=561,`Escape returns a visible opener, including the in-flow fallback: ${JSON.stringify(returned)}`);
+  // The page scrolls smoothly, so judge where the opener comes to rest.
+  await expect.poll(async()=>{const box=await more.boundingBox();return box.y>=-1&&box.y+box.height<=561;},{message:'Escape returns a visible opener, including the in-flow fallback'}).toBe(true);
   assert.deepEqual(errors,[]);
 });
 
