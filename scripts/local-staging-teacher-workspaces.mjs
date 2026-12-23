@@ -84,6 +84,9 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
   const screenshot=(name,actorPage=page)=>actorPage.screenshot({path:path.join(fixture.screenshotDir,name+'.png'),fullPage:true});
   async function nativeView(s,view){
     await openTeacherNavigation(page,view);
+    // Review tucks its selectors into a filter; Assignments keeps them open.
+    const filter=page.getByTestId('teacher-review-filter').filter({visible:true});
+    if(await filter.count()&&await filter.getAttribute('open')===null)await filter.locator('summary').click();
     const picker=page.locator('[data-review-class]:visible');
     await expect(picker).toBeVisible();await expect(picker).toBeEnabled();
     const value=await picker.locator('option').filter({hasText:'Synthetic class '+s.label}).getAttribute('value');

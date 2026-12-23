@@ -2,7 +2,7 @@
 // column squeezed to one letter per line; inspect natural word ranges as well.
 export function teacherHomeReadability(){
  const errors=[];
- const selectors='.teacher-welcome-copy,.teacher-pilot-notice,.today-scope,.teacher-onboarding-card h3,.teacher-onboarding-steps,#teacherToday h2,#teacherToday h3,#teacherToday .today-summary,#teacherToday .today-class-card,#teacherToday [data-home-progress],#teacherAssignmentActivity h2,#teacherAssignmentActivity [data-activity-counts],#teacherAssignmentActivity .assignment-activity-queues a,#institutionalTeacherNotice h2';
+ const selectors='.teacher-welcome-copy,.teacher-pilot-notice,.today-scope,.teacher-onboarding-card h3,.teacher-onboarding-steps,#teacherToday h2,#teacherToday h3,#teacherToday .today-summary,#teacherToday .today-class-card,#teacherToday [data-home-progress],#teacherAssignmentActivity [data-activity-review],#teacherAssignmentActivity [data-activity-counts],#teacherAssignmentActivity .assignment-activity-queues a,#institutionalTeacherNotice h2';
  for(const el of document.querySelectorAll(selectors)){
   if(!el.getClientRects().length)continue;
   const box=el.getBoundingClientRect(),walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);

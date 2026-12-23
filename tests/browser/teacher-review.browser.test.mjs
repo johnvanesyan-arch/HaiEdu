@@ -113,7 +113,7 @@ test('the shared review picker moves from the global course queue to an exact un
  await expect(page.locator('[data-today-summary]')).toContainText('0 դասընթացի գրավոր');
  await expect(page.locator('[data-review-class]')).toHaveValue('');
  await expect(page.locator('[data-review-kind]')).toBeHidden();
- await choose(page);await expect(page.locator('[data-review-unit] option[value="all"]')).toHaveCount(1);
+ await page.getByTestId('teacher-review-filter').locator('summary').click();await choose(page);await expect(page.locator('[data-review-unit] option[value="all"]')).toHaveCount(1);
  await page.evaluate(()=>{const url=new URL(location.href);url.searchParams.set('todayWork','old-work');url.searchParams.set('queueAssignment','assignment-a');url.searchParams.set('taskSubmission','old-submission');history.replaceState({},'',url);});
  await page.locator('[data-review-unit]').selectOption('1');await expect(page.locator('[data-review-context]')).toContainText('Բաժին 2');
  let url=new URL(page.url());assert.equal(url.searchParams.get('unit'),'unit-2');

@@ -15,8 +15,7 @@ const configs = {
       [uiText('nav.assignments'), "./teacher.html?view=assignments&tab=drafts"],
       [uiText('nav.materialsLibrary'), "./teacher.html?view=library"],
       [uiText('nav.guide'), "./teacher-workflows.html"],
-      [uiText('nav.profile'), "./teacher.html?view=profile"],
-      [uiText('nav.archivedClasses'), "./teacher.html?view=archive"]
+      [uiText('nav.profile'), "./teacher.html?view=profile"]
     ]
   },
   school: {
@@ -308,15 +307,19 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
   more.dataset.testid = "teacher-nav-more";
   more.setAttribute("aria-controls", panel.id);
   more.setAttribute("aria-expanded", "false");
-  const keys = {home:"home", classes:"classes", review:"review", assignments:"assignments", "assign-writing":"assignments", assign:"assignments", tasks:"assignments", sent:"assignments", profile:"profile", archive:"archive", library:"library"};
-  const desktopLinks = [...nav.querySelectorAll("a")];
-  for (const link of desktopLinks) {
+  const keys = {home:"home", classes:"classes", review:"review", assignments:"assignments", "assign-writing":"assignments", assign:"assignments", tasks:"assignments", sent:"assignments", profile:"profile", library:"library"};
+  const links = [...nav.querySelectorAll("a")], supportLinks = [];
+  for (const link of links) {
     const url = new URL(link.href, window.location.href);
     const view = url.searchParams.get("view");
     const key = keys[view] || (url.pathname.endsWith("resource-library.html") ? "library" : "guide");
     link.dataset.testid = `teacher-nav-${key}`;
-    primary.append(link);
+    // Daily destinations lead; the guide and profile join the account area.
+    if (["guide", "profile"].includes(key)) supportLinks.push(link);
+    else primary.append(link);
   }
+  footer.prepend(...supportLinks);
+  const desktopLinks = links.filter(link => !supportLinks.includes(link));
   const compactLinks = ["home", "classes", "review", "assignments"].map(key => desktopLinks.find(link => link.dataset.testid === `teacher-nav-${key}`));
   primary.append(more);
   // The count supplements the link: its name stays "Review" and the number is its description.
@@ -422,7 +425,7 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
       route = window.location.href;
       setOpen(false, panel.contains(document.activeElement));
     }
-    const selected = [...secondary.querySelectorAll("a")].some(link => link.getAttribute("aria-current") === "page");
+    const selected = [...panel.querySelectorAll("a")].some(link => link.getAttribute("aria-current") === "page");
     setClass(more, "hm-teacher-more-current", selected);
   }
   panel.addEventListener("focusin", revealUtility);
@@ -457,9 +460,9 @@ function syncTeacherSections() {
   const params = new URLSearchParams(window.location.search);
   const requested = params.get("view");
   const selected = requested === "class"
-    ? (params.get("source") === "archive" ? "archive" : "classes")
-    : requested === "create" ? "classes"
-    : (["home", "profile", "classes", "archive", "review", "assign", "tasks", "sent", "assign-writing", "assignments", "library"].includes(requested) ? (["assign-writing","assign","tasks","sent"].includes(requested)?"assignments":requested) : "home");
+    ? "classes"
+    : ["create", "archive"].includes(requested) ? "classes"
+    : (["home", "profile", "classes", "review", "assign", "tasks", "sent", "assign-writing", "assignments", "library"].includes(requested) ? (["assign-writing","assign","tasks","sent"].includes(requested)?"assignments":requested) : "home");
   for (const link of sidebar.querySelectorAll(".hm-role-nav a")) {
     const linkUrl = new URL(link.href, window.location.href);
     const linkView = linkUrl.searchParams.get("view") || "home";

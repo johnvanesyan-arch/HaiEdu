@@ -246,6 +246,7 @@ body[data-role-workspace="teacher"] .hm-teacher-navigation .hm-role-nav a { padd
 body[data-role-workspace="teacher"] .hm-teacher-navigation .hm-role-foot { display:grid; gap:.5rem; margin-top:auto; padding:.75rem .5rem 0; }
 body[data-role-workspace="teacher"] .hm-teacher-navigation .hm-role-foot > a { display:flex; }
 body[data-role-workspace="teacher"] .hm-teacher-navigation .hm-role-foot > span { display:block; }
+body[data-role-workspace="teacher"] .hm-teacher-navigation .hm-role-foot > a { padding-block:.375rem; font-weight:500; }
 body[data-role-workspace="teacher"] .hm-teacher-navigation .teacher-pilot-notice { margin:0; padding:.5rem; font-size:.75rem; overflow-wrap:normal; }
 body[data-role-workspace="teacher"] .hm-teacher-navigation .teacher-pilot-notice summary { display:list-item; padding:.25rem 0; cursor:pointer; }
 body[data-role-workspace="teacher"] .hm-teacher-navigation .teacher-pilot-notice p { margin:.5rem 0 0; }

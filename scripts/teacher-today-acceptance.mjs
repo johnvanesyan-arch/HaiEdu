@@ -18,10 +18,10 @@ export async function verifyTeacherToday({sides,fixture,check,call,request,pageF
   const p=await pageFor(actor,'teacher.html?view=home');
   const activity=await call(actor,'get-teacher-workspace',{activity:true},`${side}: assignment activity uses existing read-only session boundary`);
   check(`${side}: activity includes both pending types without learner content`,activity.version==='assignment-activity-v1'&&activity.role==='teacher'&&activity.supported===true&&Number.isSafeInteger(activity.counts?.course)&&Number.isSafeInteger(activity.counts?.custom)&&activity.items.length<=20&&activity.items.every(i=>['course','custom'].includes(i.source)&&i.context?.assignmentId&&!Object.keys(i).some(k=>/answer|response|feedback/i.test(k))));
-  await p.getByTestId('assignment-activity-time').filter({hasText:'Ստուգված է'}).waitFor();
+  await p.getByTestId('assignment-activity-time').filter({hasText:'Ստուգված է'}).waitFor({state:'attached'});
   await p.locator('[data-today-time]').filter({hasText:'Ստուգված է'}).waitFor();
   check(`${side}: Home has one combined pending-work summary`,await p.getByRole('heading',{name:'Ստուգման սպասող աշխատանքներ',exact:true}).count()===1&&await p.getByRole('heading',{name:'Այսօր',exact:true}).count()===0);
-  check(`${side}: combined Home displays both work types`,await p.getByTestId('assignment-activity-counts').innerText().then(text=>/աշխատանք է սպասում ստուգման.*դասընթացի գրավորներ՝ \d+.*ձեր կազմած աշխատանքներ՝ \d+/.test(text)));
+  check(`${side}: combined Home displays both work types`,await p.getByTestId('assignment-activity-counts').innerText().then(text=>/աշխատանք է սպասում ստուգման[\s\S]*դասընթացի գրավորներ՝ \d+.*ձեր կազմած աշխատանքներ՝ \d+/.test(text)));
   check(`${side}: course and custom review stay in the combined card`,await p.getByTestId('assignment-activity').getByTestId('teacher-home-course-queue').count()===1&&await p.getByTestId('assignment-activity').getByTestId('teacher-home-custom-queue').count()===1);
   const queueLink=p.getByTestId('teacher-home-course-queue');
   const queueUrl=new URL(await queueLink.getAttribute('href'),site);
@@ -35,6 +35,7 @@ export async function verifyTeacherToday({sides,fixture,check,call,request,pageF
   }
   await p.setViewportSize({width:360,height:900});
   check(`${side}: Today narrow layout does not overflow`,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await p.getByTestId('assignment-activity').locator('[data-activity-details] summary').click();
   await queueLink.click();
   await p.waitForURL(url=>url.searchParams.get('view')==='review'&&url.searchParams.get('queue')==='course');
   await p.locator('[data-today-time]').filter({hasText:'Ստուգված է'}).waitFor();

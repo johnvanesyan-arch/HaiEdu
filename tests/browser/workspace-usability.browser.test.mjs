@@ -47,13 +47,13 @@ test('every shared UX consumer keeps a readable keyboard route into its actual m
 
 test('teacher full-refresh handler and logout ask before abandoning private feedback and refresh confirms only once',async t=>{
  const {todayFixture}=await import('../fixtures/teacher-today-browser.mjs');const {page:p,errors}=await todayFixture(browser,t,{count:1});
- await p.getByTestId('teacher-home-course-queue').click();await p.locator('[data-today-continue] button').click();await p.locator('[data-writing-feedback]').waitFor();
+ await p.getByTestId('teacher-home-review-open').click();await p.locator('[data-today-continue] button').click();await p.locator('[data-writing-feedback]').waitFor();
  await p.evaluate(()=>{window.__today.signOutCount=0;window.__haieduSupabaseClient.auth.signOut=async()=>{window.__today.signOutCount++;return{error:Error('Synthetic signout must not be reached')};};window.__today.holds.push('manage-teacher-feedback:save_draft');});
  await p.locator('[data-writing-feedback]').fill('Private feedback stays while I cancel leaving.');let dialogs=0;
  // Invoke the retained full-dashboard handler explicitly: Home's visible
  // refresh now updates only the course summary and preserves the open editor.
  p.once('dialog',async d=>{dialogs++;await d.dismiss();});await p.locator('#refreshBtn').evaluate(e=>e.click());await expect(p.locator('[data-writing-feedback]')).toHaveValue('Private feedback stays while I cancel leaving.');assert.equal(dialogs,1);
  p.once('dialog',async d=>{dialogs++;await d.dismiss();});await p.locator('.hm-sidebar-signout').click();assert.equal(await p.evaluate(()=>window.__today.signOutCount),0);await expect(p.locator('[data-writing-feedback]')).toHaveValue('Private feedback stays while I cancel leaving.');assert.equal(dialogs,2);
- const accept=async d=>{dialogs++;await d.accept();};p.on('dialog',accept);await p.locator('#refreshBtn').evaluate(e=>e.click());await p.getByTestId('teacher-home-course-queue').waitFor();p.off('dialog',accept);assert.equal(dialogs,3);
+ const accept=async d=>{dialogs++;await d.accept();};p.on('dialog',accept);await p.locator('#refreshBtn').evaluate(e=>e.click());await expect(p.locator('[data-today-summary]')).toBeVisible();await expect(p.getByText('Private feedback stays while I cancel leaving.')).toHaveCount(0);await expect.poll(()=>p.locator('[data-writing-feedback]').evaluateAll(e=>e.map(x=>x.value))).not.toContain('Private feedback stays while I cancel leaving.');p.off('dialog',accept);assert.equal(dialogs,3);
  await p.evaluate(()=>window.__today.release());assert.deepEqual(errors,[]);
 });

@@ -22,12 +22,13 @@ async function activity(page,initial){
   const {course,custom}=state.counts;
   return route.fulfill({contentType:'application/json',body:JSON.stringify({version:'assignment-activity-v1',role:'teacher',supported:true,snapshotAt:new Date().toISOString(),counts:{course,custom},countsComplete:true,complete:course+custom<=20,items:[...Array(course).keys()].map(n=>item('course',n)).concat([...Array(custom).keys()].map(n=>item('custom',n))).slice(0,20)})});
  });
- await page.locator('[data-activity-refresh]').click();
+ await page.locator('[data-activity-details] summary').click();await page.locator('[data-activity-refresh]').click();
  await expect(page.locator('[data-activity-counts]')).toContainText(`ձեր կազմած աշխատանքներ՝ ${initial.custom}`);
+ await page.locator('[data-activity-details] summary').click();
  return state;
 }
 const nav=(p,key)=>p.getByTestId('teacher-nav-'+key).filter({visible:true});
-async function open(p,key){if(!await nav(p,key).count())await p.getByTestId('teacher-nav-more').click();await nav(p,key).click();}
+async function open(p,key){if(key==='archive'){await open(p,'classes');await p.getByTestId('teacher-classes-archive').filter({visible:true}).click();return;}if(!await nav(p,key).count())await p.getByTestId('teacher-nav-more').click();await nav(p,key).click();}
 async function shot(p,name){
  const dir=process.env.TEACHER_CLARITY_SCREENSHOTS_DIR;if(!dir)return;
  await mkdir(dir,{recursive:true});await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:`${dir}/${name}.png`});
@@ -55,8 +56,6 @@ test('Review keeps teacher-made submissions reachable without a second count or 
  const state=await activity(p,{course:2,custom:1});const card=p.getByTestId('assignment-activity');
  await p.setViewportSize({width:390,height:844});await nav(p,'review').click();
  await expect(p.locator('#teacherReviewRoot [data-today-summary]')).toContainText('2 դասընթացի գրավոր');
- // The count belongs to the menu only, not to the page path built from the menu label.
- await expect(p.locator('.hm-role-breadcrumb')).toContainText('Ստուգում');await expect(p.locator('.hm-role-breadcrumb')).not.toContainText(/\d/);
  await expect(p.locator('[data-activity-refresh]')).toBeHidden();await expect(p.locator('[data-activity-counts]')).toBeHidden();
  await expect(p.locator('[data-today-refresh]').filter({visible:true})).toHaveCount(1);
  const summary=card.locator('summary');await expect(summary).toHaveText('Ձեր կազմած աշխատանքներ՝ 1 սպասում է ստուգման');
@@ -64,6 +63,8 @@ test('Review keeps teacher-made submissions reachable without a second count or 
  await expect(card.locator('[data-activity-event]')).toHaveCount(1);
  await expect(card.locator('[data-activity-event="custom-0"]')).toHaveAttribute('href',/taskKind=custom.*taskSubmission=/);
  await p.setViewportSize({width:1280,height:844});await shot(p,'review-1280');
+ // The count belongs to the menu only, not to the page path built from the menu label.
+ await expect(p.locator('.hm-role-breadcrumb')).toContainText('Ստուգում');await expect(p.locator('.hm-role-breadcrumb')).not.toContainText(/\d/);
  // One refresh covers both lists, and an empty own-work list takes no space.
  state.counts={course:2,custom:0};const before=state.requests;
  await p.locator('[data-today-refresh]').filter({visible:true}).click();
@@ -103,5 +104,55 @@ test('Classes is in the phone menu and nothing is clipped at phone widths or enl
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,`${width}/${scale}`);
   await shot(p,`menu-${width}-${scale}`);
  }
+ assert.deepEqual(errors,[]);
+});
+
+test('Home leads with one number and one action; the rest opens under Details',async t=>{
+ const {page:p,errors}=await todayFixture(browser,t,{count:2});const state=await activity(p,{course:2,custom:1});
+ const card=p.getByTestId('assignment-activity'),review=p.getByTestId('teacher-home-review-open'),refresh=p.locator('[data-activity-refresh]');
+ await p.setViewportSize({width:390,height:844});
+ await expect(review).toBeVisible();await expect(refresh).toBeHidden();await expect(p.getByTestId('teacher-home-course-queue')).toBeHidden();
+ assert.ok((await card.boundingBox()).height<320,'the card leaves room for the rest of Home');
+ assert.ok((await p.locator('#createClassShortcut').boundingBox()).y<700,'New class is on the first phone screen');
+ // An unread failure must offer its retry without opening Details.
+ state.fail=true;await card.locator('summary').click();await refresh.click();await expect(p.locator('[data-activity-status]')).toContainText('Չհաջողվեց թարմացնել');
+ await card.locator('summary').click();await expect(refresh).toBeVisible();
+ state.fail=false;state.counts={course:0,custom:0};await refresh.click();
+ await expect(review).toBeHidden();await expect(refresh).toBeHidden();
+ assert.deepEqual(errors,[]);
+});
+
+test('Review shows waiting work before its selectors, and opens them when a choice is needed',async t=>{
+ const {page:p,errors}=await todayFixture(browser,t,{count:2});await activity(p,{course:2,custom:0});
+ await p.setViewportSize({width:390,height:844});await p.getByTestId('teacher-home-review-open').click();
+ const filter=p.getByTestId('teacher-review-filter'),pick=p.locator('[data-review-class]');
+ await expect(p.locator('[data-today-continue] button')).toBeInViewport();await expect(pick).toBeHidden();
+ await expect(filter.locator('summary')).toHaveText('Զտիչ Բոլոր ակտիվ դասարանները');
+ await filter.locator('summary').click();await expect(pick).toBeEnabled();await pick.selectOption({index:1});
+ await expect(filter.locator('summary')).toContainText('Փորձնական բաժին');await expect(pick).toBeVisible();
+ // A teacher's-own-work link without a class cannot continue until one is chosen.
+ await p.goto('https://today.test/teacher.html?view=review&taskKind=custom');await expect(pick).toBeVisible();
+ await expect(filter.locator('summary')).toHaveText('Զտիչ Ընտրեք դասարանը');
+ assert.deepEqual(errors,[]);
+});
+
+test('phone pages name themselves once, switches sit side by side, and Archive lives in Classes',async t=>{
+ const {page:p,errors}=await todayFixture(browser,t,{count:0});await activity(p,{course:0,custom:0});
+ await p.setViewportSize({width:390,height:844});
+ const sideBySide=async(a,b)=>{const x=await a.boundingBox(),y=await b.boundingBox();assert.ok(Math.abs(x.y-y.y)<2&&y.x>=x.x+x.width-1);assert.notEqual(await a.evaluate(e=>getComputedStyle(e).backgroundColor),await b.evaluate(e=>getComputedStyle(e).backgroundColor),'the open half is marked');};
+ for(const [view,title] of [['classes','Իմ դասարանները'],['archive','Արխիվացված դասարաններ'],['profile','Իմ պրոֆիլը']]){
+  await open(p,view);await expect(p.locator('#teacherPageTitle')).toHaveText(title);await expect(p.locator('.hm-role-breadcrumb')).toBeHidden();
+  if(view==='profile')assert.equal(await p.locator('main :is(h1,h2,h3)').filter({visible:true}).filter({hasText:title}).count(),1);
+  else {await expect(nav(p,'classes')).toHaveAttribute('aria-current','page');await sideBySide(p.getByTestId('teacher-classes-active').filter({visible:true}),p.getByTestId('teacher-classes-archive').filter({visible:true}));}
+ }
+ for(const width of [390,1280]){await p.setViewportSize({width,height:844});await nav(p,'assignments').click();await sideBySide(p.getByTestId('teacher-assignments-drafts'),p.getByTestId('teacher-assignments-sent'));}
+ // Computer menu: five daily links, with Guide and Profile in the account area.
+ assert.deepEqual(await p.locator('.hm-teacher-primary a').evaluateAll(a=>a.map(e=>e.dataset.testid.slice(12))),['home','classes','review','assignments','library']);
+ for(const key of ['guide','profile'])await expect(p.locator('.hm-role-foot').getByTestId('teacher-nav-'+key)).toBeVisible();
+ await nav(p,'classes').click();const refresh=await p.locator('#classesRetry').boundingBox(),first=await p.locator('#classList > *').first().boundingBox();
+ assert.ok(first.y-(refresh.y+refresh.height)>=8,'the refresh button does not touch the first class');
+ await p.getByTestId('teacher-classes-archive').filter({visible:true}).click();
+ const again=await p.locator('#archiveRetry').boundingBox(),archived=await p.locator('#archivedClassList').boundingBox();
+ assert.ok(archived.y-(again.y+again.height)>=8,'the archive refresh button does not touch the list');
  assert.deepEqual(errors,[]);
 });

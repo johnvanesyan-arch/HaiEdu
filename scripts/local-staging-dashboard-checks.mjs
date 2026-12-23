@@ -64,6 +64,7 @@ export async function dashboardInteraction(page, account, school) {
     await expect(page.locator('#studentNextStep')).toContainText('Synthetic unit '+account.school);
   } else if(account.role==='teacher') {
     // Home's count and queue are separate real pages backed by the same read.
+    await page.locator('[data-activity-details] summary').click();
     await page.getByTestId('teacher-home-course-queue').click();
     await expect.poll(()=>new URL(page.url()).searchParams.get('view')).toBe('review');
     await expect.poll(()=>new URL(page.url()).searchParams.get('queue')).toBe('course');

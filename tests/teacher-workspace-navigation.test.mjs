@@ -13,7 +13,8 @@ test("teacher workspace uses URL-addressable views instead of dashboard anchors"
   assert.match(roleLayout, /\.\/teacher\.html\?view=assignments&tab=drafts/);
   assert.match(roleLayout, /\.\/teacher\.html\?view=profile/);
   assert.match(roleLayout, /\.\/teacher\.html\?view=classes/);
-  assert.match(roleLayout, /\.\/teacher\.html\?view=archive/);
+  assert.doesNotMatch(roleLayout, /\.\/teacher\.html\?view=archive/);
+  assert.equal([...html.matchAll(/data-testid="teacher-classes-archive"/g)].length, 2, "Classes and Archive share one switch");
   assert.match(roleLayout, /\.\/teacher\.html\?view=library/);
   assert.doesNotMatch(roleLayout, /\["Նոր դասարան",/);
   assert.doesNotMatch(roleLayout, /\["Իմ պրոֆիլը", "#|\["Դասարաններ", "#/);
