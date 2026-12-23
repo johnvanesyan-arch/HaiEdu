@@ -1,6 +1,6 @@
 # Sign-in lock fix: production rollout runbook, 23 December 2026 UTC
 
-**Installed in production on 23 December 2026, 14:18 UTC, with John's approval. A real sign-in after installation is not yet verified.** Background: [Sprint 18 sign-in locking fix](sprint-18-auth-locks-20261213.md).
+**Installed in production on 23 December 2026, 14:18 UTC, with John's approval. One real student sign-in succeeded afterwards. Simultaneous sign-ins are not yet verified.** Background: [Sprint 18 sign-in locking fix](sprint-18-auth-locks-20261213.md).
 
 ## What was installed
 
@@ -14,7 +14,15 @@ Preconditions were repeated at 14:14 UTC and matched. No release workflow was ru
 
 Readback at 14:18:25 UTC matched the expected result: 4 of 4 function hashes, the empty fence table with row-level security, 7 Auth triggers, 309 application guards, no runtime role access to the new objects and no advisory locks left behind.
 
-Still open: a normal sign-in after installation, and several people signing in at the same moment.
+The owner reported a working sign-in. Logs show one student password grant at 14:20:01 UTC returning 200 in 1.2 seconds, followed by the dashboard, a question read and sign-out, all successful.
+
+Still open: several people signing in at the same moment.
+
+### Separate student work conflict
+
+At 14:20:05 UTC, four database calls made while loading the student page failed with `55P03` / `curriculum_transition_busy`: `service_teacher_task_student_work`, `service_writing_assignments`, `service_resource_assignments` and `service_student_assignment_activity`. The outer `get-student-work` request seen in the logs still returned 200, so the page may show work as unavailable.
+
+All four errors come from `private.ct_native_entry` requesting the global exclusive lock. This installer does not change that function or `private.ct_gate_global`, and the [13 December investigation](student-loading-20261213.md) recorded the same error on the inbox. All four calls overlapped the same student's 898 ms dashboard call. That call is the likely competitor, but the lock holder was not captured. The sign-in fix does not address this conflict.
 
 ## Evidence before installation, 23 December
 
