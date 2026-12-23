@@ -1,6 +1,6 @@
 # Student work lock fix, 23 December 2026
 
-**Prepared and tested locally. Not installed.** Production still refuses student work reads that overlap other activity. Installation needs John's explicit approval.
+**Installed in production on 23 December 2026, 14:38 UTC, with John's approval. A student page load after installation is not yet verified.**
 
 ## Problem
 
@@ -16,6 +16,12 @@ The dashboard holds the global transition lock in shared mode. The four reads re
 - Only the `inbox` action and the activity summary change. Every other action keeps the exclusive lock.
 - No table definition, trigger, grant, Edge Function, web page, content or learner data changes. The behaviour is the same for every subject and grade.
 - If the sign-in fix is ever restored first, these reads return to the exclusive lock automatically.
+
+## Installation record
+
+At 14:38:00 UTC all nine starting hashes and both sign-in fix hashes matched, no advisory lock was held, and no workflow was running or queued. The last site request was at 14:20:20 UTC. The installer ran once as migration `20261223143852`, moving the ledger from 222 to 223 entries.
+
+Readback at 14:39:20 UTC matched: 9 of 9 function hashes, 8 of 8 binding hashes, 7 Auth triggers, 309 application guards, no browser role access and no advisory locks left behind. No database errors were logged in that interval.
 
 ## Local evidence
 
@@ -44,7 +50,7 @@ The full `npm test` run passed 2,296 tests. The production function bodies were 
 - A student read is still refused during a curriculum change or an operation with unknown scope. The page then marks that source unavailable, as before.
 - Task and resource inboxes were tested empty. Hosted latency and class-sized production load were not tested.
 
-## Install, after approval
+## Install steps used
 
 1. Confirm that no other agent or workflow is releasing and the site is quiet.
 2. Check the file hash, then apply `forward.sql` unmodified once, as migration `sprint18_student_work_locks_forward`: `d7bdcb4e198ff41ea2f4a4e5123bb18d3288784b20c4a439bc83b36462b18085`.
