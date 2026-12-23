@@ -1,8 +1,8 @@
 # Practice help fixes — 23 December 2026
 
-John approved preparing these fixes after a review of the student journey. **Nothing here is live.** No production data was changed.
+John approved preparing these fixes after a review of the student journey. **The English Unit 1 help is live since 19:53 UTC on 23 December 2026.** The practice page change is not released.
 
-## Findings (read-only production check)
+## Findings (read-only production check before the installation)
 
 | Finding | Scope |
 |---|---|
@@ -16,13 +16,19 @@ John approved preparing these fixes after a review of the student journey. **Not
 1. **Shared practice page (all subjects).** `web/learning-player.mjs` and the older `web/remediation.js` show a repeated sentence once. When a question has no help, `web/learning-player.mjs` says so, removes the button and offers no retry. Grading, hint levels and hint records are unchanged.
 2. **English 7 Unit 1 help.** `docs/content/english-7-unit-01-practice-help-20261223.json` holds a title, strategy, two hints and a similar example for each of the 58 active practice questions, in Armenian with English examples. John approved the wording on 23 December 2026. Questions, answers and scoring are unchanged.
 
-3. **Unit 1 install script, not run.** `supabase/releases/english-7-unit-01-help/forward.sql` adds and publishes the 58 entries in one step. It stops without writing if any question changed, left the practice set or already has help. `restore.sql` withdraws the entries and keeps their history. Both need separate approval to run.
+3. **Unit 1 install script, run once.** `supabase/releases/english-7-unit-01-help/forward.sql` adds and publishes the 58 entries in one step. It stops without writing if any question changed, left the practice set already has help, or the help text differs from the approved text. `restore.sql` withdraws the entries and keeps their history. It has not been run and needs separate approval.
 
 ## Not included
 
 - Help for English Units 2 and 3 (99 questions).
 - Shorter second hints for Algebra, Armenian and English 4–6.
 - Removing the “Adapted from the textbook” note: it is part of approved question text, so it needs new question versions and John's decision.
+
+## Production evidence
+
+- John approved the installation. `forward.sql` was applied at 19:53:28 UTC through the SQL connection. It is a content change, so the migration history is unchanged.
+- Readback: 58 published entries for 58 questions; the text passed through the live hint display function matches the approved packet (SHA-256 `95d649882309a201c279cf051896f565be6188a3246d2fc47beb8833f9af0327`); 116 history records carry the approval note.
+- No student has yet been confirmed opening this help on the live site.
 
 ## Verification
 

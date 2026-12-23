@@ -62,3 +62,9 @@ test('install stops without writing when a question changed or left the pool',as
     assert.equal(await count(db,'item_template_remediation_guides'),0);await db.close();
   }
 });
+
+test('install refuses text that differs from the approved packet by one character',async()=>{
+  const db=await database();
+  await assert.rejects(db.exec(sql.install.replace('polite-ն','polite-ը')),/practice_help_text_differs_from_approval/);await db.exec('rollback');
+  assert.equal(await count(db,'item_template_remediation_guides'),0);await db.close();
+});

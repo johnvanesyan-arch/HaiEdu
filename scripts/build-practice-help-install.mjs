@@ -29,8 +29,11 @@ SET LOCAL statement_timeout = '30s';
 -- Changes no question, answer, scoring rule or student record.
 ${head}
 DO $install$
-DECLARE guides jsonb := $guides$${json}$guides$::jsonb; changed integer; question_hash text;
+DECLARE packet text := $guides$${json}$guides$; guides jsonb; changed integer; question_hash text;
 BEGIN
+ IF encode(sha256(convert_to(packet,'UTF8')),'hex')<>${literal(tag)}
+ THEN RAISE EXCEPTION 'practice_help_text_differs_from_approval'; END IF;
+ guides := packet::jsonb;
 ${lock} SELECT count(*), encode(sha256(convert_to(string_agg(i.code||'|'||i.version_no||'|'||i.prompt_hy,E'\\n' ORDER BY i.code COLLATE "C"),'UTF8')),'hex')
  INTO changed, question_hash
  FROM assessment_pools p JOIN assessment_pool_items pi ON pi.pool_id=p.id AND pi.enabled JOIN items i ON i.id=pi.item_id
