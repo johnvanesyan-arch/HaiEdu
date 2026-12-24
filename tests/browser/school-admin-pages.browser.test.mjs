@@ -91,6 +91,7 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
       from: () => ({select() { return this; }, eq() { return this; }, order: async () => ({data: w.schools}), maybeSingle: async () => ({data: {role: w.role, account_status: 'active'}})}),
       functions: {invoke: async (name, {body}) => {
         window.__calls.push({name, body});
+        if (w.hold === `${name}:${body.action ?? ''}`) await new Promise(resolve => { window.__release = resolve; });
         if (w.fail.includes(name)) return refused(500, 'unavailable');
         const refusal = w.refuse[`${name}:${body.action ?? ''}`];
         return refusal ? refused(refusal[0], refusal[1]) : respond(name, body);
@@ -196,6 +197,78 @@ test('an invitation goes to the chosen school, and the form keeps nothing after 
     await expect(page.locator('#teacherEmail')).toHaveValue('');
   }
   assert.deepEqual((await calls('provision-staff-account')).map(body => [body.email, body.schoolId, body.subjectId]), [['one@example.test', 's2', 'sub-b'], ['two@example.test', 's2', 'sub-b']]);
+  assert.deepEqual(errors, []);
+});
+
+test('the school cannot be changed while a change is being saved, so its result stays with its school', async t => {
+  const state = world();
+  state.schools.push({id: 's2', name: 'Դպրոց Երկու', school_code: 'CODE-2'});
+  const {page, errors, calls} = await open(t, 'school-admin.html#yearPanel', state);
+  const school = page.locator('#overviewSchool'), release = () => page.evaluate(() => { window.__w.hold = ''; window.__release(); });
+  const hold = name => page.evaluate(value => { window.__w.hold = value; }, name);
+  await expect(page.locator('#yearList')).toContainText('Այս տարի');
+  await page.getByTestId('school-year-new').locator('summary').click();
+  await page.locator('#yearLabel').fill('Նոր տարի');
+  await page.locator('#yearStart').fill('2030-09-01');
+  await page.locator('#yearEnd').fill('2031-05-31');
+  await hold('manage-school-academic-year:create');
+  await page.getByRole('button', {name: 'Բացել տարին'}).click();
+  await expect(school).toBeDisabled();
+  await release();
+  await expect(page.locator('#yearMessage')).toHaveClass(/is-success/);
+  await expect(school).toBeEnabled();
+  await expect(school).toHaveValue('s1');
+
+  await hold('manage-school-academic-year:archive');
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', {name: 'Արխիվացնել տարին'}).click();
+  await expect(school).toBeDisabled();
+  await release();
+  await expect(school).toBeEnabled();
+
+  await menu(page, 'Ուսուցիչներ').click();
+  const waiting = page.getByTestId('school-invite-row').filter({hasText: 'waiting@example.test'});
+  await hold('manage-staff-invitation:resend');
+  await waiting.getByRole('button', {name: 'Վերաուղարկել'}).click();
+  await expect(school).toBeDisabled();
+  await release();
+  await expect(school).toBeEnabled();
+  await hold('manage-staff-invitation:revoke');
+  page.once('dialog', dialog => dialog.accept());
+  await waiting.getByRole('button', {name: 'Չեղարկել'}).click();
+  await expect(school).toBeDisabled();
+  await release();
+  await expect(school).toBeEnabled();
+
+  await page.getByTestId('school-invite-open').click();
+  await page.locator('#teacherEmail').fill('new@example.test');
+  await hold('provision-staff-account:');
+  // A refused change must also be reported to the school it was made for.
+  await page.evaluate(() => { window.__w.fail = ['provision-staff-account']; });
+  await page.getByRole('button', {name: 'Ուղարկել հրավերը'}).click();
+  await expect(school).toBeDisabled();
+  await release();
+  await expect(page.locator('#teacherMessage')).toHaveClass(/is-error/);
+  await expect(school).toBeEnabled();
+  await school.selectOption('s2');
+  for (const id of ['teacherMessage', 'teachersMessage', 'yearMessage', 'yearFormMessage']) await expect(page.locator(`#${id}`)).toBeEmpty();
+  assert.deepEqual((await calls('provision-staff-account')).map(body => body.schoolId), ['s1']);
+  assert.deepEqual(errors, []);
+});
+
+test('a change that finishes after sign-out brings nothing back', async t => {
+  const {page, errors, calls} = await open(t, 'school-admin.html#yearPanel');
+  await page.evaluate(() => { window.__w.hold = 'manage-school-academic-year:archive'; });
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', {name: 'Արխիվացնել տարին'}).click();
+  await expect.poll(() => page.evaluate(() => Boolean(window.__release))).toBe(true);
+  await page.evaluate(() => { for (const listener of window.__auth) listener('SIGNED_OUT', null); });
+  const before = await page.evaluate(() => window.__calls.length);
+  await page.evaluate(async () => { window.__release(); await new Promise(resolve => setTimeout(resolve, 200)); });
+  assert.equal(await page.evaluate(() => window.__calls.length), before, 'nothing is read again');
+  await expect(page.locator('#yearMessage')).toBeEmpty();
+  await expect(page.locator('#yearList')).toBeEmpty();
+  assert.equal((await calls('manage-school-academic-year', 'archive')).length, 1);
   assert.deepEqual(errors, []);
 });
 

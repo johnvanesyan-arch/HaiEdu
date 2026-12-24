@@ -38,6 +38,10 @@ John approved five fixes after a second review of the finished pages:
 
 Trade-off: Results on a phone is about a fifth longer (1,847 px instead of 1,510 px in the same state).
 
+## Found in review of PR 602
+
+With several schools, switching schools while a change was being saved could show its result under the other school and clear that school's form. This applied to opening or archiving a year and to sending, resending or cancelling an invitation. The school choice now waits until the change is finished and reported, so a failure is not lost either. A reply that arrives after sign-out is ignored. No current admin has two schools.
+
 ## Exception that needs John's decision: “Invite again”
 
 The mock-up offered “Invite again” on an expired invitation, and I said it needed no server change. **That was wrong.** The live database function `service_register_staff_invite_14b` accepts an address only if its sign-in account was created within the last hour. For an address first invited over an hour ago, the service would send an email and then refuse the invitation. The link would give no access.
@@ -79,7 +83,7 @@ All with made-up accounts, never on production:
 - 92 native browser test files pass (1,323 tests).
 - 324 standard test files pass (2,314 tests). Two checks were updated and passed again: one lists the page scripts that may hold wording, and one pins the number of page texts.
 - Nine full local journeys with a real local database pass. After the five later fixes only `dashboards`, the one that opens these pages, was run again. The first `dashboards` run failed because its script clicked a refresh button that now appears only after a failed load. The script now asks for results through a filter, and the second run passed.
-- New tests: `tests/browser/school-admin-pages.browser.test.mjs` (17) and `tests/school-results.test.mjs` (4). The first 15 browser tests fail on the pages before this build, and the four that cover the later fixes fail on the build before them. Many of them look for parts that did not exist there, so the failures alone do not prove each old defect; the audit reproduced those directly.
+- New tests: `tests/browser/school-admin-pages.browser.test.mjs` (19) and `tests/school-results.test.mjs` (4). The first 15 browser tests fail on the pages before this build, and the four that cover the later fixes fail on the build before them. So do the two for the review finding. After that last fix, the browser tests that open these pages and the related standard tests were run again; the full suites run in CI. Many of them look for parts that did not exist there, so the failures alone do not prove each old defect; the audit reproduced those directly.
 - No sideways scrolling at 390 px, 1280 px, or 360 and 390 px with 200% text.
 - Static checks and the browser QA trigger check pass.
 

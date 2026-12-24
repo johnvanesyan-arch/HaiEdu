@@ -340,7 +340,21 @@ async function loadSchoolAnalytics({ resetFilters = false } = {}) {
   renderSchoolAnalytics(data);
 }
 
-async function invite(kind, values, messageId, form) {
+// A change belongs to the school it was started for. The school choice waits until the change is
+// finished and reported, so neither a success nor a failure can appear under another school.
+let pendingSchoolActions = 0;
+async function schoolAction(work) {
+  const version = accountVersion;
+  pendingSchoolActions++;
+  $("overviewSchool").disabled = true;
+  try {
+    await work(() => version === accountVersion);
+  } finally {
+    if (!--pendingSchoolActions) $("overviewSchool").disabled = false;
+  }
+}
+
+const invite = (kind, values, messageId, form) => schoolAction(async (signedIn) => {
   const button = form.querySelector("button[type=submit]");
   setButtonBusy(button, true, uiText("admin.school_admin.invite",undefined,adminTextHy));
   message(messageId, "");
@@ -355,6 +369,7 @@ async function invite(kind, values, messageId, form) {
   } finally {
     setButtonBusy(button, false, uiText("admin.school_admin.invite",undefined,adminTextHy));
   }
+  if (!signedIn()) return;
 
   if (error) {
     if (await functionErrorCode(error) === "mfa_required") {
@@ -372,8 +387,9 @@ async function invite(kind, values, messageId, form) {
   form.reset();
   if (kind === "teacher") openInviteForm(false);
   await loadPendingInvites();
+  if (!signedIn()) return;
   message(kind === "teacher" ? "teachersMessage" : messageId, uiText("admin.school_admin.invite.5",undefined,adminTextHy));
-}
+});
 
 function openInviteForm(open, focus = false) {
   const panel = $("teacherPanel"), button = $("inviteTeacherBtn"), wasOpen = !panel.hidden;
@@ -468,7 +484,7 @@ function inviteRow(invite, master) {
     resendButton.type = "button";
     resendButton.className = "ghost";
     resendButton.textContent = uiText("admin.school_admin.loadPendingInvites.8",undefined,adminTextHy);
-    resendButton.addEventListener("click", async () => {
+    resendButton.addEventListener("click", () => schoolAction(async (signedIn) => {
       setButtonBusy(resendButton, true, uiText("admin.school_admin.invite",undefined,adminTextHy));
       let result, resendError;
       try {
@@ -478,6 +494,7 @@ function inviteRow(invite, master) {
       } catch (requestError) {
         resendError = requestError;
       }
+      if (!signedIn()) return;
       if (resendError || result?.resendRequested !== true) {
         setButtonBusy(resendButton, false, uiText("admin.school_admin.invite",undefined,adminTextHy));
         if (await emailLimitExceeded(resendError))
@@ -487,8 +504,9 @@ function inviteRow(invite, master) {
           : uiText("admin.school_admin.loadPendingInvites.10",undefined,adminTextHy))), true);
       }
       await loadPendingInvites();
+      if (!signedIn()) return;
       message("pendingMessage", uiText("admin.school_admin.loadPendingInvites.11",undefined,adminTextHy));
-    });
+    }));
     actions.append(resendButton);
   }
 
@@ -496,7 +514,7 @@ function inviteRow(invite, master) {
   button.type = "button";
   button.className = "ghost sa-link danger-ghost";
   button.textContent = invite.expired ? uiText("admin.school_admin.removeExpired",undefined,adminTextHy) : uiText("control.cancel");
-  button.addEventListener("click", async () => {
+  button.addEventListener("click", () => schoolAction(async (signedIn) => {
     if (!window.confirm(invite.expired ? uiText("admin.school_admin.removeExpiredConfirm",undefined,adminTextHy)
       : uiText("admin.school_admin.loadPendingInvites.12",undefined,adminTextHy))) return;
     setButtonBusy(button, true, uiText("admin.school_admin.loadPendingInvites.13",undefined,adminTextHy));
@@ -508,14 +526,16 @@ function inviteRow(invite, master) {
     } catch (requestError) {
       revokeError = requestError;
     }
+    if (!signedIn()) return;
     if (revokeError || result?.revoked !== true) {
       setButtonBusy(button, false, uiText("admin.school_admin.loadPendingInvites.13",undefined,adminTextHy));
       return message("pendingMessage", (rateLimitMessage(revokeError) ?? uiText("admin.school_admin.loadPendingInvites.14",undefined,adminTextHy)), true);
     }
     await loadPendingInvites();
+    if (!signedIn()) return;
     // The list disappears when it becomes empty, so the result is said above it.
     message(master ? "pendingMessage" : "teachersMessage", uiText("admin.school_admin.loadPendingInvites.15",undefined,adminTextHy));
-  });
+  }));
   actions.append(button);
   row.append(main, actions);
   return row;
@@ -747,7 +767,7 @@ function yearCard(year, schoolId) {
   const canRestore = year.starts_on <= day && day <= year.ends_on;
   note.textContent = !archived ? uiText("admin.school_admin.archiveYearNote",undefined,adminTextHy)
     : canRestore ? "" : uiText("admin.school_admin.loadYears.3",undefined,adminTextHy);
-  button.addEventListener("click", async () => {
+  button.addEventListener("click", () => schoolAction(async (signedIn) => {
     if (!archived && !window.confirm(
       uiText("admin.school_admin.loadYears.4",undefined,adminTextHy),
     )) return;
@@ -760,25 +780,26 @@ function yearCard(year, schoolId) {
     } catch (requestError) {
       updateError = requestError;
     }
+    if (!signedIn()) return;
     if (updateError || result?.updated !== true) {
       setButtonBusy(button, false, "");
       return message("yearMessage", (rateLimitMessage(updateError) ?? (archived
         ? uiText("admin.school_admin.loadYears.5",undefined,adminTextHy)
         : uiText("admin.school_admin.loadYears.6",undefined,adminTextHy))), true);
     }
-    await reloadAfterYearChange(schoolId);
+    await reloadAfterYearChange();
+    if (!signedIn()) return;
     message("yearMessage", archived
       ? uiText("admin.school_admin.loadYears.7",undefined,adminTextHy)
       : uiText("admin.school_admin.loadYears.8",undefined,adminTextHy));
-  });
+  }));
   card.append(name, dates);
   if (!archived || canRestore) card.append(button);
   if (note.textContent) card.append(note);
   return card;
 }
 
-async function reloadAfterYearChange(schoolId) {
-  if ($("overviewSchool").value !== schoolId) return;
+async function reloadAfterYearChange() {
   await Promise.all([loadYears(), loadTeacherRoster(), loadSchoolAnalytics({ resetFilters: true })]);
 }
 
@@ -841,7 +862,7 @@ $("analyticsArchivedClasses").addEventListener("change", () => {
 $("analyticsClassFilter").addEventListener("change", () => { $("analyticsReleaseFilter").value="";$("analyticsUnitFilter").value="";loadSchoolAnalytics(); });
 $("analyticsReleaseFilter").addEventListener("change", () => { $("analyticsUnitFilter").value="";loadSchoolAnalytics(); });
 $("analyticsUnitFilter").addEventListener("change", () => loadSchoolAnalytics());
-$("yearForm").addEventListener("submit", async (event) => {
+$("yearForm").addEventListener("submit", (event) => schoolAction(async (signedIn) => {
   event.preventDefault();
   const form = event.currentTarget, button = form.querySelector("button[type=submit]"), schoolId = $("overviewSchool").value;
   setButtonBusy(button, true, uiText("admin.school_admin.page.2",undefined,adminTextHy));
@@ -858,6 +879,7 @@ $("yearForm").addEventListener("submit", async (event) => {
     error = requestError;
   }
   // The service explains a refusal in the response body, which arrives with the error.
+  if (!signedIn()) return;
   const refusal = error ? await functionErrorCode(error) : data?.error;
   setButtonBusy(button, false, uiText("admin.school_admin.page.2",undefined,adminTextHy));
   if (error || !data?.yearId) {
@@ -867,9 +889,10 @@ $("yearForm").addEventListener("submit", async (event) => {
     return;
   }
   form.reset();
-  await reloadAfterYearChange(schoolId);
+  await reloadAfterYearChange();
+  if (!signedIn()) return;
   message("yearMessage", uiText("admin.school_admin.page.5",undefined,adminTextHy));
-});
+}));
 
 $("refreshTeachersBtn").addEventListener("click", loadTeacherRoster);
 $("refreshYearsBtn").addEventListener("click", loadYears);
