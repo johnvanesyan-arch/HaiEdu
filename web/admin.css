@@ -4,6 +4,11 @@
 .admin-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 body.hm-has-role-sidebar .admin-topbar { padding: 0; border: 0; background: none; box-shadow: none; }
 #entryHeader.hidden, .hm-has-role-sidebar .security-head > button { display: none !important; }
+/* Before sign-in there is no menu frame, so the page keeps its own margins. */
+body:not(.hm-has-role-sidebar) > .admin-shell { padding: 24px 16px; }
+#entryHeader h1 { margin: 0; font-size: clamp(1.25rem, 6vw, 1.75rem); line-height: 1.25; }
+@media (max-width: 480px) { .admin-shell .security-head h1 { font-size: min(1.5rem, 9.5vw); } }
+#entryHeader { flex-wrap: wrap; gap: 12px; }
 .admin-auth { max-width: 620px; padding: 24px; }
 /* Choosing a menu item shows the page from the top, with the menu still in view. */
 .admin-view { scroll-margin-top: 100vh; }
@@ -83,3 +88,5 @@ body.hm-has-role-sidebar .admin-topbar { padding: 0; border: 0; background: none
 
 /* School results sit inside a fold, so their tables need no frame of their own. */
 #schoolResults .sa-results { padding: 0; border: 0; box-shadow: none; }
+
+#archiveFilterForm { margin-bottom: 8px; }

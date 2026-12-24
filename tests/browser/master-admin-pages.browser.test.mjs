@@ -68,8 +68,9 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
       deletions: () => ({users: w.deletionUsers, deletionRequests: w.deletions}),
       audit: () => ({users: w.users, auditEvents: w.audit}),
     };
+    const signedIn = value => (w.signedOut ? null : value);
     window.__haieduSupabaseClient = {
-      auth: {getSession: async () => ({data: {session}}), getUser: async () => ({data: {user: {id: 'actor'}}}), mfa: {getAuthenticatorAssuranceLevel: async () => ({data: {currentLevel: w.aal}})},
+      auth: {getSession: async () => ({data: {session: signedIn(session)}}), getUser: async () => ({data: {user: signedIn({id: 'actor'})}}), mfa: {getAuthenticatorAssuranceLevel: async () => ({data: {currentLevel: w.aal}})},
         onAuthStateChange: listener => { window.__auth.push(listener); return {data: {subscription: {unsubscribe() {}}}}; }},
       from: () => ({select() { return this; }, eq() { return this; }, order: async () => ({data: []}), maybeSingle: async () => ({data: {role: w.role, account_status: 'active'}})}),
       functions: {invoke: async (name, {body}) => {
@@ -92,6 +93,7 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
   await context.route('**/*', async route => {
     const url = new URL(route.request().url());
     if (url.origin !== origin) return route.abort();
+    if (url.pathname === state.late) await new Promise(resolve => setTimeout(resolve, 1000));
     if (url.pathname === '/supabase-browser.bundle.mjs') return route.fulfill({contentType: 'text/javascript',
       body: "export const createClient=()=>window.__haieduSupabaseClient;export const createAccountMfaScope=(...args)=>window.__mfaScope(...args);export {sessionOwner as accountSessionIdentity} from './auth-session-publication.mjs';export const createReadOnlyClient=()=>({from:table=>window.__haieduSupabaseClient.from(table)});"});
     try {
@@ -230,6 +232,12 @@ test('schools and their invitations are handled in one place', async t => {
   await expect(page.locator('#schoolInvitePanel')).toBeHidden();
   assert.deepEqual(await calls(page, 'provision-staff-account'), [{kind: 'school_admin', schoolName: 'Դպրոց Նոր', email: 'new@example.test'}]);
   await expect(page.locator('#invitesMessage')).not.toBeEmpty();
+});
+
+for (const late of ['/role-layout.js', '/admin.css', '/ux.js']) test(`a link to the invitations puts the focus there when ${late} loads late`, async t => {
+  const {page} = await open(t, 'admin.html#invitesPanel', Object.assign(world(), {late}));
+  await ready(page, 'schoolsSection');
+  await expect(page.locator('#invitesTitle')).toBeFocused();
 });
 
 test('a refused school invitation keeps what was typed', async t => {
@@ -386,6 +394,25 @@ test('an archived teacher\'s account opens on the archive list', async t => {
   await row.getByRole('link').click();
   await ready(page, 'archiveSection');
   await expect(page.locator('#archiveSearch')).toHaveValue('teacher-2@example.test');
+});
+
+for (const file of ['admin.html', 'admin-security.html']) for (const scale of [100, 200]) test(`${file} keeps its margins and whole words before sign-in at 390px with ${scale}% text`, async t => {
+  const {page} = await open(t, file, Object.assign(world(), {signedOut: true}), {width: 390, scale});
+  const heading = page.locator('main h1:visible').first(), action = page.locator('main a:visible').first();
+  await expect(heading).toBeVisible();
+  await expect(action).toBeVisible();
+  const [box, wrap] = await heading.evaluate(element => {
+    const words = [...element.textContent.matchAll(/\p{L}+/gu)].filter(match => {
+      const range = document.createRange();
+      range.setStart(element.firstChild, match.index);
+      range.setEnd(element.firstChild, match.index + match[0].length);
+      return new Set([...range.getClientRects()].map(rect => Math.round(rect.top))).size > 1;
+    });
+    return [element.getBoundingClientRect().left, words.map(match => match[0])];
+  });
+  assert.ok(box >= 12, `the heading starts ${box}px from the edge`);
+  assert.deepEqual(wrap, []);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
 });
 
 test('nothing about the previous account survives signing out', async t => {

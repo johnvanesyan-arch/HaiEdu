@@ -29,6 +29,11 @@ Status: **built on the working branch, not released.** John approved items 1–7
 
 Also found while building: the skip link on the school admin and master admin pages changed the address and sent the reader back to Home. It now moves the focus and keeps the section open.
 
+The full test run found two more:
+
+- On the school admin page, already released, a link straight to the invitation form did not put the cursor in the email field when part of the page loaded late. The form worked, but the reader had to tap the field.
+- Before sign-in, the new master admin and login protection pages had no side margins on a phone, and with 200% text their headings broke inside a word.
+
 ## Behaviour to know about
 
 - Erasing a student's data now requires typing the student's own email address, or their name if there is none. This is slower on purpose, because it cannot be undone.
@@ -54,6 +59,13 @@ Affected production QA:
 
 ## Verification
 
-In progress: the full browser, standard and local journey runs have not finished yet. Results will be recorded here.
+All with made-up accounts, never on production:
+
+- 93 native browser test files pass. The full run found three failing files. One led to the invitation link fix above. The other two still expected the old page or lacked a step in their setup; correcting one of them exposed the broken heading. After the fixes, the 16 files that open the changed pages were run again and pass.
+- 324 standard test files pass (2,314 tests). The related ones were run again after the fixes.
+- Nine local journeys against a local database: still running; the result will be recorded here.
+- New tests: `tests/browser/master-admin-pages.browser.test.mjs`, and three on the school admin pages (skip link, and the invitation link with a late script or style). The two invitation link tests fail on the previous source. The first 21 master admin tests also fail there, but many because they look for parts that did not exist, so that alone does not prove each defect; the audit reproduced the defects directly.
+- No sideways scrolling at 320, 390 and 1280 px, or at 390 px with 200% text.
+- Static checks and the browser QA trigger check pass.
 
 Not checked with a signed-in master admin on production, and no real email or deletion was sent. Owner usability acceptance: not given.

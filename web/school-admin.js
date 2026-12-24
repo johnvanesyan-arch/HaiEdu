@@ -391,14 +391,25 @@ const invite = (kind, values, messageId, form) => schoolAction(async (signedIn) 
   message(kind === "teacher" ? "teachersMessage" : messageId, uiText("admin.school_admin.invite.5",undefined,adminTextHy));
 });
 
+// The menu script shows the section, sometimes later than this page asks for the focus. Keep trying
+// until the page has loaded and the field has the focus, unless the reader has moved to another one.
+function focusWhenShown(target, stillWanted) {
+  const until = performance.now() + 10000;
+  requestAnimationFrame(function attempt() {
+    const current = document.activeElement;
+    if (!stillWanted() || performance.now() > until || (current !== document.body && current !== target && current?.isConnected && current.checkVisibility())) return;
+    if (current !== target) target.focus();
+    if (document.activeElement !== target || document.readyState !== "complete") requestAnimationFrame(attempt);
+  });
+}
+
 function openInviteForm(open, focus = false) {
   const panel = $("teacherPanel"), button = $("inviteTeacherBtn"), wasOpen = !panel.hidden;
   panel.hidden = !open;
   button.setAttribute("aria-expanded", String(open));
   button.hidden = open;
   if (open) message("teachersMessage", "");
-  // The menu shows the section in the same moment, so wait until it can take the focus.
-  if (focus && open !== wasOpen) requestAnimationFrame(() => (open ? $("teacherEmail") : button).focus());
+  if (focus && open !== wasOpen) focusWhenShown(open ? $("teacherEmail") : button, () => panel.hidden !== open);
 }
 
 async function loadPendingInvites() {

@@ -24,7 +24,8 @@ import{numericDate}from'/local-dates.mjs';
  const approveDeletion=()=>{throw Error('Not in this execution fixture');},rejectDeletion=approveDeletion;
  ${functions}
  document.querySelector('#console').classList.remove('hidden');for(const e of document.querySelectorAll('.admin-view'))e.hidden=e.id!=='deletionsSection';
- await loadDeletions();window.__ready=true;`;
+ // The page's loader, left out here, marks the section ready once its data has arrived.
+ await loadDeletions();document.querySelector('#deletionsSection').dataset.state='ready';window.__ready=true;`;
 }
 async function surface(t,{mode='privacy',actor=10,width=390,large=false}={}){
  const f=await privacyFixture();t.after(()=>f.db.close());const delivery=await f.send({...textDefinition,source:{kind:'pdf',attachmentId:null},response:{kind:'document',allowedFormats:['pdf']}},'selected',[id(371)]);
@@ -33,8 +34,9 @@ async function surface(t,{mode='privacy',actor=10,width=390,large=false}={}){
  const bc=await browser.newContext({viewport:{width,height:1000},reducedMotion:'reduce'});t.after(()=>bc.close());
  const p=await bc.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(10000);let held=null,drop=false;
  await p.addInitScript(({actor,credential,large})=>{
-  let session={user:{id:actor},access_token:credential};const listeners=[];window.__calls=[];window.__settled=0;
-
+  let session={user:{id:actor},access_token:credential};const listeners=[];window.__calls=[];window.__settled=0;window.__confirms=0;
+  // The student's account page still asks through the browser's own window; erasing on the admin page does not.
+  window.confirm=()=>{window.__confirms++;return true;};
   window.__client={auth:{getSession:async()=>({data:{session}}),getUser:async()=>({data:{user:{...session?.user,email:'synthetic@example.invalid'}}}),onAuthStateChange:fn=>{listeners.push(fn);return{data:{subscription:{unsubscribe(){}}}};}},functions:{invoke:async(name,{body})=>{
    window.__calls.push({name,body});const r=await fetch('/fixture/'+name,{method:'POST',headers:{Authorization:'Bearer '+credential,'Content-Type':'application/json'},body:JSON.stringify(body)}),data=await r.json();if(name==='manage-admin-account')window.__settled++;return r.ok?{data}:{data,error:{message:data.error,context:r}};
   }}};window.__switch=()=>{session={user:{id:'another-account'}};for(const fn of listeners)fn('SIGNED_IN',session);document.querySelector('#consoleMessage').textContent='Other account';document.querySelector('#deletionRows').innerHTML='<li>Other account</li>';};

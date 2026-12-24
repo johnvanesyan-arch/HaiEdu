@@ -52,15 +52,18 @@ async function fixture(t,file,{width=1280,large=false,evidence=false}={}){
 async function screenshot(page,name){if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){await mkdir(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR,{recursive:true});await page.screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+'/'+name+'.png',fullPage:true});}}
 for(const file of ['school-admin','admin'])for(const width of [390,1280])test(`${file} preserves separate practice versions and baseline at ${width}px/200%`,async t=>{
  const {page:p,errors}=await fixture(t,file,{width,large:true,evidence:true});
- if(file==='admin')await p.locator('[data-open-school]').click();
- else{
+ if(file==='admin'){
+  await p.getByTestId('admin-school-row').click();await p.getByTestId('admin-school-results').locator('summary').first().click();
+  await expect(p.getByTestId('school-result-row')).toHaveCount(1);await expect(p.getByTestId('school-result-row')).toContainText('80%');
+  await p.locator('#schoolResultsBody [data-record]>summary').click();
+ }else{
   await p.locator('.hm-role-nav a[href="#resultsPanel"]').click();
   // The table keeps versions apart too: the newest leads and the older one has its own line.
   await expect(p.getByTestId('school-result-row')).toHaveCount(1);await expect(p.getByTestId('school-result-row')).toContainText('80%');
   await expect(p.getByTestId('school-results')).toContainText('Մյուս գլուխներն ու տարբերակները · 1');
   await p.getByTestId('school-results-details').locator(':scope>summary').click();
  }
- const root=file==='admin'?p.locator('#schoolDetail [data-evidence]'):p.locator('#analyticsEvidenceGroups');
+ const root=file==='admin'?p.locator('#schoolResultsBody [data-evidence]'):p.locator('#analyticsEvidenceGroups');
  const practice=root.locator('[data-evidence-purpose=practice]'),baseline=root.locator('[data-evidence-purpose=diagnostic]');
  await expect(practice).toBeVisible();await expect(baseline).toBeVisible();
  assert.ok(await root.evaluate(el=>[...el.querySelectorAll('[data-evidence-purpose]')].map(e=>e.dataset.evidencePurpose).join(',')==='practice,diagnostic'));
@@ -102,20 +105,21 @@ for(const width of [390,1280])test(`School Admin uses scoped active classes and 
  await screenshot(p,'school-teacher-history-'+width);assert.deepEqual(await wordBreaks(p,'#teacherClassesTitle,.teacher-class-title strong'),[]);assert.deepEqual(errors,[]);
 });
 for(const width of [390,1280])test(`Master Admin filters exact programmes and retains history at ${width}px/200%`,async t=>{
- const {page:p,errors}=await fixture(t,'admin',{width,large:true});await p.locator('[data-open-school]').click();
- const teacher=p.locator('#schoolDetail details.person-card');await teacher.locator(':scope>summary').click();
+ const {page:p,errors}=await fixture(t,'admin',{width,large:true});await p.getByTestId('admin-school-row').click();
+ const teacher=p.getByTestId('admin-school-teachers').locator('.admin-people>li>details');await teacher.locator(':scope>summary').click();
  const history=teacher.locator('details.class-history');await expect(history).toHaveJSProperty('open',false);await expect(history).toContainText('Պահպանված դասարան Ա');
- assert.ok(['none','normal'].includes(await history.locator('summary').evaluate(e=>getComputedStyle(e,'::after').content)),'nested history must not inherit the open parent card’s Close action');
- await history.locator('summary').press('Enter');await expect(history).toHaveAttribute('open','');await expect(teacher).toHaveAttribute('open','');await history.locator('summary').press('Enter');await expect(history).toHaveJSProperty('open',false);
- const form=p.locator('#schoolDetail form').filter({has:p.locator('[name=subjectProgramId]')});
+ assert.ok(['none','normal'].includes(await history.locator(':scope>summary').evaluate(e=>getComputedStyle(e,'::after').content)),'nested history must not inherit the open parent card’s Close action');
+ await history.locator(':scope>summary').press('Enter');await expect(history).toHaveAttribute('open','');await expect(teacher).toHaveAttribute('open','');await history.locator(':scope>summary').press('Enter');await expect(history).toHaveJSProperty('open',false);
+ const openFilters=async()=>{await p.getByTestId('admin-school-results').locator('summary').first().click();await p.locator('#schoolResultsBody details').filter({has:p.locator('form')}).locator(':scope>summary').click();};
+ await openFilters();const form=p.locator('#schoolResultsBody form');
  await expect(form.locator('[name=classId] option')).toHaveCount(3);await form.locator('[name=subjectProgramId]').selectOption('a');await expect(form.locator('[name=classId] option')).toHaveCount(2);
  await form.locator('[name=includeArchived]').check();await expect(form.locator('[name=classId] option')).toHaveCount(3);await form.locator('[name=classId]').selectOption('archived-a');
  await expect.poll(()=>form.locator('[name=classId]').inputValue()).toBe('archived-a');await form.locator('[name=includeArchived]').uncheck();await expect(form.locator('[name=classId] option')).toHaveCount(2);
  await screenshot(p,'master-class-history-'+width);
- assert.deepEqual(await wordBreaks(p,'.class-assignment strong,.class-assignment button,.person-card>summary .person-name,.person-card>summary .admin-actions button'),[]);
- const layout=await p.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,outside:[...document.querySelectorAll('#schoolDetail *')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>({tag:e.tagName,className:e.className,right:e.getBoundingClientRect().right})),clipped:[...document.querySelectorAll('.school-analytics-filters button,.class-archive-toggle')].filter(e=>e.getClientRects().length&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)}));assert.ok(layout.scroll<=layout.width+1,JSON.stringify(layout));assert.deepEqual(layout.clipped,[]);
+ assert.deepEqual(await wordBreaks(p,'#schoolSection summary,#schoolSection strong,#schoolSection a'),[]);
+ const layout=await p.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,outside:[...document.querySelectorAll('#schoolSection *')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>({tag:e.tagName,className:e.className,right:e.getBoundingClientRect().right})),clipped:[...document.querySelectorAll('.class-archive-toggle')].filter(e=>e.getClientRects().length&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)}));assert.ok(layout.scroll<=layout.width+1,JSON.stringify(layout));assert.deepEqual(layout.clipped,[]);
  await p.evaluate(()=>window.__holdAnalytics=true);await form.locator('[name=subjectProgramId]').selectOption('b');await p.waitForFunction(()=>window.__held.length===1);
- await p.locator('[data-open-school]').click();await p.waitForFunction(()=>window.__held.length===2);
+ await p.locator('#schoolSection a[href="#schoolsSection"]').click();await p.getByTestId('admin-school-row').click();await openFilters();await p.waitForFunction(()=>window.__held.length===2);
  await p.evaluate(()=>{window.__holdAnalytics=false;window.__held.shift()();window.__held.shift()();});
- await expect(p.locator('#schoolDetail [name=subjectProgramId]')).toHaveValue('');assert.deepEqual(errors,[]);
+ await expect(form.locator('[name=subjectProgramId]')).toHaveValue('');assert.deepEqual(errors,[]);
 });

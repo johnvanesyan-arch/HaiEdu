@@ -102,6 +102,7 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
   await context.route('**/*', async route => {
     const url = new URL(route.request().url());
     if (url.origin !== origin) return route.abort();
+    if (url.pathname === state.late) await new Promise(resolve => setTimeout(resolve, 1000));
     if (url.pathname === '/supabase-browser.bundle.mjs') return route.fulfill({contentType: 'text/javascript',
       body: "export const createClient=()=>window.__haieduSupabaseClient;export {sessionOwner as accountSessionIdentity} from './auth-session-publication.mjs';export const createReadOnlyClient=()=>({from:table=>window.__haieduSupabaseClient.from(table)});"});
     try {
@@ -177,6 +178,13 @@ test('a new school sees three steps; opening the year explains an overlap and th
   await expect(page.locator('#teacherEmail')).toBeFocused();
   await expect(menu(page, 'Ուսուցիչներ')).toHaveAttribute('aria-current', 'page');
   assert.deepEqual(errors, []);
+});
+
+for (const late of ['/role-layout.js', '/school-admin.css']) test(`a link to the invitation form puts the focus in it when ${late} loads late`, async t => {
+  const {page} = await open(t, 'school-admin.html#teacherPanel', Object.assign(world(), {late}));
+  await expect(page.locator('#teacherEmail')).toBeFocused();
+  await page.locator('#closeInviteBtn').click();
+  await expect(page.locator('#inviteTeacherBtn')).toBeFocused();
 });
 
 test('an invitation goes to the chosen school, and the form keeps nothing after it was sent', async t => {
