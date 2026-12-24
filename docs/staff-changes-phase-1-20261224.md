@@ -41,6 +41,8 @@ Two new shared files, `_shared/staff-invitation-email.mjs` and `_shared/curricul
 
 - `tests/staff-changes-integration.py`, on a disposable local copy with real Postgres and the real sign-in service, now also in CI. It covers wrong roles, wrong school, two acceptances at once, two renewals at once, lapsed and cancelled addresses, an email that was already opened, refused accounts, subjects with open classes, install, failed install, undo and rights.
 - Server function tests with a simulated sign-in service, and browser tests with made-up accounts.
+- Results on the final code: 2,319 standard tests, all 93 browser test files and nine local journeys pass. The six new browser tests fail on the previous source.
+- The four live Edge Functions matched the repository byte for byte on 24 December 2026.
 - Pages viewed at 1280 and 390 pixels and at 200% text; no sideways scrolling.
 
 Not proven: that the live email service delivers these messages, and that the live sign-in service sends the password link without its security check for server requests. The local sign-in service has that check off. Test both with one real invitation after installation.
