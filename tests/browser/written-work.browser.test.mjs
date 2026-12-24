@@ -244,8 +244,11 @@ test('accepted English writing definition completes separately from automatic ev
  const evidence=async()=>({sessions:(await f.db.query('select * from learning_sessions order by id')).rows,mastery:(await f.db.query('select * from student_skill_mastery_by_release order by curriculum_release_id,student_id,skill_id')).rows});
  const before=await evidence();
  const learner=await pageFixture(t,f,false,{mobile:true}),marker=await pageFixture(t,f,true),s=learner.page,m=marker.page;
- await s.locator('[data-writing-open]').click();
- assert.equal(await s.locator('#courseTitle').innerText(),accepted.definition.title);
+ // The page keeps the unit's name while the task loads, so wait for the task before reading its title.
+ const unit=await s.locator('#courseTitle').innerText(),opening=learner.holdNext('open');
+ await s.locator('[data-writing-open]').click();await expect.poll(()=>Boolean(opening.resolve)).toBe(true);
+ assert.equal(await s.locator('#courseTitle').innerText(),unit);opening.resolve();
+ await expect(s.locator('#courseTitle')).toHaveText(accepted.definition.title);
  assert.equal(await s.locator('#courseTitle').getAttribute('lang'),accepted.definition.locale);
  assert.equal(await s.locator('[data-writing-assistance]').innerText(),accepted.definition.assistance.policy);
  assert.equal(await s.locator('[data-writing-text]').getAttribute('spellcheck'),'false');
