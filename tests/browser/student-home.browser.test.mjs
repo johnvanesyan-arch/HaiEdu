@@ -30,14 +30,19 @@ async function fixture(t,{width=1280,view='',selected=false,dashboardState,...op
   if(selected)for(const[k,v]of Object.entries({enrollment:id(6),release:id(7),unit:id(8)}))params.set(k,v);
   await page.goto(origin+'/index.html?'+params);
   if(options.signedOut)await page.locator('#publicEntry:not(.hidden)').waitFor();
-  else await page.waitForFunction(()=>document.querySelector('#studentCourseSelect, [data-retry-access], .amp-subject-card') || document.querySelector('#multiSubjectHome')?.textContent.includes('Հասանելի դասընթացներ դեռ չկան'));
+  else await page.waitForFunction(()=>document.querySelector('[data-retry-access], .amp-subject-card') || document.querySelector('#multiSubjectHome')?.textContent.includes('Հասանելի դասընթացներ դեռ չկան'));
   await page.evaluate(()=>document.fonts.ready);
   return {page,errors};
 }
-async function choose(page,course=6,program=9,unit=8,release=7) {
-  await page.locator('#studentCourseSelect').selectOption(id(course)+':'+id(program));
-  await page.locator('#studentUnitSelect').selectOption(id(course)+':'+id(release)+':'+id(unit));
+// Home follows the unit the student opens: a course card's unit link, then Home again.
+async function choose(page,course=6,unit=8,release=7) {
+  const card=page.locator('#mySubjects .amp-subject-card').filter({has:page.locator(`a[href*="enrollment=${id(course)}"][href*="unit=${id(unit)}"]`)});
+  if(await card.locator('.student-unit-links').getAttribute('open')===null)await card.locator('summary').click();
+  await card.locator(`.amp-subject-class-list a[href*="release=${id(release)}"][href*="unit=${id(unit)}"]`).click();
+  await page.waitForURL('**/course.html?**');
+  await page.goto(origin+'/index.html');
 }
+const shownUnit=page=>page.evaluate(()=>{const p=new URL(location.href).searchParams;return [p.get('enrollment'),p.get('release'),p.get('unit')].join(':');});
 test('Home modules share one SDK client and load no teacher bundle',async t=>{
   const {page,errors}=await fixture(t,{width:390,selected:true});
   await page.locator('.student-continue').waitFor();
@@ -47,9 +52,9 @@ test('Home modules share one SDK client and load no teacher bundle',async t=>{
   assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').some(e=>new URL(e.name).hostname==='esm.sh'||new URL(e.name).pathname.includes('teacher-dependencies'))),false);
 });
 
-test('new assigned work is visible before learning content and on the normal-text first Home screen',async t=>{
+test('new assigned work follows the next step in one line and fits the normal-text first Home screen',async t=>{
  const {page,errors}=await fixture(t,{width:390,selected:true,activity:true});
- await expect(page.locator('[data-activity-counts]')).toContainText('Կատարելու՝ 1');
+ await expect(page.locator('[data-activity-counts]')).toHaveText('Ուսուցչից՝ 1 կատարելու աշխատանք');
  for(const width of [390,768,1280])for(const large of [false,true]){
   await page.setViewportSize({width,height:844});
   await page.evaluate(async large=>{document.documentElement.style.fontSize=large?'200%':'100%';window.scrollTo(0,0);await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));},large);
@@ -57,13 +62,13 @@ test('new assigned work is visible before learning content and on the normal-tex
    const box=document.querySelector('[data-testid="assignment-activity"]').getBoundingClientRect();
    const counts=document.querySelector('[data-activity-counts]').getBoundingClientRect();
    const next=document.querySelector('.student-next-section').getBoundingClientRect();
-   return{boxTop:box.top,boxBottom:box.bottom,countsTop:counts.top,countsBottom:counts.bottom,nextTop:next.top,height:innerHeight,width:innerWidth,scroll:document.documentElement.scrollWidth};
+   return{boxTop:box.top,boxBottom:box.bottom,countsTop:counts.top,countsBottom:counts.bottom,nextBottom:next.bottom,pathTop:document.querySelector('#studentPath').getBoundingClientRect().top,navTop:[...document.querySelectorAll('.amp-mobile-nav')].filter(e=>getComputedStyle(e).position==='fixed'&&e.getClientRects().length).map(e=>e.getBoundingClientRect().top)[0]??innerHeight,height:innerHeight,width:innerWidth,scroll:document.documentElement.scrollWidth};
   });
   assert.ok(m.boxTop>=0&&m.countsTop>=m.boxTop&&m.countsBottom<=m.boxBottom,JSON.stringify({width,large,...m}));
-  // Enlarged text may scroll vertically; the notice must remain the first
-  // content panel. At normal text its actionable count fits the first screen.
-  if(!large)assert.ok(m.countsBottom<=m.height,JSON.stringify({width,large,...m}));
-  assert.ok(m.boxBottom<=m.nextTop+1,'Assignments must be discoverable before the learning path: '+JSON.stringify(m));
+  // Enlarged text may scroll vertically. At normal text the line fits the first
+  // screen, above the phone menu.
+  if(!large)assert.ok(m.countsBottom<=m.navTop,JSON.stringify({width,large,...m}));
+  assert.ok(m.boxTop>=m.nextBottom-1&&(m.width>=1000||m.boxBottom<=m.pathTop+1),'Teacher news follows the next step: '+JSON.stringify(m));
   assert.ok(m.scroll<=m.width+1,JSON.stringify(m));
   if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){const dir=path.resolve(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR);await mkdir(dir,{recursive:true});await page.screenshot({path:path.join(dir,`assignment-home-positive-${width}-${large?200:100}.png`),fullPage:true});}
  }
@@ -102,23 +107,18 @@ for(const width of [320,360,768,1280])test(`Forest Home is readable and containe
 });
 test('Home never chooses a default subject or starts a session; selection preserves release and active target',async t=>{
   const {page,errors}=await fixture(t);
-  assert.equal(await page.locator('#studentCourseSelect').inputValue(),'');
+  assert.equal(await shownUnit(page),'::');assert.equal(await page.locator('.student-course-compact.is-selected').count(),0);
   assert.equal(await page.evaluate(()=>window.__homeFixture.calls.filter(c=>c.name==='get-student-dashboard'&&!c.body.navigation).length),0);
   await choose(page);await page.locator('.student-continue').waitFor();
   const href=await page.locator('.student-continue').getAttribute('href');
   assert.match(href,new RegExp('release='+id(7)));assert.match(href,new RegExp('skill='+id(70)));
-  await choose(page,1,4,5,20);await page.locator('.student-continue').waitFor();
+  await choose(page,1,5,20);await page.locator('.student-continue').waitFor();
   assert.match(await page.locator('.student-continue').getAttribute('href'),new RegExp('release='+id(20)));
   assert.equal(await page.evaluate(()=>window.__homeFixture.calls.some(c=>c.name==='start-learning-session')),false);
   assert.deepEqual(errors,[]);
 });
-test('late unit responses and revoked access cannot restore old Home actions',async t=>{
-  const {page,errors}=await fixture(t,{held:true});
-  await choose(page);await page.waitForFunction(()=>window.__homeFixture.pending.length>0);
-  await choose(page,1,4,5,20);await page.waitForFunction(()=>window.__homeFixture.pending.length>1);
-  await page.evaluate(()=>window.__homeFixture.release());await page.locator('.student-continue').waitFor();
-  assert.match(await page.locator('.student-continue').getAttribute('href'),new RegExp('release='+id(20)));
-  await page.evaluate(()=>{window.__homeFixture.hold();});await choose(page);
+test('a late unit response after revoked access cannot restore old Home actions',async t=>{
+  const {page,errors}=await fixture(t,{held:true,selected:true});
   await page.waitForFunction(()=>window.__homeFixture.pending.length>0);
   await page.evaluate(()=>window.__homeFixture.revoke());await page.getByText('Ձեր ուսուցումը սկսվում է այստեղ',{exact:true}).waitFor();
   await page.evaluate(()=>window.__homeFixture.release());assert.equal(await page.locator('.student-continue').count(),0);
@@ -126,13 +126,13 @@ test('late unit responses and revoked access cannot restore old Home actions',as
 });
 test('same-account refresh keeps selection and focus; account switch rejects prior pending work',async t=>{
   const {page,errors}=await fixture(t,{selected:true});
-  await page.locator('.student-continue').waitFor();await page.locator('#studentUnitSelect').focus();
-  const value=await page.locator('#studentUnitSelect').inputValue();
+  await page.locator('.student-continue').waitFor();await page.locator('.student-unit-links summary').first().focus();
+  const value=await shownUnit(page);
   await page.evaluate(()=>window.__homeFixture.refresh());
   await page.waitForFunction(()=>document.querySelector('.student-continue'));
-  assert.equal(await page.locator('#studentUnitSelect').inputValue(),value);
-  assert.equal(await page.evaluate(()=>document.activeElement.id),'studentUnitSelect');
-  await page.evaluate(()=>window.__homeFixture.hold());await choose(page,1,4,5,20);
+  assert.equal(await shownUnit(page),value);
+  assert.equal(await page.evaluate(()=>document.activeElement.tagName),'SUMMARY');
+  await page.addInitScript(()=>window.__homeFixture?.hold());await page.reload();
   await page.waitForFunction(()=>window.__homeFixture.pending.length>0);
   await page.evaluate(()=>window.__homeFixture.switchAccount());
   await page.waitForFunction(()=>document.querySelectorAll('.amp-subject-card').length===1);
@@ -145,12 +145,14 @@ test('course and work views retain context, keyboard disclosures and course-only
   const {page,errors}=await fixture(t,{view:'work',selected:true,width:360});
   assert.equal(await page.locator('.amp-mobile-link').count(),4);
   assert.equal(await page.locator('.amp-mobile-nav').getByText('Առաջընթաց',{exact:true}).count(),0);
-  assert.equal(await page.locator('.amp-mobile-nav').getByText('Իմ աշխատանքները',{exact:true}).count(),1);
+  assert.equal(await page.locator('.amp-mobile-nav').getByRole('link',{name:'Իմ աշխատանքները',exact:true}).count(),1);
   for(const link of await page.locator('.amp-subject-card > a').all())assert.match(await link.getAttribute('href'),/tab=writing/);
   const writing=page.getByTestId('work-writing');await expect(writing).not.toHaveAttribute('open');await writing.locator(':scope > summary').press('Enter');
   const details=page.locator('.student-unit-links').first();await details.locator('summary').press('Enter');await expect(details).toHaveAttribute('open','');
   assert.ok(await page.locator('[href*="materials"]').count()>=2);
   assert.equal(await page.locator('.amp-mobile-link[aria-label="Նյութերի գրադարան"]').innerText(),'Գրադարան');
+  assert.deepEqual(await page.locator('.amp-mobile-link').evaluateAll(l=>l.map(a=>a.innerText.trim())),['Գլխավոր','Դասընթաց','Աշխատանք','Գրադարան']);
+  assert.equal(await page.locator('.amp-mobile-link svg').evaluateAll(l=>new Set(l.map(e=>e.innerHTML)).size),4,'Four different icons');
   assert.deepEqual(errors,[]);
 });
 test('My work unit link opens writing while the independent custom-task inbox is still loading',async t=>{
@@ -169,7 +171,7 @@ for(const width of [360,1280])test(`My work owns the complete writing journey at
   await page.locator('.written-list article').first().waitFor();
   const assertWork=async()=>{
     assert.equal(new URL(page.url()).searchParams.get('tab'),'writing');
-    assert.match(await page.locator(nav+' a[aria-current="page"]').innerText(),/Իմ աշխատանքները/);
+    await expect(page.locator(nav).getByRole('link',{name:'Իմ աշխատանքները',exact:true})).toHaveAttribute('aria-current','page');
     assert.equal(await page.locator('#courseCollectionLabel').innerText(),'ԻՄ ԱՇԽԱՏԱՆՔՆԵՐԸ');
     assert.equal(await page.locator('.written-list article').count(),3);
     assert.match(await page.locator('.written-list').innerText(),/Սևագիր/);
@@ -195,7 +197,7 @@ for(const width of [360,1280])test(`My work owns the complete writing journey at
   await page.locator(nav).getByRole('link',{name:'Դասընթացներ',exact:true}).click();
   await page.locator('.amp-subject-card').filter({hasText:'Անգլերեն'}).getByRole('link',{name:'Բացել դասընթացը',exact:true}).click();
   await page.getByTestId('course-next-step').waitFor();
-  assert.match(await page.locator(nav+' a[aria-current="page"]').innerText(),/Դասընթացներ/);
+  await expect(page.locator(nav).getByRole('link',{name:'Դասընթացներ',exact:true})).toHaveAttribute('aria-current','page');
   assert.equal(await page.locator('.written-work').count(),0);
   await page.locator('.course-tabs').getByRole('link',{name:'Գրավոր աշխատանքներ',exact:true}).click();
   await page.locator('.written-list article').first().waitFor();await assertWork();
@@ -212,7 +214,7 @@ test('a subject without published writing stays in My work and explains its empt
   await page.getByText('Այս գլխի համար գրավոր առաջադրանք դեռ չի հրապարակվել։',{exact:true}).waitFor();
   assert.equal(new URL(page.url()).searchParams.get('tab'),'writing');
   assert.equal(new URL(page.url()).searchParams.get('enrollment'),id(1));
-  assert.match(await page.locator('.amp-mobile-nav a[aria-current="page"]').innerText(),/Իմ աշխատանքները/);
+  await expect(page.locator('.amp-mobile-nav').getByRole('link',{name:'Իմ աշխատանքները',exact:true})).toHaveAttribute('aria-current','page');
   assert.equal(await page.locator('.course-mode-card').count(),0);
   assert.equal(await page.locator('.written-list article').count(),0);
   await page.locator('#courseCollectionLink').click();await page.locator('.amp-subject-card').first().waitFor({state:'attached'});
@@ -222,7 +224,7 @@ test('a subject without published writing stays in My work and explains its empt
 test('empty, failed and recovered course access are distinct; signed-out Home stays public',async t=>{
   const empty=await fixture(t,{empty:true});assert.match(await empty.page.locator('#multiSubjectHome').innerText(),/Հասանելի դասընթացներ դեռ չկան/);
   const failed=await fixture(t,{error:true});await failed.page.locator('[data-retry-access]').waitFor();
-  await failed.page.evaluate(()=>window.__homeFixture.recover());await failed.page.locator('#studentCourseSelect').waitFor();
+  await failed.page.evaluate(()=>window.__homeFixture.recover());await failed.page.locator('.amp-subject-card').first().waitFor();
   const signedOut=await fixture(t,{signedOut:true});assert.equal(await signedOut.page.locator('.amp-side-nav').isVisible(),false);
   assert.deepEqual([...empty.errors,...failed.errors,...signedOut.errors],[]);
 });
@@ -283,19 +285,19 @@ for(const width of [375,1280])test(`Home leads with the next learning step at ${
   const {page,errors}=await fixture(t,{width,selected:true});
   await page.locator('.student-continue').waitFor();
   const layout=await page.evaluate(()=>{
-    const next=document.querySelector('#studentNextStep'),select=document.querySelector('#studentCourseSelect'),cards=document.querySelector('#mySubjects');
+    const next=document.querySelector('#studentNextStep'),cards=document.querySelector('#mySubjects');
     const note=document.querySelector('.student-pilot-note'),panel=document.querySelector('#modePanel'),action=document.querySelector('.student-continue');
     const nav=[...document.querySelectorAll('.amp-mobile-nav')].find(el=>el.getClientRects().length&&getComputedStyle(el).position==='fixed');
     const after=(a,b)=>Boolean(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);
     return {
-      nextBeforeSelect:after(next,select),selectBeforeCards:after(select,cards),noteAfterContent:after(panel,note),
+      nextBeforeCards:after(next,cards),selects:document.querySelectorAll('#multiSubjectHome select').length,noteAfterContent:after(panel,note),
       welcome:document.querySelectorAll('#multiSubjectHome .student-home-welcome').length,
       sectionTitle:next.closest('section')?.querySelector('h2')?.id,
       actionVisible:action.getBoundingClientRect().bottom<=innerHeight-(nav?nav.getBoundingClientRect().height:0),
       note:{bg:getComputedStyle(note).backgroundColor,fg:getComputedStyle(note).color},
     };
   });
-  assert.deepEqual(layout,{nextBeforeSelect:true,selectBeforeCards:true,noteAfterContent:true,welcome:0,sectionTitle:'studentNextTitle',actionVisible:true,
+  assert.deepEqual(layout,{nextBeforeCards:true,selects:0,noteAfterContent:true,welcome:0,sectionTitle:'studentNextTitle',actionVisible:true,
     note:{bg:'rgb(238, 241, 235)',fg:'rgb(88, 105, 95)'}});
   assert.deepEqual(errors,[]);
 });
@@ -322,8 +324,8 @@ test('Home greets the student and shows the selected unit path from the same req
   assert.deepEqual(await path.locator('li').evaluateAll(l=>l.map(e=>e.dataset.pathState)),['done','current','locked']);
   await expect(path).toContainText('պատասխանված է 3 / 8');
   assert.equal(await path.textContent().then(t=>/12|75%/.test(t)),false,'No diagnostic score on Home');
-  // Order: next step, then path, then the selectors; one dashboard read for both.
-  assert.ok(await page.evaluate(()=>{const n=document.querySelector('.student-next-section'),p=document.querySelector('#studentPath'),s=document.querySelector('.student-selection');return n.compareDocumentPosition(p)&Node.DOCUMENT_POSITION_FOLLOWING&&p.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING;}));
+  // Order: next step, then path, then the courses; one dashboard read for both.
+  assert.ok(await page.evaluate(()=>{const n=document.querySelector('.student-next-section'),p=document.querySelector('#studentPath'),s=document.querySelector('#mySubjects');return n.compareDocumentPosition(p)&Node.DOCUMENT_POSITION_FOLLOWING&&p.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING;}));
   assert.equal(await page.evaluate(()=>window.__homeFixture.calls.filter(c=>c.name==='get-student-dashboard'&&!c.body.navigation).length),1);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   assert.deepEqual(errors,[]);
@@ -370,7 +372,6 @@ test('Home course cards are compact, keep their hooks and show readiness only fo
   await expect(page.locator('.student-course-compact.is-selected')).toHaveCount(1);
   assert.equal(await page.locator('#mySubjects .student-card-art').count(),0,'No large artwork on Home');
   const selected=page.locator('.student-course-compact.is-selected');
-  await expect(selected.locator('.student-course-kicker')).toBeVisible();
   await expect(selected.locator('.student-course-readiness-line')).toContainText('2 / 5');
   assert.equal(await page.locator('.student-course-compact:not(.is-selected) .student-course-readiness-slot:not(:empty)').count(),0);
   // The production acceptance hooks remain: card, unit list behind the summary, unit links.
@@ -382,42 +383,71 @@ test('Home course cards are compact, keep their hooks and show readiness only fo
   assert.ok(await courses.page.locator('#mySubjects .student-card-art').count()>0);
   assert.deepEqual([...errors,...courses.errors],[]);
 });
-test('Home feedback card lists work returned for revision and opens My work on «Returned»',async t=>{
-  const {page,errors}=await fixture(t,{width:390,workItems:true,combinedWork:true});
-  const card=page.locator('#studentFeedback .student-feedback-card');
-  await expect(card).toContainText('Ձեր աշխատանքը վերադարձվել է վերանայման');
-  await expect(card).toContainText('Լաբորատոր աշխատանքի շտկում');
-  const reads=await page.evaluate(()=>window.__homeFixture.calls.filter(c=>c.name==='get-student-work'));
-  assert.equal(reads.length,2);assert.equal(reads.filter(c=>c.body.action==='inbox').length,1);assert.equal(reads.filter(c=>c.body.action==='activity').length,1);
-  assert.deepEqual(reads.find(c=>c.body.action==='inbox').body,{action:'inbox',payload:{state:'current'}});
-  assert.deepEqual(reads.find(c=>c.body.action==='activity').body,{action:'activity',payload:{}});
-  await card.locator('a').click();
-  await page.locator('.student-work-toolbar').waitFor();
-  await expect(page.locator('[data-work-filter="returned"]')).toHaveAttribute('aria-pressed','true');
-  await expect(page.locator('.student-work-item h3').first()).toHaveText('Լաբորատոր աշխատանքի շտկում');
-  assert.deepEqual(errors,[]);
-});
-test('Home without returned work, or when the list fails, shows no feedback card',async t=>{
-  for(const options of [{},{workItems:true,combinedWork:'unavailable'}]){
-    const {page,errors}=await fixture(t,{width:390,...options});
-    await expect.poll(()=>page.evaluate(()=>window.__homeFixture.calls.some(c=>c.name==='get-student-work'))).toBe(true);
-    await page.waitForTimeout(200);
-    await expect(page.locator('#studentFeedback')).toBeEmpty();
+const reply=(page,data)=>page.evaluate(data=>{const original=window.__client.functions.invoke;window.__client.functions.invoke=async(name,args)=>name==='get-student-work'&&args?.body?.action==='activity'?data?{data}:{data:{error:'service_unavailable'},error:{}}:original(name,args);},data);
+const activityItem=(n,kind)=>({source:'task',kind,id:id(n),eventId:'task:'+id(n),title:'Synthetic '+n,at:'2026-12-01T08:00:00Z',context:{enrollmentId:id(6),curriculumReleaseId:id(7),unitId:id(8)}});
+const activityData=(counts,items,rest={})=>({version:'assignment-activity-v1',role:'student',supported:true,snapshotAt:'2026-12-01T09:00:00Z',counts,countsComplete:true,complete:true,items,...rest});
+test('Home and Courses name teacher news in one line that opens the right My work state',async t=>{
+  const cases=[
+    [activityData({todo:1,feedback:2},[activityItem(1,'returned'),activityItem(2,'assigned'),activityItem(3,'reviewed')]),'Ուսուցչից՝ 1 վերադարձված · 1 կատարելու · 1 ստուգված աշխատանք','returned',true],
+    [activityData({todo:2,feedback:0},[activityItem(1,'assigned'),activityItem(2,'assigned')]),'Ուսուցչից՝ 2 կատարելու աշխատանք','todo',false],
+    [activityData({todo:0,feedback:1},[activityItem(1,'reviewed')]),'Ուսուցչից՝ 1 ստուգված աշխատանք','returned',false],
+    [activityData({todo:30,feedback:1},[activityItem(1,'returned')],{complete:false,countsComplete:false}),'Ուսուցչից՝ 1+ վերադարձված · 30+ կատարելու աշխատանք','returned',true],
+  ];
+  for(const view of ['','courses']){
+    const {page,errors}=await fixture(t,{width:390,view,selected:!view,combinedWork:true,workItems:true,activity:true});
+    const line=page.locator('[data-activity-line]');await expect(line).toHaveText('Ուսուցչից՝ 1 կատարելու աշխատանք');
+    for(const [data,text,show,returned] of cases){
+      await reply(page,data);await page.clock.install?.().catch(()=>{});
+      await page.evaluate(()=>window.dispatchEvent(new CustomEvent('haiedu-course-access',{detail:{accessStatus:'loading',contexts:null}})));
+      await page.evaluate(()=>window.dispatchEvent(new CustomEvent('haiedu-course-access',{detail:window.HaiEduCourseAccess})));
+      await expect(line).toHaveText(text);
+      assert.equal(new URL(await line.getAttribute('href'),page.url()).search,'?view=work&show='+show);
+      assert.equal(await line.evaluate(e=>e.hasAttribute('data-returned')),returned);
+      assert.ok(await line.evaluate(e=>e.getBoundingClientRect().height)>=44);
+    }
+    // Home no longer needs a second request for returned work.
+    assert.equal(await page.evaluate(()=>window.__homeFixture.calls.some(c=>c.name==='get-student-work'&&c.body.action==='inbox')),false);
+    await line.click();await page.locator('.student-work-toolbar').waitFor();
+    await expect(page.locator('[data-work-filter="returned"]')).toHaveAttribute('aria-pressed','true');
     assert.deepEqual(errors,[]);
   }
 });
-test('Home desktop places the path beside the next step and the feedback beside the courses',async t=>{
-  const {page,errors}=await fixture(t,{width:1280,selected:true,workItems:true,combinedWork:true});
-  await page.locator('#studentPath li').first().waitFor();await page.locator('.student-feedback-card').waitFor();
+test('Home shows no teacher line without news, and a retry when the news cannot be read',async t=>{
+  const {page,errors}=await fixture(t,{width:390,selected:true});
+  await expect.poll(()=>page.evaluate(()=>window.__homeFixture.calls.some(c=>c.name==='get-student-work'))).toBe(true);
+  await expect(page.locator('[data-student-assignment-activity]')).toBeHidden();
+  await reply(page,null);
+  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('haiedu-course-access',{detail:{accessStatus:'loading',contexts:null}})));
+  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('haiedu-course-access',{detail:window.HaiEduCourseAccess})));
+  const retry=page.getByTestId('assignment-activity-refresh');await expect(retry).toBeVisible();
+  await expect(page.locator('[data-activity-line]')).toBeHidden();
+  await reply(page,activityData({todo:1,feedback:0},[activityItem(1,'assigned')]));await retry.click();
+  await expect(page.locator('[data-activity-line]')).toContainText('1 կատարելու');await expect(retry).toBeHidden();
+  assert.deepEqual(errors,[]);
+});
+test('Home desktop places the path beside the next step, then teacher news, then the courses',async t=>{
+  const {page,errors}=await fixture(t,{width:1280,selected:true,activity:true});
+  await page.locator('#studentPath li').first().waitFor();await page.locator('[data-activity-line]').waitFor();
   const box=s=>page.locator(s).boundingBox();
-  const [next,path,courses,feedback]=await Promise.all(['.student-next-section','#studentPath','#mySubjects','#studentFeedback'].map(box));
+  const [next,path,courses,line]=await Promise.all(['.student-next-section','#studentPath','#mySubjects','[data-activity-line]'].map(box));
   assert.ok(path.x>next.x+next.width-1,'Path is right of the next step');
-  assert.ok(feedback.x>courses.x+courses.width-1,'Feedback is right of the courses');
+  assert.ok(line.y>=Math.max(next.y+next.height,path.y+path.height)-1&&courses.y>=line.y+line.height-1);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   // Phone keeps one column.
   await page.setViewportSize({width:390,height:900});
-  const [n2,p2]=await Promise.all(['.student-next-section','#studentPath'].map(box));
-  assert.ok(p2.y>=n2.y+n2.height-1,'Path below the next step on a phone');
+  const [n2,l2,p2]=await Promise.all(['.student-next-section','[data-activity-line]','#studentPath'].map(box));
+  assert.ok(l2.y>=n2.y+n2.height-1&&p2.y>=l2.y+l2.height-1,'News, then the path, below the next step on a phone');
+  assert.deepEqual(errors,[]);
+});
+test('Home follows the last opened unit, also after Back, and opens the unit list only when nothing is chosen',async t=>{
+  const {page,errors}=await fixture(t,{selected:true});await page.locator('.student-continue').waitFor();
+  assert.equal(await page.locator('.student-unit-links[open]').count(),0);
+  const physics=page.locator('#mySubjects .amp-subject-card').filter({hasText:'Ֆիզիկա'});
+  await physics.locator('summary').click();await physics.locator(`a[href*="unit=${id(5)}"][href*="release=${id(20)}"]`).last().click();
+  await page.waitForURL('**/course.html?**');await page.goBack();await page.locator('.student-continue').waitFor();
+  await expect.poll(()=>shownUnit(page)).toBe([id(1),id(20),id(5)].join(':'));
+  await expect(page.locator('.student-continue')).toHaveAttribute('href',new RegExp('release='+id(20)));
+  await expect(page.locator('.student-course-compact.is-selected')).toContainText('Ֆիզիկա');
   assert.deepEqual(errors,[]);
 });
 
@@ -447,15 +477,6 @@ test('Home next step names the concrete step and links without starting an attem
     assert.deepEqual(errors,[]);
   }
 });
-test('Home dropdowns name the course and unit without repeating class, school or release',async t=>{
-  const {page,errors}=await fixture(t,{width:390,selected:true});
-  const courses=await page.locator('#studentCourseSelect option:not([value=""])').allTextContents();
-  assert.ok(courses.every(label=>!label.includes('Փորձնական')),'No school in course options: '+courses.join(' | '));
-  assert.equal(new Set(courses).size,courses.length,'Options stay distinguishable');
-  const units=await page.locator('#studentUnitSelect option:not([value=""])').allTextContents();
-  assert.ok(units.every(label=>!label.includes('Թողարկում')),'No release number when unit titles differ');
-  assert.deepEqual(errors,[]);
-});
 test('Home and Courses put the join link after the course list; cards show the course illustration',async t=>{
   for (const view of ['','courses']) {
     const {page,errors}=await fixture(t,{width:390,view,selected:view===''});
@@ -480,11 +501,10 @@ const remember=(page,record)=>page.evaluate(r=>localStorage.setItem('haiedu.last
 const dashboardReads=page=>page.evaluate(()=>window.__homeFixture.calls.filter(c=>c.name==='get-student-dashboard'&&!c.body.navigation).map(c=>c.body));
 test('Home reopens on the unit this account last chose, with one dashboard read and no start',async t=>{
   const {page,errors}=await fixture(t);
-  await choose(page,1,4,5,20);await page.locator('.student-continue').waitFor();
+  await choose(page,1,5,20);await page.locator('.student-continue').waitFor();
   assert.deepEqual(JSON.parse(await page.evaluate(()=>localStorage.getItem('haiedu.lastLearningSelection'))),{userId:id(90),enrollmentId:id(1),curriculumReleaseId:id(20),unitId:id(5)});
   await page.goto(origin+'/index.html');await page.locator('.student-continue').waitFor();
-  assert.equal(await page.locator('#studentCourseSelect').inputValue(),id(1)+':'+id(4));
-  assert.equal(await page.locator('#studentUnitSelect').inputValue(),id(1)+':'+id(20)+':'+id(5));
+  assert.equal(await shownUnit(page),id(1)+':'+id(20)+':'+id(5));
   assert.deepEqual(await dashboardReads(page),[{enrollmentId:id(1),curriculumReleaseId:id(20),unitId:id(5)}]);
   const url=new URL(page.url());assert.equal(url.searchParams.get('unit'),id(5));assert.equal(url.searchParams.has('action'),false);
   assert.match(await page.locator('#mySubjects .amp-subject-card.is-selected').innerText(),/Ֆիզիկա/);
@@ -495,9 +515,9 @@ test('Home ignores a remembered unit from another account, a revoked unit or bro
   const {page,errors}=await fixture(t);
   for(const record of [{userId:id(91),enrollmentId:id(1),curriculumReleaseId:id(20),unitId:id(5)},{userId:id(90),enrollmentId:id(1),curriculumReleaseId:id(20),unitId:id(99)},'{broken']){
     await page.evaluate(r=>localStorage.setItem('haiedu.lastLearningSelection',typeof r==='string'?r:JSON.stringify(r)),record);
-    await page.goto(origin+'/index.html');await page.locator('#studentCourseSelect').waitFor();
+    await page.goto(origin+'/index.html');await page.locator('.amp-subject-card').first().waitFor();
     await page.getByText('Ո՞ր բաժնից շարունակենք',{exact:true}).waitFor();
-    assert.equal(await page.locator('#studentCourseSelect').inputValue(),'');
+    assert.equal(await shownUnit(page),'::');
     assert.deepEqual(await dashboardReads(page),[]);
   }
   assert.deepEqual(errors,[]);
@@ -507,7 +527,7 @@ test('an explicit link selection wins over the remembered unit and becomes the n
   await remember(page,{userId:id(90),enrollmentId:id(1),curriculumReleaseId:id(20),unitId:id(5)});
   const params=new URLSearchParams({enrollment:id(6),release:id(7),unit:id(8)});
   await page.goto(origin+'/index.html?'+params);await page.locator('.student-continue').waitFor();
-  assert.equal(await page.locator('#studentUnitSelect').inputValue(),id(6)+':'+id(7)+':'+id(8));
+  assert.equal(await shownUnit(page),id(6)+':'+id(7)+':'+id(8));
   assert.deepEqual(await dashboardReads(page),[{enrollmentId:id(6),curriculumReleaseId:id(7),unitId:id(8)}]);
   assert.equal(JSON.parse(await page.evaluate(()=>localStorage.getItem('haiedu.lastLearningSelection'))).unitId,id(8));
   assert.deepEqual(errors,[]);
@@ -562,17 +582,18 @@ test('My work course cards are compact and keep the writing hooks used by produc
 });
 
 // 16.5B review, Phase 3 — navigation shell.
-test('phone menu: two rows with the icon beside each full label stay fixed and within 20% of small screens',async t=>{
+test('phone menu: one row with the icon above each short name stays fixed and small',async t=>{
   const {mobileNavigationLayout}=await import('../../scripts/mobile-navigation-layout.mjs');
   const {page,errors}=await fixture(t,{width:390});
   for(const [width,height] of [[390,844],[390,667],[360,640],[320,568]]){
     await page.setViewportSize({width,height});
     await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
     const nav=await page.locator('.amp-mobile-nav').evaluate(el=>({layout:el.dataset.layout,inline:el.dataset.inline,position:getComputedStyle(el).position,height:el.getBoundingClientRect().height,
-      links:[...el.querySelectorAll('a')].map(a=>{const i=a.firstElementChild.getBoundingClientRect(),l=a.lastElementChild.getBoundingClientRect();return {iconBeside:i.right<=l.left+1&&Math.abs((i.top+i.height/2)-(l.top+l.height/2))<8,font:parseFloat(getComputedStyle(a).fontSize),h:a.getBoundingClientRect().height};})}));
-    assert.equal(nav.layout,'fixed',`${width}x${height}`);assert.equal(nav.position,'fixed');assert.equal(nav.inline,'true');
-    assert.ok(nav.height<=120&&nav.height<=height*.2,`${width}x${height}: ${nav.height}`);
-    assert.ok(nav.links.every(l=>l.iconBeside&&l.font>=12&&l.h>=44),JSON.stringify(nav.links));
+      links:[...el.querySelectorAll('a')].map(a=>{const i=a.firstElementChild.getBoundingClientRect(),l=a.lastElementChild.getBoundingClientRect();return {top:Math.round(a.getBoundingClientRect().top),iconAbove:i.bottom<=l.top+1,fits:l.width<=a.clientWidth,font:parseFloat(getComputedStyle(a).fontSize),h:a.getBoundingClientRect().height};})}));
+    assert.equal(nav.layout,'fixed',`${width}x${height}`);assert.equal(nav.position,'fixed');assert.equal(nav.inline,'false');
+    assert.equal(new Set(nav.links.map(l=>l.top)).size,1,'One row');
+    assert.ok(nav.height<=76,`${width}x${height}: ${nav.height}`);
+    assert.ok(nav.links.every(l=>l.iconAbove&&l.fits&&l.font>=12&&l.h>=44),JSON.stringify(nav.links));
     assert.deepEqual((await page.evaluate(mobileNavigationLayout)).errors,[],`${width}x${height}`);
   }
   assert.deepEqual(errors,[]);
@@ -648,10 +669,9 @@ test('Home does not recognize foreign enrollment provenance or suggest repeating
  assert.deepEqual(errors,[]);
 });
 
-for(const view of ['','work'])test(`${view||'home'} keeps activity off the in-flight student inbox request`,async t=>{
-  const {page,errors}=await fixture(t,{view,selected:true,combinedWork:true,holdWorkInbox:true,activity:true});
+test('work keeps activity off the in-flight student inbox request',async t=>{
+  const {page,errors}=await fixture(t,{view:'work',selected:true,combinedWork:true,holdWorkInbox:true,activity:true});
   await page.waitForFunction(()=>window.__homeFixture.pending.length===1);
-  if(!view)await page.locator('#studentPath li').first().waitFor();
   const reads=()=>page.evaluate(()=>window.__homeFixture.calls.filter(c=>c.name==='get-student-work').map(c=>c.body.action));
   assert.deepEqual(await reads(),['inbox']);
   await page.evaluate(()=>window.__homeFixture.release());

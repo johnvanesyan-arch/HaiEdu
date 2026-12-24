@@ -200,7 +200,7 @@ test('opening a unit records it as this account\'s last unit for Home, and Home 
   const {page,errors}=await course(t,{unit:10});
   assert.deepEqual(JSON.parse(await page.evaluate(()=>localStorage.getItem('haiedu.lastLearningSelection'))),{userId:id(90),enrollmentId:id(6),curriculumReleaseId:id(7),unitId:id(10)});
   await page.goto(origin+'/index.html');await page.locator('.student-continue').waitFor();
-  assert.equal(await page.locator('#studentUnitSelect').inputValue(),id(6)+':'+id(7)+':'+id(10));
+  assert.match(await page.locator('.student-continue').getAttribute('href'),new RegExp('unit='+id(10)));
   assert.equal(new URL(page.url()).searchParams.get('unit'),id(10));
   assert.equal(await noLearningWrites(page),false);
   assert.deepEqual(errors,[]);

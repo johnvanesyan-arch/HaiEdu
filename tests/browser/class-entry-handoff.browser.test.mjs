@@ -37,11 +37,15 @@ async function fixture(t,{query='',join=false,single=false,ambiguous=false,perso
  await page.goto(origin+(join?'/join.html':'/index.html?'+query),{waitUntil:holdResponsive?'domcontentloaded':'load'});
  return {page,errors,cssGate:{pending:()=>Boolean(releaseCss),release:()=>releaseCss?.()}};
 }
+// Without a chosen unit, the requested course's own unit list is the open one.
+const openCourse=async(page,enrollment)=>{const open=page.locator('.student-unit-links[open]');await expect(page.locator('#mySubjects .amp-subject-card').first()).toBeVisible();
+ if(!enrollment)return expect(open).toHaveCount(0);await expect(open).toHaveCount(1);await expect(open.locator(`a[href*="enrollment=${id(enrollment)}"]`).first()).toBeVisible();};
+const chosenUnit=(page,expected)=>expect.poll(()=>page.evaluate(()=>{const card=document.querySelector('.student-course-compact.is-selected'),link=document.querySelector('.student-continue');if(!card||!link)return '';const p=new URL(link.href).searchParams;return [p.get('enrollment'),p.get('release'),p.get('unit')].join(':');})).toBe(expected);
 const hint=()=>new URLSearchParams({joined:'1',joinedClass:id(102),joinedActor:id(90)}).toString();
 test('joining another class overrides the remembered older course without inventing a unit',async t=>{
  const {page,errors}=await fixture(t,{join:true});await expect(page.locator('#joinBtn')).toBeEnabled();await page.locator('#joinCode').fill('ABCD2345');await page.locator('#joinBtn').click();
  await expect(page.locator('#message')).toContainText('Անգլերեն');await page.waitForURL('**/index.html?*');
- await expect(page.locator('#studentCourseSelect')).toHaveValue(id(6)+':'+id(9));await expect(page.locator('#studentUnitSelect')).toHaveValue('');
+ await openCourse(page,6);await chosenUnit(page,'');
  assert.equal(await page.locator('.student-continue').count(),0);assert.deepEqual(errors,[]);
 });
 for(const [name,query,options] of [
@@ -58,21 +62,21 @@ for(const [name,query,options] of [
  ['unavailable class despite sole context',hint().replace(id(102),id(199)),{single:true}],
  ['forged exact older unit with join hint',hint()+'&enrollment='+id(1)+'&release='+id(2)+'&unit='+id(3),{}],
 ])test(name+' cannot reopen an unrelated remembered unit',async t=>{
- const {page,errors}=await fixture(t,{query,...options});await expect(page.locator('#studentCourseSelect')).toBeVisible();
+ const {page,errors}=await fixture(t,{query,...options});await expect(page.locator('#mySubjects')).toBeVisible();
  const matching=name==='valid multi-unit class'||name==='forged exact older unit with join hint';
- await expect(page.locator('#studentCourseSelect')).toHaveValue(matching?id(6)+':'+id(9):'');await expect(page.locator('#studentUnitSelect')).toHaveValue('');assert.equal(await page.locator('.student-continue').count(),0);assert.deepEqual(errors,[]);
+ await openCourse(page,matching?6:null);await chosenUnit(page,'');assert.equal(await page.locator('.student-continue').count(),0);assert.deepEqual(errors,[]);
 });
 test('sole authorized joined unit retains its exact release URL',async t=>{
  const {page}=await fixture(t,{query:hint(),single:true});await expect(page.locator('.student-continue')).toBeVisible();const href=await page.locator('.student-continue').getAttribute('href');assert.ok(href.includes('release='+id(7))&&href.includes('unit='+id(8)));
 });
 test('explicit unit choice after join preserves a separately released unit',async t=>{
- const {page}=await fixture(t,{query:hint().replace(id(102),id(101))});await expect(page.locator('#studentCourseSelect')).toHaveValue(id(1)+':'+id(4));await page.locator('#studentUnitSelect').selectOption(id(1)+':'+id(20)+':'+id(5));await expect(page.locator('.student-continue')).toBeVisible();assert.equal(new URL(page.url()).searchParams.get('release'),id(20));assert.equal(new URL(page.url()).searchParams.has('joinedClass'),false);
+ const {page}=await fixture(t,{query:hint().replace(id(102),id(101))});await openCourse(page,1);await page.locator(`.student-unit-links[open] a[href*="release=${id(20)}"][href*="unit=${id(5)}"]`).click();await page.waitForURL('**/course.html?**');await page.goBack();await expect(page.locator('.student-continue')).toBeVisible();assert.equal(new URL(page.url()).searchParams.get('release'),id(20));assert.equal(new URL(page.url()).searchParams.has('joinedClass'),false);
 });
 test('personal membership without governed context does not open the old course',async t=>{
- const {page}=await fixture(t,{join:true,personal:true});await expect(page.locator('#joinBtn')).toBeEnabled();await page.locator('#joinCode').fill('ABCD2345');await page.locator('#joinBtn').click();await expect(page.locator('#message')).not.toContainText('Բացվում է');await page.waitForURL('**/index.html?*');await expect(page.locator('#studentCourseSelect')).toHaveValue('');assert.equal(await page.locator('.student-continue').count(),0);
+ const {page}=await fixture(t,{join:true,personal:true});await expect(page.locator('#joinBtn')).toBeEnabled();await page.locator('#joinCode').fill('ABCD2345');await page.locator('#joinBtn').click();await expect(page.locator('#message')).not.toContainText('Բացվում է');await page.waitForURL('**/index.html?*');await openCourse(page,null);assert.equal(await page.locator('.student-continue').count(),0);
 });
 test('an account switch cannot adopt the prior account class hint',async t=>{
- const {page}=await fixture(t,{query:hint()});await expect(page.locator('#studentCourseSelect')).toBeVisible();await page.evaluate(()=>window.__homeFixture.switchAccount());await expect(page.locator('#studentCourseSelect')).toHaveValue('');await expect(page.locator('#studentUnitSelect')).toHaveValue('');assert.equal(await page.locator('.student-continue').count(),0);
+ const {page}=await fixture(t,{query:hint()});await expect(page.locator('#mySubjects')).toBeVisible();await page.evaluate(()=>window.__homeFixture.switchAccount());await expect(page.locator('#mySubjects')).toContainText('8-րդ դասարան');await openCourse(page,null);await chosenUnit(page,'');assert.equal(await page.locator('.student-continue').count(),0);
 });
 test('a late join response cannot redirect the next account',async t=>{
  const {page}=await fixture(t,{join:true,held:true});await expect(page.locator('#joinBtn')).toBeEnabled();await page.locator('#joinCode').fill('ABCD2345');await page.locator('#joinBtn').click();await page.waitForFunction(()=>window.__releaseJoin);await page.evaluate(()=>{window.__homeFixture.switchAccount();window.__releaseJoin();});await page.waitForTimeout(650);assert.equal(new URL(page.url()).pathname,'/join.html');
@@ -82,7 +86,7 @@ test('removed joined contexts clear the prior chosen unit without falling back',
  const {page}=await fixture(t,{query:hint(),single:true});await expect(page.locator('.student-continue')).toBeVisible();await page.evaluate(()=>window.__homeFixture.revoke());await expect(page.locator('#multiSubjectHome')).toContainText('Հասանելի դասընթացներ դեռ չկան');assert.equal(await page.locator('.student-continue').count(),0);
 });
 test('ordinary single-context entry still selects its authorized unit',async t=>{
- const {page}=await fixture(t,{single:true});await expect(page.locator('#studentCourseSelect')).toHaveValue(id(6)+':'+id(9));await expect(page.locator('#studentUnitSelect')).toHaveValue(id(6)+':'+id(7)+':'+id(8));
+ const {page}=await fixture(t,{single:true});await chosenUnit(page,id(6)+':'+id(7)+':'+id(8));
 });
 
 test('class entry layout waits for the actual shell stylesheet before measuring',async t=>{
@@ -146,12 +150,12 @@ test('late font readiness cannot restart a timed-out layout probe',async t=>{
 test('a sole-unit join becomes the remembered unit on ordinary Home and back navigation',async t=>{
  const {page}=await fixture(t,{join:true,single:true});await expect(page.locator('#joinBtn')).toBeEnabled();await page.locator('#joinCode').fill('ABCD2345');await page.locator('#joinBtn').click();await page.waitForURL('**/index.html?*');await expect(page.locator('.student-continue')).toBeVisible();
  const remembered=await page.evaluate(()=>JSON.parse(localStorage.getItem('haiedu.lastLearningSelection')));assert.equal(remembered.unitId,id(8));assert.equal(remembered.curriculumReleaseId,id(7));assert.equal(remembered.userId,id(90));
- await page.goto(origin+'/index.html');await expect(page.locator('#studentUnitSelect')).toHaveValue(id(6)+':'+id(7)+':'+id(8));await page.goBack();await expect(page.locator('#studentUnitSelect')).toHaveValue(id(6)+':'+id(7)+':'+id(8));
+ await page.goto(origin+'/index.html');await chosenUnit(page,id(6)+':'+id(7)+':'+id(8));await page.goBack();await chosenUnit(page,id(6)+':'+id(7)+':'+id(8));
 });
 for(const single of [true,false])test(`joined ${single?'sole':'multiple'} unit Home reflows at phone/desktop and doubled text`,async t=>{
- const {page,errors}=await fixture(t,{query:hint(),single});await expect(page.locator('#studentCourseSelect')).toHaveValue(id(6)+':'+id(9));
+ const {page,errors}=await fixture(t,{query:hint(),single});await expect(page.locator('#mySubjects')).toBeVisible();
  for(const width of [390,1280])for(const scale of [1,2]){await assertClassEntryHomeLayout(page,{width,textScale:scale});
-  const result=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,clipped:[...document.querySelectorAll('#multiSubjectHome select,#multiSubjectHome a.button-link')].filter(el=>el.getClientRects().length&&el.scrollWidth>el.clientWidth+1).map(el=>el.id||el.textContent)}));
+  const result=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,clipped:[...document.querySelectorAll('#multiSubjectHome a')].filter(el=>el.getClientRects().length&&el.scrollWidth>el.clientWidth+1).map(el=>el.id||el.textContent)}));
   assert.ok(result.scroll<=width+1,JSON.stringify(result));assert.deepEqual(result.clipped,[]);
  }assert.deepEqual(errors,[]);
 });

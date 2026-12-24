@@ -1,6 +1,6 @@
 # Student round one: question, end of a session, My work — 24 December 2026
 
-Status: **built and tested, not released.** John approved the three changes after seeing mock-ups, with the mastery check keeping its rules open. They come from the [student side audit](student-side-audit-20261224.md), findings F1–F3.
+Status: **released on 24 December 2026.** John approved the three changes after seeing mock-ups, with the mastery check keeping its rules open. They come from the [student side audit](student-side-audit-20261224.md), findings F1–F3.
 
 ## What changed
 
@@ -56,3 +56,7 @@ Affected production QA: `resource-assignments-acceptance`.
 Production QA not run (paused by owner).
 
 Owner usability acceptance: not given.
+
+## Release
+
+[PR 597](https://github.com/johnvanesyan-arch/HaiEdu/pull/597) was merged at 10:36 UTC as `e2c7d59d`. CI passed on that commit. Vercel then assigned `haiedu.am` and `www.haiedu.am` to the deployment built from it, at about 11:00 UTC. No signed-in check was made on the live site. Production QA not run (paused by owner).

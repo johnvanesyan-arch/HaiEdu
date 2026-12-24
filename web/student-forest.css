@@ -102,7 +102,7 @@ body:is([data-haiedu-student],[data-forest-surface]) .amp-nav-utility { border-t
 body:is([data-haiedu-student],[data-forest-surface]) .amp-nav-utility a { display: flex; align-items: center; min-height: 2.75rem; color: var(--student-muted); font-size: .875rem; padding: .5rem .75rem; }
 body:is([data-haiedu-student],[data-forest-surface]) .amp-nav-utility [data-student-signout] { display: flex; gap: .75rem; align-items: center; border: 0; background: transparent; color: var(--student-ink); text-align: left; padding: .75rem; }
 body:is([data-haiedu-student],[data-forest-surface]) .amp-mobile-nav { padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); background: var(--student-surface); border-color: var(--student-divider); }
-body:is([data-haiedu-student],[data-forest-surface]) .amp-mobile-link { grid-template-columns: minmax(0,1fr); color: var(--student-muted); font-size: .875rem; line-height: 1.4; padding: .6rem .3rem; gap: .3rem; min-height: 4.5rem; }
+body:is([data-haiedu-student],[data-forest-surface]) .amp-mobile-link { grid-template-columns: minmax(0,1fr); color: var(--student-muted); font-size: .75rem; line-height: 1.4; padding: .375rem 0; gap: .125rem; min-height: 3.25rem; border-radius: .75rem; }
 body:is([data-haiedu-student],[data-forest-surface]) .amp-mobile-link > span { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: normal; word-break: normal; }
 body:is([data-haiedu-student],[data-forest-surface]) .amp-mobile-link[aria-current=page] { background: var(--student-selected); color: var(--student-accent); }
 /* Informational notices are neutral context, not an attention/warning state (style guide §3 semantic states). */
@@ -119,9 +119,6 @@ body:is([data-haiedu-student],[data-forest-surface]) .student-home-welcome { dis
 body:is([data-haiedu-student],[data-forest-surface]) .student-home-welcome h2 { font-size: 1.75rem; line-height: 1.4; margin: .25rem 0 .5rem; color: inherit; }
 body:is([data-haiedu-student],[data-forest-surface]) .student-home-welcome p { color: var(--student-hero-muted); margin: 0; max-width: 42rem; }
 .student-learning-art { display: block; width: 100%; max-height: 10rem; }
-body:is([data-haiedu-student],[data-forest-surface]) .student-selection { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-body:is([data-haiedu-student],[data-forest-surface]) .student-selection label { display: grid; gap: .5rem; min-width: 0; font-size: .875rem; font-weight: 600; }
-body:is([data-haiedu-student],[data-forest-surface]) .student-selection select { width: 100%; padding: .75rem; min-height: 3rem; text-overflow: ellipsis; }
 body:is([data-haiedu-student],[data-forest-surface]) .student-next { display: grid; gap: 1rem; padding: 1.5rem; background: var(--student-hero); color: var(--student-hero-ink); border-color: transparent; border-radius: 1.25rem; }
 body:is([data-haiedu-student],[data-forest-surface]) .student-next h3 { color: var(--student-hero-ink); }
 body:is([data-haiedu-student],[data-forest-surface]) .student-next p { color: var(--student-hero-muted); }
@@ -177,7 +174,6 @@ body:is([data-haiedu-student],[data-forest-surface]).amp-focused-task > main.she
   body:is([data-haiedu-student],[data-forest-surface]) .topbar h1 { font-size: 1.75rem; }
   body:is([data-haiedu-student],[data-forest-surface]).amp-student-shell-active .topbar > .row > #signOutBtn { display: none; }
   body:is([data-haiedu-student],[data-forest-surface]) .student-home-welcome h2 { font-size: 1.5rem; }
-  body:is([data-haiedu-student],[data-forest-surface]) .student-selection { grid-template-columns: 1fr; }
   body:is([data-haiedu-student],[data-forest-surface]) .student-next { gap: 1rem; }
   body:is([data-haiedu-student],[data-forest-surface]) .amp-subject-grid { grid-template-columns: 1fr; }
 }
@@ -335,12 +331,9 @@ body:is([data-haiedu-student],[data-forest-surface]) :is([data-path-state=curren
 
 /* Home: compact course cards (refinement mockup). Readiness shows on the selected course only. */
 body:is([data-haiedu-student],[data-forest-surface]) .student-course-compact { display: flex; gap: .75rem; align-items: flex-start; padding: 1rem; }
-body:is([data-haiedu-student],[data-forest-surface]) .student-course-compact.is-selected { border: 2px solid var(--student-accent); }
 body:is([data-haiedu-student],[data-forest-surface]) .student-course-mark { flex: 0 0 4.5rem; height: 3.5rem; border-radius: .75rem; background: var(--student-quiet); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
 body:is([data-haiedu-student],[data-forest-surface]) .student-course-mark svg { width: 100%; height: 100%; }
 body:is([data-haiedu-student],[data-forest-surface]) .student-course-body { display: grid; gap: .5rem; flex: 1; min-width: 0; }
-body:is([data-haiedu-student],[data-forest-surface]) .student-course-kicker { font-weight: 600; color: var(--student-accent) !important; }
-body:is([data-haiedu-student],[data-forest-surface]) .student-course-kicker[hidden] { display: none; }
 body:is([data-haiedu-student],[data-forest-surface]) .student-course-readiness-slot:empty { display: none; }
 body:is([data-haiedu-student],[data-forest-surface]) .student-course-readiness-slot { display: grid; gap: .375rem; }
 body:is([data-haiedu-student],[data-forest-surface]) .student-course-readiness-line { display: flex; justify-content: space-between; gap: .5rem; }
@@ -350,12 +343,6 @@ body:is([data-haiedu-student],[data-forest-surface]) .student-course-compact .bu
 
 /* Home: teacher feedback card (work returned for revision). */
 body:is([data-haiedu-student],[data-forest-surface]) #studentFeedback:empty { display: none; }
-body:is([data-haiedu-student],[data-forest-surface]) .student-feedback-card { display: grid; gap: .5rem; padding: 1rem 1.25rem; background: var(--student-feedback-bg); border-color: transparent; min-width: 0; }
-body:is([data-haiedu-student],[data-forest-surface]) .student-feedback-card > * { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-body:is([data-haiedu-student],[data-forest-surface]) .student-feedback-kicker { font-size: .875rem; font-weight: 600; color: var(--student-feedback); }
-body:is([data-haiedu-student],[data-forest-surface]) .student-feedback-card h2 { font-size: 1.125rem; line-height: 1.45; color: var(--student-ink); }
-body:is([data-haiedu-student],[data-forest-surface]) .student-feedback-card p:not(.student-feedback-kicker) { font-size: .875rem; color: var(--student-muted); }
-body:is([data-haiedu-student],[data-forest-surface]) .student-feedback-card a { min-height: 2.75rem; display: inline-flex; align-items: center; justify-self: start; font-weight: 600; color: var(--student-feedback); }
 
 /* Home desktop (mockup): next step beside the unit path; course cards beside the feedback card. */
 @media (min-width: 1024px) {
@@ -363,12 +350,8 @@ body:is([data-haiedu-student],[data-forest-surface]) .student-feedback-card a { 
   body:is([data-haiedu-student],[data-forest-surface]) #multiSubjectHome.student-home-grid > * { grid-column: 1 / -1; }
   body:is([data-haiedu-student],[data-forest-surface]) #multiSubjectHome.student-home-grid > .student-next-section { grid-column: 1; grid-row: 1; }
   body:is([data-haiedu-student],[data-forest-surface]) #multiSubjectHome.student-home-grid > #studentPath { grid-column: 2; grid-row: 1; align-self: end; }
-  body:is([data-haiedu-student],[data-forest-surface]) #multiSubjectHome.student-home-grid > .student-selection { grid-row: 2; }
-  body:is([data-haiedu-student],[data-forest-surface]) #multiSubjectHome.student-home-grid > #mySubjects { grid-column: 1; grid-row: 3; }
-  body:is([data-haiedu-student],[data-forest-surface]) #multiSubjectHome.student-home-grid > #studentFeedback { grid-column: 2; grid-row: 3; margin-top: 3.25rem; }
-  body:is([data-haiedu-student],[data-forest-surface]) #multiSubjectHome.student-home-grid:has(> #studentPath:empty) > .student-next-section,
-  body:is([data-haiedu-student],[data-forest-surface]) #multiSubjectHome.student-home-grid:has(> #studentFeedback:empty) > #mySubjects { grid-column: 1 / -1; }
-  body:is([data-haiedu-student],[data-forest-surface]) #multiSubjectHome.student-home-grid .amp-subject-grid { grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); }
+  body:is([data-haiedu-student],[data-forest-surface]) #multiSubjectHome.student-home-grid:has(> #studentPath:empty) > .student-next-section { grid-column: 1 / -1; }
+  body:is([data-haiedu-student],[data-forest-surface]) #multiSubjectHome.student-home-grid .amp-subject-grid { grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); }
 }
 
 /* Join a class: a quiet hint after the course list (16.5B review B8). */
@@ -619,3 +602,9 @@ body:is([data-haiedu-student],[data-forest-surface]) #multiSubjectHome[data-task
   body:is([data-haiedu-student],[data-forest-surface]) .student-work-toolbar:has(.student-work-course[hidden]) .student-work-filter button { padding-inline: .125rem; }
 }
 .student-visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; margin: 0 !important; padding: 0 !important; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The narrowest phones keep all four short names on one row. */
+@media (max-width: 340px) {
+  body.amp-student-shell-active .amp-mobile-nav[data-layout="fixed"] { padding-inline: 0; }
+  body.amp-student-shell-active .amp-mobile-nav[data-layout="fixed"] .amp-mobile-link { letter-spacing: -.02em; }
+}

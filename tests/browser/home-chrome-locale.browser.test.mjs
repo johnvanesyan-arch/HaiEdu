@@ -12,7 +12,7 @@ const captures=process.env.LOCALE_CHROME_CAPTURE_DIR;
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const sources={current:{},baseline:{}};
 const id=n=>`76000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
-const scenarios=[{name:'selected',selected:true},{name:'choose'},{name:'empty',empty:true},{name:'failed',error:true},{name:'work',view:'work',combinedWork:true,workItems:true},{name:'feedback',selected:true,combinedWork:true,workItems:true}];
+const scenarios=[{name:'selected',selected:true},{name:'choose'},{name:'empty',empty:true},{name:'failed',error:true},{name:'work',view:'work',combinedWork:true,workItems:true},{name:'feedback',selected:true,combinedWork:true,workItems:true,activity:true}];
 async function surface(browser,revision,scenario,width){
  const context=await browser.newContext({viewport:{width,height:960},serviceWorkers:'block',reducedMotion:'reduce'}),page=await context.newPage(),errors=[],external=[];page.setDefaultTimeout(7000);page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(`window.__client=(${installStudentHomeFixture.toString()})(${JSON.stringify(scenario)});`);
@@ -31,12 +31,11 @@ async function surface(browser,revision,scenario,width){
  else if(scenario.empty)await expect(page.locator('#multiSubjectHome')).toContainText('Հասանելի դասընթացներ դեռ չկան');
  else if(scenario.selected)await page.locator('.student-continue').waitFor();
  else await page.locator('.amp-subject-card').first().waitFor({state:scenario.view==='work'?'attached':'visible'});
- if(scenario.name==='feedback')await page.locator('.student-feedback-card').waitFor();
+ if(scenario.name==='feedback')await page.locator('[data-activity-line]').waitFor();
  await page.evaluate(async width=>{if(width===390)document.documentElement.style.fontSize='200%';await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));},width);
  const snapshot=await page.evaluate(()=>{
-  const selectors=['.student-state','.student-selection','.amp-subjects-heading','.amp-subject-card','.student-join-hint','.student-next-section h2','.student-next','.student-path','.student-feedback-card'];
+  const selectors=['.student-state','.amp-subjects-heading','.amp-subject-card','.student-join-hint','.student-next-section h2','.student-next','.student-path','[data-activity-line]'];
   return {regions:Object.fromEntries(selectors.map(selector=>[selector,[...document.querySelectorAll(selector)].map(e=>({text:e.textContent,aria:e.getAttribute('aria-label'),links:[...e.querySelectorAll('a')].map(a=>({text:a.textContent,href:a.getAttribute('href')}))}))])),
-   selections:[...document.querySelectorAll('.student-selection select')].map(e=>({id:e.id,value:e.value,disabled:e.disabled,options:[...e.options].map(o=>({value:o.value,text:o.textContent}))})),
    overflow:document.documentElement.scrollWidth>innerWidth+1,
    writes:window.__homeFixture.calls.filter(c=>c.name==='start-learning-session'||['submit','assign','save','commit'].includes(c.body?.action)).length};
  });

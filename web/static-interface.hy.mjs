@@ -545,7 +545,6 @@ export const staticTextHy = Object.freeze({
   "html.mastery.resultSecondaryAction": "Դիտել արդյունքները",
   "html.materials.title": "Նյութերի գրադարան · HaiEdu",
   "html.materials.h1": "Նյութերի գրադարան",
-  "html.materials.p": "Լրացուցիչ նյութեր՝ ինքնուրույն աշխատանքի համար։",
   "html.materials.a": "Իմ աշխատանքները",
   "html.physics-7.title": "Ֆիզիկա 7 — Հմտություններ",
   "html.physics-7.p": "ԱՌԱՐԿԱՅԻ ՀՄՏՈՒԹՅՈՒՆՆԵՐ",

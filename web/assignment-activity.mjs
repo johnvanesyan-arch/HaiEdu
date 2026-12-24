@@ -4,6 +4,7 @@ import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml as esc} from './learning-navigation.mjs';
 import {teacherDateTime} from './teacher-dates.mjs';
+import {studentIcon} from './student-visuals.mjs';
 import {watchVisibleRefresh} from './visible-refresh.mjs';
 
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
@@ -41,6 +42,8 @@ export function mountAssignmentActivity({root,client,actorId,role,isCurrent=()=>
  root.classList.add('assignment-activity');
  // The teacher card leads with one number and one action; the rest opens on request.
  if(role==='teacher')root.innerHTML=`<section class="card assignment-activity-card" data-testid="assignment-activity"><h2>Ստուգման սպասող աշխատանքներ</h2><div class="assignment-activity-main"><p data-activity-counts data-testid="assignment-activity-counts"></p><a class="button-link" data-activity-review data-testid="teacher-home-review-open" href="./teacher.html?view=review&queue=course" hidden>Ստուգել</a></div><p data-activity-status role="status" aria-live="polite"></p><details data-activity-details><summary></summary><div data-activity-items></div><nav class="assignment-activity-queues" aria-label="Գրավորի ստուգում"><a data-home-review data-testid="teacher-home-course-queue" href="./teacher.html?view=review&queue=course">Դասընթացի գրավորները</a><a data-testid="teacher-home-custom-queue" href="./teacher.html?view=review&taskKind=custom">Իմ կազմած աշխատանքների ստուգում</a></nav></details><div class="assignment-activity-tools"><p class="subtle small" data-activity-time data-testid="assignment-activity-time"></p><button type="button" class="ghost" data-activity-refresh data-testid="assignment-activity-refresh">${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.499",undefined,learnerWorkspaceTextHy)}</button></div></section>`;
+ // Home and Courses name the teacher's news in one line that opens My work.
+ else if(surface==='line')root.innerHTML=`<div class="assignment-activity-line" data-testid="assignment-activity"><a data-activity-line hidden><span data-activity-counts data-testid="assignment-activity-counts"></span>${studentIcon('arrow')}</a><p data-activity-status role="status" aria-live="polite"></p><button type="button" class="ghost" data-activity-refresh data-testid="assignment-activity-refresh" hidden>${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.499",undefined,learnerWorkspaceTextHy)}</button></div>`;
  else root.innerHTML=`<section class="card assignment-activity-card" data-testid="assignment-activity"><div class="assignment-activity-heading"><h2>${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.498",undefined,learnerWorkspaceTextHy)}</h2><button type="button" class="ghost" data-activity-refresh data-testid="assignment-activity-refresh">${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.499",undefined,learnerWorkspaceTextHy)}</button></div><p data-activity-counts data-testid="assignment-activity-counts"></p><p class="subtle small" data-activity-time data-testid="assignment-activity-time"></p><p data-activity-status role="status" aria-live="polite"></p><details data-activity-details><summary>${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.500",undefined,learnerWorkspaceTextHy)}</summary><div data-activity-items></div></details></section>`;
  // Teacher surfaces: Home keeps the full card. Review already lists course writing,
  // so there the card only adds the teacher's own tasks, which that queue omits.
@@ -68,6 +71,7 @@ export function mountAssignmentActivity({root,client,actorId,role,isCurrent=()=>
   // The next unfocused refresh may hide it without removing the focus target.
   if(role==='student')root.hidden=data.items.length===0&&data.counts.todo===0&&data.counts.feedback===0&&data.countsComplete!==false&&!root.contains(document.activeElement);
   const plus=data.countsComplete===false?'+':'';
+  if(role==='student'&&surface==='line'){renderLine(data,plus);return;}
   if(role==='teacher')$('[data-activity-counts]').innerHTML=`<strong>${data.counts.course+data.counts.custom}${plus} աշխատանք է սպասում ստուգման</strong> <span class="subtle">դասընթացի գրավորներ՝ ${data.counts.course}${plus} · ձեր կազմած աշխատանքներ՝ ${data.counts.custom}${plus}</span>`;
   else $('[data-activity-counts]').textContent=`${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.501",undefined,learnerWorkspaceTextHy)}${data.counts.todo}${plus}${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.502",undefined,learnerWorkspaceTextHy)}${data.counts.feedback}${plus}`;
   $('[data-activity-time]').textContent=uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.503",undefined,learnerWorkspaceTextHy)+teacherDateTime(data.snapshotAt);
@@ -80,6 +84,17 @@ export function mountAssignmentActivity({root,client,actorId,role,isCurrent=()=>
    if(focused){const target=[...$('[data-activity-items]').querySelectorAll('a')].find(e=>focused.eventId?e.dataset.activityEvent===focused.eventId:e.getAttribute('href')===focused.href);if(target)target.focus();else $('[data-activity-details] summary').focus();}
    root.dataset.activitySignature=signature;
   }
+ }
+ // Returned work comes first: it is the one state that waits for the student again.
+ function renderLine(data,plus){
+  const returned=data.items.filter(i=>i.kind==='returned').length,reviewed=Math.max(0,data.counts.feedback-returned);
+  const parts=[[returned,data.complete?'':'+',count=>count+uiText("learn.workspace.assignment-activity.line.returned",undefined,learnerWorkspaceTextHy)],[data.counts.todo,plus,count=>count+uiText("learn.workspace.assignment-activity.line.todo",undefined,learnerWorkspaceTextHy)],[reviewed,plus,count=>count+uiText("learn.workspace.assignment-activity.line.reviewed",undefined,learnerWorkspaceTextHy)]]
+   .filter(([count])=>count>0).map(([count,more,label])=>label(count+more));
+  const link=$('[data-activity-line]');
+  link.hidden=!parts.length;link.toggleAttribute('data-returned',returned>0);
+  link.href='./index.html?view=work&show='+(returned||!data.counts.todo?'returned':'todo');
+  $('[data-activity-counts]').textContent=parts.length?uiText("learn.workspace.assignment-activity.line.before",undefined,learnerWorkspaceTextHy)+parts.join(' · ')+uiText("learn.workspace.assignment-activity.line.after",undefined,learnerWorkspaceTextHy):'';
+  $('[data-activity-refresh]').hidden=true;
  }
  async function read(){
   if(!active())return;const version=epoch;
@@ -103,7 +118,7 @@ export function mountAssignmentActivity({root,client,actorId,role,isCurrent=()=>
    snapshot=next;place();onUpdate(next);
   }catch(error){
    if(!active()||version!==epoch||!$('[data-activity-status]'))return;
-   failed=true;if(role==='teacher')place();else root.hidden=false;
+   failed=true;if(role==='teacher')place();else{root.hidden=false;if(surface==='line')$('[data-activity-refresh]').hidden=false;}
    $('[data-activity-status]').textContent=rateLimitMessage(error)??(snapshot?uiText("learn.workspace.assignment-activity.mountAssignmentActivity.read.508",undefined,learnerWorkspaceTextHy):uiText("learn.workspace.assignment-activity.mountAssignmentActivity.read.509",undefined,learnerWorkspaceTextHy));
    throw error;
   }

@@ -1,5 +1,5 @@
 import test,{before,after} from 'node:test';import assert from 'node:assert/strict';
-import {readFile,mkdir} from 'node:fs/promises';import {chromium} from '@playwright/test';
+import {readFile,mkdir} from 'node:fs/promises';import {chromium,expect} from '@playwright/test';
 import {fixture,id,context,token} from '../fixtures/supplementary-resources-api.mjs';
 import {call,definition} from '../fixtures/supplementary-resources-db.mjs';
 let browser;before(async()=>{browser=await chromium.launch({headless:true});});after(async()=>browser?.close());
@@ -35,18 +35,20 @@ async function surface(t,f,actor=10,width=1280){const bc=await browser.newContex
   return route.abort();
  });
  const c=context(0,actor===20),p=new URLSearchParams({release:c.curriculumReleaseId,unit:c.unitId,...(actor===20?{assignment:c.assignmentId}:actor===10?{enrollment:c.enrollmentId}:{})});
- await page.goto(origin+'/'+(actor===10?'materials':'resource-library')+'.html?'+p);await page.waitForSelector('[data-resource-context]');await page.waitForFunction(()=>!document.querySelector('[data-resource-list]')?.hasAttribute('aria-busy')||document.querySelector('[data-resource-list]')?.getAttribute('aria-busy')==='false');
+ await page.goto(origin+'/'+(actor===10?'materials':'resource-library')+'.html?'+p);await page.waitForSelector('[data-filter=query]');await page.waitForFunction(()=>!document.querySelector('[data-resource-list]')?.hasAttribute('aria-busy')||document.querySelector('[data-resource-list]')?.getAttribute('aria-busy')==='false');
  return{page,errors,hold(action){held={action};return held;}};
 }
+// The student's extra controls sit behind one «Filters» button.
+const openFilters=async p=>{const b=p.getByTestId('library-filters-toggle');if(await b.getAttribute('aria-expanded')!=='true')await b.click();await p.getByTestId('library-filters').waitFor();};
 const key=m=>({id:m.id,fingerprint:m.fingerprint});
 test('teacher authoring → QA → publication → student search/open → revision/withdrawal uses real handler and SQL',async t=>{
  const f=await fixture();t.after(()=>f.db.close());const staff=await surface(t,f,20),student=await surface(t,f,10,360),p=staff.page,s=student.page;
  await p.locator('[data-resource-new]').click();await p.locator('[name=format]').selectOption('link');await p.locator('.resource-extra-fields summary').click();await p.locator('[name=title]').fill('Լրացուցիչ ընթերցանություն');await p.locator('[name=description]').fill('Կարդացեք և համեմատեք գաղափարները։');await p.locator('[name=goal]').fill('Բացատրել գլխավոր միտքը');await p.locator('[name=topic]').fill('Բացահայտումներ');await p.locator('[name=url]').fill('https://example.org/reading');await p.locator('[name=sourceReference]').fill('Synthetic teacher authored fixture');await p.locator('[name=rightsConfirmed]').check();await p.locator('[name=assessmentSafe]').check();await p.locator('[name=recommended]').check();
  await p.locator('[data-resource-form] button[value=draft]').click();await p.locator('.resource-publish summary').click();await p.waitForSelector('[data-resource-action=qa]');
  if(!await p.locator('[data-resource-action=qa]').isVisible())await p.locator('.resource-publish summary').click();await p.locator('[data-resource-action=qa]').click();await p.waitForFunction(()=>!document.querySelector('[data-resource-action=publish]').disabled);if(!await p.locator('[data-resource-action=publish]').isVisible())await p.locator('.resource-publish summary').click();await p.locator('[data-resource-action=publish]').click();await p.waitForFunction(()=>document.querySelector('[data-resource-message]').textContent.includes('հրապարակված'));
- await s.locator('[data-resource-refresh]').click();await s.waitForSelector('[data-resource-open]');assert.equal(await s.locator('.resource-recommended').innerText(),'Ուսուցչի առաջարկ');
+ await openFilters(s);await s.locator('[data-resource-refresh]').click();await s.waitForSelector('[data-resource-open]');assert.equal(await s.locator('.resource-recommended').innerText(),'Ուսուցչի առաջարկ');
  await s.locator('[data-filter=query]').fill('գլխավոր');await s.locator('[data-filter=query]').press('End');assert.equal(await s.locator('.resource-card').count(),1);assert.equal(await s.locator('[data-filter=query]').evaluate(e=>e===document.activeElement),true);
- await s.locator('[data-purpose=practice]').click();assert.equal(await s.locator('.resource-card').count(),0);await s.locator('[data-filter-reset]').click();assert.equal(await s.locator('.resource-card').count(),1);
+ await s.locator('[data-filter=purpose]').selectOption('practice');assert.equal(await s.locator('.resource-card').count(),0);assert.equal(await s.getByTestId('library-filters-toggle').innerText(),'Զտիչներ · 1');await s.locator('[data-filter-reset]').click();assert.equal(await s.locator('.resource-card').count(),1);
  await s.locator('[data-resource-open]').click();await s.waitForSelector('dialog[open]');assert.equal(await s.locator('dialog a').getAttribute('rel'),'noopener noreferrer');await s.locator('dialog button').click();
  assert.ok(await s.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  await p.locator('[name=title]').fill('Նոր տարբերակ');await p.locator('[name=reason]').fill('Clarify title');await p.locator('[data-resource-form] button[value=draft]').click();await p.waitForFunction(()=>document.querySelector('[data-resource-editor] h2').textContent.includes('v2'));
@@ -54,6 +56,20 @@ test('teacher authoring → QA → publication → student search/open → revis
  await p.locator('[name=reason]').fill('Withdraw fixture');await p.locator('.resource-publish summary').click();await p.locator('[data-resource-action=withdraw]').click();await p.waitForFunction(()=>document.querySelector('[data-resource-message]').textContent.includes('այլևս'));
  await s.locator('[data-resource-open]').click();await s.waitForFunction(()=>document.querySelector('[data-resource-message]').textContent.includes('փոխարինվել'));await s.locator('[data-resource-refresh]').click();await s.waitForFunction(()=>document.querySelector('[data-resource-list]').textContent.includes('դեռ նյութեր չկան'));
  assert.deepEqual(staff.errors,[]);assert.deepEqual(student.errors,[]);
+});
+test('student Library shows materials first with filters folded; the staff library keeps its own layout',async t=>{
+ const f=await fixture();t.after(()=>f.db.close());const m=(await call(f.db,'create',{definition})).material;await call(f.db,'qa',key(m));await call(f.db,'publish',key(m));
+ const student=await surface(t,f,10,390),s=student.page;await s.waitForSelector('.resource-card');
+ for(const width of [390,1280]){await s.setViewportSize({width,height:844});
+  const layout=await s.evaluate(()=>{const top=e=>e.getBoundingClientRect().top;return {search:top(document.querySelector('[data-filter=query]')),button:top(document.querySelector('[data-filter-toggle]')),card:top(document.querySelector('.resource-card')),note:top(document.querySelector('.resource-learner-note')),height:innerHeight,scroll:document.documentElement.scrollWidth-innerWidth};});
+  assert.ok(Math.abs(layout.search-layout.button)<2,'Search and filters share a row');assert.ok(layout.card<layout.height/2,JSON.stringify(layout));assert.ok(layout.note>layout.card);assert.ok(layout.scroll<=1);}
+ assert.equal(await s.locator('.resource-welcome').count(),0);assert.equal(await s.locator('.resource-learner-scope').innerText().then(Boolean),true);await expect(s.getByTestId('library-filters')).toBeHidden();
+ assert.doesNotMatch(await s.locator('.resource-card').innerText(),/v1|202\d/,'No version or date for students');
+ const toggle=s.getByTestId('library-filters-toggle');await toggle.press('Enter');await expect(toggle).toHaveAttribute('aria-expanded','true');await expect(s.locator('[data-resource-context]')).toBeVisible();
+ await toggle.press('Enter');await expect(s.getByTestId('library-filters')).toBeHidden();
+ assert.deepEqual(student.errors,[]);
+ const staff=await surface(t,f,20),p=staff.page;await p.waitForSelector('[data-resource-edit]');
+ assert.equal(await p.getByTestId('library-filters-toggle').count(),0);assert.deepEqual(staff.errors,[]);
 });
 test('PDF upload and authorized download work in native browser; later file replacement requires a new version',async t=>{
  const f=await fixture();t.after(()=>f.db.close());const d={...definition,format:'pdf'};delete d.url;const m=(await call(f.db,'create',{definition:d})).material;
@@ -82,7 +98,7 @@ test('late private responses cannot restore prior account content; search focus,
  await p.emulateMedia({reducedMotion:'reduce'});assert.equal(await p.locator('.resource-card').evaluate(e=>getComputedStyle(e).transitionDuration),'0s');
  await p.setViewportSize({width:1280,height:950});if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){await mkdir(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR,{recursive:true});await p.screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+'/supplementary-student-desktop.png',fullPage:true});}
  const held=student.hold('get'); // Student list is the pending private response here.
- held.action='list';await p.locator('[data-resource-refresh]').click();await new Promise((resolve,reject)=>{const end=Date.now()+5000;const tick=()=>held.release?resolve():Date.now()>end?reject(Error('No held response')):setTimeout(tick,20);tick();});
+ held.action='list';await openFilters(p);await p.locator('[data-resource-refresh]').click();await new Promise((resolve,reject)=>{const end=Date.now()+5000;const tick=()=>held.release?resolve():Date.now()>end?reject(Error('No held response')):setTimeout(tick,20);tick();});
  await p.evaluate(()=>window.__listeners.forEach(fn=>fn('SIGNED_OUT',null)));held.release();await p.waitForTimeout(100);assert.equal(await p.locator('.resource-card').count(),0);assert.match(await p.locator('#resourceRoot').innerText(),/Մուտք գործեք/);assert.deepEqual(student.errors,[]);
 });
 test('a late editor read cannot overwrite a newly opened resource draft',async t=>{

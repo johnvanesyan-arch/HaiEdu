@@ -70,6 +70,14 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
     await actorPage.waitForURL(target.frontendOrigin+(actor.role==='teacher'?'/teacher.html':'/index.html'));
     await expect(actorPage.locator(actor.role==='teacher'?'#dashboardPanel':'#multiSubjectHome')).toBeVisible();
   }
+  // Student Home names the news in one line; its link opens My work, whose card lists the exact items.
+  const newsLine=studentPage=>studentPage.locator('[data-activity-line]');
+  const feedbackCount=async studentPage=>[...(await newsLine(studentPage).textContent()).matchAll(/(\d+)\+? (?:վերադարձված|ստուգված)/g)].reduce((sum,match)=>sum+Number(match[1]),0);
+  async function openNewsItem(studentPage,title,show){
+    await newsLine(studentPage).click();await studentPage.waitForURL(url=>url.searchParams.get('view')==='work'&&url.searchParams.get('show')===show);
+    const card=studentPage.getByTestId('assignment-activity');await card.locator('[data-activity-details] summary').click();
+    await card.getByRole('link',{name:title,exact:true}).click();
+  }
   async function signin(actor){current=actor;await enter(actor);}
   async function signout(){
     if(current.role==='teacher'){
@@ -98,7 +106,7 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
     for(const s of fixture.schools){
       await signin(account(s,'teacher'));
       const observer=await openCompanion();await enter(account(s,'student'),observer.page);
-      await expect(observer.page.locator('[data-activity-counts]')).toContainText('Կատարելու՝ 0');
+      await expect(newsLine(observer.page)).toBeHidden();
       await nativeView(s,'tasks');await expect(page.locator('[data-drafts-new]')).toBeVisible();
       await expect(page.locator('[data-review-context]')).toContainText('Synthetic class '+s.label);
       await page.locator('[data-drafts-new]').click();
@@ -131,10 +139,9 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
       await expect(page.getByTestId('sent-material-item')).toHaveCount(0);
       if(s.label==='A')await screenshot('A-teacher-sent-two-work-types');
       await observer.page.bringToFront();
-      await expect(observer.page.locator('[data-activity-counts]')).toContainText('Կատարելու՝ 2',{timeout:40000});
-      await observer.page.locator('[data-activity-details] summary').click();
+      await expect(newsLine(observer.page)).toContainText('2 կատարելու',{timeout:40000});
       if(s.label==='A')await screenshot('A-student-new-assignments-activity',observer.page);
-      await observer.page.getByRole('link',{name:title,exact:true}).click();
+      await openNewsItem(observer.page,title,'todo');
       await expect(observer.page.getByRole('heading',{name:title,exact:true})).toBeVisible();
       check(s.label+' paired sessions: already-open student discovers new course/custom assignments automatically and follows the exact assigned item');
       await observer.page.getByRole('button',{name:'Դուրս գալ',exact:true}).click();
@@ -156,9 +163,8 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
       await expect(observer.page.locator('[data-activity-counts]')).toContainText('0 աշխատանք է սպասում');
       await signin(account(s,'student'));const record=records.get(s.label);
       await page.goto(target.frontendOrigin+'/index.html?view=home');
-      await expect(page.locator('[data-activity-counts]')).toContainText('Կատարելու՝ 2');
-      await page.locator('[data-activity-details] summary').click();
-      await page.getByRole('link',{name:record.title,exact:true}).click();
+      await expect(newsLine(page)).toContainText('2 կատարելու');
+      await openNewsItem(page,record.title,'todo');
       await expect(page.getByRole('heading',{name:record.title,exact:true})).toBeVisible();
       await expect(page.locator('[data-work-filter="todo"]')).toHaveAttribute('aria-pressed','true');
       check(s.label+' student: real activity summary combines assigned types and its link finds exact source/enrollment');
@@ -277,17 +283,16 @@ export async function runTeacherWorkspacesJourney({page,fixture,target,check,dia
     }
     for(const s of fixture.schools){
       const observer=await openCompanion();await enter(account(s,'student'),observer.page);
-      await expect(observer.page.locator('[data-activity-counts]')).toContainText('ուսուցչի արձագանքը՝ 1');
+      await expect.poll(()=>feedbackCount(observer.page)).toBe(1);
       const record=records.get(s.label);await signin(account(s,'teacher'));await page.goto(teacherHref(s,'sent'));
       await page.locator('[data-sent-review=custom]').click();await page.locator('[data-tr-open]').click();
       await expect(page.locator('[data-tr-feedback]')).toHaveValue(record.privateFeedback);
       record.reviewed=await mutation('manage-teacher-task-review','publish','[data-tr-publish=reviewed]',{repeatClick:true});
       await expect(page.locator('[data-tr-status]')).toContainText('Հրապարակումը հաստատված է');await replay(record.reviewed,'duplicate final publication');
       await observer.page.bringToFront();
-      await expect(observer.page.locator('[data-activity-counts]')).toContainText('ուսուցչի արձագանքը՝ 2',{timeout:40000});
-      await observer.page.locator('[data-activity-details] summary').click();
+      await expect.poll(()=>feedbackCount(observer.page),{timeout:40000}).toBe(2);
       if(s.label==='A')await screenshot('A-student-published-feedback-activity',observer.page);
-      await observer.page.getByRole('link',{name:record.title,exact:true}).click();
+      await openNewsItem(observer.page,record.title,'returned');
       await expect(observer.page.locator('[data-work-filter="returned"]')).toHaveAttribute('aria-pressed','true');
       await expect(observer.page.getByRole('heading',{name:record.title,exact:true})).toBeVisible();
       check(s.label+' paired sessions: already-open student discovers published feedback automatically and its link finds the reviewed item');

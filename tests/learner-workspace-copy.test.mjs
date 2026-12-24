@@ -15,6 +15,11 @@ after(()=>{
 
 const before=JSON.parse(await readFile(new URL('./fixtures/learner-workspace-copy-baseline.json',import.meta.url),'utf8'));
 const groups=Map.groupBy(before.cases,value=>value.module);
+// December 2026 (student round two): the Library card names its purpose in the body and no
+// longer shows a version or date. Everything else must still match the frozen output.
+const approvedLayout=item=>item.export!=='studentMaterialCard'?item.result:item.result
+  .replace(/<div class="resource-art">(.*?)<\/div><div class="resource-card-body">/s,'<div class="resource-card-body"><div class="resource-kind">$1</div>')
+  .replace(/<p class="resource-meta">v[^<]*<\/p>/,'');
 // These expected outputs were executed from the frozen pre-extraction modules,
 // including full HTML and caller-owned data. They are not replacement prose.
 for(const [module,cases] of groups) {
@@ -23,7 +28,7 @@ for(const [module,cases] of groups) {
     for(const item of cases) {
       const args=structuredClone(item.args),snapshot=JSON.stringify(args);
       const output=item.export.startsWith('@')?current[item.export.slice(1)]:current[item.export](...args);
-      assert.deepEqual(JSON.parse(JSON.stringify(output)),item.result,item.label);
+      assert.deepEqual(JSON.parse(JSON.stringify(output)),approvedLayout(item),item.label);
       assert.equal(JSON.stringify(args),snapshot,'rendering cannot rewrite governed/content/draft inputs');
     }
   });

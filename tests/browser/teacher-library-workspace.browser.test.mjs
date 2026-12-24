@@ -120,6 +120,8 @@ for(const [name,standalone,role] of [['embedded teacher',false,'teacher'],['stan
   return defaults(c);
  }}),p=f.page;
  if(standalone){await expect(p.locator('[data-resource-context]')).toBeVisible();await p.locator('[data-resource-context]').selectOption('0');}
+ // Students keep the refresh behind their «Filters» button once a unit is chosen.
+ if(role==='student'){await expect(p.locator('[data-resource-context]')).toBeHidden();await p.getByTestId('library-filters-toggle').click();}
  await expect.poll(()=>Boolean(release)).toBe(true);
  await expect(p.locator('[data-resource-count]')).toHaveText('—');
  for(const count of await p.locator('[data-status-count]').all())await expect(count).toHaveText('—');
@@ -130,12 +132,12 @@ for(const [name,standalone,role] of [['embedded teacher',false,'teacher'],['stan
  await p.locator('[data-filter=query]').fill('missing');
  await expect(p.locator('[data-resource-count]')).toHaveText('—');
  await expect(p.locator('[data-resource-list]')).toContainText('Նյութերը հասանելի չեն');
- phase='empty';await p.locator('[data-resource-refresh]').click();await loaded(p);
+ phase='empty';await p.locator('[data-resource-refresh]').first().click();await loaded(p);
  await expect(p.locator('[data-resource-count]')).toContainText('0 նյութ');
  await expect(p.locator('[data-resource-list]')).toContainText('Այստեղ դեռ նյութեր չկան');
- await p.locator('[data-filter=query]').fill('');phase='loaded';await p.locator('[data-resource-refresh]').click();await loaded(p);
+ await p.locator('[data-filter=query]').fill('');phase='loaded';await p.locator('[data-resource-refresh]').first().click();await loaded(p);
  await expect(p.locator('[data-resource-count]')).toHaveText('1 նյութ');
- phase='held';release=null;await p.locator('[data-resource-refresh]').click();await expect.poll(()=>Boolean(release)).toBe(true);
+ phase='held';release=null;await p.locator('[data-resource-refresh]').first().click();await expect.poll(()=>Boolean(release)).toBe(true);
  await expect(p.locator('[data-resource-count]')).toHaveText('—');
  await expect(p.locator('[data-resource-list]')).not.toContainText('Նյութ 1');
  phase='failed';release();await loaded(p);assert.deepEqual(f.errors,[]);

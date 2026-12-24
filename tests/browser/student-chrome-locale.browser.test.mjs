@@ -97,7 +97,7 @@ async function surface(t,scenario,width,revision){
 for(const width of [1280,390])for(const scenario of cases)test(`student chrome ${scenario.name} ${width}${width===390?' at200percent':''}`,async t=>{
  const current=await surface(t,scenario,width,'current');
  if(baseline){const old=await surface(t,scenario,width,'baseline');assert.deepEqual(current.snapshot,old.snapshot,'complete rendered chrome remains exact');}
- assert.deepEqual(current.snapshot.mobile.map(x=>x.text),['Գլխավոր','Դասընթացներ','Իմ աշխատանքները','Գրադարան']);
+ assert.deepEqual(current.snapshot.mobile.map(x=>x.text),['Գլխավոր','Դասընթաց','Աշխատանք','Գրադարան']);
  assert.equal(current.snapshot.mobile.at(-1).aria,'Նյութերի գրադարան');
  assert.equal(current.snapshot.accountAria,'Իմ հաշիվը');
  if(process.env.LOCALE_CHROME_CAPTURE_DIR&&['home-many','selected-chapters'].includes(scenario.name)){

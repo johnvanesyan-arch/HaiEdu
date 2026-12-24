@@ -39,8 +39,10 @@ function render(detail = {}) {
   const view = page === 'materials' ? 'materials'
     : page === 'home' ? (['courses', 'work'].includes(requestedView) ? requestedView : 'home')
     : page === 'course' && params.get('tab') === 'writing' ? 'work' : 'courses';
-  const main = [['home',uiText('nav.student.home'),'home'], ['courses',uiText('nav.student.courses'),'courses'], ['work',uiText('nav.student.work'),'work'], ['materials',uiText('nav.student.materialsFull'),'courses']];
-  const link = ([key,label,icon], mobile = false) => `<a class="${mobile ? 'amp-mobile-link' : 'amp-nav-link'}" href="${esc(key === 'materials' ? resourceHref(selected) : studentHomeHref(key, selected))}"${key === 'materials' ? ` aria-label="${esc(uiText('nav.student.materialsFull'))}"` : ''}${key === view ? ' aria-current="page"' : ''}>${studentIcon(icon)}<span>${esc(mobile && key === 'materials' ? uiText('nav.student.materialsShort') : label)}</span></a>`;
+  const main = [['home',uiText('nav.student.home'),'home'], ['courses',uiText('nav.student.courses'),'courses'], ['work',uiText('nav.student.work'),'work'], ['materials',uiText('nav.student.materialsFull'),'library']];
+  // Short phone names keep the four destinations on one row; the full name stays the accessible name.
+  const shortLabels = {courses:uiText('nav.student.coursesShort'), work:uiText('nav.student.workShort'), materials:uiText('nav.student.materialsShort')};
+  const link = ([key,label,icon], mobile = false) => `<a class="${mobile ? 'amp-mobile-link' : 'amp-nav-link'}" href="${esc(key === 'materials' ? resourceHref(selected) : studentHomeHref(key, selected))}"${key === 'materials' || mobile && shortLabels[key] ? ` aria-label="${esc(label)}"` : ''}${key === view ? ' aria-current="page"' : ''}>${studentIcon(icon)}<span>${esc(mobile && shortLabels[key] || label)}</span></a>`;
   const items = main.map(item => link(item));
   const nav = document.querySelector('.amp-nav-list');
   if (nav) nav.innerHTML = items.join('');
