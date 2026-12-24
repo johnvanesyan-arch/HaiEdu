@@ -62,6 +62,11 @@ Testing found one defect, corrected before this record: at 200% text on a 320 px
 
 Not checked: a signed-in session on the live site, and use by a real student.
 
-Affected production QA: `b123-usability-reads` opens the Account page, and the unit read suites open the list of writing tasks. The parts they check did not change, so no script needed an update. Production QA not run (paused by owner).
+Affected production QA:
+
+- `resource-assignments-acceptance`: its writing delivery check waited for the task title inside the writing card. The title is now the page heading, so the script was updated. A browser test uses the same locator. An automated review of the pull request found this after the first version of this record said no script needed a change.
+- `b123-usability-reads` opens Account and returned work, and the unit read suites open the list of writing tasks. The parts they check did not change.
+
+Production QA not run (paused by owner).
 
 Owner usability acceptance: not given.

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFile,mkdir} from 'node:fs/promises';
 import {chromium,expect} from '@playwright/test';
 import {fixture,id,context} from '../fixtures/written-work-api.mjs';
+import {openedWritingTask} from '../../scripts/writing-assignment-delivery-acceptance.mjs';
 import {openTeacherClassLegacyWorkflows} from '../../scripts/teacher-class-qa.mjs';
 let browser;before(async()=>{browser=await chromium.launch({headless:true,...(process.env.WRITING_QA_CHROMIUM?{executablePath:process.env.WRITING_QA_CHROMIUM}:{})});});after(async()=>browser?.close());
 const origin='https://written-work.test';
@@ -113,7 +114,10 @@ for(const width of [390,1280])for(const scale of [100,200])test(`an open student
  await expect(s.locator('[data-writing-open]')).toBeVisible();const unit=await s.locator('#courseTitle').innerText();
  await expect(s.locator('.course-tabs').first()).toBeVisible();
  await s.evaluate(scale=>{document.documentElement.style.fontSize=scale+'%';},scale);
+ assert.equal(await openedWritingTask(s,accepted.definition.title).count(),0,'the production check must not match the list');
  await s.locator('[data-writing-open]').click();await s.locator('[data-writing-form]').waitFor();
+ // The production writing-delivery check finds the open task by this same locator.
+ await expect(openedWritingTask(s,accepted.definition.title)).toBeVisible();
  // The task is the page heading; the unit's sections, banner and picker step aside.
  const headings=await s.evaluate(()=>[...document.querySelectorAll('main :is(h1,h2,h3)')].filter(e=>e.checkVisibility()).map(e=>e.textContent));
  assert.deepEqual(headings,[accepted.definition.title]);assert.match(await s.locator('#courseSubtitle').innerText(),new RegExp(unit));
