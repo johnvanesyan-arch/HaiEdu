@@ -68,7 +68,9 @@ export async function todayFixture(browser,t,{count=2,initialURL='?view=home',co
     data=(await f.db.query('select service_teacher_class_directory($1,$2,$3,$4) result',[id(actor),body.archive??false,body.offset??0,body.search??''])).rows[0].result;
     Object.assign(data,{progressive:true,institutionalTeacher:actor!==22,teacher:{id:id(actor),displayName:'Փորձնական ուսուցիչ'},totals:{students:null,studentsNeedingSupport:null}});
     if(body.readMode==='class')data.classes=data.classes.filter(c=>c.id===body.classId).map(c=>({...c,analyticsAvailable:false,unitOptions:[{curriculumReleaseId:id(501),unitId:id(511),unitSequence:1,unitTitleHy:'Փորձնական բաժին',releaseNumber:1}],selectedUnit:{curriculumReleaseId:id(501),unitId:id(511),unitTitleHy:'Փորձնական բաժին'}}));
-   }else if(fn==='manage-student-invitation')data={invitations:[],joinCodes:[]};else throw Error('Unexpected fixture API '+fn);
+   // Assignments opens an only class by itself and lists its drafts at once.
+   }else if(fn==='manage-teacher-task-drafts'&&body.action==='list')data={version:'teacher-task-drafts-v1',drafts:[],readOnly:false,hasMore:false,nextOffset:50};
+   else if(fn==='manage-student-invitation')data={invitations:[],joinCodes:[]};else throw Error('Unexpected fixture API '+fn);
    return route.fulfill({status,contentType:'application/json',body:JSON.stringify(data)});
   }
   try{const n=u.pathname.endsWith('/teacher')?'/teacher.html':u.pathname,body=await readFile(webRoot?new URL('.'+n,new URL('file://'+webRoot.replace(/\/$/,'')+'/')):new URL('../../web'+n,import.meta.url));return route.fulfill({body,contentType:n.endsWith('.html')?'text/html':/\.m?js$/.test(n)?'text/javascript':n.endsWith('.css')?'text/css':n.endsWith('.svg')?'image/svg+xml':'application/octet-stream'});}catch{return route.fulfill({status:404,body:''});}

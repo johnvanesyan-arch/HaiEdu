@@ -15,8 +15,7 @@ const configs = {
       [uiText('nav.assignments'), "./teacher.html?view=assignments&tab=drafts"],
       [uiText('nav.materialsLibrary'), "./teacher.html?view=library"],
       [uiText('nav.guide'), "./teacher-workflows.html"],
-      [uiText('nav.profile'), "./teacher.html?view=profile"],
-      [uiText('nav.archivedClasses'), "./teacher.html?view=archive"]
+      [uiText('nav.profile'), "./teacher.html?view=profile"]
     ]
   },
   school: {
@@ -308,19 +307,43 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
   more.dataset.testid = "teacher-nav-more";
   more.setAttribute("aria-controls", panel.id);
   more.setAttribute("aria-expanded", "false");
-  const keys = {home:"home", classes:"classes", review:"review", assignments:"assignments", "assign-writing":"assignments", assign:"assignments", tasks:"assignments", sent:"assignments", profile:"profile", archive:"archive", library:"library"};
-  const desktopLinks = [...nav.querySelectorAll("a")];
-  for (const link of desktopLinks) {
+  const keys = {home:"home", classes:"classes", review:"review", assignments:"assignments", "assign-writing":"assignments", assign:"assignments", tasks:"assignments", sent:"assignments", profile:"profile", library:"library"};
+  const links = [...nav.querySelectorAll("a")], supportLinks = [];
+  for (const link of links) {
     const url = new URL(link.href, window.location.href);
     const view = url.searchParams.get("view");
     const key = keys[view] || (url.pathname.endsWith("resource-library.html") ? "library" : "guide");
     link.dataset.testid = `teacher-nav-${key}`;
-    primary.append(link);
+    // Daily destinations lead; the guide and profile join the account area.
+    if (["guide", "profile"].includes(key)) supportLinks.push(link);
+    else primary.append(link);
   }
-  const compactLinks = ["home", "assignments", "review"].map(key => desktopLinks.find(link => link.dataset.testid === `teacher-nav-${key}`));
+  footer.prepend(...supportLinks);
+  const desktopLinks = links.filter(link => !supportLinks.includes(link));
+  const compactLinks = ["home", "classes", "review", "assignments"].map(key => desktopLinks.find(link => link.dataset.testid === `teacher-nav-${key}`));
   primary.append(more);
+  // The count supplements the link: its name stays "Review" and the number is its description.
+  const reviewLink = desktopLinks.find(link => link.dataset.testid === "teacher-nav-review");
+  const reviewCount = document.createElement("span");
+  reviewCount.className = "hm-teacher-review-count";
+  reviewCount.dataset.testid = "teacher-nav-review-count";
+  reviewCount.setAttribute("aria-hidden", "true");
+  const reviewCountText = document.createElement("span");
+  reviewCountText.id = "teacherReviewCountText";
+  reviewCountText.hidden = true;
+  function syncReviewCount() {
+    const waiting = document.body.dataset.teacherReviewWaiting || "";
+    reviewCount.textContent = waiting;
+    reviewCount.hidden = !waiting;
+    reviewCountText.textContent = waiting ? `${waiting} աշխատանք է սպասում ստուգման` : "";
+    if (waiting) reviewLink?.setAttribute("aria-describedby", reviewCountText.id);
+    else reviewLink?.removeAttribute("aria-describedby");
+  }
+  reviewLink?.append(reviewCount);
   panel.append(secondary, footer);
-  nav.append(primary, panel);
+  nav.append(primary, panel, reviewCountText);
+  syncReviewCount();
+  window.addEventListener("haiedu:teacher-review-waiting", syncReviewCount);
   const header = document.createElement("div");
   header.className = "hm-teacher-nav-header";
   caption.textContent = uiText('shell.workspaceTeacher');
@@ -341,7 +364,11 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
   };
   function focusMore() {
     more.focus({preventScroll:true});
-    more.scrollIntoView({block:"nearest", inline:"nearest", behavior:"instant"});
+    const reveal = () => more.scrollIntoView({block:"nearest", inline:"nearest", behavior:"instant"});
+    reveal();
+    // A smooth scroll that had just started can still move the page by a frame
+    // after this call. Check once more when it has stopped.
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (document.activeElement === more) reveal(); }));
   }
   function setOpen(value, restoreFocus = false) {
     open = compact && value;
@@ -360,7 +387,7 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
     if (nextCompact !== compact) {
       compact = nextCompact; open = false;
       // Keep desktop reading and Tab order together. Reuse the same anchors
-      // when the compact menu groups its existing three primary destinations.
+      // when the compact menu groups its four primary destinations.
       for (const link of compact ? compactLinks : desktopLinks) primary.insertBefore(link, more);
       if (compact) for (const link of desktopLinks) if (!compactLinks.includes(link)) secondary.append(link);
     }
@@ -402,7 +429,7 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
       route = window.location.href;
       setOpen(false, panel.contains(document.activeElement));
     }
-    const selected = [...secondary.querySelectorAll("a")].some(link => link.getAttribute("aria-current") === "page");
+    const selected = [...panel.querySelectorAll("a")].some(link => link.getAttribute("aria-current") === "page");
     setClass(more, "hm-teacher-more-current", selected);
   }
   panel.addEventListener("focusin", revealUtility);
@@ -422,6 +449,7 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
     document.removeEventListener("click", outside);
     document.removeEventListener("focusin", outsideFocus);
     window.removeEventListener("resize", layout);
+    window.removeEventListener("haiedu:teacher-review-waiting", syncReviewCount);
     fontObserver.disconnect();
     if (pilot && originalPilotParent?.isConnected) originalPilotParent.insertBefore(pilot, originalPilotNext?.parentNode === originalPilotParent ? originalPilotNext : null);
     document.body.classList.remove("hm-teacher-shell", "hm-teacher-compact-shell", "hm-teacher-reflow-shell");
@@ -436,9 +464,9 @@ function syncTeacherSections() {
   const params = new URLSearchParams(window.location.search);
   const requested = params.get("view");
   const selected = requested === "class"
-    ? (params.get("source") === "archive" ? "archive" : "classes")
-    : requested === "create" ? "classes"
-    : (["home", "profile", "classes", "archive", "review", "assign", "tasks", "sent", "assign-writing", "assignments", "library"].includes(requested) ? (["assign-writing","assign","tasks","sent"].includes(requested)?"assignments":requested) : "home");
+    ? "classes"
+    : ["create", "archive"].includes(requested) ? "classes"
+    : (["home", "profile", "classes", "review", "assign", "tasks", "sent", "assign-writing", "assignments", "library"].includes(requested) ? (["assign-writing","assign","tasks","sent"].includes(requested)?"assignments":requested) : "home");
   for (const link of sidebar.querySelectorAll(".hm-role-nav a")) {
     const linkUrl = new URL(link.href, window.location.href);
     const linkView = linkUrl.searchParams.get("view") || "home";
@@ -508,7 +536,7 @@ function syncWorkspaceBreadcrumb() {
   }
   const current = page === "teacher" && new URLSearchParams(location.search).get("view") === "class"
     ? uiText('shell.selectedClass')
-    : sidebar.querySelector('.hm-role-nav [aria-current="page"]')?.textContent || config.links[0][0];
+    : sidebar.querySelector('.hm-role-nav [aria-current="page"]')?.firstChild?.textContent || config.links[0][0];
   // Only rebuild when the presentation changes; never observe or change auth state.
   if (breadcrumb.dataset.current === `${config.label}:${current}`) return;
   breadcrumb.dataset.current = `${config.label}:${current}`;

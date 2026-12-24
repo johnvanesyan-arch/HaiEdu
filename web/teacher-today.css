@@ -84,3 +84,9 @@ body[data-role-workspace="teacher"][data-teacher-view="home"] #teacherPageSubtit
  .teacher-today-workspace[data-today-surface="home"] .today-overview { padding:1rem; }
  .teacher-today-workspace .today-class-card .today-actions { flex-direction:column; align-items:stretch; }
 }
+
+/* One open work at a time: its queue, summary and the Review controls wait behind "Back". */
+.teacher-today-workspace[data-today-marking] :is(.today-overview,.today-queue,.today-classes),
+#dashboardPanel:has([data-today-marking]) :is(#teacherReviewLead,#teacherAssignmentActivity,.teacher-review-picker) { display:none; }
+.today-review .today-actions { margin-bottom:.75rem; }
+:is(.today-review,.today-queue):focus:not(:focus-visible) { outline:none; }

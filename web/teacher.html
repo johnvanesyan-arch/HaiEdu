@@ -59,6 +59,7 @@
     </section>
 
     <section id="dashboardPanel" class="hidden">
+      <div id="teacherReviewLead" hidden></div>
       <div id="teacherAssignmentActivity"></div>
       <section id="teacherReadError" class="card hidden" role="alert" aria-labelledby="teacherReadErrorTitle">
         <h2 id="teacherReadErrorTitle" data-ui-copy="html.teacher.teacherReadErrorTitle">Չհաջողվեց բեռնել տվյալները</h2>
@@ -108,14 +109,10 @@
       <section class="teacher-view hidden" data-teacher-view="library" aria-label="Նյութերի գրադարան" data-ui-copy-aria-label="html.teacher.teacherLibraryRoot.aria_label"><div id="teacherLibraryRoot"></div></section>
       <section id="teacherReviewView" class="teacher-view hidden" data-teacher-view="review" aria-label="Ստուգում" data-ui-copy-aria-label="html.teacher.teacherReviewView.aria_label"><div id="teacherReviewRoot"></div></section>
 
-      <section id="teacherProfileView" class="teacher-view hidden" data-teacher-view="profile" aria-labelledby="teacherProfileViewTitle">
-        <div class="teacher-view-heading">
-          <div><span class="mode-kicker" data-ui-copy="html.teacher.span.3">ՊՐՈՖԻԼ ԵՎ ՄՈՒՏՔ</span><h2 id="teacherProfileViewTitle" data-ui-copy="html.teacher.teacherProfileViewTitle">Իմ պրոֆիլը</h2><p class="subtle" data-ui-copy="html.teacher.p.4">Կառավարեք ձեր ցուցադրվող անունը և մուտքի տվյալները մեկ տեղում։</p></div>
-        </div>
+      <section id="teacherProfileView" class="teacher-view hidden" data-teacher-view="profile" aria-labelledby="teacherPageTitle">
       <section id="profileCard" class="card teacher-profile-card" aria-labelledby="teacherProfileTitle">
         <div class="teacher-card-copy">
-          <span class="mode-kicker" data-ui-copy="html.teacher.span.4">ԻՄ ՊՐՈՖԻԼԸ</span>
-          <h3 id="teacherProfileTitle" data-ui-copy="html.teacher.teacherProfileTitle">Ուսուցչի անուն</h3>
+          <h2 id="teacherProfileTitle" data-ui-copy="html.teacher.teacherProfileTitle">Ուսուցչի անուն</h2>
           <p class="subtle" data-ui-copy="html.teacher.p.5">Այս անունը երևում է ձեր ուսուցչական աշխատասեղանում։</p>
         </div>
         <div class="teacher-profile-form">
@@ -129,22 +126,21 @@
         <section class="card teacher-account-card" aria-labelledby="teacherAccountTitle">
           <div>
             <span class="mode-kicker" data-ui-copy="html.teacher.span.5">ՀԱՇԻՎ</span>
-            <h3 id="teacherAccountTitle" data-ui-copy="html.teacher.teacherAccountTitle">Մուտքի տվյալներ և գաղտնաբառ</h3>
+            <h2 id="teacherAccountTitle" data-ui-copy="html.teacher.teacherAccountTitle">Մուտքի տվյալներ և գաղտնաբառ</h2>
             <p class="subtle" data-ui-copy="html.teacher.p.6">Էլ. հասցեի կամ գաղտնաբառի փոփոխությունը կատարվում է պաշտպանված հաշվի բաժնում։</p>
           </div>
           <a class="button-link" href="./privacy.html" data-ui-copy="html.teacher.a.3">Բացել հաշվի կարգավորումները</a>
         </section>
       </section>
 
-      <section id="teacherCreateView" class="teacher-view hidden" data-teacher-view="create" aria-labelledby="teacherCreateViewTitle">
+      <section id="teacherCreateView" class="teacher-view hidden" data-teacher-view="create" aria-labelledby="teacherPageTitle">
         <div class="teacher-view-heading">
-          <div><span class="mode-kicker" data-ui-copy="html.teacher.span.6">ԴԱՍԱՐԱՆՆԵՐ</span><h2 id="teacherCreateViewTitle" data-ui-copy="html.teacher.teacherCreateViewTitle">Նոր դասարան</h2><p class="subtle" data-ui-copy="html.teacher.p.7">Ստեղծեք դասարան միայն ձեր հաստատված դպրոցի, ուսումնական տարվա և առարկայի շրջանակում։</p></div>
           <a class="ghost button-link" href="?view=classes" data-ui-copy="html.teacher.a.4">Վերադառնալ դասարաններին</a>
         </div>
       <section id="createClassCard" class="card teacher-create-card">
         <div class="teacher-card-copy">
           <span class="mode-kicker" data-ui-copy="html.teacher.span.7">ՆՈՐ ԴԱՍԱՐԱՆ</span>
-          <h3 data-ui-copy="html.teacher.h3">Ստեղծել դասարան</h3>
+          <h2 data-ui-copy="html.teacher.h3">Ստեղծել դասարան</h2>
           <p class="subtle" data-ui-copy="html.teacher.p.8">Դասարանը ստեղծելուց հետո համակարգը կստեղծի 8-նիշ միանալու կոդ։</p>
         </div>
         <div class="teacher-create-form">
@@ -158,7 +154,7 @@
       <section id="institutionalCreateCard" class="card teacher-create-card hidden" aria-labelledby="institutionalCreateTitle">
         <div class="teacher-card-copy">
           <span class="mode-kicker" data-ui-copy="html.teacher.span.8">ԴՊՐՈՑԻ ՆՈՐ ԴԱՍԱՐԱՆ</span>
-          <h3 id="institutionalCreateTitle" data-ui-copy="html.teacher.institutionalCreateTitle">Ստեղծել դպրոցի դասարան</h3>
+          <h2 id="institutionalCreateTitle" data-ui-copy="html.teacher.institutionalCreateTitle">Ստեղծել դպրոցի դասարան</h2>
           <p class="subtle" data-ui-copy="html.teacher.p.9">Ընտրեք ձեր դպրոցը, ընթացիկ տարին և ձեզ թույլատրված առարկայի դասարանը։</p>
         </div>
         <form id="institutionalCreateForm" class="teacher-create-form">
@@ -177,7 +173,7 @@
 
       <section id="teacherClassesView" class="teacher-view hidden" data-teacher-view="classes" aria-labelledby="teacherPageTitle">
         <div class="teacher-view-heading">
-          <p class="subtle" data-ui-copy="html.teacher.p.10">Ընտրեք դասարանը՝ աշակերտներին, հրավերներն ու առաջընթացը բացելու համար։</p>
+          <nav class="teacher-class-scope" aria-label="Դասարաններ" data-ui-copy-aria-label="nav.classes"><a href="?view=classes" data-testid="teacher-classes-active" aria-current="page" data-ui-copy="html.teacher.institutionalClassBadge">Ակտիվ</a><a href="?view=archive" data-testid="teacher-classes-archive" data-ui-copy="html.teacher.classScopeArchive">Արխիվ</a></nav>
           <a class="button-link" href="?view=create" data-ui-copy="html.teacher.createClassShortcut">+ Նոր դասարան</a>
         </div>
         <section class="card teacher-collection-card">
@@ -187,13 +183,12 @@
         </section>
       </section>
 
-      <section id="teacherArchiveView" class="teacher-view hidden" data-teacher-view="archive" aria-labelledby="teacherArchiveViewTitle">
+      <section id="teacherArchiveView" class="teacher-view hidden" data-teacher-view="archive" aria-labelledby="teacherPageTitle">
         <div class="teacher-view-heading">
-          <div><span class="mode-kicker" data-ui-copy="html.teacher.span.9">ԱՐԽԻՎ</span><h2 id="teacherArchiveViewTitle" data-ui-copy="html.teacher.teacherArchiveViewTitle">Արխիվացված դասարաններ</h2><p class="subtle" data-ui-copy="html.teacher.p.11">Արխիվացված դասարանները չեն խառնվում ընթացիկ աշխատանքին։ Դրանց պատմությունն ու վերլուծությունը պահպանվում են, իսկ դասարանը կարող եք վերակտիվացնել։</p></div>
-          <a class="ghost button-link" href="?view=classes" data-ui-copy="html.teacher.a.5">Բացել ակտիվ դասարանները</a>
+          <nav class="teacher-class-scope" aria-label="Դասարաններ" data-ui-copy-aria-label="nav.classes"><a href="?view=classes" data-testid="teacher-classes-active" data-ui-copy="html.teacher.institutionalClassBadge">Ակտիվ</a><a href="?view=archive" data-testid="teacher-classes-archive" aria-current="page" data-ui-copy="html.teacher.classScopeArchive">Արխիվ</a></nav>
         </div>
         <section class="card teacher-collection-card">
-          <div class="teacher-collection-heading"><h3 data-ui-copy="html.teacher.teacherArchiveViewTitle">Արխիվացված դասարաններ</h3><span id="archivedClassCount" class="teacher-archive-count" data-ui-copy-exempt="technical">0</span></div>
+          <div class="teacher-collection-heading"><h2 data-ui-copy="html.teacher.teacherArchiveViewTitle">Արխիվացված դասարաններ</h2><span id="archivedClassCount" class="teacher-archive-count" data-ui-copy-exempt="technical">0</span></div>
           <label id="serverArchiveSearch" class="hidden" data-ui-copy-text="html.teacher.serverArchiveSearch">Որոնել ամբողջ արխիվում<input id="archiveServerQuery" maxlength="120" type="search" /></label><p id="archiveLoadMessage" role="status"></p><button id="archiveRetry" type="button" class="ghost small-button" data-ui-copy="html.teacher.classesRetry">Թարմացնել ցանկը</button>
           <div id="archivedClassList" class="teacher-archive-browser"></div><button id="archiveLoadMore" class="ghost hidden" type="button" data-ui-copy="html.teacher.classesLoadMore">Բեռնել հաջորդ դասարանները</button>
         </section>

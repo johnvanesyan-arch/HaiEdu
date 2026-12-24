@@ -16,6 +16,7 @@ test('Home has one combined activity summary and opens the dedicated course queu
  await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 2');
  await expect(p.locator('.today-overview')).toHaveCount(0);
  const course=p.getByTestId('teacher-home-course-queue'),custom=p.getByTestId('teacher-home-custom-queue');
+ await p.locator('[data-activity-details] summary').click();
  for(const target of [homeCounts(p),course,custom,p.getByTestId('teacher-nav-classes').filter({visible:true})]){
   const box=await target.boundingBox();assert.ok(box&&box.y>=0&&box.y+box.height<=900,await target.innerText());
  }
@@ -40,6 +41,7 @@ test('Home has one combined activity summary and opens the dedicated course queu
 test('teacher Home keeps combined-review and class controls readable and keyboard reachable',async t=>{
  const {page:p,errors}=await todayFixture(browser,t);await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 2');
  await p.emulateMedia({reducedMotion:'reduce'});
+ await p.locator('[data-activity-details] summary').click();
  for(const width of [1280,768,390]){
   await p.setViewportSize({width,height:900});await p.evaluate(()=>document.documentElement.style.fontSize='200%');
   const course=p.getByTestId('teacher-home-course-queue'),custom=p.getByTestId('teacher-home-custom-queue');
@@ -57,7 +59,7 @@ test('teacher Home keeps combined-review and class controls readable and keyboar
  }
  await p.evaluate(()=>document.documentElement.style.fontSize='100%');
  await p.locator('[data-home-progress]').click();await expect(p.locator('#teacherClassesView')).toBeVisible();
- await p.getByTestId('teacher-nav-home').click();await p.getByTestId('teacher-home-course-queue').click();
+ await p.getByTestId('teacher-nav-home').click();await p.getByTestId('teacher-home-review-open').click();
  await expect(p.locator('#teacherReviewRoot .today-work-row')).toHaveCount(2);
  assert.equal(new URL(p.url()).searchParams.get('queue'),'course');assert.deepEqual(errors,[]);
 });
@@ -67,7 +69,7 @@ test('Today opens exact work directly, reloads context, reviews and advances acr
  await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 2');
  assert.equal((await calls(p,'get-teacher-workspace')).length,0);
  assert.equal((await calls(p,'get-teacher-dashboard')).length,1);
- await p.getByTestId('teacher-home-course-queue').click();await expect(summary(p)).toContainText('2 դասընթացի գրավոր');
+ await p.getByTestId('teacher-home-review-open').click();await expect(summary(p)).toContainText('2 դասընթացի գրավոր');
  const first=await p.locator('[data-today-continue] [data-today-open]').getAttribute('data-today-open');
  await p.locator('[data-today-continue] button').click();
  await p.locator('[data-writing-feedback]').waitFor();
@@ -102,7 +104,7 @@ test('Today opens exact work directly, reloads context, reviews and advances acr
  await p.reload();await expect(summary(p)).toContainText('ընտրված դասարանում');
  // Embedded Review uses its shared class picker for the all-active scope;
  // the legacy Today-only button is deliberately hidden in this surface.
- await p.locator('[data-review-class]').selectOption('');await expect(summary(p)).toContainText('բոլոր ակտիվ');
+ if(!await p.locator('[data-review-class]').isVisible())await p.getByTestId('teacher-review-filter').locator('summary').click();await p.locator('[data-review-class]').selectOption('');await expect(summary(p)).toContainText('բոլոր ակտիվ');
  const unfiltered=new URL(p.url());assert.equal(unfiltered.searchParams.get('view'),'review');assert.equal(unfiltered.searchParams.get('queue'),'course');
  assert.equal(unfiltered.searchParams.has('queueAssignment'),false);assert.equal(unfiltered.searchParams.has('class'),false);
  assert.equal((await calls(p,'get-teacher-workspace')).at(-1).body.assignmentId,undefined);
@@ -113,7 +115,7 @@ test('Today handles pagination, unknown and denied states, unsaved navigation, a
  const {page:p,errors}=await todayFixture(browser,t,{count:14});
  await expect(homeCounts(p)).toContainText('դասընթացի գրավորներ՝ 14');
  assert.equal(await p.locator('.today-work-row').count(),0);
- await p.locator('[data-home-review]').click();
+ await p.getByTestId('teacher-home-review-open').click();
  await expect(summary(p)).toContainText('14 դասընթացի գրավոր');
  assert.equal(await p.locator('.today-work-row').count(),12);
  const firstPage=await p.locator('.today-work-row [data-today-open]').evaluateAll(nodes=>nodes.map(n=>n.dataset.todayOpen));
@@ -127,8 +129,9 @@ test('Today handles pagination, unknown and denied states, unsaved navigation, a
  await p.evaluate(()=>window.__today.fail=[]);await p.locator('[data-today-refresh]').click();await expect(summary(p)).toContainText('14 դասընթացի գրավոր');
  await p.locator('[data-today-continue] button').click();await p.evaluate(()=>window.__today.holds.push('manage-teacher-feedback:save_draft'));await p.locator('[data-writing-feedback]').fill('Unsaved synthetic feedback');
  const reviewURL=p.url();
- // The visible queue refresh keeps the open editor, including unsaved text.
- await p.locator('[data-today-refresh]').click();await expect(p.locator('[data-today-refresh]')).toBeEnabled();
+ // The queue waits behind Back while a work is open. Refreshing it from code still
+ // keeps the open editor, including unsaved text.
+ await expect(p.locator('[data-today-refresh]')).toBeHidden();await p.locator('[data-today-refresh]').evaluate(e=>e.click());await expect(p.locator('[data-today-refresh]')).toBeEnabled();
  assert.equal(await p.locator('[data-writing-feedback]').inputValue(),'Unsaved synthetic feedback');
  // Preserve the legacy full-dashboard refresh guard even though Home no longer
  // presents a second refresh control. Invoke its actual event handler locally.

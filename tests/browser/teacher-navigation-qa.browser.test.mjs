@@ -25,9 +25,11 @@ async function fixture(t, {open = false, duplicate = false, duplicateAssignmentT
     <div hidden><a href="#wrong-tab" data-testid="teacher-assignments-sent">Hidden duplicate</a></div>
     <button data-testid="teacher-nav-more" aria-expanded="${open}">Ավելին</button>
     <div id="overflow" ${open ? '' : 'hidden'}>
-      <a href="#archive" data-testid="teacher-nav-archive">Արխիվ</a>
+      <a href="#library" data-testid="teacher-nav-library">Գրադարան</a>
     </div>
-    <div hidden><a href="#wrong" data-testid="teacher-nav-archive">Hidden duplicate</a></div>
+    <div hidden><a href="#wrong" data-testid="teacher-nav-library">Hidden duplicate</a></div>
+    <a href="#archive" data-testid="teacher-classes-archive">Արխիվ</a>
+    <div hidden><a href="#wrong" data-testid="teacher-classes-archive">Hidden duplicate</a></div>
     ${duplicate ? '<a href="#wrong" data-testid="teacher-nav-classes">Ambiguous duplicate</a>' : ''}
     <script>
       window.moreClicks = 0; window.opened = [];
@@ -54,17 +56,23 @@ test('QA clicks the visible primary link without opening More', async t => {
   assert.deepEqual(await page.evaluate(() => ({opened, moreClicks})), {opened: ['#classes'], moreClicks: 0});
 });
 
-test('QA opens More and clicks the visible archive link, excluding hidden duplicates', async t => {
+test('QA opens More and clicks the visible library link, excluding hidden duplicates', async t => {
+  const page = await fixture(t);
+  await openTeacherNavigation(page, 'library');
+  await expect(page.getByTestId('teacher-nav-more')).toHaveAttribute('aria-expanded', 'true');
+  assert.deepEqual(await page.evaluate(() => ({opened, moreClicks})), {opened: ['#library'], moreClicks: 1});
+});
+
+test('QA reaches archived classes through Classes, excluding the hidden switch', async t => {
   const page = await fixture(t);
   await openTeacherNavigation(page, 'archive');
-  await expect(page.getByTestId('teacher-nav-more')).toHaveAttribute('aria-expanded', 'true');
-  assert.deepEqual(await page.evaluate(() => ({opened, moreClicks})), {opened: ['#archive'], moreClicks: 1});
+  assert.deepEqual(await page.evaluate(() => ({opened, moreClicks})), {opened: ['#classes', '#archive'], moreClicks: 0});
 });
 
 test('QA does not toggle an already open disclosure closed', async t => {
   const page = await fixture(t, {open: true});
-  await openTeacherNavigation(page, 'archive');
-  assert.deepEqual(await page.evaluate(() => ({opened, moreClicks})), {opened: ['#archive'], moreClicks: 0});
+  await openTeacherNavigation(page, 'library');
+  assert.deepEqual(await page.evaluate(() => ({opened, moreClicks})), {opened: ['#library'], moreClicks: 0});
 });
 
 test('QA opens Assignments and uses its visible tab controls for former sidebar destinations', async t => {

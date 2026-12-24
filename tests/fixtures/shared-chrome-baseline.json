@@ -12,6 +12,11 @@
         "workspace": "Ուսուցիչ",
         "links": [
           {
+            "text": "Իմ պրոֆիլը",
+            "href": "./teacher.html?view=profile",
+            "current": null
+          },
+          {
             "text": "Գլխավոր",
             "href": "./teacher.html?view=home",
             "current": "page"
@@ -39,16 +44,6 @@
           {
             "text": "Ուղեցույց",
             "href": "./teacher-workflows.html",
-            "current": null
-          },
-          {
-            "text": "Իմ պրոֆիլը",
-            "href": "./teacher.html?view=profile",
-            "current": null
-          },
-          {
-            "text": "Արխիվացված դասարաններ",
-            "href": "./teacher.html?view=archive",
             "current": null
           },
           {

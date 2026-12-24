@@ -8,7 +8,6 @@ export const sharedChromeTextHy = Object.freeze({
   "nav.materialsLibrary": "Նյութերի գրադարան",
   "nav.guide": "Ուղեցույց",
   "nav.profile": "Իմ պրոֆիլը",
-  "nav.archivedClasses": "Արխիվացված դասարաններ",
   "nav.academicYear": "Ուսումնական տարի",
   "nav.teachers": "Ուսուցիչներ",
   "nav.teacherInvite": "Ուսուցչի հրավեր",

@@ -7,6 +7,14 @@ const assignmentTabs = {tasks: 'drafts', sent: 'sent', assign: 'assign'};
 const views = new Set(['home', 'classes', 'review', 'assignments', ...Object.keys(assignmentTabs), 'profile', 'archive', 'library']);
 export async function openTeacherNavigation(page, view, {timeout = 45000} = {}) {
   if (!views.has(view)) throw new Error('Unknown teacher navigation target: ' + view);
+  // Archived classes are the second half of Classes, not a menu item.
+  if (view === 'archive') {
+    await openTeacherNavigation(page, 'classes', {timeout});
+    const archive = page.getByTestId('teacher-classes-archive').filter({visible: true});
+    await expect(archive).toHaveCount(1, {timeout});
+    await archive.click({timeout});
+    return;
+  }
   const tab = assignmentTabs[view];
   const target = page.getByTestId('teacher-nav-' + (tab ? 'assignments' : view)).filter({visible: true});
   if (await target.count() === 0) {

@@ -10,7 +10,7 @@
 .feedback-panel legend{font-weight:700;padding-block:.5rem}.feedback-criterion{padding-block:.5rem;border-bottom:1px solid var(--forest-divider,#ccd7ca)}
 .feedback-panel details{min-width:0}.feedback-panel summary{overflow-wrap:anywhere;white-space:normal}.feedback-panel input{max-width:100%;box-sizing:border-box;font:inherit}
 .feedback-panel :is(button,select,input,textarea){min-width:0;max-width:100%;overflow-wrap:anywhere}
-.feedback-panel .row>*{flex:1 1 100%}.feedback-snippets{margin-top:1rem;border-top:1px solid var(--forest-divider,#ccd7ca);padding-top:1rem}
+.feedback-panel .row{display:flex;flex-flow:row wrap;gap:.625rem}.feedback-panel .row>*{flex:1 1 100%}.feedback-snippets{margin-top:1rem;border-top:1px solid var(--forest-divider,#ccd7ca);padding-top:1rem}
 .feedback-snippets article{padding:.75rem 0;border-bottom:1px solid var(--forest-divider,#ccd7ca)}.feedback-snippets p{font-size:.95rem}
 .feedback-panel ol{padding-inline-start:1.4rem}.feedback-panel [role=status]{padding:.65rem;border-radius:.5rem;background:var(--forest-quiet,#f3f6ef)}
 @media(min-width:1200px){.feedback-panel{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;scrollbar-gutter:stable}}
@@ -24,3 +24,16 @@
 /* U13: the current instruction/feedback precedes revision; history stays folded. */
 .written-next-step{padding:1rem;border:1px solid var(--forest-divider,#ccd7ca);border-inline-start:4px solid var(--forest-accent,#285b45);border-radius:.7rem;background:var(--forest-quiet,#f3f6ef);min-width:0}
 .written-previous{padding:.8rem;border:1px solid var(--forest-divider,#ccd7ca);border-radius:.6rem;min-width:0}
+
+/* Stacked actions keep their own height, so a two-line label is never cut off. */
+.written-work .feedback-panel .row>button{height:auto}
+@media(max-width:1199px){.written-work .feedback-panel .row{flex-flow:column nowrap}.written-work .feedback-panel .row>*{flex:0 0 auto;width:100%}}
+/* Marking: compact on phones; on wide screens the send actions stay in view inside the scrolling panel. */
+.feedback-panel .feedback-criterion label{margin-block:.25rem}
+@media(max-width:700px),(hover:none){.feedback-shortcuts{display:none}}
+@media(min-width:1200px) and (min-height:640px){
+ .feedback-panel{padding-block-end:0;scroll-padding-block-end:12.5rem}
+ .feedback-panel .feedback-actions{position:sticky;bottom:0;padding-block:.75rem;background:var(--forest-surface,#fff);border-top:1px solid var(--forest-divider,#ccd7ca)}
+ .feedback-panel .feedback-actions>[data-writing-grade]{order:-1}
+ .feedback-panel .feedback-actions>:not([data-writing-grade]){flex:1 1 9rem}
+}

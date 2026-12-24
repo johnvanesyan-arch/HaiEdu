@@ -58,14 +58,16 @@ async function moreOpen(page) {
 
 test('teacher navigation preserves working destinations, one pilot disclosure, and readable compact/enlarged layouts',async t=>{
   const {page,errors,remote}=await fixture(t);
-  const destinations={home:'./teacher.html?view=home',classes:'./teacher.html?view=classes',review:'./teacher.html?view=review&queue=course',assignments:'./teacher.html?view=assignments&tab=drafts',library:'./teacher.html?view=library',guide:'./teacher-workflows.html',profile:'./teacher.html?view=profile',archive:'./teacher.html?view=archive'};
-  const desktopOrder=Object.keys(destinations),compactPrimary=['home','assignments','review'];
+  const destinations={home:'./teacher.html?view=home',classes:'./teacher.html?view=classes',review:'./teacher.html?view=review&queue=course',assignments:'./teacher.html?view=assignments&tab=drafts',library:'./teacher.html?view=library',guide:'./teacher-workflows.html',profile:'./teacher.html?view=profile'};
+  const desktopOrder=Object.keys(destinations),compactPrimary=['home','classes','review','assignments'];
   for(const [key,href] of Object.entries(destinations)){
     await expect(nav(page,key)).toHaveCount(1);
     await expect(nav(page,key)).toHaveAttribute('href',href);
   }
-  await nav(page,'home').focus();
-  for(const key of desktopOrder){await expect(nav(page,key)).toBeFocused();await page.keyboard.press('Tab');}
+  await expect(nav(page,'archive')).toHaveCount(0);
+  // The trial notice sits between the daily links and the account area.
+  const daily=desktopOrder.slice(0,5);await nav(page,'home').focus();
+  for(const key of daily){await expect(nav(page,key)).toBeFocused();await page.keyboard.press('Tab');}
   for(const width of [360,390,768,1280])for(const scale of [100,200]){
     await page.setViewportSize({width,height:960});
     await page.evaluate(scale=>document.documentElement.style.fontSize=scale+'%',scale);
@@ -98,37 +100,44 @@ test('teacher More opens by keyboard, returns focus on Escape, and follows succe
   const more=nav(page,'more'),panel=page.locator('#teacherMorePanel');
   await more.focus();await page.keyboard.press('Enter');
   await expect(more).toHaveAttribute('aria-expanded','true');
-  await page.keyboard.press('Tab');await expect(nav(page,'classes')).toBeFocused();
+  await page.keyboard.press('Tab');await expect(nav(page,'library')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(more).toBeFocused();await expect(panel).toBeHidden();
   await page.keyboard.press('Space');await expect(panel).toBeVisible();
   // The application may cancel navigation for unsaved work. A click alone must
   // not hide the destination or move focus away from its pending confirmation.
-  await nav(page,'classes').evaluate(el=>el.addEventListener('click',event=>event.preventDefault(),{once:true}));
-  await nav(page,'classes').click();await expect(panel).toBeVisible();
+  await nav(page,'library').evaluate(el=>el.addEventListener('click',event=>event.preventDefault(),{once:true}));
+  await nav(page,'library').click();await expect(panel).toBeVisible();
   await page.evaluate(()=>window.dispatchEvent(new CustomEvent('haiedu:teacher-view')));
   await expect(panel).toBeVisible();
   await page.evaluate(()=>{
-    history.pushState({},'', '?view=classes');
+    history.pushState({},'', '?view=library');
     window.dispatchEvent(new CustomEvent('haiedu:teacher-view'));
   });
   await expect(panel).toBeHidden();await expect(more).toBeFocused();
-  await expect(nav(page,'classes')).toHaveAttribute('aria-current','page');
+  await expect(nav(page,'library')).toHaveAttribute('aria-current','page');
   await expect(more).toHaveClass(/hm-teacher-more-current/);
   await more.click();await expect(panel).toBeVisible();
   await page.locator('#teacherPageTitle').click();await expect(panel).toBeHidden();
-  await more.click();await page.locator('.hm-role-breadcrumb a').focus();
+  await more.click();await page.locator('#createClassShortcut').focus();
   await expect(panel).toBeHidden();
-  await expect(page.locator('.hm-role-breadcrumb a')).toBeFocused();
+  await expect(page.locator('#createClassShortcut')).toBeFocused();
   await page.goBack();await expect(nav(page,'home')).toHaveAttribute('aria-current','page');
   await expect(more).not.toHaveClass(/hm-teacher-more-current/);
+  // The shorter menu needs a short window to scroll past its opener.
+  await page.setViewportSize({width:390,height:560});
   await page.evaluate(()=>document.documentElement.style.fontSize='200%');
   await more.focus();await page.keyboard.press('Enter');await nav(page,'signout').focus();
   await expect(nav(page,'signout')).toBeFocused();
   assert.ok((await more.boundingBox()).y<0,'enlarged in-flow menu has scrolled past its opener');
   await page.keyboard.press('Escape');await expect(more).toBeFocused();
-  const returned=await more.boundingBox();
-  assert.ok(returned.y>=-1&&returned.y+returned.height<=961,`Escape returns a visible opener, including the in-flow fallback: ${JSON.stringify(returned)}`);
+  const openerVisible=()=>expect.poll(async()=>{const box=await more.boundingBox();return box.y>=-1&&box.y+box.height<=561;},{message:'Escape returns a visible opener, including the in-flow fallback'}).toBe(true);
+  await openerVisible();
+  // Escape can interrupt the smooth scroll to the focused item, whose last frame
+  // then moves the page a few pixels. Simulate that late frame exactly.
+  await page.keyboard.press('Enter');await nav(page,'signout').focus();await page.waitForTimeout(500);
+  await page.evaluate(()=>{document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));window.scrollBy({top:9,behavior:'instant'});});
+  await expect(more).toBeFocused();await openerVisible();
   assert.deepEqual(errors,[]);
 });
 
@@ -197,7 +206,7 @@ test('teacher keyboard focus remains visible when the fixed menu reflows after a
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.evaluate(()=>document.fonts.ready);
   await page.keyboard.press('Tab');
-  await page.evaluate(()=>window.scrollTo({top:300,behavior:'instant'}));
+  await page.evaluate(()=>{document.querySelector('main').style.minHeight='2000px';window.scrollTo({top:300,behavior:'instant'});});
   const home=page.getByTestId('teacher-nav-home');
   await home.focus();await expect(home).toBeFocused();
   assert.ok(await page.evaluate(()=>scrollY>100),'the fixed menu can be focused while the document is scrolled');

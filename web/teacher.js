@@ -143,18 +143,18 @@ const institutionalStudentEmailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TEACHER_VIEWS = new Set(["home", "profile", "classes", "archive", "create", "class", "review", "assign-writing", "assign", "tasks", "sent", "assignments", "library"]);
 const TEACHER_VIEW_META = {
   home: ["Գլխավոր", ""],
-  library: ["Նյութերի գրադարան", "Լրացուցիչ նյութեր՝ դասարանի ինքնուրույն աշխատանքի համար։"],
-  assignments: ["Առաջադրանքներ", "Սևագրեր և ուղարկված աշխատանքներ՝ ըստ դասարանի և բաժնի։"],
+  library: ["Նյութերի գրադարան", "Լրացուցիչ նյութեր դասարանի համար։"],
+  assignments: ["Առաջադրանքներ", "Սևագրեր և ուղարկված աշխատանքներ։"],
   assign: ["Առաջադրանքներ", "Ընտրեք դասարանը, բաժինը և աշխատանքի տեսակը։"],
   tasks: ["Առաջադրանքներ", "Ստեղծեք կամ շարունակեք ձեր առաջադրանքները՝ ընտրված դասարանի և բաժնի համար։"],
   sent: ["Առաջադրանքներ", "Ձեր ուղարկած գրավորները, առաջադրանքներն ու նյութերը՝ ըստ դասարանի և բաժնի։"],
   "assign-writing": ["Հանձնարարել գրավոր աշխատանք", "Ընտրեք առաջադրանքը, ստացողներին և հաստատեք ուղարկումը։"],
-  review: ["Ստուգում", "Ներկայացված աշխատանքներ, գնահատում և մեկնաբանություններ՝ ըստ դասարանի ու բաժնի։"],
-  profile: ["Իմ պրոֆիլը", "Ցուցադրվող անունը և մուտքի պաշտպանված կարգավորումները։"],
-  classes: ["Իմ դասարանները", "Միայն ակտիվ դասարանները՝ աշակերտներով, հրավերներով և առաջընթացով։"],
-  archive: ["Արխիվացված դասարաններ", "Ավարտված դասարանների պատմությունը՝ ընթացիկ աշխատանքից առանձին։"],
-  create: ["Նոր դասարան", "Ստեղծեք դասարան ձեր թույլատրված դպրոցի, տարվա և առարկայի շրջանակում։"],
-  class: ["Դասարանի աշխատատարածք", "Աշակերտներ, հրավերներ և իրական առաջընթացի տվյալներ մեկ տեղում։"],
+  review: ["Ստուգում", "Ներկայացված աշխատանքներ։"],
+  profile: ["Իմ պրոֆիլը", "Ձեր անունը և մուտքի տվյալները։"],
+  classes: ["Իմ դասարանները", "Ընտրեք դասարանը՝ աշխատելու համար։"],
+  archive: ["Արխիվացված դասարաններ", "Ավարտված դասարանների պատմությունը։"],
+  create: ["Նոր դասարան", "Ընտրեք դպրոցը, տարին և առարկան։"],
+  class: ["Դասարանի աշխատատարածք", "Աշակերտներ, հրավերներ և առաջընթաց։"],
 };
 
 function navigationSelection() {
@@ -194,9 +194,21 @@ function teacherViewUrl(view,clearToday=false) {
   return `${url.pathname}${url.search}`;
 }
 
+const activitySurface=view=>view==="home"?"full":view==="review"?"review":"none";
+// The menu owns its own markup and may be rebuilt, so it reads this value instead of being edited here.
+function publishReviewCount(value) {
+  if(!document.body?.dataset)return;
+  const text=value?.total>0?`${value.total}${value.partial?"+":""}`:"";
+  if((document.body.dataset.teacherReviewWaiting??"")===text)return;
+  document.body.dataset.teacherReviewWaiting=text;
+  window.dispatchEvent(new CustomEvent("haiedu:teacher-review-waiting"));
+}
+
 function renderTeacherView(view = navigationSelection().view,initialClass=null) {
   const selected = TEACHER_VIEWS.has(view) ? view : "home";
   if(document.body?.dataset)document.body.dataset.teacherView=selected;
+  assignmentActivity?.setSurface(activitySurface(selected));
+  if($("teacherReviewLead"))$("teacherReviewLead").hidden=selected!=="review";
   document.querySelectorAll("#dashboardPanel [data-teacher-view]").forEach((section) => {
     section.classList.toggle("hidden", section.dataset.teacherView !== selected);
   });
@@ -220,7 +232,7 @@ function renderTeacherView(view = navigationSelection().view,initialClass=null) 
    const version=dashboardLoadVersion,page=directoryPages[directoryKey(navigationSelection().source==="archive")];
    const roots={"assign-writing":"teacherAssignWritingRoot",assign:"teacherAssignRoot",tasks:"teacherTasksRoot",sent:"teacherSentRoot",assignments:"teacherAssignmentsRoot",review:"teacherReviewRoot"};
    if(selected==='review'){disposeReview();disposeReview=()=>{};}else{disposeAssignments();disposeAssignments=()=>{};}
-   const controller=mountTeacherReview({root:$(roots[selected]),supabase,actorId,readDashboard:dashboardRead,initialClass,initialWorkspace:todayBoot,
+   const controller=mountTeacherReview({root:$(roots[selected]),lead:selected==='review'?$("teacherReviewLead"):null,supabase,actorId,readDashboard:dashboardRead,initialClass,initialWorkspace:todayBoot,
     assignmentMode:selected==='assign-writing',workspaceMode:selected==='assign-writing'?null:selected==='assignments'?({sent:'sent',assign:'assign'}[new URLSearchParams(location.search).get('tab')]??'tasks'):selected,institutionalTeacher:dashboard.institutionalTeacher===true,
     initialDirectory:page?{classes:page.items,directory:page}:null,isCurrent:()=>Boolean(dashboard)&&version===dashboardLoadVersion,
     onNavigate:url=>navigateTeacherView(url.searchParams.get('view'),true,url),onRoute:()=>{lastTeacherUrl=window.location.pathname+window.location.search;}});
@@ -477,9 +489,11 @@ async function readTeacherDashboard(sessionOverride = null) {
   if(assignmentActivity&&(!institutional||!assignmentActivity.active)){assignmentActivity.dispose();assignmentActivity=null;assignmentActivitySignature=null;}
   if(institutional&&!assignmentActivity){
     const activityActor=actorId;
-    assignmentActivity=mountAssignmentActivity({root:$("teacherAssignmentActivity"),client:supabase,actorId:activityActor,role:'teacher',
+    assignmentActivity=mountAssignmentActivity({root:$("teacherAssignmentActivity"),client:supabase,actorId:activityActor,role:'teacher',surface:activitySurface(navigationSelection().view),
+      onUnavailable:()=>publishReviewCount(null),
       isCurrent:()=>actorId===activityActor&&dashboard?.institutionalTeacher===true&&!$("dashboardPanel").classList.contains('hidden'),
       onUpdate:activity=>{
+        publishReviewCount(activity.counts?{total:activity.counts.course+activity.counts.custom,partial:activity.countsComplete===false}:null);
         const signature=JSON.stringify([activity.counts,activity.items.map(i=>i.eventId)]);
         const changed=assignmentActivitySignature!==null&&assignmentActivitySignature!==signature;
         assignmentActivitySignature=signature;
@@ -1707,6 +1721,8 @@ $("teacherDashboardRetry").addEventListener("click",()=>loadDashboard());
 $("teacherReadErrorRetry").addEventListener("click",()=>loadDashboard());
 $("classesLoadMore").addEventListener("click",()=>loadDirectory(false,{more:true}));
 $("archiveLoadMore").addEventListener("click",()=>loadDirectory(true,{more:true,search:$("archiveServerQuery").value.trim()}));
+// Review has one refresh button; it also rereads the teacher's own waiting work.
+for(const id of ["teacherReviewLead","teacherReviewRoot"])$(id)?.addEventListener("click",event=>{if(event.target.closest?.("[data-today-refresh]"))void assignmentActivity?.refresh();});
 $("classesRetry").addEventListener("click",()=>loadDirectory(false));
 $("archiveRetry").addEventListener("click",()=>loadDirectory(true,{search:$("archiveServerQuery").value.trim()}));
 $("archiveServerQuery").addEventListener("input",()=>{

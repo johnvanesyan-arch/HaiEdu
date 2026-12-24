@@ -43,6 +43,8 @@ export const learningTextHy = Object.freeze({
   "learning.player.help.titleHy.literal.2": "Մաքրեք պատասխանի դաշտերը",
   "learning.player.help.titleHy.literal.3": "Թարմացրեք հարցը",
   "learning.player.help.titleHy.literal.4": "Օգնությունը չբեռնվեց",
+  "learning.player.help.titleHy.literal.5": "Հուշում դեռ չկա",
+  "learning.player.help.contentHy.literal.4": "Այս հարցի համար հուշում դեռ պատրաստված չէ։ Կարող եք շարունակել աշխատանքը կամ դիմել ուսուցչին։",
   "learning.player.help.contentHy.literal.2": "Հուշում ստանալու համար նախ մաքրեք պատասխանի դաշտերը, ապա կրկին փորձեք։",
   "learning.player.help.contentHy.literal.3": "Չհաջողվեց բեռնել։ Կրկին փորձեք։",
   "learning.player.help.literal.5": "Կրկին փորձել",

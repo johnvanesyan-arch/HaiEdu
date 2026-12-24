@@ -3,7 +3,7 @@ import test,{before,after} from 'node:test';import assert from 'node:assert/stri
 import {chromium,expect} from '@playwright/test';import {todayFixture,id} from '../fixtures/teacher-today-browser.mjs';import{context}from'../fixtures/written-work-api.mjs';
 let browser;before(async()=>browser=await chromium.launch({headless:true}));after(async()=>browser?.close());
 const fillScores=async p=>{for(const field of await p.locator('[data-writing-score]').all())await field.selectOption('2');};
-const openFirst=async p=>{if(new URL(p.url()).searchParams.get('view')!=='review')await p.getByTestId('teacher-home-course-queue').click();await p.locator('[data-today-continue] button').click();await p.locator('[data-writing-feedback]').waitFor();};
+const openFirst=async p=>{if(new URL(p.url()).searchParams.get('view')!=='review')await p.getByTestId('teacher-home-review-open').click();await p.locator('[data-today-continue] button').click();await p.locator('[data-writing-feedback]').waitFor();};
 const saved=p=>expect(p.locator('[data-feedback-status]')).toContainText('Սևագիրը պահպանված է');
 test('private autosave restores, personal snippets insert into the draft, and explicit publication reaches the learner once',async t=>{
  const {page:p,db,studentRequest,errors}=await todayFixture(browser,t);await openFirst(p);

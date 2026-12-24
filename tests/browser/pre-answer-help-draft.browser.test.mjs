@@ -47,8 +47,9 @@ async function fixture(t,options={}) {
           state.helpSnapshots.push(clone(state.saved));
           if(state.holdHelp)await new Promise(resolve=>{state.releaseHelp=()=>{state.holdHelp=false;resolve();};});
           if(state.conflictOnce){state.conflictOnce=false;return refused('hint_state_conflict');}
+          if(options.guideMissing)return refused('remediation_guide_missing');
           if(options.requireBlank!==false&&!body.hintState.afterAnswer&&!blank(state.saved))return refused('pre_answer_help_requires_blank_draft');
-          state.level++;return{data:{level:state.level,titleHy:'Հուշում',contentHy:'First hint',moreHelpAvailable:true}};
+          state.level++;return{data:{level:state.level,titleHy:'Հուշում',...(options.strategy?{strategyHy:options.strategy}:{}),contentHy:'First hint',moreHelpAvailable:true}};
         }
         throw Error('Unexpected local API '+name);
       }}};
@@ -186,5 +187,40 @@ for(const phase of ['save','help'])for(const change of ['context','account'])tes
   if(change==='context')await expect(page.locator('#player')).toHaveText('Different selected course');
   else await expect(page.locator('[data-help-content]')).toBeHidden();
   if(phase==='save')assert.equal((await helps(page)).length,0);
+  assert.deepEqual(errors,[]);
+});
+
+test('A question without authored help says so once and offers no retry',async t=>{
+  const {page,errors}=await fixture(t,{guideMissing:true});
+  await page.locator('[data-help]').click();
+  const panel=page.locator('[data-help-content]');
+  await expect(panel).toContainText('Հուշում դեռ չկա');
+  await expect(panel).not.toContainText('Կրկին փորձեք');
+  await expect(page.locator('[data-help]')).toBeHidden();
+  await expect(panel).toBeFocused();
+  await page.locator('[data-typed-field]').fill('Wrong');
+  await page.locator('button[type=submit]').click();
+  await expect(page.locator('[data-next] button')).toBeVisible();
+  await expect(page.locator('[data-help]')).toBeHidden();
+  assert.equal((await helps(page)).length,1);assert.deepEqual(errors,[]);
+});
+
+test('Missing help after a mistake is reported without a retry and the learner can continue',async t=>{
+  const {page,errors}=await fixture(t,{guideMissing:true});
+  await page.locator('[data-typed-field]').fill('Wrong');
+  await page.locator('button[type=submit]').click();
+  await page.locator('[data-help]').click();
+  await expect(page.locator('[data-help-content]')).toContainText('Հուշում դեռ չկա');
+  await expect(page.locator('[data-help]')).toBeHidden();
+  await expect(page.locator('[data-next] button')).toBeEnabled();
+  assert.equal((await helps(page)).length,1);assert.deepEqual(errors,[]);
+});
+
+for(const [strategy,expected] of [['First hint',1],[' First hint ',1],['Look at the verb',2]])
+test(`Hint text is shown once when the strategy repeats it: ${JSON.stringify(strategy)}`,async t=>{
+  const {page,errors}=await fixture(t,{strategy});
+  await page.locator('[data-help]').click();
+  await expect(page.locator('[data-help-content] p')).toHaveCount(expected);
+  await expect(page.locator('[data-help-content] p').last()).toHaveText('First hint');
   assert.deepEqual(errors,[]);
 });
