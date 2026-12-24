@@ -1,6 +1,6 @@
 # Writing task notes: new wording — 24 December 2026
 
-Status: **John approved the wording on 24 December 2026. The new versions are prepared and tested locally, not installed. Nothing is changed on the live site.** The current text was read from production with read-only lookups on 24 December 2026.
+Status: **John approved the wording on 24 December 2026. The new versions are on production as drafts since 13:21 UTC. None is approved, so students still see the old notes.** The current text was read from production with read-only lookups on 24 December 2026.
 
 Only the help note under each task changes. Titles, prompts, word ranges, marking criteria and outcomes stay the same.
 
@@ -59,7 +59,7 @@ A new version also needs the whole-bank comparison record that the authoring pol
 - It approves nothing. Each draft still needs the quality check and an administrator signed in with two-step verification.
 - `restore.sql` withdraws the drafts while none is approved. After an approval, returning to the old wording needs a version 3, because a retired version cannot be made current again.
 
-`tests/english-writing-notes.test.mjs` runs both scripts with the project's real approval code on a throwaway database with made-up tasks: drafts only, only the note changes, the check and two-step approval are still required, the old version is kept, and a changed task or a second run stops everything. Not run on production.
+`tests/english-writing-notes.test.mjs` runs both scripts with the project's real approval code on a throwaway database with made-up tasks: drafts only, only the note changes, the check and two-step approval are still required, the old version is kept, and a changed task or a second run stops everything.
 
 ## Comparison record
 
@@ -67,3 +67,18 @@ A new version also needs the whole-bank comparison record that the authoring pol
 - **Unchanged:** title, prompt, fact cards, word range, criteria, outcomes, sources and spell-check setting.
 - **Question coverage:** a help note holds no scenario, solution step, inference, answer or distractor. The version 1 comparison references therefore still describe these tasks, and are kept in each draft. No new reasoning coverage is claimed.
 - **Before installing:** repeat the read-only check that the four live fingerprints still match.
+
+## Production evidence
+
+John approved installing the drafts. `forward.sql` (SHA-256 `b8590f5048d7e03f88b6da3531f5f93c7d40234724daa8edef857a7200cf333a`) was applied at 13:21:33 UTC through the SQL connection. It is a content change, so the migration history is unchanged.
+
+| Task | Draft version 2 |
+|---|---|
+| ENG7-U01-W01 | `92947bfb-7a3e-4b4b-b796-da418f1d1b4f` |
+| ENG7-U02-W01 | `52e8fd79-3aec-49e5-b989-2e399dd1164e` |
+| ENG7-U03-W01 | `69c0adda-7fb1-40ec-90ea-cc2c5ffea1f5` |
+| ENG7-U04-W01 | `4dfbfc68-547c-4a08-9a53-79f40a79bd39` |
+
+Readback at 13:21:41 UTC: four drafts, each identical to version 1 except for the note, with no structural issues and no quality check recorded yet. All 156 earlier materials and every student-facing writing task are byte-for-byte unchanged. Four history records were added.
+
+Still open: the quality check and John's approval of each draft.
