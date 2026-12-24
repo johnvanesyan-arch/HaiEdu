@@ -3,6 +3,7 @@ import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {learnerAccess,publishLearnerAccess} from './learner-access.mjs';
 import {courseHero,modeIcon,readinessSummary,skillStatus} from './student-course-presentation.mjs';
+import {studentIcon} from './student-visuals.mjs';
 import {courseSteps,missingStepNotes,nextStepText,questionSummary,stepStatus} from './course-steps.mjs';
 import {assessmentRules,assessmentSkillRules,assessmentResultMarkup,assessmentScopeMarkup} from './assessment-reporting.mjs';
 import {baselinePresentation,recognizedBaselineCopy,unavailableBaselineCopy} from './baseline-recognition-presentation.mjs';
@@ -138,9 +139,12 @@ async function load() {
     const nextStep = next ? `<section class="card course-next" data-testid="course-next-step" data-next-step="${view.next}" aria-labelledby="courseNextTitle">${next.action ? `<p class="student-context">${uiText("learn.workspace.course-page.load.070",undefined,learnerWorkspaceTextHy)}</p>` : ''}<h2 id="courseNextTitle">${esc(next.title)}</h2>${next.description ? `<p>${esc(next.description)}</p>` : ''}${next.action ? `<a class="button-link course-next-action" data-testid="open-${view.next}" href="${esc(action(view.next,view.steps[view.next].spec))}">${esc(next.action)}</a>` : ''}</section>` : '';
     const baselineNote = () => baselineView.kind === 'unavailable' ? esc(unavailableBaselineCopy)
       : `${esc(data.baseline.correct)}/${esc(data.baseline.answered)} · ${esc(data.baseline.percent)}%<br>${esc(recognizedBaselineCopy.detail)} ${esc(recognizedBaselineCopy.explanation)}`;
+    // The same markers as «your path» on Home: done, locked, or the kind of work.
+    const stepState = step => step.done || step.mode === 'mastery_check' && view.finished ? 'done' : step.locked || step.blocked ? 'locked' : 'open';
+    const stepMarker = (mode, state) => `<span class="student-path-marker" aria-hidden="true">${state === 'done' ? studentIcon('check') : state === 'open' ? modeIcon(mode) : studentIcon('lock')}</span>`;
     const stepRows = Object.values(view.steps).filter(step => !step.missing && step.mode !== view.next).map(step => step.attributed
-      ? `<li data-testid="unit-step-${step.mode}" data-baseline-origin="${baselineView.kind}"><div><h3>${esc(baselineView.kind === 'recognized' ? recognizedBaselineCopy.title : modes[step.mode])}</h3><p>${baselineNote()}</p></div></li>`
-      : `<li data-testid="unit-step-${step.mode}"${step.done ? ' data-step-done' : ''}><div><h3>${modes[step.mode]}</h3><p>${esc(stepStatus(step,view,data))}${step.done && baselineView.kind === 'previous' ? `<br>${uiText("learn.workspace.course-page.load.060",undefined,learnerWorkspaceTextHy)}` : ''}</p></div>${step.available ? openLink(step,'button-link ghost') : ''}</li>`).join('');
+      ? `<li data-testid="unit-step-${step.mode}" data-path-state="${baselineView.kind === 'recognized' ? 'done' : 'unavailable'}" data-baseline-origin="${baselineView.kind}">${stepMarker(step.mode, baselineView.kind === 'recognized' ? 'done' : 'unavailable')}<div><h3>${esc(baselineView.kind === 'recognized' ? recognizedBaselineCopy.title : modes[step.mode])}</h3><p>${baselineNote()}</p></div></li>`
+      : `<li data-testid="unit-step-${step.mode}" data-path-state="${stepState(step)}"${step.done ? ' data-step-done' : ''}>${stepMarker(step.mode, stepState(step))}<div><h3>${modes[step.mode]}</h3><p>${esc(stepStatus(step,view,data))}${step.done && baselineView.kind === 'previous' ? `<br>${uiText("learn.workspace.course-page.load.060",undefined,learnerWorkspaceTextHy)}` : ''}</p></div>${step.available ? openLink(step,'button-link ghost') : ''}</li>`).join('');
     const ruleBlocks = Object.values(view.steps).map(step => ({step,rules:step.missing || step.attributed ? '' : stepRules(step.spec)})).filter(({rules}) => rules)
       .map(({step,rules}) => `<section><h3>${modes[step.mode]}</h3>${step.spec.minimumPercent != null ? `<p>${uiText("learn.workspace.course-page.load.028",undefined,learnerWorkspaceTextHy)}${step.spec.minimumPercent}%</p>` : ''}${rules}</section>`).join('');
     const unitSteps = stepRows || notes || ruleBlocks ? `<section class="card course-steps" data-testid="unit-steps" aria-labelledby="courseStepsTitle"><h2 id="courseStepsTitle">${uiText("learn.workspace.course-page.load.071",undefined,learnerWorkspaceTextHy)}</h2>${stepRows ? `<ol>${stepRows}</ol>` : ''}${notes}${ruleBlocks ? `<details class="student-rule-details"><summary>${uiText("learn.workspace.course-page.load.029",undefined,learnerWorkspaceTextHy)}</summary>${ruleBlocks}</details>` : ''}</section>` : '';
@@ -163,8 +167,11 @@ async function load() {
       const order = {developing:0,insufficient:1,unknown:2};
       const practise = group('practise').sort((a,b) => order[a.status.state] - order[b.status.state]);
       const practiseLabel = data.skills.some(s => typeof s.ready === 'boolean') ? uiText("learn.workspace.course-page.load.074",undefined,learnerWorkspaceTextHy) : uiText("learn.workspace.course-page.load.075",undefined,learnerWorkspaceTextHy);
+      // Three rows are enough to choose from; a single leftover row is not worth a fold.
+      const shown = practise.length > 4 ? practise.slice(0,3) : practise, rest = practise.slice(shown.length);
+      const moreLabel = uiText("learn.workspace.course-page.load.081",undefined,learnerWorkspaceTextHy);
       const fold = (name, label) => { const rows = group(name); return rows.length ? `<details class="course-skill-group" data-testid="skills-${name}"><summary>${label} · ${rows.length}</summary>${skillTable(rows,label)}</details>` : ''; };
-      return `${practise.length ? `<section data-testid="skills-practise"><h3 class="course-skill-heading">${practiseLabel} · ${practise.length}</h3>${skillTable(practise,practiseLabel)}</section>` : ''}${fold('ready',uiText("learn.workspace.course-page.load.076",undefined,learnerWorkspaceTextHy))}${fold('unstarted',uiText("learn.workspace.course-page.load.077",undefined,learnerWorkspaceTextHy))}`;
+      return `${practise.length ? `<section data-testid="skills-practise"><h3 class="course-skill-heading">${practiseLabel} · ${practise.length}</h3>${skillTable(shown,practiseLabel)}${rest.length ? `<details class="course-skill-group" data-testid="skills-more"><summary>${moreLabel} · ${rest.length}</summary>${skillTable(rest,moreLabel)}</details>` : ''}</section>` : ''}${fold('ready',uiText("learn.workspace.course-page.load.076",undefined,learnerWorkspaceTextHy))}${fold('unstarted',uiText("learn.workspace.course-page.load.077",undefined,learnerWorkspaceTextHy))}`;
     };
     const evidenceScope = `<p class="subtle" data-learner-evidence-scope>${uiText("learn.workspace.course-page.load.044",undefined,learnerWorkspaceTextHy)}</p>`;
     // The scope notes fold away so the skills come first.
@@ -180,7 +187,7 @@ async function load() {
     // Three primary sections first; guides and written work close the page as secondary links
     // (the library is already in the main menu).
     const sectionLink = ([t,l]) => `<a class="button-link ghost" href="${esc(contextHref(context,t))}"${t===tab?' aria-current="page"':''}>${l}</a>`;
-    const sections = `<nav class="row course-tabs" aria-label="${uiText("learn.workspace.course-page.load.050",undefined,learnerWorkspaceTextHy)}"><div class="course-tabs-primary">${[['assessment',uiText("learn.workspace.course-page.load.051",undefined,learnerWorkspaceTextHy)],['course',uiText("learn.workspace.course-page.load.052",undefined,learnerWorkspaceTextHy)],['progress',uiText("learn.workspace.course-page.load.053",undefined,learnerWorkspaceTextHy)]].map(sectionLink).join('')}</div></nav>`;
+    const sections = `<nav class="row course-tabs" aria-label="${uiText("learn.workspace.course-page.load.050",undefined,learnerWorkspaceTextHy)}"><div class="course-tabs-primary">${[['course',uiText("learn.workspace.course-page.load.052",undefined,learnerWorkspaceTextHy)],['assessment',uiText("learn.workspace.course-page.load.051",undefined,learnerWorkspaceTextHy)],['progress',uiText("learn.workspace.course-page.load.053",undefined,learnerWorkspaceTextHy)]].map(sectionLink).join('')}</div></nav>`;
     const moreSections = `<nav class="row course-tabs course-tabs-more" aria-label="${uiText("learn.workspace.course-page.load.054",undefined,learnerWorkspaceTextHy)}"><div class="course-tabs-secondary">${[['guides',uiText("learn.workspace.course-page.load.055",undefined,learnerWorkspaceTextHy)],['writing',uiText("learn.workspace.course-page.load.056",undefined,learnerWorkspaceTextHy)]].map(sectionLink).join('')}</div></nav>`;
     // The course tab leads with the learner's current work; its decorative banner is omitted.
     const resultMarkup = baselineView.kind === 'unavailable' ? '' : data.baseline?.assessmentResult
@@ -203,7 +210,7 @@ async function load() {
     // It stays open on Progress, whose subject it is, and folds elsewhere.
     const pastWork = `<section class="card course-data-section course-history-section" data-testid="past-work" aria-labelledby="courseHistoryTitle">${tab === 'progress' ? `<h2 id="courseHistoryTitle">${pastTitle}</h2>${pastBody}` : `<details class="course-history-fold"><summary id="courseHistoryTitle">${pastTitle}</summary>${pastBody}</details>`}</section>`;
     if (unitPicker) document.getElementById('courseSubtitle').insertAdjacentHTML('afterend', unitPicker);
-    root.innerHTML = `${sections}${tab === 'course' ? '' : courseHero(tab,data,tab === 'progress' ? overview : '')}
+    root.innerHTML = `${sections}${['course','guides','writing'].includes(tab) ? '' : courseHero(tab,data,tab === 'progress' ? overview : '')}
       ${currentWork}${readingTab ? moreSections : ''}${tab === 'assessment' ? `<section class="card course-overview" aria-label="${uiText("learn.workspace.course-page.load.062",undefined,learnerWorkspaceTextHy)}">${overview}</section>` : ''}
       <div id="learningPlayer"></div>${tab === 'course' && !active ? unitSteps : ''}${learningContent}
       ${pastWork}

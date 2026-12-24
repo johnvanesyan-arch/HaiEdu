@@ -1,3 +1,4 @@
+import {numericDateTime} from './local-dates.mjs';
 import {uiText} from './interface-locale.mjs';
 import {adminTextHy} from './admin-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
@@ -267,7 +268,7 @@ async function loadPendingInvites() {
 
     const expiry = document.createElement("p");
     expiry.className = "invite-expiry";
-    const expiresAt = new Date(invite.expires_at).toLocaleString("hy-AM");
+    const expiresAt = numericDateTime(invite.expires_at) ?? "—";
     expiry.textContent = invite.expired ? uiText("admin.school_admin.loadPendingInvites.6",undefined,adminTextHy) : uiText("admin.school_admin.loadPendingInvites.7",{value1:String(expiresAt)},adminTextHy);
 
     title.append(roleBadge, email);

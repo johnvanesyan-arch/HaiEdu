@@ -1,3 +1,4 @@
+import {numericDateTime} from './local-dates.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {errorTextHy,mappedErrorLabel,ownErrorLabel} from './interface-errors.hy.mjs';
 import {escapeHtml as esc} from './text-safety.mjs';
@@ -432,7 +433,7 @@ function renderHistory(history) {
     <p class="subtle small">Համեմատությունը միայն դիտման համար է և չի փոխում խմբագրվող կամ սովորողին ցուցադրվող տարբերակը։</p>
     <div id="historyComparison" class="history-comparison" data-left="${esc(leftDefault)}" data-right="${esc(rightDefault)}"></div>
     <ul class="history-list">${entries.map((entry) => `<li>
-    <div class="history-head"><strong>Տարբերակ ${esc(entry.authoring_version)} · ${esc(statusLabels[entry.lifecycle_status] || entry.lifecycle_status)}</strong><span class="subtle small">${esc(new Date(entry.created_at).toLocaleString("hy-AM"))}</span></div>
+    <div class="history-head"><strong>Տարբերակ ${esc(entry.authoring_version)} · ${esc(statusLabels[entry.lifecycle_status] || entry.lifecycle_status)}</strong><span class="subtle small">${esc(numericDateTime(entry.created_at)??"—")}</span></div>
     <p>${esc(entry.change_rationale)}</p>
     <p class="subtle small">Դեր՝ ${esc(entry.actor_role)} · ${esc(entry.actor_aal)}${entry.published_runtime_version ? ` · գործող տարբերակ ${esc(entry.published_runtime_version)}` : ""}</p>
   </li>`).join("")}</ul>`;

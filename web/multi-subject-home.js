@@ -172,7 +172,7 @@ async function loadSelected() {
     const summary = homeLearningSummary(context, data);
     if (path) path.innerHTML = pathMarkup(data, context);
     markSelectedCourse(context, data);
-    target.innerHTML = `<section class="card student-next"><div><p class="student-context">${esc(courseLabel(context))} · ${esc(context.unitTitleHy)}</p><h3>${esc(summary.title)}</h3><p>${esc(summary.description)}</p>${summary.count ? `<p>${esc(summary.count)}</p>` : ''}<a class="button-link student-continue" href="${esc(summary.href)}">${esc(summary.action)}${studentIcon('arrow')}</a></div></section>`;
+    target.innerHTML = `<section class="card student-next"><div><p class="student-context">${esc(courseLabel(context))} · ${esc(context.unitTitleHy)}</p><h3>${esc(summary.title)}</h3><p>${esc([summary.description, summary.count].filter(Boolean).join(' · '))}</p>${summary.count && data.activeSession.planned > 0 ? `<span class="course-session-bar" aria-hidden="true"><span style="width:${Math.min(100, Math.max(0, Math.round(data.activeSession.answered / data.activeSession.planned * 100)))}%"></span></span>` : ''}<a class="button-link student-continue" href="${esc(summary.href)}">${esc(summary.action)}${studentIcon('arrow')}</a></div></section>`;
   } catch {
     if (current()) {
       target.innerHTML = state(uiText('home.workLoadFailedTitle'), uiText('home.workLoadFailedBody'));

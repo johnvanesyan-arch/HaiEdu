@@ -472,6 +472,8 @@ test('Home next step names the concrete step and links without starting an attem
       assert.equal(href.searchParams.get('tab'),'course');
     }
     assert.equal(await card.locator('.student-context').evaluate(e=>e.innerText.includes('\n')),false,'One context line');
+    const bar=card.locator('.course-session-bar');await expect(bar).toHaveCount(options.required||options.active===false?0:1);
+    if(await bar.count()){assert.equal(await bar.getAttribute('aria-hidden'),'true');assert.equal(await bar.locator('span').evaluate(e=>e.style.width),'38%','3 of 8 answered');}
     assert.equal(await page.locator('.student-readiness-ring').count(),0,'No readiness ring (shown in the path)');
     assert.equal(await card.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(230, 240, 230)','Hero card');
     assert.deepEqual(errors,[]);

@@ -7,7 +7,7 @@ import {escapeHtml as esc} from './learning-navigation.mjs';
 export function mountUnitGuides({root,supabase,context,isCurrent=()=>true}){
  let disposed=false,request=0,busy=false;
  const valid=n=>!disposed&&isCurrent()&&n===request;
- root.innerHTML=`<section class="card unit-guides" aria-labelledby="unitGuidesTitle"><div class="unit-guides-heading"><h2 id="unitGuidesTitle">${uiText("learn.workspace.unit-guides.mountUnitGuides.325",undefined,learnerWorkspaceTextHy)}</h2><button type="button" class="secondary" data-guides-refresh>${uiText("learn.workspace.unit-guides.mountUnitGuides.326",undefined,learnerWorkspaceTextHy)}</button></div><p class="subtle">${uiText("learn.workspace.unit-guides.mountUnitGuides.327",undefined,learnerWorkspaceTextHy)}</p><div data-guides-body aria-live="polite"></div></section>`;
+ root.innerHTML=`<section class="card unit-guides" aria-labelledby="unitGuidesTitle"><div class="unit-guides-heading"><h2 id="unitGuidesTitle">${uiText("learn.workspace.unit-guides.mountUnitGuides.325",undefined,learnerWorkspaceTextHy)}</h2></div><p class="subtle">${uiText("learn.workspace.unit-guides.mountUnitGuides.327",undefined,learnerWorkspaceTextHy)}</p><div data-guides-body aria-live="polite"></div><button type="button" class="ghost" data-guides-refresh>${uiText("learn.workspace.unit-guides.mountUnitGuides.326",undefined,learnerWorkspaceTextHy)}</button></section>`;
  const body=root.querySelector('[data-guides-body]'),refresh=root.querySelector('[data-guides-refresh]');
  async function load(){
   if(disposed||!isCurrent()||busy||document.visibilityState==='hidden')return;

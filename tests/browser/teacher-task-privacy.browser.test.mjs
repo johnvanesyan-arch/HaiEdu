@@ -14,6 +14,7 @@ async function adminModule(){
  const names=['fmtDate','displayUser','statusLabel','setMessage','friendlyError','invoke','cacheUsers','renderDeletionRequests','loadDeletions','executeDeletion'];
  const functions=names.map(name=>{const n=ast.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.text===name);assert.ok(n,name);return n.getText(ast);}).join('\n');
  return `import{erasurePresentation}from'/task-privacy-view.mjs';
+import{numericDateTime}from'/local-dates.mjs';
  import{escapeHtml as esc}from'/text-safety.mjs';
  import{invokeRateAware,rateLimitMessage}from'/rate-budget-feedback.mjs';
  import{errorTextHy,ownErrorLabel}from'/interface-errors.hy.mjs';

@@ -50,6 +50,6 @@ test("review history attaches to the current Model A decision section", () => {
 
 test("review history enhancer reuses the shared Supabase client and Armenian locale", () => {
   has(reviewUi, /window\.__haieduSupabaseClient \|\|= createClient/, "review enhancer must reuse the shared auth client");
-  has(reviewUi, /Intl\.DateTimeFormat\("hy-AM"/, "review history dates must use Armenian locale");
+  has(reviewUi, /numericDateTime\(value\)/, "review history dates must not depend on browser locale data");
   assert.doesNotMatch(reviewUi, /No review history yet|System \/ historical review|Review event/);
 });

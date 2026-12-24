@@ -37,6 +37,7 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
     if(error || data?.error){if(rateLimitMessage(error))throw error;const detail=data?.error??error?.error??(error?.context instanceof Response?await error.context.clone().json().then(x=>x.error).catch(()=>null):null);throw new Error(['typed_fields_draft_conflict','response_draft_conflict'].includes(detail)?uiText('learning.player.mountLearningPlayer.literal.1', undefined, learningTextHy):uiText('learning.player.mountLearningPlayer.literal.2', undefined, learningTextHy));}
     return name==='get-learning-audio'?decodeLearningAudio(data,response,body.action,audioObservation):data;
   };
+  const missed={whole:false,skills:new Set()};
   const fail = error => { if(valid()) { const p=document.createElement('p');p.textContent=error.message;root.appendChild(p); } };
   async function serve(refreshed, focusHandoff) {
     clearTimeout(saveTimer);
@@ -46,6 +47,8 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
     if(!valid() || request!==serial)return;
     if(data.complete){ current=null;finish(data,focusHandoff);return; }
     current=data;started=performance.now();
+    if((data.session.mode??mode)!=='practice')missed.whole=false;
+    else if(Number(data.session.position)===1){missed.whole=true;missed.skills.clear();}
     data.hintLevel=Number(data.remediation?.hintLevelUsed??0);
     const type=data.item.type;
     if(!['single_choice','true_false','typed_fields','exact_number','matching','ordering'].includes(type))throw new Error(uiText('learning.player.serve.literal.1', undefined, learningTextHy));
@@ -74,10 +77,12 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
   // The result, then the one next step the server's fresh progress reply allows. If that
   // reply does not arrive, the way back to the course page still works.
   function finish(data,focusHandoff) {
+    // Only practice names its mistakes, and only when every answer was given in this sitting.
+    const again=missed.whole?[...missed.skills]:[];
     const result=assessmentResultMarkup(data.assessmentResult,{hideUnassessed:true});
     const {correct,answered,percent}=data.summary??{};
     const share=Number.isFinite(Number(percent))?Math.min(100,Math.max(0,Number(percent))):null;
-    root.innerHTML=`<section class="card student-task-card student-session-result" data-testid="session-result"><h2 tabindex="-1">${uiText('learning.player.serve.text.1', undefined, learningTextHy)}</h2>${result || `<p class="student-session-score">${esc(correct)} / ${esc(answered)}</p>${share===null?'':`<span class="learning-progress" aria-hidden="true"><span style="width:${share}%"></span></span><p>${uiText('learning.player.finish.text.1', {value1: String(esc(percent))}, learningTextHy)}</p>`}`}<div data-testid="session-next-step" aria-live="polite"></div><button type="button" data-testid="session-finish">${uiText('learning.player.serve.text.2', undefined, learningTextHy)}</button></section>`;
+    root.innerHTML=`<section class="card student-task-card student-session-result" data-testid="session-result"><h2 tabindex="-1">${uiText('learning.player.serve.text.1', undefined, learningTextHy)}</h2>${result || `<p class="student-session-score">${esc(correct)} / ${esc(answered)}</p>${share===null?'':`<span class="learning-progress" aria-hidden="true"><span style="width:${share}%"></span></span><p>${uiText('learning.player.finish.text.1', {value1: String(esc(percent))}, learningTextHy)}</p>`}`}${again.length?`<div class="student-session-again" data-testid="session-practise-again"><h3>${uiText('learning.player.finish.text.3', undefined, learningTextHy)}</h3><ul>${again.map(name=>`<li>${esc(name)}</li>`).join('')}</ul></div>`:''}<div data-testid="session-next-step" aria-live="polite"></div><button type="button" data-testid="session-finish">${uiText('learning.player.serve.text.2', undefined, learningTextHy)}</button></section>`;
     const back=root.querySelector('[data-testid=session-finish]'),slot=root.querySelector('[data-testid=session-next-step]');
     back.onclick=onComplete;
     focusHandoff?.move(root.querySelector('h2'));
@@ -134,6 +139,7 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
       }
       clearAnswerRecovery(form);item.answerRequest=null;
       item.answerAccepted=true;
+      if(data.revealCorrect!==false&&data.grading?.correct===false&&item.skill?.nameHy)missed.skills.add(item.skill.nameHy);
       // The used button leaves, so «next» is the only main action.
       root.querySelector('button[type="submit"]').hidden=true;
       const helpButton=root.querySelector('[data-help]');

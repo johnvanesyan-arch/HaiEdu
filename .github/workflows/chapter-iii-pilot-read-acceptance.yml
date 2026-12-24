@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'web/learning-copy.hy.mjs'
+      - 'web/local-dates.mjs'
       - 'web/learning-pages-copy.hy.mjs'
       - 'web/admin-copy.hy.mjs'
       - 'web/admin-shared-copy.hy.mjs'
