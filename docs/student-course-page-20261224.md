@@ -88,3 +88,7 @@ Production QA not run (paused by owner). Owner usability acceptance: not given.
 ## Marking test corrected
 
 The last CI run on `main` (`ce9727bb`, documents only) failed one marking-page test. Cause: the test looked for score fields before the form had loaded, then sent without scores, and the page correctly refused. The test now waits for the form. It passed 16 of 16 runs under load; an unfixed copy failed 4 of 6. The marking page did not change.
+
+## Local journeys corrected
+
+GitHub then failed the "local assessment completion and private file journeys" step on this branch, because of this change: `scripts/local-staging-assessment-files.mjs` waited for a card on the Course tab, which now shows a list. `scripts/local-staging-mastery.mjs` had the same wait. Both now wait for the `unit-steps` test id, which, like the old cards, is absent while a session is active. All nine local staging journeys in CI passed afterwards against a real local database and services (277 checks, synthetic accounts); these journeys had not been run before the pull request was opened.

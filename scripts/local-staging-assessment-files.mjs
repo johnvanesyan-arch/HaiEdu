@@ -139,7 +139,7 @@ export async function runAssessmentFilesJourney({page,fixture,target,check,diagn
         await expect(page.locator('#learningPlayer button').filter({hasText:'Թարմացնել արդյունքները'})).toBeVisible();
         if(account.school==='A')await screenshot('A-'+mode+'-completed');
         await page.locator('#learningPlayer button').filter({hasText:'Թարմացնել արդյունքները'}).click();
-        await expect(page.locator('#courseContent article').first()).toBeVisible();
+        await expect(page.getByTestId('unit-steps')).toBeVisible();
         check(account.school+' student: native '+mode+' completion, reload/resume and idempotent answers');
       }
       // The original My work document performs every learner file mutation.
