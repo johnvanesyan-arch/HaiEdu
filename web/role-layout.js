@@ -19,21 +19,19 @@ const configs = {
     ]
   },
   school: {
-    gate: "overviewPanel", label: "Դպրոցի ադմին", displayLabel: uiText('roles.schoolAdmin'), links: [
-      [uiText('nav.home'), "./school-admin.html", "home"],
-      [uiText('nav.academicYear'), "#yearPanel"],
-      [uiText('nav.teachers'), "#teachersPanel"],
-      [uiText('nav.teacherInvite'), "#teacherPanel"],
-      [uiText('nav.pendingInvites'), "#pendingPanel"]
+    gate: "overviewPanel", label: "Դպրոցի ադմին", displayLabel: uiText('roles.schoolAdmin'), compact: true, links: [
+      [uiText('nav.home'), "./school-admin.html", "home", "home"],
+      [uiText('nav.teachers'), "#teachersPanel", "", "people"],
+      [uiText('nav.schoolResults'), "#resultsPanel", "", "chart"],
+      [uiText('nav.academicYear'), "#yearPanel", "", "calendar"]
     ]
   },
   schoolTeacher: {
-    gate: "teacherDetailPanel", label: "Դպրոցի ադմին", displayLabel: uiText('roles.schoolAdmin'), links: [
-      [uiText('nav.home'), "./school-admin.html"],
-      [uiText('nav.academicYear'), "./school-admin.html#yearPanel"],
-      [uiText('nav.teachers'), "./school-admin.html#teachersPanel", "home"],
-      [uiText('nav.teacherInvite'), "./school-admin.html#teacherPanel"],
-      [uiText('nav.pendingInvites'), "./school-admin.html#pendingPanel"]
+    gate: "teacherDetailPanel", label: "Դպրոցի ադմին", displayLabel: uiText('roles.schoolAdmin'), compact: true, links: [
+      [uiText('nav.home'), "./school-admin.html", "", "home"],
+      [uiText('nav.teachers'), "./school-admin.html#teachersPanel", "home", "people"],
+      [uiText('nav.schoolResults'), "./school-admin.html#resultsPanel", "", "chart"],
+      [uiText('nav.academicYear'), "./school-admin.html#yearPanel", "", "calendar"]
     ]
   },
   platformSchools: {
@@ -207,6 +205,23 @@ configs.curriculumTransition = {
     [uiText('nav.materialsLibrary'), './resource-library.html'],
   ],
 };
+
+// Decorative menu icons for the four-item shell. The link text stays the name.
+const compactIcons = {
+  home: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
+  people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"/><path d="M16 5.500a3 3 0 0 1 0 5.500M18 14.500c2 .8 3.200 2.700 3.500 5.500"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  calendar: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+};
+function fillCompactLink(link, label, icon) {
+  const picture = document.createElement("span");
+  picture.className = "hm-nav-icon";
+  picture.setAttribute("aria-hidden", "true");
+  picture.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">${compactIcons[icon]}</svg>`;
+  const text = document.createElement("span");
+  text.textContent = label;
+  link.append(picture, text);
+}
 
 function currentConfig() {
   if (page === "school") {
@@ -482,8 +497,11 @@ function syncSchoolSections() {
   if (page !== "school") return;
   const sidebar = document.querySelector(".hm-role-sidebar");
   if (sidebar?.dataset.workspace !== configs.school.label) return;
-  const views = ["overviewPanel", "yearPanel", "teachersPanel", "teacherPanel", "pendingPanel"];
-  const requested = window.location.hash.slice(1);
+  const views = ["overviewPanel", "teachersPanel", "resultsPanel", "yearPanel"];
+  // Saved links to the former invitation sections open the Teachers page, which now holds them.
+  const moved = { teacherPanel: "teachersPanel", pendingPanel: "teachersPanel" };
+  const hash = window.location.hash.slice(1);
+  const requested = moved[hash] || hash;
   const selected = views.includes(requested) ? requested : "overviewPanel";
   for (const id of views) {
     const section = document.getElementById(id);
@@ -495,8 +513,11 @@ function syncSchoolSections() {
     const current = selected === "overviewPanel"
       ? link.getAttribute("href") === "./school-admin.html"
       : link.getAttribute("href") === `#${selected}`;
-    if (current) link.setAttribute("aria-current", "page");
-    else link.removeAttribute("aria-current");
+    if (current) {
+      link.setAttribute("aria-current", "page");
+      const title = `${link.textContent.trim()} — HaiEdu`;
+      if (document.title !== title) document.title = title;
+    } else link.removeAttribute("aria-current");
   }
   syncWorkspaceBreadcrumb();
 }
@@ -527,6 +548,8 @@ function syncWorkspaceBreadcrumb() {
   const config = currentConfig();
   const main = document.querySelector("main");
   if (!sidebar || !config || !main) return;
+  // Four menu items with the current one marked already say where the reader is.
+  if (config.compact) return;
   let breadcrumb = main.querySelector(".hm-role-breadcrumb");
   if (!breadcrumb) {
     breadcrumb = document.createElement("nav");
@@ -600,10 +623,12 @@ function syncRoleSidebar() {
   const nav = document.createElement("nav");
   nav.className = "hm-role-nav";
   nav.setAttribute("aria-label", uiText('shell.navigationAria'));
-  config.links.forEach(([label, href, home]) => {
+  if (config.compact) sidebar.classList.add("hm-nav-compact");
+  config.links.forEach(([label, href, home, icon]) => {
     const link = document.createElement("a");
     link.href = href;
-    link.textContent = label;
+    if (config.compact) fillCompactLink(link, label, icon);
+    else link.textContent = label;
     if (home) link.setAttribute("aria-current", "page");
     nav.append(link);
   });
@@ -613,7 +638,14 @@ function syncRoleSidebar() {
   pilot.textContent = uiText('shell.pilotVersion');
   const account = document.createElement("a");
   account.href = "./privacy.html";
-  account.textContent = uiText('shell.accountPrivacy');
+  if (config.compact) {
+    // Phones show the short name; both open the same account page, which holds Sign out.
+    const full = document.createElement("span"), short = document.createElement("span");
+    full.className = "hm-account-full"; short.className = "hm-account-short";
+    full.textContent = uiText('shell.accountPrivacy'); short.textContent = uiText('shell.accountShort');
+    account.append(full, short);
+    account.dataset.testid = "school-nav-account";
+  } else account.textContent = uiText('shell.accountPrivacy');
   if (page === "teacher") account.dataset.testid = "teacher-nav-privacy";
   footer.append(pilot, account);
   const existingSignOut = document.getElementById("signOutBtn");

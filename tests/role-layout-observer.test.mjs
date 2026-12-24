@@ -11,7 +11,7 @@ import vm from "node:vm";
 const focusSource = readFileSync(new URL("../web/navigation-focus.mjs", import.meta.url), "utf8").replace(/^export /gm, "");
 const source = focusSource + "\n" + readFileSync(new URL("../web/role-layout.js", import.meta.url), "utf8")
   .replace(/^import .*;\n/gm, "");
-const schoolViews = ["overviewPanel", "yearPanel", "teachersPanel", "teacherPanel", "pendingPanel"];
+const schoolViews = ["overviewPanel", "teachersPanel", "resultsPanel", "yearPanel"];
 const platformViews = ["overviewSection", "schoolsSection", "accountsSection", "archiveSection", "deletionsSection", "auditSection"];
 const workspaceGates = {
   teacher: "dashboardPanel", school: "overviewPanel", schoolTeacher: "teacherDetailPanel",
@@ -64,7 +64,7 @@ function fixture({ page = "school", hash = "", authorized = true, terminal = nul
       this.children = [];
       this.parentElement = null;
       this.dataset = {};
-      this.textContent = "";
+      this.text = "";
       const updateClass = tokens => {
         if (!this.attributes.has("class") && tokens.length === 0) return;
         this.setAttribute("class", tokens.join(" "));
@@ -75,6 +75,8 @@ function fixture({ page = "school", hash = "", authorized = true, terminal = nul
         remove: (...tokens) => updateClass(this.className.split(/\s+/).filter(token => token && !tokens.includes(token))),
       };
     }
+    get textContent() { return this.text + this.children.map(child => child.textContent).join(""); }
+    set textContent(value) { this.text = value; }
     get id() { return this.getAttribute("id") || ""; }
     set id(value) { this.setAttribute("id", value); }
     get className() { return this.getAttribute("class") || ""; }
@@ -301,6 +303,11 @@ test("school hash navigation and repeated role updates reach a stable state", ()
   }
   f.navigate("#unknown-section");
   assertSelected(f, schoolViews, "overviewPanel");
+  // The invitation sections moved onto the Teachers page; saved links still open it.
+  for (const former of ["#teacherPanel", "#pendingPanel"]) {
+    f.navigate(former);
+    assertSelected(f, schoolViews, "teachersPanel");
+  }
 });
 
 for (const terminal of [null, "authPanel", "denied", "signedOut", "mfaPanel"]) {

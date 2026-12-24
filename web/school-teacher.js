@@ -2,6 +2,7 @@ import {uiText} from './interface-locale.mjs';
 import {adminTextHy} from './admin-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {appendClassHistory} from './class-history.mjs';
+import { schoolMembershipLabel, schoolMembershipStatus } from "./school-membership-status.js";
 import { signOutAccount } from './account-signout.mjs';
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
@@ -9,10 +10,35 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 const supabase = window.__haieduSupabaseClient ||= createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = (id) => document.getElementById(id);
 
-function showDenied(text) {
+let live = true;
+let loadVersion = 0;
+let current = null;
+
+function message(text, error = false) {
+  const element = $("detailMessage");
+  element.textContent = text;
+  element.classList.toggle("is-error", error);
+  element.classList.toggle("is-success", Boolean(text) && !error);
+}
+
+async function functionErrorCode(error) {
+  try { return (await error?.context?.clone().json())?.error || ""; }
+  catch { return ""; }
+}
+
+function setButtonBusy(button, busy, busyText) {
+  if (!button.dataset.defaultLabel) button.dataset.defaultLabel = button.textContent;
+  button.disabled = busy;
+  if (busy) button.setAttribute("aria-busy", "true");
+  else button.removeAttribute("aria-busy");
+  button.textContent = busy ? busyText : button.dataset.defaultLabel;
+}
+
+function showDenied(text, retry = false) {
   $("loading").classList.add("hidden");
   $("teacherDetailPanel").classList.add("hidden");
   $("deniedMessage").textContent = text;
+  $("retryTeacherBtn").hidden = !retry;
   $("denied").classList.remove("hidden");
 }
 
@@ -21,15 +47,14 @@ function appendSubjects(teacher) {
   container.replaceChildren();
   const subjects = Array.isArray(teacher.subjects) ? teacher.subjects : [];
   if (!subjects.length) {
-    const empty = document.createElement("span");
-    empty.className = "teacher-subject";
+    const empty = document.createElement("p");
+    empty.className = "sa-muted";
     empty.textContent = uiText("admin.school_teacher.appendSubjects",undefined,adminTextHy);
     container.append(empty);
     return;
   }
   for (const subject of subjects) {
     const chip = document.createElement("span");
-    chip.className = "teacher-subject";
     chip.textContent = subject.name || subject.code || uiText("admin.school_teacher.appendSubjects.2",undefined,adminTextHy);
     container.append(chip);
   }
@@ -38,8 +63,10 @@ function appendSubjects(teacher) {
 function studentRoster(klass) {
   if (!klass.students?.length) {
     const empty = document.createElement("p");
-    empty.className = "teacher-class-empty";
-    empty.textContent = uiText("admin.school_teacher.studentRoster",undefined,adminTextHy);
+    empty.className = "teacher-class-empty sa-muted";
+    empty.textContent = klass.students ? uiText("admin.school_teacher.studentRoster",undefined,adminTextHy)
+      : klass.formerTeacher ? uiText("admin.school_teacher.studentsWithActive",undefined,adminTextHy)
+        : uiText("admin.school_teacher.studentsNotLoaded",undefined,adminTextHy);
     return empty;
   }
   const list = document.createElement("ul");
@@ -70,7 +97,7 @@ function classAccordion(klass) {
   title.append(name, context);
   const count = document.createElement("span");
   count.className = "teacher-class-count";
-  count.textContent = uiText("admin.school_teacher.classAccordion.2",{value1:String(klass.students?.length ?? 0)},adminTextHy);
+  count.textContent = klass.students ? uiText("admin.school_teacher.classAccordion.2",{value1:String(klass.students.length)},adminTextHy) : "";
   summary.append(title, count);
   details.append(summary, studentRoster(klass));
   return details;
@@ -79,29 +106,220 @@ function classAccordion(klass) {
 function renderTeacher(school, teacher) {
   $("teacherName").textContent = teacher.displayName || uiText("roles.teacher");
   $("teacherEmail").textContent = teacher.email || uiText("admin.school_teacher.studentRoster.2",undefined,adminTextHy);
-  $("schoolName").textContent = school.name;
+  $("teacherStatus").textContent = teacher.accountStatus && teacher.accountStatus !== "active"
+    ? (teacher.accountStatus === "suspended" ? uiText("admin.school_admin.teacherCard.3",undefined,adminTextHy) : uiText("admin.school_admin.teacherCard.5",undefined,adminTextHy))
+    : schoolMembershipLabel(teacher.status ?? "active");
   appendSubjects(teacher);
   const classes = $("teacherClasses");
   classes.replaceChildren();
-  if (!teacher.classes?.length) {
-    const empty = document.createElement("div");
-    empty.className = "teacher-detail-empty";
+  const active = (teacher.classes ?? []).filter((klass) => klass.isActive !== false).length;
+  $("teacherClassCount").textContent = `· ${active}`;
+  if (!active) {
+    const empty = document.createElement("p");
+    empty.className = "sa-muted";
     empty.textContent = uiText("admin.school_teacher.renderTeacher",undefined,adminTextHy);
     classes.append(empty);
-  } else {
-    appendClassHistory(classes, teacher.classes, rows => {
-      const group=document.createElement('div');
-      for(const klass of rows)group.append(classAccordion(klass));
-      return group;
-    });
   }
+  appendClassHistory(classes, teacher.classes ?? [], rows => {
+    const group=document.createElement('div');
+    for(const klass of rows)group.append(classAccordion(klass));
+    return group;
+  });
+  renderAccess(teacher, school.id);
   $("loading").classList.add("hidden");
   $("denied").classList.add("hidden");
   $("teacherDetailPanel").classList.remove("hidden");
 }
 
+function accessAction(titleText, detail, className, run) {
+  const box = document.createElement("div"), title = document.createElement("strong"), text = document.createElement("p"), button = document.createElement("button");
+  title.textContent = titleText;
+  text.className = "sa-muted";
+  text.textContent = detail;
+  button.type = "button";
+  button.className = className;
+  button.textContent = titleText;
+  button.addEventListener("click", () => run(button));
+  box.append(title, text, button);
+  return box;
+}
+
+// Only this page changes a teacher's access to the school; the list only leads here.
+function renderAccess(teacher, schoolId) {
+  const actions = $("teacherAccessActions"), status = teacher.status;
+  actions.replaceChildren();
+  $("teacherAccess").hidden = !["active", "archived"].includes(status);
+  if ($("teacherAccess").hidden) return;
+  if (status === "active") actions.append(accessAction(uiText("admin.admin.actionButtons.4",undefined,adminTextHy),
+    uiText("admin.school_teacher.archiveDetail",undefined,adminTextHy), "ghost danger-ghost",
+    (button) => changeArchive(teacher, schoolId, false, button)));
+  else {
+    const restore = accessAction(uiText("admin.admin.actionButtons.7",undefined,adminTextHy),
+      teacher.accountStatus === "active" ? uiText("admin.school_teacher.restoreDetail",undefined,adminTextHy) : uiText("admin.school_admin.teacherCard.6",undefined,adminTextHy),
+      "ghost", (button) => changeArchive(teacher, schoolId, true, button));
+    restore.querySelector("button").disabled = teacher.accountStatus !== "active";
+    actions.append(restore);
+  }
+  actions.append(accessAction(uiText("admin.school_admin.teacherCard.14",undefined,adminTextHy),
+    uiText("admin.school_teacher.offboardDetail",undefined,adminTextHy), "ghost danger-ghost",
+    (button) => offboardTeacher(teacher, schoolId, button)));
+}
+
+async function changeArchive(teacher, schoolId, archived, button) {
+  if (!archived && !window.confirm(uiText("admin.school_admin.teacherCard.7",undefined,adminTextHy))) return;
+  setButtonBusy(button, true, archived ? uiText("admin.school_admin.teacherCard.8",undefined,adminTextHy) : uiText("admin.school_admin.teacherCard.9",undefined,adminTextHy));
+  let data, error;
+  try {
+    ({ data, error } = await invokeRateAware(supabase,"manage-school-teacher", {
+      body: { action: archived ? "restore" : "archive", schoolId, membershipId: teacher.membershipId },
+    }));
+  } catch (requestError) {
+    error = requestError;
+  }
+  if (!live) return;
+  if (error || data?.updated !== true) {
+    setButtonBusy(button, false, "");
+    return message(rateLimitMessage(error) ?? (archived
+      ? uiText("admin.school_admin.teacherCard.10",undefined,adminTextHy)
+      : uiText("admin.school_admin.teacherCard.11",undefined,adminTextHy)), true);
+  }
+  await loadTeacher();
+  if (live) message(archived
+    ? uiText("admin.school_admin.teacherCard.12",undefined,adminTextHy)
+    : uiText("admin.school_admin.teacherCard.13",undefined,adminTextHy));
+}
+
+async function offboardTeacher(teacher, schoolId, button) {
+  setButtonBusy(button, true, uiText("admin.school_admin.offboardTeacher",undefined,adminTextHy));
+  try {
+    const body = { schoolId, membershipId: teacher.membershipId, reason: "administrative" };
+    const preview = await invokeRateAware(supabase,"manage-school-teacher", {
+      body: { ...body, action: "preview_offboard" },
+    });
+    const impact = preview.data?.offboarding;
+    if (preview.error || !impact?.revision) throw (rateLimitMessage(preview.error) ? preview.error : (new Error("preview_failed")));
+    if (!live) return;
+    const confirmed = window.confirm(
+      uiText("admin.school_admin.confirmed.2",{value1:String(teacher.displayName || uiText("admin.school_admin.confirmed",undefined,adminTextHy))},adminTextHy)
+      + uiText("admin.school_admin.confirmed.3",{value1:String(impact.activeAssignments),value2:String(impact.activeSubjectGrants)},adminTextHy)
+      + uiText("admin.school_admin.confirmed.4",{value1:String(impact.unusedInvitations),value2:String(impact.unusedJoinCodes)},adminTextHy)
+      + uiText("admin.school_admin.confirmed.5",undefined,adminTextHy),
+    );
+    if (!confirmed || !live) return;
+    setButtonBusy(button, true, uiText("admin.school_admin.offboardTeacher.2",undefined,adminTextHy));
+    const result = await invokeRateAware(supabase,"manage-school-teacher", {
+      body: { ...body, action: "offboard", revision: impact.revision },
+    });
+    if (result.error || result.data?.offboarding?.ended !== true) {
+      if (rateLimitMessage(result.error)) throw result.error;
+      const code = result.data?.error ?? await functionErrorCode(result.error);
+      if (code === "teacher_offboarding_preview_changed")
+        return message(uiText("admin.school_admin.offboardTeacher.3",undefined,adminTextHy), true);
+      throw new Error("offboarding_failed");
+    }
+    await loadTeacher();
+    if (live) message(uiText("admin.school_admin.offboardTeacher.4",undefined,adminTextHy));
+  } catch (rateError) {
+    if (live) message(rateLimitMessage(rateError) ?? uiText("admin.school_admin.offboardTeacher.5",undefined,adminTextHy), true);
+  } finally {
+    setButtonBusy(button, false, "");
+  }
+}
+
+// The two school reads describe the same teacher: the roster knows the membership, every status
+// and whether a class's year is still open; the overview adds the students of each class.
+function mergeTeacher(row, overview) {
+  const year = (klass) => klass.academicYear ?? "";
+  const same = (a, b) => a.name === b.name && a.subjectName === b.subject?.name && year(a) === year(b);
+  const roster = row.classes ?? [];
+  const classes = overview ? (overview.classes ?? []).map((klass) => {
+    const matches = roster.filter((item) => same(item, klass));
+    return { ...klass, isActive: klass.isActive !== false && (!matches.length || matches.some((item) => item.isActive)) };
+  }) : roster.map((klass) => ({ name: klass.name, isActive: klass.isActive, academicYear: klass.academicYear,
+    subject: { name: klass.subjectName }, students: null, formerTeacher: row.membership_status !== "active" }));
+  return {
+    membershipId: row.membership_id, displayName: row.display_name, email: row.email,
+    status: schoolMembershipStatus(row.membership_status).key, accountStatus: row.account_status,
+    subjects: overview?.subjects?.length ? overview.subjects : (row.subjects ?? []).map((subject) => ({ name: subject.nameHy })), classes,
+  };
+}
+
+function renderSubjectForm(teacher, options) {
+  const form = $("subjectForm"), select = $("subjectSelect"), names = new Set(teacher.subjects.map((subject) => subject.name));
+  const available = teacher.status === "active" && Array.isArray(options)
+    ? options.filter((subject) => !names.has(subject.nameHy) && !teacher.subjects.some((held) => held.id === subject.id)) : [];
+  select.replaceChildren(...available.map((subject) => new Option(subject.nameHy || subject.code, subject.id)));
+  form.hidden = !available.length;
+}
+
+async function read(name, body) {
+  try { return await invokeRateAware(supabase, name, { body }); }
+  catch (error) { return { data: null, error }; }
+}
+
+async function loadTeacher() {
+  const version = ++loadVersion;
+  const params = new URLSearchParams(location.search);
+  const schoolId = params.get("school"), membershipId = params.get("membership");
+  if (!schoolId || !membershipId) return showDenied(uiText("admin.school_teacher.page.2",undefined,adminTextHy));
+  const [roster, overview, options] = await Promise.all([
+    read("get-school-teachers", { schoolId }),
+    read("get-school-admin-overview", {}),
+    read("get-school-subject-options", { schoolId }),
+  ]);
+  if (!live || version !== loadVersion) return;
+  if (roster.error || !Array.isArray(roster.data?.teachers)) {
+    const refused = [401, 403].includes(roster.error?.context?.status);
+    return showDenied(rateLimitMessage(roster.error) ?? (refused ? uiText("admin.school_teacher.page.3",undefined,adminTextHy)
+      : uiText("admin.school_teacher.notLoaded",undefined,adminTextHy)), !refused);
+  }
+  const row = roster.data.teachers.find((item) => item.membership_id === membershipId);
+  if (!row) return showDenied(uiText("admin.school_teacher.page.3",undefined,adminTextHy));
+  const detail = overview.data?.schools?.find((item) => item.id === schoolId)?.teachers?.find((item) => item.membershipId === membershipId);
+  const teacher = mergeTeacher(row, detail);
+  current = { teacher, schoolId };
+  renderTeacher({ id: schoolId }, teacher);
+  renderSubjectForm(teacher, options.data?.subjects);
+  message(teacher.classes.length && !detail && teacher.status === "active"
+    ? uiText("admin.school_teacher.studentsNotLoaded",undefined,adminTextHy) : "", true);
+}
+
+$("subjectForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = event.currentTarget.querySelector("button"), select = $("subjectSelect");
+  const subject = select.selectedOptions[0];
+  if (!subject || !current) return;
+  // There is no way to take a subject back on this page yet, so ask before giving it.
+  if (!window.confirm(uiText("admin.school_teacher.addConfirm",{subject:String(subject.textContent)},adminTextHy))) return;
+  const name = subject.textContent;
+  setButtonBusy(button, true, uiText("admin.school_teacher.adding",undefined,adminTextHy));
+  const { data, error } = await read("manage-teacher-subject", {
+    action: "grant", membershipId: current.teacher.membershipId, subjectId: subject.value,
+  });
+  setButtonBusy(button, false, "");
+  if (!live) return;
+  if (error || !data?.authorizationId)
+    return message(rateLimitMessage(error) ?? uiText("admin.school_teacher.addFailed",undefined,adminTextHy), true);
+  await loadTeacher();
+  if (live) message(uiText("admin.school_teacher.added",{subject:String(name)},adminTextHy));
+});
+$("retryTeacherBtn").addEventListener("click", async () => {
+  const button = $("retryTeacherBtn");
+  setButtonBusy(button, true, uiText("admin.school_admin.loadPendingInvites",undefined,adminTextHy));
+  await loadTeacher();
+  setButtonBusy(button, false, "");
+});
 $("signOutBtn").addEventListener("click", async () => {
   await signOutAccount(supabase, { redirect: "./account-access" });
+});
+supabase.auth.onAuthStateChange((event) => {
+  if (event !== "SIGNED_OUT") return;
+  live = false;
+  ++loadVersion;
+  current = null;
+  for (const id of ["teacherSubjects", "teacherClasses", "teacherAccessActions"]) $(id).replaceChildren();
+  for (const id of ["teacherName", "teacherEmail", "teacherStatus", "teacherClassCount"]) $(id).textContent = "";
+  $("teacherDetailPanel").classList.add("hidden");
 });
 
 const { data: auth } = await supabase.auth.getUser();
@@ -114,19 +332,6 @@ if (profile?.account_status !== "active" || profile?.role !== "school_admin") {
 } else {
   $("accountAccessLink").classList.add("hidden");
   $("signOutBtn").classList.remove("hidden");
-  const params = new URLSearchParams(location.search);
-  const schoolId = params.get("school");
-  const membershipId = params.get("membership");
-  if (!schoolId || !membershipId) {
-    showDenied(uiText("admin.school_teacher.page.2",undefined,adminTextHy));
-  } else {
-    const { data, error } = await invokeRateAware(supabase,"get-school-admin-overview", { body: {} });
-    const school = data?.schools?.find((item) => item.id === schoolId);
-    const teacher = school?.teachers?.find((item) => item.membershipId === membershipId);
-    if (error || !school || !teacher) {
-      showDenied(uiText("admin.school_teacher.page.3",undefined,adminTextHy));
-    } else {
-      renderTeacher(school, teacher);
-    }
-  }
+  $("staffHeader").classList.add("hidden");
+  await loadTeacher();
 }

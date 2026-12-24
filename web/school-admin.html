@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <link rel="preload" href="./assets/fonts/noto-sans-armenian-ui-ded672ae8d54.woff2" as="font" type="font/woff2" crossorigin data-haiedu-forest-font="true" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-ui-copy="html.school-admin.title">Դպրոցների մուտք և հրավերներ — HaiEdu</title>
+  <title data-ui-copy="html.school-admin.title">Դպրոցի կառավարում — HaiEdu</title>
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./ux.css" />
   <link rel="stylesheet" href="./school-admin.css" />
@@ -13,7 +13,7 @@
 <body class="school-admin-page" data-role-workspace="school">
   <a class="skip-link" href="#mainContent" data-ui-copy="a11y.skipToContent">Անցնել հիմնական բովանդակությանը</a>
   <main class="shell school-admin-shell" id="mainContent" tabindex="-1">
-    <header class="topbar school-admin-header">
+    <header id="staffHeader" class="topbar school-admin-header">
       <div class="page-heading">
         <p class="eyebrow" data-ui-copy="html.school-admin.p">HAIEDU · ՀԱՇԻՎՆԵՐ</p>
         <h1 data-ui-copy="html.school-admin.h1">Դպրոցական հաշիվներ</h1>
@@ -32,79 +32,42 @@
       <a class="button-link ghost" href="./account-access" data-ui-copy="control.signIn">Մուտք գործել</a>
     </section>
 
-    <section id="overviewPanel" class="card admin-panel overview-panel hidden" aria-labelledby="overviewTitle">
-      <div class="panel-header overview-header">
-        <div>
-          <p class="panel-kicker" data-ui-copy="html.school-admin.p.4">Ամփոփում</p>
-          <h2 id="overviewTitle" data-ui-copy="html.school-admin.overviewTitle">Դպրոցի աշխատանքային պատկերը</h2>
-          <p class="subtle panel-copy" data-ui-copy="html.school-admin.p.5">Այստեղ երևում են հիմնական թվերը և այն գործողությունները, որոնք հիմա ուշադրություն են պահանջում։</p>
-        </div>
-        <label class="form-field overview-school-field">
-          <span data-ui-copy="html.school-admin.span">Դպրոց</span>
-          <select id="overviewSchool"></select>
-        </label>
-      </div>
-      <p id="overviewSchoolCode" class="overview-school-code"></p>
-      <div class="overview-stats" aria-label="Դպրոցի ամփոփ ցուցանիշներ" data-ui-copy-aria-label="html.school-admin.div.aria_label">
-        <article class="overview-stat"><span data-ui-copy="html.school-admin.span.2">Ակտիվ ուսումնական տարի</span><strong id="overviewYear" data-ui-copy-exempt="runtime-data">—</strong></article>
-        <article class="overview-stat"><span data-ui-copy="html.school-admin.span.3">Ակտիվ ուսուցիչներ</span><strong id="overviewTeachers" data-ui-copy-exempt="runtime-data">—</strong></article>
-        <article class="overview-stat"><span data-ui-copy="html.school-admin.span.4">Ակտիվ դասարաններ</span><strong id="overviewClasses" data-ui-copy-exempt="runtime-data">—</strong></article>
-        <article class="overview-stat"><span data-ui-copy="html.school-admin.span.5">Սպասվող հրավերներ</span><strong id="overviewInvites" data-ui-copy-exempt="runtime-data">—</strong></article>
-      </div>
-      <div class="overview-actions" aria-label="Արագ գործողություններ" data-ui-copy-aria-label="html.school-admin.div.aria_label.2">
-        <a href="#yearPanel"><strong data-ui-copy="html.school-admin.strong">Ուսումնական տարիներ</strong><span data-ui-copy="html.school-admin.span.6">Բացել, արխիվացնել կամ վերականգնել տարին</span></a>
-        <a href="#teachersPanel"><strong data-ui-copy="html.school-admin.strong.2">Ուսուցիչներ</strong><span data-ui-copy="html.school-admin.span.7">Դիտել հաշիվները, առարկաները և դասարանները</span></a>
-        <a href="#teacherPanel"><strong data-ui-copy="html.school-admin.strong.3">Հրավիրել ուսուցչի</strong><span data-ui-copy="html.school-admin.span.8">Տալ դպրոցի և հրապարակված առարկայի մուտք</span></a>
-        <a href="#pendingPanel"><strong data-ui-copy="html.school-admin.span.5">Սպասվող հրավերներ</strong><span data-ui-copy="html.school-admin.span.9">Վերաուղարկել կամ չեղարկել հրավերը</span></a>
-      </div>
-      <p id="overviewMessage" class="message overview-message" role="status" aria-live="polite"></p>
+    <label id="schoolSwitch" class="form-field sa-switch hidden">
+      <span data-ui-copy="html.school-admin.span">Դպրոց</span>
+      <select id="overviewSchool"></select>
+    </label>
 
-      <div class="overview-extension-grid">
-        <section class="analytics-board" aria-labelledby="analyticsTitle">
-          <div class="analytics-heading">
-            <div>
-              <p class="panel-kicker" data-ui-copy="html.school-admin.p.6">Դպրոցի առաջընթաց</p>
-              <h3 id="analyticsTitle" data-ui-copy="html.school-admin.analyticsTitle">Ուսումնական արդյունքների վերլուծություն</h3>
-              <p data-ui-copy="html.school-admin.p.7">Տվյալները հաշվարկվում են միայն ընտրված դպրոցի ստույգ ուսումնական համատեքստով հաստատված աշխատանքներից։</p>
-            </div>
-            <button id="refreshAnalyticsBtn" type="button" class="ghost" data-ui-copy="html.school-admin.refreshAnalyticsBtn">Թարմացնել տվյալները</button>
-          </div>
-          <div class="analytics-filters" aria-label="Վերլուծության զտիչներ" data-ui-copy-aria-label="html.school-admin.div.aria_label.3">
-            <label class="form-field"><span data-ui-copy="html.school-admin.span.10">Ուսումնական տարի</span><select id="analyticsYearFilter"></select></label>
-            <label class="form-field"><span data-ui-copy="html.school-admin.span.11">Առարկա և դասարան</span><select id="analyticsProgrammeFilter"></select></label>
-            <label class="form-field"><span data-ui-copy="html.school-admin.span.12">Դասարան</span><select id="analyticsClassFilter"></select></label>
-          <label class="form-field class-archive-toggle"><input type="checkbox" id="analyticsArchivedClasses"><span data-ui-copy="html.school-admin.span.13">Ներառել արխիվը</span></label><label data-ui-copy-text="html.school-admin.analyticsReleaseFilter">Թողարկում<select id="analyticsReleaseFilter"></select></label><label data-ui-copy-text="html.school-admin.analyticsUnitFilter">Գլուխ<select id="analyticsUnitFilter"></select></label>
-          </div>
-          <div id="analyticsEvidenceGroups"></div>
-          <p id="analyticsMessage" class="message analytics-message" role="status" aria-live="polite"></p>
-          <div class="analytics-metrics" aria-live="polite">
-            <article class="analytics-metric">
-              <span data-ui-copy="html.school-admin.span.14">Մասնակցած աշակերտներ</span>
-              <strong id="analyticsParticipation" data-ui-copy-exempt="runtime-data">—</strong>
-              <progress id="analyticsParticipationBar" max="100" value="0" hidden></progress>
-              <small id="analyticsParticipationDetail" data-ui-copy="html.school-admin.analyticsParticipationDetail">Տվյալ չկա</small>
-            </article>
-            <article class="analytics-metric">
-              <span data-ui-copy="html.school-admin.span.15">Ավարտված ախտորոշիչներ</span>
-              <strong id="analyticsDiagnostic" data-ui-copy-exempt="runtime-data">—</strong>
-              <progress id="analyticsDiagnosticBar" max="100" value="0" hidden></progress>
-              <small id="analyticsDiagnosticDetail" data-ui-copy="html.school-admin.analyticsParticipationDetail">Տվյալ չկա</small>
-            </article>
-            <article class="analytics-metric">
-              <span data-ui-copy="html.school-admin.span.16">Անցած յուրացման ստուգումներ</span>
-              <strong id="analyticsMastery" data-ui-copy-exempt="runtime-data">—</strong>
-              <progress id="analyticsMasteryBar" max="100" value="0" hidden></progress>
-              <small id="analyticsMasteryDetail" data-ui-copy="html.school-admin.analyticsParticipationDetail">Տվյալ չկա</small>
-            </article>
-            <article class="analytics-metric">
-              <span data-ui-copy="html.school-admin.span.17">Ավարտված գլխի կրկնություններ</span>
-              <strong id="analyticsReview" data-ui-copy-exempt="runtime-data">—</strong>
-              <small id="analyticsReviewDetail" data-ui-copy="html.school-admin.analyticsParticipationDetail">Տվյալ չկա</small>
-            </article>
-          </div>
-          <p class="analytics-note" data-ui-copy="html.school-admin.p.8">Դատարկ համատեքստում տոկոս չի հաշվարկվում։ Ցուցադրվում են միայն իրական, հաստատված տվյալները՝ առանց ցուցադրական թվերի։</p>
-        </section>
-      </div>
+    <section id="overviewPanel" class="sa-page hidden" aria-labelledby="overviewTitle">
+      <header class="sa-head">
+        <div>
+          <h1 id="overviewTitle" data-ui-copy="html.school-admin.span">Դպրոց</h1>
+          <p id="overviewSchoolCode"></p>
+        </div>
+      </header>
+      <p id="overviewMessage" class="message" role="status" aria-live="polite"></p>
+      <section id="overviewProblem" class="card sa-card sa-problem" aria-labelledby="overviewProblemTitle" data-testid="school-home-problem" hidden>
+        <h2 id="overviewProblemTitle" data-ui-copy="html.school-admin.overviewProblemTitle">Որոշ տվյալներ չբեռնվեցին</h2>
+        <p id="overviewProblemText"></p>
+        <button id="overviewRetry" type="button" class="ghost" data-ui-copy="html.school-admin.retry">Կրկին փորձել</button>
+      </section>
+      <section id="overviewSteps" class="card sa-card" aria-labelledby="overviewStepsTitle" data-testid="school-home-steps" hidden>
+        <h2 id="overviewStepsTitle" data-ui-copy="html.school-admin.overviewStepsTitle">Սկսեք այստեղից</h2>
+        <ol id="overviewStepList" class="sa-steps"></ol>
+      </section>
+      <section id="overviewTodo" class="card sa-card" aria-labelledby="overviewTodoTitle" data-testid="school-home-todo" hidden>
+        <h2 id="overviewTodoTitle" data-ui-copy="html.school-admin.overviewTodoTitle">Ձեր ուշադրությանը</h2>
+        <ul id="overviewTodoList" class="sa-todo-list"></ul>
+        <p id="overviewTodoEmpty" class="sa-muted" data-ui-copy="html.school-admin.overviewTodoEmpty" hidden>Այս պահին անելիք չկա։</p>
+      </section>
+      <section id="overviewToday" aria-labelledby="overviewTodayTitle" data-testid="school-home-today">
+        <h2 id="overviewTodayTitle" data-ui-copy="html.school-admin.overviewTodayTitle">Դպրոցն այսօր</h2>
+        <div class="sa-stats">
+          <a class="sa-stat" href="#teachersPanel"><strong id="overviewTeachers" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.strong.2">Ուսուցիչներ</span><small id="overviewTeachersNote"></small></a>
+          <a class="sa-stat" href="#resultsPanel"><strong id="overviewClasses" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.classes">Դասարաններ</span><small id="overviewClassesNote"></small></a>
+          <a class="sa-stat" href="#resultsPanel"><strong id="overviewParticipation" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.14">Մասնակցած աշակերտներ</span><small id="overviewParticipationNote"></small></a>
+          <a class="sa-stat" href="#yearPanel"><strong id="overviewYear" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.10">Ուսումնական տարի</span><small id="overviewYearNote"></small></a>
+        </div>
+      </section>
     </section>
 
     <section id="masterPanel" class="card admin-panel hidden" aria-labelledby="schoolInviteTitle">
@@ -131,80 +94,109 @@
       </form>
     </section>
 
-    <section id="yearPanel" class="card admin-panel hidden" aria-labelledby="yearTitle">
-      <div class="panel-header">
-        <div>
-          <p class="panel-kicker" data-ui-copy="html.school-admin.p.11">Դպրոցի ուսումնական տարի</p>
-          <h2 id="yearTitle" data-ui-copy="html.school-admin.strong">Ուսումնական տարիներ</h2>
-        </div>
-      </div>
-      <p class="subtle panel-copy" data-ui-copy="html.school-admin.p.12">Բացեք ընթացիկ տարին, որպեսզի ուսուցիչները կարողանան ստեղծել դասարաններ։ Արխիվացումը կդադարեցնի այդ տարվա դասարանների հասանելիությունը՝ առանց պատմական տվյալները ջնջելու։</p>
-      <form id="yearForm" class="admin-form">
-        <label class="form-field form-field-wide"><span data-ui-copy="html.school-admin.span">Դպրոց</span><select id="yearSchool" required></select></label>
-        <label class="form-field"><span data-ui-copy="html.school-admin.span.20">Ուսումնական տարվա անվանում</span><input id="yearLabel" required maxlength="32" placeholder="Օր.՝ 2026–2027"  data-ui-copy-placeholder="html.school-admin.yearLabel.placeholder"/></label>
-        <label class="form-field"><span data-ui-copy="html.school-admin.span.21">Սկիզբ</span><input id="yearStart" type="date" required /></label>
-        <label class="form-field"><span data-ui-copy="html.school-admin.span.22">Ավարտ</span><input id="yearEnd" type="date" required /></label>
-        <div class="form-actions">
-          <button type="submit" data-ui-copy="html.school-admin.button.2">Բացել տարին</button>
-          <p id="yearMessage" class="message" role="status" aria-live="polite"></p>
-        </div>
-      </form>
-      <div id="yearList" class="year-list"></div>
-    </section>
+    <section id="teachersPanel" class="sa-page hidden" aria-labelledby="teachersTitle">
+      <header class="sa-head">
+        <h1 id="teachersTitle" data-ui-copy="html.school-admin.strong.2">Ուսուցիչներ</h1>
+        <button id="inviteTeacherBtn" type="button" aria-expanded="false" aria-controls="teacherPanel" data-testid="school-invite-open" data-ui-copy="html.school-admin.strong.3">Հրավիրել ուսուցչի</button>
+      </header>
+      <p id="teachersMessage" class="message" role="status" aria-live="polite"></p>
 
-    <section id="teacherPanel" class="card admin-panel hidden" aria-labelledby="teacherInviteTitle">
-      <div class="panel-header">
-        <div>
-          <p class="panel-kicker" data-ui-copy="html.school-admin.p.13">Ուսուցչի մուտք</p>
-          <h2 id="teacherInviteTitle" data-ui-copy="html.school-admin.teacherInviteTitle">Ուսուցչի հրավեր</h2>
-        </div>
-      </div>
-      <p class="subtle panel-copy" data-ui-copy="html.school-admin.p.14">Ընտրեք դպրոցը և հրապարակված առարկան։ Հրավերն ընդունելուց հետո ուսուցիչը կստանա միայն այդ դպրոցի և առարկայի թույլտվությունը։ Ցանկում հայտնվում են միայն հրապարակված առարկաները․ նախագծային փուլում գտնվողները դեռ հասանելի չեն հրավիրելու համար։</p>
-      <form id="teacherForm" class="admin-form">
-        <label class="form-field">
-          <span data-ui-copy="html.school-admin.span">Դպրոց</span>
-          <select id="teacherSchool" required></select>
-        </label>
-        <label class="form-field">
-          <span data-ui-copy="html.school-admin.span.23">Առարկա</span>
-          <select id="teacherSubject" required></select>
-        </label>
-        <label class="form-field form-field-wide">
-          <span data-ui-copy="html.school-admin.span.24">Ուսուցչի էլ. հասցե</span>
-          <input id="teacherEmail" type="email" required autocomplete="email" inputmode="email" />
-        </label>
-        <div class="form-actions">
-          <button type="submit" data-ui-copy="html.school-admin.button">Ուղարկել հրավերը</button>
-          <p id="teacherMessage" class="message" role="status" aria-live="polite"></p>
-        </div>
-      </form>
-    </section>
+      <section id="teacherPanel" class="card sa-card" aria-labelledby="teacherInviteTitle" hidden>
+        <h2 id="teacherInviteTitle" data-ui-copy="html.school-admin.teacherInviteTitle">Ուսուցչի հրավեր</h2>
+        <form id="teacherForm" class="sa-form">
+          <label class="form-field">
+            <span data-ui-copy="html.school-admin.span.24">Ուսուցչի էլ. հասցե</span>
+            <input id="teacherEmail" type="email" required autocomplete="email" inputmode="email" />
+          </label>
+          <label class="form-field">
+            <span data-ui-copy="html.school-admin.span.23">Առարկա</span>
+            <select id="teacherSubject" required></select>
+          </label>
+          <p class="sa-muted sa-form-wide" data-ui-copy="html.school-admin.teacherInviteHelp">Ուսուցիչը նամակով կստանա հղում և ինքը կսահմանի գաղտնաբառը։</p>
+          <div class="sa-actions sa-form-wide">
+            <button type="submit" data-ui-copy="html.school-admin.button">Ուղարկել հրավերը</button>
+            <button id="closeInviteBtn" type="button" class="ghost sa-link" data-ui-copy="control.close">Փակել</button>
+          </div>
+          <p id="teacherMessage" class="message sa-form-wide" role="status" aria-live="polite"></p>
+        </form>
+      </section>
 
-    <section id="teachersPanel" class="card admin-panel hidden" aria-labelledby="teachersTitle">
-      <div class="panel-header pending-header">
-        <div>
-          <p class="panel-kicker" data-ui-copy="html.school-admin.p.15">Դպրոցի աշխատակիցներ</p>
-          <h2 id="teachersTitle" data-ui-copy="html.school-admin.strong.2">Ուսուցիչներ</h2>
-        </div>
-        <button id="refreshTeachersBtn" type="button" class="ghost" data-ui-copy="html.school-admin.refreshTeachersBtn">Թարմացնել ցանկը</button>
-      </div>
-      <p class="subtle panel-copy" data-ui-copy="html.school-admin.p.16">Հրավերն ընդունած ուսուցիչների հաշիվները, առարկաների թույլտվությունները և դասարանները։ Ուսուցչի արխիվացումը կդադարեցնի միայն այս դպրոցի մուտքը՝ պահպանելով հաշիվն ու պատմությունը։ Դեռ չընդունված հրավերները տեսեք «Սպասվող հրավերներ» բաժնում։</p>
-      <label class="form-field roster-school-field"><span data-ui-copy="html.school-admin.span">Դպրոց</span><select id="rosterSchool"></select></label>
-      <p id="rosterMessage" class="message" role="status" aria-live="polite"></p>
-      <div id="teacherRoster" class="teacher-roster"></div>
-    </section>
-
-    <section id="pendingPanel" class="card admin-panel hidden" aria-labelledby="pendingTitle">
-      <div class="panel-header pending-header">
-        <div>
-          <p class="panel-kicker" data-ui-copy="html.school-admin.p.17">Հրավերների վերահսկում</p>
-          <h2 id="pendingTitle" data-ui-copy="html.school-admin.span.5">Սպասվող հրավերներ</h2>
-        </div>
+      <section id="pendingPanel" class="card sa-card" aria-labelledby="pendingTitle">
+        <h2 id="pendingTitle"><span data-ui-copy="html.school-admin.span.5">Հրավերներ</span> <span id="pendingCount" data-ui-copy-exempt="runtime-data"></span></h2>
+        <p id="pendingMessage" class="message" role="status" aria-live="polite"></p>
+        <ul id="pendingInvites" class="sa-invites"></ul>
         <button id="refreshInvitesBtn" type="button" class="ghost" data-ui-copy="html.school-admin.refreshTeachersBtn">Թարմացնել ցանկը</button>
+        <details id="pendingHelp" class="sa-inner-fold" hidden>
+          <summary data-ui-copy="html.school-admin.pendingHelpTitle">Եթե նամակը չի հասել</summary>
+          <p class="sa-muted" data-ui-copy="html.school-admin.p.18">Նախ ստուգեք, որ հասցեն ճիշտ է, և խնդրեք նայել Spam բաժինը։ Վերաուղարկելուց հետո գործում է միայն ամենավերջին նամակի հղումը։ Վերաուղարկումների քանակը սահմանափակ է։</p>
+        </details>
+      </section>
+
+      <section class="card sa-card" aria-labelledby="rosterTitle">
+        <h2 id="rosterTitle"><span data-ui-copy="html.school-admin.rosterTitle">Ակտիվ ուսուցիչներ</span> <span id="rosterCount" data-ui-copy-exempt="runtime-data"></span></h2>
+        <label id="teacherSearchField" class="sa-search" hidden>
+          <span class="sr-only" data-ui-copy="html.school-admin.teacherSearch">Որոնել անունով կամ էլ. հասցեով</span>
+          <input id="teacherSearch" type="search" autocomplete="off" placeholder="Որոնել անունով կամ էլ. հասցեով" data-ui-copy-placeholder="html.school-admin.teacherSearch" />
+        </label>
+        <p id="rosterMessage" class="message" role="status" aria-live="polite"></p>
+        <button id="refreshTeachersBtn" type="button" class="ghost" data-ui-copy="html.school-admin.retry" hidden>Կրկին փորձել</button>
+        <div id="teacherRoster"></div>
+      </section>
+      <div id="teacherArchive" class="sa-page"></div>
+    </section>
+
+    <section id="resultsPanel" class="sa-page hidden" aria-labelledby="analyticsTitle">
+      <header class="sa-head">
+        <div>
+          <h1 id="analyticsTitle" data-ui-copy="html.school-admin.analyticsTitle">Արդյունքներ</h1>
+          <p id="analyticsScope"></p>
+        </div>
+      </header>
+      <details id="analyticsFilters" class="sa-fold">
+        <summary data-ui-copy="html.school-admin.analyticsFilters">Ընտրել տարի, առարկա կամ դասարան</summary>
+        <div class="analytics-filters">
+          <label class="form-field"><span data-ui-copy="html.school-admin.span.10">Ուսումնական տարի</span><select id="analyticsYearFilter"></select></label>
+          <label class="form-field"><span data-ui-copy="html.school-admin.span.11">Առարկա և դասարան</span><select id="analyticsProgrammeFilter"></select></label>
+          <label class="form-field"><span data-ui-copy="html.school-admin.span.12">Դասարան</span><select id="analyticsClassFilter"></select></label>
+          <label class="form-field"><span data-ui-copy="html.school-admin.analyticsReleaseFilter">Թողարկում</span><select id="analyticsReleaseFilter"></select></label>
+          <label class="form-field"><span data-ui-copy="html.school-admin.analyticsUnitFilter">Գլուխ</span><select id="analyticsUnitFilter"></select></label>
+          <label class="form-field class-archive-toggle"><input type="checkbox" id="analyticsArchivedClasses"><span data-ui-copy="html.school-admin.span.13">Ներառել արխիվը</span></label>
+        </div>
+      </details>
+      <p id="analyticsMessage" class="message" role="status" aria-live="polite"></p>
+      <button id="refreshAnalyticsBtn" type="button" class="ghost" data-ui-copy="html.school-admin.retry" hidden>Կրկին փորձել</button>
+      <div id="analyticsMetrics" class="sa-stats">
+        <div class="sa-stat"><strong id="analyticsParticipation" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.14">Մասնակցած աշակերտներ</span><small data-ui-copy="html.school-admin.note.participation">Սկսել են գոնե մեկ աշխատանք</small></div>
+        <div class="sa-stat"><strong id="analyticsDiagnostic" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.15">Ավարտված ախտորոշիչներ</span><small data-ui-copy="html.school-admin.note.diagnostic">Աշակերտը հաշվվում է ամեն դասարանում առանձին</small></div>
+        <div class="sa-stat"><strong id="analyticsMastery" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.16">Անցած յուրացման ստուգումներ</span><small data-ui-copy="html.school-admin.note.mastery">Միայն հանձնածներից, ամեն գլուխը՝ առանձին</small></div>
+        <div class="sa-stat"><strong id="analyticsReview" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.17">Ավարտված գլխի կրկնություններ</span><small data-ui-copy="html.school-admin.note.review">Մեկ աշակերտը կարող է ունենալ մի քանիսը</small></div>
       </div>
-      <p class="subtle panel-copy" data-ui-copy="html.school-admin.p.18">Նամակը չստանալու դեպքում կարող եք կրկին խնդրել ուղարկումը։ Բացեք միայն ամենավերջին նամակի հղումը. վերաուղարկելուց հետո նախորդը չի գործում։ Կրկնակի հարցումները սահմանափակված են։ Չեղարկված հրավերի հղումը այլևս չի ակտիվացնի դպրոցական դերը։ Հաշիվը և արդեն հաստատված անդամակցությունները չեն ջնջվում։</p>
-      <p id="pendingMessage" class="message pending-message" role="status" aria-live="polite"></p>
-      <div id="pendingInvites" class="pending-list"></div>
+      <div id="analyticsResults" class="sa-page" data-testid="school-results"></div>
+      <details id="analyticsDetails" class="sa-fold" data-testid="school-results-details" hidden>
+        <summary data-ui-copy="html.school-admin.analyticsDetails">Ինչպես են հաշվվում արդյունքները</summary>
+        <div class="sa-fold-body">
+          <p class="sa-muted" data-ui-copy="html.school-admin.p.8">Հաշվվում են միայն դպրոցի դասարաններում ավարտված աշխատանքները։ Եթե աշխատանք չկա, տոկոս չի ցուցադրվում։ Թեստի տարբեր տարբերակների արդյունքները պահվում են առանձին։</p>
+          <div id="analyticsEvidenceGroups"></div>
+        </div>
+      </details>
+    </section>
+
+    <section id="yearPanel" class="sa-page hidden" aria-labelledby="yearTitle">
+      <header class="sa-head"><h1 id="yearTitle" data-ui-copy="html.school-admin.span.10">Ուսումնական տարի</h1></header>
+      <p id="yearMessage" class="message" role="status" aria-live="polite"></p>
+      <button id="refreshYearsBtn" type="button" class="ghost" data-ui-copy="html.school-admin.retry" hidden>Կրկին փորձել</button>
+      <div id="yearList" class="sa-page"></div>
+      <details id="yearNew" class="sa-fold" data-testid="school-year-new">
+        <summary data-ui-copy="html.school-admin.yearNew">Բացել նոր ուսումնական տարի</summary>
+        <form id="yearForm" class="sa-form sa-fold-body">
+          <label class="form-field sa-form-wide"><span data-ui-copy="html.school-admin.span.20">Ուսումնական տարվա անվանում</span><input id="yearLabel" required maxlength="32" placeholder="Օր.՝ 2026–2027" data-ui-copy-placeholder="html.school-admin.yearLabel.placeholder" /></label>
+          <label class="form-field"><span data-ui-copy="html.school-admin.span.21">Սկիզբ</span><input id="yearStart" type="date" required /></label>
+          <label class="form-field"><span data-ui-copy="html.school-admin.span.22">Ավարտ</span><input id="yearEnd" type="date" required /></label>
+          <div class="sa-actions sa-form-wide"><button type="submit" data-ui-copy="html.school-admin.button.2">Բացել տարին</button></div>
+          <p id="yearFormMessage" class="message sa-form-wide" role="status" aria-live="polite"></p>
+        </form>
+      </details>
+      <div id="yearArchive"></div>
     </section>
   </main>
   <script type="module" src="./school-admin.js"></script>

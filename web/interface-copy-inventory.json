@@ -5319,6 +5319,12 @@
           "count": 1
         },
         {
+          "key": "control.close",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
           "key": "control.signIn",
           "kind": "text",
           "attribute": null,
@@ -5337,10 +5343,16 @@
           "count": 1
         },
         {
-          "key": "html.school-admin.analyticsParticipationDetail",
+          "key": "html.school-admin.analyticsDetails",
           "kind": "text",
           "attribute": null,
-          "count": 4
+          "count": 1
+        },
+        {
+          "key": "html.school-admin.analyticsFilters",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
         },
         {
           "key": "html.school-admin.analyticsReleaseFilter",
@@ -5373,27 +5385,15 @@
           "count": 1
         },
         {
-          "key": "html.school-admin.deniedTitle",
+          "key": "html.school-admin.classes",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.school-admin.div.aria_label",
-          "kind": "attribute",
-          "attribute": "aria-label",
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.div.aria_label.2",
-          "kind": "attribute",
-          "attribute": "aria-label",
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.div.aria_label.3",
-          "kind": "attribute",
-          "attribute": "aria-label",
+          "key": "html.school-admin.deniedTitle",
+          "kind": "text",
+          "attribute": null,
           "count": 1
         },
         {
@@ -5409,7 +5409,55 @@
           "count": 1
         },
         {
-          "key": "html.school-admin.overviewTitle",
+          "key": "html.school-admin.note.diagnostic",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.school-admin.note.mastery",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.school-admin.note.participation",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.school-admin.note.review",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.school-admin.overviewProblemTitle",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.school-admin.overviewStepsTitle",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.school-admin.overviewTodayTitle",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.school-admin.overviewTodoEmpty",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.school-admin.overviewTodoTitle",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -5422,48 +5470,6 @@
         },
         {
           "key": "html.school-admin.p.10",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.p.11",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.p.12",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.p.13",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.p.14",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.p.15",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.p.16",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.p.17",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -5487,30 +5493,6 @@
           "count": 1
         },
         {
-          "key": "html.school-admin.p.4",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.p.5",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.p.6",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.p.7",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
           "key": "html.school-admin.p.8",
           "kind": "text",
           "attribute": null,
@@ -5523,7 +5505,7 @@
           "count": 1
         },
         {
-          "key": "html.school-admin.refreshAnalyticsBtn",
+          "key": "html.school-admin.pendingHelpTitle",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -5532,7 +5514,19 @@
           "key": "html.school-admin.refreshTeachersBtn",
           "kind": "text",
           "attribute": null,
-          "count": 2
+          "count": 1
+        },
+        {
+          "key": "html.school-admin.retry",
+          "kind": "text",
+          "attribute": null,
+          "count": 4
+        },
+        {
+          "key": "html.school-admin.rosterTitle",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
         },
         {
           "key": "html.school-admin.schoolInviteTitle",
@@ -5544,13 +5538,13 @@
           "key": "html.school-admin.span",
           "kind": "text",
           "attribute": null,
-          "count": 4
+          "count": 2
         },
         {
           "key": "html.school-admin.span.10",
           "kind": "text",
           "attribute": null,
-          "count": 1
+          "count": 3
         },
         {
           "key": "html.school-admin.span.11",
@@ -5574,7 +5568,7 @@
           "key": "html.school-admin.span.14",
           "kind": "text",
           "attribute": null,
-          "count": 1
+          "count": 2
         },
         {
           "key": "html.school-admin.span.15",
@@ -5602,12 +5596,6 @@
         },
         {
           "key": "html.school-admin.span.19",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.span.2",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -5643,52 +5631,10 @@
           "count": 1
         },
         {
-          "key": "html.school-admin.span.3",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.span.4",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
           "key": "html.school-admin.span.5",
           "kind": "text",
           "attribute": null,
-          "count": 3
-        },
-        {
-          "key": "html.school-admin.span.6",
-          "kind": "text",
-          "attribute": null,
           "count": 1
-        },
-        {
-          "key": "html.school-admin.span.7",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.span.8",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.span.9",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.strong",
-          "kind": "text",
-          "attribute": null,
-          "count": 2
         },
         {
           "key": "html.school-admin.strong.2",
@@ -5703,7 +5649,25 @@
           "count": 1
         },
         {
+          "key": "html.school-admin.teacherInviteHelp",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
           "key": "html.school-admin.teacherInviteTitle",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.school-admin.teacherSearch",
+          "kind": "attribute",
+          "attribute": "placeholder",
+          "count": 1
+        },
+        {
+          "key": "html.school-admin.teacherSearch",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -5718,6 +5682,12 @@
           "key": "html.school-admin.yearLabel.placeholder",
           "kind": "attribute",
           "attribute": "placeholder",
+          "count": 1
+        },
+        {
+          "key": "html.school-admin.yearNew",
+          "kind": "text",
+          "attribute": null,
           "count": 1
         }
       ],
@@ -5769,7 +5739,7 @@
         },
         {
           "tag": "strong",
-          "id": "overviewInvites",
+          "id": "overviewParticipation",
           "kind": "text",
           "attribute": null,
           "fallback": "—",
@@ -5823,7 +5793,25 @@
           "count": 1
         },
         {
+          "key": "html.school-teacher.access",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
           "key": "html.school-teacher.accountAccessLink",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.school-teacher.add",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.school-teacher.addSubject",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -5871,27 +5859,15 @@
           "count": 1
         },
         {
-          "key": "html.school-teacher.p.3",
+          "key": "html.school-teacher.retry",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.school-teacher.p.4",
+          "key": "html.school-teacher.subjects",
           "kind": "text",
           "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-teacher.p.5",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-teacher.teacherSubjects.aria_label",
-          "kind": "attribute",
-          "attribute": "aria-label",
           "count": 1
         },
         {
@@ -5903,7 +5879,7 @@
       ],
       "exceptions": [
         {
-          "tag": "h2",
+          "tag": "h1",
           "id": "teacherName",
           "kind": "text",
           "attribute": null,
@@ -8171,11 +8147,6 @@
           "count": 9
         },
         {
-          "key": "nav.pendingInvites",
-          "parameters": [],
-          "count": 2
-        },
-        {
           "key": "nav.pilotEvidence",
           "parameters": [],
           "count": 9
@@ -8191,6 +8162,11 @@
           "count": 3
         },
         {
+          "key": "nav.schoolResults",
+          "parameters": [],
+          "count": 2
+        },
+        {
           "key": "nav.schools",
           "parameters": [],
           "count": 3
@@ -8199,11 +8175,6 @@
           "key": "nav.security",
           "parameters": [],
           "count": 3
-        },
-        {
-          "key": "nav.teacherInvite",
-          "parameters": [],
-          "count": 2
         },
         {
           "key": "nav.teacherReview",
@@ -8237,6 +8208,11 @@
         },
         {
           "key": "shell.accountPrivacy",
+          "parameters": [],
+          "count": 2
+        },
+        {
+          "key": "shell.accountShort",
           "parameters": [],
           "count": 1
         },
@@ -13528,66 +13504,66 @@
     "web/school-admin.js": {
       "references": [
         {
-          "key": "admin.admin.actionButtons.4",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 2
-        },
-        {
           "key": "admin.admin.actionButtons.7",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 2
+          "count": 1
         },
         {
-          "key": "admin.admin.cards.3",
+          "key": "admin.school_admin.allSubjects",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.school_admin.appendRosterHistory",
-          "parameters": [
-            "value1"
-          ],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.confirmed",
+          "key": "admin.school_admin.archiveYear",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.school_admin.confirmed.2",
-          "parameters": [
-            "value1"
-          ],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.confirmed.3",
-          "parameters": [
-            "value1",
-            "value2"
-          ],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.confirmed.4",
-          "parameters": [
-            "value1",
-            "value2"
-          ],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.confirmed.5",
+          "key": "admin.school_admin.archiveYearNote",
           "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.archivedTeachers",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.archivedYears",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.classCount",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.countExpired",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.countWaiting",
+          "parameters": [
+            "count"
+          ],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
@@ -13598,14 +13574,16 @@
           "count": 1
         },
         {
-          "key": "admin.school_admin.groups",
+          "key": "admin.school_admin.expiredHelp",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.school_admin.groups.2",
-          "parameters": [],
+          "key": "admin.school_admin.formerTeachers",
+          "parameters": [
+            "count"
+          ],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
@@ -13640,10 +13618,16 @@
           "count": 1
         },
         {
+          "key": "admin.school_admin.invitesNotLoaded",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "admin.school_admin.loadPendingInvites",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 3
+          "count": 4
         },
         {
           "key": "admin.school_admin.loadPendingInvites.10",
@@ -13700,12 +13684,6 @@
           "count": 1
         },
         {
-          "key": "admin.school_admin.loadPendingInvites.5",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
           "key": "admin.school_admin.loadPendingInvites.6",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
@@ -13741,7 +13719,7 @@
           "key": "admin.school_admin.loadSchoolAnalytics.2",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 7
+          "count": 8
         },
         {
           "key": "admin.school_admin.loadSchoolAnalytics.3",
@@ -13787,12 +13765,6 @@
         },
         {
           "key": "admin.school_admin.loadTeacherRoster.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.loadTeacherRoster.3",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
@@ -13849,6 +13821,378 @@
           "key": "admin.school_admin.nameText",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "admin.school_admin.noClass",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.noMatch",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.noStudents",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.notLoaded",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.page",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.page.2",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "admin.school_admin.page.3",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.page.4",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.page.5",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.problem.invitations",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.problem.results",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.problem.teachers",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.problem.text",
+          "parameters": [
+            "parts"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.problem.years",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.removeExpired",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.removeExpiredConfirm",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.renderOverview",
+          "parameters": [
+            "value1"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.renderSchoolAnalytics.6",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.renderSchoolAnalytics.7",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.resendWait",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.steps.classes",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.steps.classesDetail",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.steps.done",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.steps.teachers",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.steps.teachersAction",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.steps.year",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.steps.yearAction",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "admin.school_admin.steps.yearDetail",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "admin.school_admin.teacherCard.16",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.teacherCard.2",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.teacherCard.3",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.teacherCard.4",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.teacherCard.5",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.teacherCard.8",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.teacherCard.9",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.todo.expired",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.todo.expiredAction",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.todo.noClass",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.todo.openTeacher",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.todo.openTeachers",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.todo.year",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.waitingInvites",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "admin.school_admin.yearCurrent",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.yearFuture",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.yearMissing",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.yearOver",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.yearUntil",
+          "parameters": [
+            "date"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "control.cancel",
+          "parameters": [],
+          "count": 1
+        },
+        {
+          "key": "roles.teacher",
+          "parameters": [],
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
+    "web/school-teacher.js": {
+      "references": [
+        {
+          "key": "admin.admin.actionButtons.4",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.admin.actionButtons.7",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.admin.roleLabel.3",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.confirmed",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.confirmed.2",
+          "parameters": [
+            "value1"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.confirmed.3",
+          "parameters": [
+            "value1",
+            "value2"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.confirmed.4",
+          "parameters": [
+            "value1",
+            "value2"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.confirmed.5",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.loadPendingInvites",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
@@ -13878,147 +14222,6 @@
         {
           "key": "admin.school_admin.offboardTeacher.5",
           "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.page",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 3
-        },
-        {
-          "key": "admin.school_admin.page.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 2
-        },
-        {
-          "key": "admin.school_admin.page.3",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.page.4",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.page.5",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.renderOverview",
-          "parameters": [
-            "value1"
-          ],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.renderOverview.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.renderOverview.3",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.renderOverview.4",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.renderOverview.5",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.renderOverview.6",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.renderSchoolAnalytics",
-          "parameters": [
-            "value1",
-            "value2"
-          ],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.renderSchoolAnalytics.2",
-          "parameters": [
-            "value1"
-          ],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.renderSchoolAnalytics.3",
-          "parameters": [
-            "value1",
-            "value2",
-            "value3"
-          ],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.renderSchoolAnalytics.4",
-          "parameters": [
-            "value1",
-            "value2"
-          ],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.renderSchoolAnalytics.5",
-          "parameters": [
-            "value1",
-            "value2"
-          ],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.renderSchoolAnalytics.6",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.renderSchoolAnalytics.7",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.scope",
-          "parameters": [
-            "value1"
-          ],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.teacherCard",
-          "parameters": [
-            "value1"
-          ],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
@@ -14053,43 +14256,7 @@
           "count": 1
         },
         {
-          "key": "admin.school_admin.teacherCard.15",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.teacherCard.16",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.teacherCard.17",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.teacherCard.18",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.teacherCard.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
           "key": "admin.school_admin.teacherCard.3",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.teacherCard.4",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
@@ -14116,42 +14283,38 @@
           "key": "admin.school_admin.teacherCard.8",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 2
+          "count": 1
         },
         {
           "key": "admin.school_admin.teacherCard.9",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 2
-        },
-        {
-          "key": "control.cancel",
-          "parameters": [],
           "count": 1
         },
         {
-          "key": "home.class.kicker",
-          "parameters": [],
+          "key": "admin.school_teacher.addConfirm",
+          "parameters": [
+            "subject"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "nav.classes",
+          "key": "admin.school_teacher.addFailed",
           "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "roles.teacher",
-          "parameters": [],
+          "key": "admin.school_teacher.added",
+          "parameters": [
+            "subject"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
-        }
-      ],
-      "legacyIdentities": [],
-      "rawArmenianExceptions": []
-    },
-    "web/school-teacher.js": {
-      "references": [
+        },
         {
-          "key": "admin.admin.roleLabel.3",
+          "key": "admin.school_teacher.adding",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
@@ -14164,6 +14327,12 @@
         },
         {
           "key": "admin.school_teacher.appendSubjects.2",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.archiveDetail",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
@@ -14183,6 +14352,18 @@
           "count": 1
         },
         {
+          "key": "admin.school_teacher.notLoaded",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.offboardDetail",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "admin.school_teacher.page",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
@@ -14198,10 +14379,16 @@
           "key": "admin.school_teacher.page.3",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "admin.school_teacher.renderTeacher",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.restoreDetail",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
@@ -14219,12 +14406,108 @@
           "count": 2
         },
         {
+          "key": "admin.school_teacher.studentsNotLoaded",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "admin.school_teacher.studentsWithActive",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "home.class.kicker",
           "parameters": [],
           "count": 1
         },
         {
           "key": "roles.teacher",
+          "parameters": [],
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
+    "web/school-results.mjs": {
+      "references": [
+        {
+          "key": "admin.school_results.class",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_results.diagnostic",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_results.mastery",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_results.note",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_results.otherChapters",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_results.otherVersions",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_results.passed",
+          "parameters": [
+            "passed",
+            "total"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_results.practice",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_results.unknownChapter",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_results.unknownProgramme",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_results.versionSuffix",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "home.class.kicker",
           "parameters": [],
           "count": 1
         }

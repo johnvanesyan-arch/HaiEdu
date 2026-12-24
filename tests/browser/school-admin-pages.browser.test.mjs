@@ -1,0 +1,454 @@
+// Real school admin documents and controllers with made-up accounts and responses.
+// This is page behaviour evidence, not hosted authorization acceptance.
+import test, {before, after} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {chromium, expect} from '@playwright/test';
+
+let browser;
+before(async () => { browser = await chromium.launch({headless: true}); });
+after(async () => browser?.close());
+const origin = 'https://school-pages.test';
+
+function world() {
+  const klass = (id, name, isActive = true) => ({id, name, isActive, subjectProgramIds: ['p1'], subjectName: 'Առարկա Ա', academicYear: '2026–2027'});
+  const teacher = (id, display_name, classes = [], membership_status = 'active') => ({membership_id: id, display_name, email: `${id}@example.test`,
+    membership_status, account_status: 'active', subjects: [{nameHy: 'Առարկա Ա'}], classes});
+  const year = new Date().getUTCFullYear();
+  return {
+    role: 'school_admin',
+    schools: [{id: 's1', name: 'Դպրոց Մեկ', school_code: 'CODE-1'}],
+    years: [{id: 'y1', label: 'Այս տարի', starts_on: `${year}-01-01`, ends_on: `${year}-12-31`, status: 'active'}, {id: 'y0', label: 'Նախորդ տարի', starts_on: '2020-09-01', ends_on: '2021-05-31', status: 'archived'}],
+    teachers: [teacher('t1', 'Ուսուցիչ Ա', [klass('c1', '7Ա'), klass('c2', '7Բ'), klass('c9', '6Ա', false)]), teacher('t2', 'Ուսուցիչ Բ'),
+      teacher('t3', 'Ուսուցիչ Գ', [], 'archived'), teacher('t4', 'Ուսուցիչ Դ', [], 'ended')],
+    subjects: [{id: 'sub-a', nameHy: 'Առարկա Ա'}, {id: 'sub-b', nameHy: 'Առարկա Բ'}],
+    invitations: [{invitation_id: 'i1', kind: 'teacher', recipient_email: 'waiting@example.test', school_id: 's1', subject_name: 'Առարկա Ա', expires_at: `${year}-12-30T10:00:00Z`, expired: false},
+      {invitation_id: 'i2', kind: 'teacher', recipient_email: 'expired@example.test', school_id: 's1', subject_name: 'Առարկա Ա', expires_at: `${year}-01-02T10:00:00Z`, expired: true}],
+    fail: [], refuse: {},
+  };
+}
+
+async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) {
+  const context = await browser.newContext({viewport: {width, height: 900}, reducedMotion: 'reduce', serviceWorkers: 'block'});
+  t.after(() => context.close());
+  const page = await context.newPage(), errors = [];
+  page.setDefaultTimeout(8000);
+  page.on('pageerror', error => errors.push(error.message));
+  await context.addInitScript(({state, scale}) => {
+    window.__w = state;
+    window.__calls = [];
+    window.__auth = [];
+    const w = window.__w, encode = value => btoa(JSON.stringify(value)).replaceAll('=', '');
+    const session = {user: {id: 'actor'}, access_token: `e30.${encode({sub: 'actor', session_id: 'fixture', aal: 'aal2', exp: Math.floor(Date.now() / 1000) + 3600})}.x`};
+    const refused = (status, error) => ({data: null, error: {context: new Response(JSON.stringify({error}), {status})}});
+    const group = (mode, unit, day, extra) => ({mode, sessions: 8, answered: 100, correct: 58, accuracy: 58, masteryPassed: 5, lastActivityAt: `2026-12-${day}T10:00:00Z`,
+      context: {classId: 'c1', subjectProgramId: 'p1', unitCode: unit}, contract: {mode, releaseId: 'r1', unitId: null, blueprintId: `b-${mode}-${unit}`, ...extra}});
+    const analytics = body => {
+      const classes = w.teachers.flatMap(row => row.classes), none = !classes.length;
+      return {scope: {...body, academicYearId: body.academicYearId || (w.years[0]?.id ?? null)},
+        options: {academicYears: w.years, programmes: none ? [] : [{id: 'p1', label: 'Առարկա Ա · 7-րդ դասարան'}], classes,
+          releases: none ? [] : [{id: 'r1', label: 'Թողարկում 1', subjectProgramId: 'p1'}],
+          units: none ? [] : [{id: 'u1', unitCode: 'U1', curriculumReleaseId: 'r1', label: 'Գլուխ I'}, {id: 'u2', unitCode: 'U2', curriculumReleaseId: 'r1', label: 'Գլուխ II'}]},
+        analytics: {enrollment: {students: none ? 0 : body.classId ? 20 : 84, contexts: none ? 0 : 102}, participation: {students: none ? 0 : body.classId ? 7 : 61},
+          diagnostic: {completedContexts: none ? 0 : 66, eligibleContexts: none ? 0 : 102}, mastery: {passedContexts: none ? 0 : 11, attemptedContexts: none ? 0 : 18},
+          chapterReview: {completedSessions: none ? 0 : 5}, evidence: {exactSessions: none ? 0 : 20},
+          evidenceGroups: none ? [] : [group('diagnostic', 'U1', '01'), group('diagnostic', 'U2', '10'), group('practice', 'U2', '11'), group('mastery_check', 'U2', '12')]}};
+    };
+    const respond = (name, body) => {
+      if (name === 'get-school-performance-analytics') return {data: analytics(body)};
+      if (name === 'get-school-teachers') return {data: {teachers: w.teachers}};
+      if (name === 'get-school-admin-overview') return {data: {schools: w.schools.map(school => ({id: school.id, name: school.name,
+        teachers: w.teachers.filter(row => row.membership_status === 'active').map(row => ({membershipId: row.membership_id, displayName: row.display_name, email: row.email,
+          subjects: row.subjects.map(subject => ({id: w.subjects.find(item => item.nameHy === subject.nameHy)?.id, name: subject.nameHy})),
+          // This read only knows the class's own flag, not that its year was archived.
+          classes: row.classes.map(item => ({id: item.id, name: item.name, isActive: true, academicYear: item.academicYear, gradeLabel: '7-րդ դասարան',
+            subject: {name: item.subjectName}, students: [{displayName: 'Աշակերտ Ա', email: 'student@example.test'}]}))}))}))}};
+      if (name === 'get-school-subject-options') return {data: {subjects: w.subjects}};
+      if (name === 'manage-school-academic-year') {
+        if (body.action === 'list') return {data: {years: w.years}};
+        if (body.action === 'create') { w.years = [{id: 'new', label: body.label, starts_on: body.startsOn, ends_on: body.endsOn, status: 'active'}]; return {data: {yearId: 'new'}}; }
+        return {data: {updated: true}};
+      }
+      if (name === 'manage-staff-invitation') {
+        if (body.action === 'list') return {data: {invitations: w.invitations}};
+        if (body.action === 'revoke') { w.invitations = w.invitations.filter(row => row.invitation_id !== body.invitationId); return {data: {revoked: true}}; }
+        return {data: {resendRequested: true}};
+      }
+      if (name === 'manage-teacher-subject') { w.teachers.find(row => row.membership_id === body.membershipId).subjects.push({nameHy: w.subjects.find(row => row.id === body.subjectId).nameHy}); return {data: {authorizationId: 'a1'}}; }
+      if (name === 'manage-school-teacher') {
+        const row = w.teachers.find(item => item.membership_id === body.membershipId);
+        if (body.action === 'preview_offboard') return {data: {offboarding: {revision: 'rev', activeAssignments: 2, activeSubjectGrants: 1, unusedInvitations: 0, unusedJoinCodes: 0}}};
+        if (body.action === 'offboard') { Object.assign(row, {membership_status: 'ended', classes: [], subjects: []}); return {data: {offboarding: {ended: true}}}; }
+        row.membership_status = body.action === 'archive' ? 'archived' : 'active';
+        return {data: {updated: true}};
+      }
+      if (name === 'provision-staff-account') return {data: {emailRequested: true}};
+      throw Error('Unexpected isolated endpoint ' + name);
+    };
+    window.__haieduSupabaseClient = {
+      auth: {getSession: async () => ({data: {session}}), getUser: async () => ({data: {user: {id: 'actor'}}}), mfa: {getAuthenticatorAssuranceLevel: async () => ({data: {currentLevel: 'aal2'}})},
+        onAuthStateChange: listener => { window.__auth.push(listener); return {data: {subscription: {unsubscribe() {}}}}; }},
+      from: () => ({select() { return this; }, eq() { return this; }, order: async () => ({data: w.schools}), maybeSingle: async () => ({data: {role: w.role, account_status: 'active'}})}),
+      functions: {invoke: async (name, {body}) => {
+        window.__calls.push({name, body});
+        if (w.hold === `${name}:${body.action ?? ''}`) await new Promise(resolve => { window.__release = resolve; });
+        if (w.fail.includes(name)) return refused(500, 'unavailable');
+        const refusal = w.refuse[`${name}:${body.action ?? ''}`];
+        return refusal ? refused(refusal[0], refusal[1]) : respond(name, body);
+      }},
+    };
+    document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = `${scale}%`; });
+  }, {state, scale});
+  await context.route('**/*', async route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) return route.abort();
+    if (url.pathname === '/supabase-browser.bundle.mjs') return route.fulfill({contentType: 'text/javascript',
+      body: "export const createClient=()=>window.__haieduSupabaseClient;export {sessionOwner as accountSessionIdentity} from './auth-session-publication.mjs';export const createReadOnlyClient=()=>({from:table=>window.__haieduSupabaseClient.from(table)});"});
+    try {
+      return await route.fulfill({body: await readFile(new URL('../../web' + url.pathname, import.meta.url)),
+        contentType: url.pathname.endsWith('.html') ? 'text/html' : /\.m?js$/.test(url.pathname) ? 'text/javascript' : url.pathname.endsWith('.css') ? 'text/css' : url.pathname.endsWith('.svg') ? 'image/svg+xml' : 'application/octet-stream'});
+    } catch { return route.fulfill({status: 404, body: ''}); }
+  });
+  await page.goto(`${origin}/${path}`);
+  return {page, errors, calls: (name, action) => page.evaluate(({name, action}) => window.__calls.filter(call => call.name === name && (!action || call.body.action === action)).map(call => call.body), {name, action})};
+}
+const menu = (page, name) => page.locator('.hm-role-nav').getByRole('link', {name, exact: true});
+const fits = async (page, label) => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${label}: no sideways scrolling`);
+
+test('Home shows what needs attention and four numbers that lead to their pages', async t => {
+  const {page, errors} = await open(t, 'school-admin.html');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText(['Դպրոց Մեկ']);
+  const todo = page.getByTestId('school-home-todo');
+  await expect(todo.getByRole('listitem')).toHaveCount(2);
+  await expect(todo).toContainText('expired@example.test');
+  await expect(todo.getByRole('link', {name: 'Բացել ուսուցչի էջը'})).toHaveAttribute('href', './school-teacher.html?school=s1&membership=t2');
+  const today = page.getByTestId('school-home-today');
+  await expect(today.getByRole('link', {name: /^2\s*Ուսուցիչներ\s*1 սպասվող հրավեր$/})).toBeVisible();
+  await expect(today.getByRole('link', {name: /^2\s*Դասարաններ$/})).toBeVisible();
+  await expect(today.getByRole('link', {name: /^61 \/ 84/})).toHaveAttribute('href', '#resultsPanel');
+  await expect(page.getByTestId('school-home-problem')).toBeHidden();
+  await expect(page.getByTestId('school-home-steps')).toBeHidden();
+  assert.deepEqual(errors, []);
+});
+
+test('a part that fails to load is named, is never shown as zero or ready, and can be tried again', async t => {
+  const state = world();
+  state.fail = ['manage-staff-invitation', 'manage-school-academic-year'];
+  const {page, errors} = await open(t, 'school-admin.html', state);
+  const problem = page.getByTestId('school-home-problem');
+  await expect(problem).toContainText('հրավերները, ուսումնական տարիները');
+  await expect(page.locator('#overviewYear')).toHaveText('—');
+  await expect(page.locator('#overviewYearNote')).toHaveText('չբեռնվեց');
+  await expect(page.locator('#overviewTeachersNote')).toHaveText('հրավերները չբեռնվեցին');
+  await expect(page.locator('#overviewParticipation')).toHaveText('61 / 84');
+  await expect(page.getByTestId('school-home-todo')).toBeHidden();
+  await page.evaluate(() => { window.__w.fail = []; });
+  await problem.getByRole('button', {name: 'Կրկին փորձել'}).click();
+  await expect(problem).toBeHidden();
+  await expect(page.locator('#overviewYear')).toHaveText('Այս տարի');
+  await expect(page.getByTestId('school-home-todo')).toBeVisible();
+  assert.deepEqual(errors, []);
+});
+
+test('a new school sees three steps; opening the year explains an overlap and then moves to the next step', async t => {
+  const state = Object.assign(world(), {years: [], teachers: [], invitations: []});
+  state.refuse['manage-school-academic-year:create'] = [409, 'school_year_overlap'];
+  const {page, errors} = await open(t, 'school-admin.html', state);
+  const steps = page.getByTestId('school-home-steps');
+  await expect(steps.locator('[aria-current="step"]')).toContainText('Բացեք ուսումնական տարին');
+  await expect(page.getByTestId('school-home-today')).toBeHidden();
+  await steps.getByRole('link', {name: 'Բացել ուսումնական տարին'}).click();
+  await expect(page.getByTestId('school-year-new')).toHaveAttribute('open', '');
+  await page.locator('#yearLabel').fill('Նոր տարի');
+  const year = new Date().getUTCFullYear();
+  await page.locator('#yearStart').fill(`${year}-01-01`);
+  await page.locator('#yearEnd').fill(`${year}-12-31`);
+  await page.getByRole('button', {name: 'Բացել տարին'}).click();
+  await expect(page.locator('#yearFormMessage')).toHaveClass(/is-error/);
+  await expect(page.locator('#yearFormMessage')).toContainText('արդեն ակտիվ տարի կա');
+  await expect(page.locator('#yearLabel')).toHaveValue('Նոր տարի');
+  await page.evaluate(() => { window.__w.refuse = {}; });
+  await page.getByRole('button', {name: 'Բացել տարին'}).click();
+  await expect(page.locator('#yearList')).toContainText(`01.01.${year} – 31.12.${year}`);
+  // Return without loading the page again, as Back does.
+  await page.evaluate(() => { location.hash = ''; });
+  await expect(steps.locator('[aria-current="step"]')).toContainText('Հրավիրեք ուսուցիչներին');
+  await steps.getByRole('link', {name: 'Հրավիրել ուսուցչի'}).click();
+  await expect(page.locator('#teacherEmail')).toBeFocused();
+  await expect(menu(page, 'Ուսուցիչներ')).toHaveAttribute('aria-current', 'page');
+  assert.deepEqual(errors, []);
+});
+
+test('an invitation goes to the chosen school, and the form keeps nothing after it was sent', async t => {
+  const state = world();
+  state.schools.push({id: 's2', name: 'Դպրոց Երկու', school_code: 'CODE-2'});
+  const {page, errors, calls} = await open(t, 'school-admin.html#teacherPanel', state);
+  await expect(page.locator('#teacherEmail')).toBeFocused();
+  await page.locator('#overviewSchool').selectOption('s2');
+  await expect(page.locator('#teacherSubject option')).toHaveCount(2);
+  await expect(page.locator('#pendingPanel')).toBeHidden();
+  for (const email of ['one@example.test', 'two@example.test']) {
+    await page.locator('#teacherEmail').fill(email);
+    await page.locator('#teacherSubject').selectOption('sub-b');
+    await page.getByRole('button', {name: 'Ուղարկել հրավերը'}).click();
+    await expect(page.locator('#teachersMessage')).toHaveClass(/is-success/);
+    await expect(page.locator('#teacherForm')).toBeHidden();
+    await page.getByTestId('school-invite-open').click();
+    await expect(page.locator('#teacherEmail')).toHaveValue('');
+  }
+  assert.deepEqual((await calls('provision-staff-account')).map(body => [body.email, body.schoolId, body.subjectId]), [['one@example.test', 's2', 'sub-b'], ['two@example.test', 's2', 'sub-b']]);
+  assert.deepEqual(errors, []);
+});
+
+test('the school cannot be changed while a change is being saved, so its result stays with its school', async t => {
+  const state = world();
+  state.schools.push({id: 's2', name: 'Դպրոց Երկու', school_code: 'CODE-2'});
+  const {page, errors, calls} = await open(t, 'school-admin.html#yearPanel', state);
+  const school = page.locator('#overviewSchool'), release = () => page.evaluate(() => { window.__w.hold = ''; window.__release(); });
+  const hold = name => page.evaluate(value => { window.__w.hold = value; }, name);
+  await expect(page.locator('#yearList')).toContainText('Այս տարի');
+  await page.getByTestId('school-year-new').locator('summary').click();
+  await page.locator('#yearLabel').fill('Նոր տարի');
+  await page.locator('#yearStart').fill('2030-09-01');
+  await page.locator('#yearEnd').fill('2031-05-31');
+  await hold('manage-school-academic-year:create');
+  await page.getByRole('button', {name: 'Բացել տարին'}).click();
+  await expect(school).toBeDisabled();
+  await release();
+  await expect(page.locator('#yearMessage')).toHaveClass(/is-success/);
+  await expect(school).toBeEnabled();
+  await expect(school).toHaveValue('s1');
+
+  await hold('manage-school-academic-year:archive');
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', {name: 'Արխիվացնել տարին'}).click();
+  await expect(school).toBeDisabled();
+  await release();
+  await expect(school).toBeEnabled();
+
+  await menu(page, 'Ուսուցիչներ').click();
+  const waiting = page.getByTestId('school-invite-row').filter({hasText: 'waiting@example.test'});
+  await hold('manage-staff-invitation:resend');
+  await waiting.getByRole('button', {name: 'Վերաուղարկել'}).click();
+  await expect(school).toBeDisabled();
+  await release();
+  await expect(school).toBeEnabled();
+  await hold('manage-staff-invitation:revoke');
+  page.once('dialog', dialog => dialog.accept());
+  await waiting.getByRole('button', {name: 'Չեղարկել'}).click();
+  await expect(school).toBeDisabled();
+  await release();
+  await expect(school).toBeEnabled();
+
+  await page.getByTestId('school-invite-open').click();
+  await page.locator('#teacherEmail').fill('new@example.test');
+  await hold('provision-staff-account:');
+  // A refused change must also be reported to the school it was made for.
+  await page.evaluate(() => { window.__w.fail = ['provision-staff-account']; });
+  await page.getByRole('button', {name: 'Ուղարկել հրավերը'}).click();
+  await expect(school).toBeDisabled();
+  await release();
+  await expect(page.locator('#teacherMessage')).toHaveClass(/is-error/);
+  await expect(school).toBeEnabled();
+  await school.selectOption('s2');
+  for (const id of ['teacherMessage', 'teachersMessage', 'yearMessage', 'yearFormMessage']) await expect(page.locator(`#${id}`)).toBeEmpty();
+  assert.deepEqual((await calls('provision-staff-account')).map(body => body.schoolId), ['s1']);
+  assert.deepEqual(errors, []);
+});
+
+test('a change that finishes after sign-out brings nothing back', async t => {
+  const {page, errors, calls} = await open(t, 'school-admin.html#yearPanel');
+  await page.evaluate(() => { window.__w.hold = 'manage-school-academic-year:archive'; });
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', {name: 'Արխիվացնել տարին'}).click();
+  await expect.poll(() => page.evaluate(() => Boolean(window.__release))).toBe(true);
+  await page.evaluate(() => { for (const listener of window.__auth) listener('SIGNED_OUT', null); });
+  const before = await page.evaluate(() => window.__calls.length);
+  await page.evaluate(async () => { window.__release(); await new Promise(resolve => setTimeout(resolve, 200)); });
+  assert.equal(await page.evaluate(() => window.__calls.length), before, 'nothing is read again');
+  await expect(page.locator('#yearMessage')).toBeEmpty();
+  await expect(page.locator('#yearList')).toBeEmpty();
+  assert.equal((await calls('manage-school-academic-year', 'archive')).length, 1);
+  assert.deepEqual(errors, []);
+});
+
+test('Teachers: waiting and expired invitations, search across the archive, and one page per teacher', async t => {
+  const {page, errors, calls} = await open(t, 'school-admin.html#pendingPanel');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText(['Ուսուցիչներ']);
+  const rows = page.getByTestId('school-invite-row'), expired = rows.filter({hasText: 'expired@example.test'});
+  await expect(rows).toHaveCount(2);
+  // The same waiting count as Home; the expired one is counted apart.
+  await expect(page.getByRole('heading', {name: 'Հրավերներ · 1 սպասվող · 1 ժամկետանց', exact: true})).toBeVisible();
+  await expect(rows.filter({hasText: 'waiting@example.test'}).getByRole('button', {name: 'Վերաուղարկել'})).toBeVisible();
+  // The service refuses a second invitation to an expired address, so none is offered.
+  await expect(expired.getByRole('button')).toHaveText(['Հեռացնել ցանկից']);
+  page.once('dialog', dialog => dialog.accept());
+  await expired.getByRole('button').click();
+  await expect(rows).toHaveCount(1);
+  await expect(page.getByRole('heading', {name: 'Հրավերներ · 1 սպասվող', exact: true})).toBeVisible();
+  assert.deepEqual((await calls('manage-staff-invitation', 'revoke')).map(body => body.invitationId), ['i2']);
+  await expect(page.locator('#teacherRoster').getByTestId('school-teacher-row')).toHaveCount(2);
+  await page.getByRole('searchbox').fill('ուսուցիչ գ');
+  await expect(page.getByTestId('school-teacher-row').filter({visible: true})).toHaveCount(1);
+  await expect(page.getByTestId('school-teacher-row').filter({visible: true})).toContainText('Ուսուցիչ Գ');
+  await page.getByRole('searchbox').fill('չկա այդպիսի');
+  await expect(page.locator('#rosterMessage')).toHaveText('Համապատասխան ուսուցիչ չի գտնվել։');
+  await page.getByRole('searchbox').fill('');
+  await page.getByTestId('school-teacher-row').first().click();
+  await expect(page.getByRole('heading', {level: 1})).toHaveText(['Ուսուցիչ Ա']);
+  assert.deepEqual(errors, []);
+});
+
+test('the teacher page adds a subject after confirmation, and separates classes of an archived year', async t => {
+  const {page, errors, calls} = await open(t, 'school-teacher.html?school=s1&membership=t1');
+  await expect(page.getByRole('heading', {name: 'Դասարաններ · 2'})).toBeVisible();
+  await expect(page.locator('#teacherClasses .class-history')).toContainText('6Ա');
+  await page.locator('#teacherClasses summary').first().click();
+  await expect(page.getByText('Աշակերտ Ա', {exact: true}).first()).toBeVisible();
+  const form = page.getByTestId('teacher-subject-form');
+  await expect(form.getByRole('option')).toHaveText(['Առարկա Բ']);
+  page.once('dialog', dialog => dialog.dismiss());
+  await form.getByRole('button').click();
+  assert.equal((await calls('manage-teacher-subject')).length, 0);
+  page.once('dialog', dialog => dialog.accept());
+  await form.getByRole('button').click();
+  await expect(page.locator('#detailMessage')).toHaveClass(/is-success/);
+  await expect(page.locator('#teacherSubjects')).toContainText('Առարկա Բ');
+  await expect(form).toBeHidden();
+  assert.deepEqual(await calls('manage-teacher-subject'), [{action: 'grant', membershipId: 't1', subjectId: 'sub-b'}]);
+  assert.deepEqual(errors, []);
+});
+
+test('archive, restore and ending the work happen only on the teacher page and need confirmation', async t => {
+  const {page, errors, calls} = await open(t, 'school-teacher.html?school=s1&membership=t1');
+  const access = page.getByTestId('teacher-access'), status = page.getByTestId('teacher-status');
+  await access.locator('summary').click();
+  page.once('dialog', dialog => dialog.accept());
+  await access.getByRole('button', {name: 'Արխիվացնել', exact: true}).click();
+  await expect(status).toHaveText('Արխիվացված այս դպրոցում');
+  await expect(page.getByTestId('teacher-subject-form')).toBeHidden();
+  await access.getByRole('button', {name: 'Վերականգնել', exact: true}).click();
+  await expect(status).toHaveText('Ակտիվ այս դպրոցում');
+  page.once('dialog', dialog => dialog.dismiss());
+  await access.getByRole('button', {name: 'Դադարեցնել աշխատանքը'}).click();
+  await expect(access.getByRole('button', {name: 'Դադարեցնել աշխատանքը'})).toBeEnabled();
+  assert.equal((await calls('manage-school-teacher', 'offboard')).length, 0);
+  page.once('dialog', dialog => dialog.accept());
+  await access.getByRole('button', {name: 'Դադարեցնել աշխատանքը'}).click();
+  await expect(status).toHaveText('Անդամակցությունն ավարտված է');
+  await expect(access).toBeHidden();
+  await expect(page.locator('#detailMessage')).toHaveClass(/is-success/);
+  assert.deepEqual(errors, []);
+});
+
+test('a failed teacher page offers another try, while an unknown teacher does not', async t => {
+  const state = world();
+  state.fail = ['get-school-teachers'];
+  const {page, errors} = await open(t, 'school-teacher.html?school=s1&membership=t1', state);
+  const retry = page.getByRole('button', {name: 'Կրկին փորձել'});
+  await expect(retry).toBeVisible();
+  await page.evaluate(() => { window.__w.fail = []; });
+  await retry.click();
+  await expect(page.getByRole('heading', {level: 1})).toHaveText(['Ուսուցիչ Ա']);
+  const other = await open(t, 'school-teacher.html?school=s1&membership=unknown');
+  await expect(other.page.locator('#deniedMessage')).not.toBeEmpty();
+  await expect(other.page.getByRole('button', {name: 'Կրկին փորձել'})).toBeHidden();
+  assert.deepEqual([...errors, ...other.errors], []);
+});
+
+test('Results lead with the latest chapter, and filtering them does not change Home', async t => {
+  const {page, errors, calls} = await open(t, 'school-admin.html#resultsPanel');
+  const row = page.getByTestId('school-result-row');
+  await expect(row).toHaveCount(1);
+  await expect(row.getByRole('rowheader')).toContainText('Գլուխ II');
+  await expect(row).toContainText('5 / 8 անցած');
+  await expect(row.getByRole('link', {name: 'Ուսուցիչ Ա', exact: true})).toHaveAttribute('href', './school-teacher.html?school=s1&membership=t1');
+  await expect(page.locator('#analyticsMetrics')).toContainText('Աշակերտը հաշվվում է ամեն դասարանում առանձին');
+  const results = page.getByTestId('school-results');
+  await results.locator('summary').click();
+  await expect(results.locator('details')).toContainText('Գլուխ I');
+  await expect(page.locator('#analyticsMastery')).toHaveText('11 / 18');
+  await page.getByText('Ընտրել տարի, առարկա կամ դասարան').click();
+  await page.locator('#analyticsClassFilter').selectOption('c1');
+  await expect(page.locator('#analyticsParticipation')).toHaveText('7 / 20');
+  await expect(page.locator('#analyticsScope')).toContainText('7Ա');
+  await expect(row.getByRole('link')).toHaveCount(1);
+  assert.equal((await calls('get-school-admin-overview')).length, 1, 'teachers of classes are read once');
+  // Return without loading the page again, as Back does.
+  await page.evaluate(() => { location.hash = ''; });
+  await expect(page.locator('#overviewParticipation')).toHaveText('61 / 84');
+  assert.deepEqual(errors, []);
+});
+
+for (const [width, scale] of [[390, 100], [360, 200], [1280, 100]]) test(`the four-item menu and every school page fit at ${width}px with ${scale}% text`, async t => {
+  const {page, errors} = await open(t, 'school-admin.html', world(), {width, scale});
+  await expect(page.getByTestId('school-home-todo')).toBeVisible();
+  for (const name of ['Գլխավոր', 'Ուսուցիչներ', 'Արդյունքներ', 'Ուսումնական տարի']) {
+    // Going to Home loads the page again, as its address has no section.
+    await menu(page, name).click();
+    await expect(menu(page, name)).toHaveAttribute('aria-current', 'page');
+    await expect(page).toHaveTitle(`${name} — HaiEdu`);
+    await expect(page.getByRole('heading', {level: 1})).toHaveCount(1);
+    for (const item of await page.locator('.hm-role-nav a').all()) {
+      const box = await item.boundingBox();
+      assert.ok(box.height >= 44 && box.x >= 0 && box.x + box.width <= width + 1, `${name}: whole menu item visible ${JSON.stringify(box)}`);
+      if (width < 1100) assert.ok(box.y >= 0, `${name}: the menu stays in view after choosing a page`);
+    }
+    await fits(page, name);
+  }
+  const account = page.getByTestId('school-nav-account');
+  await expect(account).toBeVisible();
+  await expect(account).toHaveAttribute('href', './privacy.html');
+  await expect(page.locator('.hm-sidebar-signout')).toBeVisible({visible: width > 1100});
+  await page.goto(`${origin}/school-teacher.html?school=s1&membership=t1`);
+  await expect(page.getByTestId('teacher-access')).toBeVisible();
+  await fits(page, 'teacher page');
+  assert.deepEqual(errors, []);
+});
+
+test('results stay complete when the teachers of the classes cannot be read, and Home never asks for them', async t => {
+  const state = world();
+  state.fail = ['get-school-admin-overview'];
+  const {page, errors, calls} = await open(t, 'school-admin.html', state);
+  await expect(page.locator('#overviewParticipation')).toHaveText('61 / 84');
+  assert.equal((await calls('get-school-admin-overview')).length, 0);
+  await menu(page, 'Արդյունքներ').click();
+  const row = page.getByTestId('school-result-row');
+  await expect(row).toContainText('5 / 8 անցած');
+  await expect.poll(async () => (await calls('get-school-admin-overview')).length).toBe(1);
+  await expect(row.getByRole('link')).toHaveCount(0);
+  await expect(page.locator('#analyticsMessage')).toBeEmpty();
+  await page.evaluate(() => { window.__w.fail = []; location.hash = '#teachersPanel'; });
+  await menu(page, 'Արդյունքներ').click();
+  await expect(row.getByRole('link', {name: 'Ուսուցիչ Ա', exact: true})).toBeVisible();
+  assert.deepEqual(errors, []);
+});
+
+test('on a phone each result keeps to one line and a long subject name is not cut', async t => {
+  const {page, errors} = await open(t, 'school-admin.html#resultsPanel', world(), {width: 390});
+  const cells = page.getByTestId('school-result-row').getByRole('cell');
+  await expect(cells).toHaveCount(3);
+  for (const cell of await cells.all()) assert.ok((await cell.boundingBox()).height < 32, 'one line');
+  await page.goto(`${origin}/school-teacher.html?school=s1&membership=t1`);
+  const form = page.getByTestId('teacher-subject-form'), select = await form.getByRole('combobox').boundingBox(), button = await form.getByRole('button').boundingBox();
+  assert.ok(select.width > 300 && button.y >= select.y + select.height, 'the list has the full width, with the button below');
+  assert.deepEqual(errors, []);
+});
+
+test('the platform administrator keeps the invitation list without the school pages', async t => {
+  const {page, errors} = await open(t, 'school-admin.html', Object.assign(world(), {role: 'admin'}));
+  await expect(page.locator('#masterPanel')).toBeVisible();
+  await expect(page.getByTestId('school-invite-row')).toHaveCount(2);
+  await expect(page.locator('#refreshInvitesBtn')).toBeVisible();
+  for (const id of ['overviewPanel', 'teachersPanel', 'resultsPanel', 'yearPanel']) await expect(page.locator(`#${id}`)).toBeHidden();
+  assert.deepEqual(errors, []);
+});
+
+for (const path of ['school-admin.html#teachersPanel', 'school-teacher.html?school=s1&membership=t1']) test(`signing out clears school data from ${path.split(/[?#]/)[0]}`, async t => {
+  const {page, errors} = await open(t, path);
+  await expect(page.locator('main')).toContainText('Ուսուցիչ Ա');
+  await page.evaluate(() => { for (const listener of window.__auth) listener('SIGNED_OUT', null); });
+  const text = await page.locator('main').evaluate(element => element.textContent);
+  for (const secret of ['Ուսուցիչ Ա', 'Դպրոց Մեկ', '7Ա', '@example.test']) assert.ok(!text.includes(secret), `${secret} is gone`);
+  assert.deepEqual(errors, []);
+});

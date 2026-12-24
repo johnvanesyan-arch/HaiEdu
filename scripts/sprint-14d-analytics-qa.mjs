@@ -125,7 +125,11 @@ async function runAcceptance({ fixture, credentials, supabaseUrl, publishableKey
         let payload = null;
         try { payload = await response.json(); } catch { /* malformed response fails acceptance */ }
         await page.locator('#overviewPanel').waitFor({ state: 'visible' });
-        await page.locator('#refreshAnalyticsBtn').waitFor({ state: 'visible' });
+        // Results are their own page; its filters are folded until they are needed.
+        await page.getByRole('navigation').getByRole('link', { name: 'Արդյունքներ', exact: true }).click();
+        await page.getByRole('heading', { name: 'Արդյունքներ', exact: true, level: 1 }).waitFor({ state: 'visible' });
+        const analyticsLoaded = await page.getByTestId('school-results-details').waitFor({ state: 'visible' }).then(() => true, () => false);
+        await page.getByText('Ընտրել տարի, առարկա կամ դասարան', { exact: true }).click();
 
         const schoolValue = await page.locator('#overviewSchool').inputValue();
         const oldPlaceholderCount = await page.getByText('Իրական վերլուծությունը դեռ ակտիվացված չէ։', { exact: true }).count();
@@ -133,7 +137,7 @@ async function runAcceptance({ fixture, credentials, supabaseUrl, publishableKey
           && payload?.scope?.schoolId === fixture[side].schoolId
           && !containsLearnerIdentity(payload)
           && schoolValue === fixture[side].schoolId
-          && await page.locator('#analyticsTitle').isVisible()
+          && analyticsLoaded
           && await page.locator('#analyticsYearFilter').isVisible()
           && await page.locator('#analyticsProgrammeFilter').isVisible()
           && await page.locator('#analyticsClassFilter').isVisible()

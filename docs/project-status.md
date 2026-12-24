@@ -6,6 +6,15 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- school-admin-pages-20261224 -->
+**24 December 2026 UTC — [School admin pages built, not released](school-admin-pages-20261224.md).** Items 1–7 of the audit: a short Home that never shows a failed load as zero, one Teachers page, a teacher page that adds subjects, a separate Results page, a simpler School year and a four-item menu. No server or database change. “Invite again” for an expired invitation is not built, because the live database refuses it; it needs John's decision. Item 8 and removing a subject are not approved. Affected production QA: `sprint-14-actions-qa` and `sprint-14d-analytics-qa`, scripts updated. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+<!-- student-round-four-20261224 -->
+**24 December 2026 UTC — [Student round four is live](student-round-four-20261224.md#release).** [PR 601](https://github.com/johnvanesyan-arch/HaiEdu/pull/601) merged as `118ff426`; both domains serve it. Ten design fixes on the student pages, and one date style on every page. No server or database change. Not yet checked with a signed-in student. Affected production QA: none need a script change. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+<!-- school-admin-audit-20261224 -->
+**24 December 2026 UTC — [School admin audit complete](school-admin-audit-20261224.md).** Covers every school admin section and the teacher detail page with made-up data at phone and desktop widths. Eight changes were proposed; John later approved items 1–7. Main findings: Home can say the school is ready when its data failed to load, no page can give an existing teacher another subject, and Home is about seven phone screens long. Nothing was built. Affected production QA: none. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- writing-task-notes-20261224 -->
 **24 December 2026 UTC — [New help notes for four English 7 writing tasks are drafts on production](writing-task-notes-draft-20261224.md#production-evidence).** John approved the wording and the installation. Only the note changes. Students still see the old notes until John approves each draft on the content materials page with two-step verification. Unit 6 has no help note; that is an open teaching decision. Affected production QA: none.
 

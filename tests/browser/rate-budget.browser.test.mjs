@@ -56,9 +56,9 @@ for(const width of [390,1280])test(`teacher draft stays editable after a definit
 });
 
 for(const width of [390,1280])test(`school invitation retains its email after refusal at ${width}/200%`,async t=>{
-  const {page,errors}=await staffFixture(browser,t,'school-admin',{width,large:true});await page.locator('#teacherSchool option').first().waitFor({state:'attached'});
+  const {page,errors}=await staffFixture(browser,t,'school-admin',{width,large:true});await page.locator('#overviewSchool option').first().waitFor({state:'attached'});
   await page.evaluate(()=>document.querySelector('#teacherSubject').innerHTML='<option value="fixture-programme">Փորձնական առարկա</option>');
-  await refuse(page,'provision-staff-account');await page.locator('.hm-role-nav a[href="#teacherPanel"]').click();await page.locator('#teacherEmail').fill('synthetic@example.invalid');
+  await refuse(page,'provision-staff-account');await page.getByRole('navigation').getByRole('link',{name:'Ուսուցիչներ',exact:true}).click();await page.getByTestId('school-invite-open').click();await page.locator('#teacherEmail').fill('synthetic@example.invalid');
   await page.locator('#teacherForm button[type=submit]').click();await expect(page.locator('#teacherMessage')).toHaveText(expected);await expect(page.locator('#teacherEmail')).toHaveValue('synthetic@example.invalid');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);assert.equal(await page.evaluate(()=>window.__rateCalls.length),1);await screenshot(page,'school-'+width);assert.deepEqual(errors,[]);
 });

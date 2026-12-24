@@ -53,6 +53,13 @@ async function screenshot(page,name){if(process.env.STUDENT_LAYOUT_SCREENSHOTS_D
 for(const file of ['school-admin','admin'])for(const width of [390,1280])test(`${file} preserves separate practice versions and baseline at ${width}px/200%`,async t=>{
  const {page:p,errors}=await fixture(t,file,{width,large:true,evidence:true});
  if(file==='admin')await p.locator('[data-open-school]').click();
+ else{
+  await p.locator('.hm-role-nav a[href="#resultsPanel"]').click();
+  // The table keeps versions apart too: the newest leads and the older one has its own line.
+  await expect(p.getByTestId('school-result-row')).toHaveCount(1);await expect(p.getByTestId('school-result-row')).toContainText('80%');
+  await expect(p.getByTestId('school-results')).toContainText('Մյուս գլուխներն ու տարբերակները · 1');
+  await p.getByTestId('school-results-details').locator(':scope>summary').click();
+ }
  const root=file==='admin'?p.locator('#schoolDetail [data-evidence]'):p.locator('#analyticsEvidenceGroups');
  const practice=root.locator('[data-evidence-purpose=practice]'),baseline=root.locator('[data-evidence-purpose=diagnostic]');
  await expect(practice).toBeVisible();await expect(baseline).toBeVisible();
@@ -73,25 +80,26 @@ for(const file of ['school-admin','admin'])for(const width of [390,1280])test(`$
 });
 for(const width of [390,1280])test(`School Admin uses scoped active classes and folded named history at ${width}px/200%`,async t=>{
  const {page:p,errors}=await fixture(t,'school-admin',{width,large:true});
+ await p.locator('.hm-role-nav a[href="#resultsPanel"]').click();await p.locator('#analyticsFilters>summary').click();
  await expect(p.locator('#analyticsClassFilter option')).toHaveCount(3);
  await p.locator('#analyticsProgrammeFilter').selectOption('a');await expect(p.locator('#analyticsClassFilter option')).toHaveCount(2);
  await p.locator('#analyticsArchivedClasses').check();await expect(p.locator('#analyticsClassFilter option')).toHaveCount(3);
  await p.locator('#analyticsClassFilter').selectOption('archived-a');await expect.poll(()=>p.locator('#analyticsClassFilter').inputValue()).toBe('archived-a');
  await p.locator('#analyticsArchivedClasses').uncheck();await expect(p.locator('#analyticsClassFilter option')).toHaveCount(2);assert.equal(await p.locator('#analyticsClassFilter').inputValue(),'');
  await screenshot(p,'school-analytics-classes-'+width);
- assert.deepEqual(await wordBreaks(p,'.analytics-filters label,.analytics-metric>span'),[]);
+ assert.deepEqual(await wordBreaks(p,'.analytics-filters label,.sa-stat>span'),[]);
  const layout=await p.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,outside:[...document.querySelectorAll('main *')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>innerWidth+1&&!e.closest('.hm-role-nav')).slice(0,8).map(e=>({tag:e.tagName,className:e.className,text:e.textContent.slice(0,100),right:e.getBoundingClientRect().right}))}));assert.ok(layout.scrollWidth<=layout.width+1,JSON.stringify(layout));
  await p.locator('.hm-role-nav a[href="#teachersPanel"]').click();
- const history=p.locator('.roster-classes details');await expect(history).toHaveCount(1);await expect(history).toHaveJSProperty('open',false);
- await expect(p.locator('.roster-classes>ul')).toContainText('Ընթացիկ դասարան Ա');await history.locator('summary').press('Enter');await expect(history).toHaveAttribute('open','');await expect(history.locator('li').filter({hasText:'Պահպանված դասարան Ա'})).toBeVisible();
+ // The list says how many classes; their names and history are on the teacher's own page.
+ await expect(p.getByTestId('school-teacher-row')).toHaveCount(1);await expect(p.getByTestId('school-teacher-row')).toContainText('2 դասարան');
  await screenshot(p,'school-class-history-'+width);
- const rosterLayout=await p.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,outside:[...document.querySelectorAll('.roster-card *')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>({tag:e.tagName,className:e.className,text:e.textContent.slice(0,100),right:e.getBoundingClientRect().right}))}));assert.ok(rosterLayout.scrollWidth<=rosterLayout.width+1,JSON.stringify(rosterLayout));
- await p.locator('.roster-teacher-link').click();await expect(p.locator('#teacherClasses details.class-history')).toHaveCount(1);
+ const rosterLayout=await p.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,outside:[...document.querySelectorAll('#teachersPanel *')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>({tag:e.tagName,className:e.className,text:e.textContent.slice(0,100),right:e.getBoundingClientRect().right}))}));assert.ok(rosterLayout.scrollWidth<=rosterLayout.width+1,JSON.stringify(rosterLayout));
+ await p.getByTestId('school-teacher-row').click();await expect(p.locator('#teacherClasses details.class-history')).toHaveCount(1);
  assert.equal(await p.locator('#teacherClasses details.class-history').getAttribute('open'),null);
- await expect(p.locator('#teacherClasses')).not.toContainText('Անվանում չունեցող');
+ await expect(p.locator('#teacherClasses')).toContainText('Ընթացիկ դասարան Ա');
  await p.locator('#teacherClasses details.class-history>summary').click();await expect(p.locator('#teacherClasses details.class-history')).toContainText('Պահպանված դասարան Ա');
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
- await screenshot(p,'school-teacher-history-'+width);assert.deepEqual(await wordBreaks(p,'.teacher-classes-heading h3,.teacher-class-title strong'),[]);assert.deepEqual(errors,[]);
+ await screenshot(p,'school-teacher-history-'+width);assert.deepEqual(await wordBreaks(p,'#teacherClassesTitle,.teacher-class-title strong'),[]);assert.deepEqual(errors,[]);
 });
 for(const width of [390,1280])test(`Master Admin filters exact programmes and retains history at ${width}px/200%`,async t=>{
  const {page:p,errors}=await fixture(t,'admin',{width,large:true});await p.locator('[data-open-school]').click();

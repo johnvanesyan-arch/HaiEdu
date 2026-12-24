@@ -7,12 +7,11 @@ import vm from 'node:vm';
 const source=fs.readFileSync('web/school-admin.js','utf8');
 function harness(){
   const pending=[],rows=[],messages=[];
-  const elements={rosterSchool:{value:'A'},teacherRoster:{replaceChildren:()=>{rows.length=0;}},refreshTeachersBtn:{disabled:false}};
+  const elements={overviewSchool:{value:'A'},teacherRoster:{replaceChildren:()=>{rows.length=0;}},teacherArchive:{replaceChildren(){}},rosterCount:{},refreshTeachersBtn:{disabled:false}};
   const state={teachers:new Map()};
   const context=vm.createContext(Object.assign({},interfaceCopyBindings,Object.assign({$:id=>elements[id],dashboardState:state,message:(_id,text)=>messages.push(text),
     setButtonBusy:(button,busy)=>{button.disabled=busy;},renderOverview:()=>{},
-    appendRosterGroup:(_list,_heading,teachers)=>rows.push(...teachers.map(t=>t.person_id)),
-    appendRosterHistory:(_list,teachers)=>rows.push(...teachers.map(t=>t.person_id)),
+    markLoad:()=>{},renderTeacherRoster:teachers=>rows.push(...teachers.map(t=>t.person_id)),
     supabase:{functions:{invoke:()=>new Promise(resolve=>pending.push(resolve))}},
   },rateFeedbackBindings)));
   vm.runInContext('let teacherRosterLoadVersion=0;\n'+source.slice(source.indexOf('async function loadTeacherRoster()'),source.indexOf('async function loadTeacherSubjects(')),context);
@@ -32,8 +31,8 @@ test('an older response cannot clear the latest request busy state',async()=>{
 });
 test('A to B to A switching cannot restore an old A response',async()=>{
   const h=harness(),first=h.context.loadTeacherRoster();
-  h.elements.rosterSchool.value='B';const second=h.context.loadTeacherRoster();
-  h.elements.rosterSchool.value='A';const third=h.context.loadTeacherRoster();
+  h.elements.overviewSchool.value='B';const second=h.context.loadTeacherRoster();
+  h.elements.overviewSchool.value='A';const third=h.context.loadTeacherRoster();
   h.resolve(2,'latest-A');await third;h.resolve(0,'old-A');await first;h.resolve(1,'old-B');await second;
   assert.deepEqual(h.rows,['latest-A']);
 });

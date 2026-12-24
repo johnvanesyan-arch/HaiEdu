@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <link rel="preload" href="./assets/fonts/noto-sans-armenian-ui-ded672ae8d54.woff2" as="font" type="font/woff2" crossorigin data-haiedu-forest-font="true" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-ui-copy="html.school-teacher.title">Ուսուցչի դասարանները — HaiEdu</title>
+  <title data-ui-copy="html.school-teacher.title">Ուսուցչի էջ — HaiEdu</title>
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./ux.css" />
   <link rel="stylesheet" href="./school-admin.css" />
@@ -14,7 +14,7 @@
 <body class="school-admin-page" data-role-workspace="schoolTeacher">
   <a class="skip-link" href="#mainContent" data-ui-copy="a11y.skipToContent">Անցնել հիմնական բովանդակությանը</a>
   <main class="shell school-admin-shell" id="mainContent" tabindex="-1">
-    <header class="topbar school-admin-header">
+    <header id="staffHeader" class="topbar school-admin-header">
       <div class="page-heading">
         <p class="eyebrow" data-ui-copy="html.school-teacher.p">HAIEDU · ՀԱՇԻՎՆԵՐ</p>
         <h1 data-ui-copy="html.school-teacher.h1">Դպրոցական հաշիվներ</h1>
@@ -30,30 +30,40 @@
     <section id="denied" class="card admin-panel status-panel hidden" aria-labelledby="deniedTitle">
       <h2 id="deniedTitle" data-ui-copy="html.school-teacher.deniedTitle">Էջը հասանելի չէ</h2>
       <p id="deniedMessage" class="subtle" data-ui-copy="html.school-teacher.deniedMessage">Այս ուսուցչի տվյալները հասանելի չեն ձեր դպրոցի հաշվին։</p>
-      <a class="button-link ghost" href="./school-admin.html#teachersPanel" data-ui-copy="html.school-teacher.a">Վերադառնալ ուսուցիչների ցանկին</a>
+      <div class="sa-actions">
+        <button id="retryTeacherBtn" type="button" data-ui-copy="html.school-teacher.retry" hidden>Կրկին փորձել</button>
+        <a class="button-link ghost" href="./school-admin.html#teachersPanel" data-ui-copy="html.school-teacher.a">Վերադառնալ ուսուցիչների ցանկին</a>
+      </div>
     </section>
 
-    <section id="teacherDetailPanel" class="card admin-panel teacher-detail-panel hidden" aria-labelledby="teacherName">
-      <a class="teacher-back-link" href="./school-admin.html#teachersPanel" data-ui-copy="html.school-teacher.a.2">← Ուսուցիչներ</a>
-      <div class="teacher-profile-header">
+    <section id="teacherDetailPanel" class="sa-page hidden" aria-labelledby="teacherName">
+      <a class="sa-back" href="./school-admin.html#teachersPanel"><span data-ui-copy="html.school-teacher.a.2">Ուսուցիչներ</span></a>
+      <header class="sa-head">
         <div>
-          <p class="panel-kicker" data-ui-copy="html.school-teacher.p.3">Ուսուցչի էջ</p>
-          <h2 id="teacherName" data-ui-copy-exempt="runtime-data">Ուսուցիչ</h2>
-          <p id="teacherEmail" class="teacher-profile-email"></p>
-          <div id="teacherSubjects" class="teacher-subjects" aria-label="Հաստատված առարկաներ" data-ui-copy-aria-label="html.school-teacher.teacherSubjects.aria_label"></div>
+          <h1 id="teacherName" data-ui-copy-exempt="runtime-data">Ուսուցիչ</h1>
+          <p><span id="teacherEmail"></span> <span id="teacherStatus" data-testid="teacher-status"></span></p>
         </div>
-        <span id="schoolName" class="teacher-school-badge"></span>
-      </div>
-
-      <div class="teacher-classes-heading">
-        <div>
-          <p class="panel-kicker" data-ui-copy="html.school-teacher.p.4">Դասավանդման կառուցվածք</p>
-          <h3 data-ui-copy="html.school-teacher.h3">Ուսուցչի դասարանները</h3>
-        </div>
-        <p class="subtle" data-ui-copy="html.school-teacher.p.5">Սեղմեք դասարանի կամ դասարանի մակարդակի վրա՝ աշակերտների ցանկը բացելու համար։</p>
-      </div>
+      </header>
       <p id="detailMessage" class="message" role="status" aria-live="polite"></p>
-      <div id="teacherClasses" class="teacher-class-accordions"></div>
+
+      <section class="card sa-card" aria-labelledby="teacherSubjectsTitle">
+        <h2 id="teacherSubjectsTitle" data-ui-copy="html.school-teacher.subjects">Առարկաներ</h2>
+        <div id="teacherSubjects" class="sa-chips"></div>
+        <form id="subjectForm" class="sa-add" data-testid="teacher-subject-form" hidden>
+          <label class="form-field"><span data-ui-copy="html.school-teacher.addSubject">Ավելացնել առարկա</span><select id="subjectSelect" required></select></label>
+          <button type="submit" class="ghost" data-ui-copy="html.school-teacher.add">Ավելացնել</button>
+        </form>
+      </section>
+
+      <section class="card sa-card" aria-labelledby="teacherClassesTitle">
+        <h2 id="teacherClassesTitle"><span data-ui-copy="html.school-teacher.h3">Դասարաններ</span> <span id="teacherClassCount" data-ui-copy-exempt="runtime-data"></span></h2>
+        <div id="teacherClasses"></div>
+      </section>
+
+      <details id="teacherAccess" class="sa-fold" data-testid="teacher-access" hidden>
+        <summary data-ui-copy="html.school-teacher.access">Դպրոցի մուտքի կառավարում</summary>
+        <div id="teacherAccessActions" class="sa-fold-body sa-access"></div>
+      </details>
     </section>
   </main>
   <script type="module" src="./school-teacher.js"></script>
