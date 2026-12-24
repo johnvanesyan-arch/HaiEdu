@@ -1,6 +1,6 @@
 # Practice help fixes — 23 December 2026
 
-John approved preparing these fixes after a review of the student journey. **The English Unit 1 help is live since 19:53 UTC on 23 December 2026.** The practice page change is not released.
+John approved preparing these fixes after a review of the student journey. **The English Unit 1 help is live since 19:53 UTC on 23 December 2026.** The practice page change has been live since about 06:07 UTC on 24 December 2026 ([release evidence](teacher-screen-clarity-20261223.md#release)); it has not been checked with a signed-in student.
 
 ## Findings (read-only production check before the installation)
 
