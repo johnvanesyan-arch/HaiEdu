@@ -1,10 +1,11 @@
-import {numericDateTime} from './local-dates.mjs';
+import {numericDate} from './local-dates.mjs';
 import {uiText} from './interface-locale.mjs';
 import {adminTextHy} from './admin-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
-import {appendClassHistory,analyticsClassOptions,analyticsClassLabel} from './class-history.mjs';
+import {analyticsClassOptions,analyticsClassLabel} from './class-history.mjs';
 import { signOutAccount } from './account-signout.mjs';
 import { renderEvidenceGroups } from "./analytics-provenance.mjs";
+import { renderSchoolResults } from "./school-results.mjs";
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 import { schoolMembershipStatus } from "./school-membership-status.js";
@@ -13,10 +14,14 @@ const supabase = window.__haieduSupabaseClient ||= createClient(SUPABASE_URL, SU
 const $ = (id) => document.getElementById(id);
 const dashboardState = {
   schools: [], invitations: [], years: new Map(), teachers: new Map(), analyticsOptions: null,
+  // Participation of the whole current year. Filters on the Results page never change Home.
+  participation: new Map(), invitationsLoaded: false, failed: new Set(),
 };
 let teacherRosterLoadVersion = 0;
 let analyticsLoadVersion = 0;
-
+let yearLoadVersion = 0;
+let inviteLoadVersion = 0;
+let subjectLoadVersion = 0;
 
 function message(id, text, error = false) {
   const element = $(id);
@@ -44,47 +49,157 @@ function setButtonBusy(button, busy, busyText) {
   button.textContent = busy ? busyText : button.dataset.defaultLabel;
 }
 
+const today = () => new Date().toISOString().slice(0, 10);
+const currentYear = years => years?.find((year) => year.status === "active" && year.starts_on <= today() && today() <= year.ends_on)
+  ?? years?.find((year) => year.status === "active");
+const isWorking = teacher => teacher.membership_status === "active" && teacher.account_status === "active";
+const activeClasses = teacher => (Array.isArray(teacher.classes) ? teacher.classes : []).filter((klass) => klass.isActive);
+const teacherName = teacher => teacher.display_name || uiText("admin.school_admin.nameText",undefined,adminTextHy);
+const teacherAddress = (teacher, schoolId) =>
+  `./school-teacher.html?school=${encodeURIComponent(schoolId)}&membership=${encodeURIComponent(teacher.membership_id)}`;
+
+// One place records whether each part of the page arrived. A part that failed is never shown as zero.
+function markLoad(part, schoolId, failed) {
+  const key = `${part}:${schoolId}`;
+  if (failed) dashboardState.failed.add(key);
+  else dashboardState.failed.delete(key);
+}
+const loadFailed = (part, schoolId) => dashboardState.failed.has(`${part}:${schoolId}`);
+
+function homeAction(label, href) {
+  const link = document.createElement("a");
+  link.className = "button-link ghost";
+  link.href = href;
+  link.textContent = label;
+  return link;
+}
+
+function shortList(names) {
+  return names.slice(0, 2).join(", ") + (names.length > 2 ? ` +${names.length - 2}` : "");
+}
+
+function renderSteps(year, teachers, invitations) {
+  const waiting = invitations.filter((invite) => !invite.expired).length;
+  const working = teachers.some(isWorking);
+  const steps = [
+    {done: Boolean(year), title: uiText("admin.school_admin.steps.year",undefined,adminTextHy),
+      detail: uiText("admin.school_admin.steps.yearDetail",undefined,adminTextHy),
+      action: [uiText("admin.school_admin.steps.yearAction",undefined,adminTextHy), "#yearPanel"]},
+    {done: working, title: uiText("admin.school_admin.steps.teachers",undefined,adminTextHy),
+      detail: waiting ? uiText("admin.school_admin.waitingInvites",{count:String(waiting)},adminTextHy) : "",
+      action: [uiText("admin.school_admin.steps.teachersAction",undefined,adminTextHy), "#teacherPanel"]},
+    {done: false, title: uiText("admin.school_admin.steps.classes",undefined,adminTextHy),
+      detail: uiText("admin.school_admin.steps.classesDetail",undefined,adminTextHy)},
+  ];
+  const next = steps.findIndex((step) => !step.done);
+  $("overviewStepList").replaceChildren(...steps.map((step, index) => {
+    const item = document.createElement("li"), mark = document.createElement("b"), body = document.createElement("div");
+    const title = document.createElement("strong");
+    item.dataset.state = step.done ? "done" : index === next ? "next" : "later";
+    if (index === next) item.setAttribute("aria-current", "step");
+    mark.textContent = step.done ? "✓" : String(index + 1);
+    mark.setAttribute("aria-hidden", "true");
+    title.textContent = step.title;
+    body.append(title);
+    if (step.done) {
+      const done = document.createElement("span");
+      done.textContent = uiText("admin.school_admin.steps.done",undefined,adminTextHy);
+      body.append(done);
+    } else if (step.detail) {
+      const detail = document.createElement("span");
+      detail.textContent = step.detail;
+      body.append(detail);
+    }
+    if (index === next && step.action) {
+      const action = homeAction(...step.action);
+      action.classList.remove("ghost");
+      body.append(action);
+    }
+    item.append(mark, body);
+    return item;
+  }));
+}
+
+function renderTodo(schoolId, year, teachers, invitations, fresh) {
+  const tasks = [];
+  if (!year && !fresh) tasks.push([uiText("admin.school_admin.todo.year",undefined,adminTextHy),
+    uiText("admin.school_admin.steps.yearDetail",undefined,adminTextHy),
+    uiText("admin.school_admin.steps.yearAction",undefined,adminTextHy), "#yearPanel"]);
+  const expired = invitations.filter((invite) => invite.expired);
+  if (expired.length) tasks.push([uiText("admin.school_admin.todo.expired",{count:String(expired.length)},adminTextHy),
+    shortList(expired.map((invite) => invite.recipient_email)),
+    uiText("admin.school_admin.todo.expiredAction",undefined,adminTextHy), "#pendingPanel"]);
+  const idle = year ? teachers.filter((teacher) => isWorking(teacher) && !activeClasses(teacher).length) : [];
+  if (idle.length && !fresh) tasks.push([uiText("admin.school_admin.todo.noClass",{count:String(idle.length)},adminTextHy),
+    shortList(idle.map(teacherName)),
+    idle.length === 1 ? uiText("admin.school_admin.todo.openTeacher",undefined,adminTextHy) : uiText("admin.school_admin.todo.openTeachers",undefined,adminTextHy),
+    idle.length === 1 ? teacherAddress(idle[0], schoolId) : "#teachersPanel"]);
+  $("overviewTodoList").replaceChildren(...tasks.map(([titleText, detailText, label, href]) => {
+    const item = document.createElement("li"), body = document.createElement("div");
+    const title = document.createElement("strong"), detail = document.createElement("span");
+    title.textContent = titleText;
+    detail.textContent = detailText;
+    body.append(title, detail);
+    item.append(body, homeAction(label, href));
+    return item;
+  }));
+  $("overviewTodo").classList.toggle("sa-attention", tasks.length > 0);
+  $("overviewTodoEmpty").hidden = tasks.length > 0;
+  $("overviewTodo").hidden = fresh && !tasks.length;
+}
+
 function renderOverview() {
   const schoolId = $("overviewSchool")?.value;
   const school = dashboardState.schools.find((item) => item.id === schoolId);
-  const years = dashboardState.years.get(schoolId);
-  const teachers = dashboardState.teachers.get(schoolId);
-  const invitations = dashboardState.invitations.filter((invite) => invite.school_id === schoolId);
-  $("overviewSchoolCode").textContent = school?.school_code ? uiText("admin.school_admin.renderOverview",{value1:String(school.school_code)},adminTextHy) : "";
-  $("overviewYear").textContent = years
-    ? (years.find((year) => year.status === "active")?.label || uiText("admin.school_admin.renderOverview.2",undefined,adminTextHy)) : "—";
-  $("overviewTeachers").textContent = teachers
-    ? String(teachers.filter((teacher) => teacher.membership_status === "active"
-      && teacher.account_status === "active").length) : "—";
-  $("overviewClasses").textContent = teachers
-    ? String(teachers.filter((teacher) => teacher.membership_status === "active"
-      && teacher.account_status === "active")
-      .flatMap((teacher) => Array.isArray(teacher.classes) ? teacher.classes : [])
-      .filter((klass) => klass.isActive).length) : "—";
-  $("overviewInvites").textContent = dashboardState.invitations.length
-    ? String(invitations.length) : (schoolId ? "0" : "—");
-  if (!schoolId) return message("overviewMessage", uiText("admin.school_admin.renderOverview.3",undefined,adminTextHy), true);
-  if (years && !years.some((year) => year.status === "active"))
-    return message("overviewMessage", uiText("admin.school_admin.renderOverview.4",undefined,adminTextHy));
-  if (teachers && !teachers.some((teacher) => teacher.membership_status === "active"))
-    return message("overviewMessage", uiText("admin.school_admin.renderOverview.5",undefined,adminTextHy));
-  message("overviewMessage", uiText("admin.school_admin.renderOverview.6",undefined,adminTextHy));
-}
+  if (!school) return;
+  const years = dashboardState.years.get(schoolId), teachers = dashboardState.teachers.get(schoolId);
+  const participation = dashboardState.participation.get(schoolId);
+  const invitations = dashboardState.invitationsLoaded
+    ? dashboardState.invitations.filter((invite) => invite.school_id === schoolId) : null;
+  const year = currentYear(years);
+  const failed = {
+    invitations: loadFailed("invitations", ""), years: loadFailed("years", schoolId),
+    teachers: loadFailed("teachers", schoolId), results: loadFailed("results", schoolId) && !participation,
+  };
+  const missing = uiText("admin.school_admin.notLoaded",undefined,adminTextHy);
+  $("overviewTitle").textContent = school.name;
+  $("overviewSchoolCode").textContent = school.school_code ? uiText("admin.school_admin.renderOverview",{value1:String(school.school_code)},adminTextHy) : "";
 
-function displayPercent(value) {
-  return value !== null && value !== undefined && Number.isFinite(Number(value))
-    ? `${Number(value).toLocaleString("hy-AM", { maximumFractionDigits: 1 })}%` : "—";
-}
+  $("overviewTeachers").textContent = teachers ? String(teachers.filter(isWorking).length) : "—";
+  const waiting = invitations?.filter((invite) => !invite.expired).length ?? 0;
+  $("overviewTeachersNote").textContent = failed.teachers ? missing
+    : failed.invitations ? uiText("admin.school_admin.invitesNotLoaded",undefined,adminTextHy)
+      : waiting ? uiText("admin.school_admin.waitingInvites",{count:String(waiting)},adminTextHy) : "";
+  $("overviewClasses").textContent = teachers ? String(teachers.filter(isWorking).flatMap(activeClasses).length) : "—";
+  $("overviewClassesNote").textContent = failed.teachers ? missing : "";
+  $("overviewParticipation").textContent = participation?.enrolled
+    ? `${participation.students} / ${participation.enrolled}` : "—";
+  $("overviewParticipationNote").textContent = failed.results ? missing
+    : participation && !participation.enrolled ? uiText("admin.school_admin.noStudents",undefined,adminTextHy) : "";
+  $("overviewYear").textContent = year?.label ?? "—";
+  $("overviewYearNote").textContent = failed.years ? missing
+    : year ? uiText("admin.school_admin.yearUntil",{date:String(numericDate(year.ends_on) ?? "—")},adminTextHy)
+      : years ? uiText("admin.school_admin.yearMissing",undefined,adminTextHy) : "";
 
-function renderRateMetric(valueId, detailId, progressId, rate, detail) {
-  const numeric = Number(rate);
-  const available = rate !== null && rate !== undefined && Number.isFinite(numeric);
-  $(valueId).textContent = available ? displayPercent(numeric) : "—";
-  $(detailId).textContent = detail;
-  const progress = $(progressId);
-  if (!progress) return;
-  progress.hidden = !available;
-  progress.value = available ? Math.min(100, Math.max(0, numeric)) : 0;
+  const problems = [
+    failed.invitations && uiText("admin.school_admin.problem.invitations",undefined,adminTextHy),
+    failed.years && uiText("admin.school_admin.problem.years",undefined,adminTextHy),
+    failed.teachers && uiText("admin.school_admin.problem.teachers",undefined,adminTextHy),
+    failed.results && uiText("admin.school_admin.problem.results",undefined,adminTextHy),
+  ].filter(Boolean);
+  $("overviewProblem").hidden = !problems.length;
+  $("overviewProblemText").textContent = problems.length
+    ? uiText("admin.school_admin.problem.text",{parts:String(problems.join(", "))},adminTextHy) : "";
+
+  // Advice needs the whole picture: with a part missing, the page says what is missing instead.
+  const complete = Boolean(years && teachers && invitations) && !failed.invitations && !failed.years && !failed.teachers;
+  const fresh = complete && !teachers.some((teacher) => teacher.classes?.length);
+  $("overviewSteps").hidden = !fresh;
+  $("overviewToday").hidden = fresh;
+  if (fresh) renderSteps(year, teachers, invitations);
+  if (complete) renderTodo(schoolId, year, teachers, invitations, fresh);
+  else $("overviewTodo").hidden = true;
+  message("overviewMessage", complete || problems.length ? "" : uiText("admin.school_admin.loadPendingInvites",undefined,adminTextHy));
 }
 
 function replaceAnalyticsOptions(select, rows, allLabel, selectedValue = "") {
@@ -95,25 +210,27 @@ function replaceAnalyticsOptions(select, rows, allLabel, selectedValue = "") {
   select.value = available ? selectedValue : "";
 }
 
+function partOf(value, total) {
+  return Number(total ?? 0) > 0 ? `${Number(value ?? 0)} / ${Number(total)}` : "—";
+}
+
 function renderSchoolAnalytics(payload) {
   const analytics = payload?.analytics;
   if (!analytics) return;
-  const enrolledStudents = Number(analytics.enrollment?.students ?? 0);
   const enrollmentContexts = Number(analytics.enrollment?.contexts ?? 0);
-  renderRateMetric("analyticsParticipation", "analyticsParticipationDetail", "analyticsParticipationBar",
-    analytics.participation?.rate,
-    uiText("admin.school_admin.renderSchoolAnalytics",{value1:String(Number(analytics.participation?.students ?? 0)),value2:String(enrolledStudents)},adminTextHy));
-  const diagnosticAccuracy = analytics.diagnostic?.averageAccuracy;
-  renderRateMetric("analyticsDiagnostic", "analyticsDiagnosticDetail", "analyticsDiagnosticBar",
-    analytics.diagnostic?.completionRate,
-    uiText("admin.school_admin.renderSchoolAnalytics.3",{value1:String(Number(analytics.diagnostic?.completedContexts ?? 0)),value2:String(Number(analytics.diagnostic?.eligibleContexts ?? enrollmentContexts)),value3:String(diagnosticAccuracy !== null && diagnosticAccuracy !== undefined && Number.isFinite(Number(diagnosticAccuracy)) ? uiText("admin.school_admin.renderSchoolAnalytics.2",{value1:String(displayPercent(diagnosticAccuracy))},adminTextHy) : "")},adminTextHy));
-  renderRateMetric("analyticsMastery", "analyticsMasteryDetail", "analyticsMasteryBar",
-    analytics.mastery?.passRate,
-    uiText("admin.school_admin.renderSchoolAnalytics.4",{value1:String(Number(analytics.mastery?.passedContexts ?? 0)),value2:String(Number(analytics.mastery?.attemptedContexts ?? 0))},adminTextHy));
+  $("analyticsParticipation").textContent = partOf(analytics.participation?.students, analytics.enrollment?.students);
+  $("analyticsDiagnostic").textContent = partOf(analytics.diagnostic?.completedContexts, analytics.diagnostic?.eligibleContexts ?? enrollmentContexts);
+  $("analyticsMastery").textContent = partOf(analytics.mastery?.passedContexts, analytics.mastery?.attemptedContexts);
   $("analyticsReview").textContent = String(Number(analytics.chapterReview?.completedSessions ?? 0));
-  $("analyticsReviewDetail").textContent = uiText("admin.school_admin.renderSchoolAnalytics.5",{value1:String(Number(analytics.chapterReview?.students ?? 0)),value2:String(Number(analytics.chapterReview?.qualifyingSessions ?? 0))},adminTextHy);
+  const chosen = ["analyticsYearFilter", "analyticsProgrammeFilter", "analyticsClassFilter", "analyticsReleaseFilter", "analyticsUnitFilter"]
+    .filter((id) => $(id).value).map((id) => $(id).selectedOptions[0].textContent);
+  if (!$("analyticsProgrammeFilter").value && !$("analyticsClassFilter").value)
+    chosen.splice(1, 0, uiText("admin.school_admin.allSubjects",undefined,adminTextHy));
+  $("analyticsScope").textContent = chosen.join(" · ");
 
+  renderSchoolResults($("analyticsResults"), payload);
   renderEvidenceGroups($("analyticsEvidenceGroups"),payload);
+  $("analyticsDetails").hidden = false;
   if (!enrollmentContexts) message("analyticsMessage", uiText("admin.school_admin.renderSchoolAnalytics.6",undefined,adminTextHy));
   else if (!Number(analytics.evidence?.exactSessions ?? 0)) message("analyticsMessage", uiText("admin.school_admin.renderSchoolAnalytics.7",undefined,adminTextHy));
   else message("analyticsMessage", "");
@@ -134,9 +251,12 @@ async function loadSchoolAnalytics({ resetFilters = false } = {}) {
   const requestedClassId = resetFilters ? "" : $("analyticsClassFilter").value;
   const requestedReleaseId = resetFilters ? "" : $("analyticsReleaseFilter").value;
   const requestedUnitId = resetFilters ? "" : $("analyticsUnitFilter").value;
-  for (const id of ["analyticsParticipation","analyticsDiagnostic","analyticsMastery","analyticsReview","analyticsParticipationDetail","analyticsDiagnosticDetail","analyticsMasteryDetail","analyticsReviewDetail"]) $(id).textContent = "—";
-  for (const id of ["analyticsParticipationBar","analyticsDiagnosticBar","analyticsMasteryBar"]) $(id).hidden=true;
+  const wholeYear = !requestedYearId && !requestedProgrammeId && !requestedClassId && !requestedReleaseId && !requestedUnitId;
+  for (const id of ["analyticsParticipation","analyticsDiagnostic","analyticsMastery","analyticsReview"]) $(id).textContent = "—";
+  $("analyticsScope").textContent = "";
   $("analyticsEvidenceGroups").replaceChildren();
+  $("analyticsResults").replaceChildren();
+  $("analyticsDetails").hidden = true;
   message("analyticsMessage", uiText("admin.school_admin.loadSchoolAnalytics",undefined,adminTextHy));
   setButtonBusy(refresh, true, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
 
@@ -160,12 +280,21 @@ async function loadSchoolAnalytics({ resetFilters = false } = {}) {
   if (error || !data?.analytics || !data?.options) {
     const code = await functionErrorCode(error);
     if (version !== analyticsLoadVersion || $("overviewSchool").value !== schoolId) return;
+    refresh.hidden = false;
+    if (wholeYear) { markLoad("results", schoolId, true); renderOverview(); }
     message("analyticsMessage", (rateLimitMessage(error) ?? (code === "analytics_scope_unavailable"
       ? uiText("admin.school_admin.loadSchoolAnalytics.3",undefined,adminTextHy)
       : uiText("admin.school_admin.loadSchoolAnalytics.4",undefined,adminTextHy))), true);
     return;
   }
 
+  refresh.hidden = true;
+  if (wholeYear) {
+    markLoad("results", schoolId, false);
+    dashboardState.participation.set(schoolId, {students: Number(data.analytics.participation?.students ?? 0),
+      enrolled: Number(data.analytics.enrollment?.students ?? 0)});
+    renderOverview();
+  }
   dashboardState.analyticsOptions = data.options;
   replaceAnalyticsOptions($("analyticsYearFilter"), data.options.academicYears ?? [], null, data.scope?.academicYearId ?? "");
   replaceAnalyticsOptions($("analyticsProgrammeFilter"), data.options.programmes ?? [], uiText("admin.school_admin.loadSchoolAnalytics.5",undefined,adminTextHy), data.scope?.subjectProgramId ?? "");
@@ -211,14 +340,30 @@ async function invite(kind, values, messageId, form) {
   }
 
   form.reset();
-  message(messageId, uiText("admin.school_admin.invite.5",undefined,adminTextHy));
+  if (kind === "teacher") openInviteForm(false);
   await loadPendingInvites();
+  message(kind === "teacher" ? "teachersMessage" : messageId, uiText("admin.school_admin.invite.5",undefined,adminTextHy));
+}
+
+function openInviteForm(open, focus = false) {
+  const panel = $("teacherPanel"), button = $("inviteTeacherBtn"), wasOpen = !panel.hidden;
+  panel.hidden = !open;
+  button.setAttribute("aria-expanded", String(open));
+  button.hidden = open;
+  if (open) message("teachersMessage", "");
+  // The menu shows the section in the same moment, so wait until it can take the focus.
+  if (focus && open !== wasOpen) requestAnimationFrame(() => (open ? $("teacherEmail") : button).focus());
 }
 
 async function loadPendingInvites() {
+  const version = ++inviteLoadVersion;
   const list = $("pendingInvites");
   const refreshButton = $("refreshInvitesBtn");
+  const master = !$("masterPanel").classList.contains("hidden");
   list.replaceChildren();
+  $("pendingPanel").hidden = false;
+  $("pendingHelp").hidden = true;
+  $("pendingCount").textContent = "";
   message("pendingMessage", uiText("admin.school_admin.loadPendingInvites",undefined,adminTextHy));
   setButtonBusy(refreshButton, true, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
 
@@ -231,295 +376,206 @@ async function loadPendingInvites() {
   } catch (requestError) {
     error = requestError;
   } finally {
-    setButtonBusy(refreshButton, false, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
+    if (version === inviteLoadVersion) setButtonBusy(refreshButton, false, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
   }
+  if (version !== inviteLoadVersion) return;
 
-  if (error || !Array.isArray(data?.invitations)) {
+  const failed = Boolean(error || !Array.isArray(data?.invitations));
+  markLoad("invitations", "", failed);
+  // A school sees the button only when loading failed; the platform list keeps it.
+  refreshButton.hidden = !failed && !master;
+  if (failed) {
+    renderOverview();
     message("pendingMessage", (rateLimitMessage(error) ?? (uiText("admin.school_admin.loadPendingInvites.2",undefined,adminTextHy))), true);
     return;
   }
 
-  const invitations = data.invitations;
-  dashboardState.invitations = invitations;
+  dashboardState.invitations = data.invitations;
+  dashboardState.invitationsLoaded = true;
   renderOverview();
+  renderPendingInvites();
+}
+
+function renderPendingInvites() {
+  const master = !$("masterPanel").classList.contains("hidden"), schoolId = $("overviewSchool").value;
+  const invitations = master ? dashboardState.invitations
+    : dashboardState.invitations.filter((invite) => !invite.school_id || invite.school_id === schoolId);
+  // An empty list needs no box of its own on the school's page.
+  $("pendingPanel").hidden = !invitations.length && !master;
+  $("pendingCount").textContent = invitations.length ? `· ${invitations.length}` : "";
+  $("pendingHelp").hidden = !invitations.some((invite) => !invite.expired);
   message("pendingMessage", invitations.length ? "" : uiText("admin.school_admin.loadPendingInvites.3",undefined,adminTextHy));
+  $("pendingInvites").replaceChildren(...invitations.map((invite) => inviteRow(invite, master)));
+}
 
-  for (const invite of invitations) {
-    const row = document.createElement("article");
-    row.className = `invite-row${invite.expired ? " expired" : ""}`;
+function inviteRow(invite, master) {
+  const row = document.createElement("li");
+  row.className = `invite-row${invite.expired ? " expired" : ""}`;
+  row.dataset.testid = "school-invite-row";
+  const main = document.createElement("div");
+  const email = document.createElement("strong");
+  email.className = "invite-email";
+  email.textContent = invite.recipient_email;
+  const scope = document.createElement("span");
+  const role = invite.kind === "teacher" ? uiText("roles.teacher") : uiText("admin.school_admin.loadPendingInvites.4",undefined,adminTextHy);
+  scope.textContent = [master && role, master && invite.school_name, invite.subject_name,
+    invite.expired ? uiText("admin.school_admin.loadPendingInvites.6",undefined,adminTextHy)
+      : uiText("admin.school_admin.loadPendingInvites.7",{value1:String(numericDate(invite.expires_at) ?? "—")},adminTextHy)]
+    .filter(Boolean).join(" · ");
+  main.append(email, scope);
+  if (invite.expired) {
+    const help = document.createElement("small");
+    help.textContent = uiText("admin.school_admin.expiredHelp",undefined,adminTextHy);
+    main.append(help);
+  }
 
-    const main = document.createElement("div");
-    main.className = "invite-main";
-
-    const title = document.createElement("div");
-    title.className = "invite-title";
-
-    const roleBadge = document.createElement("span");
-    roleBadge.className = "invite-role";
-    roleBadge.textContent = invite.kind === "teacher" ? uiText("roles.teacher") : uiText("admin.school_admin.loadPendingInvites.4",undefined,adminTextHy);
-
-    const email = document.createElement("strong");
-    email.className = "invite-email";
-    email.textContent = invite.recipient_email;
-
-    const scope = document.createElement("p");
-    scope.className = "invite-meta";
-    scope.textContent = [invite.school_name, invite.subject_name].filter(Boolean).join(" · ") || uiText("admin.school_admin.loadPendingInvites.5",undefined,adminTextHy);
-
-    const expiry = document.createElement("p");
-    expiry.className = "invite-expiry";
-    const expiresAt = numericDateTime(invite.expires_at) ?? "—";
-    expiry.textContent = invite.expired ? uiText("admin.school_admin.loadPendingInvites.6",undefined,adminTextHy) : uiText("admin.school_admin.loadPendingInvites.7",{value1:String(expiresAt)},adminTextHy);
-
-    title.append(roleBadge, email);
-    main.append(title, scope, expiry);
-
-    const actions = document.createElement("div");
-    actions.className = "invite-actions";
-
-    if (!invite.expired) {
-      const resendButton = document.createElement("button");
-      resendButton.type = "button";
-      resendButton.className = "ghost";
-      resendButton.textContent = uiText("admin.school_admin.loadPendingInvites.8",undefined,adminTextHy);
-      resendButton.addEventListener("click", async () => {
-        setButtonBusy(resendButton, true, uiText("admin.school_admin.invite",undefined,adminTextHy));
-        let result, resendError;
-        try {
-          ({ data: result, error: resendError } = await invokeRateAware(supabase,"manage-staff-invitation", {
-            body: { action: "resend", invitationId: invite.invitation_id },
-          }));
-        } catch (requestError) {
-          resendError = requestError;
-        }
-        if (resendError || result?.resendRequested !== true) {
-          setButtonBusy(resendButton, false, uiText("admin.school_admin.invite",undefined,adminTextHy));
-          if (await emailLimitExceeded(resendError))
-            return message("pendingMessage", (rateLimitMessage(resendError) ?? (uiText("admin.school_admin.loadPendingInvites.9",undefined,adminTextHy))), true);
-          return message("pendingMessage", (rateLimitMessage(resendError) ?? (uiText("admin.school_admin.loadPendingInvites.10",undefined,adminTextHy))), true);
-        }
-        await loadPendingInvites();
-        message("pendingMessage", uiText("admin.school_admin.loadPendingInvites.11",undefined,adminTextHy));
-      });
-      actions.append(resendButton);
-    }
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "ghost danger-ghost";
-    button.textContent = uiText("control.cancel");
-    button.addEventListener("click", async () => {
-      if (!window.confirm(uiText("admin.school_admin.loadPendingInvites.12",undefined,adminTextHy))) return;
-      setButtonBusy(button, true, uiText("admin.school_admin.loadPendingInvites.13",undefined,adminTextHy));
-      const { data: result, error: revokeError } = await invokeRateAware(supabase,"manage-staff-invitation", {
-        body: { action: "revoke", invitationId: invite.invitation_id },
-      });
-      if (revokeError || result?.revoked !== true) {
-        setButtonBusy(button, false, uiText("admin.school_admin.loadPendingInvites.13",undefined,adminTextHy));
-        return message("pendingMessage", uiText("admin.school_admin.loadPendingInvites.14",undefined,adminTextHy), true);
+  const actions = document.createElement("div");
+  actions.className = "sa-actions";
+  if (!invite.expired) {
+    const resendButton = document.createElement("button");
+    resendButton.type = "button";
+    resendButton.className = "ghost";
+    resendButton.textContent = uiText("admin.school_admin.loadPendingInvites.8",undefined,adminTextHy);
+    resendButton.addEventListener("click", async () => {
+      setButtonBusy(resendButton, true, uiText("admin.school_admin.invite",undefined,adminTextHy));
+      let result, resendError;
+      try {
+        ({ data: result, error: resendError } = await invokeRateAware(supabase,"manage-staff-invitation", {
+          body: { action: "resend", invitationId: invite.invitation_id },
+        }));
+      } catch (requestError) {
+        resendError = requestError;
+      }
+      if (resendError || result?.resendRequested !== true) {
+        setButtonBusy(resendButton, false, uiText("admin.school_admin.invite",undefined,adminTextHy));
+        if (await emailLimitExceeded(resendError))
+          return message("pendingMessage", (rateLimitMessage(resendError) ?? (uiText("admin.school_admin.loadPendingInvites.9",undefined,adminTextHy))), true);
+        return message("pendingMessage", (rateLimitMessage(resendError) ?? (await functionErrorCode(resendError) === "resend_unavailable"
+          ? uiText("admin.school_admin.resendWait",undefined,adminTextHy)
+          : uiText("admin.school_admin.loadPendingInvites.10",undefined,adminTextHy))), true);
       }
       await loadPendingInvites();
-      message("pendingMessage", uiText("admin.school_admin.loadPendingInvites.15",undefined,adminTextHy));
+      message("pendingMessage", uiText("admin.school_admin.loadPendingInvites.11",undefined,adminTextHy));
     });
-
-    actions.append(button);
-    row.append(main, actions);
-    list.append(row);
+    actions.append(resendButton);
   }
-}
 
-function rosterField(label, value) {
-  const line = document.createElement("p");
-  line.className = "roster-field";
-  const heading = document.createElement("strong");
-  heading.textContent = label;
-  const text = document.createElement("span");
-  text.textContent = value;
-  line.append(heading, text);
-  return line;
-}
-
-async function offboardTeacher(teacher, schoolId, button) {
-  setButtonBusy(button, true, uiText("admin.school_admin.offboardTeacher",undefined,adminTextHy));
-  try {
-    const body = { schoolId, membershipId: teacher.membership_id, reason: "administrative" };
-    const preview = await invokeRateAware(supabase,"manage-school-teacher", {
-      body: { ...body, action: "preview_offboard" },
-    });
-    const impact = preview.data?.offboarding;
-    if (preview.error || !impact?.revision) throw (rateLimitMessage(preview.error) ? preview.error : (new Error("preview_failed")));
-    if ($("rosterSchool").value !== schoolId) return;
-    const confirmed = window.confirm(
-      uiText("admin.school_admin.confirmed.2",{value1:String(teacher.display_name || uiText("admin.school_admin.confirmed",undefined,adminTextHy))},adminTextHy)
-      + uiText("admin.school_admin.confirmed.3",{value1:String(impact.activeAssignments),value2:String(impact.activeSubjectGrants)},adminTextHy)
-      + uiText("admin.school_admin.confirmed.4",{value1:String(impact.unusedInvitations),value2:String(impact.unusedJoinCodes)},adminTextHy)
-      + uiText("admin.school_admin.confirmed.5",undefined,adminTextHy),
-    );
-    if (!confirmed || $("rosterSchool").value !== schoolId) return;
-    setButtonBusy(button, true, uiText("admin.school_admin.offboardTeacher.2",undefined,adminTextHy));
-    const result = await invokeRateAware(supabase,"manage-school-teacher", {
-      body: { ...body, action: "offboard", revision: impact.revision },
-    });
-    if (result.error || result.data?.offboarding?.ended !== true) {if(rateLimitMessage(result.error))throw result.error;
-      let code = result.data?.error;
-      try { code = (await result.error?.context?.clone().json())?.error ?? code; } catch { /* Fall back to general message. */ }
-      if (code === "teacher_offboarding_preview_changed") {
-        return message("rosterMessage", uiText("admin.school_admin.offboardTeacher.3",undefined,adminTextHy), true);
-      }
-      throw new Error("offboarding_failed");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "ghost sa-link danger-ghost";
+  button.textContent = invite.expired ? uiText("admin.school_admin.removeExpired",undefined,adminTextHy) : uiText("control.cancel");
+  button.addEventListener("click", async () => {
+    if (!window.confirm(invite.expired ? uiText("admin.school_admin.removeExpiredConfirm",undefined,adminTextHy)
+      : uiText("admin.school_admin.loadPendingInvites.12",undefined,adminTextHy))) return;
+    setButtonBusy(button, true, uiText("admin.school_admin.loadPendingInvites.13",undefined,adminTextHy));
+    let result, revokeError;
+    try {
+      ({ data: result, error: revokeError } = await invokeRateAware(supabase,"manage-staff-invitation", {
+        body: { action: "revoke", invitationId: invite.invitation_id },
+      }));
+    } catch (requestError) {
+      revokeError = requestError;
     }
-    if ($("rosterSchool").value !== schoolId) return;
-    await loadTeacherRoster();
-    message("rosterMessage", uiText("admin.school_admin.offboardTeacher.4",undefined,adminTextHy));
-  } catch(rateError) {
-    if ($("rosterSchool").value === schoolId)
-      message("rosterMessage", (rateLimitMessage(rateError) ?? (uiText("admin.school_admin.offboardTeacher.5",undefined,adminTextHy))), true);
-  } finally {
-    setButtonBusy(button, false, "");
+    if (revokeError || result?.revoked !== true) {
+      setButtonBusy(button, false, uiText("admin.school_admin.loadPendingInvites.13",undefined,adminTextHy));
+      return message("pendingMessage", (rateLimitMessage(revokeError) ?? uiText("admin.school_admin.loadPendingInvites.14",undefined,adminTextHy)), true);
+    }
+    await loadPendingInvites();
+    // The list disappears when it becomes empty, so the result is said above it.
+    message(master ? "pendingMessage" : "teachersMessage", uiText("admin.school_admin.loadPendingInvites.15",undefined,adminTextHy));
+  });
+  actions.append(button);
+  row.append(main, actions);
+  return row;
+}
+
+function teacherRow(teacher, schoolId) {
+  const item = document.createElement("li");
+  item.dataset.search = `${teacher.display_name ?? ""} ${teacher.email ?? ""}`.toLocaleLowerCase("hy");
+  const membership = schoolMembershipStatus(teacher.membership_status);
+  const ended = membership.key === "ended";
+  const row = document.createElement(ended ? "div" : "a");
+  row.className = "sa-row";
+  row.dataset.testid = "school-teacher-row";
+  if (!ended) row.href = teacherAddress(teacher, schoolId);
+  const main = document.createElement("div"), name = document.createElement("strong"), detail = document.createElement("span");
+  name.textContent = teacherName(teacher);
+  const subjects = (Array.isArray(teacher.subjects) ? teacher.subjects : []).map((subject) => subject.nameHy).filter(Boolean);
+  detail.textContent = ended ? (teacher.email || uiText("admin.school_admin.teacherCard.2",undefined,adminTextHy))
+    : subjects.join(", ") || uiText("admin.school_admin.teacherCard.16",undefined,adminTextHy);
+  main.append(name, detail);
+  const state = document.createElement("em");
+  const count = activeClasses(teacher).length;
+  state.textContent = teacher.account_status === "suspended" ? uiText("admin.school_admin.teacherCard.3",undefined,adminTextHy)
+    : teacher.account_status === "archived" ? uiText("admin.school_admin.teacherCard.4",undefined,adminTextHy)
+      : teacher.account_status !== "active" ? uiText("admin.school_admin.teacherCard.5",undefined,adminTextHy)
+        : membership.key !== "active" ? ""
+          : count ? uiText("admin.school_admin.classCount",{count:String(count)},adminTextHy) : uiText("admin.school_admin.noClass",undefined,adminTextHy);
+  row.append(main, state);
+  if (!ended) {
+    const arrow = document.createElement("i");
+    arrow.textContent = "›";
+    arrow.setAttribute("aria-hidden", "true");
+    row.append(arrow);
   }
+  item.append(row);
+  return item;
 }
 
-function teacherCard(teacher, schoolId) {
-    const card = document.createElement("article");
-    card.className = "roster-card";
-    const membership = schoolMembershipStatus(teacher.membership_status);
-    const active = membership.key === "active" && teacher.account_status === "active";
-    const head = document.createElement("div");
-    head.className = "roster-card-head";
-    const identity = document.createElement("div");
-    const name = document.createElement("h3");
-    const nameText = teacher.display_name || uiText("admin.school_admin.nameText",undefined,adminTextHy);
-    if (active) {
-      const detailLink = document.createElement("a");
-      detailLink.className = "roster-teacher-link";
-      detailLink.href = `./school-teacher.html?school=${encodeURIComponent(schoolId)}&membership=${encodeURIComponent(teacher.membership_id)}`;
-      detailLink.textContent = nameText;
-      detailLink.setAttribute("aria-label", uiText("admin.school_admin.teacherCard",{value1:String(nameText)},adminTextHy));
-      name.append(detailLink);
-    } else {
-      name.textContent = nameText;
-    }
-    const email = document.createElement("p");
-    email.className = "roster-email";
-    email.textContent = teacher.email || uiText("admin.school_admin.teacherCard.2",undefined,adminTextHy);
-    identity.append(name, email);
-    const stateBox = document.createElement("div");
-    stateBox.className = "roster-state-actions";
-    const state = document.createElement("span");
-    state.className = `roster-status roster-status-${membership.key}`;
-    state.textContent = membership.label;
-    stateBox.append(state);
-    if (teacher.account_status !== "active") {
-      const accountState = document.createElement("span");
-      accountState.className = "roster-account-status";
-      accountState.textContent = teacher.account_status === "suspended"
-        ? uiText("admin.school_admin.teacherCard.3",undefined,adminTextHy)
-        : teacher.account_status === "archived"
-          ? uiText("admin.school_admin.teacherCard.4",undefined,adminTextHy)
-          : uiText("admin.school_admin.teacherCard.5",undefined,adminTextHy);
-      stateBox.append(accountState);
-    }
-    if (teacher.membership_status === "active" || teacher.membership_status === "archived") {
-      const archiveButton = document.createElement("button");
-      const archived = teacher.membership_status === "archived";
-      archiveButton.type = "button";
-      archiveButton.className = `ghost roster-archive-button${archived ? "" : " danger-ghost"}`;
-      archiveButton.textContent = archived ? uiText("admin.admin.actionButtons.7",undefined,adminTextHy) : uiText("admin.admin.actionButtons.4",undefined,adminTextHy);
-      archiveButton.disabled = archived && teacher.account_status !== "active";
-      if (archiveButton.disabled) archiveButton.title = uiText("admin.school_admin.teacherCard.6",undefined,adminTextHy);
-      archiveButton.addEventListener("click", async () => {
-        if (!archived && !window.confirm(
-          uiText("admin.school_admin.teacherCard.7",undefined,adminTextHy),
-        )) return;
-        setButtonBusy(archiveButton, true, archived ? uiText("admin.school_admin.teacherCard.8",undefined,adminTextHy) : uiText("admin.school_admin.teacherCard.9",undefined,adminTextHy));
-        const { data, error } = await invokeRateAware(supabase,"manage-school-teacher", {
-          body: { action: archived ? "restore" : "archive", schoolId, membershipId: teacher.membership_id },
-        });
-        if (error || data?.updated !== true) {
-          setButtonBusy(archiveButton, false, "");
-          return message("rosterMessage", (rateLimitMessage(error) ?? (archived
-            ? uiText("admin.school_admin.teacherCard.10",undefined,adminTextHy)
-            : uiText("admin.school_admin.teacherCard.11",undefined,adminTextHy))), true);
-        }
-        await loadTeacherRoster();
-        message("rosterMessage", archived
-          ? uiText("admin.school_admin.teacherCard.12",undefined,adminTextHy)
-          : uiText("admin.school_admin.teacherCard.13",undefined,adminTextHy));
-      });
-      stateBox.append(archiveButton);
-      const offboardButton = document.createElement("button");
-      offboardButton.type = "button";
-      offboardButton.className = "ghost danger-ghost roster-archive-button";
-      offboardButton.textContent = uiText("admin.school_admin.teacherCard.14",undefined,adminTextHy);
-      offboardButton.addEventListener("click", () => offboardTeacher(teacher, schoolId, offboardButton));
-      stateBox.append(offboardButton);
-    }
-    head.append(identity, stateBox);
-    card.append(head);
-
-    const subjects = Array.isArray(teacher.subjects) ? teacher.subjects : [];
-    card.append(rosterField(uiText("admin.school_admin.teacherCard.15",undefined,adminTextHy), subjects.length
-      ? subjects.map((subject) => subject.nameHy).filter(Boolean).join(" · ")
-      : uiText("admin.school_admin.teacherCard.16",undefined,adminTextHy)));
-
-    const classes = Array.isArray(teacher.classes) ? teacher.classes : [];
-    const classList = document.createElement("div");
-    classList.className = "roster-classes";
-    const title = document.createElement("strong");
-    title.textContent = uiText("nav.classes");
-    classList.append(title);
-    if (!classes.length) {
-      const empty = document.createElement("p");
-      empty.textContent = uiText("admin.school_admin.teacherCard.17",undefined,adminTextHy);
-      classList.append(empty);
-    } else {
-      appendClassHistory(classList, classes, rows => {
-      const listElement = document.createElement("ul");
-      for (const klass of rows) {
-        const item = document.createElement("li");
-        const scope = [klass.subjectName, klass.gradeNumber ? uiText("admin.school_admin.scope",{value1:String(klass.gradeNumber)},adminTextHy) : ""]
-          .filter(Boolean).join(" · ");
-        item.textContent = `${klass.name || uiText("home.class.kicker")}${scope ? ` — ${scope}` : ""}${klass.isActive ? "" : uiText("admin.school_admin.teacherCard.18",undefined,adminTextHy)}`;
-        listElement.append(item);
-      }
-      return listElement;
-      });
-    }
-    card.append(classList);
-    return card;
+function teacherList(teachers, schoolId) {
+  const list = document.createElement("ul");
+  list.className = "sa-rows";
+  list.append(...teachers.map((teacher) => teacherRow(teacher, schoolId)));
+  return list;
 }
 
-function appendRosterGroup(container, titleText, teachers, schoolId, archived = false) {
+function appendTeacherFold(container, titleText, teachers, schoolId) {
   if (!teachers.length) return;
-  const group = document.createElement(archived ? "details" : "section");
-  group.className = `roster-group${archived ? " roster-group-archived" : ""}`;
-  const title = document.createElement(archived ? "summary" : "h3");
-  title.className = "roster-group-title";
-  title.textContent = `${titleText} · ${teachers.length}`;
-  group.append(title);
-  for (const teacher of teachers) group.append(teacherCard(teacher, schoolId));
-  container.append(group);
+  const fold = document.createElement("details"), summary = document.createElement("summary");
+  fold.className = "sa-fold";
+  summary.textContent = titleText;
+  fold.append(summary, teacherList(teachers, schoolId));
+  container.append(fold);
 }
 
-function appendRosterHistory(container, teachers, schoolId) {
-  if (!teachers.length) return;
-  const details = document.createElement("details");
-  details.className = "roster-history";
-  const summary = document.createElement("summary");
-  summary.textContent = uiText("admin.school_admin.appendRosterHistory",{value1:String(teachers.length)},adminTextHy);
-  const body = document.createElement("div");
-  body.className = "roster-history-body";
-  for (const teacher of teachers) body.append(teacherCard(teacher, schoolId));
-  details.append(summary, body);
-  container.append(details);
+function filterTeachers() {
+  const wanted = $("teacherSearch").value.trim().toLocaleLowerCase("hy");
+  let found = 0;
+  for (const item of $("teachersPanel").querySelectorAll(".sa-rows>li")) {
+    item.hidden = Boolean(wanted) && !item.dataset.search.includes(wanted);
+    if (!item.hidden) found++;
+  }
+  for (const fold of $("teacherArchive").querySelectorAll("details")) {
+    const matches = Boolean(fold.querySelector("li:not([hidden])"));
+    fold.hidden = !matches;
+    fold.open = Boolean(wanted) && matches;
+  }
+  message("rosterMessage", wanted && !found ? uiText("admin.school_admin.noMatch",undefined,adminTextHy) : "");
+}
+
+function renderTeacherRoster(teachers, schoolId) {
+  const active = teachers.filter((teacher) => teacher.membership_status === "active");
+  $("teacherRoster").replaceChildren(...(active.length ? [teacherList(active, schoolId)] : []));
+  $("rosterCount").textContent = `· ${active.length}`;
+  $("teacherSearchField").hidden = teachers.length < 2;
+  const archive = $("teacherArchive");
+  archive.replaceChildren();
+  const archived = teachers.filter((teacher) => teacher.membership_status === "archived");
+  const ended = teachers.filter((teacher) => !["active", "archived"].includes(teacher.membership_status));
+  appendTeacherFold(archive, uiText("admin.school_admin.archivedTeachers",{count:String(archived.length)},adminTextHy), archived, schoolId);
+  appendTeacherFold(archive, uiText("admin.school_admin.formerTeachers",{count:String(ended.length)},adminTextHy), ended, schoolId);
+  if ($("teacherSearch").value.trim()) filterTeachers();
+  else message("rosterMessage", active.length ? "" : uiText("admin.school_admin.loadTeacherRoster.2",undefined,adminTextHy));
 }
 
 async function loadTeacherRoster() {
   const version = ++teacherRosterLoadVersion;
-  const schoolId = $("rosterSchool").value;
+  const schoolId = $("overviewSchool").value;
   const list = $("teacherRoster");
   const refresh = $("refreshTeachersBtn");
   list.replaceChildren();
+  $("teacherArchive").replaceChildren();
+  $("rosterCount").textContent = "";
   if (!schoolId) {
     setButtonBusy(refresh, false, "");
     return;
@@ -537,23 +593,22 @@ async function loadTeacherRoster() {
     if (version === teacherRosterLoadVersion) setButtonBusy(refresh, false, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
   }
   if (version !== teacherRosterLoadVersion) return;
-  if ($("rosterSchool").value !== schoolId) return;
-  if (error || !Array.isArray(data?.teachers)) {
+  if ($("overviewSchool").value !== schoolId) return;
+  const failed = Boolean(error || !Array.isArray(data?.teachers));
+  markLoad("teachers", schoolId, failed);
+  refresh.hidden = !failed;
+  if (failed) {
+    renderOverview();
     message("rosterMessage", (rateLimitMessage(error) ?? (uiText("admin.school_admin.loadTeacherRoster",undefined,adminTextHy))), true);
     return;
   }
   dashboardState.teachers.set(schoolId, data.teachers);
   renderOverview();
-  message("rosterMessage", data.teachers.length ? "" : uiText("admin.school_admin.loadTeacherRoster.2",undefined,adminTextHy));
-  appendRosterGroup(list, uiText("admin.admin.cards.3",undefined,adminTextHy),
-    data.teachers.filter((teacher) => teacher.membership_status === "active"), schoolId);
-  appendRosterGroup(list, uiText("admin.school_admin.loadTeacherRoster.3",undefined,adminTextHy),
-    data.teachers.filter((teacher) => teacher.membership_status === "archived"), schoolId, true);
-  appendRosterHistory(list,
-    data.teachers.filter((teacher) => !["active", "archived"].includes(teacher.membership_status)), schoolId);
+  renderTeacherRoster(data.teachers, schoolId);
 }
 
 async function loadTeacherSubjects(schoolId) {
+  const version = ++subjectLoadVersion;
   const subjectSelect = $("teacherSubject");
   subjectSelect.replaceChildren();
   subjectSelect.disabled = true;
@@ -562,9 +617,15 @@ async function loadTeacherSubjects(schoolId) {
   loadingOption.selected = true;
   subjectSelect.add(loadingOption);
 
-  const { data: options, error } = await invokeRateAware(supabase,"get-school-subject-options", {
-    body: { schoolId },
-  });
+  let options, error;
+  try {
+    ({ data: options, error } = await invokeRateAware(supabase,"get-school-subject-options", {
+      body: { schoolId },
+    }));
+  } catch (requestError) {
+    error = requestError;
+  }
+  if (version !== subjectLoadVersion) return true;
   const subjects = options?.subjects;
   subjectSelect.replaceChildren();
 
@@ -584,96 +645,147 @@ async function loadTeacherSubjects(schoolId) {
 }
 
 async function loadYears() {
-  const schoolId = $("yearSchool").value;
-  const list = $("yearList");
+  const version = ++yearLoadVersion;
+  const schoolId = $("overviewSchool").value;
+  const list = $("yearList"), archive = $("yearArchive"), refresh = $("refreshYearsBtn");
   list.replaceChildren();
+  archive.replaceChildren();
   if (!schoolId) return;
-  const { data, error } = await invokeRateAware(supabase,"manage-school-academic-year", {
-    body: { action: "list", schoolId },
-  });
-  if (error || !Array.isArray(data?.years)) {
+  setButtonBusy(refresh, true, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
+  let data, error;
+  try {
+    ({ data, error } = await invokeRateAware(supabase,"manage-school-academic-year", {
+      body: { action: "list", schoolId },
+    }));
+  } catch (requestError) {
+    error = requestError;
+  } finally {
+    if (version === yearLoadVersion) setButtonBusy(refresh, false, "");
+  }
+  if (version !== yearLoadVersion || $("overviewSchool").value !== schoolId) return;
+  const failed = Boolean(error || !Array.isArray(data?.years));
+  markLoad("years", schoolId, failed);
+  refresh.hidden = !failed;
+  if (failed) {
+    renderOverview();
     message("yearMessage", (rateLimitMessage(error) ?? (uiText("admin.school_admin.loadYears",undefined,adminTextHy))), true);
     return;
   }
   dashboardState.years.set(schoolId, data.years);
   renderOverview();
-  if (!data.years.length) {
+  const active = data.years.filter((year) => year.status === "active");
+  const archived = data.years.filter((year) => year.status !== "active");
+  message("yearMessage", "");
+  if (!active.length) {
     const empty = document.createElement("p");
-    empty.className = "subtle";
+    empty.className = "sa-muted";
     empty.textContent = uiText("admin.school_admin.loadYears.2",undefined,adminTextHy);
     list.append(empty);
   }
-  const groups = [
-    [uiText("admin.school_admin.groups",undefined,adminTextHy), data.years.filter((year) => year.status === "active"), false],
-    [uiText("admin.school_admin.groups.2",undefined,adminTextHy), data.years.filter((year) => year.status !== "active"), true],
-  ];
-  const today = new Date().toISOString().slice(0, 10);
-  for (const [titleText, years, archived] of groups) {
-    if (!years.length) continue;
-    const group = document.createElement(archived ? "details" : "section");
-    group.className = `year-group${archived ? " year-group-archived" : ""}`;
-    const title = document.createElement(archived ? "summary" : "h3");
-    title.className = "year-group-title";
-    title.textContent = `${titleText} · ${years.length}`;
-    group.append(title);
-    for (const year of years) {
-      const item = document.createElement("article");
-      item.className = "year-row";
-      const details = document.createElement("div");
-      const name = document.createElement("strong");
-      name.textContent = year.label;
-      const dates = document.createElement("span");
-      dates.textContent = `${year.starts_on} – ${year.ends_on}`;
-      details.append(name, dates);
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = `ghost${archived ? "" : " danger-ghost"}`;
-      button.textContent = archived ? uiText("admin.admin.actionButtons.7",undefined,adminTextHy) : uiText("admin.admin.actionButtons.4",undefined,adminTextHy);
-      const canRestore = year.starts_on <= today && today <= year.ends_on;
-      button.disabled = archived && !canRestore;
-      if (button.disabled) button.title = uiText("admin.school_admin.loadYears.3",undefined,adminTextHy);
-      button.addEventListener("click", async () => {
-        if (!archived && !window.confirm(
-          uiText("admin.school_admin.loadYears.4",undefined,adminTextHy),
-        )) return;
-        setButtonBusy(button, true, archived ? uiText("admin.school_admin.teacherCard.8",undefined,adminTextHy) : uiText("admin.school_admin.teacherCard.9",undefined,adminTextHy));
-        const { data: result, error: updateError } = await invokeRateAware(supabase,"manage-school-academic-year", {
-          body: { action: archived ? "restore" : "archive", schoolId, yearId: year.id },
-        });
-        if (updateError || result?.updated !== true) {
-          setButtonBusy(button, false, "");
-          return message("yearMessage", (rateLimitMessage(updateError) ?? (archived
-            ? uiText("admin.school_admin.loadYears.5",undefined,adminTextHy)
-            : uiText("admin.school_admin.loadYears.6",undefined,adminTextHy))), true);
-        }
-        await loadYears();
-        if ($("rosterSchool").value === schoolId) await loadTeacherRoster();
-        else {
-          dashboardState.teachers.delete(schoolId);
-          renderOverview();
-        }
-        if ($("overviewSchool").value === schoolId) await loadSchoolAnalytics({ resetFilters: true });
-        message("yearMessage", archived
-          ? uiText("admin.school_admin.loadYears.7",undefined,adminTextHy)
-          : uiText("admin.school_admin.loadYears.8",undefined,adminTextHy));
-      });
-      item.append(details, button);
-      group.append(item);
-    }
-    list.append(group);
+  $("yearNew").open = !active.length;
+  list.append(...active.map((year) => yearCard(year, schoolId)));
+  if (archived.length) {
+    const fold = document.createElement("details"), summary = document.createElement("summary"), body = document.createElement("div");
+    fold.className = "sa-fold";
+    summary.textContent = uiText("admin.school_admin.archivedYears",{count:String(archived.length)},adminTextHy);
+    body.className = "sa-fold-body sa-page";
+    body.append(...archived.map((year) => yearCard(year, schoolId)));
+    fold.append(summary, body);
+    archive.append(fold);
   }
 }
 
-$("overviewSchool").addEventListener("change", async (event) => {
-  const schoolId = event.currentTarget.value;
-  for (const id of ["yearSchool", "rosterSchool", "teacherSchool"]) $(id).value = schoolId;
-  message("overviewMessage", uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
+function yearCard(year, schoolId) {
+  const archived = year.status !== "active";
+  const card = document.createElement(archived ? "div" : "section");
+  card.className = archived ? "sa-year" : "card sa-card sa-year";
+  const name = document.createElement(archived ? "strong" : "h2"), dates = document.createElement("p"), note = document.createElement("p");
+  const day = today();
+  name.textContent = year.label;
+  dates.textContent = [`${numericDate(year.starts_on) ?? "—"} – ${numericDate(year.ends_on) ?? "—"}`,
+    archived ? "" : day < year.starts_on ? uiText("admin.school_admin.yearFuture",undefined,adminTextHy)
+      : day > year.ends_on ? uiText("admin.school_admin.yearOver",undefined,adminTextHy)
+        : uiText("admin.school_admin.yearCurrent",undefined,adminTextHy)].filter(Boolean).join(" · ");
+  note.className = "sa-muted";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = `ghost${archived ? "" : " danger-ghost"}`;
+  button.textContent = archived ? uiText("admin.admin.actionButtons.7",undefined,adminTextHy) : uiText("admin.school_admin.archiveYear",undefined,adminTextHy);
+  // An old year stays as history: a line of text says so instead of a button that cannot work.
+  const canRestore = year.starts_on <= day && day <= year.ends_on;
+  note.textContent = !archived ? uiText("admin.school_admin.archiveYearNote",undefined,adminTextHy)
+    : canRestore ? "" : uiText("admin.school_admin.loadYears.3",undefined,adminTextHy);
+  button.addEventListener("click", async () => {
+    if (!archived && !window.confirm(
+      uiText("admin.school_admin.loadYears.4",undefined,adminTextHy),
+    )) return;
+    setButtonBusy(button, true, archived ? uiText("admin.school_admin.teacherCard.8",undefined,adminTextHy) : uiText("admin.school_admin.teacherCard.9",undefined,adminTextHy));
+    let result, updateError;
+    try {
+      ({ data: result, error: updateError } = await invokeRateAware(supabase,"manage-school-academic-year", {
+        body: { action: archived ? "restore" : "archive", schoolId, yearId: year.id },
+      }));
+    } catch (requestError) {
+      updateError = requestError;
+    }
+    if (updateError || result?.updated !== true) {
+      setButtonBusy(button, false, "");
+      return message("yearMessage", (rateLimitMessage(updateError) ?? (archived
+        ? uiText("admin.school_admin.loadYears.5",undefined,adminTextHy)
+        : uiText("admin.school_admin.loadYears.6",undefined,adminTextHy))), true);
+    }
+    await reloadAfterYearChange(schoolId);
+    message("yearMessage", archived
+      ? uiText("admin.school_admin.loadYears.7",undefined,adminTextHy)
+      : uiText("admin.school_admin.loadYears.8",undefined,adminTextHy));
+  });
+  card.append(name, dates);
+  if (!archived || canRestore) card.append(button);
+  if (note.textContent) card.append(note);
+  return card;
+}
+
+async function reloadAfterYearChange(schoolId) {
+  if ($("overviewSchool").value !== schoolId) return;
+  await Promise.all([loadYears(), loadTeacherRoster(), loadSchoolAnalytics({ resetFilters: true })]);
+}
+
+async function loadSchool() {
+  const schoolId = $("overviewSchool").value;
+  renderOverview();
   const [subjectsLoaded] = await Promise.all([
     loadTeacherSubjects(schoolId), loadYears(), loadTeacherRoster(), loadSchoolAnalytics({ resetFilters: true }),
   ]);
-  if (!subjectsLoaded) message("teacherMessage", uiText("admin.school_admin.page",undefined,adminTextHy), true);
-  renderOverview();
+  if (!subjectsLoaded && $("overviewSchool").value === schoolId)
+    message("teacherMessage", uiText("admin.school_admin.page",undefined,adminTextHy), true);
+}
+
+// Old links to the invitation sections still land in the right place.
+function followHash() {
+  if (location.hash === "#teacherPanel") openInviteForm(true, true);
+}
+
+$("overviewSchool").addEventListener("change", async () => {
+  for (const id of ["teacherMessage", "teachersMessage", "yearMessage", "yearFormMessage"]) message(id, "");
+  $("teacherSearch").value = "";
+  renderPendingInvites();
+  await loadSchool();
 });
+$("overviewRetry").addEventListener("click", async () => {
+  const button = $("overviewRetry"), schoolId = $("overviewSchool").value;
+  setButtonBusy(button, true, uiText("admin.school_admin.loadSchoolAnalytics.2",undefined,adminTextHy));
+  try {
+    await Promise.all([
+      loadFailed("invitations", "") && loadPendingInvites(), loadFailed("years", schoolId) && loadYears(),
+      loadFailed("teachers", schoolId) && loadTeacherRoster(),
+      loadFailed("results", schoolId) && loadSchoolAnalytics({ resetFilters: true }),
+    ]);
+  } finally { setButtonBusy(button, false, ""); }
+});
+$("inviteTeacherBtn").addEventListener("click", () => openInviteForm(true, true));
+$("closeInviteBtn").addEventListener("click", () => openInviteForm(false, true));
+$("teacherSearch").addEventListener("input", filterTeachers);
+window.addEventListener("hashchange", followHash);
 $("refreshAnalyticsBtn").addEventListener("click", () => loadSchoolAnalytics());
 $("analyticsYearFilter").addEventListener("change", () => {
   $("analyticsProgrammeFilter").value = "";
@@ -696,32 +808,38 @@ $("analyticsArchivedClasses").addEventListener("change", () => {
 $("analyticsClassFilter").addEventListener("change", () => { $("analyticsReleaseFilter").value="";$("analyticsUnitFilter").value="";loadSchoolAnalytics(); });
 $("analyticsReleaseFilter").addEventListener("change", () => { $("analyticsUnitFilter").value="";loadSchoolAnalytics(); });
 $("analyticsUnitFilter").addEventListener("change", () => loadSchoolAnalytics());
-$("yearSchool").addEventListener("change", () => { message("yearMessage", ""); loadYears(); });
 $("yearForm").addEventListener("submit", async (event) => {
   event.preventDefault();
-  const button = event.currentTarget.querySelector("button[type=submit]");
+  const form = event.currentTarget, button = form.querySelector("button[type=submit]"), schoolId = $("overviewSchool").value;
   setButtonBusy(button, true, uiText("admin.school_admin.page.2",undefined,adminTextHy));
-  message("yearMessage", "");
-  const { data, error } = await invokeRateAware(supabase,"manage-school-academic-year", {
-    body: {
-      action: "create", schoolId: $("yearSchool").value,
-      label: $("yearLabel").value.trim(), startsOn: $("yearStart").value, endsOn: $("yearEnd").value,
-    },
-  });
+  message("yearFormMessage", "");
+  let data, error;
+  try {
+    ({ data, error } = await invokeRateAware(supabase,"manage-school-academic-year", {
+      body: {
+        action: "create", schoolId,
+        label: $("yearLabel").value.trim(), startsOn: $("yearStart").value, endsOn: $("yearEnd").value,
+      },
+    }));
+  } catch (requestError) {
+    error = requestError;
+  }
+  // The service explains a refusal in the response body, which arrives with the error.
+  const refusal = error ? await functionErrorCode(error) : data?.error;
   setButtonBusy(button, false, uiText("admin.school_admin.page.2",undefined,adminTextHy));
   if (error || !data?.yearId) {
-    message("yearMessage", (rateLimitMessage(error) ?? (data?.error === "school_year_overlap"
+    message("yearFormMessage", (rateLimitMessage(error) ?? (refusal === "school_year_overlap"
       ? uiText("admin.school_admin.page.3",undefined,adminTextHy)
       : uiText("admin.school_admin.page.4",undefined,adminTextHy))), true);
     return;
   }
+  form.reset();
+  await reloadAfterYearChange(schoolId);
   message("yearMessage", uiText("admin.school_admin.page.5",undefined,adminTextHy));
-  await loadYears();
-  if ($("overviewSchool").value === $("yearSchool").value) await loadSchoolAnalytics({ resetFilters: true });
 });
 
 $("refreshTeachersBtn").addEventListener("click", loadTeacherRoster);
-$("rosterSchool").addEventListener("change", loadTeacherRoster);
+$("refreshYearsBtn").addEventListener("click", loadYears);
 $("refreshInvitesBtn").addEventListener("click", loadPendingInvites);
 $("schoolForm").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -733,18 +851,20 @@ $("schoolForm").addEventListener("submit", async (event) => {
 $("teacherForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   await invite("teacher", {
-    schoolId: $("teacherSchool").value,
+    schoolId: $("overviewSchool").value,
     subjectId: $("teacherSubject").value,
     email: $("teacherEmail").value.trim(),
   }, "teacherMessage", event.currentTarget);
 });
-$("teacherSchool").addEventListener("change", async (event) => {
-  message("teacherMessage", "");
-  const loaded = await loadTeacherSubjects(event.currentTarget.value);
-  if (!loaded) message("teacherMessage", uiText("admin.school_admin.page",undefined,adminTextHy), true);
-});
 supabase.auth.onAuthStateChange((event) => {
-  if(event === "SIGNED_OUT") { ++analyticsLoadVersion; ++teacherRosterLoadVersion; $("analyticsEvidenceGroups").replaceChildren(); for(const id of ["overviewPanel","teachersPanel","yearPanel","teacherPanel","pendingPanel"]) $(id).classList.add("hidden"); }
+  if (event !== "SIGNED_OUT") return;
+  ++analyticsLoadVersion; ++teacherRosterLoadVersion; ++yearLoadVersion; ++inviteLoadVersion; ++subjectLoadVersion;
+  // Nothing about the school stays on the page after sign-out.
+  for (const id of ["analyticsEvidenceGroups", "analyticsResults", "teacherRoster", "teacherArchive", "pendingInvites",
+    "overviewTodoList", "overviewStepList", "yearList", "yearArchive", "overviewSchool",
+    "analyticsYearFilter", "analyticsProgrammeFilter", "analyticsClassFilter", "analyticsReleaseFilter", "analyticsUnitFilter"]) $(id).replaceChildren();
+  for (const id of ["overviewTitle", "overviewSchoolCode", "analyticsScope", "overviewYear", "overviewYearNote"]) $(id).textContent = "";
+  for (const id of ["overviewPanel", "teachersPanel", "resultsPanel", "yearPanel", "schoolSwitch"]) $(id).classList.add("hidden");
 });
 $("signOutBtn").addEventListener("click", async () => {
   await signOutAccount(supabase, { redirect: "./account-access" });
@@ -768,6 +888,9 @@ if (profile?.account_status !== "active" || !["admin", "school_admin"].includes(
       location.replace("./admin-security.html");
     } else {
       $("masterPanel").classList.remove("hidden");
+      // The platform administrator has the invitation list without the school's pages.
+      $("masterPanel").after($("pendingPanel"));
+      void loadPendingInvites();
     }
   }
 
@@ -779,28 +902,14 @@ if (profile?.account_status !== "active" || !["admin", "school_admin"].includes(
       $("denied").classList.remove("hidden");
     } else {
       dashboardState.schools = schools;
-      for (const school of schools) {
-        $("overviewSchool").add(new Option(school.name, school.id));
-        $("teacherSchool").add(new Option(school.name, school.id));
-        $("yearSchool").add(new Option(school.name, school.id));
-        $("rosterSchool").add(new Option(school.name, school.id));
-      }
-      $("overviewPanel").classList.remove("hidden");
-      $("yearPanel").classList.remove("hidden");
-      $("teacherPanel").classList.remove("hidden");
-      $("teachersPanel").classList.remove("hidden");
-      const [, subjectsLoaded] = await Promise.all([
-        loadYears(),
-        loadTeacherSubjects(schools[0].id),
-        loadTeacherRoster(),
-        loadSchoolAnalytics({ resetFilters: true }),
-      ]);
-      if (!subjectsLoaded) message("teacherMessage", uiText("admin.school_admin.page",undefined,adminTextHy), true);
+      for (const school of schools) $("overviewSchool").add(new Option(school.name, school.id));
+      // One choice of school serves every section, and only when there is a choice.
+      $("schoolSwitch").classList.toggle("hidden", schools.length < 2);
+      $("staffHeader").classList.add("hidden");
+      for (const id of ["overviewPanel", "teachersPanel", "resultsPanel", "yearPanel"]) $(id).classList.remove("hidden");
+      followHash();
+      void loadPendingInvites();
+      await loadSchool();
     }
-  }
-
-  if (profile.role === "admin" || !$("teacherPanel").classList.contains("hidden")) {
-    $("pendingPanel").classList.remove("hidden");
-    void loadPendingInvites();
   }
 }

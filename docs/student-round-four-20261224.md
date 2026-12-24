@@ -35,6 +35,10 @@ Dates are shared core code and carry no subject rule. The other items are studen
 
 No production QA script reads the tab order, the banners, the skill rows, the material version or a formatted date, so none needed a change. Seven workflows list the new `web/local-dates.mjs` among their triggers.
 
+## Release
+
+John merged [PR 601](https://github.com/johnvanesyan-arch/HaiEdu/pull/601) at 14:36 UTC as `118ff426`. CI passed on that commit at 15:01 UTC. At 15:02 UTC `haiedu.am` and `www.haiedu.am` both pointed to the deployment built from it. No signed-in check was made on the live site.
+
 ## Verification
 
 - 91 native browser test files pass. The full run found four files whose fixtures had to allow the new dates file or whose expectations changed; these were corrected and the 28 files touching the changed pages were run again.

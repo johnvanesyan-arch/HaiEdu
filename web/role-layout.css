@@ -301,3 +301,26 @@ body[data-role-workspace="teacher"] .hm-teacher-compact .hm-teacher-primary butt
 body[data-role-workspace="teacher"] .hm-teacher-compact .hm-teacher-primary button.hm-teacher-more.ghost:is(:hover, :focus-visible, [aria-expanded="true"], .hm-teacher-more-current) {
   color: var(--hm-blue); background: var(--hm-soft);
 }
+
+/* Four-item shell with icons. Phones keep the logo, the account link and all four
+   destinations on screen; the account page holds Sign out. */
+.hm-nav-icon { display: inline-flex; flex: none; }
+.hm-nav-icon svg { width: 1.375rem; height: 1.375rem; }
+body:is([data-role-workspace],[data-staff-preview]) .hm-nav-compact .hm-role-nav a { gap: .625rem; }
+.hm-account-short { display: none; }
+body:is([data-role-workspace],[data-staff-preview]) .hm-nav-compact .hm-role-foot a :is(.hm-account-full, .hm-account-short) { color: inherit; font-size: inherit; }
+@media (max-width: 1100px) {
+  body:is([data-role-workspace],[data-staff-preview]) .hm-role-sidebar.hm-nav-compact { grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .25rem .5rem; padding: .375rem min(.75rem, 3vw); container: hm-compact-nav / inline-size; }
+  body:is([data-role-workspace],[data-staff-preview]) .hm-nav-compact .hm-role-brand { grid-column: 1; grid-row: 1; }
+  body:is([data-role-workspace],[data-staff-preview]) .hm-nav-compact .hm-role-foot { grid-column: 2; grid-row: 1; display: block; padding: 0; border: 0; }
+  body:is([data-role-workspace],[data-staff-preview]) .hm-nav-compact .hm-role-foot > .hm-sidebar-signout { display: none; }
+  .hm-nav-compact .hm-account-full { display: none; }
+  .hm-nav-compact .hm-account-short { display: inline; }
+  body:is([data-role-workspace],[data-staff-preview]) .hm-nav-compact .hm-role-nav { grid-row: 2; display: grid; grid-template-columns: repeat(4, auto); gap: 2px; padding: 0; overflow: visible; }
+  body:is([data-role-workspace],[data-staff-preview]) .hm-nav-compact .hm-role-nav a { flex-direction: column; justify-content: flex-start; gap: .1875rem; padding: .4375rem .125rem; font-size: .75rem; line-height: 1.25; text-align: center; }
+  /* Enlarged text: two rows of two, so every word stays whole. */
+  @container hm-compact-nav (max-width: 18.5rem) {
+    body:is([data-role-workspace],[data-staff-preview]) .hm-nav-compact .hm-role-nav { grid-template-columns: repeat(2, auto); }
+    body:is([data-role-workspace],[data-staff-preview]) .hm-nav-compact .hm-role-nav a { font-size: .6875rem; }
+  }
+}

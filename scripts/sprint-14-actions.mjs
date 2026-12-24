@@ -240,11 +240,13 @@ try {
     check(`${s}: preview counts only new assignment, grant and unused credentials`,impact.offboarding.activeAssignments===1 && impact.offboarding.activeSubjectGrants===1 && impact.offboarding.unusedInvitations===1 && impact.offboarding.unusedJoinCodes===1);
     await archive(entry);
     stage = `${s}: admin offboarding UI`;
-    const page=await pageFor(admin,'school-admin.html#teachersPanel');
-    await page.locator('#rosterSchool').selectOption(schoolId);
-    const button=()=>page.locator('.roster-card').filter({has:page.locator(`a[href*="membership=${member.id}"]`)}).getByRole('button',{name:'Դադարեցնել աշխատանքը',exact:true});
-    // Wait for the actual dialog: a concurrent roster refresh can replace the
-    // busy button with an enabled one before the preview request completes.
+    // The list leads to the teacher's own page, which is the only place that ends a membership.
+    const page=await pageFor(admin,`school-teacher.html?school=${encodeURIComponent(schoolId)}&membership=${encodeURIComponent(member.id)}`);
+    const access=page.getByTestId('teacher-access');
+    await expect(access).toBeVisible();
+    await access.locator('summary').click();
+    const button=()=>access.getByRole('button',{name:'Դադարեցնել աշխատանքը',exact:true});
+    // Wait for the actual dialog: the preview request completes before it opens.
     await expect(button()).toHaveCount(1);
     stage = `${s}: offboarding cancel dialog`;
     const cancelDialog = page.waitForEvent('dialog');
@@ -266,13 +268,12 @@ try {
     const payload=await result.json();
     check(`${s}: actual admin UI offboards only new membership`,result.status()===200 && payload.offboarding?.ended===true,result.status());
     member.ended=true;
-    // Verify the completed UI state independently of the localized message wording.
-    await expect(button()).toHaveCount(0);
-    await expect(page.locator('#refreshTeachersBtn')).toBeEnabled();
-    await expect(page.locator('#teacherRoster .roster-status-ended').first()).toBeAttached();
-    await expect(page.locator('#rosterMessage')).toHaveClass(/\bis-success\b/);
-    await expect(page.locator('#rosterMessage')).not.toHaveClass(/\bis-error\b/);
-    check(`${s}: offboarding refreshes the roster and reports success`,true);
+    // The page reloads the teacher: an ended membership offers no further access actions.
+    await expect(page.getByTestId('teacher-status')).toHaveText('Անդամակցությունն ավարտված է');
+    await expect(access).toBeHidden();
+    await expect(page.locator('#detailMessage')).toHaveClass(/\bis-success\b/);
+    await expect(page.locator('#detailMessage')).not.toHaveClass(/\bis-error\b/);
+    check(`${s}: offboarding refreshes the teacher page and reports success`,true);
     await page.context().close();
     const ended=await call(admin,'get-school-teachers',{schoolId},`${s}: verify ended membership`);
     check(`${s}: ended membership has no live grants or assignments`,ended.teachers.some(t=>t.membership_id===member.id && t.membership_status==='ended' && t.subjects.length===0 && t.classes.length===0));

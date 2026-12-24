@@ -1,6 +1,6 @@
 # School admin audit — 24 December 2026
 
-John asked for a design and wiring audit of the school admin pages. **Nothing is built. Each item needs John's approval.**
+John asked for a design and wiring audit of the school admin pages. John approved items 1–7 later the same day; see [what was built](school-admin-pages-20261224.md). Item 8 is not approved.
 
 ## What was checked
 
@@ -47,7 +47,7 @@ Ranked by whether the problem blocks or misleads the admin, then how often it is
 2. **Give a teacher another subject** from the teacher's page (F3). The server function exists. Removing a subject also needs a small server change.
 3. **Short Home** (C1, C2): what needs action first, then four numbers that link to their pages. No repeated shortcuts.
 4. **Results on their own page** (C3, C9): totals first, then one row per class, with filters and technical notes folded. Results stay separate as the rules require.
-5. **One Teachers page** (C4, C10, F6): invite button, waiting invitations, then one compact row per teacher with search. An expired invitation offers “Invite again”. Archive and stop work move to the teacher's page, each with one line on what it does.
+5. **One Teachers page** (C4, C10, F6): invite button, waiting invitations, then one compact row per teacher with search. An expired invitation offers “Invite again” (found impossible without a server change; see the build record). Archive and stop work move to the teacher's page, each with one line on what it does.
 6. **Clear titles and menu** (C5–C7): each page has its own title; four menu entries, Home, Teachers, Results and School year, in one phone row; the school list appears once, only for accounts with several schools.
 7. **School year** (C8): current year first; the form folded behind “Open a new year”; dates as 01.09.2026.
 8. **Classes without a teacher** (F4): show them on Home and give a class to another teacher. This needs a new server function and separate approval.

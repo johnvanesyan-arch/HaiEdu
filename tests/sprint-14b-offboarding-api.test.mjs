@@ -56,16 +56,16 @@ test('activation unbans before granting profile access; master admin MFA still e
  for(const opts of [{aal:'aal1'},{actor:{role:'school_admin'}},{live:false}]){const r=await invoke('manage-admin-account',{action:'suspend',targetUserId:target},opts);assert.equal(r.status,403);assert.equal(r.calls.length,0);}
 });
 async function ui({confirm=true,changed=false,error=null}={}){
- const source=readFileSync('web/school-admin.js','utf8').split('async function offboardTeacher')[1].split('\nfunction teacherCard')[0];
- const calls=[],busy=[],messages=[];let current=school,refresh=0,confirmations=0;
- const ctx={supabase:{functions:{invoke:async(_name,{body})=>{calls.push(body);if(body.action==='preview_offboard'){if(changed)current='other';return {data:{offboarding:{revision,activeAssignments:2,activeSubjectGrants:1,unusedInvitations:3,unusedJoinCodes:4}}};}return error?{error:{context:new Response(JSON.stringify({error}))}}:{data:{offboarding:{ended:true}}};}}},setButtonBusy:(_b,v)=>busy.push(v),$ :()=>({value:current}),window:{confirm:()=>{confirmations++;return confirm;}},message:(...args)=>messages.push(args),loadTeacherRoster:async()=>{refresh++;}};
- vm.runInNewContext('async function offboardTeacher'+source+';this.run=offboardTeacher;',Object.assign(ctx,rateFeedbackBindings,interfaceCopyBindings));await ctx.run({membership_id:target,display_name:'Test Teacher'},school,{});
+ const source=readFileSync('web/school-teacher.js','utf8').split('async function offboardTeacher')[1].split('\n// The two school reads')[0];
+ const calls=[],busy=[],messages=[];let refresh=0,confirmations=0;
+ const ctx={supabase:{functions:{invoke:async(_name,{body})=>{calls.push(body);if(body.action==='preview_offboard'){if(changed)ctx.live=false;return {data:{offboarding:{revision,activeAssignments:2,activeSubjectGrants:1,unusedInvitations:3,unusedJoinCodes:4}}};}return error?{error:{context:new Response(JSON.stringify({error}))}}:{data:{offboarding:{ended:true}}};}}},setButtonBusy:(_b,v)=>busy.push(v),live:true,window:{confirm:()=>{confirmations++;return confirm;}},message:(...args)=>messages.push(args),loadTeacher:async()=>{refresh++;}};
+ vm.runInNewContext('async function offboardTeacher'+source+';this.run=offboardTeacher;',Object.assign(ctx,rateFeedbackBindings,interfaceCopyBindings));await ctx.run({membershipId:target,displayName:'Test Teacher'},school,{});
  return {calls,busy,messages,refresh,confirmations};
 }
-test('dashboard cancellation or context change cannot offboard',async()=>{
+test('teacher page cancellation or sign-out cannot offboard',async()=>{
  for(const opts of [{confirm:false},{changed:true}]){const r=await ui(opts);assert.equal(r.calls.length,1);assert.equal(r.refresh,0);assert.equal(r.busy.at(-1),false);}
 });
-test('dashboard sends confirmed revision and treats stale preview as failure',async()=>{
+test('teacher page sends confirmed revision and treats stale preview as failure',async()=>{
  const r=await ui();assert.equal(r.calls.length,2);assert.equal(r.calls[1].revision,revision);assert.equal(r.refresh,1);assert.equal(r.confirmations,1);
- const stale=await ui({error:'teacher_offboarding_preview_changed'});assert.equal(stale.refresh,0);assert.equal(stale.messages.at(-1)[2],true);assert.equal(stale.busy.at(-1),false);
+ const stale=await ui({error:'teacher_offboarding_preview_changed'});assert.equal(stale.refresh,0);assert.equal(stale.messages.at(-1)[1],true);assert.equal(stale.busy.at(-1),false);
 });

@@ -6,7 +6,7 @@ import ts from 'typescript';
 import {adminTextHy} from '../web/admin-copy.hy.mjs';
 import {runtimeHyText} from '../web/runtime-locale.hy.mjs';
 import {copyParameters} from '../web/interface-locale.mjs';
-const controllers=['admin.js','school-admin.js','school-teacher.js','admin-security.js','curriculum-transition.js'];
+const controllers=['admin.js','school-admin.js','school-teacher.js','school-results.mjs','admin-security.js','curriculum-transition.js'];
 const source=file=>readFileSync(path.join(process.env.ADMIN_COPY_SOURCE_ROOT||'web',file),'utf8');
 test('admin catalogue contains only flat plain-text copy with valid named slots',()=>{
  assert.ok(Object.keys(adminTextHy).length>0);assert.ok(Object.isFrozen(adminTextHy));

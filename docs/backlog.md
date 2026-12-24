@@ -7,7 +7,7 @@ Use the [status register](project-status.md) to check whether a later decision s
 ## Dated updates
 
 <!-- teacher-screen-release-20261224 -->
-**24 December 2026 UTC — [Student rounds one to three released](student-round-three-20261224.md#release).** Check them with a signed-in student. John still has to approve the four [writing task note drafts](writing-task-notes-draft-20261224.md) and decide whether Unit 6 needs a help note. The English rule label in some assessment rules remains.
+**24 December 2026 UTC — [Student rounds one to four released](student-round-four-20261224.md#release).** Check them with a signed-in student. The [school admin pages](school-admin-pages-20261224.md) are built and wait for release; inviting again after an expired invitation, giving a class to another teacher and removing a subject each need a server change and John's approval. John still has to approve the four [writing task note drafts](writing-task-notes-draft-20261224.md) and decide whether Unit 6 needs a help note. The English rule label in some assessment rules remains.
 
 **24 December 2026 UTC — [Student course page released](student-course-page-20261224.md#release).** Check it with a signed-in student. The 15 units without a final check still need that content.
 

@@ -104,7 +104,10 @@ for(const [file,gate] of pages)test(`Forest staff ${file}: role layout, compact 
       await noPageOverflow(page,`${file}/${width}/${scale}`);
       const navigation=await checkNavigation(page);
       assert.deepEqual(navigation.errors,[],`${file}/${width}/${scale}: full keyboard-readable navigation`);
-      assert.ok(navigation.links.length>=6,'the role menu and account/logout controls must remain present');
+      // The school menu keeps four destinations and the account link on phones;
+      // the account page holds Sign out there.
+      const compactSchool=file.startsWith('school-')&&width<=1100;
+      assert.ok(navigation.links.length>=(compactSchool?5:6),'the role menu and account/logout controls must remain present');
       navigationRows.push({page:file,width,textScale:scale,controls:navigation.links,keyboard:true,fullWords:true,scope:'actual page/shared role shell; simulated authorization, not authenticated production acceptance'});
       if(scale===200&&['teacher.html','school-admin.html','admin.html','content-review.html'].includes(file)&&[1280,360].includes(width)){
         await page.evaluate(()=>window.scrollTo(0,0));
@@ -120,8 +123,9 @@ for(const [file,gate] of pages)test(`Forest staff ${file}: role layout, compact 
       assert.equal(await account.evaluate(e=>e===document.activeElement),true);
       assert.ok(await account.evaluate(e=>e.getBoundingClientRect().height>=44));
       const signout=page.locator('.hm-role-foot .hm-sidebar-signout');
-      await expect(signout).toBeVisible();
-      assert.ok(await signout.evaluate(e=>e.getBoundingClientRect().height>=44));
+      if(compactSchool)await expect(signout).toBeHidden();
+      else await expect(signout).toBeVisible();
+      if(!compactSchool)assert.ok(await signout.evaluate(e=>e.getBoundingClientRect().height>=44));
       assert.equal(await page.locator('body[data-haiedu-student]').count(),0);
       assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(245, 246, 239)');
     }
@@ -130,6 +134,7 @@ for(const [file,gate] of pages)test(`Forest staff ${file}: role layout, compact 
   }
   const more=page.getByTestId("teacher-nav-more");
   if(file==='teacher.html'&&await more.isVisible()&&await more.getAttribute("aria-expanded")==='false')await more.click();
+  if(file.startsWith('school-'))await page.setViewportSize({width:1280,height:960});
   await page.locator('.hm-role-foot .hm-sidebar-signout').click();
   assert.equal(await page.evaluate(()=>window.__signouts),1,'the shared logout delegates once to the existing authorized controller');
   await page.evaluate(gate=>{document.getElementById(gate).classList.add('hidden');document.getElementById('authPanel')?.classList.remove('hidden');document.getElementById('signedOut')?.classList.remove('hidden');document.getElementById('denied')?.classList.remove('hidden');},gate);

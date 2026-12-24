@@ -118,23 +118,18 @@
             "current": "page"
           },
           {
-            "text": "Ուսումնական տարի",
-            "href": "#yearPanel",
-            "current": null
-          },
-          {
             "text": "Ուսուցիչներ",
             "href": "#teachersPanel",
             "current": null
           },
           {
-            "text": "Ուսուցչի հրավեր",
-            "href": "#teacherPanel",
+            "text": "Արդյունքներ",
+            "href": "#resultsPanel",
             "current": null
           },
           {
-            "text": "Սպասվող հրավերներ",
-            "href": "#pendingPanel",
+            "text": "Ուսումնական տարի",
+            "href": "#yearPanel",
             "current": null
           }
         ],
@@ -208,23 +203,18 @@
             "current": null
           },
           {
-            "text": "Ուսումնական տարի",
-            "href": "./school-admin.html#yearPanel",
-            "current": null
-          },
-          {
             "text": "Ուսուցիչներ",
             "href": "./school-admin.html#teachersPanel",
             "current": "page"
           },
           {
-            "text": "Ուսուցչի հրավեր",
-            "href": "./school-admin.html#teacherPanel",
+            "text": "Արդյունքներ",
+            "href": "./school-admin.html#resultsPanel",
             "current": null
           },
           {
-            "text": "Սպասվող հրավերներ",
-            "href": "./school-admin.html#pendingPanel",
+            "text": "Ուսումնական տարի",
+            "href": "./school-admin.html#yearPanel",
             "current": null
           }
         ],
@@ -1627,24 +1617,19 @@
             "current": null
           },
           {
-            "text": "Ուսումնական տարի",
-            "href": "#yearPanel",
-            "current": "page"
-          },
-          {
             "text": "Ուսուցիչներ",
             "href": "#teachersPanel",
             "current": null
           },
           {
-            "text": "Ուսուցչի հրավեր",
-            "href": "#teacherPanel",
+            "text": "Արդյունքներ",
+            "href": "#resultsPanel",
             "current": null
           },
           {
-            "text": "Սպասվող հրավերներ",
-            "href": "#pendingPanel",
-            "current": null
+            "text": "Ուսումնական տարի",
+            "href": "#yearPanel",
+            "current": "page"
           }
         ],
         "brand": {
@@ -1680,23 +1665,18 @@
             "current": null
           },
           {
-            "text": "Ուսումնական տարի",
-            "href": "#yearPanel",
-            "current": null
-          },
-          {
             "text": "Ուսուցիչներ",
             "href": "#teachersPanel",
             "current": "page"
           },
           {
-            "text": "Ուսուցչի հրավեր",
-            "href": "#teacherPanel",
+            "text": "Արդյունքներ",
+            "href": "#resultsPanel",
             "current": null
           },
           {
-            "text": "Սպասվող հրավերներ",
-            "href": "#pendingPanel",
+            "text": "Ուսումնական տարի",
+            "href": "#yearPanel",
             "current": null
           }
         ],
@@ -1733,24 +1713,19 @@
             "current": null
           },
           {
+            "text": "Ուսուցիչներ",
+            "href": "#teachersPanel",
+            "current": "page"
+          },
+          {
+            "text": "Արդյունքներ",
+            "href": "#resultsPanel",
+            "current": null
+          },
+          {
             "text": "Ուսումնական տարի",
             "href": "#yearPanel",
             "current": null
-          },
-          {
-            "text": "Ուսուցիչներ",
-            "href": "#teachersPanel",
-            "current": null
-          },
-          {
-            "text": "Ուսուցչի հրավեր",
-            "href": "#teacherPanel",
-            "current": null
-          },
-          {
-            "text": "Սպասվող հրավերներ",
-            "href": "#pendingPanel",
-            "current": "page"
           }
         ],
         "brand": {

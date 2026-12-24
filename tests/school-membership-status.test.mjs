@@ -18,11 +18,8 @@ test("school membership labels have one platform-wide meaning", () => {
 test("school admin separates membership status from global account status", () => {
   const code = read("web/school-admin.js");
   assert.match(code, /schoolMembershipStatus\(teacher\.membership_status\)/);
-  assert.match(code, /appendRosterHistory/);
-  const start=code.indexOf('function appendRosterHistory('),end=code.indexOf('\nasync function loadTeacherRoster(',start);
-  assert.ok(start>=0&&end>start);
-  assert.ok(code.slice(start,end).includes('summary.textContent = uiText("admin.school_admin.appendRosterHistory",{value1:String(teachers.length)},adminTextHy);'));
-  assert.equal(uiText('admin.school_admin.appendRosterHistory',{value1:'3'},adminTextHy),'Նախկին ուսուցիչներ · ավարտված անդամակցություններ (3)');
+  assert.ok(code.includes('uiText("admin.school_admin.formerTeachers",{count:String(ended.length)},adminTextHy)'));
+  assert.equal(uiText('admin.school_admin.formerTeachers',{count:'3'},adminTextHy),'Նախկին ուսուցիչներ · 3');
   assert.doesNotMatch(code, /Մուտքը դադարեցված է/);
 });
 

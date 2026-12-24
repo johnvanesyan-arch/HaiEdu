@@ -62,7 +62,7 @@ export const browserQaTargets = [
   },
   {
     workflow: ".github/workflows/sprint-14-actions-qa.yml",
-    entries: ["web/teacher.html", "web/teacher-workflows.html", "web/school-admin.html", "scripts/sprint-14-actions.mjs"],
+    entries: ["web/teacher.html", "web/teacher-workflows.html", "web/school-admin.html", "web/school-teacher.html", "scripts/sprint-14-actions.mjs"],
     runner: "scripts/sprint-14-actions.mjs",
   },
   {

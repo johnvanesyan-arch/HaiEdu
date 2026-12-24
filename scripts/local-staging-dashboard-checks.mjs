@@ -40,13 +40,14 @@ export async function dashboardReady(page, account, school, other) {
     await expect(page.locator('#overviewPanel')).toBeVisible();
     await expect(page.locator('#overviewSchool option')).toHaveCount(1);
     await expect(page.locator('#overviewSchool')).toHaveValue(school.school);
-    await expect(page.locator('#overviewSchool')).toContainText('Synthetic school '+label);
+    await expect(page.locator('#overviewTitle')).toHaveText('Synthetic school '+label);
     await expect(page.locator('#overviewTeachers')).toHaveText('1');
     await expect(page.locator('#overviewClasses')).toHaveText('1');
-    await expect(page.locator('#teachersPanel')).toContainText('Synthetic class '+label);
+    await expect(page.locator('#teacherRoster')).toContainText('1 դասարան');
     await expect(page.locator('#analyticsClassFilter')).toContainText('Synthetic class '+label);
-    await expect(page.locator('#analyticsMessage')).toHaveText('Ընտրված համատեքստում դեռ հաստատված ուսումնական աշխատանք չկա։');
-    await expect(page.locator('#refreshInvitesBtn')).toBeEnabled();
+    await expect(page.locator('#analyticsMessage')).toHaveText('Աշակերտները դեռ աշխատանք չեն ավարտել։');
+    await expect(page.getByTestId('school-home-problem')).toBeHidden();
+    await expect(page.getByTestId('school-home-todo')).toBeVisible();
   }
   await visibleSignOut(page,account.role);
   await expect(page.locator('body')).not.toContainText('Synthetic school '+other.label);
@@ -84,9 +85,18 @@ export async function dashboardInteraction(page, account, school) {
     await openTeacherClassTab(page,'students');
     await expect(page.locator('#roster')).toContainText('Synthetic '+account.school+' student');
   } else {
-    await page.getByRole('button',{name:'Թարմացնել տվյալները',exact:true}).click();
-    await expect(page.locator('#refreshAnalyticsBtn')).toBeEnabled();
-    await expect(page.locator('#analyticsMessage')).toHaveText('Ընտրված համատեքստում դեռ հաստատված ուսումնական աշխատանք չկա։');
+    // Teachers leads to the one teacher's own page, which names the class and its students.
+    const menu=page.locator('.hm-role-nav');
+    await menu.getByRole('link',{name:'Ուսուցիչներ',exact:true}).click();
+    await page.getByTestId('school-teacher-row').click();
+    await page.waitForURL(url=>/\/school-teacher(?:\.html)?$/.test(url.pathname));
+    await expect(page.locator('#teacherClasses')).toContainText('Synthetic class '+account.school);
+    await page.locator('#teacherClasses summary').first().click();
+    await expect(page.locator('#teacherClasses')).toContainText('Synthetic '+account.school+' student');
+    await menu.getByRole('link',{name:'Արդյունքներ',exact:true}).click();
+    await page.waitForURL(url=>/\/school-admin(?:\.html)?$/.test(url.pathname)&&url.hash==='#resultsPanel');
+    await expect(page.getByRole('heading',{name:'Արդյունքներ',level:1})).toBeVisible();
+    await expect(page.locator('#analyticsMessage')).toHaveText('Աշակերտները դեռ աշխատանք չեն ավարտել։');
     await expect(page.locator('#analyticsClassFilter')).toContainText('Synthetic class '+account.school);
   }
 }
@@ -116,7 +126,7 @@ export async function dashboardScreenshots(page, account, directory) {
 }
 
 async function privateDashboardHidden(page,role) {
-  for(const id of ({student:['modePanel'],teacher:['dashboardPanel'],school_admin:['overviewPanel','teachersPanel','yearPanel','teacherPanel','pendingPanel']}[role]))
+  for(const id of ({student:['modePanel'],teacher:['dashboardPanel'],school_admin:['overviewPanel','teachersPanel','resultsPanel','yearPanel']}[role]))
     await expect(page.locator('#'+id)).toBeHidden();
   await expect.poll(()=>page.locator('body').innerText()).not.toMatch(/Synthetic (school|class) [AB]/);
 }
@@ -156,7 +166,12 @@ export async function dashboardLateLogout(page,account,school,other,backendOrigi
     if(account.role==='student') {
       // Home reads the current unit again when the browser restores the page.
       await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
-    } else await page.locator(account.role==='teacher'?'[data-today-refresh]':'#refreshAnalyticsBtn').click();
+    } else if(account.role==='school_admin') {
+      // Results have no refresh button unless loading failed; choosing a class asks the server again.
+      await page.locator('.hm-role-nav').getByRole('link',{name:'Արդյունքներ',exact:true}).click();
+      await page.getByText('Ընտրել տարի, առարկա կամ դասարան',{exact:true}).click();
+      await page.locator('#analyticsClassFilter').selectOption({index:1});
+    } else await page.locator('[data-today-refresh]').click();
     await expect.poll(()=>delayed.status,{timeout:15000}).toBe(200);
     stage('cross-tab-signout');
     await (await visibleSignOut(companion,account.role)).click();

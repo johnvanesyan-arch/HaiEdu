@@ -114,6 +114,8 @@ on:
       - web/archive-browser.mjs
       - web/assessment-reporting.mjs
       - web/school-admin.*
+      - web/school-teacher.*
+      - web/school-results.mjs
       - web/assets/fonts/**
       - web/forest-tokens.css
       - web/staff-forest.css
