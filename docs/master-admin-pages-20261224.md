@@ -34,6 +34,8 @@ The full test run found two more:
 - On the school admin page, already released, a link straight to the invitation form did not put the cursor in the email field when part of the page loaded late. The form worked, but the reader had to tap the field.
 - Before sign-in, the new master admin and login protection pages had no side margins on a phone, and with 200% text their headings broke inside a word.
 
+Found in review of PR 603: the account link on a school's page searched for the whole email address, but the service replaces `_`, `%`, `,` and brackets with spaces first, so an address with one of these opened an empty list. The search box has always had this limit. The page now searches for the part after the last such character, which can also bring up similar addresses.
+
 ## Behaviour to know about
 
 - Erasing a student's data now requires typing the student's own email address, or their name if there is none. This is slower on purpose, because it cannot be undone.

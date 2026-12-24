@@ -59,12 +59,14 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
     const w = window.__w, session = {user: {id: 'actor'}, access_token: `e30.${btoa(JSON.stringify({sub: 'actor', session_id: 'fixture', aal: w.aal, exp: Math.floor(Date.now() / 1000) + 3600})).replaceAll('=', '')}.x`};
     const refused = (status, error) => ({data: null, error: {context: new Response(JSON.stringify({error}), {status})}});
     const paged = (rows, body) => ({page: body.page, pageSize: 20, total: rows.length, rows: rows.slice((body.page - 1) * 20, body.page * 20)});
+    // The service replaces these characters before it compares, so an address that has one never matches as typed.
+    const searched = body => String(body.search ?? '').replace(/[%_,()]/g, ' ');
     const views = {
       overview: () => ({summary: w.summary, attention: w.attention, recentAudit: []}),
       schools: body => { const {rows, ...rest} = paged(w.schools.filter(row => row.name.includes(body.search)), body); return {...rest, schools: rows}; },
       school_detail: body => ({school: w.schools.find(row => row.id === body.schoolId), admins: w.admins, teachers: w.teachers, classCount: 1, studentCount: 22}),
       class_students: () => ({students: [{id: 'u-student', displayName: 'Աշակերտ Ա', email: 'student@example.test'}], total: 1}),
-      accounts: body => { const {rows, ...rest} = paged((body.archived ? w.archived : w.users).filter(row => (!body.role || row.role === body.role) && (row.email + row.displayName).includes(body.search)), body); return {...rest, users: rows}; },
+      accounts: body => { const {rows, ...rest} = paged((body.archived ? w.archived : w.users).filter(row => (!body.role || row.role === body.role) && (row.email + row.displayName).includes(searched(body))), body); return {...rest, users: rows}; },
       deletions: () => ({users: w.deletionUsers, deletionRequests: w.deletions}),
       audit: () => ({users: w.users, auditEvents: w.audit}),
     };
@@ -413,6 +415,24 @@ for (const file of ['admin.html', 'admin-security.html']) for (const scale of [1
   assert.ok(box >= 12, `the heading starts ${box}px from the edge`);
   assert.deepEqual(wrap, []);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+});
+
+test('an account whose address has an underscore is found from the school page and by typing it', async t => {
+  const state = world(), person = state.users.find(row => row.role === 'teacher');
+  person.email = 'first_last@example.test';
+  Object.assign(state.teachers[0], {email: person.email, displayName: person.displayName});
+  const {page} = await open(t, 'admin.html#school=s1', state);
+  await ready(page, 'schoolSection');
+  const row = page.getByTestId('admin-school-teachers').locator('.admin-people > li').first();
+  await row.locator('summary').first().click();
+  await row.getByRole('link').click();
+  await ready(page, 'accountsSection');
+  await expect(page.locator('#accountSearch')).toHaveValue(person.email);
+  await expect(page.locator('#accountsSection')).toContainText(person.email);
+  await page.locator('#accountSearch').fill('nobody@example.invalid');
+  await expect(page.locator('#accountsSection')).not.toContainText(person.email);
+  await page.locator('#accountSearch').fill(person.email);
+  await expect(page.locator('#accountsSection')).toContainText(person.email);
 });
 
 test('nothing about the previous account survives signing out', async t => {

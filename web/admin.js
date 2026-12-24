@@ -370,6 +370,12 @@ function schoolTrouble(user) {
     user?.accountStatus && user.accountStatus !== "active" ? uiText("admin.platform.school.accountStatus",{status:String(statusLabel(user.accountStatus).toLocaleLowerCase("hy"))},adminTextHy) : ""].filter(Boolean);
   return trouble.length ? `<b class="admin-bad">${esc(trouble.join(" · "))}</b>` : "";
 }
+// The service turns these characters into spaces before it compares, so an address that has one would
+// never match. The part after the last of them still does; it can also bring up similar addresses.
+function accountQuery(value) {
+  const text = value.trim(), rest = text.split(/[%_,()]/).pop();
+  return rest.includes("@") ? rest : text;
+}
 // An archived account is on its own list.
 const openAccount = (user, className, content) => `<a class="${className}" href="${user.accountStatus === "archived" ? "#archiveSection" : "#accountsSection"}" data-accounts-search="${esc(user.email || user.displayName || "")}">${content}</a>`;
 
@@ -578,13 +584,13 @@ async function loadClassStudents(fold, schoolId, classId, page = 1) {
 async function loadAccounts(isCurrent = () => true, arrived = true) {
   if (arrived) void loadDeletionCount();
   if ($("accountRole").value || $("accountStatus").value) $("accountFilters").open = true;
-  const data = await invoke("get-admin-dashboard", { view: "accounts", page: accountPage, pageSize, search: $("accountSearch").value.trim(), role: $("accountRole").value, status: $("accountStatus").value, archived: false });
+  const data = await invoke("get-admin-dashboard", { view: "accounts", page: accountPage, pageSize, search: accountQuery($("accountSearch").value), role: $("accountRole").value, status: $("accountStatus").value, archived: false });
   if (isCurrent()) renderAccounts(data, false);
 }
 
 async function loadArchive(isCurrent = () => true, arrived = true) {
   if (arrived) void loadDeletionCount();
-  const data = await invoke("get-admin-dashboard", { view: "accounts", page: archivePage, pageSize, search: $("archiveSearch").value.trim(), archived: true });
+  const data = await invoke("get-admin-dashboard", { view: "accounts", page: archivePage, pageSize, search: accountQuery($("archiveSearch").value), archived: true });
   if (isCurrent()) renderAccounts(data, true);
 }
 
