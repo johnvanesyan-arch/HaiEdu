@@ -1,6 +1,7 @@
 import { enforceRateBudget, readRateBudgetJson } from "../_shared/rate-budget.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
+import { addressAlreadyConfirmed, emailLimitReached, sendStaffInvitation, sendStaffPasswordLink } from "../_shared/staff-invitation-email.mjs";
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" };
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -58,14 +59,13 @@ Deno.serve(async (req) => {
       const claim = Array.isArray(claims) ? claims[0] : null;
       if (!claim || typeof claim.recipient_email !== "string" || !uuid.test(claim.recipient_id))
         return json({ error: "resend_unavailable" }, 409);
-      // Auth issues a fresh link for the same unconfirmed identity; never trust
+      // Auth issues a fresh link for the same identity; never trust
       // a client-supplied email or create a second institutional invitation.
-      const { data: invited, error: inviteError } = await admin.auth.admin.inviteUserByEmail(
-        claim.recipient_email, { redirectTo: "https://www.haiedu.am/account-access" },
-      );
-      if (inviteError?.code === "over_email_send_rate_limit")
-        return json({ error: "email_rate_limited" }, 429);
-      if (inviteError || invited.user?.id !== claim.recipient_id) {
+      const { data: invited, error } = await sendStaffInvitation(admin, claim.recipient_email);
+      const confirmed = addressAlreadyConfirmed(error);
+      const inviteError = confirmed ? (await sendStaffPasswordLink(admin, claim.recipient_email)).error : error;
+      if (emailLimitReached(inviteError)) return json({ error: "email_rate_limited" }, 429);
+      if (inviteError || (!confirmed && invited.user?.id !== claim.recipient_id)) {
         console.error("staff_invite_resend_failed", { code: inviteError?.code, status: inviteError?.status });
         return json({ error: "resend_delivery_unavailable" }, 503);
       }

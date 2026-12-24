@@ -359,9 +359,9 @@ const invite = (kind, values, messageId, form) => schoolAction(async (signedIn) 
   setButtonBusy(button, true, uiText("admin.school_admin.invite",undefined,adminTextHy));
   message(messageId, "");
 
-  let error = null;
+  let data, error = null;
   try {
-    ({ error } = await invokeRateAware(supabase,"provision-staff-account", {
+    ({ data, error } = await invokeRateAware(supabase,"provision-staff-account", {
       body: { kind, ...values },
     }));
   } catch (requestError) {
@@ -388,7 +388,8 @@ const invite = (kind, values, messageId, form) => schoolAction(async (signedIn) 
   if (kind === "teacher") openInviteForm(false);
   await loadPendingInvites();
   if (!signedIn()) return;
-  message(kind === "teacher" ? "teachersMessage" : messageId, uiText("admin.school_admin.invite.5",undefined,adminTextHy));
+  message(kind === "teacher" ? "teachersMessage" : messageId, data?.delivery === "failed"
+    ? uiText("admin.school_admin.inviteUnsent",undefined,adminTextHy) : uiText("admin.school_admin.invite.5",undefined,adminTextHy), data?.delivery === "failed");
 });
 
 // The menu script shows the section, sometimes later than this page asks for the focus. Keep trying
@@ -464,6 +465,15 @@ function renderPendingInvites() {
   $("pendingInvites").replaceChildren(...invitations.map(inviteRow));
 }
 
+// The new invitation is saved before its email is sent, so read the list again before saying what happened.
+async function reportNotInvitedAgain(error, signedIn) {
+  const saved = ["resend_delivery_unavailable", "email_rate_limited"].includes(await functionErrorCode(error));
+  await loadPendingInvites();
+  if (!signedIn()) return;
+  message("pendingMessage", rateLimitMessage(error) ?? (saved ? uiText("admin.school_admin.inviteUnsent",undefined,adminTextHy)
+    : uiText("admin.school_admin.inviteAgainFailed",undefined,adminTextHy)), true);
+}
+
 function inviteRow(invite) {
   const row = document.createElement("li");
   row.className = `invite-row${invite.expired ? " expired" : ""}`;
@@ -486,36 +496,35 @@ function inviteRow(invite) {
 
   const actions = document.createElement("div");
   actions.className = "sa-actions";
-  if (!invite.expired) {
-    const resendButton = document.createElement("button");
-    resendButton.type = "button";
-    resendButton.className = "ghost";
-    resendButton.textContent = uiText("admin.school_admin.loadPendingInvites.8",undefined,adminTextHy);
-    resendButton.addEventListener("click", () => schoolAction(async (signedIn) => {
-      setButtonBusy(resendButton, true, uiText("admin.school_admin.invite",undefined,adminTextHy));
-      let result, resendError;
-      try {
-        ({ data: result, error: resendError } = await invokeRateAware(supabase,"manage-staff-invitation", {
-          body: { action: "resend", invitationId: invite.invitation_id },
-        }));
-      } catch (requestError) {
-        resendError = requestError;
-      }
-      if (!signedIn()) return;
-      if (resendError || result?.resendRequested !== true) {
-        setButtonBusy(resendButton, false, uiText("admin.school_admin.invite",undefined,adminTextHy));
-        if (await emailLimitExceeded(resendError))
-          return message("pendingMessage", (rateLimitMessage(resendError) ?? (uiText("admin.school_admin.loadPendingInvites.9",undefined,adminTextHy))), true);
-        return message("pendingMessage", (rateLimitMessage(resendError) ?? (await functionErrorCode(resendError) === "resend_unavailable"
-          ? uiText("admin.school_admin.resendWait",undefined,adminTextHy)
-          : uiText("admin.school_admin.loadPendingInvites.10",undefined,adminTextHy))), true);
-      }
-      await loadPendingInvites();
-      if (!signedIn()) return;
-      message("pendingMessage", uiText("admin.school_admin.loadPendingInvites.11",undefined,adminTextHy));
-    }));
-    actions.append(resendButton);
-  }
+  const resendButton = document.createElement("button");
+  resendButton.type = "button";
+  resendButton.className = "ghost";
+  resendButton.textContent = invite.expired ? uiText("admin.school_admin.inviteAgain",undefined,adminTextHy) : uiText("admin.school_admin.loadPendingInvites.8",undefined,adminTextHy);
+  resendButton.addEventListener("click", () => schoolAction(async (signedIn) => {
+    setButtonBusy(resendButton, true, uiText("admin.school_admin.invite",undefined,adminTextHy));
+    let result, resendError;
+    try {
+      ({ data: result, error: resendError } = await invokeRateAware(supabase,"manage-staff-invitation", {
+        body: { action: "resend", invitationId: invite.invitation_id },
+      }));
+    } catch (requestError) {
+      resendError = requestError;
+    }
+    if (!signedIn()) return;
+    if (resendError || result?.resendRequested !== true) {
+      if (invite.expired) return reportNotInvitedAgain(resendError, signedIn);
+      setButtonBusy(resendButton, false, uiText("admin.school_admin.invite",undefined,adminTextHy));
+      if (await emailLimitExceeded(resendError))
+        return message("pendingMessage", (rateLimitMessage(resendError) ?? (uiText("admin.school_admin.loadPendingInvites.9",undefined,adminTextHy))), true);
+      return message("pendingMessage", (rateLimitMessage(resendError) ?? (await functionErrorCode(resendError) === "resend_unavailable"
+        ? uiText("admin.school_admin.resendWait",undefined,adminTextHy)
+        : uiText("admin.school_admin.loadPendingInvites.10",undefined,adminTextHy))), true);
+    }
+    await loadPendingInvites();
+    if (!signedIn()) return;
+    message("pendingMessage", invite.expired ? uiText("admin.school_admin.inviteAgainDone",undefined,adminTextHy) : uiText("admin.school_admin.loadPendingInvites.11",undefined,adminTextHy));
+  }));
+  actions.append(resendButton);
 
   const button = document.createElement("button");
   button.type = "button";

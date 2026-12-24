@@ -90,3 +90,7 @@ body:not(.hm-has-role-sidebar) > .admin-shell { padding: 24px 16px; }
 #schoolResults .sa-results { padding: 0; border: 0; box-shadow: none; }
 
 #archiveFilterForm { margin-bottom: 8px; }
+
+/* The invitation of another admin belongs to the list above it, but starts a new step. */
+#schoolAdminInvites { border-top: 1px solid var(--forest-divider); padding-top: 12px; }
+#schoolAdminForm, [data-invite-admin] { margin-top: 16px; }

@@ -53,11 +53,59 @@ function appendSubjects(teacher) {
     container.append(empty);
     return;
   }
-  for (const subject of subjects) {
-    const chip = document.createElement("span");
-    chip.textContent = subject.name || subject.code || uiText("admin.school_teacher.appendSubjects.2",undefined,adminTextHy);
-    container.append(chip);
+  const list = document.createElement("ul");
+  list.className = "sa-invites";
+  for (const subject of subjects) list.append(subjectRow(teacher, subject));
+  container.append(list);
+  if (teacher.status === "active" && subjects.some((subject) => subject.openClasses > 0)) {
+    const help = document.createElement("p");
+    help.className = "sa-muted";
+    help.textContent = uiText("admin.school_teacher.removeHelp",undefined,adminTextHy);
+    container.append(help);
   }
+}
+
+// The service refuses to remove a subject that an open class still needs, so no button is shown for it.
+function subjectRow(teacher, subject) {
+  const row = document.createElement("li"), main = document.createElement("div"), name = document.createElement("strong"), detail = document.createElement("span");
+  row.dataset.testid = "teacher-subject-row";
+  name.textContent = subject.name || uiText("admin.school_teacher.appendSubjects.2",undefined,adminTextHy);
+  main.append(name);
+  if (Number.isInteger(subject.openClasses)) {
+    detail.textContent = subject.openClasses ? uiText("admin.school_teacher.openClasses",{count:String(subject.openClasses)},adminTextHy)
+      : uiText("admin.school_teacher.noOpenClass",undefined,adminTextHy);
+    main.append(detail);
+  }
+  row.append(main);
+  if (teacher.status === "active" && subject.authorizationId && subject.openClasses === 0) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "ghost sa-link danger-ghost";
+    button.textContent = uiText("admin.school_teacher.remove",undefined,adminTextHy);
+    button.setAttribute("aria-label", uiText("admin.school_teacher.removeLabel",{subject:String(name.textContent)},adminTextHy));
+    button.addEventListener("click", () => removeSubject(subject, name.textContent, button));
+    row.append(button);
+  }
+  return row;
+}
+
+async function removeSubject(subject, name, button) {
+  if (!window.confirm(uiText("admin.school_teacher.removeConfirm",{subject:String(name)},adminTextHy))) return;
+  setButtonBusy(button, true, uiText("admin.school_teacher.removing",undefined,adminTextHy));
+  const { data, error } = await read("manage-teacher-subject", { action: "revoke", authorizationId: subject.authorizationId });
+  if (!live) return;
+  if (!error && data?.revoked === true) {
+    await loadTeacher();
+    if (live) message(uiText("admin.school_teacher.removed",{subject:String(name)},adminTextHy));
+    return;
+  }
+  setButtonBusy(button, false, "");
+  if (!rateLimitMessage(error) && await functionErrorCode(error) === "teacher_subject_in_use") {
+    await loadTeacher();
+    if (live) message(uiText("admin.school_teacher.removeInUse",undefined,adminTextHy), true);
+    return;
+  }
+  message(rateLimitMessage(error) ?? uiText("admin.school_teacher.removeFailed",undefined,adminTextHy), true);
 }
 
 function studentRoster(klass) {
@@ -240,7 +288,8 @@ function mergeTeacher(row, overview) {
   return {
     membershipId: row.membership_id, displayName: row.display_name, email: row.email,
     status: schoolMembershipStatus(row.membership_status).key, accountStatus: row.account_status,
-    subjects: overview?.subjects?.length ? overview.subjects : (row.subjects ?? []).map((subject) => ({ name: subject.nameHy })), classes,
+    subjects: (row.subjects ?? []).map(({ nameHy, authorizationId, openClasses }) => ({ name: nameHy, authorizationId, openClasses,
+      id: overview?.subjects?.find((subject) => subject.name === nameHy)?.id })), classes,
   };
 }
 
@@ -289,7 +338,7 @@ $("subjectForm").addEventListener("submit", async (event) => {
   const button = event.currentTarget.querySelector("button"), select = $("subjectSelect");
   const subject = select.selectedOptions[0];
   if (!subject || !current) return;
-  // There is no way to take a subject back on this page yet, so ask before giving it.
+  // The subject lets the teacher open classes at once, so ask before giving it.
   if (!window.confirm(uiText("admin.school_teacher.addConfirm",{subject:String(subject.textContent)},adminTextHy))) return;
   const name = subject.textContent;
   setButtonBusy(button, true, uiText("admin.school_teacher.adding",undefined,adminTextHy));

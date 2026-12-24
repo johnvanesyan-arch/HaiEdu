@@ -56,7 +56,8 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
     };
     const respond = (name, body) => {
       if (name === 'get-school-performance-analytics') return {data: analytics(body)};
-      if (name === 'get-school-teachers') return {data: {teachers: w.teachers}};
+      if (name === 'get-school-teachers') return {data: {teachers: w.teachers.map(row => ({...row, subjects: row.subjects.map(subject => ({authorizationId: `${row.membership_id}-${subject.nameHy}`,
+        openClasses: row.classes.filter(item => item.isActive && item.subjectName === subject.nameHy).length, ...subject}))}))}};
       if (name === 'get-school-admin-overview') return {data: {schools: w.schools.map(school => ({id: school.id, name: school.name,
         teachers: w.teachers.filter(row => row.membership_status === 'active').map(row => ({membershipId: row.membership_id, displayName: row.display_name, email: row.email,
           subjects: row.subjects.map(subject => ({id: w.subjects.find(item => item.nameHy === subject.nameHy)?.id, name: subject.nameHy})),
@@ -72,7 +73,16 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
       if (name === 'manage-staff-invitation') {
         if (body.action === 'list') return {data: {invitations: w.invitations}};
         if (body.action === 'revoke') { w.invitations = w.invitations.filter(row => row.invitation_id !== body.invitationId); return {data: {revoked: true}}; }
+        if (w.renewRefused) return refused(409, 'resend_unavailable');
+        w.invitations = w.invitations.map(row => row.invitation_id === body.invitationId && row.expired
+          ? {...row, invitation_id: `${row.invitation_id}-new`, expired: false, expires_at: `${new Date().getUTCFullYear()}-12-31T10:00:00Z`} : row);
+        if (w.undelivered) return refused(503, 'resend_delivery_unavailable');
         return {data: {resendRequested: true}};
+      }
+      if (name === 'manage-teacher-subject' && body.action === 'revoke') {
+        if (w.openedMeanwhile) { w.teachers[0].subjects.at(-1).openClasses = 1; return refused(409, 'teacher_subject_in_use'); }
+        for (const row of w.teachers) row.subjects = row.subjects.filter(subject => `${row.membership_id}-${subject.nameHy}` !== body.authorizationId);
+        return {data: {revoked: true}};
       }
       if (name === 'manage-teacher-subject') { w.teachers.find(row => row.membership_id === body.membershipId).subjects.push({nameHy: w.subjects.find(row => row.id === body.subjectId).nameHy}); return {data: {authorizationId: 'a1'}}; }
       if (name === 'manage-school-teacher') {
@@ -288,10 +298,9 @@ test('Teachers: waiting and expired invitations, search across the archive, and 
   // The same waiting count as Home; the expired one is counted apart.
   await expect(page.getByRole('heading', {name: 'Հրավերներ · 1 սպասվող · 1 ժամկետանց', exact: true})).toBeVisible();
   await expect(rows.filter({hasText: 'waiting@example.test'}).getByRole('button', {name: 'Վերաուղարկել'})).toBeVisible();
-  // The service refuses a second invitation to an expired address, so none is offered.
-  await expect(expired.getByRole('button')).toHaveText(['Հեռացնել ցանկից']);
+  await expect(expired.getByRole('button')).toHaveText(['Հրավիրել կրկին', 'Հեռացնել ցանկից']);
   page.once('dialog', dialog => dialog.accept());
-  await expired.getByRole('button').click();
+  await expired.getByRole('button', {name: 'Հեռացնել ցանկից'}).click();
   await expect(rows).toHaveCount(1);
   await expect(page.getByRole('heading', {name: 'Հրավերներ · 1 սպասվող', exact: true})).toBeVisible();
   assert.deepEqual((await calls('manage-staff-invitation', 'revoke')).map(body => body.invitationId), ['i2']);
@@ -324,6 +333,61 @@ test('the teacher page adds a subject after confirmation, and separates classes 
   await expect(page.locator('#teacherSubjects')).toContainText('Առարկա Բ');
   await expect(form).toBeHidden();
   assert.deepEqual(await calls('manage-teacher-subject'), [{action: 'grant', membershipId: 't1', subjectId: 'sub-b'}]);
+  assert.deepEqual(errors, []);
+});
+
+test('an expired invitation is sent again from its own row, and each result is told', async t => {
+  const {page, errors, calls} = await open(t, 'school-admin.html#pendingPanel');
+  const row = page.getByTestId('school-invite-row').filter({hasText: 'expired@example.test'}), said = page.locator('#pendingMessage');
+  await expect(row).toContainText('Կուղարկվի նոր հրավեր՝ 7 օր ժամկետով։');
+  await row.getByRole('button', {name: 'Հրավիրել կրկին'}).click();
+  await expect(said).toHaveText('Նոր հրավերի հարցումն ընդունվել է։ Այն գործում է 7 օր։ Ստուգեք նաև Spam բաժինը։');
+  await expect(row.getByRole('button')).toHaveText(['Վերաուղարկել', 'Չեղարկել']);
+  assert.deepEqual(await calls('manage-staff-invitation', 'resend'), [{action: 'resend', invitationId: 'i2'}]);
+  assert.deepEqual(errors, []);
+
+  const unsent = await open(t, 'school-admin.html#pendingPanel', Object.assign(world(), {undelivered: true}));
+  const sent = unsent.page.getByTestId('school-invite-row').filter({hasText: 'expired@example.test'});
+  await sent.getByRole('button', {name: 'Հրավիրել կրկին'}).click();
+  await expect(unsent.page.locator('#pendingMessage')).toHaveText('Հրավերը ստեղծվեց, բայց նամակը չուղարկվեց։ Մի քանի րոպեից սեղմեք «Վերաուղարկել»։');
+  await expect(sent.getByRole('button', {name: 'Վերաուղարկել'})).toBeVisible();
+
+  const refused = await open(t, 'school-admin.html#pendingPanel', Object.assign(world(), {renewRefused: true}));
+  const kept = refused.page.getByTestId('school-invite-row').filter({hasText: 'expired@example.test'});
+  await kept.getByRole('button', {name: 'Հրավիրել կրկին'}).click();
+  await expect(refused.page.locator('#pendingMessage')).toContainText('Նոր հրավերը չուղարկվեց։');
+  await expect(kept.getByRole('button', {name: 'Հրավիրել կրկին'})).toBeEnabled();
+});
+
+test('a subject is removed only after confirmation and only without an open class', async t => {
+  const state = world();
+  state.teachers[0].subjects.push({nameHy: 'Առարկա Բ'});
+  const {page, errors, calls} = await open(t, 'school-teacher.html?school=s1&membership=t1', state);
+  const rows = page.getByTestId('teacher-subject-row'), free = rows.filter({hasText: 'Առարկա Բ'}), used = rows.filter({hasText: 'Առարկա Ա'});
+  await expect(rows).toHaveCount(2);
+  await expect(used).toContainText('2 ակտիվ դասարան');
+  await expect(used.getByRole('button')).toHaveCount(0);
+  await expect(free).toContainText('Ակտիվ դասարան չկա');
+  await expect(page.locator('#teacherSubjects')).toContainText('Առարկան կարելի է հեռացնել, երբ');
+  const remove = free.getByRole('button', {name: 'Հեռացնել «Առարկա Բ» առարկան'});
+  page.once('dialog', dialog => dialog.dismiss());
+  await remove.click();
+  assert.equal((await calls('manage-teacher-subject')).length, 0);
+  // A class opened after the page was read: the service refuses and the page shows why.
+  await page.evaluate(() => { window.__w.openedMeanwhile = true; });
+  page.once('dialog', dialog => dialog.accept());
+  await remove.click();
+  await expect(page.locator('#detailMessage')).toHaveText('Առարկան չհեռացվեց. ուսուցիչն այդ առարկայից ակտիվ դասարան ունի։');
+  await expect(free).toContainText('1 ակտիվ դասարան');
+  await expect(free.getByRole('button')).toHaveCount(0);
+  await page.evaluate(() => { window.__w.openedMeanwhile = false; delete window.__w.teachers[0].subjects.at(-1).openClasses; });
+  await page.reload();
+  page.once('dialog', dialog => dialog.accept());
+  await remove.click();
+  await expect(rows).toHaveCount(1);
+  await expect(page.locator('#detailMessage')).toHaveText('«Առարկա Բ» առարկան հեռացված է։');
+  await expect(page.getByTestId('teacher-subject-form').getByRole('option')).toHaveText(['Առարկա Բ']);
+  assert.deepEqual(await calls('manage-teacher-subject'), [{action: 'revoke', authorizationId: 't1-Առարկա Բ'}]);
   assert.deepEqual(errors, []);
 });
 

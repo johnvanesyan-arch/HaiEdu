@@ -1,6 +1,6 @@
 # Master admin pages: one job per page — 24 December 2026
 
-Status: **built on the working branch, not released.** John approved items 1–7 of the [master admin audit](master-admin-audit-20261224.md) after seeing mock-ups. Items 8–10 (a second admin for a school, inviting content staff or a second master admin, school events in the history) need a server change and are not built.
+Status: **[live](#release).** John approved items 1–7 of the [master admin audit](master-admin-audit-20261224.md) after seeing mock-ups. Items 8–10 (a second admin for a school, inviting content staff or a second master admin, school events in the history) need a server change and are not built.
 
 ## What changed
 
@@ -59,6 +59,10 @@ Affected production QA:
 - `resource-assignments-acceptance` compares the published copies of the changed files.
 
 `b123-usability-reads` only checks that a master admin lands on `/admin.html`, which is unchanged. No script needs a change. Production QA not run (paused by owner).
+
+## Release
+
+With John's approval, [PR 603](https://github.com/johnvanesyan-arch/HaiEdu/pull/603) was merged on 24 December 2026 at 19:44 UTC as `b4c7f63a`. [CI](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/51655222097) passed on that commit at 20:06 UTC, and `haiedu.am` and `www.haiedu.am` then moved to the deployment built from it. No signed-in check was made on the live site. Production QA not run (paused by owner); a targeted manual run of `sprint-14d-analytics-qa`, `sprint-14-actions-qa` and `resource-assignments-acceptance` is recommended.
 
 ## Verification
 

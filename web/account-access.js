@@ -226,6 +226,8 @@ $("resetForm").addEventListener("submit", async (event) => {
     message("resetMessage", (rateLimitMessage(error) ?? (authErrorMessage(error, "reset"))), true, error);
   } finally { challenge?.finish(); button.disabled = false; }
 });
+// After a busy moment the same password must not be sent again: Auth refuses an unchanged one.
+let savedPassword = null;
 $("passwordForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const password = $("newPassword").value;
@@ -235,10 +237,16 @@ $("passwordForm").addEventListener("submit", async (event) => {
   if (button.disabled) return;
   button.disabled = true;
   try {
-    const { error } = await supabase.auth.updateUser({ password });
-    if (error) throw error;
+    if (savedPassword !== password) {
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) throw error;
+      savedPassword = password;
+    }
     const { error: activationError } = await invokeRateAware(supabase,"accept-staff-account", { body: {} });
     if (activationError) {
+      const reason = await activationError.context?.clone?.().json().catch(() => null);
+      if (reason?.error === "staff_invitation_busy")
+        return message("passwordMessage", "Գաղտնաբառը պահվեց, բայց հրավերը դեռ չի ակտիվացվել։ Մի քանի վայրկյանից կրկին սեղմեք կոճակը։", true);
       const { data: auth } = await supabase.auth.getUser();
       const { data: profile } = await supabase.from("profiles").select("role")
         .eq("id", auth.user?.id ?? "00000000-0000-0000-0000-000000000000").maybeSingle();

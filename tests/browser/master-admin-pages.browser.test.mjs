@@ -80,7 +80,8 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
         window.__calls.push({name, body});
         const reply = w.fail.includes(key) ? refused(500, 'unavailable') : w.refuse[key] ? refused(...w.refuse[key])
           : name === 'get-admin-dashboard' ? {data: {actor: w.actor, ...views[body.view](body)}}
-          : name === 'manage-staff-invitation' ? {data: body.action === 'list' ? {invitations: w.invitations} : body.action === 'revoke' ? (w.invitations = w.invitations.filter(row => row.invitation_id !== body.invitationId), {revoked: true}) : {resendRequested: true}}
+          : name === 'manage-staff-invitation' ? {data: body.action === 'list' ? {invitations: w.invitations} : body.action === 'revoke' ? (w.invitations = w.invitations.filter(row => row.invitation_id !== body.invitationId), {revoked: true}) : (w.invitations = w.invitations.map(row => row.invitation_id === body.invitationId ? {...row, expired: false} : row), {resendRequested: true})}
+          : name === 'provision-staff-account' ? (body.schoolId && w.invitations.push({invitation_id: 'i9', kind: 'school_admin', school_id: body.schoolId, recipient_email: body.email, school_name: 'Դպրոց 1', expires_at: '2026-12-31T10:00:00Z', expired: false}), {data: {requestId: 'i9', delivery: w.delivery ?? 'email'}})
           : name === 'get-school-performance-analytics' ? {data: {scope: {}, options: {academicYears: [], programmes: [{id: 'p1', label: 'Առարկա Ա'}], classes: [{id: 'c1', name: '7Ա', isActive: true, subjectProgramIds: ['p1']}], releases: [{id: 'r1', label: 'Թողարկում 1', subjectProgramId: 'p1'}], units: [{id: 'u1', unitCode: 'U1', curriculumReleaseId: 'r1', label: 'Գլուխ I'}]}, analytics: {enrollment: {students: 22}, participation: {students: 7}, diagnostic: {}, mastery: {}, evidence: {completedSessions: 8}, chapterReview: {completedSessions: 0},
             evidenceGroups: [{mode: 'diagnostic', sessions: 8, answered: 100, correct: 58, accuracy: 58, masteryPassed: 0, lastActivityAt: '2026-12-01T10:00:00Z', context: {classId: 'c1', subjectProgramId: 'p1', unitCode: 'U1'}, contract: {mode: 'diagnostic', releaseId: 'r1', unitId: null, blueprintId: 'b1'}}]}}}
           : {data: name === 'manage-admin-account' && body.action === 'execute_deletion' ? {deletion: {completed: true}} : {updated: true}};
@@ -234,6 +235,56 @@ test('schools and their invitations are handled in one place', async t => {
   await expect(page.locator('#schoolInvitePanel')).toBeHidden();
   assert.deepEqual(await calls(page, 'provision-staff-account'), [{kind: 'school_admin', schoolName: 'Դպրոց Նոր', email: 'new@example.test'}]);
   await expect(page.locator('#invitesMessage')).not.toBeEmpty();
+});
+
+test('another admin is invited from the page of the school, beside the present one', async t => {
+  const {page, errors} = await open(t, 'admin.html#school=s1');
+  await ready(page, 'schoolSection');
+  const card = page.getByTestId('admin-school-admins'), form = page.getByTestId('admin-school-invite-form'), opener = page.getByTestId('admin-school-invite-open');
+  await expect(form).toBeHidden();
+  await opener.click();
+  await expect(form.getByLabel('Նոր ադմինի էլ. հասցե')).toBeFocused();
+  await expect(form).toContainText('Ներկայիս ադմինի մուտքը չի փոխվի։');
+  await form.getByRole('button', {name: 'Փակել'}).click();
+  await expect(opener).toBeFocused();
+  await opener.click();
+  await form.getByLabel('Նոր ադմինի էլ. հասցե').fill('second@example.test');
+  await page.evaluate(() => { window.__w.fail = ['provision-staff-account:']; });
+  await form.getByRole('button', {name: 'Ուղարկել հրավերը'}).click();
+  await expect(page.locator('#schoolAdminMessage')).toHaveClass(/is-error/);
+  await expect(form.getByLabel('Նոր ադմինի էլ. հասցե')).toHaveValue('second@example.test');
+  await page.evaluate(() => { window.__w.fail = []; });
+  await form.getByRole('button', {name: 'Ուղարկել հրավերը'}).click();
+  await expect(page.locator('#schoolAdminMessage')).toHaveClass(/is-success/);
+  await expect(form).toBeHidden();
+  await expect(card.getByTestId('admin-school-invite')).toContainText('second@example.test');
+  assert.deepEqual((await calls(page, 'provision-staff-account')).at(-1), {kind: 'school_admin', schoolId: 's1', email: 'second@example.test'});
+  await card.getByRole('link', {name: 'Բացել հրավերները'}).click();
+  await ready(page, 'schoolsSection');
+  await expect(page.locator('#schoolInvites li')).toHaveCount(3);
+  assert.deepEqual(errors, []);
+});
+
+test('a school without an admin is offered its first one, with no word about a present admin', async t => {
+  const {page} = await open(t, 'admin.html#school=s1', Object.assign(world(), {admins: []}));
+  await ready(page, 'schoolSection');
+  await expect(page.getByTestId('admin-school-invite-open')).toHaveText('Հրավիրել ադմին');
+  await page.getByTestId('admin-school-invite-open').click();
+  await expect(page.getByTestId('admin-school-invite-form')).toContainText('Հրավերը գործում է 7 օր։');
+  await expect(page.getByTestId('admin-school-invite-form')).not.toContainText('Ներկայիս');
+});
+
+test('an expired school invitation is sent again, while a teacher invitation can only be cancelled here', async t => {
+  const {page} = await open(t, 'admin.html#invitesPanel');
+  await ready(page, 'schoolsSection');
+  const row = page.locator('#schoolInvites li').nth(1);
+  await row.getByRole('button', {name: 'Հրավիրել կրկին'}).click();
+  await expect(page.locator('#invitesMessage')).toHaveText('Նոր հրավերի հարցումն ընդունվել է։ Այն գործում է 7 օր։ Ստուգեք նաև Spam բաժինը։');
+  await expect(row.getByRole('button')).toHaveText(['Վերաուղարկել', 'Չեղարկել']);
+  assert.deepEqual(await calls(page, 'manage-staff-invitation', 'resend'), [{action: 'resend', invitationId: 'i2'}]);
+  await page.locator('#teacherInvitesFold summary').click();
+  // The service lets only the school's own admin send a teacher's invitation.
+  await expect(page.locator('#teacherInvites li').getByRole('button')).toHaveText(['Չեղարկել']);
 });
 
 for (const late of ['/role-layout.js', '/admin.css', '/ux.js']) test(`a link to the invitations puts the focus there when ${late} loads late`, async t => {

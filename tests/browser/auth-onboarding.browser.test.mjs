@@ -457,3 +457,51 @@ test('login: a rate limit remains visible after a new check and a later explicit
   await submit.click();
   await p.waitForURL('**/index.html');
 });
+
+test('a password link that meets a busy moment says so, keeps the password and accepts the invitation on the next press', async t => {
+  const page = await fixture(t, { view: 'recovery', code: null });
+  await page.evaluate(() => {
+    const functions = window.__haieduSupabaseClient.functions, invoke = functions.invoke;
+    let busy = true;
+    functions.invoke = async (name, args) => {
+      const reply = await invoke(name, args);
+      if (name !== 'accept-staff-account' || !busy) return reply;
+      busy = false;
+      return { data: null, error: { context: new Response(JSON.stringify({ error: 'staff_invitation_busy' }), { status: 503 }) } };
+    };
+  });
+  await fill(page, 'recovery');
+  const button = page.locator('#passwordForm button[type="submit"]');
+  await button.click();
+  await expect(page.locator('#passwordMessage')).toContainText('հրավերը դեռ չի ակտիվացվել');
+  await expect(button).toBeEnabled();
+  // The page leaves after the second press, so the calls are kept as it goes.
+  await page.evaluate(() => addEventListener('pagehide', () => sessionStorage.setItem('calls', JSON.stringify(window.__authFixture.calls.map(call => call.method)))));
+  await button.click();
+  await expect(page.getByText('Authorized destination')).toBeVisible();
+  assert.deepEqual(JSON.parse(await page.evaluate(() => sessionStorage.getItem('calls'))), ['password', 'accept-staff-account', 'accept-staff-account']);
+});
+
+test('a password changed while the first one is being saved is saved too, not taken as saved', async t => {
+  const page = await fixture(t, { view: 'recovery', code: null, held: true });
+  await page.evaluate(() => {
+    const functions = window.__haieduSupabaseClient.functions, invoke = functions.invoke;
+    functions.invoke = async (name, args) => {
+      const reply = await invoke(name, args);
+      return name !== 'accept-staff-account' ? reply
+        : { data: null, error: { context: new Response(JSON.stringify({ error: 'staff_invitation_busy' }), { status: 503 }) } };
+    };
+  });
+  const saved = () => page.evaluate(() => window.__authFixture.calls.filter(call => call.method === 'password').map(call => call.args.password));
+  const button = page.locator('#passwordForm button[type="submit"]');
+  await fill(page, 'recovery', 'first-password');
+  await button.click();
+  await expect.poll(saved).toEqual(['first-password']);
+  await fill(page, 'recovery', 'second-password');
+  await page.evaluate(() => window.__authFixture.release());
+  await expect(page.locator('#passwordMessage')).toContainText('հրավերը դեռ չի ակտիվացվել');
+  await button.click();
+  await expect.poll(saved).toEqual(['first-password', 'second-password']);
+  await page.evaluate(() => window.__authFixture.release());
+  await expect(button).toBeEnabled();
+});
