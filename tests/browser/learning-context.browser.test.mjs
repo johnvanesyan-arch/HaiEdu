@@ -121,7 +121,7 @@ test('one course spans independently released chapters without changing either r
  await page.waitForFunction(()=>document.getElementById('courseTitle').textContent.includes('Գլուխ Բ'));
  assert.equal(new URL(page.url()).searchParams.get('release'),id(20));
  assert.equal(await page.locator('.amp-nav-list a[href*="view=courses"]').count(),1);
- assert.equal(await page.locator('.course-chapters a[aria-current=page]').innerText(),'Գլուխ Բ');
+ assert.equal(await page.locator('.course-chapters a[aria-current=page]').textContent(),'Գլուխ Բ');
  assert.equal(await page.evaluate(()=>window.__requests.filter(x=>x.name==='get-student-dashboard').at(-1).body.curriculumReleaseId),id(20));
  assert.deepEqual(errors,[]);
 });
