@@ -227,8 +227,7 @@ $("resetForm").addEventListener("submit", async (event) => {
   } finally { challenge?.finish(); button.disabled = false; }
 });
 // After a busy moment the same password must not be sent again: Auth refuses an unchanged one.
-let passwordSaved = false;
-$("newPassword").addEventListener("input", () => { passwordSaved = false; });
+let savedPassword = null;
 $("passwordForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const password = $("newPassword").value;
@@ -238,10 +237,10 @@ $("passwordForm").addEventListener("submit", async (event) => {
   if (button.disabled) return;
   button.disabled = true;
   try {
-    if (!passwordSaved) {
+    if (savedPassword !== password) {
       const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
-      passwordSaved = true;
+      savedPassword = password;
     }
     const { error: activationError } = await invokeRateAware(supabase,"accept-staff-account", { body: {} });
     if (activationError) {
