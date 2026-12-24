@@ -8,6 +8,9 @@ These are the [README](README.md) updates through 13 December 2026. Each entry d
 
 ### Sprint 18 and sign-in
 
+<!-- readme-summary-20261213 -->
+**13 December 2026** — [Sprint 18](docs/sprint-18-production-20261212.md), [student loading improvements](docs/student-loading-20261213.md) and [sign-in feedback](docs/auth-timeouts-20261213.md) are live. The sign-in timeout investigation remains open. The [database locking fix](docs/sprint-18-auth-locks-20261213.md) passed isolated tests and still needs approval for production.
+
 <!-- auth-locks-20261213 -->
 **13 December 2026 UTC — [Sprint 18 sign-in locking fix](docs/sprint-18-auth-locks-20261213.md).** A database fix let unrelated students sign in together in isolated tests. The current production database still uses the original locks. The sign-in timeout investigation remains open.
 

@@ -1,6 +1,6 @@
 # Teacher screen clarity — 23 December 2026
 
-Status: **prepared, not merged and not live.** John approved preparing item 1 of the [page and role audit](page-role-audit-20261223.md), then approved building all six design changes below. Merge and release need his separate approval.
+Status: **live on both domains since about 06:07 UTC on 24 December 2026.** See [Release](#release). John approved preparing item 1 of the [page and role audit](page-role-audit-20261223.md), then approved building all six design changes below. He approved the merge and release on 24 December.
 
 ## Scope
 
@@ -63,6 +63,15 @@ Trade-off: changing class or unit on Review now takes one extra tap.
 - The recorded menu snapshot changed only by the approved Archive removal and the new order.
 - They cover 320, 384, 390, 430, 768 and 1280 px and enlarged text, with synthetic data. No live account was used.
 - Defects found in screenshots and fixed: the page path repeated the number, the Drafts/Sent switch stacked on computers, and the Archive refresh button touched the list.
+
+## Release
+
+- [PR 593](https://github.com/johnvanesyan-arch/HaiEdu/pull/593) merged to `main` as `4c4310cb` at 05:43 UTC on 24 December 2026, after every CI check passed on `5d9212e8`.
+- [CI on the merged commit](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/51520101573) passed, including `Platform release checks`.
+- `haiedu.am` and `www.haiedu.am` both point to the deployment built from `4c4310cb`. All 1,426 files in `web-build/assets` were read back from the live site and match the merged source.
+- The home page and the signed-out teacher page load in a browser without errors or failed requests.
+- No signed-in live check was made. The new screens have not been used with a real account.
+- The same release includes the [practice page fix](practice-help-fixes-20261223.md).
 
 ## Production QA
 

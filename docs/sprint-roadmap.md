@@ -6,6 +6,9 @@ Jump to the [sprint table](#roadmap) and its [status legend](#status-legend) for
 
 ## Dated updates
 
+<!-- teacher-screen-release-20261224 -->
+**24 December 2026 UTC — [Teacher screens and practice page released](teacher-screen-clarity-20261223.md#release).** Pages were simplified for teachers only; the student course page, school admin and master admin pages remain, each needing John's approval. The approved curriculum scope and activation gates are unchanged. The four [database lock fixes](project-status.md#dated-updates) were installed on 23 December.
+
 <!-- auth-locks-20261213 -->
 **13 December 2026 UTC — [Sprint 18 sign-in locking fix](sprint-18-auth-locks-20261213.md).** The post-release locking fix passed isolated sign-in and transition conflict tests. Deployment requires a separate database approval. The original curriculum scope and activation gates stay in effect.
 

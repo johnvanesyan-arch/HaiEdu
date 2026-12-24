@@ -8,7 +8,7 @@ HaiEdu is a learning and school management platform for Armenia’s general educ
 
 The [status register](docs/project-status.md) is the source of truth for delivery, unresolved issues and release decisions. The [roadmap](docs/sprint-roadmap.md) defines scope and sequence. Use the [sprint table](docs/sprint-roadmap.md#roadmap) to find a milestone and the [backlog](docs/backlog.md) for individual tasks.
 
-**13 December 2026** — [Sprint 18](docs/sprint-18-production-20261212.md), [student loading improvements](docs/student-loading-20261213.md) and [sign-in feedback](docs/auth-timeouts-20261213.md) are live. The sign-in timeout investigation remains open. The [database locking fix](docs/sprint-18-auth-locks-20261213.md) passed isolated tests and still needs approval for production.
+**24 December 2026** — [Simplified teacher screens and the practice page fix](docs/teacher-screen-clarity-20261223.md#release) are live. The [four database lock fixes](docs/project-status.md#dated-updates) were installed on 23 December. The cause of the 13 December sign-in timeouts is still unknown.
 
 When status changes, update the register first. Keep one summary here and move older entries to [project history](HISTORY.md) with their evidence links. Check the source commit before relying on a Notion summary.
 

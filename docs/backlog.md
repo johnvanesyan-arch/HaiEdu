@@ -6,6 +6,9 @@ Use the [status register](project-status.md) to check whether a later decision s
 
 ## Dated updates
 
+<!-- teacher-screen-release-20261224 -->
+**24 December 2026 UTC — [Teacher screens and practice page released](teacher-screen-clarity-20261223.md#release).** Confirm with a signed-in teacher that marking works as intended, and with a student that practice help reads correctly. Then decide on the student course page. Open links from the audit: no page creates a content team account, and recorded failures are not shown anywhere. The four [database lock fixes](project-status.md#dated-updates) were installed on 23 December.
+
 <!-- auth-locks-20261213 -->
 **13 December 2026 UTC — [Sprint 18 sign-in locking fix](sprint-18-auth-locks-20261213.md).** Review the isolated locking fix and obtain database rollout approval. After rollout, verify concurrent sign-ins and monitor lock errors separately from provider timeouts and slow same-account transactions. Keep the Supabase case open.
 
