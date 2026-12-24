@@ -53,6 +53,7 @@ The frozen copy of `school-analytics-view.mjs` in `tests/fixtures/admin-shared-c
 Affected production QA:
 
 - `sprint-14d-analytics-qa` lists the changed pages as entry points. Its script only uses the school admin pages.
+- `sprint-14-actions-qa` opens the school admin pages, whose script and shared menu file changed. It uses none of the removed parts.
 - `resource-assignments-acceptance` compares the published copies of the changed files.
 
 `b123-usability-reads` only checks that a master admin lands on `/admin.html`, which is unchanged. No script needs a change. Production QA not run (paused by owner).
