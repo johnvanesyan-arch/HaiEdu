@@ -231,8 +231,6 @@ body:is([data-haiedu-student],[data-forest-surface]) .course-data-section .stude
 /* Many-chapter courses: one horizontally scrollable row on phones instead of a
    full-width button per chapter, so the current work stays near the top. */
 @media (max-width: 760px) {
-  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-chapters { display: flex; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; padding: .5rem; scroll-padding-inline: .5rem; }
-  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-chapters .button-link { flex: 0 0 auto; max-inline-size: 15rem; white-space: normal; text-align: start; }
 }
 /* Keep the three primary sections on one row on common phones (≥360px). */
 @media (max-width: 420px) {
@@ -277,7 +275,6 @@ body:is([data-haiedu-student],[data-forest-surface]) .student-work-list > [data-
 }
 @media (max-width: 640px) {
   body:is([data-haiedu-student],[data-forest-surface])[data-student-page="course"] #courseContent { gap: 1rem; }
-  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-chapters .button-link { max-inline-size: 16rem; padding: .5rem .75rem; font-size: .8125rem; line-height: 1.35; }
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-active-session { padding: 1rem 1.25rem; }
 }
 
@@ -388,9 +385,6 @@ body:is([data-haiedu-student],[data-forest-surface]) .student-join-hint a { disp
 
 /* Course page chapter row (16.5B review D2): fade the edge where more chapters are scrolled away. */
 @media (max-width: 760px) {
-  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-chapters[data-more-after] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); }
-  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-chapters[data-more-before] { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent); }
-  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-chapters[data-more-before][data-more-after] { -webkit-mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); }
 }
 
 /* My work course cards (16.5B review, Phase 2d): small illustration beside the course name;
@@ -563,3 +557,25 @@ body:is([data-haiedu-student],[data-forest-surface]) #courseSkills .student-evid
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tr[data-skill-unstarted]:has(> td:nth-child(4):empty) > td:first-child { flex-basis: min(100%, 10rem); }
   body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table .student-evidence-badge { padding: .125rem .5rem; font-size: .8125rem; }
 }
+/* Unit picker under the course title, skill groups and the one past-work section. */
+body:is([data-haiedu-student],[data-forest-surface]) .course-unit-picker { margin-bottom: -.5rem; font-size: .875rem; }
+body:is([data-haiedu-student],[data-forest-surface]) .course-unit-picker > summary { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; color: var(--student-accent); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; list-style: none; }
+body:is([data-haiedu-student],[data-forest-surface]) .course-unit-picker > summary::-webkit-details-marker { display: none; }
+body:is([data-haiedu-student],[data-forest-surface]) .course-unit-picker > summary::after { content: ""; width: .45rem; height: .45rem; margin-top: -.25rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+body:is([data-haiedu-student],[data-forest-surface]) .course-unit-picker[open] > summary::after { margin-top: .25rem; transform: rotate(225deg); }
+body:is([data-haiedu-student],[data-forest-surface]) .course-chapters { display: grid; max-width: 32rem; margin-top: .25rem; border: 1px solid var(--student-divider); border-radius: var(--student-radius-md, .75rem); overflow: hidden; background: var(--student-surface); }
+body:is([data-haiedu-student],[data-forest-surface]) .course-chapters a { display: flex; align-items: center; min-height: 2.75rem; padding: .5rem .875rem; color: var(--student-ink); line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }
+body:is([data-haiedu-student],[data-forest-surface]) .course-chapters a + a { border-top: 1px solid var(--student-divider); }
+body:is([data-haiedu-student],[data-forest-surface]) .course-chapters a:hover { text-decoration: underline; }
+body:is([data-haiedu-student],[data-forest-surface]) .course-chapters a:focus-visible { outline-offset: -3px; }
+body:is([data-haiedu-student],[data-forest-surface]) .course-chapters a[aria-current=page] { background: var(--student-hero); color: var(--student-accent); font-weight: 600; }
+body:is([data-haiedu-student],[data-forest-surface]) #courseSkills .course-skill-heading { margin: 1rem 0 .25rem; line-height: 1.4; }
+body:is([data-haiedu-student],[data-forest-surface]) #courseSkills .course-skill-group { border-top: 1px solid var(--student-divider); }
+body:is([data-haiedu-student],[data-forest-surface]) #courseSkills .course-skill-group > summary { display: list-item; align-content: center; min-height: 2.75rem; padding: .5rem 0; color: var(--student-accent); cursor: pointer; }
+body:is([data-haiedu-student],[data-forest-surface]) .course-history-fold > summary { align-content: center; min-height: 2.75rem; color: var(--student-accent); cursor: pointer; }
+body:is([data-haiedu-student],[data-forest-surface]) .course-past-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 1rem; }
+body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-past-filters button { width: auto; max-width: 100%; min-height: 2.75rem; padding: .5rem .875rem; border: 1px solid var(--student-divider); border-radius: 999px; background: var(--student-surface); color: var(--student-ink); font-size: .875rem; font-weight: 600; white-space: normal; }
+body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-past-filters button[aria-pressed=true] { background: var(--student-hero); border-color: var(--student-accent); color: var(--student-accent); }
+body:is([data-haiedu-student],[data-forest-surface]) #courseContent [data-past-panel] > .course-data-section { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+body:is([data-haiedu-student],[data-forest-surface]) #courseContent [data-past-panel] :is([data-curriculum-work],[data-history-archive]) { margin: 0; padding: 0; border: 0; background: transparent; }
+body:is([data-haiedu-student],[data-forest-surface]) #courseContent [data-past-panel] :is([data-curriculum-work],[data-history-archive]) > summary { display: none; }

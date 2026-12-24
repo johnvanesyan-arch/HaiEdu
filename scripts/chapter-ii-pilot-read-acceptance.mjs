@@ -299,6 +299,7 @@ async function browserChecks({ contexts, chapterIIStates, sessions, url, check, 
           const href = await links.getAttribute('href');
           const destination = new URL(href, site);
           check(`${side}: visible chapter link preserves exact release and enrollment`, destination.searchParams.get('enrollment') === target.enrollmentId && destination.searchParams.get('release') === target.curriculumReleaseId && destination.searchParams.get('unit') === target.unitId && !destination.searchParams.has('action'));
+          if (index > 0) await page.getByTestId('unit-picker').locator('summary').click();
           await links.click();
           await expect(page.locator('#courseTitle')).toContainText(target.unitTitleHy);
           await expect(page.locator('#courseLoading')).toBeHidden();

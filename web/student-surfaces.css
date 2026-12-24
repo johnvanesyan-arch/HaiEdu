@@ -29,11 +29,9 @@ body[data-haiedu-student] .option:has(input:focus-visible) { outline:3px solid v
 body[data-haiedu-student] .student-feature-icon { display:grid; place-items:center; width:3rem; height:3rem; border-radius:.875rem; background:var(--student-selected); color:var(--student-accent); flex:0 0 auto; }
 body[data-haiedu-student] .student-feature-icon .student-icon { width:1.65rem; height:1.65rem; }
 body[data-haiedu-student] #courseContent:not(.hidden) { display:grid; gap:1.5rem; }
-body[data-haiedu-student] .course-chapters { padding:1rem; background:var(--student-quiet); border-radius:1rem; gap:.5rem; }
-body[data-haiedu-student] .course-chapters .button-link { font-size:.875rem; }
 body[data-haiedu-student] .course-tabs { display:flex; flex-wrap:wrap; gap:.5rem; padding:.5rem; border:1px solid var(--student-divider); border-radius:1rem; background:var(--student-surface); }
 body[data-haiedu-student] .course-tabs a { flex:1 1 auto; min-inline-size:min-content; max-inline-size:100%; text-align:center; font-size:.875rem; overflow-wrap:normal; word-break:normal; }
-body[data-haiedu-student] :is(.course-tabs,.course-chapters) .button-link[aria-current=page] { background:var(--student-accent); color:var(--student-surface); border-color:var(--student-accent); }
+body[data-haiedu-student] .course-tabs .button-link[aria-current=page] { background:var(--student-accent); color:var(--student-surface); border-color:var(--student-accent); }
 body[data-haiedu-student] .student-course-hero { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:2rem; padding:2rem; border-radius:1.25rem; background:var(--student-hero); color:var(--student-hero-ink); }
 body[data-haiedu-student] .student-course-hero > * { min-width:0; }
 body[data-haiedu-student] .student-course-hero h2 { font-size:1.75rem; margin:.75rem 0 .5rem; }
@@ -80,11 +78,11 @@ body[data-haiedu-student] .practice-selection-complete h2 { overflow-wrap:normal
 }
 body[data-haiedu-student][data-student-player=active] :is(.amp-side-nav,.amp-mobile-nav) { display:none; }
 body[data-haiedu-student][data-student-player=active] > main.shell { max-width:61.25rem; margin-inline:auto; }
-body[data-haiedu-student][data-student-player=active] #courseContent > :is(.student-course-hero,.course-overview,.course-active-session,.course-next,.course-steps,.course-missing-steps,.amp-subject-grid,.course-data-section,.course-chapters) { display:none; }
+body[data-haiedu-student][data-student-player=active] #courseContent > :is(.student-course-hero,.course-overview,.course-active-session,.course-next,.course-steps,.course-missing-steps,.amp-subject-grid,.course-data-section) { display:none; }
 /* Focused practice (16.5B refinement): the question comes first. Section links and the
    page eyebrow/subtitle step aside; the title stays (as one compact line) for context. */
 body[data-haiedu-student][data-student-player=active] #courseContent > .course-tabs { display:none; }
-body[data-haiedu-student][data-student-player=active] .topbar :is(#courseCollectionLabel,#courseSubtitle,#courseCollectionLink) { display:none; }
+body[data-haiedu-student][data-student-player=active] .topbar :is(#courseCollectionLabel,#courseSubtitle,#courseCollectionLink,#courseUnitPicker) { display:none; }
 body[data-haiedu-student][data-student-player=active] #courseTitle { font-size:1.125rem; line-height:1.4; }
 body[data-haiedu-student][data-student-player=active] .topbar { padding-block:.75rem; }
 body[data-haiedu-student] :is(.practice-prompt,.assessment-question-card #prompt,.student-task-card > h2) { font-size:1.375rem; line-height:1.6; }
@@ -130,7 +128,6 @@ body:is([data-haiedu-student],[data-forest-surface]) :is(.privacy-card,.unit-gui
 @media (max-width:760px) {
  body[data-haiedu-student] .course-tabs a { inline-size:auto; padding-inline:.5rem; }
  body[data-haiedu-student] .course-tabs a:first-child { flex-basis:100%; }
- body[data-haiedu-student] .course-chapters { display:grid; grid-template-columns:1fr; }
  body:is([data-haiedu-student],[data-forest-surface]) :is(.student-course-hero,.student-task-card,.course-mode-card,.course-data-section,.unit-guides,.written-work,.privacy-card,.privacy-security-form,.join-card) { padding:1rem; }
  body[data-haiedu-student] .student-course-hero h2 { font-size:1.5rem; }
  body:is([data-haiedu-student],[data-forest-surface])[data-student-utility] > main.shell { padding:1rem; }

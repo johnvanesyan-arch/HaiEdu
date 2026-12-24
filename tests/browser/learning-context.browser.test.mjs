@@ -112,7 +112,7 @@ async function fixture(t,{holdFirst=false,player=false,retired=false,completeAft
 }
 test('one course spans independently released chapters without changing either release identity',async t=>{
  const {page,errors}=await fixture(t,{splitReleases:true});
- await page.waitForSelector('.course-chapters a');
+ await page.getByTestId('unit-picker').locator('summary').click();await page.waitForSelector('.course-chapters a');
  assert.equal(await page.locator('.amp-nav-list a[href*="view=courses"]').count(),1);
  const chapters=page.locator('.course-chapters a');assert.equal(await chapters.count(),2);
  assert.equal(new URL(await chapters.nth(0).getAttribute('href'),origin).searchParams.get('release'),id(2));

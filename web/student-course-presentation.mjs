@@ -53,8 +53,8 @@ export function skillEvidence(skill) {
 // check) shows its real score without a contradictory "no data" label. While a diagnostic or
 // check is open the server withholds both, which is not the same as "not started".
 export function skillStatus(skill, withheld = false) {
- if(withheld) return {evidence:'',badge:'',started:false};
- if(!skill.mastery) return {evidence:'',started:false,badge:skill.ready===true ? readinessBadge(skill)
+ if(withheld) return {evidence:'',badge:'',started:false,group:'',state:''};
+ if(!skill.mastery) return {evidence:'',started:false,state:readinessState(skill),group:skill.ready===true?'ready':'unstarted',badge:skill.ready===true ? readinessBadge(skill)
   : `<span class="student-evidence-badge" data-readiness="none">${uiText("learn.workspace.student-course-presentation.skillStatus.071",undefined,learnerWorkspaceTextHy)}</span>`};
- return {evidence:skillEvidence(skill),started:true,badge:readinessState(skill)==='unknown' ? '' : readinessBadge(skill)};
+ return {evidence:skillEvidence(skill),started:true,state:readinessState(skill),group:skill.ready===true?'ready':'practise',badge:readinessState(skill)==='unknown' ? '' : readinessBadge(skill)};
 }

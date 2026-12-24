@@ -50,9 +50,12 @@ test('skill rows separate not started, withheld, scored without readiness and st
   const untouched=skillStatus({nameHy:'S',ready:false,mastery:null});
   assert.match(untouched.badge,/Դեռ չի սկսվել/);assert.equal(untouched.evidence,'');
   assert.match(skillStatus({nameHy:'S',ready:null,mastery:null}).badge,/Դեռ չի սկսվել/);
-  assert.deepEqual(skillStatus({nameHy:'S',ready:null,mastery:null},true),{evidence:'',badge:'',started:false},'Withheld is not "not started"');
+  assert.deepEqual(skillStatus({nameHy:'S',ready:null,mastery:null},true),{evidence:'',badge:'',started:false,group:'',state:''},'Withheld is not "not started"');
   const scored=skillStatus({nameHy:'S',ready:null,mastery:{percent:86,evidenceCount:6,status:'secure'}});
   assert.match(scored.evidence,/86% · 6 պատասխան/);assert.equal(scored.badge,'','No "no data" label beside a real score');
+  // Only the server's own readiness puts a skill in the ready group; a high score never does.
+  assert.equal(scored.group,'practise');assert.equal(untouched.group,'unstarted');
+  assert.equal(skillStatus({nameHy:'S',ready:true,mastery:{percent:86,evidenceCount:6,status:'secure'}}).group,'ready');
   assert.match(skillStatus({nameHy:'S',ready:null,mastery:{percent:50,evidenceCount:2,status:'insufficient_evidence'}}).badge,/Դեռ քիչ պատասխաններ/);
   assert.match(skillStatus({nameHy:'S',ready:false,mastery:{percent:58,evidenceCount:4,status:'developing'}}).badge,/Ամրապնդում է պետք/);
 });

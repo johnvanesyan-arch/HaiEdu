@@ -17,7 +17,7 @@ test('Home preserves the exact active session scope, skill and registered extens
 test('Home distinguishes required readiness, missing evidence and diagnostic entry without starting work',()=>{
   const data={practiceAccess:{unlocked:false},skills:[{ready:true},{ready:false},{ready:false,requiredForReadiness:false}]};
   assert.deepEqual(homeLearningSummary(context,data).readiness,{ready:1,required:2});
-  assert.equal(homeLearningSummary(context,data).href,contextHref(context,'assessment'));
+  assert.equal(homeLearningSummary(context,data).href,contextHref(context,'course'));
   data.skills.push({ready:null});
   assert.equal(homeLearningSummary(context,data).readiness,null);
   data.activeSession={mode:'future-mode'};
@@ -60,10 +60,10 @@ test('Home path mirrors the course page sequence without scores or eligibility o
 test('Home next step follows the path and never adds a player action (16.5B.1)',()=>{
   const cfg={diagnostic:{status:'configured',questions:20},practice:{status:'configured'},mastery_check:{status:'configured'}};
   const cases=[
-    [{practiceAccess:{unlocked:false},modes:cfg,skills:[{ready:false}]},'Անցնել ախտորոշիչին','assessment'],
-    [{practiceAccess:{unlocked:false},modes:{},skills:[]},'Անցնել գնահատումներին','assessment'],
-    [{practiceAccess:{unlocked:true},baseline:{},modes:cfg,skills:[{ready:true},{ready:false}]},'Անցնել վարժանքին','assessment'],
-    [{practiceAccess:{unlocked:true},baseline:{},modes:cfg,skills:[{ready:true}]},'Անցնել ստուգմանը','assessment'],
+    [{practiceAccess:{unlocked:false},modes:cfg,skills:[{ready:false}]},'Անցնել ախտորոշիչին','course'],
+    [{practiceAccess:{unlocked:false},modes:{},skills:[]},'Բացել դասընթացը','course'],
+    [{practiceAccess:{unlocked:true},baseline:{},modes:cfg,skills:[{ready:true},{ready:false}]},'Անցնել վարժանքին','course'],
+    [{practiceAccess:{unlocked:true},baseline:{},modes:cfg,skills:[{ready:true}]},'Անցնել ստուգմանը','course'],
     [{practiceAccess:{unlocked:true},baseline:{},modes:{},skills:[]},'Բացել դասընթացը','course'],
   ];
   for (const [data,action,tab] of cases) {
@@ -85,8 +85,9 @@ test('required chapter review takes precedence over first-attempt readiness on H
       const summary=homeLearningSummary(context,data);
       assert.equal(summary.title,'Գլխի կրկնություն');
       assert.equal(summary.description,'Նախ ավարտեք պարտադիր կրկնությունը');
-      assert.equal(summary.action,'Անցնել գնահատումներին');
-      assert.equal(summary.href,contextHref(context,'assessment'));
+      assert.equal(summary.action,'Բացել դասընթացը','No promise of a review the unit does not have');
+      assert.equal(homeLearningSummary(context,{...data,modes:{...configured,chapter_review:{status:'configured'}}}).action,'Անցնել կրկնությանը');
+      assert.equal(summary.href,contextHref(context,'course'));
       assert.equal(new URL(summary.href,'https://fixture.invalid').searchParams.has('action'),false);
     }
   }

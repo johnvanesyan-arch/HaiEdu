@@ -33,11 +33,11 @@ export function homeLearningSummary(context, data) {
   }
   // Unknown active modes must remain within the existing course workspace.
   // Without a session, name the concrete next step from the same rules as the unit path.
-  // Home stays read-only (16.5B.1): every step is an entry link to the course's
-  // assessments, never a link that starts an attempt.
+  // Home stays read-only (16.5B.1): every step is an entry link to the course page,
+  // whose first card is the same next step, never a link that starts an attempt.
   const diagnosticRequired = !active && data.practiceAccess?.unlocked === false;
   const [diagnostic, practice, mastery] = active ? [] : homeLearningPath(data, context);
-  const entry = { count: '', href: contextHref(context, 'assessment'), readiness };
+  const entry = { count: '', href: contextHref(context, 'course'), readiness };
   if (diagnosticRequired && diagnostic?.state === 'next') return { ...entry,
     title: uiText("learn.workspace.student-home-model.homeLearningSummary.097",undefined,learnerWorkspaceTextHy),
     description: Number.isInteger(data.modes?.diagnostic?.questions)
@@ -51,7 +51,7 @@ export function homeLearningSummary(context, data) {
   if (/^review_required_attempt_\d+$/.test(data.lifecycle?.state ?? '') && mastery?.state === 'locked') return { ...entry,
     title: learningModeLabels.chapter_review,
     description: mastery.detail,
-    action: uiText("learn.workspace.student-home-model.homeLearningSummary.104",undefined,learnerWorkspaceTextHy) };
+    action: enabledMode(data.modes?.chapter_review) ? uiText("learn.workspace.student-home-model.homeLearningSummary.104",undefined,learnerWorkspaceTextHy) : uiText("learn.workspace.student-home-model.homeLearningSummary.103",undefined,learnerWorkspaceTextHy) };
   if (mastery?.state === 'next') return { ...entry,
     title: uiText("learn.workspace.student-home-model.homeLearningSummary.105",undefined,learnerWorkspaceTextHy),
     description: uiText("learn.workspace.student-home-model.homeLearningSummary.106",undefined,learnerWorkspaceTextHy),

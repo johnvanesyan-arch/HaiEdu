@@ -54,7 +54,7 @@ function showPlayerExit(href) {
   link.href = href;
   link.textContent = uiText("learn.workspace.course-page.showPlayerExit.005",undefined,learnerWorkspaceTextHy);
 }
-function clear() { historyView?.dispose();historyView=null;curriculumView?.dispose();curriculumView=null;disposeGuides(); disposeGuides = () => {}; disposeWriting(); disposeWriting = () => {}; disposePlayer(); disposePlayer = () => {}; root.replaceChildren(); document.body.removeAttribute('data-student-player'); document.getElementById('playerExitLink')?.remove(); document.getElementById('courseTitle').textContent = uiText("learn.workspace.course-page.clear.006",undefined,learnerWorkspaceTextHy); document.getElementById('courseSubtitle').textContent = ''; collectionNavigation(new URLSearchParams(location.search).get('tab')); }
+function clear() { historyView?.dispose();historyView=null;curriculumView?.dispose();curriculumView=null;disposeGuides(); disposeGuides = () => {}; disposeWriting(); disposeWriting = () => {}; disposePlayer(); disposePlayer = () => {}; root.replaceChildren(); document.body.removeAttribute('data-student-player'); document.getElementById('playerExitLink')?.remove(); document.getElementById('courseUnitPicker')?.remove(); document.getElementById('courseTitle').textContent = uiText("learn.workspace.course-page.clear.006",undefined,learnerWorkspaceTextHy); document.getElementById('courseSubtitle').textContent = ''; collectionNavigation(new URLSearchParams(location.search).get('tab')); }
 async function load() {
   const previousVersion=version,writer=disposeWriting;
   if(writer.flush){const saved=await writer.flush();if(previousVersion!==version||writer!==disposeWriting)return;
@@ -131,21 +131,34 @@ async function load() {
     const skillLabel = s => !s.nameHy ? esc(s.code) : data.skills.filter(other => other.nameHy === s.nameHy).length > 1 ? `${esc(s.nameHy)} <small class="student-skill-code">${esc(s.code)}</small>` : esc(s.nameHy);
     const withheld = ['diagnostic','mastery_check'].includes(active?.mode);
     const canPractise = data.practiceAccess.unlocked && view.steps.practice.enabled;
-    const skills = data.skills.map(s=>{const status=skillStatus(s,withheld);return `<tr role="row"${status.started ? '' : ' data-skill-unstarted'}><td role="cell">${skillLabel(s)}${s.requiredForReadiness === false ? `<small class="student-skill-note">${uiText("learn.workspace.course-page.load.035",undefined,learnerWorkspaceTextHy)}</small>` : ''}</td><td role="cell">${status.evidence}</td><td role="cell">${status.badge}</td>${tab === 'progress' ? '' : `<td role="cell">${canPractise ? `<a href="${esc(action('practice',data.modes.practice,s.id))}">${uiText("learn.workspace.course-page.load.036",undefined,learnerWorkspaceTextHy)}</a>` : ''}</td>`}</tr>`;}).join('');
+    const skillRow = (s,status) => `<tr role="row"${status.started ? '' : ' data-skill-unstarted'}><td role="cell">${skillLabel(s)}${s.requiredForReadiness === false ? `<small class="student-skill-note">${uiText("learn.workspace.course-page.load.035",undefined,learnerWorkspaceTextHy)}</small>` : ''}</td><td role="cell">${status.evidence}</td><td role="cell">${status.badge}</td>${tab === 'progress' ? '' : `<td role="cell">${canPractise ? `<a href="${esc(action('practice',data.modes.practice,s.id))}">${uiText("learn.workspace.course-page.load.036",undefined,learnerWorkspaceTextHy)}</a>` : ''}</td>`}</tr>`;
+    const skillRows = data.skills.map(skill => ({skill,status:skillStatus(skill,withheld)}));
     const legacyCourse = registeredExtensionHref(context.extensionKey,'course',context);
     const history = data.history.map(s=>`<li><div class="assessment-record-heading"><h3>${esc(modes[s.mode])}</h3><time datetime="${esc(s.completedAt)}" title="${uiText("learn.workspace.course-page.load.037",undefined,learnerWorkspaceTextHy)}">${esc(completionDate(s.completedAt))}</time></div><div>${assessmentResultMarkup(s.assessmentResult,{includeScope:false,hideUnassessed:true}) || `${s.correct}/${s.answered}${s.percent==null?'':` · ${s.percent}%`}`}</div></li>`).join('');
     const skillHeader = `<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" class="course-skill-name">${uiText("learn.workspace.course-page.load.038",undefined,learnerWorkspaceTextHy)}</th><th scope="col" role="columnheader">${uiText("learn.workspace.course-page.load.039",undefined,learnerWorkspaceTextHy)}</th><th scope="col" role="columnheader">${uiText("learn.workspace.course-page.load.040",undefined,learnerWorkspaceTextHy)}</th>${tab === 'progress' ? '' : `<th scope="col" role="columnheader">${uiText("learn.workspace.course-page.load.041",undefined,learnerWorkspaceTextHy)}</th>`}</tr></thead>`;
-    const skillTable = `<div class="matrix-wrap" tabindex="0" role="region" aria-label="${uiText("learn.workspace.course-page.load.042",undefined,learnerWorkspaceTextHy)}"><table class="course-table" role="table">${skillHeader}<tbody role="rowgroup">${skills || `<tr role="row"><td role="cell" colspan="${tab === 'progress' ? 3 : 4}">${uiText("learn.workspace.course-page.load.043",undefined,learnerWorkspaceTextHy)}</td></tr>`}</tbody></table></div>`;
+    const skillTable = (rows, label = uiText("learn.workspace.course-page.load.042",undefined,learnerWorkspaceTextHy)) => `<div class="matrix-wrap" tabindex="0" role="region" aria-label="${esc(label)}"><table class="course-table" role="table">${skillHeader}<tbody role="rowgroup">${rows.map(({skill,status}) => skillRow(skill,status)).join('') || `<tr role="row"><td role="cell" colspan="${tab === 'progress' ? 3 : 4}">${uiText("learn.workspace.course-page.load.043",undefined,learnerWorkspaceTextHy)}</td></tr>`}</tbody></table></div>`;
+    // Course groups the skills by what to do with them: those to practise stay visible, those
+    // needing strengthening first; ready and unstarted ones fold. Progress keeps the unit's own order.
+    const skillGroups = () => {
+      if (withheld || !skillRows.length) return skillTable(skillRows);
+      const group = name => skillRows.filter(row => row.status.group === name);
+      const order = {developing:0,insufficient:1,unknown:2};
+      const practise = group('practise').sort((a,b) => order[a.status.state] - order[b.status.state]);
+      const practiseLabel = data.skills.some(s => typeof s.ready === 'boolean') ? uiText("learn.workspace.course-page.load.074",undefined,learnerWorkspaceTextHy) : uiText("learn.workspace.course-page.load.075",undefined,learnerWorkspaceTextHy);
+      const fold = (name, label) => { const rows = group(name); return rows.length ? `<details class="course-skill-group" data-testid="skills-${name}"><summary>${label} · ${rows.length}</summary>${skillTable(rows,label)}</details>` : ''; };
+      return `${practise.length ? `<section data-testid="skills-practise"><h3 class="course-skill-heading">${practiseLabel} · ${practise.length}</h3>${skillTable(practise,practiseLabel)}</section>` : ''}${fold('ready',uiText("learn.workspace.course-page.load.076",undefined,learnerWorkspaceTextHy))}${fold('unstarted',uiText("learn.workspace.course-page.load.077",undefined,learnerWorkspaceTextHy))}`;
+    };
     const evidenceScope = `<p class="subtle" data-learner-evidence-scope>${uiText("learn.workspace.course-page.load.044",undefined,learnerWorkspaceTextHy)}</p>`;
     // The scope notes fold away so the skills come first.
     const evidenceNotes = extra => `<details class="assessment-scope student-evidence-notes"><summary>${uiText("learn.workspace.course-page.load.046",undefined,learnerWorkspaceTextHy)}</summary>${evidenceScope}${extra}</details>`;
     const withheldNote = withheld ? `<p class="subtle" data-testid="skills-withheld">${uiText("learn.workspace.course-page.load.072",undefined,learnerWorkspaceTextHy)}</p>` : '';
     const learningContent = tab === 'progress'
-      ? `<section class="card course-data-section"><h2>${uiText("learn.workspace.course-page.load.045",undefined,learnerWorkspaceTextHy)}</h2>${evidenceNotes(`<p class="subtle">${uiText("learn.workspace.course-page.load.047",undefined,learnerWorkspaceTextHy)}</p>`)}${withheldNote}${skillTable}</section>`
-      : tab === 'course' ? `<section class="card course-data-section" id="courseSkills"><h2>${uiText("learn.workspace.course-page.load.048",undefined,learnerWorkspaceTextHy)}</h2>${readinessSummary(data)}${withheldNote}${skillTable}${evidenceNotes('')}</section>`
+      ? `<section class="card course-data-section"><h2>${uiText("learn.workspace.course-page.load.045",undefined,learnerWorkspaceTextHy)}</h2>${evidenceNotes(`<p class="subtle">${uiText("learn.workspace.course-page.load.047",undefined,learnerWorkspaceTextHy)}</p>`)}${withheldNote}${skillTable(skillRows)}</section>`
+      : tab === 'course' ? `<section class="card course-data-section" id="courseSkills"><h2>${uiText("learn.workspace.course-page.load.048",undefined,learnerWorkspaceTextHy)}</h2>${readinessSummary(data)}${withheldNote}${skillGroups()}${evidenceNotes('')}</section>`
       : active ? '' : `<div class="amp-subject-grid">${modeCards}</div>${notes ? `<div class="card course-missing-steps">${notes}</div>` : ''}`;
     const chapters = navigation.contexts.filter(c=>sameCourse(c,context)).sort((a,b)=>a.unitSequence-b.unitSequence);
-    const chapterLinks = chapters.length>1 ? `<nav class="row course-chapters" aria-label="${uiText("learn.workspace.course-page.load.049",undefined,learnerWorkspaceTextHy)}">${chapters.map(c=>`<a class="button-link ghost" href="${esc(contextHref(c,tab))}"${sameContext(c,context)?' aria-current="page"':''}>${esc(c.unitTitleHy)}</a>`).join('')}</nav>` : '';
+    // The unit title is the page title, so the course's units open from one link under it.
+    const unitPicker = chapters.length>1 ? `<details class="course-unit-picker" id="courseUnitPicker" data-testid="unit-picker"><summary>${uiText("learn.workspace.course-page.load.073",undefined,learnerWorkspaceTextHy)}</summary><nav class="course-chapters" aria-label="${uiText("learn.workspace.course-page.load.049",undefined,learnerWorkspaceTextHy)}">${chapters.map(c=>`<a href="${esc(contextHref(c,tab))}"${sameContext(c,context)?' aria-current="page"':''}>${esc(c.unitTitleHy)}</a>`).join('')}</nav></details>` : '';
     // Three primary sections first; guides and written work close the page as secondary links
     // (the library is already in the main menu).
     const sectionLink = ([t,l]) => `<a class="button-link ghost" href="${esc(contextHref(context,t))}"${t===tab?' aria-current="page"':''}>${l}</a>`;
@@ -164,26 +177,33 @@ async function load() {
     const readingTab = ['guides','writing'].includes(tab);
     const currentWork = tab === 'progress' ? '' : resume || (tab === 'course' ? nextStep : '');
     const historyList = `${history?assessmentScopeMarkup({disclosure:true}):''}<ol class="assessment-history-list" aria-label="${uiText("learn.workspace.course-page.load.065",undefined,learnerWorkspaceTextHy)}">${history || `<li>${uiText("learn.workspace.course-page.load.066",undefined,learnerWorkspaceTextHy)}</li>`}</ol>`;
-    // Finished work stays open on Progress, whose subject it is, and folds elsewhere.
-    const finishedWork = `<section class="card course-data-section course-history-section" aria-labelledby="courseHistoryTitle">${tab === 'progress' ? `<h2 id="courseHistoryTitle">${uiText("learn.workspace.course-page.load.064",undefined,learnerWorkspaceTextHy)}</h2>${historyList}` : `<details class="assessment-scope course-history-fold"><summary id="courseHistoryTitle">${uiText("learn.workspace.course-page.load.064",undefined,learnerWorkspaceTextHy)}</summary>${historyList}</details>`}</section>`;
-    root.innerHTML = `${chapterLinks}${sections}${tab === 'course' ? '' : courseHero(tab,data,tab === 'progress' ? overview : '')}
+    // One past-work section. The two archives keep reading their records only when chosen.
+    const pastFilters = [['finished',uiText("learn.workspace.course-page.load.078",undefined,learnerWorkspaceTextHy)],['unfinished',uiText("learn.workspace.course-page.load.079",undefined,learnerWorkspaceTextHy)],['versions',uiText("learn.workspace.course-page.load.080",undefined,learnerWorkspaceTextHy)]]
+      .map(([name,label],n) => `<button type="button" data-past-filter="${name}" data-testid="past-work-${name}" aria-pressed="${n === 0}">${label}</button>`).join('');
+    const pastTitle = uiText("learn.workspace.course-page.load.064",undefined,learnerWorkspaceTextHy);
+    const pastBody = `<div class="course-past-filters" role="group" aria-labelledby="courseHistoryTitle">${pastFilters}</div><div data-past-panel="finished">${historyList}</div><div id="courseCurriculumWork" data-past-panel="unfinished" hidden></div><div id="coursePreviousHistory" data-past-panel="versions" hidden></div>`;
+    // It stays open on Progress, whose subject it is, and folds elsewhere.
+    const pastWork = `<section class="card course-data-section course-history-section" data-testid="past-work" aria-labelledby="courseHistoryTitle">${tab === 'progress' ? `<h2 id="courseHistoryTitle">${pastTitle}</h2>${pastBody}` : `<details class="course-history-fold"><summary id="courseHistoryTitle">${pastTitle}</summary>${pastBody}</details>`}</section>`;
+    if (unitPicker) document.getElementById('courseSubtitle').insertAdjacentHTML('afterend', unitPicker);
+    root.innerHTML = `${sections}${tab === 'course' ? '' : courseHero(tab,data,tab === 'progress' ? overview : '')}
       ${currentWork}${readingTab ? moreSections : ''}${tab === 'assessment' ? `<section class="card course-overview" aria-label="${uiText("learn.workspace.course-page.load.062",undefined,learnerWorkspaceTextHy)}">${overview}</section>` : ''}
       <div id="learningPlayer"></div>${tab === 'course' && !active ? unitSteps : ''}${learningContent}
-      ${finishedWork}<div id="courseCurriculumWork"></div><div id="coursePreviousHistory"></div>
+      ${pastWork}
       ${legacyCourse ? `<div><a class="button-link ghost" href="${esc(legacyCourse)}">${uiText("learn.workspace.course-page.load.063",undefined,learnerWorkspaceTextHy)}</a></div>` : ''}${readingTab ? '' : moreSections}`;
     if(['course','assessment','progress'].includes(tab)){
       curriculumView=mountCurriculumWork({root:root.querySelector('#courseCurriculumWork'),client:supabase,actorId:accountId,filter:{enrollmentId:context.enrollmentId,unitId:context.unitId},isCurrent:valid});
       historyView=mountStudentHistory({root:root.querySelector('#coursePreviousHistory'),client:supabase,actorId:accountId,filter:{enrollmentId:context.enrollmentId,unitId:context.unitId},isCurrent:valid});
+      // Choosing an archive opens it, which is what makes it read its records.
+      const past = root.querySelector('[data-testid=past-work]');
+      past.querySelector('.course-past-filters').addEventListener('click', event => {
+        const name = event.target.closest('[data-past-filter]')?.dataset.pastFilter;
+        if (!name) return;
+        past.querySelectorAll('[data-past-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.pastFilter === name)));
+        past.querySelectorAll('[data-past-panel]').forEach(panel => { panel.hidden = panel.dataset.pastPanel !== name; });
+        const archive = past.querySelector(`[data-past-panel="${name}"] :is([data-curriculum-work],[data-history-archive])`);
+        if (archive) archive.open = true;
+      });
     }
-    // Keep the selected chapter visible in the phone's scrollable chapter row (horizontal only).
-    const chapterRow = root.querySelector('.course-chapters'), currentChapter = chapterRow?.querySelector('[aria-current=page]');
-    // 16.5B review D2: a fade marks chips scrolled out of view in the phone's chapter row.
-    if (chapterRow) {
-      const edges = () => { chapterRow.toggleAttribute('data-more-before', chapterRow.scrollLeft > 2); chapterRow.toggleAttribute('data-more-after', chapterRow.scrollLeft + chapterRow.clientWidth < chapterRow.scrollWidth - 2); };
-      chapterRow.addEventListener('scroll', edges, { passive: true });
-      requestAnimationFrame(edges);
-    }
-    if (chapterRow && currentChapter && chapterRow.scrollWidth > chapterRow.clientWidth) chapterRow.scrollLeft += currentChapter.getBoundingClientRect().left - chapterRow.getBoundingClientRect().left - 8;
     if (tab === 'guides') {
       root.querySelectorAll(':scope > :not(nav):not(.student-course-hero)').forEach(node => node.remove());
       const guidesRoot = document.createElement('div');

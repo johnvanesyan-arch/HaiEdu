@@ -180,6 +180,7 @@ for(const width of [360,1280])test(`My work owns the complete writing journey at
     assert.equal(await page.evaluate(()=>window.__homeFixture.calls.some(c=>c.name==='start-learning-session'||c.name==='manage-written-work'&&c.body.action!=='tasks')),false);
   };
   await assertWork();
+  await page.getByTestId('unit-picker').locator('summary').click();
   await page.locator('.course-chapters a').filter({hasText:'Երաժշտությունը մեր կյանքում'}).click();
   await page.locator('.written-list article').first().waitFor();
   assert.equal(new URL(page.url()).searchParams.get('unit'),id(10));
@@ -343,13 +344,13 @@ test(`Home directs a ready learner to required review at ${width}px, ${fontSize}
   const next=page.locator('.student-next-section');
   await expect(next).toContainText('Գլխի կրկնություն');
   await expect(next).toContainText('Նախ ավարտեք պարտադիր կրկնությունը');
-  const link=next.getByRole('link',{name:'Անցնել գնահատումներին',exact:true});
+  const link=next.getByRole('link',{name:'Անցնել կրկնությանը',exact:true});
   await expect(link).toBeVisible();
   const href=new URL(await link.getAttribute('href'),origin);
   assert.equal(href.searchParams.get('enrollment'),id(6));
   assert.equal(href.searchParams.get('release'),id(7));
   assert.equal(href.searchParams.get('unit'),id(8));
-  assert.equal(href.searchParams.get('tab'),'assessment');
+  assert.equal(href.searchParams.get('tab'),'course');
   assert.equal(href.searchParams.has('action'),false);
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   assert.ok(await link.evaluate(el=>Math.min(el.getBoundingClientRect().width,el.getBoundingClientRect().height)>=44));
@@ -434,7 +435,7 @@ test('Home next step names the concrete step and links without starting an attem
     const href=new URL(await card.locator('.student-continue').getAttribute('href'),page.url());
     if (title!=='Շարունակեք այնտեղից, որտեղ կանգ եք առել') {
       assert.equal(href.searchParams.has('action'),false,title+': entry link only');
-      assert.equal(href.searchParams.get('tab'),'assessment');
+      assert.equal(href.searchParams.get('tab'),'course');
     }
     assert.equal(await card.locator('.student-context').evaluate(e=>e.innerText.includes('\n')),false,'One context line');
     assert.equal(await page.locator('.student-readiness-ring').count(),0,'No readiness ring (shown in the path)');
@@ -649,4 +650,16 @@ for(const view of ['','work'])test(`${view||'home'} keeps activity off the in-fl
   await expect.poll(reads).toEqual(['inbox','activity']);
   await expect(page.locator('[data-activity-counts]')).toContainText('Կատարելու՝ 1');
   assert.deepEqual(errors,[]);
+});
+
+// December 2026: Home's next step opens the course page, whose first card is the same step.
+test('Home next step lands on the same next step of the course page',async t=>{
+  for(const [options,mode] of [[{required:true},'diagnostic'],[{active:false},'practice'],[{active:false,lifecycle:'mastery_retry_1_ready'},'mastery_check'],[{active:false,allReady:true,lifecycle:'review_required_attempt_2'},'chapter_review']]){
+    const {page,errors}=await fixture(t,{width:390,height:844,selected:true,...options});
+    await page.locator('.student-continue').click();
+    const next=page.getByTestId('course-next-step');await expect(next).toHaveAttribute('data-next-step',mode);
+    assert.ok(await page.getByTestId('open-'+mode).evaluate(e=>e.getBoundingClientRect().bottom<=document.querySelector('.amp-mobile-nav').getBoundingClientRect().top),mode+': the button is on the first screen');
+    assert.equal(await page.evaluate(()=>window.__homeFixture.calls.some(c=>c.name==='start-learning-session')),false);
+    assert.deepEqual(errors,[]);
+  }
 });

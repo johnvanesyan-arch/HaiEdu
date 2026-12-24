@@ -92,13 +92,16 @@ async function fixture(t, {width = 390, course = false, tab = 'progress', empty 
   });
   const params = new URLSearchParams(course ? {enrollment: id(6), release: id(7), unit: id(8), tab} : {view: 'work'});
   await page.goto(origin + (course ? '/course.html?' : '/index.html?') + params);
-  await page.locator(course ? '#coursePreviousHistory [data-history-archive]' : '#studentHistoryArchive [data-history-archive]').waitFor();
+  await page.locator(course ? '#coursePreviousHistory [data-history-archive]' : '#studentHistoryArchive [data-history-archive]').waitFor({state: course ? 'attached' : 'visible'});
   await page.evaluate(() => document.fonts.ready);
-  return {page, errors, archive: page.locator(course ? '#coursePreviousHistory' : '#studentHistoryArchive'),
+  return {page, errors, course, archive: page.locator(course ? '#coursePreviousHistory' : '#studentHistoryArchive'),
     calls: () => page.evaluate(() => window.__historyFixture.calls)};
 }
 async function openArchive(f) {
-  await f.archive.locator('[data-history-archive] > summary').click();
+  if (f.course) {
+    const fold = f.page.locator('summary#courseHistoryTitle'); if (await fold.count()) await fold.click();
+    await f.page.getByTestId('past-work-versions').click();
+  } else await f.archive.locator('[data-history-archive] > summary').click();
   await expect(f.archive.locator('[data-history-key]').first()).toBeVisible();
 }
 async function noWrites(page) {
