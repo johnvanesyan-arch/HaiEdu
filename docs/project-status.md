@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- student-side-audit-20261224 -->
+**24 December 2026 UTC — [Student side audit complete; changes not approved](student-side-audit-20261224.md).** Covers every student screen with made-up accounts at phone and desktop widths. Nine changes in three rounds await John's decision: the learning loop, getting around, then wording and leftovers. Nothing was built. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- student-course-page-20261224 -->
 **24 December 2026 UTC — [Simplified student course page is live](student-course-page-20261224.md#release).** John approved [PR 596](https://github.com/johnvanesyan-arch/HaiEdu/pull/596), merged as `8cf6e9cb`. Both domains serve the new build and all 1,479 published files match the source. Students get one next step with one button, a direct path from Home, a folded unit picker, skills grouped by what to practise, and one past-work section. The release also corrects a marking-page test that had failed CI on `main` after PR 594. Not yet checked with a signed-in student. School admin and master admin pages in the [audit](page-role-audit-20261223.md) need separate approval. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
