@@ -1,6 +1,6 @@
 # Student side audit — 24 December 2026
 
-Status: **audit complete. Rounds one and two were approved later the same day and are built: [round one](student-round-one-20261224.md), [round two](student-round-two-20261224.md). [Round three](student-round-three-20261224.md) layouts were approved and are built; stored task wording and the old Physics pages are not.**
+Status: **audit complete. Rounds one and two were approved later the same day and are live: [round one](student-round-one-20261224.md), [round two](student-round-two-20261224.md). [Round three](student-round-three-20261224.md) layouts were approved and are built; stored task wording and the old Physics pages are not.**
 
 ## Method and limits
 
