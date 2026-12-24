@@ -190,7 +190,7 @@ for(const width of [360,1280])test(`My work owns the complete writing journey at
   assert.equal(new URL(page.url()).searchParams.get('unit'),id(10));
   await page.locator(nav).getByRole('link',{name:'Դասընթացներ',exact:true}).click();
   await page.locator('.amp-subject-card').filter({hasText:'Անգլերեն'}).getByRole('link',{name:'Բացել դասընթացը',exact:true}).click();
-  await page.locator('.course-mode-card').first().waitFor();
+  await page.getByTestId('course-next-step').waitFor();
   assert.match(await page.locator(nav+' a[aria-current="page"]').innerText(),/Դասընթացներ/);
   assert.equal(await page.locator('.written-work').count(),0);
   await page.locator('.course-tabs').getByRole('link',{name:'Գրավոր աշխատանքներ',exact:true}).click();

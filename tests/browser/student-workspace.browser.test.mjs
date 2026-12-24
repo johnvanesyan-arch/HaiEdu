@@ -345,6 +345,7 @@ test('history without internal version IDs stays contained at 200 percent text s
   const {page,errors}=await fixture(t);
   await page.addStyleTag({content:'html { font-size: 200%; }'});
   const currentHistory=page.getByRole('list',{name:'Ավարտված աշխատանքների պատմություն',exact:true});
+  await page.locator('#courseHistoryTitle').click();
   await expect(currentHistory.locator('li')).not.toHaveCount(0);
   await expect(currentHistory.locator('li details')).toHaveCount(0);
   assert.doesNotMatch(await currentHistory.innerText(),/fixture-blueprint|fixture-runtime/);
@@ -369,8 +370,8 @@ for(const width of [360,768,1920]) for(const tab of ['course','progress']) test(
   assert.equal(await table.locator('thead th').count(),tab==='progress'?3:4);
   const metrics=await page.evaluate(()=>({
     viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,
-    // Phone skill cards move row spacing from the cell to the card; either must stay readable.
-    tables:[...document.querySelectorAll('#courseContent table')].map(el=>{const cell=getComputedStyle(el.querySelector('td')),card=cell.display==='block'?getComputedStyle(el.querySelector('tbody tr')):null;return {collapse:getComputedStyle(el).borderCollapse,padding:card?Math.min(parseFloat(card.paddingTop),parseFloat(card.paddingLeft)):parseFloat(cell.paddingTop)};})
+    // Phone skill rows move spacing from the cell to the row; either must stay readable.
+    tables:[...document.querySelectorAll('#courseContent table')].map(el=>{const cell=getComputedStyle(el.querySelector('td')),card=cell.display==='block'?getComputedStyle(el.querySelector('tbody tr')):null;return {collapse:getComputedStyle(el).borderCollapse,padding:card?parseFloat(card.paddingTop):parseFloat(cell.paddingTop)};})
   }));
   await capture(page,'shared-'+tab+'-'+width,metrics);
   assert.ok(metrics.documentWidth<=width+1);

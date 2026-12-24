@@ -191,6 +191,7 @@ on:
       - web/learner-access.mjs
       - web/course-gate.js
       - web/course-page.js
+      - web/course-steps.mjs
       - web/unit-guides.mjs
       - web/course-workspace.css
       - web/course.html

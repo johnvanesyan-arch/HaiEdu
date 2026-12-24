@@ -80,7 +80,7 @@ body[data-haiedu-student] .practice-selection-complete h2 { overflow-wrap:normal
 }
 body[data-haiedu-student][data-student-player=active] :is(.amp-side-nav,.amp-mobile-nav) { display:none; }
 body[data-haiedu-student][data-student-player=active] > main.shell { max-width:61.25rem; margin-inline:auto; }
-body[data-haiedu-student][data-student-player=active] #courseContent > :is(.student-course-hero,.course-overview,.course-active-session,.amp-subject-grid,.course-data-section,.course-chapters) { display:none; }
+body[data-haiedu-student][data-student-player=active] #courseContent > :is(.student-course-hero,.course-overview,.course-active-session,.course-next,.course-steps,.course-missing-steps,.amp-subject-grid,.course-data-section,.course-chapters) { display:none; }
 /* Focused practice (16.5B refinement): the question comes first. Section links and the
    page eyebrow/subtitle step aside; the title stays (as one compact line) for context. */
 body[data-haiedu-student][data-student-player=active] #courseContent > .course-tabs { display:none; }

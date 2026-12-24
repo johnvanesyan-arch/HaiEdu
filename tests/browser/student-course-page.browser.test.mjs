@@ -42,23 +42,23 @@ for(const width of [375,1280]) test(`course tab leads with current work under th
   const {page,errors}=await course(t,{width});
   const primary=page.locator('.course-tabs-primary a'),secondary=page.locator('.course-tabs-secondary a');
   await expect(primary).toHaveText(['Գնահատումներ','Դասընթաց','Առաջընթաց']);
-  await expect(secondary).toHaveText(['Ուղեցույցներ','Գրավոր աշխատանքներ','Նյութերի գրադարան']);
+  await expect(secondary).toHaveText(['Ուղեցույցներ','Գրավոր աշխատանքներ']);
   assert.equal(await page.locator('.course-tabs a[aria-current=page]').innerText(),'Դասընթաց');
   const hrefs=await secondary.evaluateAll(links=>links.map(a=>new URL(a.href)));
   assert.equal(hrefs[0].searchParams.get('tab'),'guides');assert.equal(hrefs[1].searchParams.get('tab'),'writing');
-  for(const url of hrefs.slice(0,2))assert.equal(url.searchParams.get('unit'),id(8));
+  for(const url of hrefs)assert.equal(url.searchParams.get('unit'),id(8));
   assert.equal(await page.locator('.student-course-hero').count(),0,'The course tab has no decorative banner');
   const layout=await page.evaluate(()=>{
-    const nav=document.querySelector('#courseContent .course-tabs'),resume=document.querySelector('.course-active-session'),overview=document.querySelector('.course-overview');
+    const nav=document.querySelector('#courseContent .course-tabs'),resume=document.querySelector('.course-active-session'),skills=document.querySelector('#courseSkills'),more=document.querySelector('.course-tabs-more');
     const tops=[...document.querySelectorAll('.course-tabs-primary a')].map(a=>Math.round(a.getBoundingClientRect().top));
     const targets=[...document.querySelectorAll('.course-tabs a')].map(a=>a.getBoundingClientRect()).map(r=>Math.min(r.width,r.height));
-    return {resumeFollowsNav:nav.nextElementSibling===resume,resumeBeforeOverview:Boolean(resume.compareDocumentPosition(overview)&Node.DOCUMENT_POSITION_FOLLOWING),
+    return {resumeFollowsNav:nav.nextElementSibling===resume,resumeBeforeSkills:Boolean(resume.compareDocumentPosition(skills)&Node.DOCUMENT_POSITION_FOLLOWING),moreLast:document.querySelector('#courseContent').lastElementChild===more,
       oneRow:new Set(tops).size===1,minTarget:Math.min(...targets),clipped:[...document.querySelectorAll('.course-tabs a')].filter(a=>a.scrollWidth>a.clientWidth+1).length,
       bar:document.querySelector('.course-session-bar')?.getAttribute('aria-hidden'),barWidth:document.querySelector('.course-session-bar > span')?.style.width,
       overflow:document.documentElement.scrollWidth>innerWidth+1};
   });
   assert.equal(layout.resumeFollowsNav,true,'Current work comes directly after the section navigation');
-  assert.equal(layout.resumeBeforeOverview,true);
+  assert.equal(layout.resumeBeforeSkills,true);assert.equal(layout.moreLast,true,'Guides and written work close the page');
   assert.equal(layout.oneRow,true,'Three primary sections share one row');
   assert.ok(layout.minTarget>=44,`Section links keep 44px targets (${layout.minTarget})`);
   assert.equal(layout.clipped,0);
@@ -72,22 +72,21 @@ for(const width of [375,1280]) test(`course tab leads with current work under th
   assert.deepEqual(errors,[]);
 });
 
-test('phone skills render as accessible cards while desktop keeps the table',async t=>{
+test('phone skills render as compact accessible rows while desktop keeps the table',async t=>{
   const {page,errors}=await course(t,{width:375,active:false});
   assert.equal(await page.locator('.course-table').getAttribute('role'),'table');
   const skillRows=await page.locator('.course-table tbody tr').count();assert.ok(skillRows>0);
-  assert.equal(await page.locator('.course-table').getByRole('row').count(),skillRows+1,'Header and skill rows keep their table-row role in the card layout');
+  assert.equal(await page.locator('.course-table').getByRole('row').count(),skillRows+1,'Header and skill rows keep their table-row role in the compact layout');
   const phone=await page.evaluate(()=>{
     const row=document.querySelector('.course-table tbody tr'),head=document.querySelector('.course-table thead').getBoundingClientRect(),cells=[...row.children];
-    return {display:getComputedStyle(row).display,radius:parseFloat(getComputedStyle(row).borderTopLeftRadius),headWidth:head.width,
+    return {display:getComputedStyle(row).display,height:row.getBoundingClientRect().height,score:cells[1].getBoundingClientRect(),headWidth:head.width,
       badge:cells[2].getBoundingClientRect(),action:cells[3].getBoundingClientRect(),name:cells[0].getBoundingClientRect(),
       overflow:document.documentElement.scrollWidth>innerWidth+1};
   });
-  assert.equal(phone.display,'grid');assert.ok(phone.radius>=12);assert.ok(phone.headWidth<=1,'Column headings stay available to assistive technology only');
+  assert.equal(phone.display,'flex');assert.ok(phone.height<=130,`Compact row (${phone.height}px)`);assert.ok(phone.headWidth<=1,'Column headings stay available to assistive technology only');
   const middle=r=>r.top+r.height/2;
-  assert.ok(Math.abs(middle(phone.badge)-middle(phone.action))<=2,'Readiness and practice action share one line');
-  assert.ok(phone.action.left>phone.badge.right,'The practice action sits beside the readiness badge');
-  assert.ok(phone.name.bottom<=phone.badge.top);
+  assert.ok(Math.abs(middle(phone.name)-middle(phone.action))<=2&&phone.action.left>=phone.name.right,'The practice action sits beside the skill name');
+  assert.ok(phone.score.top>=phone.name.bottom&&phone.badge.left>=phone.score.right,'Score and readiness share the second line');
   assert.equal(phone.overflow,false);
   await expect(page.locator('.course-table tbody tr').first().getByRole('link',{name:'Վարժանք',exact:true})).toBeVisible();
   await page.setViewportSize({width:1280,height:900});
@@ -132,7 +131,7 @@ test('a many-chapter course keeps the selected chapter visible in one phone row'
   assert.deepEqual(errors,[]);
 });
 
-test('compact phone header and secondary links after current work keep the continue action on the first screen',async t=>{
+test('compact phone header and secondary links at the end keep the continue action on the first screen',async t=>{
   const {page,errors}=await course(t,{width:375,height:812});
   const m=await page.evaluate(()=>{
     const bar=document.querySelector('main.shell > .topbar'),back=document.getElementById('courseCollectionLink'),account=bar.querySelector('.student-account-link');
@@ -140,14 +139,14 @@ test('compact phone header and secondary links after current work keep the conti
     const more=document.querySelector('.course-tabs-more'),session=document.querySelector('.course-active-session');
     return {header:Math.round(bar.getBoundingClientRect().height),sameRow:Math.abs(back.getBoundingClientRect().top-account.getBoundingClientRect().top)<=1,
       backBeforeTitle:back.getBoundingClientRect().bottom<=bar.querySelector('h1').getBoundingClientRect().top+1,
-      resumeBottom:Math.round(resume.bottom),navTop:Math.round(nav.top),moreFollowsSession:session.nextElementSibling===more,
+      resumeBottom:Math.round(resume.bottom),navTop:Math.round(nav.top),moreLast:session.parentElement.lastElementChild===more,
       moreLabel:more.getAttribute('aria-label'),overflow:document.documentElement.scrollWidth>innerWidth+1};
   });
   assert.equal(m.sameRow,true,'Back link and account share one row');
   assert.equal(m.backBeforeTitle,true);
   assert.ok(m.header<=240,`Course header stays compact (${m.header}px)`);
   assert.ok(m.resumeBottom<=m.navTop,`Continue (${m.resumeBottom}px) is fully visible above the mobile navigation (${m.navTop}px)`);
-  assert.equal(m.moreFollowsSession,true,'Guides, written work and materials follow the current work');
+  assert.equal(m.moreLast,true,'Guides and written work close the page');
   assert.equal(m.moreLabel,'Լրացուցիչ բաժիններ');
   assert.equal(m.overflow,false);
   assert.deepEqual(errors,[]);
@@ -214,6 +213,7 @@ test('opening a unit records it as this account\'s last unit for Home, and Home 
 });
 
 // Real governed rendering with isolated read fixtures: no learning operations.
+const lockText={course:'Կրկնությունից հետո',assessment:'Նախ ամրապնդեք պահանջվող հմտությունները կամ ավարտեք պարտադիր կրկնությունը։'};
 for(const tab of ['course','assessment'])for(const subject of ['english','biology']) {
   const skill={id:id(70),code:'S1',nameHy:'Synthetic required skill',requiredForReadiness:true};
   const contexts=[{enrollmentId:id(6),curriculumReleaseId:id(7),unitId:id(8),subjectProgramId:id(9),unitSequence:1,subjectCode:subject,subjectNameHy:subject,gradeLabelHy:'7-րդ դասարան',gradeNumber:7,unitTitleHy:'Synthetic governed unit',className:'Synthetic class',schoolName:'Synthetic school',academicYearLabel:'2026–2027',releaseNumber:1}];
@@ -227,9 +227,9 @@ for(const tab of ['course','assessment'])for(const subject of ['english','biolog
   ])test(`Mastery lifecycle gate ${subject} ${tab}: ${gate.name}`,async t=>{
     const activeSession=gate.active?{id:'synthetic-review',mode:'chapter_review',answered:1,planned:2,policyBindingId:'synthetic-binding'}:null;
     const {page,errors}=await course(t,{tab,contexts,active:false,dashboardState:{activeSession,skills:[{...skill,ready:gate.ready}],lifecycle:gate.state?{state:gate.state}:null}});
-    const mastery=page.getByRole('link',{name:'Բացել՝ Յուրացման ստուգում',exact:true});
+    const mastery=page.getByTestId('open-mastery_check');
     await expect(mastery).toHaveCount(gate.allowed?1:0);
-    if(gate.review){await expect(page.getByRole('link',{name:'Բացել՝ Գլխի կրկնություն',exact:true})).toBeVisible();await expect(page.locator('#courseContent')).toContainText('Նախ ամրապնդեք պահանջվող հմտությունները կամ ավարտեք պարտադիր կրկնությունը։');}
+    if(gate.review){await expect(page.getByTestId('open-chapter_review')).toBeVisible();await expect(page.locator('#courseContent')).toContainText(lockText[tab]);}
     if(gate.active)await expect(page.getByRole('link',{name:'Շարունակել · Գլխի կրկնություն',exact:true})).toBeVisible();
     assert.equal(await noLearningWrites(page),false);assert.deepEqual(errors,[]);
   });
@@ -237,10 +237,10 @@ for(const tab of ['course','assessment'])for(const subject of ['english','biolog
 
 for(const width of [390,768,1280])for(const tab of ['course','assessment'])test(`required Review lock layout ${tab} ${width}px at 200% text`,async t=>{
   const {page,errors}=await course(t,{width,tab,active:false,baseTextSize:200,dashboardState:{activeSession:null,lifecycle:{state:'review_required_attempt_2'},skills:[{id:id(70),code:'S1',nameHy:'Synthetic required skill',requiredForReadiness:true,ready:true}]}});
-  await expect(page.getByRole('link',{name:'Բացել՝ Յուրացման ստուգում',exact:true})).toHaveCount(0);
-  const review=page.getByRole('link',{name:'Բացել՝ Գլխի կրկնություն',exact:true});await expect(review).toBeVisible();
-  const message=page.getByText('Նախ ամրապնդեք պահանջվող հմտությունները կամ ավարտեք պարտադիր կրկնությունը։',{exact:true});await expect(message).toBeVisible();
-  const layout=await page.evaluate(()=>{const text=[...document.querySelectorAll('p')].find(e=>e.textContent==='Նախ ամրապնդեք պահանջվող հմտությունները կամ ավարտեք պարտադիր կրկնությունը։');const link=document.querySelector('a[aria-label="Բացել՝ Գլխի կրկնություն"]');const nodes=[text,link];return {viewport:innerWidth,document:document.documentElement.scrollWidth,rootFont:parseFloat(getComputedStyle(document.documentElement).fontSize),clipped:nodes.some(e=>e.scrollWidth>e.clientWidth+1),outside:nodes.some(e=>{const r=e.getBoundingClientRect();return r.left<0||r.right>innerWidth+1;})};});
+  await expect(page.getByTestId('open-mastery_check')).toHaveCount(0);
+  const review=page.getByTestId('open-chapter_review');await expect(review).toBeVisible();
+  const message=page.getByText(lockText[tab],{exact:true});await expect(message).toBeVisible();
+  const layout=await page.evaluate(lock=>{const text=[...document.querySelectorAll('p')].find(e=>e.textContent===lock);const link=document.querySelector('[data-testid=open-chapter_review]');const nodes=[text,link];return {viewport:innerWidth,document:document.documentElement.scrollWidth,rootFont:parseFloat(getComputedStyle(document.documentElement).fontSize),clipped:nodes.some(e=>e.scrollWidth>e.clientWidth+1),outside:nodes.some(e=>{const r=e.getBoundingClientRect();return r.left<0||r.right>innerWidth+1;})};},lockText[tab]);
   assert.ok(layout.rootFont>=32,'Root text actually doubles');assert.ok(layout.document<=layout.viewport+1,JSON.stringify(layout));assert.equal(layout.clipped,false);assert.equal(layout.outside,false);assert.deepEqual(errors,[]);assert.equal(await noLearningWrites(page),false);
 });
 
@@ -270,13 +270,14 @@ for(const width of [390,768,1280])for(const tab of ['course','writing'])test(`co
 const recognizedDashboard=()=>({activeSession:null,baseline:{id:id(95),curriculumReleaseId:id(96),correct:12,answered:16,percent:75,assessmentResult:{schemaVersion:'haiedu-assessment-result-v2',passed:true,score:{correct:12,answered:16,percent:75},groups:[]}},baselineRecognition:{mappingId:id(93),compatibilityVersionId:id(94),sourceSessionId:id(95),sourceReleaseId:id(96),targetReleaseId:id(7),sourceEnrollmentId:id(6),targetEnrollmentId:id(6),scope:'baseline_prerequisite_only',carriesMastery:false}});
 for(const width of [390,1280])for(const scale of [100,200])for(const tab of ['course','assessment','progress'])test(`recognized baseline preserves its original score and origin on ${tab} ${width}px/${scale}%`,async t=>{
  const {page,errors}=await course(t,{width,tab,active:false,baseTextSize:scale,dashboardState:recognizedDashboard()});
- const result=page.locator(tab==='progress'?'.student-course-hero [data-baseline-origin=recognized]':'.course-overview [data-baseline-origin=recognized]');
+ const result=page.locator({progress:'.student-course-hero [data-baseline-origin=recognized]',assessment:'.course-overview [data-baseline-origin=recognized]',course:'[data-testid=unit-step-diagnostic][data-baseline-origin=recognized]'}[tab]);
  await expect(result).toContainText('Նախորդ ծրագրի մեկնարկային արդյունքը');
  await expect(result).toContainText('12/16 · 75%');
  await expect(result).toContainText('Նոր գնահատում չի կատարվել');
  await expect(result).toContainText('հմտությունների յուրացումը հաշվառվում է այս ծրագրում առանձին');
  assert.equal(await result.locator('[data-assessment-scope]').count(),0);
- if(tab!=='progress'){
+ if(tab==='course')assert.equal(await page.getByTestId('open-diagnostic').count(),0);
+ if(tab==='assessment'){
   const card=page.locator('.course-mode-card[data-baseline-origin=recognized]');
   await expect(card).toContainText('Նախորդ ծրագրի արդյունքը ճանաչված է');
   assert.doesNotMatch(await card.innerText(),/8 հարց|Ախտորոշիչն ավարտված է/);
@@ -303,4 +304,68 @@ test('explicit stale recognition hides attributed scores while native and legacy
   assert.deepEqual(errors,[]);
  }
  assert.deepEqual(bad.errors,[]);
+});
+
+// December 2026 course-page round: one next step, honest labels, no empty cards,
+// a short step list, compact rows and past work at the end.
+const longNames=['Բառապաշար՝ հագուստ, ոճ և բնավորություն','Բառակազմություն','Ընթերցում՝ ժամանակագրություն և մշակութային տեղեկություններ','Ունկնդրում՝ հիմնական միտք'];
+const rows=f=>longNames.map((nameHy,n)=>({id:id(70+n),code:'S'+n,nameHy,requiredForReadiness:true,...f(n)}));
+const modeSpecs={diagnostic:{status:'configured',questions:28},practice:{status:'configured',questions:8,hintsAllowed:true},mastery_check:{status:'configured',questions:28,minimumPercent:80},chapter_review:{status:'configured',questions:12,hintsAllowed:true}};
+const noCheck={...modeSpecs,mastery_check:{status:'unconfigured'},chapter_review:{status:'unconfigured'}};
+const scored=(percent,evidenceCount,status)=>({percent,evidenceCount,status,score:percent/100});
+const fresh={activeSession:null,lifecycle:null,baseline:null,history:[],practiceAccess:{unlocked:false},modes:modeSpecs};
+const begun={...fresh,baseline:{correct:18,answered:28,percent:64},practiceAccess:{unlocked:true}};
+const ready=rows(()=>({ready:true,mastery:scored(90,7,'secure')}));
+const stages=[
+  {name:'new student',next:'diagnostic',title:'Սկսեք ախտորոշիչից',action:'Սկսել ախտորոշիչը',state:{...fresh,skills:rows(()=>({ready:false,mastery:null}))},unstarted:4},
+  {name:'practising',next:'practice',title:'Անցեք վարժանքին',action:'Սկսել վարժանքը',state:{...begun,skills:rows(n=>n?{ready:false,mastery:scored(58,4,'developing')}:{ready:true,mastery:scored(86,6,'secure')})},text:'Ստուգմանը պատրաստ է 1 հմտություն 4-ից։'},
+  {name:'ready for the check',next:'mastery_check',title:'Անցեք յուրացման ստուգմանը',action:'Սկսել ստուգումը',state:{...begun,skills:ready}},
+  {name:'review required',next:'chapter_review',title:'Անցեք գլխի կրկնությունը',action:'Սկսել կրկնությունը',state:{...begun,skills:ready,lifecycle:{state:'review_required_attempt_1',attemptsUsed:1},maximumAttempts:3},text:'Կրկնությունից հետո · օգտագործված փորձեր՝ 1/3'},
+  {name:'passed',next:'finished',title:'Յուրացման ստուգումը հանձնված է',state:{...begun,skills:ready,lifecycle:{state:'mastery_passed',attemptsUsed:1},maximumAttempts:3},text:'Հանձնված է · օգտագործված փորձեր՝ 1/3'},
+  {name:'no check, new student',next:'diagnostic',title:'Սկսեք ախտորոշիչից',action:'Սկսել ախտորոշիչը',missing:true,state:{...fresh,modes:noCheck,skills:rows(()=>({ready:null,mastery:null}))},unstarted:4},
+  {name:'no check, practising',next:'practice',title:'Անցեք վարժանքին',action:'Սկսել վարժանքը',missing:true,state:{...begun,modes:noCheck,skills:rows(n=>n<2?{ready:null,mastery:scored(86,6,'secure')}:{ready:null,mastery:null})},unstarted:2},
+];
+for(const stage of stages)for(const [width,scale] of [[390,100],[1280,100],[390,200]])test(`course next step: ${stage.name} at ${width}px/${scale}%`,async t=>{
+  const {page,errors}=await course(t,{width,height:844,baseTextSize:scale,active:false,dashboardState:stage.state});
+  const next=page.getByTestId('course-next-step'),content=page.locator('#courseContent');
+  await expect(next).toHaveCount(1);await expect(next).toHaveAttribute('data-next-step',stage.next);
+  await expect(next.getByRole('heading')).toHaveText(stage.title);
+  await expect(next.getByRole('link')).toHaveCount(stage.action?1:0);
+  if(stage.action){
+    const link=next.getByRole('link',{name:stage.action,exact:true});assert.match(await link.getAttribute('href'),new RegExp('action='+stage.next));
+    await expect(page.getByTestId('open-'+stage.next)).toHaveCount(1);
+    if(scale===100)assert.ok(await link.evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight-(matchMedia('(max-width:640px)').matches?document.querySelector('.amp-mobile-nav').getBoundingClientRect().height:0)),'The action is on the first screen');
+  }
+  if(stage.text)await expect(content).toContainText(stage.text);
+  await expect(page.getByTestId('missing-step')).toHaveCount(stage.missing?1:0);
+  await expect(page.locator('.course-mode-card')).toHaveCount(0);
+  await expect(page.locator('.course-table').getByText('Դեռ չի սկսվել',{exact:true})).toHaveCount(stage.unstarted??0);
+  assert.doesNotMatch(await page.locator('.course-table').innerText(),/Տվյալը/,'No "no data" label');
+  if(stage.unstarted===4)assert.doesNotMatch(await page.locator('.course-table').innerText(),/Ամրապնդում է պետք/);
+  assert.equal(await page.locator('.course-history-fold').getAttribute('open'),null,'Past work is folded');
+  const layout=await page.evaluate(()=>{
+    const box=e=>e.getBoundingClientRect(),order=['[data-testid=course-next-step]','[data-testid=unit-steps]','#courseSkills','.course-history-section','.course-tabs-more'].map(s=>box(document.querySelector('#courseContent '+s)).top);
+    // A score must stay a readable line, not a one-letter column, at enlarged text.
+    const lines=[...document.querySelectorAll('.course-table .student-skill-evidence')].map(e=>{const r=document.createRange();r.selectNodeContents(e.firstChild);return new Set([...r.getClientRects()].map(b=>Math.round(b.top))).size;});
+    return {overflow:document.documentElement.scrollWidth>innerWidth+1,ordered:order.every((v,n)=>!n||v>order[n-1]),lines:Math.max(0,...lines)};
+  });
+  assert.deepEqual(layout.overflow,false);assert.equal(layout.ordered,true);assert.ok(layout.lines<=2,`Score lines ${layout.lines}`);
+  assert.equal(await noLearningWrites(page),false);assert.deepEqual(errors,[]);
+});
+
+test('Assessments keeps full open rules for prepared work and one line for a missing check',async t=>{
+  const {page,errors}=await course(t,{width:390,tab:'assessment',active:false,dashboardState:{...begun,modes:noCheck,skills:rows(()=>({ready:null,mastery:null}))}});
+  await expect(page.locator('.course-mode-card')).toHaveCount(2);await expect(page.getByTestId('course-next-step')).toHaveCount(0);
+  await expect(page.getByTestId('missing-step')).toHaveText('Այս բաժնի յուրացման ստուգումը դեռ պատրաստ չէ։');
+  assert.doesNotMatch(await page.locator('#courseContent').innerText(),/Կանոնները դեռ չեն ակտիվացվել/);
+  assert.deepEqual(errors,[]);
+});
+
+test('skills withheld during an open check are not reported as not started',async t=>{
+  for(const tab of ['course','progress']){
+    const {page,errors}=await course(t,{width:390,tab,active:false,dashboardState:{...begun,activeSession:{id:'synthetic',mode:'mastery_check',answered:3,planned:28,policyBindingId:'synthetic'},skills:rows(()=>({ready:null,mastery:null}))}});
+    await expect(page.getByTestId('skills-withheld')).toBeVisible();
+    assert.doesNotMatch(await page.locator('.course-table').innerText(),/Դեռ չի սկսվել|Տվյալը|Ամրապնդում/);
+    assert.deepEqual(errors,[]);
+  }
 });
