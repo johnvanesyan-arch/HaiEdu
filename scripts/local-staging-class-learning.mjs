@@ -54,7 +54,7 @@ export function createClassLearningHooks({page,fixture,target,check,diagnostics}
   async function launch(c,mode) {
     await page.goto(href(c,'assessment'));
     const pending=page.waitForResponse(r=>r.url()===target.backendOrigin+'/functions/v1/start-learning-session'&&r.request().method()==='POST');
-    await page.getByRole('link',{name:'Բացել՝ '+({diagnostic:'Ախտորոշիչ',practice:'Վարժանք'}[mode]),exact:true}).click();
+    await page.getByTestId('open-'+mode).click();
     const r=await pending;const d=ok({status:r.status(),value:await r.json()});assert.equal(d.session.mode,mode);return d.session.id;
   }
   async function afterJoin({school:s,otherSchool,context:c,student,call,signin,signout}) {

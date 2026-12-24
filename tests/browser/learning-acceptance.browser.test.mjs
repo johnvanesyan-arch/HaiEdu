@@ -53,7 +53,7 @@ async function fixture(t,{studentSurface=false}={}) {
 test('native course, actual Edge handlers and real SQL complete independent baselines in four contexts',async t=>{
  const {f,page,origin,errors}=await fixture(t);
  for(let idx=0;idx<4;idx++){
-  await page.goto(origin+href(idx));await page.waitForSelector('#courseContent article');
+  await page.goto(origin+href(idx)+'&tab=assessment');await page.waitForSelector('#courseContent article');
   const query = new URL(page.url()).searchParams;
   const context = { enrollmentId: query.get('enrollment'), curriculumReleaseId: query.get('release'), unitId: query.get('unit') };
   assert.match(await page.locator('.topbar').innerText(),idx<2?/Առարկա Ա/:/Առարկա Բ/); // course name in the subtitle since D1
@@ -79,7 +79,7 @@ test('native course, actual Edge handlers and real SQL complete independent base
 test('native switching and revoked SQL authorization cannot expose another chapter or create practice evidence',async t=>{
  const {f,page,origin,errors}=await fixture(t);
  for(const idx of [0,1,2,3]){
-  await page.goto(origin+href(idx));await page.waitForSelector('#courseContent article');
+  await page.goto(origin+href(idx)+'&tab=assessment');await page.waitForSelector('#courseContent article');
   assert.match(await page.locator('#courseTitle').innerText(),idx%2?/Գլուխ Բ/:/Գլուխ Ա/);
   assert.match(await page.locator('#courseContent article').nth(1).innerText(),/Նախ ավարտեք այս գլխի ախտորոշիչը/);
  }
@@ -96,8 +96,8 @@ test('course and progress skill tables disclose learner-wide release scope witho
  const {f,page,origin,errors}=await fixture(t);
  for(const tab of ['course','progress']){
   await page.goto(origin+href(0)+'&tab='+tab);
-  // Phase 4 (R5): on Progress the scope notes are in a labelled fold-out.
-  if(tab==='progress'){await expect(page.locator('[data-learner-evidence-scope]')).toBeHidden();await page.locator('.student-evidence-notes summary').click();}
+  // The scope notes are in a labelled fold-out beside the skills.
+  await expect(page.locator('[data-learner-evidence-scope]')).toBeHidden();await page.locator('.student-evidence-notes summary').click();
   await expect(page.locator('[data-learner-evidence-scope]')).toBeVisible();
   await expect(page.locator('[data-learner-evidence-scope]')).toContainText('այս թողարկման ձեր ուսումնական պատմությանը');
   await expect(page.locator('[data-learner-evidence-scope]')).toContainText('Դասարանի առանձին աշխատանքների արդյունքները կարող են տարբերվել');
@@ -122,7 +122,7 @@ test('v2 native player and history show the 10/2/4 scales and preserve mandatory
  await assert.rejects(verifyChapterIIVisibleState({page,expect,activeSession:active,context:{...selected,unitId:id(9999)}}));
  assert.equal(f.calls.filter(c=>c.name==='get-session-item'||c.name==='start-learning-session').length,0);
  await finish(f.db,baseline.session.id);await makeReady(f.db,policy.readinessSkillIds);
- await page.goto(origin+href(0));await page.waitForSelector('#courseContent article');
+ await page.goto(origin+href(0)+'&tab=assessment');await page.waitForSelector('#courseContent article');
  const mastery=page.locator('#courseContent article').nth(2);
  assert.match(await mastery.innerText(),/գնահատվող 10 հարցից առնվազն 8/);
  await mastery.locator('a').click();
@@ -140,9 +140,9 @@ test('v2 native player and history show the 10/2/4 scales and preserve mandatory
  await page.waitForFunction(()=>document.querySelector('#learningPlayer').textContent.includes('Ստուգարքն անցած է'));
  const result=await page.locator('#learningPlayer').innerText();assert.match(result,/8\/10/);assert.match(result,/Օժանդակ հմտություններ՝ 0\/2/);assert.match(result,/Լրացուցիչ վերջնարդյունքներ՝ 0\/4/);
  assert.match(await page.locator('#learningPlayer [data-assessment-scope]').innerText(),/միայն այս ստուգմամբ գնահատված հմտություններին/);
- await page.locator('#learningPlayer button').filter({hasText:'Թարմացնել արդյունքները'}).click();await page.waitForSelector('#courseHistoryTitle');
+ await page.locator('#learningPlayer button').filter({hasText:'Թարմացնել արդյունքները'}).click();await page.locator('#courseHistoryTitle').click();
  assert.match(await page.locator('#courseContent').innerText(),/Պարտադիր վերջնարդյունքներ՝ 8\/10/);
- const historyScope=page.locator('section[aria-labelledby=courseHistoryTitle] .assessment-scope');await historyScope.locator('summary').click();
+ const historyScope=page.locator('.course-history-fold [data-past-panel=finished] .assessment-scope');await historyScope.locator('summary').click();
  await expect(historyScope.locator('[data-assessment-scope]')).toBeVisible();assert.match(await historyScope.innerText(),/ամբողջ դասընթացի ընդհանուր գնահատականը չէ/);
  await page.setViewportSize({width:375,height:812});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
  assert.deepEqual(errors,[]);assert.deepEqual(f.logs,[]);
@@ -246,7 +246,7 @@ test('typed fields save and resume through real Edge/SQL, submit once, and repor
  assert.match(await page.locator('#learningPlayer [data-assessment-scope]').innerText(),/առանձին գնահատվող աշխատանքները/);
   if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR)await page.locator('#learningPlayer').screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+'/typed-fields-points-mobile.png'});
  await page.getByRole('button',{name:'Թարմացնել արդյունքները',exact:true}).click();
- await page.waitForSelector('#courseHistoryTitle');assert.match(await page.locator('#courseContent').innerText(),/միավոր.*50%/);
+ await page.locator('#courseHistoryTitle').click();assert.match(await page.locator('#courseContent').innerText(),/միավոր.*50%/);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
  assert.equal((await f.db.query('select count(*) n from learning_response_drafts')).rows[0].n,0);
  assert.deepEqual(errors,[]);assert.deepEqual(f.logs,[]);

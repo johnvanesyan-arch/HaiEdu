@@ -227,6 +227,6 @@ input:hover, select:hover, textarea:hover { border-color: #aebdcd; }
 body[data-student-page="course"] #courseContent .course-history-section { padding:min(1.25rem,20px); }
 @media (max-width:760px) {
   /* Activities already have their own cards; keep room for enlarged words. */
-  body[data-student-page="course"] #courseContent .course-history-section { padding:0; border:0; background:transparent; box-shadow:none; }
+  body[data-student-page="course"] #courseContent .course-history-section:not(:has(> details:not([open]))) { padding:0; border:0; background:transparent; box-shadow:none; }
   body[data-student-page="course"] #courseContent .course-history-section>h2 { font-size:1rem; }
 }

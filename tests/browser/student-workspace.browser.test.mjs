@@ -345,6 +345,7 @@ test('history without internal version IDs stays contained at 200 percent text s
   const {page,errors}=await fixture(t);
   await page.addStyleTag({content:'html { font-size: 200%; }'});
   const currentHistory=page.getByRole('list',{name:'Ավարտված աշխատանքների պատմություն',exact:true});
+  await page.locator('#courseHistoryTitle').click();
   await expect(currentHistory.locator('li')).not.toHaveCount(0);
   await expect(currentHistory.locator('li details')).toHaveCount(0);
   assert.doesNotMatch(await currentHistory.innerText(),/fixture-blueprint|fixture-runtime/);
@@ -364,13 +365,14 @@ test('history without internal version IDs stays contained at 200 percent text s
 
 for(const width of [360,768,1920]) for(const tab of ['course','progress']) test(`shared ${tab} view keeps ten Armenian skill rows styled at ${width}px`,async t=>{
   const {page,errors}=await fixture(t,{width,tab,manySkills:true});
-  const table=page.locator('.course-data-section table').first();
+  await page.evaluate(()=>document.querySelectorAll('.course-skill-group').forEach(group=>{group.open=true;}));
+  const table=page.locator('.course-data-section .course-table');
   assert.equal(await table.locator('tbody tr').count(),10);
-  assert.equal(await table.locator('thead th').count(),tab==='progress'?3:4);
+  assert.equal(await table.first().locator('thead th').count(),tab==='progress'?3:4);
   const metrics=await page.evaluate(()=>({
     viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,
-    // Phone skill cards move row spacing from the cell to the card; either must stay readable.
-    tables:[...document.querySelectorAll('#courseContent table')].map(el=>{const cell=getComputedStyle(el.querySelector('td')),card=cell.display==='block'?getComputedStyle(el.querySelector('tbody tr')):null;return {collapse:getComputedStyle(el).borderCollapse,padding:card?Math.min(parseFloat(card.paddingTop),parseFloat(card.paddingLeft)):parseFloat(cell.paddingTop)};})
+    // Phone skill rows move spacing from the cell to the row; either must stay readable.
+    tables:[...document.querySelectorAll('#courseContent table')].map(el=>{const cell=getComputedStyle(el.querySelector('td')),card=cell.display==='block'?getComputedStyle(el.querySelector('tbody tr')):null;return {collapse:getComputedStyle(el).borderCollapse,padding:card?parseFloat(card.paddingTop):parseFloat(cell.paddingTop)};})
   }));
   await capture(page,'shared-'+tab+'-'+width,metrics);
   assert.ok(metrics.documentWidth<=width+1);
@@ -465,7 +467,7 @@ test('student saved Practice cards retain assessed zeros, historical scales and 
   await expect(history).toContainText('0/3 միավոր · 0%');await expect(history).toContainText('2/3 · 66.67%');
   await expect(history).toContainText('Ստուգարքը չի անցել · 22.39/28 միավոր · 80%');
   await expect(history.locator('[data-assessment-scope]')).toHaveCount(1);await expect(history.locator('[data-assessment-scope]')).toBeHidden();
-  await history.locator('.assessment-scope summary').focus();await p.keyboard.press('Enter');
+  await history.locator('[data-past-panel=finished] .assessment-scope summary').focus();await p.keyboard.press('Enter');
   await expect(history.locator('[data-assessment-scope]')).toBeVisible();await expect(history.locator('[data-assessment-scope]')).toContainText('ամբողջ դասընթացի ընդհանուր գնահատականը չէ');await p.keyboard.press('Enter');
   // Phase 4: the internal version IDs are not shown on student cards (teachers keep them), and the
   // pass-determining line that only repeats the Mastery score is shown once.

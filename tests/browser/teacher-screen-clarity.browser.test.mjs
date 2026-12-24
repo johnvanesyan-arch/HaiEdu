@@ -249,6 +249,8 @@ test('marking shows one work, one way back, no learner notice, and actions that 
  }
  // Sending from the bottom of a phone page returns to the confirmation and the next work.
  await p.evaluate(()=>document.documentElement.style.fontSize='100%');await p.locator('[data-today-continue] button').click();
+ // The form must be ready first: all() does not wait, so an unloaded form would be sent without scores.
+ await expect(p.locator('[data-writing-feedback]')).toBeEnabled();
  for(const s of await p.locator('[data-writing-score]').all())await s.selectOption('2');await p.locator('[data-writing-feedback]').fill('Clear work.');await p.locator('[data-writing-grade]').click();
  await expect(work.locator('[data-writing-message]')).toHaveText('Գնահատումն ու մեկնաբանությունն ուղարկված են աշակերտին։');await expect(work.locator('[data-writing-message]')).toBeInViewport();
  await expect(p.locator('[data-today-next]')).toBeInViewport();const before=await work.locator('[data-today-context]').textContent();assert.ok(before);

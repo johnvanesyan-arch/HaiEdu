@@ -15856,40 +15856,16 @@
           "count": 1
         },
         {
-          "key": "learn.workspace.course-page.load.024",
-          "parameters": [],
-          "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "learn.workspace.course-page.load.025",
-          "parameters": [],
-          "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "learn.workspace.course-page.load.026",
-          "parameters": [],
-          "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "learn.workspace.course-page.load.027",
-          "parameters": [],
-          "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
-        },
-        {
           "key": "learn.workspace.course-page.load.028",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "learn.workspace.course-page.load.029",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "learn.workspace.course-page.load.030",
@@ -16054,12 +16030,6 @@
           "count": 1
         },
         {
-          "key": "learn.workspace.course-page.load.057",
-          "parameters": [],
-          "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
-        },
-        {
           "key": "learn.workspace.course-page.load.058",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
@@ -16075,7 +16045,7 @@
           "key": "learn.workspace.course-page.load.060",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "learn.workspace.course-page.load.061",
@@ -16126,7 +16096,259 @@
           "count": 1
         },
         {
+          "key": "learn.workspace.course-page.load.070",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-page.load.071",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-page.load.072",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-page.load.073",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-page.load.074",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-page.load.075",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-page.load.076",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-page.load.077",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-page.load.078",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-page.load.079",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-page.load.080",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "learn.workspace.course-page.showPlayerExit.005",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
+    "web/course-steps.mjs": {
+      "references": [
+        {
+          "key": "learn.workspace.course-page.load.024",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-page.load.025",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-page.load.026",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.missingStepNotes.024",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.missingStepNotes.025",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.001",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.002",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.003",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.004",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.005",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.006",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.007",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.008",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.009",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.010",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.011",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.012",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.013",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.014",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.015",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.016",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.026",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.027",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.stepStatus.017",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.stepStatus.018",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.stepStatus.019",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.stepStatus.020",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.stepStatus.021",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.stepStatus.022",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.stepStatus.023",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
           "count": 1
@@ -16247,6 +16469,12 @@
         },
         {
           "key": "learn.workspace.student-course-presentation.skillEvidence.088",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.student-course-presentation.skillStatus.071",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
           "count": 1
@@ -16459,7 +16687,7 @@
           "key": "learn.workspace.student-home-model.homeLearningSummary.103",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "learn.workspace.student-home-model.homeLearningSummary.104",

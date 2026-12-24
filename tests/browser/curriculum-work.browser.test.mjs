@@ -114,13 +114,17 @@ async function fixture(t, {width = 390, surface = 'work', tab = 'course', empty 
   await page.goto(origin + (['module', 'player', 'writer'].includes(surface) ? '/fixture.html' : surface === 'course' ? '/course.html?' + params : '/index.html?' + params));
   if (surface === 'player') await page.waitForFunction(() => window.__playerMounted);
   else if (surface === 'writer') await page.locator('[data-writing-form], [data-writing-message].written-error').waitFor();
-  else await page.locator('[data-curriculum-work]').waitFor();
+  else await page.locator('[data-curriculum-work]').waitFor({state: surface === 'course' ? 'attached' : 'visible'});
   return {page, errors, archive: page.locator('[data-curriculum-work]'),
     calls: () => page.evaluate(() => window.__cwFixture.calls)};
 }
 
 async function openList(f) {
-  await f.archive.locator(':scope > summary').click();
+  const chosen = f.page.getByTestId('past-work-unfinished');
+  if (await chosen.count()) {
+    const fold = f.page.locator('summary#courseHistoryTitle'); if (await fold.count()) await fold.click();
+    await chosen.click();
+  } else await f.archive.locator(':scope > summary').click();
   await f.archive.locator('[data-cw-list]').waitFor();
 }
 
@@ -181,7 +185,7 @@ test('course unfinished work uses the exact enrollment/unit filter on all three 
     const f = await fixture(t, {width, surface: 'course', tab, responses: {list: listReply(items)}, details: detailsFor(items)});
     const originalUrl = f.page.url();
     assert.deepEqual(await f.calls(), []);
-    await expect(f.page.locator('#courseCurriculumWork')).toContainText('Չավարտված աշխատանքներ');
+    await expect(f.page.getByTestId('past-work-unfinished')).toHaveText('Չավարտված');
     await openList(f); await expect(f.archive.locator('[data-cw-key]')).toHaveCount(2);
     assert.deepEqual(await f.calls(), [{action: 'list', payload: {offset: 0, enrollmentId: id(6), unitId: id(8)}}]);
     assert.equal(f.page.url(), originalUrl);

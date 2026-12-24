@@ -36,7 +36,7 @@ export function createClassMasteryHooks(config) {
       answers=Array.isArray(answers)?answers:[answers,answers];
       await page.goto(url(c));
       const pending=page.waitForResponse(r=>r.url()===target.backendOrigin+'/functions/v1/start-learning-session'&&r.request().method()==='POST');
-      await page.getByRole('link',{name:'Բացել՝ '+labels[mode],exact:true}).click();
+      await page.getByTestId('open-'+mode).click();
       const response=await pending,launched=positive({status:response.status(),value:await response.json()});
       const sessionId=launched.session.id;assert.equal(launched.session.mode,mode);
       if(mode==='mastery_check'&&attemptNumber)assert.equal(launched.session.mastery_attempt_number,attemptNumber);
@@ -111,13 +111,13 @@ export function createClassMasteryHooks(config) {
         await expect(masteryStep).toHaveAttribute('data-path-state','locked');await expect(masteryStep).toContainText('Նախ ավարտեք պարտադիր կրկնությունը');
         await expect(page.locator('#studentNextStep')).toContainText('կրկնություն');
         await page.goto(url(c));
-        await expect(page.getByRole('link',{name:'Բացել՝ '+labels.mastery_check,exact:true})).toHaveCount(0);await expect(page.getByRole('link',{name:'Բացել՝ '+labels.chapter_review,exact:true})).toBeVisible();await complete('chapter_review',true,{attemptNumber:attempt,partialReviewState:state});await stateIs('mastery_retry_'+(attempt+1)+'_ready',attempt);}
+        await expect(page.getByTestId('open-mastery_check')).toHaveCount(0);await expect(page.getByTestId('open-chapter_review')).toBeVisible();await complete('chapter_review',true,{attemptNumber:attempt,partialReviewState:state});await stateIs('mastery_retry_'+(attempt+1)+'_ready',attempt);}
     }
     const terminal=s.label==='A'?'mastery_passed':'mastery_failed_final';
     await complete('chapter_review',true);
     await stateIs(terminal,maximum,s.label==='A'?2:null);
     const retry=await start('mastery_check');assert.equal(retry.status,409);assert.equal(retry.value.error,'mastery_check_not_allowed');
-    await page.goto(url(c));await page.reload();await expect(page.getByRole('link',{name:'Բացել՝ '+labels.mastery_check,exact:true})).toHaveCount(0);await expect(page.getByRole('link',{name:'Բացել՝ '+labels.chapter_review,exact:true})).toBeVisible();
+    await page.goto(url(c));await page.reload();await expect(page.getByTestId('open-mastery_check')).toHaveCount(0);await expect(page.getByTestId('open-chapter_review')).toBeVisible();
     const expectedIds=[...baseIds,...records.map(x=>x.sessionId)].sort();
     async function savedProgress() {
       const d=await dashboard(c);assert.deepEqual(d.history.map(x=>x.id).sort(),expectedIds);assert.equal(d.activeSession,null);

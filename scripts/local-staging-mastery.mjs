@@ -135,7 +135,7 @@ export async function runMasteryJourney({page,fixture,target,check,diagnostics})
       await screenshot(school.label+'-mastery-'+attemptNumber+'-completed');
     }
     await page.locator('#learningPlayer button').filter({hasText:'Թարմացնել արդյունքները'}).click();
-    await expect(page.locator('#courseContent article').first()).toBeVisible();
+    await expect(page.getByTestId('unit-steps')).toBeVisible();
     return {sessionId,answer:firstAnswer,items};
   }
   try {
@@ -182,8 +182,8 @@ export async function runMasteryJourney({page,fixture,target,check,diagnostics})
       await complete(school,'chapter_review',true);
       await stateIs(school,terminal,maximum,school.label==='A'?2:null);
       const retry=await start(school,'mastery_check');assert.equal(retry.status,409);assert.equal(retry.value.error,'mastery_check_not_allowed');
-      await page.reload();await expect(page.getByRole('link',{name:'Բացել՝ Յուրացման ստուգում',exact:true})).toHaveCount(0);
-      await expect(page.getByRole('link',{name:'Բացել՝ Գլխի կրկնություն',exact:true})).toBeVisible();
+      await page.reload();await expect(page.getByTestId('open-mastery_check')).toHaveCount(0);
+      await expect(page.getByTestId('open-chapter_review')).toBeVisible();
       await screenshot(school.label+'-terminal-review-available');
       evidence.set(school.label,records);
       check(school.label+' student: optional Review after '+(school.label==='A'?'passing':'final failure')+' cannot reopen Mastery despite unused protected forms');

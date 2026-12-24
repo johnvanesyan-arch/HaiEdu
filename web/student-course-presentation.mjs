@@ -48,3 +48,13 @@ export function skillEvidence(skill) {
  const bar=Number.isFinite(percent) && percent>=0 && percent<=100 ? `<meter min="0" max="100" value="${percent}" data-evidence-state="${readinessState(skill)}" aria-label="${esc(skill.nameHy)}${uiText("learn.workspace.student-course-presentation.skillEvidence.087",undefined,learnerWorkspaceTextHy)}">${percent}%</meter>` : '';
  return `<span class="student-skill-evidence">${esc(percent)}% · ${esc(evidenceCount)}${uiText("learn.workspace.student-course-presentation.skillEvidence.088",undefined,learnerWorkspaceTextHy)}${bar}</span>`;
 }
+// One skill row on the course and progress tabs. A skill without any answer says only that
+// it has not been started; a skill the server gives no readiness for (the unit has no final
+// check) shows its real score without a contradictory "no data" label. While a diagnostic or
+// check is open the server withholds both, which is not the same as "not started".
+export function skillStatus(skill, withheld = false) {
+ if(withheld) return {evidence:'',badge:'',started:false,group:'',state:''};
+ if(!skill.mastery) return {evidence:'',started:false,state:readinessState(skill),group:skill.ready===true?'ready':'unstarted',badge:skill.ready===true ? readinessBadge(skill)
+  : `<span class="student-evidence-badge" data-readiness="none">${uiText("learn.workspace.student-course-presentation.skillStatus.071",undefined,learnerWorkspaceTextHy)}</span>`};
+ return {evidence:skillEvidence(skill),started:true,state:readinessState(skill),group:skill.ready===true?'ready':'practise',badge:readinessState(skill)==='unknown' ? '' : readinessBadge(skill)};
+}

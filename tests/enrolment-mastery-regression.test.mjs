@@ -134,7 +134,7 @@ test('course outage shows unknown status even when all practice skills are compl
 });
 test('selected course preserves baseline without inferring mastery from missing evidence', async () => {
   const source=await read('web/course-page.js');
-  assert.match(source,/data\.baseline\.percent/);assert.match(source,/s\.ready === true/);
+  assert.match(source,/data\.baseline\.percent/);assert.match(await read('web/course-steps.mjs'),/skill\.ready === true/);
   const {readinessBadge,skillEvidence}=await import("../web/student-course-presentation.mjs");
   assert.match(readinessBadge({ready:false}),/Ամրապնդում է պետք/);
   assert.match(readinessBadge({ready:null}),/Տվյալը դեռ չկա/);
