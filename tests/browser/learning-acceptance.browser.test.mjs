@@ -66,7 +66,7 @@ test('native course, actual Edge handlers and real SQL complete independent base
    await page.locator('#learningPlayer button[type=submit]').click();
    await page.locator('#learningPlayer button').filter({hasText:'Հաջորդը'}).click();
   }
-  await page.locator('#learningPlayer button').filter({hasText:'Թարմացնել արդյունքները'}).click();
+  await page.getByTestId('session-finish').click();
   await page.waitForSelector('#courseContent article');
   assert.equal(new URL(page.url()).searchParams.has('action'),false);
   await verifyChapterIIPracticeGate({page,expect,cards,context,practiceUnlocked:true});
@@ -140,7 +140,7 @@ test('v2 native player and history show the 10/2/4 scales and preserve mandatory
  await page.waitForFunction(()=>document.querySelector('#learningPlayer').textContent.includes('Ստուգարքն անցած է'));
  const result=await page.locator('#learningPlayer').innerText();assert.match(result,/8\/10/);assert.match(result,/Օժանդակ հմտություններ՝ 0\/2/);assert.match(result,/Լրացուցիչ վերջնարդյունքներ՝ 0\/4/);
  assert.match(await page.locator('#learningPlayer [data-assessment-scope]').innerText(),/միայն այս ստուգմամբ գնահատված հմտություններին/);
- await page.locator('#learningPlayer button').filter({hasText:'Թարմացնել արդյունքները'}).click();await page.locator('#courseHistoryTitle').click();
+ await page.getByTestId('session-finish').click();await page.locator('#courseHistoryTitle').click();
  assert.match(await page.locator('#courseContent').innerText(),/Պարտադիր վերջնարդյունքներ՝ 8\/10/);
  const historyScope=page.locator('.course-history-fold [data-past-panel=finished] .assessment-scope');await historyScope.locator('summary').click();
  await expect(historyScope.locator('[data-assessment-scope]')).toBeVisible();assert.match(await historyScope.innerText(),/ամբողջ դասընթացի ընդհանուր գնահատականը չէ/);
@@ -241,11 +241,11 @@ test('typed fields save and resume through real Edge/SQL, submit once, and repor
   await page.getByRole('button',{name:'Ուղարկել պատասխանը',exact:true}).click();
   await page.getByRole('button',{name:'Հաջորդը',exact:true}).click();
  }
- await page.getByRole('button',{name:'Թարմացնել արդյունքները',exact:true}).waitFor();
+ await page.getByTestId('session-finish').waitFor();
  assert.match(await page.locator('#learningPlayer').innerText(),/միավոր.*50%/);
  assert.match(await page.locator('#learningPlayer [data-assessment-scope]').innerText(),/առանձին գնահատվող աշխատանքները/);
   if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR)await page.locator('#learningPlayer').screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+'/typed-fields-points-mobile.png'});
- await page.getByRole('button',{name:'Թարմացնել արդյունքները',exact:true}).click();
+ await page.getByTestId('session-finish').click();
  await page.locator('#courseHistoryTitle').click();assert.match(await page.locator('#courseContent').innerText(),/միավոր.*50%/);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
  assert.equal((await f.db.query('select count(*) n from learning_response_drafts')).rows[0].n,0);
@@ -293,7 +293,7 @@ test('matching mobile drafts survive reload, prevent duplicate targets, and repo
   await red.selectOption('warm');await page.evaluate(()=>{const form=document.querySelector('#learningPlayer form');form.requestSubmit();form.requestSubmit();});
   await page.getByRole('button',{name:'Հաջորդը',exact:true}).waitFor();assert.doesNotMatch(await page.locator('[data-feedback]').innerText(),/միավոր|1\/2/);await page.getByRole('button',{name:'Հաջորդը',exact:true}).click();
  }
- await page.getByRole('button',{name:'Թարմացնել արդյունքները',exact:true}).waitFor();assert.match(await page.locator('#learningPlayer').innerText(),/միավոր.*50%/);
+ await page.getByTestId('session-finish').waitFor();assert.match(await page.locator('#learningPlayer').innerText(),/միավոր.*50%/);
  assert.equal((await f.db.query('select count(*) n from attempts')).rows[0].n,3);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(errors,[]);assert.deepEqual(f.logs,[]);
 });
 

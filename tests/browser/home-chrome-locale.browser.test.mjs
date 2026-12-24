@@ -30,7 +30,7 @@ async function surface(browser,revision,scenario,width){
  if(scenario.error)await page.locator('[data-retry-access]').waitFor();
  else if(scenario.empty)await expect(page.locator('#multiSubjectHome')).toContainText('Հասանելի դասընթացներ դեռ չկան');
  else if(scenario.selected)await page.locator('.student-continue').waitFor();
- else await page.locator('.amp-subject-card').first().waitFor();
+ else await page.locator('.amp-subject-card').first().waitFor({state:scenario.view==='work'?'attached':'visible'});
  if(scenario.name==='feedback')await page.locator('.student-feedback-card').waitFor();
  await page.evaluate(async width=>{if(width===390)document.documentElement.style.fontSize='200%';await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));},width);
  const snapshot=await page.evaluate(()=>{

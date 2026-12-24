@@ -222,7 +222,17 @@ async function load() {
     if (requestedMode && Object.hasOwn(modes,requestedMode) && (data.modes[requestedMode]?.status==='configured' || active?.policyBindingId || expectedSessionId!==undefined)) {
       document.body.dataset.studentPlayer = 'active';
       showPlayerExit(contextHref(context, tab));
-      disposePlayer = mountLearningPlayer({root:document.getElementById('learningPlayer'),supabase,context,skills:data.skills,mode:requestedMode,targetSkillId:new URLSearchParams(location.search).get('skill'),expectedSessionId,isCurrent:valid,onComplete:()=>{ const url=new URL(location.href);url.searchParams.delete('action');url.searchParams.delete('skill');url.searchParams.delete('expectedSessionId');window.history.replaceState({},'',url);load(); }});
+      // After the last answer: the same next step the Course tab would show, from a fresh reply.
+      const nextStep = async () => {
+        const {data:latest,error:latestError} = await invokeRateAware(supabase,'get-student-dashboard',{body:selection});
+        if (!valid() || latestError || !latest?.dashboardVersion) return null;
+        const latestView = courseSteps(latest, baselinePresentation(context, latest).kind);
+        const step = latestView.next && nextStepText(latestView, latest);
+        // The next session opens on its own rules, so the check's «read the rules below» stays on the Course tab.
+        const description = latestView.next === 'mastery_check' ? questionSummary(latestView.steps.mastery_check.spec) : step?.description;
+        return step ? {...step, description, href:step.action ? action(latestView.next, latestView.steps[latestView.next].spec) : ''} : null;
+      };
+      disposePlayer = mountLearningPlayer({root:document.getElementById('learningPlayer'),supabase,context,skills:data.skills,mode:requestedMode,targetSkillId:new URLSearchParams(location.search).get('skill'),expectedSessionId,isCurrent:valid,nextStep,onComplete:()=>{ const url=new URL(location.href);url.searchParams.delete('action');url.searchParams.delete('skill');url.searchParams.delete('expectedSessionId');window.history.replaceState({},'',url);load(); }});
     }
   } catch(error) {
     if(valid())publishLearnerAccess({contexts:[],accessStatus:'unavailable'});

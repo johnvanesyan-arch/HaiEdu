@@ -92,10 +92,16 @@ async function fixture(t, {width = 390, course = false, tab = 'progress', empty 
   });
   const params = new URLSearchParams(course ? {enrollment: id(6), release: id(7), unit: id(8), tab} : {view: 'work'});
   await page.goto(origin + (course ? '/course.html?' : '/index.html?') + params);
-  await page.locator(course ? '#coursePreviousHistory [data-history-archive]' : '#studentHistoryArchive [data-history-archive]').waitFor({state: course ? 'attached' : 'visible'});
+  await page.locator(course ? '#coursePreviousHistory [data-history-archive]' : '#studentHistoryArchive [data-history-archive]').waitFor({state: 'attached'});
+  if (!course) await openPastWork(page);
   await page.evaluate(() => document.fonts.ready);
   return {page, errors, course, archive: page.locator(course ? '#coursePreviousHistory' : '#studentHistoryArchive'),
     calls: () => page.evaluate(() => window.__historyFixture.calls)};
+}
+// My work folds the student's earlier work; without an active class it stands alone.
+async function openPastWork(page) {
+  const fold = page.getByTestId('work-past');
+  if (await fold.count()) await fold.locator(':scope > summary').click();
 }
 async function openArchive(f) {
   if (f.course) {

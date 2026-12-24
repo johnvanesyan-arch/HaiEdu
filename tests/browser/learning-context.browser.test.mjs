@@ -162,7 +162,7 @@ test('configured player uses served counts, prevents duplicate answers and ignor
 test('an active bound session resumes using original instructions after its prospective blueprint retires',async t=>{
  const {page,errors}=await fixture(t,{player:true,retired:true});
  await page.waitForSelector('#learningPlayer input[name=answer]');
- assert.match(await page.locator('#learningPlayer').innerText(),/Սեսիայի սկզբնական կանոններ՝ 9 հարց/);
+ assert.match(await page.locator('#learningPlayer').innerText(),/Կանոններ · 9 հարց/);
  assert.equal(await page.evaluate(()=>window.__requests.filter(x=>x.name==='get-mastery-check-status')[0].body.sessionId),'session-fixture');
  assert.deepEqual(errors,[]);
 });
@@ -174,7 +174,7 @@ test('completion refresh returns to the dashboard without starting another sessi
  await page.waitForFunction(()=>window.__pending.length===1);
  await page.evaluate(()=>window.__pending.shift()());
  await page.locator('#learningPlayer button').filter({hasText:'Հաջորդը'}).click();
- await page.locator('#learningPlayer button').filter({hasText:'Թարմացնել արդյունքները'}).click();
+ await page.getByTestId('session-finish').click();
  await page.waitForFunction(()=>!new URL(location.href).searchParams.has('action')&&document.getElementById('learningPlayer')?.children.length===0);
  assert.equal(await page.evaluate(()=>window.__requests.filter(x=>x.name==='start-learning-session').length),1);
  assert.deepEqual(errors,[]);

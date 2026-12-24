@@ -56,7 +56,7 @@ function unitOptions() {
 }
 function courseCards() {
   const writing = view === 'work';
-  return `<section id="mySubjects" aria-labelledby="mySubjectsTitle"><div class="amp-subjects-heading"><div><h2 id="mySubjectsTitle">${writing ? esc(uiText('home.writingByCourse')) : esc(uiText('home.myCourses'))}</h2></div></div><div class="amp-subject-grid${writing ? ' student-writing-grid' : ''}">${courses.map(course => {
+  return `<section id="mySubjects" aria-labelledby="mySubjectsTitle"><div class="amp-subjects-heading${writing ? ' student-visually-hidden' : ''}"><div><h2 id="mySubjectsTitle">${writing ? esc(uiText('home.writingByCourse')) : esc(uiText('home.myCourses'))}</h2></div></div><div class="amp-subject-grid${writing ? ' student-writing-grid' : ''}">${courses.map(course => {
     const unit = selected && courseKey(selected) === course.key ? selected : course.units[0];
     const tab = writing ? 'writing' : 'course';
     // Home uses the compact card from the refinement mockup; the card, its links and the
@@ -76,12 +76,17 @@ function render() {
     ? `<section class="student-next-section" aria-labelledby="studentNextTitle"><h2 id="studentNextTitle">${esc(uiText('home.nextStep'))}</h2><div id="studentNextStep" aria-live="polite" aria-atomic="true"></div></section><div id="studentPath"></div><div id="studentFeedback"></div>` + selectorMarkup()
     // Courses opens directly on the course list (16.5B review C1: no decorative banner).
     : '';
-  root.innerHTML = `<div data-student-assignment-activity></div>${intro}${view==='work'?'<div id="studentWork"></div>'+globalHistorySlot():''}${courseCards()}`;
+  root.innerHTML = `<div data-student-assignment-activity></div>${intro}${view==='work'?`<div id="studentWork"></div>${earlierWork()}`:courseCards()}`;
+  delete root.dataset.taskOpenAlone;
   root.classList.toggle('student-home-grid', view === 'home');
   root.classList.toggle('student-work-home', view === 'work');
   if (view === 'home') { void loadSelected(); void loadFeedback(); }
   if(view==='work'){mountWork(root.querySelector('#studentWork'));void mountGlobalHistory();}
   void mountStudentActivity(root.querySelector('[data-student-assignment-activity]'));
+}
+// Everything that is not current work waits, folded, under it.
+function earlierWork(){
+ return `<section class="card student-work-earlier" data-testid="work-earlier"><details data-testid="work-past"><summary>${esc(uiText('home.pastWork'))}</summary>${globalHistorySlot()}<div id="studentCancelledWork"></div></details><details data-testid="work-writing"><summary>${esc(uiText('home.writingByCourse'))}</summary>${courseCards()}</details></section>`;
 }
 // Self-history does not depend on a currently active class or selected course.
 // Keep its root outside the replaceable combined-work list/fallback.
@@ -118,7 +123,7 @@ async function mountStudentActivity(target){
 const taskClean=()=>queueMicrotask(()=>{if(deferredTaskAccess&&!customTaskView?.hasUnsaved()){const latest=deferredTaskAccess;deferredTaskAccess=null;updateAccess(latest);}});
 // My work: one combined list; the three source sections remain the fallback.
 function mountWork(target){
-  customTaskView=mountStudentWorkList({root:target,client:supabase,actorId,onClean:taskClean,onFallback:()=>{customTaskView=null;mountWorkSections(target);}});
+  customTaskView=mountStudentWorkList({root:target,client:supabase,actorId,onClean:taskClean,historyRoot:root.querySelector('#studentCancelledWork'),onFocus:open=>{if(open)root.dataset.taskOpenAlone='';else delete root.dataset.taskOpenAlone;},onFallback:()=>{customTaskView=null;mountWorkSections(target);}});
 }
 function mountWorkSections(target){
   target.innerHTML=workToolbarMarkup()+`<section class="student-work-sources" aria-label="${esc(uiText('home.fromTeacher'))}"><h2>${esc(uiText('home.fromTeacher'))}</h2><div id="studentCustomTasks"></div><div id="studentWritingAssignments"></div><div id="studentResourceAssignments"></div></section>`;

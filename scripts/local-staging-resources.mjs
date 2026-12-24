@@ -172,7 +172,7 @@ export async function runResourceJourney({page,fixture,target,check,diagnostics}
       const again=positive(await assignment('cancel',teacherContext(s),{id:r.selected.id,revision:1,reason:'Synthetic class plan changed'}),'identical cancel retry');assert.equal(again.assignment.revision,2);
       check(s.label+' teacher: native cancellation and identical retry preserve one cancellation');await signout();
       await signin(actor(s,'student'));await page.goto(work());await expect(page.locator('[data-assignment-open]')).toHaveCount(1);
-      await page.locator('[data-work-history] summary').click();await expect(page.locator('[data-work-history-items]')).toContainText(r.selected.instructions);
+      await page.locator('[data-testid=work-past] > summary').click();await page.locator('[data-work-history] summary').click();await expect(page.locator('[data-work-history-items]')).toContainText(r.selected.instructions);
       assert.equal(await page.locator('[data-work-history-items] [data-assignment-open]').count(),0);
       denied(await assignment('open',studentContext(s,actor(s,'student')),{id:r.selected.id}),'canceled assignment denied');await download(r.class.id);
       check(s.label+' student: cancellation retained in history, canceled download refused, other assignment still works');await signout();

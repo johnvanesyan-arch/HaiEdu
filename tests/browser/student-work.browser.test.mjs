@@ -185,9 +185,9 @@ for(const width of [390,768,1280])for(const large of [false,true])test(`combined
  await expect(courses.locator('option')).toHaveText(['Բոլոր դասընթացները','Առարկա · 7Ա · Դպրոց Ա · 2026–2027','Առարկա · 7Ա · Դպրոց Բ · 2027–2028']);
  const cards=page.locator('[data-work-items] .student-work-item');
  await expect(cards).toHaveCount(4);
- await expect(cards.first().locator('.student-work-context')).toHaveText('Ուսուցչից · Առարկա · 7Ա · Համեմատվող թեմա · Դպրոց Ա · 2026–2027');
+ await expect(cards.first().locator('.student-work-context')).toHaveText('Ուսուցչից · Առարկա · 7Ա · Դպրոց Ա · 2026–2027');
  await expect(cards.first().locator('.student-work-meta')).toContainText('Ուսուցիչ Ա');
- const explanation='Բացեք նյութը և հետևեք ուսուցչի հրահանգներին։ Նյութի բացումը կամ ներբեռնումը կատարված աշխատանք չի գրանցում։';
+ const explanation='Նյութը բացելը կամ ներբեռնելը չի համարվում կատարված աշխատանք։';
  await expect(page.locator('[data-work-material-explanation]')).toHaveText([explanation,explanation]);
  await expect(page.locator('[data-work-source=material] [data-work-open]')).toHaveText(['Ներբեռնել PDF','Բացել նյութը']);
  await courses.selectOption('second-school-enrollment');
@@ -209,7 +209,8 @@ for(const width of [390,768,1280])for(const large of [false,true])test(`combined
 
 test('a source that fails is named, counts are withheld and the rest of the list stays usable',async t=>{
   const {page,errors}=await work(t,{workItems:true,combinedWork:true,combinedWorkSourceFail:'writing'});
-  await expect(page.locator('.student-work-unavailable')).toHaveText('Չհաջողվեց բեռնել՝ Գրավոր առաջադրանք։ Սեղմեք «Թարմացնել»։');
+  await expect(page.locator('.student-work-unavailable')).toHaveText('Չհաջողվեց բեռնել՝ Գրավոր առաջադրանք։ Սեղմեք «Թարմացնել»։ Թարմացնել');
+  assert.equal(await page.getByTestId('work-nothing-to-do').count(),0);
   await expect(page.locator('[data-work-count=todo]')).toHaveText('');
   assert.deepEqual(await listTitles(page),['Ֆիզիկայի չափումներ','Նախագծի պլան','Լրացուցիչ վարժություններ']);
   assert.deepEqual(errors,[]);
@@ -218,7 +219,7 @@ test('a source that fails is named, counts are withheld and the rest of the list
 test('unloaded pages mark counts with + and history shows cancelled work without actions',async t=>{
   const {page,errors}=await work(t,{workItems:true,combinedWork:true,workMore:true});
   await expect(page.locator('[data-work-count=todo]')).toHaveText(' · 4+');
-  await page.locator('[data-work-history] summary').click();
+  await page.getByTestId('work-past').locator(':scope > summary').click();await page.locator('[data-work-history] summary').click();
   await expect(page.locator('[data-work-history-items] h3')).toHaveText(['Չեղարկված առաջադրանք']);
   assert.equal(await page.locator('[data-work-history-items] [data-work-state]').count(),0,'Cancelled work is never counted or filtered');
   assert.deepEqual(errors,[]);
@@ -292,6 +293,55 @@ for(const combinedWork of [true,false])for(const width of [390,768,1280])test(`M
   });
   assert.deepEqual(metrics.splits,[],JSON.stringify(metrics));assert.equal(metrics.overflow,false,JSON.stringify(metrics));assert.deepEqual(metrics.clipped,[]);
   if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){await mkdir(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR,{recursive:true});await page.screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+`/student-work-${combinedWork?'combined':'fallback'}-${width}-200-${filter}.png`,fullPage:true});}
+ }
+ assert.deepEqual(errors,[]);
+});
+
+// Student round one: one list, earlier work folded, one honest empty message, an open task alone.
+test('My work shows one school and year without repeating them and folds everything that is not current',async t=>{
+ const {page,errors}=await work(t,{width:390,workItems:true,combinedWork:true});
+ await expect(page.locator('[data-work-items] .student-work-context').first()).toHaveText('Ուսուցչից · Ֆիզիկա · 7Ա');
+ const order=await page.locator('[data-work-items] .student-work-item').first().evaluate(card=>[...card.children].map(e=>e.tagName+'.'+e.className));
+ assert.ok(order[0].startsWith('H3'),'The title leads the card');
+ for(const fold of ['work-past','work-writing'])await expect(page.getByTestId(fold)).not.toHaveAttribute('open');
+ await expect(page.locator('#mySubjects')).toBeHidden();
+ await page.getByTestId('work-writing').locator(':scope > summary').click();
+ await expect(page.locator('#mySubjects .amp-subject-card').first()).toBeVisible();
+ await expect(page.getByRole('button',{name:'Թարմացնել',exact:true})).toBeVisible();
+ assert.deepEqual(errors,[]);
+});
+test('nothing to do is one message with one way on, and never hides a failed or partly loaded list',async t=>{
+ const empty=await work(t,{width:390,combinedWork:true,workEmpty:true});
+ const message=empty.page.getByTestId('work-nothing-to-do');
+ await expect(message.getByRole('heading')).toHaveText('Կատարելու աշխատանք չկա');
+ await expect(message.getByRole('link',{name:'Շարունակել ուսումը',exact:true})).toHaveAttribute('href','./index.html');
+ assert.equal(await empty.page.locator('[data-work-items] > *').count(),1);
+ await empty.page.locator('[data-work-filter=submitted]').click();await expect(message).toHaveCount(0);
+ assert.deepEqual(empty.errors,[]);
+ for(const options of [{combinedWorkSourceFail:'writing'},{workMore:true}]){
+  const {page,errors}=await work(t,{width:390,combinedWork:true,workEmpty:true,...options});
+  await page.locator('[data-work-items] > *').first().waitFor();
+  assert.equal(await page.getByTestId('work-nothing-to-do').count(),0,JSON.stringify(options));
+  assert.deepEqual(errors,[]);
+ }
+});
+test('a failed source offers its own retry, which reads the list again',async t=>{
+ const {page,errors}=await work(t,{workItems:true,combinedWork:true,combinedWorkSourceFail:'writing'});
+ const calls=()=>page.evaluate(()=>window.__homeFixture.calls.filter(c=>c.name==='get-student-work'&&c.body.action==='inbox').length);
+ await page.locator('.student-work-unavailable').waitFor();const before=await calls();
+ await page.locator('[data-work-retry]').click();await expect.poll(calls).toBe(before+1);
+ assert.deepEqual(errors,[]);
+});
+
+test('with one course the states and the refresh share one row on a phone',async t=>{
+ const {page,errors}=await work(t,{width:390,combinedWork:true,workEmpty:true});
+ await page.getByTestId('work-nothing-to-do').waitFor();await page.evaluate(()=>document.fonts.ready);
+ for(const width of [390,360]){
+  await page.setViewportSize({width,height:844});
+  const tops=await page.locator('.student-work-filter [data-work-filter]').evaluateAll(n=>n.map(e=>Math.round(e.getBoundingClientRect().top)));
+  assert.equal(new Set(tops).size,1,width+': '+tops);
+  const [filter,refresh]=await Promise.all([page.locator('.student-work-filter').boundingBox(),page.locator('[data-work-refresh]').boundingBox()]);
+  if(width===390)assert.ok(refresh.x>=filter.x+filter.width&&refresh.y<filter.y+filter.height,JSON.stringify({width,filter,refresh}));
  }
  assert.deepEqual(errors,[]);
 });

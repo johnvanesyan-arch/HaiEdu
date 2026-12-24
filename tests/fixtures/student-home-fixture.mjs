@@ -70,7 +70,7 @@ export function installStudentHomeFixture(options = {}) {
         const rows=[...[physics,...workItems.tasks].map(row=>({source:'task',row})),...workItems.writing.map(row=>({source:'writing',row})),...workItems.materials.map(row=>({source:'material',row}))]
           .filter(i=>history?i.row.cancelled===true:i.row.cancelled!==true).sort((a,b)=>Date.parse(b.row.sentAt??b.row.assignedAt)-Date.parse(a.row.sentAt??a.row.assignedAt));
         const failing=options.combinedWorkSourceFail;
-        return {data:{version:'student-work-v1',state:history?'history':'current',items:rows.filter(i=>i.source!==failing),sources:Object.fromEntries(['task','writing','material'].map(k=>[k,k===failing?{status:'unavailable'}:{status:'ok',complete:!(options.workMore&&k==='task')}]))}};
+        return {data:{version:'student-work-v1',state:history?'history':'current',items:options.workEmpty?[]:rows.filter(i=>i.source!==failing),sources:Object.fromEntries(['task','writing','material'].map(k=>[k,k===failing?{status:'unavailable'}:{status:'ok',complete:!(options.workMore&&k==='task')}]))}};
       }
       if(name==='manage-writing-assignments'&&body.action==='open'&&options.combinedWork){const row=workItems.writing.find(r=>r.id===body.payload.id);return {data:{version:'writing-assignments-v1',assignment:{context:row.context,task:{id:row.task.id}}}};}
       if(name==='manage-written-work') return {data:{version:'written-work-v1',tasks:options.writingTasks ? ['draft','submitted','reviewed'].map((state,n)=>({id:id(400+n),title:['Գրավոր սևագիր','Ներկայացված աշխատանք','Ստուգված աշխատանք'][n],locale:'hy',state,available:true,baselineRequired:false})) : []}};

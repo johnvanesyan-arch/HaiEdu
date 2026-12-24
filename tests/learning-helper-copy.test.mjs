@@ -37,7 +37,7 @@ function sameError(name,method,args){
 }
 
 test('scoped learning catalogue is plaintext and every literal usage has exact named parameters',()=>{
- assert.ok(Object.isFrozen(learningTextHy));assert.equal(Object.keys(learningTextHy).length,164);
+ assert.ok(Object.isFrozen(learningTextHy));assert.equal(Object.keys(learningTextHy).length,165);
  const used=new Set();
  for(const name of owned){
   const source=readFileSync(resolve(web,name),'utf8');
