@@ -31,11 +31,23 @@ for(const route of ['privacy.html','join.html','account-access.html?view=registe
  const {page,errors}=await fixture(t,{route,width});
  const m=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth,canvas:getComputedStyle(document.body).backgroundColor,clipped:[...document.querySelectorAll('button,.button-link')].filter(e=>e.getClientRects().length&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)}));
  assert.ok(m.scroll<=m.width+1,JSON.stringify(m));assert.deepEqual(m.clipped,[]);assert.equal(m.canvas,'rgb(245, 246, 239)');
- if(route.includes('privacy')){assert.equal(await page.locator('#signOutBtn').isVisible(),true);await page.getByRole('link',{name:'Մուտքի տվյալներ',exact:true}).click();assert.equal(new URL(page.url()).hash,'#accountSecurityTitle');}
+ if(route.includes('privacy')){assert.equal(await page.locator('#signOutBtn').isVisible(),true);for(const fold of ['change-email','change-password','stored-data','delete-account'])assert.equal(await page.getByTestId(fold).evaluate(e=>e.open),false,fold);await page.getByTestId('change-email').locator('summary').click();assert.equal(await page.locator('#newEmailInput').isVisible(),true);}
  assert.equal(await page.evaluate(()=>window.__calls.some(c=>c.name!=='get-my-privacy')),false);assert.deepEqual(errors,[]);
 });
+for(const role of ['student','teacher','admin'])test(`account puts the ${role}'s details and choices before stored records and deletion`,async t=>{
+ const {page,errors}=await fixture(t,{role,width:390});
+ const order=await page.evaluate(()=>['#studentIdentity','#accountSecurityTitle','#studentPrivacy','#studentInventory','#studentDeletion'].map(q=>document.querySelector(q).getBoundingClientRect().top));
+ assert.deepEqual(order,[...order].sort((a,b)=>a-b));assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight)<1700);
+ await page.getByTestId('stored-data').locator('summary').click();assert.equal(await page.locator('#inventory').isVisible(),true);
+ assert.doesNotMatch(await page.locator('main').innerText(),/Supabase/);
+ // Each account reads only the deletion rule that applies to it.
+ await page.getByTestId('delete-account').locator('summary').click();
+ assert.equal(await page.locator('#deletionStudentNote').isVisible(),role==='student');assert.equal(await page.locator('#deletionStaffNote').isVisible(),role!=='student');assert.equal(await page.locator('#requestDeletionBtn').isVisible(),true);
+ assert.deepEqual(errors,[]);
+});
+
 test('shared account keeps staff presentation and removes learner theme on signout',async t=>{
- const staff=await fixture(t,{role:'teacher'});assert.equal(await staff.page.locator('body[data-haiedu-student]').count(),0);assert.equal(await staff.page.locator('.student-account-sections').isVisible(),true);assert.equal(await staff.page.locator('body[data-staff-account]').count(),1);
+ const staff=await fixture(t,{role:'teacher'});assert.equal(await staff.page.locator('body[data-haiedu-student]').count(),0);assert.equal(await staff.page.locator('body[data-staff-account]').count(),1);
  const learner=await fixture(t);await learner.page.evaluate(()=>window.__signout());assert.equal(await learner.page.locator('body[data-haiedu-student]').count(),0);assert.equal(await learner.page.locator('#content').isVisible(),false);
  assert.deepEqual([...staff.errors,...learner.errors],[]);
 });

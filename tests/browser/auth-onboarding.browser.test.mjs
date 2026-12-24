@@ -97,6 +97,8 @@ async function fixture(t, { view = 'login', code = 'weak_password', thrown = fal
   page.on('pageerror', e => errors.push(e.message));
   const query = ({ login: '', register: '?view=register', reset: '?view=reset', recovery: '?type=recovery', invitation: '?type=invite&student_invitation=synthetic-invitation', 'pending-invitation': '?student_invitation=synthetic-private-invitation&view=register', 'pending-auth': '?code=synthetic-auth-code&student_invitation=synthetic-private-invitation#access_token=synthetic-access&refresh_token=synthetic-refresh&type=recovery', 'join-login': '?next=join&code=%20abcd1234%20' })[view] || '';
   await page.goto(origin + (view === 'privacy' ? '/privacy.html' : '/account-access') + query, { waitUntil: heldSession ? 'commit' : providerLoad === 'hold' ? 'domcontentloaded' : 'networkidle' });
+  // The password form is folded on the account page; these tests are about what happens inside it.
+  if (view === 'privacy') await page.getByTestId('change-password').evaluate(e => { e.open = true; });
   page.__providerFixture = { requests: () => providerRequests, release: () => releaseProvider?.() };
   if (view === 'privacy') await expect(page.locator('#content')).toBeVisible();
   t.after(() => { assert.deepEqual(unexpected, [], 'all services are synthetic and requests stay intercepted'); assert.deepEqual(errors, []); });

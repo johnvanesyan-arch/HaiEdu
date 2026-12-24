@@ -59,13 +59,9 @@ body[data-role-workspace] .written-response { border-inline-start-color:var(--fo
 body[data-role-workspace] .written-feedback { color:var(--forest-ink); background:var(--forest-feedback-bg); border-inline-start-color:var(--forest-feedback); }
 body[data-role-workspace] .written-error { color:var(--forest-error); }
 body[data-role-workspace] :is(.written-list article,.written-rubric,.written-history,.archive-group) { border-color:var(--forest-divider); background:var(--forest-surface); }
-body[data-staff-account] :is(.privacy-state,.privacy-toggle,.privacy-security-form) { background:var(--forest-quiet); border-color:var(--forest-divider); }
+body[data-staff-account] :is(.privacy-state,.privacy-toggle) { background:var(--forest-quiet); border-color:var(--forest-divider); }
 body[data-staff-account] .privacy-list dt { color:var(--forest-muted); }
 body[data-staff-account] .privacy-list dd { min-width:0; overflow-wrap:anywhere; }
-body[data-staff-account] .student-account-sections { display:flex; flex-wrap:wrap; gap:.75rem; margin-block:1rem; }
-body[data-staff-account] .student-account-sections a { display:inline-flex; align-items:center; min-height:2.75rem; padding:.5rem .75rem; border-radius:.5rem; background:var(--forest-selected); }
-body[data-staff-account] .student-account-symbol { color:var(--forest-accent); }
-body[data-staff-account] .student-account-symbol svg { width:2rem; height:2rem; }
 body[data-staff-account] .topbar { align-items:start; flex-wrap:wrap; padding:1.5rem; background:var(--forest-hero); border-radius:1rem; }
 body[data-role-workspace].hm-has-role-sidebar .teacher-header-actions { display:none; }
 body[data-role-workspace].hm-has-role-sidebar :is(.school-admin-header,.admin-topbar,.content-topbar,.guide-topbar) #signOutBtn { display:none !important; }
@@ -109,7 +105,6 @@ body[data-role-workspace] :is(.hm-loading-nav span,.hm-loading-card::before,.hm-
 @media (max-width:760px) {
   body:is([data-role-workspace],[data-staff-account],[data-staff-preview]) h1,
   body[data-role-workspace] :is(.teacher-topbar,.school-admin-header,.admin-topbar,.content-topbar,.guide-topbar) h1 { font-size:1.75rem; }
-  body[data-staff-account] .privacy-grid { grid-template-columns:minmax(0,1fr); }
 }
 @media (prefers-reduced-motion:reduce) {
   body:is([data-role-workspace],[data-resource-staff],[data-staff-account],[data-staff-preview]) *,

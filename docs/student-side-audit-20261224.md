@@ -1,6 +1,6 @@
 # Student side audit — 24 December 2026
 
-Status: **audit complete. Rounds one and two were approved later the same day and are built: [round one](student-round-one-20261224.md), [round two](student-round-two-20261224.md). Round three is not approved.**
+Status: **audit complete. Rounds one and two were approved later the same day and are built: [round one](student-round-one-20261224.md), [round two](student-round-two-20261224.md). [Round three](student-round-three-20261224.md) layouts were approved and are built; stored task wording and the old Physics pages are not.**
 
 ## Method and limits
 
@@ -19,7 +19,7 @@ Status: **audit complete. Rounds one and two were approved later the same day an
 | F4 | Home | When there is teacher work, a news card with a refresh button and a check time comes first and pushes the main button under the phone menu. Courses can be chosen in two ways on the same page: two menus and a list of cards. |
 | F5 | Phone menu | Two rows, about 107 px, 13% of an 844 px screen, on every page. Courses and Library share one icon. |
 | F6 | Library | Two introductions and a stack of filters come first; the first material is about 1,300 px down. |
-| F7 | Writing | A banner, a section title and a grading note come before the task. Five of six live tasks show an English help note. Three of those contain staff wording, such as “Record actual support” and “External assistance cannot be guaranteed absent”. |
+| F7 | Writing | A banner, a section title and a grading note come before the task. Five of six live tasks show an English help note. Four of those contain staff wording (first recorded as three, corrected in round three), such as “Record actual support” and “External assistance cannot be guaranteed absent”. |
 | F8 | Assessment rules | Some live rules hold the English label “Reading and language only · listening pending”. |
 | F9 | Account | About 4,070 px. A long list of stored record counts sits between the account details and the privacy choices, and the text names the sign-in supplier. |
 | F10 | Older Physics pages | `progress.html` (6,580 px), `physics-7.html` (6,030 px), `diagnostic.html`, `mastery.html` and `practice.html` repeat what the course page now does. |

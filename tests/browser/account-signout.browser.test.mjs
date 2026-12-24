@@ -116,14 +116,14 @@ test('temporary identity-check failure exposes an explicit keyboard-accessible r
 });
 
 test('late account profile save cannot alter a newer account or resurrect old input/messages',async t=>{
- const {p,errors,button}=await fixture(t,{realPrivacy:true});await p.locator('#displayNameInput').fill('Old account unsaved name');await p.locator('#newEmailInput').fill('old@example.invalid');await p.locator('#saveNameBtn').click();await p.waitForFunction(()=>window.__logout.resolvePrivacy);
+ const {p,errors,button}=await fixture(t,{realPrivacy:true});await p.locator('#displayNameInput').fill('Old account unsaved name');await p.getByTestId('change-email').locator('summary').click();await p.locator('#newEmailInput').fill('old@example.invalid');await p.locator('#saveNameBtn').click();await p.waitForFunction(()=>window.__logout.resolvePrivacy);
  await p.evaluate(()=>window.__logout.switchActor());await expect(p.locator('#displayNameInput')).toHaveValue('Other synthetic name');await expect(p.locator('#newEmailInput')).toHaveValue('');
  await p.evaluate(()=>window.__logout.resolvePrivacy({data:{profile:{display_name:'Old returned name'}},error:null}));
  await expect(p.locator('#nameMessage')).toHaveText('');await button.click();await expect(p.locator('#accountSignOutMessage')).toContainText('Չհաջողվեց դուրս գալ');
  assert.equal(await p.evaluate(()=>window.__logout.confirmations),0);await expect(p.locator('#displayNameInput')).toHaveValue('Other synthetic name');assert.deepEqual(errors,[]);
 });
 test('late email-change acknowledgement cannot erase a new account email field',async t=>{
- const {p,errors}=await fixture(t,{realPrivacy:true});await p.locator('#newEmailInput').fill('old@example.invalid');await p.locator('#changeEmailBtn').click();await p.waitForFunction(()=>window.__logout.resolveEmail);
+ const {p,errors}=await fixture(t,{realPrivacy:true});await p.getByTestId('change-email').locator('summary').click();await p.locator('#newEmailInput').fill('old@example.invalid');await p.locator('#changeEmailBtn').click();await p.waitForFunction(()=>window.__logout.resolveEmail);
  await p.evaluate(()=>window.__logout.switchActor());await expect(p.locator('#displayNameInput')).toHaveValue('Other synthetic name');await p.locator('#newEmailInput').fill('new@example.invalid');
  await p.evaluate(()=>window.__logout.resolveEmail({data:{user:{id:'actor-A'}},error:null}));
  await expect(p.locator('#newEmailInput')).toHaveValue('new@example.invalid');await expect(p.locator('#emailChangeMessage')).toHaveText('');await expect(p.locator('#changeEmailBtn')).toBeEnabled();assert.deepEqual(errors,[]);
@@ -153,6 +153,7 @@ for(const mode of ['returnedCleared','returnedActive'])test(`real shared account
 for(const role of ['student','teacher','school_admin','admin','content_admin'])test(`real ${role} account retains visible keyboard logout at compact and enlarged sizes`,async t=>{
  const {p,errors,button}=await fixture(t,{realPrivacy:true,role,mode:'success'});
  await p.evaluate(()=>document.fonts.ready);
+ await p.evaluate(()=>{for(const e of document.querySelectorAll('.account-fold'))e.open=true;});
  const href=await p.locator('#accountHomeLink').getAttribute('href');
  for(const width of [1280,768,360,320])for(const scale of [100,200]){
   await p.setViewportSize({width,height:960});await p.evaluate(s=>document.documentElement.style.fontSize=s+'%',scale);

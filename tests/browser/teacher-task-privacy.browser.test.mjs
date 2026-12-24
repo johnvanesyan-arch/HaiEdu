@@ -101,6 +101,7 @@ for(const width of [390,768,1280])test(`privacy and admin execution states retai
   if(mode==='admin'){await p.locator('[data-delete-execute]').scrollIntoViewIfNeeded();assert.equal(await p.locator('[data-delete-execute]').evaluate(b=>{const r=b.getBoundingClientRect();return b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}),true,'Progress message must not cover Resume');}
   if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){await mkdir(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR,{recursive:true});await p.screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+`/task-${label}-${width}-200.png`,fullPage:true});if(mode==='privacy')await p.locator('#studentInventory').screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+`/task-${label}-inventory-${width}-200.png`});}
   assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).fontSize),'32px');
-  await layout(p,mode==='privacy'?'h1,h2,h3,.student-account-sections a,#accountHomeLink,button,#inventory dt,#deletionState':'h1,#deletionsSection [data-refresh-view],[data-delete-execute],#consoleMessage',`${label}-${width}-200`);assert.deepEqual(f.errors,[]);
+  if(mode==='privacy'){if(actor===10)assert.equal(await p.locator('#studentDeletion').evaluate(e=>e.open),true,'a deletion in progress is never folded away');await p.evaluate(()=>{for(const e of document.querySelectorAll('.account-fold'))e.open=true;});}
+  await layout(p,mode==='privacy'?'h1,h2,h3,summary,#accountHomeLink,button,#inventory dt,#deletionState':'h1,#deletionsSection [data-refresh-view],[data-delete-execute],#consoleMessage',`${label}-${width}-200`);assert.deepEqual(f.errors,[]);
  }
 });

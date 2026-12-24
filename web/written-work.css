@@ -37,3 +37,15 @@
  .feedback-panel .feedback-actions>[data-writing-grade]{order:-1}
  .feedback-panel .feedback-actions>:not([data-writing-grade]){flex:1 1 9rem}
 }
+
+/* An open student task: the page heading names it, and the course's other sections step aside. */
+body[data-student-writing-task] :is(.course-tabs,.student-course-hero,.course-unit-picker,#courseCollectionLabel){display:none}
+body[data-student-writing-task] #courseCollectionLink::before{content:"←" / "";margin-inline-end:.4em}
+.written-task>p,.written-task form p{margin-block:0}
+.written-state{justify-self:start;padding:.25rem .75rem;border-radius:99px;font-size:.875rem;font-weight:600;background:var(--forest-selected,#e2ede2);color:var(--forest-accent,#285b45)}
+.written-state-returned{background:var(--student-feedback-bg,#eee9f8);color:var(--student-feedback,#6b3fa0)}
+.written-task .written-feedback{margin-block:0}
+.written-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;font-size:.9375rem;color:var(--student-muted,#58695f)}
+.written-foot>p{min-width:0}
+.written-task [data-writing-message]:focus{outline:none}
+body[data-haiedu-student] #courseContent .written-task :is(.written-rubric,.written-history){padding:.25rem 0;border:0;border-block:1px solid var(--student-divider,#ccd7ca);border-radius:0;background:none}

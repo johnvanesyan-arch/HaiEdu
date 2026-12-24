@@ -102,10 +102,9 @@ function statusLabel(status) {
 }
 
 function inventoryPresentation(role, inventory) {
-  const minimization = "Ծննդյան ամսաթիվ, տան հասցե, հեռախոսահամար, ծնողի էլ. հասցե և պետական նույնականացուցիչ այս պրոֆիլում չենք պահում։ Հաշվի էլ. հասցեն պահվում է Supabase Auth-ում։";
+  const minimization = "Ծննդյան ամսաթիվ, տան հասցե, հեռախոսահամար, ծնողի էլ. հասցե և պետական նույնականացուցիչ այս պրոֆիլում չենք պահում։ Հաշվի էլ. հասցեն պահվում է մուտքի համակարգում։";
   const views = {
     student: {
-      title: "Ինչ տվյալներ ենք պահում աշակերտի մասին",
       description: "Աշակերտի պրոֆիլում պահվում են հաշվի տվյալները և ուսուցման համար անհրաժեշտ դասարանային, հրավերների ու առաջընթացի գրառումները։",
       rows: [
         ["Դասարաններ", inventory.classMemberships ?? 0],
@@ -124,7 +123,6 @@ function inventoryPresentation(role, inventory) {
       ],
     },
     teacher: {
-      title: "Ինչ տվյալներ ենք պահում ուսուցչի մասին",
       description: "Ուսուցչի պրոֆիլում պահվում են հաշվի տվյալները, դպրոցի անդամակցության պատմությունը, դասավանդման նշանակումները, ստեղծված հրավերներն ու կոդերը և գործողությունների աուդիտը։ Աշակերտների արդյունքները այստեղ չեն ներկայացվում։",
       rows: [
         ["Դպրոցի անդամակցության գրառումներ", inventory.institutionalMemberships ?? 0],
@@ -140,7 +138,6 @@ function inventoryPresentation(role, inventory) {
       ],
     },
     school_admin: {
-      title: "Ինչ տվյալներ ենք պահում դպրոցի ադմինի մասին",
       description: "Դպրոցի ադմինի պրոֆիլում պահվում են հաշվի տվյալները, դպրոցի անդամակցության պատմությունը, ուղարկված հրավերները և վարչական գործողությունների աուդիտը։",
       rows: [
         ["Դպրոցի անդամակցության գրառումներ", inventory.institutionalMemberships ?? 0],
@@ -149,7 +146,6 @@ function inventoryPresentation(role, inventory) {
       ],
     },
     content_admin: {
-      title: "Ինչ տվյալներ ենք պահում բովանդակության ստուգողի մասին",
       description: "Բովանդակության ստուգողի պրոֆիլում պահվում են հաշվի տվյալները, կատարված ստուգումների և գործողությունների աուդիտային գրառումները։",
       rows: [
         ["Բովանդակության ստուգումներ", inventory.contentReviews ?? 0],
@@ -161,7 +157,6 @@ function inventoryPresentation(role, inventory) {
       ],
     },
     admin: {
-      title: "Ինչ տվյալներ ենք պահում Master admin-ի մասին",
       description: "Master admin-ի պրոֆիլում պահվում են հաշվի տվյալները և անվտանգության ու վարչական գործողությունների աուդիտային գրառումները։",
       rows: [["Գրավորի ստուգումներ", inventory.writtenTaskReviews ?? 0],
         ["Ուսումնական նյութերի տարբերակներ", inventory.materialVersions ?? 0],
@@ -170,7 +165,6 @@ function inventoryPresentation(role, inventory) {
     },
   };
   return views[role] || {
-    title: "Ինչ տվյալներ ենք պահում հաշվի մասին",
     description: "Պահվում են հաշվի հիմնական տվյալները և անվտանգության համար անհրաժեշտ աուդիտային գրառումները։",
     rows: [["Աուդիտային գործողություններ", inventory.auditEvents ?? 0]],
     minimization,
@@ -208,7 +202,9 @@ function render(data) {
   $("accountRole").textContent = roleLabel(data.account.role);
   $("accountStatus").textContent = erasurePresentation(data.latestDeletionRequest).started && data.account.status === "deletion_pending"
     ? "Ջնջումն ընթացքի մեջ է" : statusLabel(data.account.status);
-  $("accountEmail").textContent = data.account.email || "—";
+  // A long address breaks after its @ before it breaks inside a word.
+  const [mailbox, ...domain] = (data.account.email || "—").split("@");
+  $("accountEmail").replaceChildren(...(domain.length ? [mailbox + "@", document.createElement("wbr"), domain.join("@")] : [mailbox]));
   $("displayNameInput").value = data.account.displayName || "";
 
   $("analyticsOptIn").checked = data.preferences?.product_analytics_opt_in === true;
@@ -216,9 +212,8 @@ function render(data) {
 
   const inventory = data.dataInventory || {};
   const presentation = inventoryPresentation(data.account.role, inventory);
-  $("inventoryTitle").textContent = presentation.title;
   $("inventoryDescription").textContent = presentation.description;
-  $("inventoryMinimization").textContent = presentation.minimization || "Ծննդյան ամսաթիվ, տան հասցե, հեռախոսահամար, ծնողի էլ. հասցե և պետական նույնականացուցիչ այս պրոֆիլում չենք պահում։ Հաշվի էլ. հասցեն պահվում է Supabase Auth-ում։";
+  $("inventoryMinimization").textContent = presentation.minimization || "Ծննդյան ամսաթիվ, տան հասցե, հեռախոսահամար, ծնողի էլ. հասցե և պետական նույնականացուցիչ այս պրոֆիլում չենք պահում։ Հաշվի էլ. հասցեն պահվում է մուտքի համակարգում։";
   $("inventory").innerHTML = [...presentation.rows,...taskPrivacyRows(inventory.teacherTasks)].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("");
 
   const request = data.latestDeletionRequest;
@@ -226,6 +221,10 @@ function render(data) {
   const deletion=erasurePresentation(request);
   $("requestDeletionBtn").classList.toggle("hidden",deletion.open);
   $("cancelDeletionBtn").classList.toggle("hidden",!deletion.canCancel);
+  // Each account reads only its own deletion rule; a request in progress is never left folded away.
+  $("deletionStudentNote").hidden = data.account.role !== "student";
+  $("deletionStaffNote").hidden = data.account.role === "student";
+  if (deletion.open) $("studentDeletion").open = true;
 
   const deletionPending = data.account.status === "deletion_pending";
   $("displayNameInput").disabled = deletionPending;
