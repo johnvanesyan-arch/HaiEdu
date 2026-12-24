@@ -1,6 +1,6 @@
 # Student side audit — 24 December 2026
 
-Status: **audit complete. Rounds one and two were approved later the same day and are live: [round one](student-round-one-20261224.md), [round two](student-round-two-20261224.md). [Round three](student-round-three-20261224.md) layouts were approved and are built; stored task wording and the old Physics pages are not.**
+Status: **audit complete. Rounds one, two and three were approved later the same day and are live: [round one](student-round-one-20261224.md), [round two](student-round-two-20261224.md), [round three](student-round-three-20261224.md). New [writing task notes](writing-task-notes-draft-20261224.md) await John's approval as drafts. The English rule label and the old Physics pages are unchanged.**
 
 ## Method and limits
 

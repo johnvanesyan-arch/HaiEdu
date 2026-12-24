@@ -7,6 +7,8 @@ Jump to the [sprint table](#roadmap) and its [status legend](#status-legend) for
 ## Dated updates
 
 <!-- student-course-page-20261224 -->
+**24 December 2026 UTC — [Student rounds one to three released](student-round-three-20261224.md#release).** The student pages from the [audit](student-side-audit-20261224.md) are simplified; the school admin and master admin pages remain, each needing John's approval. The approved curriculum scope and activation gates are unchanged.
+
 **24 December 2026 UTC — [Student course page released](student-course-page-20261224.md#release).** Teacher screens and the student course page are now simplified; the school admin and master admin pages remain, each needing John's approval. The approved curriculum scope and activation gates are unchanged.
 
 <!-- teacher-screen-release-20261224 -->

@@ -1,6 +1,6 @@
 # Student round three: writing page and Account — 24 December 2026
 
-Status: **built, not released.** John approved the two layouts after seeing mock-ups. They come from the [student side audit](student-side-audit-20261224.md) (F7 and F9) and follow [round two](student-round-two-20261224.md).
+Status: **released on 24 December 2026.** John approved the two layouts after seeing mock-ups. They come from the [student side audit](student-side-audit-20261224.md) (F7 and F9) and follow [round two](student-round-two-20261224.md).
 
 ## What changed
 
@@ -29,10 +29,10 @@ Status: **built, not released.** John approved the two layouts after seeing mock
 
 ## Not done: stored task wording
 
-These are stored content and need new versions with John's approval.
+These are stored content and need new versions with John's approval. New notes for four tasks were approved and installed as drafts later the same day; see [writing task notes](writing-task-notes-draft-20261224.md).
 
 - Four of the six live writing tasks show wording meant for staff. The audit counted three; the fourth is “An imagined visit to the past”, whose note says the platform “has no separate personal help-declaration field”.
-- One shared rule would be wrong: two tasks allow a dictionary, and others forbid translation.
+- One shared rule would be wrong: Units 4 and 5 allow a dictionary, and Units 1 to 3 forbid translation.
 - The English label in some assessment rules (F8).
 
 The old Physics pages (F10) stay as they are, because saved student work depends on them.
@@ -45,7 +45,11 @@ Questions, scoring, unlocking, access rules, server functions and the database.
 
 «առաջարկվում է 80–100», «Սևագիրը տեսնում եք միայն դուք։ Այս գնահատականը չի ազդում ավտոմատ ստուգարքի արդյունքի վրա։», «Ուսուցչի մեկնաբանությունը», «Նախորդ տարբերակները», «Հաշվի էլ. հասցեն պահվում է մուտքի համակարգում։»
 
-John has not checked this wording yet.
+John was given this list and answered “Merge and release” to the question that included whether the wording was fine.
+
+## Release
+
+John approved the merge. [PR 599](https://github.com/johnvanesyan-arch/HaiEdu/pull/599) was merged at 13:00 UTC as `7b6b6c47`. CI passed on that commit at 13:21 UTC, and Vercel then assigned `haiedu.am` and `www.haiedu.am` to the deployment built from it. No signed-in check was made on the live site. Production QA not run (paused by owner).
 
 ## Verification
 
