@@ -84,3 +84,7 @@ Verification: new browser regressions cover the unit picker, skill groups, past 
 Affected production QA: Chapter II–VI pilot read acceptance. Their scripts choose units through the old button row, so they now open the unit picker first; the changed scripts were syntax-checked, not run. Other suites reach these pages, but use nothing that moved.
 
 Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+## Marking test corrected
+
+The last CI run on `main` (`ce9727bb`, documents only) failed one marking-page test. Cause: the test looked for score fields before the form had loaded, then sent without scores, and the page correctly refused. The test now waits for the form. It passed 16 of 16 runs under load; an unfixed copy failed 4 of 6. The marking page did not change.
