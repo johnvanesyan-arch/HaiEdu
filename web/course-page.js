@@ -54,7 +54,26 @@ function showPlayerExit(href) {
   link.href = href;
   link.textContent = uiText("learn.workspace.course-page.showPlayerExit.005",undefined,learnerWorkspaceTextHy);
 }
-function clear() { historyView?.dispose();historyView=null;curriculumView?.dispose();curriculumView=null;disposeGuides(); disposeGuides = () => {}; disposeWriting(); disposeWriting = () => {}; disposePlayer(); disposePlayer = () => {}; root.replaceChildren(); document.body.removeAttribute('data-student-player'); document.getElementById('playerExitLink')?.remove(); document.getElementById('courseUnitPicker')?.remove(); document.getElementById('courseTitle').textContent = uiText("learn.workspace.course-page.clear.006",undefined,learnerWorkspaceTextHy); document.getElementById('courseSubtitle').textContent = ''; collectionNavigation(new URLSearchParams(location.search).get('tab')); }
+// The unit names the page until a written task opens; then the task does, and the course's other
+// sections step aside so the student meets one heading and the work itself.
+function courseHeading(context) {
+  const title = document.getElementById('courseTitle');
+  title.textContent = context.unitTitleHy;
+  title.removeAttribute('lang');
+  document.getElementById('courseSubtitle').textContent = [courseLabel(context), context.className, context.schoolName, context.academicYearLabel].filter(Boolean).join(' · ');
+}
+function showWritingTask(context, task) {
+  const wasList = !document.body.hasAttribute('data-student-writing-task');
+  document.body.toggleAttribute('data-student-writing-task', Boolean(task));
+  if (task && wasList) window.scrollTo(0, 0);
+  courseHeading(context);
+  if (!task?.title) return;
+  const title = document.getElementById('courseTitle');
+  title.textContent = task.title;
+  title.lang = task.locale;
+  document.getElementById('courseSubtitle').textContent = [courseLabel(context), context.unitTitleHy].filter(Boolean).join(' · ');
+}
+function clear() { document.body.removeAttribute('data-student-writing-task'); historyView?.dispose();historyView=null;curriculumView?.dispose();curriculumView=null;disposeGuides(); disposeGuides = () => {}; disposeWriting(); disposeWriting = () => {}; disposePlayer(); disposePlayer = () => {}; root.replaceChildren(); document.body.removeAttribute('data-student-player'); document.getElementById('playerExitLink')?.remove(); document.getElementById('courseUnitPicker')?.remove(); document.getElementById('courseTitle').textContent = uiText("learn.workspace.course-page.clear.006",undefined,learnerWorkspaceTextHy); document.getElementById('courseSubtitle').textContent = ''; collectionNavigation(new URLSearchParams(location.search).get('tab')); }
 async function load() {
   const previousVersion=version,writer=disposeWriting;
   if(writer.flush){const saved=await writer.flush();if(previousVersion!==version||writer!==disposeWriting)return;
@@ -90,8 +109,7 @@ async function load() {
     if (!valid()) return;
     if (error || !data?.dashboardVersion) throw (rateLimitMessage(error) ? error : (new Error(uiText("learn.workspace.course-page.load.012",undefined,learnerWorkspaceTextHy))));
     // The unit is the title; retain the authorized school alongside course, class and year.
-    document.getElementById('courseTitle').textContent = context.unitTitleHy;
-    document.getElementById('courseSubtitle').textContent = [courseLabel(context), context.className, context.schoolName, context.academicYearLabel].filter(Boolean).join(' · ');
+    courseHeading(context);
     const modes = { diagnostic:uiText("learn.workspace.course-page.load.013",undefined,learnerWorkspaceTextHy), practice:uiText("learn.workspace.course-page.load.014",undefined,learnerWorkspaceTextHy), mastery_check:uiText("learn.workspace.course-page.load.015",undefined,learnerWorkspaceTextHy), chapter_review:uiText("learn.workspace.course-page.load.016",undefined,learnerWorkspaceTextHy) };
     const baselineView = baselinePresentation(context, data);
     const action = (mode, spec, skillId) => {
@@ -215,7 +233,7 @@ async function load() {
       root.querySelectorAll(':scope > :not(nav):not(.student-course-hero)').forEach(node => node.remove());
       const writingRoot = document.createElement('div');
       root.append(writingRoot);
-      disposeWriting = mountWrittenWork({root:writingRoot,supabase,context:selection,actorId:auth.session.user.id,isCurrent:valid,expectedWork,initialTaskId:/^[0-9a-f-]{36}$/i.test(new URLSearchParams(location.search).get("writingTask")??"")?new URLSearchParams(location.search).get("writingTask"):null});
+      disposeWriting = mountWrittenWork({root:writingRoot,supabase,context:selection,actorId:auth.session.user.id,isCurrent:valid,expectedWork,initialTaskId:/^[0-9a-f-]{36}$/i.test(new URLSearchParams(location.search).get("writingTask")??"")?new URLSearchParams(location.search).get("writingTask"):null,onTaskView:task=>showWritingTask(context,task)});
       return;
     }
     const requestedMode = new URLSearchParams(location.search).get('action');

@@ -440,7 +440,9 @@ for(const tab of ['guides','writing'])test(`Forest ${tab} keeps accessible discl
   await page.locator('.written-rubric summary').focus();await page.keyboard.press('Enter');
   assert.equal(await page.locator('.written-rubric section').isVisible(),true);
  }
- assert.equal(await page.locator('.student-course-hero').isVisible(),true);
+ // An open writing task drops the banner: its title is the page heading.
+ assert.equal(await page.locator('.student-course-hero').isVisible(),tab==='guides');
+ if(tab==='writing')assert.equal(await page.locator('#courseTitle').innerText(),'My view');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  assert.equal(await page.evaluate(()=>window.__calls.some(c=>c.name==='start-learning-session'||(c.name==='manage-written-work'&&!['tasks','open'].includes(c.body.action)))),false);
  assert.deepEqual(errors,[]);

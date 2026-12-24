@@ -4768,30 +4768,6 @@
           "count": 1
         },
         {
-          "key": "html.privacy.a",
-          "kind": "text",
-          "attribute": null,
-          "count": 2
-        },
-        {
-          "key": "html.privacy.a.2",
-          "kind": "text",
-          "attribute": null,
-          "count": 2
-        },
-        {
-          "key": "html.privacy.a.3",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.privacy.a.4",
-          "kind": "text",
-          "attribute": null,
-          "count": 2
-        },
-        {
           "key": "html.privacy.accountHomeLink",
           "kind": "text",
           "attribute": null,
@@ -4831,24 +4807,6 @@
           "key": "html.privacy.displayNameInput.placeholder",
           "kind": "attribute",
           "attribute": "placeholder",
-          "count": 1
-        },
-        {
-          "key": "html.privacy.dt",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.privacy.dt.2",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.privacy.dt.3",
-          "kind": "text",
-          "attribute": null,
           "count": 1
         },
         {
@@ -4906,19 +4864,7 @@
           "count": 1
         },
         {
-          "key": "html.privacy.nav.aria_label",
-          "kind": "attribute",
-          "attribute": "aria-label",
-          "count": 1
-        },
-        {
           "key": "html.privacy.p",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.privacy.p.2",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -4990,18 +4936,6 @@
           "count": 1
         },
         {
-          "key": "html.privacy.span",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.privacy.span.2",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
           "key": "html.privacy.span.3",
           "kind": "text",
           "attribute": null,
@@ -5034,33 +4968,6 @@
       ],
       "exceptions": [
         {
-          "tag": "dd",
-          "id": "accountEmail",
-          "kind": "text",
-          "attribute": null,
-          "fallback": "—",
-          "reason": "runtime-data",
-          "count": 1
-        },
-        {
-          "tag": "dd",
-          "id": "accountRole",
-          "kind": "text",
-          "attribute": null,
-          "fallback": "—",
-          "reason": "runtime-data",
-          "count": 1
-        },
-        {
-          "tag": "dd",
-          "id": "accountStatus",
-          "kind": "text",
-          "attribute": null,
-          "fallback": "—",
-          "reason": "runtime-data",
-          "count": 1
-        },
-        {
           "tag": "div",
           "id": "deletionState",
           "kind": "text",
@@ -5085,6 +4992,33 @@
           "attribute": "placeholder",
           "fallback": "name@example.com",
           "reason": "technical",
+          "count": 1
+        },
+        {
+          "tag": "p",
+          "id": "accountEmail",
+          "kind": "text",
+          "attribute": null,
+          "fallback": "—",
+          "reason": "runtime-data",
+          "count": 1
+        },
+        {
+          "tag": "span",
+          "id": "accountRole",
+          "kind": "text",
+          "attribute": null,
+          "fallback": "—",
+          "reason": "runtime-data",
+          "count": 1
+        },
+        {
+          "tag": "span",
+          "id": "accountStatus",
+          "kind": "text",
+          "attribute": null,
+          "fallback": "—",
+          "reason": "runtime-data",
           "count": 1
         }
       ]
@@ -17569,7 +17503,7 @@
           "key": "learn.workspace.written-work.mountWrittenWork.open.272",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "learn.workspace.written-work.mountWrittenWork.open.273",
@@ -17668,18 +17602,6 @@
           "count": 1
         },
         {
-          "key": "learn.workspace.written-work.mountWrittenWork.render.284",
-          "parameters": [],
-          "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "learn.workspace.written-work.mountWrittenWork.render.285",
-          "parameters": [],
-          "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
-        },
-        {
           "key": "learn.workspace.written-work.mountWrittenWork.render.286",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
@@ -17687,24 +17609,6 @@
         },
         {
           "key": "learn.workspace.written-work.mountWrittenWork.render.287",
-          "parameters": [],
-          "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "learn.workspace.written-work.mountWrittenWork.render.288",
-          "parameters": [],
-          "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "learn.workspace.written-work.mountWrittenWork.render.289",
-          "parameters": [],
-          "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "learn.workspace.written-work.mountWrittenWork.render.290",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
           "count": 1
@@ -17725,7 +17629,7 @@
           "key": "learn.workspace.written-work.mountWrittenWork.render.293",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "learn.workspace.written-work.mountWrittenWork.render.294",
@@ -17741,12 +17645,6 @@
         },
         {
           "key": "learn.workspace.written-work.mountWrittenWork.render.296",
-          "parameters": [],
-          "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "learn.workspace.written-work.mountWrittenWork.render.297",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
           "count": 1
@@ -17806,16 +17704,10 @@
           "count": 1
         },
         {
-          "key": "learn.workspace.written-work.mountWrittenWork.render.307",
-          "parameters": [],
-          "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
-        },
-        {
           "key": "learn.workspace.written-work.mountWrittenWork.render.308",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "learn.workspace.written-work.mountWrittenWork.render.309",
@@ -17837,6 +17729,30 @@
         },
         {
           "key": "learn.workspace.written-work.mountWrittenWork.render.313",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.written-work.mountWrittenWork.render.675",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.written-work.mountWrittenWork.render.676",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.written-work.mountWrittenWork.render.677",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.written-work.mountWrittenWork.render.678",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
           "count": 1
@@ -17908,7 +17824,7 @@
           "value": "<div class=\"written-state-filters\" role=\"group\" aria-label=\"Աշխատանքների կարգավիճակ\">",
           "kind": "TemplateHead",
           "context": "function:list",
-          "contextSha256": "1d24f50461432bc7cd650a5122d62618e480080fb344efbc4d9e2d3238b2d3de",
+          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
           "parentSha256": "accc3de5b2167db093889e8b32a0bf2ae4f3e0378fb6f9fe3de1e156cef91560",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -17917,7 +17833,7 @@
           "value": "<label>Ցուցադրել <select data-writing-filter>",
           "kind": "TemplateHead",
           "context": "function:list",
-          "contextSha256": "1d24f50461432bc7cd650a5122d62618e480080fb344efbc4d9e2d3238b2d3de",
+          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
           "parentSha256": "de1316a5ee61095b8b920977e60748e61aba3f587ba5fe9badc3a73530737923",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -17926,7 +17842,7 @@
           "value": "<p>Այս աշխատանքն այլևս հասանելի չէ։ Նորից բացեք ձեր հասանելի դասարանի աշխատանքները։</p>",
           "kind": "StringLiteral",
           "context": "function:render",
-          "contextSha256": "202c9ad9eddf3f7cae17f122474ca71ffea9a0360dc8281d9c0114b3ca2d07a3",
+          "contextSha256": "b2debbefad840cececf11277c43ff1e5672b2a8f88a6797c207c7e055b5fdee6",
           "parentSha256": "89b22f1f91867fc3e03697cbc7dd8b1ac184ff594691d67a2342523bfe7a271f",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -17935,7 +17851,7 @@
           "value": "<p>Այս բաժնում աշխատանքներ չկան։</p>",
           "kind": "StringLiteral",
           "context": "function:list",
-          "contextSha256": "1d24f50461432bc7cd650a5122d62618e480080fb344efbc4d9e2d3238b2d3de",
+          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
           "parentSha256": "0e9e69590f6c4ad68f00938e8a9d6c2dcd920a18431c41b326b57990ff1e2690",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -17944,7 +17860,7 @@
           "value": "<p>Արխիվ․ աշխատանքները հասանելի են միայն դիտման համար։</p>",
           "kind": "StringLiteral",
           "context": "function:list",
-          "contextSha256": "1d24f50461432bc7cd650a5122d62618e480080fb344efbc4d9e2d3238b2d3de",
+          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
           "parentSha256": "a2e75277bf4672054d7f03ed61eda863aabf166349b7f09b8dbb897772b2b5a4",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -17953,7 +17869,7 @@
           "value": "<section class=\"written-feedback\"><h3>Ձեր անձնական սևագիրը · Միայն դիտման համար</h3><p>Աշակերտին չի ուղարկվել։</p><p class=\"written-text\">",
           "kind": "TemplateHead",
           "context": "function:render",
-          "contextSha256": "202c9ad9eddf3f7cae17f122474ca71ffea9a0360dc8281d9c0114b3ca2d07a3",
+          "contextSha256": "b2debbefad840cececf11277c43ff1e5672b2a8f88a6797c207c7e055b5fdee6",
           "parentSha256": "89adbad4b25c2498581f8febb114ca28a871b908140931ad851ca40d3ce33a60",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -17962,7 +17878,7 @@
           "value": ">Հաջորդը</button><button type=\"button\" class=\"ghost\" data-writing-refresh>Թարմացնել</button></div>",
           "kind": "LastTemplateToken",
           "context": "function:list",
-          "contextSha256": "1d24f50461432bc7cd650a5122d62618e480080fb344efbc4d9e2d3238b2d3de",
+          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
           "parentSha256": "c416eee3c2affe3f77865cbdee162381806b1a221a112e72936f71bd02ca49e2",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -17971,7 +17887,7 @@
           "value": ">Նախորդը</button><button type=\"button\" class=\"ghost\" data-writing-next",
           "kind": "TemplateMiddle",
           "context": "function:list",
-          "contextSha256": "1d24f50461432bc7cd650a5122d62618e480080fb344efbc4d9e2d3238b2d3de",
+          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
           "parentSha256": "66592c3dcd8122245f2577238c5939024d2c6f1523b45e0b59b5a2366155485a",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -17980,7 +17896,7 @@
           "value": "\">Բացել</button></article>",
           "kind": "LastTemplateToken",
           "context": "function:list",
-          "contextSha256": "1d24f50461432bc7cd650a5122d62618e480080fb344efbc4d9e2d3238b2d3de",
+          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
           "parentSha256": "9b79d50a13117657b1e37ac5ccf93b61a1da168de416f852057713e51acf7606",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -17989,7 +17905,7 @@
           "value": "Աշխատանքը վերադարձվել է աշակերտին։",
           "kind": "StringLiteral",
           "context": "function:render",
-          "contextSha256": "202c9ad9eddf3f7cae17f122474ca71ffea9a0360dc8281d9c0114b3ca2d07a3",
+          "contextSha256": "b2debbefad840cececf11277c43ff1e5672b2a8f88a6797c207c7e055b5fdee6",
           "parentSha256": "bf870bbccd61869beb9db42d5a68d5fe07c2104166d87bc20ac8895d436b67db",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -17998,7 +17914,7 @@
           "value": "Բոլորը",
           "kind": "StringLiteral",
           "context": "function:list",
-          "contextSha256": "1d24f50461432bc7cd650a5122d62618e480080fb344efbc4d9e2d3238b2d3de",
+          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
           "parentSha256": "b62b8a1747e12651336df12ad69f4d570ae429c39df15bca162b5bfd63c3543b",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 2
@@ -18007,7 +17923,7 @@
           "value": "Գնահատումն ու մեկնաբանությունն ուղարկված են աշակերտին։",
           "kind": "StringLiteral",
           "context": "function:render",
-          "contextSha256": "202c9ad9eddf3f7cae17f122474ca71ffea9a0360dc8281d9c0114b3ca2d07a3",
+          "contextSha256": "b2debbefad840cececf11277c43ff1e5672b2a8f88a6797c207c7e055b5fdee6",
           "parentSha256": "bf870bbccd61869beb9db42d5a68d5fe07c2104166d87bc20ac8895d436b67db",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -18016,7 +17932,7 @@
           "value": "Գրավոր աշխատանքների ստուգում",
           "kind": "StringLiteral",
           "context": "function:shell",
-          "contextSha256": "192f53dc9d8f98600c6405989d5d6e9227e3e66527f011765eecba4a869d2365",
+          "contextSha256": "da6d5048b885652b31cda941a557fdcd8dc32377d01525ae19d5133f66e6b62d",
           "parentSha256": "aa01c87a04102863a8a81192fa6b85133971d1c23c4335f20b926238f8ed1918",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -18061,7 +17977,7 @@
           "value": "Սպասում են ստուգման",
           "kind": "StringLiteral",
           "context": "function:list",
-          "contextSha256": "1d24f50461432bc7cd650a5122d62618e480080fb344efbc4d9e2d3238b2d3de",
+          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
           "parentSha256": "acdbdbe9a4b44e346a8131c330b88b1eaef4c457467f55078afb47f3ab0ea8c9",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 2
@@ -18070,7 +17986,7 @@
           "value": "Ստուգված են",
           "kind": "StringLiteral",
           "context": "function:list",
-          "contextSha256": "1d24f50461432bc7cd650a5122d62618e480080fb344efbc4d9e2d3238b2d3de",
+          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
           "parentSha256": "d12331c64553d79a7ca570221d33a85225a8fb4b20c0804a9c3b7b0faa47114e",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 2
@@ -18079,7 +17995,7 @@
           "value": "Վերադարձված են",
           "kind": "StringLiteral",
           "context": "function:list",
-          "contextSha256": "1d24f50461432bc7cd650a5122d62618e480080fb344efbc4d9e2d3238b2d3de",
+          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
           "parentSha256": "b40e771fee8564498c284b95db7b230b4f2face12041576d305f13eb4d625d5b",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 2

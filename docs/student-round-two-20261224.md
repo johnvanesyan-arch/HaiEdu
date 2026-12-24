@@ -1,6 +1,6 @@
 # Student round two: Home, phone menu, Library — 24 December 2026
 
-Status: **built and tested, not released.** John approved the three changes after seeing mock-ups. They come from the [student side audit](student-side-audit-20261224.md) and follow [round one](student-round-one-20261224.md).
+Status: **released on 24 December 2026.** John approved the three changes after seeing mock-ups. They come from the [student side audit](student-side-audit-20261224.md) and follow [round one](student-round-one-20261224.md).
 
 ## What changed
 
@@ -53,6 +53,10 @@ Testing found one defect, corrected before this record: a student with several u
 Tests that used the removed menus, news card, feedback card or old Library card were changed to the new screens. Two local journey scripts now choose units from the cards and open news items through My work.
 
 Not checked: a signed-in session on the live site, and use by a real student.
+
+## Release
+
+John merged [PR 598](https://github.com/johnvanesyan-arch/HaiEdu/pull/598) at 11:43 UTC as `0011b69b`. CI passed on that commit at 12:08 UTC, and Vercel then assigned `haiedu.am` and `www.haiedu.am` to the deployment built from it. No signed-in check was made on the live site. Production QA not run (paused by owner).
 
 ## Production QA audit
 
