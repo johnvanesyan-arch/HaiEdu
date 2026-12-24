@@ -114,7 +114,12 @@ async function fixture(t, {width = 390, surface = 'work', tab = 'course', empty 
   await page.goto(origin + (['module', 'player', 'writer'].includes(surface) ? '/fixture.html' : surface === 'course' ? '/course.html?' + params : '/index.html?' + params));
   if (surface === 'player') await page.waitForFunction(() => window.__playerMounted);
   else if (surface === 'writer') await page.locator('[data-writing-form], [data-writing-message].written-error').waitFor();
-  else await page.locator('[data-curriculum-work]').waitFor({state: surface === 'course' ? 'attached' : 'visible'});
+  else {
+    await page.locator('[data-curriculum-work]').waitFor({state: 'attached'});
+    // My work folds earlier work once the student has a course.
+    const past = page.getByTestId('work-past');
+    if (surface !== 'course' && await past.count()) await past.locator(':scope > summary').click();
+  }
   return {page, errors, archive: page.locator('[data-curriculum-work]'),
     calls: () => page.evaluate(() => window.__cwFixture.calls)};
 }
@@ -308,6 +313,7 @@ test('a late unfinished-work list cannot disclose the previous account after a r
   await f.page.evaluate(reply => {window.__cwFixture.set('list', reply); window.__homeFixture.switchAccount();}, listReply([]));
   await expect(f.page.locator('.amp-subject-card')).toHaveCount(1);
   await f.page.evaluate(() => window.__cwFixture.release('list'));
+  await f.page.getByTestId('work-past').locator(':scope > summary').click();
   await f.page.locator('[data-curriculum-work] > summary').click();
   await expect.poll(async () => (await f.calls()).filter(call => call.action === 'list').length).toBe(2);
   assert.doesNotMatch(await f.page.locator('#multiSubjectHome').innerText(), /Նախորդ հաշվի անձնական սևագիր/);

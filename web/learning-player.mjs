@@ -17,7 +17,7 @@ import {resumeExactSession,curriculumContinueUnavailable} from './curriculum-wor
 const draftable=type=>['typed_fields','exact_number','matching','ordering'].includes(type);
 const collectResponse=(root,item)=>item.type==='exact_number'?collectExactNumberResponse(root,item.responseDefinition,{draft:true}):item.type==='typed_fields'?collectTypedResponse(root,item.responseDefinition):collectArrangementResponse(root,item.type,item.responseDefinition);
 // Server-owned counts, option presentation, scoring, help and original bound policy.
-export function mountLearningPlayer({root,supabase,context,skills=[],mode,targetSkillId,expectedSessionId,isCurrent,onComplete}) {
+export function mountLearningPlayer({root,supabase,context,skills=[],mode,targetSkillId,expectedSessionId,isCurrent,onComplete,nextStep}) {
   let live=true, busy=false, session, current, started, serial=0, policy, saveTimer,disposeStimulus;
   const valid = () => live && isCurrent();
   const guardUnsaved = event => {
@@ -44,14 +44,20 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
     const request=++serial;
     const data=refreshed??await invoke('get-session-item',{sessionId:session.id});
     if(!valid() || request!==serial)return;
-    if(data.complete){ current=null;root.innerHTML=`<h2>${uiText('learning.player.serve.text.1', undefined, learningTextHy)}</h2>${assessmentResultMarkup(data.assessmentResult,{hideUnassessed:true}) || `<p>${data.summary.correct}/${data.summary.answered} · ${data.summary.percent}%</p>`}<button type="button">${uiText('learning.player.serve.text.2', undefined, learningTextHy)}</button>`;root.querySelector('button').onclick=onComplete;focusHandoff?.move(root.querySelector('h2'));return; }
+    if(data.complete){ current=null;finish(data,focusHandoff);return; }
     current=data;started=performance.now();
     data.hintLevel=Number(data.remediation?.hintLevelUsed??0);
     const type=data.item.type;
     if(!['single_choice','true_false','typed_fields','exact_number','matching','ordering'].includes(type))throw new Error(uiText('learning.player.serve.literal.1', undefined, learningTextHy));
     const options=type==='true_false'?[{option_key:'true',content_hy:uiText('learning.player.serve.content_hy.literal.1', undefined, learningTextHy)},{option_key:'false',content_hy:uiText('learning.player.serve.content_hy.literal.2', undefined, learningTextHy)}]:data.item.options;
     const controls=type==='exact_number'?exactNumberMarkup(data.item.responseDefinition,data.responseDraft):type==='typed_fields'?typedFieldsMarkup(data.item.responseDefinition,data.responseDraft):['matching','ordering'].includes(type)?arrangementMarkup(type,data.item.responseDefinition,data.responseDraft):options.map(o=>`<label class="option"><input type="radio" name="answer" value="${esc(o.option_key)}" required> ${esc(o.content_hy)}</label>`).join('');
-    root.innerHTML=`<section class="card student-task-card"><details class="student-rule-details"${Number(data.session.position)>1?'':' open'}><summary>${uiText('learning.player.serve.text.5', undefined, learningTextHy)}</summary><p>${uiText('learning.player.serve.text.6', {value1: String(policy.plannedQuestionCount), value2: String(policy.minimumPercent == null ? "" : uiText('learning.player.serve.template.1', {value1: String(policy.minimumPercent)}, learningTextHy)), value3: String(policy.hintsAllowed ? uiText('learning.player.serve.literal.2', undefined, learningTextHy) : uiText('learning.player.serve.literal.3', undefined, learningTextHy))}, learningTextHy)}</p>${assessmentRules(policy,skills)}</details>${data.skill?.nameHy?`<p class="learning-skill">${esc(data.skill.nameHy)}</p>`:''}<h2 tabindex="-1">${uiText('learning.player.serve.text.7', {value1: String(data.session.position), value2: String(data.session.total)}, learningTextHy)}</h2>${Number(data.session.total)>0&&Number(data.session.position)>0?`<span class="learning-progress" aria-hidden="true"><span style="width:${Math.min(100,Math.round(Number(data.session.position)/Number(data.session.total)*100))}%"></span></span>`:''}<p>${esc(data.item.promptHy)}</p>${data.item.taskSet?`<p data-task-set>${uiText('learning.player.serve.text.3', {value1: String(esc(data.item.taskSet.title)), value2: String(esc(data.item.taskSet.position)), value3: String(esc(data.item.taskSet.total))}, learningTextHy)}</p>`:''}<div id="governedStimulus"></div><form><fieldset><legend class="sr-only">${uiText('learning.player.serve.text.8', undefined, learningTextHy)}</legend>${controls}</fieldset><p data-draft-status role="status"></p><button type="submit">${uiText('learning.player.serve.text.9', undefined, learningTextHy)}</button></form><div data-feedback role="status"></div>${data.remediation.available?`<section id="governedHelp" data-help-content tabindex="-1" aria-labelledby="governedHelpTitle" hidden></section><button type="button" data-help aria-controls="governedHelp"${data.hintLevel>=3?' disabled':''}>${uiText('learning.player.serve.text.4', undefined, learningTextHy)}</button>`:''}<div data-next></div></section>`;
+    // One line states the rules; the detail unfolds under it. The question comes first,
+    // except that a mastery check opens on its rules because its result counts.
+    const rulesFirst=(data.session.mode??mode)==='mastery_check'&&!(Number(data.session.position)>1);
+    const rulesLine=uiText('learning.player.serve.text.6', {value1: String(policy.plannedQuestionCount), value2: String(policy.minimumPercent == null ? "" : uiText('learning.player.serve.template.1', {value1: String(policy.minimumPercent)}, learningTextHy)), value3: String(policy.hintsAllowed ? uiText('learning.player.serve.literal.2', undefined, learningTextHy) : uiText('learning.player.serve.literal.3', undefined, learningTextHy))}, learningTextHy);
+    const rulesDetail=assessmentRules(policy,skills);
+    const rules=rulesDetail?`<details class="student-rule-details student-player-rules" data-testid="session-rules"${rulesFirst?' open':''}><summary>${rulesLine}</summary>${rulesDetail}</details>`:`<p class="student-player-rules" data-testid="session-rules">${rulesLine}</p>`;
+    root.innerHTML=`<section class="card student-task-card">${rulesFirst?rules:''}<h2 tabindex="-1">${uiText('learning.player.serve.text.7', {value1: String(data.session.position), value2: String(data.session.total)}, learningTextHy)}</h2>${Number(data.session.total)>0&&Number(data.session.position)>0?`<span class="learning-progress" aria-hidden="true"><span style="width:${Math.min(100,Math.round(Number(data.session.position)/Number(data.session.total)*100))}%"></span></span>`:''}${data.skill?.nameHy?`<p class="learning-skill">${esc(data.skill.nameHy)}</p>`:''}<p>${esc(data.item.promptHy)}</p>${data.item.taskSet?`<p data-task-set>${uiText('learning.player.serve.text.3', {value1: String(esc(data.item.taskSet.title)), value2: String(esc(data.item.taskSet.position)), value3: String(esc(data.item.taskSet.total))}, learningTextHy)}</p>`:''}<div id="governedStimulus"></div><form><fieldset><legend class="sr-only">${uiText('learning.player.serve.text.8', undefined, learningTextHy)}</legend>${controls}</fieldset><p data-draft-status role="status"></p><button type="submit">${uiText('learning.player.serve.text.9', undefined, learningTextHy)}</button></form><div class="student-answer-panel" data-answer-panel><div data-feedback role="status"></div>${data.remediation.available?`<section id="governedHelp" data-help-content tabindex="-1" aria-labelledby="governedHelpTitle" hidden></section><button type="button" data-help aria-controls="governedHelp"${data.hintLevel>=3?' disabled':''}>${uiText('learning.player.serve.text.4', undefined, learningTextHy)}</button>`:''}</div><div data-next></div>${rulesFirst?'':rules}</section>`;
     data.audioReady=data.item.stimulus?.kind!=='audio';
     disposeStimulus=renderLearningStimulus(root.querySelector('#governedStimulus'),data.item.stimulus,{
       invoke,context:{sessionId:session.id,sessionItemId:data.sessionItemId},isCurrent:()=>valid()&&current===data,
@@ -64,6 +70,24 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
     if(draftable(type))root.querySelector('form').addEventListener('input',()=>{if(type==='exact_number')clearExactNumberError(root);clearTimeout(saveTimer);root.querySelector('[data-draft-status]').textContent=uiText('learning.player.serve.literal.4', undefined, learningTextHy);saveTimer=setTimeout(()=>{saveDraft(data).catch(error=>{if(valid()&&current===data&&type==='exact_number'&&error.message?.startsWith('exact_number_response_'))showExactNumberError(root,error,{focus:false});else fail(error);});},600);});
     root.querySelector('[data-help]')?.addEventListener('click',()=>void help());
     focusHandoff?.move(root.querySelector('h2'));
+  }
+  // The result, then the one next step the server's fresh progress reply allows. If that
+  // reply does not arrive, the way back to the course page still works.
+  function finish(data,focusHandoff) {
+    const result=assessmentResultMarkup(data.assessmentResult,{hideUnassessed:true});
+    const {correct,answered,percent}=data.summary??{};
+    const share=Number.isFinite(Number(percent))?Math.min(100,Math.max(0,Number(percent))):null;
+    root.innerHTML=`<section class="card student-task-card student-session-result" data-testid="session-result"><h2 tabindex="-1">${uiText('learning.player.serve.text.1', undefined, learningTextHy)}</h2>${result || `<p class="student-session-score">${esc(correct)} / ${esc(answered)}</p>${share===null?'':`<span class="learning-progress" aria-hidden="true"><span style="width:${share}%"></span></span><p>${uiText('learning.player.finish.text.1', {value1: String(esc(percent))}, learningTextHy)}</p>`}`}<div data-testid="session-next-step" aria-live="polite"></div><button type="button" data-testid="session-finish">${uiText('learning.player.serve.text.2', undefined, learningTextHy)}</button></section>`;
+    const back=root.querySelector('[data-testid=session-finish]'),slot=root.querySelector('[data-testid=session-next-step]');
+    back.onclick=onComplete;
+    focusHandoff?.move(root.querySelector('h2'));
+    if(!nextStep)return;
+    const request=serial;
+    Promise.resolve().then(nextStep).then(next=>{
+      if(!next||!valid()||request!==serial||!slot.isConnected)return;
+      slot.innerHTML=`<p class="student-context">${uiText('learning.player.finish.text.2', undefined, learningTextHy)}</p><h3>${esc(next.title)}</h3>${next.description?`<p>${esc(next.description)}</p>`:''}${next.href?`<a class="button-link" data-testid="session-next-action" href="${esc(next.href)}">${esc(next.action)}</a>`:''}`;
+      if(next.href)back.classList.add('ghost');
+    }).catch(()=>{});
   }
   async function saveDraft(item) {
     clearTimeout(saveTimer);
@@ -110,6 +134,8 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
       }
       clearAnswerRecovery(form);item.answerRequest=null;
       item.answerAccepted=true;
+      // The used button leaves, so «next» is the only main action.
+      root.querySelector('button[type="submit"]').hidden=true;
       const helpButton=root.querySelector('[data-help]');
       if(helpButton){
         const afterMistake=data.grading?.correct===false&&data.session?.status==='active'&&!item.helpMissing;
@@ -123,6 +149,7 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
       // Outcome colour only; the wording and grading data are unchanged.
       const components=typed&&item.item.type!=='exact_number';
       feedback.dataset.outcome=data.revealCorrect===false?'accepted':components?(data.grading.correctComponents>=data.grading.requiredComponents?'correct':data.grading.correctComponents>0?'partial':'incorrect'):data.grading?.correct?'correct':'incorrect';
+      root.querySelector('[data-answer-panel]').dataset.outcome=feedback.dataset.outcome;
       feedback.textContent=data.revealCorrect===false?uiText('learning.player.answer.literal.2', undefined, learningTextHy):components?uiText('learning.player.answer.template.1', {value1: String(item.item.type==='matching'?uiText('learning.player.answer.literal.3', undefined, learningTextHy):item.item.type==='ordering'?uiText('learning.player.answer.literal.4', undefined, learningTextHy):uiText('learning.player.answer.literal.5', undefined, learningTextHy)), value2: String(data.grading.correctComponents), value3: String(data.grading.requiredComponents), value4: String(Number(data.grading.score.toFixed(2)))}, learningTextHy):data.grading?.correct?uiText('learning.player.answer.literal.6', undefined, learningTextHy):uiText('learning.player.answer.literal.7', undefined, learningTextHy);
       const next=document.createElement('button');next.type='button';next.textContent=uiText('learning.player.answer.literal.8', undefined, learningTextHy);next.onclick=()=>{
         if(busy)return;

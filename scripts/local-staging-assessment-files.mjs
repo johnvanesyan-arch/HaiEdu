@@ -136,9 +136,9 @@ export async function runAssessmentFilesJourney({page,fixture,target,check,diagn
           assert.equal(conflict.status,409,'changed answer retry refused');
           await page.locator('#learningPlayer button').filter({hasText:'Հաջորդը'}).click();
         }
-        await expect(page.locator('#learningPlayer button').filter({hasText:'Թարմացնել արդյունքները'})).toBeVisible();
+        await expect(page.getByTestId('session-finish')).toBeVisible();
         if(account.school==='A')await screenshot('A-'+mode+'-completed');
-        await page.locator('#learningPlayer button').filter({hasText:'Թարմացնել արդյունքները'}).click();
+        await page.getByTestId('session-finish').click();
         await expect(page.getByTestId('unit-steps')).toBeVisible();
         check(account.school+' student: native '+mode+' completion, reload/resume and idempotent answers');
       }

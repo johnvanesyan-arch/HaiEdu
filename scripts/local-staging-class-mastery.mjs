@@ -93,7 +93,7 @@ export function createClassMasteryHooks(config) {
       assert.equal(completed.complete,true);assert.equal(completed.session.status,'completed');assert.equal(completed.summary.answered,2);assert.equal(completed.summary.correct,correct);assert.equal(completed.summary.percent,correct*50);
       if(mode==='mastery_check'){assert.equal(finalAnswer.finalResult.passed,correct===2);assert.equal(finalAnswer.finalResult.score.percent,correct*50);await expect(page.locator('#learningPlayer')).toContainText(correct*50+'%');}
       records.push({sessionId,mode,correct,answer:firstAnswer,items});
-      await page.locator('#learningPlayer').getByRole('button',{name:'Թարմացնել արդյունքները',exact:true}).click();
+      await page.getByTestId('session-finish').click();
       await expect(page.locator('#courseContent').getByRole('article').first()).toBeVisible();
       return records.at(-1);
     }

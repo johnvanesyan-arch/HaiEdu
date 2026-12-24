@@ -7,7 +7,8 @@ import {rateLimitMessage} from './rate-budget-feedback.mjs';
 // Opening an item reuses each source's own flow (the teacher-task workspace,
 // the writing open→navigate request, the material download/link dialog).
 // Presentation only: no scoring, submission or authorization logic here.
-import {escapeHtml as esc} from './learning-navigation.mjs';
+import {escapeHtml as esc,studentHomeHref} from './learning-navigation.mjs';
+import {studentIcon} from './student-visuals.mjs';
 import {workBucket,workFilters,initialWorkFilter,writeWorkCount,rememberWorkFilter,workStateAttribute} from './student-work-hub.mjs';
 import {mountStudentTeacherTasks} from './student-teacher-tasks.mjs';
 import {createStudentWritingOpener} from './writing-assignments.mjs';
@@ -39,23 +40,32 @@ export function describeWorkItem({source,row},history=false){
 // The per-source open attributes stay on list buttons so production acceptance
 // selectors work in both the list and the fallback sections.
 const compat=({source,row})=>source==='task'?'data-task-open=""':source==='writing'?`data-wa-open="${esc(row.id)}"`:`data-assignment-open="${esc(row.id)}"`;
-function card(item,index,history){
+// A card names what tells it apart: source, course and class. School and year appear only
+// when the list covers more than one of them.
+function cardContext({source,row},{school,year}){
+ return [sourceLabels[source].trim(),row.subjectNameHy??row.subjectName,row.className,school&&row.schoolName,year&&row.academicYearLabel].filter(Boolean).join(' · ');
+}
+const distinct=items=>{const many=key=>new Set(items.map(i=>i.row[key]).filter(Boolean)).size>1;return {school:many('schoolName'),year:many('academicYearLabel')};};
+function card(item,index,history,shown){
  const v=describeWorkItem(item,history);
  return `<article class="student-work-item"${v.bucket?workStateAttribute(v.source,item.row.state??item.row.workState):''} data-work-source="${v.source}" data-work-course="${esc(v.course.key)}">
-<p class="student-work-context">${esc(sourceLabels[v.source])}${v.scope?` · ${esc(v.scope)}`:''}</p>
 <h3${v.locale?` lang="${esc(v.locale)}"`:''}>${esc(v.title??'')}</h3>
+<p class="student-work-context">${esc(cardContext(item,shown))}</p>
 <p class="student-work-meta"><span class="student-work-chip"${v.bucket?` data-work-chip="${v.bucket}"`:''}>${esc(v.state)}</span>${v.teacher?` <span>${esc(v.teacher)}</span>`:''}</p>
 ${v.instructions?`<p class="student-work-instructions">${esc(v.instructions)}</p>`:''}${v.note?`<p class="subtle">${esc(v.note)}</p>`:''}
-${v.materialExplanation?`<p class="subtle" data-work-material-explanation>${esc(v.materialExplanation)}</p>`:''}
+${v.materialExplanation?`<p class="subtle" data-work-material-explanation>${uiText("learn.workspace.student-work-list.card.001",undefined,learnerWorkspaceTextHy)}</p>`:''}
 ${v.action?`<button type="button" class="${v.bucket==='todo'?'':'secondary'}" data-work-open="${history?'h':'c'}${index}" ${compat(item)}>${esc(v.action)}</button>`:''}</article>`;
 }
 
-export function mountStudentWorkList({root,client,actorId,onFallback,onClean=()=>{}}){
+export function mountStudentWorkList({root,client,actorId,onFallback,onClean=()=>{},onFocus=()=>{},historyRoot=null}){
  let alive=true,generation=0,filter=initialWorkFilter(),course='',current=null,historyData=null,taskView=null,busy=false,openers=null,targetHandled=false;
  const $=s=>root.querySelector(s);
- root.innerHTML=`<section class="student-work-toolbar" aria-label="${uiText("learn.workspace.student-work-list.mountStudentWorkList.375",undefined,learnerWorkspaceTextHy)}"><div class="student-work-filter" role="group" aria-label="${uiText("learn.workspace.student-work-list.mountStudentWorkList.376",undefined,learnerWorkspaceTextHy)}">${workFilters.map(([key,label],i)=>`<button type="button" data-work-filter="${key}" aria-pressed="${key===filter}"><span>${label}</span><span class="student-work-count" data-work-count="${key}"></span></button>`).join('')}</div><label class="student-work-course" hidden><span>${uiText("learn.workspace.student-work-list.mountStudentWorkList.377",undefined,learnerWorkspaceTextHy)}</span><select data-work-course-filter><option value="">${uiText("learn.workspace.student-work-list.mountStudentWorkList.378",undefined,learnerWorkspaceTextHy)}</option></select></label><button type="button" class="ghost student-work-refresh" data-work-refresh>${uiText("learn.workspace.student-work-list.mountStudentWorkList.379",undefined,learnerWorkspaceTextHy)}</button></section>
-<section class="student-work-list" aria-labelledby="studentWorkListTitle"><h2 id="studentWorkListTitle">${uiText("learn.workspace.student-work-list.mountStudentWorkList.380",undefined,learnerWorkspaceTextHy)}</h2><p data-work-message role="status" aria-live="polite"></p><div data-work-items data-task-body></div><details data-work-history><summary>${uiText("learn.workspace.student-work-list.mountStudentWorkList.381",undefined,learnerWorkspaceTextHy)}</summary><div data-work-history-items></div></details></section>
+ root.innerHTML=`<section class="student-work-toolbar" aria-label="${uiText("learn.workspace.student-work-list.mountStudentWorkList.375",undefined,learnerWorkspaceTextHy)}"><div class="student-work-filter" role="group" aria-label="${uiText("learn.workspace.student-work-list.mountStudentWorkList.376",undefined,learnerWorkspaceTextHy)}">${workFilters.map(([key,label],i)=>`<button type="button" data-work-filter="${key}" aria-pressed="${key===filter}"><span>${label}</span><span class="student-work-count" data-work-count="${key}"></span></button>`).join('')}</div><label class="student-work-course" hidden><span>${uiText("learn.workspace.student-work-list.mountStudentWorkList.377",undefined,learnerWorkspaceTextHy)}</span><select data-work-course-filter><option value="">${uiText("learn.workspace.student-work-list.mountStudentWorkList.378",undefined,learnerWorkspaceTextHy)}</option></select></label><button type="button" class="ghost student-work-refresh" data-work-refresh aria-label="${uiText("learn.workspace.student-work-list.mountStudentWorkList.379",undefined,learnerWorkspaceTextHy)}" title="${uiText("learn.workspace.student-work-list.mountStudentWorkList.379",undefined,learnerWorkspaceTextHy)}">${studentIcon('refresh')}</button></section>
+<section class="student-work-list" aria-labelledby="studentWorkListTitle"><h2 id="studentWorkListTitle" class="student-visually-hidden">${uiText("learn.workspace.student-work-list.mountStudentWorkList.380",undefined,learnerWorkspaceTextHy)}</h2><p data-work-message role="status" aria-live="polite"></p><div data-work-items data-task-body></div><details data-work-history><summary>${uiText("learn.workspace.student-work-list.mountStudentWorkList.381",undefined,learnerWorkspaceTextHy)}</summary><div data-work-history-items></div></details></section>
 <div class="student-work-focus" data-work-focus hidden></div>`;
+ // Cancelled work belongs with the student's earlier work when the page has that section.
+ const history=$('[data-work-history]');historyRoot?.append(history);
+ const nothingMarkup=()=>`<section class="card student-work-empty" data-testid="work-nothing-to-do"><h3>${uiText("learn.workspace.student-work-list.nothing.001",undefined,learnerWorkspaceTextHy)}</h3><p>${uiText("learn.workspace.student-work-list.nothing.002",undefined,learnerWorkspaceTextHy)}</p><a class="button-link" href="${esc(studentHomeHref('home'))}">${uiText("learn.workspace.student-work-list.nothing.003",undefined,learnerWorkspaceTextHy)}</a></section>`;
  const message=(text,bad=false)=>{const m=$('[data-work-message]');if(m){m.textContent=text;m.classList.toggle('bad',bad);}};
  function opener(kind){
   openers??={};
@@ -85,8 +95,10 @@ export function mountStudentWorkList({root,client,actorId,onFallback,onClean=()=
   select.closest('label').hidden=courses.size<2;
   const shown=current.items.map((item,index)=>({item,index})).filter(({item})=>{const v=describeWorkItem(item);return (!course||v.course.key===course)&&v.bucket===filter;});
   const missing=Object.entries(current.sources).filter(([,s])=>s.status!=='ok').map(([k])=>sourceLabels[k]);
-  $('[data-work-items]').innerHTML=(missing.length?`<p class="student-work-unavailable" role="alert">${uiText("learn.workspace.student-work-list.mountStudentWorkList.draw.383",undefined,learnerWorkspaceTextHy)}${esc(missing.join(', '))}${uiText("learn.workspace.student-work-list.mountStudentWorkList.draw.384",undefined,learnerWorkspaceTextHy)}</p>`:'')+
-   (shown.map(({item,index})=>card(item,index,false)).join('')||`<p class="student-work-none">${current.items.length?uiText("learn.workspace.student-work-list.mountStudentWorkList.draw.385",undefined,learnerWorkspaceTextHy):uiText("learn.workspace.student-work-list.mountStudentWorkList.draw.386",undefined,learnerWorkspaceTextHy)}</p>`);
+  // Said only when every source answered in full, so a failed or partly loaded list never reads as «nothing to do».
+  const nothingToDo=filter==='todo'&&!course&&!missing.length&&Object.values(current.sources).every(s=>s.complete!==false);
+  $('[data-work-items]').innerHTML=(missing.length?`<p class="student-work-unavailable" role="alert">${uiText("learn.workspace.student-work-list.mountStudentWorkList.draw.383",undefined,learnerWorkspaceTextHy)}${esc(missing.join(', '))}${uiText("learn.workspace.student-work-list.mountStudentWorkList.draw.384",undefined,learnerWorkspaceTextHy)} <button type="button" class="secondary" data-work-retry>${uiText("learn.workspace.student-work-list.mountStudentWorkList.379",undefined,learnerWorkspaceTextHy)}</button></p>`:'')+
+   (shown.map(({item,index})=>card(item,index,false,distinct(current.items))).join('')||(nothingToDo?nothingMarkup():`<p class="student-work-none">${current.items.length?uiText("learn.workspace.student-work-list.mountStudentWorkList.draw.385",undefined,learnerWorkspaceTextHy):uiText("learn.workspace.student-work-list.mountStudentWorkList.draw.386",undefined,learnerWorkspaceTextHy)}</p>`));
   counts();
  }
  async function load(){
@@ -102,7 +114,7 @@ export function mountStudentWorkList({root,client,actorId,onFallback,onClean=()=
      const button=root.querySelector(`[data-work-open="c${index}"]`);button?.focus();button?.scrollIntoView({block:'nearest'});targetHandled=true;
     }else if(Object.values(current.sources).every(s=>s.status==='ok'&&s.complete!==false)){message(uiText("learn.workspace.student-work-list.mountStudentWorkList.load.388",undefined,learnerWorkspaceTextHy));targetHandled=true;}
    }
-   if($('[data-work-history]').open)void loadHistory();
+   if(history.open)void loadHistory();
   }catch(e){
    if(!alive||ticket!==generation)return;
    if(e.message==='student_work_forbidden'||e.status===401||e.status===403){message((rateLimitMessage(e) ?? (uiText("learn.workspace.student-work-list.mountStudentWorkList.load.389",undefined,learnerWorkspaceTextHy))),true);return;}
@@ -113,36 +125,37 @@ export function mountStudentWorkList({root,client,actorId,onFallback,onClean=()=
   }finally{if(alive&&ticket===generation){busy=false;root.removeAttribute('aria-busy');}}
  }
  async function loadHistory(){
-  const ticket=generation,target=$('[data-work-history-items]');target.innerHTML=`<p>${uiText("learn.workspace.student-work-list.mountStudentWorkList.loadHistory.391",undefined,learnerWorkspaceTextHy)}</p>`;
-  try{const data=await request('history');if(!alive||ticket!==generation)return;historyData=data;target.innerHTML=data.items.map((item,index)=>card(item,index,true)).join('')||`<p>${uiText("learn.workspace.student-work-list.mountStudentWorkList.loadHistory.392",undefined,learnerWorkspaceTextHy)}</p>`;}
+  const ticket=generation,target=history.querySelector('[data-work-history-items]');target.innerHTML=`<p>${uiText("learn.workspace.student-work-list.mountStudentWorkList.loadHistory.391",undefined,learnerWorkspaceTextHy)}</p>`;
+  try{const data=await request('history');if(!alive||ticket!==generation)return;historyData=data;target.innerHTML=data.items.map((item,index)=>card(item,index,true,distinct(data.items))).join('')||`<p>${uiText("learn.workspace.student-work-list.mountStudentWorkList.loadHistory.392",undefined,learnerWorkspaceTextHy)}</p>`;}
   catch{if(alive&&ticket===generation)target.innerHTML=`<p class="bad">${uiText("learn.workspace.student-work-list.mountStudentWorkList.loadHistory.393",undefined,learnerWorkspaceTextHy)}</p>`;}
  }
  function focus(){
   // The teacher-task workspace keeps its own unsaved-work, recovery and submission rules.
-  $('.student-work-toolbar').hidden=true;$('.student-work-list').hidden=true;const target=$('[data-work-focus]');target.hidden=false;
-  taskView=mountStudentTeacherTasks({root:target,client,actorId,onClean,onExit:({state,cancelled=false}={})=>{filter=(!cancelled&&state?workBucket('task',state):null)??filter;if(cancelled)$('[data-work-history]').open=true;rememberWorkFilter(filter);taskView?.dispose();taskView=null;target.hidden=true;target.replaceChildren();$('.student-work-toolbar').hidden=false;$('.student-work-list').hidden=false;void load();}});
+  $('.student-work-toolbar').hidden=true;$('.student-work-list').hidden=true;onFocus(true);const target=$('[data-work-focus]');target.hidden=false;
+  taskView=mountStudentTeacherTasks({root:target,client,actorId,onClean,onExit:({state,cancelled=false}={})=>{filter=(!cancelled&&state?workBucket('task',state):null)??filter;if(cancelled){history.open=true;const fold=historyRoot?.closest('details');if(fold)fold.open=true;}rememberWorkFilter(filter);taskView?.dispose();taskView=null;target.hidden=true;target.replaceChildren();$('.student-work-toolbar').hidden=false;$('.student-work-list').hidden=false;onFocus(false);void load();}});
  }
  async function open(key){
   const item=(key[0]==='h'?historyData:current)?.items?.[Number(key.slice(1))];if(!item||busy)return;
-  if(item.source==='task'){const u=new URL(location.href);u.searchParams.set('teacherTask',item.row.id);u.searchParams.set('taskEnrollment',item.row.context.enrollmentId);u.searchParams.set('taskRelease',item.row.context.curriculumReleaseId);u.searchParams.set('taskUnit',item.row.context.unitId);window.history.replaceState({},'',u);focus();return;}
+  if(item.source==='task'){const u=new URL(location.href);u.searchParams.set('teacherTask',item.row.id);u.searchParams.set('taskEnrollment',item.row.context.enrollmentId);u.searchParams.set('taskRelease',item.row.context.curriculumReleaseId);u.searchParams.set('taskUnit',item.row.context.unitId);globalThis.history.replaceState({},'',u);focus();return;}
   const kind=item.source==='writing'?'writing':'material',o=opener(kind);busy=true;
-  const button=root.querySelector(`[data-work-open="${key}"]`);if(button)button.disabled=true;
+  const button=(key[0]==='h'?history:root).querySelector(`[data-work-open="${key}"]`);if(button)button.disabled=true;
   try{await o.ready;await o.open(item.row,text=>message(text));}
   catch(e){if(alive&&!/stale/.test(e.message))message((rateLimitMessage(e) ?? (o.message(e))),true);}
   finally{busy=false;if(button?.isConnected)button.disabled=false;}
  }
  const click=e=>{
   const f=e.target.closest('[data-work-filter]');if(f){filter=f.dataset.workFilter;rememberWorkFilter(filter);draw();return;}
-  if(e.target.closest('[data-work-refresh]')){if(!busy)void load();return;}
+  if(e.target.closest('[data-work-refresh],[data-work-retry]')){if(!busy)void load();return;}
   const o=e.target.closest('[data-work-open]');if(o)void open(o.dataset.workOpen);
  };
  const change=e=>{if(e.target.matches('[data-work-course-filter]')){course=e.target.value;draw();}};
  const toggle=e=>{if(e.target.matches('[data-work-history]')&&e.target.open)void loadHistory();};
- root.addEventListener('click',click);root.addEventListener('change',change);root.addEventListener('toggle',toggle,true);
+ const scopes=historyRoot&&!root.contains(historyRoot)?[root,historyRoot]:[root];
+ for(const scope of scopes){scope.addEventListener('click',click);scope.addEventListener('toggle',toggle,true);}root.addEventListener('change',change);
  if(new URLSearchParams(location.search).get('teacherTask'))focus();
  void load();
  function dispose(){
-  if(!alive)return;alive=false;generation++;root.removeEventListener('click',click);root.removeEventListener('change',change);root.removeEventListener('toggle',toggle,true);
+  if(!alive)return;alive=false;generation++;for(const scope of scopes){scope.removeEventListener('click',click);scope.removeEventListener('toggle',toggle,true);}root.removeEventListener('change',change);history.remove();
   taskView?.dispose();taskView=null;for(const o of Object.values(openers??{}))o.dispose();openers=null;root.removeAttribute('aria-busy');root.replaceChildren();
  }
  return {hasUnsaved:()=>Boolean(taskView?.hasUnsaved()),refresh:()=>{if(!taskView&&!busy)void load();},dispose};

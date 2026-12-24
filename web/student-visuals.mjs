@@ -9,6 +9,7 @@ const paths = {
   review: '<path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/>',
   account: '<circle cx="12" cy="8" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/>',
   logout: '<path d="M9 3H4v18h5M9 12h12m-5-5 5 5-5 5"/>',
+  refresh: '<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>',
   arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
   check: '<path d="m5 12 5 5 9-10"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',

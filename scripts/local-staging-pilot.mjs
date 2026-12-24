@@ -174,7 +174,7 @@ export async function runPilotJourney({page,fixture,target,check,diagnostics}) {
           await page.getByRole('radio',{name:new RegExp('Correct '+s.label)}).check();await page.locator('#learningPlayer button[type=submit]').click();
           await page.getByRole('button',{name:'Հաջորդը',exact:true}).click();
         }
-        await expect(page.getByRole('button',{name:'Թարմացնել արդյունքները',exact:true})).toBeVisible();
+        await expect(page.getByTestId('session-finish')).toBeVisible();
         check(s.label+' student: native '+mode+' audio completion'+(mode==='diagnostic'?', interrupted playback resumes, shared two-play limit and reload retention':', replayable recording gates answers'));
       }
       const other=foreign(s);

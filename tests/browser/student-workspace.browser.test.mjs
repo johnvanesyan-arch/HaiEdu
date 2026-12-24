@@ -73,13 +73,13 @@ for(const width of [390,768,1280])test(`focused Mastery player retains full word
  assert.deepEqual(metrics.words,[]);assert.equal(metrics.overflow,false);assert.deepEqual(errors,[]);
 });
 
-async function fixture(t, { width=1280, height=900, isMobile=false, view=null, active=true, player=false, contextIndex=0, denied=false, route='course.html', tab='assessment', locked=false, manySkills=false, reportingHistory=null, configuredRules=false, availableContexts=contexts, submitResult=null, position=1, startResult=null, startDelay=0, playerMode=null }={}) {
+async function fixture(t, { width=1280, height=900, isMobile=false, view=null, active=true, player=false, contextIndex=0, denied=false, route='course.html', tab='assessment', locked=false, manySkills=false, reportingHistory=null, configuredRules=false, availableContexts=contexts, submitResult=null, position=1, startResult=null, startDelay=0, playerMode=null, remediation=false, finish=null }={}) {
   const context=await browser.newContext({ viewport:{ width, height }, isMobile, hasTouch:isMobile });
   t.after(() => context.close());
   const page=await context.newPage(), errors=[];
   page.setDefaultTimeout(8000);
   page.on('pageerror', error => errors.push(error.message));
-  await page.addInitScript(({ contexts, active, denied, studentId, selected, locked, manySkills, reportingHistory, configuredRules, submitResult, position, startResult, startDelay }) => {
+  await page.addInitScript(({ contexts, active, denied, studentId, selected, locked, manySkills, reportingHistory, configuredRules, submitResult, position, startResult, startDelay, remediation, finish }) => {
     window.__calls=[]; window.__listeners=[]; window.__authorizedContexts=contexts;
     const dashboard=()=>({ dashboardVersion:'v1', practiceAccess:{ unlocked:!locked }, baseline:locked?null:{ correct:16, answered:20, percent:80 },
       latestDiagnostic:locked?null:{correct:16,answered:20,percent:80,completedAt:'2026-10-01T19:47:56.15+00:00'},
@@ -93,7 +93,7 @@ async function fixture(t, { width=1280, height=900, isMobile=false, view=null, a
       window.__calls.push({name,body});
       if(name==='get-student-work'&&body.action==='activity'&&Object.keys(body).length===2&&Object.keys(body.payload).length===0)return{data:{version:'assignment-activity-v1',role:'student',supported:true,snapshotAt:new Date().toISOString(),counts:{todo:0,feedback:0},countsComplete:true,complete:true,items:[]}};
       if(name==='get-student-classes') return { data:{ contexts:denied?[]:window.__authorizedContexts, navigationVersion:'v1' } };
-      if(name==='get-student-dashboard') return { data:body.navigation?{contexts:denied?[]:window.__authorizedContexts,navigationVersion:'v1'}:dashboard() };
+      if(name==='get-student-dashboard') return { data:body.navigation?{contexts:denied?[]:window.__authorizedContexts,navigationVersion:'v1'}:finish==='unavailable'&&window.__calls.filter(c=>c.name===name&&!c.body.navigation).length>1?{error:'unavailable'}:finish==='practice'?{...dashboard(),skills:dashboard().skills.map(s=>({...s,ready:false}))}:dashboard() };
       if(name==='get-unit-guides') return {data:{guidesVersion:'unit-guides-v1',availability:'available',guides:[{id:'guide',schemaVersion:'teaching-guide-v1',locale:'en',title:'Read for meaning',text:'Identify the main idea, then find details.',workedExample:'Compare the reasons given by the speakers.'}]}};
       if(name==='manage-written-work') {
         if(body.action==='tasks')return {data:{version:'written-work-v1',tasks:[{id:'task',title:'My view',locale:'en',available:true,state:'changes_requested'}]}};
@@ -103,11 +103,12 @@ async function fixture(t, { width=1280, height=900, isMobile=false, view=null, a
       if(name==='get-mastery-check-status') return { data:{ eligible:false,requiredSkills:[],messageHy:'Ամրապնդեք պահանջվող հմտությունները։', assessmentPolicy:{ ...(configuredRules==='points'?dashboard().modes.mastery_check:{}), plannedQuestionCount:8, hintsAllowed:configuredRules!=='points' } } };
       if(name==='get-chapter-mastery-lifecycle') return {data:{lifecycleState:'not_started',attemptsUsed:0}};
       // Opt-in practice answer outcomes; 'drop-then-correct' loses the first reply (unknown outcome).
-      if(name==='submit-answer'&&submitResult){window.__submits=(window.__submits||0)+1;if(submitResult==='drop-then-correct'&&window.__submits===1)return {data:null,error:new Error('network lost')};return {data:{grading:{correct:submitResult!=='incorrect'}}};}
-      if(name==='get-session-item') return { data:{ complete:false, session:{ id:'player-fixture', mode:configuredRules==='points'?'mastery_check':'practice', position,total:8 }, skill:dashboard().skills[0], sessionItemId:'item-fixture', item:{ id:'question-fixture', code:'QA-001', difficulty:2, type:'true_false', promptHy:'Կարդացեք պնդումը և ընտրեք պատասխանը։', stimulus:{} }, remediation:{ available:false } } };
+      if(name==='submit-answer'&&submitResult){window.__submits=(window.__submits||0)+1;if(submitResult==='drop-then-correct'&&window.__submits===1)return {data:null,error:new Error('network lost')};return {data:{grading:{correct:submitResult!=='incorrect'},session:{status:'active'}}};}
+      if(name==='get-session-item'&&finish) return {data:{complete:true,summary:{correct:6,answered:8,percent:75}}};
+      if(name==='get-session-item') return { data:{ complete:false, session:{ id:'player-fixture', mode:configuredRules==='points'?'mastery_check':'practice', position,total:8 }, skill:dashboard().skills[0], sessionItemId:'item-fixture', item:{ id:'question-fixture', code:'QA-001', difficulty:2, type:'true_false', promptHy:'Կարդացեք պնդումը և ընտրեք պատասխանը։', stimulus:{} }, remediation:{ available:remediation } } };
       throw Error('Unexpected API '+name);
     } } };
-  }, { contexts:availableContexts, active, denied, studentId:id(10), selected:availableContexts[contextIndex], locked, manySkills, reportingHistory, configuredRules, submitResult, position, startResult, startDelay });
+  }, { contexts:availableContexts, active, denied, studentId:id(10), selected:availableContexts[contextIndex], locked, manySkills, reportingHistory, configuredRules, submitResult, position, startResult, startDelay, remediation, finish });
   await page.route('**/*', async route => {
     const url=new URL(route.request().url());
     if(url.pathname==='/supabase-browser.bundle.mjs') return route.fulfill({ contentType:'text/javascript',body:'export const createClient=()=>window.__client;' });
@@ -452,9 +453,7 @@ test('generic focused player retains readable rules and suppresses competing ove
  await page.setViewportSize({width:320,height:900});
  assert.equal(await page.locator('.amp-mobile-nav').isVisible(),false);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
- assert.equal(await page.locator('#learningPlayer .student-rule-details').getAttribute('open'),'');
- await page.locator('#learningPlayer summary').focus();await page.keyboard.press('Enter');
- assert.equal(await page.locator('#learningPlayer .student-rule-details').getAttribute('open'),null);
+ await expect(page.getByTestId('session-rules')).toHaveText('Կանոններ · 8 հարց · օգնությունը հասանելի է');
  assert.equal(await page.locator('#learningPlayer button[type=submit]').isVisible(),true);
  assert.deepEqual(errors,[]);
 });
@@ -633,15 +632,58 @@ for (const width of [360,390,1280]) test(`focused practice shows the question fi
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
   assert.deepEqual(errors,[]);
 });
-test('rules stay open on the first question and fold away afterwards',async t=>{
-  for (const [position,open] of [[1,''],[2,null]]) {
-    const {page,errors}=await fixture(t,{width:390,height:844,active:false,player:true,contextIndex:1,position});
+test('the question comes before the rules, except on the first question of a mastery check',async t=>{
+  for (const [configuredRules,position,first,open] of [[false,1,false,null],['points',1,true,''],['points',2,false,null]]) {
+    const {page,errors}=await fixture(t,{width:390,height:844,active:false,player:true,contextIndex:1,position,configuredRules});
     await page.locator('#learningPlayer form').waitFor();
-    assert.equal(await page.locator('#learningPlayer .student-rule-details').getAttribute('open'),open,'question '+position);
-    await page.locator('#learningPlayer .student-rule-details summary').click();
-    assert.equal(await page.locator('#learningPlayer .student-rule-details').getAttribute('open'),open===null?'':null,'still openable');
+    const rules=page.getByTestId('session-rules');
+    assert.equal(await rules.evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#learningPlayer h2'))&Node.DOCUMENT_POSITION_FOLLOWING)),first,JSON.stringify({configuredRules,position}));
+    if(configuredRules){
+      assert.equal(await rules.getAttribute('open'),open);
+      await rules.locator(':scope > summary').click();
+      assert.equal(await rules.getAttribute('open'),open===null?'':null,'still openable');
+    }else assert.equal(await rules.locator('summary').count(),0,'A fold with nothing more to say is one plain line');
     assert.deepEqual(errors,[]);
   }
+});
+for(const result of ['correct','incorrect'])test(`after a ${result} answer «next» is the only main action`,async t=>{
+  const {page,errors}=await fixture(t,{width:390,active:false,player:true,contextIndex:1,submitResult:result,remediation:true});
+  await page.locator('#learningPlayer input[name=answer]').first().check();
+  const submit=page.locator('#learningPlayer button[type=submit]');await submit.focus();await page.keyboard.press('Enter');
+  const next=page.locator('#learningPlayer [data-next] button');await expect(next).toBeFocused();
+  await expect(submit).toBeHidden();
+  const help=page.locator('#learningPlayer [data-help]');
+  if(result==='correct')await expect(help).toBeHidden();
+  else{
+    await expect(help).toHaveText('Բացատրել սխալը');
+    const inside=await help.evaluate(e=>{const panel=e.closest('[data-answer-panel]'),a=panel.getBoundingClientRect(),b=e.getBoundingClientRect();return {background:getComputedStyle(panel).backgroundColor,contained:b.left>a.left&&b.right<=a.right&&b.bottom<=a.bottom};});
+    assert.deepEqual(inside,{background:'rgb(255, 242, 222)',contained:true});
+  }
+  assert.deepEqual(errors,[]);
+});
+for(const [name,finish,title,mode] of [['more practice','practice','Շարունակեք վարժանքը','practice'],['the mastery check','ready',null,'mastery_check']])
+test(`a finished session names ${name} as the next step from a fresh reply`,async t=>{
+  const {page,errors}=await fixture(t,{width:390,active:false,player:true,contextIndex:1,finish,tab:'course'});
+  const result=page.getByTestId('session-result');await expect(result.getByRole('heading',{level:2})).toHaveText('Աշխատանքն ավարտված է');
+  await expect(result).toContainText('6 / 8');await expect(result).toContainText('Արդյունքը՝ 75%');
+  const next=page.getByTestId('session-next-action');await expect(next).toBeVisible();
+  if(title)await expect(result.getByRole('heading',{level:3})).toHaveText(title);
+  await expect(page.getByTestId('session-next-step')).not.toContainText('ստորև');
+  const href=new URL(await next.getAttribute('href'),page.url());
+  assert.equal(href.searchParams.get('action'),mode);assert.equal(href.searchParams.has('skill'),false);
+  assert.equal(await page.evaluate(()=>window.__calls.filter(c=>c.name==='get-student-dashboard'&&!c.body.navigation).length),2,'one fresh read');
+  await page.getByTestId('session-finish').click();
+  await page.getByTestId('unit-steps').waitFor();
+  assert.equal(new URL(page.url()).searchParams.has('action'),false);
+  assert.deepEqual(errors,[]);
+});
+test('a finished session keeps its way back when progress cannot be read again',async t=>{
+  const {page,errors}=await fixture(t,{width:390,active:false,player:true,contextIndex:1,finish:'unavailable'});
+  await expect(page.getByTestId('session-result')).toContainText('6 / 8');
+  await expect.poll(()=>page.evaluate(()=>window.__calls.filter(c=>c.name==='get-student-dashboard'&&!c.body.navigation).length)).toBe(2);
+  assert.equal(await page.getByTestId('session-next-action').count(),0);
+  const back=page.getByTestId('session-finish');await expect(back).toBeVisible();await expect(back).not.toHaveClass(/ghost/);
+  assert.deepEqual(errors,[]);
 });
 test('leaving the player restores the course page sections',async t=>{
   const {page,errors}=await fixture(t,{width:390,height:844,active:false,player:true,contextIndex:1});

@@ -134,7 +134,7 @@ export async function runMasteryJourney({page,fixture,target,check,diagnostics})
       await expect(page.locator('#learningPlayer')).toContainText(correctCount*50+'%');
       await screenshot(school.label+'-mastery-'+attemptNumber+'-completed');
     }
-    await page.locator('#learningPlayer button').filter({hasText:'Թարմացնել արդյունքները'}).click();
+    await page.getByTestId('session-finish').click();
     await expect(page.getByTestId('unit-steps')).toBeVisible();
     return {sessionId,answer:firstAnswer,items};
   }

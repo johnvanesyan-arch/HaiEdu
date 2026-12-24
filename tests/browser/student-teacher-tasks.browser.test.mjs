@@ -136,7 +136,11 @@ test('My work follows one task from private draft through correction, resubmissi
  const read=async response=>{assert.equal(response.status,200,await response.clone().text());return response.json();};
  const teacher=async(action,payload)=>read(await f.handleReview(new Request('https://fixture.invalid',{method:'POST',headers:{Authorization:'Bearer '+token(20),'Content-Type':'application/json'},body:JSON.stringify({action,context:context(0,true),payload})})));
  const opened=()=>f.request('open',{id:f.delivery.id}).then(read);
+ const others=p.locator('#multiSubjectHome > :not(#studentWork)');
+ await expect(p.getByTestId('work-earlier')).toBeVisible();
  await p.locator('[data-task-open]').click();
+ await expect(p.locator('[data-task-text]')).toBeVisible();
+ for(const other of await others.all())await expect(other).toBeHidden();
  await p.locator('[data-task-text]').fill('Temporary text');await p.locator('[data-task-text]').fill('');await expect(p.locator('[data-task-status]')).toHaveText('Պատասխանը դեռ պահպանված չէ։');
  await p.locator('[data-task-text]').fill('First answer.');await p.locator('[data-task-save]').click();
  await expect(p.locator('[data-task-status]')).toContainText('Ուսուցչին դեռ չի ուղարկվել');
@@ -153,6 +157,7 @@ test('My work follows one task from private draft through correction, resubmissi
  await p.locator('[data-task-back]').click();
  await expect(p.locator('[data-work-filter=submitted]')).toHaveAttribute('aria-pressed','true');
  await expect(p.locator('[data-work-status=submitted]')).toHaveCount(1);
+ await expect(p.getByTestId('work-earlier')).toBeVisible();
  const correction={decision:'returned',feedback:'Add evidence for your answer.',scores:{},reason:''};
  const draft=await teacher('save',{submissionId:first.id,expectedRevision:0,review:correction});
  await p.locator('[data-task-open]').click();await expect(p.locator('[data-task-feedback]')).toHaveCount(0);

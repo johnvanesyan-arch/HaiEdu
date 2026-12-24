@@ -1,6 +1,6 @@
 # Student side audit — 24 December 2026
 
-Status: **audit only. Nothing has been built, and no change is approved.**
+Status: **audit complete. Round one was approved later the same day and [is built](student-round-one-20261224.md). Rounds two and three are not approved.**
 
 ## Method and limits
 

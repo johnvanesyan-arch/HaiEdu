@@ -8692,6 +8692,11 @@
           "count": 2
         },
         {
+          "key": "home.pastWork",
+          "parameters": [],
+          "count": 1
+        },
+        {
           "key": "home.readyBadge",
           "parameters": [],
           "count": 1
@@ -8768,7 +8773,7 @@
         {
           "key": "home.writingByCourse",
           "parameters": [],
-          "count": 1
+          "count": 2
         }
       ],
       "legacyIdentities": []
@@ -8913,6 +8918,20 @@
         },
         {
           "key": "learning.player.displayHelp.literal.1",
+          "parameters": [],
+          "catalogue": "web/learning-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learning.player.finish.text.1",
+          "parameters": [
+            "value1"
+          ],
+          "catalogue": "web/learning-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learning.player.finish.text.2",
           "parameters": [],
           "catalogue": "web/learning-copy.hy.mjs",
           "count": 1
@@ -9147,12 +9166,6 @@
         },
         {
           "key": "learning.player.serve.text.4",
-          "parameters": [],
-          "catalogue": "web/learning-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "learning.player.serve.text.5",
           "parameters": [],
           "catalogue": "web/learning-copy.hy.mjs",
           "count": 1
@@ -18305,6 +18318,12 @@
           "count": 1
         },
         {
+          "key": "learn.workspace.student-work-list.card.001",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "learn.workspace.student-work-list.describeWorkItem.354",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
@@ -18458,7 +18477,7 @@
           "key": "learn.workspace.student-work-list.mountStudentWorkList.379",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
+          "count": 3
         },
         {
           "key": "learn.workspace.student-work-list.mountStudentWorkList.380",
@@ -18540,6 +18559,24 @@
         },
         {
           "key": "learn.workspace.student-work-list.mountStudentWorkList.loadHistory.393",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.student-work-list.nothing.001",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.student-work-list.nothing.002",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.student-work-list.nothing.003",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
           "count": 1

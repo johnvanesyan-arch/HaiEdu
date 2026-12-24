@@ -147,6 +147,7 @@ test('course and work views retain context, keyboard disclosures and course-only
   assert.equal(await page.locator('.amp-mobile-nav').getByText('Առաջընթաց',{exact:true}).count(),0);
   assert.equal(await page.locator('.amp-mobile-nav').getByText('Իմ աշխատանքները',{exact:true}).count(),1);
   for(const link of await page.locator('.amp-subject-card > a').all())assert.match(await link.getAttribute('href'),/tab=writing/);
+  const writing=page.getByTestId('work-writing');await expect(writing).not.toHaveAttribute('open');await writing.locator(':scope > summary').press('Enter');
   const details=page.locator('.student-unit-links').first();await details.locator('summary').press('Enter');await expect(details).toHaveAttribute('open','');
   assert.ok(await page.locator('[href*="materials"]').count()>=2);
   assert.equal(await page.locator('.amp-mobile-link[aria-label="Նյութերի գրադարան"]').innerText(),'Գրադարան');
@@ -155,6 +156,7 @@ test('course and work views retain context, keyboard disclosures and course-only
 test('My work unit link opens writing while the independent custom-task inbox is still loading',async t=>{
   const {page,errors}=await fixture(t,{view:'work',selected:true,width:360,writingTasks:true,active:false,holdCustomInbox:true});
   await page.waitForFunction(()=>window.__homeFixture.calls.some(c=>c.name==='manage-teacher-task-student-work'&&c.body.action==='inbox'));
+  await page.getByTestId('work-writing').locator(':scope > summary').click();
   const card=page.locator('.amp-subject-card').filter({hasText:'Անգլերեն'});await card.locator('.student-unit-links summary').click();
   await card.locator('.student-unit-links a[href*="unit='+id(8)+'"][href*="tab=writing"]').click();await page.locator('.written-list article').first().waitFor();
   assert.equal(new URL(page.url()).searchParams.get('tab'),'writing');assert.equal(await page.locator('.course-mode-card').count(),0);assert.deepEqual(errors,[]);
@@ -162,6 +164,7 @@ test('My work unit link opens writing while the independent custom-task inbox is
 for(const width of [360,1280])test(`My work owns the complete writing journey at ${width}px`,async t=>{
   const {page,errors}=await fixture(t,{view:'work',selected:true,width,writingTasks:true,active:false});
   const nav=width===360?'.amp-mobile-nav':'.amp-side-nav';
+  await page.getByTestId('work-writing').locator(':scope > summary').click();
   await page.locator('.amp-subject-card').filter({hasText:'Անգլերեն'}).getByRole('link',{name:'Բացել գրավոր աշխատանքները',exact:true}).click();
   await page.locator('.written-list article').first().waitFor();
   const assertWork=async()=>{
@@ -186,7 +189,7 @@ for(const width of [360,1280])test(`My work owns the complete writing journey at
   assert.equal(new URL(page.url()).searchParams.get('unit'),id(10));
   await assertWork();
   await page.reload();await page.locator('.written-list article').first().waitFor();await assertWork();
-  await page.locator('#courseCollectionLink').click();await page.locator('.amp-subject-card').first().waitFor();
+  await page.locator('#courseCollectionLink').click();await page.locator('.amp-subject-card').first().waitFor({state:'attached'});
   assert.equal(new URL(page.url()).searchParams.get('view'),'work');
   assert.equal(new URL(page.url()).searchParams.get('unit'),id(10));
   await page.locator(nav).getByRole('link',{name:'Դասընթացներ',exact:true}).click();
@@ -204,6 +207,7 @@ for(const width of [360,1280])test(`My work owns the complete writing journey at
 });
 test('a subject without published writing stays in My work and explains its empty state',async t=>{
   const {page,errors}=await fixture(t,{view:'work',width:360,active:false});
+  await page.getByTestId('work-writing').locator(':scope > summary').click();
   await page.locator('.amp-subject-card').filter({hasText:'Ֆիզիկա'}).getByRole('link',{name:'Բացել գրավոր աշխատանքները',exact:true}).click();
   await page.getByText('Այս գլխի համար գրավոր առաջադրանք դեռ չի հրապարակվել։',{exact:true}).waitFor();
   assert.equal(new URL(page.url()).searchParams.get('tab'),'writing');
@@ -211,7 +215,7 @@ test('a subject without published writing stays in My work and explains its empt
   assert.match(await page.locator('.amp-mobile-nav a[aria-current="page"]').innerText(),/Իմ աշխատանքները/);
   assert.equal(await page.locator('.course-mode-card').count(),0);
   assert.equal(await page.locator('.written-list article').count(),0);
-  await page.locator('#courseCollectionLink').click();await page.locator('.amp-subject-card').first().waitFor();
+  await page.locator('#courseCollectionLink').click();await page.locator('.amp-subject-card').first().waitFor({state:'attached'});
   const back=new URL(page.url());assert.equal(back.searchParams.get('view'),'work');assert.equal(back.searchParams.get('enrollment'),id(1));
   assert.deepEqual(errors,[]);
 });
@@ -530,14 +534,18 @@ test('My work on a phone: readable state labels with counts, filter beside refre
   assert.ok(count.y>=label.y+label.height-1,'count sits under its label');
   const [course,refresh]=await Promise.all([page.locator('.student-work-course').boundingBox(),page.locator('.student-work-refresh').boundingBox()]);
   assert.ok(Math.abs((course.y+course.height)-(refresh.y+refresh.height))<4&&refresh.x>course.x+course.width-1,JSON.stringify({course,refresh}));
-  const [heading,item]=await Promise.all([page.locator('#studentWorkListTitle').boundingBox(),page.locator('.student-work-item').first().boundingBox()]);
-  assert.ok(item.y-(heading.y+heading.height)<=16,`gap ${item.y-(heading.y+heading.height)}`);
+  // The three states share one row and the first piece of work follows the toolbar at once.
+  assert.ok(boxes.every(box=>Math.abs(box.top-boxes[0].top)<2),JSON.stringify(boxes.map(b=>b.top)));
+  await expect(page.locator('#studentWorkListTitle')).toHaveText('Ուսուցչից ստացած աշխատանքներ');
+  const [toolbar,item]=await Promise.all([page.locator('.student-work-toolbar').boundingBox(),page.locator('.student-work-item').first().boundingBox()]);
+  assert.ok(item.y-(toolbar.y+toolbar.height)<=40,`gap ${item.y-(toolbar.y+toolbar.height)}`);
   assert.equal(await page.locator('[data-work-message]').getAttribute('role'),'status');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.deepEqual(errors,[]);
 });
 test('My work course cards are compact and keep the writing hooks used by production acceptance',async t=>{
   const {page,errors}=await fixture(t,{view:'work',width:390,selected:true});
+  await page.getByTestId('work-writing').locator(':scope > summary').click();
   const card=page.locator('#mySubjects .amp-subject-card').filter({has:page.locator(`a[href*="enrollment=${id(6)}"]`)});
   await expect(card).toHaveCount(1);
   assert.equal(await page.locator('#mySubjects .student-card-art').count(),0);

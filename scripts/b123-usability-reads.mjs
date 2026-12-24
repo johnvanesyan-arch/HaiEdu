@@ -35,6 +35,9 @@ export function createUsabilityReads({fixture,roles,sides,request,browserContext
     const p=studentPage=await bc.newPage();p.setDefaultTimeout(45000);
     await p.goto('https://www.haiedu.am/index.html?'+new URLSearchParams({view:'work',enrollment:f.enrollmentId,release:f.curriculumReleaseId,unit:f.unitId}));
     studentPhase='find-course-card';
+    // Writing by course is folded under the My work list.
+    const openWritingCourses=async()=>{const fold=p.getByTestId('work-writing');await fold.waitFor();if(await fold.getAttribute('open')===null)await fold.locator(':scope > summary').click();};
+    await openWritingCourses();
     const card=p.locator('.amp-subject-card').filter({has:p.locator('a[href*="enrollment='+f.enrollmentId+'"]')});await card.waitFor();
     const match='a[href*="enrollment='+f.enrollmentId+'"][href*="release='+f.curriculumReleaseId+'"][href*="unit='+f.unitId+'"][href*="tab=writing"]';
     studentPhase='open-unit-list';await card.locator('.student-unit-links summary').click();studentPhase='open-writing-link';
@@ -43,7 +46,7 @@ export function createUsabilityReads({fixture,roles,sides,request,browserContext
     check(side+': My work opens writing instead of Courses',await p.locator('.amp-nav-link[aria-current="page"]').innerText()==='Իմ աշխատանքները'&&new URL(p.url()).searchParams.get('tab')==='writing');
     studentPhase='open-existing-feedback';if(reviewed){await p.locator('[data-writing-open="'+reviewed.id+'"]').click();await p.locator('.written-feedback').first().waitFor();check(side+': learner sees existing teacher feedback and score',await p.locator('.written-score').count()>0);}
     studentPhase='return-to-work';
-    await p.locator('#courseCollectionLink').click();await p.locator('.amp-subject-card').first().waitFor();const back=new URL(p.url());check(side+': writing returns to exact My work context',back.searchParams.get('view')==='work'&&back.searchParams.get('enrollment')===f.enrollmentId&&back.searchParams.get('unit')===f.unitId);
+    await p.locator('#courseCollectionLink').click();await openWritingCourses();await p.locator('.amp-subject-card').first().waitFor();const back=new URL(p.url());check(side+': writing returns to exact My work context',back.searchParams.get('view')==='work'&&back.searchParams.get('enrollment')===f.enrollmentId&&back.searchParams.get('unit')===f.unitId);
    }catch(error){await retainUsabilityReadFailure(report,studentPage,side,'student',studentPhase,error);throw error;}finally{await bc.close();}
    const tc=await browserContext(teacher);let teacherPage,teacherPhase='open-review';try{
     const p=teacherPage=await tc.newPage();p.setDefaultTimeout(45000);
