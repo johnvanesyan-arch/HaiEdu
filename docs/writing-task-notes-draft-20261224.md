@@ -1,6 +1,6 @@
-# Writing task notes: draft wording — 24 December 2026
+# Writing task notes: new wording — 24 December 2026
 
-Status: **draft for John's decision. Nothing is changed on the live site.** The current text was read from production with read-only lookups on 24 December 2026.
+Status: **John approved the wording on 24 December 2026. The new versions are prepared and tested locally, not installed. Nothing is changed on the live site.** The current text was read from production with read-only lookups on 24 December 2026.
 
 Only the help note under each task changes. Titles, prompts, word ranges, marking criteria and outcomes stay the same.
 
@@ -22,10 +22,10 @@ Only the help note under each task changes. Titles, prompts, word ranges, markin
 - **Now:** Use the supplied cards, guides and a dictionary while preparing. Write the submitted diary yourself. Do not copy a model or ask another person or AI to compose it. Tell your teacher if substantial help was used, through the normal classroom process. The platform records this task policy; it has no separate personal help-declaration field.
 - **Proposed:** You can use the fact cards, the guides and a dictionary while you prepare. Write the diary yourself. Do not copy a model or ask another person or AI to write it. If you had a lot of help, tell your teacher.
 
-## Meaning to confirm
+## How the old text was read
 
-- **“Record actual support” (Units 1–3)** does not say who records it. The drafts read it as “tell your teacher”, as Units 4 and 5 already say. This is an interpretation.
-- **“External text generation” (Units 2–3)** is written as “AI-written text”. This is also an interpretation.
+- **“Record actual support” (Units 1–3)** does not say who records it. The teacher checklists for Units 2 and 3 tell the teacher to keep the “actual assistance”, so this was a teacher instruction. “Tell your teacher” gives the teacher what to record, as Units 4 and 5 already do.
+- **“External text generation” (Units 2–3)** is written as “AI-written text”. This is an interpretation John accepted with the wording.
 - **Dictionary (Units 1–3):** the current notes do not mention one. The drafts do not add a rule.
 - **Removed:** the sentences about keeping history and not being able to rule out outside help. They describe the system and the evidence to staff, not a rule for students. The old versions keep them.
 
@@ -49,3 +49,21 @@ State on 24 December 2026: no drafts, no work waiting for a teacher and no retur
 3. **Replace the text only on the page.** Quick, but the page would then differ from the note stored with each submission. Not recommended.
 
 A new version also needs the whole-bank comparison record that the authoring policy requires. The prompts do not change, so the earlier comparisons should still apply, but that must be recorded.
+
+## Prepared install
+
+`supabase/releases/english-7-writing-notes/forward.sql` adds version 2 of the four tasks as **drafts**. Students see no change until each draft is approved.
+
+- It copies version 1 and replaces only the help note.
+- It stops without writing if any task, version or text differs from what was read on 24 December 2026.
+- It approves nothing. Each draft still needs the quality check and an administrator signed in with two-step verification.
+- `restore.sql` withdraws the drafts while none is approved. After an approval, returning to the old wording needs a version 3, because a retired version cannot be made current again.
+
+`tests/english-writing-notes.test.mjs` runs both scripts with the project's real approval code on a throwaway database with made-up tasks: drafts only, only the note changes, the check and two-step approval are still required, the old version is kept, and a changed task or a second run stops everything. Not run on production.
+
+## Comparison record
+
+- **Changed:** `assistance.policy` in ENG7-U01-W01, ENG7-U02-W01, ENG7-U03-W01 and ENG7-U04-W01.
+- **Unchanged:** title, prompt, fact cards, word range, criteria, outcomes, sources and spell-check setting.
+- **Question coverage:** a help note holds no scenario, solution step, inference, answer or distractor. The version 1 comparison references therefore still describe these tasks, and are kept in each draft. No new reasoning coverage is claimed.
+- **Before installing:** repeat the read-only check that the four live fingerprints still match.
