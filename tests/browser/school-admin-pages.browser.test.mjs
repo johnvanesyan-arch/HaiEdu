@@ -204,12 +204,15 @@ test('Teachers: waiting and expired invitations, search across the archive, and 
   await expect(page.getByRole('heading', {level: 1})).toHaveText(['Ուսուցիչներ']);
   const rows = page.getByTestId('school-invite-row'), expired = rows.filter({hasText: 'expired@example.test'});
   await expect(rows).toHaveCount(2);
+  // The same waiting count as Home; the expired one is counted apart.
+  await expect(page.getByRole('heading', {name: 'Հրավերներ · 1 սպասվող · 1 ժամկետանց', exact: true})).toBeVisible();
   await expect(rows.filter({hasText: 'waiting@example.test'}).getByRole('button', {name: 'Վերաուղարկել'})).toBeVisible();
   // The service refuses a second invitation to an expired address, so none is offered.
   await expect(expired.getByRole('button')).toHaveText(['Հեռացնել ցանկից']);
   page.once('dialog', dialog => dialog.accept());
   await expired.getByRole('button').click();
   await expect(rows).toHaveCount(1);
+  await expect(page.getByRole('heading', {name: 'Հրավերներ · 1 սպասվող', exact: true})).toBeVisible();
   assert.deepEqual((await calls('manage-staff-invitation', 'revoke')).map(body => body.invitationId), ['i2']);
   await expect(page.locator('#teacherRoster').getByTestId('school-teacher-row')).toHaveCount(2);
   await page.getByRole('searchbox').fill('ուսուցիչ գ');
@@ -281,11 +284,13 @@ test('a failed teacher page offers another try, while an unknown teacher does no
 });
 
 test('Results lead with the latest chapter, and filtering them does not change Home', async t => {
-  const {page, errors} = await open(t, 'school-admin.html#resultsPanel');
+  const {page, errors, calls} = await open(t, 'school-admin.html#resultsPanel');
   const row = page.getByTestId('school-result-row');
   await expect(row).toHaveCount(1);
   await expect(row.getByRole('rowheader')).toContainText('Գլուխ II');
   await expect(row).toContainText('5 / 8 անցած');
+  await expect(row.getByRole('link', {name: 'Ուսուցիչ Ա', exact: true})).toHaveAttribute('href', './school-teacher.html?school=s1&membership=t1');
+  await expect(page.locator('#analyticsMetrics')).toContainText('Աշակերտը հաշվվում է ամեն դասարանում առանձին');
   const results = page.getByTestId('school-results');
   await results.locator('summary').click();
   await expect(results.locator('details')).toContainText('Գլուխ I');
@@ -294,6 +299,8 @@ test('Results lead with the latest chapter, and filtering them does not change H
   await page.locator('#analyticsClassFilter').selectOption('c1');
   await expect(page.locator('#analyticsParticipation')).toHaveText('7 / 20');
   await expect(page.locator('#analyticsScope')).toContainText('7Ա');
+  await expect(row.getByRole('link')).toHaveCount(1);
+  assert.equal((await calls('get-school-admin-overview')).length, 1, 'teachers of classes are read once');
   // Return without loading the page again, as Back does.
   await page.evaluate(() => { location.hash = ''; });
   await expect(page.locator('#overviewParticipation')).toHaveText('61 / 84');
@@ -323,6 +330,35 @@ for (const [width, scale] of [[390, 100], [360, 200], [1280, 100]]) test(`the fo
   await page.goto(`${origin}/school-teacher.html?school=s1&membership=t1`);
   await expect(page.getByTestId('teacher-access')).toBeVisible();
   await fits(page, 'teacher page');
+  assert.deepEqual(errors, []);
+});
+
+test('results stay complete when the teachers of the classes cannot be read, and Home never asks for them', async t => {
+  const state = world();
+  state.fail = ['get-school-admin-overview'];
+  const {page, errors, calls} = await open(t, 'school-admin.html', state);
+  await expect(page.locator('#overviewParticipation')).toHaveText('61 / 84');
+  assert.equal((await calls('get-school-admin-overview')).length, 0);
+  await menu(page, 'Արդյունքներ').click();
+  const row = page.getByTestId('school-result-row');
+  await expect(row).toContainText('5 / 8 անցած');
+  await expect.poll(async () => (await calls('get-school-admin-overview')).length).toBe(1);
+  await expect(row.getByRole('link')).toHaveCount(0);
+  await expect(page.locator('#analyticsMessage')).toBeEmpty();
+  await page.evaluate(() => { window.__w.fail = []; location.hash = '#teachersPanel'; });
+  await menu(page, 'Արդյունքներ').click();
+  await expect(row.getByRole('link', {name: 'Ուսուցիչ Ա', exact: true})).toBeVisible();
+  assert.deepEqual(errors, []);
+});
+
+test('on a phone each result keeps to one line and a long subject name is not cut', async t => {
+  const {page, errors} = await open(t, 'school-admin.html#resultsPanel', world(), {width: 390});
+  const cells = page.getByTestId('school-result-row').getByRole('cell');
+  await expect(cells).toHaveCount(3);
+  for (const cell of await cells.all()) assert.ok((await cell.boundingBox()).height < 32, 'one line');
+  await page.goto(`${origin}/school-teacher.html?school=s1&membership=t1`);
+  const form = page.getByTestId('teacher-subject-form'), select = await form.getByRole('combobox').boundingBox(), button = await form.getByRole('button').boundingBox();
+  assert.ok(select.width > 300 && button.y >= select.y + select.height, 'the list has the full width, with the button below');
   assert.deepEqual(errors, []);
 });
 

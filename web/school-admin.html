@@ -122,7 +122,7 @@
       </section>
 
       <section id="pendingPanel" class="card sa-card" aria-labelledby="pendingTitle">
-        <h2 id="pendingTitle"><span data-ui-copy="html.school-admin.span.5">Սպասվող հրավերներ</span> <span id="pendingCount" data-ui-copy-exempt="runtime-data"></span></h2>
+        <h2 id="pendingTitle"><span data-ui-copy="html.school-admin.span.5">Հրավերներ</span> <span id="pendingCount" data-ui-copy-exempt="runtime-data"></span></h2>
         <p id="pendingMessage" class="message" role="status" aria-live="polite"></p>
         <ul id="pendingInvites" class="sa-invites"></ul>
         <button id="refreshInvitesBtn" type="button" class="ghost" data-ui-copy="html.school-admin.refreshTeachersBtn">Թարմացնել ցանկը</button>
@@ -166,10 +166,10 @@
       <p id="analyticsMessage" class="message" role="status" aria-live="polite"></p>
       <button id="refreshAnalyticsBtn" type="button" class="ghost" data-ui-copy="html.school-admin.retry" hidden>Կրկին փորձել</button>
       <div id="analyticsMetrics" class="sa-stats">
-        <div class="sa-stat"><strong id="analyticsParticipation" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.14">Մասնակցած աշակերտներ</span></div>
-        <div class="sa-stat"><strong id="analyticsDiagnostic" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.15">Ավարտված ախտորոշիչներ</span></div>
-        <div class="sa-stat"><strong id="analyticsMastery" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.16">Անցած յուրացման ստուգումներ</span></div>
-        <div class="sa-stat"><strong id="analyticsReview" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.17">Ավարտված գլխի կրկնություններ</span></div>
+        <div class="sa-stat"><strong id="analyticsParticipation" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.14">Մասնակցած աշակերտներ</span><small data-ui-copy="html.school-admin.note.participation">Սկսել են գոնե մեկ աշխատանք</small></div>
+        <div class="sa-stat"><strong id="analyticsDiagnostic" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.15">Ավարտված ախտորոշիչներ</span><small data-ui-copy="html.school-admin.note.diagnostic">Աշակերտը հաշվվում է ամեն դասարանում առանձին</small></div>
+        <div class="sa-stat"><strong id="analyticsMastery" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.16">Անցած յուրացման ստուգումներ</span><small data-ui-copy="html.school-admin.note.mastery">Միայն հանձնածներից, ամեն գլուխը՝ առանձին</small></div>
+        <div class="sa-stat"><strong id="analyticsReview" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.17">Ավարտված գլխի կրկնություններ</span><small data-ui-copy="html.school-admin.note.review">Մեկ աշակերտը կարող է ունենալ մի քանիսը</small></div>
       </div>
       <div id="analyticsResults" class="sa-page" data-testid="school-results"></div>
       <details id="analyticsDetails" class="sa-fold" data-testid="school-results-details" hidden>

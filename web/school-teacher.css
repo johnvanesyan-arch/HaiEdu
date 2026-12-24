@@ -27,10 +27,10 @@
 .school-admin-page .sa-access p { margin: 4px 0 10px; }
 
 @container hm-workspace (max-width: 42rem) {
+  .sa-add { flex-direction: column; align-items: stretch; }
   .sa-access { grid-template-columns: minmax(0, 1fr); }
 }
 @container hm-workspace (max-width: 17rem) {
-  .sa-add { flex-direction: column; align-items: stretch; }
   .teacher-class-accordion > summary { flex-wrap: wrap; }
   .teacher-class-title { flex: 1 0 80%; }
 }

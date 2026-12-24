@@ -70,6 +70,17 @@ const element = (tag, className, text) => {
   return node;
 };
 
+// Names who teaches each class now, with a link to that teacher's page.
+export function showResultTeachers(root, teachersOf) {
+  for (const place of root.querySelectorAll('.sa-result-teachers')) {
+    place.replaceChildren(...teachersOf(place.dataset.classId).map(({name, href}) => {
+      const link = element('a', '', name);
+      link.href = href;
+      return link;
+    }));
+  }
+}
+
 export function renderSchoolResults(root, payload) {
   const names = {
     diagnostic: uiText('admin.school_results.diagnostic', undefined, adminTextHy),
@@ -95,6 +106,9 @@ export function renderSchoolResults(root, payload) {
       row.dataset.testid = 'school-result-row';
       name.scope = 'row';
       name.append(element('strong', '', klass.label || uiText('home.class.kicker')), element('span', '', chapterName(klass.lead)));
+      const teachers = element('span', 'sa-result-teachers');
+      teachers.dataset.classId = klass.id;
+      name.append(teachers);
       row.append(name);
       for (const mode of columns) {
         const cell = element('td');

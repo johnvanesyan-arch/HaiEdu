@@ -5409,6 +5409,30 @@
           "count": 1
         },
         {
+          "key": "html.school-admin.note.diagnostic",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.school-admin.note.mastery",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.school-admin.note.participation",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.school-admin.note.review",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
           "key": "html.school-admin.overviewProblemTitle",
           "kind": "text",
           "attribute": null,
@@ -13528,6 +13552,22 @@
           "count": 1
         },
         {
+          "key": "admin.school_admin.countExpired",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.countWaiting",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "admin.school_admin.emptyOption",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
@@ -13781,7 +13821,7 @@
           "key": "admin.school_admin.nameText",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "admin.school_admin.noClass",

@@ -192,6 +192,8 @@ export const adminTextHy=Object.freeze({
   "admin.school_admin.notLoaded": "չբեռնվեց",
   "admin.school_admin.invitesNotLoaded": "հրավերները չբեռնվեցին",
   "admin.school_admin.waitingInvites": "{count} սպասվող հրավեր",
+  "admin.school_admin.countWaiting": "{count} սպասվող",
+  "admin.school_admin.countExpired": "{count} ժամկետանց",
   "admin.school_admin.noStudents": "աշակերտ դեռ չկա",
   "admin.school_admin.yearUntil": "մինչև {date}",
   "admin.school_admin.yearMissing": "դեռ բացված չէ",

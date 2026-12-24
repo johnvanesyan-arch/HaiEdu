@@ -26,6 +26,18 @@ Status: **built on the working branch, not released.** John approved items 1–7
 
 Two more were found and fixed while building: after sign-out, class names stayed in the hidden results filters; and the teacher's page showed the classes of an archived year as current.
 
+## Second look, before the pull request
+
+John approved five fixes after a second review of the finished pages:
+
+1. **One count of invitations.** Home said 2 waiting and Teachers said 3, because Teachers included an expired one. The heading is now «Հրավերներ · 2 սպասվող · 1 ժամկետանց».
+2. **Totals say what they count.** Each of the four totals has one line of explanation, taken from how the server counts. For example, a student counts once per class in the diagnostic total.
+3. **A class leads to its teacher.** Each class in Results names its current teacher and links to their page. Several teachers are all listed. The link uses class ids from the existing `get-school-admin-overview` function, read once and only when Results is open. If that read fails, results stay complete without links.
+4. **Results on phones.** Each result has its own line.
+5. **Adding a subject on phones.** The list has the full width, with the button below.
+
+Trade-off: Results on a phone is about a fifth longer (1,847 px instead of 1,510 px in the same state).
+
 ## Exception that needs John's decision: “Invite again”
 
 The mock-up offered “Invite again” on an expired invitation, and I said it needed no server change. **That was wrong.** The live database function `service_register_staff_invite_14b` accepts an address only if its sign-in account was created within the last hour. For an address first invited over an hour ago, the service would send an email and then refuse the invitation. The link would give no access.
@@ -64,10 +76,10 @@ The updated scripts have not been run against production. Other suites load the 
 
 All with made-up accounts, never on production:
 
-- 92 native browser test files pass (1,305 tests).
-- 324 standard test files pass (2,314 tests). One check listed the page scripts that may hold wording; the new results script was added to it, and it passed again.
-- Nine full local journeys with a real local database pass. The first `dashboards` run failed because its script clicked a refresh button that now appears only after a failed load. The script now asks for results through a filter, and the second run passed.
-- New tests: `tests/browser/school-admin-pages.browser.test.mjs` (15) and `tests/school-results.test.mjs` (4). All 15 browser tests fail on the previous pages. Many of them look for parts that did not exist there, so the failures alone do not prove each old defect; the audit reproduced those directly.
+- 92 native browser test files pass (1,307 tests).
+- 324 standard test files pass (2,314 tests). Two checks were updated and passed again: one lists the page scripts that may hold wording, and one pins the number of page texts.
+- Nine full local journeys with a real local database pass. After the five later fixes only `dashboards`, the one that opens these pages, was run again. The first `dashboards` run failed because its script clicked a refresh button that now appears only after a failed load. The script now asks for results through a filter, and the second run passed.
+- New tests: `tests/browser/school-admin-pages.browser.test.mjs` (17) and `tests/school-results.test.mjs` (4). The first 15 browser tests fail on the previous pages; the two for the later fixes were not run there. Many of them look for parts that did not exist there, so the failures alone do not prove each old defect; the audit reproduced those directly.
 - No sideways scrolling at 390 px, 1280 px, or 360 and 390 px with 200% text.
 - Static checks and the browser QA trigger check pass.
 

@@ -5,7 +5,7 @@ import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {analyticsClassOptions,analyticsClassLabel} from './class-history.mjs';
 import { signOutAccount } from './account-signout.mjs';
 import { renderEvidenceGroups } from "./analytics-provenance.mjs";
-import { renderSchoolResults } from "./school-results.mjs";
+import { renderSchoolResults, showResultTeachers } from "./school-results.mjs";
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 import { schoolMembershipStatus } from "./school-membership-status.js";
@@ -16,7 +16,10 @@ const dashboardState = {
   schools: [], invitations: [], years: new Map(), teachers: new Map(), analyticsOptions: null,
   // Participation of the whole current year. Filters on the Results page never change Home.
   participation: new Map(), invitationsLoaded: false, failed: new Set(),
+  // Who teaches each class, read only for the Results page.
+  classTeachers: new Map(),
 };
+let accountVersion = 0;
 let teacherRosterLoadVersion = 0;
 let analyticsLoadVersion = 0;
 let yearLoadVersion = 0;
@@ -229,11 +232,38 @@ function renderSchoolAnalytics(payload) {
   $("analyticsScope").textContent = chosen.join(" · ");
 
   renderSchoolResults($("analyticsResults"), payload);
+  void linkResultTeachers();
   renderEvidenceGroups($("analyticsEvidenceGroups"),payload);
   $("analyticsDetails").hidden = false;
   if (!enrollmentContexts) message("analyticsMessage", uiText("admin.school_admin.renderSchoolAnalytics.6",undefined,adminTextHy));
   else if (!Number(analytics.evidence?.exactSessions ?? 0)) message("analyticsMessage", uiText("admin.school_admin.renderSchoolAnalytics.7",undefined,adminTextHy));
   else message("analyticsMessage", "");
+}
+
+// Only the overview says who teaches a class by its id. It is a larger reply, so it is read
+// when Results is open. Without it the results stay complete, only without the links.
+async function linkResultTeachers() {
+  const schoolId = $("overviewSchool").value, version = accountVersion;
+  if (location.hash !== "#resultsPanel" || !$("analyticsResults").childElementCount) return;
+  if (!dashboardState.classTeachers.has(schoolId)) {
+    const reading = invokeRateAware(supabase,"get-school-admin-overview",{ body: {} }).then(({ data, error }) => {
+      if (error || !Array.isArray(data?.schools)) throw error ?? new Error("overview_unavailable");
+      return data.schools.find((school) => school.id === schoolId)?.teachers ?? [];
+    });
+    dashboardState.classTeachers.set(schoolId, reading);
+  }
+  const reading = dashboardState.classTeachers.get(schoolId);
+  let teachers;
+  try { teachers = await reading; } catch {
+    // The next visit to Results tries again.
+    if (dashboardState.classTeachers.get(schoolId) === reading) dashboardState.classTeachers.delete(schoolId);
+    return;
+  }
+  if (version !== accountVersion || $("overviewSchool").value !== schoolId) return;
+  showResultTeachers($("analyticsResults"), (classId) => teachers
+    .filter((teacher) => teacher.classes?.some((klass) => klass.id === classId))
+    .map((teacher) => ({ name: teacher.displayName || uiText("admin.school_admin.nameText",undefined,adminTextHy),
+      href: teacherAddress({ membership_id: teacher.membershipId }, schoolId) })));
 }
 
 async function loadSchoolAnalytics({ resetFilters = false } = {}) {
@@ -402,7 +432,9 @@ function renderPendingInvites() {
     : dashboardState.invitations.filter((invite) => !invite.school_id || invite.school_id === schoolId);
   // An empty list needs no box of its own on the school's page.
   $("pendingPanel").hidden = !invitations.length && !master;
-  $("pendingCount").textContent = invitations.length ? `· ${invitations.length}` : "";
+  const expired = invitations.filter((invite) => invite.expired).length, waiting = invitations.length - expired;
+  $("pendingCount").textContent = [waiting && uiText("admin.school_admin.countWaiting",{count:String(waiting)},adminTextHy),
+    expired && uiText("admin.school_admin.countExpired",{count:String(expired)},adminTextHy)].filter(Boolean).map((part) => `· ${part}`).join(" ");
   $("pendingHelp").hidden = !invitations.some((invite) => !invite.expired);
   message("pendingMessage", invitations.length ? "" : uiText("admin.school_admin.loadPendingInvites.3",undefined,adminTextHy));
   $("pendingInvites").replaceChildren(...invitations.map((invite) => inviteRow(invite, master)));
@@ -762,6 +794,7 @@ async function loadSchool() {
 
 // Old links to the invitation sections still land in the right place.
 function followHash() {
+  void linkResultTeachers();
   if (location.hash === "#teacherPanel") openInviteForm(true, true);
 }
 
@@ -859,6 +892,8 @@ $("teacherForm").addEventListener("submit", async (event) => {
 supabase.auth.onAuthStateChange((event) => {
   if (event !== "SIGNED_OUT") return;
   ++analyticsLoadVersion; ++teacherRosterLoadVersion; ++yearLoadVersion; ++inviteLoadVersion; ++subjectLoadVersion;
+  ++accountVersion;
+  dashboardState.classTeachers.clear();
   // Nothing about the school stays on the page after sign-out.
   for (const id of ["analyticsEvidenceGroups", "analyticsResults", "teacherRoster", "teacherArchive", "pendingInvites",
     "overviewTodoList", "overviewStepList", "yearList", "yearArchive", "overviewSchool",
