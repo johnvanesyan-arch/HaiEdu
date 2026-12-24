@@ -76,10 +76,10 @@ The updated scripts have not been run against production. Other suites load the 
 
 All with made-up accounts, never on production:
 
-- 92 native browser test files pass (1,307 tests).
+- 92 native browser test files pass (1,323 tests).
 - 324 standard test files pass (2,314 tests). Two checks were updated and passed again: one lists the page scripts that may hold wording, and one pins the number of page texts.
 - Nine full local journeys with a real local database pass. After the five later fixes only `dashboards`, the one that opens these pages, was run again. The first `dashboards` run failed because its script clicked a refresh button that now appears only after a failed load. The script now asks for results through a filter, and the second run passed.
-- New tests: `tests/browser/school-admin-pages.browser.test.mjs` (17) and `tests/school-results.test.mjs` (4). The first 15 browser tests fail on the previous pages; the two for the later fixes were not run there. Many of them look for parts that did not exist there, so the failures alone do not prove each old defect; the audit reproduced those directly.
+- New tests: `tests/browser/school-admin-pages.browser.test.mjs` (17) and `tests/school-results.test.mjs` (4). The first 15 browser tests fail on the pages before this build, and the four that cover the later fixes fail on the build before them. Many of them look for parts that did not exist there, so the failures alone do not prove each old defect; the audit reproduced those directly.
 - No sideways scrolling at 390 px, 1280 px, or 360 and 390 px with 200% text.
 - Static checks and the browser QA trigger check pass.
 
