@@ -1,6 +1,7 @@
 import { enforceRateBudget, readRateBudgetJson } from "../_shared/rate-budget.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
+import { addressAlreadyConfirmed, emailLimitReached, sendStaffInvitation, sendStaffPasswordLink } from "../_shared/staff-invitation-email.mjs";
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type" };
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -53,22 +54,30 @@ Deno.serve(async (req) => {
         email.length < 3 || email.length > 320 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
         (kind === 'teacher' && (typeof schoolId !== 'string' || !uuid.test(schoolId) ||
           typeof subjectId !== 'string' || !uuid.test(subjectId) || name !== null || suppliedCode != null)) ||
-        (kind === 'school_admin' && (schoolId !== null || subjectId !== null ||
-          !name || name.length < 3 || name.length > 160 || suppliedCode != null)))
+        (kind === 'school_admin' && (subjectId !== null || suppliedCode != null ||
+          // Either a new school by name, or one existing school by its identifier.
+          (schoolId === null ? !name || name.length < 3 || name.length > 160
+            : typeof schoolId !== 'string' || !uuid.test(schoolId) || name !== null))))
       return json({ error: "invalid_staff_invitation" }, 400);
     const { data: permitted, error: permissionError } = await admin.rpc('service_authorize_staff_invite_14b', {
       p_actor: actor, p_kind: kind, p_school: schoolId, p_subject: subjectId,
     });
     if (permissionError || permitted !== true) return json({ error: "staff_invitation_unavailable" }, 403);
     // Auth sends the link. The recipient alone chooses a password on the access page.
-    const { data: invited, error: inviteError } = await admin.auth.admin.inviteUserByEmail(email, {
-      redirectTo: "https://www.haiedu.am/account-access",
-    });
-    if (inviteError?.code === "over_email_send_rate_limit")
-      return json({ error: "email_rate_limited" }, 429);
-    if (inviteError || !invited.user?.id) return json({ error: "staff_invitation_unavailable" }, 403);
+    const { data: invited, error: inviteError } = await sendStaffInvitation(admin, email);
+    if (emailLimitReached(inviteError)) return json({ error: "email_rate_limited" }, 429);
+    let recipient = inviteError ? null : invited.user?.id;
+    const confirmed = addressAlreadyConfirmed(inviteError);
+    if (confirmed) {
+      // Only an unused account from an earlier unaccepted staff invitation is returned.
+      const { data: earlier, error: lookupError } = await admin.rpc('service_find_staff_reinvite_14b', {
+        p_actor: actor, p_kind: kind, p_school: schoolId, p_subject: subjectId, p_email: email,
+      });
+      recipient = lookupError ? null : earlier;
+    }
+    if (!recipient) return json({ error: "staff_invitation_unavailable" }, 403);
     const { data: requestId, error: registerError } = await admin.rpc('service_register_staff_invite_14b', {
-      p_actor: actor, p_recipient: invited.user.id, p_email: email, p_kind: kind,
+      p_actor: actor, p_recipient: recipient, p_email: email, p_kind: kind,
       p_school: schoolId, p_subject: subjectId, p_school_name: name, p_school_code: null,
     });
     if (registerError || !requestId) {
@@ -76,6 +85,14 @@ Deno.serve(async (req) => {
       // reconciliation: the invite API must never delete an existing identity.
       console.error("staff_invite_registration_failed", registerError);
       return json({ error: "staff_invitation_unavailable" }, 403);
+    }
+    if (confirmed) {
+      const { error: linkError } = await sendStaffPasswordLink(admin, email);
+      if (linkError) {
+        // The invitation is saved, so the page can offer to send it again.
+        console.error("staff_invite_link_failed", { code: linkError.code, status: linkError.status });
+        return json({ requestId, delivery: "failed" }, 201);
+      }
     }
     return json({ requestId, delivery: "email" }, 201);
   } catch (error) {

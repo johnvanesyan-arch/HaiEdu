@@ -1,5 +1,6 @@
 import * as rateFeedbackBindings from '../web/rate-budget-feedback.mjs';
 import * as rateBudgetBindings from '../supabase/functions/_shared/rate-budget.mjs';
+import * as invitationEmail from '../supabase/functions/_shared/staff-invitation-email.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -12,13 +13,17 @@ const recipient = '323e4567-e89b-42d3-a456-426614174000';
 
 async function invoke(body, { active = true, revoked = true,
   claim = [{ recipient_id: recipient, recipient_email: 'invitee@example.test' }],
-  inviteError = null, invitedId = recipient, actorRole = 'school_admin', aal = 'aal2' } = {}) {
+  inviteError = null, linkError = null, invitedId = recipient, actorRole = 'school_admin', aal = 'aal2' } = {}) {
   let handler;
   const calls = [];
   const token = `x.${Buffer.from(JSON.stringify({ aal })).toString('base64url')}.x`;
   const admin = {
     auth: {
       getUser: async () => ({ data: { user: { id: actor } }, error: null }),
+      resetPasswordForEmail: async (email, options) => {
+        calls.push({ method: 'password_link', email, options });
+        return { data: {}, error: linkError };
+      },
       admin: { inviteUserByEmail: async (email, options) => {
         calls.push({ method: 'email_invite', email, options });
         return { data: { user: { id: invitedId } }, error: inviteError };
@@ -43,7 +48,7 @@ async function invoke(body, { active = true, revoked = true,
   };
   const source = readFileSync('supabase/functions/manage-staff-invitation/index.ts', 'utf8')
     .replace(/^import .*;\n/gm, '');
-  vm.runInNewContext(stripTypeScriptTypes(source), Object.assign({...rateBudgetBindings,
+  vm.runInNewContext(stripTypeScriptTypes(source), Object.assign({...rateBudgetBindings, ...invitationEmail,
     createClient: () => admin, hasActiveLiveSession: async () => active,
     Deno: { env: { get: () => 'configured' }, serve: fn => { handler = fn; } },
     Response, console, atob,
@@ -103,7 +108,7 @@ test('resend denies invalid, unauthorized and failed deliveries without claiming
   assert.equal(denied.status, 409);
   assert.equal(denied.calls.some(x => x.method === 'email_invite'), false);
   const error = await invoke({ action: 'resend', invitationId: invitation },
-    { inviteError: { code: 'email_exists', status: 422 } });
+    { inviteError: { code: 'unexpected_failure', status: 500 } });
   assert.equal(error.status, 503);
   assert.equal(error.body.resendRequested, undefined);
   const quota = await invoke({ action: 'resend', invitationId: invitation },
@@ -114,4 +119,17 @@ test('resend denies invalid, unauthorized and failed deliveries without claiming
   const mismatch = await invoke({ action: 'resend', invitationId: invitation },
     { invitedId: actor });
   assert.equal(mismatch.status, 503);
+});
+
+test('a person who already opened the earlier email gets a password link to the ledger address', async () => {
+  const exists = { inviteError: { code: 'email_exists', status: 422 } };
+  const sent = await invoke({ action: 'resend', invitationId: invitation, email: 'attacker@example.test' }, exists);
+  assert.deepEqual([sent.status, sent.body.resendRequested], [200, true]);
+  assert.equal(sent.calls.at(-1).method, 'password_link');
+  assert.equal(sent.calls.at(-1).email, 'invitee@example.test');
+  assert.equal(sent.calls.at(-1).options.redirectTo, 'https://www.haiedu.am/account-access');
+  const limited = await invoke({ action: 'resend', invitationId: invitation }, { ...exists, linkError: { code: 'over_email_send_rate_limit' } });
+  assert.deepEqual([limited.status, limited.body.error], [429, 'email_rate_limited']);
+  const failed = await invoke({ action: 'resend', invitationId: invitation }, { ...exists, linkError: { code: 'unexpected_failure' } });
+  assert.deepEqual([failed.status, failed.body.error], [503, 'resend_delivery_unavailable']);
 });

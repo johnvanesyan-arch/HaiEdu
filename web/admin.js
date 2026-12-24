@@ -290,6 +290,7 @@ function renderInvitations() {
     return [waiting && uiText("admin.school_admin.countWaiting",{count:String(waiting)},adminTextHy), expired && uiText("admin.school_admin.countExpired",{count:String(expired)},adminTextHy)].filter(Boolean).map(countText).join(" ");
   };
   inviteMessage("");
+  renderSchoolInvites();
   $("invitesRetry").hidden = !invitationsFailed;
   $("invitesCount").textContent = counts(schools);
   $("teacherInvitesCount").textContent = counts(teachers);
@@ -301,10 +302,15 @@ function renderInvitations() {
   }
 }
 
+const inviteState = (invite) => invite.expired ? uiText("admin.school_admin.loadPendingInvites.6",undefined,adminTextHy)
+  : uiText("admin.school_admin.loadPendingInvites.7",{value1:String(fmtDate(invite.expires_at))},adminTextHy);
+
+// Only the school's own admin can send a teacher's invitation; here it can only be cancelled.
 function inviteRow(invite) {
-  const state = invite.expired ? uiText("admin.school_admin.loadPendingInvites.6",undefined,adminTextHy) : uiText("admin.school_admin.loadPendingInvites.7",{value1:String(fmtDate(invite.expires_at))},adminTextHy);
+  const sendable = invite.kind !== "teacher";
+  const state = inviteState(invite);
   const button = (action, label, look = "") => `<button type="button" class="ghost${look}" data-invite-action="${action}" data-invite="${esc(invite.invitation_id)}">${esc(label)}</button>`;
-  return `<li data-testid="admin-invite-row"${invite.expired ? ' class="expired"' : ""}><div><strong>${esc(invite.school_name || invite.recipient_email)}</strong><span>${esc([invite.recipient_email, invite.subject_name, state].filter(Boolean).join(" · "))}</span>${invite.expired ? `<small>${esc(uiText("admin.school_admin.expiredHelp",undefined,adminTextHy))}</small>` : ""}</div><div class="sa-actions">${invite.expired ? "" : button("resend", uiText("admin.school_admin.loadPendingInvites.8",undefined,adminTextHy))}${button("revoke", invite.expired ? uiText("admin.school_admin.removeExpired",undefined,adminTextHy) : uiText("control.cancel"), " sa-link danger-ghost")}</div></li>`;
+  return `<li data-testid="admin-invite-row"${invite.expired ? ' class="expired"' : ""}><div><strong>${esc(invite.school_name || invite.recipient_email)}</strong><span>${esc([invite.recipient_email, invite.subject_name, state].filter(Boolean).join(" · "))}</span>${invite.expired && sendable ? `<small>${esc(uiText("admin.school_admin.expiredHelp",undefined,adminTextHy))}</small>` : ""}</div><div class="sa-actions">${sendable ? button("resend", invite.expired ? uiText("admin.school_admin.inviteAgain",undefined,adminTextHy) : uiText("admin.school_admin.loadPendingInvites.8",undefined,adminTextHy)) : ""}${button("revoke", invite.expired ? uiText("admin.school_admin.removeExpired",undefined,adminTextHy) : uiText("control.cancel"), " sa-link danger-ghost")}</div></li>`;
 }
 
 async function handleInvite(button) {
@@ -321,9 +327,17 @@ async function handleInvite(button) {
     if ((action === "resend" ? result?.resendRequested : result?.revoked) !== true) throw new Error("invitation_unchanged");
     await loadInvitations();
     if (epoch !== adminSessionEpoch || invitationsFailed) return;
-    inviteMessage(action === "revoke" ? uiText("admin.school_admin.loadPendingInvites.15",undefined,adminTextHy) : uiText("admin.school_admin.loadPendingInvites.11",undefined,adminTextHy));
+    inviteMessage(action === "revoke" ? uiText("admin.school_admin.loadPendingInvites.15",undefined,adminTextHy) : invite.expired ? uiText("admin.school_admin.inviteAgainDone",undefined,adminTextHy) : uiText("admin.school_admin.loadPendingInvites.11",undefined,adminTextHy));
   } catch (error) {
     if (epoch !== adminSessionEpoch) return;
+    if (action === "resend" && invite.expired && error?.message !== "mfa_required") {
+      // The new invitation is saved before its email is sent, so read the list again before saying what happened.
+      const saved = ["resend_delivery_unavailable", "email_rate_limited"].includes(error?.message);
+      await loadInvitations();
+      if (epoch === adminSessionEpoch && !invitationsFailed) inviteMessage(rateLimitMessage(error) ?? (saved
+        ? uiText("admin.school_admin.inviteUnsent",undefined,adminTextHy) : uiText("admin.school_admin.inviteAgainFailed",undefined,adminTextHy)), true);
+      return;
+    }
     buttons.forEach((item) => { item.disabled = false; });
     const known = ["email_rate_limited", "resend_unavailable", "mfa_required"].includes(error?.message);
     inviteMessage(rateLimitMessage(error) ?? (known ? friendlyError(error) : action === "revoke" ? uiText("admin.school_admin.loadPendingInvites.14",undefined,adminTextHy) : uiText("admin.school_admin.loadPendingInvites.10",undefined,adminTextHy)), true);
@@ -342,6 +356,9 @@ function schoolMessage(text, bad = false) {
   $("schoolMessage").classList.toggle("is-error", bad);
 }
 
+const sentMessage = (result) => result?.delivery === "failed" ? [uiText("admin.school_admin.inviteUnsent",undefined,adminTextHy), true]
+  : [uiText("admin.school_admin.invite.5",undefined,adminTextHy), false];
+
 async function inviteSchool(event) {
   event.preventDefault();
   const form = event.currentTarget, button = form.querySelector("button[type=submit]"), epoch = adminSessionEpoch;
@@ -349,18 +366,64 @@ async function inviteSchool(event) {
   button.disabled = true;
   schoolMessage(uiText("admin.school_admin.invite",undefined,adminTextHy));
   try {
-    await invoke("provision-staff-account", { kind:"school_admin", schoolName:$("schoolName").value.trim(), email:$("schoolAdminEmail").value.trim() });
+    const result = await invoke("provision-staff-account", { kind:"school_admin", schoolName:$("schoolName").value.trim(), email:$("schoolAdminEmail").value.trim() });
     if (epoch !== adminSessionEpoch) return;
     form.reset();
     openInviteForm(false);
     await loadInvitations();
     if (epoch !== adminSessionEpoch || invitationsFailed) return;
-    inviteMessage(uiText("admin.school_admin.invite.5",undefined,adminTextHy));
+    inviteMessage(...sentMessage(result));
   } catch (error) {
     if (epoch !== adminSessionEpoch) return;
     if (error?.message === "mfa_required") return void window.location.assign("./admin-security.html");
     schoolMessage(rateLimitMessage(error) ?? (error?.message === "email_rate_limited" ? friendlyError(error) : uiText("admin.school_admin.invite.4",undefined,adminTextHy)), true);
   } finally { button.disabled = false; }
+}
+
+// Another admin for the school that is open now. Nothing changes for the admins it already has.
+function bindAdminInvite(target, schoolId) {
+  const form = target.querySelector("#schoolAdminForm"), opener = target.querySelector("[data-invite-admin]"), result = target.querySelector("#schoolAdminMessage");
+  const say = (text, bad = false) => {
+    result.textContent = text;
+    result.classList.toggle("is-error", bad);
+    result.classList.toggle("is-success", Boolean(text) && !bad);
+  };
+  const show = (open) => {
+    form.hidden = !open;
+    opener.hidden = open;
+    opener.setAttribute("aria-expanded", String(open));
+    (open ? form.querySelector("input") : opener).focus();
+  };
+  opener.addEventListener("click", () => { say(""); show(true); });
+  form.querySelector("[data-close-invite]").addEventListener("click", () => { say(""); show(false); });
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button = form.querySelector("button[type=submit]"), epoch = adminSessionEpoch;
+    if (button.disabled) return;
+    button.disabled = true;
+    say(uiText("admin.school_admin.invite",undefined,adminTextHy));
+    try {
+      const sent = await invoke("provision-staff-account", { kind:"school_admin", schoolId, email:form.querySelector("input").value.trim() });
+      if (epoch !== adminSessionEpoch) return;
+      form.reset();
+      show(false);
+      say(...sentMessage(sent));
+      await loadInvitations();
+    } catch (error) {
+      if (epoch !== adminSessionEpoch) return;
+      if (error?.message === "mfa_required") return void window.location.assign("./admin-security.html");
+      say(rateLimitMessage(error) ?? (error?.message === "email_rate_limited" ? friendlyError(error) : uiText("admin.school_admin.invite.4",undefined,adminTextHy)), true);
+    } finally { button.disabled = false; }
+  });
+}
+
+// The open school shows who is already invited, so the same person is not invited twice.
+function renderSchoolInvites() {
+  const list = $("schoolAdminInvites");
+  if (!list) return;
+  const waiting = (invitations || []).filter((invite) => invite.kind === "school_admin" && invite.school_id === list.dataset.school);
+  list.hidden = !waiting.length;
+  list.innerHTML = waiting.map((invite) => `<li data-testid="admin-school-invite"${invite.expired ? ' class="expired"' : ""}><div><strong>${esc(invite.recipient_email)}</strong><span>${esc(uiText("admin.platform.school.invited",{state:String(inviteState(invite))},adminTextHy))}</span></div><a href="#invitesPanel">${esc(uiText("admin.platform.school.openInvites",undefined,adminTextHy))}</a></li>`).join("");
 }
 
 // The place in the school and the account itself are two different things; each is named only when it needs attention.
@@ -393,6 +456,14 @@ function renderSchoolDetail(data) {
   target.innerHTML = `<div class="sa-stats">${stats.map(([value, label]) => `<div class="sa-stat"><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`).join("")}</div>
   <section class="card sa-card" data-testid="admin-school-admins"><h2>${esc(uiText("admin.platform.school.admins",undefined,adminTextHy))} ${countText(admins.length)}</h2>
     ${admins.length ? `<ul class="sa-rows">${admins.map((user) => `<li>${openAccount(user, "sa-row", `<div><strong>${esc(displayUser(user))}</strong><span>${esc(user.email || uiText("admin.platform.noEmail",undefined,adminTextHy))}</span></div><em>${schoolTrouble(user) || esc(statusLabel("active"))}</em><i aria-hidden="true">›</i>`)}</li>`).join("")}</ul>` : `<p class="admin-bad">${esc(uiText("admin.platform.school.noAdmin",undefined,adminTextHy))}</p>`}
+    <ul id="schoolAdminInvites" class="sa-invites" data-school="${esc(school.id)}" hidden></ul>
+    <p id="schoolAdminMessage" class="message" role="status" aria-live="polite"></p>
+    <button type="button" class="ghost" data-invite-admin data-testid="admin-school-invite-open" aria-expanded="false" aria-controls="schoolAdminForm">${esc(admins.length ? uiText("admin.platform.school.inviteAdmin",undefined,adminTextHy) : uiText("admin.platform.school.inviteFirstAdmin",undefined,adminTextHy))}</button>
+    <form id="schoolAdminForm" class="sa-form" data-testid="admin-school-invite-form" hidden>
+      <label class="form-field sa-form-wide"><span>${esc(uiText("admin.platform.school.newAdminEmail",undefined,adminTextHy))}</span><input type="email" required autocomplete="off" inputmode="email" /></label>
+      <p class="sa-muted sa-form-wide">${esc(uiText("admin.platform.school.inviteDays",undefined,adminTextHy))}${admins.length ? ` ${esc(uiText("admin.platform.school.inviteAdminHelp",undefined,adminTextHy))}` : ""}</p>
+      <div class="sa-actions sa-form-wide"><button type="submit">${esc(uiText("admin.platform.school.sendInvite",undefined,adminTextHy))}</button><button type="button" class="ghost sa-link" data-close-invite>${esc(uiText("control.close"))}</button></div>
+    </form>
   </section>
   <section class="card sa-card" data-testid="admin-school-teachers"><h2>${esc(uiText("admin.platform.home.teachers",undefined,adminTextHy))} ${countText(teachers.length)}</h2>
     ${teachers.length ? `<ul class="admin-people">${teachers.map((teacher, index) => {
@@ -401,6 +472,8 @@ function renderSchoolDetail(data) {
     }).join("")}</ul>${teachers.length > firstTeachers ? `<button type="button" class="ghost" data-more-teachers>${esc(uiText("admin.platform.school.more",{count:String(teachers.length - firstTeachers)},adminTextHy))}</button>` : ""}` : `<p class="sa-muted">${esc(uiText("admin.platform.school.noTeachers",undefined,adminTextHy))}</p>`}
   </section>`;
   bindAccountLinks(target);
+  bindAdminInvite(target, school.id);
+  renderSchoolInvites();
   target.querySelector("[data-more-teachers]")?.addEventListener("click", (event) => {
     const hidden = [...target.querySelectorAll(".admin-people > li[hidden]")];
     hidden.forEach((item) => { item.hidden = false; });
@@ -539,7 +612,7 @@ async function loadSchools(isCurrent = () => true, arrived = true) {
   }));
 }
 
-async function loadSchoolDetail(isCurrent = () => true) {
+async function loadSchoolDetail(isCurrent = () => true, arrived = true) {
   const schoolId = requestedSchoolId();
   disposeSchoolAnalytics();
   disposeSchoolAnalytics = () => {};
@@ -551,6 +624,7 @@ async function loadSchoolDetail(isCurrent = () => true) {
   const data = await invoke("get-admin-dashboard", { view: "school_detail", schoolId });
   if (!isCurrent()) return;
   renderSchoolDetail(data);
+  if (arrived) void loadInvitations();
   $("schoolResults").dataset.school = schoolId;
 }
 

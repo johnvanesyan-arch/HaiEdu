@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- staff-changes-phase-1-20261224 -->
+**24 December 2026 UTC — [Staff changes phase 1 built on the branch](staff-changes-phase-1-20261224.md).** John approved building parts A and B and the access rule fix: another admin for an existing school, inviting an address again, and removing a subject that has no open class. Not merged, installed or deployed; the database package, four Edge Functions and the pages each need approval. Handing over a class is not approved. Affected production QA: `sprint-14-actions-qa`, `sprint-14d-analytics-qa`; no script change. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- staff-changes-proposal-20261224 -->
 **24 December 2026 UTC — [Staff changes proposed](staff-changes-proposal-20261224.md).** Adding an admin to an existing school, inviting an address again, removing a subject and handing a class to another teacher. Nothing is built, deployed or approved. Finding: ending or closing a teacher's access stops their students' work, and the page does not say so. Affected production QA: none.
 
