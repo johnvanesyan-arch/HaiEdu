@@ -11,16 +11,16 @@ async function heldReady(slot){const deadline=Date.now()+10000;while(!slot.relea
 // MFA/router initialization is deliberately outside this isolated component.
 async function adminModule(){
  const source=await readFile('web/admin.js','utf8'),ast=ts.createSourceFile('admin.js',source,ts.ScriptTarget.Latest,true);
- const names=['fmtDate','displayUser','statusLabel','setMessage','friendlyError','invoke','cacheUsers','renderDeletionRequests','loadDeletions','executeDeletion'];
+ const names=['fmtDate','displayUser','statusLabel','setMessage','friendlyError','invoke','cacheUsers','renderDeletionRequests','countDeletions','rejectionLabel','loadDeletions','askInDialog','executeDeletion'];
  const functions=names.map(name=>{const n=ast.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.text===name);assert.ok(n,name);return n.getText(ast);}).join('\n');
  return `import{erasurePresentation}from'/task-privacy-view.mjs';
-import{numericDateTime}from'/local-dates.mjs';
+import{numericDate}from'/local-dates.mjs';
  import{escapeHtml as esc}from'/text-safety.mjs';
  import{invokeRateAware,rateLimitMessage}from'/rate-budget-feedback.mjs';
  import{errorTextHy,ownErrorLabel}from'/interface-errors.hy.mjs';
  import{uiText}from'/interface-locale.mjs';
  import{adminTextHy}from'/admin-copy.hy.mjs';
- const supabase=window.__client,$=id=>document.getElementById(id),accountCache=new Map(),pendingDeletionIds=new Set();let actor=null;
+ const supabase=window.__client,$=id=>document.getElementById(id),accountCache=new Map(),pendingDeletionIds=new Set(),countText=count=>'· '+count,emptyRow=text=>'<li>'+esc(text)+'</li>',requestPerson=()=>'';let actor=null,deletionsVersion=0,closeDialog=()=>{};
  const approveDeletion=()=>{throw Error('Not in this execution fixture');},rejectDeletion=approveDeletion;
  ${functions}
  document.querySelector('#console').classList.remove('hidden');for(const e of document.querySelectorAll('.admin-view'))e.hidden=e.id!=='deletionsSection';
@@ -33,11 +33,11 @@ async function surface(t,{mode='privacy',actor=10,width=390,large=false}={}){
  const bc=await browser.newContext({viewport:{width,height:1000},reducedMotion:'reduce'});t.after(()=>bc.close());
  const p=await bc.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(10000);let held=null,drop=false;
  await p.addInitScript(({actor,credential,large})=>{
-  let session={user:{id:actor},access_token:credential};const listeners=[];window.__calls=[];window.__confirms=0;window.__settled=0;
-  window.confirm=()=>{window.__confirms++;return true;};window.prompt=()=> 'DELETE';
+  let session={user:{id:actor},access_token:credential};const listeners=[];window.__calls=[];window.__settled=0;
+
   window.__client={auth:{getSession:async()=>({data:{session}}),getUser:async()=>({data:{user:{...session?.user,email:'synthetic@example.invalid'}}}),onAuthStateChange:fn=>{listeners.push(fn);return{data:{subscription:{unsubscribe(){}}}};}},functions:{invoke:async(name,{body})=>{
    window.__calls.push({name,body});const r=await fetch('/fixture/'+name,{method:'POST',headers:{Authorization:'Bearer '+credential,'Content-Type':'application/json'},body:JSON.stringify(body)}),data=await r.json();if(name==='manage-admin-account')window.__settled++;return r.ok?{data}:{data,error:{message:data.error,context:r}};
-  }}};window.__switch=()=>{session={user:{id:'another-account'}};for(const fn of listeners)fn('SIGNED_IN',session);document.querySelector('#consoleMessage').textContent='Other account';document.querySelector('#deletionRows').innerHTML='<tr><td>Other account</td></tr>';};
+  }}};window.__switch=()=>{session={user:{id:'another-account'}};for(const fn of listeners)fn('SIGNED_IN',session);document.querySelector('#consoleMessage').textContent='Other account';document.querySelector('#deletionRows').innerHTML='<li>Other account</li>';};
   if(large)document.addEventListener('DOMContentLoaded',()=>document.documentElement.style.fontSize='32px');
  },{actor:id(mode==='admin'?40:actor),credential:privacyToken(mode==='admin'?40:actor),large});
  await bc.route('**/*',async route=>{
@@ -79,14 +79,16 @@ test('real student account controller permits cancellation before execution and 
 });
 test('actual admin deletion binding serializes clicks, reports upload drain and recovers a lost final completion reply',async t=>{
  const f=await surface(t,{mode:'admin'}),p=f.p,held=f.hold();
- await p.evaluate(()=>{document.querySelector('[data-delete-execute]').click();document.querySelector('[data-delete-execute]').click();});await expect(p.locator('[data-delete-execute]')).toBeDisabled();
+ await p.evaluate(()=>{document.querySelector('[data-delete-execute]').click();document.querySelector('[data-delete-execute]').click();});await confirmErase(p);await expect(p.locator('[data-delete-execute]')).toBeDisabled();
  await heldReady(held);held.release();await expect(p.locator('#consoleMessage')).toContainText('վերբեռնումների ավարտին');await expect(p.locator('[data-delete-execute]')).toHaveText('Շարունակել ջնջումը');await expect(p.locator('[data-delete-reject]')).toHaveCount(0);assert.equal(await p.evaluate(()=>window.__calls.filter(c=>c.name==='manage-admin-account').length),1);
- await f.drainElapsed();f.drop();await p.locator('[data-delete-execute]').focus();await p.keyboard.press('Enter');await expect(p.locator('#consoleMessage')).toContainText('վերջնականապես ջնջվել է');await expect(p.locator('[data-delete-execute]')).toHaveCount(0);assert.equal(await p.evaluate(()=>window.__confirms),1);assert.equal((await f.db.query("select count(*)::int n from security_audit_log where action='admin.student_account_erased'")).rows[0].n,1);assert.deepEqual(f.errors,[]);
+ await f.drainElapsed();f.drop();await p.locator('[data-delete-execute]').focus();await p.keyboard.press('Enter');await expect(p.locator('#consoleMessage')).toContainText('վերջնականապես ջնջվել է');await expect(p.locator('[data-delete-execute]')).toHaveCount(0);await expect(p.getByRole('dialog')).toHaveCount(0);assert.equal((await f.db.query("select count(*)::int n from security_audit_log where action='admin.student_account_erased'")).rows[0].n,1);assert.deepEqual(f.errors,[]);
 });
 test('unknown deletion reply refreshes the execution marker and late response cannot paint another admin account',async t=>{
- const f=await surface(t,{mode:'admin'}),p=f.p;f.drop();await p.locator('[data-delete-execute]').click();await expect(p.locator('[data-delete-execute]')).toHaveText('Շարունակել ջնջումը');await expect(p.locator('[data-delete-reject]')).toHaveCount(0);
+ const f=await surface(t,{mode:'admin'}),p=f.p;f.drop();await p.locator('[data-delete-execute]').click();await confirmErase(p);await expect(p.locator('[data-delete-execute]')).toHaveText('Շարունակել ջնջումը');await expect(p.locator('[data-delete-reject]')).toHaveCount(0);
  await f.drainElapsed();const held=f.hold();await p.locator('[data-delete-execute]').click();await heldReady(held);await p.evaluate(()=>window.__switch());held.release();await p.waitForFunction(()=>window.__settled===2);await expect(p.locator('#consoleMessage')).toHaveText('Other account');await expect(p.locator('#deletionRows')).toHaveText('Other account');assert.deepEqual(f.errors,[]);
 });
+// The first erasure asks for the student's name (this account has no address); a started one continues at once.
+async function confirmErase(p){const dialog=p.getByRole('dialog');await dialog.getByRole('textbox').fill('Փորձնական աշակերտ');await dialog.getByRole('button',{name:'Ջնջել վերջնականապես'}).click();await expect(dialog).toBeHidden();}
 async function layout(p,selector,stamp){
  await p.evaluate(()=>document.fonts.ready);const g=await p.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,outside:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,15).map(e=>({tag:e.tagName,id:e.id,class:e.className,right:e.getBoundingClientRect().right}))}));
  if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR)await writeFile(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+`/task-${stamp}-geometry.json`,JSON.stringify(g));
@@ -98,7 +100,7 @@ for(const width of [390,768,1280])test(`privacy and admin execution states retai
   const f=await surface(t,{mode,actor,width,large:true}),p=f.p;
   if(mode==='privacy'&&actor===10){await f.privacy('prepare',{requestId:f.requestId});await p.reload();await expect(p.locator('#deletionState')).toContainText('այլևս չեք կարող չեղարկել');await expect(p.locator('#accountStatus')).toHaveText('Ջնջումն ընթացքի մեջ է');}
   else if(mode==='privacy'){await expect(p.locator('#inventory')).toContainText('Կցված PDF ֆայլեր');}
-  else{await p.locator('[data-delete-execute]').click();await expect(p.locator('#consoleMessage')).toContainText('վերբեռնումների ավարտին');await expect(p.locator('[data-delete-execute]')).toBeEnabled();}
+  else{await p.locator('[data-delete-execute]').click();await confirmErase(p);await expect(p.locator('#consoleMessage')).toContainText('վերբեռնումների ավարտին');await expect(p.locator('[data-delete-execute]')).toBeEnabled();}
   if(mode==='admin'){await p.locator('[data-delete-execute]').scrollIntoViewIfNeeded();assert.equal(await p.locator('[data-delete-execute]').evaluate(b=>{const r=b.getBoundingClientRect();return b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}),true,'Progress message must not cover Resume');}
   if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){await mkdir(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR,{recursive:true});await p.screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+`/task-${label}-${width}-200.png`,fullPage:true});if(mode==='privacy')await p.locator('#studentInventory').screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+`/task-${label}-inventory-${width}-200.png`});}
   assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).fontSize),'32px');

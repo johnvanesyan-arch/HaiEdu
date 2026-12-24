@@ -1,6 +1,6 @@
 # Master admin audit — 24 December 2026
 
-John asked for an audit of the master admin pages. This is a read-only audit. Nothing here is approved or built.
+John asked for an audit of the master admin pages. This is a read-only audit. After seeing mock-ups, John approved items 1–7; they are described in [master admin pages](master-admin-pages-20261224.md). Items 8–10 are not approved.
 
 ## What was checked
 

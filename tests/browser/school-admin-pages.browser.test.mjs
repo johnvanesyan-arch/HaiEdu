@@ -435,13 +435,13 @@ test('on a phone each result keeps to one line and a long subject name is not cu
   assert.deepEqual(errors, []);
 });
 
-test('the platform administrator keeps the invitation list without the school pages', async t => {
-  const {page, errors} = await open(t, 'school-admin.html', Object.assign(world(), {role: 'admin'}));
-  await expect(page.locator('#masterPanel')).toBeVisible();
-  await expect(page.getByTestId('school-invite-row')).toHaveCount(2);
-  await expect(page.locator('#refreshInvitesBtn')).toBeVisible();
-  for (const id of ['overviewPanel', 'teachersPanel', 'resultsPanel', 'yearPanel']) await expect(page.locator(`#${id}`)).toBeHidden();
-  assert.deepEqual(errors, []);
+test('the skip link keeps the chosen section open', async t => {
+  const {page} = await open(t, 'school-admin.html#teachersPanel');
+  await expect(page.locator('#teachersPanel')).toBeVisible();
+  await page.locator('.skip-link').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+  await expect(page.locator('#teachersPanel')).toBeVisible();
 });
 
 for (const path of ['school-admin.html#teachersPanel', 'school-teacher.html?school=s1&membership=t1']) test(`signing out clears school data from ${path.split(/[?#]/)[0]}`, async t => {

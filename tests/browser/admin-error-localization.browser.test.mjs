@@ -143,7 +143,7 @@ for(const width of [1365,390])test(`privacy unknown diagnostics use fixed Armeni
 });
 
 test('admin known-code labels exclude raw details and unknown or inherited codes use safe fallback',async t=>{
-  for(const[code,text]of [['admin_required','Այս հաշիվը չունի master admin իրավունք։'],['unknown_provider_failure',errorTextHy.operationRetry],['constructor',errorTextHy.operationRetry],['toString',errorTextHy.operationRetry]]){
+  for(const[code,text]of [['admin_required','Այս հաշիվը հարթակի ադմինի իրավունք չունի։'],['unknown_provider_failure',errorTextHy.operationRetry],['constructor',errorTextHy.operationRetry],['toString',errorTextHy.operationRetry]]){
     const f=await fixture(t,'admin',{code});await f.page.evaluate(()=>window.__adminAction());await safe(f,'#consoleMessage',text);
     assert.equal(await f.page.evaluate(()=>window.__localeFixture.calls.length),1);
   }

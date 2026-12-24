@@ -21,10 +21,12 @@ class Element {
  replaceChildren(){this.textContent='';this.innerHTML='';}addEventListener(k,f){this.listeners.set(k,f);}querySelectorAll(){return [];}querySelector(){return null;}
 }
 function harness({initial=session('A'),heldInitial=false}={}){
- const initialRead=deferred(),nodes=new Map(),calls={profiles:[],aal:[],views:[]};let listener,current=initial;
+ const initialRead=deferred(),nodes=new Map(),calls={profiles:[],aal:[],views:[],other:[]};let listener,current=initial;
  const get=id=>{if(!nodes.has(id))nodes.set(id,new Element());return nodes.get(id);};
  const profile=(id,pinned,token)=>{const d=deferred();calls.profiles.push({id,pinned,token,...d});return d.promise;};
- const client={auth:{getSession:()=>heldInitial?initialRead.promise:Promise.resolve({data:{session:initial}}),onAuthStateChange:f=>listener=f,mfa:{getAuthenticatorAssuranceLevel:token=>{const d=deferred();calls.aal.push({token,actor:current?.user?.id,...d});return d.promise;}}},from(){let id;return{select(){return this;},eq(_k,v){id=v;return this;},maybeSingle:()=>profile(id,false,current?.access_token)};},functions:{invoke:(name,{body})=>{const d=deferred();calls.views.push({name,body,actor:current?.user?.id,...d});return d.promise;}}};
+ const client={auth:{getSession:()=>heldInitial?initialRead.promise:Promise.resolve({data:{session:initial}}),onAuthStateChange:f=>listener=f,mfa:{getAuthenticatorAssuranceLevel:token=>{const d=deferred();calls.aal.push({token,actor:current?.user?.id,...d});return d.promise;}}},from(){let id;return{select(){return this;},eq(_k,v){id=v;return this;},maybeSingle:()=>profile(id,false,current?.access_token)};},functions:{invoke:(name,{body})=>{const d=deferred();
+  // Home also reads the invitation list on its own; these tests follow the authorized dashboard reads.
+  (name==='get-admin-dashboard'?calls.views:calls.other).push({name,body,actor:current?.user?.id,...d});return d.promise;}}};
  const loading=vm.runInNewContext(`(async()=>{${source};return {bootstrapAdminConsole,ensureMfa,snapshot:()=>({actor,adminEntryPromise})};})()`,Object.assign({},interfaceCopyBindings,{...rate,...copy,accountSessionIdentity,esc:escapeHtml,isSafeInternalHref,window:{__haieduSupabaseClient:client,location:{hash:''},addEventListener(){}},document:{getElementById:get,querySelectorAll:()=>[]},atob,TextDecoder,location:{href:'https://fixture.invalid/admin.html'},Response,SUPABASE_URL:'https://fixture.invalid',SUPABASE_PUBLISHABLE_KEY:'fixture',createReadOnlyClient(_u,_k,{accessToken}){return{from(){let id;return{select(){return this;},eq(_k,v){id=v;return this;},maybeSingle:async()=>profile(id,true,await accessToken())};}};}}));
  return {loading,calls,get,event(event,next){current=next;listener(event,next);},initialRead};
 }

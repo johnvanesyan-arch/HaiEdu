@@ -109,6 +109,12 @@ async function authorize(state) {
 }
 
 async function assertSelected({ page, views, workspace }, selected) {
+  if (workspace === "platform") {
+    // The page shows its own section; the menu marks the item that section belongs to.
+    const href = { overviewSection: "./admin.html", archiveSection: "#accountsSection", deletionsSection: "#accountsSection" }[selected] ?? `#${selected}`;
+    assert.deepEqual(await page.locator('.hm-role-nav a[aria-current="page"]').evaluateAll((links) => links.map((link) => link.getAttribute("href"))), [href]);
+    return;
+  }
   const visibility = await page.evaluate((ids) => ids.map((id) => {
     const element = document.getElementById(id);
     return { id, hidden: element.hidden, visible: getComputedStyle(element).display !== "none" };
@@ -187,7 +193,7 @@ test("platform views settle without redundant visibility writes", options, async
   await authorize(state);
   for (const selected of platformViews) {
     if (selected !== platformViews[0]) {
-      await page.locator(`.hm-role-nav a[href="#${selected}"]`).click();
+      await page.evaluate((id) => { location.hash = id; }, selected);
     }
     await assertResponsive(state);
     await assertSelected(state, selected);

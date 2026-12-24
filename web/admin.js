@@ -1,95 +1,102 @@
-import {numericDateTime} from './local-dates.mjs';
+import {numericDate,numericDateTime} from './local-dates.mjs';
 import {uiText} from './interface-locale.mjs';
 import {adminTextHy} from './admin-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {errorTextHy,ownErrorLabel} from './interface-errors.hy.mjs';
 import {escapeHtml as esc,isSafeInternalHref} from './text-safety.mjs';
+import { schoolMembershipStatus } from "./school-membership-status.js";
 import {classHistoryMarkup} from './class-history.mjs';
 import {erasurePresentation} from './task-privacy-view.mjs';
 import { signOutAccount } from './account-signout.mjs';
 import { mountSchoolAnalytics } from "./school-analytics-view.mjs";
 import { createClient, createReadOnlyClient, accountSessionIdentity } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
-import { schoolMembershipStatus } from "./school-membership-status.js";
 
 const supabase = window.__haieduSupabaseClient ||= createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = (id) => document.getElementById(id);
 const pageSize = 20;
-const viewBySection = {
-  overviewSection: "overview",
-  schoolsSection: "schools",
-  accountsSection: "accounts",
-  archiveSection: "archive",
-  deletionsSection: "deletions",
-  auditSection: "audit",
+const firstTeachers = 8;
+const sectionByView = {
+  overview: "overviewSection",
+  schools: "schoolsSection",
+  school: "schoolSection",
+  accounts: "accountsSection",
+  archive: "archiveSection",
+  deletions: "deletionsSection",
+  audit: "auditSection",
 };
-const sections = Object.keys(viewBySection);
+const accountViews = ["accounts", "archive", "deletions"];
 let actor = null;
 let currentView = "overview";
+// Each reading of a view gets a number. Only the newest one may draw or report.
+let viewVersion = 0;
 let schoolPage = 1;
 let accountPage = 1;
 let archivePage = 1;
-let selectedSchoolId = null;
+let overviewData = null;
+let invitations = null;
+let invitationsFailed = false;
+let invitationsVersion = 0;
+let deletionsVersion = 0;
+let rosterVersion = 0;
+let disposeSchoolAnalytics = () => {};
+let closeDialog = () => {};
 let accountCache = new Map();
-const pendingDeletionIds=new Set();
-
+const pendingDeletionIds = new Set();
 
 function fmtDate(value) {
-  if (!value) return "—";
-  return numericDateTime(value) ?? "—";
+  return numericDate(value) ?? "—";
 }
 
 function roleLabel(role) {
-  return ({ admin:uiText("admin.admin.roleLabel",undefined,adminTextHy), content_admin:uiText("admin.admin.roleLabel.2",undefined,adminTextHy), school_admin:uiText("roles.schoolAdmin"), teacher:uiText("roles.teacher"), student:uiText("admin.admin.roleLabel.3",undefined,adminTextHy), parent:uiText("admin.admin.roleLabel.4",undefined,adminTextHy) })[role] || role || "—";
+  return ({ admin:uiText("roles.platformAdmin"), content_admin:uiText("roles.contentTeam"), school_admin:uiText("roles.schoolAdmin"), teacher:uiText("roles.teacher"), student:uiText("admin.platform.student",undefined,adminTextHy), parent:uiText("admin.platform.parent",undefined,adminTextHy) })[role] || role || "—";
 }
 
 function statusLabel(status) {
-  return ({ active:uiText("admin.admin.statusLabel",undefined,adminTextHy), suspended:uiText("admin.admin.statusLabel.2",undefined,adminTextHy), archived:uiText("admin.admin.statusLabel.3",undefined,adminTextHy), deletion_pending:uiText("admin.admin.statusLabel.4",undefined,adminTextHy), ended:uiText("admin.admin.statusLabel.5",undefined,adminTextHy), revoked:uiText("admin.admin.statusLabel.6",undefined,adminTextHy), pending:uiText("admin.admin.statusLabel.7",undefined,adminTextHy),processing:uiText("admin.admin.statusLabel.8",undefined,adminTextHy),completed:uiText("admin.admin.statusLabel.5",undefined,adminTextHy),rejected:uiText("admin.admin.statusLabel.9",undefined,adminTextHy),cancelled:uiText("admin.admin.statusLabel.6",undefined,adminTextHy) })[status] || status || "—";
-}
-
-function schoolStatusMarkup(user) {
-  const membership = schoolMembershipStatus(user?.membershipStatus);
-  const accountWarning = user?.accountStatus && user.accountStatus !== "active"
-    ? `<span class="status-chip ${esc(user.accountStatus)}">${esc(uiText("admin.admin.accountWarning",undefined,adminTextHy))} ${esc(statusLabel(user.accountStatus))}</span>`
-    : "";
-  return `<div class="school-status-stack"><span class="status-chip school-${membership.key}">${esc(membership.label)}</span>${accountWarning}</div>`;
+  return ({ active:uiText("admin.platform.status.active",undefined,adminTextHy), suspended:uiText("admin.platform.status.suspended",undefined,adminTextHy), archived:uiText("admin.platform.status.archived",undefined,adminTextHy), deletion_pending:uiText("admin.platform.status.deletionPending",undefined,adminTextHy), pending:uiText("admin.platform.status.pending",undefined,adminTextHy), processing:uiText("admin.platform.status.processing",undefined,adminTextHy), completed:uiText("admin.platform.status.completed",undefined,adminTextHy), rejected:uiText("admin.platform.status.rejected",undefined,adminTextHy), cancelled:uiText("admin.platform.status.cancelled",undefined,adminTextHy) })[status] || status || "—";
 }
 
 function displayUser(user) {
   if (!user) return "—";
-  return user.displayName || user.email || uiText("admin.admin.displayUser",{value1:String(String(user.id || "").slice(0, 8))},adminTextHy);
+  return user.displayName || user.email || uiText("admin.platform.unnamed",{value1:String(String(user.id || "").slice(0, 8))},adminTextHy);
 }
 
-function setMessage(text, bad = false) {
+function setMessage(text, bad = false, wait = false) {
   const target = $("consoleMessage");
   if (!target) return;
   target.textContent = text || "";
-  target.style.color = bad ? "#8a3342" : "#356246";
+  target.style.color = bad ? "#8a3342" : wait ? "" : "#356246";
+  if (wait) target.dataset.wait = "true";
+  else delete target.dataset.wait;
 }
 
 function friendlyError(error) {if(rateLimitMessage(error))return rateLimitMessage(error);
   const value = typeof error?.message === 'string' ? error.message : typeof error === 'string' ? error : '';
   const labels = {
-    mfa_required: uiText("admin.admin.labels",undefined,adminTextHy),
-    admin_required: uiText("admin.admin.labels.2",undefined,adminTextHy),
-    last_active_admin_protected: uiText("admin.admin.labels.3",undefined,adminTextHy),
-    last_active_school_admin_protected: uiText("admin.admin.labels.4",undefined,adminTextHy),
-    master_admin_deletion_forbidden: uiText("admin.admin.labels.5",undefined,adminTextHy),
-    cannot_change_own_role: uiText("admin.admin.labels.6",undefined,adminTextHy),
-    cannot_change_own_status: uiText("admin.admin.labels.7",undefined,adminTextHy),
-    account_type_immutable: uiText("admin.admin.labels.8",undefined,adminTextHy),
-    institutional_role_change_forbidden: uiText("admin.admin.labels.9",undefined,adminTextHy),
-    active_pristine_account_required: uiText("admin.admin.labels.10",undefined,adminTextHy),
-    suspend_before_archiving: uiText("admin.admin.labels.11",undefined,adminTextHy),
-    school_not_found: uiText("admin.admin.labels.12",undefined,adminTextHy),
-    class_not_found: uiText("admin.admin.labels.13",undefined,adminTextHy),
-    deletion_execution_started:uiText("admin.admin.labels.14",undefined,adminTextHy),
-    deletion_client_update_required:uiText("admin.admin.labels.15",undefined,adminTextHy),
-    task_privacy_storage_unavailable:uiText("admin.admin.labels.16",undefined,adminTextHy),
-    task_privacy_unavailable:uiText("admin.admin.labels.17",undefined,adminTextHy),
-    student_data_erasure_failed:uiText("admin.admin.labels.18",undefined,adminTextHy),
-    auth_user_delete_failed:uiText("admin.admin.labels.19",undefined,adminTextHy),
-    deletion_ban_failed:uiText("admin.admin.labels.20",undefined,adminTextHy),
+    mfa_required: uiText("admin.platform.error.mfa",undefined,adminTextHy),
+    admin_required: uiText("admin.platform.error.adminRequired",undefined,adminTextHy),
+    last_active_admin_protected: uiText("admin.platform.error.lastAdmin",undefined,adminTextHy),
+    last_active_school_admin_protected: uiText("admin.platform.error.lastSchoolAdmin",undefined,adminTextHy),
+    master_admin_deletion_forbidden: uiText("admin.platform.error.adminDeletion",undefined,adminTextHy),
+    cannot_change_own_role: uiText("admin.platform.error.ownRole",undefined,adminTextHy),
+    cannot_change_own_status: uiText("admin.platform.error.ownStatus",undefined,adminTextHy),
+    account_type_immutable: uiText("admin.platform.error.accountType",undefined,adminTextHy),
+    institutional_role_change_forbidden: uiText("admin.platform.error.schoolRole",undefined,adminTextHy),
+    active_pristine_account_required: uiText("admin.platform.error.cleanAccount",undefined,adminTextHy),
+    suspend_before_archiving: uiText("admin.platform.error.suspendFirst",undefined,adminTextHy),
+    school_not_found: uiText("admin.platform.error.school",undefined,adminTextHy),
+    class_not_found: uiText("admin.platform.error.class",undefined,adminTextHy),
+    staff_offboarding_required: uiText("admin.platform.error.staffDeletion",undefined,adminTextHy),
+    email_rate_limited: uiText("admin.school_admin.invite.3",undefined,adminTextHy),
+    staff_invitation_unavailable: uiText("admin.school_admin.invite.4",undefined,adminTextHy),
+    resend_unavailable: uiText("admin.school_admin.resendWait",undefined,adminTextHy),
+    deletion_execution_started:uiText("admin.platform.error.deletionStarted",undefined,adminTextHy),
+    deletion_client_update_required:uiText("admin.platform.error.deletionReload",undefined,adminTextHy),
+    task_privacy_storage_unavailable:uiText("admin.platform.error.deletionFiles",undefined,adminTextHy),
+    task_privacy_unavailable:uiText("admin.platform.error.deletionResult",undefined,adminTextHy),
+    student_data_erasure_failed:uiText("admin.platform.error.deletionData",undefined,adminTextHy),
+    auth_user_delete_failed:uiText("admin.platform.error.deletionAccount",undefined,adminTextHy),
+    deletion_ban_failed:uiText("admin.platform.error.deletionStart",undefined,adminTextHy),
   };
   return ownErrorLabel(labels,value) ?? errorTextHy.operationRetry;
 }
@@ -110,18 +117,39 @@ async function invoke(name, body = {}) {
   }
   return data;
 }
-
+// One school has its own address; "invitesPanel" is the link to the invitations inside Schools.
 function requestedView() {
   const section = window.location.hash.slice(1);
-  return viewBySection[section] || "overview";
+  if (section.startsWith("school=")) return "school";
+  if (section === "invitesPanel") return "schools";
+  return Object.keys(sectionByView).find((view) => sectionByView[view] === section) || "overview";
+}
+
+function requestedSchoolId() {
+  try { return decodeURIComponent(window.location.hash.slice("#school=".length)); }
+  catch { return ""; }
 }
 
 function showView(view) {
   currentView = view;
-  for (const id of sections) {
-    const section = $(id);
-    if (section) section.hidden = viewBySection[id] !== view;
-  }
+  for (const [name, id] of Object.entries(sectionByView)) $(id).hidden = name !== view;
+  $("accountsHead").hidden = !accountViews.includes(view);
+  document.querySelectorAll(".admin-tabs a").forEach((link) => {
+    if (link.getAttribute("href") === `#${sectionByView[view]}`) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  $("viewProblem").hidden = true;
+  const section = $(sectionByView[view]);
+  if (section.dataset.state !== "ready") section.dataset.state = "loading";
+  // The message about a failure stands directly under the page's heading.
+  if (!accountViews.includes(view)) section.querySelector(".sa-head")?.after($("viewProblem"));
+  else $("accountsHead").after($("viewProblem"));
+}
+
+function showProblem(error) {
+  $(sectionByView[currentView]).dataset.state = "failed";
+  $("viewProblemText").textContent = rateLimitMessage(error) ?? (currentView === "overview" ? uiText("admin.platform.home.failed",undefined,adminTextHy) : friendlyError(error));
+  $("viewProblem").hidden = false;
 }
 
 function renderPager(targetId, page, total, onChange) {
@@ -131,7 +159,7 @@ function renderPager(targetId, page, total, onChange) {
     if (target) target.innerHTML = "";
     return;
   }
-  target.innerHTML = `<button type="button" class="ghost" data-prev ${page <= 1 ? "disabled" : ""}>${esc(uiText("admin.admin.renderPager",undefined,adminTextHy))}</button><span>${esc(uiText("admin.admin.renderPager.2",undefined,adminTextHy))} ${page} / ${pages}</span><button type="button" class="ghost" data-next ${page >= pages ? "disabled" : ""}>${esc(uiText("admin.admin.renderPager.3",undefined,adminTextHy))}</button>`;
+  target.innerHTML = `<button type="button" class="ghost" data-prev ${page <= 1 ? "disabled" : ""}>${esc(uiText("admin.platform.pager.previous",undefined,adminTextHy))}</button><span>${esc(uiText("admin.platform.pager.page",undefined,adminTextHy))} ${page} / ${pages}</span><button type="button" class="ghost" data-next ${page >= pages ? "disabled" : ""}>${esc(uiText("admin.platform.pager.next",undefined,adminTextHy))}</button>`;
   target.querySelector("[data-prev]")?.addEventListener("click", () => onChange(page - 1));
   target.querySelector("[data-next]")?.addEventListener("click", () => onChange(page + 1));
 }
@@ -140,76 +168,247 @@ function cacheUsers(users = []) {
   for (const user of users) accountCache.set(user.id, user);
 }
 
-function actionButtons(user, compact = false) {
-  if (!user || user.id === actor?.id) return `<span class="protected-note">${esc(uiText("admin.admin.actionButtons",undefined,adminTextHy))}</span>`;
-  if (user.accountStatus === "active") return `<button class="secondary" data-action="suspend" data-user="${esc(user.id)}">${esc(uiText("admin.admin.actionButtons.2",undefined,adminTextHy))}</button>`;
-  if (user.accountStatus === "suspended") return `<button data-action="activate" data-user="${esc(user.id)}">${esc(uiText("admin.admin.actionButtons.3",undefined,adminTextHy))}</button><button class="secondary" data-action="archive" data-user="${esc(user.id)}">${esc(uiText("admin.admin.actionButtons.4",undefined,adminTextHy))}</button>`;
-  if (user.accountStatus === "archived") return `<button class="secondary" data-action="unarchive" data-user="${esc(user.id)}">${esc(uiText("admin.admin.actionButtons.7",undefined,adminTextHy))}</button>${user.role === "admin" ? `<span class="protected-note">${esc(uiText("admin.admin.actionButtons.6",undefined,adminTextHy))}</span>` : compact ? "" : `<span class="protected-note">${esc(uiText("admin.admin.actionButtons.5",undefined,adminTextHy))}</span>`}`;
-  return `<span class="protected-note">${esc(uiText("admin.admin.actionButtons.8",undefined,adminTextHy))}</span>`;
+const countText = (count) => `· ${count}`;
+const emptyRow = (text) => `<li class="admin-empty">${esc(text)}</li>`;
+
+function actionButtons(user) {
+  if (!user || user.id === actor?.id) return `<span class="sa-muted">${esc(uiText("admin.platform.action.own",undefined,adminTextHy))}</span>`;
+  const button = (action, label) => `<button type="button" class="ghost" data-action="${action}" data-user="${esc(user.id)}">${esc(label)}</button>`;
+  if (user.accountStatus === "active") return button("suspend", uiText("admin.platform.action.suspend",undefined,adminTextHy)) + renderRoleEditor(user);
+  if (user.accountStatus === "suspended") return button("activate", uiText("admin.platform.action.activate",undefined,adminTextHy)) + button("archive", uiText("admin.platform.action.archive",undefined,adminTextHy));
+  if (user.accountStatus === "archived") return button("unarchive", uiText("admin.platform.action.restore",undefined,adminTextHy));
+  return `<a class="admin-open-account" href="#deletionsSection">${esc(uiText("admin.platform.action.seeRequest",undefined,adminTextHy))}</a>`;
+}
+
+// Only the two platform roles can be exchanged; every other role belongs to its school or class.
+function renderRoleEditor(user) {
+  if (user.id === actor?.id || !["content_admin", "admin"].includes(user.role) || user.accountStatus !== "active") return "";
+  const next = user.role === "admin" ? "content_admin" : "admin";
+  return `<button type="button" class="ghost" data-set-role="${esc(user.id)}" data-role="${next}">${esc(uiText("admin.platform.action.role",undefined,adminTextHy))}</button>`;
 }
 
 function bindAccountActions(root = document) {
   root.querySelectorAll("button[data-action][data-user]").forEach((button) => {
     button.addEventListener("click", () => handleUserAction(button.dataset.action, button.dataset.user));
   });
+  root.querySelectorAll("[data-set-role]").forEach((button) => {
+    button.addEventListener("click", () => handleUserAction("set_role", button.dataset.setRole, button.dataset.role));
+  });
+}
+
+// Links that open Accounts already narrowed to one role or one person.
+function bindAccountLinks(root) {
+  root.querySelectorAll("[data-accounts-role],[data-accounts-search]").forEach((link) => link.addEventListener("click", () => {
+    const archived = link.getAttribute("href") === "#archiveSection";
+    $(archived ? "archiveSearch" : "accountSearch").value = link.dataset.accountsSearch || "";
+    archivePage = 1;
+    if (archived) return;
+    $("accountRole").value = link.dataset.accountsRole || "";
+    $("accountStatus").value = "";
+    $("accountFilters").open = Boolean(link.dataset.accountsRole);
+    accountPage = 1;
+  }));
 }
 
 function renderOverview(data) {
   actor = data.actor;
+  overviewData = data;
   const summary = data.summary || {};
   const cards = [
-    [uiText("admin.admin.cards",undefined,adminTextHy), summary.activeSchools ?? 0],
-    [uiText("admin.admin.cards.2",undefined,adminTextHy), summary.activeSchoolAdmins ?? 0],
-    [uiText("admin.admin.cards.3",undefined,adminTextHy), summary.activeTeachers ?? 0],
-    [uiText("admin.admin.cards.4",undefined,adminTextHy), summary.attentionCount ?? 0],
+    [uiText("admin.platform.home.schools",undefined,adminTextHy), summary.activeSchools ?? 0, "#schoolsSection", ""],
+    [uiText("admin.platform.home.schoolAdmins",undefined,adminTextHy), summary.activeSchoolAdmins ?? 0, "#accountsSection", "school_admin"],
+    [uiText("admin.platform.home.teachers",undefined,adminTextHy), summary.activeTeachers ?? 0, "#accountsSection", "teacher"],
+    [uiText("admin.platform.home.students",undefined,adminTextHy), summary.activeStudents ?? 0, "#accountsSection", "student"],
   ];
-  $("stats").innerHTML = cards.map(([label, value]) => `<article class="card admin-stat"><span class="stat-label">${esc(label)}</span><strong>${esc(value)}</strong></article>`).join("");
-  const attention = data.attention || [];
-  $("attentionList").innerHTML = attention.length ? attention.map((item) => `<article class="admin-list-item ${esc(item.severity || "")}"><div><strong>${esc(item.label)}</strong><p class="subtle small">${esc(item.detail || "")}</p></div>${isSafeInternalHref(item.href,location.href) ? `<a class="text-link" href="${esc(item.href)}">${esc(uiText("admin.admin.renderOverview",undefined,adminTextHy))}</a>` : ""}</article>`).join("") : `<div class="admin-empty">${esc(uiText("admin.admin.renderOverview.2",undefined,adminTextHy))}</div>`;
-  const recent = data.recentAudit || [];
-  $("recentActivity").innerHTML = recent.length ? recent.map((event) => `<article class="admin-activity-item"><div><strong>${esc(event.action)}</strong><p class="subtle small">${esc(event.actorDisplayName || event.actorRole || uiText("admin.admin.renderOverview.3",undefined,adminTextHy))} · ${esc(event.targetDisplayName || event.targetType || "—")}</p></div><time class="admin-activity-time">${esc(fmtDate(event.createdAt))}</time></article>`).join("") : `<div class="admin-empty">${esc(uiText("admin.admin.renderOverview.4",undefined,adminTextHy))}</div>`;
+  $("stats").innerHTML = cards.map(([label, value, href, role]) => `<a class="sa-stat" href="${href}"${role ? ` data-accounts-role="${role}"` : ""}><strong>${esc(value)}</strong><span>${esc(label)}</span></a>`).join("");
+  bindAccountLinks($("stats"));
+  renderAttention();
+}
+
+// What needs a decision now. The archive never does, and a waiting invitation needs one only after it expires.
+function renderAttention() {
+  const items = [];
+  for (const item of overviewData?.attention || []) {
+    if (item.href === "#archiveSection" || item.href?.startsWith("./school-admin.html")) continue;
+    if (item.href === "#schoolsSection") items.push([item.label, item.detail, uiText("admin.platform.home.openSchools",undefined,adminTextHy), item.href]);
+    else if (item.href === "#deletionsSection") items.push([item.label, uiText("admin.platform.home.deletionsDetail",undefined,adminTextHy), uiText("admin.platform.home.openDeletions",undefined,adminTextHy), item.href]);
+    else if (item.href === "./admin-security.html" && overviewData.summary?.activeMasterAdmins < 2)
+      items.push([uiText("admin.platform.home.secondAdmin",undefined,adminTextHy), uiText("admin.platform.home.secondAdminDetail",undefined,adminTextHy), uiText("admin.platform.home.openAccounts",undefined,adminTextHy), "#accountsSection"]);
+    else items.push([item.label, item.detail, uiText("admin.platform.home.open",undefined,adminTextHy), item.href]);
+  }
+  const expired = (invitations || []).filter((invite) => invite.expired && invite.kind === "school_admin");
+  if (expired.length) items.push([uiText("admin.platform.home.expired",{count:String(expired.length)},adminTextHy),
+    [expired[0].recipient_email, expired[0].school_name].filter(Boolean).join(" · ") + (expired.length > 1 ? ` +${expired.length - 1}` : ""),
+    uiText("admin.platform.home.openInvites",undefined,adminTextHy), "#invitesPanel"]);
+  if (invitationsFailed) items.push([uiText("admin.platform.home.invitesFailed",undefined,adminTextHy), "", uiText("admin.platform.home.openInvites",undefined,adminTextHy), "#invitesPanel"]);
+  $("attentionList").innerHTML = items.map(([title, detail, label, href]) => `<li><div><strong>${esc(title)}</strong><span>${esc(detail || "")}</span></div>${isSafeInternalHref(href,location.href) ? `<a class="button-link ghost" href="${esc(href)}">${esc(label)}</a>` : ""}</li>`).join("");
+  $("attentionCard").classList.toggle("sa-attention", items.length > 0);
+  $("attentionEmpty").hidden = items.length > 0 || !invitations;
 }
 
 function renderSchools(data) {
   actor = data.actor;
   const schools = data.schools || [];
-  $("schoolDirectory").innerHTML = schools.length ? schools.map((school) => `<article class="school-card">
-    <div><h3>${esc(school.name)}</h3><span class="school-code">${esc(school.schoolCode)}</span></div>
-    <div class="school-metric"><span>${esc(uiText("admin.admin.renderSchools",undefined,adminTextHy))}</span><strong>${esc(school.adminCount)}</strong></div>
-    <div class="school-metric"><span>${esc(uiText("nav.teachers"))}</span><strong>${esc(school.teacherCount)}</strong></div>
-    <div class="school-metric"><span>${esc(uiText("admin.admin.renderSchools.2",undefined,adminTextHy))}</span><strong>${esc(school.studentCount)}</strong></div>
-    <button type="button" class="ghost" data-open-school="${esc(school.id)}">${esc(uiText("admin.admin.renderSchools.3",undefined,adminTextHy))}</button>
-  </article>`).join("") : `<div class="admin-empty">${esc(uiText("admin.admin.renderSchools.4",undefined,adminTextHy))}</div>`;
-  $("schoolDirectory").querySelectorAll("[data-open-school]").forEach((button) => button.addEventListener("click", () => loadSchoolDetail(button.dataset.openSchool)));
-  renderPager("schoolPager", data.page || 1, data.total || 0, (next) => { schoolPage = next; readView(loadSchools); });
+  $("directoryHeading").textContent = $("schoolSearch").value.trim() ? uiText("admin.platform.schools.found",undefined,adminTextHy) : uiText("admin.platform.schools.all",undefined,adminTextHy);
+  $("directoryCount").textContent = countText(data.total || 0);
+  $("schoolDirectory").innerHTML = schools.length ? schools.map((school) => `<li><a class="sa-row" data-testid="admin-school-row" href="#school=${esc(encodeURIComponent(school.id))}"><div><strong>${esc(school.name)}</strong><span>${esc(school.teacherCount)} ${esc(uiText("admin.platform.teacher",undefined,adminTextHy))} · ${esc(school.studentCount)} ${esc(uiText("admin.platform.studentLower",undefined,adminTextHy))}</span></div>${school.adminCount ? `<em>${esc(school.adminCount)} ${esc(uiText("admin.platform.admin",undefined,adminTextHy))}</em>` : `<em class="admin-bad">${esc(uiText("admin.platform.schools.noAdmin",undefined,adminTextHy))}</em>`}<i aria-hidden="true">›</i></a></li>`).join("") : emptyRow(uiText("admin.platform.schools.empty",undefined,adminTextHy));
+  renderPager("schoolPager", data.page || 1, data.total || 0, (next) => { schoolPage = next; void loadCurrentView(); });
 }
+
+// Loads the invitations for Home and Schools. A failure here never hides the rest of the page.
+async function loadInvitations() {
+  const version = ++invitationsVersion, epoch = adminSessionEpoch;
+  const current = () => version === invitationsVersion && epoch === adminSessionEpoch;
+  try {
+    const data = await invoke("manage-staff-invitation", { action: "list" });
+    if (!current()) return;
+    if (!Array.isArray(data?.invitations)) throw new Error("invitations_unavailable");
+    invitations = data.invitations;
+    invitationsFailed = false;
+    renderInvitations();
+  } catch (error) {
+    if (!current()) return;
+    invitations = null;
+    invitationsFailed = true;
+    renderInvitations();
+    inviteMessage(rateLimitMessage(error) ?? uiText("admin.school_admin.loadPendingInvites.2",undefined,adminTextHy), true);
+  }
+  if (overviewData) renderAttention();
+}
+
+function inviteMessage(text, bad = false) {
+  $("invitesMessage").textContent = text;
+  $("invitesMessage").classList.toggle("is-error", bad);
+  $("invitesMessage").classList.toggle("is-success", Boolean(text) && !bad);
+  $("invitesPanel").hidden = !text && !invitations?.length;
+}
+
+function renderInvitations() {
+  const list = invitations || [], schools = list.filter((invite) => invite.kind !== "teacher"), teachers = list.filter((invite) => invite.kind === "teacher");
+  const counts = (rows) => {
+    const expired = rows.filter((invite) => invite.expired).length, waiting = rows.length - expired;
+    return [waiting && uiText("admin.school_admin.countWaiting",{count:String(waiting)},adminTextHy), expired && uiText("admin.school_admin.countExpired",{count:String(expired)},adminTextHy)].filter(Boolean).map(countText).join(" ");
+  };
+  inviteMessage("");
+  $("invitesRetry").hidden = !invitationsFailed;
+  $("invitesCount").textContent = counts(schools);
+  $("teacherInvitesCount").textContent = counts(teachers);
+  $("teacherInvitesFold").hidden = !teachers.length;
+  $("invitesHelp").hidden = !list.some((invite) => !invite.expired);
+  for (const [id, rows] of [["schoolInvites", schools], ["teacherInvites", teachers]]) {
+    $(id).innerHTML = rows.map(inviteRow).join("");
+    $(id).querySelectorAll("[data-invite-action]").forEach((button) => button.addEventListener("click", () => handleInvite(button)));
+  }
+}
+
+function inviteRow(invite) {
+  const state = invite.expired ? uiText("admin.school_admin.loadPendingInvites.6",undefined,adminTextHy) : uiText("admin.school_admin.loadPendingInvites.7",{value1:String(fmtDate(invite.expires_at))},adminTextHy);
+  const button = (action, label, look = "") => `<button type="button" class="ghost${look}" data-invite-action="${action}" data-invite="${esc(invite.invitation_id)}">${esc(label)}</button>`;
+  return `<li data-testid="admin-invite-row"${invite.expired ? ' class="expired"' : ""}><div><strong>${esc(invite.school_name || invite.recipient_email)}</strong><span>${esc([invite.recipient_email, invite.subject_name, state].filter(Boolean).join(" · "))}</span>${invite.expired ? `<small>${esc(uiText("admin.school_admin.expiredHelp",undefined,adminTextHy))}</small>` : ""}</div><div class="sa-actions">${invite.expired ? "" : button("resend", uiText("admin.school_admin.loadPendingInvites.8",undefined,adminTextHy))}${button("revoke", invite.expired ? uiText("admin.school_admin.removeExpired",undefined,adminTextHy) : uiText("control.cancel"), " sa-link danger-ghost")}</div></li>`;
+}
+
+async function handleInvite(button) {
+  const { inviteAction:action, invite:invitationId } = button.dataset, epoch = adminSessionEpoch;
+  const invite = invitations?.find((row) => row.invitation_id === invitationId);
+  if (!invite || button.disabled) return;
+  if (action === "revoke" && !confirm(invite.expired ? uiText("admin.school_admin.removeExpiredConfirm",undefined,adminTextHy) : uiText("admin.school_admin.loadPendingInvites.12",undefined,adminTextHy))) return;
+  const buttons = [...button.closest("li").querySelectorAll("button")];
+  buttons.forEach((item) => { item.disabled = true; });
+  inviteMessage(action === "revoke" ? uiText("admin.school_admin.loadPendingInvites.13",undefined,adminTextHy) : uiText("admin.school_admin.invite",undefined,adminTextHy));
+  try {
+    const result = await invoke("manage-staff-invitation", { action, invitationId });
+    if (epoch !== adminSessionEpoch) return;
+    if ((action === "resend" ? result?.resendRequested : result?.revoked) !== true) throw new Error("invitation_unchanged");
+    await loadInvitations();
+    if (epoch !== adminSessionEpoch || invitationsFailed) return;
+    inviteMessage(action === "revoke" ? uiText("admin.school_admin.loadPendingInvites.15",undefined,adminTextHy) : uiText("admin.school_admin.loadPendingInvites.11",undefined,adminTextHy));
+  } catch (error) {
+    if (epoch !== adminSessionEpoch) return;
+    buttons.forEach((item) => { item.disabled = false; });
+    const known = ["email_rate_limited", "resend_unavailable", "mfa_required"].includes(error?.message);
+    inviteMessage(rateLimitMessage(error) ?? (known ? friendlyError(error) : action === "revoke" ? uiText("admin.school_admin.loadPendingInvites.14",undefined,adminTextHy) : uiText("admin.school_admin.loadPendingInvites.10",undefined,adminTextHy)), true);
+  }
+}
+
+function openInviteForm(open) {
+  $("schoolInvitePanel").hidden = !open;
+  $("inviteSchoolBtn").hidden = open;
+  $("inviteSchoolBtn").setAttribute("aria-expanded", String(open));
+  schoolMessage("");
+}
+
+function schoolMessage(text, bad = false) {
+  $("schoolMessage").textContent = text;
+  $("schoolMessage").classList.toggle("is-error", bad);
+}
+
+async function inviteSchool(event) {
+  event.preventDefault();
+  const form = event.currentTarget, button = form.querySelector("button[type=submit]"), epoch = adminSessionEpoch;
+  if (button.disabled) return;
+  button.disabled = true;
+  schoolMessage(uiText("admin.school_admin.invite",undefined,adminTextHy));
+  try {
+    await invoke("provision-staff-account", { kind:"school_admin", schoolName:$("schoolName").value.trim(), email:$("schoolAdminEmail").value.trim() });
+    if (epoch !== adminSessionEpoch) return;
+    form.reset();
+    openInviteForm(false);
+    await loadInvitations();
+    if (epoch !== adminSessionEpoch || invitationsFailed) return;
+    inviteMessage(uiText("admin.school_admin.invite.5",undefined,adminTextHy));
+  } catch (error) {
+    if (epoch !== adminSessionEpoch) return;
+    if (error?.message === "mfa_required") return void window.location.assign("./admin-security.html");
+    schoolMessage(rateLimitMessage(error) ?? (error?.message === "email_rate_limited" ? friendlyError(error) : uiText("admin.school_admin.invite.4",undefined,adminTextHy)), true);
+  } finally { button.disabled = false; }
+}
+
+// The place in the school and the account itself are two different things; each is named only when it needs attention.
+function schoolTrouble(user) {
+  const membership = schoolMembershipStatus(user?.membershipStatus);
+  const trouble = [membership.key === "active" ? "" : membership.label,
+    user?.accountStatus && user.accountStatus !== "active" ? uiText("admin.platform.school.accountStatus",{status:String(statusLabel(user.accountStatus).toLocaleLowerCase("hy"))},adminTextHy) : ""].filter(Boolean);
+  return trouble.length ? `<b class="admin-bad">${esc(trouble.join(" · "))}</b>` : "";
+}
+// An archived account is on its own list.
+const openAccount = (user, className, content) => `<a class="${className}" href="${user.accountStatus === "archived" ? "#archiveSection" : "#accountsSection"}" data-accounts-search="${esc(user.email || user.displayName || "")}">${content}</a>`;
 
 function renderSchoolDetail(data) {
   const target = $("schoolDetail");
   const school = data.school;
-  if (!school) { target.classList.add("hidden"); return; }
+  if (!school) return target.replaceChildren();
+  actor = data.actor || actor;
   cacheUsers([...(data.admins || []), ...(data.teachers || [])]);
   const admins = data.admins || [];
   const teachers = data.teachers || [];
-  target.innerHTML = `<div class="school-detail-header">
-    <div><span class="mode-kicker">${esc(uiText("admin.admin.renderSchoolDetail.5",undefined,adminTextHy))}</span><h3>${esc(school.name)}</h3><span class="school-code">${esc(school.schoolCode)}</span></div>
-    <div class="school-detail-stats"><span>${esc(admins.length)} ${esc(uiText("admin.admin.renderSchoolDetail.6",undefined,adminTextHy))}</span><span>${esc(teachers.length)} ${esc(uiText("admin.admin.renderSchoolDetail.7",undefined,adminTextHy))}</span><span>${esc(data.classCount || 0)} ${esc(uiText("admin.admin.renderSchoolDetail.8",undefined,adminTextHy))}</span><span>${esc(data.studentCount || 0)} ${esc(uiText("admin.admin.renderSchoolDetail.9",undefined,adminTextHy))}</span></div>
-  </div>
-  <section class="school-branch"><div class="school-branch-heading"><h4>${esc(uiText("admin.admin.cards.2",undefined,adminTextHy))}</h4><span class="subtle small">${esc(uiText("admin.admin.renderSchoolDetail.10",undefined,adminTextHy))}</span></div>
-    <div class="person-list">${admins.length ? admins.map((user) => `<article class="person-card"><div class="person-card-static"><div><span class="person-name">${esc(displayUser(user))}</span><div class="person-meta">${esc(user.email || uiText("admin.admin.renderSchoolDetail.2",undefined,adminTextHy))}</div></div>${schoolStatusMarkup(user)}<div class="admin-actions">${actionButtons(user, true)}</div></div></article>`).join("") : `<div class="admin-empty">${esc(uiText("admin.admin.renderSchoolDetail",undefined,adminTextHy))}</div>`}</div>
+  $("schoolTitle").textContent = school.name;
+  $("schoolCode").textContent = school.schoolCode ? uiText("admin.platform.school.code",{code:String(school.schoolCode)},adminTextHy) : "";
+  const stats = [[admins.length, uiText("admin.platform.school.admin",undefined,adminTextHy)], [teachers.length, uiText("admin.platform.school.teacher",undefined,adminTextHy)], [data.classCount || 0, uiText("admin.platform.school.class",undefined,adminTextHy)], [data.studentCount || 0, uiText("admin.platform.school.student",undefined,adminTextHy)]];
+  target.innerHTML = `<div class="sa-stats">${stats.map(([value, label]) => `<div class="sa-stat"><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`).join("")}</div>
+  <section class="card sa-card" data-testid="admin-school-admins"><h2>${esc(uiText("admin.platform.school.admins",undefined,adminTextHy))} ${countText(admins.length)}</h2>
+    ${admins.length ? `<ul class="sa-rows">${admins.map((user) => `<li>${openAccount(user, "sa-row", `<div><strong>${esc(displayUser(user))}</strong><span>${esc(user.email || uiText("admin.platform.noEmail",undefined,adminTextHy))}</span></div><em>${schoolTrouble(user) || esc(statusLabel("active"))}</em><i aria-hidden="true">›</i>`)}</li>`).join("")}</ul>` : `<p class="admin-bad">${esc(uiText("admin.platform.school.noAdmin",undefined,adminTextHy))}</p>`}
   </section>
-  <section class="school-branch"><div class="school-branch-heading"><h4>${esc(uiText("admin.admin.renderSchoolDetail.11",undefined,adminTextHy))}</h4><span class="subtle small">${esc(uiText("admin.admin.renderSchoolDetail.12",undefined,adminTextHy))}</span></div>
-    <div class="person-list">${teachers.length ? teachers.map((teacher) => `<details class="person-card"><summary><div><span class="person-name">${esc(displayUser(teacher))}</span><div class="person-meta">${esc(teacher.email || uiText("admin.admin.renderSchoolDetail.2",undefined,adminTextHy))} · ${esc((teacher.subjects || []).join(", ") || uiText("admin.admin.renderSchoolDetail.4",undefined,adminTextHy))}</div></div>${schoolStatusMarkup(teacher)}<div class="admin-actions">${actionButtons(teacher, true)}</div></summary><div class="class-assignment-list">${renderTeacherClasses(teacher.classes || [], school.id)}</div></details>`).join("") : `<div class="admin-empty">${esc(uiText("admin.admin.renderSchoolDetail.3",undefined,adminTextHy))}</div>`}</div>
+  <section class="card sa-card" data-testid="admin-school-teachers"><h2>${esc(uiText("admin.platform.home.teachers",undefined,adminTextHy))} ${countText(teachers.length)}</h2>
+    ${teachers.length ? `<ul class="admin-people">${teachers.map((teacher, index) => {
+      const classes = teacher.classes || [], active = classes.filter((klass) => klass.active !== false).length;
+      return `<li${index >= firstTeachers ? " hidden" : ""}><details><summary class="sa-row"><div><strong>${esc(displayUser(teacher))}</strong><span>${esc((teacher.subjects || []).join(", ") || uiText("admin.platform.school.noSubject",undefined,adminTextHy))} · ${schoolTrouble(teacher) || `${active} ${esc(uiText("admin.platform.school.classLower",undefined,adminTextHy))}`}</span></div><i aria-hidden="true">›</i></summary><div class="admin-classes">${renderTeacherClasses(classes, school.id)}</div>${openAccount(teacher, "admin-open-account", esc(uiText("admin.platform.school.openAccount",undefined,adminTextHy)))}</details></li>`;
+    }).join("")}</ul>${teachers.length > firstTeachers ? `<button type="button" class="ghost" data-more-teachers>${esc(uiText("admin.platform.school.more",{count:String(teachers.length - firstTeachers)},adminTextHy))}</button>` : ""}` : `<p class="sa-muted">${esc(uiText("admin.platform.school.noTeachers",undefined,adminTextHy))}</p>`}
   </section>`;
-  target.classList.remove("hidden");
-  bindAccountActions(target);
-  target.querySelectorAll("[data-load-roster]").forEach((button) => button.addEventListener("click", () => loadClassStudents(button.dataset.school, button.dataset.loadRoster)));
-  target.scrollIntoView({ behavior: "smooth", block: "start" });
+  bindAccountLinks(target);
+  target.querySelector("[data-more-teachers]")?.addEventListener("click", (event) => {
+    const hidden = [...target.querySelectorAll(".admin-people > li[hidden]")];
+    hidden.forEach((item) => { item.hidden = false; });
+    event.currentTarget.remove();
+    hidden[0]?.querySelector("summary").focus();
+  });
+  target.querySelectorAll("[data-load-roster]").forEach((fold) => fold.addEventListener("toggle", () => {
+    if (fold.open && !fold.dataset.loaded) void loadClassStudents(fold, fold.dataset.school, fold.dataset.loadRoster);
+  }));
 }
 
 function renderTeacherClasses(classes, schoolId) {
-  if (!classes.length) return `<div class="admin-empty">${esc(uiText("admin.admin.renderTeacherClasses",undefined,adminTextHy))}</div>`;
-  return classHistoryMarkup(classes,(klass) => `<div class="class-assignment"><strong>${esc(klass.name)}</strong><span>${esc(klass.gradeLabel || uiText("admin.admin.renderTeacherClasses.2",undefined,adminTextHy))}</span><span>${esc(klass.subjectName || uiText("admin.admin.renderSchoolDetail.4",undefined,adminTextHy))}</span><span>${esc(klass.academicYear || "")}</span><span>${esc(klass.studentCount || 0)} ${esc(uiText("admin.admin.renderSchoolDetail.9",undefined,adminTextHy))}</span><button type="button" class="ghost" data-load-roster="${esc(klass.id)}" data-school="${esc(schoolId)}">${esc(uiText("admin.admin.renderSchools.2",undefined,adminTextHy))}</button></div><div id="roster-${esc(klass.id)}"></div>`,{isActive:klass=>klass.active!==false});
+  if (!classes.length) return `<p class="sa-muted">${esc(uiText("admin.platform.school.noClasses",undefined,adminTextHy))}</p>`;
+  return classHistoryMarkup(classes,(klass) => `<details data-load-roster="${esc(klass.id)}" data-school="${esc(schoolId)}"><summary class="sa-row"><div><strong>${esc(klass.name)}</strong><span>${esc([klass.subjectName, klass.academicYear].filter(Boolean).join(" · "))}</span></div><em>${esc(klass.studentCount || 0)} ${esc(uiText("admin.platform.studentLower",undefined,adminTextHy))}</em><i aria-hidden="true">›</i></summary><div class="admin-roster" role="status"></div></details>`,{isActive:klass=>klass.active!==false});
 }
 
 function renderAccounts(data, archived = false) {
@@ -217,58 +416,94 @@ function renderAccounts(data, archived = false) {
   const users = data.users || [];
   cacheUsers(users);
   const target = archived ? $("archiveRows") : $("userRows");
-  target.innerHTML = users.length ? users.map((user) => archived ? `<tr>
-    <td><strong>${esc(displayUser(user))}</strong><div class="subtle small">${esc(user.email || uiText("admin.admin.renderSchoolDetail.2",undefined,adminTextHy))}</div></td>
-    <td><span class="role-chip">${esc(roleLabel(user.role))}</span></td>
-    <td>${esc(fmtDate(user.statusChangedAt))}</td>
-    <td><div class="admin-actions">${actionButtons(user)}</div></td>
-  </tr>` : `<tr>
-    <td><strong>${esc(displayUser(user))}</strong><div class="subtle small">${esc(user.email || uiText("admin.admin.renderSchoolDetail.2",undefined,adminTextHy))}</div></td>
-    <td><span class="role-chip">${esc(roleLabel(user.role))}</span></td>
-    <td><span class="status-chip ${esc(user.accountStatus)}">${esc(statusLabel(user.accountStatus))}</span></td>
-    <td>${esc(fmtDate(user.lastSignInAt))}</td>
-    <td><div class="admin-actions">${renderRoleEditor(user)}${actionButtons(user, true)}</div></td>
-  </tr>`).join("") : `<tr><td colspan="${archived ? 4 : 5}" class="empty-row">${esc(uiText("admin.admin.renderAccounts",undefined,adminTextHy))}</td></tr>`;
+  target.innerHTML = users.length ? users.map((user) => {
+    const when = archived ? uiText("admin.platform.accounts.archivedOn",{date:String(fmtDate(user.statusChangedAt))},adminTextHy)
+      : user.lastSignInAt ? uiText("admin.platform.accounts.lastSignIn",{date:String(fmtDate(user.lastSignInAt))},adminTextHy) : uiText("admin.platform.accounts.neverSignedIn",undefined,adminTextHy);
+    const status = archived ? "" : `<b${user.accountStatus === "active" ? "" : ' class="admin-bad"'}>${esc(statusLabel(user.accountStatus).toLocaleLowerCase("hy"))}</b> · `;
+    return `<li data-testid="admin-account-row"><div><strong>${esc(displayUser(user))}</strong><span>${esc(user.email || uiText("admin.platform.noEmail",undefined,adminTextHy))}</span><span>${esc(roleLabel(user.role))} · ${status}${esc(when)}</span></div><div class="sa-actions">${actionButtons(user)}</div></li>`;
+  }).join("") : emptyRow(uiText("admin.platform.accounts.empty",undefined,adminTextHy));
   bindAccountActions(target);
-  target.querySelectorAll("[data-set-role]").forEach((button) => button.addEventListener("click", () => handleUserAction("set_role", button.dataset.setRole)));
   renderPager(archived ? "archivePager" : "accountPager", data.page || 1, data.total || 0, (next) => {
-    if (archived) { archivePage = next; readView(loadArchive); } else { accountPage = next; readView(loadAccounts); }
+    if (archived) archivePage = next; else accountPage = next;
+    void loadCurrentView();
   });
 }
 
-function renderRoleEditor(user) {
-  if (user.id === actor?.id || !["content_admin", "admin"].includes(user.role) || user.accountStatus !== "active") return "";
-  const roles = ["content_admin", "admin"];
-  const options = roles.map((role) => `<option value="${role}" ${role === user.role ? "selected" : ""}>${esc(roleLabel(role))}</option>`).join("");
-  return `<select data-role-select="${esc(user.id)}" aria-label="${esc(uiText("admin.admin.renderRoleEditor",undefined,adminTextHy))}">${options}</select><button type="button" class="ghost" data-set-role="${esc(user.id)}">${esc(uiText("admin.admin.renderRoleEditor.2",undefined,adminTextHy))}</button>`;
+function rejectionLabel(code) {
+  return ({ not_verified:uiText("admin.platform.reject.notVerified",undefined,adminTextHy), duplicate_request:uiText("admin.platform.reject.duplicate",undefined,adminTextHy), legal_hold:uiText("admin.platform.reject.legalHold",undefined,adminTextHy), staff_offboarding_required:uiText("admin.platform.reject.staff",undefined,adminTextHy) })[code] || "";
+}
+
+function countDeletions(requests) {
+  const open = requests.filter((request) => ["pending", "processing"].includes(request.status)).length;
+  $("deletionTabCount").textContent = open ? countText(open) : "";
 }
 
 function renderDeletionRequests(data) {
   actor = data.actor;
   cacheUsers(data.users || []);
   const requests = data.deletionRequests || [];
-  $("deletionRows").innerHTML = requests.length ? requests.map((request) => {
+  const waiting = requests.filter((request) => ["pending", "processing"].includes(request.status)), done = requests.filter((request) => !waiting.includes(request));
+  const row = (request, state, actions = "") => {
     const user = accountCache.get(request.user_id);
-    let actions = "—";
-    if (request.status === "pending") actions = `<div class="admin-actions"><button data-delete-approve="${esc(request.id)}">${esc(uiText("admin.admin.renderDeletionRequests",undefined,adminTextHy))}</button><button class="secondary" data-delete-reject="${esc(request.id)}">${esc(uiText("admin.admin.renderDeletionRequests.2",undefined,adminTextHy))}</button></div>`;
-    if (request.status === "processing") {const state=erasurePresentation(request);actions = `<div class="admin-actions"><button class="danger-btn" data-delete-execute="${esc(request.id)}" data-delete-started="${state.started}"${pendingDeletionIds.has(request.id)?' disabled':''}>${state.action}</button>${state.canReject?`<button class="secondary" data-delete-reject="${esc(request.id)}">${esc(uiText("admin.admin.renderDeletionRequests.3",undefined,adminTextHy))}</button>`:''}</div>`;}
-    return `<tr><td><code>${esc(request.id.slice(0, 8))}</code></td><td>${esc(displayUser(user))}</td><td><span class="status-chip ${esc(request.status)}">${esc(statusLabel(request.status))}</span>${request.resolution_code ? `<div class="subtle small">${esc(request.resolution_code)}</div>` : ""}</td><td>${esc(fmtDate(request.requested_at))}</td><td>${actions}</td></tr>`;
-  }).join("") : `<tr><td colspan="5" class="empty-row">${esc(uiText("admin.admin.renderDeletionRequests.4",undefined,adminTextHy))}</td></tr>`;
+    return `<li data-testid="admin-deletion-row"><div><strong>${esc(user ? displayUser(user) : uiText("admin.platform.deletedAccount",undefined,adminTextHy))}</strong>${user?.email && user.email !== displayUser(user) ? `<span>${esc(user.email)}</span>` : ""}<span>${esc(uiText("admin.platform.deletions.asked",{date:String(fmtDate(request.requested_at))},adminTextHy))} · ${esc(state)}</span></div>${actions ? `<div class="sa-actions">${actions}</div>` : ""}</li>`;
+  };
+  const reject = (request) => `<button type="button" class="ghost sa-link" data-delete-reject="${esc(request.id)}" data-user="${esc(request.user_id)}">${esc(uiText("admin.platform.deletions.reject",undefined,adminTextHy))}</button>`;
+  countDeletions(requests);
+  $("deletionsCount").textContent = waiting.length ? countText(waiting.length) : "";
+  $("deletionRows").innerHTML = waiting.length ? waiting.map((request) => {
+    const user = accountCache.get(request.user_id), staff = Boolean(user?.role && user.role !== "student");
+    // The service never erases a staff account, so the page does not offer that step.
+    if (request.status === "pending") return row(request, staff ? uiText("admin.platform.deletions.staff",undefined,adminTextHy) : statusLabel("pending"),
+      (staff ? "" : `<button type="button" class="ghost" data-delete-approve="${esc(request.id)}">${esc(uiText("admin.platform.deletions.approve",undefined,adminTextHy))}</button>`) + reject(request));
+    const state = erasurePresentation(request);
+    return row(request, state.started ? uiText("admin.platform.deletions.started",undefined,adminTextHy) : statusLabel("processing"),
+      `<button type="button" class="ghost danger-ghost" data-delete-execute="${esc(request.id)}" data-user="${esc(request.user_id)}" data-delete-started="${state.started}"${pendingDeletionIds.has(request.id) ? " disabled" : ""}>${esc(state.action)}</button>${state.canReject ? reject(request) : ""}`);
+  }).join("") : emptyRow(uiText("admin.platform.deletions.empty",undefined,adminTextHy));
+  $("deletionsDone").hidden = !done.length;
+  $("deletionsDoneCount").textContent = countText(done.length);
+  $("deletionsDoneRows").innerHTML = done.map((request) => row(request, [statusLabel(request.status), request.status === "rejected" && rejectionLabel(request.resolution_code)].filter(Boolean).join(" · "))).join("");
   $("deletionRows").querySelectorAll("[data-delete-approve]").forEach((button) => button.addEventListener("click", () => approveDeletion(button.dataset.deleteApprove)));
   $("deletionRows").querySelectorAll("[data-delete-execute]").forEach((button) => button.addEventListener("click", () => executeDeletion(button.dataset.deleteExecute,button.dataset.deleteStarted==='true')));
   $("deletionRows").querySelectorAll("[data-delete-reject]").forEach((button) => button.addEventListener("click", () => rejectDeletion(button.dataset.deleteReject)));
 }
 
+function eventTitle(action) {
+  return ({
+    "admin.account_suspended": uiText("admin.platform.event.suspended",undefined,adminTextHy), "admin.account_activated": uiText("admin.platform.event.activated",undefined,adminTextHy),
+    "admin.account_archived": uiText("admin.platform.event.archived",undefined,adminTextHy), "admin.account_unarchived": uiText("admin.platform.event.unarchived",undefined,adminTextHy),
+    "admin.role_changed": uiText("admin.platform.event.role",undefined,adminTextHy), "admin.class_reassigned": uiText("admin.platform.event.class",undefined,adminTextHy),
+    "admin.deletion_approved": uiText("admin.platform.event.deletionApproved",undefined,adminTextHy), "admin.deletion_rejected": uiText("admin.platform.event.deletionRejected",undefined,adminTextHy),
+    "admin.student_account_erased": uiText("admin.platform.event.erased",undefined,adminTextHy), "privacy.deletion_requested": uiText("admin.platform.event.deletionRequested",undefined,adminTextHy),
+    "privacy.deletion_cancelled": uiText("admin.platform.event.deletionCancelled",undefined,adminTextHy), "privacy.preferences_updated": uiText("admin.platform.event.preferences",undefined,adminTextHy),
+    "profile.display_name_updated": uiText("admin.platform.event.name",undefined,adminTextHy),
+  })[action] || uiText("admin.platform.event.other",undefined,adminTextHy);
+}
+
+function dayTitle(value) {
+  const months = [uiText("admin.platform.month.1",undefined,adminTextHy), uiText("admin.platform.month.2",undefined,adminTextHy), uiText("admin.platform.month.3",undefined,adminTextHy), uiText("admin.platform.month.4",undefined,adminTextHy), uiText("admin.platform.month.5",undefined,adminTextHy), uiText("admin.platform.month.6",undefined,adminTextHy), uiText("admin.platform.month.7",undefined,adminTextHy), uiText("admin.platform.month.8",undefined,adminTextHy), uiText("admin.platform.month.9",undefined,adminTextHy), uiText("admin.platform.month.10",undefined,adminTextHy), uiText("admin.platform.month.11",undefined,adminTextHy), uiText("admin.platform.month.12",undefined,adminTextHy)];
+  const [day, month, year] = (numericDate(value) ?? "").split(".").map(Number);
+  return year ? `${day} ${months[month - 1]} ${year}` : "—";
+}
+
 function renderAudit(data) {
   actor = data.actor;
   cacheUsers(data.users || []);
-  const rows = data.auditEvents || [];
-  $("auditRows").innerHTML = rows.length ? rows.map((event) => {
-    const detail = Object.entries(event.details || {}).slice(0, 4).map(([key, value]) => `${key}: ${String(value)}`).join(" · ");
-    const eventActor = accountCache.get(event.actor_user_id);
-    const eventTarget = accountCache.get(event.target_user_id);
-    return `<tr><td>${esc(fmtDate(event.created_at))}</td><td><strong>${esc(event.action)}</strong><div class="audit-meta">${esc(detail)}</div></td><td>${esc(eventActor ? displayUser(eventActor) : event.actor_role || "—")}</td><td>${esc(eventTarget ? displayUser(eventTarget) : event.target_key || event.target_type || "—")}</td><td>${esc(event.outcome)}</td></tr>`;
-  }).join("") : `<tr><td colspan="5" class="empty-row">${esc(uiText("admin.admin.renderAudit",undefined,adminTextHy))}</td></tr>`;
+  const rows = data.auditEvents || [], days = new Map();
+  for (const event of rows) {
+    const day = dayTitle(event.created_at);
+    if (!days.has(day)) days.set(day, []);
+    days.get(day).push(event);
+  }
+  const person = (id, missing) => id && id === actor?.id ? uiText("admin.platform.history.you",undefined,adminTextHy) : accountCache.has(id) ? displayUser(accountCache.get(id)) : missing;
+  const line = (event) => {
+    const about = person(event.target_user_id, event.target_user_id || event.action === "admin.student_account_erased" ? uiText("admin.platform.deletedAccount",undefined,adminTextHy) : "");
+    const role = event.action === "admin.role_changed" && event.details?.newRole ? uiText("admin.platform.history.newRole",{role:String(roleLabel(event.details.newRole))},adminTextHy) : "";
+    const by = person(event.actor_user_id, event.actor_role ? roleLabel(event.actor_role) : uiText("admin.platform.history.system",undefined,adminTextHy));
+    return `<li><div><strong>${esc(eventTitle(event.action))}</strong>${event.outcome && event.outcome !== "success" ? `<span class="admin-bad">${esc(uiText("admin.platform.history.failed",undefined,adminTextHy))}</span>` : ""}${about || role ? `<span>${esc([about, role].filter(Boolean).join(" · "))}</span>` : ""}<span>${esc(uiText("admin.platform.history.by",{name:String(by)},adminTextHy))}</span></div><time>${esc((numericDateTime(event.created_at) ?? "—").split(" ").at(-1))}</time></li>`;
+  };
+  const technical = (event) => [numericDateTime(event.created_at) ?? "—", event.action, event.outcome, event.target_type, event.target_key, ...Object.entries(event.details || {}).slice(0, 4).map(([key, value]) => `${key}: ${String(value)}`)].filter(Boolean).join(" · ");
+  $("auditRows").innerHTML = rows.length ? [...days].map(([day, events]) => `<section class="card sa-card"><h2>${esc(day)}</h2><ul class="admin-events">${events.map(line).join("")}</ul></section>`).join("")
+    + `<details class="sa-fold"><summary>${esc(uiText("admin.platform.history.technical",undefined,adminTextHy))}</summary><div class="sa-fold-body">${rows.map((event) => `<p class="admin-technical">${esc(technical(event))}</p>`).join("")}</div></details>` : `<section class="card sa-card"><p class="sa-muted">${esc(uiText("admin.platform.history.empty",undefined,adminTextHy))}</p></section>`;
 }
 
 async function ensureMfa(session) {
@@ -278,134 +513,212 @@ async function ensureMfa(session) {
 }
 
 async function loadOverview(isCurrent = () => true) {
-  setMessage(uiText("admin.admin.loadOverview",undefined,adminTextHy));
+  void loadInvitations();
   const data = await invoke("get-admin-dashboard", { view: "overview" });
-  if (!isCurrent()) return;
-  renderOverview(data);
+  if (isCurrent()) renderOverview(data);
 }
 
-function readView(action) { const version = adminSessionEpoch; const current = () => version === adminSessionEpoch; void action(current).catch(error => { if (current()) setMessage(rateLimitMessage(error) ?? friendlyError(error), true); }); }
-
-async function loadSchools(isCurrent = () => true) {
-  setMessage(uiText("admin.admin.loadSchools",undefined,adminTextHy));
+async function loadSchools(isCurrent = () => true, arrived = true) {
+  const reading = arrived ? loadInvitations() : null;
   const data = await invoke("get-admin-dashboard", { view: "schools", page: schoolPage, pageSize, search: $("schoolSearch").value.trim() });
   if (!isCurrent()) return;
   renderSchools(data);
+  if (!reading || window.location.hash !== "#invitesPanel") return;
+  // The browser's own jump to the address ends with the page load and would take the focus back.
+  const loaded = document.readyState === "complete" ? null : new Promise((resolve) => window.addEventListener("load", resolve, { once:true }));
+  void Promise.all([reading, loaded]).then(() => requestAnimationFrame(() => {
+    if (!isCurrent() || $("invitesPanel").hidden) return;
+    $("invitesTitle").focus({ preventScroll:true });
+    $("invitesPanel").scrollIntoView({ block:"start" });
+  }));
 }
 
-let schoolDetailVersion=0, disposeSchoolAnalytics=()=>{};
-async function loadSchoolDetail(schoolId) {
-  const version=++schoolDetailVersion;
-  disposeSchoolAnalytics();$("schoolDetail").replaceChildren();
-  try {
-    selectedSchoolId = schoolId;
-    setMessage(uiText("admin.admin.loadSchoolDetail",undefined,adminTextHy));
-    const data=await invoke("get-admin-dashboard", { view: "school_detail", schoolId });
-    if(version!==schoolDetailVersion || selectedSchoolId!==schoolId)return;
-    renderSchoolDetail(data);
-    const root=document.createElement("section");root.className="card";$("schoolDetail").appendChild(root);
-    disposeSchoolAnalytics=mountSchoolAnalytics(root,supabase,schoolId);
-    setMessage("");
-  } catch (error) { if(version===schoolDetailVersion)setMessage((rateLimitMessage(error) ?? (friendlyError(error))), true); }
+async function loadSchoolDetail(isCurrent = () => true) {
+  const schoolId = requestedSchoolId();
+  disposeSchoolAnalytics();
+  disposeSchoolAnalytics = () => {};
+  $("schoolResults").open = false;
+  $("schoolDetail").replaceChildren();
+  $("schoolTitle").textContent = uiText("admin.platform.school.title",undefined,adminTextHy);
+  $("schoolCode").textContent = "";
+  $("schoolSection").dataset.state = "loading";
+  const data = await invoke("get-admin-dashboard", { view: "school_detail", schoolId });
+  if (!isCurrent()) return;
+  renderSchoolDetail(data);
+  $("schoolResults").dataset.school = schoolId;
 }
 
-async function loadClassStudents(schoolId, classId, page = 1) {
-  const target = $(`roster-${classId}`);
+// The results are a large reply, so they are read only when someone opens them.
+function openSchoolResults() {
+  const fold = $("schoolResults");
+  if (!fold.open || !fold.dataset.school || $("schoolResultsBody").childElementCount) return;
+  disposeSchoolAnalytics = mountSchoolAnalytics($("schoolResultsBody"), supabase, fold.dataset.school);
+}
+
+async function loadClassStudents(fold, schoolId, classId, page = 1) {
+  const epoch = adminSessionEpoch, request = String(++rosterVersion), target = fold.querySelector(".admin-roster");
+  const current = () => epoch === adminSessionEpoch && fold.isConnected && fold.dataset.request === request;
+  fold.dataset.request = request;
+  fold.dataset.loaded = "true";
+  target.textContent = uiText("admin.platform.roster.loading",undefined,adminTextHy);
   try {
-    target.innerHTML = `<div class="student-roster">${esc(uiText("admin.admin.loadClassStudents",undefined,adminTextHy))}</div>`;
     const data = await invoke("get-admin-dashboard", { view: "class_students", schoolId, classId, page, pageSize });
+    if (!current()) return;
     const students = data.students || [];
-    target.innerHTML = `<div class="student-roster"><strong>${esc(data.className || uiText("home.class.kicker"))} ${esc(uiText("admin.admin.loadClassStudents.3",undefined,adminTextHy))}</strong><div class="student-roster-list">${students.length ? students.map((student) => `<div class="student-row"><strong>${esc(displayUser(student))}</strong><div class="subtle small">${esc(student.email || uiText("admin.admin.renderSchoolDetail.2",undefined,adminTextHy))}</div></div>`).join("") : `<span class="subtle">${esc(uiText("admin.admin.loadClassStudents.2",undefined,adminTextHy))}</span>`}</div><div class="admin-pager">${page > 1 ? `<button type="button" class="ghost" data-roster-page="${page - 1}">${esc(uiText("admin.admin.renderPager",undefined,adminTextHy))}</button>` : ""}${page * pageSize < (data.total || 0) ? `<button type="button" class="ghost" data-roster-page="${page + 1}">${esc(uiText("admin.admin.renderPager.3",undefined,adminTextHy))}</button>` : ""}</div></div>`;
-    target.querySelectorAll("[data-roster-page]").forEach((button) => button.addEventListener("click", () => loadClassStudents(schoolId, classId, Number(button.dataset.rosterPage))));
-  } catch (error) { target.innerHTML = `<div class="student-roster">${esc(friendlyError(error))}</div>`; }
+    target.innerHTML = `${students.length ? `<ul>${students.map((student) => `<li><strong>${esc(displayUser(student))}</strong><span class="sa-muted">${esc(student.email || uiText("admin.platform.noEmail",undefined,adminTextHy))}</span></li>`).join("")}</ul>` : `<p class="sa-muted">${esc(uiText("admin.platform.roster.empty",undefined,adminTextHy))}</p>`}<div class="admin-pager">${page > 1 ? `<button type="button" class="ghost" data-roster-page="${page - 1}">${esc(uiText("admin.platform.pager.previous",undefined,adminTextHy))}</button>` : ""}${page * pageSize < (data.total || 0) ? `<button type="button" class="ghost" data-roster-page="${page + 1}">${esc(uiText("admin.platform.pager.next",undefined,adminTextHy))}</button>` : ""}</div>`;
+    target.querySelectorAll("[data-roster-page]").forEach((button) => button.addEventListener("click", () => loadClassStudents(fold, schoolId, classId, Number(button.dataset.rosterPage))));
+  } catch (error) {
+    if (!current()) return;
+    // Opening the class again tries again.
+    delete fold.dataset.loaded;
+    target.textContent = friendlyError(error);
+  }
 }
 
-async function loadAccounts(isCurrent = () => true) {
-  setMessage(uiText("admin.admin.loadAccounts",undefined,adminTextHy));
+async function loadAccounts(isCurrent = () => true, arrived = true) {
+  if (arrived) void loadDeletionCount();
+  if ($("accountRole").value || $("accountStatus").value) $("accountFilters").open = true;
   const data = await invoke("get-admin-dashboard", { view: "accounts", page: accountPage, pageSize, search: $("accountSearch").value.trim(), role: $("accountRole").value, status: $("accountStatus").value, archived: false });
-  if (!isCurrent()) return;
-  renderAccounts(data, false);
+  if (isCurrent()) renderAccounts(data, false);
 }
 
-async function loadArchive(isCurrent = () => true) {
-  setMessage(uiText("admin.admin.loadArchive",undefined,adminTextHy));
+async function loadArchive(isCurrent = () => true, arrived = true) {
+  if (arrived) void loadDeletionCount();
   const data = await invoke("get-admin-dashboard", { view: "accounts", page: archivePage, pageSize, search: $("archiveSearch").value.trim(), archived: true });
-  if (!isCurrent()) return;
-  renderAccounts(data, true);
+  if (isCurrent()) renderAccounts(data, true);
+}
+
+// The number on the tab. Without it the tab still works, so a failure stays quiet.
+async function loadDeletionCount() {
+  const version = ++deletionsVersion, epoch = adminSessionEpoch;
+  try {
+    const data = await invoke("get-admin-dashboard", { view: "deletions" });
+    if (version === deletionsVersion && epoch === adminSessionEpoch) countDeletions(data.deletionRequests || []);
+  } catch {}
 }
 
 async function loadDeletions(isCurrent=async()=>true) {
-  setMessage(uiText("admin.admin.loadDeletions",undefined,adminTextHy));
+  const version=++deletionsVersion;
   const data=await invoke("get-admin-dashboard", { view: "deletions" });
-  if(await isCurrent())renderDeletionRequests(data);
+  if(await isCurrent()&&version===deletionsVersion)renderDeletionRequests(data);
   return data;
 }
 
 async function loadAudit(isCurrent = () => true) {
-  setMessage(uiText("admin.admin.loadAudit",undefined,adminTextHy));
   const data = await invoke("get-admin-dashboard", { view: "audit" });
-  if (!isCurrent()) return;
-  renderAudit(data);
+  if (isCurrent()) renderAudit(data);
 }
 
-async function loadCurrentView(isCurrent) {
-  const version = adminSessionEpoch;
-  const current = typeof isCurrent === "function" ? isCurrent : () => version === adminSessionEpoch;
+// Reads the view named by the address. A search or another page of the same list passes arrived = false.
+async function loadCurrentView({ allowed, arrived = false } = {}) {
+  const epoch = adminSessionEpoch, version = ++viewVersion;
+  const current = () => epoch === adminSessionEpoch && version === viewVersion && (!allowed || allowed());
   if (!current()) return;
+  showView(requestedView());
+  const loading = { overview:uiText("admin.platform.loading.overview",undefined,adminTextHy), schools:uiText("admin.platform.loading.schools",undefined,adminTextHy), school:uiText("admin.platform.loading.school",undefined,adminTextHy), accounts:uiText("admin.platform.loading.accounts",undefined,adminTextHy), archive:uiText("admin.platform.loading.archive",undefined,adminTextHy), deletions:uiText("admin.platform.loading.deletions",undefined,adminTextHy), audit:uiText("admin.platform.loading.audit",undefined,adminTextHy) };
+  setMessage(loading[currentView], false, true);
   try {
-    showView(requestedView());
-    const loaders = { overview:loadOverview, schools:loadSchools, accounts:loadAccounts, archive:loadArchive, deletions:loadDeletions, audit:loadAudit };
-    await loaders[currentView](current);
+    const loaders = { overview:loadOverview, schools:loadSchools, school:loadSchoolDetail, accounts:loadAccounts, archive:loadArchive, deletions:loadDeletions, audit:loadAudit };
+    await loaders[currentView](current, arrived);
     if (!current()) return;
+    $(sectionByView[currentView]).dataset.state = "ready";
     setMessage("");
   } catch (error) {
     if (!current()) return;
+    setMessage("");
     if (String(error?.message) === "mfa_required") {
-      $("console").classList.add("hidden");
+      hideConsole();
       $("mfaPanel").classList.remove("hidden");
       return;
     }
-    setMessage((rateLimitMessage(error) ?? (friendlyError(error))), true);
+    showProblem(error);
   }
 }
 
-async function handleUserAction(action, userId) {
+async function handleUserAction(action, userId, role) {
   if (!userId) return;
-  const user = accountCache.get(userId);
+  const user = accountCache.get(userId), epoch = adminSessionEpoch;
   try {
     if (action === "set_role") {
-      const role = document.querySelector(`[data-role-select="${CSS.escape(userId)}"]`)?.value;
-      if (!role || !confirm(uiText("admin.admin.handleUserAction",{value1:String(displayUser(user)),value2:String(roleLabel(role))},adminTextHy))) return;
-      setMessage(uiText("admin.admin.handleUserAction.2",undefined,adminTextHy));
+      if (!role || !confirm(uiText("admin.platform.confirm.role",{value1:String(displayUser(user)),value2:String(roleLabel(role))},adminTextHy))) return;
+      setMessage(uiText("admin.platform.saving.role",undefined,adminTextHy), false, true);
       await invoke("manage-admin-account", { action, targetUserId: userId, role });
     } else {
       const prompts = {
-        suspend: uiText("admin.admin.prompts",{value1:String(displayUser(user))},adminTextHy),
-        activate: uiText("admin.admin.prompts.2",{value1:String(displayUser(user))},adminTextHy),
-        archive: uiText("admin.admin.prompts.3",{value1:String(displayUser(user))},adminTextHy),
-        unarchive: uiText("admin.admin.prompts.4",{value1:String(displayUser(user))},adminTextHy),
+        suspend: uiText("admin.platform.confirm.suspend",{value1:String(displayUser(user))},adminTextHy),
+        activate: uiText("admin.platform.confirm.activate",{value1:String(displayUser(user))},adminTextHy),
+        archive: uiText("admin.platform.confirm.archive",{value1:String(displayUser(user))},adminTextHy),
+        unarchive: uiText("admin.platform.confirm.restore",{value1:String(displayUser(user))},adminTextHy),
       };
       if (!prompts[action] || !confirm(prompts[action])) return;
-      setMessage(uiText("admin.admin.handleUserAction.3",undefined,adminTextHy));
+      setMessage(uiText("admin.platform.saving.status",undefined,adminTextHy), false, true);
       await invoke("manage-admin-account", { action, targetUserId: userId });
     }
+    if (epoch !== adminSessionEpoch) return;
     await loadCurrentView();
-    if (selectedSchoolId && currentView === "schools") await loadSchoolDetail(selectedSchoolId);
-    setMessage(uiText("admin.admin.handleUserAction.4",undefined,adminTextHy));
-  } catch (error) { setMessage((rateLimitMessage(error) ?? (friendlyError(error))), true); }
+    if (epoch === adminSessionEpoch) setMessage(uiText("admin.platform.saved",undefined,adminTextHy));
+  } catch (error) { if (epoch === adminSessionEpoch) setMessage((rateLimitMessage(error) ?? (friendlyError(error))), true); }
+}
+
+// Asks for more than yes or no. The answer is read by `answer`; closing the window in any way gives none.
+function askInDialog({ title, body, submit, answer }) {
+  closeDialog();
+  const dialog = $("adminDialog"), form = $("adminDialogForm"), button = $("adminDialogSubmit");
+  $("adminDialogTitle").textContent = title;
+  $("adminDialogBody").innerHTML = body;
+  button.textContent = submit;
+  const update = () => { button.disabled = answer(form) == null; };
+  update();
+  return new Promise((resolve) => {
+    let open = true;
+    const finish = (value) => {
+      if (!open) return;
+      open = false;
+      dialog.close();
+      $("adminDialogBody").replaceChildren();
+      resolve(value);
+    };
+    form.oninput = update;
+    form.onsubmit = (event) => { event.preventDefault(); const value = answer(form); if (value != null) finish(value); };
+    $("adminDialogClose").onclick = () => finish(null);
+    dialog.oncancel = () => finish(null);
+    closeDialog = () => finish(null);
+    dialog.showModal();
+  });
+}
+
+const requestPerson = (user) => `<p><strong>${esc(user ? displayUser(user) : uiText("admin.platform.deletedAccount",undefined,adminTextHy))}</strong>${user?.email ? ` · ${esc(user.email)}` : ""}</p>`;
+
+// One decision about one request at a time; the list is read again before the result is reported.
+async function decideDeletion(requestId, body, done) {
+  if (pendingDeletionIds.has(requestId)) return;
+  const epoch = adminSessionEpoch, current = () => epoch === adminSessionEpoch;
+  pendingDeletionIds.add(requestId);
+  setMessage(uiText("admin.platform.saving.request",undefined,adminTextHy), false, true);
+  try {
+    await invoke("manage-admin-account", { ...body, requestId });
+    if (!current()) return;
+    await loadDeletions(async () => current());
+    if (current()) setMessage(done);
+  } catch (error) { if (current()) setMessage((rateLimitMessage(error) ?? (friendlyError(error))), true); }
+  finally { pendingDeletionIds.delete(requestId); }
 }
 
 async function approveDeletion(requestId) {
-  if (!confirm(uiText("admin.admin.approveDeletion",undefined,adminTextHy))) return;
-  try { await invoke("manage-admin-account", { action:"approve_deletion", requestId }); await loadDeletions(); setMessage(uiText("admin.admin.approveDeletion.2",undefined,adminTextHy)); }
-  catch (error) { setMessage((rateLimitMessage(error) ?? (friendlyError(error))), true); }
+  if (!confirm(uiText("admin.platform.deletions.approveConfirm",undefined,adminTextHy))) return;
+  await decideDeletion(requestId, { action:"approve_deletion" }, uiText("admin.platform.deletions.approved",undefined,adminTextHy));
 }
 
 async function executeDeletion(requestId,started=false) {
   if(pendingDeletionIds.has(requestId))return;
   if(!started){
-    if (!confirm(uiText("admin.admin.executeDeletion",undefined,adminTextHy))) return;
-    if(prompt(uiText("admin.admin.executeDeletion.2",undefined,adminTextHy), "")!=="DELETE")return;
+    const button=[...document.querySelectorAll('[data-delete-execute]')].find(b=>b.dataset.deleteExecute===requestId),user=accountCache.get(button?.dataset.user);
+    const expected=(user?.email||user?.displayName||"DELETE").trim().toLowerCase();
+    // Typing the student's own address makes it hard to erase the wrong account.
+    const typed=await askInDialog({title:uiText("admin.platform.erase.title",undefined,adminTextHy),submit:uiText("admin.platform.erase.submit",undefined,adminTextHy),
+      body:`${requestPerson(user)}<p>${esc(uiText("admin.platform.erase.text",undefined,adminTextHy))}</p><label>${esc(user?.email?uiText("admin.platform.erase.email",undefined,adminTextHy):user?.displayName?uiText("admin.platform.erase.name",undefined,adminTextHy):uiText("admin.platform.erase.word",undefined,adminTextHy))}<input type="text" name="typed" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`,
+      answer:form=>form.querySelector('input[name=typed]').value.trim().toLowerCase()===expected?true:null});
+    if(!typed||pendingDeletionIds.has(requestId))return;
   }
   pendingDeletionIds.add(requestId);const actorId=actor?.id;
   const current=async()=>{try{const r=await supabase.auth.getSession();return Boolean(!r.error&&actorId&&r.data?.session?.user?.id===actorId);}catch{return false;}};
@@ -416,21 +729,31 @@ async function executeDeletion(requestId,started=false) {
     if(!await current())return;
     await loadDeletions(current);
     if(!await current())return;
-    setMessage(result.completed===false?(result.erasure?.retryAfterSeconds>0?uiText("admin.admin.executeDeletion.3",{value1:String(Math.ceil(result.erasure.retryAfterSeconds/60))},adminTextHy):uiText("admin.admin.executeDeletion.4",{value1:String(result.erasure?.pendingFiles??0)},adminTextHy)):uiText("admin.admin.executeDeletion.5",undefined,adminTextHy));
+    setMessage(result.completed===false?(result.erasure?.retryAfterSeconds>0?uiText("admin.platform.erase.wait",{value1:String(Math.ceil(result.erasure.retryAfterSeconds/60))},adminTextHy):uiText("admin.platform.erase.files",{value1:String(result.erasure?.pendingFiles??0)},adminTextHy)):uiText("admin.platform.erase.done",undefined,adminTextHy));
   } catch(error){if(await current()){
     const readback=await loadDeletions(current).catch(()=>null);
     if(await current()){
       const completed=readback?.deletionRequests?.some(r=>r.id===requestId&&r.status==='completed');
-      setMessage((rateLimitMessage(error) ?? (completed?uiText("admin.admin.executeDeletion.5",undefined,adminTextHy):friendlyError(error))),!completed);
+      setMessage((rateLimitMessage(error) ?? (completed?uiText("admin.platform.erase.done",undefined,adminTextHy):friendlyError(error))),!completed);
     }
   }}
   finally{pendingDeletionIds.delete(requestId);if(await current())document.querySelectorAll('[data-delete-execute],[data-delete-reject]').forEach(b=>{if(b.dataset.deleteExecute===requestId||b.dataset.deleteReject===requestId)b.disabled=false;});}
 }
 
 async function rejectDeletion(requestId) {
-  const resolutionCode = prompt(uiText("admin.admin.resolutionCode",undefined,adminTextHy), "not_verified") || "not_verified";
-  try { await invoke("manage-admin-account", { action:"reject_deletion", requestId, resolutionCode }); await loadDeletions(); setMessage(uiText("admin.admin.rejectDeletion",undefined,adminTextHy)); }
-  catch (error) { setMessage((rateLimitMessage(error) ?? (friendlyError(error))), true); }
+  const user = accountCache.get([...document.querySelectorAll("[data-delete-reject]")].find((button) => button.dataset.deleteReject === requestId)?.dataset.user);
+  const reasons = [["not_verified", uiText("admin.platform.reject.notVerifiedText",undefined,adminTextHy)], ["duplicate_request", uiText("admin.platform.reject.duplicateText",undefined,adminTextHy)], ["legal_hold", uiText("admin.platform.reject.legalHoldText",undefined,adminTextHy)], ["staff_offboarding_required", uiText("admin.platform.reject.staffText",undefined,adminTextHy)]];
+  const resolutionCode = await askInDialog({
+    title: uiText("admin.platform.reject.title",undefined,adminTextHy), submit: uiText("admin.platform.reject.submit",undefined,adminTextHy),
+    body: `${requestPerson(user)}<p>${esc(uiText("admin.platform.reject.text",undefined,adminTextHy))}</p>${reasons.map(([code, text]) => `<label class="admin-choice"><input type="radio" name="reason" value="${code}"><span><strong>${esc(rejectionLabel(code))}</strong><small>${esc(text)}</small></span></label>`).join("")}`,
+    answer: (form) => form.querySelector("input[name=reason]:checked")?.value ?? null,
+  });
+  if (resolutionCode) await decideDeletion(requestId, { action:"reject_deletion", resolutionCode }, uiText("admin.platform.deletions.rejected",undefined,adminTextHy));
+}
+
+function hideConsole() {
+  $("console").classList.add("hidden");
+  $("entryHeader").classList.remove("hidden");
 }
 
 let adminEntryPromise = null;
@@ -474,13 +797,22 @@ function observeAdminIdentity(session, { signedOut = false, authorityChanged = f
   adminEntryUserId = null;
   actor = null;
   accountCache.clear();
-  selectedSchoolId = null;
+  overviewData = null;
+  invitations = null;
+  invitationsFailed = false;
   schoolPage = accountPage = archivePage = 1;
-  schoolDetailVersion += 1;
+  closeDialog();
   disposeSchoolAnalytics();
   disposeSchoolAnalytics = () => {};
-  for (const id of ["stats", "attentionList", "recentActivity", "schoolDirectory", "schoolPager", "schoolDetail", "userRows", "accountPager", "archiveRows", "archivePager", "deletionRows", "auditRows"]) $(id)?.replaceChildren();
-  $("console").classList.add("hidden");
+  // Nothing about the previous account stays on the page, including what was typed.
+  for (const id of ["stats", "attentionList", "schoolInvites", "teacherInvites", "schoolDirectory", "schoolPager", "schoolDetail", "userRows", "accountPager", "archiveRows", "archivePager", "deletionRows", "deletionsDoneRows", "auditRows"]) $(id)?.replaceChildren();
+  for (const id of ["invitesCount", "teacherInvitesCount", "invitesMessage", "schoolMessage", "directoryCount", "schoolTitle", "schoolCode", "deletionTabCount", "deletionsCount", "deletionsDoneCount", "viewProblemText"]) $(id).textContent = "";
+  for (const id of ["schoolSearch", "accountSearch", "accountRole", "accountStatus", "archiveSearch", "schoolName", "schoolAdminEmail"]) $(id).value = "";
+  for (const id of ["invitesPanel", "schoolInvitePanel", "deletionsDone", "viewProblem"]) $(id).hidden = true;
+  for (const id of Object.values(sectionByView)) delete $(id).dataset.state;
+  $("inviteSchoolBtn").hidden = false;
+  delete $("schoolResults").dataset.school;
+  hideConsole();
   $("mfaPanel").classList.add("hidden");
   $("authMessage").textContent = "";
   setMessage("");
@@ -490,7 +822,7 @@ async function enterConsole(session, isCurrent = () => true) {
   if (!isCurrent()) return;
   $("authPanel").classList.add("hidden");
   $("mfaPanel").classList.add("hidden");
-  $("console").classList.add("hidden");
+  hideConsole();
   if (!session) {
     $("authPanel").classList.remove("hidden");
     $("signOutBtn").classList.add("hidden");
@@ -510,7 +842,7 @@ async function enterConsole(session, isCurrent = () => true) {
   if (!isCurrent()) return;
   if (error || profile?.role !== "admin" || profile.account_status !== "active") {
     $("authPanel").classList.remove("hidden");
-    $("authMessage").textContent = uiText("admin.admin.enterConsole",undefined,adminTextHy);
+    $("authMessage").textContent = uiText("admin.platform.error.notAdmin",undefined,adminTextHy);
     return;
   }
   const ready = await ensureMfa(session);
@@ -521,16 +853,34 @@ async function enterConsole(session, isCurrent = () => true) {
     return;
   }
   $("console").classList.remove("hidden");
+  $("entryHeader").classList.add("hidden");
   $("signOutBtn").classList.remove("hidden");
-  await loadCurrentView(isCurrent);
+  await loadCurrentView({ allowed: isCurrent, arrived: true });
 }
 
 $("signOutBtn").addEventListener("click", () => signOutAccount(supabase, { scope: "global", redirect: "./account-access.html" }));
-document.querySelectorAll("[data-refresh-view]").forEach((button) => button.addEventListener("click", loadCurrentView));
-$("schoolSearchForm").addEventListener("submit", (event) => { event.preventDefault(); schoolPage = 1; selectedSchoolId = null; ++schoolDetailVersion; disposeSchoolAnalytics(); $("schoolDetail").classList.add("hidden"); readView(loadSchools); });
-$("accountFilterForm").addEventListener("submit", (event) => { event.preventDefault(); accountPage = 1; readView(loadAccounts); });
-$("archiveFilterForm").addEventListener("submit", (event) => { event.preventDefault(); archivePage = 1; readView(loadArchive); });
-window.addEventListener("hashchange", loadCurrentView);
+$("viewRetry").addEventListener("click", () => loadCurrentView({ arrived: true }));
+$("invitesRetry").addEventListener("click", loadInvitations);
+$("inviteSchoolBtn").addEventListener("click", () => { openInviteForm(true); $("schoolName").focus(); });
+$("closeSchoolInviteBtn").addEventListener("click", () => { openInviteForm(false); $("inviteSchoolBtn").focus(); });
+$("schoolForm").addEventListener("submit", inviteSchool);
+$("schoolResults").addEventListener("toggle", openSchoolResults);
+// A search starts by itself after a short pause in typing, or at once with Enter.
+function bindSearch(formId, inputId, resetPage) {
+  let timer;
+  const search = () => { clearTimeout(timer); resetPage(); void loadCurrentView(); };
+  $(formId).addEventListener("submit", (event) => { event.preventDefault(); search(); });
+  $(inputId).addEventListener("input", () => {
+    const epoch = adminSessionEpoch, view = currentView;
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (epoch === adminSessionEpoch && view === currentView) search(); }, 450);
+  });
+}
+bindSearch("schoolSearchForm", "schoolSearch", () => { schoolPage = 1; });
+bindSearch("accountFilterForm", "accountSearch", () => { accountPage = 1; });
+bindSearch("archiveFilterForm", "archiveSearch", () => { archivePage = 1; });
+for (const id of ["accountRole", "accountStatus"]) $(id).addEventListener("change", () => { accountPage = 1; void loadCurrentView(); });
+window.addEventListener("hashchange", () => { closeDialog(); if (!$("console").classList.contains("hidden")) void loadCurrentView({ arrived: true }); });
 function bootstrapAdminConsole(session, { force = false } = {}) {
   observeAdminIdentity(session);
   const userId = session?.user?.id ?? null;
@@ -544,7 +894,7 @@ function bootstrapAdminConsole(session, { force = false } = {}) {
   const snapshot = Object.freeze({access_token: session.access_token, user: Object.freeze({id: userId})});
   const pending = enterConsole(snapshot, current).catch(error => {
     if (!current()) return;
-    $("console").classList.add("hidden");
+    hideConsole();
     $("authPanel").classList.remove("hidden");
     $("authMessage").textContent = rateLimitMessage(error) ?? friendlyError(error);
   }).finally(() => { if (adminEntryPromise === pending) adminEntryPromise = null; });

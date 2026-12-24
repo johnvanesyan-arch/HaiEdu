@@ -28,7 +28,7 @@ test('teacher header returns directly to its home view',()=>{
 });
 test('staff branding targets the correct workspace home',()=>{
  const source=read('web/navigation-focus.mjs').replace(/^export /gm,'')+'\n'+read('web/role-layout.js').replace(/^import .*;\n/gm,'').split('\nfunction syncTeacherSections()')[0];
- for(const [page,expected] of Object.entries({teacher:'./teacher.html?view=home',school:'./school-admin.html',schoolTeacher:'./school-admin.html',platform:'./admin.html',platformSchools:'./admin.html',platformSecurity:'./admin.html',content:'./content.html'})){
+ for(const [page,expected] of Object.entries({teacher:'./teacher.html?view=home',school:'./school-admin.html',schoolTeacher:'./school-admin.html',platform:'./admin.html',platformSecurity:'./admin.html',content:'./content.html'})){
   const ctx=vm.createContext(Object.assign({uiText,document:{body:{dataset:{roleWorkspace:page}},getElementById:()=>null,addEventListener(){}}},rateFeedbackBindings));vm.runInContext(source,ctx);
   assert.equal(vm.runInContext('currentConfig().links[0][1]',ctx),expected);
  }

@@ -70,30 +70,6 @@
       </section>
     </section>
 
-    <section id="masterPanel" class="card admin-panel hidden" aria-labelledby="schoolInviteTitle">
-      <div class="panel-header">
-        <div>
-          <p class="panel-kicker" data-ui-copy="html.school-admin.p.9">Դպրոցի ստեղծում</p>
-          <h2 id="schoolInviteTitle" data-ui-copy="html.school-admin.schoolInviteTitle">Դպրոցի և առաջին ադմինիստրատորի հրավեր</h2>
-        </div>
-      </div>
-      <p class="subtle panel-copy" data-ui-copy="html.school-admin.p.10">Հրավիրվող անձն իր էլ. փոստով կստանա հղում և ինքնուրույն կսահմանի գաղտնաբառը։ Դպրոցը և դրա պատահական կոդը կստեղծվեն միայն հրավերն ընդունելուց հետո։</p>
-      <form id="schoolForm" class="admin-form">
-        <label class="form-field form-field-wide">
-          <span data-ui-copy="html.school-admin.span.18">Դպրոցի անուն</span>
-          <input id="schoolName" required minlength="3" maxlength="160" autocomplete="organization" />
-        </label>
-        <label class="form-field form-field-wide">
-          <span data-ui-copy="html.school-admin.span.19">Առաջին ադմինիստրատորի էլ. հասցե</span>
-          <input id="schoolAdminEmail" type="email" required autocomplete="email" inputmode="email" />
-        </label>
-        <div class="form-actions">
-          <button type="submit" data-ui-copy="html.school-admin.button">Ուղարկել հրավերը</button>
-          <p id="schoolMessage" class="message" role="status" aria-live="polite"></p>
-        </div>
-      </form>
-    </section>
-
     <section id="teachersPanel" class="sa-page hidden" aria-labelledby="teachersTitle">
       <header class="sa-head">
         <h1 id="teachersTitle" data-ui-copy="html.school-admin.strong.2">Ուսուցիչներ</h1>
@@ -125,7 +101,7 @@
         <h2 id="pendingTitle"><span data-ui-copy="html.school-admin.span.5">Հրավերներ</span> <span id="pendingCount" data-ui-copy-exempt="runtime-data"></span></h2>
         <p id="pendingMessage" class="message" role="status" aria-live="polite"></p>
         <ul id="pendingInvites" class="sa-invites"></ul>
-        <button id="refreshInvitesBtn" type="button" class="ghost" data-ui-copy="html.school-admin.refreshTeachersBtn">Թարմացնել ցանկը</button>
+        <button id="refreshInvitesBtn" type="button" class="ghost" data-ui-copy="html.school-admin.retry" hidden>Կրկին փորձել</button>
         <details id="pendingHelp" class="sa-inner-fold" hidden>
           <summary data-ui-copy="html.school-admin.pendingHelpTitle">Եթե նամակը չի հասել</summary>
           <p class="sa-muted" data-ui-copy="html.school-admin.p.18">Նախ ստուգեք, որ հասցեն ճիշտ է, և խնդրեք նայել Spam բաժինը։ Վերաուղարկելուց հետո գործում է միայն ամենավերջին նամակի հղումը։ Վերաուղարկումների քանակը սահմանափակ է։</p>

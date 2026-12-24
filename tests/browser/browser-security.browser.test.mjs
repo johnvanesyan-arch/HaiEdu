@@ -97,10 +97,11 @@ test('compiled admin renders stored names literally and permits only same-origin
  const config=await readFile(new URL('../../web/config.js',import.meta.url),'utf8'),configured=config.match(/^export const SUPABASE_URL = ("[^"]+");$/m);
  assert.ok(configured,'Static fixture profile origin must match the actual configuration');
  await page.addInitScript(installAdminTextFixture,{payload,profileOrigin:new URL(JSON.parse(configured[1])).origin});
- await page.goto(server.origin+'/admin.html');await expect(page.locator('#attentionList article')).toHaveCount(3);
- assert.ok((await page.locator('#recentActivity').innerText()).includes(payload));
- await expect(page.locator('#attentionList a')).toHaveCount(1);await expect(page.locator('#attentionList a')).toHaveAttribute('href','./admin-security.html');
- assert.ok((await page.evaluate(()=>window.__textCalls)).every(c=>c.name==='get-admin-dashboard'&&c.action==='overview'));
+ await page.goto(server.origin+'/admin.html');await expect(page.locator('#attentionList li')).toHaveCount(4);
+ assert.ok((await page.locator('#attentionList').innerText()).includes(payload));
+ // Two same-origin links: the server's own and the one to the invitations this fixture refuses.
+ assert.deepEqual(await page.locator('#attentionList a').evaluateAll(links=>links.map(link=>link.getAttribute('href'))),['./admin-security.html','#invitesPanel']);
+ assert.ok((await page.evaluate(()=>window.__textCalls)).every(c=>(c.name==='get-admin-dashboard'&&c.action==='overview')||(c.name==='manage-staff-invitation'&&c.action==='list')));
  await cleanApplication(page);
 });
 

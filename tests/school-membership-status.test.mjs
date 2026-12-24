@@ -25,8 +25,6 @@ test("school admin separates membership status from global account status", () =
 
 test("master admin distinguishes global account state from school membership state", () => {
   const code = read("web/admin.js");
-  const html = read("web/admin.html");
-  assert.match(code, /schoolStatusMarkup/);
   assert.match(code, /schoolMembershipStatus\(user\?\.membershipStatus\)/);
-  assert.match(html, /Հաշվի կարգավիճակ/);
+  assert.match(read("web/admin-copy.hy.mjs"), /"admin\.platform\.school\.accountStatus": "հաշիվը՝ \{status\}"/);
 });
