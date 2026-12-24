@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- school-admin-audit-20261224 -->
+**24 December 2026 UTC — [School admin audit complete; changes not approved](school-admin-audit-20261224.md).** Covers every school admin section and the teacher detail page with made-up data at phone and desktop widths. Eight changes await John's decision. Main findings: Home can say the school is ready when its data failed to load, no page can give an existing teacher another subject, and Home is about seven phone screens long. Nothing was built. Affected production QA: none. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- writing-task-notes-20261224 -->
 **24 December 2026 UTC — [New help notes for four English 7 writing tasks are drafts on production](writing-task-notes-draft-20261224.md#production-evidence).** John approved the wording and the installation. Only the note changes. Students still see the old notes until John approves each draft on the content materials page with two-step verification. Unit 6 has no help note; that is an open teaching decision. Affected production QA: none.
 
