@@ -63,7 +63,7 @@ All with made-up accounts, never on production:
 
 - 93 native browser test files pass. The full run found three failing files. One led to the invitation link fix above. The other two still expected the old page or lacked a step in their setup; correcting one of them exposed the broken heading. After the fixes, the 16 files that open the changed pages were run again and pass.
 - 324 standard test files pass (2,314 tests). The related ones were run again after the fixes.
-- Nine local journeys against a local database: still running; the result will be recorded here.
+- Nine full journeys against a local database pass, after the fixes.
 - New tests: `tests/browser/master-admin-pages.browser.test.mjs`, and three on the school admin pages (skip link, and the invitation link with a late script or style). The two invitation link tests fail on the previous source. The first 21 master admin tests also fail there, but many because they look for parts that did not exist, so that alone does not prove each defect; the audit reproduced the defects directly.
 - No sideways scrolling at 320, 390 and 1280 px, or at 390 px with 200% text.
 - Static checks and the browser QA trigger check pass.
