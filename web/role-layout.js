@@ -364,7 +364,11 @@ function installTeacherNavigation(sidebar, brand, caption, nav, footer) {
   };
   function focusMore() {
     more.focus({preventScroll:true});
-    more.scrollIntoView({block:"nearest", inline:"nearest", behavior:"instant"});
+    const reveal = () => more.scrollIntoView({block:"nearest", inline:"nearest", behavior:"instant"});
+    reveal();
+    // A smooth scroll that had just started can still move the page by a frame
+    // after this call. Check once more when it has stopped.
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (document.activeElement === more) reveal(); }));
   }
   function setOpen(value, restoreFocus = false) {
     open = compact && value;

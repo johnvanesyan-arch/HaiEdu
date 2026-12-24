@@ -131,8 +131,13 @@ test('teacher More opens by keyboard, returns focus on Escape, and follows succe
   await expect(nav(page,'signout')).toBeFocused();
   assert.ok((await more.boundingBox()).y<0,'enlarged in-flow menu has scrolled past its opener');
   await page.keyboard.press('Escape');await expect(more).toBeFocused();
-  // The page scrolls smoothly, so judge where the opener comes to rest.
-  await expect.poll(async()=>{const box=await more.boundingBox();return box.y>=-1&&box.y+box.height<=561;},{message:'Escape returns a visible opener, including the in-flow fallback'}).toBe(true);
+  const openerVisible=()=>expect.poll(async()=>{const box=await more.boundingBox();return box.y>=-1&&box.y+box.height<=561;},{message:'Escape returns a visible opener, including the in-flow fallback'}).toBe(true);
+  await openerVisible();
+  // Escape can interrupt the smooth scroll to the focused item, whose last frame
+  // then moves the page a few pixels. Simulate that late frame exactly.
+  await page.keyboard.press('Enter');await nav(page,'signout').focus();await page.waitForTimeout(500);
+  await page.evaluate(()=>{document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));window.scrollBy({top:9,behavior:'instant'});});
+  await expect(more).toBeFocused();await openerVisible();
   assert.deepEqual(errors,[]);
 });
 
