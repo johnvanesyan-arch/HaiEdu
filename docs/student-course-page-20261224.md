@@ -1,6 +1,6 @@
 # Student course page — 24 December 2026
 
-Status: **built and tested; not merged and not live.** John approved all six changes below after seeing a mock-up. Merge and release need his separate approval.
+Status: **built and tested; not merged and not live.** John approved the six changes below, then a second round of four, after seeing mock-ups. Merge and release need his separate approval.
 
 ## Problem
 
@@ -49,5 +49,38 @@ Trade-offs: a student opens a fold to see finished work or rules on this tab, an
 ## Production QA audit
 
 Affected production QA: Chapter II–VI and English Unit 1–3 pilot read acceptance, and teacher feedback acceptance. Their scripts read cards on the Assessments tab, which keeps the same cards, order and wording for units that have all four modes, so the scripts need no change. Their trigger lists now include `web/course-steps.mjs`. Three local staging scripts used link names that moved; they now use `data-testid` hooks and were not run.
+
+Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+## Second round: from Home to practice
+
+John approved four more changes on 24 December after a second mock-up.
+
+| # | Before | After |
+|---|---|---|
+| 1 | Home's next step opened Assessments, with the practice button 1,489 px down on a phone | It opens the course page, whose first card is the same step, 539 px down. Two buttons that said “Go to assessments” now say “Go to review” or “Open the course” |
+| 2 | A row of unit buttons repeated the page title | One “Change unit” link under the title opens the full list. A course with one unit shows none |
+| 3 | All skills in one list | Skills to practise come first, those needing strengthening on top. “Ready” and “Not started” fold. Progress keeps the full list in unit order |
+| 4 | Three past-work folds | One “My past work” section with three filters: Finished, Unfinished, All programme versions |
+
+Difference from the mock-up: its third filter said “From other versions”. The server returns all finished work and submitted writing from every version, so the filter says that.
+
+Limits and trade-offs:
+
+- Changing unit takes two taps instead of one.
+- In units without a final check the server gives no readiness, so no skill is called ready, whatever its score.
+- At 200% text the first action is still about 2,000 px down. The menu and long unit titles take most of that space.
+- The two archives still read their records only when chosen, through the same functions as before.
+
+| Synthetic state, 390 px phone | First round | Second round | First action |
+|---|---|---|---|
+| New student | 2,574 px | 1,551 px | 513 px |
+| Practising, unit with a check | 3,260 px | 2,651 px | 539 px |
+| Practising, unit without a check | 3,051 px | 2,856 px | 488 px |
+| New student, 200% text | 7,824 px | 4,796 px | 2,002 px |
+
+Verification: new browser regressions cover the unit picker, skill groups, past work and the path from Home; they fail on the first-round source. Full local runs passed: 2,307 standard tests and all 90 browser test files, plus the build, text inventory, QA trigger, icon and font checks. One browser file first failed because its test read text from the closed unit picker; the test was corrected and that file rerun. Synthetic data only, not a signed-in student.
+
+Affected production QA: Chapter II–VI pilot read acceptance. Their scripts choose units through the old button row, so they now open the unit picker first; the changed scripts were syntax-checked, not run. Other suites reach these pages, but use nothing that moved.
 
 Production QA not run (paused by owner). Owner usability acceptance: not given.
