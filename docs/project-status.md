@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- student-round-two-20261224 -->
+**24 December 2026 UTC — [Student round two built, not released](student-round-two-20261224.md).** Home starts with the next step and one line of teacher news, and courses are chosen only from their cards. The phone menu is one row. The student Library shows materials first, with filters folded. No server or database change. All automated checks and nine local journeys pass. Round three awaits John's decision. Affected production QA: the eight chapter and English unit read suites, scripts updated. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- student-round-one-20261224 -->
 **24 December 2026 UTC — [Student round one built, not released](student-round-one-20261224.md).** The question screen, the end of a session and My work follow the mock-ups John approved. No server or database change. All automated checks and nine local journeys pass. Rounds two and three still await his decision. Affected production QA: `resource-assignments-acceptance`, script updated. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

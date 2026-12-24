@@ -200,7 +200,8 @@ export async function browserChecks({ contexts, chapterIVActiveSessions, session
         await expect(card.locator(`.amp-subject-class-list a[href*="unit=${chapterII.unitId}"]`)).toHaveCount(1);
         await expect(card.locator(`.amp-subject-class-list a[href*="unit=${chapterIII.unitId}"]`)).toHaveCount(1);
         await expect(card.locator(`.amp-subject-class-list a[href*="unit=${chapterIV.unitId}"]`)).toHaveCount(1);
-        await card.locator('summary').click();
+        // Home opens the unit list itself when the only course has no chosen unit.
+        if (await card.locator('details').getAttribute('open') === null) await card.locator('summary').click();
         for (const [index, target] of [contexts[side][0], contexts[side][1], contexts[side][2], contexts[side][3], contexts[side][0]].entries()) {
           if (index === 1) await page.setViewportSize({ width: 390, height: 844 });
           const links = page.locator(`${index === 0 ? '#mySubjects .amp-subject-class-list' : '.course-chapters'} a[href*="unit=${target.unitId}"]`);

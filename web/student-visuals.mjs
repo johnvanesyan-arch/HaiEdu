@@ -2,6 +2,7 @@
 const paths = {
   home: '<path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/>',
   courses: '<path d="M12 5C8 2 4 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-2-1-6-2-10 1Z"/><path d="M12 5v15"/>',
+  library: '<path d="M4 4h4v16H4zM8 7h4v13H8zM4 16h4M8 11h4"/><path d="m13.5 7.2 3.8-1.1 3.7 12.8-3.8 1.1z"/>',
   work: '<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/>',
   assessment: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 2 2 5-5M8 16h8"/>',
   progress: '<path d="M4 20h17M6 16v-4m6 4V8m6 8V3"/>',

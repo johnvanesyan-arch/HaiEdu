@@ -1,17 +1,16 @@
-import {readStudentWork} from './student-work-reads.mjs';
 import {uiText} from './interface-locale.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {mountStudentTeacherTasks} from './student-teacher-tasks.mjs';
 import {mountStudentWritingAssignments} from './writing-assignments.mjs';
 import { createClient } from './supabase-browser.bundle.mjs';
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js';
-import { groupLearningContexts, courseLabel, courseKey, contextKey, contextHref, sameContext, readLearningSelection, studentHomeHref, rememberLearningSelection, recallLearningSelection, forgetLearningSelection, escapeHtml as esc } from './learning-navigation.mjs';
+import { groupLearningContexts, courseLabel, courseKey, contextHref, sameContext, readLearningSelection, studentHomeHref, rememberLearningSelection, recallLearningSelection, forgetLearningSelection, escapeHtml as esc } from './learning-navigation.mjs';
 import { subjectArtwork } from './subject-visuals.mjs';
 import { studentIcon } from './student-visuals.mjs';
 import { homeLearningSummary, homeLearningPath } from './student-home-model.mjs';
 import { mountStudentResourceAssignments } from './resource-assignments.mjs';
 import { mountWorkHub, workToolbarMarkup } from './student-work-hub.mjs';
-import { mountStudentWorkList, describeWorkItem } from './student-work-list.mjs';
+import { mountStudentWorkList } from './student-work-list.mjs';
 import {mountAssignmentActivity} from './assignment-activity.mjs';
 import {mountStudentHistory} from './student-history.mjs';
 import {mountCurriculumWork} from './curriculum-work.mjs';
@@ -39,21 +38,6 @@ function ensureRoot() {
 function state(title, message, retry = false) {
   return `<section class="card student-state${retry ? ' student-error' : ''}" role="status"><h3>${esc(title)}</h3><p>${esc(message)}</p>${retry ? `<button type="button" data-retry-access>${esc(uiText('home.retry'))}</button>` : ''}</section>`;
 }
-// Phone selects cannot wrap, so options name the course only; class and school are added
-// only when two of the student's courses would otherwise read the same.
-function courseOptionLabel(course) {
-  const label = courseLabel(course);
-  if (courses.filter(other => courseLabel(other) === label).length < 2) return label;
-  const detailed = `${label} · ${course.className}`;
-  return courses.filter(other => `${courseLabel(other)} · ${other.className}` === detailed).length < 2 ? detailed : `${detailed} · ${course.schoolName}`;
-}
-function selectorMarkup() {
-  return `<div class="student-selection"><label for="studentCourseSelect">${esc(uiText('home.courseLabel'))}<select id="studentCourseSelect"><option value="">${esc(uiText('home.chooseCourse'))}</option>${courses.map(course => `<option value="${esc(course.key)}"${course.key === requestedCourse ? ' selected' : ''}>${esc(courseOptionLabel(course))}</option>`).join('')}</select></label><label for="studentUnitSelect">${esc(uiText('home.unitLabel'))}<select id="studentUnitSelect"${requestedCourse ? '' : ' disabled'}>${unitOptions()}</select></label></div>`;
-}
-function unitOptions() {
-  const course = courses.find(course => course.key === requestedCourse);
-  return `<option value="">${esc(uiText('home.chooseUnit'))}</option>` + (course?.units ?? []).map(unit => `<option value="${esc(contextKey(unit))}"${sameContext(unit, selected) ? ' selected' : ''}>${esc(unit.unitTitleHy)}${course.units.filter(other => other.unitTitleHy === unit.unitTitleHy).length > 1 ? ` · ${esc(uiText('home.releaseNumber', {number: String(unit.releaseNumber ?? '')}))}` : ''}</option>`).join('');
-}
 function courseCards() {
   const writing = view === 'work';
   return `<section id="mySubjects" aria-labelledby="mySubjectsTitle"><div class="amp-subjects-heading${writing ? ' student-visually-hidden' : ''}"><div><h2 id="mySubjectsTitle">${writing ? esc(uiText('home.writingByCourse')) : esc(uiText('home.myCourses'))}</h2></div></div><div class="amp-subject-grid${writing ? ' student-writing-grid' : ''}">${courses.map(course => {
@@ -64,23 +48,23 @@ function courseCards() {
     // My work (16.5B review, Phase 2d): a compact card whose writing link and unit list span
     // the card under a small illustration and the course name; same hooks as before.
     if (writing) return `<article class="card amp-subject-card student-writing-card" data-course-key="${esc(course.key)}"><div class="student-writing-head"><span class="student-course-mark" aria-hidden="true">${subjectArtwork(course.subjectCode)}</span><div class="student-course-body"><h3>${esc(courseLabel(course))}</h3><p>${esc(course.className)} · ${esc(course.schoolName)} · ${esc(course.academicYearLabel)}</p></div></div><a class="button-link ghost" href="${esc(contextHref(unit, tab))}">${esc(uiText('home.openWriting'))}</a><details class="student-unit-links"><summary>${esc(uiText('home.unitListCount', {count: course.units.length}))}</summary><div class="amp-subject-class-list">${course.units.map(unit => `<a href="${esc(contextHref(unit, tab))}">${esc(unit.unitTitleHy)} <small>· ${esc(uiText('home.releaseNumber', {number: String(unit.releaseNumber ?? '')}))}</small></a>`).join('')}</div></details></article>`;
-    if (view === 'home') return `<article class="card amp-subject-card student-course-compact" data-course-key="${esc(course.key)}"><span class="student-course-mark" aria-hidden="true">${subjectArtwork(course.subjectCode)}</span><div class="student-course-body"><p class="student-course-kicker" hidden>${esc(uiText('home.selectedCourse'))}</p><h3>${esc(courseLabel(course))}</h3><p>${esc(course.className)} · ${esc(course.schoolName)} · ${esc(course.academicYearLabel)}</p><div class="student-course-readiness-slot"></div><a class="button-link ghost" href="${esc(contextHref(unit, tab))}">${esc(uiText('home.openCourse'))}</a><details class="student-unit-links"><summary>${esc(uiText('home.unitListCount', {count: course.units.length}))}</summary><div class="amp-subject-class-list">${course.units.map(unit => `<a href="${esc(contextHref(unit, tab))}">${esc(unit.unitTitleHy)} <small>· ${esc(uiText('home.releaseNumber', {number: String(unit.releaseNumber ?? '')}))}</small></a>`).join('')}</div></details></div></article>`;
+    if (view === 'home') return `<article class="card amp-subject-card student-course-compact" data-course-key="${esc(course.key)}"><span class="student-course-mark" aria-hidden="true">${subjectArtwork(course.subjectCode)}</span><div class="student-course-body"><h3>${esc(courseLabel(course))}</h3><p>${esc(course.className)} · ${esc(course.schoolName)} · ${esc(course.academicYearLabel)}</p><div class="student-course-readiness-slot"></div><a class="button-link ghost" href="${esc(contextHref(unit, tab))}">${esc(uiText('home.openCourse'))}</a><details class="student-unit-links"${!selected && course.key === requestedCourse ? ' open' : ''}><summary>${esc(uiText('home.unitListCount', {count: course.units.length}))}</summary><div class="amp-subject-class-list">${course.units.map(unit => `<a href="${esc(contextHref(unit, tab))}">${esc(unit.unitTitleHy)} <small>· ${esc(uiText('home.releaseNumber', {number: String(unit.releaseNumber ?? '')}))}</small></a>`).join('')}</div></details></div></article>`;
     return `<article class="card amp-subject-card"><div class="student-card-art" aria-hidden="true">${subjectArtwork(course.subjectCode)}</div><h3>${esc(courseLabel(course))}</h3><p>${esc(course.className)} · ${esc(course.schoolName)}<br>${esc(course.academicYearLabel)}</p><a class="button-link ghost" href="${esc(contextHref(unit, tab))}">${writing ? esc(uiText('home.openWriting')) : esc(uiText('home.openCourse'))}</a><details class="student-unit-links"><summary>${esc(uiText('home.unitListCount', {count: course.units.length}))}</summary><div class="amp-subject-class-list">${course.units.map(unit => `<a href="${esc(contextHref(unit, tab))}">${esc(unit.unitTitleHy)} <small>· ${esc(uiText('home.releaseNumber', {number: String(unit.releaseNumber ?? '')}))}</small></a>`).join('')}</div></details></article>`;
   }).join('')}</div>${writing ? '' : `<p class="student-join-hint">${esc(uiText('home.joinHint'))} <a class="student-help-link" href="./join.html">${esc(uiText('home.joinClass'))}</a></p>`}</section>`;
 }
 function render() {
   clearAssignments();
-  // Home leads with the one continuation action.
-  // My work leads with one status filter and one refresh instead of the decorative welcome.
-  const intro = view === 'home'
-    ? `<section class="student-next-section" aria-labelledby="studentNextTitle"><h2 id="studentNextTitle">${esc(uiText('home.nextStep'))}</h2><div id="studentNextStep" aria-live="polite" aria-atomic="true"></div></section><div id="studentPath"></div><div id="studentFeedback"></div>` + selectorMarkup()
-    // Courses opens directly on the course list (16.5B review C1: no decorative banner).
-    : '';
-  root.innerHTML = `<div data-student-assignment-activity></div>${intro}${view==='work'?`<div id="studentWork"></div>${earlierWork()}`:courseCards()}`;
+  // Home leads with the one continuation action, then teacher news in one line. Courses are
+  // chosen only from their cards: Home follows the unit the student last opened.
+  // My work leads with one status filter; Courses opens directly on the course list.
+  const activity = '<div data-student-assignment-activity></div>';
+  root.innerHTML = view === 'home'
+    ? `<section class="student-next-section" aria-labelledby="studentNextTitle"><h2 id="studentNextTitle">${esc(uiText('home.nextStep'))}</h2><div id="studentNextStep" aria-live="polite" aria-atomic="true"></div></section>${activity}<div id="studentPath"></div>${courseCards()}`
+    : activity + (view === 'work' ? `<div id="studentWork"></div>${earlierWork()}` : courseCards());
   delete root.dataset.taskOpenAlone;
   root.classList.toggle('student-home-grid', view === 'home');
   root.classList.toggle('student-work-home', view === 'work');
-  if (view === 'home') { void loadSelected(); void loadFeedback(); }
+  if (view === 'home') void loadSelected();
   if(view==='work'){mountWork(root.querySelector('#studentWork'));void mountGlobalHistory();}
   void mountStudentActivity(root.querySelector('[data-student-assignment-activity]'));
 }
@@ -109,12 +93,11 @@ async function mountStudentActivity(target){
  const actor=data?.session?.user?.id;
  if(error||!actor||ticket!==activityTicket||!target?.isConnected||actorId&&actorId!==actor)return;
  actorId=actor;let previous=null;
- activityView=mountAssignmentActivity({root:target,client:supabase,actorId:actor,role:'student',isCurrent:()=>ticket===activityTicket&&actorId===actor,
+ activityView=mountAssignmentActivity({root:target,client:supabase,actorId:actor,role:'student',surface:view==='work'?'full':'line',isCurrent:()=>ticket===activityTicket&&actorId===actor,
   onUpdate:data=>{
    const signature=JSON.stringify([data.counts,data.items.map(i=>i.eventId)]);
    if(previous!==null&&previous!==signature&&!customTaskView?.hasUnsaved()){
     customTaskView?.refresh();writingAssignmentView?.refresh();assignmentView?.refresh();
-    if(view==='home')void loadFeedback();
    }
    previous=signature;
   }});
@@ -157,7 +140,6 @@ function markSelectedCourse(context, data) {
   for (const card of root.querySelectorAll('.student-course-compact')) {
     const chosen = Boolean(context) && card.dataset.courseKey === courseKey(context);
     card.classList.toggle('is-selected', chosen);
-    card.querySelector('.student-course-kicker').hidden = !chosen;
     const slot = card.querySelector('.student-course-readiness-slot');
     const summary = chosen && data ? homeLearningSummary(context, data).readiness : null;
     slot.innerHTML = summary ? `<p class="student-course-readiness-line"><span>${esc(uiText('home.readyForCheck'))}</span><span>${summary.ready} / ${summary.required}</span></p><meter min="0" max="${summary.required}" value="${summary.ready}" aria-label="${esc(uiText('home.requiredSkillsAria'))}">${summary.ready}/${summary.required}</meter>${summary.ready === summary.required ? `<span class="student-evidence-badge" data-readiness="ready">${esc(uiText('home.readyBadge'))}</span>` : ''}` : '';
@@ -165,27 +147,6 @@ function markSelectedCourse(context, data) {
 }
 function pathMarkup(data, context) {
   return `<section class="card student-path" aria-labelledby="studentPathTitle"><h2 id="studentPathTitle">${esc(uiText('home.unitPath'))}</h2><ol>${homeLearningPath(data, context).map((step, i) => `<li data-path-state="${step.state}"><span class="student-path-marker" aria-hidden="true">${pathMarker(step, i + 1)}</span><span><strong>${esc(step.label)}</strong><span class="student-path-detail">${esc(step.detail)}</span></span></li>`).join('')}</ol></section>`;
-}
-// «Teacher feedback»: work returned for revision (teacher task «returned», writing
-// «changes_requested») from the read-only combined My work list. Failure hides the card.
-let feedbackTicket = 0;
-async function loadFeedback() {
-  const ticket = ++feedbackTicket, target = root.querySelector('#studentFeedback');
-  if (!target || !courses.length) return;
-  target.replaceChildren();
-  try {
-    const { data: auth } = await supabase.auth.getSession();
-    if (ticket !== feedbackTicket || !auth.session) return;
-    const account = auth.session.user.id;
-    const { data, error } = await readStudentWork(supabase, {action:'inbox',payload:{state:'current'}},
-      () => ticket === feedbackTicket && target.isConnected && (!actorId || actorId === account));
-    if (ticket !== feedbackTicket || !target.isConnected || (actorId && actorId !== account)) return;
-    if (error || data?.version !== 'student-work-v1' || !Array.isArray(data.items)) return;
-    const returned = data.items.filter(({ source, row }) => (source === 'task' && row.state === 'returned') || (source === 'writing' && row.workState === 'changes_requested'));
-    if (!returned.length) return;
-    const latest = describeWorkItem(returned[0]);
-    target.innerHTML = `<section class="card student-feedback-card" aria-labelledby="studentFeedbackTitle"><p class="student-feedback-kicker">${esc(uiText('home.feedbackKicker'))}</p><h2 id="studentFeedbackTitle">${esc(returned.length === 1 ? uiText('home.feedbackReturnedSingle') : uiText('home.feedbackReturnedMultiple', {count: returned.length}))}</h2><p><span${latest.locale ? ` lang="${esc(latest.locale)}"` : ''}>${esc(latest.title ?? '')}</span>${latest.scope ? ` · ${esc(latest.scope)}` : ''}</p><a href="./index.html?view=work&amp;show=returned">${esc(uiText('home.viewFeedback'))}</a></section>`;
-  } catch { /* The card is optional: Home stays usable without it. */ }
 }
 async function loadSelected() {
   const request = ++epoch;
@@ -256,22 +217,17 @@ function updateAccess(detail = {}) {
   if (recalled) syncSelectionUrl();
 }
 ensureRoot();
-root?.addEventListener('change', event => {
-  if (event.target.id === 'studentCourseSelect') {
-    requestedCourse = event.target.value;
-    const course = courses.find(item => item.key === requestedCourse);
-    selected = course?.units.length === 1 ? course.units[0] : null;
-    const unitSelect = root.querySelector('#studentUnitSelect');
-    unitSelect.disabled = !course; unitSelect.innerHTML = unitOptions();
-  } else if (event.target.id === 'studentUnitSelect') {
-    selected = contexts.find(item => contextKey(item) === event.target.value && courseKey(item) === requestedCourse) ?? null;
-  } else return;
-  if (selected) rememberLearningSelection(actorId, selected);
-  syncSelectionUrl(); void loadSelected();
-});
 root?.addEventListener('click', event => {
   if (event.target.closest('[data-retry-access]')) window.dispatchEvent(new CustomEvent('haiedu-refresh-courses'));
   if (event.target.closest('[data-retry-selected]')) void loadSelected();
+  // Opening a unit makes it the current one, so Back returns to a Home that follows it.
+  const link = view === 'home' && !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey ? event.target.closest('#mySubjects .amp-subject-card a[href]') : null;
+  const opened = link && contexts.find(context => sameContext(context, readLearningSelection(new URL(link.href).search)));
+  if (opened) { selected = opened; rememberLearningSelection(actorId, selected); syncSelectionUrl(); }
+});
+// A page restored by Back still shows its old next step: read the current unit again.
+window.addEventListener('pageshow', event => {
+  if (event.persisted && view === 'home' && contexts.length) { accessSignature = null; updateAccess(window.HaiEduCourseAccess); }
 });
 supabase.auth.onAuthStateChange((event, session) => {
   const next = session?.user?.id ?? null;
@@ -286,7 +242,7 @@ supabase.auth.onAuthStateChange((event, session) => {
   }
   if (event === 'SIGNED_OUT') forgetLearningSelection();
   if (next === actorId && event !== 'SIGNED_OUT') return;
-  actorId = next; deferredTaskAccess=null; ++epoch; ++feedbackTicket; clearAssignments(); accessSignature = null; selected = null; contexts = []; courses = [];
+  actorId = next; deferredTaskAccess=null; ++epoch; clearAssignments(); accessSignature = null; selected = null; contexts = []; courses = [];
   if (root){root.innerHTML = state(uiText('home.coursesLoadingTitle'), uiText('home.accessLoadingBody'))+globalHistorySlot();void mountGlobalHistory();}
 });
 window.addEventListener('haiedu-course-access', event => updateAccess(event.detail));

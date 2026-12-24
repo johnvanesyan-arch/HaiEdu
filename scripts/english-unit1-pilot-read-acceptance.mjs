@@ -180,7 +180,8 @@ export async function browserChecks({ contexts, dashboards, sessions, url, check
       await page.goto(`${site}/index.html`, { waitUntil: 'domcontentloaded' });
       const card = page.locator('#mySubjects .amp-subject-card').filter({ has: page.locator(`.amp-subject-class-list a[href*="unit=${english.unitId}"]`) });
       await expect(card).toHaveCount(1);
-      await card.locator('summary').click();
+      // Home opens the unit list itself when the only course has no chosen unit.
+      if (await card.locator('details').getAttribute('open') === null) await card.locator('summary').click();
       const link = card.locator(`.amp-subject-class-list a[href*="unit=${english.unitId}"]`);
       await expect(link).toHaveCount(1);
       const destination = new URL(await link.getAttribute('href'), site);

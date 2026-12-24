@@ -21,8 +21,7 @@ export async function dashboardReady(page, account, school, other) {
     await expect(page.locator('#multiSubjectHome')).toBeVisible();
     await expect(page.locator('#mySubjects')).toContainText('Synthetic class '+label);
     await expect(page.locator('#mySubjects')).toContainText('Synthetic school '+label);
-    await expect(page.locator('#studentCourseSelect')).toContainText('Synthetic subject '+label);
-    await expect(page.locator('#studentUnitSelect')).toContainText('Synthetic unit '+label);
+    await expect(page.locator('#mySubjects')).toContainText('Synthetic subject '+label);
     await expect(page.locator('#studentNextStep')).toContainText('Synthetic unit '+label);
     await expect(page.locator('#studentPath').getByText('Դեռ ակտիվացված չէ',{exact:true})).toHaveCount(3);
     const contexts=await page.evaluate(()=>window.HaiEduCourseAccess?.contexts);
@@ -56,11 +55,13 @@ export async function dashboardReady(page, account, school, other) {
 
 export async function dashboardInteraction(page, account, school) {
   if(account.role==='student') {
-    await page.locator('#studentUnitSelect').selectOption('');
-    await expect(page.locator('#studentNextStep')).toContainText('Ո՞ր բաժնից շարունակենք');
-    const options=await page.locator('#studentUnitSelect').locator('option').evaluateAll(rows=>rows.map(r=>r.value).filter(Boolean));
-    assert.equal(options.length,1);
-    await page.locator('#studentUnitSelect').selectOption(options[0]);
+    // Courses are chosen from their cards: open the only unit, then return to Home.
+    const card=page.locator('#mySubjects .amp-subject-card');await expect(card).toHaveCount(1);
+    await card.locator('summary').click();
+    const units=card.locator('.amp-subject-class-list a');await expect(units).toHaveCount(1);
+    await expect(units).toContainText('Synthetic unit '+account.school);
+    await units.click();await page.waitForURL(url=>/\/course(?:\.html)?$/.test(url.pathname));
+    await page.goBack();
     await expect(page.locator('#studentNextStep')).toContainText('Synthetic unit '+account.school);
   } else if(account.role==='teacher') {
     // Home's count and queue are separate real pages backed by the same read.
@@ -153,9 +154,8 @@ export async function dashboardLateLogout(page,account,school,other,backendOrigi
     delayed=await delayDashboardResponse(page,pattern,{onCleanupStage:stage});
     stage('refresh');
     if(account.role==='student') {
-      const selected=await page.locator('#studentUnitSelect').inputValue();
-      await page.locator('#studentUnitSelect').selectOption('');
-      await page.locator('#studentUnitSelect').selectOption(selected);
+      // Home reads the current unit again when the browser restores the page.
+      await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
     } else await page.locator(account.role==='teacher'?'[data-today-refresh]':'#refreshAnalyticsBtn').click();
     await expect.poll(()=>delayed.status,{timeout:15000}).toBe(200);
     stage('cross-tab-signout');
