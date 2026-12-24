@@ -1,3 +1,4 @@
+import {numericDateTime} from './local-dates.mjs';
 import {ownErrorLabel} from './interface-errors.hy.mjs';
 import {rateLimitMessage} from './rate-budget-feedback.mjs';
 import { signOutAccount } from './account-signout.mjs';
@@ -104,7 +105,7 @@ function renderDetail(result) {
     <label class="mc-check"><input type="checkbox" id="mcAcknowledged" /> <span>Ստուգել եմ սահմանումը և դրա կապը ներկայացված պատասխանների հետ։</span></label>
     <div class="mc-actions"><button type="button" id="mcSave" data-action="save_draft">Պահպանել սևագիրը</button><button type="button" id="mcRequest" data-action="request_changes" class="ghost">Պահանջել փոփոխություն</button><button type="button" id="mcApprove" data-action="approve">Հաստատել սահմանումը</button></div>` : ''}
     <div class="mc-actions"><button type="button" id="mcReloadDetail" class="ghost">Թարմացնել ընտրվածը</button></div>
-    <details><summary>Փոփոխությունների և որոշումների պատմություն (${result.history.length})</summary>${result.history.map(e=>`<article class="mc-event"><strong>${esc(actionLabel[e.action])} · ${Number(e.revision_no)}</strong><p>${esc(new Date(e.created_at).toLocaleString('hy-AM'))} · ${esc(e.actor_role==='admin'?'Հարթակի ադմին':'Բովանդակության ստուգող')}</p><p>${esc(e.reason)}</p><p>${esc(e.after_snapshot.title_hy)}</p><p>${esc(e.after_snapshot.description_hy)}</p><details><summary>Նախորդ բովանդակությունը</summary><p>${esc(e.before_snapshot.title_hy)}</p><p>${esc(e.before_snapshot.description_hy)}</p></details></article>`).join('') || '<p class="subtle">Այս էջով որոշում դեռ չի գրանցվել։ Նախկին կարգավիճակը պահպանված է։</p>'}</details>`;
+    <details><summary>Փոփոխությունների և որոշումների պատմություն (${result.history.length})</summary>${result.history.map(e=>`<article class="mc-event"><strong>${esc(actionLabel[e.action])} · ${Number(e.revision_no)}</strong><p>${esc(numericDateTime(e.created_at)??'—')} · ${esc(e.actor_role==='admin'?'Հարթակի ադմին':'Բովանդակության ստուգող')}</p><p>${esc(e.reason)}</p><p>${esc(e.after_snapshot.title_hy)}</p><p>${esc(e.after_snapshot.description_hy)}</p><details><summary>Նախորդ բովանդակությունը</summary><p>${esc(e.before_snapshot.title_hy)}</p><p>${esc(e.before_snapshot.description_hy)}</p></details></article>`).join('') || '<p class="subtle">Այս էջով որոշում դեռ չի գրանցվել։ Նախկին կարգավիճակը պահպանված է։</p>'}</details>`;
   controls();
 }
 async function openDetail(id) {

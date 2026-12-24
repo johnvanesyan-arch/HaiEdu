@@ -1,3 +1,4 @@
+import {numericDateTime} from './local-dates.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {errorTextHy,mappedErrorLabel,ownErrorLabel} from './interface-errors.hy.mjs';
 import {escapeHtml as esc} from './text-safety.mjs';
@@ -57,15 +58,7 @@ function selectedItemId() {
 
 function formatDate(value) {
   if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return String(value);
-  return new Intl.DateTimeFormat("hy-AM", {
-    year: "numeric",
-    month: "short",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(date);
+  return numericDateTime(value) ?? String(value);
 }
 
 function reviewerLabel(review) {

@@ -52,7 +52,7 @@ test("Review-history helper reuses the platform Supabase client and avoids dead 
   const workflow = read("web/content-review-workflow.js");
   assert.match(workflow, /window\.__haieduSupabaseClient \|\|= createClient/);
   assert.doesNotMatch(workflow, /changesQueueBtn|refreshChangesQueueCount/);
-  assert.match(workflow, /Intl\.DateTimeFormat\("hy-AM"/);
+  assert.match(workflow, /numericDateTime\(value\)/);
 });
 
 

@@ -608,3 +608,33 @@ body:is([data-haiedu-student],[data-forest-surface]) #multiSubjectHome[data-task
   body.amp-student-shell-active .amp-mobile-nav[data-layout="fixed"] { padding-inline: 0; }
   body.amp-student-shell-active .amp-mobile-nav[data-layout="fixed"] .amp-mobile-link { letter-spacing: -.02em; }
 }
+
+/* Round four (24 December 2026): one plain look for section introductions, unit steps and
+   skill rows; the box and the icon stay with content a student acts on. */
+body:is([data-haiedu-student],[data-forest-surface]) .student-course-hero[data-hero-tab=assessment] { display: block; padding: 0 .25rem; border-radius: 0; background: none; color: var(--student-ink); }
+body:is([data-haiedu-student],[data-forest-surface]) .student-course-hero[data-hero-tab=assessment] .student-feature-icon { display: none; }
+body:is([data-haiedu-student],[data-forest-surface]) .student-course-hero[data-hero-tab=assessment] h2 { margin: 0 0 .25rem; font-size: 1.25rem; }
+body:is([data-haiedu-student],[data-forest-surface]) .student-course-hero[data-hero-tab=assessment] p { color: var(--student-muted); font-size: .875rem; }
+body:is([data-haiedu-student],[data-forest-surface]) .course-steps li .student-path-marker .student-feature-icon { display: contents; }
+body:is([data-haiedu-student],[data-forest-surface]) .course-steps li .student-path-marker .student-icon { width: 1.125rem; height: 1.125rem; }
+body:is([data-haiedu-student],[data-forest-surface]) .course-steps li[data-path-state=open] .student-path-marker { background: var(--student-selected); color: var(--student-accent); }
+body:is([data-haiedu-student],[data-forest-surface]) .course-steps li { column-gap: .75rem; }
+body:is([data-haiedu-student],[data-forest-surface]) .student-next .course-session-bar { background: rgb(255 255 255 / .7); }
+body:is([data-haiedu-student],[data-forest-surface]) .student-session-again { margin: 1rem 0; padding: .75rem 1rem; border-radius: var(--student-radius-md); background: var(--student-quiet); }
+body:is([data-haiedu-student],[data-forest-surface]) .student-session-again h3 { margin: 0 0 .25rem; font-size: 1rem; }
+body:is([data-haiedu-student],[data-forest-surface]) .student-session-again ul { margin: 0; padding-inline-start: 1.25rem; }
+body[data-haiedu-student] .wa-student-task.card { padding: clamp(10px,2vw,1rem); }
+body:is([data-haiedu-student],[data-forest-surface]) .unit-guides > .ghost { width: auto; margin-top: .75rem; min-height: 2.75rem; padding: .5rem .875rem; font-size: .875rem; }
+@media (max-width: 600px) {
+  body[data-student-page=course] main.shell > .topbar { padding-block: .625rem; }
+  body[data-haiedu-student] #courseContent :is(.unit-guides,.written-work).card { padding: clamp(12px,4vw,1rem); }
+  body:is([data-haiedu-student],[data-forest-surface]) .student-course-compact .student-unit-links { margin-top: 0; padding-top: 0; border-top: 0; }
+  /* The heading above these rows already says «to practise», so the badge repeats it. */
+  body:is([data-haiedu-student],[data-forest-surface]) [data-testid=skills-practise] .student-evidence-badge[data-readiness=developing] { display: none; }
+  body:is([data-haiedu-student],[data-forest-surface]) #courseSkills .student-skill-evidence { display: flex; flex-wrap: wrap; align-items: center; gap: .125rem .75rem; }
+  body:is([data-haiedu-student],[data-forest-surface]) #courseSkills .student-skill-evidence meter { flex: 1 1 5rem; width: auto; margin: 0; }
+  body:is([data-haiedu-student],[data-forest-surface]) .amp-subject-card:not(.student-course-compact, .student-writing-card) { row-gap: .5rem; }
+  body:is([data-haiedu-student],[data-forest-surface]) .amp-subject-card:not(.student-course-compact, .student-writing-card) > .student-card-art { grid-row: span 3; }
+  body:is([data-haiedu-student],[data-forest-surface]) .amp-subject-card:not(.student-course-compact, .student-writing-card) > .button-link { grid-column: 2; justify-self: start; width: auto; padding-block: .5rem; }
+  body:is([data-haiedu-student],[data-forest-surface]) .amp-subject-card:not(.student-course-compact, .student-writing-card) > details { margin-top: 0; padding-top: 0; }
+}

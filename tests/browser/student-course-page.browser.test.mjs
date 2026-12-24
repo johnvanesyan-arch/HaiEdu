@@ -41,7 +41,7 @@ const noLearningWrites=page=>page.evaluate(()=>window.__homeFixture.calls.some(c
 for(const width of [375,1280]) test(`course tab leads with current work under three primary sections at ${width}px`,async t=>{
   const {page,errors}=await course(t,{width});
   const primary=page.locator('.course-tabs-primary a'),secondary=page.locator('.course-tabs-secondary a');
-  await expect(primary).toHaveText(['Գնահատումներ','Դասընթաց','Առաջընթաց']);
+  await expect(primary).toHaveText(['Դասընթաց','Գնահատումներ','Առաջընթաց']);
   await expect(secondary).toHaveText(['Ուղեցույցներ','Գրավոր աշխատանքներ']);
   assert.equal(await page.locator('.course-tabs a[aria-current=page]').innerText(),'Դասընթաց');
   const hrefs=await secondary.evaluateAll(links=>links.map(a=>new URL(a.href)));
@@ -96,13 +96,14 @@ test('phone skills render as compact accessible rows while desktop keeps the tab
   assert.deepEqual(errors,[]);
 });
 
-test('other tabs keep their heading banner and secondary sections show the current page',async t=>{
+test('Progress keeps its result banner, guides open under their own heading and secondary sections show the current page',async t=>{
   const progress=await course(t,{width:375,tab:'progress'});
   await expect(progress.page.locator('.student-course-hero')).toBeVisible();
   await expect(progress.page.locator('.student-course-hero .student-course-readiness strong')).toHaveText('2 / 5');
   assert.equal(await progress.page.locator('.course-tabs a[aria-current=page]').innerText(),'Առաջընթաց');
   const guides=await course(t,{width:375,tab:'guides'});
-  await expect(guides.page.locator('.student-course-hero')).toBeVisible();
+  await expect(guides.page.locator('.student-course-hero')).toHaveCount(0);
+  await expect(guides.page.locator('#unitGuidesTitle')).toBeVisible();
   assert.equal(await guides.page.locator('.course-tabs-secondary a[aria-current=page]').innerText(),'Ուղեցույցներ');
   assert.equal(await guides.page.locator('.course-tabs-primary a[aria-current=page]').count(),0);
   await expect(guides.page.locator('.course-tabs-primary a')).toHaveCount(3);
@@ -401,4 +402,30 @@ test('past work is one section whose archives read only when chosen',async t=>{
     assert.equal(await noLearningWrites(page),false);
     assert.deepEqual(errors,[]);
   }
+});
+
+// Round four: three skills to choose from, the rest one press away; unit steps share Home's markers.
+const developing=n=>Array.from({length:n},(_,i)=>({id:id(200+i),code:`S${i}`,nameHy:`Synthetic skill ${i}`,requiredForReadiness:true,ready:false,mastery:{percent:60-i,evidenceCount:5,status:'developing'}}));
+for(const [count,shown] of [[7,3],[4,4]])test(`the course tab shows ${shown} of ${count} skills to practise first`,async t=>{
+  const {page,errors}=await course(t,{width:390,height:844,active:false,dashboardState:{skills:developing(count)}});
+  const group=page.getByTestId('skills-practise'),rows=group.locator('tbody tr');
+  await expect(rows.filter({visible:true})).toHaveCount(shown);
+  await expect(group.getByRole('heading',{level:3})).toContainText(String(count));
+  const more=page.getByTestId('skills-more');await expect(more).toHaveCount(count>shown?1:0);
+  if(count>shown){
+    await expect(more.locator('summary')).toHaveText('Մյուս հմտությունները · '+(count-shown));
+    await more.locator('summary').focus();await page.keyboard.press('Enter');
+    await expect(rows.filter({visible:true})).toHaveCount(count);
+    await expect(rows.last().getByRole('link',{name:'Վարժանք',exact:true})).toBeVisible();
+  }
+  assert.deepEqual(errors,[]);
+});
+test('unit steps carry a done, locked or open marker that assistive technology skips',async t=>{
+  const {page,errors}=await course(t,{width:390,height:844,active:false,dashboardState:{skills:developing(2)}});
+  await expect(page.getByTestId('unit-step-diagnostic')).toHaveAttribute('data-path-state','done');
+  await expect(page.getByTestId('unit-step-mastery_check')).toHaveAttribute('data-path-state','locked');
+  const markers=page.getByTestId('unit-steps').locator('.student-path-marker');
+  assert.equal(await markers.count(),await page.getByTestId('unit-steps').locator('ol > li').count());
+  assert.ok(await markers.evaluateAll(all=>all.every(m=>m.getAttribute('aria-hidden')==='true'&&m.querySelector('svg'))));
+  assert.deepEqual(errors,[]);
 });

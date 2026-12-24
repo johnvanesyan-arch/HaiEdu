@@ -1,3 +1,4 @@
+import {numericDate} from './local-dates.mjs';
 import {invokeRateAware,rateLimitMessage,isRateBudgetRefusal} from './rate-budget-feedback.mjs';
 import {externalLinkMarkup} from './text-safety.mjs';
 import {renderTeacherTaskText} from './teacher-task-text.mjs';
@@ -28,7 +29,7 @@ export function mountTeacherTaskReview({root,client,actorId,context,isCurrent=()
  }
  function drawDelivery(){
   const d=record.delivery,r=record.deliverySummary;
-  const sent=new Date(d.sentAt),when=Number.isFinite(sent.getTime())?new Intl.DateTimeFormat('hy-AM',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Yerevan'}).format(sent):'—';
+  const when=numericDate(d.sentAt,{timeZone:'Asia/Yerevan'})??'—';
   $('[data-tr-body]').innerHTML=`${deliveriesOnly?'':'<button type="button" class="ghost" data-tr-back>Վերադառնալ ցանկին</button>'}<h4>${esc(d.definition.title)}</h4><p>${r.cancelled?'Չեղարկված է':'Ուղարկված է'} · ${d.recipientCount} ստացող · ${r.submissionCount} ներկայացրած աշակերտ</p><p>Ուղարկվել է՝ ${esc(when)}</p><p class="subtle">Ներկայացրած աշակերտների թիվը ներառում է նաև վերադարձված և ստուգված աշխատանքները։</p><details open><summary>Ստացողների ցանկը</summary><ul>${d.recipients.map(person=>`<li>${esc(person.studentName)}</li>`).join('')}</ul>${d.recipients.length<d.recipientCount?'<p>Որոշ հաշիվներ կամ անդամակցություններ այլևս գրանցված չեն։ Սկզբնական ստացողների քանակը պահպանված է։</p>':''}</details><details><summary>Առաջադրանքը</summary>${renderTeacherTaskText(d.definition.instructions,d.definition.instructionsFormat)}</details>${!r.cancelled&&!record.readOnly?'<details><summary>Չեղարկել հանձնարարումը</summary><p>Նոր պատասխանները կդադարեցվեն։ Ներկայացված աշխատանքներն ու հետադարձ կապը կպահպանվեն։</p><label>Չեղարկման պատճառը<textarea rows="2" maxlength="1000" data-tr-cancel-reason="0"></textarea></label><button type="button" class="secondary" data-tr-cancel="0">Հաստատել չեղարկումը</button></details>':''}${record.readOnly?'<p>Այս համատեքստում հասանելի է միայն դիտումը։</p>':''}<button type="button" class="ghost" data-tr-delivery-refresh>Թարմացնել</button>`;lock();
  }
  async function openDelivery(id,pageOffset=0,checked=false){

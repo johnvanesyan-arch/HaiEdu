@@ -16,8 +16,8 @@ after(()=>{
 const before=JSON.parse(await readFile(new URL('./fixtures/learner-workspace-copy-baseline.json',import.meta.url),'utf8'));
 const groups=Map.groupBy(before.cases,value=>value.module);
 // December 2026 (student round two): the Library card names its purpose in the body and no
-// longer shows a version or date. Everything else must still match the frozen output.
-const approvedLayout=item=>item.export!=='studentMaterialCard'?item.result:item.result
+// longer shows a version or date. Round four: the assignment card no longer shows the version. Everything else must still match the frozen output.
+const approvedLayout=item=>item.export==='studentAssignmentCard'?item.result.replace(/(<p class="assignment-meta">)v[^·<]* · /,'$1'):item.export!=='studentMaterialCard'?item.result:item.result
   .replace(/<div class="resource-art">(.*?)<\/div><div class="resource-card-body">/s,'<div class="resource-card-body"><div class="resource-kind">$1</div>')
   .replace(/<p class="resource-meta">v[^<]*<\/p>/,'');
 // These expected outputs were executed from the frozen pre-extraction modules,

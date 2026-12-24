@@ -105,6 +105,7 @@ export const learnerWorkspaceTextHy = Object.freeze({
   "learn.workspace.course-page.load.078": "Ավարտված",
   "learn.workspace.course-page.load.079": "Չավարտված",
   "learn.workspace.course-page.load.080": "Ծրագրի բոլոր տարբերակները",
+  "learn.workspace.course-page.load.081": "Մյուս հմտությունները",
   "learn.workspace.student-course-presentation.skillStatus.071": "Դեռ չի սկսվել",
   "learn.workspace.student-course-presentation._top_.070": "Քայլ առ քայլ դեպի ամուր գիտելիք",
   "learn.workspace.student-course-presentation._top_.071": "Ընտրեք հմտությունը և շարունակեք վարժանքը։",

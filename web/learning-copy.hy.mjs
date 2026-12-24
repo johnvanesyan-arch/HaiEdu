@@ -6,6 +6,7 @@ export const learningTextHy = Object.freeze({
   "learning.player.serve.text.2": "Վերադառնալ դասընթացի էջ",
   "learning.player.finish.text.1": "Արդյունքը՝ {value1}%",
   "learning.player.finish.text.2": "Հաջորդ քայլը",
+  "learning.player.finish.text.3": "Արժե կրկնել այս հմտությունները",
   "learning.player.serve.literal.1": "Այս հարցի պատասխանման ձևը դեռ չի աջակցվում։",
   "learning.player.serve.content_hy.literal.1": "Ճիշտ",
   "learning.player.serve.content_hy.literal.2": "Սխալ",

@@ -1,3 +1,4 @@
+import {numericDateTime} from './local-dates.mjs';
 import {uiText} from './interface-locale.mjs';
 import {adminTextHy} from './admin-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
@@ -35,8 +36,7 @@ const pendingDeletionIds=new Set();
 
 function fmtDate(value) {
   if (!value) return "—";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("hy-AM");
+  return numericDateTime(value) ?? "—";
 }
 
 function roleLabel(role) {

@@ -8828,6 +8828,12 @@
           "count": 1
         },
         {
+          "key": "learning.player.finish.text.3",
+          "parameters": [],
+          "catalogue": "web/learning-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "learning.player.help.contentHy.literal.1",
           "parameters": [],
           "catalogue": "web/learning-copy.hy.mjs",
@@ -16066,6 +16072,12 @@
           "count": 1
         },
         {
+          "key": "learn.workspace.course-page.load.081",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "learn.workspace.course-page.showPlayerExit.005",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
@@ -19398,8 +19410,8 @@
           "value": "Դեռ չի ուղարկվել",
           "kind": "StringLiteral",
           "context": "function:studentAssignmentCard",
-          "contextSha256": "42e5f33b3d0f95d803eaa638687b5756ef4559885f75e31e129d8d3db62a1666",
-          "parentSha256": "534b04e72b1227b40023f047dff110f78a5c0f9fa5ad9567a3eade80ae0ceec3",
+          "contextSha256": "0615312d013e393a87504f786cba100496955694052d5c990e7418f2d9c2e023",
+          "parentSha256": "1b79e82b4b00b0f0a77ca4aa1a7b2fd83d4fd26e8b731dfce8d5fb4899421050",
           "reason": "Teacher-only inert learner-preview explanation/status; the actual learner card and assignment projection are localized.",
           "count": 1
         },
@@ -19407,7 +19419,7 @@
           "value": "Նախադիտում․ դեռ չի հանձնարարվել",
           "kind": "StringLiteral",
           "context": "function:studentAssignmentCard",
-          "contextSha256": "42e5f33b3d0f95d803eaa638687b5756ef4559885f75e31e129d8d3db62a1666",
+          "contextSha256": "0615312d013e393a87504f786cba100496955694052d5c990e7418f2d9c2e023",
           "parentSha256": "044a8415be4f1ad30781dc9235c9d97bcd2a510e277bd0c1815def0572d052b9",
           "reason": "Teacher-only inert learner-preview explanation/status; the actual learner card and assignment projection are localized.",
           "count": 1
@@ -20573,7 +20585,7 @@
           "value": " ստացող · ",
           "kind": "TemplateMiddle",
           "context": "function:history",
-          "contextSha256": "9182bc39be8d41c160e9a5f2914f55c52857a67b60f0fbb452ea4edb8fef1f68",
+          "contextSha256": "ea58b87812d2d7a03f511a38731cb4dca87d2808062b5a5a0417d4698b5e44b7",
           "parentSha256": "c7254e148e6de17f37bc504099c1edcc2d872161026a4e5e889fbda03aab6f34",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -20663,7 +20675,7 @@
           "value": "<button type=\"button\" class=\"ghost\" data-wa-more-history>Բեռնել ավելին</button>",
           "kind": "StringLiteral",
           "context": "function:history",
-          "contextSha256": "9182bc39be8d41c160e9a5f2914f55c52857a67b60f0fbb452ea4edb8fef1f68",
+          "contextSha256": "ea58b87812d2d7a03f511a38731cb4dca87d2808062b5a5a0417d4698b5e44b7",
           "parentSha256": "f50af197f5f401bd7ba86ba47d3e393eb54d4075ad072df12c2f19d2e6f47468",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -20771,8 +20783,8 @@
           "value": "<h2>Ուղարկված գրավոր աշխատանքներ</h2><button type=\"button\" class=\"ghost\" data-wa-catalog>Հանձնարարել աշխատանք</button><label class=\"wa-history-filter\"><input type=\"checkbox\" data-wa-history-state",
           "kind": "TemplateHead",
           "context": "function:history",
-          "contextSha256": "9182bc39be8d41c160e9a5f2914f55c52857a67b60f0fbb452ea4edb8fef1f68",
-          "parentSha256": "f7f252505067d2a026fa7c7d9b667952413973c94e5c5a731cc1087b44d36a67",
+          "contextSha256": "ea58b87812d2d7a03f511a38731cb4dca87d2808062b5a5a0417d4698b5e44b7",
+          "parentSha256": "f3f05a9e7e5f47f32dd7c3eabc4e39f2636b8bca050dd0a90f4d6597279cb3cc",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
         },
@@ -20825,8 +20837,8 @@
           "value": "<p>Այս ցանկում ուղարկված աշխատանք չկա։</p>",
           "kind": "StringLiteral",
           "context": "function:history",
-          "contextSha256": "9182bc39be8d41c160e9a5f2914f55c52857a67b60f0fbb452ea4edb8fef1f68",
-          "parentSha256": "8fe5c17ded06e3840d90fe3cf1058025d6bce0f9f8e8f189beff47d2e1c940fa",
+          "contextSha256": "ea58b87812d2d7a03f511a38731cb4dca87d2808062b5a5a0417d4698b5e44b7",
+          "parentSha256": "72dc06b4f40dbf452ab2166d605bfb3da4329ce582ab3aa828cd50eb631c0d1f",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
         },
@@ -20843,7 +20855,7 @@
           "value": "<section class=\"card wa-panel\"><div class=\"wa-heading\"><p data-wa-step></p><button type=\"button\" class=\"ghost\" data-wa-history>Ուղարկվածները</button></div><p data-wa-message role=\"status\" aria-live=\"polite\" tabindex=\"-1\"></p><div data-wa-body></div></section>",
           "kind": "StringLiteral",
           "context": "function:mountTeacherWritingAssignments",
-          "contextSha256": "339b18549feff2c6d23e93a6cf3b76cb82f9d88303f57c9fcde5ac3c261b5ecb",
+          "contextSha256": "255ba42312bc8f70dc7dbe2f1839db77e37a99f1af97971e60a4faf5c4ec5516",
           "parentSha256": "e80c367b688084609775d69fea1e97b25fa57d59b111a0bbbb0220ab0303838b",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -20879,7 +20891,7 @@
           "value": ">Չեղարկված ուղարկումները</label>",
           "kind": "TemplateMiddle",
           "context": "function:history",
-          "contextSha256": "9182bc39be8d41c160e9a5f2914f55c52857a67b60f0fbb452ea4edb8fef1f68",
+          "contextSha256": "ea58b87812d2d7a03f511a38731cb4dca87d2808062b5a5a0417d4698b5e44b7",
           "parentSha256": "6cf7bb99e51d27cfa9e3b327858fa165654b9f432bed21051d993177c022e628",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -20906,7 +20918,7 @@
           "value": "\">Դիտել ուղարկումը</button></article>",
           "kind": "LastTemplateToken",
           "context": "function:history",
-          "contextSha256": "9182bc39be8d41c160e9a5f2914f55c52857a67b60f0fbb452ea4edb8fef1f68",
+          "contextSha256": "ea58b87812d2d7a03f511a38731cb4dca87d2808062b5a5a0417d4698b5e44b7",
           "parentSha256": "3c923665eaa7785beb77bf14344e66049124bfbe6ceb843b6dbd51c86cc2137f",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -21041,7 +21053,7 @@
           "value": "Մուտք գործեք ուսուցչի հաշվով։",
           "kind": "StringLiteral",
           "context": "function:mountTeacherWritingAssignments",
-          "contextSha256": "339b18549feff2c6d23e93a6cf3b76cb82f9d88303f57c9fcde5ac3c261b5ecb",
+          "contextSha256": "255ba42312bc8f70dc7dbe2f1839db77e37a99f1af97971e60a4faf5c4ec5516",
           "parentSha256": "cd84e20735fe4c3240cf6ccae4c2533b68bc7948697f9cb8b47ba733f94cbcb0",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -21050,7 +21062,7 @@
           "value": "Մուտքը ստուգել չհաջողվեց։ Փորձեք թարմացնել էջը։",
           "kind": "StringLiteral",
           "context": "function:mountTeacherWritingAssignments",
-          "contextSha256": "339b18549feff2c6d23e93a6cf3b76cb82f9d88303f57c9fcde5ac3c261b5ecb",
+          "contextSha256": "255ba42312bc8f70dc7dbe2f1839db77e37a99f1af97971e60a4faf5c4ec5516",
           "parentSha256": "807b8d1a10c62862a8e968f34edc2879c72b65dcd31cccb9861301424997f89c",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -21095,8 +21107,8 @@
           "value": "Ուղարկվածները",
           "kind": "StringLiteral",
           "context": "function:history",
-          "contextSha256": "9182bc39be8d41c160e9a5f2914f55c52857a67b60f0fbb452ea4edb8fef1f68",
-          "parentSha256": "6e6a1a1519f784869fbd43374e39f12e307e0434c10e46fc8339bb86947237a1",
+          "contextSha256": "ea58b87812d2d7a03f511a38731cb4dca87d2808062b5a5a0417d4698b5e44b7",
+          "parentSha256": "349df8350118d9c2fee199577fcc6fa50bb78993e25d6e8f9d42051881e4f7f4",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
         },
@@ -21630,7 +21642,7 @@
           "value": " (ըստ ցանկության)",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "8896d2c6e72357b42ee4b92df664d87b03f706ac9e7e7cf4ab27dbb8915dd81a",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21639,7 +21651,7 @@
           "value": " · Մոտ ",
           "kind": "StringLiteral",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "9e871fed2b1f4dfcbb10c8fa924102de9574bdaa00a5e414d01f979cd5d73e46",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21648,7 +21660,7 @@
           "value": " · Ստուգումն անցած է",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "632c527fc39816501f69a8df90f0f1826c2979e4de8f0865d2747faee236c586",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21675,7 +21687,7 @@
           "value": " ՄԲ",
           "kind": "StringLiteral",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "1b48d3d25ecf79574ef1bbc92e3a3b8021494ff2ef5b9d31ca558ee72f4b4355",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21693,7 +21705,7 @@
           "value": " ՄԲ</p><button type=\"button\" class=\"ghost\" data-resource-action=\"preview\">Ստուգել պահպանված PDF-ը</button>",
           "kind": "LastTemplateToken",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "ca00cfc431f2404c0bd5f6e992d4adf2fa9b0823c55326b1a757f5ab451d8e40",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21711,7 +21723,7 @@
           "value": " րոպե",
           "kind": "StringLiteral",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "580c829cbce1d2566812ab8f86a57d0c6ac190c62583ca05fae683f4da28ad75",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21720,7 +21732,7 @@
           "value": "</button></div>\n  </form>\n  <p data-resource-compose-status role=\"status\" aria-live=\"polite\"></p><button type=\"button\" class=\"ghost\" data-resource-recover hidden>Թարմացնել և գտնել սևագիրը</button>\n  ",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "10707b6168c3c612c9410dbb6fa2c04c3c4302d0b245f57ccda5388d652b081a",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21738,7 +21750,7 @@
           "value": "</h2><button type=\"button\" class=\"ghost\" data-resource-close>Փակել</button></header>\n  <p class=\"resource-compose-context\">",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "f18723f49e2c217df4af34e9d8383924e663b752de51d24597129f9aa2aa4aa9",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21747,7 +21759,7 @@
           "value": "</select></label>\n    <label>Մոտավոր տևողություն՝ րոպե<input name=\"estimatedMinutes\" type=\"number\" min=\"1\" max=\"240\" step=\"1\" value=\"",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "78dbc3403a00a238930ff3ee6b021031e2bf6fdba566c3b35743b4e62dc22b69",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21756,7 +21768,7 @@
           "value": "</textarea></label>\n   <details class=\"resource-extra-fields\"><summary>Լրացուցիչ տվյալներ (ըստ ցանկության)</summary><div class=\"resource-form-grid\">\n    <label>Թեմա<input name=\"topic\" maxlength=\"200\" value=\"",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "19094af43963373fe19496af987014718ab1262957449874a3aa02b443898d48",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21774,7 +21786,7 @@
           "value": "<button type=\"button\" data-resource-action=\"upload\">Կցել PDF</button>",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "8e2b1dff6882c95a59f8a9ec5d39f702a44fad41eda0a5d339fcd70df891c40c",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21801,8 +21813,8 @@
           "value": "<details class=\"resource-publish\"><summary>Հրապարակում և նյութի կառավարում</summary><p>Ֆայլի ստուգումը չի փոխարինում բովանդակության ձեր ստուգմանը։</p><div class=\"resource-actions\">\n   ",
           "kind": "TemplateHead",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
-          "parentSha256": "310754f28d1be69fc7f83dbebf7ec54e7bb3fbf19f0e9cfcec18b59d72398174",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
+          "parentSha256": "fe2b53478feaffd0b8ff2472d45db93aafcf46c6012416eaa36dfa7ee892c797",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
         },
@@ -21837,7 +21849,7 @@
           "value": "<input type=\"file\" accept=\"application/pdf,.pdf\" data-resource-file></label>\n     <p class=\"resource-meta\">Մինչև 5 ՄԲ։ Ֆայլը կկցվի պահպանման ժամանակ։</p>\n     <p data-resource-file-status role=\"status\"></p><button type=\"button\" class=\"ghost\" data-resource-file-preview hidden>Ստուգել ընտրված PDF-ը</button>\n    </div>\n    <label data-url-field",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "65908d70575ebc2d4bcdcb9c2709b6eb448c6dd2432b3e4200575c9b4b27dbdf",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21855,7 +21867,7 @@
           "value": "<label>Փոփոխության կամ հեռացման պատճառ<textarea name=\"reason\" maxlength=\"2000\" rows=\"2\"></textarea></label>",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "8277bb1853a3882347ba58bdc2a37135018ef4a8f562898972458f0577d2cf43",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21864,7 +21876,7 @@
           "value": "<p class=\"resource-audience-note\">«Հրապարակել գրադարանում» գործողությամբ նյութը հասանելի կլինի այս դասարանի բոլոր իրավասու աշակերտներին։ Առաջադրանք ուղարկելու համար ընտրեք «Հրապարակել և ընտրել ստացողներին», ապա հաստատեք ստացողներին։</p>",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "8c78beaac837da916d5277015528ce629246aed1b8780ed7d28cc109941f5191",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21882,7 +21894,7 @@
           "value": "<p>Կցված PDF · ",
           "kind": "TemplateHead",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "185d1383b61a703c36d95df494a60e6f350afab449d10d253bc24778e8cfded1",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21900,7 +21912,7 @@
           "value": "<span class=\"resource-recommended\">Ուսուցչի առաջարկ</span>",
           "kind": "StringLiteral",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "f411e3eb9ea8768451189dd9562a2bf6f89d5c2180c99adfd60155ad00642456",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21909,7 +21921,7 @@
           "value": ">HTTPS հղում</option></select></label>\n    <div data-pdf-field",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "e7529cb8aa711a6a06629f0d95450f057f104ede35c7e9d14209274668ab278f",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21918,7 +21930,7 @@
           "value": ">PDF ֆայլ</option><option value=\"link\"",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "7fd03786d9af0cf3eb398bf0025bf277f8a5d1a2e463ac44ea3211a2e492d830",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21927,7 +21939,7 @@
           "value": ">Առաջարկել այս նյութը դասարանի գրադարանում</label>",
           "kind": "LastTemplateToken",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "d1a8837a2edc88ad426a4a314e5f6eafbdcb18392cf73b72dccb5bbbdb40e589",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21936,7 +21948,7 @@
           "value": ">Արտաքին HTTPS հղում<input name=\"url\" type=\"url\" maxlength=\"2048\" value=\"",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "0e5ad50bb99c56ee6629e977c98e097af2d7e651c980052d846d0ca6089fdc63",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21945,7 +21957,7 @@
           "value": ">Ընթերցանություն</option><option value=\"practice\"",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "daa1949fa6e2ee2ecd5af2a42b4ebe9b028645d718c22e29e770d72bf61992db",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21954,7 +21966,7 @@
           "value": ">Հեռացնել հասանելիությունից</button></div></details>\n   <details><summary>Տարբերակներ և գործողություններ</summary><ul>",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "c9c2b68473ae51c81ba5b2aa331e43596da8ad56d10a4595d1815f6c8b151f3f",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21963,7 +21975,7 @@
           "value": ">Նյութը չի բացահայտում պաշտպանված գնահատման հարցեր, պատասխաններ կամ լսողական/ընթերցանության աղբյուրներ։</label>\n   ",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "ad2730e8fd1eac6456d2ad03209173ff7cac30beca213090d7a0e67be2e26ee9",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21972,7 +21984,7 @@
           "value": ">Ունեմ նյութը տրամադրելու իրավունք։</label>\n   <label class=\"resource-check\"><input name=\"assessmentSafe\" type=\"checkbox\" required",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "23c5842e98682ece488c3384eda71c8f398ad8d009e6c37e9637d81668e20fcc",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21981,7 +21993,7 @@
           "value": ">Ստուգել QA</button>\n   <button type=\"button\" data-resource-action=\"publish\"",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "920ed65fd36b1d4c45264c29091e979f102a8dee59bcd05960a2f1d9ad4095a2",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -21990,7 +22002,7 @@
           "value": ">Վարժանք</option></select></label>\n    <label>Լեզու<select name=\"locale\">",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "60924d284fe794eb07a686ca0cf59a9f15f4ed96814dba1f3039cd7d446749b7",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22008,7 +22020,7 @@
           "value": "PDF-ը դեռ կցված չէ",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "9233b59fe7c1fca9321957302e1f39f6c46c843bcc009a6655caa120d1517eb1",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22017,7 +22029,7 @@
           "value": "QA ստուգում",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "7487d1674d80ee14d01863f319fa3b4807aa2a579ed40b18a10525ff8d17373d",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22026,7 +22038,7 @@
           "value": "QA ստուգումն անցած է։",
           "kind": "StringLiteral",
           "context": "function:mountResourceLibrary",
-          "contextSha256": "7cf6c6d0e570fe2ec8b1b0edd3044a99d1bd15b1caeec2a43721e420eafe960d",
+          "contextSha256": "6cfff27bf3020a04619885e63bf028d15780c46428a096ed965292fb45133d1b",
           "parentSha256": "c934c544796cd29a601e7d3eb98cbe72fc46b61f0ae7f75930d9513ebf4499c8",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22035,7 +22047,7 @@
           "value": "\" placeholder=\"Ինչ նյութ եք ուղարկում\"></label>\n   <label>Աղբյուր<input name=\"sourceReference\" required maxlength=\"2000\" value=\"",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "af8306a8377f9aad0fdc2e43cf7ca107cd9680b050ebcfae0e82fcc9f58fde85",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22044,7 +22056,7 @@
           "value": "\" placeholder=\"Օրինակ՝ իմ պատրաստած նյութը, գրքի անունը կամ աղբյուրի հղումը\"></label>\n   <label>Կարճ նկարագրություն",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "81bdfcdecd334147116dd885d4809b3c0472c569e2ab5910d89657f1e1c66bf1",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22053,7 +22065,7 @@
           "value": "\"></label>\n    <label>Նպատակ<select name=\"purpose\"><option value=\"reading\"",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "0ca9743da861f811cffadd473416ddac6ec648e71561395ef32a42deaac59cc2",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22062,7 +22074,7 @@
           "value": "\"></label>\n   </div><label>Ինչ կսովորի աշակերտը<textarea name=\"goal\" maxlength=\"500\">",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "863d48c6224d59c0789fd4e9495043e4be4f3cc403766462cda2b2a6d9ec8fc8",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22071,7 +22083,7 @@
           "value": "\"></label>\n   </fieldset>\n   <label>Վերնագիր<input name=\"title\" required maxlength=\"200\" value=\"",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "91f949bd315a286e365e2913b2becf0b818449eaffe2e3e1496b5f30d08b4300",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22080,7 +22092,7 @@
           "value": "\">Աշակերտի տեսքի նախադիտում</button>",
           "kind": "LastTemplateToken",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "904c6d8de9c9ff91436058b7236fef456aaadfb6534316a734fd2fd482520f2a",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 2
@@ -22089,7 +22101,7 @@
           "value": "\">Աշակերտի տեսքի նախադիտում</button>",
           "kind": "LastTemplateToken",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "904c6d8de9c9ff91436058b7236fef456aaadfb6534316a734fd2fd482520f2a",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22107,7 +22119,7 @@
           "value": "\">Հեռացնել հասանելիությունից</button>",
           "kind": "LastTemplateToken",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "724d5d385a5504bc901298b918e5096f6b9436dc651744c20a6c0d5454420b8f",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22116,7 +22128,7 @@
           "value": "\">Հրապարակել գրադարանում</button><button type=\"submit\" name=\"intent\" value=\"assign\" data-resource-publish-assign class=\"",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "51fca4dd2093830c35f1634f06e23621647739107763c384b8738026fcce9d4f",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22125,7 +22137,7 @@
           "value": "\">Հրապարակել և ընտրել ստացողներին</button>",
           "kind": "LastTemplateToken",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "88f502e1f30cbe36b88631a5f55fce0c9c69beaf1ad1c6078398bbe5171abed0",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22134,7 +22146,7 @@
           "value": "\">Ներբեռնել PDF</button>",
           "kind": "LastTemplateToken",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "9beaadb588838a22f7b34a32af20cacf4f85e12240550a48979ef4593fecb169",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22143,7 +22155,7 @@
           "value": "\">Ուղարկել առաջադրանք</button>",
           "kind": "LastTemplateToken",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "8b84d4e9fe6daf02b67e499263e5436dd303d285c7ccd94c40b722cc1809938f",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22152,7 +22164,7 @@
           "value": "\">Ուղարկել առաջադրանք</button>",
           "kind": "LastTemplateToken",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "8b84d4e9fe6daf02b67e499263e5436dd303d285c7ccd94c40b722cc1809938f",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22161,7 +22173,7 @@
           "value": "\">Ուղարկել առաջադրանք</button><button type=\"button\" class=\"ghost\" data-resource-student-preview=\"",
           "kind": "TemplateMiddle",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "1a9d9c68bd2eef5fc59b1d035e954a6787720919a394c3103f5ebc802617cebb",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22170,7 +22182,7 @@
           "value": "\n  <form data-resource-form>\n   <fieldset class=\"resource-file-first\"><legend>Նյութը</legend>\n    <label>Ձևաչափ<select name=\"format\"><option value=\"pdf\"",
           "kind": "TemplateMiddle",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "513732242258ec43779c3eee999754b581112890fcd9fd4f42cae0d477ded501",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22197,7 +22209,7 @@
           "value": "Անգլերեն",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "c8c694b69cac16ee0e84412f4b2a24accd17012f78b8bc4b1e35fb57497fd1e8",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22224,7 +22236,7 @@
           "value": "Բացել նյութը",
           "kind": "StringLiteral",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "1e60db939a6991c4c180dddc099a6349cfdc3dd5150944cc30217efb83b05378",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22242,7 +22254,7 @@
           "value": "Գործողությունը կատարվում է…",
           "kind": "StringLiteral",
           "context": "function:mountResourceLibrary",
-          "contextSha256": "7cf6c6d0e570fe2ec8b1b0edd3044a99d1bd15b1caeec2a43721e420eafe960d",
+          "contextSha256": "6cfff27bf3020a04619885e63bf028d15780c46428a096ed965292fb45133d1b",
           "parentSha256": "05cf8a5c1f0a223ce8c6a931a2a55e40106dceef8016375e0c3f4e97b85c6ed9",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22278,7 +22290,7 @@
           "value": "Կան չպահպանված փոփոխություններ։",
           "kind": "StringLiteral",
           "context": "function:mountResourceLibrary",
-          "contextSha256": "7cf6c6d0e570fe2ec8b1b0edd3044a99d1bd15b1caeec2a43721e420eafe960d",
+          "contextSha256": "6cfff27bf3020a04619885e63bf028d15780c46428a096ed965292fb45133d1b",
           "parentSha256": "6fd4c542556d749ed23f8efab87b70cb881014a3d8ada53f264fe327f7f29f0f",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22296,7 +22308,7 @@
           "value": "Կցել PDF",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "761cf27aa4e985c564f5e1c01dd7f567bad03a2dfd3d7174d6f3af1484e5463c",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22305,7 +22317,7 @@
           "value": "Կցեք PDF-ը և կրկին ստուգեք։",
           "kind": "StringLiteral",
           "context": "function:mountResourceLibrary",
-          "contextSha256": "7cf6c6d0e570fe2ec8b1b0edd3044a99d1bd15b1caeec2a43721e420eafe960d",
+          "contextSha256": "6cfff27bf3020a04619885e63bf028d15780c46428a096ed965292fb45133d1b",
           "parentSha256": "c934c544796cd29a601e7d3eb98cbe72fc46b61f0ae7f75930d9513ebf4499c8",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22323,7 +22335,7 @@
           "value": "Հայերեն",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "fa654af33531909675ab31609b4efe283244daa720297f1619a25c07f2833219",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22332,7 +22344,7 @@
           "value": "Հաստատել և հրապարակել",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "2e523edc6dec5d2df0b76d257bbaf7bddb149eed13c68e3a59b24a79618b13ed",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22341,7 +22353,7 @@
           "value": "Հարթակից",
           "kind": "StringLiteral",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "91bedc9454fbef74aa70bc8b004eee050dce605b8aec84e501c203c3edb241b0",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 2
@@ -22350,7 +22362,7 @@
           "value": "Հեռացված",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "243cfb6edcc7ca6f89398aae1f126eaceae38e155dde870007f76b69ae75b9ce",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22377,7 +22389,7 @@
           "value": "Հղում",
           "kind": "StringLiteral",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "19238b3adbda3c9a2dac33b1e83044a231ba090bf07bb54600460c534638c721",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 2
@@ -22386,7 +22398,7 @@
           "value": "Հրապարակել գրադարանում",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "2e523edc6dec5d2df0b76d257bbaf7bddb149eed13c68e3a59b24a79618b13ed",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22395,7 +22407,7 @@
           "value": "Հրապարակեք նյութը գրադարանում։ Աշակերտներին առաջադրանք ուղարկելը առանձին քայլ է։",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "1a091035162090d5a0ccd62e91d8ce3e0d8f5ccbb617f5b7b3b33739875a6359",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22413,7 +22425,7 @@
           "value": "Հրապարակված",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "e0f96f31a6fa5a56f240c9ad7fbb69dfeb934390e17dffe20291a4ab2ab9469c",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22458,7 +22470,7 @@
           "value": "Նախ ընտրեք դասընթացն ու բաժինը։",
           "kind": "StringLiteral",
           "context": "function:mountResourceLibrary",
-          "contextSha256": "7cf6c6d0e570fe2ec8b1b0edd3044a99d1bd15b1caeec2a43721e420eafe960d",
+          "contextSha256": "6cfff27bf3020a04619885e63bf028d15780c46428a096ed965292fb45133d1b",
           "parentSha256": "5bd60f95bdbe493a4403b4c1672342614275474a1e48b7676310822866f8774a",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 2
@@ -22467,7 +22479,7 @@
           "value": "Նախ պահպանեք փոփոխությունները կամ նորից բացեք պահպանված տարբերակը։",
           "kind": "StringLiteral",
           "context": "function:mountResourceLibrary",
-          "contextSha256": "7cf6c6d0e570fe2ec8b1b0edd3044a99d1bd15b1caeec2a43721e420eafe960d",
+          "contextSha256": "6cfff27bf3020a04619885e63bf028d15780c46428a096ed965292fb45133d1b",
           "parentSha256": "4529d5e88316221d6a68ea50216628cfb8cbf7e48d5436fda7d9785f715cccb5",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22494,7 +22506,7 @@
           "value": "Ներբեռնել PDF",
           "kind": "StringLiteral",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "1e60db939a6991c4c180dddc099a6349cfdc3dd5150944cc30217efb83b05378",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22503,7 +22515,7 @@
           "value": "Ներբեռնել ստուգման համար",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "f211a60ff0b0b92139dc360f38d26f35affc1f5bd23540ea9d34789480329c21",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22512,7 +22524,7 @@
           "value": "Նյութ · v",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "04b33ef3c85c46c5b442c54e089c30f34cd08d6d8981c3acf190f6133b8db87a",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22548,7 +22560,7 @@
           "value": "Նյութը հրապարակված է։",
           "kind": "StringLiteral",
           "context": "function:mountResourceLibrary",
-          "contextSha256": "7cf6c6d0e570fe2ec8b1b0edd3044a99d1bd15b1caeec2a43721e420eafe960d",
+          "contextSha256": "6cfff27bf3020a04619885e63bf028d15780c46428a096ed965292fb45133d1b",
           "parentSha256": "8de357b4af3cba6ca585ed26c5a0f6583dc525f4649c89bca9961a7c2cd803cd",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22575,7 +22587,7 @@
           "value": "Նյութն այլևս հասանելի չէ սովորողներին։",
           "kind": "StringLiteral",
           "context": "function:mountResourceLibrary",
-          "contextSha256": "7cf6c6d0e570fe2ec8b1b0edd3044a99d1bd15b1caeec2a43721e420eafe960d",
+          "contextSha256": "6cfff27bf3020a04619885e63bf028d15780c46428a096ed965292fb45133d1b",
           "parentSha256": "a6905e35154f88345b79dd97066e65f47783e40329efbc220a0aadbf96e890a1",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22593,7 +22605,7 @@
           "value": "Նոր նյութ",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "d93d537f56f39768e07675dd832c89b142bf878cd355a33f39b6cbd27522544f",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22602,7 +22614,7 @@
           "value": "Նոր տարբերակ",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "b54fc915a959653ff69e1a3610c4c14c6156d4e9f3345f65cfcc7764fd19b303",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22611,7 +22623,7 @@
           "value": "Շարունակել խմբագրումը",
           "kind": "StringLiteral",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "28770407d4eee61d88d73ce5efbb670822473668761fac61a7aece273250823c",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22620,7 +22632,7 @@
           "value": "Ուղարկել առաջադրանք",
           "kind": "StringLiteral",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "f9881b3979a8029485fc48edbe50b25f602792b8d3087cec43e0dfb9149f4434",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22629,7 +22641,7 @@
           "value": "Ուսուցչից",
           "kind": "StringLiteral",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "91bedc9454fbef74aa70bc8b004eee050dce605b8aec84e501c203c3edb241b0",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 2
@@ -22647,7 +22659,7 @@
           "value": "Պահպանել նոր տարբերակ",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "ee5c25c745925159f3cb03fcaa9eb01031ff105eeff864d694915fc28e0f3787",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22656,7 +22668,7 @@
           "value": "Պահպանել սևագիրը",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "ee5c25c745925159f3cb03fcaa9eb01031ff105eeff864d694915fc28e0f3787",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22674,7 +22686,7 @@
           "value": "Ռուսերեն",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "b226ecb4f2dbc86c364140be96582d4ee2422aa6f01b94f805205237c6a7fc08",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22692,7 +22704,7 @@
           "value": "Ստեղծված",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "20773105bc6b5d5e1d59bbc29baacc9b8578255bdd1761ab9e046a280f66d71f",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22701,7 +22713,7 @@
           "value": "Ստուգել հղումը",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "f211a60ff0b0b92139dc360f38d26f35affc1f5bd23540ea9d34789480329c21",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22710,7 +22722,7 @@
           "value": "Ստուգել և կառավարել",
           "kind": "StringLiteral",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "28770407d4eee61d88d73ce5efbb670822473668761fac61a7aece273250823c",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22719,7 +22731,7 @@
           "value": "Ստուգել և կառավարել",
           "kind": "StringLiteral",
           "context": "function:card",
-          "contextSha256": "5be47f492c2a1b61ec2b5d176a04f4453942ed90c305c565dc3b0048a585b915",
+          "contextSha256": "3af109778ae8557668952c9d0bfec168734179ab91b11f67fbe2debfb32d6325",
           "parentSha256": "4b466ba4e2e44bacb4629eb13986dc4a8aacd31c96535b100e234cbc1ba3394c",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22737,7 +22749,7 @@
           "value": "Ստուգեք նյութի տվյալները",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "9233b59fe7c1fca9321957302e1f39f6c46c843bcc009a6655caa120d1517eb1",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22746,7 +22758,7 @@
           "value": "Ստուգվում է PDF ֆայլը…",
           "kind": "StringLiteral",
           "context": "function:mountResourceLibrary",
-          "contextSha256": "7cf6c6d0e570fe2ec8b1b0edd3044a99d1bd15b1caeec2a43721e420eafe960d",
+          "contextSha256": "6cfff27bf3020a04619885e63bf028d15780c46428a096ed965292fb45133d1b",
           "parentSha256": "e9320c1af973adbcc95de47eca247989e0cc007bc322e69978549d0d13f418cf",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22791,7 +22803,7 @@
           "value": "Փոխարինող PDF՝ նոր տարբերակի համար",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "761cf27aa4e985c564f5e1c01dd7f567bad03a2dfd3d7174d6f3af1484e5463c",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22800,7 +22812,7 @@
           "value": "Փոխարինված",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "f30239eec5b254f5bf44a9575e8223aecaf25109d51d8135a9ebcd4d682f9aba",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22809,7 +22821,7 @@
           "value": "Քայլ 1․ պատրաստեք նյութը։ Հաջորդ քայլում ընտրեք ստացողներին և հաստատեք ուղարկումը։",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "1a091035162090d5a0ccd62e91d8ce3e0d8f5ccbb617f5b7b3b33739875a6359",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22827,7 +22839,7 @@
           "value": "Ֆայլը կցված է",
           "kind": "StringLiteral",
           "context": "function:drawEditor",
-          "contextSha256": "4a3ed34ffa594b57f3531ba01711b49f0d89f4b0c8004e2373864cf9196d5d07",
+          "contextSha256": "b1961d22328cb771ef364ba74f68d276ad4d5f015bdaa6ab629a67cc2aa9a688",
           "parentSha256": "3071ee8b75a0b16dc04c1ad3a678fa2e5e4bf200ba59bc527de9662867be2cc0",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22836,7 +22848,7 @@
           "value": "Ֆայլը կցված է։ Կարող եք հրապարակել և ընտրել ստացողներին։",
           "kind": "StringLiteral",
           "context": "function:mountResourceLibrary",
-          "contextSha256": "7cf6c6d0e570fe2ec8b1b0edd3044a99d1bd15b1caeec2a43721e420eafe960d",
+          "contextSha256": "6cfff27bf3020a04619885e63bf028d15780c46428a096ed965292fb45133d1b",
           "parentSha256": "ab28668735fe0c1ee35652f1b4741cf251166da60948ed273e79120d92d35b0d",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1
@@ -22845,7 +22857,7 @@
           "value": "Ֆայլը կցված է։",
           "kind": "StringLiteral",
           "context": "function:mountResourceLibrary",
-          "contextSha256": "7cf6c6d0e570fe2ec8b1b0edd3044a99d1bd15b1caeec2a43721e420eafe960d",
+          "contextSha256": "6cfff27bf3020a04619885e63bf028d15780c46428a096ed965292fb45133d1b",
           "parentSha256": "10265203d2ba669f3ee9afb38435dca248a67e16499fe21c03149ca4a3be1366",
           "reason": "Staff-only material authoring/publish/QA/file preparation/assignment management or hidden editor label; staff=false and common library/delivery UI are localized.",
           "count": 1

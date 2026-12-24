@@ -1,3 +1,4 @@
+import {numericDate} from './local-dates.mjs';
 import {uiText} from './interface-locale.mjs';
 import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage,isRateBudgetRefusal} from './rate-budget-feedback.mjs';
@@ -15,7 +16,7 @@ const modes={diagnostic:uiText("learn.workspace.curriculum-work._top_.138",undef
 const safeLabel=v=>text(v)&&v.trim()&&!/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.test(v)?v:null;
 const sourceKeys=['enrollmentId','schoolId','academicYearId','classId','subjectProgramId','curriculumReleaseId','unitId'];
 const sameSource=(a,b)=>sourceKeys.every(k=>a?.[k]===b?.[k]);
-const date=v=>v&&Number.isFinite(new Date(v).getTime())?new Date(v).toLocaleDateString('hy-AM'):uiText("learn.workspace.curriculum-work.date.143",undefined,learnerWorkspaceTextHy);
+const date=v=>numericDate(v)??uiText("learn.workspace.curriculum-work.date.143",undefined,learnerWorkspaceTextHy);
 export const curriculumContinueUnavailable=uiText("learn.workspace.curriculum-work._top_.144",undefined,learnerWorkspaceTextHy);
 export function readExpectedSessionId(search){
  const ids=new URLSearchParams(search).getAll('expectedSessionId');

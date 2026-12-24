@@ -77,6 +77,7 @@ test("reviewer validation identifies all failing questions and safely renders th
       if (path === "/auth-session-publication.mjs") return route.fulfill({ contentType: "text/javascript", body: await readFile(new URL("../../web/auth-session-publication.mjs", import.meta.url), "utf8") });
       if (path === "/interface-errors.hy.mjs") return route.fulfill({ contentType: "text/javascript", body: await readFile(new URL("../../web/interface-errors.hy.mjs", import.meta.url), "utf8") });
       if (path === "/rate-budget-feedback.mjs") return route.fulfill({ contentType: "text/javascript", body: await readFile(new URL("../../web/rate-budget-feedback.mjs", import.meta.url), "utf8") });
+      if (path === "/local-dates.mjs") return route.fulfill({ contentType: "text/javascript", body: await readFile(new URL("../../web/local-dates.mjs", import.meta.url), "utf8") });
       if (path === "/content-guides.js") return route.fulfill({ contentType: "text/javascript", body: script + "\nwindow.__renderValidation = renderValidation;" });
       if (path === "/config.js") return route.fulfill({ contentType: "text/javascript", body: 'export const SUPABASE_URL="fixture", SUPABASE_PUBLISHABLE_KEY="fixture";' });
       if (new URL(route.request().url()).pathname === "/supabase-browser.bundle.mjs") return route.fulfill({ contentType: "text/javascript", body: 'export function createClient() {} export {sessionOwner as accountSessionIdentity} from "./auth-session-publication.mjs"; export async function createAccountMfaScope(){throw Error("fixture_mfa_not_used");}' });
