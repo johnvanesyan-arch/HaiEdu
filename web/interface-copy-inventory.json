@@ -230,6 +230,12 @@
     "web/admin-security.html": {
       "references": [
         {
+          "key": "a11y.skipToContent",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
           "key": "control.signIn",
           "kind": "text",
           "attribute": null,
@@ -242,25 +248,67 @@
           "count": 1
         },
         {
-          "key": "html.admin-security.a",
+          "key": "html.admin-security.addDevice",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin-security.addBackupBtn",
+          "key": "html.admin-security.backupText",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin-security.button",
+          "key": "html.admin-security.backupTitle",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin-security.button.2",
+          "key": "html.admin-security.challengeSubmit",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin-security.challengeTitle",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin-security.code",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin-security.device",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin-security.devices",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin-security.enrollCode",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin-security.enrollSubmit",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin-security.enrollText",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -269,12 +317,6 @@
           "key": "html.admin-security.enrollTitle",
           "kind": "text",
           "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.enrollmentQr.alt",
-          "kind": "attribute",
-          "attribute": "alt",
           "count": 1
         },
         {
@@ -290,85 +332,43 @@
           "count": 1
         },
         {
-          "key": "html.admin-security.h2.2",
+          "key": "html.admin-security.lostAll",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin-security.h2.3",
+          "key": "html.admin-security.lostBackup",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin-security.h2.4",
+          "key": "html.admin-security.lostPassword",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin-security.li",
+          "key": "html.admin-security.lostTitle",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin-security.li.2",
+          "key": "html.admin-security.qr",
+          "kind": "attribute",
+          "attribute": "alt",
+          "count": 1
+        },
+        {
+          "key": "html.admin-security.resetPassword",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin-security.li.3",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.li.4",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.li.5",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.p",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.p.2",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.p.3",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.p.4",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.p.5",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.p.6",
+          "key": "html.admin-security.secretText",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -380,55 +380,7 @@
           "count": 1
         },
         {
-          "key": "html.admin-security.span",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.span.2",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.span.3",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.span.4",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.span.5",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.span.6",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.span.7",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.span.8",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin-security.startEnrollBtn",
+          "key": "html.admin-security.startEnroll",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -438,27 +390,29 @@
           "kind": "text",
           "attribute": null,
           "count": 1
-        }
-      ],
-      "exceptions": [
+        },
         {
-          "tag": "span",
-          "id": "aalBadge",
+          "key": "nav.home",
           "kind": "text",
           "attribute": null,
-          "fallback": "—",
-          "reason": "runtime-data",
           "count": 1
         }
-      ]
+      ],
+      "exceptions": []
     },
     "web/admin.html": {
       "references": [
         {
-          "key": "control.refresh",
+          "key": "a11y.skipToContent",
           "kind": "text",
           "attribute": null,
-          "count": 6
+          "count": 1
+        },
+        {
+          "key": "control.close",
+          "kind": "text",
+          "attribute": null,
+          "count": 2
         },
         {
           "key": "control.signIn",
@@ -473,79 +427,109 @@
           "count": 1
         },
         {
-          "key": "html.admin.a",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.a.2",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.a.3",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.a.4",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.a.5",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.a.6",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.accountSearch.placeholder",
+          "key": "html.admin.accountSearch",
           "kind": "attribute",
           "attribute": "placeholder",
           "count": 2
         },
         {
-          "key": "html.admin.accountsTitle",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.archiveTitle",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.auditTitle",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.button",
+          "key": "html.admin.accountSearch",
           "kind": "text",
           "attribute": null,
           "count": 2
         },
         {
-          "key": "html.admin.button.2",
+          "key": "html.admin.accountTabs",
+          "kind": "attribute",
+          "attribute": "aria-label",
+          "count": 1
+        },
+        {
+          "key": "html.admin.accounts",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.deletionsTitle",
+          "key": "html.admin.allSchools",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.archiveNote",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.archivedAccounts",
+          "kind": "attribute",
+          "attribute": "aria-label",
+          "count": 1
+        },
+        {
+          "key": "html.admin.attentionEmpty",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.attentionTitle",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.authText",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.authTitle",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.currentAccounts",
+          "kind": "attribute",
+          "attribute": "aria-label",
+          "count": 1
+        },
+        {
+          "key": "html.admin.curriculum",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.curriculumText",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.deletionsDone",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.deletionsNote",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.deletionsWaiting",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.filters",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -557,343 +541,265 @@
           "count": 1
         },
         {
-          "key": "html.admin.h2",
+          "key": "html.admin.history",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.h2.2",
+          "key": "html.admin.historyNote",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.h3",
+          "key": "html.admin.home",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.h3.2",
+          "key": "html.admin.inviteHelp",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.h3.3",
+          "key": "html.admin.inviteSchool",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.option",
+          "key": "html.admin.inviteTitle",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.option.10",
+          "key": "html.admin.invites",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.option.2",
+          "key": "html.admin.invitesHelp",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.option.3",
+          "key": "html.admin.invitesHelpTitle",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.option.4",
+          "key": "html.admin.mfaAction",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.option.5",
+          "key": "html.admin.mfaText",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.option.6",
+          "key": "html.admin.mfaTitle",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.option.7",
+          "key": "html.admin.otherTitle",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.option.8",
+          "key": "html.admin.problemTitle",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.option.9",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.overviewTitle",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.p",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.p.2",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.p.3",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.p.4",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.p.5",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.p.6",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.p.7",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.p.8",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.p.9",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.schoolSearch.placeholder",
-          "kind": "attribute",
-          "attribute": "placeholder",
-          "count": 1
-        },
-        {
-          "key": "html.admin.schoolsTitle",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.span",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.span.10",
+          "key": "html.admin.retry",
           "kind": "text",
           "attribute": null,
           "count": 2
         },
         {
-          "key": "html.admin.span.11",
-          "kind": "text",
-          "attribute": null,
-          "count": 3
-        },
-        {
-          "key": "html.admin.span.12",
+          "key": "html.admin.role",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.span.13",
+          "key": "html.admin.roleAll",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.span.14",
+          "key": "html.admin.roleStudent",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.span.15",
+          "key": "html.admin.school",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.span.2",
+          "key": "html.admin.schoolAdminEmail",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.span.3",
+          "key": "html.admin.schoolName",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.span.4",
+          "key": "html.admin.schoolResults",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.span.5",
+          "key": "html.admin.schoolSearch",
+          "kind": "attribute",
+          "attribute": "placeholder",
+          "count": 1
+        },
+        {
+          "key": "html.admin.schoolSearch",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.span.6",
+          "key": "html.admin.schools",
+          "kind": "text",
+          "attribute": null,
+          "count": 2
+        },
+        {
+          "key": "html.admin.security",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.span.7",
+          "key": "html.admin.securityText",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.span.8",
+          "key": "html.admin.sendInvite",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.span.9",
+          "key": "html.admin.status",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.strong",
+          "key": "html.admin.statusActive",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.th",
-          "kind": "text",
-          "attribute": null,
-          "count": 3
-        },
-        {
-          "key": "html.admin.th.10",
+          "key": "html.admin.statusAll",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.th.11",
+          "key": "html.admin.statusDeletion",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.th.12",
+          "key": "html.admin.statusSuspended",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.th.13",
+          "key": "html.admin.tabArchive",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.th.2",
+          "key": "html.admin.tabCurrent",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.th.3",
+          "key": "html.admin.tabDeletions",
+          "kind": "attribute",
+          "attribute": "aria-label",
+          "count": 1
+        },
+        {
+          "key": "html.admin.tabDeletions",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
-          "key": "html.admin.th.4",
-          "kind": "text",
-          "attribute": null,
-          "count": 3
-        },
-        {
-          "key": "html.admin.th.5",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.th.6",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.th.7",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.th.8",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.admin.th.9",
+          "key": "html.admin.teacherInvites",
           "kind": "text",
           "attribute": null,
           "count": 1
         },
         {
           "key": "html.admin.title",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.todayTitle",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "roles.contentTeam",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "roles.platformAdmin",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "roles.schoolAdmin",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "roles.teacher",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -5376,7 +5282,7 @@
           "key": "html.school-admin.button",
           "kind": "text",
           "attribute": null,
-          "count": 2
+          "count": 1
         },
         {
           "key": "html.school-admin.button.2",
@@ -5469,12 +5375,6 @@
           "count": 1
         },
         {
-          "key": "html.school-admin.p.10",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
           "key": "html.school-admin.p.18",
           "kind": "text",
           "attribute": null,
@@ -5499,19 +5399,7 @@
           "count": 1
         },
         {
-          "key": "html.school-admin.p.9",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
           "key": "html.school-admin.pendingHelpTitle",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.refreshTeachersBtn",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -5520,16 +5408,10 @@
           "key": "html.school-admin.retry",
           "kind": "text",
           "attribute": null,
-          "count": 4
+          "count": 5
         },
         {
           "key": "html.school-admin.rosterTitle",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.schoolInviteTitle",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -5584,18 +5466,6 @@
         },
         {
           "key": "html.school-admin.span.17",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.span.18",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.school-admin.span.19",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -8064,12 +7934,7 @@
         {
           "key": "nav.accountsRoles",
           "parameters": [],
-          "count": 3
-        },
-        {
-          "key": "nav.archive",
-          "parameters": [],
-          "count": 3
+          "count": 2
         },
         {
           "key": "nav.assignments",
@@ -8079,7 +7944,7 @@
         {
           "key": "nav.audit",
           "parameters": [],
-          "count": 3
+          "count": 2
         },
         {
           "key": "nav.classes",
@@ -8107,11 +7972,6 @@
           "count": 3
         },
         {
-          "key": "nav.deletionRequests",
-          "parameters": [],
-          "count": 3
-        },
-        {
           "key": "nav.guide",
           "parameters": [],
           "count": 1
@@ -8124,7 +7984,7 @@
         {
           "key": "nav.home",
           "parameters": [],
-          "count": 15
+          "count": 14
         },
         {
           "key": "nav.itemBank",
@@ -8157,11 +8017,6 @@
           "count": 1
         },
         {
-          "key": "nav.schoolInvite",
-          "parameters": [],
-          "count": 3
-        },
-        {
           "key": "nav.schoolResults",
           "parameters": [],
           "count": 2
@@ -8169,12 +8024,7 @@
         {
           "key": "nav.schools",
           "parameters": [],
-          "count": 3
-        },
-        {
-          "key": "nav.security",
-          "parameters": [],
-          "count": 3
+          "count": 2
         },
         {
           "key": "nav.teacherReview",
@@ -8194,7 +8044,7 @@
         {
           "key": "roles.platformAdmin",
           "parameters": [],
-          "count": 3
+          "count": 2
         },
         {
           "key": "roles.schoolAdmin",
@@ -8317,11 +8167,6 @@
         },
         {
           "config": "platform",
-          "value": "Հարթակի ադմին",
-          "count": 1
-        },
-        {
-          "config": "platformSchools",
           "value": "Հարթակի ադմին",
           "count": 1
         },
@@ -12813,97 +12658,83 @@
     "web/admin.js": {
       "references": [
         {
-          "key": "admin.admin.accountWarning",
+          "key": "admin.platform.accounts.archivedOn",
+          "parameters": [
+            "date"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.accounts.empty",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.actionButtons",
+          "key": "admin.platform.accounts.lastSignIn",
+          "parameters": [
+            "date"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.accounts.neverSignedIn",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.actionButtons.2",
+          "key": "admin.platform.action.activate",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.actionButtons.3",
+          "key": "admin.platform.action.archive",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.actionButtons.4",
+          "key": "admin.platform.action.own",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.actionButtons.5",
+          "key": "admin.platform.action.restore",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.actionButtons.6",
+          "key": "admin.platform.action.role",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.actionButtons.7",
+          "key": "admin.platform.action.seeRequest",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.actionButtons.8",
+          "key": "admin.platform.action.suspend",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.approveDeletion",
+          "key": "admin.platform.admin",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.approveDeletion.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.cards",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.cards.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 2
-        },
-        {
-          "key": "admin.admin.cards.3",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.cards.4",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.displayUser",
+          "key": "admin.platform.confirm.activate",
           "parameters": [
             "value1"
           ],
@@ -12911,25 +12742,7 @@
           "count": 1
         },
         {
-          "key": "admin.admin.enterConsole",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.executeDeletion",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.executeDeletion.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.executeDeletion.3",
+          "key": "admin.platform.confirm.archive",
           "parameters": [
             "value1"
           ],
@@ -12937,7 +12750,7 @@
           "count": 1
         },
         {
-          "key": "admin.admin.executeDeletion.4",
+          "key": "admin.platform.confirm.restore",
           "parameters": [
             "value1"
           ],
@@ -12945,13 +12758,7 @@
           "count": 1
         },
         {
-          "key": "admin.admin.executeDeletion.5",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 2
-        },
-        {
-          "key": "admin.admin.handleUserAction",
+          "key": "admin.platform.confirm.role",
           "parameters": [
             "value1",
             "value2"
@@ -12960,205 +12767,7 @@
           "count": 1
         },
         {
-          "key": "admin.admin.handleUserAction.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.handleUserAction.3",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.handleUserAction.4",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.10",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.11",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.12",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.13",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.14",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.15",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.16",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.17",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.18",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.19",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.20",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.3",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.4",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.5",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.6",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.7",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.8",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.labels.9",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.loadAccounts",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.loadArchive",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.loadAudit",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.loadClassStudents",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.loadClassStudents.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.loadClassStudents.3",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.loadDeletions",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.loadOverview",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.loadSchoolDetail",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.loadSchools",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.prompts",
+          "key": "admin.platform.confirm.suspend",
           "parameters": [
             "value1"
           ],
@@ -13166,7 +12775,81 @@
           "count": 1
         },
         {
-          "key": "admin.admin.prompts.2",
+          "key": "admin.platform.deletedAccount",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 3
+        },
+        {
+          "key": "admin.platform.deletions.approve",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.deletions.approveConfirm",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.deletions.approved",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.deletions.asked",
+          "parameters": [
+            "date"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.deletions.empty",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.deletions.reject",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.deletions.rejected",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.deletions.staff",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.deletions.started",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.erase.done",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "admin.platform.erase.email",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.erase.files",
           "parameters": [
             "value1"
           ],
@@ -13174,7 +12857,31 @@
           "count": 1
         },
         {
-          "key": "admin.admin.prompts.3",
+          "key": "admin.platform.erase.name",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.erase.submit",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.erase.text",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.erase.title",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.erase.wait",
           "parameters": [
             "value1"
           ],
@@ -13182,7 +12889,805 @@
           "count": 1
         },
         {
-          "key": "admin.admin.prompts.4",
+          "key": "admin.platform.erase.word",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.accountType",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.adminDeletion",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.adminRequired",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.class",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.cleanAccount",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.deletionAccount",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.deletionData",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.deletionFiles",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.deletionReload",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.deletionResult",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.deletionStart",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.deletionStarted",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.lastAdmin",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.lastSchoolAdmin",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.mfa",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.notAdmin",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.ownRole",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.ownStatus",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.school",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.schoolRole",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.staffDeletion",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.error.suspendFirst",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.event.activated",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.event.archived",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.event.class",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.event.deletionApproved",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.event.deletionCancelled",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.event.deletionRejected",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.event.deletionRequested",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.event.erased",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.event.name",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.event.other",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.event.preferences",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.event.role",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.event.suspended",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.event.unarchived",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.history.by",
+          "parameters": [
+            "name"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.history.empty",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.history.failed",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.history.newRole",
+          "parameters": [
+            "role"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.history.system",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.history.technical",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.history.you",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.home.deletionsDetail",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.home.expired",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.home.failed",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.home.invitesFailed",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.home.open",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.home.openAccounts",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.home.openDeletions",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.home.openInvites",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "admin.platform.home.openSchools",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.home.schoolAdmins",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.home.schools",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.home.secondAdmin",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.home.secondAdminDetail",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.home.students",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.home.teachers",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "admin.platform.loading.accounts",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.loading.archive",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.loading.audit",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.loading.deletions",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.loading.overview",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.loading.school",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.loading.schools",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.month.1",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.month.10",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.month.11",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.month.12",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.month.2",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.month.3",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.month.4",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.month.5",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.month.6",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.month.7",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.month.8",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.month.9",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.noEmail",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 3
+        },
+        {
+          "key": "admin.platform.pager.next",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "admin.platform.pager.page",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.pager.previous",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "admin.platform.parent",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.reject.duplicate",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.reject.duplicateText",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.reject.legalHold",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.reject.legalHoldText",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.reject.notVerified",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.reject.notVerifiedText",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.reject.staff",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.reject.staffText",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.reject.submit",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.reject.text",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.reject.title",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.roster.empty",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.roster.loading",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.saved",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.saving.request",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.saving.role",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.saving.status",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.accountStatus",
+          "parameters": [
+            "status"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.admin",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.admins",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.class",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.classLower",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.code",
+          "parameters": [
+            "code"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.more",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.noAdmin",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.noClasses",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.noSubject",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.noTeachers",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.openAccount",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.student",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.teacher",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.title",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.schools.all",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.schools.empty",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.schools.found",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.schools.noAdmin",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.status.active",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.status.archived",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.status.cancelled",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.status.completed",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.status.deletionPending",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.status.pending",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.status.processing",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.status.rejected",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.status.suspended",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.student",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.studentLower",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "admin.platform.teacher",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.unnamed",
           "parameters": [
             "value1"
           ],
@@ -13190,300 +13695,143 @@
           "count": 1
         },
         {
-          "key": "admin.admin.rejectDeletion",
+          "key": "admin.school_admin.countExpired",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.countWaiting",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.expiredHelp",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.renderAccounts",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.renderAudit",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.renderDeletionRequests",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.renderDeletionRequests.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.renderDeletionRequests.3",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.renderDeletionRequests.4",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.renderOverview",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.renderOverview.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.renderOverview.3",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.renderOverview.4",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.renderPager",
+          "key": "admin.school_admin.invite",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 2
         },
         {
-          "key": "admin.admin.renderPager.2",
+          "key": "admin.school_admin.invite.3",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.renderPager.3",
+          "key": "admin.school_admin.invite.4",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 2
         },
         {
-          "key": "admin.admin.renderRoleEditor",
+          "key": "admin.school_admin.invite.5",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.renderRoleEditor.2",
+          "key": "admin.school_admin.loadPendingInvites.10",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.renderSchoolDetail",
+          "key": "admin.school_admin.loadPendingInvites.11",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.renderSchoolDetail.10",
+          "key": "admin.school_admin.loadPendingInvites.12",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.renderSchoolDetail.11",
+          "key": "admin.school_admin.loadPendingInvites.13",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.renderSchoolDetail.12",
+          "key": "admin.school_admin.loadPendingInvites.14",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.renderSchoolDetail.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 5
-        },
-        {
-          "key": "admin.admin.renderSchoolDetail.3",
+          "key": "admin.school_admin.loadPendingInvites.15",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.renderSchoolDetail.4",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 2
-        },
-        {
-          "key": "admin.admin.renderSchoolDetail.5",
+          "key": "admin.school_admin.loadPendingInvites.2",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.renderSchoolDetail.6",
+          "key": "admin.school_admin.loadPendingInvites.6",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.renderSchoolDetail.7",
+          "key": "admin.school_admin.loadPendingInvites.7",
+          "parameters": [
+            "value1"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.loadPendingInvites.8",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.renderSchoolDetail.8",
+          "key": "admin.school_admin.removeExpired",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.renderSchoolDetail.9",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 2
-        },
-        {
-          "key": "admin.admin.renderSchools",
+          "key": "admin.school_admin.removeExpiredConfirm",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.renderSchools.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 2
-        },
-        {
-          "key": "admin.admin.renderSchools.3",
+          "key": "admin.school_admin.resendWait",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin.renderSchools.4",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.renderTeacherClasses",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.renderTeacherClasses.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.resolutionCode",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.roleLabel",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.roleLabel.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.roleLabel.3",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.roleLabel.4",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.statusLabel",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.statusLabel.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.statusLabel.3",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.statusLabel.4",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.statusLabel.5",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 2
-        },
-        {
-          "key": "admin.admin.statusLabel.6",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 2
-        },
-        {
-          "key": "admin.admin.statusLabel.7",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.statusLabel.8",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin.statusLabel.9",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "home.class.kicker",
+          "key": "control.cancel",
           "parameters": [],
           "count": 1
         },
         {
-          "key": "nav.teachers",
+          "key": "roles.contentTeam",
+          "parameters": [],
+          "count": 1
+        },
+        {
+          "key": "roles.platformAdmin",
           "parameters": [],
           "count": 1
         },
@@ -13667,18 +14015,6 @@
         },
         {
           "key": "admin.school_admin.loadPendingInvites.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.loadPendingInvites.3",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.school_admin.loadPendingInvites.4",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
@@ -14121,11 +14457,6 @@
           "key": "control.cancel",
           "parameters": [],
           "count": 1
-        },
-        {
-          "key": "roles.teacher",
-          "parameters": [],
-          "count": 1
         }
       ],
       "legacyIdentities": [],
@@ -14518,19 +14849,51 @@
     "web/admin-security.js": {
       "references": [
         {
-          "key": "admin.admin.enterConsole",
+          "key": "admin.admin_security.addTitle",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin_security.beginEnrollment",
+          "key": "admin.admin_security.app",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin_security.beginEnrollment.2",
+          "key": "admin.admin_security.backup",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.admin_security.backupNumber",
+          "parameters": [
+            "number"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.admin_security.challenge",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.admin_security.challengeText",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.admin_security.checking",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.admin_security.creating",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
@@ -14544,113 +14907,79 @@
           "count": 1
         },
         {
-          "key": "admin.admin_security.loadSecurityState",
+          "key": "admin.admin_security.linked",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin_security.loadSecurityState.2",
+          "key": "admin.admin_security.only",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin_security.loadSecurityState.3",
+          "key": "admin.admin_security.phone",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin_security.loadSecurityState.4",
+          "key": "admin.admin_security.primary",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin_security.loadSecurityState.5",
+          "key": "admin.admin_security.ready",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin_security.loadSecurityState.6",
+          "key": "admin.admin_security.readyText",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin_security.loadSecurityState.7",
-          "parameters": [
-            "value1"
-          ],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin_security.loadSecurityState.8",
+          "key": "admin.admin_security.remove",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin_security.loadSecurityState.9",
+          "key": "admin.admin_security.removeConfirm",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin_security.page",
+          "key": "admin.admin_security.removed",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin_security.removeFactor",
+          "key": "admin.admin_security.scan",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin_security.removeFactor.2",
+          "key": "admin.admin_security.setup",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin_security.renderFactors",
+          "key": "admin.admin_security.setupText",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.admin_security.renderFactors.2",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin_security.renderFactors.3",
-          "parameters": [
-            "value1"
-          ],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin_security.renderFactors.4",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin_security.renderFactors.5",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.admin_security.verifyFactor",
+          "key": "admin.platform.error.notAdmin",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
@@ -15575,6 +15904,12 @@
           "count": 1
         },
         {
+          "key": "admin.shared.schoolAnalytics.filters",
+          "parameters": [],
+          "catalogue": "web/admin-shared-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "admin.shared.schoolAnalytics.includeArchive",
           "parameters": [],
           "catalogue": "web/admin-shared-copy.hy.mjs",
@@ -15599,7 +15934,7 @@
           "count": 1
         },
         {
-          "key": "admin.shared.schoolAnalytics.refresh",
+          "key": "admin.shared.schoolAnalytics.record",
           "parameters": [],
           "catalogue": "web/admin-shared-copy.hy.mjs",
           "count": 1
@@ -15611,13 +15946,13 @@
           "count": 1
         },
         {
-          "key": "admin.shared.schoolAnalytics.reviewSuffix",
+          "key": "admin.shared.schoolAnalytics.retry",
           "parameters": [],
           "catalogue": "web/admin-shared-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.shared.schoolAnalytics.title",
+          "key": "admin.shared.schoolAnalytics.reviewSuffix",
           "parameters": [],
           "catalogue": "web/admin-shared-copy.hy.mjs",
           "count": 1
@@ -15626,7 +15961,7 @@
           "key": "admin.shared.schoolAnalytics.unavailable",
           "parameters": [],
           "catalogue": "web/admin-shared-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "admin.shared.schoolAnalytics.unit",

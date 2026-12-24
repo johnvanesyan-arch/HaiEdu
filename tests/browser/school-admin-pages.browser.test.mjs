@@ -102,6 +102,7 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
   await context.route('**/*', async route => {
     const url = new URL(route.request().url());
     if (url.origin !== origin) return route.abort();
+    if (url.pathname === state.late) await new Promise(resolve => setTimeout(resolve, 1000));
     if (url.pathname === '/supabase-browser.bundle.mjs') return route.fulfill({contentType: 'text/javascript',
       body: "export const createClient=()=>window.__haieduSupabaseClient;export {sessionOwner as accountSessionIdentity} from './auth-session-publication.mjs';export const createReadOnlyClient=()=>({from:table=>window.__haieduSupabaseClient.from(table)});"});
     try {
@@ -177,6 +178,13 @@ test('a new school sees three steps; opening the year explains an overlap and th
   await expect(page.locator('#teacherEmail')).toBeFocused();
   await expect(menu(page, 'Ուսուցիչներ')).toHaveAttribute('aria-current', 'page');
   assert.deepEqual(errors, []);
+});
+
+for (const late of ['/role-layout.js', '/school-admin.css']) test(`a link to the invitation form puts the focus in it when ${late} loads late`, async t => {
+  const {page} = await open(t, 'school-admin.html#teacherPanel', Object.assign(world(), {late}));
+  await expect(page.locator('#teacherEmail')).toBeFocused();
+  await page.locator('#closeInviteBtn').click();
+  await expect(page.locator('#inviteTeacherBtn')).toBeFocused();
 });
 
 test('an invitation goes to the chosen school, and the form keeps nothing after it was sent', async t => {
@@ -435,13 +443,13 @@ test('on a phone each result keeps to one line and a long subject name is not cu
   assert.deepEqual(errors, []);
 });
 
-test('the platform administrator keeps the invitation list without the school pages', async t => {
-  const {page, errors} = await open(t, 'school-admin.html', Object.assign(world(), {role: 'admin'}));
-  await expect(page.locator('#masterPanel')).toBeVisible();
-  await expect(page.getByTestId('school-invite-row')).toHaveCount(2);
-  await expect(page.locator('#refreshInvitesBtn')).toBeVisible();
-  for (const id of ['overviewPanel', 'teachersPanel', 'resultsPanel', 'yearPanel']) await expect(page.locator(`#${id}`)).toBeHidden();
-  assert.deepEqual(errors, []);
+test('the skip link keeps the chosen section open', async t => {
+  const {page} = await open(t, 'school-admin.html#teachersPanel');
+  await expect(page.locator('#teachersPanel')).toBeVisible();
+  await page.locator('.skip-link').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+  await expect(page.locator('#teachersPanel')).toBeVisible();
 });
 
 for (const path of ['school-admin.html#teachersPanel', 'school-teacher.html?school=s1&membership=t1']) test(`signing out clears school data from ${path.split(/[?#]/)[0]}`, async t => {

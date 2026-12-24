@@ -108,6 +108,6 @@ test('all thirty authored pages have complete bounded markup inventories and ret
     fragments+=new Set(result.references.filter(r=>r.marker==='data-ui-copy-fragments').map(r=>r.offset)).size;
     result.references.forEach(r=>used.add(r.key));
   }
-  assert.equal(fragments,7);assert.ok(references>1200);assert.ok(exceptions>0);
+  assert.equal(fragments,7);assert.ok(references>1150);assert.ok(exceptions>0);
   assert.deepEqual(Object.keys(staticTextHy).filter(key=>!used.has(key)),[]);
 });

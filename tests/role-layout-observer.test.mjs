@@ -15,7 +15,7 @@ const schoolViews = ["overviewPanel", "teachersPanel", "resultsPanel", "yearPane
 const platformViews = ["overviewSection", "schoolsSection", "accountsSection", "archiveSection", "deletionsSection", "auditSection"];
 const workspaceGates = {
   teacher: "dashboardPanel", school: "overviewPanel", schoolTeacher: "teacherDetailPanel",
-  platformSchools: "masterPanel", platform: "console", platformSecurity: "securityConsole",
+  platform: "console", platformSecurity: "securityConsole",
   content: "console", contentReview: "console", contentBank: "console", contentItem: "console",
   contentCurriculum: "console", contentEvidence: "console", contentGuides: "guideConsole", contentMaterials: "console",
   curriculumTransition: "console",
@@ -26,7 +26,7 @@ const workspaceGates = {
 // setting an existing attribute to the same value still queues a record; removing
 // an absent attribute does not. Observer callbacks may queue their next delivery.
 // It does not model browser rendering, networking, authentication, or layout/CSS.
-function fixture({ page = "school", hash = "", authorized = true, terminal = null, master = false } = {}) {
+function fixture({ page = "school", hash = "", authorized = true, terminal = null } = {}) {
   const observers = new Set();
   const attributeWrites = [];
   const timers = [];
@@ -204,8 +204,6 @@ function fixture({ page = "school", hash = "", authorized = true, terminal = nul
   const gate = add(workspaceGates[page], main, !authorized);
   if (page === "school") {
     schoolViews.forEach(id => add(id, main, !authorized));
-    add("masterPanel", main, !master);
-    if (master) schoolViews.forEach(id => document.getElementById(id).classList.add("hidden"));
   }
   if (page === "platform") platformViews.forEach(id => add(id, gate, false));
   ["authPanel", "denied", "signedOut", "mfaPanel"].forEach(id => add(id, main, id !== terminal));
@@ -346,19 +344,21 @@ test("school loading to authorized to denied updates navigation without reopenin
   for (const id of schoolViews) assert.ok(f.document.getElementById(id).classList.contains("hidden"));
 });
 
-for (const selected of platformViews) {
-  test(`platform ${selected}: section sync settles and repeated navigation does not rewrite hidden`, () => {
+const platformMenu = { overviewSection: "./admin.html", archiveSection: "#accountsSection", deletionsSection: "#accountsSection", invitesPanel: "#schoolsSection", "school=s1": "#schoolsSection" };
+for (const selected of [...platformViews, "invitesPanel", "school=s1"]) {
+  test(`platform ${selected}: the menu marks the item it belongs to and leaves the sections to the page`, () => {
     const f = fixture({ page: "platform", hash: `#${selected}` });
     f.start();
     f.flush();
-    assertSelected(f, platformViews, selected);
+    const current = () => f.links().filter(link => link.getAttribute("aria-current") === "page").map(link => link.getAttribute("href"));
+    assert.deepEqual(current(), [platformMenu[selected] ?? `#${selected}`]);
     f.attributeWrites.length = 0;
     f.navigate(`#${selected}`);
-    assert.equal(f.attributeWrites.filter(write => write.name === "hidden").length, 0);
     for (const view of platformViews) {
       f.navigate(`#${view}`);
-      assertSelected(f, platformViews, view);
+      assert.deepEqual(current(), [platformMenu[view] ?? `#${view}`]);
     }
+    assert.equal(f.attributeWrites.filter(write => write.name === "hidden").length, 0);
   });
 }
 
@@ -382,21 +382,10 @@ for (const page of Object.keys(workspaceGates).filter(page => page !== "school" 
 test('curriculum changes navigation follows the existing content/admin workspace gates', () => {
   for (const page of Object.keys(workspaceGates)) {
     const f = fixture({ page });f.start();f.flush();
-    const expected = page.startsWith('content') || page.startsWith('platform') || page === 'curriculumTransition';
+    const expected = page.startsWith('content') || page === 'curriculumTransition';
     assert.equal(f.links().some(link => link.getAttribute('href') === './curriculum-transition.html'),expected,page);
     f.gate.classList.add('hidden');
     f.document.getElementById('signedOut').classList.remove('hidden');f.flush();
     assert.equal(f.links().length,0,page+' hides protected destinations on sign-out');
-  }
-});
-
-test("school route with platform master gate keeps school-only panels protected", () => {
-  const f = fixture({ page: "school", master: true });
-  f.start();
-  f.flush();
-  assert.equal(f.sidebar().dataset.workspace, "Հարթակի ադմին");
-  for (const selected of schoolViews) {
-    f.navigate(`#${selected}`);
-    for (const id of schoolViews) assert.ok(f.document.getElementById(id).classList.contains("hidden"));
   }
 });

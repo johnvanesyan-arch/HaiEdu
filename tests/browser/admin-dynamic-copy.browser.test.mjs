@@ -56,7 +56,7 @@ test('whole master-admin renderers preserve populated and empty markup, actions,
  const f=await compare(t,'admin',[masterData(),masterData(true)]);await expect(f.page.locator('#userRows')).toContainText('Հաշիվ չի գտնվել։');
 });
 test('whole school-admin renderer preserves roster, invitations, history and authored names',async t=>{
- const f=await compare(t,'school-admin',[schoolData(),schoolData(true)]);await expect(f.page.locator('#pendingMessage')).toHaveText('Սպասվող հրավերներ չկան։');
+ const f=await compare(t,'school-admin',[schoolData(),schoolData(true)]);await expect(f.page.locator('#pendingMessage')).toHaveText('');await expect(f.page.locator('#pendingPanel')).toHaveJSProperty('hidden',true);
 });
 test('whole school-teacher renderer preserves roster counts, empty states and authored subject data',async t=>{
  const f=await compare(t,'school-teacher',[teacherData(),teacherData(true)]);await expect(f.page.locator('#teacherName')).toHaveText(name);

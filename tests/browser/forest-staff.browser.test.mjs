@@ -104,10 +104,10 @@ for(const [file,gate] of pages)test(`Forest staff ${file}: role layout, compact 
       await noPageOverflow(page,`${file}/${width}/${scale}`);
       const navigation=await checkNavigation(page);
       assert.deepEqual(navigation.errors,[],`${file}/${width}/${scale}: full keyboard-readable navigation`);
-      // The school menu keeps four destinations and the account link on phones;
+      // School and platform menus keep four destinations and the account link on phones;
       // the account page holds Sign out there.
-      const compactSchool=file.startsWith('school-')&&width<=1100;
-      assert.ok(navigation.links.length>=(compactSchool?5:6),'the role menu and account/logout controls must remain present');
+      const compactMenu=/^(school-|admin)/.test(file)&&width<=1100;
+      assert.ok(navigation.links.length>=(compactMenu?5:6),'the role menu and account/logout controls must remain present');
       navigationRows.push({page:file,width,textScale:scale,controls:navigation.links,keyboard:true,fullWords:true,scope:'actual page/shared role shell; simulated authorization, not authenticated production acceptance'});
       if(scale===200&&['teacher.html','school-admin.html','admin.html','content-review.html'].includes(file)&&[1280,360].includes(width)){
         await page.evaluate(()=>window.scrollTo(0,0));
@@ -123,9 +123,9 @@ for(const [file,gate] of pages)test(`Forest staff ${file}: role layout, compact 
       assert.equal(await account.evaluate(e=>e===document.activeElement),true);
       assert.ok(await account.evaluate(e=>e.getBoundingClientRect().height>=44));
       const signout=page.locator('.hm-role-foot .hm-sidebar-signout');
-      if(compactSchool)await expect(signout).toBeHidden();
+      if(compactMenu)await expect(signout).toBeHidden();
       else await expect(signout).toBeVisible();
-      if(!compactSchool)assert.ok(await signout.evaluate(e=>e.getBoundingClientRect().height>=44));
+      if(!compactMenu)assert.ok(await signout.evaluate(e=>e.getBoundingClientRect().height>=44));
       assert.equal(await page.locator('body[data-haiedu-student]').count(),0);
       assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(245, 246, 239)');
     }
@@ -134,7 +134,7 @@ for(const [file,gate] of pages)test(`Forest staff ${file}: role layout, compact 
   }
   const more=page.getByTestId("teacher-nav-more");
   if(file==='teacher.html'&&await more.isVisible()&&await more.getAttribute("aria-expanded")==='false')await more.click();
-  if(file.startsWith('school-'))await page.setViewportSize({width:1280,height:960});
+  if(/^(school-|admin)/.test(file))await page.setViewportSize({width:1280,height:960});
   await page.locator('.hm-role-foot .hm-sidebar-signout').click();
   assert.equal(await page.evaluate(()=>window.__signouts),1,'the shared logout delegates once to the existing authorized controller');
   await page.evaluate(gate=>{document.getElementById(gate).classList.add('hidden');document.getElementById('authPanel')?.classList.remove('hidden');document.getElementById('signedOut')?.classList.remove('hidden');document.getElementById('denied')?.classList.remove('hidden');},gate);
@@ -144,14 +144,6 @@ for(const [file,gate] of pages)test(`Forest staff ${file}: role layout, compact 
   await expect(page.locator('.hm-role-sidebar')).toHaveCount(0);
   if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){const {writeFile}=await import('node:fs/promises');await writeFile(`${process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR}/navigation-${file.replace('.html','')}.json`,JSON.stringify(navigationRows,null,2)+'\n');}
   assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);
-});
-
-test('school administration switches to master presentation without inheriting school navigation',async t=>{
-  const {page,errors}=await pageFixture(t,'school-admin.html',{gate:'masterPanel',master:true});
-  assert.equal(await page.locator('.hm-role-sidebar').getAttribute('data-workspace'),'Հարթակի ադմին');
-  for(const width of [1280,360])for(const scale of [100,200]){await page.setViewportSize({width,height:960});await page.evaluate(s=>document.documentElement.style.fontSize=s+'%',scale);assert.deepEqual((await checkNavigation(page)).errors,[],`school/master ${width}/${scale}`);}
-  await expect(page.locator('.hm-role-nav a[href="./admin.html#accountsSection"]')).toBeVisible();
-  assert.deepEqual(errors,[]);
 });
 
 test('real teacher Home → Classes → Review retains lazy requests, exact context and Forest controls',async t=>{

@@ -89,11 +89,11 @@ test("two-stage deletion keeps approval reversible and requires explicit executi
   const uiExecuteStart=adminUi.indexOf('async function executeDeletion('),uiExecuteEnd=adminUi.indexOf('\nasync function rejectDeletion(',uiExecuteStart);
   assert.ok(uiExecuteStart>=0&&uiExecuteEnd>uiExecuteStart);
   const executionUi=adminUi.slice(uiExecuteStart,uiExecuteEnd);
-  const promptGuard='if(prompt(uiText("admin.admin.executeDeletion.2",undefined,adminTextHy), "")!=="DELETE")return;';
+  const typedGuard='if(!typed||pendingDeletionIds.has(requestId))return;';
   assert.match(executionUi,/if\(!started\)\{/);
-  assert.ok(executionUi.includes(promptGuard));
-  assert.ok(executionUi.indexOf(promptGuard)<executionUi.indexOf('await invoke("manage-admin-account",{action:"execute_deletion"'));
-  assert.equal(uiText('admin.admin.executeDeletion.2',undefined,adminTextHy),'Մուտքագրեք DELETE՝ վերջնական ջնջումը հաստատելու համար։');
+  assert.ok(executionUi.includes(typedGuard));
+  assert.ok(executionUi.indexOf(typedGuard)<executionUi.indexOf('await invoke("manage-admin-account",{action:"execute_deletion"'));
+  assert.equal(uiText('admin.platform.erase.email',undefined,adminTextHy),'Հաստատելու համար գրեք աշակերտի էլ. հասցեն');
 });
 
 test("role router separates admin, content admin and teacher consoles", async () => {

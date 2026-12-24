@@ -391,21 +391,31 @@ const invite = (kind, values, messageId, form) => schoolAction(async (signedIn) 
   message(kind === "teacher" ? "teachersMessage" : messageId, uiText("admin.school_admin.invite.5",undefined,adminTextHy));
 });
 
+// The menu script shows the section, sometimes later than this page asks for the focus. Keep trying
+// until the page has loaded and the field has the focus, unless the reader has moved to another one.
+function focusWhenShown(target, stillWanted) {
+  const until = performance.now() + 10000;
+  requestAnimationFrame(function attempt() {
+    const current = document.activeElement;
+    if (!stillWanted() || performance.now() > until || (current !== document.body && current !== target && current?.isConnected && current.checkVisibility())) return;
+    if (current !== target) target.focus();
+    if (document.activeElement !== target || document.readyState !== "complete") requestAnimationFrame(attempt);
+  });
+}
+
 function openInviteForm(open, focus = false) {
   const panel = $("teacherPanel"), button = $("inviteTeacherBtn"), wasOpen = !panel.hidden;
   panel.hidden = !open;
   button.setAttribute("aria-expanded", String(open));
   button.hidden = open;
   if (open) message("teachersMessage", "");
-  // The menu shows the section in the same moment, so wait until it can take the focus.
-  if (focus && open !== wasOpen) requestAnimationFrame(() => (open ? $("teacherEmail") : button).focus());
+  if (focus && open !== wasOpen) focusWhenShown(open ? $("teacherEmail") : button, () => panel.hidden !== open);
 }
 
 async function loadPendingInvites() {
   const version = ++inviteLoadVersion;
   const list = $("pendingInvites");
   const refreshButton = $("refreshInvitesBtn");
-  const master = !$("masterPanel").classList.contains("hidden");
   list.replaceChildren();
   $("pendingPanel").hidden = false;
   $("pendingHelp").hidden = true;
@@ -428,8 +438,7 @@ async function loadPendingInvites() {
 
   const failed = Boolean(error || !Array.isArray(data?.invitations));
   markLoad("invitations", "", failed);
-  // A school sees the button only when loading failed; the platform list keeps it.
-  refreshButton.hidden = !failed && !master;
+  refreshButton.hidden = !failed;
   if (failed) {
     renderOverview();
     message("pendingMessage", (rateLimitMessage(error) ?? (uiText("admin.school_admin.loadPendingInvites.2",undefined,adminTextHy))), true);
@@ -443,20 +452,19 @@ async function loadPendingInvites() {
 }
 
 function renderPendingInvites() {
-  const master = !$("masterPanel").classList.contains("hidden"), schoolId = $("overviewSchool").value;
-  const invitations = master ? dashboardState.invitations
-    : dashboardState.invitations.filter((invite) => !invite.school_id || invite.school_id === schoolId);
-  // An empty list needs no box of its own on the school's page.
-  $("pendingPanel").hidden = !invitations.length && !master;
+  const schoolId = $("overviewSchool").value;
+  const invitations = dashboardState.invitations.filter((invite) => !invite.school_id || invite.school_id === schoolId);
+  // An empty list needs no box of its own.
+  $("pendingPanel").hidden = !invitations.length;
   const expired = invitations.filter((invite) => invite.expired).length, waiting = invitations.length - expired;
   $("pendingCount").textContent = [waiting && uiText("admin.school_admin.countWaiting",{count:String(waiting)},adminTextHy),
     expired && uiText("admin.school_admin.countExpired",{count:String(expired)},adminTextHy)].filter(Boolean).map((part) => `· ${part}`).join(" ");
   $("pendingHelp").hidden = !invitations.some((invite) => !invite.expired);
-  message("pendingMessage", invitations.length ? "" : uiText("admin.school_admin.loadPendingInvites.3",undefined,adminTextHy));
-  $("pendingInvites").replaceChildren(...invitations.map((invite) => inviteRow(invite, master)));
+  message("pendingMessage", "");
+  $("pendingInvites").replaceChildren(...invitations.map(inviteRow));
 }
 
-function inviteRow(invite, master) {
+function inviteRow(invite) {
   const row = document.createElement("li");
   row.className = `invite-row${invite.expired ? " expired" : ""}`;
   row.dataset.testid = "school-invite-row";
@@ -465,8 +473,7 @@ function inviteRow(invite, master) {
   email.className = "invite-email";
   email.textContent = invite.recipient_email;
   const scope = document.createElement("span");
-  const role = invite.kind === "teacher" ? uiText("roles.teacher") : uiText("admin.school_admin.loadPendingInvites.4",undefined,adminTextHy);
-  scope.textContent = [master && role, master && invite.school_name, invite.subject_name,
+  scope.textContent = [invite.subject_name,
     invite.expired ? uiText("admin.school_admin.loadPendingInvites.6",undefined,adminTextHy)
       : uiText("admin.school_admin.loadPendingInvites.7",{value1:String(numericDate(invite.expires_at) ?? "—")},adminTextHy)]
     .filter(Boolean).join(" · ");
@@ -534,7 +541,7 @@ function inviteRow(invite, master) {
     await loadPendingInvites();
     if (!signedIn()) return;
     // The list disappears when it becomes empty, so the result is said above it.
-    message(master ? "pendingMessage" : "teachersMessage", uiText("admin.school_admin.loadPendingInvites.15",undefined,adminTextHy));
+    message("teachersMessage", uiText("admin.school_admin.loadPendingInvites.15",undefined,adminTextHy));
   }));
   actions.append(button);
   row.append(main, actions);
@@ -897,13 +904,6 @@ $("yearForm").addEventListener("submit", (event) => schoolAction(async (signedIn
 $("refreshTeachersBtn").addEventListener("click", loadTeacherRoster);
 $("refreshYearsBtn").addEventListener("click", loadYears);
 $("refreshInvitesBtn").addEventListener("click", loadPendingInvites);
-$("schoolForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  await invite("school_admin", {
-    schoolName: $("schoolName").value.trim(),
-    email: $("schoolAdminEmail").value.trim(),
-  }, "schoolMessage", event.currentTarget);
-});
 $("teacherForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   await invite("teacher", {
@@ -942,14 +942,9 @@ if (profile?.account_status !== "active" || !["admin", "school_admin"].includes(
 
   if (profile.role === "admin") {
     const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (assurance?.currentLevel !== "aal2") {
-      location.replace("./admin-security.html");
-    } else {
-      $("masterPanel").classList.remove("hidden");
-      // The platform administrator has the invitation list without the school's pages.
-      $("masterPanel").after($("pendingPanel"));
-      void loadPendingInvites();
-    }
+    // The platform's own pages hold the schools and their invitations; old links to this page still arrive there.
+    location.replace(assurance?.currentLevel !== "aal2" ? "./admin-security.html"
+      : location.hash === "#pendingPanel" ? "./admin.html#invitesPanel" : "./admin.html#schoolsSection");
   }
 
   if (profile.role === "school_admin") {

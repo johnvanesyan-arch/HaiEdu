@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "a385fee13a97f55e261f5cf4bb59a77fa4ac39cb51070a96cf345d65eb7a599a",
+  "sourceSha256": "f434db09d5b390f52f455a94b54ea5362852beb3bddb22e779e7a436c4c23a0b",
   "focusSha256": "6a2fa8c09f24c34e8b7ac55e83199f331ebfb9903e89947c6d70d1c080566806",
   "cases": [
     {
@@ -275,116 +275,6 @@
     },
     {
       "options": {
-        "page": "platformSchools",
-        "authorized": true,
-        "terminal": null
-      },
-      "snapshot": {
-        "workspace": "Հարթակի ադմին",
-        "links": [
-          {
-            "text": "Գլխավոր",
-            "href": "./admin.html",
-            "current": null
-          },
-          {
-            "text": "Դպրոցի հրավեր",
-            "href": "./school-admin.html",
-            "current": "page"
-          },
-          {
-            "text": "Դպրոցների կառավարում",
-            "href": "./admin.html#schoolsSection",
-            "current": null
-          },
-          {
-            "text": "Հաշիվներ և դերեր",
-            "href": "./admin.html#accountsSection",
-            "current": null
-          },
-          {
-            "text": "Արխիվ",
-            "href": "./admin.html#archiveSection",
-            "current": null
-          },
-          {
-            "text": "Ջնջման հարցումներ",
-            "href": "./admin.html#deletionsSection",
-            "current": null
-          },
-          {
-            "text": "Աուդիտ",
-            "href": "./admin.html#auditSection",
-            "current": null
-          },
-          {
-            "text": "Ծրագրի փոփոխություններ",
-            "href": "./curriculum-transition.html",
-            "current": null
-          },
-          {
-            "text": "Անվտանգություն",
-            "href": "./admin-security.html",
-            "current": null
-          }
-        ],
-        "brand": {
-          "text": "",
-          "aria": "Հարթակի ադմին՝ գլխավոր էջ",
-          "html": null
-        },
-        "caption": {
-          "text": "Աշխատասեղան",
-          "aria": null,
-          "html": null
-        },
-        "chip": {
-          "text": "Հարթակի ադմին",
-          "aria": null,
-          "html": null
-        },
-        "breadcrumb": null,
-        "loading": null
-      }
-    },
-    {
-      "options": {
-        "page": "platformSchools",
-        "authorized": false,
-        "terminal": null
-      },
-      "snapshot": {
-        "workspace": "loading",
-        "links": [],
-        "brand": null,
-        "caption": null,
-        "chip": null,
-        "breadcrumb": null,
-        "loading": {
-          "text": "",
-          "aria": null,
-          "html": "\n    <span class=\"sr-only\">Տվյալները բեռնվում են</span>\n    <div class=\"hm-loading-card hm-loading-card-wide\"><span></span><span></span><span></span></div>\n    <div class=\"hm-loading-grid\"><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div><div class=\"hm-loading-card\"></div></div>"
-        }
-      }
-    },
-    {
-      "options": {
-        "page": "platformSchools",
-        "authorized": false,
-        "terminal": "signedOut"
-      },
-      "snapshot": {
-        "workspace": null,
-        "links": [],
-        "brand": null,
-        "caption": null,
-        "chip": null,
-        "breadcrumb": null,
-        "loading": null
-      }
-    },
-    {
-      "options": {
         "page": "platform",
         "authorized": true,
         "terminal": null
@@ -398,43 +288,18 @@
             "current": "page"
           },
           {
-            "text": "Դպրոցի հրավեր",
-            "href": "./school-admin.html",
-            "current": null
-          },
-          {
-            "text": "Դպրոցների կառավարում",
+            "text": "Դպրոցներ",
             "href": "#schoolsSection",
             "current": null
           },
           {
-            "text": "Հաշիվներ և դերեր",
+            "text": "Հաշիվներ",
             "href": "#accountsSection",
             "current": null
           },
           {
-            "text": "Արխիվ",
-            "href": "#archiveSection",
-            "current": null
-          },
-          {
-            "text": "Ջնջման հարցումներ",
-            "href": "#deletionsSection",
-            "current": null
-          },
-          {
-            "text": "Աուդիտ",
+            "text": "Պատմություն",
             "href": "#auditSection",
-            "current": null
-          },
-          {
-            "text": "Ծրագրի փոփոխություններ",
-            "href": "./curriculum-transition.html",
-            "current": null
-          },
-          {
-            "text": "Անվտանգություն",
-            "href": "./admin-security.html",
             "current": null
           }
         ],
@@ -508,44 +373,19 @@
             "current": null
           },
           {
-            "text": "Դպրոցի հրավեր",
-            "href": "./school-admin.html",
-            "current": null
-          },
-          {
-            "text": "Դպրոցների կառավարում",
+            "text": "Դպրոցներ",
             "href": "./admin.html#schoolsSection",
             "current": null
           },
           {
-            "text": "Հաշիվներ և դերեր",
+            "text": "Հաշիվներ",
             "href": "./admin.html#accountsSection",
             "current": null
           },
           {
-            "text": "Արխիվ",
-            "href": "./admin.html#archiveSection",
-            "current": null
-          },
-          {
-            "text": "Ջնջման հարցումներ",
-            "href": "./admin.html#deletionsSection",
-            "current": null
-          },
-          {
-            "text": "Աուդիտ",
+            "text": "Պատմություն",
             "href": "./admin.html#auditSection",
             "current": null
-          },
-          {
-            "text": "Ծրագրի փոփոխություններ",
-            "href": "./curriculum-transition.html",
-            "current": null
-          },
-          {
-            "text": "Անվտանգություն",
-            "href": "./admin-security.html",
-            "current": "page"
           }
         ],
         "brand": {
@@ -1740,79 +1580,6 @@
         },
         "chip": {
           "text": "Դպրոցի ադմին",
-          "aria": null,
-          "html": null
-        },
-        "breadcrumb": null,
-        "loading": null
-      }
-    },
-    {
-      "options": {
-        "page": "school",
-        "master": true
-      },
-      "snapshot": {
-        "workspace": "Հարթակի ադմին",
-        "links": [
-          {
-            "text": "Գլխավոր",
-            "href": "./admin.html",
-            "current": null
-          },
-          {
-            "text": "Դպրոցի հրավեր",
-            "href": "./school-admin.html",
-            "current": "page"
-          },
-          {
-            "text": "Դպրոցների կառավարում",
-            "href": "./admin.html#schoolsSection",
-            "current": null
-          },
-          {
-            "text": "Հաշիվներ և դերեր",
-            "href": "./admin.html#accountsSection",
-            "current": null
-          },
-          {
-            "text": "Արխիվ",
-            "href": "./admin.html#archiveSection",
-            "current": null
-          },
-          {
-            "text": "Ջնջման հարցումներ",
-            "href": "./admin.html#deletionsSection",
-            "current": null
-          },
-          {
-            "text": "Աուդիտ",
-            "href": "./admin.html#auditSection",
-            "current": null
-          },
-          {
-            "text": "Ծրագրի փոփոխություններ",
-            "href": "./curriculum-transition.html",
-            "current": null
-          },
-          {
-            "text": "Անվտանգություն",
-            "href": "./admin-security.html",
-            "current": null
-          }
-        ],
-        "brand": {
-          "text": "",
-          "aria": "Հարթակի ադմին՝ գլխավոր էջ",
-          "html": null
-        },
-        "caption": {
-          "text": "Աշխատասեղան",
-          "aria": null,
-          "html": null
-        },
-        "chip": {
-          "text": "Հարթակի ադմին",
           "aria": null,
           "html": null
         },

@@ -18,18 +18,13 @@ test("master admin home is an operational overview with separate school and arch
   assert.doesNotMatch(code, /delete_archived_staff/);
 });
 
-test("school hierarchy keeps admins and teachers as sibling branches", async () => {
+test("a school lists its admins and its teachers separately, with lazy class rosters", async () => {
   const code = await read("web/admin.js");
   const start=code.indexOf('function renderSchoolDetail('),end=code.indexOf('\nfunction renderTeacherClasses(',start);
   assert.ok(start>=0&&end>start);
-  const branches=[...code.slice(start,end).matchAll(/<section class="school-branch">([\s\S]*?)<\/section>/g)].map(match=>match[1]);
-  assert.equal(branches.length,2);
-  assert.ok(branches[0].includes('<h4>${esc(uiText("admin.admin.cards.2",undefined,adminTextHy))}</h4>'));
-  assert.ok(branches[1].includes('<h4>${esc(uiText("admin.admin.renderSchoolDetail.11",undefined,adminTextHy))}</h4>'));
-  assert.ok(branches[0].includes('${esc(uiText("admin.admin.renderSchoolDetail.10",undefined,adminTextHy))}'));
-  assert.equal(uiText('admin.admin.cards.2',undefined,adminTextHy),'Դպրոցի ադմիններ');
-  assert.equal(uiText('admin.admin.renderSchoolDetail.11',undefined,adminTextHy),'Ուսուցիչներ և դասարաններ');
-  assert.equal(uiText('admin.admin.renderSchoolDetail.10',undefined,adminTextHy),'Ուսուցիչները չեն պատկանում որևէ մեկ ադմինի հաշվին։');
+  const detail=code.slice(start,end);
+  for(const id of ['admin-school-admins','admin-school-teachers'])assert.ok(detail.includes(`data-testid="${id}"`),id);
+  assert.doesNotMatch(detail,/actionButtons/,'account decisions are made on the accounts page');
   assert.match(code, /data-load-roster/);
 });
 
@@ -68,8 +63,8 @@ test("school counts use enrollments instead of inventing student staff membershi
 
 test("MFA setup retains backup guidance and avoids mutable shared-session mutations", async () => {
   const html = await read("web/admin-security.html");
-  assert.match(html, /Ավելացնել պահուստային գործոն/);
-  assert.match(html, /Supabase Auth-ը վերականգնման կոդեր չի տրամադրում/);
+  assert.match(html, /Ավելացրեք պահուստային սարք/);
+  assert.match(html, /Եթե բոլոր սարքերը կորել են, դիմեք հարթակի տեխնիկական պատասխանատուին/);
   for (const page of ['admin-security.js','content-guides.js','content-misconceptions.js','content-material-mfa.mjs']) {
     assert.doesNotMatch(await read('web/'+page), /\b(?:supabase|client)\.auth\.mfa\.(?:enroll|challengeAndVerify|challenge|verify|unenroll)\s*\(/,page);
   }
@@ -110,15 +105,13 @@ test("a school cannot lose its last active administrator", async () => {
   assert.match(endpoint, /service_school_admin_suspension_blockers_14c/);
 });
 
-test("platform navigation separates school invitation, management and archive", async () => {
+test("platform navigation has four destinations, the same on both pages", async () => {
   const layout = await read("web/role-layout.js");
   const {uiText}=await import('../web/interface-locale.mjs');
-  for(const [key,text]of Object.entries({'nav.schoolInvite':'Դպրոցի հրավեր','nav.schools':'Դպրոցների կառավարում','nav.archive':'Արխիվ','nav.security':'Անվտանգություն'})) {
-    assert.ok(layout.includes(`uiText('${key}')`));assert.equal(uiText(key),text);
+  for(const [key,text,section]of [['nav.schools','Դպրոցներ','schoolsSection'],['nav.accountsRoles','Հաշիվներ','accountsSection'],['nav.audit','Պատմություն','auditSection']]) {
+    assert.equal(uiText(key),text);
+    assert.ok(layout.includes(`uiText('${key}'), "#${section}"`));assert.ok(layout.includes(`uiText('${key}'), "./admin.html#${section}"`));
   }
-  assert.match(layout,/uiText\('nav\.schoolInvite'\), "\.\/school-admin\.html"/);
-  assert.match(layout,/uiText\('nav\.schools'\), "#schoolsSection"/);
-  assert.match(layout,/uiText\('nav\.archive'\), "#archiveSection"/);
 });
 
 test("role surfaces share one browser auth client", async () => {

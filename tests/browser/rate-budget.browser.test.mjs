@@ -64,7 +64,7 @@ for(const width of [390,1280])test(`school invitation retains its email after re
 });
 
 test('master admin search refusal shows the wait without an unhandled promise or clearing the query',async t=>{
-  const {page,errors}=await staffFixture(browser,t,'admin');await page.locator('[data-open-school]').first().waitFor();await refuse(page,'get-admin-dashboard');
-  await page.locator('#schoolSearch').fill('Իմ դպրոցը');await page.locator('#schoolSearchForm button[type=submit]').click();await expect(page.locator('#consoleMessage')).toHaveText(expected);
+  const {page,errors}=await staffFixture(browser,t,'admin');await page.getByTestId('admin-school-row').first().waitFor();await refuse(page,'get-admin-dashboard');
+  await page.locator('#schoolSearch').fill('Իմ դպրոցը');await page.locator('#schoolSearch').press('Enter');await expect(page.locator('#viewProblemText')).toHaveText(expected);
   await expect(page.locator('#schoolSearch')).toHaveValue('Իմ դպրոցը');assert.equal(await page.evaluate(()=>window.__rateCalls.length),1);assert.deepEqual(errors,[]);
 });

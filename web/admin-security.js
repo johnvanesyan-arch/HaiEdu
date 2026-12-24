@@ -32,34 +32,53 @@ function invalidateSecurity(){
   $('factorList').replaceChildren();$('challengeFactor').replaceChildren();
   for(const id of ['challengeCode','enrollCode'])$(id).value='';
   $('enrollmentQr').removeAttribute('src');$('enrollmentSecret').textContent='';$('startEnrollBtn').classList.remove('hidden');$('enrollTitle').textContent=originalEnrollTitle;
-  for(const id of ['securityState','securitySummary','aalBadge','authMessage'])$(id).textContent='';
-  $('aalBadge').classList.remove('ready');setMessage('');updateControls();
+  for(const id of ['securityState','securitySummary','factorCount','authMessage'])$(id).textContent='';
+  delete $('securityConsole').dataset.assurance;setMessage('');updateControls();
 }
 async function openScope(snapshot,ctx){
   const scope=await createAccountMfaScope(supabase,snapshot,{isCurrent:()=>current(ctx)});
   if(!current(ctx)){disposeScope(scope);return null;}
   ownedScopes.add(scope);return scope;
 }
-function factorName(factor,index){return factor.friendly_name||uiText("admin.admin_security.factorName",{value1:String(index+1)},adminTextHy);}
+// The two names this page gives when a device is linked; a name someone chose is shown as it is.
+function factorName(factor,index){
+  const name=factor.friendly_name,backup=/^HaiEdu backup(?: (\d+))?$/.exec(name??'');
+  if(name==='HaiEdu master admin')return uiText("admin.admin_security.primary",undefined,adminTextHy);
+  if(backup)return backup[1]?uiText("admin.admin_security.backupNumber",{number:String(backup[1])},adminTextHy):uiText("admin.admin_security.backup",undefined,adminTextHy);
+  return name||uiText("admin.admin_security.factorName",{value1:String(index+1)},adminTextHy);
+}
+// Two devices cannot share a name, so the next backup takes the first free one.
+function nextFactorName(){
+  if(!factors.length)return 'HaiEdu master admin';
+  const used=new Set(factors.map(factor=>factor.friendly_name));let name='HaiEdu backup';
+  for(let number=2;used.has(name);number++)name=`HaiEdu backup ${number}`;
+  return name;
+}
 async function loadSecurityState(scope,ctx){
-  if(!current(ctx))return;setMessage(uiText("admin.admin_security.loadSecurityState",undefined,adminTextHy));
+  if(!current(ctx))return;setMessage(uiText("admin.admin_security.checking",undefined,adminTextHy));
   const {aal,factors:list}=await scope.state();if(!current(ctx))return;
   if(!['aal1','aal2'].includes(aal?.currentLevel)||!Array.isArray(list?.totp)||!Array.isArray(list?.phone))throw new Error('mfa_state_unavailable');
   factors=[...list.totp,...list.phone].filter(factor=>factor.status==='verified');
   const ready=aal.currentLevel==='aal2';
-  $('aalBadge').textContent=ready?uiText("admin.admin_security.loadSecurityState.2",undefined,adminTextHy):uiText("admin.admin_security.loadSecurityState.3",undefined,adminTextHy);$('aalBadge').classList.toggle('ready',ready);
-  $('securityState').textContent=ready?uiText("admin.admin_security.loadSecurityState.4",undefined,adminTextHy):factors.length?uiText("admin.admin_security.loadSecurityState.5",undefined,adminTextHy):uiText("admin.admin_security.loadSecurityState.6",undefined,adminTextHy);
-  $('securitySummary').textContent=factors.length>=2?uiText("admin.admin_security.loadSecurityState.7",{value1:String(factors.length)},adminTextHy):factors.length===1?uiText("admin.admin_security.loadSecurityState.8",undefined,adminTextHy):uiText("admin.admin_security.loadSecurityState.9",undefined,adminTextHy);
+  $('securityState').textContent=ready?uiText("admin.admin_security.ready",undefined,adminTextHy):factors.length?uiText("admin.admin_security.challenge",undefined,adminTextHy):uiText("admin.admin_security.setup",undefined,adminTextHy);
+  $('securitySummary').textContent=ready?uiText("admin.admin_security.readyText",undefined,adminTextHy):factors.length?uiText("admin.admin_security.challengeText",undefined,adminTextHy):uiText("admin.admin_security.setupText",undefined,adminTextHy);
+  $('securityConsole').dataset.assurance=ready?'verified':factors.length?'code':'setup';
+  // With one device a card asks for a second; after that the button waits under the list.
+  const backupMissing=ready&&factors.length<2;
+  $('backupPanel').classList.toggle('hidden',!backupMissing);$(backupMissing?'backupPanel':'factorPanel').append($('addBackupBtn'));
+  $('factorCount').textContent=`· ${factors.length}`;
   $('challengePanel').classList.toggle('hidden',ready||!factors.length);$('enrollPanel').classList.toggle('hidden',Boolean(factors.length));$('factorPanel').classList.toggle('hidden',!ready);
   $('challengeFactor').replaceChildren(...(!ready?factors:[]).map((factor,index)=>{const option=document.createElement('option');option.value=factor.id;option.textContent=factorName(factor,index);return option;}));
   renderFactors();setMessage('');updateControls();
 }
 function renderFactors(){
   $('factorList').replaceChildren(...factors.map((factor,index)=>{
-    const row=document.createElement('article');row.className='factor-row';const details=document.createElement('div'),name=document.createElement('strong');name.textContent=factorName(factor,index);
-    const description=document.createElement('p');description.className='subtle small';description.textContent=uiText("admin.admin_security.renderFactors.3",{value1:String(factor.factor_type==='totp'?uiText("admin.admin_security.renderFactors.2",undefined,adminTextHy):uiText("admin.admin_security.renderFactors",undefined,adminTextHy))},adminTextHy);details.append(name,description);row.append(details);
-    if(factors.length>1){const button=document.createElement('button');button.type='button';button.className='ghost';button.dataset.removeFactor=factor.id;button.textContent=uiText("admin.admin_security.renderFactors.4",undefined,adminTextHy);button.addEventListener('click',()=>removeFactor(button.dataset.removeFactor));row.append(button);}
-    else{const note=document.createElement('span');note.className='protected-note';note.textContent=uiText("admin.admin_security.renderFactors.5",undefined,adminTextHy);row.append(note);}return row;
+    const row=document.createElement('li'),details=document.createElement('div'),name=document.createElement('strong'),description=document.createElement('span');
+    name.textContent=factorName(factor,index);
+    description.textContent=[factor.factor_type==='totp'?uiText("admin.admin_security.app",undefined,adminTextHy):uiText("admin.admin_security.phone",undefined,adminTextHy),factors.length>1?'':uiText("admin.admin_security.only",undefined,adminTextHy)].filter(Boolean).join(' · ');
+    details.append(name,description);row.append(details);
+    if(factors.length>1){const button=document.createElement('button');button.type='button';button.className='ghost';button.dataset.removeFactor=factor.id;button.textContent=uiText("admin.admin_security.remove",undefined,adminTextHy);button.addEventListener('click',()=>removeFactor(button.dataset.removeFactor));row.append(button);}
+    return row;
   }));updateControls();
 }
 async function runMfaAction(kind,action){
@@ -76,25 +95,25 @@ async function reloadSecurityState(ctx){
   finally{disposeScope(scope);}
 }
 async function beginEnrollment(){return runMfaAction('mfa',async(scope,ctx)=>{
-  setMessage(uiText("admin.admin_security.beginEnrollment",undefined,adminTextHy));const data=await scope.enroll({factorType:'totp',friendlyName:factors.length?'HaiEdu backup':'HaiEdu master admin'});if(!current(ctx))return;
-  pendingFactorId=data.id;$('enrollmentQr').src=data.totp.qr_code;$('enrollmentSecret').textContent=data.totp.secret;$('enrollmentDetails').classList.remove('hidden');$('startEnrollBtn').classList.add('hidden');setMessage(uiText("admin.admin_security.beginEnrollment.2",undefined,adminTextHy));
+  setMessage(uiText("admin.admin_security.creating",undefined,adminTextHy));const data=await scope.enroll({factorType:'totp',friendlyName:nextFactorName()});if(!current(ctx))return;
+  pendingFactorId=data.id;$('enrollmentQr').src=data.totp.qr_code;$('enrollmentSecret').textContent=data.totp.secret;$('enrollmentDetails').classList.remove('hidden');$('startEnrollBtn').classList.add('hidden');setMessage(uiText("admin.admin_security.scan",undefined,adminTextHy));
 });}
 async function verifyFactor(event){event.preventDefault();if(!pendingFactorId)return;const factorId=pendingFactorId,code=$('enrollCode').value.trim();return runMfaAction('mfa_verify',async(scope,ctx)=>{
   await scope.verify({factorId,code});if(!current(ctx))return;pendingFactorId=null;$('enrollmentDetails').classList.add('hidden');$('startEnrollBtn').classList.remove('hidden');$('enrollmentQr').removeAttribute('src');$('enrollmentSecret').textContent='';$('enrollCode').value='';
-  await reloadSecurityState(ctx);if(current(ctx))setMessage(uiText("admin.admin_security.verifyFactor",undefined,adminTextHy));
+  await reloadSecurityState(ctx);if(current(ctx))setMessage(uiText("admin.admin_security.linked",undefined,adminTextHy));
 });}
 async function verifyChallenge(event){event.preventDefault();const factorId=$('challengeFactor').value,code=$('challengeCode').value.trim();if(!factors.some(factor=>factor.id===factorId))return;return runMfaAction('mfa_verify',async(scope,ctx)=>{
   await scope.verify({factorId,code});if(current(ctx))window.location.assign('./admin.html');
 });}
 async function removeFactor(factorId){
-  if(!entryReady||pendingAction||factors.length<=1||!factors.some(factor=>factor.id===factorId)||!confirm(uiText("admin.admin_security.removeFactor",undefined,adminTextHy)))return;
-  return runMfaAction('mfa',async(scope,ctx)=>{await scope.remove(factorId);if(!current(ctx))return;await reloadSecurityState(ctx);if(current(ctx))setMessage(uiText("admin.admin_security.removeFactor.2",undefined,adminTextHy));});
+  if(!entryReady||pendingAction||factors.length<=1||!factors.some(factor=>factor.id===factorId)||!confirm(uiText("admin.admin_security.removeConfirm",undefined,adminTextHy)))return;
+  return runMfaAction('mfa',async(scope,ctx)=>{await scope.remove(factorId);if(!current(ctx))return;await reloadSecurityState(ctx);if(current(ctx))setMessage(uiText("admin.admin_security.removed",undefined,adminTextHy));});
 }
 async function enter(snapshot,ctx){
   let scope;
   try{
     scope=await openScope(snapshot,ctx);if(!scope||!current(ctx))return;const profile=await scope.profile();if(!current(ctx))return;
-    if(profile?.role!=='admin'||profile.account_status!=='active'){$('authPanel').classList.remove('hidden');$('authMessage').textContent=uiText("admin.admin.enterConsole",undefined,adminTextHy);return;}
+    if(profile?.role!=='admin'||profile.account_status!=='active'){$('authPanel').classList.remove('hidden');$('authMessage').textContent=uiText("admin.platform.error.notAdmin",undefined,adminTextHy);return;}
     await loadSecurityState(scope,ctx);if(!current(ctx))return;entryReady=true;$('authPanel').classList.add('hidden');$('securityConsole').classList.remove('hidden');updateControls();
   }catch(error){if(current(ctx)){if(changed(error))invalidateSecurity();else{$('authPanel').classList.remove('hidden');$('authMessage').textContent=rateLimitMessage(error)??authErrorMessage(error,'mfa');}}}
   finally{disposeScope(scope);}
@@ -112,7 +131,7 @@ function bootstrapSecurity(session){
 $("challengeForm").addEventListener('submit',verifyChallenge);
 $('startEnrollBtn').addEventListener('click',beginEnrollment);
 $('enrollVerifyForm').addEventListener('submit',verifyFactor);
-$('addBackupBtn').addEventListener('click',()=>{if(!entryReady||pendingAction)return;$('enrollPanel').classList.remove('hidden');$('enrollTitle').textContent=uiText("admin.admin_security.page",undefined,adminTextHy);$('enrollPanel').scrollIntoView({behavior:'smooth'});});
+$('addBackupBtn').addEventListener('click',()=>{if(!entryReady||pendingAction)return;$('enrollPanel').classList.remove('hidden');$('enrollTitle').textContent=uiText("admin.admin_security.addTitle",undefined,adminTextHy);$('enrollPanel').scrollIntoView({behavior:'smooth'});$('startEnrollBtn').focus({preventScroll:true});});
 $('signOutBtn').addEventListener('click',()=>{
   if(!live||logoutTicket||!latestSession)return;
   const key=ownerKey,expectedSession={...latestSession,user:{...latestSession.user}};

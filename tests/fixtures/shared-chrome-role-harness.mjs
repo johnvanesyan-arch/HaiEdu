@@ -16,7 +16,7 @@ const declaration=tree.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.t
 if(!declaration)throw Error('role_fixture_missing');
 const create=new Function('assert','vm','source','rateFeedbackBindings','uiText','esc',constants+'\n'+declaration.getText(tree)+'\nreturn fixture;');
 const focus=readFileSync(new URL('../../web/navigation-focus.mjs',import.meta.url),'utf8').replace(/^export /gm,'');
-export const rolePages=['teacher','school','schoolTeacher','platformSchools','platform','platformSecurity','content','contentReview','contentBank','contentItem','contentCurriculum','contentEvidence','contentGuides','contentMaterials','curriculumTransition'];
+export const rolePages=['teacher','school','schoolTeacher','platform','platformSecurity','content','contentReview','contentBank','contentItem','contentCurriculum','contentEvidence','contentGuides','contentMaterials','curriculumTransition'];
 export function roleFixture(moduleSource,options){
  const script=focus+'\n'+moduleSource.replace(/^import .*;\n/gm,'');
  const fixture=create(assert,vm,script,rateFeedbackBindings,uiText,esc)(options);const signOut=fixture.document.getElementById('signOutBtn');if(signOut&&!signOut.click)signOut.click=()=>signOut.dispatchEvent({type:'click'});fixture.start();fixture.flush();return fixture;

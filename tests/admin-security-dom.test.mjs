@@ -125,7 +125,7 @@ test('challenge options preserve hostile text and exact IDs without parsing HTML
   assert.equal(options[0].value, hostileId);
   assert.equal(options[0].textContent, hostileName);
   assert.equal(options[0].children.length, 0);
-  assert.equal(options[1].textContent, 'Authenticator 2');
+  assert.equal(options[1].textContent, 'Սարք 2');
   h.get('challengeFactor').value = hostileId;
   h.get('challengeCode').value = ' 123456 ';
   await h.api.verifyChallenge({ preventDefault() {} });
@@ -142,10 +142,9 @@ test('factor rows use text and dataset, retain labels and remove the exact selec
   await h.api.bootstrapSecurity(h.session);
   const rows = h.get('factorList').children;
   assert.equal(rows.length, 2);
-  assert.equal(rows[0].className, 'factor-row');
   assert.equal(rows[0].children[0].children[0].textContent, hostileName);
   assert.equal(rows[0].children[0].children[0].children.length, 0);
-  assert.match(rows[0].children[0].children[1].textContent, /Authenticator հավելված/);
+  assert.match(rows[0].children[0].children[1].textContent, /Կոդերի հավելված/);
   assert.match(rows[1].children[0].children[1].textContent, /Հեռախոս/);
   const button = rows[1].children[1];
   assert.equal(button.type, 'button');
@@ -159,7 +158,8 @@ test('factor rows use text and dataset, retain labels and remove the exact selec
 test('sole factor remains protected and cancelled removal makes no request', async () => {
   const h = harness({ level: 'aal2', factors: [factor('only', '')] });
   await h.api.bootstrapSecurity(h.session);
-  assert.equal(h.get('factorList').children[0].children[1].className, 'protected-note');
+  assert.equal(h.get('factorList').children[0].children.length, 1, 'no remove button');
+  assert.match(h.get('factorList').children[0].children[0].children[1].textContent, /հեռացնել հնարավոր չէ/);
   await h.api.removeFactor('only');
   assert.equal(h.calls.confirms, 0);
   assert.deepEqual(h.calls.removed, []);

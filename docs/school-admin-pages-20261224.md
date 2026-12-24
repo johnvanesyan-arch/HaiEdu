@@ -1,6 +1,6 @@
 # School admin pages: one job per page — 24 December 2026
 
-Status: **built on the working branch, not released.** John approved items 1–7 of the [school admin audit](school-admin-audit-20261224.md) after seeing mock-ups. Item 8 (give a class to another teacher) and removing a subject from a teacher were not approved and are not built.
+Status: **released on 24 December 2026.** See [Release](#release). John approved items 1–7 of the [school admin audit](school-admin-audit-20261224.md) after seeing mock-ups. Item 8 (give a class to another teacher) and removing a subject from a teacher were not approved and are not built.
 
 ## What changed
 
@@ -75,6 +75,10 @@ Affected production QA:
 - `sprint-14d-analytics-qa`: opens Results and its folded filters. Script and triggers updated.
 
 The updated scripts have not been run against production. Other suites load the shared menu files but use nothing that changed on the school pages. Production QA not run (paused by owner).
+
+## Release
+
+With John's approval, [PR 602](https://github.com/johnvanesyan-arch/HaiEdu/pull/602) was merged at 17:18 UTC as `3ff92931`. [CI](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/51633008084) passed on that commit at 17:38 UTC, and `haiedu.am` and `www.haiedu.am` then moved to the deployment built from it. No signed-in check was made on the live site. Production QA not run (paused by owner); a targeted manual run of the two affected suites is recommended.
 
 ## Verification
 

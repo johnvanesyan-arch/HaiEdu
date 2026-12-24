@@ -34,40 +34,20 @@ const configs = {
       [uiText('nav.academicYear'), "./school-admin.html#yearPanel", "", "calendar"]
     ]
   },
-  platformSchools: {
-    gate: "masterPanel", label: "Հարթակի ադմին", displayLabel: uiText('roles.platformAdmin'), links: [
-      [uiText('nav.home'), "./admin.html"],
-      [uiText('nav.schoolInvite'), "./school-admin.html", "home"],
-      [uiText('nav.schools'), "./admin.html#schoolsSection"],
-      [uiText('nav.accountsRoles'), "./admin.html#accountsSection"],
-      [uiText('nav.archive'), "./admin.html#archiveSection"],
-      [uiText('nav.deletionRequests'), "./admin.html#deletionsSection"],
-      [uiText('nav.audit'), "./admin.html#auditSection"],
-      [uiText('nav.security'), "./admin-security.html"]
-    ]
-  },
   platform: {
-    gate: "console", label: "Հարթակի ադմին", displayLabel: uiText('roles.platformAdmin'), links: [
-      [uiText('nav.home'), "./admin.html", "home"],
-      [uiText('nav.schoolInvite'), "./school-admin.html"],
-      [uiText('nav.schools'), "#schoolsSection"],
-      [uiText('nav.accountsRoles'), "#accountsSection"],
-      [uiText('nav.archive'), "#archiveSection"],
-      [uiText('nav.deletionRequests'), "#deletionsSection"],
-      [uiText('nav.audit'), "#auditSection"],
-      [uiText('nav.security'), "./admin-security.html"]
+    gate: "console", label: "Հարթակի ադմին", displayLabel: uiText('roles.platformAdmin'), compact: true, links: [
+      [uiText('nav.home'), "./admin.html", "home", "home"],
+      [uiText('nav.schools'), "#schoolsSection", "", "school"],
+      [uiText('nav.accountsRoles'), "#accountsSection", "", "people"],
+      [uiText('nav.audit'), "#auditSection", "", "list"]
     ]
   },
   platformSecurity: {
-    gate: "securityConsole", label: "Հարթակի ադմին", displayLabel: uiText('roles.platformAdmin'), links: [
-      [uiText('nav.home'), "./admin.html"],
-      [uiText('nav.schoolInvite'), "./school-admin.html"],
-      [uiText('nav.schools'), "./admin.html#schoolsSection"],
-      [uiText('nav.accountsRoles'), "./admin.html#accountsSection"],
-      [uiText('nav.archive'), "./admin.html#archiveSection"],
-      [uiText('nav.deletionRequests'), "./admin.html#deletionsSection"],
-      [uiText('nav.audit'), "./admin.html#auditSection"],
-      [uiText('nav.security'), "./admin-security.html", "home"]
+    gate: "securityConsole", label: "Հարթակի ադմին", displayLabel: uiText('roles.platformAdmin'), compact: true, links: [
+      [uiText('nav.home'), "./admin.html", "", "home"],
+      [uiText('nav.schools'), "./admin.html#schoolsSection", "", "school"],
+      [uiText('nav.accountsRoles'), "./admin.html#accountsSection", "", "people"],
+      [uiText('nav.audit'), "./admin.html#auditSection", "", "list"]
     ]
   },
   content: {
@@ -191,7 +171,7 @@ const configs = {
 // This destination shares the existing content/admin authority boundary. The
 // page and API verify that authority; navigation never grants it.
 for (const [name, config] of Object.entries(configs)) {
-  if (name.startsWith('content') || ['platform', 'platformSchools', 'platformSecurity'].includes(name)) {
+  if (name.startsWith('content')) {
     const afterCurriculum = config.links.findIndex(link => link[1] === './content-curriculum.html');
     config.links.splice(afterCurriculum >= 0 ? afterCurriculum + 1 : config.links.length - 1, 0,
       [uiText('nav.curriculumChanges'), './curriculum-transition.html']);
@@ -211,6 +191,8 @@ const compactIcons = {
   home: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
   people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"/><path d="M16 5.500a3 3 0 0 1 0 5.500M18 14.500c2 .8 3.200 2.700 3.500 5.500"/>',
   chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  school: '<path d="M4 20V9l8-5 8 5v11M2 20h20M10 20v-5h4v5M9 11h.01M15 11h.01"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
   calendar: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
 };
 function fillCompactLink(link, label, icon) {
@@ -224,10 +206,6 @@ function fillCompactLink(link, label, icon) {
 }
 
 function currentConfig() {
-  if (page === "school") {
-    const master = document.getElementById("masterPanel");
-    if (master && !master.classList.contains("hidden")) return configs.platformSchools;
-  }
   return configs[page];
 }
 
@@ -522,24 +500,23 @@ function syncSchoolSections() {
   syncWorkspaceBreadcrumb();
 }
 
+const platformTitle = document.title;
 function syncPlatformSections() {
   if (page !== "platform") return;
   const sidebar = document.querySelector(".hm-role-sidebar");
   if (sidebar?.dataset.workspace !== configs.platform.label) return;
-  const views = ["overviewSection", "schoolsSection", "accountsSection", "archiveSection", "deletionsSection", "auditSection"];
+  // The page shows its own section; the menu marks the item that section belongs to.
   const requested = window.location.hash.slice(1);
-  const selected = views.includes(requested) ? requested : "overviewSection";
-  for (const id of views) {
-    const section = document.getElementById(id);
-    const shouldHide = selected !== id;
-    if (section && section.hidden !== shouldHide) section.hidden = shouldHide;
-  }
-  for (const link of sidebar.querySelectorAll(".hm-role-nav a")) {
-    const href = link.getAttribute("href");
-    const current = selected === "overviewSection" ? href === "./admin.html" : href === `#${selected}`;
-    if (current) link.setAttribute("aria-current", "page");
+  const selected = requested.startsWith("school=") || requested === "invitesPanel" ? "schoolsSection"
+    : ["archiveSection", "deletionsSection"].includes(requested) ? "accountsSection" : requested;
+  const links = [...sidebar.querySelectorAll(".hm-role-nav a")];
+  const current = links.find((link) => link.getAttribute("href") === `#${selected}`) || links[0];
+  for (const link of links) {
+    if (link === current) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
+  const title = current === links[0] ? platformTitle : `${current.textContent.trim()} — HaiEdu`;
+  if (document.title !== title) document.title = title;
   syncWorkspaceBreadcrumb();
 }
 
@@ -650,18 +627,13 @@ function syncRoleSidebar() {
   footer.append(pilot, account);
   const existingSignOut = document.getElementById("signOutBtn");
   if (existingSignOut) {
-    if (page === "platform") {
-      existingSignOut.classList.add("hm-sidebar-signout");
-      footer.append(existingSignOut);
-    } else {
-      const signOut = document.createElement("button");
-      signOut.type = "button";
-      signOut.className = "ghost hm-sidebar-signout";
-      signOut.textContent = uiText('control.signOut');
-      if (page === "teacher") signOut.dataset.testid = "teacher-nav-signout";
-      signOut.addEventListener("click", () => existingSignOut.click());
-      footer.append(signOut);
-    }
+    const signOut = document.createElement("button");
+    signOut.type = "button";
+    signOut.className = "ghost hm-sidebar-signout";
+    signOut.textContent = uiText('control.signOut');
+    if (page === "teacher") signOut.dataset.testid = "teacher-nav-signout";
+    signOut.addEventListener("click", () => existingSignOut.click());
+    footer.append(signOut);
   }
   if (page === "teacher") installTeacherNavigation(sidebar, brand, caption, nav, footer);
   else sidebar.append(brand, caption, nav, footer);
@@ -681,13 +653,20 @@ function syncRoleSidebar() {
 }
 
 const observedShellElements = [
-  "dashboardPanel", "masterPanel", "overviewPanel", "teacherPanel", "teacherDetailPanel",
+  "dashboardPanel", "overviewPanel", "teacherPanel", "teacherDetailPanel",
   "console", "guideConsole", "securityConsole", "authPanel", "denied", "signedOut", "mfaPanel",
 ].map(id => document.getElementById(id)).filter(Boolean);
 const observer = new MutationObserver(syncRoleSidebar);
 observedShellElements.forEach((element) => observer.observe(element, { attributes: true, attributeFilter: ["class", "hidden"] }));
 ensureWorkspaceLoading();
 syncRoleSidebar();
+// These pages choose their section by the address, so the skip link moves the focus without changing it.
+if (["school", "platform"].includes(page)) document.querySelector(".skip-link")?.addEventListener("click", (event) => {
+  const main = document.querySelector("main");
+  if (!main) return;
+  event.preventDefault();
+  main.focus();
+});
 window.addEventListener("haiedu:teacher-view", syncTeacherSections);
 window.addEventListener("popstate", syncTeacherSections);
 window.addEventListener("hashchange", () => {
