@@ -1,6 +1,6 @@
 # Student course page — 24 December 2026
 
-Status: **built and tested; not merged and not live.** John approved the six changes below, then a second round of four, after seeing mock-ups. Merge and release need his separate approval.
+Status: **live since 24 December 2026** ([release evidence](#release)). John approved the six changes below, then a second round of four, after seeing mock-ups, and then the merge and release.
 
 ## Problem
 
@@ -92,3 +92,13 @@ The last CI run on `main` (`ce9727bb`, documents only) failed one marking-page t
 ## Local journeys corrected
 
 GitHub then failed the "local assessment completion and private file journeys" step on this branch, because of this change: `scripts/local-staging-assessment-files.mjs` waited for a card on the Course tab, which now shows a list. `scripts/local-staging-mastery.mjs` had the same wait. Both now wait for the `unit-steps` test id, which, like the old cards, is absent while a session is active. All nine local staging journeys in CI passed afterwards against a real local database and services (277 checks, synthetic accounts); these journeys had not been run before the pull request was opened.
+
+## Release
+
+- [PR 596](https://github.com/johnvanesyan-arch/HaiEdu/pull/596) merged to `main` as `8cf6e9cb` at 08:41 UTC on 24 December 2026, after every CI check passed on `f90a3b17`.
+- [CI on the merged commit](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/51547771064) passed, including `Platform release checks`.
+- `haiedu.am` and `www.haiedu.am` both point to the deployment built from `8cf6e9cb`. All 1,479 files in `web-build/assets` were read back from the live site and match the merged source.
+- The home page and the signed-out course page load in a browser without errors or failed requests.
+- No signed-in live check was made. The new page has not been used with a real account.
+
+Production QA not run (paused by owner). Owner usability acceptance: not given.
