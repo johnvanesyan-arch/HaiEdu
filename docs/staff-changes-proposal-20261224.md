@@ -1,6 +1,6 @@
 # Staff changes: proposal
 
-Date: 24 December 2026. Status: **proposal.** John later approved building parts A and B; see [phase 1](staff-changes-phase-1-20261224.md). Part C needs his approval. Nothing is deployed. Facts below come from the repository and read-only lookups of the live database. Production was not changed.
+Date: 24 December 2026. Status: **proposal.** John later approved parts A and B, which are [live](staff-changes-phase-1-20261224.md#release). Part C needs his approval. Facts below come from the repository and read-only lookups of the live database. This proposal did not change production.
 
 It covers items 3 and 4 of the improvement list: replacing a school admin, inviting the same address again, giving a class to another teacher, and removing a subject.
 
