@@ -1,5 +1,7 @@
 # Future updates after the fresh database baseline
 
+**5 December 2026 — fifth local update qualified; not deployed.** The new service-only invoker view narrows admin guide-list reads to metadata and title. The owned PostgreSQL 17.6 rehearsal preserves 191 table inventories and 174 existing synthetic rows, admits the service Data API and denies browser roles, then checks repeat application as a no-op. The catalogue advances `26105f35…` to `b9939071…`; exact hashes are in `plan.json`. This adds no index or application-data write. Hosted SQL and the paired Edge release remain pending. [Scope and evidence](../../docs/admin-query-io-20261205.md).
+
 **1 December 2026 — fourth local update qualified; not deployed.** The Practice
 skill-selection update changes only the existing launcher definition, preserves
 all 152 prior application tables and keeps grants/RLS/schema unchanged. Its
@@ -15,9 +17,9 @@ Status: [PR488](https://github.com/johnvanesyan-arch/HaiEdu/pull/488) is merged 
 This is the BF-20 **local qualification bridge**. It defines a separate, versioned
 update list for databases created from the reviewed fresh baseline. It does not
 adopt or modify an existing local/hosted database and is not a production deployer.
-The committed list contains the BF-22 client-failure-report update, the
-owner-approved assignment-activity update, and the prospective exact-number
-capability update. The exact-number entry changes the item-type enum, function
+The committed list contains five locally qualified updates: BF-22 client-failure
+reports, assignment activity, exact-number capability, Practice skill selection,
+and the admin guide-list projection. The exact-number entry changes the item-type enum, function
 definitions and admission/history guards; it provisions no content, assessment
 policy, release binding or learner data. Its local qualification is separate from
 production application, which has not been authorized or performed. This list qualifies fresh local
