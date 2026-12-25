@@ -1,6 +1,6 @@
 # School years: next year, moving up and changing school
 
-Date: 25 December 2026. Status: **built and tested locally. Not installed, deployed, merged or released.**
+Date: 25 December 2026. Status: **live.** See [Release](#release).
 
 John's decisions after the [stage 2 review](stage-2-school-years-review-20261225.md): Sprint 18.5 stays unreleased and its handover and dispute page is dropped. These are built small on today's pages: preparing next year early, adding existing pupils without invitations, moving pupils up a grade, and moving pupils between schools. School-assisted account recovery is on hold. Results by year are decided in stage 3.
 
@@ -40,6 +40,25 @@ Rules kept by the database:
 - Release order: database package, functions, then pages. The current pages keep working with the new functions.
 
 Scope under the subject-neutral policy: shared core. Grades and programmes come from the published data; no subject, grade or language rule is fixed in the code.
+
+## Release
+
+[PR 614](https://github.com/johnvanesyan-arch/HaiEdu/pull/614) was merged from John's account as `e8df4fc9` on 25 December 2026, with exactly the files tested as `47a970ab`. John approved the database package, the four Edge Functions and the merge separately.
+
+- **Website.** Waiting for CI on the merged commit; the domains switch after it passes.
+- **Database.** `school-years-1/forward.sql` is installed (recorded as `20261225231752`). The recorded text equals the file (SHA-256 `0b053e5a…`). All 18 new functions match it. Only the server role can call the 11 service functions; browsers can call none, and no role used by the site can read the four new tables. The 467 earlier functions, their rights and all earlier triggers are unchanged. Counts of school years, memberships, class places and invitations are the same as before, and the new tables are empty.
+- **Edge Functions.** Each was compared with source before the deploy, then deployed and read back. Every file matches the merged repository, and the sign-in setting is unchanged. Each function starts and refuses a request without sign-in.
+
+| Function | Before | Now | Files read back |
+| --- | --- | --- | --- |
+| `manage-school-academic-year` | 8 | 9 | 5 of 5 |
+| `manage-institutional-teacher-class` | 8 | 9 | 5 of 5 |
+| `get-student-classes` | 23 | 24 | 9 of 9 |
+| `get-school-performance-analytics` | 11 | 12 | 5 of 5 |
+
+Not checked: any page with a signed-in admin, teacher or student, and any changing action on the live site. No independent review took place: the automatic one had reached its usage limit.
+
+To undo: return the pages and the four functions to their previous versions first, then run `restore.sql`. It refuses once a school has used the new parts.
 
 ## Verification
 
