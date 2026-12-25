@@ -33,6 +33,8 @@ A Review counts a question as covered once it is handed out, even if the student
 - `admin_guide_list_io` installed (recorded as `20261225114648`). Read back: 1,304 rows, identical to the previous list; only the server role can read it.
 - `manage-remediation-guides` deployed as version 18, sign-in check on. Read back: all four files match the repository. It starts, and refuses a request without sign-in. The 500-row pages cover all 1,304 guides once each.
 
+CI passed on the merged commit, and `haiedu.am` and `www.haiedu.am` serve `807483fe`.
+
 Not checked: the content guides page with a signed-in content admin.
 
 ## Production QA

@@ -34,6 +34,12 @@ function blockStudentRoute() {
   if (panel) panel.classList.remove("hidden");
 }
 
+// A caller whose own check is out of date follows the newest one. Telling it
+// "blocked" would leave a correctly signed-in page closed.
+function newestRoute() {
+  return routePromise ?? lastRouteResult ?? { redirected: false, blocked: true, role: null };
+}
+
 export async function routeSession(session) {
   if (routed) return { redirected: true, role: null };
   const key = session?.user?.id ?? "signed-out";
@@ -41,6 +47,7 @@ export async function routeSession(session) {
   if (!routePromise && lastRouteKey === key && lastRouteResult && Date.now() - lastRouteAt < 1500) return lastRouteResult;
 
   const generation = ++routeGeneration;
+  lastRouteResult = null;
   routePromiseKey = key;
   if (window.HaiEduStudentProfile && window.HaiEduStudentProfile.accountId !== key) publishStudentProfile(null);
   routePromise = (async () => {
@@ -61,7 +68,7 @@ export async function routeSession(session) {
     .maybeSingle();
 
   // A late profile belongs to the earlier session, even after switching back.
-  if (generation !== routeGeneration) return { redirected: false, blocked: true, role: null };
+  if (generation !== routeGeneration) return newestRoute();
   if (error || !data || !roleDestination(data.role)) {
     blockStudentRoute();
     return { redirected: false, blocked: true, role: null };
@@ -115,7 +122,7 @@ supabase.auth.onAuthStateChange((event, session) => {
 export const roleRoutingReady = (async () => {
   const generation = routeGeneration;
   const { data } = await supabase.auth.getSession();
-  // A newer auth event already owns the page, including a sign-out during boot.
-  if (generation !== routeGeneration) return { redirected: false, blocked: true, role: null };
+  // A newer auth event already owns the page: a sign-in or a sign-out during boot.
+  if (generation !== routeGeneration) return newestRoute();
   return routeSession(data.session);
 })();

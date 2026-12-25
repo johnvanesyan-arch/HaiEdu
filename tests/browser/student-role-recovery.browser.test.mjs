@@ -13,7 +13,7 @@ before(async () => {
 });
 after(async () => { await browser?.close(); await server?.close(); });
 
-async function home(t, { delayInitial = false } = {}) {
+async function home(t, { delayInitial = false, signedInAtStart = false } = {}) {
   const page = await browser.newPage({ serviceWorkers: 'block' });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -23,6 +23,20 @@ async function home(t, { delayInitial = false } = {}) {
   await page.clock.setFixedTime(new Date('2026-09-01T09:00:00Z'));
   await page.addInitScript(`
     const client = window.__haieduSupabaseClient = (${installStudentHomeFixture})({ displayName: 'Անի' });
+    if (${signedInAtStart}) {
+      // The real SDK reports SIGNED_IN from a stored session while the page starts.
+      window.ready = true;
+      const auth = client.auth, listen = auth.onAuthStateChange, session = auth.getSession;
+      const early = [];
+      auth.onAuthStateChange = listener => { early.push(listener); return listen(listener); };
+      auth.getSession = async () => {
+        auth.getSession = session;
+        const result = await session();
+        early.forEach(listener => listener('SIGNED_IN', result.data.session));
+        await new Promise(resolve => setTimeout(resolve, 50));
+        return result;
+      };
+    }
     if (${delayInitial}) {
       const session = client.auth.getSession;
       client.auth.getSession = async () => {
@@ -51,7 +65,7 @@ async function home(t, { delayInitial = false } = {}) {
   `);
   await page.goto(server.origin + '/index.html');
   if (delayInitial) await page.waitForFunction(() => typeof window.resumeSession === 'function');
-  else await expect(page.locator('#roleBlockedPanel')).toBeVisible();
+  else if (!signedInAtStart) await expect(page.locator('#roleBlockedPanel')).toBeVisible();
   return page;
 }
 
@@ -70,6 +84,14 @@ test('Home clears an earlier profile warning only after a successful session ref
   assert.equal(await page.evaluate(() => window.profileReads), 3);
   await expect(alert).toBeHidden();
   assert.equal(await page.evaluate(() => window.__homeFixture.calls.filter(c => c.name === 'get-student-dashboard').length), 1);
+});
+
+test('Home opens when sign-in is reported while the page is still starting', async t => {
+  const page = await home(t, { signedInAtStart: true });
+  await expect(page.locator('#modePanel')).toBeVisible();
+  await expect(page.locator('#multiSubjectHome')).toBeVisible();
+  await expect(page.locator('#roleBlockedPanel')).toBeHidden();
+  await expect.poll(() => page.evaluate(() => window.HaiEduCourseAccess?.contexts?.length)).toBeGreaterThan(0);
 });
 
 for (const step of ['session', 'profile']) {

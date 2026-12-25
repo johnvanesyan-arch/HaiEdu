@@ -58,7 +58,8 @@ The matching-names package is installed separately, with its own approval, and r
 
 ## Verification
 
-- The eight new browser tests fail on the previous source and pass now. The 57 existing account tests pass on both.
+- The eight new account and Home tests fail on the previous source and pass now. The 57 existing account tests pass on both.
+- CI on the first version of PR 612 found a defect in the warning repair: when sign-in was reported while student Home was still starting, Home stayed closed. The isolated browser tests had not simulated that. It is fixed before release, with a new test that fails on the first version. All ten full local journeys (real sign-in, database and services) then passed locally.
 - A new wording test covers every reachable page and service.
 - `tests/matching-pupil-names-integration.py`, on a disposable local copy with real Postgres and now in CI: names are unchanged without a match, both codes agree in twelve places, codes survive a pupil leaving, other classes are unaffected, browsers cannot call the function, a failed install changes nothing, and undo restores the exact previous functions. The previous function bodies in that copy match those read from production.
 - The matching-names page test covers 320px and 1280px at 200% text and fails on the previous page.
