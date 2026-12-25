@@ -47,6 +47,8 @@ Deno.serve(async (req) => {
     if (error) {
       if (error.message.includes("last_active_school_admin_protected"))
         return json({ error: "last_active_school_admin_protected" }, 409);
+      if (error.message.includes("teacher_has_open_classes"))
+        return json({ error: "teacher_has_open_classes" }, 409);
       if (error.message.includes("school_teacher_unavailable"))
         return json({ error: "termination_unavailable" }, 403);
       console.error("institutional_termination_rpc", error);

@@ -87,7 +87,17 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
       if (name === 'manage-teacher-subject') { w.teachers.find(row => row.membership_id === body.membershipId).subjects.push({nameHy: w.subjects.find(row => row.id === body.subjectId).nameHy}); return {data: {authorizationId: 'a1'}}; }
       if (name === 'manage-school-teacher') {
         const row = w.teachers.find(item => item.membership_id === body.membershipId);
-        if (body.action === 'preview_offboard') return {data: {offboarding: {revision: 'rev', activeAssignments: 2, activeSubjectGrants: 1, unusedInvitations: 0, unusedJoinCodes: 0}}};
+        if (body.action === 'preview_handover') return w.handover ? {data: {handover: {revision: 'f'.repeat(32), assignmentId: body.assignmentId, unusedInvitations: 0, unusedJoinCodes: 0, teachers: [], ...w.handover}}}
+          : refused(403, 'class_handover_unavailable');
+        if (body.action === 'hand_over') {
+          if (w.handoverRefused) { const code = w.handoverRefused; w.handoverRefused = null; w.handover.revision = 'e'.repeat(32); return refused(409, code); }
+          const from = w.teachers.find(item => item.classes.some(klass => klass.assignmentId === body.assignmentId));
+          const given = from.classes.find(klass => klass.assignmentId === body.assignmentId);
+          from.classes = from.classes.filter(klass => klass !== given);
+          w.teachers.find(item => item.membership_id === body.toMembershipId).classes.push(given);
+          return {data: {handover: {handedOver: true}}};
+        }
+        if (body.action === 'preview_offboard') return {data: {offboarding: {revision: 'rev', activeAssignments: 2, activeSubjectGrants: 1, openClasses: w.openClasses ?? 0, unusedInvitations: 0, unusedJoinCodes: 0}}};
         if (body.action === 'offboard') { Object.assign(row, {membership_status: 'ended', classes: [], subjects: []}); return {data: {offboarding: {ended: true}}}; }
         row.membership_status = body.action === 'archive' ? 'archived' : 'active';
         return {data: {updated: true}};
@@ -410,6 +420,98 @@ test('archive, restore and ending the work happen only on the teacher page and n
   await expect(status).toHaveText('Անդամակցությունն ավարտված է');
   await expect(access).toBeHidden();
   await expect(page.locator('#detailMessage')).toHaveClass(/is-success/);
+  assert.deepEqual(errors, []);
+});
+
+// Two open classes that share a name, subject and year, so only the identifier tells them apart.
+function handoverWorld(extra = {}) {
+  const state = world(), klass = (id, more) => ({id, classId: id, assignmentId: `a-${id}`, canHandOver: true, name: '7Ա', isActive: true, subjectProgramIds: ['p1'], subjectName: 'Առարկա Ա', academicYear: '2026–2027', ...more});
+  state.teachers[0].classes = [klass('c1'), klass('c2'), klass('c9', {name: '6Ա', isActive: false, canHandOver: false})];
+  return Object.assign(state, {handover: {teachers: [{membershipId: 't2', displayName: 'Ուսուցիչ Բ', email: 't2@example.test'},
+    {membershipId: 't5', displayName: 'Ուսուցիչ Բ', email: 't5@example.test'}], unusedInvitations: 1, unusedJoinCodes: 2}}, extra);
+}
+const openClass = async (page, index) => {
+  const row = page.locator('#teacherClasses .teacher-class-accordion').nth(index);
+  await row.locator('summary').click();
+  return row;
+};
+
+test('a class is handed to the chosen teacher only after the page says what will change', async t => {
+  const {page, errors, calls} = await open(t, 'school-teacher.html?school=s1&membership=t1', handoverWorld());
+  const row = await openClass(page, 1), box = row.getByTestId('class-handover');
+  await box.getByRole('button', {name: 'Փոխանցել «7Ա» դասարանն այլ ուսուցչի'}).click();
+  await expect(box.getByRole('heading', {name: 'Ո՞ւմ փոխանցել «7Ա» դասարանը'})).toBeFocused();
+  await expect(box).toContainText('Ուսուցիչ Ա՝ դասարանն այլևս հասանելի չի լինի։');
+  await expect(box).toContainText('Կչեղարկվեն չօգտագործված հրավերները (1) և մուտքի կոդերը (2)։');
+  await box.getByRole('button', {name: 'Չեղարկել'}).click();
+  await expect(box.getByRole('button')).toHaveCount(1);
+  await expect(box.getByRole('button')).toBeFocused();
+  await box.getByRole('button').click();
+  const confirm = box.getByRole('button', {name: 'Փոխանցել դասարանը'});
+  await confirm.click();
+  assert.equal((await calls('manage-school-teacher', 'hand_over')).length, 0, 'nothing is sent without a chosen teacher');
+  // Two teachers share a name, so each is told apart by the address.
+  await box.getByLabel('Նոր ուսուցիչ').selectOption({label: 'Ուսուցիչ Բ · t2@example.test'});
+  await page.evaluate(() => { window.__w.hold = 'manage-school-teacher:hand_over'; });
+  await confirm.evaluate(button => { button.click(); button.click(); });
+  await expect(box.getByRole('button', {name: 'Փոխանցվում է…'})).toBeDisabled();
+  await page.evaluate(() => window.__release());
+  await expect(page.locator('#detailMessage')).toHaveText('«7Ա» դասարանը փոխանցված է։ Նոր ուսուցիչ՝ Ուսուցիչ Բ · t2@example.test։');
+  assert.deepEqual(await calls('manage-school-teacher', 'hand_over'), [{action: 'hand_over', schoolId: 's1', assignmentId: 'a-c2', toMembershipId: 't2', revision: 'f'.repeat(32)}]);
+  await expect(page.locator('#teacherClassCount')).toHaveText('· 1');
+  assert.deepEqual(errors, []);
+});
+
+test('a class that cannot be handed over offers no button, and a missing teacher is explained', async t => {
+  const {page, errors} = await open(t, 'school-teacher.html?school=s1&membership=t1', handoverWorld({handover: {teachers: []}}));
+  await expect(page.locator('.class-history .teacher-class-accordion')).toHaveCount(1);
+  await expect(page.locator('.class-history').getByTestId('class-handover')).toHaveCount(0);
+  const box = (await openClass(page, 0)).getByTestId('class-handover');
+  await box.getByRole('button').click();
+  await expect(box).toContainText('Այս առարկայից այլ ակտիվ ուսուցիչ չկա։');
+  await expect(box.getByRole('button')).toHaveText(['Չեղարկել'], {useInnerText: true});
+  assert.deepEqual(errors, []);
+});
+
+test('a class that changed meanwhile is shown again before anything is sent a second time', async t => {
+  for (const [code, text] of [['class_handover_preview_changed', 'Դասարանի տվյալները փոխվել են։'], ['class_handover_teacher_unavailable', 'Ընտրված ուսուցչին այս դասարանն այլևս հնարավոր չէ փոխանցել։']]) {
+    const {page, errors, calls} = await open(t, 'school-teacher.html?school=s1&membership=t1', handoverWorld({handoverRefused: code}));
+    const box = (await openClass(page, 0)).getByTestId('class-handover');
+    await box.getByRole('button').click();
+    await box.getByLabel('Նոր ուսուցիչ').selectOption('t2');
+    await box.getByRole('button', {name: 'Փոխանցել դասարանը'}).click();
+    await expect(box.getByRole('status')).toContainText(text);
+    await expect(box.getByLabel('Նոր ուսուցիչ')).toHaveValue('');
+    assert.equal((await calls('manage-school-teacher', 'hand_over')).length, 1);
+    await box.getByLabel('Նոր ուսուցիչ').selectOption('t2');
+    await box.getByRole('button', {name: 'Փոխանցել դասարանը'}).click();
+    await expect(page.locator('#detailMessage')).toContainText('դասարանը փոխանցված է');
+    assert.equal((await calls('manage-school-teacher', 'hand_over')).at(-1).revision, 'e'.repeat(32));
+    assert.deepEqual(errors, []);
+  }
+});
+
+test('a failed handover keeps the choice, and open classes are named before access is closed or ended', async t => {
+  const state = handoverWorld({openClasses: 2});
+  state.refuse['manage-school-teacher:hand_over'] = [503, 'class_handover_failed'];
+  const {page, errors, calls} = await open(t, 'school-teacher.html?school=s1&membership=t1', state, {width: 390, scale: 200});
+  const box = (await openClass(page, 0)).getByTestId('class-handover');
+  await box.getByRole('button').click();
+  await box.getByLabel('Նոր ուսուցիչ').selectOption('t2');
+  await box.getByRole('button', {name: 'Փոխանցել դասարանը'}).click();
+  await expect(box.getByRole('status')).toContainText('Դասարանը չփոխանցվեց։');
+  await expect(box.getByLabel('Նոր ուսուցիչ')).toHaveValue('t2');
+  await fits(page, 'handover at 200% on a phone');
+  await page.getByTestId('teacher-access').locator('summary').click();
+  let asked = '';
+  page.on('dialog', dialog => { asked = dialog.message(); return dialog.dismiss(); });
+  await page.getByRole('button', {name: 'Դադարեցնել աշխատանքը'}).click();
+  await expect(page.locator('#detailMessage')).toContainText('ուսուցիչն ունի 2 ակտիվ դասարան');
+  assert.equal(asked, '', 'ending is not offered for confirmation');
+  assert.equal((await calls('manage-school-teacher', 'offboard')).length, 0);
+  await page.locator('#teacherAccessActions button').first().click();
+  await expect.poll(() => asked).toContain('Ուսուցիչն ունի 2 ակտիվ դասարան։');
+  assert.equal((await calls('manage-school-teacher', 'archive')).length, 0);
   assert.deepEqual(errors, []);
 });
 

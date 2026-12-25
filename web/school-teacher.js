@@ -131,7 +131,96 @@ function studentRoster(klass) {
   return list;
 }
 
-function classAccordion(klass) {
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+// The button is offered only for a class that the service says can be handed over.
+function handOverBox(klass, teacher, schoolId) {
+  const box = element("div", "", "teacher-class-handover"), button = element("button", uiText("admin.school_teacher.handOver",undefined,adminTextHy), "ghost sa-link");
+  box.dataset.testid = "class-handover";
+  button.type = "button";
+  button.setAttribute("aria-label", uiText("admin.school_teacher.handOverLabel",{ name: String(klass.name) },adminTextHy));
+  button.addEventListener("click", () => openHandOver(box, button, klass, teacher, schoolId));
+  box.append(button);
+  return box;
+}
+
+async function openHandOver(box, button, klass, teacher, schoolId, notice = "") {
+  setButtonBusy(button, true, uiText("admin.school_admin.loadPendingInvites",undefined,adminTextHy));
+  const { data, error } = await read("manage-school-teacher", { action: "preview_handover", schoolId, assignmentId: klass.assignmentId });
+  setButtonBusy(button, false, "");
+  if (!live || !box.isConnected) return;
+  const preview = data?.handover;
+  if (error || !preview?.revision || !Array.isArray(preview.teachers))
+    return message(rateLimitMessage(error) ?? uiText("admin.school_teacher.handOverFailed",undefined,adminTextHy), true);
+  message("");
+  const form = element("form", "", "teacher-class-handover-form");
+  const heading = element("h3", uiText("admin.school_teacher.handOverTitle",{ name: String(klass.name) },adminTextHy));
+  heading.tabIndex = -1;
+  const status = element("p", notice, "message is-error");
+  status.setAttribute("role", "status");
+  const cancel = element("button", uiText("admin.school_teacher.handOverCancel",undefined,adminTextHy), "ghost");
+  cancel.type = "button";
+  cancel.addEventListener("click", () => { form.remove(); button.hidden = false; button.focus(); });
+  const actions = element("div", "", "sa-actions");
+  form.append(heading, status);
+  if (!preview.teachers.length) {
+    form.append(element("p", uiText("admin.school_teacher.handOverNobody",undefined,adminTextHy)));
+    actions.append(cancel);
+  } else {
+    const label = element("label", "", "form-field"), select = element("select"), confirm = element("button", uiText("admin.school_teacher.handOverConfirm",undefined,adminTextHy));
+    select.required = true;
+    const same = (row) => preview.teachers.filter((item) => item.displayName === row.displayName).length > 1;
+    select.append(new Option(uiText("admin.school_teacher.handOverChoose",undefined,adminTextHy), ""), ...preview.teachers.map((row) => new Option(
+      row.displayName ? (same(row) && row.email ? `${row.displayName} · ${row.email}` : row.displayName) : row.email || uiText("roles.teacher"), row.membershipId)));
+    label.append(element("span", uiText("admin.school_teacher.handOverTo",undefined,adminTextHy)), select);
+    const effects = element("ul", "", "teacher-class-effects");
+    effects.append(element("li", uiText("admin.school_teacher.handOverStudents",undefined,adminTextHy)), element("li", uiText("admin.school_teacher.handOverNew",undefined,adminTextHy)),
+      element("li", uiText("admin.school_teacher.handOverOld",{ teacher: String(teacher.displayName || uiText("roles.teacher")) },adminTextHy)));
+    if (preview.unusedInvitations || preview.unusedJoinCodes) effects.append(element("li",
+      uiText("admin.school_teacher.handOverCredentials",{ invitations: String(preview.unusedInvitations), codes: String(preview.unusedJoinCodes) },adminTextHy)));
+    confirm.type = "submit";
+    actions.append(confirm, cancel);
+    form.append(label, effects);
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (confirm.disabled || !select.value) return;
+      const chosen = select.selectedOptions[0].textContent;
+      status.textContent = "";
+      select.disabled = cancel.disabled = true;
+      setButtonBusy(confirm, true, uiText("admin.school_teacher.handingOver",undefined,adminTextHy));
+      const result = await read("manage-school-teacher", { action: "hand_over", schoolId, assignmentId: klass.assignmentId,
+        toMembershipId: select.value, revision: preview.revision });
+      if (!live) return;
+      if (!result.error && result.data?.handover?.handedOver === true) {
+        await loadTeacher();
+        if (live) message(uiText("admin.school_teacher.handedOver",{ name: String(klass.name), teacher: String(chosen) },adminTextHy));
+        return;
+      }
+      const code = rateLimitMessage(result.error) ? "" : await functionErrorCode(result.error);
+      if (!live) return;
+      // Show the class as it is now, then let the admin decide again.
+      if (["class_handover_preview_changed", "class_handover_teacher_unavailable"].includes(code)) {
+        form.remove();
+        button.hidden = false;
+        return openHandOver(box, button, klass, teacher, schoolId, code.endsWith("changed") ? uiText("admin.school_teacher.handOverChanged",undefined,adminTextHy) : uiText("admin.school_teacher.handOverTeacherGone",undefined,adminTextHy));
+      }
+      select.disabled = cancel.disabled = false;
+      setButtonBusy(confirm, false, "");
+      status.textContent = rateLimitMessage(result.error) ?? uiText("admin.school_teacher.handOverFailed",undefined,adminTextHy);
+    });
+  }
+  form.append(actions);
+  button.hidden = true;
+  box.append(form);
+  heading.focus();
+}
+
+function classAccordion(klass, teacher, schoolId) {
   const details = document.createElement("details");
   details.className = "teacher-class-accordion";
   const summary = document.createElement("summary");
@@ -148,6 +237,7 @@ function classAccordion(klass) {
   count.textContent = klass.students ? uiText("admin.school_teacher.classAccordion.2",{value1:String(klass.students.length)},adminTextHy) : "";
   summary.append(title, count);
   details.append(summary, studentRoster(klass));
+  if (klass.canHandOver && klass.assignmentId && ["active", "archived"].includes(teacher.status)) details.append(handOverBox(klass, teacher, schoolId));
   return details;
 }
 
@@ -170,7 +260,7 @@ function renderTeacher(school, teacher) {
   }
   appendClassHistory(classes, teacher.classes ?? [], rows => {
     const group=document.createElement('div');
-    for(const klass of rows)group.append(classAccordion(klass));
+    for(const klass of rows)group.append(classAccordion(klass, teacher, school.id));
     return group;
   });
   renderAccess(teacher, school.id);
@@ -214,7 +304,9 @@ function renderAccess(teacher, schoolId) {
 }
 
 async function changeArchive(teacher, schoolId, archived, button) {
-  if (!archived && !window.confirm(uiText("admin.school_admin.teacherCard.7",undefined,adminTextHy))) return;
+  const openClasses = teacher.classes.filter((klass) => klass.canHandOver).length;
+  if (!archived && !window.confirm(uiText("admin.school_admin.teacherCard.7",undefined,adminTextHy)
+    + (openClasses ? uiText("admin.school_teacher.archiveOpen",{ count: String(openClasses) },adminTextHy) : ""))) return;
   setButtonBusy(button, true, archived ? uiText("admin.school_admin.teacherCard.8",undefined,adminTextHy) : uiText("admin.school_admin.teacherCard.9",undefined,adminTextHy));
   let data, error;
   try {
@@ -247,6 +339,8 @@ async function offboardTeacher(teacher, schoolId, button) {
     const impact = preview.data?.offboarding;
     if (preview.error || !impact?.revision) throw (rateLimitMessage(preview.error) ? preview.error : (new Error("preview_failed")));
     if (!live) return;
+    if (impact.openClasses > 0)
+      return message(uiText("admin.school_teacher.offboardOpen",{count:String(impact.openClasses)},adminTextHy), true);
     const confirmed = window.confirm(
       uiText("admin.school_admin.confirmed.2",{value1:String(teacher.displayName || uiText("admin.school_admin.confirmed",undefined,adminTextHy))},adminTextHy)
       + uiText("admin.school_admin.confirmed.3",{value1:String(impact.activeAssignments),value2:String(impact.activeSubjectGrants)},adminTextHy)
@@ -261,7 +355,7 @@ async function offboardTeacher(teacher, schoolId, button) {
     if (result.error || result.data?.offboarding?.ended !== true) {
       if (rateLimitMessage(result.error)) throw result.error;
       const code = result.data?.error ?? await functionErrorCode(result.error);
-      if (code === "teacher_offboarding_preview_changed")
+      if (["teacher_offboarding_preview_changed", "teacher_has_open_classes"].includes(code))
         return message(uiText("admin.school_admin.offboardTeacher.3",undefined,adminTextHy), true);
       throw new Error("offboarding_failed");
     }
@@ -281,9 +375,12 @@ function mergeTeacher(row, overview) {
   const same = (a, b) => a.name === b.name && a.subjectName === b.subject?.name && year(a) === year(b);
   const roster = row.classes ?? [];
   const classes = overview ? (overview.classes ?? []).map((klass) => {
-    const matches = roster.filter((item) => same(item, klass));
-    return { ...klass, isActive: klass.isActive !== false && (!matches.length || matches.some((item) => item.isActive)) };
+    // Two classes can share a name, so match the class itself where the roster names it.
+    const matches = roster.filter((item) => item.classId ? item.classId === klass.id : same(item, klass));
+    const { assignmentId, canHandOver } = matches.length === 1 ? matches[0] : {};
+    return { ...klass, assignmentId, canHandOver, isActive: klass.isActive !== false && (!matches.length || matches.some((item) => item.isActive)) };
   }) : roster.map((klass) => ({ name: klass.name, isActive: klass.isActive, academicYear: klass.academicYear,
+    assignmentId: klass.assignmentId, canHandOver: klass.canHandOver,
     subject: { name: klass.subjectName }, students: null, formerTeacher: row.membership_status !== "active" }));
   return {
     membershipId: row.membership_id, displayName: row.display_name, email: row.email,

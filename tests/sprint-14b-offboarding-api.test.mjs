@@ -1,5 +1,6 @@
 import * as rateFeedbackBindings from '../web/rate-budget-feedback.mjs';
 import * as interfaceCopyBindings from './fixtures/interface-copy-bindings.mjs';
+import {retryWhileBusy} from '../supabase/functions/_shared/curriculum-busy-retry.mjs';
 import * as rateBudgetBindings from '../supabase/functions/_shared/rate-budget.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,9 +17,9 @@ async function invoke(endpoint,body,opts={}){
  const targetProfile={role:'school_admin',account_status:'active',...opts.target};
  const client={auth:{getUser:async()=>({data:{user:opts.auth===false?null:{id:actor}}}),admin:{updateUserById:async(id,change)=>{calls.push({type:'auth',id,change});return {error:opts.authChangeError?{message:'auth unavailable'}:null};}}},
  from(table){let key,mutation;const q={select(){return q;},eq(k,v){if(k==='id')key=v;return q;},update(value){mutation=value;return q;},insert(value){calls.push({type:'audit',value});return Promise.resolve({error:null});},async maybeSingle(){if(mutation){calls.push({type:'profile',mutation});return {data:opts.dbError?null:{id:key,...mutation},error:opts.dbError?{message:opts.dbError}:null};}return {data:key===actor?actorProfile:targetProfile};},async single(){return q.maybeSingle();},then(resolve){return Promise.resolve({count:2,error:null}).then(resolve);}};return q;},
- async rpc(name,params){calls.push({type:'rpc',name,params});return {data:name.includes('blockers')?[]:opts.rpcData??{revision,ended:true},error:opts.rpcError?{message:opts.rpcError}:null};}};
+ async rpc(name,params){calls.push({type:'rpc',name,params});const busy=(opts.busy??0)>=calls.filter(c=>c.type==='rpc').length;return {data:name.includes('blockers')?[]:opts.rpcData??{revision,ended:true},error:busy?{message:'curriculum_transition_busy'}:opts.rpcError?{message:opts.rpcError}:null};}};
  const source=readFileSync(`supabase/functions/${endpoint}/index.ts`,'utf8').replace(/^import .*;\n/gm,'');
- vm.runInNewContext(stripTypeScriptTypes(source),Object.assign({...rateBudgetBindings,createClient:()=>client,hasActiveLiveSession:async()=>opts.live!==false,Deno:{env:{get:()=> 'configured'},serve:fn=>{handler=fn;}},Response,atob,console:{error(){}}},rateFeedbackBindings));
+ vm.runInNewContext(stripTypeScriptTypes(source),Object.assign({...rateBudgetBindings,retryWhileBusy:run=>retryWhileBusy(run,async()=>{}),createClient:()=>client,hasActiveLiveSession:async()=>opts.live!==false,Deno:{env:{get:()=> 'configured'},serve:fn=>{handler=fn;}},Response,atob,console:{error(){}}},rateFeedbackBindings));
  const token=`x.${Buffer.from(JSON.stringify({aal:opts.aal??'aal2'})).toString('base64url')}.x`;
  const response=await handler(new Request('https://test.invalid',{method:'POST',headers:opts.header===false?{}:{Authorization:`Bearer ${token}`},body:JSON.stringify(body)}));
  return {status:response.status,data:await response.json(),calls};
@@ -35,8 +36,34 @@ test('offboarding authenticates, derives actor and validates confirmation',async
 });
 test('offboarding preview and errors preserve actionable API contracts',async()=>{
  const r=await invoke('manage-school-teacher',{...offboard,action:'preview_offboard',revision:undefined});assert.equal(r.status,200);assert.equal(r.calls[0].params.p_action,'preview');
- for(const [rpcError,status] of [['teacher_offboarding_preview_changed',409],['school_teacher_unavailable',403],['unexpected',503]]) assert.equal((await invoke('manage-school-teacher',offboard,{rpcError})).status,status);
+ for(const [rpcError,status] of [['teacher_offboarding_preview_changed',409],['teacher_has_open_classes',409],['school_teacher_unavailable',403],['unexpected',503]]) assert.equal((await invoke('manage-school-teacher',offboard,{rpcError})).status,status);
  assert.equal((await invoke('manage-institutional-membership',{action:'end_membership',membershipId:target,reason:'transfer'},{rpcError:'last_active_school_admin_protected'})).status,409);
+});
+test('handing over a class derives the actor, validates the request and keeps each refusal distinct',async()=>{
+ const body={action:'hand_over',schoolId:school,assignmentId:target,toMembershipId:actor,revision};
+ const r=await invoke('manage-school-teacher',{...body,actorId:target});assert.equal(r.status,200);assert.ok(r.data.handover);
+ assert.equal(r.calls[0].name,'service_hand_over_class_14b');assert.deepEqual({...r.calls[0].params},{p_actor:actor,p_school:school,p_assignment:target,p_to_membership:actor,p_expected_revision:revision});
+ const preview=await invoke('manage-school-teacher',{action:'preview_handover',schoolId:school,assignmentId:target});assert.equal(preview.status,200);
+ assert.deepEqual([preview.calls.length,preview.calls[0].name],[1,'service_preview_class_handover_14b']);
+ for(const opts of [{header:false},{auth:false},{live:false},{actor:{role:'teacher'}},{actor:{role:'admin'}},{actor:{account_status:'suspended'}}]){
+  const denied=await invoke('manage-school-teacher',body,opts);assert.ok([401,403].includes(denied.status));assert.equal(denied.calls.length,0);
+ }
+ for(const wrong of [{schoolId:'bad'},{assignmentId:null},{toMembershipId:'bad'},{revision:'bad'},{revision:undefined}]){
+  const refused=await invoke('manage-school-teacher',{...body,...wrong});assert.equal(refused.status,400);assert.equal(refused.calls.length,0);
+ }
+ for(const [rpcError,status,error] of [['class_handover_preview_changed',409],['class_handover_teacher_unavailable',409],['class_handover_unavailable',403],['unexpected',503,'class_handover_failed']]){
+  const refused=await invoke('manage-school-teacher',body,{rpcError});assert.equal(refused.status,status);assert.equal(refused.data.error,error??rpcError);
+ }
+});
+test('a short busy moment is tried again, and a lasting one is reported as a failure',async()=>{
+ for(const action of [{action:'hand_over',assignmentId:target,toMembershipId:actor,revision},{action:'offboard',membershipId:target,revision},{action:'archive',membershipId:target}]){
+  const r=await invoke('manage-school-teacher',{schoolId:school,...action},{busy:1,rpcData:true});assert.equal(r.status,200);assert.equal(r.calls.length,2);
+ }
+ const r=await invoke('manage-school-teacher',{action:'hand_over',schoolId:school,assignmentId:target,toMembershipId:actor,revision},{busy:9});assert.equal(r.status,503);assert.equal(r.calls.length,4);
+});
+test('open classes block both ways of ending a teacher, and the old class shortcut is gone',async()=>{
+ const r=await invoke('manage-institutional-membership',{action:'end_membership',membershipId:target,reason:'transfer'},{rpcError:'teacher_has_open_classes'});assert.equal(r.status,409);assert.equal(r.data.error,'teacher_has_open_classes');
+ assert.doesNotMatch(readFileSync('supabase/functions/manage-admin-account/index.ts','utf8'),/reassign_class/);
 });
 test('database rejection of final administrator never bans Auth',async()=>{
  for(const dbError of ['last_active_school_admin_protected','last_active_admin_protected']){

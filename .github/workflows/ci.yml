@@ -202,6 +202,9 @@ jobs:
       - name: Verify staff invitations and teacher subject changes
         timeout-minutes: 8
         run: python tests/staff-changes-integration.py
+      - name: Verify giving a class to another teacher
+        timeout-minutes: 8
+        run: python tests/class-handover-integration.py
       - name: Install Chromium for owned local staging
         run: npx playwright install --with-deps chromium
       - name: Verify pinned gateway success and denial response integrity

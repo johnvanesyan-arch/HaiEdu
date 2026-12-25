@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- staff-changes-phase-2-20261225 -->
+**25 December 2026 UTC — [Giving a class to another teacher is built, not released](staff-changes-phase-2-20261225.md).** A school admin can hand an open class to another qualified teacher; students keep their work and results. Ending a teacher is refused while a class is open. Tested locally only. The database package, three Edge Functions and the merge each need John's approval. Affected production QA: `sprint-14-actions-qa`, `sprint-14d-analytics-qa`; no script change. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- staff-changes-phase-1-20261224 -->
 **24 December 2026 UTC — [Staff changes phase 1 are live](staff-changes-phase-1-20261224.md#release).** [PR 604](https://github.com/johnvanesyan-arch/HaiEdu/pull/604) merged as `406d289a`; both domains serve it. A master admin can invite another admin to an existing school, an expired or cancelled address can be invited again, and a school admin can remove a subject that has no open class. John approved the database package, the four Edge Functions and the merge separately; all were read back. No user data was changed. Not yet checked: a real signed-in invitation and email delivery. Handing over a class is not approved. Affected production QA: `sprint-14-actions-qa`, `sprint-14d-analytics-qa`; no script change. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

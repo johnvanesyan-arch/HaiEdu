@@ -14627,7 +14627,7 @@
           "key": "admin.school_admin.loadPendingInvites",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "admin.school_admin.offboardTeacher",
@@ -14772,6 +14772,14 @@
           "count": 1
         },
         {
+          "key": "admin.school_teacher.archiveOpen",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "admin.school_teacher.classAccordion",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
@@ -14782,6 +14790,120 @@
           "parameters": [
             "value1"
           ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.handOver",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.handOverCancel",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.handOverChanged",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.handOverChoose",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.handOverConfirm",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.handOverCredentials",
+          "parameters": [
+            "codes",
+            "invitations"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.handOverFailed",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 2
+        },
+        {
+          "key": "admin.school_teacher.handOverLabel",
+          "parameters": [
+            "name"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.handOverNew",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.handOverNobody",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.handOverOld",
+          "parameters": [
+            "teacher"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.handOverStudents",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.handOverTeacherGone",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.handOverTitle",
+          "parameters": [
+            "name"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.handOverTo",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.handedOver",
+          "parameters": [
+            "name",
+            "teacher"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.handingOver",
+          "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
@@ -14800,6 +14922,14 @@
         {
           "key": "admin.school_teacher.offboardDetail",
           "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_teacher.offboardOpen",
+          "parameters": [
+            "count"
+          ],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
@@ -14927,7 +15057,7 @@
         {
           "key": "roles.teacher",
           "parameters": [],
-          "count": 1
+          "count": 3
         }
       ],
       "legacyIdentities": [],

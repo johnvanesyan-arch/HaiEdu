@@ -232,29 +232,6 @@ Deno.serve(async (req) => {
       return json({ deleted: true });
     }
 
-    if (action === "reassign_class") {
-      const classId = String(body.classId ?? "");
-      const newTeacherId = String(body.newTeacherId ?? "");
-      if (!classId || !newTeacherId) return json({ error: "class_and_teacher_required" }, 400);
-      const [{ data: klass }, { data: teacher }] = await Promise.all([
-        admin.from("classes").select("id, teacher_id, name").eq("id", classId).maybeSingle(),
-        admin.from("profiles").select("role, account_status").eq("id", newTeacherId).maybeSingle(),
-      ]);
-      if (!klass) return json({ error: "class_not_found" }, 404);
-      if (!teacher || !["teacher", "admin"].includes(String(teacher.role)) || teacher.account_status !== "active") {
-        return json({ error: "active_teacher_required" }, 409);
-      }
-      const { data: updated, error } = await admin.from("classes").update({ teacher_id: newTeacherId })
-        .eq("id", classId).select("id, teacher_id, name").single();
-      if (error) return json({ error: "class_reassign_failed", detail: error.message }, 500);
-      await writeAudit(admin, {
-        actor_user_id: actorId, actor_role: "admin", action: "admin.class_reassigned", outcome: "success",
-        target_user_id: newTeacherId, target_type: "class", target_key: classId,
-        details: { previousTeacherId: klass.teacher_id, className: klass.name },
-      });
-      return json({ class: updated });
-    }
-
     if (action === "reject_deletion") {
       const requestId = String(body.requestId ?? "");
       const resolutionCode = String(body.resolutionCode ?? "not_verified");

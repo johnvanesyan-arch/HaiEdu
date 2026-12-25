@@ -21,6 +21,16 @@
 .teacher-student-roster span { overflow-wrap: anywhere; }
 .school-admin-page .teacher-class-empty { padding: 0 0 12px; }
 
+.teacher-class-handover { padding: 0 0 12px; }
+.teacher-class-handover-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 34rem; padding: 16px; border: 1px solid var(--forest-divider); border-radius: 14px; overflow-wrap: anywhere; }
+.school-admin-page .teacher-class-handover-form :is(h3, p, ul, .form-field, select) { margin: 0; }
+.school-admin-page .teacher-class-handover-form .form-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.teacher-class-handover-form h3 { font-size: 1.0625rem; }
+.teacher-class-handover-form .message:empty { display: none; }
+.teacher-class-handover-form select { width: 100%; min-width: 0; }
+.school-admin-page .teacher-class-effects { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding-left: 1.25rem; list-style: disc; }
+.teacher-class-effects li { display: list-item; }
+
 .sa-access { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 4px 0 6px; }
 .school-admin-page .sa-access p { margin: 4px 0 10px; }
 
@@ -29,6 +39,9 @@
   .sa-access { grid-template-columns: minmax(0, 1fr); }
 }
 @container hm-workspace (max-width: 17rem) {
+  /* Large text on a phone: keep long words whole. */
+  .teacher-class-handover-form { padding: 12px 0 0; border: 0; border-top: 1px solid var(--forest-divider); border-radius: 0; }
+  .school-admin-page .teacher-class-effects { padding-left: 0; list-style: none; }
   .teacher-class-accordion > summary { flex-wrap: wrap; }
   .teacher-class-title { flex: 1 0 80%; }
 }
