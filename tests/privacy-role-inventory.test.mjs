@@ -234,5 +234,5 @@ test("privacy interface has role-specific inventory copy and anchors", () => {
   assert.match(js, /Աշակերտների արդյունքները այստեղ չեն ներկայացվում/);
   assert.match(js, /Դասավանդման նշանակումներ/);
   assert.match(js, /Բովանդակության ստուգումներ/);
-  assert.match(js, /Master admin-ի պրոֆիլում/);
+  assert.match(js, /Հարթակի ադմինի պրոֆիլում/);
 });

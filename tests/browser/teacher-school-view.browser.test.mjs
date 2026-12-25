@@ -180,6 +180,23 @@ test('school panel keyboard: containment after a text click, Escape and Close re
   assert.deepEqual(errors, []);
 });
 
+for (const width of [320, 1280]) test(`two pupils with one name keep their short codes in the list and the panel at ${width}px, 200% root text`, async t => {
+  const names = ['Անի Պետրոսյան · № 7F3A', 'Անի Պետրոսյան · № C81D'];
+  const pupils = [studentA, studentB].map((student, i) => ({ ...student, displayName: names[i] }));
+  const { page, errors } = await fixture(browser, t, { analytics: { ...analytics, students: pupils }, viewport: { width, height: 950 },
+    studentDetails: { ...detailsB, student: { ...detailsB.student, displayName: 'Անի Պետրոսյան' } } });
+  await openTeacherNavigation(page, 'classes'); await page.locator('#classList .teacher-class-button').first().click();
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  for (const name of names) {
+    await page.locator('#roster').getByRole('button', { name, exact: true }).click();
+    await expect(page.locator('#studentDrawerName')).toHaveText(name);
+    assert.equal(await fits(page, '#studentDrawerName'), true);
+    await page.locator('#closeDrawerBtn').click();
+  }
+  assert.equal(await fits(page, 'main'), true);
+  assert.deepEqual(errors, []);
+});
+
 test('school panel: a late response for an earlier student never fills the newer panel; class change and sign-out discard it', async t => {
   const { page, errors, row } = await school(t);
   await page.evaluate(() => window.__teacherFixture.holds.push('get-teacher-student'));

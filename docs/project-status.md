@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- stage-1-messages-repairs-20261225 -->
+**25 December 2026 UTC — [Stage 1: Armenian wording and page repairs](stage-1-messages-repairs-20261225.md).** Built and tested locally; not merged or deployed. English terms are replaced on reachable pages, the class code survives password recovery and registration, and an old access warning clears after recovery. Teachers see a short code only when two pupils of one class share a name. One database package and five Edge Functions need separate approval. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- older-pull-requests-review-20261225 -->
 **25 December 2026 UTC — [Older pull requests reviewed](older-pull-requests-review-20261225.md).** The guide list for content staff is refreshed and ready for approval: it is smaller and reads all 1,304 guides. The English 7 Unit 6 and teacher sidebar records are restored. Code ownership (407) and Chapter Review coverage (43) stay open. Nothing is deployed. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

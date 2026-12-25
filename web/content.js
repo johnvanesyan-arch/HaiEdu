@@ -573,7 +573,7 @@ function renderDetail() {
       <div class="metadata-grid">
         <label>Դժվարություն<select id="metaDifficulty" ${disabled ? "disabled" : ""}>${[1,2,3,4,5].map((n)=>`<option value="${n}" ${n===item.difficulty?"selected":""}>${n}</option>`).join("")}</select></label>
         <label class="wide">Աղբյուրի հղում / նշում<input id="metaSource" value="${esc(item.sourceReference ?? "")}" ${disabled ? "disabled" : ""} /></label>
-        <div class="wide metadata-governance-field"><span>Մասնագիտական (SME) կարգավիճակ</span><strong>${esc(smeValidationLabel(item.validationState))}</strong><small>Այս կարգավիճակը Content Reviewer-ը չի փոխում։ Այն գրանցվում է առանձին SME գործընթացով։</small></div>
+        <div class="wide metadata-governance-field"><span>Մասնագիտական (SME) կարգավիճակ</span><strong>${esc(smeValidationLabel(item.validationState))}</strong><small>Այս կարգավիճակը բովանդակության ստուգողը չի փոխում։ Այն գրանցվում է առանձին SME գործընթացով։</small></div>
       </div>
     </section>
 

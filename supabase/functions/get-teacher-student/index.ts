@@ -212,7 +212,7 @@ Deno.serve(async (req) => {
     return json({
       student: {
         id: profile.id,
-        displayName: profile.display_name?.trim() || `Ուսանող ${profile.id.slice(0, 6).toUpperCase()}`,
+        displayName: profile.display_name?.trim() || `Աշակերտ ${profile.id.slice(0, 6).toUpperCase()}`,
         memberOf: (memberships ?? []).filter((m: any) =>
           m.classes?.teacher_id === teacherId && m.classes?.school_id === null)
           .map((m: any) => ({ id: m.class_id, name: m.classes?.name })),

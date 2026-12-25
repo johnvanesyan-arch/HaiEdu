@@ -24,7 +24,7 @@ function json(body: unknown, status = 200, timings = "") {
 }
 
 function fallbackName(id: string) {
-  return `Ուսանող ${id.slice(0, 6).toUpperCase()}`;
+  return `Աշակերտ ${id.slice(0, 6).toUpperCase()}`;
 }
 
 // Reuse only the stateless service client/public JWKS cache; no user/session or authorization cache.

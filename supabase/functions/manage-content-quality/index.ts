@@ -537,7 +537,7 @@ Deno.serve(async (req) => {
       if (body.validationState !== undefined) {
         return json({
           error: "sme_validation_managed_separately",
-          detail: "Մասնագիտական (SME) վավերացման կարգավիճակը Content Reviewer-ի մետատվյալների գործողությամբ չի փոխվում։",
+          detail: "Մասնագիտական (SME) վավերացման կարգավիճակը չի փոխվում, երբ բովանդակության ստուգողը խմբագրում է մետատվյալները։",
         }, 409);
       }
       const patch: Record<string, unknown> = {};
