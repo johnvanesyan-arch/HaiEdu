@@ -13,14 +13,16 @@ import re
 import secrets
 import subprocess
 import tempfile
+import time
 
 COMPONENTS = {'database', 'network', 'mail', 'auth', 'storage', 'rest', 'runtime'}
-PHASES = {'image-build', 'network-create', 'container-start', 'port-map',
+PHASES = {'image-build', 'image-pull', 'network-create', 'container-start', 'port-map',
           'database-ready', 'identity-check', 'provider-bootstrap', 'service-ready',
           'provider-role-check', 'runtime-isolation', 'runtime-ready', 'inspect',
           'container-remove', 'network-remove', 'cleanup-verify'}
 REASONS = {'disk-full', 'out-of-memory', 'image-pull-denied', 'image-not-found',
-           'image-download-throttled', 'dns-failure', 'connection-refused',
+           'image-download-throttled', 'registry-unavailable', 'registry-refused',
+           'dns-failure', 'connection-refused',
            'docker-unavailable', 'permission-denied', 'command-timeout',
            'command-failed', 'readiness-timeout', 'identity-mismatch',
            'ownership-mismatch', 'object-not-found', 'invalid-inspection',
@@ -28,6 +30,11 @@ REASONS = {'disk-full', 'out-of-memory', 'image-pull-denied', 'image-not-found',
 STATES = {'created', 'running', 'paused', 'restarting', 'removing', 'exited', 'dead'}
 CLEANUP = {'pending', 'removed', 'absent', 'refused', 'failed'}
 PREFIX = 'HAIEDU_FIXTURE_FAILURE '
+# A download can be repeated safely: it creates no container and the digest
+# fixes the content. Waits cover a short registry interruption.
+RETRY_WAITS = (5, 15, 30)
+NETWORK_REASONS = {'image-download-throttled', 'registry-unavailable', 'registry-refused',
+                   'dns-failure', 'connection-refused', 'command-timeout'}
 
 
 def _integer(value, low=0, high=2**63-1):
@@ -114,6 +121,9 @@ def classify_failure(error=None, output=''):
     text = output.lower()
     if re.search(r'\bnetwork [^\r\n]+ not found\b', text):
         return 'object-not-found'
+    if re.search(r'failed to resolve reference [^\r\n]*: not found\b', text):
+        return 'image-not-found'
+    registry_status = re.search(r'unexpected status[^\r\n]*: (\d{3})\b', text)
     for needles, reason in (
         (('no space left on device', 'disk quota exceeded'), 'disk-full'),
         (('out of memory', 'cannot allocate memory'), 'out-of-memory'),
@@ -125,9 +135,13 @@ def classify_failure(error=None, output=''):
         (('no such container', 'no such object', 'no such network'), 'object-not-found'),
         (('connection refused',), 'connection-refused'),
         (('permission denied',), 'permission-denied'),
+        (('connection reset', 'tls handshake timeout', 'i/o timeout', 'unexpected eof',
+          'context deadline exceeded', 'client.timeout exceeded', 'failed to do request'), 'registry-unavailable'),
     ):
         if any(needle in text for needle in needles):
             return reason
+    if registry_status:
+        return 'registry-unavailable' if registry_status[1][0] == '5' else 'registry-refused'
     return 'command-failed' if output else 'operation-failed'
 
 
@@ -211,6 +225,26 @@ class FixtureDiagnostics:
         finally:
             self.report.update(active=previous, status=state)
             self.write()
+
+    def download(self, component, run, *, reasons=NETWORK_REASONS):
+        """Repeat a download after a listed failure only; the last one is reported."""
+        for wait in (*RETRY_WAITS, None):
+            try:
+                return run()
+            except FixtureDiagnosticError as error:
+                reason = error.event['reason']
+                if wait is None or reason not in reasons:
+                    raise
+                print('HAIEDU_FIXTURE_RETRY ' + component + ' ' + reason + ' wait ' + str(wait) + 's', flush=True)
+                time.sleep(wait)
+
+    def ensure_image(self, docker, component, image):
+        """Download a pinned image before its container exists, so a failure is named as one."""
+        with self.stage(component, 'image-pull'):
+            if docker('image', 'inspect', '--format', '{{.Id}}', image, check=False, return_result=True).returncode:
+                # Unrecognised text stays private, but is still worth one more try here.
+                self.download(component, lambda: docker('pull', '--quiet', image, timeout=120),
+                              reasons=NETWORK_REASONS | {'command-failed'})
 
     def ready(self):
         self.report['status'] = 'ready'
