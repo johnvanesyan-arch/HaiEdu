@@ -45,7 +45,7 @@ Scope under the subject-neutral policy: shared core. Grades and programmes come 
 
 [PR 614](https://github.com/johnvanesyan-arch/HaiEdu/pull/614) was merged from John's account as `e8df4fc9` on 25 December 2026, with exactly the files tested as `47a970ab`. John approved the database package, the four Edge Functions and the merge separately.
 
-- **Website.** Waiting for CI on the merged commit; the domains switch after it passes.
+- **Website.** Required CI passed on the merged commit. `www.haiedu.am` serves `e8df4fc9`, and `haiedu.am` redirects to it (read at 23:55 UTC).
 - **Database.** `school-years-1/forward.sql` is installed (recorded as `20261225231752`). The recorded text equals the file (SHA-256 `0b053e5a…`). All 18 new functions match it. Only the server role can call the 11 service functions; browsers can call none, and no role used by the site can read the four new tables. The 467 earlier functions, their rights and all earlier triggers are unchanged. Counts of school years, memberships, class places and invitations are the same as before, and the new tables are empty.
 - **Edge Functions.** Each was compared with source before the deploy, then deployed and read back. Every file matches the merged repository, and the sign-in setting is unchanged. Each function starts and refuses a request without sign-in.
 
