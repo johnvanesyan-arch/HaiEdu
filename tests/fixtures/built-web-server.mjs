@@ -29,6 +29,9 @@ export async function serveWeb(initialRoot, {extraHeaders = {}} = {}) {
       requests.push({ path: url.pathname, status: 404, bytes: 0 }); response.writeHead(404).end('Not found');
     }
   });
+  // Node closes idle connections by default. A browser that sends a request at that moment gets a
+  // connection reset, which failed whole journeys. close() still ends every connection.
+  server.keepAliveTimeout = 0;
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   return { origin: `http://127.0.0.1:${server.address().port}`, requests, setRoot: value => { root = path.resolve(value); },
     close: () => new Promise(resolve => { server.close(resolve); server.closeAllConnections(); }) };
