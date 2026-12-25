@@ -5,6 +5,7 @@ import {createCustomTaskAcceptance} from './teacher-custom-task-acceptance.mjs';
 import {createUsabilityReads} from './b123-usability-reads.mjs';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {openTeacherClassLegacyWorkflows} from './teacher-class-qa.mjs';
+import {classPupilReadAllowed} from './teacher-sent-qa-read.mjs';
 import {chromium,expect} from '@playwright/test';
 import {createHash,randomUUID} from 'node:crypto';
 import {validateFixture,roles,sides,runIsolation} from './sprint-14-isolation.mjs';
@@ -36,7 +37,7 @@ async function browserContext(actor,materialId=null,creation=null){
  await bc.route('**/functions/v1/**',async route=>{
   const req=route.request(),fn=new URL(req.url()).pathname.split('/').pop();let body={},file=null;try{if(req.headers()['content-type']?.startsWith('multipart/')){const form=await new Request('https://fixture.invalid',{method:'POST',headers:req.headers(),body:req.postDataBuffer()}).formData();body=JSON.parse(form.get('request'));file=form.get('file');}else body=req.postDataJSON()??{};}catch{}
   if(req.method()==='OPTIONS')return route.continue();
-  const read=customTasks.readAllowed(actor,fn,body)||writingDelivery.readAllowed(actor,fn,body)||usability.allowed(actor,fn,body)||['get-student-classes','get-student-dashboard','get-teacher-dashboard','get-teacher-workspace','get-teacher-academic-context'].includes(fn)
+  const read=customTasks.readAllowed(actor,fn,body)||writingDelivery.readAllowed(actor,fn,body)||usability.allowed(actor,fn,body)||(actor.endsWith('teacher')&&classPupilReadAllowed(fn,body))||['get-student-classes','get-student-dashboard','get-teacher-dashboard','get-teacher-workspace','get-teacher-academic-context'].includes(fn)
    ||(fn==='manage-teacher-feedback'&&['open','snippets'].includes(body.action))
    ||(fn==='manage-supplementary-resources'&&['contexts','list','get'].includes(body.action))
    ||(fn==='manage-teacher-task-student-work'&&['inbox','open'].includes(body.action))

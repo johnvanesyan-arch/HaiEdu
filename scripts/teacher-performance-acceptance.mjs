@@ -4,7 +4,7 @@ import {waitForRelease} from './wait-for-production-release.mjs';
 import {installTeacherHomeReadiness} from './teacher-home-readiness.mjs';
 import {openTeacherNavigation} from './teacher-navigation-qa.mjs';
 import {openTeacherClassTab,openTeacherClassLegacyWorkflows} from './teacher-class-qa.mjs';
-import {teacherSentListReadAllowed} from './teacher-sent-qa-read.mjs';
+import {classPupilReadAllowed,teacherSentListReadAllowed} from './teacher-sent-qa-read.mjs';
 const fixtureScope=process.env.TEACHER_PERF_SCOPE??'all';
 const phase=process.env.TEACHER_PERF_PHASE??'baseline',site='https://www.haiedu.am';
 // Assertion timeouts are independent of page.setDefaultTimeout. The old page
@@ -56,7 +56,7 @@ try{
    await context.addInitScript(installTeacherHomeReadiness);
    let requests=[],blocked=0;const responses=new Map();const pageErrors=[];
    await context.route('**/functions/v1/**',route=>{const req=route.request(),fn=new URL(req.url()).pathname.split('/').pop();let b={};try{b=req.postDataJSON()??{};}catch{}
-    const allowed=['get-teacher-dashboard','get-teacher-workspace','get-teacher-student','get-profile'].includes(fn)||(fn==='manage-student-invitation'&&b.action==='list')||(fn==='manage-written-work'&&['queue','inspect'].includes(b.action))||(fn==='manage-teacher-feedback'&&['open','snippets'].includes(b.action))||(req.method()==='POST'&&new URL(req.url()).pathname==='/functions/v1/'+fn&&teacherSentListReadAllowed(fn,b,sentContexts));
+    const allowed=['get-teacher-dashboard','get-teacher-workspace','get-teacher-student','get-profile'].includes(fn)||(fn==='manage-student-invitation'&&b.action==='list')||classPupilReadAllowed(fn,b)||(fn==='manage-written-work'&&['queue','inspect'].includes(b.action))||(fn==='manage-teacher-feedback'&&['open','snippets'].includes(b.action))||(req.method()==='POST'&&new URL(req.url()).pathname==='/functions/v1/'+fn&&teacherSentListReadAllowed(fn,b,sentContexts));
     if(req.method()==='OPTIONS'||allowed)return route.continue();blocked++;return route.abort();});
    const page=await context.newPage();page.setDefaultTimeout(45000);page.on('pageerror',e=>pageErrors.push(e.name));
    const cdp=await context.newCDPSession(page);await cdp.send('Network.enable');await cdp.send('Network.setCacheDisabled',{cacheDisabled:false});await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:1600000/8,uploadThroughput:750000/8});
