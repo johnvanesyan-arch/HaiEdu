@@ -22,6 +22,15 @@ from staging_class_entry import seed_class_entry, verify_class_entry
 from staging_class_learning import seed_class_learning, verify_class_learning
 from staging_class_mastery import verify_class_mastery
 
+# The fixed update plan ends before Sprint 18, whose package needs the hosted
+# sign-in provider. Its curriculum lock is the only part later packages need here:
+# a stand-in lets them install unchanged. The real lock is exercised by the
+# integration test of each package, never by these browser journeys.
+LOCK_STAND_IN = '''CREATE FUNCTION private.ct_native_entry(text,text,jsonb,jsonb) RETURNS void
+  LANGUAGE sql SET search_path='' AS 'SELECT NULL::void';
+  REVOKE ALL ON FUNCTION private.ct_native_entry(text,text,jsonb,jsonb) FROM PUBLIC;'''
+RELEASES = ('supabase/releases/school-years-1/forward.sql',)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -63,6 +72,7 @@ def main():
     runner_files += ['scripts/local-staging-class-entry.mjs', 'scripts/class-entry-layout.mjs', 'tests/fixtures/staging_class_entry.py']
     runner_files += ['scripts/local-staging-class-learning.mjs', 'tests/fixtures/staging_class_learning.py']
     runner_files += ['scripts/local-staging-class-mastery.mjs', 'tests/fixtures/staging_class_mastery.py']
+    runner_files += RELEASES
     proof['runnerSources'] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in runner_files}
     # Generated identities, service keys and data exist only in private temporary
     # files/owned containers. Only the sanitized result survives cleanup.
@@ -75,6 +85,12 @@ def main():
             with owned_database(load_plan(), output / 'private-diagnostics', staging_gateway=True) as database:
                 proof['componentImages'] = {**database.stack['images'], 'database': database.stack['image']}
                 proof['forwardUpdates'] = database.apply(load_plan())
+                # Database first, then the functions: the order of a hosted release.
+                with database.connect() as connection:
+                    connection.execute(LOCK_STAND_IN)
+                    for package in RELEASES:
+                        connection.execute((ROOT / package).read_text())
+                proof['laterReleases'] = {'packages': RELEASES, 'curriculumLock': 'stand-in'}
                 fixture = seed_roles(database, assessment_files=assessment_files, mastery=mastery or class_learning or class_mastery, pilot=pilot)
                 if class_entry:
                     seed_class_entry(database, fixture)

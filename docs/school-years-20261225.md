@@ -54,7 +54,7 @@ All checks use made-up accounts.
 | Widths | School admin screens do not scroll sideways at 1280 and 390 pixels, and at 320 pixels with 200% text. The teacher's list and the student message were viewed at desktop width only |
 | Build, wording and QA trigger checks | Pass |
 
-Not checked: Edge Functions running against a real server, a signed-in check on production, speed with large schools, and an independent review.
+Not checked: changing actions through Edge Functions on a real server, a signed-in check on production, speed with large schools, and an independent review.
 
 Affected production QA: ten suites, listed under [Production QA audit](#production-qa-audit).
 
@@ -69,3 +69,13 @@ A class without pupils opens on Invitations, which now reads the school's list. 
 - Load a changed shared file only: `sprint-15a3-authenticated-qa`, `chapter-ii` to `chapter-v`, `english-unit3`.
 
 These scripts were checked by unit tests and syntax only. Production QA not run (paused by owner).
+
+## CI repair before release
+
+The first CI run of PR 614 failed in three local staging journeys: dashboards, joined learning and joined mastery. That copy of the platform builds its database from a fixed plan that ends before Sprint 18, so it did not have this package and the new reads returned a server error. The package and the functions were not at fault.
+
+`scripts/run-local-staging.py` now installs the unchanged package before the functions start, in the same order as a hosted release. The Sprint 18 package itself cannot be installed there, because the copy's sign-in provider differs from the hosted one. A stand-in therefore replaces its one curriculum lock function, in that copy only. The real lock is still exercised by `tests/school-years-integration.py`.
+
+All ten staging journeys then passed locally. This also ran the changed functions on a real Edge runtime for reading transfers and the school's list. Preparing, starting, placing and transferring were not run there; they are covered by the database rehearsal and the handler tests.
+
+The manual four-subject staging runner (`scripts/run-four-subject-staging.py`, not in CI) has the same gap and was not changed.
