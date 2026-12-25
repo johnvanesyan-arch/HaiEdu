@@ -159,7 +159,12 @@ class DiagnosticsTests(IsolatedDiagnosticEnvironment):
         cases = {'pull access denied': 'image-pull-denied', 'manifest unknown': 'image-not-found',
                  'toomanyrequests': 'image-download-throttled', 'no such host': 'dns-failure',
                  'cannot connect to the Docker daemon': 'docker-unavailable',
-                 'cannot allocate memory': 'out-of-memory', 'connection refused': 'connection-refused'}
+                 'cannot allocate memory': 'out-of-memory', 'connection refused': 'connection-refused',
+                 'unexpected status from HEAD request to https://registry.invalid/v2/a: 503 Service Unavailable': 'registry-unavailable',
+                 'unexpected status from HEAD request to https://registry.invalid/v2/a: 403 Forbidden': 'registry-refused',
+                 'unexpected status from HEAD request to https://registry.invalid/v2/a: 429 Too Many Requests': 'image-download-throttled',
+                 'failed to resolve reference "registry.invalid/a": registry.invalid/a: not found ': 'image-not-found',
+                 'failed to do request: read: connection reset by peer': 'registry-unavailable'}
         for raw, expected in cases.items():
             with self.subTest(expected=expected):
                 self.assertEqual(classify_failure(output=raw + PRIVATE), expected)
@@ -182,6 +187,8 @@ class DiagnosticsTests(IsolatedDiagnosticEnvironment):
         diag, stream = FixtureDiagnostics(), io.StringIO()
 
         def docker(*args, **kwargs):
+            if args[:2] == ('image', 'inspect'):
+                return subprocess.CompletedProcess([], 0, 'cached-image', '')
             if args[0] == 'run':
                 raise diag.error('disk-full', exit_code=125)
             if kwargs.get('return_result'):
@@ -205,6 +212,59 @@ class DiagnosticsTests(IsolatedDiagnosticEnvironment):
         self.assertEqual(diag.report['cleanup']['runtime'], 'absent')
         self.assertTrue(all(value not in stream.getvalue() + formatted for value in
                             [CANARY, 'private-anon-canary', 'private-service-canary']))
+
+    def pull(self, answers):
+        """Run ensure_image against a daemon without the image; answers are pull errors, None is success."""
+        diag, stream, calls, answers = FixtureDiagnostics(), io.StringIO(), [], list(answers)
+
+        def docker(*args, check=True, return_result=False, timeout=45):
+            calls.append(args[:2])
+            if args[:2] == ('image', 'inspect'):
+                return subprocess.CompletedProcess([], 1, '', 'No such image')
+            answer = answers.pop(0)
+            if answer is not None:
+                raise diag.error(classify_failure(output=answer + PRIVATE), exit_code=1)
+            return 'downloaded'
+
+        caught = None
+        with patch('fixture_diagnostics.time.sleep') as sleep, redirect_stdout(stream):
+            try:
+                diag.ensure_image(docker, 'storage', 'registry.invalid/image@sha256:' + 'a' * 64)
+            except FixtureDiagnosticError as error:
+                caught = error
+        self.assertNotIn(CANARY, stream.getvalue())
+        self.assertNotIn('registry.invalid', stream.getvalue())
+        validate_report(diag.report)
+        return diag, caught, [call.args[0] for call in sleep.call_args_list], sum(call[0] == 'pull' for call in calls)
+
+    def test_interrupted_download_is_repeated_and_leaves_no_failure(self):
+        diag, caught, waits, pulls = self.pull(['unexpected status: 503 Service Unavailable ', 'unrecognised ', None])
+        self.assertIsNone(caught)
+        self.assertIsNone(diag.report['failure'])
+        self.assertEqual((waits, pulls), ([5, 15], 3))
+
+    def test_lasting_download_failure_is_named_after_a_bounded_number_of_tries(self):
+        diag, caught, waits, pulls = self.pull(['unexpected status: 503 Service Unavailable '] * 4)
+        self.assertEqual(caught.event, diag.report['failure'])
+        self.assertEqual((caught.event['component'], caught.event['phase'], caught.event['reason']),
+                         ('storage', 'image-pull', 'registry-unavailable'))
+        self.assertEqual((waits, pulls), ([5, 15, 30], 4))
+
+    def test_wrong_image_or_full_disk_is_not_repeated(self):
+        for raw, reason in (('manifest unknown ', 'image-not-found'), ('no space left on device ', 'disk-full')):
+            with self.subTest(reason=reason):
+                _, caught, waits, pulls = self.pull([raw])
+                self.assertEqual((caught.event['reason'], waits, pulls), (reason, [], 1))
+
+    def test_image_already_present_is_not_downloaded(self):
+        diag, calls = FixtureDiagnostics(), []
+
+        def docker(*args, **kwargs):
+            calls.append(args[0])
+            return subprocess.CompletedProcess([], 0, 'cached-image', '')
+
+        diag.ensure_image(docker, 'auth', 'image')
+        self.assertEqual(calls, ['image'])
 
     def test_unknown_capacity_cannot_break_failure_reporting(self):
         with patch('fixture_diagnostics.os.statvfs', return_value=SimpleNamespace(f_bavail=-1, f_frsize=4096, f_favail=-1)):

@@ -97,6 +97,7 @@ def component_stack(diagnostics, *, staging_gateway=False, durable_storage=False
             for k,v in options.items():
                 args += ['-e',k+'='+str(v)]
             args += list(extra) + [IMAGES[kind]]
+            diagnostics_report.ensure_image(docker, kind, IMAGES[kind])
             # Track before starting: a slow Docker client can time out after
             # the daemon has created the container. Never leave it unowned.
             names.append((kind, name))

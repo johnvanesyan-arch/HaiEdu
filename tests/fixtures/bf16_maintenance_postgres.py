@@ -43,9 +43,10 @@ def cron_database():
     try:
         with diagnostics.stage('database', 'image-build'):
             if not docker('image', 'ls', '-q', image):
-                docker('build', '--quiet', '--secret',
-                       'id=proxy_ca,src=/etc/ssl/certs/ca-certificates.crt',
-                       '-f', str(DOCKERFILE), '-t', image, str(DOCKERFILE.parent), timeout=180)
+                diagnostics.download('database', lambda: docker(
+                    'build', '--quiet', '--secret',
+                    'id=proxy_ca,src=/etc/ssl/certs/ca-certificates.crt',
+                    '-f', str(DOCKERFILE), '-t', image, str(DOCKERFILE.parent), timeout=180))
         with diagnostics.stage('network', 'network-create'):
             diagnostics.track('network')
             docker('network', 'create', '--label', 'haiedu.fixture=bf16-maintenance',
