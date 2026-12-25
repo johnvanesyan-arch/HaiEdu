@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "haiedu-unit6-preparation-evidence-v1",
+  "date": "2026-11-28",
+  "baseCommit": "ae26a402f9ecbe8d2073e98716b0237f51be5f03",
+  "status": "draft; authorized comparison and focused phone spacing correction complete; not released",
+  "ownerDirection": "Start Unit6; explicitly authorize private Units1–5 question/key/text comparison and enlarged-text phone spacing fix on2026-11-28; reuse unchanged evidence and avoid unnecessary checks.",
+  "productionTouched": false,
+  "localChecks": {
+    "itemQa": 94,
+    "coreGraderChoiceCases": 376,
+    "actualSqlMaterialQa": 11,
+    "unrelatedTablePreservationChecks": 152,
+    "realLocalAuthApi": true,
+    "writing": {
+      "passed": true,
+      "taskKey": "ENG7-U06-W01",
+      "submissions": 2,
+      "maximumPoints": 12
+    },
+    "normalRoleSchoolAuthDenials": true,
+    "wholeUnitMasteryAndReviewConfigured": false,
+    "audioRows": 0,
+    "typedItems": 0,
+    "limitation": "Reading Practice completed immediately because the all-correct Diagnostic already made reading secure under unchanged parameters; exact passages were exercised in the Diagnostic. The retry reused that baseline."
+  },
+  "automatedReview": {
+    "items": 94,
+    "answerKeysReviewed": 94,
+    "distractorsReviewed": 282,
+    "readingSources": 8,
+    "guides": 10,
+    "writingTasks": 1,
+    "definiteWrongKeysFound": 0,
+    "definiteSecondCorrectChoicesFoundUnderStatedConstraints": 0,
+    "unresolvedContentFindings": 0,
+    "rawStructuralErrors": 0,
+    "normalizationErrors": 0,
+    "nonreadingDiagnosticFreshnessReviews": 24,
+    "readingDiagnosticFreshnessReviews": 12,
+    "contentFindingLimit": "No defect found in bounded automated review is not a guarantee or approval."
+  },
+  "nativeLayout": {
+    "method": "Original baseline: native Chromium with then-unchanged real source and mocked new Unit6 data. Owner-authorized CSS follow-up separately recorded below.",
+    "summary": {
+      "cases": 12,
+      "geometryPassed": 12,
+      "errorCases": [],
+      "externalRequests": 0,
+      "unsupportedRequests": 0,
+      "rawCenterHitDiagnosticPassed": 4,
+      "keyboardReachPassed": 12,
+      "essentialControlAppearances": 96,
+      "visibleFocusAppearances": 96,
+      "pointerCenterConclusion": "Unconfirmed harness limitation; not classified as a product failure. Initial focus setup/smooth scrolling produced offscreen diagnostics, while several settled centers hit mobile navigation. No dedicated pointer or occlusion follow-up was run."
+    },
+    "readabilityFinding": {
+      "width": 390,
+      "textScale": "200%",
+      "guideTextWidthPx": 126.81,
+      "guideTextFontPx": 32,
+      "writingRubricWidthPx": 133.2,
+      "proposedFix": "Reduce nested guide/rubric padding and list indentation at narrow/enlarged-text layouts",
+      "ownerApproval": "explicitly given2026-11-28",
+      "status": "locally fixed; not released",
+      "guideTextWidthAfterPx": 274,
+      "writingRubricWidthAfterPx": 274,
+      "minimumReadingWidthAt320Px200Percent": 204
+    },
+    "notCovered": [
+      "Real signed-in Auth/DB/Edge or RLS and release gates",
+      "Teacher assignment, save, submit, teacher grading, feedback and recovery journeys",
+      "Browser zoom, operating-system font scaling, Safari, Firefox and assistive-technology testing",
+      "Human owner usability acceptance or independent language/SME validation"
+    ],
+    "followUp": {
+      "sourceRegressionCasesPassed": 4,
+      "previousSourceFailures": 2,
+      "privatePacketSurfacesPassed": 2,
+      "exactGuideCount": 10,
+      "exactRubricDescriptorCount": 16,
+      "settledFocusChecksPassed": 6,
+      "desktopReadingWidthsUnchanged": true,
+      "record": "docs/student-guide-writing-spacing-20261128.md",
+      "ownerUsabilityAcceptance": "not given"
+    }
+  },
+  "comparison": {
+    "status": "automated_author_review_complete",
+    "earlierItems": 834,
+    "earlierImmutableVersions": 1026,
+    "earlierLinkedTexts": 121,
+    "newPriorLexicalPairs": 96444,
+    "newCandidatePairs": 4371,
+    "contentRewritesRequired": 0,
+    "independentReasoningClaimed": false,
+    "evidence": "docs/evidence/english-7-unit-06-whole-bank-comparison-20261128.json",
+    "ownerReadAuthorization": "explicitly given2026-11-28",
+    "productionReleaseAllowed": false,
+    "completeEarlierProtectedCorpusRead": true,
+    "unchangedSnapshotHashesVerified": 1026,
+    "reusedImmutableSnapshots": 744,
+    "freshSnapshotReads": 282,
+    "materials": 50,
+    "registeredTaskSets": 98,
+    "audioMetadataVersions": 44,
+    "earlierAudioAuditioned": false,
+    "contentAndKeysChanged": false,
+    "comparisonMetadataOnlyUpdated": true,
+    "privateFullReportSha256": "b1eeee9b6011aa7c0d97ed934cab43850d3ff140859db631cf754c9bec6ec358",
+    "scopeNote": "Exhaustive lexical triage is not an individually reviewed semantic judgment for every pair. Codex compared source/scenario/solution/answer/distractor demands across related families and nearest full tasks, with per-item decisions. No independent SME or empirical-equivalence approval is claimed."
+  },
+  "recordingScripts": {
+    "scope": "Four familiar Practice scripts only",
+    "spokenWords": 484,
+    "recordingsCreated": 0,
+    "zipSha256": "e9cd293a75591dec5d0920079d3b733f2dd8e281b118340373bcbceb7b4c07db"
+  },
+  "cleanup": {
+    "passed": true,
+    "runnerCleanupPassed": true,
+    "ownedContainersRemaining": 0,
+    "ownedGatewaysRemaining": 0,
+    "privateEvidencePreserved": true,
+    "productionTouched": false
+  },
+  "privateReceiptSha256": {
+    "unit6-authoring.json": "b5d277a3251b182be85284bc8b8e342e58367af760b4d676e54441ae878df453",
+    "source-audit.json": "4abc106e78df0faaa51ffadc04f8728750ecabea151e3b405bcfc5de6a0d5505",
+    "independent-final-review.json": "a01f10bd2ee24f953936414d7bfeb87f49ff27390b438519ddfbc3d7756ed115",
+    "qa-results.json": "9a9032217c2db2d62b5d7d6e4240301376cd856b4363ceead091f93faf78354e",
+    "local-api-results.json": "e6857e03b8ede63af91b6e5a7ed5ecde4f16908384035ed611aaa65d67915083",
+    "owned-cleanup-verification.json": "fea170e31ece343b296803b3ee30626cc725ff839224121eb5ee237a48790e8b",
+    "comparison-content-reuse-proof.json": "0c5ccb29b8504abfbc768d1c936dbaec0c9b2f908d5582aa5b64b98ea7b74ee8",
+    "spacing-summary.json": "438b1d5f9f1fa680a19609585cd5e21a6a382a1486dd4f939671a9aa2304adf2"
+  },
+  "productionQa": "not run (paused by owner)",
+  "ownerBankMaterialPolicyAcceptance": "pending",
+  "independentSmeApprovalClaimed": false,
+  "learnerRelease": false,
+  "verificationCadence": {
+    "priorBackendWritingAndGraderEvidenceReused": true,
+    "reuseProof": "All compiler output unchanged except comparison annotations and derived hashes; all94 learner prompts/options/keys/feedback and all11 materials identical.",
+    "fullNpmAndFullBrowserSuitesRerun": false,
+    "githubActionsStarted": false,
+    "requiredReleaseGatesRemain": true
+  },
+  "browserAssets": {
+    "buildId": "3df0daca7052320836da995a2cd203de8580ec7249b8075520b178e7c8ea089f",
+    "buildWebAssets": "passed",
+    "checkWebAssets": "passed",
+    "checkTeacherBundle": "passed",
+    "qaTriggerAudit": "passed",
+    "fullNpmAndCi": "not run in this preparation; required before browser-code PR",
+    "released": false
+  }
+}

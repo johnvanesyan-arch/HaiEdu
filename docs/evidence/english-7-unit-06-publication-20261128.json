@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "haiedu-unit6-publication-evidence-v1",
+  "date": "2026-11-28",
+  "status": "live non-audio pilot",
+  "activatedAtAsiaYerevan": "2026-11-28T12:11:42.769000+04:00",
+  "manifestSha256": "3eec4f855d993e3f72f0bc3aca4383ac3b7b5631c968c997e3ff78f9762efedd",
+  "ownerAcceptance": {
+    "instruction": "Okay, publish it",
+    "bankMaterialDeliveryAndPilotPublication": true,
+    "individualManualReview": "waived for exact94 versions under existing MVP policy",
+    "independentSmeApproved": false,
+    "reviewerSignInOrMfaClaimed": false
+  },
+  "activationReceipt": {
+    "materials": 11,
+    "recordings": 0,
+    "manifestSha256": "3eec4f855d993e3f72f0bc3aca4383ac3b7b5631c968c997e3ff78f9762efedd",
+    "policyBindings": 2,
+    "publishedUnits": 1,
+    "preservedTables": 152,
+    "publishedQuestions": 94
+  },
+  "independentLiveReadback": {
+    "unit": {
+      "id": "2d46962a-0d84-5d79-94d1-2986e774073f",
+      "code": "ENG7-U06",
+      "status": "published"
+    },
+    "forms": [
+      {
+        "code": "eng7_u06_nonaudio_da",
+        "status": "active",
+        "questions": 18
+      },
+      {
+        "code": "eng7_u06_nonaudio_db",
+        "status": "active",
+        "questions": 18
+      }
+    ],
+    "release": {
+      "id": "91e7c736-c544-527c-9957-54f220b8bf74",
+      "status": "pilot",
+      "version_label": "English7 Unit6 — reading/language/writing; audio pending"
+    },
+    "policies": [
+      {
+        "mode": "diagnostic",
+        "plannedCount": 18
+      },
+      {
+        "mode": "practice",
+        "plannedCount": 8
+      }
+    ],
+    "materials": [
+      {
+        "key": "ENG7-U06-G00",
+        "kind": "guide",
+        "status": "approved",
+        "qaPassed": true,
+        "fingerprintMatches": true
+      },
+      {
+        "key": "ENG7-U06-G01",
+        "kind": "guide",
+        "status": "approved",
+        "qaPassed": true,
+        "fingerprintMatches": true
+      },
+      {
+        "key": "ENG7-U06-G02",
+        "kind": "guide",
+        "status": "approved",
+        "qaPassed": true,
+        "fingerprintMatches": true
+      },
+      {
+        "key": "ENG7-U06-G03",
+        "kind": "guide",
+        "status": "approved",
+        "qaPassed": true,
+        "fingerprintMatches": true
+      },
+      {
+        "key": "ENG7-U06-G04",
+        "kind": "guide",
+        "status": "approved",
+        "qaPassed": true,
+        "fingerprintMatches": true
+      },
+      {
+        "key": "ENG7-U06-G05",
+        "kind": "guide",
+        "status": "approved",
+        "qaPassed": true,
+        "fingerprintMatches": true
+      },
+      {
+        "key": "ENG7-U06-G06",
+        "kind": "guide",
+        "status": "approved",
+        "qaPassed": true,
+        "fingerprintMatches": true
+      },
+      {
+        "key": "ENG7-U06-G07",
+        "kind": "guide",
+        "status": "approved",
+        "qaPassed": true,
+        "fingerprintMatches": true
+      },
+      {
+        "key": "ENG7-U06-G08",
+        "kind": "guide",
+        "status": "approved",
+        "qaPassed": true,
+        "fingerprintMatches": true
+      },
+      {
+        "key": "ENG7-U06-G09",
+        "kind": "guide",
+        "status": "approved",
+        "qaPassed": true,
+        "fingerprintMatches": true
+      },
+      {
+        "key": "ENG7-U06-W01",
+        "kind": "writing",
+        "status": "approved",
+        "qaPassed": true,
+        "fingerprintMatches": true
+      }
+    ],
+    "verifiedAt": "2026-11-28T08:12:49.882964+00:00",
+    "audioVersions": 0,
+    "olderVersions": 1026,
+    "registeredSources": 8,
+    "activeUnitProjection": 1,
+    "publishedApprovedItems": 94,
+    "writingProjectionMatches": 1,
+    "publishedRemediationGuides": 58
+  },
+  "exactInactiveDraftChecks": {
+    "passed": true,
+    "checks": 36,
+    "recordTypes": 33
+  },
+  "rollbackRehearsal": {
+    "passed": true,
+    "visibleActivationRolledBack": true,
+    "allPreservationGuardsRetained": true
+  },
+  "preservation": {
+    "earlierQuestionVersions": 1026,
+    "immutableHashesVerifiedImmediatelyBeforeActivation": true,
+    "unrelatedTableScopesPreservedAtomically": 152,
+    "previousModelAndLearnerRecordsPreserved": true
+  },
+  "technicalQa": {
+    "sourceEquivalentActualLocalQaReused": 94,
+    "choiceGraderCasesReused": 376,
+    "actualProductionMaterialSqlPasses": 11,
+    "currentFamilyFingerprintApprovalServiceUsed": true,
+    "coreCriteriaChanged": false,
+    "authApiWritingEvidence": "Existing owned-local real-provider evidence reused; no replay or fresh signed-in production claim"
+  },
+  "qaCurrency": {
+    "twoExactExistingEnrollmentScopesVerified": true,
+    "accountOrEnrollmentWrites": false,
+    "isolatedAdmissionRegressionCases": 7,
+    "productionQaDispatched": false
+  },
+  "localReleaseChecks": {
+    "checks": [
+      {
+        "command": "npm test",
+        "exitCode": 0,
+        "counts": {
+          "tests": 1944,
+          "suites": 0,
+          "pass": 1944,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 240601.58484
+        },
+        "logSha256": "1e54139e9881e01767d4d9afd2fff2868c1a63df028e2eb16c66dd06ac02b532"
+      },
+      {
+        "command": "WRITING_QA_CHROMIUM=/usr/bin/chromium node --test tests/browser/student-content-spacing.browser.test.mjs",
+        "exitCode": 0,
+        "counts": {
+          "tests": 4,
+          "suites": 0,
+          "pass": 4,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 10952.614248
+        },
+        "logSha256": "aba4e9acb99d72eba563be1dee6b139f9432fb39654d9d799e6440473d84d183"
+      }
+    ],
+    "invocationsPerCheck": 1,
+    "productionTouched": false
+  },
+  "spacing": {
+    "sourceAuthorized": true,
+    "sourceRegressionPassed": 4,
+    "privatePacketSurfacesPassed": 2,
+    "phone390Percent200GuideWidthBeforePx": 126.81,
+    "phone390Percent200RubricWidthBeforePx": 133.2,
+    "phone390Percent200BothWidthsAfterPx": 274,
+    "desktopWidthsUnchanged": true,
+    "buildId": "3df0daca7052320836da995a2cd203de8580ec7249b8075520b178e7c8ea089f",
+    "status": "locally qualified; frontend PR/release verification pending",
+    "ownerUsabilityAcceptance": "not given"
+  },
+  "scopeLimits": [
+    "Listening/recordings deferred",
+    "No full-unit Mastery or chapter Review policy",
+    "No independent SME or empirical form-equivalence approval",
+    "Production QA not run (paused by owner)",
+    "Frontend spacing release and reviewed-build reporting registration still pending"
+  ],
+  "schemaChange": false,
+  "edgeDeploy": false,
+  "productionQa": "not run (paused by owner)",
+  "frontendRelease": false
+}

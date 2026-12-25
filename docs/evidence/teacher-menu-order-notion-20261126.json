@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "pageId": "3df355a4-72bf-8135-85aa-c229c27f8f9c",
+  "url": "https://app.notion.com/p/3df355a472bf813585aac229c27f8f9c?pvs=204",
+  "sourceCommit": "97778c79e08abe24c83080353cbbe8455dc3baee",
+  "publicationDate": "2026-11-26",
+  "pageLastEditedAt": "2026-11-25T21:12:19.869Z",
+  "command": "insert_content at start",
+  "priorContentPreserved": true,
+  "nativeChildrenBefore": 15,
+  "nativeChildrenAfter": 15,
+  "nativeChildReferencesIdentical": true,
+  "bodyLengthBefore": 1052041,
+  "bodyLengthAfter": 1055855,
+  "sourceBuildAndCiLinksVerified": true,
+  "boundary": "Verified product-source callout; separate documentation PR/main/public-source completion is tracked separately. No unrelated blocks, properties or child pages replaced."
+}

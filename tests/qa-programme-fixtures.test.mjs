@@ -65,3 +65,24 @@ test('the published non-audio units retain exact designated enrolments and rejec
     }
   }
 });
+
+test('Unit6 admission adds only the two verified enrolment scopes and preserves mixed-context refusals',async()=>{
+  const {units:[unit]}=JSON.parse(await readFile(new URL('../docs/content/english-7-unit-06-nonaudio-manifest.json',import.meta.url),'utf8'));
+  const previous={...additionalFixtures,contexts:additionalFixtures.contexts.filter(c=>c.curriculumReleaseId!==unit.release)};
+  for(const side of ['A','B']){
+    const base=additionalFixtures.contexts.find(c=>c.side===side);
+    const fixture={schoolId:base.schoolId,studentId:base.studentId,teacherId:base.teacherId,adminId:base.adminId,classId:base.baseClassId,assignmentId:base.baseAssignmentId};
+    const targets=additionalContexts(fixture).filter(c=>c.curriculumReleaseId===unit.release);
+    assert.equal(targets.length,1);
+    const [target]=targets;
+    assert.equal(target.unitId,unit.unit);
+    assert.ok(['classId','enrollmentId','teacherAssignmentId','subjectProgramId'].every(k=>target[k]===base[k]));
+    assert.equal(ownNavigation([target],fixture),true);
+    assert.equal(ownNavigation([target],fixture,previous),false);
+    assert.equal(ownStudentClasses({classes:[{id:fixture.classId},{id:base.classId}]},fixture),true);
+    for(const key of ['schoolId','classId','teacherAssignmentId','enrollmentId','subjectProgramId','curriculumReleaseId','unitId'])
+      assert.equal(ownNavigation([{...target,[key]:'unregistered'}],fixture),false,key);
+    assert.equal(ownNavigation([{...target,unitId:base.unitId}],fixture),false,'old unit cannot be mixed with Unit6 release');
+    assert.equal(ownNavigation([{...base,unitId:unit.unit}],fixture),false,'Unit6 unit cannot be mixed with an earlier release');
+  }
+});
