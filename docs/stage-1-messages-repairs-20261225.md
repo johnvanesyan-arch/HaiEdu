@@ -1,6 +1,6 @@
 # Stage 1: Armenian wording and page repairs
 
-25 December 2026 UTC. First of four stages bringing the unreleased December work to production. Status: built and tested locally; not merged and not deployed.
+25 December 2026 UTC. First of four stages bringing the unreleased December work to production. Status: live since 25 December 2026; see [Release](#release).
 
 ## How the December work was used
 
@@ -52,9 +52,27 @@ Sprint 18 also drafted nine Armenian account emails. They are not included. They
 
 ## Release
 
-The browser changes ship with the merge. The six mastery messages, the service message and the unnamed pupil label need these Edge Functions deployed with separate approval, after comparing each deployed bundle with source: `get-mastery-check-status`, `start-learning-session`, `manage-content-quality`, `get-teacher-student`, `get-teacher-dashboard`. The last two carry the shared `institutional-teacher-analytics.ts` text. The pages work with either version, so the order does not matter.
+[PR 612](https://github.com/johnvanesyan-arch/HaiEdu/pull/612) was merged from John's account as `ad823508` on 25 December 2026, with exactly the files tested as `42dce6b8`. John approved the database package and the five Edge Functions separately.
 
-The matching-names package is installed separately, with its own approval, and read back. It needs no Edge Function deploy. The pages work before and after it.
+- **Website.** Required CI passed on the merged commit. `www.haiedu.am` serves `ad823508`, and `haiedu.am` redirects to it (read at 13:38 UTC).
+- **Matching names.** `matching-pupil-names/forward.sql` is installed (recorded as `20261225131709`). Before: all nine functions matched the versions the package expects. Read back: all nine match the intended versions with owner and rights unchanged, and only the server role can call the new function. No user data was changed. No current pupil names match, so no code is shown.
+- **Edge Functions.** Each was compared with source before the deploy, then deployed one at a time and read back. Every file matches the merged repository, and the sign-in setting is unchanged. Each function starts and refuses a request without sign-in.
+
+| Function | Before | Now | Files read back |
+| --- | --- | --- | --- |
+| `get-mastery-check-status` | 25 | 26 | 9 of 9 |
+| `start-learning-session` | 39 | 40 | 13 of 13 |
+| `manage-content-quality` | 22 | 23 | 6 of 6 |
+| `get-teacher-student` | 26 | 27 | 9 of 9 |
+| `get-teacher-dashboard` | 34 | 35 | 12 of 12 |
+
+`get-teacher-student` checks sign-in in its own code, so the platform check stays off as before. The last two are the only functions that carry the shared `institutional-teacher-analytics.ts` text.
+
+One CI job on the final version failed first because the runner could not download the storage image. It passed when run once more; no code changed.
+
+Not checked: any page with a signed-in student or teacher, and a name code on the live site. No independent review took place: the automatic one had reached its usage limit.
+
+To undo: `restore.sql` returns the previous nine database functions. The pages work with either version of the Edge Functions.
 
 ## Verification
 
