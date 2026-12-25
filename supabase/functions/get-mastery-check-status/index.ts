@@ -175,9 +175,9 @@ Deno.serve(async (req) => {
         skillResults: latestSkillResults,
       } : null,
       messageHy: unitComplete
-        ? "Բաժինը ավարտված է․ mastery check-ը հաջողությամբ անցել եք։"
+        ? "Բաժինն ավարտված է․ յուրացման ստուգումը հաջողությամբ անցել եք։"
         : active?.mode === "mastery_check"
-          ? "Ունեք չավարտված mastery check։"
+          ? "Ունեք չավարտված յուրացման ստուգում։"
           : finalFailure
             ? "Յուրացման ստուգման բոլոր երեք փորձերն ավարտված են։ Գլխի կրկնությունը մնում է հասանելի։"
             : reviewRequired
@@ -187,8 +187,8 @@ Deno.serve(async (req) => {
                 : retryBlocked
                   ? "Կրկնակի փորձից առաջ ավարտեք պահանջվող Գլխի կրկնությունը։"
                   : incompleteSkills.length
-                    ? "Mastery check-ը կբացվի, երբ բոլոր հմտությունները ամրապնդվեն։"
-                    : "Պատրաստ եք mastery check-ին։",
+                    ? "Յուրացման ստուգումը կբացվի, երբ բոլոր հմտություններն ամրապնդվեն։"
+                    : "Պատրաստ եք յուրացման ստուգմանը։",
     });
   } catch (err) {
     console.error("get-mastery-check-status", err);

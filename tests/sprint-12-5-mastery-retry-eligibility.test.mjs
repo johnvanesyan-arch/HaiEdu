@@ -37,7 +37,7 @@ test("current skill readiness remains an Attempt 1 gate only", () => {
 
 test("retry-ready UX message outranks initial skill-readiness messaging", () => {
   const retryIndex = source.indexOf(': retryReady\n                ? "Պահանջվող Գլխի կրկնությունն ավարտված է։ Կարող եք կրկին անցնել յուրացման ստուգումը։"');
-  const incompleteIndex = source.indexOf(': incompleteSkills.length\n                    ? "Mastery check-ը կբացվի, երբ բոլոր հմտությունները ամրապնդվեն։"');
+  const incompleteIndex = source.indexOf(': incompleteSkills.length\n                    ? "Յուրացման ստուգումը կբացվի, երբ բոլոր հմտություններն ամրապնդվեն։"');
   assert.ok(retryIndex >= 0, "retry-ready message missing");
   assert.ok(incompleteIndex >= 0, "initial readiness message missing");
   assert.ok(retryIndex < incompleteIndex, "retry-ready message must take precedence over initial skill readiness");

@@ -1397,7 +1397,8 @@ async function openStudent(studentId, skillId = null, opener = document.activeEl
     return;
   }
 
-  $("studentDrawerName").textContent = data.student.displayName;
+  // The class list knows when two pupils share a name; one pupil's own record does not.
+  $("studentDrawerName").textContent = klass?.students?.find((student) => student.id === studentId)?.displayName || data.student.displayName;
   if (dashboard?.institutionalTeacher) { renderSchoolStudentPanel(data, klass, skillId, focusTarget); return; }
   const attempts = data.recentAttempts.map((a) => `
     <tr><td>${escapeHtml(a.itemCode ?? "—")}</td><td>${a.correct ? "✓" : "✗"}</td><td>${a.hintUsed ? "այո" : "ոչ"}</td><td>${teacherDateTime(a.createdAt) ?? "—"}</td></tr>`).join("");
@@ -1643,7 +1644,7 @@ async function toggleInstitutionalClassStatus() {
 async function removeStudent(studentId, studentName) {
   if (!studentId || !selectedClassId) return;
   const name = studentName || "այս աշակերտին";
-  if (!window.confirm(`Հեռացնե՞լ ${name}-ին այս դասարանից։ Ուսանողի հաշիվը և ուսումնական տվյալները չեն ջնջվի։`)) return;
+  if (!window.confirm(`Հեռացնե՞լ ${name}-ին այս դասարանից։ Աշակերտի հաշիվը և ուսումնական տվյալները չեն ջնջվի։`)) return;
   const { error } = await invokeRateAware(supabase,"manage-teacher-class", {
     body: { action: "remove_student", classId: selectedClassId, studentId },
   });

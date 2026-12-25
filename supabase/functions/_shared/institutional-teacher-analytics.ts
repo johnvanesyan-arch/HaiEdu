@@ -24,7 +24,7 @@ async function paged(factory: (from: number, to: number) => any): Promise<any[]>
 }
 
 function fallbackName(id: string): string {
-  return `Ուսանող ${id.slice(0, 6).toUpperCase()}`;
+  return `Աշակերտ ${id.slice(0, 6).toUpperCase()}`;
 }
 
 function latest<T>(rows: T[], getDate: (row: T) => unknown): T | null {

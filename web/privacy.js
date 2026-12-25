@@ -94,7 +94,7 @@ async function invoke(name, body = {}) {
 }
 
 function roleLabel(role) {
-  return ({ student: "Աշակերտ", teacher: "Ուսուցիչ", school_admin: "Դպրոցի ադմին", content_admin: "Բովանդակության ստուգող", admin: "Master admin", parent: "Ծնող" })[role] || role;
+  return ({ student: "Աշակերտ", teacher: "Ուսուցիչ", school_admin: "Դպրոցի ադմին", content_admin: "Բովանդակության ստուգող", admin: "Հարթակի ադմին", parent: "Ծնող" })[role] || role;
 }
 
 function statusLabel(status) {
@@ -157,7 +157,7 @@ function inventoryPresentation(role, inventory) {
       ],
     },
     admin: {
-      description: "Master admin-ի պրոֆիլում պահվում են հաշվի տվյալները և անվտանգության ու վարչական գործողությունների աուդիտային գրառումները։",
+      description: "Հարթակի ադմինի պրոֆիլում պահվում են հաշվի տվյալները և անվտանգության ու վարչական գործողությունների աուդիտային գրառումները։",
       rows: [["Գրավորի ստուգումներ", inventory.writtenTaskReviews ?? 0],
         ["Ուսումնական նյութերի տարբերակներ", inventory.materialVersions ?? 0],
         ["Ուսումնական նյութերի հաստատումներ", inventory.materialReviews ?? 0],

@@ -6,8 +6,11 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- stage-1-messages-repairs-20261225 -->
+**25 December 2026 UTC — [Stage 1: Armenian wording and page repairs](stage-1-messages-repairs-20261225.md).** Built and tested locally; not merged or deployed. English terms are replaced on reachable pages, the class code survives password recovery and registration, and an old access warning clears after recovery. Teachers see a short code only when two pupils of one class share a name. One database package and five Edge Functions need separate approval. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- older-pull-requests-review-20261225 -->
-**25 December 2026 UTC — [Older pull requests reviewed](older-pull-requests-review-20261225.md).** The guide list for content staff is refreshed and ready for approval: it is smaller and reads all 1,304 guides. The English 7 Unit 6 and teacher sidebar records are restored. Code ownership (407) and Chapter Review coverage (43) stay open. Nothing is deployed. Production QA not run (paused by owner). Owner usability acceptance: not given.
+**25 December 2026 UTC — [Older pull requests reviewed](older-pull-requests-review-20261225.md).** [PR 611](https://github.com/johnvanesyan-arch/HaiEdu/pull/611) merged as `807483fe`; both domains serve it. The smaller guide list for content staff is installed and deployed; it reads all 1,304 guides. The signed-in page is not yet checked. The English 7 Unit 6 and teacher sidebar records are restored. Code ownership (407) and Chapter Review coverage (43) stay open. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
 <!-- staff-changes-phase-2-20261225 -->
 **25 December 2026 UTC — [Giving a class to another teacher is live](staff-changes-phase-2-20261225.md#release).** [PR 607](https://github.com/johnvanesyan-arch/HaiEdu/pull/607) merged as `9f43407c`; both domains serve it. A school admin can hand an open class to another qualified teacher; students keep their work and results. Ending a teacher is refused while a class is open. John approved the database package, the three Edge Functions and the merge separately; all were read back. No user data was changed. No independent review took place: the automatic one had reached its usage limit. Not yet checked: a real signed-in handover. Affected production QA: `sprint-14-actions-qa`, `sprint-14d-analytics-qa`; no script change. Production QA not run (paused by owner). Owner usability acceptance: not given.

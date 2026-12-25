@@ -7,6 +7,7 @@ const supabase = window.__haieduSupabaseClient ||= createClient(SUPABASE_URL, SU
 let routed = false;
 let routePromise = null;
 let routePromiseKey = null;
+let routeGeneration = 0;
 let lastRouteKey = null;
 let lastRouteResult = null;
 let lastRouteAt = 0;
@@ -16,6 +17,7 @@ function markRoleRoutingPending() {
 }
 
 function revealStudentRoute() {
+  document.getElementById("roleBlockedPanel")?.classList.add("hidden");
   document.body?.removeAttribute("data-role-routing");
 }
 
@@ -32,18 +34,25 @@ function blockStudentRoute() {
   if (panel) panel.classList.remove("hidden");
 }
 
+// A caller whose own check is out of date follows the newest one. Telling it
+// "blocked" would leave a correctly signed-in page closed.
+function newestRoute() {
+  return routePromise ?? lastRouteResult ?? { redirected: false, blocked: true, role: null };
+}
+
 export async function routeSession(session) {
   if (routed) return { redirected: true, role: null };
   const key = session?.user?.id ?? "signed-out";
   if (routePromise && routePromiseKey === key) return routePromise;
-  if (lastRouteKey === key && lastRouteResult && Date.now() - lastRouteAt < 1500) return lastRouteResult;
+  if (!routePromise && lastRouteKey === key && lastRouteResult && Date.now() - lastRouteAt < 1500) return lastRouteResult;
 
+  const generation = ++routeGeneration;
+  lastRouteResult = null;
   routePromiseKey = key;
   if (window.HaiEduStudentProfile && window.HaiEduStudentProfile.accountId !== key) publishStudentProfile(null);
   routePromise = (async () => {
   if (!session?.user) {
     revealStudentRoute();
-    document.getElementById("roleBlockedPanel")?.classList.add("hidden");
     return { redirected: false, role: null };
   }
 
@@ -58,6 +67,8 @@ export async function routeSession(session) {
     .eq("id", session.user.id)
     .maybeSingle();
 
+  // A late profile belongs to the earlier session, even after switching back.
+  if (generation !== routeGeneration) return newestRoute();
   if (error || !data || !roleDestination(data.role)) {
     blockStudentRoute();
     return { redirected: false, blocked: true, role: null };
@@ -85,12 +96,14 @@ export async function routeSession(session) {
 
   try {
     const result = await routePromise;
-    lastRouteKey = key;
-    lastRouteResult = result;
-    lastRouteAt = Date.now();
+    if (generation === routeGeneration) {
+      lastRouteKey = key;
+      lastRouteResult = result;
+      lastRouteAt = Date.now();
+    }
     return result;
   } finally {
-    if (routePromiseKey === key) {
+    if (generation === routeGeneration) {
       routePromise = null;
       routePromiseKey = null;
     }
@@ -107,6 +120,9 @@ supabase.auth.onAuthStateChange((event, session) => {
 });
 
 export const roleRoutingReady = (async () => {
+  const generation = routeGeneration;
   const { data } = await supabase.auth.getSession();
+  // A newer auth event already owns the page: a sign-in or a sign-out during boot.
+  if (generation !== routeGeneration) return newestRoute();
   return routeSession(data.session);
 })();

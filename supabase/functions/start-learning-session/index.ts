@@ -527,7 +527,7 @@ Deno.serve(async (req) => {
     const unitComplete = lifecycleState === "mastery_passed" || latestCheck?.assessment_result === "passed";
 
     if (unitComplete) {
-      return json({ unitComplete: true, unitCode: UNIT_CODE, messageHy: "Բաժնի mastery check-ը արդեն հաջողությամբ անցել եք։" });
+      return json({ unitComplete: true, unitCode: UNIT_CODE, messageHy: "Բաժնի յուրացման ստուգումն արդեն հաջողությամբ անցել եք։" });
     }
     if (finalFailure) {
       return json({
@@ -550,7 +550,7 @@ Deno.serve(async (req) => {
         masteryEligible: false,
         reason: "skills_not_ready",
         requiredSkills: incompleteSkills.map((s) => ({ id: s.id, code: s.code, nameHy: s.name_hy })),
-        messageHy: "Mastery check-ից առաջ ավարտեք դեռ չամրապնդված հմտությունների վարժանքը։",
+        messageHy: "Յուրացման ստուգումից առաջ ավարտեք դեռ չամրապնդված հմտությունների վարժանքը։",
       });
     }
 

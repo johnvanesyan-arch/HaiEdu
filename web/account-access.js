@@ -2,7 +2,7 @@ import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import { showSignOutNotice } from './account-signout.mjs';
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
-import { roleDestination, studentDestination } from "./account-roles.js";
+import { roleDestination, studentDestination, studentJoinRequest } from "./account-roles.js";
 import { newPasswordProblem, authErrorMessage } from "./auth-feedback.mjs";
 import { AUTH_CHALLENGE } from "./auth-challenge-config.mjs";
 import { createAuthChallenge, markChallengePrompt } from "./auth-challenge.mjs";
@@ -10,7 +10,7 @@ import { createAuthChallenge, markChallengePrompt } from "./auth-challenge.mjs";
 showSignOutNotice();
 
 const hashParams = new URLSearchParams(location.hash.slice(1));
-let searchParams = new URLSearchParams(location.search);
+const searchParams = new URLSearchParams(location.search);
 const flowHint = hashParams.get("type") || searchParams.get("type");
 const linkError = hashParams.get("error_code") || searchParams.get("error_code") ||
   (hashParams.get("error") === "access_denied" || searchParams.get("error") === "access_denied"
@@ -35,7 +35,6 @@ const studentInvitationKey = "haiedu:student-invitation";
 // Preserve the Auth fragment until the SDK has established its session.
 if (studentInvitationFromUrl) {
   sessionStorage.setItem(studentInvitationKey, studentInvitationFromUrl);
-  searchParams.delete("student_invitation");
   const clean = new URL(location.href);
   clean.searchParams.delete("student_invitation");
   history.replaceState(null, "", `${clean.pathname}${clean.search}${clean.hash}`);
@@ -46,6 +45,13 @@ if (linkError) {
   // Drop the one-time error fragment without retaining or exposing any link tokens.
   history.replaceState(null, "", location.pathname);
 }
+// Only the class a student is joining is carried between the account views.
+function accountViewPath(view) {
+  const params = new URLSearchParams({ ...(view ? { view } : {}), ...studentJoinRequest(location.search) });
+  return location.pathname + (params.size ? `?${params}` : "");
+}
+$("showRegisterLink").href = accountViewPath("register");
+
 function messageForLinkError() {
   const notice = $("linkErrorMessage");
   notice.textContent = linkError === "otp_expired"
@@ -62,7 +68,6 @@ function show(panel) {
       before: form.querySelector(".auth-actions"),
       messageElement: $(form.id.replace(/Form$/, "Message")),
     });
-    searchParams = new URLSearchParams(location.search);
   } else authChallenge.destroy();
 }
 function message(id, text, error = false, cause) {
@@ -156,12 +161,13 @@ $("registerForm").addEventListener("submit", async (event) => {
     message("registerMessage", (rateLimitMessage(error) ?? (authErrorMessage(error, "register"))), true, error);
   } finally { challenge?.finish(); button.disabled = false; }
 });
-$("registerBackBtn").addEventListener("click", () => {
-  if (!initialAuthReady) return message("registerMessage", "Մուտքը ստուգվում է…");
-  searchParams.delete("view");
-  history.replaceState(null, "", `${location.pathname}${searchParams.size ? `?${searchParams}` : ""}`);
+function returnToLogin(messageId) {
+  if (!initialAuthReady) return message(messageId, "Մուտքը ստուգվում է…");
+  history.replaceState(null, "", accountViewPath());
   show("loginPanel");
-});
+  $("loginEmail").focus();
+}
+$("registerBackBtn").addEventListener("click", () => returnToLogin("registerMessage"));
 $("studentInviteForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const enrollmentToken = sessionStorage.getItem(studentInvitationKey);
@@ -201,14 +207,11 @@ $("studentInviteForm").addEventListener("submit", async (event) => {
 $("showResetBtn").addEventListener("click", () => {
   if (!initialAuthReady) return message("loginMessage", "Մուտքը ստուգվում է…");
   $("resetEmail").value = $("loginEmail").value;
-  history.replaceState(null, "", `${location.pathname}?view=reset`);
+  history.replaceState(null, "", accountViewPath("reset"));
   show("resetPanel");
+  $("resetEmail").focus();
 });
-$("backBtn").addEventListener("click", () => {
-  if (!initialAuthReady) return message("resetMessage", "Մուտքը ստուգվում է…");
-  history.replaceState(null, "", location.pathname);
-  show("loginPanel");
-});
+$("backBtn").addEventListener("click", () => returnToLogin("resetMessage"));
 $("resetForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = event.currentTarget.querySelector('button[type="submit"]');
