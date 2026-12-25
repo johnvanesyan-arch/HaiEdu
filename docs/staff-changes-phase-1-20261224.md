@@ -1,6 +1,6 @@
 # Staff changes, phase 1
 
-Date: 24 December 2026. Status: **[live](#release).** John approved building parts A and B of the [proposal](staff-changes-proposal-20261224.md) and the access rule fix. Part C, giving a class to another teacher, is not approved and not built.
+Date: 24 December 2026. Status: **[live](#release).** John approved building parts A and B of the [proposal](staff-changes-proposal-20261224.md) and the access rule fix. Part C, giving a class to another teacher, followed as [phase 2](staff-changes-phase-2-20261225.md#release).
 
 ## What changes
 
