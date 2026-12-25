@@ -7,7 +7,7 @@ Jump to the [sprint table](#roadmap) and its [status legend](#status-legend) for
 ## Dated updates
 
 <!-- student-course-page-20261224 -->
-**24 December 2026 UTC — [Student rounds one to four released](student-round-four-20261224.md#release).** The student pages from the [audit](student-side-audit-20261224.md) are simplified; the [school admin pages](school-admin-pages-20261224.md#release) are released too. The [master admin pages](master-admin-pages-20261224.md#release) are released. [Staff changes phase 1](staff-changes-phase-1-20261224.md#release) is released; class handover is proposed, not approved. The approved curriculum scope and activation gates are unchanged.
+**24 December 2026 UTC — [Student rounds one to four released](student-round-four-20261224.md#release).** The student pages from the [audit](student-side-audit-20261224.md) are simplified; the [school admin pages](school-admin-pages-20261224.md#release) are released too. The [master admin pages](master-admin-pages-20261224.md#release) are released. [Staff changes phase 1](staff-changes-phase-1-20261224.md#release) is released; [class handover](staff-changes-phase-2-20261225.md) is built, not released. The approved curriculum scope and activation gates are unchanged.
 
 **24 December 2026 UTC — [Student course page released](student-course-page-20261224.md#release).** Teacher screens and the student course page are now simplified; the school admin and master admin pages remain, each needing John's approval. The approved curriculum scope and activation gates are unchanged.
 
