@@ -1,6 +1,6 @@
 # Staff changes, phase 2: giving a class to another teacher
 
-Date: 25 December 2026. Status: **[merged; the site switch is pending](#release).** John approved building part C of the [proposal](staff-changes-proposal-20261224.md#part-c-giving-a-class-to-another-teacher), option 1: the class keeps its teaching record and only its teacher changes.
+Date: 25 December 2026. Status: **[live](#release).** John approved building part C of the [proposal](staff-changes-proposal-20261224.md#part-c-giving-a-class-to-another-teacher), option 1: the class keeps its teaching record and only its teacher changes.
 
 ## What changes
 
@@ -50,7 +50,7 @@ All on 25 December 2026 UTC.
 
 - **Database:** migration `20261225075759_staff_changes_2_forward`. The stored text equals `forward.sql` (sha256 `1e72dd45…`). All 14 function bodies and their rights, the new table with its rights and edit guard, and both review keys were read back and match. No curriculum binding is out of date. Teaching records (243, of which 129 active), enrolments (6), teacher material versions (192), reviews (3) and review drafts (2) are unchanged. No class had been handed over.
 - **Edge Functions:** `manage-school-teacher` v9, `manage-institutional-membership` v9 and `manage-admin-account` v14, all requiring a signed-in caller. Before deployment the live versions matched `main` byte for byte; afterwards every file read back equals the source. Each starts, and refuses an unsigned request with 401.
-- **Pages:** [PR 607](https://github.com/johnvanesyan-arch/HaiEdu/pull/607) merged as `9f43407c`. CI passed on the final branch commit `1587d317`. Pending: CI on the merged commit, both domains serving it, and the comparison of published files.
+- **Pages:** [PR 607](https://github.com/johnvanesyan-arch/HaiEdu/pull/607) merged as `9f43407c`. CI passed on the final branch commit `1587d317`. On the merged commit, which has identical code, the job `phase3-postgres-17` failed first and passed on its one re-run: the browser had lost its connection to the local test server. `haiedu.am` and `www.haiedu.am` serve the merged commit. All 2,171 published files match the merged source.
 - **No independent review:** the automatic code review did not run, because its usage limit was reached.
 - **Not checked on production:** a signed-in handover, and the refusal to end a teacher with an open class.
 
