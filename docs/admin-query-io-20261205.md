@@ -1,7 +1,8 @@
 # Admin query I/O reduction — 5 December 2026
 
 Status: implemented for review; production deployment and exact-PR merge remain
-pending. The user requested optimization of expensive admin reads and repeated
+pending at that date; released 25 December, see the
+[release record](older-pull-requests-review-20261225.md#release). The user requested optimization of expensive admin reads and repeated
 database-wide checks on `armenian-mastery-platform`.
 
 ## Change

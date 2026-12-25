@@ -66,6 +66,6 @@ The matching-names package is installed separately, with its own approval, and r
 - Seen but not changed: at 320px with 200% text, the pupil panel already scrolls 22px sideways because of long words below the name.
 - Teacher bundle, browser assets, interface inventory, icon, font, type and QA trigger checks pass.
 
-Affected production QA: none. No suite matches the changed wording, and the ids and controls the suites use are unchanged.
+Affected production QA: `sprint-14-actions-qa` (teacher page and class names) and `sprint-14d-analytics-qa` (account page). No script change is needed: no suite matches the changed wording, and the ids and controls they use are unchanged. Other suites load shared files changed here but do not exercise the changed behaviour.
 
 Production QA not run (paused by owner). Owner usability acceptance: not given.

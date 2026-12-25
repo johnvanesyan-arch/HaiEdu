@@ -1,6 +1,6 @@
 # Review of older pull requests
 
-25 December 2026 UTC. John asked for the five open non-dependency pull requests to be reviewed before the unreleased December sprints. Nothing in this record has been deployed, and no production data was changed.
+25 December 2026 UTC. John asked for the five open non-dependency pull requests to be reviewed before the unreleased December sprints. The guide list change is released (see [Release](#release)); no guide or history record was changed.
 
 | Pull request | Finding | Disposition |
 | --- | --- | --- |
@@ -20,11 +20,20 @@ The content guides page asks `manage-remediation-guides` for every guide with it
 
 Students are not affected; only content staff use this list. Opening one guide still loads its full text through the unchanged detail request.
 
-**To release, with separate approvals:** install `20261205091018_admin_guide_list_io.sql` (one new service-only view), then deploy `manage-remediation-guides` and read both back. Installing the view first matters: without it the new function cannot list guides. The earlier [design and rollback notes](admin-query-io-20261205.md) still apply.
+**Release order, with separate approvals:** install `20261205091018_admin_guide_list_io.sql` (one new service-only view), then deploy `manage-remediation-guides` and read both back. Installing the view first matters: without it the new function cannot list guides. The earlier [design and rollback notes](admin-query-io-20261205.md) still apply.
 
 ## Chapter Review coverage, open item
 
 A Review counts a question as covered once it is handed out, even if the student abandons the session without answering it. Both `start_chapter_review_atomic` and `private.prepare_governed_lifecycle` do this. Production has two Review sessions and none abandoned, so nobody is affected yet. Changing it alters a learning rule and needs John's decision and a new design covering both paths.
+
+## Release
+
+[PR 611](https://github.com/johnvanesyan-arch/HaiEdu/pull/611) was merged from John's account as `807483fe` on 25 December 2026, with exactly the tested files. John approved each production step separately:
+
+- `admin_guide_list_io` installed (recorded as `20261225114648`). Read back: 1,304 rows, identical to the previous list; only the server role can read it.
+- `manage-remediation-guides` deployed as version 18, sign-in check on. Read back: all four files match the repository. It starts, and refuses a request without sign-in. The 500-row pages cover all 1,304 guides once each.
+
+Not checked: the content guides page with a signed-in content admin.
 
 ## Production QA
 
