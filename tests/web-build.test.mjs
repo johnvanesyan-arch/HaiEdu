@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, writeFile, rm, cp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
+import { createConnection } from 'node:net';
 import path from 'node:path';
 import { buildWebAssets, digest, projectRoot } from '../scripts/build-web-assets.mjs';
 import { checkWebArchive } from '../scripts/check-web-archive.mjs';
@@ -79,6 +80,24 @@ test('deleting an entire older release and its assets cannot evade append-only h
   git('add', 'web-build'); git('commit', '-m', 'incorrectly remove old archive');
   await checkWebArchive(root, { history: false });
   await assert.rejects(checkWebArchive(root), /must be append-only/);
+});
+
+test('the local web server keeps an idle connection open until it is closed itself', { timeout: 20000 }, async t => {
+  const root = await mkdtemp(path.join(tmpdir(), 'haiedu-idle-')); t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(path.join(root, 'ready.json'), '{}');
+  const server = await serveWeb(root), socket = createConnection(Number(new URL(server.origin).port), '127.0.0.1');
+  t.after(async () => { socket.destroy(); await server.close(); });
+  const closed = new Promise(resolve => socket.once('close', () => resolve('closed'))); socket.on('error', () => {});
+  const ask = () => Promise.race([closed, new Promise(resolve => {
+    socket.once('data', bytes => resolve(String(bytes).split('\r\n')[0]));
+    socket.write('GET /ready.json HTTP/1.1\r\nHost: fixture.test\r\n\r\n');
+  })]);
+  assert.equal(await ask(), 'HTTP/1.1 200 OK');
+  // Longer than Node's default idle limit: five seconds and a one-second allowance.
+  await new Promise(resolve => setTimeout(resolve, 7000));
+  assert.equal(await ask(), 'HTTP/1.1 200 OK');
+  await server.close();
+  assert.equal(await closed, 'closed');
 });
 
 test('production preflight verifies executed HTML and chunks even when compatibility source copies still match', async t => {
