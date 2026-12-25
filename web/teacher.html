@@ -241,6 +241,15 @@
               <p id="institutionalClassMessage" class="message" role="status" aria-live="polite"></p>
             </div>
             <div class="join-code-box institutional-invite-box">
+              <section id="schoolListBox" class="school-list-box hidden" aria-labelledby="schoolListTitle" data-testid="class-school-list">
+                <h3 id="schoolListTitle" data-ui-copy="html.teacher.schoolListTitle">Ավելացնել դպրոցի ցանկից</h3>
+                <p class="subtle small" data-ui-copy="html.teacher.schoolListNote">Ըստ դպրոցի ցանկի՝ այս աշակերտները սովորում են նույն զուգահեռում։ Նամակ կամ կոդ պետք չէ։</p>
+                <form id="schoolListForm">
+                  <fieldset><legend data-ui-copy="html.teacher.schoolListLegend">Ընտրեք աշակերտներին</legend><div id="schoolListPupils" class="school-list-pupils"></div></fieldset>
+                  <button id="schoolListAdd" type="submit" disabled data-ui-copy="html.teacher.schoolListAdd">Ավելացնել ընտրվածներին</button>
+                </form>
+              </section>
+              <p id="schoolListMessage" class="message" role="status" aria-live="polite"></p>
               <span class="stat-label" data-ui-copy="html.teacher.span.12">ԱՇԱԿԵՐՏՆԵՐԻ ՀՐԱՎԵՐ</span>
               <strong data-ui-copy="html.teacher.strong.5">Հրավիրել այս դասարան</strong>
               <p class="subtle small" data-ui-copy="html.teacher.p.18">Մուտքագրեք մինչև 20 էլ. հասցե՝ յուրաքանչյուրն առանձին տողով կամ բաժանված ստորակետով։ Յուրաքանչյուր աշակերտ կստանա իր մեկանգամյա, ժամկետային հրավերը՝ կապված հենց այս դասարանի ու առարկայի հետ։</p>

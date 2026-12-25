@@ -30,7 +30,7 @@ async function fixture(t,{width=1280,view='',selected=false,dashboardState,...op
   if(selected)for(const[k,v]of Object.entries({enrollment:id(6),release:id(7),unit:id(8)}))params.set(k,v);
   await page.goto(origin+'/index.html?'+params);
   if(options.signedOut)await page.locator('#publicEntry:not(.hidden)').waitFor();
-  else await page.waitForFunction(()=>document.querySelector('[data-retry-access], .amp-subject-card') || document.querySelector('#multiSubjectHome')?.textContent.includes('Հասանելի դասընթացներ դեռ չկան'));
+  else await page.waitForFunction(()=>document.querySelector('[data-retry-access], .amp-subject-card') || document.querySelector('#multiSubjectHome')?.textContent.includes('Հասանելի դասընթացներ դեռ չկան') || document.querySelector('#multiSubjectHome')?.textContent.includes('Ձեր դասարանը՝'));
   await page.evaluate(()=>document.fonts.ready);
   return {page,errors};
 }
@@ -690,6 +690,19 @@ test('Home next step lands on the same next step of the course page',async t=>{
     const next=page.getByTestId('course-next-step');await expect(next).toHaveAttribute('data-next-step',mode);
     assert.ok(await page.getByTestId('open-'+mode).evaluate(e=>e.getBoundingClientRect().bottom<=document.querySelector('.amp-mobile-nav').getBoundingClientRect().top),mode+': the button is on the first screen');
     assert.equal(await page.evaluate(()=>window.__homeFixture.calls.some(c=>c.name==='start-learning-session')),false);
+    assert.deepEqual(errors,[]);
+  }
+});
+
+test('a pupil the school has placed, but no teacher has added, is told their class instead of only being asked for a code',async t=>{
+  const place={schoolName:'Դպրոց Մեկ',yearLabel:'2026–2027',gradeNumber:8,gradeLabelHy:'8-րդ դասարան',classLabel:'Ա'};
+  for(const gradeReady of [false,true]){
+    const {page,errors}=await fixture(t,{empty:true,schoolPlace:{...place,gradeReady}});
+    await page.getByText('Ձեր դասարանը՝ Դպրոց Մեկ · 8Ա',{exact:true}).waitFor();
+    await page.getByText(gradeReady?/Ձեր ուսուցիչները դեռ չեն ավելացրել/:/առարկաները հարթակում դեռ պատրաստ չեն/).waitFor();
+    // With no published subject there is no class to join, so the large button stays away.
+    assert.equal(await page.locator('#multiSubjectHome').getByRole('link',{name:'Միանալ դասարանին'}).count(),gradeReady?1:0);
+    if(process.env.HAIEDU_SHOTS)await page.screenshot({path:process.env.HAIEDU_SHOTS+'/student-'+(gradeReady?'waiting':'notready')+'.png'});
     assert.deepEqual(errors,[]);
   }
 });

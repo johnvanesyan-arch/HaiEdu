@@ -26,6 +26,8 @@ export const installTeacherPerformanceFixture = ({archives,initialFailure,analyt
     }
     if(fn==='get-teacher-student')return {data:state.studentDetailsById?.[body.studentId]??state.studentDetails};
     if(fn==='manage-writing-assignments'&&body.action==='catalog')return {data:{version:'writing-assignments-v1',tasks:[],hasMore:false,nextOffset:50}};
+    if(fn==='manage-institutional-teacher-class'&&body.action==='pupil_choices')return {data:{pupils:state.schoolPupils??[]}};
+    if(fn==='manage-institutional-teacher-class'&&body.action==='add_pupils'){state.schoolPupils=state.schoolPupils.filter(row=>!body.membershipIds.includes(row.membershipId));return {data:{added:body.membershipIds.length}};}
     if(fn==='manage-student-invitation')return {data:{invitations:[],joinCodes:[]}};
     if(fn==='manage-written-work'&&body.action==='queue'){state.queueStates.push(body.payload.state);return {data:{version:'written-work-v1',queue:state.queueRows,readOnly:false}};}
     throw Error('Unexpected synthetic request: '+fn);

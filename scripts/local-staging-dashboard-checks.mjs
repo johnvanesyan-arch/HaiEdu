@@ -126,7 +126,7 @@ export async function dashboardScreenshots(page, account, directory) {
 }
 
 async function privateDashboardHidden(page,role) {
-  for(const id of ({student:['modePanel'],teacher:['dashboardPanel'],school_admin:['overviewPanel','teachersPanel','resultsPanel','yearPanel']}[role]))
+  for(const id of ({student:['modePanel'],teacher:['dashboardPanel'],school_admin:['overviewPanel','teachersPanel','pupilsPanel','resultsPanel','yearPanel']}[role]))
     await expect(page.locator('#'+id)).toBeHidden();
   await expect.poll(()=>page.locator('body').innerText()).not.toMatch(/Synthetic (school|class) [AB]/);
 }

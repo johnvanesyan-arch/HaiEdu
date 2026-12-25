@@ -258,7 +258,24 @@ a.sa-row:hover strong { text-decoration: underline; }
 .sa-year p:last-child { margin: 10px 0 0 !important; }
 .sa-year strong { display: block; }
 
+/* Pupils: the choice for next year sits beside the name; on a phone it moves below. */
+.sa-years button[aria-pressed="true"] { border-color: var(--forest-accent); background: var(--forest-accent); color: #fff; }
+.sa-fold-body > .sa-actions { margin: 6px 0 12px; }
+.sa-plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 9rem; align-items: center; gap: 8px 12px; padding: 10px 0; }
+.sa-plan strong { overflow-wrap: anywhere; }
+.sa-edit { display: grid; gap: 12px; padding: 0 0 16px; }
+.sa-effects { display: grid; gap: 6px; }
+.school-admin-page .sa-page .sa-effects { margin: 0 0 14px; padding-left: 1.2em; list-style: disc; }
+.sa-transfers > li { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid var(--forest-divider); }
+.sa-transfers > li:first-child { padding-top: 0; border-top: 0; }
+.sa-transfers code { font-size: 1.15em; font-weight: 700; letter-spacing: .06em; overflow-wrap: anywhere; }
+.sa-transfers button.sa-link { justify-self: start; }
+.sa-transfers[hidden] + .sa-transfers > li:first-child { border-top: 0; }
+
 @container hm-workspace (max-width: 42rem) {
+  .sa-plan { grid-template-columns: minmax(0, 1fr) minmax(0, 7rem); }
+  .sa-plan strong { grid-column: 1 / -1; }
+  .sa-plan select:has(+ [hidden]) { grid-column: 1 / -1; }
   .sa-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sa-stat strong { font-size: 1.3rem; }
   .school-admin-page .sa-head h1 { font-size: 1.5rem; }
@@ -282,6 +299,7 @@ a.sa-row:hover strong { text-decoration: underline; }
 
 /* Enlarged text on a phone: one column everywhere. */
 @container hm-workspace (max-width: 17rem) {
+  .sa-plan { grid-template-columns: minmax(0, 1fr); }
   .sa-stats { grid-template-columns: minmax(0, 1fr); }
   .school-admin-page .sa-head h1 { font-size: 1.35rem; }
   body.school-admin-page .sa-page h2 { font-size: 1rem; }
@@ -291,3 +309,8 @@ a.sa-row:hover strong { text-decoration: underline; }
   .sa-row { flex-wrap: wrap; }
   .sa-row > div { flex: 1 0 80%; }
 }
+.sa-actions > :is(a, button) { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.sa-year [data-testid="school-year-start"]:not(:empty) { margin-top: 16px; }
+.sa-effects li, .sa-edit, .sa-transfers > li, .sa-form .form-field span { min-width: 0; overflow-wrap: anywhere; }
+.sa-transfers > li, .sa-edit { grid-template-columns: minmax(0, 1fr); }
+@container hm-workspace (max-width: 17rem) { .school-admin-page .sa-head #pupilsTitle { font-size: 1.15rem; } }

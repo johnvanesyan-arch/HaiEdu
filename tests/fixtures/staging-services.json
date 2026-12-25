@@ -16,7 +16,7 @@
   "get-teacher-dashboard": {},
   "get-teacher-student": {},
   "get-teacher-workspace": {},
-  "manage-institutional-teacher-class": {"actions":["create","rename","archive","activate"]},
+  "manage-institutional-teacher-class": {"actions":["create","rename","archive","activate","pupil_choices","add_pupils"]},
   "manage-student-invitation": {"actions":["list","create_code","revoke","revoke_code"]},
   "provision-student-account": {},
   "get-school-admin-overview": {},
@@ -25,7 +25,9 @@
   "get-school-subject-options": {},
   "manage-school-academic-year": {
     "actions": [
-      "list"
+      "list",
+      "transfers",
+      "pupils"
     ]
   },
   "manage-staff-invitation": {

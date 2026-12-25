@@ -116,7 +116,8 @@ Deno.serve(async (req) => {
     }
 
     const years = requireRows(await admin.from("academic_years")
-      .select("id,label,status,starts_on,ends_on").eq("school_id", schoolId)
+      // A year that was only prepared has no results to choose.
+      .select("id,label,status,starts_on,ends_on").eq("school_id", schoolId).neq("status", "draft")
       .order("starts_on", { ascending: false }));
     const selectedYear = requestedYearId
       ? years.find((row: any) => row.id === requestedYearId)

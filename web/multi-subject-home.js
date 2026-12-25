@@ -183,7 +183,7 @@ async function loadSelected() {
 }
 function updateAccess(detail = {}) {
   if (!ensureRoot()) return;
-  const signature = JSON.stringify([detail.accessStatus ?? '', detail.contexts ?? null]);
+  const signature = JSON.stringify([detail.accessStatus ?? '', detail.contexts ?? null, detail.schoolPlace ?? null]);
   if (signature === accessSignature) return;
   if(customTaskView?.hasUnsaved()){deferredTaskAccess=detail;return;}
   accessSignature = signature; ++epoch; clearAssignments();
@@ -198,7 +198,11 @@ function updateAccess(detail = {}) {
   }
   if (!courses.length) {
     selected = null; requestedCourse = '';
-    root.innerHTML = state(uiText('home.emptyCoursesTitle'), uiText('home.emptyCoursesBody')) + `<a class="button-link" href="./join.html">${esc(uiText('home.joinClass'))}</a>`+globalHistorySlot();void mountGlobalHistory();
+    // The school may have moved this pupil to a grade before any teacher added them. Say so instead of "join a class".
+    const place = detail.schoolPlace;
+    const waiting = !place?.gradeLabelHy ? '' : state(uiText('home.placeTitle', {place: [place.schoolName, place.classLabel ? `${place.gradeNumber}${place.classLabel}` : place.gradeLabelHy].filter(Boolean).join(' · ')}),
+      place.gradeReady ? uiText('home.placeWaiting') : uiText('home.placeNotReady'));
+    root.innerHTML = (waiting || state(uiText('home.emptyCoursesTitle'), uiText('home.emptyCoursesBody'))) + (waiting && !place.gradeReady ? '' : `<a class="button-link" href="./join.html">${esc(uiText('home.joinClass'))}</a>`)+globalHistorySlot();void mountGlobalHistory();
     return;
   }
   const handoff = view === 'home' ? joinedCourse() : undefined;

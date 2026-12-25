@@ -18,12 +18,13 @@ function world() {
   return {
     role: 'school_admin',
     schools: [{id: 's1', name: 'Դպրոց Մեկ', school_code: 'CODE-1'}],
-    years: [{id: 'y1', label: 'Այս տարի', starts_on: `${year}-01-01`, ends_on: `${year}-12-31`, status: 'active'}, {id: 'y0', label: 'Նախորդ տարի', starts_on: '2020-09-01', ends_on: '2021-05-31', status: 'archived'}],
+    years: [{id: 'y1', label: 'Այս տարի', starts_on: `${year}-01-01`, ends_on: `${year + 1}-12-31`, status: 'active'}, {id: 'y0', label: 'Նախորդ տարի', starts_on: '2020-09-01', ends_on: '2021-05-31', status: 'archived'}],
     teachers: [teacher('t1', 'Ուսուցիչ Ա', [klass('c1', '7Ա'), klass('c2', '7Բ'), klass('c9', '6Ա', false)]), teacher('t2', 'Ուսուցիչ Բ'),
       teacher('t3', 'Ուսուցիչ Գ', [], 'archived'), teacher('t4', 'Ուսուցիչ Դ', [], 'ended')],
     subjects: [{id: 'sub-a', nameHy: 'Առարկա Ա'}, {id: 'sub-b', nameHy: 'Առարկա Բ'}],
     invitations: [{invitation_id: 'i1', kind: 'teacher', recipient_email: 'waiting@example.test', school_id: 's1', subject_name: 'Առարկա Ա', expires_at: `${year}-12-30T10:00:00Z`, expired: false},
       {invitation_id: 'i2', kind: 'teacher', recipient_email: 'expired@example.test', school_id: 's1', subject_name: 'Առարկա Ա', expires_at: `${year}-01-02T10:00:00Z`, expired: true}],
+    pupils: [], offers: {incoming: [], outgoing: []},
     fail: [], refuse: {},
   };
 }
@@ -68,8 +69,33 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
       if (name === 'manage-school-academic-year') {
         if (body.action === 'list') return {data: {years: w.years}};
         if (body.action === 'create') { w.years = [{id: 'new', label: body.label, starts_on: body.startsOn, ends_on: body.endsOn, status: 'active'}]; return {data: {yearId: 'new'}}; }
+        if (body.action === 'prepare') { w.years = [...w.years.filter(row => row.id !== 'next'), {id: 'next', label: body.label, starts_on: body.startsOn, ends_on: body.endsOn, status: 'draft'}]; return {data: {yearId: 'next'}}; }
+        if (body.action === 'transfers') return {data: {transfers: w.offers}};
+        const year = w.years.find(row => row.id === body.yearId);
+        if (body.action === 'pupils') return {data: {list: {year: {id: year.id, label: year.label, status: year.status}, previousYear: null,
+          grades: [6, 7, 8, 9].map(number => ({id: `g${number}`, number, label: `${number}-րդ դասարան`, ready: number === 7})),
+          pupils: w.pupils.map(row => year.status === 'draft' || w.moved ? {...row, fromGradeId: row.gradeId, fromLabel: row.classLabel, gradeId: null, classLabel: '', outcome: null, version: 0, ...row.next}
+            : {...row, fromGradeId: null, fromLabel: '', outcome: null, version: 0, ...row.now})}}};
+        if (body.action === 'place') {
+          for (const change of body.changes) {
+            const row = w.pupils.find(item => item.membershipId === change.membershipId), key = year.status === 'draft' || w.moved ? 'next' : 'now';
+            row[key] = {outcome: change.outcome === 'grade' ? 'promoted' : change.outcome, gradeId: change.gradeId ?? null, classLabel: change.classLabel ?? '', version: change.version + 1};
+          }
+          return {data: {saved: body.changes.length}};
+        }
+        if (body.action === 'start') { w.years = [{...year, status: 'active', starts_on: new Date().toISOString().slice(0, 10)}, ...w.years.filter(row => row !== year).map(row => ({...row, status: 'closed'}))];
+          w.pupils = w.pupils.filter(row => row.next?.outcome !== 'leaving'); w.moved = true; return {data: {year: {started: true, left: 1, undecided: body.undecided}}}; }
+        if (body.action === 'offer_transfer') { w.offers.outgoing.push({id: 'o1', pupilName: 'Անի Օրինակ', schoolName: 'Դպրոց Երկու', reference: 'ABCDE12345', status: 'offered', expiresAt: '2027-01-08T10:00:00Z'});
+          w.pupils.find(row => row.membershipId === body.membershipId).transferOffered = true; return {data: {transfer: {id: 'o1', reference: 'ABCDE12345', schoolName: 'Դպրոց Երկու'}}}; }
+        if (body.action === 'close_transfer') { w.offers = {incoming: [], outgoing: w.offers.outgoing.map(row => ({...row, status: 'cancelled'}))}; for (const row of w.pupils) row.transferOffered = false; return {data: {closed: true}}; }
+        if (body.action === 'accept_transfer') {
+          if (body.reference !== 'FGHIJ-67890') return {data: {transfer: {accepted: false, open: true}}};
+          w.offers.incoming = []; w.pupils.push({membershipId: 'm9', name: 'Նոր Աշակերտ', active: true, gradeId: null, classLabel: '', transferOffered: false});
+          return {data: {transfer: {accepted: true, membershipId: 'm9', pupilName: 'Նոր Աշակերտ'}}};
+        }
         return {data: {updated: true}};
       }
+      if (name === 'manage-institutional-membership') { w.pupils = w.pupils.filter(row => row.membershipId !== body.membershipId); return {data: {updated: true}}; }
       if (name === 'manage-staff-invitation') {
         if (body.action === 'list') return {data: {invitations: w.invitations}};
         if (body.action === 'revoke') { w.invitations = w.invitations.filter(row => row.invitation_id !== body.invitationId); return {data: {revoked: true}}; }
@@ -239,8 +265,8 @@ test('the school cannot be changed while a change is being saved, so its result 
   await page.locator('#yearLabel').fill('Նոր տարի');
   await page.locator('#yearStart').fill('2030-09-01');
   await page.locator('#yearEnd').fill('2031-05-31');
-  await hold('manage-school-academic-year:create');
-  await page.getByRole('button', {name: 'Բացել տարին'}).click();
+  await hold('manage-school-academic-year:prepare');
+  await page.getByRole('button', {name: 'Պահպանել տարին'}).click();
   await expect(school).toBeDisabled();
   await release();
   await expect(page.locator('#yearMessage')).toHaveClass(/is-success/);
@@ -624,5 +650,165 @@ for (const path of ['school-admin.html#teachersPanel', 'school-teacher.html?scho
   await page.evaluate(() => { for (const listener of window.__auth) listener('SIGNED_OUT', null); });
   const text = await page.locator('main').evaluate(element => element.textContent);
   for (const secret of ['Ուսուցիչ Ա', 'Դպրոց Մեկ', '7Ա', '@example.test']) assert.ok(!text.includes(secret), `${secret} is gone`);
+  assert.deepEqual(errors, []);
+});
+
+const pupil = (membershipId, name, gradeId, classLabel) => ({membershipId, name, active: true, gradeId, classLabel, transferOffered: false});
+function schoolWithPupils({over = false} = {}) {
+  const state = world(), now = Date.now(), date = days => new Date(now + days * 86400000).toISOString().slice(0, 10);
+  state.years = [{id: 'y1', label: '2025–2026', starts_on: date(-200), ends_on: date(over ? -3 : 30), status: 'active'}];
+  state.pupils = [pupil('m1', 'Անի Օրինակ', 'g7', 'Ա'), pupil('m2', 'Բենի Օրինակ', 'g7', 'Ա'), pupil('m3', 'Գայանե Օրինակ', 'g7', 'Բ'), pupil('m4', 'Դավիթ Օրինակ', 'g9', '')];
+  state.next = {id: 'next', label: '2026–2027', starts_on: date(90), ends_on: date(350), status: 'draft'};
+  return state;
+}
+const row = (page, name) => page.getByTestId('pupil-plan').filter({hasText: name});
+
+test('next year is prepared early, each pupil is decided, and nothing starts before this year ends', async t => {
+  const state = schoolWithPupils();
+  const {page, errors, calls} = await open(t, 'school-admin.html', state);
+  await page.getByTestId('school-home-todo').getByRole('link', {name: 'Պատրաստել', exact: true}).click();
+  const form = page.getByTestId('school-year-new');
+  await form.getByText('Պատրաստել հաջորդ ուսումնական տարին').click();
+  await page.locator('#yearLabel').fill('2026–2027');
+  await page.locator('#yearStart').fill(state.next.starts_on);
+  await page.locator('#yearEnd').fill(state.next.ends_on);
+  await page.getByRole('button', {name: 'Պահպանել տարին'}).click();
+  const draft = page.getByTestId('school-year-draft');
+  await expect(draft).toContainText('պատրաստվում է');
+  await expect(draft).toContainText('Որոշված է 0 աշակերտի դասարանը՝ 4-ից։');
+  await expect(draft.getByRole('button', {name: 'Սկսել տարին'})).toHaveCount(0);
+  await expect(form).toBeHidden();
+  assert.equal((await calls('manage-school-academic-year', 'create')).length, 0);
+
+  await draft.getByRole('link', {name: 'Որոշել աշակերտների դասարանները'}).click();
+  await expect(page.getByRole('heading', {level: 1})).toHaveText(['Աշակերտներ']);
+  const groups = page.getByTestId('pupils-group'), first = groups.first();
+  await expect(groups).toHaveCount(3);
+  await expect(first.getByRole('button', {name: 'Պահպանել'})).toBeDisabled();
+  await first.getByRole('button', {name: 'Չորոշվածներին փոխադրել 8-րդ դասարան'}).click();
+  // Pressing the class button only fills in the choices; saving is a separate step.
+  assert.equal((await calls('manage-school-academic-year', 'place')).length, 0);
+  await expect(page.getByTestId('pupils-no-programme')).toContainText('8-րդ դասարան');
+  await row(page, 'Բենի').getByRole('combobox').selectOption({label: 'Մնում է նույն դասարանում · 7-րդ դասարան'});
+  await row(page, 'Բենի').getByRole('textbox').fill('Գ');
+  await first.getByRole('button', {name: 'Պահպանել'}).click();
+  await expect(page.locator('#pupilsMessage')).toHaveText('Պահպանված է։ Աշակերտներ՝ 2։');
+  await expect(page.getByTestId('pupils-progress')).toHaveText('Որոշված է 2 աշակերտի դասարանը՝ 4-ից։');
+  assert.deepEqual((await calls('manage-school-academic-year', 'place'))[0].changes, [
+    {membershipId: 'm1', version: 0, outcome: 'grade', gradeId: 'g8', classLabel: 'Ա'}, {membershipId: 'm2', version: 0, outcome: 'grade', gradeId: 'g7', classLabel: 'Գ'}]);
+
+  // Unsaved choices are not lost by looking at the other year.
+  await groups.nth(1).locator('summary').click();
+  await row(page, 'Գայանե').getByRole('combobox').selectOption({label: 'Փոխադրվում է 8-րդ դասարան'});
+  await page.getByTestId('pupils-years').getByRole('button', {name: /Այս տարի/}).click();
+  await expect(page.locator('#pupilsMessage')).toHaveText('Նախ պահպանեք կատարած փոփոխությունները։');
+  await expect(row(page, 'Գայանե').getByRole('combobox')).toHaveValue('g8');
+  assert.deepEqual(errors, []);
+});
+
+test('the finished year gives way to the prepared one only after the school sees what will happen', async t => {
+  const state = schoolWithPupils({over: true});
+  state.years.push(state.next);
+  state.pupils[0].next = {outcome: 'promoted', gradeId: 'g8', classLabel: 'Ա', version: 1};
+  state.pupils[3].next = {outcome: 'leaving', gradeId: null, classLabel: '', version: 1};
+  const {page, errors, calls} = await open(t, 'school-admin.html', state);
+  await page.getByTestId('school-home-todo').getByRole('link', {name: 'Սկսել տարին'}).click();
+  const draft = page.getByTestId('school-year-draft');
+  await draft.getByRole('button', {name: 'Սկսել տարին'}).click();
+  await expect(draft).toContainText('հեռացող աշակերտներ՝ 1');
+  await expect(draft).toContainText('Չորոշված աշակերտներ՝ 2');
+  assert.equal((await calls('manage-school-academic-year', 'start')).length, 0);
+  await page.evaluate(() => { window.__w.refuse['manage-school-academic-year:start'] = [409, 'school_place_changed']; });
+  await draft.getByRole('button', {name: 'Սկսել տարին'}).click();
+  await expect(page.locator('#yearMessage')).toContainText('Ցանկը մինչ այդ փոխվել է։');
+  await page.evaluate(() => { window.__w.refuse = {}; });
+  await draft.getByRole('button', {name: 'Սկսել տարին'}).click();
+  await expect(draft).toContainText('Չորոշված աշակերտներ՝ 2');
+  await draft.getByRole('button', {name: 'Սկսել տարին'}).click();
+  await expect(page.locator('#yearMessage')).toContainText('տարին սկսված է։');
+  await expect(draft).toHaveCount(0);
+  assert.deepEqual((await calls('manage-school-academic-year', 'start')).map(body => [body.yearId, body.undecided]), [['next', 2], ['next', 2]]);
+
+  // Pupils nobody decided about can still be placed; leaving next year is no longer a choice.
+  await menu(page, 'Աշակերտներ').click();
+  await expect(row(page, 'Բենի')).toBeVisible();
+  await expect(row(page, 'Բենի').getByRole('combobox').locator('option[value="leaving"]')).toHaveCount(0);
+  await expect(page.locator('#pupilsPanel')).not.toContainText('Դավիթ');
+  assert.deepEqual(errors, []);
+});
+
+test('this year: change a class, end access after a second step, and move a pupil to another school with a code', async t => {
+  const {page, errors, calls} = await open(t, 'school-admin.html#pupilsPanel', schoolWithPupils());
+  const line = name => page.getByTestId('pupil-row').filter({hasText: name}), editor = page.getByTestId('pupil-editor');
+  await line('Անի').getByRole('button', {name: 'Փոխել՝ Անի Օրինակ'}).click();
+  await expect(editor.getByRole('combobox', {name: 'Դասարան', exact: true})).toHaveValue('g7');
+  await editor.getByLabel('Տառ (եթե կա)').fill('Բ');
+  await editor.getByRole('button', {name: 'Պահպանել'}).click();
+  await expect(page.locator('#pupilsMessage')).toHaveText('Անի Օրինակ․ դասարանը պահպանված է։');
+
+  await expect(page.getByTestId('pupils-group').filter({hasText: 'Անի'}).locator('summary')).toHaveText('7Բ · 2 աշակերտ');
+  if (!await line('Անի').isVisible()) await page.getByTestId('pupils-group').filter({hasText: 'Անի'}).locator('summary').click();
+  await line('Անի').getByRole('button').click();
+  await editor.getByRole('button', {name: 'Տեղափոխել այլ դպրոց'}).click();
+  await editor.getByLabel('Մյուս դպրոցի կոդը').fill('CODE-2');
+  await editor.getByRole('button', {name: 'Առաջարկել տեղափոխությունը'}).click();
+  const transfer = page.getByTestId('transfer-out');
+  await expect(transfer).toContainText('ABCDE-12345');
+  await expect(line('Անի')).toContainText('սպասում է տեղափոխության');
+  await transfer.getByRole('button', {name: 'Չեղարկել առաջարկը'}).click();
+  await expect(transfer).toContainText('Առաջարկը չեղարկված է։');
+
+  await line('Անի').getByRole('button').click();
+  await editor.getByRole('button', {name: 'Հեռացել է դպրոցից'}).click();
+  assert.equal((await calls('manage-institutional-membership')).length, 0);
+  await editor.getByRole('button', {name: 'Հաստատել հեռանալը'}).click();
+  await expect(page.locator('#pupilsMessage')).toHaveText('Անի Օրինակ․ դպրոցի հասանելիությունը փակված է։');
+  assert.deepEqual(await calls('manage-institutional-membership'), [{action: 'end_membership', membershipId: 'm1', reason: 'withdrawn'}]);
+  assert.deepEqual(errors, []);
+});
+
+test('a pupil from another school arrives only with its code, and sign-out leaves nothing behind', async t => {
+  const state = schoolWithPupils();
+  state.offers.incoming = [{id: 'i9', schoolName: 'Դպրոց Երեք', offeredAt: '2026-12-20T10:00:00Z', expiresAt: '2027-01-03T10:00:00Z'}];
+  const {page, errors, calls} = await open(t, 'school-admin.html', state);
+  await page.getByTestId('school-home-todo').getByRole('link', {name: 'Դիտել'}).click();
+  const offer = page.getByTestId('transfer-in');
+  await expect(offer).toContainText('Աշակերտ՝ «Դպրոց Երեք» դպրոցից');
+  await offer.getByLabel('Տեղափոխության կոդ').fill('WRONG-00000');
+  await offer.getByRole('button', {name: 'Ընդունել աշակերտին'}).click();
+  await expect(offer.getByRole('status')).toHaveText('Կոդը սխալ է։ Ստուգեք և նորից մուտքագրեք։');
+  await offer.getByLabel('Տեղափոխության կոդ').fill('FGHIJ-67890');
+  await offer.getByRole('button', {name: 'Ընդունել աշակերտին'}).click();
+  await expect(page.locator('#pupilsMessage')).toContainText('Նոր Աշակերտ․ աշակերտն ընդունված է։');
+  await expect(page.getByTestId('pupils-group').first()).toContainText('Դասարանը նշված չէ');
+  await expect(page.getByTestId('school-transfers')).toBeHidden();
+  assert.equal((await calls('manage-school-academic-year', 'accept_transfer')).length, 2);
+  await page.evaluate(() => { for (const listener of window.__auth) listener('SIGNED_OUT', null); });
+  await expect(page.locator('#pupilsPanel')).not.toContainText('Օրինակ');
+  assert.deepEqual(errors, []);
+});
+
+for (const [width, scale] of [[1280, 100], [390, 100], [320, 200]]) test(`Pupils and the prepared year fit ${width}px at ${scale}% text`, async t => {
+  const state = schoolWithPupils({over: true});
+  state.years.push(state.next);
+  state.offers = {incoming: [{id: 'i9', schoolName: 'Երևանի թիվ 999 միջնակարգ դպրոց', offeredAt: '2026-12-20T10:00:00Z', expiresAt: '2027-01-03T10:00:00Z'}],
+    outgoing: [{id: 'o1', pupilName: 'Անի Օրինակ', schoolName: 'Դպրոց Երկու', reference: 'ABCDE12345', status: 'offered', expiresAt: '2027-01-08T10:00:00Z'}]};
+  state.pupils[1].next = {outcome: 'promoted', gradeId: 'g8', classLabel: 'Ա', version: 1};
+  const {page, errors} = await open(t, 'school-admin.html#pupilsPanel', state, {width, scale});
+  const shot = async name => { await fits(page, name); if (process.env.HAIEDU_SHOTS) await page.screenshot({path: `${process.env.HAIEDU_SHOTS}/${name}-${width}-${scale}.png`, fullPage: true}); };
+  await expect(row(page, 'Անի')).toBeVisible();
+  await shot('pupils-next');
+  await menu(page, 'Ուսումնական տարի').click();
+  await page.getByTestId('school-year-draft').getByRole('button', {name: 'Սկսել տարին'}).click();
+  await expect(page.getByTestId('school-year-start')).toContainText('Չորոշված');
+  await shot('year-start');
+  await menu(page, 'Գլխավոր').click();
+  await shot('home');
+  await page.evaluate(() => { window.__w.years = window.__w.years.filter(row => row.status === 'active').map(row => ({...row, ends_on: '2099-01-01'})); });
+  await page.locator('#overviewSchool').dispatchEvent('change');
+  await menu(page, 'Աշակերտներ').click();
+  await page.getByTestId('pupil-row').filter({hasText: 'Անի'}).getByRole('button').click();
+  await page.getByRole('button', {name: 'Տեղափոխել այլ դպրոց'}).or(page.getByRole('button', {name: 'Հեռացել է դպրոցից'})).first().click();
+  await shot('pupils-now');
   assert.deepEqual(errors, []);
 });

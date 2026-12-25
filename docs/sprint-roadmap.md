@@ -926,7 +926,7 @@ Routing guidance before Sprint 11 technical handoff, preserved for history. That
 | 16.5 | Student dashboard and cross-role workspace usability | 🟡 | Design accepted; reviewed student/staff workspace capabilities and B.12.2 performance delivered. B.12.3 stabilization, comprehensive QA dispositions and final owner usability remain open. Subjects are paused after English C47; full four-subject16.5C/16.4 and Sprint17 remain gated. See [current QA](comprehensive-qa-20261102.md). |
 | 17 | Grade 7 Four-Subject School MVP Pilot | ⏳ | Run the formal school-level MVP pilot only after Sprint 16.4 four-subject integration and Sprint 16.5 design/usability acceptance pass; technical QA may continue earlier. |
 | 18 | Production Hardening & Curriculum-Change Operations | ⏳ | Address scale, performance, security, observability, incident response, backup/restore, data-integrity checks, controlled rollout, safe curriculum-version migration/rollback and centralized Armenian localization architecture. |
-| 18.5 | Academic-Year Lifecycle, Rollover & Continuity | ⏳ | Approved design; implementation and acceptance pending. Headmaster approves progression and activates the year, then teachers create subject classrooms with fixed selectors; preserve account identity, eligibility checks and read-only history. Documentation reconciliation is complete. |
+| 18.5 | Academic-Year Lifecycle, Rollover & Continuity | ⏳ | 25 December 2026: the branch stays unreleased; a [smaller build](school-years-20261225.md) replaces its year, moving-up and transfer parts and awaits release. Original scope: approved design; implementation and acceptance pending. Headmaster approves progression and activates the year, then teachers create subject classrooms with fixed selectors; preserve account identity, eligibility checks and read-only history. Documentation reconciliation is complete. |
 | 19 | Public / Institutional Beta | ⏳ | Controlled external beta with repeatable school onboarding, support/escalation, tenant-isolated administration, controlled enrollment and explicit curriculum-release identity. |
 | 20 | Physics Grade Expansion — Physics 8–12 | ⏳ | Expand Physics vertically by mapping each grade to its applicable current programme rather than copying Physics 7 upward. |
 | 21 | Post-MVP Subject / Grade Expansion | ⏳ | Onboard the next priority subject/grade combination using the four-subject Grade 7 evidence model and verify repeatability beyond the MVP bundle. |
@@ -2356,6 +2356,8 @@ new official standard/programme/amendment
 Bad curriculum releases must be reversible without corrupting historical learner evidence. Content corrections/disputes must preserve question provenance and prior versions rather than silently editing validated production history.
 
 ## Sprint 18.5 — Academic-Year Lifecycle, Rollover & Continuity
+
+**25 December 2026:** John chose a smaller build on today's pages. See [School years](school-years-20261225.md). The rest of this section is the original scope.
 
 **Status:** Approved design; implementation, migration execution and acceptance pending. The summary reconciliation is complete as of 2026-10-10. Current disposition is in the [status register](project-status.md); the [detailed rollover policy](academic-year-rollover-localization-policy.md), including final decisions dated 2026-10-05, governs implementation.
 

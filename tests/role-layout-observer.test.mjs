@@ -11,7 +11,7 @@ import vm from "node:vm";
 const focusSource = readFileSync(new URL("../web/navigation-focus.mjs", import.meta.url), "utf8").replace(/^export /gm, "");
 const source = focusSource + "\n" + readFileSync(new URL("../web/role-layout.js", import.meta.url), "utf8")
   .replace(/^import .*;\n/gm, "");
-const schoolViews = ["overviewPanel", "teachersPanel", "resultsPanel", "yearPanel"];
+const schoolViews = ["overviewPanel", "teachersPanel", "pupilsPanel", "resultsPanel", "yearPanel"];
 const platformViews = ["overviewSection", "schoolsSection", "accountsSection", "archiveSection", "deletionsSection", "auditSection"];
 const workspaceGates = {
   teacher: "dashboardPanel", school: "overviewPanel", schoolTeacher: "teacherDetailPanel",

@@ -731,6 +731,12 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
       : "Արխիվացված դասարանի համար նոր կոդ ստեղծել հնարավոր չէ։", !klass.isActive);
     updateInstitutionalStudentEmailCount();
     renderInstitutionalStudentInviteResults([]);
+    // The page reads the class again after adding, so the result is kept for that one redraw.
+    setMessage("schoolListMessage", schoolListDone?.classId === klass.id ? schoolListDone.text : "");
+    schoolListDone = null;
+    ++schoolListVersion;
+    $("schoolListBox").classList.add("hidden");
+    $("schoolListPupils").replaceChildren();
     setMessage("institutionalStudentInviteMessage", klass.isActive
       ? ""
       : "Արխիվացված դասարանին նոր աշակերտ հրավիրել հնարավոր չէ։", !klass.isActive);
@@ -787,6 +793,7 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
       isSupport:studentHasNeedsSupport,canLeave:allowTeacherLeave,
       onBeforeTab:()=>{closeDrawer({restoreFocus:false});disposeWriting();disposeWriting=()=>{};$("teacherWrittenWork").replaceChildren();},
       onFilterChange:()=>renderSchoolRoster(klass),
+      onInvites:()=>{void loadSchoolList(klass);},
       onRoute:url=>navigateTeacherView(url.searchParams.get('view'),true,url),
       libraryHref:$("teacherResourcesLink").getAttribute('href')});
     return;
@@ -915,6 +922,60 @@ async function loadInstitutionalStudentInvitations(klass = selectedClass()) {
   renderInstitutionalStudentInvitations(data.invitations);
   renderInstitutionalJoinCodes(data.joinCodes);
 }
+
+// Pupils the school has already placed in this grade. The teacher adds them without e-mail addresses.
+let schoolListVersion = 0;
+async function loadSchoolList(klass = selectedClass()) {
+  const mine = ++schoolListVersion, version = dashboardLoadVersion;
+  $("schoolListBox").classList.add("hidden");
+  $("schoolListPupils").replaceChildren();
+  $("schoolListAdd").disabled = true;
+  if (!klass?.isActive || !dashboard?.institutionalTeacher || !klass.assignmentId) return;
+  const { data, error } = await readOnce("manage-institutional-teacher-class", {
+    action: "pupil_choices", classId: klass.id, assignmentId: klass.assignmentId,
+  });
+  if (mine !== schoolListVersion || version !== dashboardLoadVersion || selectedClassId !== klass.id || !dashboard) return;
+  // Without the list the teacher still has e-mail invitations, so a failed read adds nothing here.
+  if (error || !Array.isArray(data?.pupils) || !data.pupils.length) return;
+  const own = String(klass.name ?? "").toUpperCase().match(/^\s*\d*\s*[-«"]?\s*(\p{L}{1,3})(?!\p{L})/u)?.[1] ?? "";
+  $("schoolListPupils").replaceChildren(...data.pupils.map((pupil) => {
+    const label = document.createElement("label"), box = document.createElement("input"), text = document.createElement("span");
+    box.type = "checkbox"; box.value = pupil.membershipId;
+    // Chosen beforehand only when the school named this very class and the pupil has no other one for the subject.
+    box.checked = Boolean(own) && String(pupil.classLabel ?? "").toUpperCase() === own && !pupil.otherClass;
+    text.textContent = [pupil.name, pupil.classLabel && `${klass.gradeNumber ?? ""}${pupil.classLabel}`,
+      pupil.otherClass && `արդեն կա «${pupil.otherClass}» դասարանում`].filter(Boolean).join(" · ");
+    label.append(box, text);
+    return label;
+  }));
+  syncSchoolListButton();
+  $("schoolListBox").classList.remove("hidden");
+}
+const chosenPupils = () => [...$("schoolListPupils").querySelectorAll("input:checked")].map((box) => box.value);
+function syncSchoolListButton() {
+  const count = chosenPupils().length;
+  $("schoolListAdd").disabled = !count || count > 60;
+  $("schoolListAdd").textContent = count ? `Ավելացնել ընտրվածներին · ${count}` : "Ավելացնել ընտրվածներին";
+}
+async function addFromSchoolList(event) {
+  event.preventDefault();
+  if (classActionBlocked()) return;
+  const klass = selectedClass(), membershipIds = chosenPupils();
+  if (!klass?.isActive || !membershipIds.length) return;
+  $("schoolListAdd").disabled = true;
+  setMessage("schoolListMessage", "Ավելացվում է…");
+  const { data, error, stale } = await runClassAction(klass, "manage-institutional-teacher-class", {
+    body: { action: "add_pupils", classId: klass.id, assignmentId: klass.assignmentId, membershipIds },
+  });
+  if (stale) return;
+  if (error || !Number.isInteger(data?.added)) {
+    setMessage("schoolListMessage", rateLimitMessage(error) ?? "Աշակերտները չավելացան։ Ցանկը կարող է փոխված լինել․ ստուգեք և կրկին փորձեք։", true);
+    return loadSchoolList(klass);
+  }
+  schoolListDone = { classId: klass.id, text: `Ավելացված աշակերտներ՝ ${data.added}։` };
+  await loadDashboard();
+}
+let schoolListDone = null;
 
 function parseInstitutionalStudentEmails(value) {
   const seen = new Set();
@@ -1668,6 +1729,8 @@ $("renameClassForm").addEventListener("submit", (event) => renameSelectedClass(e
 $("institutionalRenameClassBtn").addEventListener("click", () => setClassRenameEditor("institutional", true));
 $("institutionalRenameClassCancelBtn").addEventListener("click", () => setClassRenameEditor("institutional", false));
 $("institutionalRenameClassForm").addEventListener("submit", (event) => renameSelectedClass(event, true));
+$("schoolListForm").addEventListener("submit", addFromSchoolList);
+$("schoolListPupils").addEventListener("change", syncSchoolListButton);
 $("institutionalStudentInviteForm").addEventListener("submit", submitInstitutionalStudentInvitation);
 $("institutionalStudentEmail").addEventListener("input", updateInstitutionalStudentEmailCount);
 $("refreshInstitutionalInvites").addEventListener("click", () => loadInstitutionalStudentInvitations());

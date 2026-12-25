@@ -208,6 +208,9 @@ jobs:
       - name: Verify pupils with the same name are told apart
         timeout-minutes: 8
         run: python tests/matching-pupil-names-integration.py
+      - name: Verify school years, moving pupils up and moving between schools
+        timeout-minutes: 8
+        run: python tests/school-years-integration.py
       - name: Install Chromium for owned local staging
         run: npx playwright install --with-deps chromium
       - name: Verify pinned gateway success and denial response integrity
