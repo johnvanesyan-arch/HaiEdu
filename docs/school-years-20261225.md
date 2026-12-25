@@ -45,7 +45,16 @@ Scope under the subject-neutral policy: shared core. Grades and programmes come 
 
 All checks use made-up accounts.
 
-<!-- results -->
+| Check | Result |
+|---|---|
+| Database rehearsal (`tests/school-years-integration.py`, now in CI) | All 9 checks pass: install and undo, rights, preparing, decisions, two starts at once, adding pupils, transfers, two acceptances at once, account removal |
+| Standard tests | 2,348 pass |
+| Browser tests, all 94 files | 1,390 pass. Two files first ended with an error because their test setup did not know the new school-list request. After correcting the setup, both files and every file sharing it pass |
+| New browser regressions | 9: preparing, starting, this year's changes, arriving from another school, three page sizes, the teacher's list, the student message |
+| Widths | School admin screens do not scroll sideways at 1280 and 390 pixels, and at 320 pixels with 200% text. The teacher's list and the student message were viewed at desktop width only |
+| Build, wording and QA trigger checks | Pass |
+
+Not checked: Edge Functions running against a real server, a signed-in check on production, speed with large schools, and an independent review.
 
 Affected production QA: `sprint-14-actions-qa`, `sprint-14d-analytics-qa` (both load the new file and call changed functions). Their scripts do not use the changed controls; the browser guard allows the new reads and still refuses the new changes. Production QA not run (paused by owner).
 

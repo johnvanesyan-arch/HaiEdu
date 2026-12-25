@@ -70,6 +70,7 @@ export async function todayFixture(browser,t,{count=2,initialURL='?view=home',co
     if(body.readMode==='class')data.classes=data.classes.filter(c=>c.id===body.classId).map(c=>({...c,analyticsAvailable:false,unitOptions:[{curriculumReleaseId:id(501),unitId:id(511),unitSequence:1,unitTitleHy:'Փորձնական բաժին',releaseNumber:1}],selectedUnit:{curriculumReleaseId:id(501),unitId:id(511),unitTitleHy:'Փորձնական բաժին'}}));
    // Assignments opens an only class by itself and lists its drafts at once.
    }else if(fn==='manage-teacher-task-drafts'&&body.action==='list')data={version:'teacher-task-drafts-v1',drafts:[],readOnly:false,hasMore:false,nextOffset:50};
+   else if(fn==='manage-institutional-teacher-class'&&body?.action==='pupil_choices')data={pupils:[]};
    else if(fn==='manage-student-invitation')data={invitations:[],joinCodes:[]};else throw Error('Unexpected fixture API '+fn);
    return route.fulfill({status,contentType:'application/json',body:JSON.stringify(data)});
   }
