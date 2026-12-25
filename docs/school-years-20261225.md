@@ -56,7 +56,7 @@ All checks use made-up accounts.
 
 Not checked: Edge Functions running against a real server, a signed-in check on production, speed with large schools, and an independent review.
 
-Affected production QA: `sprint-14-actions-qa`, `sprint-14d-analytics-qa` (both load the new file and call changed functions). Their scripts do not use the changed controls; the browser guard allows the new reads and still refuses the new changes. Production QA not run (paused by owner).
+Affected production QA: ten suites, listed under [Production QA audit](#production-qa-audit).
 
 Owner usability acceptance: not given.
 
