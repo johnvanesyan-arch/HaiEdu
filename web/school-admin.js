@@ -8,6 +8,7 @@ import { renderEvidenceGroups } from "./analytics-provenance.mjs";
 import { renderSchoolResults, showResultTeachers } from "./school-results.mjs";
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
+import { createSchoolPupils } from "./school-pupils.mjs";
 import { schoolMembershipStatus } from "./school-membership-status.js";
 
 const supabase = window.__haieduSupabaseClient ||= createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -55,6 +56,8 @@ function setButtonBusy(button, busy, busyText) {
 const today = () => new Date().toISOString().slice(0, 10);
 const currentYear = years => years?.find((year) => year.status === "active" && year.starts_on <= today() && today() <= year.ends_on)
   ?? years?.find((year) => year.status === "active");
+const runningYear = years => years?.find((year) => year.status === "active" && year.starts_on <= today() && today() <= year.ends_on);
+const draftYear = years => years?.find((year) => year.status === "draft");
 const isWorking = teacher => teacher.membership_status === "active" && teacher.account_status === "active";
 const activeClasses = teacher => (Array.isArray(teacher.classes) ? teacher.classes : []).filter((klass) => klass.isActive);
 const teacherName = teacher => teacher.display_name || uiText("admin.school_admin.nameText",undefined,adminTextHy);
@@ -125,7 +128,18 @@ function renderSteps(year, teachers, invitations) {
 
 function renderTodo(schoolId, year, teachers, invitations, fresh) {
   const tasks = [];
-  if (!year && !fresh) tasks.push([uiText("admin.school_admin.todo.year",undefined,adminTextHy),
+  const years = dashboardState.years.get(schoolId) ?? [], draft = draftYear(years), open = runningYear(years);
+  if (draft && !open) tasks.push([uiText("admin.school_admin.todo.start",{year:String(draft.label)},adminTextHy),
+    uiText("admin.school_admin.todo.startDetail",undefined,adminTextHy),
+    uiText("admin.school_admin.todo.startAction",undefined,adminTextHy), "#yearPanel"]);
+  else if (year && !draft && !fresh && Date.parse(year.ends_on) - Date.now() < 60 * 86400000) tasks.push([
+    uiText("admin.school_admin.todo.next",undefined,adminTextHy), uiText("admin.school_admin.todo.nextDetail",{date:String(numericDate(year.ends_on) ?? "—")},adminTextHy),
+    uiText("admin.school_admin.todo.nextAction",undefined,adminTextHy), "#yearPanel"]);
+  const offers = pupils.waitingOffers();
+  if (offers) tasks.push([uiText("admin.school_admin.todo.transfer",{count:String(offers)},adminTextHy),
+    uiText("admin.school_admin.todo.transferDetail",undefined,adminTextHy),
+    uiText("admin.school_admin.todo.transferAction",undefined,adminTextHy), "#pupilsPanel"]);
+  if (!year && !draft && !fresh) tasks.push([uiText("admin.school_admin.todo.year",undefined,adminTextHy),
     uiText("admin.school_admin.steps.yearDetail",undefined,adminTextHy),
     uiText("admin.school_admin.steps.yearAction",undefined,adminTextHy), "#yearPanel"]);
   const expired = invitations.filter((invite) => invite.expired);
@@ -740,18 +754,23 @@ async function loadYears() {
     return;
   }
   dashboardState.years.set(schoolId, data.years);
+  pupils.setYears(schoolId, data.years);
+  if (location.hash === "#pupilsPanel" || draftYear(data.years)) void pupils.open();
   renderOverview();
   const active = data.years.filter((year) => year.status === "active");
-  const archived = data.years.filter((year) => year.status !== "active");
+  const draft = draftYear(data.years);
+  const archived = data.years.filter((year) => !["active", "draft"].includes(year.status));
   message("yearMessage", "");
-  if (!active.length) {
+  if (!active.length && !draft) {
     const empty = document.createElement("p");
     empty.className = "sa-muted";
     empty.textContent = uiText("admin.school_admin.loadYears.2",undefined,adminTextHy);
     list.append(empty);
   }
+  editYear(null);
   $("yearNew").open = !active.length;
   list.append(...active.map((year) => yearCard(year, schoolId)));
+  renderDraftYear();
   if (archived.length) {
     const fold = document.createElement("details"), summary = document.createElement("summary"), body = document.createElement("div");
     fold.className = "sa-fold";
@@ -815,15 +834,66 @@ function yearCard(year, schoolId) {
   return card;
 }
 
+const pupils = createSchoolPupils({
+  invoke: async (body, name = "manage-school-academic-year") => {
+    try { return await invokeRateAware(supabase, name, { body }); } catch (error) { return { data: null, error }; }
+  },
+  act: schoolAction, message, busy: setButtonBusy, refusal: functionErrorCode, waitMessage: rateLimitMessage,
+  onYears: renderDraftYear, onMoved: () => { void loadSchoolAnalytics(); }, onOffers: renderOverview,
+});
+
+// The prepared year stands next to the running one. The form below only makes or corrects it.
+let editedYear = null;
+function renderDraftYear() {
+  const draft = draftYear(dashboardState.years.get($("overviewSchool").value));
+  $("yearList").querySelector('[data-testid="school-year-draft"]')?.remove();
+  if (draft) $("yearList").append(pupils.draftCard(draft, { edit: (year) => editYear(year, true), start: startYear }));
+}
+function editYear(year, focus = false) {
+  const years = dashboardState.years.get($("overviewSchool").value), prepares = Boolean(year || runningYear(years));
+  editedYear = year;
+  $("yearNew").hidden = !year && Boolean(draftYear(years));
+  $("yearNew").open = Boolean(year);
+  $("yearNewTitle").textContent = year ? uiText("admin.school_admin.yearEdit",undefined,adminTextHy)
+    : prepares ? uiText("admin.school_admin.yearPrepare",undefined,adminTextHy) : uiText("admin.school_admin.yearOpen",undefined,adminTextHy);
+  $("yearFormSave").textContent = year ? uiText("admin.school_admin.yearEditSave",undefined,adminTextHy)
+    : prepares ? uiText("admin.school_admin.yearPrepareSave",undefined,adminTextHy) : uiText("admin.school_admin.yearOpenSave",undefined,adminTextHy);
+  delete $("yearFormSave").dataset.defaultLabel;
+  $("yearFormNote").hidden = !prepares;
+  $("yearFormNote").textContent = prepares ? uiText("admin.school_admin.yearPrepareNote",undefined,adminTextHy) : "";
+  $("yearLabel").value = year?.label ?? ""; $("yearStart").value = year?.starts_on ?? ""; $("yearEnd").value = year?.ends_on ?? "";
+  message("yearFormMessage", "");
+  if (focus) $("yearLabel").focus();
+}
+const startYear = (year, undecided, button) => schoolAction(async (signedIn) => {
+  setButtonBusy(button, true, uiText("admin.school_admin.starting",undefined,adminTextHy));
+  let data, error;
+  try {
+    ({ data, error } = await invokeRateAware(supabase,"manage-school-academic-year", {
+      body: { action: "start", schoolId: $("overviewSchool").value, yearId: year.id, undecided },
+    }));
+  } catch (requestError) { error = requestError; }
+  if (!signedIn()) return;
+  if (error || data?.year?.started !== true) {
+    const text = await pupils.explain(error, uiText("admin.school_pupils.startFailed",undefined,adminTextHy));
+    await pupils.reload();
+    if (signedIn()) message("yearMessage", text, true);
+    return;
+  }
+  await reloadAfterYearChange();
+  if (signedIn()) message("yearMessage", uiText("admin.school_admin.yearStarted",{year:String(year.label)},adminTextHy));
+});
+
 async function reloadAfterYearChange() {
   await Promise.all([loadYears(), loadTeacherRoster(), loadSchoolAnalytics({ resetFilters: true })]);
 }
 
 async function loadSchool() {
   const schoolId = $("overviewSchool").value;
+  pupils.setYears(schoolId, null);
   renderOverview();
   const [subjectsLoaded] = await Promise.all([
-    loadTeacherSubjects(schoolId), loadYears(), loadTeacherRoster(), loadSchoolAnalytics({ resetFilters: true }),
+    loadTeacherSubjects(schoolId), loadYears(), pupils.loadOffers(), loadTeacherRoster(), loadSchoolAnalytics({ resetFilters: true }),
   ]);
   if (!subjectsLoaded && $("overviewSchool").value === schoolId)
     message("teacherMessage", uiText("admin.school_admin.page",undefined,adminTextHy), true);
@@ -833,10 +903,11 @@ async function loadSchool() {
 function followHash() {
   void linkResultTeachers();
   if (location.hash === "#teacherPanel") openInviteForm(true, true);
+  if (location.hash === "#pupilsPanel") void pupils.open();
 }
 
 $("overviewSchool").addEventListener("change", async () => {
-  for (const id of ["teacherMessage", "teachersMessage", "yearMessage", "yearFormMessage"]) message(id, "");
+  for (const id of ["teacherMessage", "teachersMessage", "yearMessage", "yearFormMessage", "pupilsMessage", "transfersMessage"]) message(id, "");
   $("teacherSearch").value = "";
   renderPendingInvites();
   await loadSchool();
@@ -881,13 +952,16 @@ $("analyticsUnitFilter").addEventListener("change", () => loadSchoolAnalytics())
 $("yearForm").addEventListener("submit", (event) => schoolAction(async (signedIn) => {
   event.preventDefault();
   const form = event.currentTarget, button = form.querySelector("button[type=submit]"), schoolId = $("overviewSchool").value;
-  setButtonBusy(button, true, uiText("admin.school_admin.page.2",undefined,adminTextHy));
+  const years = dashboardState.years.get(schoolId) ?? [];
+  // While a year is running, or before the first day, the next one is only prepared. It starts when the school says so.
+  const prepares = Boolean(editedYear || runningYear(years) || (years.some((year) => year.status === "active") && $("yearStart").value > today()));
+  setButtonBusy(button, true, prepares ? uiText("admin.school_pupils.saving",undefined,adminTextHy) : uiText("admin.school_admin.page.2",undefined,adminTextHy));
   message("yearFormMessage", "");
   let data, error;
   try {
     ({ data, error } = await invokeRateAware(supabase,"manage-school-academic-year", {
       body: {
-        action: "create", schoolId,
+        action: prepares ? "prepare" : "create", schoolId, ...(editedYear ? { yearId: editedYear.id } : {}),
         label: $("yearLabel").value.trim(), startsOn: $("yearStart").value, endsOn: $("yearEnd").value,
       },
     }));
@@ -901,13 +975,15 @@ $("yearForm").addEventListener("submit", (event) => schoolAction(async (signedIn
   if (error || !data?.yearId) {
     message("yearFormMessage", (rateLimitMessage(error) ?? (refusal === "school_year_overlap"
       ? uiText("admin.school_admin.page.3",undefined,adminTextHy)
+      : refusal === "school_year_label_taken" ? uiText("admin.school_admin.yearLabelTaken",undefined,adminTextHy)
+      : prepares ? uiText("admin.school_admin.yearPrepareFailed",undefined,adminTextHy)
       : uiText("admin.school_admin.page.4",undefined,adminTextHy))), true);
     return;
   }
   form.reset();
   await reloadAfterYearChange();
   if (!signedIn()) return;
-  message("yearMessage", uiText("admin.school_admin.page.5",undefined,adminTextHy));
+  message("yearMessage", prepares ? uiText("admin.school_admin.yearPrepared",undefined,adminTextHy) : uiText("admin.school_admin.page.5",undefined,adminTextHy));
 }));
 
 $("refreshTeachersBtn").addEventListener("click", loadTeacherRoster);
@@ -926,12 +1002,13 @@ supabase.auth.onAuthStateChange((event) => {
   ++analyticsLoadVersion; ++teacherRosterLoadVersion; ++yearLoadVersion; ++inviteLoadVersion; ++subjectLoadVersion;
   ++accountVersion;
   dashboardState.classTeachers.clear();
+  pupils.clear(); editYear(null);
   // Nothing about the school stays on the page after sign-out.
   for (const id of ["analyticsEvidenceGroups", "analyticsResults", "teacherRoster", "teacherArchive", "pendingInvites",
     "overviewTodoList", "overviewStepList", "yearList", "yearArchive", "overviewSchool",
     "analyticsYearFilter", "analyticsProgrammeFilter", "analyticsClassFilter", "analyticsReleaseFilter", "analyticsUnitFilter"]) $(id).replaceChildren();
   for (const id of ["overviewTitle", "overviewSchoolCode", "analyticsScope", "overviewYear", "overviewYearNote"]) $(id).textContent = "";
-  for (const id of ["overviewPanel", "teachersPanel", "resultsPanel", "yearPanel", "schoolSwitch"]) $(id).classList.add("hidden");
+  for (const id of ["overviewPanel", "teachersPanel", "pupilsPanel", "resultsPanel", "yearPanel", "schoolSwitch"]) $(id).classList.add("hidden");
 });
 $("signOutBtn").addEventListener("click", async () => {
   await signOutAccount(supabase, { redirect: "./account-access" });
@@ -968,7 +1045,7 @@ if (profile?.account_status !== "active" || !["admin", "school_admin"].includes(
       // One choice of school serves every section, and only when there is a choice.
       $("schoolSwitch").classList.toggle("hidden", schools.length < 2);
       $("staffHeader").classList.add("hidden");
-      for (const id of ["overviewPanel", "teachersPanel", "resultsPanel", "yearPanel"]) $(id).classList.remove("hidden");
+      for (const id of ["overviewPanel", "teachersPanel", "pupilsPanel", "resultsPanel", "yearPanel"]) $(id).classList.remove("hidden");
       followHash();
       void loadPendingInvites();
       await loadSchool();

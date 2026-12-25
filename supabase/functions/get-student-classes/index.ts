@@ -68,9 +68,15 @@ Deno.serve(async (req) => {
       p_student_id: studentId, p_auth_session_id: authSessionId,
     });
     if (navigationError || !navigation) return json({ error: "learning_context_unavailable" }, 403);
+    // With no course open yet, say which grade the school chose. A failed read only leaves that line out.
+    let schoolPlace = null;
+    if (Array.isArray(navigation.contexts) && !navigation.contexts.length) {
+      const { data: place } = await admin.rpc("service_student_school_place_v1", { p_student: studentId });
+      schoolPlace = place ?? null;
+    }
     // Class labels do not grant course access. Exact, live, server-owned contexts
     // alone control released navigation; keep classes for existing join/roster UI.
-    return json({ classes, ...navigation });
+    return json({ classes, ...navigation, ...(schoolPlace ? { schoolPlace } : {}) });
   } catch (err) {
     if (err?.code === "auth_verification_unavailable") return json({ error: "auth_verification_unavailable" }, 503);
     console.error("get-student-classes", err);

@@ -565,3 +565,36 @@ test('personal rename Save is restored for a new account while the old pending r
   assert.deepEqual(await page.evaluate(() => window.__renameFixture.calls.map(call => [call.actor, call.classId])), [['teacher-a', 'a'], ['teacher-b', 'b']]);
   assert.deepEqual(errors, []);
 });
+
+test('the school list adds chosen pupils once, and stays away when it is empty or cannot be read', async t => {
+  const {page, errors} = await school(t);
+  const list = page.getByTestId('class-school-list'), box = name => list.getByRole('checkbox', {name});
+  await page.evaluate(() => {
+    const row = window.__teacherFixture;
+    row.schoolPupils = [{membershipId: 'm1', name: 'Անի Օրինակ', classLabel: 'Ա', otherClass: null}, {membershipId: 'm2', name: 'Բենի Օրինակ', classLabel: 'Բ', otherClass: null},
+      {membershipId: 'm3', name: 'Գայանե Օրինակ', classLabel: 'Ա', otherClass: '7Ա խումբ 2'}];
+  });
+  const reads = async action => (await calls(page)).filter(call => call.fn === 'manage-institutional-teacher-class' && call.body.action === action);
+  await tab(page, 'students').waitFor();
+  assert.equal((await reads('pupil_choices')).length, 0, 'not read before the tab is opened');
+  await tab(page, 'invites').click();
+  // Only the pupil the school named for this very class, and who has no other class for the subject.
+  await expect(box(/Անի/)).toBeChecked();
+  await expect(box(/Բենի/)).not.toBeChecked();
+  await expect(box(/Գայանե.*7Ա խումբ 2/)).not.toBeChecked();
+  if (process.env.HAIEDU_SHOTS) await page.screenshot({path: `${process.env.HAIEDU_SHOTS}/teacher-list.png`, fullPage: true});
+  await box(/Բենի/).check();
+  await list.getByRole('button', {name: 'Ավելացնել ընտրվածներին · 2'}).click();
+  await tab(page, 'invites').waitFor();
+  assert.deepEqual((await reads('add_pupils')).map(call => call.body.membershipIds), [['m1', 'm2']]);
+  if (await tab(page, 'invites').getAttribute('aria-selected') !== 'true') await tab(page, 'invites').click();
+  await expect(box(/Գայանե/)).toBeVisible();
+  await expect(box(/Անի/)).toHaveCount(0);
+  await expect(page.locator('#schoolListMessage')).toHaveText('Ավելացված աշակերտներ՝ 2։');
+  await tab(page, 'students').click();
+  await page.evaluate(() => window.__teacherFixture.fail.push('manage-institutional-teacher-class'));
+  await tab(page, 'invites').click();
+  await expect(list).toBeHidden();
+  await expect(page.locator('#institutionalStudentEmail')).toBeVisible();
+  assert.deepEqual(errors, []);
+});

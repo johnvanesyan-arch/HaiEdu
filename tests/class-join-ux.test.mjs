@@ -44,7 +44,7 @@ test("student class membership endpoint returns authenticated student's enriched
   assert.match(fn, /subjectCode/);
   assert.match(fn, /gradeNumber/);
   assert.match(fn, /courseKey/);
-  assert.match(fn, /return json\(\{ classes, \.\.\.navigation \}\)/);
+  assert.match(fn, /return json\(\{ classes, \.\.\.navigation, \.\.\.\(schoolPlace \? \{ schoolPlace \} : \{\}\) \}\)/);
   assert.match(access, /from\("class_memberships"\)/);
   assert.match(access, /eq\("student_id", studentId\)/);
   assert.match(access, /klass:classes!institutional_enrollment_class/);

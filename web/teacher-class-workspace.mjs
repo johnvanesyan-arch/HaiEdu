@@ -17,7 +17,7 @@ export function matchesClassRosterFilter(student, filter, isSupport, now = Date.
 // moves preserve their IDs/listeners and leave the personal-account DOM intact.
 export function mountTeacherClassWorkspace({ document: doc, klass, client, actorId,
   isCurrent, isSupport, canLeave = () => true, onFilterChange = () => {},
-  onRoute = () => {}, libraryHref = null, onBeforeTab = () => {} }) {
+  onRoute = () => {}, libraryHref = null, onBeforeTab = () => {}, onInvites = () => {} }) {
   const byId = id => doc.getElementById(id);
   const host = byId('teacherClassDetailView');
   const header = byId('institutionalClassView');
@@ -132,6 +132,7 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
       panel(tab).hidden = tab !== key;
     }
     if (key === 'assignments') void loadSent();
+    if (key === 'invites') onInvites();
     return true;
   }
   listen(root, 'click', event => {
@@ -159,6 +160,8 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
   }
   listen(tools, 'keydown', event => { if (event.key === 'Escape' && confirmation) { event.preventDefault(); settleConfirmation(false); } });
   listen(tools, 'click', event => { const choice = event.target.closest('[data-class-confirm]'); if (choice) settleConfirmation(choice.dataset.classConfirm === 'accept'); });
+  // A class without pupils opens on this tab.
+  if (active === 'invites') onInvites();
   return {
     get filter() { return filter; },
     matches: student => matchesClassRosterFilter(student, filter, isSupport, clock),

@@ -157,18 +157,37 @@
       </details>
     </section>
 
+    <section id="pupilsPanel" class="sa-page hidden" aria-labelledby="pupilsTitle">
+      <header class="sa-head"><h1 id="pupilsTitle" tabindex="-1" data-ui-copy="html.school-admin.pupilsTitle">Աշակերտներ</h1></header>
+      <div id="pupilsYears" class="sa-actions sa-years" data-testid="pupils-years" hidden></div>
+      <p id="pupilsMessage" class="message" role="status" aria-live="polite"></p>
+      <button id="refreshPupilsBtn" type="button" class="ghost" data-ui-copy="html.school-admin.retry" hidden>Կրկին փորձել</button>
+      <section id="transfersPanel" class="card sa-card" aria-labelledby="transfersTitle" data-testid="school-transfers" hidden>
+        <h2 id="transfersTitle" tabindex="-1" data-ui-copy="html.school-admin.transfersTitle">Տեղափոխություններ դպրոցների միջև</h2>
+        <p id="transfersMessage" class="message" role="status" aria-live="polite"></p>
+        <ul id="transfersIn" class="sa-transfers"></ul>
+        <ul id="transfersOut" class="sa-transfers"></ul>
+      </section>
+      <label id="pupilsSearchField" class="sa-search" hidden>
+        <span class="sr-only" data-ui-copy="html.school-admin.pupilsSearch">Որոնել աշակերտի անունով</span>
+        <input id="pupilsSearch" type="search" autocomplete="off" placeholder="Որոնել աշակերտի անունով" data-ui-copy-placeholder="html.school-admin.pupilsSearch" />
+      </label>
+      <div id="pupilsList" class="sa-page"></div>
+    </section>
+
     <section id="yearPanel" class="sa-page hidden" aria-labelledby="yearTitle">
       <header class="sa-head"><h1 id="yearTitle" data-ui-copy="html.school-admin.span.10">Ուսումնական տարի</h1></header>
       <p id="yearMessage" class="message" role="status" aria-live="polite"></p>
       <button id="refreshYearsBtn" type="button" class="ghost" data-ui-copy="html.school-admin.retry" hidden>Կրկին փորձել</button>
       <div id="yearList" class="sa-page"></div>
       <details id="yearNew" class="sa-fold" data-testid="school-year-new">
-        <summary data-ui-copy="html.school-admin.yearNew">Բացել նոր ուսումնական տարի</summary>
+        <summary id="yearNewTitle" data-ui-copy="html.school-admin.yearNew">Բացել նոր ուսումնական տարի</summary>
         <form id="yearForm" class="sa-form sa-fold-body">
           <label class="form-field sa-form-wide"><span data-ui-copy="html.school-admin.span.20">Ուսումնական տարվա անվանում</span><input id="yearLabel" required maxlength="32" placeholder="Օր.՝ 2026–2027" data-ui-copy-placeholder="html.school-admin.yearLabel.placeholder" /></label>
           <label class="form-field"><span data-ui-copy="html.school-admin.span.21">Սկիզբ</span><input id="yearStart" type="date" required /></label>
           <label class="form-field"><span data-ui-copy="html.school-admin.span.22">Ավարտ</span><input id="yearEnd" type="date" required /></label>
-          <div class="sa-actions sa-form-wide"><button type="submit" data-ui-copy="html.school-admin.button.2">Բացել տարին</button></div>
+          <p id="yearFormNote" class="sa-muted sa-form-wide" hidden></p>
+          <div class="sa-actions sa-form-wide"><button id="yearFormSave" type="submit" data-ui-copy="html.school-admin.button.2">Բացել տարին</button></div>
           <p id="yearFormMessage" class="message sa-form-wide" role="status" aria-live="polite"></p>
         </form>
       </details>

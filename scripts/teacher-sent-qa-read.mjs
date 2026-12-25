@@ -14,3 +14,10 @@ export function teacherSentListReadAllowed(service,body,contexts=[]) {
     && Number.isSafeInteger(payload.offset)&&payload.offset>=0&&payload.offset<=100000&&payload.offset%50===0
     && (custom||['current','history'].includes(payload.state)));
 }
+
+// A class without pupils opens on Invitations, which reads the school's own
+// list. Permit that read only; adding the pupils stays blocked.
+export function classPupilReadAllowed(service,body) {
+  return service==='manage-institutional-teacher-class'&&Boolean(object(body))&&Object.keys(body).length===3
+    && body.action==='pupil_choices'&&['classId','assignmentId'].every(key=>typeof body[key]==='string'&&body[key]!=='');
+}

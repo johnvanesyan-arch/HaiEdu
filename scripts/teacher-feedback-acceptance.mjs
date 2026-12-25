@@ -1,3 +1,4 @@
+import {classPupilReadAllowed} from './teacher-sent-qa-read.mjs';
 import { expectedBrowserDigest } from './expected-browser-digest.mjs';
 import{readFile,mkdir,writeFile}from'node:fs/promises';
 import{chromium}from'@playwright/test';
@@ -11,7 +12,7 @@ async function releaseMatches(){const r=await fetch('https://www.haiedu.am/relea
 let browser;function check(label,ok,status){report.checks.push({label,status:ok?'passed':'failed',...(status===undefined?{}:{httpStatus:status})});if(!ok)throw Error(label);}
 async function request(actor,path,body={},method='POST'){try{const r=await fetch(url+path,{method,headers:{apikey:key,Authorization:'Bearer '+(sessions.get(actor)?.access_token??key),'Content-Type':'application/json'},...(method==='POST'?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(30000)});return{status:r.status,data:await r.json().catch(()=>null),cache:r.headers.get('cache-control')};}catch{return{status:0,data:null};}}
 const reviewFixtures=JSON.parse(await readFile(new URL('../docs/qa/additional-programme-fixtures.json',import.meta.url),'utf8'));
-const allowed=(fn,body)=>new Set(['get-teacher-dashboard','get-teacher-workspace','get-my-privacy']).has(fn)||(fn==='manage-written-work'&&body.action==='queue')||(fn==='manage-teacher-feedback'&&['open','snippets'].includes(body.action))||(fn==='manage-student-invitation'&&body.action==='list');
+const allowed=(fn,body)=>new Set(['get-teacher-dashboard','get-teacher-workspace','get-my-privacy']).has(fn)||(fn==='manage-written-work'&&body.action==='queue')||(fn==='manage-teacher-feedback'&&['open','snippets'].includes(body.action))||(fn==='manage-student-invitation'&&body.action==='list')||classPupilReadAllowed(fn,body);
 try{
  check('reviewed main only',process.env.GITHUB_REF==='refs/heads/main');check('six designated identities configured',validateFixture(fixture,credentials).length===0&&Boolean(url&&key));
  check('intended production frontend before reads',await releaseMatches());

@@ -115,6 +115,7 @@ on:
       - web/assessment-reporting.mjs
       - web/school-admin.*
       - web/school-teacher.*
+      - web/school-pupils.mjs
       - web/school-results.mjs
       - web/assets/fonts/**
       - web/forest-tokens.css

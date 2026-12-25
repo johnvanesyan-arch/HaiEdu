@@ -24,7 +24,7 @@ export function installStudentHomeFixture(options = {}) {
   let session = options.signedOut ? null : { user:{id:options.actorId??id(90)}, access_token:'synthetic-only' };
   let failed = Boolean(options.error), held = Boolean(options.held);
   const calls = [], listeners = [], pending = [];
-  const snapshot = () => ({contexts,navigationVersion:'authorized-learning-navigation-v1'});
+  const snapshot = () => ({contexts,navigationVersion:'authorized-learning-navigation-v1',...(options.schoolPlace?{schoolPlace:options.schoolPlace}:{})});
   const dashboard = body => ({
     dashboardVersion:'authorized-learning-dashboard-v1', context:contexts.find(c=>c.unitId===body.unitId),
     practiceAccess:{unlocked:!options.required}, baseline:options.required?null:{correct:12,answered:16,percent:75},

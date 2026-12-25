@@ -26,6 +26,7 @@ class Query {
   select() { return this; }
   order() { return this; }
   eq(column, value) { this.filters.push({ type: 'eq', column, value }); return this; }
+  neq(column, value) { this.filters.push({ type: 'neq', column, value }); return this; }
   in(column, values) { this.filters.push({ type: 'in', column, values }); return this; }
   range(from, to) { this.from = from; this.to = to; return this; }
   result() {
@@ -33,6 +34,7 @@ class Query {
     for (const filter of this.filters) {
       data = data.filter((row) => filter.type === 'eq'
         ? row[filter.column] === filter.value
+        : filter.type === 'neq' ? row[filter.column] !== filter.value
         : filter.values.includes(row[filter.column]));
     }
     return { data: data.slice(this.from, this.to + 1), error: null };
@@ -52,7 +54,9 @@ function endpointFixture(role = 'school_admin') {
     profiles: [],
     schools: [{ id: schoolA }, { id: schoolB }],
     institutional_memberships: [{ school_id: schoolA, person_id: actor, role: 'school_admin', ...current }],
-    academic_years: [{ id: yearA, school_id: schoolA, label: '2026–2027', status: 'active', starts_on: '2026-09-01', ends_on: '2027-06-30' }],
+    academic_years: [{ id: yearA, school_id: schoolA, label: '2026–2027', status: 'active', starts_on: '2026-09-01', ends_on: '2027-06-30' },
+      // Prepared for later: it must neither be offered nor become the default.
+      { id: 'prepared-year', school_id: schoolA, label: '2027–2028', status: 'draft', starts_on: '2027-09-01', ends_on: '2028-06-30' }],
     teacher_assignments: [{ id: 'assignment-a', school_id: schoolA, academic_year_id: yearA, class_id: classA, subject_program_id: programmeA, ...current }],
     classes: [{ id: classA, school_id: schoolA, academic_year_id: yearA, name: '7Ա', subject_id: 'subject-a', grade_id: 'grade-a', is_active: true }],
     institutional_class_enrollments: [{ id: 'enrollment-a', school_id: schoolA, academic_year_id: yearA, class_id: classA,
@@ -171,6 +175,7 @@ test('school admin endpoint returns only the authorized school aggregate', async
   const result = await invokeEndpoint();
   assert.equal(result.status, 200);
   assert.equal(result.body.scope.schoolId, schoolA);
+  assert.deepEqual(result.body.options.academicYears.map((year) => year.id), [yearA]);
   assert.equal(result.body.analytics.enrollment.students, 1);
   assert.equal(result.body.analytics.diagnostic.completionRate, 100);
   assert.equal(result.body.options.programmes[0].label, 'Առարկա · 7-րդ դասարան');

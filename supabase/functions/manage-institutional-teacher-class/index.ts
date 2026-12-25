@@ -1,6 +1,7 @@
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
+import { runClassPupilAction } from "../_shared/school-year-actions.mjs";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -37,6 +38,8 @@ Deno.serve(async (req) => {
 
     let body: Record<string, unknown>;
     try { body = await req.json(); } catch { return json({ error: "invalid_json" }, 400); }
+    const handled = await runClassPupilAction(admin, actor, body);
+    if (handled) return json(handled.body, handled.status);
     if (body.action === "create") {
       if (typeof body.membershipId !== "string" || !uuid.test(body.membershipId) ||
         typeof body.academicYearId !== "string" || !uuid.test(body.academicYearId) ||

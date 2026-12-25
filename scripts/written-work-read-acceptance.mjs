@@ -1,6 +1,6 @@
 import {allowedBrowserRequest,anonymousDashboardDenied} from './chapter-ii-pilot-read-acceptance.mjs';
 import {openTeacherClassLegacyWorkflows} from './teacher-class-qa.mjs';
-import {teacherSentListReadAllowed} from './teacher-sent-qa-read.mjs';
+import {classPupilReadAllowed,teacherSentListReadAllowed} from './teacher-sent-qa-read.mjs';
 
 // Called only inside the guarded, main-only Chapter VI production acceptance.
 // No writing content or student responses are created by this read-only probe.
@@ -9,6 +9,7 @@ export function writingReadAllowed({pathname,method,body,search,role,teacherCont
   if(method!=='POST')return false;
   const service=pathname.split('/').pop();
   if(role==='teacher'&&pathname==='/functions/v1/'+service&&teacherSentListReadAllowed(service,body,teacherContexts))return true;
+  if(role==='teacher'&&pathname==='/functions/v1/'+service&&classPupilReadAllowed(service,body))return true;
   if(pathname==='/functions/v1/get-teacher-dashboard')return true;
   if(pathname==='/functions/v1/manage-student-invitation')return body?.action==='list';
   if(pathname==='/functions/v1/manage-teacher-feedback')return ['open','snippets'].includes(body?.action);

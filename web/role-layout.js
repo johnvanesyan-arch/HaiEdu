@@ -22,6 +22,7 @@ const configs = {
     gate: "overviewPanel", label: "Դպրոցի ադմին", displayLabel: uiText('roles.schoolAdmin'), compact: true, links: [
       [uiText('nav.home'), "./school-admin.html", "home", "home"],
       [uiText('nav.teachers'), "#teachersPanel", "", "people"],
+      [uiText('nav.pupils'), "#pupilsPanel", "", "pupils"],
       [uiText('nav.schoolResults'), "#resultsPanel", "", "chart"],
       [uiText('nav.academicYear'), "#yearPanel", "", "calendar"]
     ]
@@ -30,6 +31,7 @@ const configs = {
     gate: "teacherDetailPanel", label: "Դպրոցի ադմին", displayLabel: uiText('roles.schoolAdmin'), compact: true, links: [
       [uiText('nav.home'), "./school-admin.html", "", "home"],
       [uiText('nav.teachers'), "./school-admin.html#teachersPanel", "home", "people"],
+      [uiText('nav.pupils'), "./school-admin.html#pupilsPanel", "", "pupils"],
       [uiText('nav.schoolResults'), "./school-admin.html#resultsPanel", "", "chart"],
       [uiText('nav.academicYear'), "./school-admin.html#yearPanel", "", "calendar"]
     ]
@@ -191,6 +193,7 @@ const compactIcons = {
   home: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
   people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"/><path d="M16 5.500a3 3 0 0 1 0 5.500M18 14.500c2 .8 3.200 2.700 3.500 5.500"/>',
   chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  pupils: '<path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.500M22 9v6"/>',
   school: '<path d="M4 20V9l8-5 8 5v11M2 20h20M10 20v-5h4v5M9 11h.01M15 11h.01"/>',
   list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
   calendar: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
@@ -475,7 +478,7 @@ function syncSchoolSections() {
   if (page !== "school") return;
   const sidebar = document.querySelector(".hm-role-sidebar");
   if (sidebar?.dataset.workspace !== configs.school.label) return;
-  const views = ["overviewPanel", "teachersPanel", "resultsPanel", "yearPanel"];
+  const views = ["overviewPanel", "teachersPanel", "pupilsPanel", "resultsPanel", "yearPanel"];
   // Saved links to the former invitation sections open the Teachers page, which now holds them.
   const moved = { teacherPanel: "teachersPanel", pendingPanel: "teachersPanel" };
   const hash = window.location.hash.slice(1);

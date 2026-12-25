@@ -10,7 +10,7 @@ const source = await readFile(
   process.env.ROLE_LAYOUT_SOURCE ?? new URL("../../web/role-layout.js", import.meta.url),
   "utf8",
 );
-const schoolViews = ["overviewPanel", "teachersPanel", "resultsPanel", "yearPanel"];
+const schoolViews = ["overviewPanel", "teachersPanel", "pupilsPanel", "resultsPanel", "yearPanel"];
 const platformViews = ["overviewSection", "schoolsSection", "accountsSection", "archiveSection", "deletionsSection", "auditSection"];
 const terminalSurfaces = ["authPanel", "denied", "signedOut", "mfaPanel"];
 const options = { timeout: 20_000 };
@@ -140,7 +140,7 @@ for (const selected of schoolViews) {
 test("school hash navigation keeps timers and input responsive", options, async (t) => {
   const state = await fixture(t);
   await authorize(state);
-  for (const selected of ["yearPanel", "teachersPanel", "resultsPanel", "yearPanel"]) {
+  for (const selected of ["yearPanel", "teachersPanel", "pupilsPanel", "resultsPanel", "yearPanel"]) {
     await state.page.locator(`.hm-role-nav a[href="#${selected}"]`).click();
     await assertResponsive(state);
     await assertSelected(state, selected);

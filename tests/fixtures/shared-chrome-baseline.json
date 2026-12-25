@@ -123,6 +123,11 @@
             "current": null
           },
           {
+            "text": "Աշակերտներ",
+            "href": "#pupilsPanel",
+            "current": null
+          },
+          {
             "text": "Արդյունքներ",
             "href": "#resultsPanel",
             "current": null
@@ -206,6 +211,11 @@
             "text": "Ուսուցիչներ",
             "href": "./school-admin.html#teachersPanel",
             "current": "page"
+          },
+          {
+            "text": "Աշակերտներ",
+            "href": "./school-admin.html#pupilsPanel",
+            "current": null
           },
           {
             "text": "Արդյունքներ",
@@ -1462,6 +1472,11 @@
             "current": null
           },
           {
+            "text": "Աշակերտներ",
+            "href": "#pupilsPanel",
+            "current": null
+          },
+          {
             "text": "Արդյունքներ",
             "href": "#resultsPanel",
             "current": null
@@ -1510,6 +1525,11 @@
             "current": "page"
           },
           {
+            "text": "Աշակերտներ",
+            "href": "#pupilsPanel",
+            "current": null
+          },
+          {
             "text": "Արդյունքներ",
             "href": "#resultsPanel",
             "current": null
@@ -1556,6 +1576,11 @@
             "text": "Ուսուցիչներ",
             "href": "#teachersPanel",
             "current": "page"
+          },
+          {
+            "text": "Աշակերտներ",
+            "href": "#pupilsPanel",
+            "current": null
           },
           {
             "text": "Արդյունքներ",

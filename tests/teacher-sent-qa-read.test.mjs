@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {teacherSentListReadAllowed as allowed} from '../scripts/teacher-sent-qa-read.mjs';
+import {classPupilReadAllowed,teacherSentListReadAllowed as allowed} from '../scripts/teacher-sent-qa-read.mjs';
 
 const context={assignmentId:'assignment-a',curriculumReleaseId:'release-a',unitId:'unit-a'};
 const services={'manage-writing-assignments':'list','manage-resource-assignments':'list','manage-teacher-task-review':'deliveries'};
@@ -24,4 +24,24 @@ test('teacher Sent QA refuses writes, foreign scopes, malformed and widened requ
   assert.equal(allowed('manage-student-invitation',body('manage-writing-assignments'),[context]),false);
   assert.equal(allowed('manage-writing-assignments',{...body('manage-writing-assignments'),payload:{offset:0,state:'all'}},[context]),false);
   assert.equal(allowed('manage-teacher-task-review',{...body('manage-teacher-task-review'),payload:{offset:0,state:'current'}},[context]),false);
+});
+
+test('the school list may be read for a class, but adding pupils stays blocked everywhere',async()=>{
+  const fn='manage-institutional-teacher-class',body={action:'pupil_choices',classId:'c',assignmentId:'a'};
+  assert.equal(classPupilReadAllowed(fn,body),true);
+  for(const wrong of [{...body,action:'add_pupils'},{...body,students:['s']},{action:'pupil_choices',classId:'c'},{...body,classId:''},{...body,assignmentId:7},null,[]])
+    assert.equal(classPupilReadAllowed(fn,wrong),false);
+  assert.equal(classPupilReadAllowed('manage-student-invitation',body),false);
+  const {writingReadAllowed}=await import('../scripts/written-work-read-acceptance.mjs');
+  const {browserAllowed:one}=await import('./live/english-unit1-learner-acceptance.mjs');
+  const {browserAllowed:two}=await import('./live/english-unit2-learner-acceptance.mjs');
+  const request={pathname:'/functions/v1/'+fn,method:'POST',search:'',body};
+  assert.equal(writingReadAllowed({...request,role:'teacher'}),true);
+  assert.equal(writingReadAllowed({...request,role:'student'}),false);
+  assert.equal(writingReadAllowed({...request,role:'teacher',body:{...body,action:'add_pupils'}}),false);
+  for(const guard of [one,two]){
+    assert.equal(guard({...request,actor:'A_teacher',ledger:{},current:null}),true);
+    assert.equal(guard({...request,actor:'A_student',ledger:{},current:null}),false);
+    assert.equal(guard({...request,actor:'A_teacher',body:{...body,action:'add_pupils'},ledger:{},current:null}),false);
+  }
 });

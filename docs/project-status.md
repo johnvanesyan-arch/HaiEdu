@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- school-years-20261225 -->
+**25 December 2026 UTC — [School years built locally](school-years-20261225.md).** Preparing next year early, moving pupils up a grade, adding existing pupils without invitations and moving pupils between schools, built small on today's pages. Sprint 18.5 stays unreleased; its handover and dispute page is dropped. Nothing is installed, deployed or merged. Known limit: a pupil who repeats the same programme release continues with earlier progress. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- stage-1-messages-repairs-20261225 -->
 **25 December 2026 UTC — [Stage 1: Armenian wording and page repairs are live](stage-1-messages-repairs-20261225.md#release).** [PR 612](https://github.com/johnvanesyan-arch/HaiEdu/pull/612) merged as `ad823508`; both domains serve it. English terms are replaced on reachable pages, the class code survives password recovery and registration, and an old access warning clears after recovery. Teachers see a short code only when two pupils of one class share a name. John approved the database package and the five Edge Functions separately; all were read back. No user data was changed, and no current names match. No independent review took place. Not yet checked: the pages with a signed-in student or teacher. Affected production QA: `sprint-14-actions-qa`, `sprint-14d-analytics-qa`; no script change. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
@@ -1026,7 +1029,7 @@ Completion describes the stated scope only. Technical completion, owner-approved
 | 16.5 | Design accepted; available-scope workspace delivery technically verified; B.12.3 open | Forest student surfaces, S45 materials, staff Today/class/review, resource/custom-writing delivery and B.12.2 performance are delivered. [Current comprehensive QA](comprehensive-qa-20261102.md) distinguishes live, isolated and reused evidence. Recorded defects and owner usability remain open; subjects are paused after English C47. Full four-subject16.5C/16.4 and Sprint17 remain separately gated. |
 | 17 | Planned — formal school MVP pilot | Requires 16.4 integration and 16.5 design/usability acceptance. The one-adult feasibility run does not close it. |
 | 18 | Planned — production hardening and centralized localization | Natural Armenian is already a release policy; the centralized localization architecture is still planned. |
-| 18.5 | Approved design; implementation, migration and acceptance pending | [Rollover policy](academic-year-rollover-localization-policy.md), final decisions dated 2026-10-05. The summary reconciliation is complete; the feature is not deployed by this documentation change. |
+| 18.5 | Branch reviewed and not released; replaced by the smaller [school years](school-years-20261225.md) build, which is not yet released | [Rollover policy](academic-year-rollover-localization-policy.md), final decisions dated 2026-10-05. The summary reconciliation is complete; the feature is not deployed by this documentation change. |
 | 19–26, including 24.5 | Planned | Scope and order remain in the [roadmap](sprint-roadmap.md). No beta, national-scale readiness or later workflow closure is inferred from earlier technical work. |
 
 ## Historical English capability checkpoints — 2026-10-20

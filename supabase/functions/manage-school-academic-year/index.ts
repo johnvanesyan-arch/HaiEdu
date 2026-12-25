@@ -1,6 +1,7 @@
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
+import { runSchoolYearAction } from "../_shared/school-year-actions.mjs";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -49,6 +50,8 @@ Deno.serve(async (req) => {
       (m.valid_to == null || Date.parse(m.valid_to) > now)))
       return json({ error: "school_unavailable" }, 403);
 
+    const handled = await runSchoolYearAction(admin, actor, body.schoolId, body);
+    if (handled) return json(handled.body, handled.status);
     if (body.action === "list") {
       const { data, error } = await admin.from("academic_years")
         .select("id,label,starts_on,ends_on,status")

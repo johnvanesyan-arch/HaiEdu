@@ -1,4 +1,5 @@
 // Manual, bounded production QA. Never invoked by the isolated test suite.
+import {classPupilReadAllowed} from '../../scripts/teacher-sent-qa-read.mjs';
 import {readFile,mkdir,writeFile,rename} from 'node:fs/promises';
 import {createHash,randomUUID} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
@@ -79,6 +80,7 @@ export function browserAllowed({actor,pathname,method,search='',body,ledger,curr
  if(englishReadAllowed({pathname,method,search,body}))return true;
  if(method!=='POST')return false;
  const fn=pathname.replace('/functions/v1/',''),c=designated[0];
+ if(actor==='A_teacher'&&pathname==='/functions/v1/'+fn&&classPupilReadAllowed(fn,body))return true;
  if(actor==='A_teacher'&&['get-teacher-dashboard','get-teacher-student','manage-student-invitation'].includes(fn))return fn!=='manage-student-invitation'||body?.action==='list';
  if(fn==='manage-written-work'){
   if(actor==='A_student'&&equal(body?.context,selection(c))&&['tasks','open','save','submit'].includes(body.action))

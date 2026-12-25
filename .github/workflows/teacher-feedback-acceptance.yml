@@ -109,6 +109,11 @@ on:
       - scripts/stamp-release.mjs
       - scripts/expected-browser-digest.mjs
       - scripts/teacher-feedback-acceptance.mjs
+      - scripts/teacher-sent-qa-read.mjs
+      - supabase/functions/manage-institutional-teacher-class/index.ts
+      - supabase/functions/manage-resource-assignments/index.ts
+      - supabase/functions/manage-teacher-task-review/index.ts
+      - supabase/functions/manage-writing-assignments/index.ts
       - scripts/wait-for-production-release.mjs
       - supabase/functions/_shared/**
       - supabase/functions/get-teacher-dashboard/**

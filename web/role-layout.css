@@ -318,9 +318,11 @@ body:is([data-role-workspace],[data-staff-preview]) .hm-nav-compact .hm-role-foo
   .hm-nav-compact .hm-account-short { display: inline; }
   body:is([data-role-workspace],[data-staff-preview]) .hm-nav-compact .hm-role-nav { grid-row: 2; display: grid; grid-template-columns: repeat(4, auto); gap: 2px; padding: 0; overflow: visible; }
   body:is([data-role-workspace],[data-staff-preview]) .hm-nav-compact .hm-role-nav a { flex-direction: column; justify-content: flex-start; gap: .1875rem; padding: .4375rem .125rem; font-size: .75rem; line-height: 1.25; text-align: center; }
+  /* Five destinations: three and two, so no item stands alone. */
+  body:is([data-role-workspace],[data-staff-preview]) .hm-nav-compact .hm-role-nav:has(> a:nth-child(5)) { grid-template-columns: repeat(3, auto); }
   /* Enlarged text: two rows of two, so every word stays whole. */
   @container hm-compact-nav (max-width: 18.5rem) {
-    body:is([data-role-workspace],[data-staff-preview]) .hm-nav-compact .hm-role-nav { grid-template-columns: repeat(2, auto); }
+    body:is([data-role-workspace],[data-staff-preview]) .hm-nav-compact .hm-role-nav:is(*, :has(> a:nth-child(5))) { grid-template-columns: repeat(2, auto); }
     body:is([data-role-workspace],[data-staff-preview]) .hm-nav-compact .hm-role-nav a { font-size: .6875rem; }
   }
 }

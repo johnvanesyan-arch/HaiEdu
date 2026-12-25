@@ -35,6 +35,10 @@ test('teacher guard permits only queue, existing response inspection and feedbac
     assert.equal(request('manage-student-invitation',{action},'teacher'),false);
   }
   assert.equal(request('manage-student-invitation',{action:'list'},'teacher'),true);
+  const list={action:'pupil_choices',classId:'c',assignmentId:'a'};
+  assert.equal(request('manage-institutional-teacher-class',list,'teacher'),true);
+  assert.equal(request('manage-institutional-teacher-class',list,'student'),false);
+  assert.equal(request('manage-institutional-teacher-class',{...list,action:'add_pupils',students:['s']},'teacher'),false);
   assert.equal(request('get-teacher-dashboard',{readMode:'directory'},'student'),false);
   assert.equal(mobileReadAllowed({pathname:'/auth/v1/token',search:'?grant_type=password',method:'POST',role:'teacher'}),false);
   assert.equal(mobileReadAllowed({pathname:'/auth/v1/token',search:'?grant_type=refresh_token',method:'POST',role:'teacher'}),true);

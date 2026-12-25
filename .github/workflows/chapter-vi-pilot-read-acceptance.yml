@@ -97,6 +97,9 @@ on:
       - scripts/qa-programme-fixtures.mjs
       - docs/qa/additional-programme-fixtures.json
       - supabase/functions/manage-student-invitation/index.ts
+      - supabase/functions/_shared/curriculum-busy-retry.mjs
+      - supabase/functions/_shared/school-year-actions.mjs
+      - supabase/functions/manage-institutional-teacher-class/index.ts
       - web/teacher-today.css
       - web/teacher-today.mjs
       - web/teacher.html
