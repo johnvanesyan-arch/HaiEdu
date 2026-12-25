@@ -1,0 +1,87 @@
+{
+  "scope": "Owned disposable local PostgreSQL 17.6 with real component stack; no hosted mutation",
+  "productionTouched": false,
+  "startedAt": "2026-12-05T09:12:11.628822+00:00",
+  "checks": [
+    {
+      "name": "all four existing updates apply against the pinned baseline",
+      "passed": true
+    },
+    {
+      "name": "candidate changes only the reviewed new view with SELECT-only service ACL and invoker security",
+      "passed": true
+    },
+    {
+      "name": "all original application, Auth and Storage rows preserve values and multiplicity",
+      "passed": true
+    },
+    {
+      "name": "qualification transaction rolls back to the exact four-update catalogue",
+      "passed": true
+    },
+    {
+      "name": "normal forward runner applies the fifth update and repeat is a checked no-op",
+      "passed": true
+    },
+    {
+      "name": "real Data API permits service-role list and denies anon and signed-in user",
+      "passed": true
+    },
+    {
+      "name": "owned component stack cleaned up",
+      "passed": true
+    }
+  ],
+  "beforeCatalogueSha256": "26105f351223ece38f20ac390f43f1d7ffaf4a5bb9b3661b4a45a58d3b599da8",
+  "afterCatalogueSha256": "b993907142bf90b974951804ac9338833900b66f17eb49e91daeaf694733b2b4",
+  "sqlSha256": "f04abf254e38b7bc4d1caaa6184d26552289ab85c70c06fa46e20deac62ccb2e",
+  "differences": [
+    {
+      "group": "relations",
+      "object": "public.remediation_guide_authoring_list_v",
+      "kind": "extra"
+    }
+  ],
+  "preservedTables": 191,
+  "tablesWithExistingRows": 16,
+  "existingRowsPreserved": 174,
+  "finalUpdate": "20261205091018_admin_guide_list_io",
+  "passed": true,
+  "finishedAt": "2026-12-05T09:15:36.305951+00:00",
+  "isolatedPGliteBenchmarks": [
+    {
+      "workMem": "64kB",
+      "guides": 1060,
+      "pageRows": 1000,
+      "beforeTempBlocks": 3648,
+      "afterTempBlocks": 374,
+      "beforeSerializedResultBytes": 15478564,
+      "afterSerializedResultBytes": 1034504
+    },
+    {
+      "workMem": "2184kB",
+      "guides": 1060,
+      "pageRows": 1000,
+      "beforeTempBlocks": 925,
+      "afterTempBlocks": 0,
+      "beforeSerializedResultBytes": 15478564,
+      "afterSerializedResultBytes": 1034504
+    }
+  ],
+  "verification": {
+    "codeTests": {
+      "passed": 1987,
+      "failed": 0,
+      "skipped": 0
+    },
+    "finalTargetedHandlerAndScopeTests": 8,
+    "finalViewTests": 7,
+    "isolatedChromiumChecks": 2,
+    "typecheck": true,
+    "browserSdkParity": true,
+    "teacherBundleParity": true,
+    "webAssetsAndArchive": true,
+    "qaTriggers": true,
+    "productionQA": "not run (paused by owner)"
+  }
+}

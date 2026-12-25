@@ -44,6 +44,15 @@
       "afterCatalogueSha256": "26105f351223ece38f20ac390f43f1d7ffaf4a5bb9b3661b4a45a58d3b599da8",
       "requiredData": [],
       "dataPolicy": "preserve-existing-rows"
+    },
+    {
+      "id": "20261205091018_admin_guide_list_io",
+      "file": "supabase/updates/sql/20261205091018_admin_guide_list_io.sql",
+      "sha256": "f04abf254e38b7bc4d1caaa6184d26552289ab85c70c06fa46e20deac62ccb2e",
+      "beforeCatalogueSha256": "26105f351223ece38f20ac390f43f1d7ffaf4a5bb9b3661b4a45a58d3b599da8",
+      "afterCatalogueSha256": "b993907142bf90b974951804ac9338833900b66f17eb49e91daeaf694733b2b4",
+      "requiredData": [],
+      "dataPolicy": "preserve-existing-rows"
     }
   ]
 }
