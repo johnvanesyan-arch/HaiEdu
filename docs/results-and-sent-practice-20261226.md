@@ -10,7 +10,7 @@ John approved the database install, the seven Edge Functions and the merge separ
 
 - **Database.** `pupil-results-1` (recorded as `20261226124248`) and `sent-practice-1` (`20261226124501`) are installed. The recorded text of each equals its file (SHA-256 `9b31f0bc…` and `76e4ef7a…`). The three existing functions they edit have the expected text. Browsers can neither read the two new tables nor call the new functions. No practice has been sent.
 - **Edge Functions.** Every file read back matches the merged source, sign-in is still required, and each function refuses a request without sign-in (401).
-- **Website.** To be confirmed before this record is merged: required CI on the merged commit, and `92779ebd` on `www.haiedu.am` and `haiedu.am`.
+- **Website.** Required CI passed on the merged commit. `www.haiedu.am` serves `92779ebd`, and `haiedu.am` redirects to it (read at 13:29 UTC).
 
 | Function | Before | Now | Files read back |
 | --- | --- | --- | --- |
