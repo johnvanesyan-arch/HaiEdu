@@ -24,14 +24,43 @@ John approved the database install, the seven Edge Functions and the merge separ
 
 No Supabase logs were read.
 
-### Open findings from the automatic review
+### Findings from the automatic review
 
-The review of the first commit (`037f6028`) left two comments. They were not raised with John before the merge. No one else reviewed the change.
+The review of the first commit (`037f6028`) left two comments. They were not raised with John before the merge. No one else reviewed the change. Both are now settled.
 
-1. **An edited question can block practice that was already sent.** The first opening takes the order of the options from the current question, not from the saved version. If the options of a sent multiple-choice question gain, lose or rename a key before a pupil first opens the practice, that pupil cannot open it. Changed wording alone does not cause this, and no answer is lost. The fix is a small database change and needs John's approval.
-2. **The accepted answer types are written in the shared service.** Only single-choice and numeric questions can be sent, and the list is in the code rather than in a versioned setting. This departs from the subject-neutral core policy. It is recorded here as migration debt and needs John's decision: accept it as a bounded exception, or move the list to a versioned setting.
+1. **An edited question could block practice that was already sent.** Fixed by [`sent-practice-2`](#fix-sent-practice-2).
+2. **The accepted answer types are written in the shared service.** Accepted by John as a [recorded exception](#recorded-exception-question-types-in-sent-practice).
 
-To undo: return the website and the functions to their previous versions first, then run the two `restore.sql` files, `sent-practice-1` before `pupil-results-1`. The first refuses once any practice has been sent.
+### Fix: `sent-practice-2`
+
+**Live since 26 December 2026.** The first opening took the order of the options from the current question, not from the saved version. If the options of a sent multiple-choice question gained, lost or renamed a key before a pupil first opened the practice, that pupil could not open it. No practice had been sent, so nobody was affected.
+
+`supabase/releases/sent-practice-2` changes one function, `service_sent_practice_student`. The first opening now takes the options from the question as it was sent. The order is mixed as before, and the platform setting for a fixed order still applies. No Edge Function, page or existing record changes. Its undo can run after practice was sent.
+
+- **Test.** `tests/results-and-practice-integration.py` edits a question through the real editing service after sending. The earlier function refuses to open the practice; with the fix it opens, shows and marks the question as sent. The test also installs, undoes and reinstalls the package.
+- **Install.** John approved it with "Install database package when checks pass". All checks passed on `65d661eb`, and the review of that commit had no findings. The package is recorded as `20261226143746`; the recorded text equals the file (SHA-256 `3ab1bb23…`), and the function has the expected text (`3f1b2c4b…`). Browsers cannot call it.
+- **Before the install**, a read-only check found that all 2,257 published multiple-choice questions have the options and settings the fix reads in their saved version.
+
+### Recorded exception: question types in sent practice
+
+John accepted this on 26 December 2026.
+
+- **The exception:** practice a teacher sends accepts only multiple-choice and plain-number questions, and that list is fixed in the shared code. This is an accepted departure from the subject-neutral rule.
+- **Its limits:** it covers this one feature only. It is not a precedent for other features, and it names no subject, grade or unit.
+- **When it ends:** when another question type is wanted for sent practice. The list then moves to a versioned setting as part of that work.
+- **What it leaves out today:** about 240 of the 1,230 otherwise eligible practice questions, such as true/false, matching and ordering.
+
+The [core policy](subject-neutral-core.md#exceptions) asks for further facts:
+
+| Asked | Recorded |
+|---|---|
+| Subject and surface | Every subject. The sent-practice service functions, and the pupil's question screen |
+| Why the extension boundary is not used | No versioned setting for answer types in sent practice exists yet; the list and its marking are written in the feature |
+| Authorization, isolation and provenance | No effect. The class check, the pupil's own access and the saved question version are the same for every type |
+| Owner and plan | John decides when another type is wanted; that work moves the list to a versioned setting |
+| Review condition | The first request for another question type in sent practice |
+
+To undo: return the website and the functions to their previous versions first, then run the two `restore.sql` files, `sent-practice-1` before `pupil-results-1`. Undoing `sent-practice-2` first is not needed. `sent-practice-1` refuses once any practice has been sent.
 
 ## What changes
 
@@ -61,7 +90,7 @@ Sent practice does not change a mastery check, a skill percentage or any other c
 | Functions | `get-student-history`, `get-student-work`, `manage-teacher-task-delivery`, `manage-teacher-task-student-work`. `manage-teacher-task-student-files`, `manage-teacher-task-review` and `manage-teacher-task-review-files` import a changed shared file and must be redeployed too |
 | Pages | My work, teacher class Skills |
 
-Shared core: school year, subject and skill come from governed records; no subject, grade or unit is named in the code. The accepted answer types are fixed in the service; see the [open findings](#open-findings-from-the-automatic-review).
+Shared core: school year, subject and skill come from governed records; no subject, grade or unit is named in the code. The accepted answer types are fixed in the service; see the [recorded exception](#recorded-exception-question-types-in-sent-practice).
 
 **Release order: database, functions, pages.** The new My work page asks for sent practice. A function that has not been updated refuses that request, and the page then shows its older three lists.
 
