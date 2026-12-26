@@ -5,7 +5,7 @@ export function isPracticeMode(mode: string): boolean {
 
 export async function getPracticeDiagnosticBlock(admin: any, studentId: string, unitCode: string, mode: string) {
   if (!isPracticeMode(mode)) return null;
-  const { data, error } = await admin.from("learning_sessions").select("id")
+  const { data, error } = await admin.from("current_learning_sessions_v").select("id")
     .eq("student_id", studentId).eq("unit_code", unitCode)
     .eq("mode", "diagnostic").eq("status", "completed").limit(1).maybeSingle();
   if (error) return { status: 503, body: { error: "diagnostic_history_failed" } };

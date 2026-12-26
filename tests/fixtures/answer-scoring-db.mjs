@@ -15,6 +15,8 @@ export async function scoringDatabase({baseline=false,client=null}={}) {
   const runtime=readFileSync('supabase/migrations/'+readdirSync('supabase/migrations').find(n=>n.endsWith('_sprint_15b12c_learning_runtime.sql')),'utf8');
   const start=runtime.indexOf('create function public.service_is_registered_legacy_learning_session(');
   await db.exec(runtime.slice(start,runtime.indexOf('-- Governed branch',start)));
+  // No pupil of this fixture repeats a year, so every session belongs to the current start.
+  await db.exec('create view current_learning_sessions_v as select * from learning_sessions');
 
   return db;
  } catch(error){await db.close();throw error;}

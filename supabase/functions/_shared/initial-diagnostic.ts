@@ -26,7 +26,7 @@ export function firstCompletedDiagnostic<T extends {
 export async function loadInitialDiagnostics(admin: any, studentIds: string[], unitCode: string) {
   const results = new Map<string, any>();
   for (let offset = 0; offset < studentIds.length; offset += 100) {
-    const { data, error } = await admin.from("learning_sessions")
+    const { data, error } = await admin.from("current_learning_sessions_v")
       .select("id,student_id,mode,status,answered_count,correct_count,completed_at,started_at,metadata")
       .in("student_id", studentIds.slice(offset, offset + 100)).eq("unit_code", unitCode)
       .eq("mode", "diagnostic").eq("status", "completed")

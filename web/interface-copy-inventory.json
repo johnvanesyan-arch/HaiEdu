@@ -15793,7 +15793,43 @@
           "count": 1
         },
         {
-          "key": "admin.school_pupils.repeatNote",
+          "key": "admin.school_pupils.refused.workStarted",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_pupils.repeat.again",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_pupils.repeat.againEffect",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_pupils.repeat.carryOn",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_pupils.repeat.carryOnEffect",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_pupils.repeat.noted",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_pupils.repeat.question",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1

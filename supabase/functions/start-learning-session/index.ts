@@ -108,7 +108,7 @@ Deno.serve(async (req) => {
   }
 
   if (body.mode === "diagnostic") {
-    const { data: baseline, error: baselineError } = await admin.from("learning_sessions")
+    const { data: baseline, error: baselineError } = await admin.from("current_learning_sessions_v")
       .select("id").eq("student_id", studentId).eq("unit_code", UNIT_CODE)
       .is("assessment_policy_binding_id", null)
       .eq("mode", "diagnostic").eq("status", "completed")
@@ -121,7 +121,7 @@ Deno.serve(async (req) => {
   if (practiceBlock) return json(practiceBlock.body, practiceBlock.status);
 
   const { data: activeSessions, error: activeError } = await admin
-    .from("learning_sessions")
+    .from("current_learning_sessions_v")
     .select("id, mode, status, target_skill_id, planned_item_count, answered_count, correct_count, curriculum_release_id, assessment_blueprint_id, provenance_status")
     .eq("student_id", studentId)
     .eq("unit_code", UNIT_CODE)
@@ -177,7 +177,7 @@ Deno.serve(async (req) => {
   }]));
 
   const { data: attemptRows } = await admin
-    .from("attempts")
+    .from("current_attempts_v")
     .select("skill_id, item_id, correct, hint_used, created_at")
     .eq("student_id", studentId)
     .in("skill_id", skillIds)
@@ -277,7 +277,7 @@ Deno.serve(async (req) => {
 
   if (body.mode === "chapter_review") {
     const { data: lifecycle, error: lifecycleError } = await admin
-      .from("chapter_mastery_states")
+      .from("current_chapter_mastery_states_v")
       .select("id, lifecycle_state, academic_mastery_policy_id")
       .eq("student_id", studentId)
       .eq("curriculum_release_id", curriculumContext.releaseId)
@@ -294,7 +294,7 @@ Deno.serve(async (req) => {
     const targetCount = Number(policy.target_review_question_count);
 
     const { data: latestChecks } = await admin
-      .from("learning_sessions")
+      .from("current_learning_sessions_v")
       .select("metadata")
       .eq("student_id", studentId)
       .eq("curriculum_release_id", curriculumContext.releaseId)
@@ -499,7 +499,7 @@ Deno.serve(async (req) => {
 
   if (body.mode === "mastery_check") {
     const { data: priorChecks, error: priorError } = await admin
-      .from("learning_sessions")
+      .from("current_learning_sessions_v")
       .select("id, assessment_result, completed_at, metadata")
       .eq("student_id", studentId)
       .eq("unit_code", UNIT_CODE)
@@ -512,7 +512,7 @@ Deno.serve(async (req) => {
     const latestCheck = priorChecks?.[0] ?? null;
 
     const { data: chapterState, error: chapterStateError } = await admin
-      .from("chapter_mastery_states")
+      .from("current_chapter_mastery_states_v")
       .select("lifecycle_state")
       .eq("student_id", studentId)
       .eq("curriculum_release_id", curriculumContext.releaseId)

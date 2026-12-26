@@ -15,7 +15,8 @@ function make(tag, {dataset, ...props} = {}, ...children) {
 const refusalText = {
   school_place_changed: uiText('admin.school_pupils.refused.changed', undefined, adminTextHy), school_year_still_open: uiText('admin.school_pupils.refused.stillOpen', undefined, adminTextHy), school_change_busy: uiText('admin.school_pupils.refused.busy', undefined, adminTextHy),
   school_transfer_school_unknown: uiText('admin.school_pupils.refused.schoolUnknown', undefined, adminTextHy), school_transfer_already_offered: uiText('admin.school_pupils.refused.alreadyOffered', undefined, adminTextHy),
-  school_transfer_second_admin_required: uiText('admin.school_pupils.refused.secondAdmin', undefined, adminTextHy), school_transfer_unavailable: uiText('admin.school_pupils.refused.offerGone', undefined, adminTextHy),
+  school_transfer_second_admin_required: uiText('admin.school_pupils.refused.secondAdmin', undefined, adminTextHy), school_place_work_started: uiText('admin.school_pupils.refused.workStarted', undefined, adminTextHy),
+  school_transfer_unavailable: uiText('admin.school_pupils.refused.offerGone', undefined, adminTextHy),
 };
 
 const closedOffer = {accepted: uiText('admin.school_pupils.outgoing.accepted', undefined, adminTextHy), declined: uiText('admin.school_pupils.outgoing.declined', undefined, adminTextHy), cancelled: uiText('admin.school_pupils.outgoing.cancelled', undefined, adminTextHy), expired: uiText('admin.school_pupils.outgoing.expired', undefined, adminTextHy)};
@@ -32,11 +33,18 @@ export function createSchoolPupils({invoke, act, message, busy, refusal, waitMes
     const found = grade(gradeId);
     return !found ? '' : label ? `${found.number}${label}` : found.label;
   };
-  const saved = (pupil) => ({value: pupil.outcome === 'leaving' ? 'leaving' : pupil.outcome ? pupil.gradeId : '', classLabel: pupil.outcome ? pupil.classLabel : ''});
+  // A grade the pupil was in last year, or has already worked in, needs a decision: start the course again, or carry on.
+  const mayStartAgain = (pupil, value) => Boolean(value) && (value === pupil.fromGradeId || (pupil.earlierGradeIds ?? []).includes(value));
+  // What is saved stays as it is. A newly chosen repeat of last year starts again unless the school says otherwise.
+  const startsAgain = (pupil, value) => mayStartAgain(pupil, value) && (value === pupil.gradeId ? pupil.startAgain === true : value === pupil.fromGradeId);
+  const saved = (pupil) => {
+    const value = pupil.outcome === 'leaving' ? 'leaving' : pupil.outcome ? pupil.gradeId : '';
+    return {value, classLabel: pupil.outcome ? pupil.classLabel : '', startAgain: startsAgain(pupil, value)};
+  };
   const chosen = (pupil) => edits.get(pupil.membershipId) ?? saved(pupil);
   const changed = (pupil) => {
     const now = chosen(pupil), before = saved(pupil);
-    return now.value !== before.value || (now.value && now.value !== 'leaving' && now.classLabel.trim().toUpperCase() !== before.classLabel);
+    return now.value !== before.value || now.startAgain !== before.startAgain || (now.value && now.value !== 'leaving' && now.classLabel.trim().toUpperCase() !== before.classLabel);
   };
   const undecided = () => data.pupils.filter((pupil) => !pupil.outcome).length;
   function reset() { ++version; data = null; editing = ''; edits.clear(); opened.clear(); $('pupilsList').replaceChildren(); }
@@ -163,7 +171,7 @@ export function createSchoolPupils({invoke, act, message, busy, refusal, waitMes
     if (group.gradeId && up && group.pupils.some((pupil) => !chosen(pupil).value)) {
       const all = make('button', {type: 'button', className: 'ghost', textContent: uiText('admin.school_pupils.moveAll', {grade: String(up.label)}, adminTextHy)});
       all.addEventListener('click', () => {
-        for (const pupil of group.pupils) if (!chosen(pupil).value) edits.set(pupil.membershipId, {value: up.id, classLabel: group.label});
+        for (const pupil of group.pupils) if (!chosen(pupil).value) edits.set(pupil.membershipId, {value: up.id, classLabel: group.label, startAgain: startsAgain(pupil, up.id)});
         render();
         [...document.querySelectorAll('[data-pupil-group]')].find((node) => node.dataset.pupilGroup === group.key)?.focus();
       });
@@ -191,7 +199,7 @@ export function createSchoolPupils({invoke, act, message, busy, refusal, waitMes
 
   const change = (pupil, now) => ({membershipId: pupil.membershipId, version: pupil.version,
     outcome: !now.value ? null : now.value === 'leaving' ? 'leaving' : 'grade',
-    ...(now.value && now.value !== 'leaving' ? {gradeId: now.value, classLabel: now.classLabel.trim()} : {})});
+    ...(now.value && now.value !== 'leaving' ? {gradeId: now.value, classLabel: now.classLabel.trim(), startAgain: now.startAgain} : {})});
 
   const letterInput = (pupil, value) => {
     const input = make('input', {type: 'text', maxLength: 12, value, autocomplete: 'off', placeholder: uiText('admin.school_pupils.letterExample', undefined, adminTextHy)});
@@ -199,18 +207,29 @@ export function createSchoolPupils({invoke, act, message, busy, refusal, waitMes
     return input;
   };
 
-  // Same grade again: until a repeated year can start fresh, the admin must know that earlier progress still counts.
-  function repeatNote(pupil, select) {
-    const note = make('p', {className: 'sa-repeat', id: `repeat-${pupil.membershipId}`, dataset: {testid: 'pupil-repeat-note'}});
-    note.setAttribute('role', 'status');
-    select.setAttribute('aria-describedby', note.id);
-    const show = () => {
-      const text = pupil.fromGradeId && select.value === pupil.fromGradeId ? uiText('admin.school_pupils.repeatNote', undefined, adminTextHy) : '';
-      if (note.textContent !== text) note.textContent = text;
+  // The question appears under the grade it belongs to, and says what each answer does to the pupil's work.
+  function repeatChoice(pupil, select, startAgain, changedChoice) {
+    const group = `repeat-${pupil.membershipId}`;
+    const box = make('fieldset', {className: 'sa-repeat', dataset: {testid: 'pupil-repeat-choice'}},
+      make('legend', {id: group, textContent: uiText('admin.school_pupils.repeat.question', undefined, adminTextHy)}));
+    const option = (again, title, effect) => {
+      const input = make('input', {type: 'radio', name: group, checked: again === startAgain});
+      input.addEventListener('change', changedChoice);
+      box.append(make('label', {}, input, make('span', {}, make('strong', {textContent: title}), make('span', {textContent: effect}))));
+      return input;
     };
-    select.addEventListener('change', show);
+    const again = option(true, uiText('admin.school_pupils.repeat.again', undefined, adminTextHy), uiText('admin.school_pupils.repeat.againEffect', undefined, adminTextHy));
+    const carryOn = option(false, uiText('admin.school_pupils.repeat.carryOn', undefined, adminTextHy), uiText('admin.school_pupils.repeat.carryOnEffect', undefined, adminTextHy));
+    const show = () => {
+      box.hidden = !mayStartAgain(pupil, select.value);
+      select[box.hidden ? 'removeAttribute' : 'setAttribute']('aria-describedby', group);
+    };
+    select.addEventListener('change', () => {
+      again.checked = startsAgain(pupil, select.value); carryOn.checked = !again.checked;
+      show();
+    });
     show();
-    return note;
+    return {box, startAgain: () => !box.hidden && again.checked};
   }
 
   function planRow(pupil, refresh) {
@@ -229,17 +248,18 @@ export function createSchoolPupils({invoke, act, message, busy, refusal, waitMes
     const letter = letterInput(pupil, now.classLabel);
     const update = () => {
       letter.hidden = !select.value || select.value === 'leaving';
-      edits.set(pupil.membershipId, {value: select.value, classLabel: letter.hidden ? '' : letter.value});
+      edits.set(pupil.membershipId, {value: select.value, classLabel: letter.hidden ? '' : letter.value, startAgain: repeat.startAgain()});
       if (!changed(pupil)) edits.delete(pupil.membershipId);
       refresh();
     };
     letter.hidden = !now.value || now.value === 'leaving';
+    const repeat = repeatChoice(pupil, select, now.startAgain, update);
     select.addEventListener('change', () => {
       if (select.value && select.value !== 'leaving' && !letter.value) letter.value = pupil.fromLabel;
       update();
     });
     letter.addEventListener('input', update);
-    return make('li', {className: 'sa-plan', dataset: {testid: 'pupil-plan'}}, make('strong', {textContent: pupil.name}), select, letter, repeatNote(pupil, select));
+    return make('li', {className: 'sa-plan', dataset: {testid: 'pupil-plan'}}, make('strong', {textContent: pupil.name}), select, letter, repeat.box);
   }
 
   function currentRow(pupil) {
@@ -253,7 +273,7 @@ export function createSchoolPupils({invoke, act, message, busy, refusal, waitMes
       render();
       document.querySelector(`[data-pupil="${pupil.membershipId}"]`)?.focus();
     });
-    const notes = [!pupil.active && uiText('admin.school_pupils.suspended', undefined, adminTextHy), pupil.transferOffered && uiText('admin.school_pupils.offered', undefined, adminTextHy)].filter(Boolean).join(' · ');
+    const notes = [startsAgain(pupil, pupil.gradeId) && uiText('admin.school_pupils.repeat.noted', undefined, adminTextHy), !pupil.active && uiText('admin.school_pupils.suspended', undefined, adminTextHy), pupil.transferOffered && uiText('admin.school_pupils.offered', undefined, adminTextHy)].filter(Boolean).join(' · ');
     item.append(make('div', {className: 'sa-row'}, make('div', {}, make('strong', {textContent: pupil.name}), notes && make('span', {textContent: notes})), button));
     if (open) item.append(editor(pupil));
     return item;
@@ -269,15 +289,16 @@ export function createSchoolPupils({invoke, act, message, busy, refusal, waitMes
     for (const item of data.grades) select.add(new Option(item.label, item.id));
     select.value = pupil.gradeId ?? '';
     letter.removeAttribute('aria-label');
+    const repeat = repeatChoice(pupil, select, startsAgain(pupil, select.value));
     const save = make('button', {type: 'submit', textContent: uiText('admin.school_pupils.save', undefined, adminTextHy)});
     form.append(make('label', {className: 'form-field'}, make('span', {textContent: uiText('admin.school_pupils.grade', undefined, adminTextHy)}), select),
-      make('label', {className: 'form-field'}, make('span', {textContent: uiText('admin.school_pupils.letter', undefined, adminTextHy)}), letter), repeatNote(pupil, select), make('div', {className: 'sa-actions sa-form-wide'}, save));
+      make('label', {className: 'form-field'}, make('span', {textContent: uiText('admin.school_pupils.letter', undefined, adminTextHy)}), letter), repeat.box, make('div', {className: 'sa-actions sa-form-wide'}, save));
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       void act(async (signedIn) => {
         busy(save, true, uiText('admin.school_pupils.saving', undefined, adminTextHy));
         const {error} = await invoke({action: 'place', schoolId: school, yearId,
-          changes: [change(pupil, {value: select.value, classLabel: letter.value})]});
+          changes: [change(pupil, {value: select.value, classLabel: letter.value, startAgain: repeat.startAgain()})]});
         if (!signedIn()) return;
         busy(save, false, '');
         if (error) return fail(error, uiText('admin.school_pupils.saveFailed', undefined, adminTextHy));

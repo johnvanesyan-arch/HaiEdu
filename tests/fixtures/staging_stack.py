@@ -51,10 +51,10 @@ def service_runtime(database, bundle, run_id, source, diagnostic_dir, *, client_
         # Obtain a fresh handle for each request; never cache or replay it.
         # This functional fixture makes no production reuse/performance claim.
         # Only its owned network aliases are exempted from an inherited proxy.
-        diagnostics.ensure_image(docker, 'runtime', EDGE_IMAGE)
+        image = diagnostics.ensure_image(docker, 'runtime', EDGE_IMAGE)
         with diagnostics.stage('runtime', 'container-start'):
             diagnostics.track('runtime')
-            docker(*args, EDGE_IMAGE, 'start', '--main-service', '/service/gateway',
+            docker(*args, image, 'start', '--main-service', '/service/gateway',
                    '--port', '8080', '--policy', 'per_request', timeout=120)
         with diagnostics.stage('runtime', 'runtime-isolation'):
             settings = json.loads(docker('inspect', container))[0]

@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
   }
 
   const { data: state, error: stateError } = await admin
-    .from("chapter_mastery_states")
+    .from("current_chapter_mastery_states_v")
     .select("id, lifecycle_state, attempts_used, passed_on_attempt, academic_mastery_policy_id")
     .eq("student_id", userData.user.id)
     .eq("curriculum_release_id", curriculum.releaseId)
