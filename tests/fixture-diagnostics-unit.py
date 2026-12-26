@@ -213,12 +213,13 @@ class DiagnosticsTests(IsolatedDiagnosticEnvironment):
         self.assertTrue(all(value not in stream.getvalue() + formatted for value in
                             [CANARY, 'private-anon-canary', 'private-service-canary']))
 
-    def pull(self, answers):
+    def pull(self, answers, image='registry.invalid/image@sha256:' + 'a' * 64):
         """Run ensure_image against a daemon without the image; answers are pull errors, None is success."""
         diag, stream, calls, answers = FixtureDiagnostics(), io.StringIO(), [], list(answers)
 
         def docker(*args, check=True, return_result=False, timeout=45):
             calls.append(args[:2])
+            self.pulled += [args[-1]] if args[0] == 'pull' else []
             if args[:2] == ('image', 'inspect'):
                 return subprocess.CompletedProcess([], 1, '', 'No such image')
             answer = answers.pop(0)
@@ -226,10 +227,10 @@ class DiagnosticsTests(IsolatedDiagnosticEnvironment):
                 raise diag.error(classify_failure(output=answer + PRIVATE), exit_code=1)
             return 'downloaded'
 
-        caught = None
+        caught, self.used, self.pulled = None, None, []
         with patch('fixture_diagnostics.time.sleep') as sleep, redirect_stdout(stream):
             try:
-                diag.ensure_image(docker, 'storage', 'registry.invalid/image@sha256:' + 'a' * 64)
+                self.used = diag.ensure_image(docker, 'storage', image)
             except FixtureDiagnosticError as error:
                 caught = error
         self.assertNotIn(CANARY, stream.getvalue())
@@ -249,6 +250,26 @@ class DiagnosticsTests(IsolatedDiagnosticEnvironment):
         self.assertEqual((caught.event['component'], caught.event['phase'], caught.event['reason']),
                          ('storage', 'image-pull', 'registry-unavailable'))
         self.assertEqual((waits, pulls), ([5, 15, 30], 4))
+
+    def test_second_source_delivers_the_same_pinned_image(self):
+        digest = ':v1@sha256:' + 'a' * 64
+        first, second = 'public.ecr.aws/supabase/storage-api' + digest, 'docker.io/supabase/storage-api' + digest
+        diag, caught, waits, pulls = self.pull(['unrecognised ', None], first)
+        self.assertEqual((caught, diag.report['failure'], waits, pulls), (None, None, [5], 2))
+        self.assertEqual((self.pulled, self.used), ([first, second], second))
+        _, caught, _, _ = self.pull(['unrecognised '] * 4, first)
+        self.assertEqual((caught.event['reason'], self.pulled), ('command-failed', [first, second] * 2))
+        # Without a digest another source could deliver other content.
+        self.pull(['unrecognised '] * 4, 'public.ecr.aws/supabase/storage-api:v1')
+        self.assertEqual(self.pulled, ['public.ecr.aws/supabase/storage-api:v1'] * 4)
+
+    def test_image_from_the_second_source_is_used_without_a_download(self):
+        def docker(*args, **kwargs):
+            self.assertEqual(args[0], 'image')
+            return subprocess.CompletedProcess([], int(args[-1].startswith('public.ecr.aws')), '', '')
+
+        image = 'public.ecr.aws/supabase/edge-runtime:v1@sha256:' + 'b' * 64
+        self.assertEqual(FixtureDiagnostics().ensure_image(docker, 'runtime', image), image.replace('public.ecr.aws', 'docker.io'))
 
     def test_wrong_image_or_full_disk_is_not_repeated(self):
         for raw, reason in (('manifest unknown ', 'image-not-found'), ('no space left on device ', 'disk-full')):

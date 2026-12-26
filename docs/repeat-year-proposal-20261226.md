@@ -108,6 +108,8 @@ The core stores pupil, programme, number and year only; no subject or grade is a
 
 Not checked: the Edge Functions together with a repeating pupil in one run, a signed-in school admin or pupil, and speed with a large school. Older manual rehearsal scripts that start `start-learning-session` on a database without this package will now fail; they are not part of CI and were not changed.
 
+**Test image downloads.** On 26 December one registry refused a test image twice, on `main` and on this pull request, before any database check ran. The tests now take turns with the publishers' second registry. The image is fixed by its digest in both, so its content cannot differ. With the first registry blocked, the repeat-year and gateway tests pass.
+
 ### Limits
 
 1. Teachers and pupils see only the current start. They are not told that an earlier one exists.
