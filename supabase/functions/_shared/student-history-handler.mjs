@@ -52,14 +52,23 @@ function selection(body) {
     return shape(payload, ['kind', 'id']) && ['session', 'writing'].includes(payload.kind) && uuid(payload.id)
       ? { action: 'detail', payload: { kind: payload.kind, id: payload.id.toLowerCase() } } : null;
   }
-  if (!shape(payload, ['offset', 'enrollmentId', 'unitId'])) return null;
+  if (!shape(payload, ['offset', 'enrollmentId', 'unitId', 'yearLabel', 'subjectId'])) return null;
   const offset = payload.offset === undefined ? 0 : payload.offset;
   if (!Number.isSafeInteger(offset) || offset < 0 || offset > MAX_OFFSET) return null;
   const selected = Object.hasOwn(payload, 'enrollmentId') || Object.hasOwn(payload, 'unitId');
   if (selected && (!uuid(payload.enrollmentId) || !uuid(payload.unitId))) return null;
+  const narrowed = {};
+  if (Object.hasOwn(payload, 'yearLabel')) {
+    if (typeof payload.yearLabel !== 'string' || !payload.yearLabel || payload.yearLabel.length > 120) return null;
+    narrowed.yearLabel = payload.yearLabel;
+  }
+  if (Object.hasOwn(payload, 'subjectId')) {
+    if (!uuid(payload.subjectId)) return null;
+    narrowed.subjectId = payload.subjectId.toLowerCase();
+  }
   return { action: 'list', payload: selected
-    ? { offset, enrollmentId: payload.enrollmentId.toLowerCase(), unitId: payload.unitId.toLowerCase() }
-    : { offset } };
+    ? { offset, enrollmentId: payload.enrollmentId.toLowerCase(), unitId: payload.unitId.toLowerCase(), ...narrowed }
+    : { offset, ...narrowed } };
 }
 
 function verifiedIdentity(token, actor) {
@@ -69,6 +78,13 @@ function verifiedIdentity(token, actor) {
     return uuid(actor) && claims.sub === actor && uuid(claims.session_id) && ['aal1', 'aal2'].includes(claims.aal)
       ? { actor, session: claims.session_id } : null;
   } catch { return null; }
+}
+
+// The years and subjects offered as filters. Absent from an older database, and then no filter is shown.
+function filterChoices(data) {
+  const { choices } = data;
+  if (!object(choices) || !Array.isArray(choices.years) || !Array.isArray(choices.subjects)) return {};
+  return { choices: { years: choices.years, subjects: choices.subjects } };
 }
 
 function envelope(data, request) {
@@ -84,7 +100,7 @@ function envelope(data, request) {
     || (data.hasMore ? data.items.length !== STUDENT_HISTORY_PAGE_SIZE
       || data.nextOffset !== request.payload.offset + STUDENT_HISTORY_PAGE_SIZE : data.nextOffset !== null)) return null;
   return { version: STUDENT_HISTORY_VERSION, readOnly: true,
-    items: data.items, hasMore: data.hasMore, nextOffset: data.nextOffset };
+    items: data.items, hasMore: data.hasMore, nextOffset: data.nextOffset, ...filterChoices(data) };
 }
 
 // This boundary authenticates a self read only. Historical context access and

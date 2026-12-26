@@ -11,17 +11,19 @@ export async function taskStudentAccess(request,{createAdmin,hasActiveLiveSessio
  let claims;try{const p=token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');claims=JSON.parse(atob(p.padEnd(Math.ceil(p.length/4)*4,'=')));}catch{fail('unauthorized');}
  const actor=auth.data.user.id,live=async()=>{if(!uuid(claims.session_id)||!['aal1','aal2'].includes(claims.aal)||!await hasActiveLiveSession(admin,token,actor))fail('task_work_forbidden');};await live();
  const rateDenied=await rateBudget(request,admin,actor,token,rateBudgetRoute);if(rateDenied)throw new RateBudgetFailure(rateDenied);
- const rpc=async(action,context,payload)=>{const {data,error}=await admin.rpc(rpcName,{p_actor:actor,p_auth:claims.session_id,p_action:action,p_context:context,p_payload:payload});if(error)throw Error(error.message);return data;};return{admin,live,rpc};
+ const rpc=async(action,context,payload,name=rpcName)=>{const {data,error}=await admin.rpc(name,{p_actor:actor,p_auth:claims.session_id,p_action:action,p_context:context,p_payload:payload});if(error)throw Error(error.message);return data;};return{admin,live,rpc};
 }
 export function validStudentContext(c,inbox=false){return taskShape(c,inbox?[]:['enrollmentId','curriculumReleaseId','unitId'])&&Object.keys(c).length===(inbox?0:3)&&Object.values(c).every(uuid);}
 export function createTeacherTaskStudentHandler(options){return async request=>{
  if(request.method==='OPTIONS')return new Response('ok',{headers:taskStudentCors});if(request.method!=='POST')return taskStudentReply({error:'method_not_allowed'},405);
  try{
   const access=await taskStudentAccess(request,options);let body;try{body=JSON.parse(new TextDecoder().decode(await taskBounded(request,131072)));}catch(e){if(e.message==='task_file_too_large')throw e;fail('task_work_invalid');}
-  const keys={inbox:['offset'],open:['id'],save:['id','expectedRevision','content'],submit:['id','expectedRevision','content','requestId']};
+  const keys={inbox:['offset'],open:['id'],save:['id','expectedRevision','content'],submit:['id','expectedRevision','content','requestId'],practice_open:['id'],practice_answer:['id','itemId','value']};
   if(!taskShape(body,['action','context','payload'])||!Object.hasOwn(keys,body.action)||!validStudentContext(body.context,body.action==='inbox')||!taskShape(body.payload??{},keys[body.action]))fail('task_work_invalid');const {action,context,payload={}}=body;
   if(action!=='inbox'&&!uuid(payload.id)||payload.offset!==undefined&&(!Number.isSafeInteger(payload.offset)||payload.offset<0||payload.offset>100000))fail('task_work_invalid');
   if(['save','submit'].includes(action)&&(!Number.isSafeInteger(payload.expectedRevision)||payload.expectedRevision<0||payload.expectedRevision>2147483646||!validTaskResponse(payload.content,{draft:action==='save'})||action==='submit'&&!uuid(payload.requestId)))fail('task_work_invalid');
-  const result=await access.rpc(action,context,payload);await access.live();return taskStudentReply(result);
+  if(action==='practice_answer'&&(!uuid(payload.itemId)||typeof payload.value!=='string'||!payload.value.trim()||payload.value.length>120))fail('task_work_invalid');
+  const practice=action.startsWith('practice_');
+  const result=practice?await access.rpc(action.slice(9),context,payload,'service_sent_practice_student'):await access.rpc(action,context,payload);await access.live();return taskStudentReply(result);
  }catch(e){return taskStudentError(e);}
 };}

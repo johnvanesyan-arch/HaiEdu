@@ -39,7 +39,7 @@ export const sharedChromeTextHy = Object.freeze({
   "shell.accountShort": "Հաշիվ",
   "shell.loadingData": "Տվյալները բեռնվում են",
   "home.writingByCourse": "Գրավոր աշխատանքներ՝ ըստ դասընթացի",
-  "home.pastWork": "Իմ նախորդ աշխատանքները",
+  "home.pastWork": "Իմ բոլոր արդյունքները",
   "home.myCourses": "Իմ դասընթացները",
   "home.openWriting": "Բացել գրավոր աշխատանքները",
   "home.openCourse": "Բացել դասընթացը",

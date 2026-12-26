@@ -74,14 +74,14 @@ function earlierWork(){
 }
 // Self-history does not depend on a currently active class or selected course.
 // Keep its root outside the replaceable combined-work list/fallback.
-function globalHistorySlot(){return view==='work'?'<div id="studentCurriculumWork"></div><div id="studentHistoryArchive"></div>':'';}
+function globalHistorySlot(){return view==='work'?'<div id="studentHistoryArchive"></div><div id="studentCurriculumWork"></div>':'';}
 async function mountGlobalHistory(){
  if(view!=='work')return;
  const target=root.querySelector('#studentHistoryArchive'),ticket=++historyTicket,request=epoch;
  if(!target)return;
  const {data,error}=await supabase.auth.getSession();const actor=data?.session?.user?.id;
  if(error||!actor||ticket!==historyTicket||request!==epoch||!target.isConnected||actorId&&actorId!==actor)return;
- actorId=actor;historyView=mountStudentHistory({root:target,client:supabase,actorId:actor,
+ actorId=actor;historyView=mountStudentHistory({root:target,client:supabase,actorId:actor,fold:target.closest('details'),
   isCurrent:()=>ticket===historyTicket&&request===epoch&&actorId===actor});
  const workTarget=root.querySelector('#studentCurriculumWork');
  if(workTarget)curriculumView=mountCurriculumWork({root:workTarget,client:supabase,actorId:actor,
