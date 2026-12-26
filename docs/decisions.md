@@ -45,3 +45,6 @@ The normative acceptance standard is `docs/subject-neutral-core.md`.
 - a mastery check verifies one unit, not the whole course;
 - unit skill counts are variable and must not be globally hardcoded to 10;
 - the current PHY7-U01 10-skill / 20-item blueprint is a Unit I configuration, not a platform-wide rule.
+
+## ADR-009 — Question types in sent practice (exception to ADR-002)
+**Decision (John, 26 December 2026):** Practice a teacher sends accepts only multiple-choice and plain-number questions, and that list stays fixed in the shared code. This covers that one feature and is not a precedent. It ends when another question type is wanted for sent practice; the list then moves to a versioned setting. Scope, impact and review condition are in the [delivery record](results-and-sent-practice-20261226.md#recorded-exception-question-types-in-sent-practice).
