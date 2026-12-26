@@ -101,7 +101,7 @@ Several agents work on this repository. Before every merge:
 - Each delivery gets a dated record in `docs/` with the scope, before and after, production QA audit, verification and release evidence, and the line "Owner usability acceptance: not given" until John gives it.
 - After the release, update `docs/project-status.md` (newest first) and align README, roadmap and backlog as the documentation policy requires, then add a dated callout to the Notion Sprint Roadmap above the newest one.
 
-## Supabase log reading limits — proposed 2026-12-26, in force once John approves the merge
+## Owner rule: Supabase log reading limits — 2026-12-26
 
 Supabase counts every gigabyte scanned by a log read (Log Query). The Free organization has 100 GB a month across all its projects, and the dashboard showed 120.6 GB on 26 December 2026. These limits apply to every agent session and every tool that reads logs, including `query_logs` and the dashboard.
 
@@ -109,5 +109,6 @@ Supabase counts every gigabyte scanned by a log read (Log Query). The Free organ
 - Always pass an explicit start and end time. Start with 15 minutes or less around the event. Widen only when the first read does not answer the question, and never use the 24-hour default.
 - Filter by `source` and by route, status or request id inside the query. Select only the fields needed. Do not run `select *` or list all sources.
 - Never poll logs, repeat an identical query or read logs from a scheduled task, CI job or script.
-- Plan for at most three log reads per incident. Ask John before going beyond that, or before any read while the monthly allowance is exceeded.
-- State in the delivery record how many log reads were made and why.
+- Plan for at most three log reads per incident. Ask John before going beyond that.
+- The allowance is already exceeded for the billing cycle that includes 26 December 2026. Ask John before any log read until that cycle ends, which is no later than 26 January 2027. Exception: during a live outage, one filtered read of 15 minutes or less is allowed without asking; report it to John. If John reports a later overage, the same restriction applies until that cycle ends.
+- When logs were read, state in the delivery record how many reads were made and why.
