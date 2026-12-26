@@ -1,6 +1,6 @@
 # Teacher class page: weakest skills first, one row of filters
 
-26 December 2026. John approved both with "Prepare both fixes". Prepared, not released.
+26 December 2026. John approved both with "Prepare both fixes". [Live since 26 December 2026](#release).
 
 ## Why
 
@@ -31,5 +31,13 @@ Shared core: the order uses the recorded results of any subject; no subject, gra
 - Screens viewed with made-up data at 1280 and 390 pixels. The existing tests cover 200% text.
 - **Affected production QA:** none relies on the removed row or on the order of weak skills. Production QA not run (paused by owner).
 - Not done: a signed-in check on production.
+
+## Release
+
+- John approved the merge with "Confirm and merge PR 624 when checks pass".
+- [PR 624](https://github.com/johnvanesyan-arch/HaiEdu/pull/624) merged as `127d754f` at 22:59 UTC on 26 December 2026. All checks had passed on `305d1f7e`, and the automatic review of that commit had no findings.
+- CI passed on the merged commit. `haiedu.am` and `www.haiedu.am` both served it when checked at 23:26 UTC.
+- No database, Edge Function or settings change. No Supabase logs were read.
+- To undo: revert the merge. No record depends on it.
 
 Owner usability acceptance: not given.
