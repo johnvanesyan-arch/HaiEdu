@@ -36,6 +36,23 @@ CURRENT_START_STAND_IN = ''.join(f'''CREATE VIEW public.{view} WITH (security_in
     for view, table in (('current_learning_sessions_v', 'learning_sessions'), ('current_attempts_v', 'attempts'),
                         ('current_chapter_mastery_states_v', 'chapter_mastery_states'), ('current_item_exposures_v', 'student_item_exposure_events')))
 RELEASES = ('supabase/releases/school-years-1/forward.sql',)
+# Sprint 18 also installed a pupil's saved results and the record of guarded functions.
+# This source gives the same function bodies as production, so the results package installs unchanged.
+RESULTS_BASE = 'supabase/proposals/student-history/history.sql'
+BINDINGS_STAND_IN = '''CREATE TABLE private.curriculum_transition_entry_bindings (function_oid oid PRIMARY KEY, guarded_sha256 text NOT NULL);
+  REVOKE ALL ON private.curriculum_transition_entry_bindings FROM PUBLIC;'''
+RESULTS = 'supabase/releases/pupil-results-1/forward.sql'
+# Sent practice installs except its last block, which edits two functions that only a hosted-order database
+# has in the expected version: the Home count and account deletion. No journey here sends practice.
+PRACTICE = 'supabase/releases/sent-practice-1/forward.sql'
+
+
+def without_hosted_edits(sql):
+    start, mark = sql.index('DO $edits$'), '$edits$;'
+    end = sql.index(mark, start) + len(mark)
+    if sql.count('DO $edits$') != 1 or sql[end:].strip() != 'COMMIT;':
+        raise RuntimeError('sent_practice_package_shape_changed')
+    return sql[:start] + sql[end:]
 
 
 def main():
@@ -78,7 +95,7 @@ def main():
     runner_files += ['scripts/local-staging-class-entry.mjs', 'scripts/class-entry-layout.mjs', 'tests/fixtures/staging_class_entry.py']
     runner_files += ['scripts/local-staging-class-learning.mjs', 'tests/fixtures/staging_class_learning.py']
     runner_files += ['scripts/local-staging-class-mastery.mjs', 'tests/fixtures/staging_class_mastery.py']
-    runner_files += RELEASES
+    runner_files += (*RELEASES, RESULTS_BASE, RESULTS, PRACTICE)
     proof['runnerSources'] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in runner_files}
     # Generated identities, service keys and data exist only in private temporary
     # files/owned containers. Only the sanitized result survives cleanup.
@@ -97,7 +114,12 @@ def main():
                     for package in RELEASES:
                         connection.execute((ROOT / package).read_text())
                     connection.execute(CURRENT_START_STAND_IN)
-                proof['laterReleases'] = {'packages': RELEASES, 'curriculumLock': 'stand-in', 'currentStartViews': 'stand-in'}
+                    connection.execute((ROOT / RESULTS_BASE).read_text())
+                    connection.execute(BINDINGS_STAND_IN)
+                    connection.execute((ROOT / RESULTS).read_text())
+                    connection.execute(without_hosted_edits((ROOT / PRACTICE).read_text()))
+                proof['laterReleases'] = {'packages': (*RELEASES, RESULTS, PRACTICE), 'curriculumLock': 'stand-in', 'currentStartViews': 'stand-in',
+                                          'guardedFunctionRecord': 'stand-in', 'practiceHostedEdits': 'not installed'}
                 fixture = seed_roles(database, assessment_files=assessment_files, mastery=mastery or class_learning or class_mastery, pilot=pilot)
                 if class_entry:
                     seed_class_entry(database, fixture)

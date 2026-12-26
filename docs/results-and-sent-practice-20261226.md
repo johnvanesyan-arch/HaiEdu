@@ -57,6 +57,7 @@ John approved the new Armenian wording on 26 December 2026.
 ## Verification
 
 - Local database stack: `tests/results-and-practice-integration.py` passes. It installs, undoes and reinstalls both packages and checks the rules above. The packages refuse to install over functions that differ from the pinned production source.
+- Local signed-in journeys: the first CI run failed because their database did not have these two packages, so the new services answered "unavailable". `scripts/run-local-staging.py` now installs both. That database has older versions of the Home count and account deletion functions, so the practice package's edits to those two are left out there; the integration test above covers them. All ten journeys then pass locally.
 - Unit tests: 2,358 pass. Browser tests: 1,401 pass in 95 files, with made-up data and simulated services.
 - New screens were checked at 1280 and 390 pixels wide, at 100% and 200% text, for sideways scrolling, and looked at by eye.
 - The teacher bundle, web assets, wording inventory and production QA trigger checks pass.
