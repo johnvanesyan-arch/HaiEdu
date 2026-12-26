@@ -8,7 +8,7 @@ John approved the database package, the 11 Edge Functions and the merge separate
 
 - **Database.** `repeat-year-1/forward.sql` is installed (recorded as `20261226084653`). The recorded text equals the file (SHA-256 `b0688a8b…`). Existing records are identical before and after, apart from the new column: 41 sessions, 334 answers and 3 unit states. No pupil has a second start. Browsers can neither read the new tables and views nor call the six new functions.
 - **Edge Functions.** Each matched the repository before the deploy, then was deployed and read back. Every file matches the merged source, and each sign-in setting is unchanged. Each function starts and refuses a request without sign-in.
-- **Website.** Merged at 09:24 UTC. The CI run on the merged commit and the domain switch are not confirmed yet.
+- **Website.** Required CI passed on the merged commit. `www.haiedu.am` serves `870a1c17`, and `haiedu.am` redirects to it (read at 09:49 UTC).
 
 | Function | Before | Now | Files read back |
 | --- | --- | --- | --- |
