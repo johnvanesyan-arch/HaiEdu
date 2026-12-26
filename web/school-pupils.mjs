@@ -199,6 +199,20 @@ export function createSchoolPupils({invoke, act, message, busy, refusal, waitMes
     return input;
   };
 
+  // Same grade again: until a repeated year can start fresh, the admin must know that earlier progress still counts.
+  function repeatNote(pupil, select) {
+    const note = make('p', {className: 'sa-repeat', id: `repeat-${pupil.membershipId}`, dataset: {testid: 'pupil-repeat-note'}});
+    note.setAttribute('role', 'status');
+    select.setAttribute('aria-describedby', note.id);
+    const show = () => {
+      const text = pupil.fromGradeId && select.value === pupil.fromGradeId ? uiText('admin.school_pupils.repeatNote', undefined, adminTextHy) : '';
+      if (note.textContent !== text) note.textContent = text;
+    };
+    select.addEventListener('change', show);
+    show();
+    return note;
+  }
+
   function planRow(pupil, refresh) {
     const now = chosen(pupil), select = document.createElement('select'), from = grade(pupil.fromGradeId);
     select.setAttribute('aria-label', uiText('admin.school_pupils.nextFor', {name: String(pupil.name)}, adminTextHy));
@@ -225,7 +239,7 @@ export function createSchoolPupils({invoke, act, message, busy, refusal, waitMes
       update();
     });
     letter.addEventListener('input', update);
-    return make('li', {className: 'sa-plan', dataset: {testid: 'pupil-plan'}}, make('strong', {textContent: pupil.name}), select, letter);
+    return make('li', {className: 'sa-plan', dataset: {testid: 'pupil-plan'}}, make('strong', {textContent: pupil.name}), select, letter, repeatNote(pupil, select));
   }
 
   function currentRow(pupil) {
@@ -257,7 +271,7 @@ export function createSchoolPupils({invoke, act, message, busy, refusal, waitMes
     letter.removeAttribute('aria-label');
     const save = make('button', {type: 'submit', textContent: uiText('admin.school_pupils.save', undefined, adminTextHy)});
     form.append(make('label', {className: 'form-field'}, make('span', {textContent: uiText('admin.school_pupils.grade', undefined, adminTextHy)}), select),
-      make('label', {className: 'form-field'}, make('span', {textContent: uiText('admin.school_pupils.letter', undefined, adminTextHy)}), letter), make('div', {className: 'sa-actions sa-form-wide'}, save));
+      make('label', {className: 'form-field'}, make('span', {textContent: uiText('admin.school_pupils.letter', undefined, adminTextHy)}), letter), repeatNote(pupil, select), make('div', {className: 'sa-actions sa-form-wide'}, save));
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       void act(async (signedIn) => {

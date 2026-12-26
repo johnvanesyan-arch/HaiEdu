@@ -1,6 +1,6 @@
 # Repeating a grade: proposal
 
-**Status:** proposal, 26 December 2026. Nothing is built or changed. Based on reading the source and read-only queries on production; no repeat year has been run.
+**Status:** plan accepted by John on 26 December 2026. Step 1 (the warning) is built and not released. Steps 2 and 3 are not started. Based on reading the source and read-only queries on production; no repeat year has been run.
 
 ## Problem
 
@@ -54,8 +54,20 @@ Scope, from a name search that still needs a full audit: about 19 database funct
 
 The undo package can work only until the first pupil has a second start.
 
-## Decisions for John
+## Decisions by John, 26 December 2026
 
-1. May a repeating pupil see last year's questions again? Recommended: yes. Otherwise new forms must be written and approved for at least the six units above.
-2. Does a pupil who changes school during the year keep their progress? Recommended: yes.
-3. May teachers see that a pupil has an earlier start? Recommended: only a pupil's own school admin, until class-history access is decided.
+1. A repeating pupil may see last year's questions again.
+2. A pupil who changes school during a year keeps their progress.
+3. Only the pupil's own school admin sees that there is an earlier start, for now.
+
+## Step 1: the warning
+
+When an admin chooses the same grade again on the Pupils page, a note under the pupil says that, if the class uses the same programme, last year's progress continues: passed units stay passed and a finished starting check cannot be done again. It appears for next year's plan, for a saved decision and when changing a class after the new year has started. It informs and does not block. No service or database change.
+
+Limit: the note needs the pupil's grade in this school last year. It does not appear for a pupil who came from another school over the summer.
+
+**Verification (made-up accounts, local):** four new browser tests cover desktop, phone and 200% text; all four fail on the previous page. The standard run passes 2,349 of 2,349. The full browser run passes 1,393 of 1,394. The one failure is in the teacher's sent-work list (`teacher-workspace-routes`), which sometimes requests its three lists twice when the machine is busy. It passes on its own and also occurs on `main` without this change (2 of 30 runs under load), so it is not caused by it. It is not fixed here.
+
+**Affected production QA:** `sprint-14-actions-qa` and `sprint-14d-analytics-qa` depend on this page's code. Neither script opens the changed controls, so neither needed a change. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+The Armenian wording is new and has not been read by John.

@@ -706,6 +706,45 @@ test('next year is prepared early, each pupil is decided, and nothing starts bef
   assert.deepEqual(errors, []);
 });
 
+for (const [width, scale] of [[1280, 100], [390, 100], [320, 200]]) test(`choosing the same grade again says that earlier progress still counts at ${width} px and ${scale}% text`, async t => {
+  const state = schoolWithPupils();
+  state.years.push(state.next);
+  state.pupils[1].next = {outcome: 'repeated', gradeId: 'g7', classLabel: 'Գ', version: 1};
+  const {page, errors, calls} = await open(t, 'school-admin.html#pupilsPanel', state, {width, scale});
+  await page.getByTestId('pupils-years').getByRole('button', {name: /Հաջորդ տարի/}).click();
+  const note = name => row(page, name).getByTestId('pupil-repeat-note'), choice = row(page, 'Անի').getByRole('combobox');
+  // A saved decision still explains itself; undecided pupils say nothing.
+  await expect(note('Բենի')).toContainText('աշակերտը կշարունակի նախորդ տարվա առաջընթացով');
+  await expect(note('Անի')).toBeEmpty();
+  await choice.selectOption('g7');
+  await expect(note('Անի')).toContainText('ավարտված ախտորոշիչը հնարավոր չի լինի նորից կատարել');
+  await expect(choice).toHaveAccessibleDescription(/^Եթե դասարանը սովորում է նույն ծրագրով/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scrolling');
+  await choice.selectOption('g8');
+  await expect(note('Անի')).toBeEmpty();
+  await choice.selectOption('leaving');
+  await expect(note('Անի')).toBeEmpty();
+  // The note informs; the school can still decide.
+  await choice.selectOption('g7');
+  await page.getByTestId('pupils-group').first().getByRole('button', {name: 'Պահպանել'}).click();
+  await expect(page.locator('#pupilsMessage')).toHaveText('Պահպանված է։ Աշակերտներ՝ 1։');
+  assert.equal((await calls('manage-school-academic-year', 'place'))[0].changes[0].gradeId, 'g7');
+  assert.deepEqual(errors, []);
+});
+
+test('once the new year has started, changing a class shows the same note', async t => {
+  const state = schoolWithPupils();
+  state.moved = true;
+  for (const item of state.pupils) item.next = {outcome: 'promoted', gradeId: 'g8', classLabel: 'Ա', version: 1};
+  const {page, errors} = await open(t, 'school-admin.html#pupilsPanel', state);
+  const line = page.getByTestId('pupil-row').filter({hasText: 'Անի'}), note = page.getByTestId('pupil-editor').getByTestId('pupil-repeat-note');
+  await line.getByRole('button').click();
+  await expect(note).toBeEmpty();
+  await page.getByTestId('pupil-editor').getByRole('combobox').selectOption('g7');
+  await expect(note).toContainText('անցած գլուխները կմնան անցած');
+  assert.deepEqual(errors, []);
+});
+
 test('the finished year gives way to the prepared one only after the school sees what will happen', async t => {
   const state = schoolWithPupils({over: true});
   state.years.push(state.next);
