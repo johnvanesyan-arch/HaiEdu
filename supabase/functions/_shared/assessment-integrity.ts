@@ -167,7 +167,7 @@ export async function getStudentExposureHistory(
 ): Promise<ExposureHistoryRow[]> {
   if (!itemIds.length) return [];
   const { data, error } = await admin
-    .from("student_item_exposure_events")
+    .from("current_item_exposures_v")
     .select("item_id, item_template_id, variant_key, purpose, session_id, served_at, answered_at, correct, help_used, hint_level_used")
     .eq("student_id", studentId)
     .in("item_id", itemIds)

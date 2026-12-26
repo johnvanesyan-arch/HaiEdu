@@ -10,7 +10,7 @@ Start with [authentication and the learning session](#authentication-and-workflo
 <!-- school-years-20261225 -->
 **25 December 2026 UTC — [School years are live](school-years-20261225.md#release).** All additions; existing actions, fields and authorization are unchanged.
 
-- `manage-school-academic-year` (school admin of that school): `prepare`, `start`, `pupils`, `place`, `transfers`, `offer_transfer`, `close_transfer`, `accept_transfer`. `place` names the version each decision was made from; an outdated one returns `school_place_changed` (409).
+- `manage-school-academic-year` (school admin of that school): `prepare`, `start`, `pupils`, `place`, `transfers`, `offer_transfer`, `close_transfer`, `accept_transfer`. `place` names the version each decision was made from; an outdated one returns `school_place_changed` (409). Prepared, not deployed: a `place` change may carry `startAgain` (true or false); `pupils` returns `startAgain` and `earlierGradeIds`; `school_place_work_started` (409) means the pupil has already worked this year, so the choice can no longer change. See [repeating a grade](repeat-year-proposal-20261226.md#steps-2-and-3-the-build).
 - `manage-institutional-teacher-class` (the class's own teacher): `pupil_choices` reads the school's list for the class's grade; `add_pupils` adds up to 60 pupils.
 - `get-student-classes`: when no course is open, the response may include `schoolPlace` (school, year, grade, class, and whether the grade has a published subject).
 - `get-school-performance-analytics`: a year that is only prepared is not offered as a choice.

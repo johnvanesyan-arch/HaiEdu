@@ -170,10 +170,10 @@ Deno.serve(async (req) => {
         ? admin.from("student_skill_mastery").select("student_id, skill_id, mastery_score, evidence_count, status, last_attempt_at").in("student_id", studentIds).in("skill_id", skillIds)
         : Promise.resolve({ data: [] as any[] }),
       studentIds.length
-        ? admin.from("attempts").select("student_id, skill_id, item_id, correct, hint_used, created_at").in("student_id", studentIds).order("created_at", { ascending: false }).limit(2000)
+        ? admin.from("current_attempts_v").select("student_id, skill_id, item_id, correct, hint_used, created_at").in("student_id", studentIds).order("created_at", { ascending: false }).limit(2000)
         : Promise.resolve({ data: [] as any[] }),
       studentIds.length
-        ? admin.from("learning_sessions").select("id, student_id, mode, status, target_skill_id, answered_count, planned_item_count, correct_count, assessment_result, score_percent, started_at, completed_at").in("student_id", studentIds).eq("unit_code", UNIT_CODE).order("started_at", { ascending: false }).limit(1000)
+        ? admin.from("current_learning_sessions_v").select("id, student_id, mode, status, target_skill_id, answered_count, planned_item_count, correct_count, assessment_result, score_percent, started_at, completed_at").in("student_id", studentIds).eq("unit_code", UNIT_CODE).order("started_at", { ascending: false }).limit(1000)
         : Promise.resolve({ data: [] as any[] }),
       studentIds.length
         ? admin.from("chapter_review_summary_v").select("*").eq("curriculum_release_id", curriculumReleaseId).eq("unit_code", UNIT_CODE).in("student_id", studentIds)

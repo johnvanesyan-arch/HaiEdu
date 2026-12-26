@@ -7,7 +7,8 @@ const text = (value, longest) => typeof value === "string" && value.trim().lengt
 const whole = (value) => Number.isSafeInteger(value) && value >= 0;
 const change = (value) => Boolean(value) && id(value.membershipId) && whole(value.version) &&
   (value.outcome === null || value.outcome === "leaving" || (value.outcome === "grade" && id(value.gradeId))) &&
-  (value.classLabel === undefined || (typeof value.classLabel === "string" && value.classLabel.length <= 40));
+  (value.classLabel === undefined || (typeof value.classLabel === "string" && value.classLabel.length <= 40)) &&
+  (value.startAgain === undefined || typeof value.startAgain === "boolean");
 
 // Each action: is the request well formed, which database function, its arguments, and the name of the answer.
 const schoolActions = {
@@ -18,7 +19,8 @@ const schoolActions = {
   pupils: [(b) => id(b.yearId), "service_school_pupils_v1", (b) => ({ p_year: b.yearId }), "list"],
   place: [(b) => id(b.yearId) && Array.isArray(b.changes) && b.changes.length > 0 && b.changes.length <= 200 && b.changes.every(change),
     "service_place_school_pupils_v1", (b) => ({ p_year: b.yearId, p_changes: b.changes.map((c) => ({
-      membershipId: c.membershipId, version: c.version, outcome: c.outcome, gradeId: c.gradeId ?? null, classLabel: c.classLabel ?? "" })) }), "saved"],
+      membershipId: c.membershipId, version: c.version, outcome: c.outcome, gradeId: c.gradeId ?? null, classLabel: c.classLabel ?? "",
+      ...(c.startAgain === undefined ? {} : { startAgain: c.startAgain }) })) }), "saved"],
   transfers: [() => true, "service_school_transfers_v1", () => ({}), "transfers"],
   offer_transfer: [(b) => id(b.membershipId) && text(b.schoolCode, 64),
     "service_offer_school_transfer_v1", (b) => ({ p_membership: b.membershipId, p_school_code: b.schoolCode }), "transfer"],
@@ -36,7 +38,7 @@ const classActions = {
 // Refusals the pages explain. Anything else stays a plain failure.
 const refusals = {
   school_year_unavailable: 403, school_year_overlap: 409, school_year_already_prepared: 409, school_year_label_taken: 409,
-  school_year_still_open: 409, school_place_invalid: 400, school_place_changed: 409, class_pupils_invalid: 400,
+  school_year_still_open: 409, school_place_invalid: 400, school_place_changed: 409, school_place_work_started: 409, class_pupils_invalid: 400,
   teacher_class_unavailable: 403, school_transfer_unavailable: 409, school_transfer_school_unknown: 404,
   school_transfer_already_offered: 409, school_transfer_second_admin_required: 409,
 };

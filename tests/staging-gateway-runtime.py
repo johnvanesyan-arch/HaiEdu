@@ -13,10 +13,13 @@ from pathlib import Path
 import re
 import secrets
 import subprocess
+import sys
 import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tests/fixtures'))
+from fixture_diagnostics import FixtureDiagnostics, classify_failure
 CLIENT = """
 const origin=process.argv[1];let sequence=0;const failures=[],statuses={};
 await Promise.all(Array.from({length:6},async()=>{for(;;){
@@ -60,6 +63,15 @@ def main():
         return subprocess.check_output(['docker', '--host=unix:///var/run/docker.sock', *parts],
                                        env=env, text=True, stderr=subprocess.STDOUT, timeout=120).strip()
 
+    diagnostics = FixtureDiagnostics()
+
+    def download(*parts, check=True, return_result=False, timeout=120):
+        result = subprocess.run(['docker', '--host=unix:///var/run/docker.sock', *parts],
+                                env=env, text=True, capture_output=True, timeout=timeout)
+        if check and result.returncode:
+            raise diagnostics.error(classify_failure(output=result.stderr + result.stdout), exit_code=result.returncode)
+        return result if return_result else result.stdout.strip()
+
     run_id = secrets.token_hex(12)
     name = 'haiedu-gateway-integrity-' + run_id
     label = 'haiedu.gateway-integrity'
@@ -87,6 +99,7 @@ def main():
             # Match the existing owned fixture: a fresh network with a single
             # loopback-published port. The fixed synthetic worker has no imports
             # or outbound requests; no caller chooses an upstream destination.
+            local_image = diagnostics.ensure_image(download, 'runtime', image)
             docker('network', 'create', '--label', label + '=' + run_id, name)
             network = True
             configuration = {'runId': run_id, 'sourceCommit': source_commit,
@@ -94,7 +107,7 @@ def main():
             docker('create', '--name', name, '--network', name, '--network-alias', 'api',
                    '--label', label + '=' + run_id, '--cap-drop=ALL', '--security-opt=no-new-privileges',
                    '--mount', f'type=bind,src={bundle},dst=/service,readonly', '-p', '127.0.0.1::8080',
-                   '-e', 'BF21_GATEWAY=' + json.dumps(configuration), image, 'start',
+                   '-e', 'BF21_GATEWAY=' + json.dumps(configuration), local_image, 'start',
                    '--main-service', '/service/gateway', '--port', '8080', '--policy', policy)
             container = True
             docker('start', name)

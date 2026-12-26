@@ -6,6 +6,7 @@ exception messages, container environments and private logs are never exported.
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import errno
+from itertools import cycle
 import json
 import os
 from pathlib import Path
@@ -33,6 +34,11 @@ PREFIX = 'HAIEDU_FIXTURE_FAILURE '
 # A download can be repeated safely: it creates no container and the digest
 # fixes the content. Waits cover a short registry interruption.
 RETRY_WAITS = (5, 15, 30)
+# The publishers offer the same images in a second registry. The digest is part of
+# the name in both, so a second source can only deliver identical content.
+SECOND_SOURCES = {'public.ecr.aws/supabase/storage-api:': 'docker.io/supabase/storage-api:',
+                  'public.ecr.aws/supabase/edge-runtime:': 'docker.io/supabase/edge-runtime:',
+                  'public.ecr.aws/supabase/postgrest:': 'docker.io/postgrest/postgrest:'}
 NETWORK_REASONS = {'image-download-throttled', 'registry-unavailable', 'registry-refused',
                    'dns-failure', 'connection-refused', 'command-timeout'}
 
@@ -239,12 +245,23 @@ class FixtureDiagnostics:
                 time.sleep(wait)
 
     def ensure_image(self, docker, component, image):
-        """Download a pinned image before its container exists, so a failure is named as one."""
+        """Download a pinned image before its container exists, so a failure is named as one.
+
+        Returns the name to start the container from; repeated tries take turns between the sources."""
+        names = [image, *(second + image[len(first):] for first, second in SECOND_SOURCES.items()
+                          if image.startswith(first) and '@sha256:' in image)]
         with self.stage(component, 'image-pull'):
-            if docker('image', 'inspect', '--format', '{{.Id}}', image, check=False, return_result=True).returncode:
-                # Unrecognised text stays private, but is still worth one more try here.
-                self.download(component, lambda: docker('pull', '--quiet', image, timeout=120),
-                              reasons=NETWORK_REASONS | {'command-failed'})
+            for name in names:
+                if not docker('image', 'inspect', '--format', '{{.Id}}', name, check=False, return_result=True).returncode:
+                    return name
+            turns = cycle(names)
+
+            def pull():
+                name = next(turns)
+                docker('pull', '--quiet', name, timeout=120)
+                return name
+            # Unrecognised text stays private, but is still worth one more try here.
+            return self.download(component, pull, reasons=NETWORK_REASONS | {'command-failed'})
 
     def ready(self):
         self.report['status'] = 'ready'

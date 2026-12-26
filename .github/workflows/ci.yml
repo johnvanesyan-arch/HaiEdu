@@ -211,6 +211,9 @@ jobs:
       - name: Verify school years, moving pupils up and moving between schools
         timeout-minutes: 8
         run: python tests/school-years-integration.py
+      - name: Verify a repeating pupil starts the course again
+        timeout-minutes: 8
+        run: python tests/repeat-year-integration.py
       - name: Install Chromium for owned local staging
         run: npx playwright install --with-deps chromium
       - name: Verify pinned gateway success and denial response integrity

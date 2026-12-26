@@ -264,8 +264,12 @@ a.sa-row:hover strong { text-decoration: underline; }
 .sa-plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 9rem; align-items: center; gap: 8px 12px; padding: 10px 0; }
 .sa-plan strong { overflow-wrap: anywhere; }
 .sa-edit { display: grid; gap: 12px; padding: 0 0 16px; }
-.sa-repeat { grid-column: 1 / -1; margin: 0; font-size: .875rem; overflow-wrap: anywhere; }
-.sa-repeat:empty { margin-top: -8px; }
+.sa-repeat { grid-column: 1 / -1; display: grid; gap: 8px; min-width: 0; margin: 0; padding: 12px; border: 1px solid var(--forest-divider); border-radius: 12px; font-size: .875rem; }
+.sa-repeat[hidden] { display: none; }
+.sa-repeat legend { float: left; width: 100%; margin: 0; padding: 0; overflow-wrap: anywhere; }
+.sa-repeat label { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 10px; min-height: 44px; margin: 0; cursor: pointer; }
+.sa-repeat label span span { display: block; font-weight: 400; overflow-wrap: anywhere; }
+.sa-repeat input { width: 20px; height: 20px; min-height: 0; margin: 2px 0 0; }
 .sa-effects { display: grid; gap: 6px; }
 .school-admin-page .sa-page .sa-effects { margin: 0 0 14px; padding-left: 1.2em; list-style: disc; }
 .sa-transfers > li { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid var(--forest-divider); }

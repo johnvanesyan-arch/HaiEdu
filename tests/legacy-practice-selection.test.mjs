@@ -17,7 +17,7 @@ function endpoint({ready=false,active=null,diagnosticBlocked=false}={}){
    insert(data){inserted=data;inserts.push(data);return q;},single(){return q;},maybeSingle(){return q;},
    then(resolve,reject){
     reads.push(table);
-    let data=table==='skills'?[...skills]:table==='student_skill_mastery'&&ready?skills.map(s=>({skill_id:s.id,mastery_score:.9,evidence_count:8})):table==='learning_sessions'?(inserted?{id:'new-session',...inserted}:active?[active]:[]):[];
+    let data=table==='skills'?[...skills]:table==='student_skill_mastery'&&ready?skills.map(s=>({skill_id:s.id,mastery_score:.9,evidence_count:8})):['learning_sessions','current_learning_sessions_v'].includes(table)?(inserted?{id:'new-session',...inserted}:active?[active]:[]):[];
     if(table==='skills')for(const [key,{ascending=true}]of [...orders].reverse())data.sort((a,b)=>(a[key]>b[key]?1:a[key]<b[key]?-1:0)*(ascending?1:-1));
     return Promise.resolve({data,error:null}).then(resolve,reject);
    }};return q;

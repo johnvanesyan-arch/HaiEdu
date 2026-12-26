@@ -24,6 +24,26 @@ test('requests are checked before the database, and the actor and school never c
   for (const action of ['create', 'rename', 'archive', 'activate']) assert.equal(await runClassPupilAction(admin, id(8), {action}, pause), null);
 });
 
+test('the choice to start a course again reaches the database only when it was made', async () => {
+  const change = {membershipId: id(1), version: 0, outcome: 'grade', gradeId: id(2), classLabel: ''}, admin = database({data: 1, error: null});
+  const place = extra => runSchoolYearAction(admin, id(8), id(9), {action: 'place', yearId: id(3), changes: [{...change, ...extra}]}, pause);
+  assert.equal((await place({startAgain: 'yes'})).status, 400);
+  for (const extra of [{startAgain: true}, {startAgain: false}, {}]) assert.equal((await place(extra)).status, 200);
+  assert.deepEqual(admin.calls.map(([, args]) => args.p_changes[0]), [{...change, startAgain: true}, {...change, startAgain: false}, change]);
+});
+
+test('a pupil who starts again is never measured by earlier work', async () => {
+  // Reads of everything a pupil did use the current-start views; reads of one named session keep using the table.
+  const tables = 'learning_sessions|attempts|chapter_mastery_states|student_item_exposure_events';
+  for (const file of ['get-student-dashboard/index.ts', 'get-mastery-check-status/index.ts', 'get-chapter-mastery-lifecycle/index.ts', 'start-learning-session/index.ts',
+    'get-remediation-help/index.ts', 'get-teacher-student/index.ts', 'get-teacher-dashboard/index.ts', '_shared/practice-diagnostic-gate.ts', '_shared/initial-diagnostic.ts', '_shared/assessment-integrity.ts']) {
+    const source = await read('supabase/functions/' + file);
+    for (const [read] of source.matchAll(new RegExp(`from\\("(?:${tables})"\\)[^;]*;`, 'g')))
+      assert.ok(/\.insert\(|\.update\(|\.eq\("(?:id|session_id|learning_session_id)"/.test(read), `${file}: ${read.slice(0, 160)}`);
+    assert.match(source, /from\("current_[a-z_]+_v"\)/, file);
+  }
+});
+
 test('a short busy moment is retried, a lasting one is said plainly, and other failures reveal nothing', async t => {
   t.mock.method(console, 'error', () => {});
   const busy = {data: null, error: {message: 'curriculum_transition_busy', code: '55P03'}}, body = {action: 'start', yearId: id(3), undecided: 0};
@@ -39,6 +59,8 @@ test('every refusal of the database package is known to the function', async () 
   const sql = await read('supabase/releases/school-years-1/forward.sql'), handler = await read('supabase/functions/_shared/school-year-actions.mjs');
   const raised = new Set([...sql.slice(sql.indexOf('CREATE FUNCTION public.service_prepare')).matchAll(/raise exception '([a-z_]+)'/g)].map(match => match[1]));
   assert.ok(raised.size >= 10);
+  assert.match(await read('supabase/releases/repeat-year-1/forward.sql'), /raise exception 'school_place_work_started'/);
+  raised.add('school_place_work_started');
   for (const name of raised) assert.ok(handler.includes(name + ':'), name);
 });
 
