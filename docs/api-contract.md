@@ -7,6 +7,16 @@ Start with [authentication and the learning session](#authentication-and-workflo
 
 ## Dated updates
 
+<!-- school-years-20261225 -->
+**25 December 2026 UTC — [School years are live](school-years-20261225.md#release).** All additions; existing actions, fields and authorization are unchanged.
+
+- `manage-school-academic-year` (school admin of that school): `prepare`, `start`, `pupils`, `place`, `transfers`, `offer_transfer`, `close_transfer`, `accept_transfer`. `place` names the version each decision was made from; an outdated one returns `school_place_changed` (409).
+- `manage-institutional-teacher-class` (the class's own teacher): `pupil_choices` reads the school's list for the class's grade; `add_pupils` adds up to 60 pupils.
+- `get-student-classes`: when no course is open, the response may include `schoolPlace` (school, year, grade, class, and whether the grade has a published subject).
+- `get-school-performance-analytics`: a year that is only prepared is not offered as a choice.
+
+A short clash with another protected change is retried, then returns `school_change_busy` (503). Deployed verification: files read back and requests without sign-in refused. No signed-in check was made.
+
 <!-- matching-pupil-names-20261225 -->
 **25 December 2026 UTC — [Stage 1 is live](stage-1-messages-repairs-20261225.md#release).** When two pupils of one class have the same name, the display names teachers receive end with a short code, for example `Անի Պետրոսյան · № 7F3A`. Treat it as text to show, not as an identifier. Pupils and school admins receive names without a code. Six mastery messages, one content message and the name shown for an unnamed pupil are reworded in Armenian. Endpoints, request shapes, response fields and authorization are unchanged.
 

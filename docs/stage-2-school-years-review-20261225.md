@@ -1,6 +1,6 @@
 # Stage 2 review: Sprint 18.5 school years
 
-Date: 25 December 2026. Status: **reviewed, not released.** Nothing changed on production. John decided the same day: see [School years](school-years-20261225.md).
+Date: 25 December 2026. Status: **reviewed, not released.** Nothing changed on production. John decided the same day: see [School years](school-years-20261225.md), released later that day.
 
 Reviewed: `codex/sprint18-5-year-lifecycle` at `0fe3f0ca`, against `main` at `309bdbbd`. All tests used made-up schools on a disposable local database. Production was only read, as counts.
 
