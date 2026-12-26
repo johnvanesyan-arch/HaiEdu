@@ -40,8 +40,8 @@ const answers=cancelled=>({version,id:id(50),skillId:id(1),title:skills[0].nameH
  pupils:[{enrollmentId:id(20),name:names[0],state:'finished',correct:4,finishedAt:'2026-12-28T09:00:00Z'},{enrollmentId:id(21),name:names[1],state:'finished',correct:2,finishedAt:'2026-12-29T09:00:00Z'},{enrollmentId:id(22),name:names[2],state:cancelled?'cancelled':'not_started',correct:null,finishedAt:null}],
  questions:[[2,'8',0],[4,'6',1],[1,'7',1],[0,'5',2],[3,'18',2]].map(([i,right,correct])=>({id:id(30+i),prompt:prompts[i],right,answered:2,correct}))});
 
-async function openSkills(t,{width=1280,active=true}={}){
- const f=await fixture(browser,t,{archives:0,mobile:width<500,viewport:{width,height:1000},analytics:{students,studentCount:5,skills,isActive:active}});
+async function openSkills(t,{width=1280,active=true,pupils=students,taught=skills}={}){
+ const f=await fixture(browser,t,{archives:0,mobile:width<500,viewport:{width,height:1000},analytics:{students:pupils,studentCount:pupils.length,skills:taught,isActive:active}});
  // The shared fixture uses short ids; this one gives the open unit the real id shape and adds the practice service.
  await f.page.evaluate(({bank,answers,cancelled,id3,unit})=>{
   const functions=window.__haieduSupabaseClient.functions,original=functions.invoke.bind(functions);
@@ -124,6 +124,15 @@ test('a lost reply asks again with the same request, and a refusal sends nothing
  await page.getByRole('group',{name:/Աշակերտներ/}).getByRole('checkbox',{name:/Անի/}).uncheck();
  await expect(send).toHaveText('Ուղարկել 2 աշակերտի');
  await page.getByTestId('practice-back').click();await expect(page.getByTestId('weak-skill').first()).toBeVisible();
+ assert.deepEqual(errors,[]);
+});
+test('equally common weak skills start with the lowest result, not the skill code',async t=>{
+ // One pupil, four skills still developing; the second and third carry two separate results each.
+ const row=(n,...percents)=>{const s=skill(n,`Հմտություն ${n}`,'developing',percents[0]);
+  return percents.length===1?s:{...s,status:'mixed_contracts',band:'not_assessed',percent:null,estimates:percents.map(percent=>({status:'developing',band:'developing',percent,evidenceCount:8}))};};
+ const matrix=[row(3,65),row(5,62,71),row(7,65,56),row(8,49)];
+ const {page,errors}=await openSkills(t,{taught:matrix.map(({skillId,id,code,nameHy})=>({skillId,id,code,nameHy})),pupils:[{...students[0],matrix}]});
+ await expect(page.getByTestId('weak-skill').locator('strong')).toHaveText(['Հմտություն 8','Հմտություն 7','Հմտություն 5']);
  assert.deepEqual(errors,[]);
 });
 test('an archived class shows no send button',async t=>{

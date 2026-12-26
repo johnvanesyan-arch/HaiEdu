@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {skillEvidenceState,skillAttentionBand,skillMatrixCell,skillEvidenceMarkup} from '../web/teacher-skill-evidence.mjs';
+import {skillEvidenceState,skillAttentionBand,lowestWeakPercent,skillMatrixCell,skillEvidenceMarkup} from '../web/teacher-skill-evidence.mjs';
 
 test('mixed assessment evidence stays separate and retains only existing support classifications',()=>{
   const row={skillId:'s',code:'ANY-U-S',nameHy:'Հմտություն',percent:null,band:'not_assessed',status:'mixed_contracts',evidenceCount:8,estimates:[
@@ -46,4 +46,13 @@ test('recorded answers with missing frozen evidence expose neutral details inste
   assert.match(html,/Գրանցված պատասխաններ՝ 4/);assert.match(html,/հաշվարկին մասնակցող պատասխաններ՝ 0/);
   assert.doesNotMatch(html,/Տվյալ դեռ չկա|ուսումնական տվյալ դեռ չկա/);
   assert.equal(skillEvidenceState({...row,status:'not_assessed'}).kind,'unavailable','additive counts remain truthful during a mixed-version rollout');
+});
+
+test('the lowest weak result ignores secure, thin and unavailable results',()=>{
+  const e=(band,percent,status=band)=>({band,percent,status,evidenceCount:8});
+  assert.equal(lowestWeakPercent(e('developing',62)),62);
+  assert.equal(lowestWeakPercent({status:'mixed_contracts',estimates:[e('developing',65),e('needs_support',40),e('not_assessed',10,'insufficient_evidence')]}),40);
+  assert.equal(lowestWeakPercent(e('secure',88)),Infinity);
+  assert.equal(lowestWeakPercent(e('not_assessed',12,'insufficient_evidence')),Infinity);
+  assert.equal(lowestWeakPercent(),Infinity);
 });
