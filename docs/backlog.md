@@ -7,6 +7,9 @@ Use the [status register](project-status.md) to check whether a later decision s
 ## Dated updates
 
 <!-- teacher-screen-release-20261224 -->
+<!-- repeat-year-20261226 -->
+**26 December 2026 UTC — [Repeating a grade](repeat-year-proposal-20261226.md): the warning is live, the full fix is built and not released.** [PR 616](https://github.com/johnvanesyan-arch/HaiEdu/pull/616) merged as `645e4c2b`; both domains serve it. The Pupils page now says that a repeating pupil continues with last year's progress. The full fix lets the school choose “start again”, so the pupil does the starting check and every unit again while last year's work stays as it was. It needs a database package, 11 Edge Functions and a website release, each waiting for John's approval. A simulated repeat year passes locally. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- school-years-20261225 -->
 **25 December 2026 UTC — [School years are live](school-years-20261225.md#release).** [PR 614](https://github.com/johnvanesyan-arch/HaiEdu/pull/614) merged as `e8df4fc9`; both domains serve it. A school admin can prepare next year early, move pupils up a grade and move a pupil to another school with that school's agreement. A teacher can add pupils from the school list without invitations. John approved the database package, the four Edge Functions and the merge separately; all were read back. No user data was changed. Sprint 18.5 stays unreleased; its handover and dispute page is dropped. Known limit: a pupil who repeats the same programme release continues with earlier progress. No independent review took place: the automatic one had reached its usage limit. Not yet checked: any changing action with a signed-in admin or teacher. Affected production QA: ten suites, scripts updated; see the [audit](school-years-20261225.md#production-qa-audit). Production QA not run (paused by owner). Owner usability acceptance: not given.
 

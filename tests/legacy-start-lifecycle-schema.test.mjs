@@ -8,7 +8,7 @@ import { PGlite } from '@electric-sql/pglite';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const source = read('supabase/functions/start-learning-session/index.ts');
-const queries = [...source.matchAll(/admin\s*\.from\("chapter_mastery_states"\)[\s\S]*?\.maybeSingle\(\)/g)].map(match => match[0]);
+const queries = [...source.matchAll(/admin\s*\.from\("current_chapter_mastery_states_v"\)[\s\S]*?\.maybeSingle\(\)/g)].map(match => match[0]);
 assert.equal(queries.length, 2, 'exercise both the review and mastery lifecycle reads');
 const migration = read('supabase/migrations/0061_sprint_12_5_mastery_lifecycle_foundation.sql');
 const tableStart = migration.indexOf('create table public.chapter_mastery_states (');
@@ -25,7 +25,8 @@ before(async () => {
   await db.exec(`create table public.profiles(id uuid primary key);
     create table public.curriculum_releases(id uuid primary key);
     create table public.academic_mastery_policy_versions(id uuid primary key);
-    ${lifecycleDDL}`);
+    ${lifecycleDDL}
+    create view public.current_chapter_mastery_states_v as select * from public.chapter_mastery_states;`);
   await db.query('insert into profiles values ($1),($2)', [learner, otherLearner]);
   await db.query('insert into curriculum_releases values ($1),($2)', [release, otherRelease]);
   await db.query('insert into academic_mastery_policy_versions values ($1)', [policy]);

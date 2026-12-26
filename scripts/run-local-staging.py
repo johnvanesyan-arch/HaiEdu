@@ -29,6 +29,12 @@ from staging_class_mastery import verify_class_mastery
 LOCK_STAND_IN = '''CREATE FUNCTION private.ct_native_entry(text,text,jsonb,jsonb) RETURNS void
   LANGUAGE sql SET search_path='' AS 'SELECT NULL::void';
   REVOKE ALL ON FUNCTION private.ct_native_entry(text,text,jsonb,jsonb) FROM PUBLIC;'''
+# The repeat-a-grade package changes functions that only a hosted-order database has.
+# These journeys have no repeating pupil, so every start is the current one.
+CURRENT_START_STAND_IN = ''.join(f'''CREATE VIEW public.{view} WITH (security_invoker=true) AS SELECT * FROM public.{table};
+  REVOKE ALL ON public.{view} FROM PUBLIC,anon,authenticated; GRANT SELECT ON public.{view} TO service_role;'''
+    for view, table in (('current_learning_sessions_v', 'learning_sessions'), ('current_attempts_v', 'attempts'),
+                        ('current_chapter_mastery_states_v', 'chapter_mastery_states'), ('current_item_exposures_v', 'student_item_exposure_events')))
 RELEASES = ('supabase/releases/school-years-1/forward.sql',)
 
 
@@ -90,7 +96,8 @@ def main():
                     connection.execute(LOCK_STAND_IN)
                     for package in RELEASES:
                         connection.execute((ROOT / package).read_text())
-                proof['laterReleases'] = {'packages': RELEASES, 'curriculumLock': 'stand-in'}
+                    connection.execute(CURRENT_START_STAND_IN)
+                proof['laterReleases'] = {'packages': RELEASES, 'curriculumLock': 'stand-in', 'currentStartViews': 'stand-in'}
                 fixture = seed_roles(database, assessment_files=assessment_files, mastery=mastery or class_learning or class_mastery, pilot=pilot)
                 if class_entry:
                     seed_class_entry(database, fixture)

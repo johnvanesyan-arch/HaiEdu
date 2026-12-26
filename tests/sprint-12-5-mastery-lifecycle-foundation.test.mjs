@@ -34,7 +34,7 @@ test("Mastery Check creation and finalization use atomic database lifecycle RPCs
   assert.match(start, /rpc\("start_mastery_check_atomic"/);
   assert.doesNotMatch(start, /from\("learning_sessions"\)\.insert\(\{[\s\S]*mode: "mastery_check"/);
   assert.match(submit, /rpc\("finalize_mastery_check_atomic"/);
-  assert.match(status, /from\("chapter_mastery_states"\)/);
+  assert.match(status, /from\("current_chapter_mastery_states_v"\)/);
   assert.match(status, /attemptsRemaining/);
   assert.match(status, /finalFailure/);
 });

@@ -86,7 +86,7 @@ Deno.serve(async (req) => {
     session = data;
   } else {
     const { data: rows, error } = await admin
-      .from("learning_sessions")
+      .from("current_learning_sessions_v")
       .select("id, student_id, unit_code, mode, status, started_at")
       .eq("student_id", studentId)
       .in("mode", ["practice", "chapter_review"])

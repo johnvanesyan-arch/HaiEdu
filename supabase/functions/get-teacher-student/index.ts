@@ -152,8 +152,8 @@ Deno.serve(async (req) => {
 
     const [{ data: masteryRows }, { data: attempts }, { data: sessions }, reviewSummaryResult, reviewSkillsResult, reviewCoverageResult] = await Promise.all([
       admin.from("student_skill_mastery").select("skill_id, mastery_score, evidence_count, status, last_attempt_at").eq("student_id", body.studentId).in("skill_id", skillIds),
-      admin.from("attempts").select("id, skill_id, item_id, correct, score, hint_used, response_time_ms, error_code, created_at, items(code, prompt_hy)").eq("student_id", body.studentId).in("skill_id", skillIds).order("created_at", { ascending: false }).limit(50),
-      admin.from("learning_sessions").select("id, mode, status, target_skill_id, planned_item_count, answered_count, correct_count, assessment_result, score_percent, started_at, completed_at").eq("student_id", body.studentId).eq("unit_code", UNIT_CODE).order("started_at", { ascending: false }).limit(30),
+      admin.from("current_attempts_v").select("id, skill_id, item_id, correct, score, hint_used, response_time_ms, error_code, created_at, items(code, prompt_hy)").eq("student_id", body.studentId).in("skill_id", skillIds).order("created_at", { ascending: false }).limit(50),
+      admin.from("current_learning_sessions_v").select("id, mode, status, target_skill_id, planned_item_count, answered_count, correct_count, assessment_result, score_percent, started_at, completed_at").eq("student_id", body.studentId).eq("unit_code", UNIT_CODE).order("started_at", { ascending: false }).limit(30),
       admin.from("chapter_review_summary_v").select("*").eq("student_id", body.studentId).eq("curriculum_release_id", curriculumReleaseId).eq("unit_code", UNIT_CODE).maybeSingle(),
       admin.from("chapter_review_skill_attention_inputs_v").select("*").eq("student_id", body.studentId).eq("curriculum_release_id", curriculumReleaseId).eq("unit_code", UNIT_CODE).order("skill_code", { ascending: true }),
       admin.from("chapter_review_coverage_v").select("*").eq("student_id", body.studentId).eq("curriculum_release_id", curriculumReleaseId).eq("unit_code", UNIT_CODE).maybeSingle(),
