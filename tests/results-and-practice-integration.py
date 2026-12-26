@@ -14,7 +14,7 @@ repeat = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(repeat)
 years, names, handover, staff, work, locks = repeat.years, repeat.names, repeat.handover, repeat.staff, repeat.work, repeat.locks
 require, check, value, execute, p0001, Pupil = repeat.require, repeat.check, repeat.value, repeat.execute, repeat.p0001, repeat.Pupil
-RESULTS, PRACTICE = 'supabase/releases/pupil-results-1/', 'supabase/releases/sent-practice-1/'
+RESULTS, PRACTICE, EDITED = (f'supabase/releases/{n}/' for n in ('pupil-results-1', 'sent-practice-1', 'sent-practice-2'))
 HISTORY, TEACHER, STUDENT = 'service_student_history', 'service_sent_practice_teacher', 'service_sent_practice_student'
 BAD, STALE = p0001('assignment_request_invalid'), p0001('assignment_preview_stale')
 
@@ -231,6 +231,32 @@ def run(profile):
             raise AssertionError('practice_was_changed')
     check('the teacher sees who finished and where they went wrong, cancels only for pupils who have not started, and no course result moves')
 
+    # A question edited after sending: a pupil who has not opened the practice still gets it exactly as it was sent.
+    later = teach('send', order(itemIds=[made['second']], enrollmentIds=[enrolled[1], enrolled[3]]))['id']
+    revision = {'promptHy': 'Edited question', 'difficulty': 2, 'itemFamily': 'zz_edited', 'options': [{'key': k, 'contentHy': 'edited ' + k} for k in 'ABD'],
+                'answerKey': {'answer': 'D'}, 'misconceptions': [], 'changeSummary': 'Fictional edit after sending'}
+    staff.call(profile, 'service_save_item_content_revision', made['second'], master, Jsonb(revision))
+    require(value(profile, 'SELECT array_agg(option_key ORDER BY option_key) FROM item_options WHERE item_id=%s', [made['second']]) == ['A', 'B', 'D'], 'practice_edit_missing')
+    learn(helped, 'open', {'id': later}, p0001('task_work_unavailable'))  # The defect in sent-practice-1.
+    install(profile, EDITED)
+    seen = learn(helped, 'open', {'id': later})['practice']
+    texts = [o['text'] for o in seen['question']['options']]
+    require(seen['question']['prompt'] == 'Question second' and sorted(texts) == [f'second option {k}' for k in 'ABC'], f'practice_edited_sheet:{seen}')
+    require(learn(helped, 'open', {'id': later})['practice'] == seen, 'practice_edited_options_moved')
+    first_choice = next(o['id'] for o in seen['question']['options'] if o['text'] == 'second option A')
+    require(learn(helped, 'answer', {'id': later, 'itemId': made['second'], 'value': first_choice})['practice']['correct'] == 1, 'practice_edited_mark')
+    # The order is still mixed, and the platform setting for a fixed order still applies.
+    openings = lambda: {tuple(o['text'][-1] for o in again()['question']['options']) for _ in range(40)}
+
+    def again():
+        execute(profile, "UPDATE private.sent_practice_recipients SET started_at=NULL,option_orders='{}' WHERE practice_id=%s AND enrollment_id=%s", [later, enrolled[3]])
+        return learn(idle, 'open', {'id': later})['practice']
+    mixing = lambda on: value(profile, """INSERT INTO private.assessment_presentation_configuration(config_key,enabled,algorithm_version) VALUES ('mcq_option_order',%s,'mcq-option-order-v1')
+        ON CONFLICT (config_key) DO UPDATE SET enabled=excluded.enabled RETURNING enabled""", [on])
+    require(mixing(False) is False and openings() == {('A', 'B', 'C')}, 'practice_fixed_order')
+    require(mixing(True) is True and len(openings()) > 1, 'practice_options_not_shuffled')
+    check('a question edited after sending is opened, shown and marked as it was sent')
+
     # A sent practice keeps its questions even when one is withdrawn later, and follows the class to a new teacher or none.
     execute(profile, 'UPDATE items SET retired_at=now() WHERE id=%s', [made['number']])
     require(teach('results', {'id': practice})['questions'][1]['prompt'] == 'Question number' and say(slow, 'number', '1')['practice']['answered'] == 2, 'practice_withdrawn_question')
@@ -252,7 +278,7 @@ def run(profile):
         execute(profile, 'SELECT service_teacher_task_privacy(%s,%s,%s,%s)', [master, admin, step, Jsonb({'requestId': str(request)})])
     execute(profile, 'SELECT public.erase_student_data(%s)', [person])
     require(value(profile, 'SELECT count(*) FROM private.sent_practice_recipients WHERE student_id=%s', [person]) == 0
-            and value(profile, 'SELECT count(*) FROM private.sent_practice_recipients') == 3, 'practice_erasure')
+            and value(profile, 'SELECT count(*) FROM private.sent_practice_recipients') == 5, 'practice_erasure')
     locks.package(profile, PRACTICE + 'restore.sql', expected=p0001('sent_practice_in_use'))
     check('sent questions stay as sent, access ends with the class, erasing a pupil removes their answers, and undo refuses after use')
 

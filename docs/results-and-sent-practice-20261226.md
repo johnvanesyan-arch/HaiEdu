@@ -28,10 +28,18 @@ No Supabase logs were read.
 
 The review of the first commit (`037f6028`) left two comments. They were not raised with John before the merge. No one else reviewed the change.
 
-1. **An edited question can block practice that was already sent.** The first opening takes the order of the options from the current question, not from the saved version. If the options of a sent multiple-choice question gain, lose or rename a key before a pupil first opens the practice, that pupil cannot open it. Changed wording alone does not cause this, and no answer is lost. The fix is a small database change and needs John's approval.
+1. **An edited question can block practice that was already sent.** The first opening takes the order of the options from the current question, not from the saved version. If the options of a sent multiple-choice question gain, lose or rename a key before a pupil first opens the practice, that pupil cannot open it. Changed wording alone does not cause this, and no answer is lost. A fix is [prepared, not installed](#prepared-fix-sent-practice-2).
 2. **The accepted answer types are written in the shared service.** Only single-choice and numeric questions can be sent, and the list is in the code rather than in a versioned setting. This departs from the subject-neutral core policy. It is recorded here as migration debt and needs John's decision: accept it as a bounded exception, or move the list to a versioned setting.
 
-To undo: return the website and the functions to their previous versions first, then run the two `restore.sql` files, `sent-practice-1` before `pupil-results-1`. The first refuses once any practice has been sent.
+### Prepared fix: `sent-practice-2`
+
+**Built and tested on 26 December 2026. Not installed: it needs John's approval.** `supabase/releases/sent-practice-2` changes one function, `service_sent_practice_student`. The first opening now takes the options from the question as it was sent. The order is mixed as before, and the platform setting for a fixed order still applies. No Edge Function or page changes, and no record is changed by the install. Its undo can run after practice was sent.
+
+`tests/results-and-practice-integration.py` edits a question through the real editing service after sending. The released function refuses to open the practice; with the fix it opens, shows and marks the question as sent. The test also installs, undoes and reinstalls the package.
+
+A read-only check on production found that the function there is the one this package expects, that no practice has been sent, and that all 2,257 published multiple-choice questions have the options and settings the fix reads in their saved version.
+
+To undo: return the website and the functions to their previous versions first, then run the two `restore.sql` files, `sent-practice-1` before `pupil-results-1`. `sent-practice-1` refuses once any practice has been sent.
 
 ## What changes
 
