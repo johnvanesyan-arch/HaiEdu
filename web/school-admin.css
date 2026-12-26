@@ -264,6 +264,8 @@ a.sa-row:hover strong { text-decoration: underline; }
 .sa-plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 9rem; align-items: center; gap: 8px 12px; padding: 10px 0; }
 .sa-plan strong { overflow-wrap: anywhere; }
 .sa-edit { display: grid; gap: 12px; padding: 0 0 16px; }
+.sa-repeat { grid-column: 1 / -1; margin: 0; font-size: .875rem; overflow-wrap: anywhere; }
+.sa-repeat:empty { margin-top: -8px; }
 .sa-effects { display: grid; gap: 6px; }
 .school-admin-page .sa-page .sa-effects { margin: 0 0 14px; padding-left: 1.2em; list-style: disc; }
 .sa-transfers > li { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid var(--forest-divider); }

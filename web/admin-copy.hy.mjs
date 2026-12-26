@@ -244,6 +244,7 @@ export const adminTextHy=Object.freeze({
   "admin.school_pupils.undecided": "Որոշված չէ",
   "admin.school_pupils.goesUp": "Փոխադրվում է {grade}",
   "admin.school_pupils.stays": "Մնում է նույն դասարանում · {grade}",
+  "admin.school_pupils.repeatNote": "Եթե դասարանը սովորում է նույն ծրագրով, աշակերտը կշարունակի նախորդ տարվա առաջընթացով․ անցած գլուխները կմնան անցած, իսկ ավարտված ախտորոշիչը հնարավոր չի լինի նորից կատարել։",
   "admin.school_pupils.leaving": "Ավարտում է կամ հեռանում դպրոցից",
   "admin.school_pupils.otherGrades": "Այլ դասարան",
   "admin.school_pupils.nextFor": "{name}․ հաջորդ տարվա դասարանը",

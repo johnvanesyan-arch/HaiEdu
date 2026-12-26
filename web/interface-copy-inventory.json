@@ -15793,6 +15793,12 @@
           "count": 1
         },
         {
+          "key": "admin.school_pupils.repeatNote",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "admin.school_pupils.save",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
