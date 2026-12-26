@@ -104,10 +104,13 @@ export function historyDetailMarkup(item){
   ?`<p class="subtle">${uiText("learn.workspace.student-history.historyDetailMarkup.223",undefined,learnerWorkspaceTextHy)}</p>`:'';
  return `${writing}${contextNote}`;
 }
+function writingVersion(item){
+ return item.kind==='writing'&&object(item.writing)
+  ?`<p class="subtle">${[integer(item.writing.taskVersion)?`${uiText("learn.workspace.student-history.historyItemMarkup.225",undefined,learnerWorkspaceTextHy)}${item.writing.taskVersion}`:null,integer(item.writing.submissionVersion)?`${uiText("learn.workspace.student-history.historyItemMarkup.226",undefined,learnerWorkspaceTextHy)}${item.writing.submissionVersion}`:null,integer(item.writing.wordCount)?`${item.writing.wordCount}${uiText("learn.workspace.student-history.historyItemMarkup.227",undefined,learnerWorkspaceTextHy)}`:null].filter(Boolean).map(esc).join(' · ')}</p>`:'';
+}
 export function historyItemMarkup(item){
  const title=safeLabel(item.title)||(item.kind==='writing'?uiText("learn.workspace.student-history.historyItemMarkup.224",undefined,learnerWorkspaceTextHy):modes[item.mode]);
- const version=item.kind==='writing'&&object(item.writing)
-  ?`<p class="subtle">${[integer(item.writing.taskVersion)?`${uiText("learn.workspace.student-history.historyItemMarkup.225",undefined,learnerWorkspaceTextHy)}${item.writing.taskVersion}`:null,integer(item.writing.submissionVersion)?`${uiText("learn.workspace.student-history.historyItemMarkup.226",undefined,learnerWorkspaceTextHy)}${item.writing.submissionVersion}`:null,integer(item.writing.wordCount)?`${item.writing.wordCount}${uiText("learn.workspace.student-history.historyItemMarkup.227",undefined,learnerWorkspaceTextHy)}`:null].filter(Boolean).map(esc).join(' · ')}</p>`:'';
+ const version=writingVersion(item);
  return `<li data-history-key="${esc(key(item))}"><div class="assessment-record-heading"><h3>${esc(title)}</h3>${item.occurredAt===null?`<span>${uiText("learn.workspace.student-history.historyItemMarkup.228",undefined,learnerWorkspaceTextHy)}</span>`:`<time datetime="${esc(item.occurredAt)}">${esc(date(item.occurredAt))}</time>`}</div>${originalContext(item)}${item.kind==='writing'?`<p>${uiText("learn.workspace.student-history.historyItemMarkup.229",undefined,learnerWorkspaceTextHy)}</p>`:originalResult(item)}${version}<details class="assessment-scope" data-history-detail><summary>${uiText("learn.workspace.student-history.historyItemMarkup.230",undefined,learnerWorkspaceTextHy)}</summary><div data-history-detail-body aria-live="polite"></div></details></li>`;
 }
 
@@ -120,9 +123,9 @@ function resultLine(item){
 }
 export function resultRowMarkup(item){
  const writing=item.kind==='writing',kind=writing?safeLabel(item.title)||uiText("learn.workspace.student-history.historyItemMarkup.224",undefined,learnerWorkspaceTextHy):modes[item.mode];
- const title=[safeLabel(item.context.subjectName)??'',kind].filter(Boolean).join(' · ');
- const place=[safeLabel(item.context.unitTitle),item.occurredAt===null?null:teacherDate(item.occurredAt)].filter(Boolean).join(' · ');
- return `<li data-history-key="${esc(key(item))}"><div class="student-result-row"><div><h4>${esc(title)}</h4><p class="subtle">${esc(place)||uiText("learn.workspace.student-history.date.197",undefined,learnerWorkspaceTextHy)}</p></div><strong>${writing?uiText("learn.workspace.student-history.results.sent",undefined,learnerWorkspaceTextHy):resultLine(item)}</strong></div><details class="assessment-scope" data-history-detail><summary>${uiText("learn.workspace.student-history.historyItemMarkup.230",undefined,learnerWorkspaceTextHy)}</summary>${originalContext(item)}${writing?'':originalResult(item)}<div data-history-detail-body aria-live="polite"></div></details></li>`;
+ const title=[safeLabel(item.context.subjectName)||(writing?'':safeLabel(item.title)),kind].filter(Boolean).join(' · ');
+ const place=[item.context.status==='exact'?safeLabel(item.context.unitTitle):uiText("learn.workspace.student-history.results.noPlace",undefined,learnerWorkspaceTextHy),item.occurredAt===null?uiText("learn.workspace.student-history.historyItemMarkup.228",undefined,learnerWorkspaceTextHy):teacherDate(item.occurredAt)].filter(Boolean).join(' · ');
+ return `<li data-history-key="${esc(key(item))}"><div class="student-result-row"><div><h4>${esc(title)}</h4><p class="subtle">${esc(place)||uiText("learn.workspace.student-history.date.197",undefined,learnerWorkspaceTextHy)}</p></div><strong>${writing?uiText("learn.workspace.student-history.results.sent",undefined,learnerWorkspaceTextHy):resultLine(item)}</strong></div><details class="assessment-scope" data-history-detail><summary>${uiText("learn.workspace.student-history.historyItemMarkup.230",undefined,learnerWorkspaceTextHy)}</summary>${originalContext(item)}${writing?`<p>${uiText("learn.workspace.student-history.historyItemMarkup.229",undefined,learnerWorkspaceTextHy)}</p>${writingVersion(item)}`:originalResult(item)}<div data-history-detail-body aria-live="polite"></div></details></li>`;
 }
 // Results of one school year and grade stand together. A pupil who changed school keeps one heading for the year.
 const yearOf=item=>[safeLabel(item.context.yearLabel),safeLabel(item.context.gradeLabel)].filter(Boolean).join(' · ');

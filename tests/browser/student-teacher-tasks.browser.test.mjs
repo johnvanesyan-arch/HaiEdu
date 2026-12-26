@@ -7,7 +7,9 @@ import {createStudentWorkHandler} from '../../supabase/functions/_shared/student
 import {compile} from '../fixtures/learning-acceptance.mjs';
 const {hasActiveLiveSession:liveSession}=compile((await readFile(new URL('../../supabase/functions/_shared/auth.ts',import.meta.url),'utf8')),{},['hasActiveLiveSession']);
 const combinedHandlers=new WeakMap();
-const combinedHandler=f=>{if(!combinedHandlers.has(f))combinedHandlers.set(f,createStudentWorkHandler({createAdmin:()=>f.admin,hasActiveLiveSession:liveSession,env:{url:'https://fixture.invalid',key:'fixture'}}));return combinedHandlers.get(f);};
+// This fixture database predates sent practice; that one source answers as empty.
+const withPractice=admin=>new Proxy(admin,{get:(target,key)=>key==='rpc'?async(name,args)=>name==='service_sent_practice_student'?{data:{version:'sent-practice-v1',assignments:[],hasMore:false,nextOffset:50},error:null}:target.rpc(name,args):typeof target[key]==='function'?target[key].bind(target):target[key]});
+const combinedHandler=f=>{if(!combinedHandlers.has(f))combinedHandlers.set(f,createStudentWorkHandler({createAdmin:()=>withPractice(f.admin),hasActiveLiveSession:liveSession,env:{url:'https://fixture.invalid',key:'fixture'}}));return combinedHandlers.get(f);};
 async function surface(t,{definition=textDefinition,width=1280,large=false,home=false,combined=false,review=false,clarity=false}={}){
  const f=await studentTaskFixture({review});t.after(()=>f.db.close());const delivery=await f.send(definition,'selected',[id(371)]);
  if(clarity){await f.db.query('update schools set name=$1 where id=(select school_id from institutional_class_enrollments where id=$2)',['Փորձնական դպրոց <դպրոց>',id(371)]);await f.db.query('update profiles set display_name=$1 where id=$2',['Ուսուցիչ Ա <անուն>',id(20)]);}

@@ -22,9 +22,9 @@ async function rejected(options,error) {
 
 test('current bounded inventory pins all30 pages,123 exemptions and55 finite runtime consumers',async()=>{
   const result=await checkInterfaceLocalization();
-  assert.deepEqual([result.authoredPages,result.htmlReferences,result.explicitExceptions,result.governedModules],[30,1185,123,57]);
-  assert.equal(governedInterfaceFiles.length,57);assert.equal(new Set(governedInterfaceFiles).size,57);
-  assert.equal(Object.keys(scopedInterfaceCatalogues).length,51);
+  assert.deepEqual([result.authoredPages,result.htmlReferences,result.explicitExceptions,result.governedModules],[30,1185,123,58]);
+  assert.equal(governedInterfaceFiles.length,58);assert.equal(new Set(governedInterfaceFiles).size,58);
+  assert.equal(Object.keys(scopedInterfaceCatalogues).length,52);
   assert.ok(result.javascriptReferences>268);
   const inventory=await readFile(new URL('../web/interface-copy-inventory.json',import.meta.url),'utf8');
   assert.doesNotMatch(inventory,/"(?:offset|line|position)"/);
