@@ -100,3 +100,14 @@ Several agents work on this repository. Before every merge:
 - Audit the current rendered pages first (synthetic fixtures, phone and desktop widths, 200% text), then propose numbered items to John. Build only what he approves.
 - Each delivery gets a dated record in `docs/` with the scope, before and after, production QA audit, verification and release evidence, and the line "Owner usability acceptance: not given" until John gives it.
 - After the release, update `docs/project-status.md` (newest first) and align README, roadmap and backlog as the documentation policy requires, then add a dated callout to the Notion Sprint Roadmap above the newest one.
+
+## Supabase log reading limits — proposed 2026-12-26, in force once John approves the merge
+
+Supabase counts every gigabyte scanned by a log read (Log Query). The Free organization has 100 GB a month across all its projects, and the dashboard showed 120.6 GB on 26 December 2026. These limits apply to every agent session and every tool that reads logs, including `query_logs` and the dashboard.
+
+- Read logs only to investigate a specific reported or observed failure. Do not read them as a routine check after a deploy or merge; use the function read-back, HTTP responses, CI results or read-only SQL instead.
+- Always pass an explicit start and end time. Start with 15 minutes or less around the event. Widen only when the first read does not answer the question, and never use the 24-hour default.
+- Filter by `source` and by route, status or request id inside the query. Select only the fields needed. Do not run `select *` or list all sources.
+- Never poll logs, repeat an identical query or read logs from a scheduled task, CI job or script.
+- Plan for at most three log reads per incident. Ask John before going beyond that, or before any read while the monthly allowance is exceeded.
+- State in the delivery record how many log reads were made and why.
