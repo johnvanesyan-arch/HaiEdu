@@ -26,7 +26,7 @@ Rules kept by the database:
 
 ## Known limits
 
-1. **Same course again.** Progress is stored once per pupil, programme release and unit. A pupil who repeats a grade, or who moves to a school using the same programme, continues with the earlier progress: passed units stay passed, and a finished diagnostic cannot be repeated. This differs from the [rollover policy](academic-year-rollover-localization-policy.md) for repeaters. Moving up to another grade is not affected. This comes from the code and database rules and was not run as a full repeat year.
+1. **Same course again.** *Solved on 26 December 2026: the school admin now chooses whether the pupil starts again; see [repeating a grade](repeat-year-proposal-20261226.md#release). The rest of this point describes the 25 December release.* Progress is stored once per pupil, programme release and unit. A pupil who repeats a grade, or who moves to a school using the same programme, continues with the earlier progress: passed units stay passed, and a finished diagnostic cannot be repeated. This differs from the [rollover policy](academic-year-rollover-localization-policy.md) for repeaters. Moving up to another grade is not affected. This comes from the code and database rules and was not run as a full repeat year.
 2. **Grade 8.** Only grade 7 has published programmes. Pupils can be moved to grade 8, but teachers cannot open classes there until a programme is published. The admin and the pupil are both told.
 3. Unfinished work at the end of a year stays in history. There is no step that asks what to do with it.
 4. A pupil's privacy export does not list the new class placements or moves between schools yet.

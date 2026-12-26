@@ -1,6 +1,34 @@
 # Repeating a grade: proposal
 
-**Status:** plan accepted by John on 26 December 2026. Step 1 (the warning) is live. Steps 2 and 3 are built and tested on a local copy; nothing from them is installed, deployed or merged. Each production step needs John's approval.
+**Status:** live since 26 December 2026. John accepted the plan the same day. The full fix (steps 2 and 3) replaced the warning from step 1. See the [release](#release).
+
+## Release
+
+John approved the database package, the 11 Edge Functions and the merge separately, and they were done in that order on 26 December 2026. [PR 617](https://github.com/johnvanesyan-arch/HaiEdu/pull/617) merged as `870a1c17`, with exactly the files tested as `75cf9de8`.
+
+- **Database.** `repeat-year-1/forward.sql` is installed (recorded as `20261226084653`). The recorded text equals the file (SHA-256 `b0688a8b…`). Existing records are identical before and after, apart from the new column: 41 sessions, 334 answers and 3 unit states. No pupil has a second start. Browsers can neither read the new tables and views nor call the six new functions.
+- **Edge Functions.** Each matched the repository before the deploy, then was deployed and read back. Every file matches the merged source, and each sign-in setting is unchanged. Each function starts and refuses a request without sign-in.
+- **Website.** Required CI passed on the merged commit. `www.haiedu.am` serves `870a1c17`, and `haiedu.am` redirects to it (read at 09:49 UTC).
+
+| Function | Before | Now | Files read back |
+| --- | --- | --- | --- |
+| `start-learning-session` | 40 | 41 | 13 of 13 |
+| `get-student-dashboard` | 36 | 37 | 12 of 12 |
+| `get-mastery-check-status` | 26 | 27 | 9 of 9 |
+| `get-chapter-mastery-lifecycle` | 17 | 18 | 9 of 9 |
+| `get-remediation-help` | 26 | 27 | 9 of 9 |
+| `get-session-item` | 30 | 31 | 11 of 11 |
+| `submit-answer` | 33 | 34 | 15 of 15 |
+| `get-teacher-student` | 27 | 28 | 9 of 9 |
+| `get-teacher-dashboard` | 35 | 36 | 12 of 12 |
+| `manage-school-academic-year` | 9 | 10 | 5 of 5 |
+| `manage-institutional-teacher-class` | 9 | 10 | 5 of 5 |
+
+`submit-answer` also uses `types.ts`, which holds only type definitions, is not part of the running code and did not change.
+
+Not checked: any page with a signed-in admin, teacher or pupil, and any changing action on the live site. The automatic review reported no findings on the first commit (`4ac80a99`); the second changes only test downloads and their notes. No one else reviewed it.
+
+To undo: return the website and the 11 functions to their previous versions first, then run `restore.sql`. It refuses once a pupil has a second start.
 
 ## Problem
 
@@ -15,7 +43,7 @@ A school admin can place a pupil in the same grade again. If the class uses the 
 
 The last row means that removing the one-check rule alone would not work. In 6 of 24 live units every starting-check form contains once-only questions. Eight of 24 final checks use three fixed forms, and a pupil who used all three attempts has seen all three.
 
-**Exposure now:** no school has saved a placement, a transfer or a pupil added from the school list. One pupil record has enrolments in the same programme in two schools' years; whether that is a test account was not checked.
+**Exposure when this was written:** no school has saved a placement, a transfer or a pupil added from the school list. One pupil record has enrolments in the same programme in two schools' years; whether that is a test account was not checked.
 
 ## Options
 
@@ -116,6 +144,8 @@ Not checked: the Edge Functions together with a repeating pupil in one run, a si
 2. The count of a pupil's stored data on the privacy page does not include the saved earlier skill totals. Erasure does remove them.
 3. The start is per programme. A new programme release in the new year is not affected.
 4. All earlier-year units restart together; one unit cannot be chosen.
+
+### Production QA audit
 
 **Affected production QA:** `english-unit1`, `english-unit2` and `english-unit3-pilot-read-acceptance`, `chapter-iii` to `chapter-vi-pilot-read-acceptance`, `mobile-browser-qa`, `resource-assignments-acceptance`, `teacher-feedback-acceptance`, `sprint-14-actions-qa`, `sprint-14d-analytics-qa`. `chapter-ii-pilot-read-acceptance`, `sprint-15a3-authenticated-qa`, `teacher-loading-rollout-acceptance` and `teacher-performance` load only the shared wording file. No script opens the changed controls, and learning is unchanged for a pupil on their first start, so no script needed a change. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
