@@ -49,7 +49,10 @@ Shared core: school year, subject and skill come from governed records; no subje
 - Results that never recorded a school year stand last, under "school year not recorded".
 - The privacy receipt does not count sent practice separately, although the rows are erased.
 - Undoing the sent-practice package is refused once any practice has been sent.
-- The new Armenian wording is a draft for John to check.
+
+## Wording
+
+John approved the new Armenian wording on 26 December 2026.
 
 ## Verification
 
