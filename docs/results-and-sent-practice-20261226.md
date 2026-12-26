@@ -53,7 +53,10 @@ Shared core: school year, subject and skill come from governed records; no subje
 
 ## Verification
 
-@@VERIFY@@
+- Local database stack: `tests/results-and-practice-integration.py` passes. It installs, undoes and reinstalls both packages and checks the rules above. The packages refuse to install over functions that differ from the pinned production source.
+- Unit tests: 2,358 pass. Browser tests: 1,401 pass in 95 files, with made-up data and simulated services.
+- New screens were checked at 1280 and 390 pixels wide, at 100% and 200% text, for sideways scrolling, and looked at by eye.
+- The teacher bundle, web assets, wording inventory and production QA trigger checks pass.
 
 Not done: no signed-in check on production, and no real pupil or teacher has used this.
 
