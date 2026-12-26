@@ -1,8 +1,37 @@
 # Past results by year, and practice a teacher sends
 
-**26 December 2026 UTC. Built and tested on a branch. Not released:** no pull request, database install or function deployment has been approved.
+**26 December 2026 UTC. Live.** See [Release](#release).
 
 John approved the drawings with "Build both as drawn", including showing the right answer after a mistake in practice a teacher sends.
+
+## Release
+
+John approved the database install, the seven Edge Functions and the merge separately, and they were done in that order on 26 December 2026. [PR 621](https://github.com/johnvanesyan-arch/HaiEdu/pull/621) merged as `92779ebd`, with exactly the files tested as `d3166dfb`.
+
+- **Database.** `pupil-results-1` (recorded as `20261226124248`) and `sent-practice-1` (`20261226124501`) are installed. The recorded text of each equals its file (SHA-256 `9b31f0bc…` and `76e4ef7a…`). The three existing functions they edit have the expected text. Browsers can neither read the two new tables nor call the new functions. No practice has been sent.
+- **Edge Functions.** Every file read back matches the merged source, sign-in is still required, and each function refuses a request without sign-in (401).
+- **Website.** Required CI passed on the merged commit. `www.haiedu.am` serves `92779ebd`, and `haiedu.am` redirects to it (read at 13:29 UTC).
+
+| Function | Before | Now | Files read back |
+| --- | --- | --- | --- |
+| `get-student-history` | 1 | 2 | 4 of 4 |
+| `get-student-work` | 8 | 9 | 4 of 4 |
+| `manage-teacher-task-delivery` | 7 | 8 | 5 of 5 |
+| `manage-teacher-task-student-work` | 7 | 8 | 6 of 6 |
+| `manage-teacher-task-student-files` | 7 | 8 | 9 of 9 |
+| `manage-teacher-task-review` | 7 | 8 | 10 of 10 |
+| `manage-teacher-task-review-files` | 7 | 8 | 10 of 10 |
+
+No Supabase logs were read.
+
+### Open findings from the automatic review
+
+The review of the first commit (`037f6028`) left two comments. They were not raised with John before the merge. No one else reviewed the change.
+
+1. **An edited question can block practice that was already sent.** The first opening takes the order of the options from the current question, not from the saved version. If the options of a sent multiple-choice question gain, lose or rename a key before a pupil first opens the practice, that pupil cannot open it. Changed wording alone does not cause this, and no answer is lost. The fix is a small database change and needs John's approval.
+2. **The accepted answer types are written in the shared service.** Only single-choice and numeric questions can be sent, and the list is in the code rather than in a versioned setting. This departs from the subject-neutral core policy. It is recorded here as migration debt and needs John's decision: accept it as a bounded exception, or move the list to a versioned setting.
+
+To undo: return the website and the functions to their previous versions first, then run the two `restore.sql` files, `sent-practice-1` before `pupil-results-1`. The first refuses once any practice has been sent.
 
 ## What changes
 
@@ -32,7 +61,7 @@ Sent practice does not change a mastery check, a skill percentage or any other c
 | Functions | `get-student-history`, `get-student-work`, `manage-teacher-task-delivery`, `manage-teacher-task-student-work`. `manage-teacher-task-student-files`, `manage-teacher-task-review` and `manage-teacher-task-review-files` import a changed shared file and must be redeployed too |
 | Pages | My work, teacher class Skills |
 
-Shared core: school year, subject and skill come from governed records; no subject, grade or unit is named in the code. The accepted answer types are the scoring rules the platform already has.
+Shared core: school year, subject and skill come from governed records; no subject, grade or unit is named in the code. The accepted answer types are fixed in the service; see the [open findings](#open-findings-from-the-automatic-review).
 
 **Release order: database, functions, pages.** The new My work page asks for sent practice. A function that has not been updated refuses that request, and the page then shows its older three lists.
 
