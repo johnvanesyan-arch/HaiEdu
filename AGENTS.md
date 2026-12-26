@@ -110,5 +110,5 @@ Supabase counts every gigabyte scanned by a log read (Log Query). The Free organ
 - Filter by `source` and by route, status or request id inside the query. Select only the fields needed. Do not run `select *` or list all sources.
 - Never poll logs, repeat an identical query or read logs from a scheduled task, CI job or script.
 - Plan for at most three log reads per incident. Ask John before going beyond that.
-- The allowance is already exceeded for the billing cycle that includes 26 December 2026. Ask John before any log read until that cycle ends, which is no later than 26 January 2027. Exception: during a live outage, one filtered read of 15 minutes or less is allowed without asking; report it to John. If John reports a later overage, the same restriction applies until that cycle ends.
+- The allowance is already exceeded for the billing cycle that includes 26 December 2026. Ask John before any log read until that cycle ends on 13 January 2027. Exception: during a live outage, one filtered read of 15 minutes or less is allowed without asking; report it to John. If John reports a later overage, the same restriction applies until that cycle ends.
 - When logs were read, state in the delivery record how many reads were made and why.
