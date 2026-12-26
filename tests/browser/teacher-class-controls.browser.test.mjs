@@ -378,10 +378,27 @@ test('an empty school class starts with invitations and keeps unmeasured roster 
   await expect(tab(page, 'students')).toBeHidden();
   await expect(tab(page, 'skills')).toBeHidden();
   await expect(tab(page, 'assignments')).toBeVisible();
-  await expect(page.getByRole('group', { name: 'Դասարանի ամփոփում', exact: true })).toBeHidden();
+  await expect(page.locator('[data-class-roster-filter]').filter({ visible: true })).toHaveCount(0);
   await expect(page.locator('#institutionalStudentEmail')).toBeEnabled();
   assert.equal((await calls(page)).filter(row => row.fn === 'manage-student-invitation').length, 0);
   assert.deepEqual(errors, []);
+});
+
+test('the pupil filters appear once, beside the list they filter', async t => {
+  for (const width of [390, 1280]) {
+    const { page, errors } = await school(t, { mobile: width < 500, viewport: { width, height: 1000 } });
+    await expect(page.locator('[data-class-roster-filter]')).toHaveCount(3);
+    await expect(panel(page, 'students').locator('[data-class-roster-filter]')).toHaveCount(3);
+    await chip(page, 'support').click();
+    await expect(chip(page, 'support')).toHaveAttribute('aria-pressed', 'true');
+    await expect(rows(page)).toHaveCount(2);
+    await tab(page, 'skills').click();
+    await expect(page.locator('[data-class-roster-filter]').filter({ visible: true })).toHaveCount(0);
+    await tab(page, 'students').click();
+    await expect(rows(page)).toHaveCount(2);
+    await assertPageFits(page, width);
+    assert.deepEqual(errors, []);
+  }
 });
 
 test('archived school classes retain readable history while new assignment and invitation actions stay unavailable', async t => {

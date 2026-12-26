@@ -9,11 +9,10 @@
 .teacher-class-unit { max-width: 100%; }
 .teacher-class-unit label { width: min(100%, 42rem); }
 .teacher-class-unit select { width: 100%; min-width: 0; }
-.teacher-class-actions, .teacher-class-summary, .teacher-class-roster-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.teacher-class-actions > *, .teacher-class-summary > *, .teacher-class-roster-filters > * { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
-.teacher-class-summary { margin-bottom: 1rem; }
-.teacher-class-summary button, .teacher-class-roster-filters button { white-space: normal; }
-.teacher-class-summary button[aria-pressed="true"], .teacher-class-roster-filters button[aria-pressed="true"] { background: #e5f0e7; border-color: #356246; color: #234e3e; }
+.teacher-class-actions, .teacher-class-roster-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.teacher-class-actions > *, .teacher-class-roster-filters > * { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.teacher-class-roster-filters button { white-space: normal; }
+.teacher-class-roster-filters button[aria-pressed="true"] { background: #e5f0e7; border-color: #356246; color: #234e3e; }
 .teacher-class-roster-filters { margin-block: 1rem .5rem; }
 .teacher-class-tabs { display: flex; flex-wrap: wrap; gap: .35rem; border-bottom: 1px solid var(--line, #d5e1d8); padding-bottom: .5rem; margin-bottom: 1rem; }
 .teacher-class-tabs [role="tab"] { background: transparent; border: 1px solid transparent; color: var(--ink, #233c31); flex: 1 1 auto; min-height: 44px; min-width: 0; white-space: normal; overflow-wrap: anywhere; padding: .65rem .9rem; }
@@ -27,7 +26,7 @@ body[data-role-workspace="teacher"] .teacher-class-workspace-active .teacher-cla
 .teacher-class-workspace-active .matrix-summary-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
 .teacher-class-workspace-active .matrix-summary-card { min-width: 0; grid-column: auto; }
 .teacher-class-workspace-active .matrix-summary-card :is(span, strong) { min-width: 0; overflow-wrap: break-word; }
-.teacher-class-workspace [hidden], .teacher-class-tools [hidden], .teacher-class-summary[hidden] { display: none !important; }
+.teacher-class-workspace [hidden], .teacher-class-tools [hidden] { display: none !important; }
 .teacher-class-workspace [role="tabpanel"] > .card + .card { margin-top: 1rem; }
 .teacher-class-more { position: relative; max-width: 100%; }
 #teacherClassMoreMenu { display: grid; gap: .4rem; position: absolute; z-index: 5; top: calc(100% + .35rem); right: 0; width: min(22rem, calc(100vw - 3rem)); max-width: calc(100vw - 3rem); background: #fff; border: 1px solid var(--line, #d5e1d8); border-radius: .8rem; padding: .6rem; box-shadow: 0 8px 24px #193a2520; }

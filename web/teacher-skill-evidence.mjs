@@ -34,6 +34,15 @@ export function skillAttentionBand(row = {}) {
   return null;
 }
 
+// Only for ordering equally urgent skills: the lowest single weak result, never a combined score.
+export function lowestWeakPercent(row = {}) {
+  const evidence = row.estimates?.length ? row.estimates : [row];
+  return Math.min(Infinity, ...evidence.filter(item => {
+    const state = skillEvidenceState(item);
+    return state.kind === 'classified' && state.band !== 'secure';
+  }).map(item => item.percent));
+}
+
 export function skillMatrixCell(row, studentId) {
   const state = skillEvidenceState(row);
   const purposes = state.kind === 'separate' ? evidencePurposeGroups(row.estimates ?? []).map(p => p.label).join(' · ') : '';

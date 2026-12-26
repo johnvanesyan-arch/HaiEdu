@@ -44,8 +44,7 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
   const total = students.length, support = students.filter(isSupport).length, inactive = students.filter(s => isClassInactive(s, clock)).length;
   const filterButtons = () => [['all', 'Բոլորը', total], ...(available ? [['support', 'Աջակցության կարիք', support], ['inactive', 'Ոչ ակտիվ 7+ օր', inactive]] : [])]
     .map(([key, label, count]) => `<button type="button" class="ghost" data-class-roster-filter="${key}" aria-pressed="${key === filter}">${label} · ${count}</button>`).join('');
-  root.innerHTML = `<div class="teacher-class-summary" role="group" aria-label="Դասարանի ամփոփում"${total ? '' : ' hidden'}>${filterButtons()}</div>
-    <div class="teacher-class-tabs" role="tablist" aria-label="Դասարանի բաժիններ" data-testid="teacher-class-tabs">${tabs.map(([key, label]) => `<button type="button" role="tab" id="teacherClassTab-${key}" data-class-tab="${key}" aria-controls="teacherClassPanel-${key}" aria-selected="${key === active}" tabindex="${key === active ? '0' : '-1'}"${!total && ['students', 'skills'].includes(key) ? ' hidden' : ''}${key === 'skills' && !available ? ' disabled aria-disabled="true"' : ''}>${label}</button>`).join('')}</div>
+  root.innerHTML = `<div class="teacher-class-tabs" role="tablist" aria-label="Դասարանի բաժիններ" data-testid="teacher-class-tabs">${tabs.map(([key, label]) => `<button type="button" role="tab" id="teacherClassTab-${key}" data-class-tab="${key}" aria-controls="teacherClassPanel-${key}" aria-selected="${key === active}" tabindex="${key === active ? '0' : '-1'}"${!total && ['students', 'skills'].includes(key) ? ' hidden' : ''}${key === 'skills' && !available ? ' disabled aria-disabled="true"' : ''}>${label}</button>`).join('')}</div>
     ${tabs.map(([key]) => `<section id="teacherClassPanel-${key}" role="tabpanel" aria-labelledby="teacherClassTab-${key}" data-testid="teacher-class-panel-${key}"${key === active ? '' : ' hidden'}></section>`).join('')}`;
   header.after(root);
   const panel = key => root.querySelector(`#teacherClassPanel-${key}`);
@@ -161,7 +160,6 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
     if (tab) { activate(tab.dataset.classTab); return; }
     const chip = event.target.closest('[data-class-roster-filter]');
     if (!chip || !current() || !canLeave()) return;
-    if (active !== 'students' && !activate('students')) return;
     filter = chip.dataset.classRosterFilter;
     host.querySelectorAll('[data-class-roster-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.classRosterFilter === filter)));
     onFilterChange(filter);

@@ -7,7 +7,7 @@ import { teacherDate, teacherDateTime } from './teacher-dates.mjs';
 import { mountTeacherClassWorkspace } from './teacher-class-workspace.mjs';
 import { mountTeacherLibrary } from './teacher-library-workspace.mjs';
 import {mountAssignmentActivity} from './assignment-activity.mjs';
-import {mountTeacherReview,mountTeacherToday,todayRequest,rememberTeacherClass,clearTeacherRecent,subjectArtwork,renderArchive,mountWrittenWork,assessmentResultMarkup,assessmentScopeMarkup,contractMarkup,skillAttentionBand,skillMatrixCell,skillEvidenceMarkup,schoolCheckResultMarkup,schoolCheckStatus,schoolAttemptMarkup,schoolSkillCardsMarkup,supportEvidence,supportFlag,answeredBeforeCheck,schoolNextStep,activeWorkProgress,recentAccuracySummary,SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,roleDestination,createClient} from "./teacher-dependencies.bundle.mjs";
+import {mountTeacherReview,mountTeacherToday,todayRequest,rememberTeacherClass,clearTeacherRecent,subjectArtwork,renderArchive,mountWrittenWork,assessmentResultMarkup,assessmentScopeMarkup,contractMarkup,skillAttentionBand,lowestWeakPercent,skillMatrixCell,skillEvidenceMarkup,schoolCheckResultMarkup,schoolCheckStatus,schoolAttemptMarkup,schoolSkillCardsMarkup,supportEvidence,supportFlag,answeredBeforeCheck,schoolNextStep,activeWorkProgress,recentAccuracySummary,SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,roleDestination,createClient} from "./teacher-dependencies.bundle.mjs";
 
 // A delayed async head entry must not start a second read after SDK startup.
 window.__haieduTeacherHomeStartup ||= Object.freeze({claim:()=>null,cancel:()=>{}});
@@ -1230,8 +1230,10 @@ function renderMatrixSummary(klass) {
   const attention = skills.map((skill, index) => {
     let needsSupport = 0;
     let developing = 0;
+    let lowest = Infinity;
     for (const student of students) {
       const cell = student.matrix?.[index];
+      lowest = Math.min(lowest, lowestWeakPercent(cell));
       if (skillAttentionBand(cell) === "needs_support") needsSupport += 1;
       if (skillAttentionBand(cell) === "developing") developing += 1;
     }
@@ -1242,9 +1244,10 @@ function renderMatrixSummary(klass) {
       needsSupport,
       developing,
       total: needsSupport + developing,
+      lowest,
     };
   }).filter((row) => row.total > 0)
-    .sort((a, b) => b.needsSupport - a.needsSupport || b.total - a.total || a.code.localeCompare(b.code))
+    .sort((a, b) => b.needsSupport - a.needsSupport || b.total - a.total || (a.lowest === b.lowest ? 0 : a.lowest - b.lowest) || a.code.localeCompare(b.code))
     .slice(0, 3);
 
   // Practice is sent from a school class that still teaches; an archived class only shows what was sent.
