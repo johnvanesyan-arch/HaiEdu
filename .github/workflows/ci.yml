@@ -214,6 +214,9 @@ jobs:
       - name: Verify a repeating pupil starts the course again
         timeout-minutes: 8
         run: python tests/repeat-year-integration.py
+      - name: Verify past results by year and practice a teacher sends
+        timeout-minutes: 8
+        run: python tests/results-and-practice-integration.py
       - name: Install Chromium for owned local staging
         run: npx playwright install --with-deps chromium
       - name: Verify pinned gateway success and denial response integrity

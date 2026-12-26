@@ -8,6 +8,8 @@ HaiEdu is a learning and school management platform for Armenia’s general educ
 
 The [status register](docs/project-status.md) is the source of truth for delivery, unresolved issues and release decisions. The [roadmap](docs/sprint-roadmap.md) defines scope and sequence. Use the [sprint table](docs/sprint-roadmap.md#roadmap) to find a milestone and the [backlog](docs/backlog.md) for individual tasks.
 
+**26 December 2026** — [Past results by year, and practice a teacher sends](docs/results-and-sent-practice-20261226.md) are built and tested, not released.
+
 **26 December 2026** — [Repeating a grade](docs/repeat-year-proposal-20261226.md#release) is live: the school chooses whether the pupil starts the course again.
 
 **25 December 2026** — [School years](docs/school-years-20261225.md#release), [Armenian wording and page repairs](docs/stage-1-messages-repairs-20261225.md#release), [giving a class to another teacher](docs/staff-changes-phase-2-20261225.md#release), [staff changes phase 1](docs/staff-changes-phase-1-20261224.md#release), the [master admin pages](docs/master-admin-pages-20261224.md#release), the [school admin pages](docs/school-admin-pages-20261224.md#release), four rounds of student page improvements ([one](docs/student-round-one-20261224.md#release), [two](docs/student-round-two-20261224.md#release), [three](docs/student-round-three-20261224.md#release), [four](docs/student-round-four-20261224.md#release)), the [simplified student course page](docs/student-course-page-20261224.md#release) and [teacher screens](docs/teacher-screen-clarity-20261223.md#release) are live. The [four database lock fixes](docs/project-status.md#dated-updates) were installed on 23 December. The cause of the 13 December sign-in timeouts is still unknown.

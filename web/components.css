@@ -230,3 +230,56 @@ body[data-student-page="course"] #courseContent .course-history-section { paddin
   body[data-student-page="course"] #courseContent .course-history-section:not(:has(> details:not([open]))) { padding:0; border:0; background:transparent; box-shadow:none; }
   body[data-student-page="course"] #courseContent .course-history-section>h2 { font-size:1rem; }
 }
+/* All my results: one line per result under its school year. */
+.student-result-filters { display:flex; flex-wrap:wrap; gap:.75rem; margin:.75rem 0; }
+.student-result-filters label { display:grid; flex:1 1 11rem; gap:.3rem; min-width:0; font-size:.875rem; font-weight:600; }
+.student-result-filters select { width:100%; min-width:0; margin:0; }
+:is(.student-result-filters,.student-result-filters label)[hidden] { display:none; }
+.student-results h3 { margin:1.25rem 0 .25rem; font-size:1rem; }
+.student-results .assessment-history-list { gap:0; margin:0; }
+.student-results .assessment-history-list>li { padding:.8rem 0; border:0; border-top:1px solid var(--forest-divider,#ccd7ca); border-radius:0; background:transparent; }
+.student-results details { margin-top:.35rem; }
+.student-result-row,
+.sent-practice-lines>li { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.25rem 1rem; min-width:0; }
+:is(.student-result-row,.sent-practice-lines>li)>div { flex:1 1 11rem; min-width:0; overflow-wrap:break-word; }
+.student-result-row h4 { margin:0; font-size:1rem; }
+.student-result-row p,
+.sent-practice-lines p { margin:.15rem 0 0; color:var(--forest-muted,#56665c); font-size:.875rem; }
+/* Practice a teacher sends: choosing, answers and the pupil's own sheet. */
+.sent-practice,.sent-practice-sheet,.sent-practice-form,.sent-practice-sheet form { display:grid; gap:1.25rem; min-width:0; }
+.card:is(.sent-practice,.sent-practice-sheet) { padding:clamp(1rem,3vw,1.75rem)!important; }
+.sent-practice-form [hidden] { display:none; }
+:is(.sent-practice,.sent-practice-sheet) :is(h2,h3,p) { margin:0; }
+:is(.sent-practice,.sent-practice-sheet) :is(h2,h3):focus { outline:none; }
+:is(.sent-practice,.sent-practice-sheet) h3,
+.sent-practice legend { font-size:1.0625rem; font-weight:700; }
+:is(.sent-practice,.sent-practice-sheet) button { margin:0; }
+.sent-practice-columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap:1.5rem; min-width:0; }
+.sent-practice-columns>* { min-width:0; }
+.sent-practice fieldset,.sent-practice-options { min-width:0; margin:0; padding:0; border:0; }
+.sent-practice legend { padding:0; margin-bottom:.4rem; }
+.sent-practice-choice { display:flex; gap:.75rem; align-items:flex-start; min-height:44px; padding:.7rem 0; border-top:1px solid var(--forest-divider,#d9e0d8); font-weight:400; }
+.sent-practice-choice input { flex:none; width:1.25rem; height:1.25rem; min-height:0; margin:.1rem 0 0; accent-color:#265c45; }
+.sent-practice-choice>span { flex:1; min-width:0; overflow-wrap:break-word; }
+.sent-practice-choice small { display:block; color:var(--forest-muted,#56665c); font-size:.875rem; }
+.sent-practice-choice:has(input:disabled) { color:var(--forest-muted,#56665c); }
+.sent-practice-due { font-weight:600; }
+.sent-practice .sent-practice-form .sent-practice-due input { display:block; width:100%; max-width:14rem; margin:.35rem 0 0; }
+.sent-practice-lines,.sent-practice-mistakes { padding:0; margin:0; list-style:none; }
+.sent-practice-lines>li { padding:.7rem 0; border-top:1px solid var(--forest-divider,#d9e0d8); }
+.sent-practice-lines b { white-space:nowrap; }
+.sent-practice-list h4 { margin:1.25rem 0 .4rem; }
+.sent-practice-list button { margin:0; }
+.sent-practice-actions { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; }
+.sent-practice-done { padding:.8rem 1rem; border-radius:.75rem; background:#e2eee3; color:#1f4d39; font-weight:600; }
+.sent-practice [data-practice-status]:empty,.sent-practice-sheet [data-practice-status]:empty { display:none; }
+.sent-practice [data-practice-status].bad { color:#9a2f24; }
+.sent-practice-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem 1rem; }
+.sent-practice-prompt { font-size:1.25rem; line-height:1.5; }
+.sent-practice-options { display:grid; gap:.75rem; }
+.sent-practice-options .option { margin:0; }
+.sent-practice-score { font-size:1.75rem; font-weight:700; }
+.sent-practice-mistakes { display:grid; gap:1rem; margin-top:.6rem; }
+.sent-practice-mistakes p { margin-top:.25rem; }
+.sent-practice-sheet form>button { justify-self:start; }
+@media (max-width:480px) { .sent-practice-sheet form>button { justify-self:stretch; } }

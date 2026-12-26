@@ -1237,6 +1237,7 @@ function renderMatrixSummary(klass) {
     }
     return {
       code: shortSkillCode(skill.code, klass.selectedUnit?.unitCode),
+      skillId: skill.id ?? skill.skillId ?? students[0]?.matrix?.[index]?.skillId ?? null,
       nameHy: skill.nameHy,
       needsSupport,
       developing,
@@ -1246,12 +1247,14 @@ function renderMatrixSummary(klass) {
     .sort((a, b) => b.needsSupport - a.needsSupport || b.total - a.total || a.code.localeCompare(b.code))
     .slice(0, 3);
 
+  // Practice is sent from a school class that still teaches; an archived class only shows what was sent.
+  const canSend = Boolean(dashboard?.institutionalTeacher && klass.isActive && klass.assignmentId && klass.selectedUnit);
   $("matrixAttentionSummary").innerHTML = attention.length
-    ? attention.map((row) => `
-        <span class="matrix-attention-chip" title="${escapeHtml(row.nameHy)}">
-          <strong>${escapeHtml(row.code)}</strong>
-          <span>${row.needsSupport} աջակցություն · ${row.developing} զարգացող</span>
-        </span>`).join("")
+    ? attention.map((row, index) => `
+        <div class="matrix-attention-skill" data-testid="weak-skill">
+          <div><strong>${escapeHtml(row.nameHy)}</strong><p>${row.needsSupport ? `${row.needsSupport} աշակերտի աջակցություն է պետք` : `${row.developing} աշակերտ դեռ զարգացնում է`}</p></div>
+          ${canSend && row.skillId ? `<button type="button" class="${index ? "ghost" : ""}" data-send-practice="${escapeHtml(row.skillId)}" data-send-practice-name="${escapeHtml(row.nameHy)}" aria-label="${escapeHtml(`Ուղարկել վարժանք՝ ${row.nameHy}`)}">Ուղարկել վարժանք</button>` : ""}
+        </div>`).join("")
     : '<span class="subtle small">Կարմիր կամ դեղին դասակարգված ցուցանիշ չկա։ Առանձին արդյունքներն ու չգնահատված տվյալները բացեք աղյուսակից։</span>';
 }
 

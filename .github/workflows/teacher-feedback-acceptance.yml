@@ -88,6 +88,8 @@ on:
       - web/student-work-hub.mjs
       - web/student-work-list.mjs
       - web/student-teacher-tasks.mjs
+      - supabase/functions/manage-teacher-task-delivery/index.ts
+      - web/student-sent-practice.mjs
       - web/student-teacher-task-client.mjs
       - web/account-signout.mjs
       - web/task-privacy-view.mjs

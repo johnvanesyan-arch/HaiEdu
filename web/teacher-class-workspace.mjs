@@ -27,7 +27,7 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
   const originalTitle = byId('teacherClassDetailTitle').textContent;
   const clock = Date.now();
   let alive = true, active = students.length ? 'students' : 'invites', filter = 'all';
-  let sent = null, sentEpoch = 0, confirmation = null;
+  let sent = null, sentEpoch = 0, confirmation = null, practice = null, practiceEpoch = 0;
   const current = () => alive && host.isConnected && isCurrent();
   function move(node, target) {
     if (!node) return;
@@ -52,6 +52,11 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
   move(byId('rosterAnalyticsCard'), panel('students'));
   move(byId('matrixAnalyticsCard'), panel('skills'));
   move(byId('teacherAnalyticsUnavailable'), panel('students'));
+  // Sent practice belongs beside the weak skills; its open sending takes the table's place.
+  const practiceRoot = doc.createElement('div'), practiceList = doc.createElement('div');
+  practiceRoot.hidden = true; panel('skills').append(practiceRoot);
+  practiceList.className = 'sent-practice-list'; byId('matrixAttentionSummary').closest('.matrix-insight-row').after(practiceList);
+  cleanups.push(() => practiceList.remove());
   const invitationBox = header.querySelector('.institutional-invite-box');
   move(invitationBox, panel('invites'));
   move(byId('institutionalInvitationHistory'), panel('invites'));
@@ -122,20 +127,36 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
         onRoute: ({view, taskKind}) => { const url = routeUrl(view); if (taskKind) url.searchParams.set('taskKind', taskKind); onRoute(url); }});
     } catch { if (current() && version === sentEpoch) sentRoot.innerHTML = '<p role="status">Ցանկը չբեռնվեց։ Փորձեք կրկին։</p>'; }
   }
+  function stopPractice() { practiceEpoch++; practice?.dispose(); practice = null; }
+  async function openPractice(button) {
+    if (!current() || !klass.selectedUnit || !klass.assignmentId) return;
+    const version = practiceEpoch;
+    if (!practice) {
+      try {
+        const {mountTeacherSentPractice} = await import('./teacher-sent-practice.mjs');
+        if (!current() || active !== 'skills' || version !== practiceEpoch) return;
+        practice ??= mountTeacherSentPractice({root: practiceRoot, listRoot: practiceList, content: byId('matrixAnalyticsCard'), client, actorId, klass, isCurrent: current});
+      } catch { if (current() && version === practiceEpoch) practiceList.innerHTML = '<p role="status">Վարժանքի բաժինը չբացվեց։ Թարմացրեք էջը։</p>'; return; }
+    }
+    if (button) void practice.compose(button.dataset.sendPractice, button.dataset.sendPracticeName);
+  }
   function activate(key) {
     const button = root.querySelector(`[data-class-tab="${key}"]`);
     if (!current() || !button || button.hidden || button.disabled || key === active || !canLeave()) return false;
-    onBeforeTab(); closeMenu(); settleConfirmation(false, false); stopSent(); active = key;
+    onBeforeTab(); closeMenu(); settleConfirmation(false, false); stopSent(); stopPractice(); active = key;
     for (const [tab] of tabs) {
       const control = root.querySelector(`[data-class-tab="${tab}"]`);
       control.setAttribute('aria-selected', String(tab === key)); control.tabIndex = tab === key ? 0 : -1;
       panel(tab).hidden = tab !== key;
     }
     if (key === 'assignments') void loadSent();
+    if (key === 'skills' && available) void openPractice();
     if (key === 'invites') onInvites();
     return true;
   }
   listen(root, 'click', event => {
+    const send = event.target.closest('[data-send-practice]');
+    if (send) { void openPractice(send); return; }
     const tab = event.target.closest('[data-class-tab]');
     if (tab) { activate(tab.dataset.classTab); return; }
     const chip = event.target.closest('[data-class-roster-filter]');
@@ -165,8 +186,8 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
   return {
     get filter() { return filter; },
     matches: student => matchesClassRosterFilter(student, filter, isSupport, clock),
-    canLeave: () => sent?.canLeave?.() ?? true,
-    hasUnsaved: () => sent?.hasUnsaved?.() ?? false,
+    canLeave: () => (practice?.canLeave() ?? true) && (sent?.canLeave?.() ?? true),
+    hasUnsaved: () => Boolean(practice?.hasUnsaved() || sent?.hasUnsaved?.()),
     updateClassName(name) {
       if (!current()) return;
       byId('teacherClassDetailTitle').textContent = name;
@@ -183,7 +204,7 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
     },
     dispose() {
       if (!alive) return;
-      alive = false; settleConfirmation(false, false); stopSent(); cleanups.forEach(fn => fn());
+      alive = false; settleConfirmation(false, false); stopSent(); stopPractice(); cleanups.forEach(fn => fn());
       moves.reverse().forEach(fn => fn()); root.remove(); tools.remove();
       host.classList.remove('teacher-class-workspace-active'); byId('teacherClassDetailTitle').textContent = originalTitle;
     },

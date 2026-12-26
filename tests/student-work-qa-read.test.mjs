@@ -8,6 +8,8 @@ test('production acceptance lets only the exact My work read through', () => {
   assert.equal(allowed('B_student', 'get-student-work', { action: 'inbox', payload: { state: 'history' } }), true);
   assert.equal(allowed('A_student', 'get-student-work', { action: 'inbox', payload: {} }), true);
   assert.equal(allowed('A_student', 'get-student-work', { action: 'activity', payload: {} }), true);
+  assert.equal(allowed('A_student', 'get-student-work', { action: 'inbox', payload: { state: 'current', practice: true } }), true);
+  assert.equal(allowed('A_student', 'get-student-work', { action: 'inbox', payload: { state: 'current', practice: 'yes' } }), false);
   // Everything else stays blocked as an unexpected browser request.
   for (const [actor, fn, body] of [
     ['A_student','get-student-work',{action:'activity',payload:{state:'current'}}],

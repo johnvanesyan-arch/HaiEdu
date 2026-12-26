@@ -8,6 +8,7 @@ import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
 const buckets = {
   task: { not_started: 'todo', draft: 'todo', returned: 'returned', reviewed: 'returned', submitted: 'submitted' },
   writing: { not_started: 'todo', draft: 'todo', changes_requested: 'returned', reviewed: 'returned', submitted: 'submitted' },
+  practice: { not_started: 'todo', started: 'todo', finished: 'submitted' },
 };
 // Keep the existing route key: returned is the feedback destination, not a claim
 // that every item in it needs another submission. The source state stays intact.

@@ -13,5 +13,7 @@ export function studentWorkReadBody(body) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return false;
   const keys = Object.keys(payload);
   if(body.action==='activity')return keys.length===0;
-  return keys.length === 0 || (keys.length === 1 && ['current', 'history'].includes(payload.state));
+  // The page also asks for practice a teacher sent; earlier page builds do not.
+  if (keys.some(key => !['state', 'practice'].includes(key)) || 'practice' in payload && payload.practice !== true) return false;
+  return !('state' in payload) || ['current', 'history'].includes(payload.state);
 }

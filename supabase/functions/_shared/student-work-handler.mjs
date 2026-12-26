@@ -25,6 +25,11 @@ export const studentWorkSources=[
   args:(actor,session,offset,state)=>({p_actor_id:actor,p_auth_session_id:session,p_action:'inbox',p_context:{},p_payload:{offset,state}}),
   keep:()=>true},
 ];
+// Practice a teacher sent. Read only when the page asks for it: an earlier page knows three sources.
+export const sentPracticeSource={key:'practice',rpc:'service_sent_practice_student',version:'sent-practice-v1',
+ args:(actor,session,offset,state)=>({p_actor:actor,p_auth:session,p_action:'inbox',p_context:{},p_payload:{offset,state}}),
+ keep:()=>true};
+const allSources=[...studentWorkSources,sentPracticeSource];
 async function bodyJSON(request){
  if(Number(request.headers.get('content-length'))>4096)fail('student_work_invalid');
  const reader=request.body?.getReader();if(!reader)fail('student_work_invalid');
@@ -52,7 +57,7 @@ export function mergeStudentWork(results){
  const items=[];
  for(const [key,result]of Object.entries(results))if(result.status==='ok')result.rows.forEach((row,order)=>items.push({source:key,order,row}));
  // Newest first across sources; each source's own order breaks ties.
- items.sort((a,b)=>dateOf(b.row)-dateOf(a.row)||studentWorkSources.findIndex(s=>s.key===a.source)-studentWorkSources.findIndex(s=>s.key===b.source)||a.order-b.order);
+ items.sort((a,b)=>dateOf(b.row)-dateOf(a.row)||allSources.findIndex(s=>s.key===a.source)-allSources.findIndex(s=>s.key===b.source)||a.order-b.order);
  return items.map(({source,row})=>({source,row}));
 }
 export function createStudentWorkHandler({createAdmin,hasActiveLiveSession,env,rateBudget=enforceRateBudget,rateBudgetRoute="get-student-work"}){
@@ -71,7 +76,7 @@ export function createStudentWorkHandler({createAdmin,hasActiveLiveSession,env,r
    const rateDenied=await rateBudget(request,admin,actor,token,rateBudgetRoute);if(rateDenied)return rateDenied;
 
    const body=await bodyJSON(request);
-   if(!shape(body,['action','payload'])||!['inbox','activity'].includes(body.action)||!shape(body.payload??{},body.action==='activity'?[]:['state']))fail('student_work_invalid');
+   if(!shape(body,['action','payload'])||!['inbox','activity'].includes(body.action)||!shape(body.payload??{},body.action==='activity'?[]:['state','practice'])||![undefined,true].includes(body.payload?.practice))fail('student_work_invalid');
    if(body.action==='activity'){
     const result=await admin.rpc('service_student_assignment_activity',{p_actor:actor,p_session:session});
     if(result.error){if(forbidden.has(code(result.error))||code(result.error)==='student_work_forbidden')fail('student_work_forbidden');throw Error('service_unavailable');}
@@ -82,7 +87,7 @@ export function createStudentWorkHandler({createAdmin,hasActiveLiveSession,env,r
    const state=body.payload?.state??'current';if(!['current','history'].includes(state))fail('student_work_invalid');
    const results={};
    // Sequential reads keep one source's failure from racing another's authorization.
-   for(const source of studentWorkSources){
+   for(const source of body.payload?.practice?allSources:studentWorkSources){
     try{results[source.key]={status:'ok',...await readSource(admin,source,actor,session,state)};}
     catch(e){if(forbidden.has(code(e)))fail('student_work_forbidden');results[source.key]={status:'unavailable'};}
    }

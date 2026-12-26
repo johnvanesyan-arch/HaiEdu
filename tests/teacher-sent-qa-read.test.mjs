@@ -11,6 +11,15 @@ test('teacher Sent QA allows only its three paged lists in inspected contexts',(
   for(const service of ['manage-writing-assignments','manage-resource-assignments'])assert.equal(allowed(service,{...body(service),payload:{offset:0,state:'history'}},[context]),true);
 });
 
+test('the sent practice list may be read, while choosing, sending, opening and cancelling stay blocked',()=>{
+  const fn='manage-teacher-task-delivery',request={action:'practice_list',context,payload:{}};
+  assert.equal(allowed(fn,request,[context]),true);
+  for(const action of ['practice_send','practice_cancel','practice_results','practice_choices','assign','list'])assert.equal(allowed(fn,{...request,action},[context]),false,action);
+  for(const change of [{payload:{offset:0}},{payload:null},{context:{...context,unitId:'foreign'}},{extra:true}])assert.equal(allowed(fn,{...request,...change},[context]),false,JSON.stringify(change));
+  for(const service of Object.keys(services))assert.equal(allowed(service,request,[context]),false);
+  assert.equal(allowed(fn,request,[]),false);assert.equal(allowed(fn,null,[context]),false);
+});
+
 test('teacher Sent QA refuses writes, foreign scopes, malformed and widened requests',()=>{
   for(const service of Object.keys(services)) {
     const request=body(service);

@@ -92,22 +92,22 @@ async function fixture(t, {width = 390, course = false, tab = 'progress', empty 
   });
   const params = new URLSearchParams(course ? {enrollment: id(6), release: id(7), unit: id(8), tab} : {view: 'work'});
   await page.goto(origin + (course ? '/course.html?' : '/index.html?') + params);
-  await page.locator(course ? '#coursePreviousHistory [data-history-archive]' : '#studentHistoryArchive [data-history-archive]').waitFor({state: 'attached'});
-  if (!course) await openPastWork(page);
+  await page.locator(course ? '#coursePreviousHistory [data-history-archive]' : '#studentHistoryArchive [data-testid=all-results]').waitFor({state: 'attached'});
   await page.evaluate(() => document.fonts.ready);
   return {page, errors, course, archive: page.locator(course ? '#coursePreviousHistory' : '#studentHistoryArchive'),
     calls: () => page.evaluate(() => window.__historyFixture.calls)};
 }
-// My work folds the student's earlier work; without an active class it stands alone.
-async function openPastWork(page) {
-  const fold = page.getByTestId('work-past');
-  if (await fold.count()) await fold.locator(':scope > summary').click();
-}
-async function openArchive(f) {
+// My work opens every result with one tap; without an active class the list has its own fold.
+async function openFold(f) {
   if (f.course) {
     const fold = f.page.locator('summary#courseHistoryTitle'); if (await fold.count()) await fold.click();
-    await f.page.getByTestId('past-work-versions').click();
-  } else await f.archive.locator('[data-history-archive] > summary').click();
+    await f.page.getByTestId('past-work-versions').click(); return;
+  }
+  const fold = f.page.getByTestId('work-past');
+  await (await fold.count() ? fold.locator(':scope > summary') : f.archive.locator('[data-history-archive] > summary')).click();
+}
+async function openArchive(f) {
+  await openFold(f);
   await expect(f.archive.locator('[data-history-key]').first()).toBeVisible();
 }
 async function noWrites(page) {
@@ -230,7 +230,7 @@ test('submitted writing opens escaped own response and published feedback withou
 test('legacy history with unavailable origin never borrows the selected curriculum version or context', async t => {
   const f = await fixture(t, {items: [legacyItem()]}); await openArchive(f);
   await expect(f.archive).toContainText('Պահպանված հին աշխատանք');
-  assert.match(await f.archive.innerText(), /հասանելի չ(?:է|են)|չեն պահպանվել|բացակայում|հայտնի չէ/);
+  assert.match(await f.archive.innerText(), /Դասընթացը նշված չէ|հասանելի չ(?:է|են)|չեն պահպանվել|բացակայում|հայտնի չէ/);
   assert.doesNotMatch(await f.archive.innerText(), /Ծրագրի սկզբնական տարբերակ|Թողարկում 1|Տարբերակ 1|Ես աշխարհում|76000000/);
   await noWrites(f.page); assert.deepEqual(f.errors, []);
 });
@@ -250,7 +250,7 @@ test('list failures retry safely and pagination appends once without losing earl
   const f = await fixture(t, {width: 1280, failList: true, pages: [
     {items: first, hasMore: true, nextOffset: 25}, {items: [writingItem()], hasMore: false, nextOffset: null},
   ]});
-  await f.archive.locator('[data-history-archive] > summary').click();
+  await openFold(f);
   await expect(f.archive.locator('[data-history-retry]')).toBeVisible();
   assert.doesNotMatch(await f.archive.innerText(), /private diagnostic/);
   await f.archive.locator('[data-history-retry]').click();
@@ -265,7 +265,7 @@ test('list failures retry safely and pagination appends once without losing earl
 
 test('a held global archive response cannot reappear after account switch', async t => {
   const f = await fixture(t, {empty: true, holdList: true, items: [sessionItem(501, 'OLD ACCOUNT PRIVATE HISTORY')]});
-  await f.archive.locator('[data-history-archive] > summary').click();
+  await openFold(f);
   await expect.poll(async () => (await f.calls()).length).toBe(1);
   await f.page.evaluate(() => window.__homeFixture.switchAccount());
   await f.page.waitForFunction(() => document.querySelector('#multiSubjectHome')?.textContent.includes('Մաթեմատիկա'));
@@ -310,4 +310,42 @@ test('a held detail response cannot populate another unit after current-page nav
   assert.doesNotMatch(await f.page.locator('#courseContent').innerText(), /OLD UNIT PRIVATE RESPONSE/);
   assert.equal(new URL(f.page.url()).searchParams.get('unit'), id(10));
   await noWrites(f.page); assert.deepEqual(f.errors, []);
+});
+
+test('My work shows every result with one tap, under its school year, and narrows by year and subject', async t => {
+  const labelled = (n, yearLabel, gradeLabel, subjectId, subjectName, change = {}) => {
+    const item = {...sessionItem(n), ...change}; item.context = {...item.context, yearLabel, gradeLabel, subjectId, subjectName}; return item;
+  };
+  const practice = {title: 'Վարժանք', mode: 'practice', result: {status: 'available', correct: 6, answered: 8, planned: 8, percent: 75, outcome: null, reporting: null}};
+  const items = [labelled(501, '2026–2027', '7-րդ դասարան', id(301), 'Հանրահաշիվ', practice),
+    labelled(502, '2026–2027', '7-րդ դասարան', id(302), 'Ֆիզիկա'), labelled(503, '2025–2026', '6-րդ դասարան', id(303), 'Մաթեմատիկա'), legacyItem()];
+  const choices = {years: ['2026–2027', '2025–2026'], subjects: [{id: id(301), name: 'Հանրահաշիվ'}, {id: id(302), name: 'Ֆիզիկա'}, {id: id(303), name: 'Մաթեմատիկա'}]};
+  for (const width of [390, 1280]) {
+    const f = await fixture(t, {width, pages: [{items, hasMore: false, nextOffset: null, choices}]});
+    assert.deepEqual(await f.calls(), [], 'Nothing is read before the pupil opens the list');
+    await f.page.getByText('Իմ բոլոր արդյունքները', {exact: true}).click();
+    await expect(f.archive.getByRole('heading', {level: 3})).toHaveText(['2026–2027 · 7-րդ դասարան', '2025–2026 · 6-րդ դասարան', 'Ուսումնական տարին նշված չէ']);
+    await expect(f.archive.locator('[data-history-key]').first()).toContainText('Հանրահաշիվ · Վարժանք');
+    await expect(f.archive.locator('[data-history-key]').first()).toContainText('6/8 · 75%');
+    await expect(f.archive.locator('[data-history-key]').nth(1)).toContainText('Անցել է · 75%');
+    for (const scale of [100, 200]) {
+      await f.page.evaluate(scale => { document.documentElement.style.fontSize = scale + '%'; }, scale);
+      assert.equal(await f.page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
+      await capture(f.page, `all-results-${width}-${scale}`);
+    }
+    await f.page.getByLabel('Ուսումնական տարի').selectOption('2025–2026');
+    await expect.poll(async () => (await f.calls()).length).toBe(2);
+    await f.page.getByLabel('Առարկա').selectOption(id(303));
+    await expect.poll(async () => (await f.calls()).at(-1).payload).toEqual({offset: 0, yearLabel: '2025–2026', subjectId: id(303)});
+    await expect(f.page.getByLabel('Ուսումնական տարի')).toHaveValue('2025–2026');
+    await expect(f.archive.locator('[data-history-key]')).toHaveCount(items.length);
+    await noWrites(f.page); assert.deepEqual(f.errors, []);
+  }
+});
+
+test('My work still lists results from a service that sends no years or choices, without empty filters', async t => {
+  const f = await fixture(t); await openArchive(f);
+  await expect(f.archive.locator('[data-history-key]')).toHaveCount(3);
+  await expect(f.archive.locator('select:visible')).toHaveCount(0);
+  await expect(f.archive.getByRole('heading', {level: 3})).toHaveCount(0);
 });

@@ -38,3 +38,8 @@ body[data-role-workspace="teacher"] .teacher-class-workspace-active .teacher-cla
 .teacher-class-workspace [data-testid="teacher-class-legacy-workflows"] > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 .teacher-class-tools [data-class-operation-status]:empty { display: none; }
 @media(max-width: 42rem) { #teacherClassMoreMenu { position: static; width: auto; margin-top: .5rem; } .teacher-class-more { width: 100%; } }
+.matrix-attention-skill { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .7rem 0; border-top: 1px solid var(--forest-divider, #d9e0d8); }
+.matrix-attention-skill:first-child { border-top: 0; }
+.matrix-attention-skill > div { flex: 1 1 13rem; min-width: 0; overflow-wrap: break-word; }
+.matrix-attention-skill p { margin: 0; color: var(--forest-muted, #56665c); font-size: .875rem; }
+.matrix-attention-skill button { margin: 0; }

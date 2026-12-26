@@ -82,6 +82,7 @@ on:
       - web/teacher-task-source-client.mjs
       - web/teacher-task-send.mjs
       - web/student-teacher-tasks.mjs
+      - web/student-sent-practice.mjs
       - web/student-teacher-task-client.mjs
       - web/teacher-task-text.mjs
       - web/teacher-task-download.mjs
