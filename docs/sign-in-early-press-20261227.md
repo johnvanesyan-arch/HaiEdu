@@ -1,6 +1,6 @@
 # Sign-in page: pressing too early no longer loses the class code
 
-27 December 2026. Prepared, not released. John approved preparing the fix.
+27 December 2026. John approved preparing the fix. [Live since 27 December 2026](#release).
 
 ## Why
 
@@ -34,6 +34,21 @@ The shared pupil theme means to grey out buttons that cannot be pressed (`web/st
 - Unit tests: 2,359 passed before the last step, the grey button style. After it, the 63 unit tests that read this page and both sign-in browser files passed again.
 - The waiting state was looked at by eye at 390 pixels.
 - **Affected production QA:** `sprint-14d-analytics-qa` signs in through this page. No script change: it finds the same button, and the browser tool waits until a button is enabled. Production QA not run (paused by owner).
-- Not done: a check on a real slow connection or on production.
+- On production, after the release and without signing in: the button becomes active on both domains, and the "create account" link carries the class code.
+- Not done: a check on a real slow connection, or a real sign-in on production.
+
+## Release
+
+- John approved the merge with "Confirm and merge PR 629 when checks pass".
+- [PR 629](https://github.com/johnvanesyan-arch/HaiEdu/pull/629) merged as `41a85a7f` at 16:46 UTC on 27 December 2026. All checks had passed on `6257ee11`, and the automatic review of that commit had no findings.
+- CI on the merged commit failed once and passed on its single re-run at 17:35 UTC. Until then both domains kept serving the previous version. `haiedu.am` and `www.haiedu.am` both served the new one when checked at 17:36 UTC.
+- No database, Edge Function or settings change. No Supabase logs were read.
+- To undo: revert the merge. No record depends on it.
+
+### The failed check
+
+The local dashboard journey signs a teacher out while a second tab is open. All its sign-out checks passed. Its clean-up then waited 15 seconds for the browser to close the second tab and gave up (`logout_companion_close_timeout`). The merged files are identical to those that had passed on the pull request.
+
+Signing out opens the page changed here, so the two were compared: closing a tab in that situation about 220 times each on the previous and the new page took at most 20 milliseconds on both. This used a small local copy, not the full test setup. The cause is not known. The same clean-up stage hung once on 29 November 2026 ([evidence](evidence/algebra-7-chapter-01-ci-cleanup-20261129.json)); the time limit was added then so that it would fail with a name.
 
 Owner usability acceptance: not given.
