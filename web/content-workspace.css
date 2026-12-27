@@ -166,7 +166,8 @@ summary.curriculum-program-head:focus-visible{outline:3px solid var(--forest-foc
 .action-status-step.is-next{border-color:var(--forest-accent);box-shadow:inset 0 3px var(--forest-accent)}
 .action-status-step p{margin:8px 0 14px;line-height:1.5;font-size:.88rem;flex:1}
 .action-status-step button{min-height:44px;white-space:normal;width:100%}
-.action-status-panel button:disabled{opacity:1;background:var(--forest-quiet);color:var(--forest-muted);border:1px solid var(--forest-divider);cursor:not-allowed;box-shadow:none}
+/* "body[data-role-workspace]" lets this outrank the shared staff button colours in staff-forest.css. */
+body[data-role-workspace] .action-status-panel button:disabled{opacity:1;background:var(--forest-quiet);color:var(--forest-muted);border:1px solid var(--forest-divider);cursor:not-allowed;box-shadow:none}
 .action-status-panel .message:empty{display:none}
 .action-status-panel .message{margin-bottom:0;color:var(--forest-accent)}
 .action-status-panel .message.bad{color:#9c2536}

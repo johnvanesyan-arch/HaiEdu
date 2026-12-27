@@ -84,6 +84,14 @@ test('server-required QA rerun and failed read show actionable blockers without 
  const ui=await fixture(t),p=ui.page;await p.goto(origin+'/content-item.html?id=p1u1i0');await expect(p.locator('#approveBtn')).toBeEnabled();ui.failNext('approve',{requiresQaRerun:true,errors:['missing_answer_key']});await p.locator('#approveBtn').click();await expect(p.locator('#actionStatusTitle')).toContainText('կրկին գործարկել QA');await expect(p.locator('#approveBtn')).toBeDisabled();await expect(p.locator('#actionStatusFeedback')).not.toBeEmpty();
  await p.locator('#refreshBtn').click();await expect(p.locator('#runQaBtn')).toBeEnabled();await expect(p.locator('#approveBtn')).toBeDisabled();ui.failNext('get-content-quality-dashboard',{error:'Fixture refresh failed'});await p.locator('#runQaBtn').click();await expect(p.locator('#actionStatusTitle')).toContainText('թարմացնել տվյալները');await expect(p.locator('#approveBtn')).toBeDisabled();await expect(p.locator('#runQaBtn')).toBeDisabled();await expect(p.locator('#actionStatusFeedback')).toContainText(errorTextHy.contentRefreshFailed);await expect(p.locator('#actionStatusFeedback')).not.toContainText('Fixture refresh failed');await p.locator('#actionStatusDetails').click();await expect(p.locator('#approveBtn')).toBeEnabled();assert.deepEqual(ui.errors,[]);
 });
+test('save, QA and approval look switched off exactly while they are',async t=>{
+ const {page:p}=await fixture(t);await p.emulateMedia({reducedMotion:'reduce'});
+ const looks=()=>p.evaluate(()=>['saveRevisionBtn','runQaBtn','approveBtn'].map(id=>{const e=document.getElementById(id),s=getComputedStyle(e);return[e.disabled,s.backgroundColor==='rgb(238, 241, 235)'&&s.color==='rgb(88, 105, 95)'];}));
+ await p.goto(origin+'/content-item.html?id=p1u1i0');await expect(p.locator('#approveBtn')).toBeEnabled();
+ await expect.poll(looks).toEqual([[true,true],[false,false],[false,false]]);
+ await p.locator('[data-item-tab-button=content]').click();await p.locator('#editPromptHy').fill('Revised question');await expect(p.locator('#saveRevisionBtn')).toBeEnabled();
+ await expect.poll(looks).toEqual([[false,false],[true,true],[true,true]]);
+});
 test('archived, generated, failed QA and SME states explain their separate constraints',async t=>{
  const ui=await fixture(t),p=ui.page;const archived=ui.items.find(i=>i.id==='p1u1i0'),generated=ui.items.find(i=>i.id==='p1u1i1'),failed=ui.items.find(i=>i.id==='p1u1i2');archived.retiredAt='2026-10-24';generated.generated=true;generated.validationState='provisional_no_sme_review';failed.latestQa={passed:false,versionNo:1,errors:['missing_answer_key']};
  await p.goto(origin+'/content-item.html?id='+archived.id);await expect(p.locator('#actionStatusTitle')).toContainText('արխիվացված');for(const id of ['saveRevisionBtn','runQaBtn','approveBtn'])await expect(p.locator('#'+id)).toBeDisabled();await p.locator('#actionStatusDetails').click();await expect(p.locator('#restoreBtn')).toBeVisible();
