@@ -263,6 +263,10 @@ $("passwordForm").addEventListener("submit", async (event) => {
   } finally { button.disabled = false; }
 });
 
+// The page arrives with sign-in unavailable. Pressed before the handlers above exist, the browser
+// itself would submit the form: it reloads, empties the fields and drops the class being joined.
+$("loginForm").querySelector('button[type="submit"]').disabled = false;
+
 supabase.auth.onAuthStateChange((event, session) => {
   if (!linkError && session) {
     if (studentInvitationFromUrl || sessionStorage.getItem(studentInvitationKey)) {
