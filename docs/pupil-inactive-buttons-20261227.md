@@ -23,7 +23,7 @@ Exception: "sign out" in the pupil menu keeps its own menu look while signing ou
 
 ## Found, not in this change
 
-On the staff question page, "save new version", "run QA" and "approve" can also look active while they are off. They have their own grey style (`web/content-workspace.css`), which the shared staff theme covers in the same way. Other staff buttons fade when off.
+On the staff question page, "save new version", "run QA" and "approve" can also look active while they are off. They have their own grey style (`web/content-workspace.css`), which the shared staff theme covers in the same way. Other staff buttons fade when off. Later the same day this was [fixed separately](staff-question-buttons-20261227.md).
 
 ## Verification
 
