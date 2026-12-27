@@ -120,7 +120,7 @@ John approved the new Armenian wording on 26 December 2026.
 - New screens were checked at 1280 and 390 pixels wide, at 100% and 200% text, for sideways scrolling, and looked at by eye.
 - The teacher bundle, web assets, wording inventory and production QA trigger checks pass.
 
-Not done: no signed-in check on production, and no real pupil or teacher has used this.
+Signed-in use on production, added 27 December: three practices were sent to a test pupil and finished on 26 and 27 December 2026 (UTC). A read-only check found all 15 answers saved and marked according to the answer keys. It did not show what the teacher saw afterwards. No real class has used it.
 
 Affected production QA: Chapter III–VI pilot reads, English 7 Units 1–3 pilot reads, mobile browser QA, resource assignments, Sprint 14 actions and teacher feedback. The request guards of these suites were updated in the same change. Production QA not run (paused by owner).
 

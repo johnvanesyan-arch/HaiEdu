@@ -135,10 +135,40 @@ test('equally common weak skills start with the lowest result, not the skill cod
  await expect(page.getByTestId('weak-skill').locator('strong')).toHaveText(['Հմտություն 8','Հմտություն 7','Հմտություն 5']);
  assert.deepEqual(errors,[]);
 });
+test('the pupils tab says how many skills are weak and leads to sending practice',async t=>{
+ for(const width of [1280,390]){
+  const {page,errors}=await openSkills(t,{width}),line=page.getByTestId('class-weak-line');
+  await openTeacherClassTab(page,'students',{timeout:5000});
+  await expect(line).toContainText('2 հմտություն դեռ ուշադրության կարիք ունի։');
+  await expect(line).toContainText('Ամենացածր արդյունքը՝ «Գծային հավասարման լուծում»։');
+  await bothSizes(page,`pupils-${width}`);
+  await line.getByRole('button',{name:'Դիտել և ուղարկել վարժանք'}).click();
+  await expect(page.getByRole('tab',{name:'Հմտություններ',exact:true})).toHaveAttribute('aria-selected','true');
+  await expect(page.locator('#matrixAttentionSummary')).toBeFocused();
+  await expect(page.getByTestId('weak-skill').first()).toBeInViewport();
+  await page.getByTestId('weak-skill').first().getByRole('button',{name:/Ուղարկել վարժանք/}).click();
+  await expect(page.getByRole('heading',{name:'Ուղարկել վարժանք'})).toBeFocused();
+  assert.deepEqual(errors,[]);
+ }
+});
+test('the line names no skill that the skills tab leaves out, and disappears when nothing is weak',async t=>{
+ // Three skills are weak for both pupils; the lowest single result is in a fourth, weak for one.
+ const pupil=(i,...p)=>({...students[i],matrix:p.map((percent,j)=>skill(j+1,`Հմտություն ${j+1}`,percent>74?'secure':'developing',percent))});
+ const taught=[1,2,3,4].map(n=>skill(n,`Հմտություն ${n}`));
+ const {page}=await openSkills(t,{taught,pupils:[pupil(0,60,60,60,46),pupil(1,61,61,61,90)]});
+ await openTeacherClassTab(page,'students',{timeout:5000});
+ await expect(page.getByTestId('class-weak-line')).toContainText('4 հմտություն դեռ ուշադրության կարիք ունի։');
+ await expect(page.getByTestId('class-weak-line')).not.toContainText('Ամենացածր');
+ const calm=await openSkills(t,{taught,pupils:[pupil(0,90,90,90,90)]});
+ await openTeacherClassTab(calm.page,'students',{timeout:5000});
+ await expect(calm.page.getByTestId('school-roster-row')).toHaveCount(1);
+ await expect(calm.page.getByTestId('class-weak-line')).toHaveCount(0);
+});
 test('an archived class shows no send button',async t=>{
  const {page}=await openSkills(t,{active:false});
  await expect(page.getByTestId('weak-skill')).toHaveCount(2);
  await expect(page.getByRole('button',{name:/Ուղարկել վարժանք/})).toHaveCount(0);
+ await expect(page.getByTestId('class-weak-line')).toHaveCount(0);
 });
 
 const pupilRow=(state='not_started',more={})=>({id:id(60),title:'Գծային հավասարման լուծում',state,cancelled:false,questionCount:3,answeredCount:0,correct:state==='finished'?2:null,dueOn:'2027-01-15',sentAt:'2026-12-26T09:00:00Z',subjectName:'Հանրահաշիվ',className:'Ա Դասարան',schoolName:'Դպրոց',academicYearLabel:'2026–2027',unitTitle:'Գծային հավասարումներ',teacherName:'Ուսուցիչ',context:{enrollmentId:id(61),curriculumReleaseId:id(62),unitId:id(63)},...more});

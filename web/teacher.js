@@ -790,7 +790,7 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
       isCurrent:()=>Boolean(dashboard?.institutionalTeacher) && owner===actorId && viewVersion===dashboardLoadVersion
         && classVersion===institutionalUnitLoadVersion && selectedClassId===klass.id
         && selectedClass()?.assignmentId===klass.assignmentId,
-      isSupport:studentHasNeedsSupport,canLeave:allowTeacherLeave,
+      isSupport:studentHasNeedsSupport,weakSkills:weakClassSkills(klass),shownWeakSkills:SHOWN_WEAK_SKILLS,canLeave:allowTeacherLeave,
       onBeforeTab:()=>{closeDrawer({restoreFocus:false});disposeWriting();disposeWriting=()=>{};$("teacherWrittenWork").replaceChildren();},
       onFilterChange:()=>renderSchoolRoster(klass),
       onInvites:()=>{void loadSchoolList(klass);},
@@ -1218,16 +1218,12 @@ function matchesMatrixFilter(student) {
   return true;
 }
 
-function renderMatrixSummary(klass) {
+const SHOWN_WEAK_SKILLS = 3;
+// Every weak skill of the class, most urgent first. Both class tabs read this one order.
+function weakClassSkills(klass) {
   const students = klass.students ?? [];
-  $("matrixStudentTotal").textContent = String(students.length);
-  $("matrixMasteredTotal").textContent = String(students.filter(studentMasteryConfirmed).length);
-  $("matrixNeedsSupportTotal").textContent = String(students.filter(studentHasNeedsSupport).length);
-  $("matrixRequiredReviewTotal").textContent = String(students.filter(studentHasRequiredReview).length);
-  $("matrixNoActivityTotal").textContent = String(students.filter((student) => !student.latestActivityAt).length);
-
-  const skills = klass.skills ?? dashboard.skills ?? [];
-  const attention = skills.map((skill, index) => {
+  const skills = klass.skills ?? dashboard?.skills ?? [];
+  return skills.map((skill, index) => {
     let needsSupport = 0;
     let developing = 0;
     let lowest = Infinity;
@@ -1247,8 +1243,18 @@ function renderMatrixSummary(klass) {
       lowest,
     };
   }).filter((row) => row.total > 0)
-    .sort((a, b) => b.needsSupport - a.needsSupport || b.total - a.total || (a.lowest === b.lowest ? 0 : a.lowest - b.lowest) || a.code.localeCompare(b.code))
-    .slice(0, 3);
+    .sort((a, b) => b.needsSupport - a.needsSupport || b.total - a.total || (a.lowest === b.lowest ? 0 : a.lowest - b.lowest) || a.code.localeCompare(b.code));
+}
+
+function renderMatrixSummary(klass) {
+  const students = klass.students ?? [];
+  $("matrixStudentTotal").textContent = String(students.length);
+  $("matrixMasteredTotal").textContent = String(students.filter(studentMasteryConfirmed).length);
+  $("matrixNeedsSupportTotal").textContent = String(students.filter(studentHasNeedsSupport).length);
+  $("matrixRequiredReviewTotal").textContent = String(students.filter(studentHasRequiredReview).length);
+  $("matrixNoActivityTotal").textContent = String(students.filter((student) => !student.latestActivityAt).length);
+
+  const attention = weakClassSkills(klass).slice(0, SHOWN_WEAK_SKILLS);
 
   // Practice is sent from a school class that still teaches; an archived class only shows what was sent.
   const canSend = Boolean(dashboard?.institutionalTeacher && klass.isActive && klass.assignmentId && klass.selectedUnit);
