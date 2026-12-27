@@ -16,7 +16,7 @@ export function matchesClassRosterFilter(student, filter, isSupport, now = Date.
 // Existing school readers and action handlers remain authoritative. Reversible
 // moves preserve their IDs/listeners and leave the personal-account DOM intact.
 export function mountTeacherClassWorkspace({ document: doc, klass, client, actorId,
-  isCurrent, isSupport, weakSkills = [], shownWeakSkills = 3, canLeave = () => true, onFilterChange = () => {},
+  isCurrent, isSupport, weakSkills = [], shownWeakSkills = 3, canLeave = () => true, onFilterChange = () => {}, onPracticeSkills = () => {},
   onRoute = () => {}, libraryHref = null, onBeforeTab = () => {}, onInvites = () => {} }) {
   const byId = id => doc.getElementById(id);
   const host = byId('teacherClassDetailView');
@@ -147,7 +147,7 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
       try {
         const {mountTeacherSentPractice} = await import('./teacher-sent-practice.mjs');
         if (!current() || active !== 'skills' || version !== practiceEpoch) return;
-        practice ??= mountTeacherSentPractice({root: practiceRoot, listRoot: practiceList, content: byId('matrixAnalyticsCard'), client, actorId, klass, isCurrent: current});
+        practice ??= mountTeacherSentPractice({root: practiceRoot, listRoot: practiceList, content: byId('matrixAnalyticsCard'), client, actorId, klass, isCurrent: current, onSkills: onPracticeSkills});
       } catch { if (current() && version === practiceEpoch) practiceList.innerHTML = '<p role="status">Վարժանքի բաժինը չբացվեց։ Թարմացրեք էջը։</p>'; return; }
     }
     if (button) void practice.compose(button.dataset.sendPractice, button.dataset.sendPracticeName);

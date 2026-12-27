@@ -46,6 +46,7 @@ RESULTS = 'supabase/releases/pupil-results-1/forward.sql'
 # has in the expected version: the Home count and account deletion. No journey here sends practice.
 PRACTICE = 'supabase/releases/sent-practice-1/forward.sql'
 PRACTICE_EDITED = 'supabase/releases/sent-practice-2/forward.sql'
+PRACTICE_SKILLS = 'supabase/releases/sent-practice-3/forward.sql'
 
 
 def without_hosted_edits(sql):
@@ -96,7 +97,7 @@ def main():
     runner_files += ['scripts/local-staging-class-entry.mjs', 'scripts/class-entry-layout.mjs', 'tests/fixtures/staging_class_entry.py']
     runner_files += ['scripts/local-staging-class-learning.mjs', 'tests/fixtures/staging_class_learning.py']
     runner_files += ['scripts/local-staging-class-mastery.mjs', 'tests/fixtures/staging_class_mastery.py']
-    runner_files += (*RELEASES, RESULTS_BASE, RESULTS, PRACTICE, PRACTICE_EDITED)
+    runner_files += (*RELEASES, RESULTS_BASE, RESULTS, PRACTICE, PRACTICE_EDITED, PRACTICE_SKILLS)
     proof['runnerSources'] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in runner_files}
     # Generated identities, service keys and data exist only in private temporary
     # files/owned containers. Only the sanitized result survives cleanup.
@@ -120,7 +121,8 @@ def main():
                     connection.execute((ROOT / RESULTS).read_text())
                     connection.execute(without_hosted_edits((ROOT / PRACTICE).read_text()))
                     connection.execute((ROOT / PRACTICE_EDITED).read_text())
-                proof['laterReleases'] = {'packages': (*RELEASES, RESULTS, PRACTICE, PRACTICE_EDITED), 'curriculumLock': 'stand-in', 'currentStartViews': 'stand-in',
+                    connection.execute((ROOT / PRACTICE_SKILLS).read_text())
+                proof['laterReleases'] = {'packages': (*RELEASES, RESULTS, PRACTICE, PRACTICE_EDITED, PRACTICE_SKILLS), 'curriculumLock': 'stand-in', 'currentStartViews': 'stand-in',
                                           'guardedFunctionRecord': 'stand-in', 'practiceHostedEdits': 'not installed'}
                 fixture = seed_roles(database, assessment_files=assessment_files, mastery=mastery or class_learning or class_mastery, pilot=pilot)
                 if class_entry:

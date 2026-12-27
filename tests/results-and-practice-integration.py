@@ -14,7 +14,7 @@ repeat = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(repeat)
 years, names, handover, staff, work, locks = repeat.years, repeat.names, repeat.handover, repeat.staff, repeat.work, repeat.locks
 require, check, value, execute, p0001, Pupil = repeat.require, repeat.check, repeat.value, repeat.execute, repeat.p0001, repeat.Pupil
-RESULTS, PRACTICE, EDITED = (f'supabase/releases/{n}/' for n in ('pupil-results-1', 'sent-practice-1', 'sent-practice-2'))
+RESULTS, PRACTICE, EDITED, SKILLS = (f'supabase/releases/{n}/' for n in ('pupil-results-1', 'sent-practice-1', 'sent-practice-2', 'sent-practice-3'))
 HISTORY, TEACHER, STUDENT = 'service_student_history', 'service_sent_practice_teacher', 'service_sent_practice_student'
 BAD, STALE = p0001('assignment_request_invalid'), p0001('assignment_preview_stale')
 
@@ -146,6 +146,17 @@ def run(profile):
     require([ready[e] for e in enrolled] == [True] * 4 + [False], f'practice_ready:{ready}')
     teach('choices', {'skillId': str(uuid4())}, p0001('assignment_unavailable'))
     check('a teacher is offered only approved practice questions that no check uses, and sees who cannot start yet')
+
+    # The list names exactly the skills that have a question to send, and nothing else in it changes.
+    listed = teach('list')
+    require('skillIds' not in listed, 'practice_skills_too_early')
+    install(profile, SKILLS)
+    require(teach('list') == {**listed, 'skillIds': [skill]}, f'practice_skills:{teach("list")}')
+    execute(profile, 'UPDATE items SET retired_at=now() WHERE id=ANY(%s)', [sorted(allowed)])
+    require(teach('choices', {'skillId': skill})['questions'] == [] and teach('list')['skillIds'] == [], 'practice_skills_without_questions')
+    execute(profile, 'UPDATE items SET retired_at=NULL WHERE id=ANY(%s)', [sorted(allowed)])
+    require(teach('list')['skillIds'] == [skill], 'practice_skills_back')
+    check('the page is told which skills have a question to send')
 
     items = [made[n] for n in ('choice', 'number', 'thousands')]
     due = value(profile, "SELECT ((now() AT TIME ZONE 'Asia/Yerevan')::date+3)::text")

@@ -13,7 +13,7 @@ const refusals={assignment_preview_stale:'Հարցերի ցանկը փոխվել
 const states={not_started:'Դեռ չի սկսել',started:'Սկսել է',cancelled:'Չեղարկված է'};
 const line=(title,note,value,attribute='')=>`<li${attribute}><div><strong>${esc(title)}</strong>${note?`<p>${esc(note)}</p>`:''}</div>${value===null?'':`<b>${esc(value)}</b>`}</li>`;
 
-export function mountTeacherSentPractice({root,listRoot,content,client,actorId,klass,isCurrent=()=>true}){
+export function mountTeacherSentPractice({root,listRoot,content,client,actorId,klass,isCurrent=()=>true,onSkills=()=>{}}){
  const context={assignmentId:klass.assignmentId,curriculumReleaseId:klass.selectedUnit?.curriculumReleaseId,unitId:klass.selectedUnit?.unitId};
  let alive=true,ticket=0,busy=false,view=null,pending=null,opener=null;
  const current=n=>alive&&root.isConnected&&isCurrent()&&(n===undefined||n===ticket);
@@ -50,6 +50,7 @@ export function mountTeacherSentPractice({root,listRoot,content,client,actorId,k
   const n=ticket;
   try{
    const data=await call('list',{});if(!current(n)||!Array.isArray(data.sent))return;
+   if(Array.isArray(data.skillIds))onSkills(data.skillIds);
    listRoot.innerHTML=data.sent.length?`<h4>Ուղարկված վարժանքներ</h4><ul class="sent-practice-lines" data-testid="practice-sent-list">${data.sent.map(row=>`<li><div><strong>${esc(row.title)}</strong><p>${esc([teacherDate(row.sentAt),`${row.questionCount} հարց`,row.dueOn?`Մինչև ${day(row.dueOn)}`:'',row.pupilCount?`Կատարել է ${row.finishedCount} աշակերտ՝ ${row.pupilCount}-ից`:'Չեղարկված է'].filter(Boolean).join(' · '))}</p></div><button type="button" class="ghost" data-practice-open="${esc(row.id)}" aria-label="${esc(`Տեսնել պատասխանները՝ ${row.title}, ${teacherDate(row.sentAt)}`)}">Տեսնել պատասխանները</button></li>`).join('')}</ul>${data.hasMore?'<p class="subtle">Ցուցադրված է վերջին 50 վարժանքը։</p>':''}`:'';
   }catch(error){if(current(n)&&error.message!=='stale')listRoot.innerHTML=`<p class="subtle" role="status">${esc(reason(error,'Ուղարկված վարժանքների ցանկը չբեռնվեց։'))} <button type="button" class="ghost" data-practice-list>Կրկին փորձել</button></p>`;}
  }
