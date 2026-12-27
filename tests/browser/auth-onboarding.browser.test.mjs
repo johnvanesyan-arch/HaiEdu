@@ -1,6 +1,6 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, expect } from '@playwright/test';
@@ -12,7 +12,7 @@ before(async () => { browser = await chromium.launch({ headless: true }); });
 after(async () => { await browser?.close(); });
 
 async function fixture(t, { view = 'login', code = 'weak_password', thrown = false, held = false,
-  challenge = false, role = 'student', badConfig = false, providerLoad = 'ready', configMode = 'fixture', heldSession = false } = {}) {
+  challenge = false, role = 'student', badConfig = false, providerLoad = 'ready', configMode = 'fixture', heldSession = false, heldScript = false } = {}) {
   const context = await browser.newContext({ viewport: { width: 375, height: 900 }, reducedMotion: 'reduce' });
   t.after(() => context.close());
   const unexpected = [];
@@ -67,7 +67,9 @@ async function fixture(t, { view = 'login', code = 'weak_password', thrown = fal
     };
     if (challenge && providerLoad === 'ready') window.__installSyntheticChallenge();
   }, { view, code, thrown, held, challenge, role, providerLoad, heldSession });
-  let providerRequests = 0, releaseProvider;
+  let providerRequests = 0, releaseProvider, releaseScript;
+  const scriptReady = heldScript && new Promise(resolve => { releaseScript = resolve; });
+  t.after(() => releaseScript?.());
   const csp = JSON.parse(await readFile(new URL('../../vercel.json', import.meta.url))).headers
     .find(h => h.source === '/(.*)').headers.find(h => h.key === 'Content-Security-Policy').value;
   await context.route('**/*', async route => {
@@ -81,6 +83,7 @@ async function fixture(t, { view = 'login', code = 'weak_password', thrown = fal
     if (url.origin !== origin) { unexpected.push(url.hostname); return route.abort(); }
     let name = url.pathname.slice(1);
     if (name === 'account-access') name += '.html';
+    if (name === 'account-access.js' && heldScript) await scriptReady;
     if (name === 'config.js') return route.fulfill({ contentType: 'text/javascript', body: 'export const SUPABASE_URL="https://synthetic.invalid";export const SUPABASE_PUBLISHABLE_KEY="synthetic-key";' });
     if (name === 'auth-challenge-config.mjs' && configMode !== 'actual') return route.fulfill({ contentType: 'text/javascript', body: `export const AUTH_CHALLENGE={enabled:${challenge},provider:"turnstile",siteKey:${JSON.stringify(badConfig ? '' : 'synthetic-key')}};` });
     if (['index.html', 'teacher.html', 'school-admin', 'content.html', 'admin.html'].includes(name)) return route.fulfill({ contentType: 'text/html', body: '<p>Authorized destination</p>' });
@@ -96,10 +99,10 @@ async function fixture(t, { view = 'login', code = 'weak_password', thrown = fal
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   const query = ({ login: '', register: '?view=register', reset: '?view=reset', recovery: '?type=recovery', invitation: '?type=invite&student_invitation=synthetic-invitation', 'pending-invitation': '?student_invitation=synthetic-private-invitation&view=register', 'pending-auth': '?code=synthetic-auth-code&student_invitation=synthetic-private-invitation#access_token=synthetic-access&refresh_token=synthetic-refresh&type=recovery', 'join-login': '?next=join&code=%20abcd1234%20' })[view] || '';
-  await page.goto(origin + (view === 'privacy' ? '/privacy.html' : '/account-access') + query, { waitUntil: heldSession ? 'commit' : providerLoad === 'hold' ? 'domcontentloaded' : 'networkidle' });
+  await page.goto(origin + (view === 'privacy' ? '/privacy.html' : '/account-access') + query, { waitUntil: heldSession || heldScript ? 'commit' : providerLoad === 'hold' ? 'domcontentloaded' : 'networkidle' });
   // The password form is folded on the account page; these tests are about what happens inside it.
   if (view === 'privacy') await page.getByTestId('change-password').evaluate(e => { e.open = true; });
-  page.__providerFixture = { requests: () => providerRequests, release: () => releaseProvider?.() };
+  page.__providerFixture = { requests: () => providerRequests, release: () => releaseProvider?.(), releaseScript: () => releaseScript?.() };
   if (view === 'privacy') await expect(page.locator('#content')).toBeVisible();
   t.after(() => { assert.deepEqual(unexpected, [], 'all services are synthetic and requests stay intercepted'); assert.deepEqual(errors, []); });
   return page;
@@ -549,4 +552,48 @@ test('switching account views only carries the class-join destination, and staff
   await p.evaluate(() => { window.__authFixture.session = { user: { id: 'synthetic-staff' } }; });
   await p.locator('#loginForm button[type=submit]').click();
   await expect(p).toHaveURL(origin + '/teacher.html');
+});
+
+test('signing in before the page script has loaded keeps the typed details and the class code', async t => {
+  const p = await fixture(t, { view: 'join-login', code: null, heldScript: true });
+  const address = p.url(), submit = p.locator('#loginForm button[type=submit]');
+  await fill(p, 'login');
+  await submit.click({ force: true });
+  await p.locator('#loginPassword').press('Enter');
+  await p.locator('#showRegisterLink').click({ force: true });
+  await p.waitForTimeout(300);
+  assert.equal(p.url(), address);
+  await expect(p.locator('#loginEmail')).toHaveValue('synthetic@example.invalid');
+  await expect(p.locator('#loginPassword')).toHaveValue('abcdef');
+  await expect(submit).toBeDisabled();
+  const colour = () => submit.evaluate(e => getComputedStyle(e).backgroundColor);
+  const waiting = await colour();
+  p.__providerFixture.releaseScript();
+  await expect(submit).toBeEnabled();
+  assert.notEqual(waiting, await colour(), 'a button that cannot be pressed yet does not look ready');
+  await expect(p.locator('#showRegisterLink')).toHaveAttribute('href', /view=register.*code=ABCD1234/);
+  await p.evaluate(() => { window.__authFixture.session = { user: { id: '00000000-0000-4000-8000-000000000001' } }; });
+  await submit.click();
+  await p.waitForURL('**/join.html?code=ABCD1234');
+});
+
+test('no page offers a form that the browser would submit before its script has loaded', async t => {
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  await page.route('**/*', async route => {
+    const name = new URL(route.request().url()).pathname.slice(1);
+    const type = { '.html': 'text/html', '.css': 'text/css' }[extname(name)];
+    return type ? route.fulfill({ contentType: type, body: await readFile(resolve(root, name)).catch(() => '') }) : route.abort();
+  });
+  const pages = (await readdir(root)).filter(name => name.endsWith('.html'));
+  assert.ok(pages.length > 20);
+  let visible = 0;
+  for (const name of pages) {
+    await page.goto(origin + '/' + name, { waitUntil: 'load' });
+    const forms = await page.evaluate(() => [...document.forms].filter(f => f.method !== 'dialog' && f.checkVisibility())
+      .map(f => ({ id: f.id, ready: !f.querySelector('button:not([type=button]),input[type=submit]')?.disabled })));
+    visible += forms.length;
+    assert.deepEqual(forms.filter(f => f.ready), [], name);
+  }
+  assert.ok(visible > 0, 'the sign-in form is visible at once');
 });
