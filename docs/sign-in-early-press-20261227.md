@@ -25,7 +25,7 @@ Shared core: every role and subject signs in here. No database, Edge Function or
 
 ## Found, not in this change
 
-The shared pupil theme means to grey out buttons that cannot be pressed (`web/student-surfaces.css`), but a later rule in `web/student-forest.css` paints main buttons green again. This change corrects it on the sign-in page only. On the other pupil pages an unavailable main button can still look active; that needs its own look at every affected screen.
+The shared pupil theme means to grey out buttons that cannot be pressed (`web/student-surfaces.css`), but a later rule in `web/student-forest.css` paints main buttons green again. This change corrects it on the sign-in page only. On the other pupil pages an unavailable main button can still look active; that needs its own look at every affected screen. Prepared the same day: [pupil pages](pupil-inactive-buttons-20261227.md).
 
 ## Verification
 

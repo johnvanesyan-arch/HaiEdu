@@ -1,7 +1,7 @@
 import {keyboardSkipAcceptance} from '../fixtures/keyboard-acceptance.mjs';
 import test,{before,after} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile,readdir} from 'node:fs/promises';
 import {chromium} from '@playwright/test';
 let browser;before(async()=>{browser=await chromium.launch({headless:true});});after(async()=>browser?.close());
 async function fixture(t,{route='privacy.html',role='student',width=360,held=false,offline=false}={}){
@@ -85,5 +85,29 @@ for(const action of ['signout','switchAccount'])test(`delayed account response c
 test('shared account skip navigation remains readable for each resolved role',async t=>{
  for(const role of ['student','teacher','school_admin','admin','content_admin']){
   const {page,errors}=await fixture(t,{role,width:360});await keyboardSkipAcceptance(page);assert.deepEqual(errors,[]);await page.context().close();
+ }
+});
+
+// Every page with the pupil theme, with its own stylesheets in their own order and no scripts.
+test('a switched-off button looks switched off on every pupil page',async t=>{
+ const web=new URL('../../web/',import.meta.url),pages=[];
+ for(const name of (await readdir(web)).filter(n=>n.endsWith('.html')))if((await readFile(new URL(name,web),'utf8')).includes('./student-forest.css'))pages.push(name);
+ // Two staff pages borrow the theme's stylesheet; they are not pupil pages.
+ const pupil=pages.filter(name=>!['resource-library.html','teacher-workflows.html'].includes(name));assert.ok(pupil.length>=10,`Pupil pages found: ${pupil.join(', ')}`);
+ const context=await browser.newContext({viewport:{width:390,height:900},reducedMotion:'reduce'});t.after(()=>context.close());const page=await context.newPage();
+ await page.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin!=='https://utilities.test')return r.abort();
+  try{const body=await readFile(new URL('.'+u.pathname,web));
+   if(u.pathname.endsWith('.html'))return r.fulfill({contentType:'text/html',body:body.toString().replace(/<script\b[\s\S]*?<\/script>/g,'')});
+   return r.fulfill({body,contentType:u.pathname.endsWith('.css')?'text/css':u.pathname.endsWith('.svg')?'image/svg+xml':'application/octet-stream'});}catch{return r.fulfill({status:404,body:''});}});
+ for(const name of pupil){
+  await page.goto('https://utilities.test/'+name);
+  const looks=await page.evaluate(()=>{
+   document.body.setAttribute('data-haiedu-student','');document.body.removeAttribute('data-role-routing');
+   const holder=document.createElement('form');(document.querySelector('main')??document.body).append(holder);
+   for(const kind of ['','ghost','secondary','button-link','button-link ghost'])holder.insertAdjacentHTML('beforeend',`<button class="${kind}" type="submit">Փորձ</button>`);
+   const look=e=>{const s=getComputedStyle(e);return[s.backgroundColor,s.color,s.opacity,s.cursor].join(' ');};
+   return [...document.querySelectorAll('main button')].filter(e=>e.parentElement===holder||e.disabled).map(e=>{const made=e.parentElement===holder,on=made?look(e):null;e.disabled=true;return{button:made?e.className||'main':e.id||e.className||'main',on,off:look(e)};});});
+  assert.ok(looks.length>=5,name);
+  for(const {button,on,off} of looks){assert.equal(off,'rgb(238, 241, 235) rgb(88, 105, 95) 1 not-allowed',`${name} ${button}`);assert.notEqual(on,off,`${name} ${button}`);}
  }
 });
