@@ -97,10 +97,11 @@ test('sent work reloads the same real directory context and requests only its th
   const data={...(versions[fn]?{version:versions[fn]}:{}),[fn==='manage-teacher-task-review'?'entries':'assignments']:[],readOnly:false,hasMore:false,nextOffset:50};
   return route.fulfill({contentType:'application/json',body:JSON.stringify(data)});
  });
- await nav(page,'sent');await ready(page);assert.equal(reads.length,0);
- await page.locator('[data-review-class]').selectOption('0');
+ // The teacher's only class opens by itself; picking it here as well would load the lists twice.
+ await nav(page,'sent');await ready(page);
  for(const kind of ['course','custom','material'])await expect(page.getByTestId('sent-'+kind+'-loaded')).toHaveText('Բեռնված ուղարկումներ՝ 0');
  await expect(page.locator('[data-review-kind]')).toBeHidden();
+ await expect(page.locator('[data-review-class]')).toHaveValue('0');
  assert.equal(reads.length,3);const expected=reads[0].body.context;
  for(const read of reads){assert.deepEqual(read.body.context,expected);assert.equal(read.body.payload.offset,0);}
  const url=new URL(page.url());assert.equal(url.searchParams.get('view'),'assignments');assert.equal(url.searchParams.get('tab'),'sent');assert.equal(url.searchParams.get('unit'),expected.unitId);

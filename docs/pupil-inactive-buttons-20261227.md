@@ -35,4 +35,13 @@ On the staff question page, "save new version", "run QA" and "approve" can also 
 - **Affected production QA:** `chapter-iii-pilot-read-acceptance`, `chapter-iv-pilot-read-acceptance`, `chapter-v-pilot-read-acceptance`, `chapter-vi-pilot-read-acceptance`, `english-unit1-pilot-read-acceptance`, `english-unit2-pilot-read-acceptance`, `english-unit3-pilot-read-acceptance`, `mobile-browser-qa`, `resource-assignments-acceptance`, `sprint-14-actions-qa`, `sprint-14d-analytics-qa`, `teacher-feedback-acceptance`. No script change: none of them checks button colours. Production QA not run (paused by owner).
 - Not done: a check while signed in on production.
 
+## Two unreliable tests, corrected here
+
+The first check run on the pull request failed in two older tests that this change does not touch. Both depended on timing; the pages were right.
+
+- The activity counter's refresh test moved the clock forward before the previous read had finished, so no further refresh was planned. It now waits for each read to finish. Holding back one reply reproduces the exact failure.
+- The teacher's sent-work test chose a class that the page had already opened by itself, which loads the lists twice. A person cannot do that: choosing the option already selected does nothing. The test now expects the class to open by itself. Pausing before the choice reproduces the exact failure.
+
+With those delays both corrected tests pass; both also passed 12 repeated runs. Nothing they check was removed, except that the lists start empty before a class is chosen, which was never certain because the class opens by itself.
+
 Owner usability acceptance: not given.
