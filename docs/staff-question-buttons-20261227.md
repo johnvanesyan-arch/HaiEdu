@@ -1,6 +1,6 @@
 # Staff question page: switched-off steps now look switched off
 
-27 December 2026. Prepared, not released. John asked for it with "Fix the staff question page buttons too".
+27 December 2026. Live. John asked for it with "Fix the staff question page buttons too".
 
 ## Why
 
@@ -18,9 +18,18 @@ Other staff buttons seen in the browser tests already fade when off, so they are
 
 - New test in `tests/browser/content-list-navigation.browser.test.mjs`: with nothing to save, only "save" is grey; after an edit, "save" is active and the other two are grey. It fails on the previous source.
 - All 2,359 unit tests pass.
-- The 47 browser tests of the content pages pass. The other browser tests were not run again locally; CI runs them all.
+- The 47 browser tests of the content pages pass. The other browser tests were not run again locally; CI ran them all and passed.
 - The panel was looked at by eye before and after, with sample questions.
 - **Affected production QA:** none. No suite opens the question page. Five suites (`english-unit1`, `english-unit2` and `english-unit3-pilot-read-acceptance`, `mobile-browser-qa`, `resource-assignments-acceptance`) start on any change under `web/`, but do not use this page. Production QA not run (paused by owner).
 - Not done: a check while signed in on production.
+
+## Release
+
+- John approved the merge with "Watch and merge it".
+- [PR 634](https://github.com/johnvanesyan-arch/HaiEdu/pull/634) merged as `cd5ea3c1` at 21:10 UTC on 27 December 2026. All checks had passed on `e927c6eb`; the automatic review had no findings.
+- CI on the merged commit passed the first time. `haiedu.am` and `www.haiedu.am` both served it at 21:36 UTC.
+- Checked on production without signing in: the page's live styles, applied to test buttons added in our own browser, show both button kinds active when on and grey when off. The real panel, signed in, was not checked.
+- No database, Edge Function or settings change. No Supabase logs were read.
+- To undo: revert the merge. No record depends on it.
 
 Owner usability acceptance: not given.

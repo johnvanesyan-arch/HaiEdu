@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- staff-question-buttons-20261227 -->
+**27 December 2026 UTC — [Staff question page: switched-off steps now look switched off, is live](staff-question-buttons-20261227.md#release).** [PR 634](https://github.com/johnvanesyan-arch/HaiEdu/pull/634) merged as `cd5ea3c1`; both domains serve it. "Save new version", "run QA" and "approve" now turn grey when they are not available. No wording, behaviour, permission, database or Edge Function change. Not yet checked: signed in on production. Affected production QA: none. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- pupil-inactive-buttons-20261227 -->
 **27 December 2026 UTC — [Pupil pages: a switched-off button now looks switched off, is live](pupil-inactive-buttons-20261227.md#release).** [PR 632](https://github.com/johnvanesyan-arch/HaiEdu/pull/632) merged as `032d6069`; both domains serve it. On pupil pages, buttons that could not be pressed looked the same as working ones, for example "send answer" on a listening question before the recording has been played. They are now grey, from one shared rule. No wording, behaviour, database or Edge Function change. Two older browser tests that depended on timing were corrected in the same pull request. Found and not included: "save new version", "run QA" and "approve" on the staff question page have the same fault. Not yet checked: signed in on production. Affected production QA: 12 suites that open pupil pages, listed in the record; no script change. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
