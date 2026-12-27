@@ -1,6 +1,6 @@
 # Teacher class page: from the pupils tab to sending practice
 
-27 December 2026. Built, not released. John saw two mock-ups and approved the wording of the first ("The wordings are fine").
+27 December 2026. [Live since 27 December 2026](#release). John saw two mock-ups and approved the wording of the first ("The wordings are fine").
 
 ## Why
 
@@ -38,5 +38,19 @@ A weak skill still shows "send practice" when it has no question that can be sen
 - Built screens looked at by eye with made-up data.
 - **Affected production QA:** none. No suite matches the new line or its wording. Production QA not run (paused by owner).
 - Not done: a signed-in check on production.
+
+## Release
+
+- John approved the merge with "Confirm and merge PR 626 when checks pass".
+- [PR 626](https://github.com/johnvanesyan-arch/HaiEdu/pull/626) merged as `59476f4a` at 13:04 UTC on 27 December 2026. All checks had passed on `d3123ea3`, and the automatic review of that commit had no findings.
+- CI on the merged commit failed once and passed on its single re-run at 14:46 UTC. Until then both domains kept serving the previous version. `haiedu.am` and `www.haiedu.am` both served the new one when checked at 14:47 UTC.
+- No database, Edge Function or settings change. No Supabase logs were read.
+- To undo: revert the merge. No record depends on it.
+
+### The failed check
+
+The class-entry journey on the local database stack pressed "sign in" on the way back to a class link, and the page did not move on within 30 seconds. The merged files are identical to those that had passed on the pull request.
+
+Found while looking for the cause: if someone presses "sign in" before the page's script has loaded, the browser reloads the page, empties the form and drops the class code. This was reproduced by delaying the script. The email and password did not appear in the address. The fault is older than this release. It fits the log, but the log does not show the reload, so it is the probable cause and not a proven one. Not fixed here.
 
 Owner usability acceptance: not given.

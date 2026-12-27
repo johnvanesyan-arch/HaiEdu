@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- teacher-pupils-tab-link-20261227 -->
+**27 December 2026 UTC — [Teacher class page: from the pupils tab to sending practice, is live](teacher-pupils-tab-link-20261227.md#release).** [PR 626](https://github.com/johnvanesyan-arch/HaiEdu/pull/626) merged as `59476f4a`; both domains serve it. One line above the pupil list says how many skills need attention, names the lowest result when the skills tab lists it, and opens the skills tab, where practice is sent. School classes only. No database or Edge Function change. John approved the wording. CI on the merged commit failed once and passed on its re-run. The probable cause is an older fault, not fixed yet: pressing "sign in" before the page has loaded reloads it and drops the class code. Still open: a send button can lead to a skill without questions. Sent practice itself has now been used signed in on production. Not yet checked: the new line with a signed-in teacher. Affected production QA: none. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- teacher-class-page-20261226 -->
 **26 December 2026 UTC — [Teacher class page: weakest skills first, one row of filters, is live](teacher-class-page-20261226.md#release).** [PR 624](https://github.com/johnvanesyan-arch/HaiEdu/pull/624) merged as `127d754f`; both domains serve it. When equally many pupils are weak in several skills, the lowest result now decides which three are shown; before, the skill code did, and a pupil's weakest skill could be left out. The pupil filters appear once instead of twice. No database or Edge Function change. Found and not included: a send button can lead to a skill without questions, and the pupils tab does not lead to sending practice. Not yet checked: a signed-in teacher. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
