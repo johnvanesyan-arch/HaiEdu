@@ -64,6 +64,10 @@ body:is([data-haiedu-student],[data-forest-surface]) :is(button:not(.ghost,.seco
 body:is([data-haiedu-student],[data-forest-surface]) :is(button.ghost,button.secondary,.button-link.ghost,.button-link.secondary) {
   background: var(--student-surface); border: 1px solid var(--student-border-control); color: var(--student-accent);
 }
+/* Must stay after the two button colour rules above: they are equally specific, so the later rule wins. */
+body[data-haiedu-student] :is(button,.button-link):disabled {
+  opacity: 1; background: var(--student-quiet); color: var(--student-muted); border-color: var(--student-border-control); cursor: not-allowed;
+}
 body:is([data-haiedu-student],[data-forest-surface]) > main.shell {
   width: auto; max-width: 80rem; min-width: 0;
   margin: 0 auto 0 calc(var(--amp-nav-width) + max(0px, (100vw - var(--amp-nav-width) - 80rem) / 2));

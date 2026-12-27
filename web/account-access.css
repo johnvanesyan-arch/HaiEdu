@@ -94,5 +94,3 @@ body:has(.account-access) { background: #f7faff; }
   .account-access .access-brand { width: 142px; }
   .account-access #loginPanel { padding: 22px; }
 }
-/* An unavailable main button must look it: the shared pupil theme paints main buttons over its own inactive colours. */
-body[data-haiedu-student] .account-access button[type="submit"]:disabled { background: var(--student-quiet); color: var(--student-muted); }
