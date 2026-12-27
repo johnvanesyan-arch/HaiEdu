@@ -51,6 +51,6 @@ A weak skill still shows "send practice" when it has no question that can be sen
 
 The class-entry journey on the local database stack pressed "sign in" on the way back to a class link, and the page did not move on within 30 seconds. The merged files are identical to those that had passed on the pull request.
 
-Found while looking for the cause: if someone presses "sign in" before the page's script has loaded, the browser reloads the page, empties the form and drops the class code. This was reproduced by delaying the script. The email and password did not appear in the address. The fault is older than this release. It fits the log, but the log does not show the reload, so it is the probable cause and not a proven one. Not fixed here.
+Found while looking for the cause: if someone presses "sign in" before the page's script has loaded, the browser reloads the page, empties the form and drops the class code. This was reproduced by delaying the script. The email and password did not appear in the address. The fault is older than this release. It fits the log, but the log does not show the reload, so it is the probable cause and not a proven one. Not fixed here; [fixed the same day](sign-in-early-press-20261227.md#release).
 
 Owner usability acceptance: not given.
