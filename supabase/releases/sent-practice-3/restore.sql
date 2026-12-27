@@ -1,4 +1,4 @@
--- Undoes sent-practice-3 exactly. Changes no records, so it can run at any time.
+-- Undoes sent-practice-3 exactly. Changes no records, so it can run at any time; practice already sent still opens.
 -- The page then offers "send practice" on every weak skill again and says so when a skill has no question.
 BEGIN;
 SET LOCAL search_path = pg_catalog;
@@ -34,6 +34,21 @@ BEGIN
  IF length(source)-length(replace(source,old_text,''))<>length(old_text) THEN RAISE EXCEPTION 'sent_practice_place_changed'; END IF;
  EXECUTE replace(source,old_text,new_text);
  IF (SELECT encode(sha256(convert_to(prosrc,'UTF8')),'hex') FROM pg_proc WHERE oid=target) IS DISTINCT FROM '6ddff55f899b29f2501c02efb0b5c4c54bbbad945c81671fcf89fd8aba564755'
+ THEN RAISE EXCEPTION 'sent_practice_result_changed'; END IF;
+END;
+$edit$;
+
+DO $edit$
+DECLARE target constant regprocedure:='private.sent_practice_options(jsonb)'; source text;
+ old_text constant text:=$t$COLLATE "C" ~ '^[A-Za-z]$' AND$t$;
+ new_text constant text:=$t$COLLATE "C" ~ '^[A-Z]$' AND$t$;
+BEGIN
+ IF (SELECT encode(sha256(convert_to(prosrc,'UTF8')),'hex') FROM pg_proc WHERE oid=target) IS DISTINCT FROM 'b2f826a8f0b30e4802806a3ea3c4801c211310f73a5a7e7c918e0a6387756859'
+ THEN RAISE EXCEPTION 'sent_practice_source_drift'; END IF;
+ source:=pg_get_functiondef(target);
+ IF length(source)-length(replace(source,old_text,''))<>length(old_text) THEN RAISE EXCEPTION 'sent_practice_place_changed'; END IF;
+ EXECUTE replace(source,old_text,new_text);
+ IF (SELECT encode(sha256(convert_to(prosrc,'UTF8')),'hex') FROM pg_proc WHERE oid=target) IS DISTINCT FROM '923465adf00837894ee26ca5fa5f1f03ba7ca2d8f2313b173e7b91e7993ab85d'
  THEN RAISE EXCEPTION 'sent_practice_result_changed'; END IF;
 END;
 $edit$;

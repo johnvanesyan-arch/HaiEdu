@@ -1,6 +1,6 @@
 # Teacher class page: no "send practice" where there is nothing to send
 
-27 December 2026. Prepared, not installed or released. John asked for it with "Prepare practice fix".
+27 December 2026. Prepared, not installed or released. John asked for it with "Prepare practice fix", and for the English 7 part with "Add English fix first".
 
 ## Why
 
@@ -11,10 +11,11 @@ Read-only count on production, 27 December 2026: 59 of the 215 skills with cours
 ## What changes
 
 - **Page:** such a skill shows «Ուղարկելու հարց դեռ չկա» in place of the button. Other skills keep the button.
-- **Database:** package `supabase/releases/sent-practice-3`. The list of sent practice, which the page already reads when the skills tab opens, also names the skills that have a question (`skillIds`). One function changes, no records. It uses the same rule as the send form, so the two cannot disagree.
+- **Database:** package `supabase/releases/sent-practice-3`. The list of sent practice, which the page already reads when the skills tab opens, also names the skills that have a question (`skillIds`). No records change. It uses the same rule as the send form, so the two cannot disagree.
+- **Questions with small-letter options** (same package): the rule accepted only options labelled A, B, C. English 7 Units 1 to 3 use a, b, c, so 54 approved practice questions in 17 skills were left out. They can now be sent. Skills without a question fall from 59 to 42.
 - **Edge Functions:** no change. `manage-teacher-task-delivery` passes the database's answer on as it is.
 
-Until the list has arrived, or if it fails, or if the package is not installed, the button stays and the form explains, as today. So the package and the page can go live in either order. Which questions may be sent does not change.
+Until the list has arrived, or if it fails, or if the package is not installed, the button stays and the form explains, as today. So the package and the page can go live in either order. Apart from the 54 questions above, which questions may be sent does not change.
 
 Shared core: nothing in it depends on a subject or grade. School classes only; an archived class still shows no button and no note.
 
@@ -24,16 +25,16 @@ The button on the pupils tab still says "view and send practice", also when none
 
 ## Found, not in this change
 
-Why those 59 skills have nothing to send:
+Why the other 42 skills have nothing to send:
 
 - The question has a text, picture or shared task with it, or is a type that sending does not support (typed answers, matching, ordering, true/false, exact number). These limits were chosen when sending was built.
 - Some questions are also used in a check, and are kept out on purpose.
-- **A fault:** the rule accepts only options labelled with capital letters. English 7 Units 1 to 3 use small letters, so 54 otherwise suitable questions in 17 skills are left out.
 
 ## Verification
 
-- `tests/results-and-practice-integration.py` on a local database: the list names exactly the skills with a question, drops a skill when its questions are withdrawn, and is otherwise unchanged. Install, failed install, undo and reinstall are exact. All its earlier checks pass with the package installed.
-- The package expects the exact function text that is on production now (compared read-only).
+- `tests/results-and-practice-integration.py` on a local database: the list names exactly the skills with a question, drops a skill when its questions are withdrawn, and is otherwise unchanged. A question with options a, b, c is offered, opened, chosen by place and marked right and wrong correctly, also after the package was undone. Install, failed install, undo and reinstall are exact. All its earlier checks pass with the package installed.
+- The package expects the exact text of both functions that is on production now (compared read-only).
+- The 54 questions were read on production (for some, only the first 170 characters of the question): each makes sense without other material, and none is used in a check. Their content and approvals do not change.
 - `tests/browser/sent-practice.browser.test.mjs`: the note at 1280 and 390 pixels, at 100% and 200% text, after filtering, with no sendable skill and in an archived class. It fails on the released page.
 - All 2,359 unit tests and the 1,321 tests of every browser file that involves teachers pass. The remaining browser tests were not run locally; CI runs them all.
 - Reading the skills took about 84 ms on production for Physics 7 Unit 1, measured once.

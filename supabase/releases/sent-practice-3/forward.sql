@@ -1,5 +1,6 @@
 -- Apply once, after sent-practice-1, separately and with John's approval. No function deploy with it.
--- The list of sent practice also names the skills that have a question to send. Changes one function and no records.
+-- The list of sent practice also names the skills that have a question to send, and questions
+-- whose options are labelled a, b, c can be sent like those labelled A, B, C. Changes two functions and no records.
 -- The page released before it ignores the addition, and the page released after it works without it.
 BEGIN;
 SET LOCAL search_path = pg_catalog;
@@ -35,6 +36,22 @@ BEGIN
  IF length(source)-length(replace(source,old_text,''))<>length(old_text) THEN RAISE EXCEPTION 'sent_practice_place_changed'; END IF;
  EXECUTE replace(source,old_text,new_text);
  IF (SELECT encode(sha256(convert_to(prosrc,'UTF8')),'hex') FROM pg_proc WHERE oid=target) IS DISTINCT FROM '4cb1f99b7240c50b7c0a07acbda0f2df5d26c10e802a1263d5df4b4491613ad7'
+ THEN RAISE EXCEPTION 'sent_practice_result_changed'; END IF;
+END;
+$edit$;
+
+-- The label only names the option. Pupils choose by place in their own order, and marking compares the label as saved.
+DO $edit$
+DECLARE target constant regprocedure:='private.sent_practice_options(jsonb)'; source text;
+ old_text constant text:=$t$COLLATE "C" ~ '^[A-Z]$' AND$t$;
+ new_text constant text:=$t$COLLATE "C" ~ '^[A-Za-z]$' AND$t$;
+BEGIN
+ IF (SELECT encode(sha256(convert_to(prosrc,'UTF8')),'hex') FROM pg_proc WHERE oid=target) IS DISTINCT FROM '923465adf00837894ee26ca5fa5f1f03ba7ca2d8f2313b173e7b91e7993ab85d'
+ THEN RAISE EXCEPTION 'sent_practice_source_drift'; END IF;
+ source:=pg_get_functiondef(target);
+ IF length(source)-length(replace(source,old_text,''))<>length(old_text) THEN RAISE EXCEPTION 'sent_practice_place_changed'; END IF;
+ EXECUTE replace(source,old_text,new_text);
+ IF (SELECT encode(sha256(convert_to(prosrc,'UTF8')),'hex') FROM pg_proc WHERE oid=target) IS DISTINCT FROM 'b2f826a8f0b30e4802806a3ea3c4801c211310f73a5a7e7c918e0a6387756859'
  THEN RAISE EXCEPTION 'sent_practice_result_changed'; END IF;
 END;
 $edit$;
