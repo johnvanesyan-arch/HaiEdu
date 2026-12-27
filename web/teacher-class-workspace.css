@@ -14,6 +14,9 @@
 .teacher-class-roster-filters button { white-space: normal; }
 .teacher-class-roster-filters button[aria-pressed="true"] { background: #e5f0e7; border-color: #356246; color: #234e3e; }
 .teacher-class-roster-filters { margin-block: 1rem .5rem; }
+.teacher-class-weak-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; margin-top: 1rem; padding: .9rem 1.1rem; background: var(--forest-selected, #e5f0e7); border: 1px solid var(--forest-divider, #d5e1d8); border-radius: .75rem; }
+.teacher-class-weak-line p { flex: 1 1 16rem; min-width: 0; margin: 0; overflow-wrap: break-word; }
+.teacher-class-weak-line button { max-width: 100%; min-height: 44px; margin: 0; white-space: normal; }
 .teacher-class-tabs { display: flex; flex-wrap: wrap; gap: .35rem; border-bottom: 1px solid var(--line, #d5e1d8); padding-bottom: .5rem; margin-bottom: 1rem; }
 .teacher-class-tabs [role="tab"] { background: transparent; border: 1px solid transparent; color: var(--ink, #233c31); flex: 1 1 auto; min-height: 44px; min-width: 0; white-space: normal; overflow-wrap: anywhere; padding: .65rem .9rem; }
 .teacher-class-tabs [aria-selected="true"] { background: #e5f0e7; border-color: #356246; font-weight: 700; }

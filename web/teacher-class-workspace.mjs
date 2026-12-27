@@ -16,7 +16,7 @@ export function matchesClassRosterFilter(student, filter, isSupport, now = Date.
 // Existing school readers and action handlers remain authoritative. Reversible
 // moves preserve their IDs/listeners and leave the personal-account DOM intact.
 export function mountTeacherClassWorkspace({ document: doc, klass, client, actorId,
-  isCurrent, isSupport, canLeave = () => true, onFilterChange = () => {},
+  isCurrent, isSupport, weakSkills = [], shownWeakSkills = 3, canLeave = () => true, onFilterChange = () => {},
   onRoute = () => {}, libraryHref = null, onBeforeTab = () => {}, onInvites = () => {} }) {
   const byId = id => doc.getElementById(id);
   const host = byId('teacherClassDetailView');
@@ -72,6 +72,19 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
     const note = doc.createElement('p'); note.className = 'subtle small';
     note.textContent = 'Ոչ ակտիվ 7+ օր՝ ըստ այս դասարանի ընտրված բաժնի վերջին ակտիվության։ Գործունեություն չունեցող աշակերտները այս խմբում չեն հաշվվում։';
     chips.after(note); cleanups.push(() => note.remove());
+    // The pupil list alone does not say what to do next. Only a class that still teaches can send practice.
+    if (weakSkills.length && klass.isActive && klass.assignmentId && klass.selectedUnit) {
+      const lowest = weakSkills.reduce((a, b) => b.lowest < a.lowest ? b : a);
+      // Name a skill only when the next tab also lists it.
+      const named = weakSkills.indexOf(lowest) < shownWeakSkills ? lowest.nameHy : '';
+      const line = doc.createElement('div'); line.className = 'teacher-class-weak-line'; line.dataset.testid = 'class-weak-line';
+      line.innerHTML = `<p><strong>${weakSkills.length} հմտություն դեռ ուշադրության կարիք ունի։</strong>${named ? `<br>Ամենացածր արդյունքը՝ «${esc(named)}»։` : ''}</p><button type="button" data-testid="class-weak-open">Դիտել և ուղարկել վարժանք</button>`;
+      chips.before(line); cleanups.push(() => line.remove());
+      listen(line.querySelector('button'), 'click', () => {
+        if (!activate('skills')) return;
+        const list = byId('matrixAttentionSummary'); list.tabIndex = -1; list.focus();
+      });
+    }
   }
   const sentRoot = doc.createElement('div'); sentRoot.dataset.testid = 'teacher-class-sent'; panel('assignments').append(sentRoot);
   const legacy = doc.createElement('details'); legacy.dataset.testid = 'teacher-class-legacy-workflows';

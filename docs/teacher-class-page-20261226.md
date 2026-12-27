@@ -22,7 +22,7 @@ Shared core: the order uses the recorded results of any subject; no subject, gra
 ## Found, not in this change
 
 1. **A send button can lead to an empty list.** A weak skill shows "send practice" even when it has no question that can be sent. In the test class this is true of one of the four weak skills.
-2. **Nothing on the pupils tab leads to sending practice.** It needs a mock-up for John.
+2. **Nothing on the pupils tab leads to sending practice.** Built on 27 December: [the record](teacher-pupils-tab-link-20261227.md).
 
 ## Verification
 
@@ -30,7 +30,7 @@ Shared core: the order uses the recorded results of any subject; no subject, gra
 - `tests/teacher-skill-evidence.test.mjs`: secure, thin and unavailable results never decide the order.
 - Screens viewed with made-up data at 1280 and 390 pixels. The existing tests cover 200% text.
 - **Affected production QA:** none relies on the removed row or on the order of weak skills. Production QA not run (paused by owner).
-- Not done: a signed-in check on production.
+- Signed-in use on production, added 27 December: three practices were sent to a test pupil and finished on 26 and 27 December 2026 (UTC). A read-only check found all 15 answers saved and marked according to the answer keys. It did not show what the teacher saw afterwards.
 
 ## Release
 
