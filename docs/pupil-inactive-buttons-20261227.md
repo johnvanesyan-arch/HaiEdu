@@ -1,6 +1,6 @@
 # Pupil pages: a switched-off button now looks switched off
 
-27 December 2026. Prepared, not released. John approved it as drawn with "Build button fix".
+27 December 2026. John approved it as drawn with "Build button fix". [Live since 27 December 2026](#release).
 
 ## Why
 
@@ -33,6 +33,7 @@ On the staff question page, "save new version", "run QA" and "approve" can also 
 - Before the page's stylesheets have loaded, the sign-in button briefly shows the browser's own disabled look, as it did before.
 - The practice and listening questions were looked at by eye at 390 pixels, before and after, with sample questions.
 - **Affected production QA:** `chapter-iii-pilot-read-acceptance`, `chapter-iv-pilot-read-acceptance`, `chapter-v-pilot-read-acceptance`, `chapter-vi-pilot-read-acceptance`, `english-unit1-pilot-read-acceptance`, `english-unit2-pilot-read-acceptance`, `english-unit3-pilot-read-acceptance`, `mobile-browser-qa`, `resource-assignments-acceptance`, `sprint-14-actions-qa`, `sprint-14d-analytics-qa`, `teacher-feedback-acceptance`. No script change: none of them checks button colours. Production QA not run (paused by owner).
+- On production, after the release and without signing in: test buttons added to the live practice and course pages turn grey when switched off.
 - Not done: a check while signed in on production.
 
 ## Two unreliable tests, corrected here
@@ -43,5 +44,13 @@ The first check run on the pull request failed in two older tests that this chan
 - The teacher's sent-work test chose a class that the page had already opened by itself, which loads the lists twice. A person cannot do that: choosing the option already selected does nothing. The test now expects the class to open by itself. Pausing before the choice reproduces the exact failure.
 
 With those delays both corrected tests pass; both also passed 12 repeated runs. Nothing they check was removed, except that the lists start empty before a class is chosen, which was never certain because the class opens by itself.
+
+## Release
+
+- John approved the merge with "Confirm and merge".
+- [PR 632](https://github.com/johnvanesyan-arch/HaiEdu/pull/632) merged as `032d6069` at 19:44 UTC on 27 December 2026. All checks had passed on `76ca5d84`. The automatic review had no findings on the button change (`7e402010`); it did not review the later test corrections.
+- CI on the merged commit passed the first time. `haiedu.am` and `www.haiedu.am` both served it at 20:10 UTC.
+- No database, Edge Function or settings change. No Supabase logs were read.
+- To undo: revert the merge. No record depends on it.
 
 Owner usability acceptance: not given.
