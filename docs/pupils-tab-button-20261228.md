@@ -1,6 +1,6 @@
 # Teacher class page: the pupils tab promises sending only when there is something to send
 
-28 December 2026. Prepared, not released. John approved the wording: "yes, build the pupils tab button fix with the wording «Դիտել հմտությունները»".
+28 December 2026. [Live since 28 December 2026](#release). John approved the wording: "yes, build the pupils tab button fix with the wording «Դիտել հմտությունները»".
 
 ## Why
 
@@ -32,9 +32,18 @@ The class page now makes this read as soon as it opens. Suites that block unknow
 
 - `tests/browser/sent-practice.browser.test.mjs`: both wordings, at 1280 and 390 pixels and 100% and 200% text; one read for the open unit; an unknown and a failed answer; a sendable skill that the skills tab does not list; no read without weak skills or in an archived class. The new test fails on the released page.
 - `tests/teacher-sent-qa-read.test.mjs`: the scripts allow this read and nothing else of that service.
-- All 2,360 unit tests and all 1,037 tests of the 62 browser files that mention teachers pass. The remaining browser tests were not run as a check here; CI runs them all.
+- All 2,360 unit tests and all 1,037 tests of the 62 browser files that mention teachers pass. The remaining browser tests were not run as a check here; CI ran them all and passed.
 - The teacher bundle, web assets and production QA trigger checks pass.
 - Built screens looked at by eye with made-up data.
 - Not done: a signed-in check on production.
+
+## Release
+
+- John approved the merge with "Watch and merge it".
+- [PR 638](https://github.com/johnvanesyan-arch/HaiEdu/pull/638) merged as `306e0f19` at 08:25 UTC on 28 December 2026. All checks had passed on `668e4b95`, and the automatic review of that commit had no findings.
+- CI on the merged commit passed the first time. `haiedu.am` and `www.haiedu.am` both served it at 08:49 UTC, and the teacher page's live script contains the new wording.
+- No database, Edge Function or settings change. No Supabase logs were read.
+- The four updated production QA scripts have not been run.
+- To undo: revert the merge. No record depends on it.
 
 Owner usability acceptance: not given.
