@@ -108,7 +108,7 @@ export const adminTextHy=Object.freeze({
   "admin.regions.publish": "Պատրաստել {year} թ. հաշվետվությունը",
   "admin.regions.publishTitle": "{year} ուսումնական տարվա հաշվետվություն",
   "admin.regions.publishSubmit": "Հրապարակել",
-  "admin.regions.publishNote": "Հաշվետվությունը հրապարակվում է տարին մեկ անգամ։ Հրապարակելուց հետո այն փոխել կամ ջնջել հնարավոր չէ։",
+  "admin.regions.publishNote": "Հաշվվում են այն դպրոցները, որոնց այս ուսումնական տարին ընթացքի մեջ է։ Հաշվետվությունը հրապարակվում է տարին մեկ անգամ։ Հրապարակելուց հետո այն փոխել կամ ջնջել հնարավոր չէ։",
   "admin.regions.publishTooSmall": "Դեռ հնարավոր չէ հրապարակել։ Պետք է գոնե մեկ մարզ, որտեղ կա առնվազն 3 դպրոց և 20 աշակերտ, և որտեղ թվերից հնարավոր չէ ճանաչել առանձին դպրոց կամ աշակերտ։",
   "admin.regions.previewNumbers": "{schools} դպրոց · {pupils} աշակերտ",
   "admin.regions.previewShown": "Թվերը կցուցադրվեն",

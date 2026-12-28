@@ -17,7 +17,8 @@ A region only groups schools. It gives nobody access to a school, a class or a p
 ## The yearly report
 
 - It shows schools, pupils and participation for each region and for the whole country. Participation has the same meaning as on the school's Results page: the pupil started at least one piece of work.
-- It covers schools whose school year is running, and is published once for each school year. It cannot be changed afterwards.
+- It covers schools whose school year is running, and is published once for each school year. It cannot be changed afterwards. The report is named after the schools' own dates, so the same school year cannot be published under two names.
+- The whole country includes schools that have no region. If that would reveal such a school, the country total is hidden.
 - A group is shown only with at least 3 schools and 20 pupils, and only if the figures would not reveal the largest school. Pupils and percentages are rounded to 5. If the country total would reveal a hidden region, it is hidden too.
 - **With today's 2 schools and 3 active pupils nothing can be published yet.** The page says so and explains what is needed. The year is not used up.
 
@@ -51,9 +52,10 @@ One database package, `supabase/releases/regions-1/` (tables and functions only;
 ## Verification
 
 - Real Postgres 17 with the whole live schema: a failed install leaves nothing, undo and reinstall are exact, no released object changes, a browser has no access, and two changes sent together leave one result.
-- Isolated database: 5 tests on permissions, history, hidden groups, rounding and publishing once. Handler: 3 tests.
+- Isolated database: 7 tests on permissions, history, hidden groups, rounding and publishing once. Handler: 3 tests.
 - Full unit suite: 2,372 tests, 15 failed. All 15 were in two harnesses that did not know the new module. One also led to a real correction: an unexpected error name such as `constructor` could have reached the page. After the fix, the 97 test files that read the changed pages, wording or documents passed; the rest of the suite was not repeated.
 - Full browser suite: 1,433 tests, 2 failed, both from the tests themselves (a harness without the new module, and a locator that matched any back link). Both files then passed in full.
+- The automatic review of the pull request found two faults in the report before anything was installed: schools without a region were missing from the country total, and near the end of a school year the same pupils could be published again under the next year. Both are fixed. The two new tests fail on the earlier version; the 7 isolated database tests and the real Postgres 17 run pass on the new one.
 - Screens checked at 320, 390 and 1280 pixels and with 200% text. All schools and people in them are made up.
 
 Affected production QA: Sprint 14 actions and Sprint 14D analytics. Their scripts use nothing that changed; only their file lists were updated. Production QA not run (paused by owner).

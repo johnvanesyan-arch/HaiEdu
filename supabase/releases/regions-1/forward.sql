@@ -109,10 +109,19 @@ CREATE TRIGGER keep_region_report BEFORE UPDATE OR DELETE ON private.region_repo
 CREATE TRIGGER keep_region_report_totals BEFORE UPDATE OR DELETE ON private.region_report_totals
   FOR EACH ROW EXECUTE FUNCTION private.keep_region_report();
 
--- The school year that today belongs to, named by the year it starts in.
+-- A school year is named by the autumn it belongs to. One that starts between January and June began late.
+CREATE FUNCTION private.region_school_year(p_start date)
+RETURNS integer LANGUAGE sql IMMUTABLE SET search_path = '' AS $function$
+ select extract(year from p_start)::integer-case when extract(month from p_start)<7 then 1 else 0 end;
+$function$;
+
+-- The year most schools are in today, by their own dates; the earlier one when equal. The calendar alone would let
+-- the same school year be published twice, under two names.
 CREATE FUNCTION private.region_report_year()
-RETURNS integer LANGUAGE sql STABLE SET search_path = '' AS $function$
- select extract(year from current_date)::integer-case when extract(month from current_date)<8 then 1 else 0 end;
+RETURNS integer LANGUAGE sql STABLE SET search_path = '' SET timezone = 'UTC' AS $function$
+ select coalesce((select private.region_school_year(starts_on) from public.academic_years
+   where status='active' and current_date between starts_on and ends_on group by 1 order by count(*) desc,1 limit 1),
+  private.region_school_year(current_date));
 $function$;
 
 -- Someone who knows every number of one school must still learn nothing about a few pupils of the others.
@@ -121,7 +130,7 @@ RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path = '' AS $function$
  select coalesce(p_schools>=3 and p_pupils>=20 and p_active-p_top_active>=5 and p_pupils-p_active-p_top_inactive>=5,false);
 $function$;
 
--- Pupils in a class of the year that is running today, and how many of them started at least one piece of work.
+-- Pupils in a class of the reported year, while it is running, and how many of them started at least one piece of work.
 -- The same two numbers as on the school's own Results page. A pupil who changed school counts once, in the latest school.
 CREATE FUNCTION private.measure_regions()
 RETURNS TABLE(region_id uuid, region_name text, schools bigint, pupils bigint, active bigint, safe boolean)
@@ -129,6 +138,7 @@ LANGUAGE sql STABLE SET search_path = '' SET timezone = 'UTC' AS $function$
  with years as (
   select id,school_id,starts_on,ends_on from public.academic_years
   where status='active' and current_date between starts_on and ends_on
+   and private.region_school_year(starts_on)=(select private.region_report_year())
  ), places as (
   select e.id,e.student_id,e.school_id,e.academic_year_id,e.status,e.valid_from from public.institutional_class_enrollments e
   join years y on y.id=e.academic_year_id and y.school_id=e.school_id
@@ -142,11 +152,12 @@ LANGUAGE sql STABLE SET search_path = '' SET timezone = 'UTC' AS $function$
    and l.school_id=p.school_id and l.academic_year_id=p.academic_year_id and l.academic_context_status='exact'
  ), by_school as (
   select r.region_id,p.school_id,count(*) n,count(w.student_id) active from pupils p
-  join private.region_schools r on r.school_id=p.school_id left join workers w on w.student_id=p.student_id
+  left join private.region_schools r on r.school_id=p.school_id left join workers w on w.student_id=p.student_id
   group by r.region_id,p.school_id
  ), by_region as (
   select b.region_id,count(*) schools,sum(b.n)::bigint n,sum(b.active)::bigint active,max(b.active) top_active,max(b.n-b.active) top_inactive,
-   private.region_total_is_safe(count(*),sum(b.n)::bigint,sum(b.active)::bigint,max(b.active),max(b.n-b.active)) safe
+   -- Schools without a region count for the country only, as one more group that is not shown.
+   b.region_id is not null and private.region_total_is_safe(count(*),sum(b.n)::bigint,sum(b.active)::bigint,max(b.active),max(b.n-b.active)) safe
   from by_school b group by b.region_id
  )
  select g.id,g.name,coalesce(b.schools,0),coalesce(b.n,0),coalesce(b.active,0),coalesce(b.safe,false)
@@ -323,7 +334,7 @@ DO $rights$
 DECLARE fn regprocedure;
 BEGIN
  FOR fn IN SELECT p.oid::regprocedure FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
-  WHERE (n.nspname='private' AND p.proname IN ('keep_region_report','region_report_year','region_total_is_safe','measure_regions','region_report_rows'))
+  WHERE (n.nspname='private' AND p.proname IN ('keep_region_report','region_school_year','region_report_year','region_total_is_safe','measure_regions','region_report_rows'))
    OR (n.nspname='public' AND p.proname IN ('service_regions_v1','service_region_report_v1'))
  LOOP
   EXECUTE format('ALTER FUNCTION %s OWNER TO postgres',fn);

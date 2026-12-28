@@ -26,6 +26,7 @@ DROP FUNCTION private.region_report_rows(integer,uuid,boolean);
 DROP FUNCTION private.measure_regions();
 DROP FUNCTION private.region_total_is_safe(bigint,bigint,bigint,bigint,bigint);
 DROP FUNCTION private.region_report_year();
+DROP FUNCTION private.region_school_year(date);
 DROP TABLE private.region_report_totals,private.region_reports,private.region_report_viewers,private.region_schools,private.regions;
 DROP FUNCTION private.keep_region_report();
 COMMIT;

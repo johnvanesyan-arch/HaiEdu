@@ -67,7 +67,7 @@ test('install and undo are exact, and nothing but the two service functions can 
   await db.exec(forward);
   const rights = (await db.query(`select p.proname,has_function_privilege('anon',p.oid,'EXECUTE') or has_function_privilege('authenticated',p.oid,'EXECUTE') browser,has_function_privilege('service_role',p.oid,'EXECUTE') service
     from pg_proc p where p.proname ~ 'region'`)).rows;
-  assert.equal(rights.length, 7);
+  assert.equal(rights.length, 8);
   assert.ok(rights.every(r => !r.browser && r.service === r.proname.startsWith('service_')));
   const tables = (await db.query(`select relname,relrowsecurity,has_table_privilege('service_role',oid,'SELECT') r from pg_class where relkind='r' and relname like 'region%'`)).rows;
   assert.equal(tables.length, 5); assert.ok(tables.every(r => r.relrowsecurity && !r.r));
@@ -143,8 +143,10 @@ test('the report shows rounded totals, hides small groups, and is published once
   const db = await database(); t.after(() => db.close()); await db.exec(forward);
   // North is large enough; South has three schools but one of them did nearly all the work.
   const schools = {1: [12, 6], 2: [11, 5], 3: [10, 4], 4: [20, 15], 5: [8, 1], 6: [8, 1], 7: [12, 6], 8: [11, 5], 9: [10, 4]};
-  for (const [n, [pupils, active]] of Object.entries(schools)) await addSchool(db, Number(n), pupils, active);
-  await refuses(act(db, 'publish', {year: (await act(db, 'overview')).year}), 'region_report_empty');
+  for (const [n, [pupils, active]] of Object.entries(schools)) {
+    await addSchool(db, Number(n), pupils, active);
+    if (n === '2') await refuses(act(db, 'publish', {year: (await act(db, 'overview')).year}), 'region_report_empty');
+  }
   assert.equal((await db.query('select count(*)::int n from private.region_reports')).rows[0].n, 0);
   const {North} = await country(db, {North: [1, 2, 3], South: [4, 5, 6], East: [7, 8, 9], Empty: []});
   const preview = await act(db, 'preview');
@@ -186,4 +188,38 @@ test('the country is shown when every region is, and pupils are counted once in 
   await db.query("update academic_years set status='closed' where school_id=$1", [id(2, 3)]);
   const now = await north();
   assert.deepEqual([now.schools, now.shown], [2, false]);
+});
+
+test('the country includes schools without a region, and is hidden when it would reveal them', async t => {
+  const db = await database(); t.after(() => db.close()); await db.exec(forward);
+  for (const n of [1, 2, 3]) await addSchool(db, n, 12, 5);
+  await addSchool(db, 4, 9, 4);
+  await country(db, {North: [1, 2, 3]});
+  const rows = async () => (await act(db, 'preview')).rows.map(r => [r.name, r.schools, r.pupils, r.shown]);
+  // The country less North is exactly school 4.
+  assert.deepEqual(await rows(), [[null, 4, 45, false], ['North', 3, 36, true]]);
+  for (const n of [5, 6]) await addSchool(db, n, 12, 6);
+  assert.deepEqual(await rows(), [[null, 6, 69, true], ['North', 3, 36, true]]);
+});
+
+test('a report is named after the school year it measures, so one year cannot be published twice', async t => {
+  const db = await database(); t.after(() => db.close()); await db.exec(forward);
+  const named = async date => (await db.query('select private.region_school_year($1::date) y', [date])).rows[0].y;
+  assert.deepEqual([await named('2026-09-01'), await named('2027-01-15'), await named('2027-07-20')], [2026, 2026, 2027]);
+  for (const n of [1, 2, 3, 4]) await addSchool(db, n, 12, 5);
+  // A long year: it began over a year ago and still runs, whatever today's date is.
+  const begins = async (n, start) => db.query(`update academic_years set starts_on=${start} where school_id=$1`, [id(2, n)]);
+  for (const n of [1, 2, 3]) await begins(n, "current_date-400");
+  await country(db, {North: [1, 2, 3, 4]});
+  const expected = (await db.query('select private.region_school_year(current_date-400) y')).rows[0].y;
+  const preview = await act(db, 'preview');
+  assert.equal(preview.year, expected);
+  // School 4 is already in the next year, so its pupils wait for that report.
+  assert.deepEqual(preview.rows.map(r => r.schools), [3, 3]);
+  await act(db, 'publish', {year: expected});
+  assert.equal((await act(db, 'overview')).year, expected);
+  await refuses(act(db, 'publish', {year: expected}), 'region_report_exists');
+  // Most schools move on: the next report is free, and holds only them.
+  for (const n of [1, 2]) await begins(n, 'current_date-30');
+  assert.deepEqual([(await act(db, 'overview')).year > expected, (await act(db, 'preview')).rows[1].schools], [true, 3]);
 });
