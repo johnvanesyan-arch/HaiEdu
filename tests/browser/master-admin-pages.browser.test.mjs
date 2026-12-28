@@ -232,7 +232,7 @@ test('a school has its own address, a way back and an account link', async t => 
   assert.ok(!page.url().includes('example.test'), 'the address stays out of the URL');
   await page.goBack();
   await ready(page, 'schoolSection');
-  await page.locator('.sa-back').click();
+  await page.locator('#schoolSection .sa-back').click();
   await ready(page, 'schoolsSection');
   assert.deepEqual(errors, []);
 });

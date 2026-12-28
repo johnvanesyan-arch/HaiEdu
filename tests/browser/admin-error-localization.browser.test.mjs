@@ -21,6 +21,7 @@ async function adminProbe(){
   }).join('\n');
   return `import{invokeRateAware,rateLimitMessage}from'/rate-budget-feedback.mjs';
     import{errorTextHy,ownErrorLabel}from'/interface-errors.hy.mjs';
+    import{regionError}from'/admin-regions.mjs';
  import{uiText}from'/interface-locale.mjs';
  import{adminTextHy}from'/admin-copy.hy.mjs';
     const supabase=window.__haieduSupabaseClient,$=id=>document.getElementById(id);${code}

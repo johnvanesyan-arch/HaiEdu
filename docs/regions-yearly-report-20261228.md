@@ -50,8 +50,12 @@ One database package, `supabase/releases/regions-1/` (tables and functions only;
 
 ## Verification
 
-In progress. Passed so far: 5 isolated database tests, 3 handler tests, the new browser tests, and install, undo and reinstall on real Postgres 17 with the whole live schema. The full suites are still running.
+- Real Postgres 17 with the whole live schema: a failed install leaves nothing, undo and reinstall are exact, no released object changes, a browser has no access, and two changes sent together leave one result.
+- Isolated database: 5 tests on permissions, history, hidden groups, rounding and publishing once. Handler: 3 tests.
+- Full unit suite: 2,372 tests, 15 failed. All 15 were in two harnesses that did not know the new module. One also led to a real correction: an unexpected error name such as `constructor` could have reached the page. After the fix, the 97 test files that read the changed pages, wording or documents passed; the rest of the suite was not repeated.
+- Full browser suite: 1,433 tests, 2 failed, both from the tests themselves (a harness without the new module, and a locator that matched any back link). Both files then passed in full.
+- Screens checked at 320, 390 and 1280 pixels and with 200% text. All schools and people in them are made up.
 
-Affected production QA: Sprint 14 actions, Sprint 14D analytics and resource assignments. Production QA not run (paused by owner).
+Affected production QA: Sprint 14 actions and Sprint 14D analytics. Their scripts use nothing that changed; only their file lists were updated. Production QA not run (paused by owner).
 
 Owner usability acceptance: not given.
