@@ -13,13 +13,9 @@ const refusals={assignment_preview_stale:'Հարցերի ցանկը փոխվել
 const states={not_started:'Դեռ չի սկսել',started:'Սկսել է',cancelled:'Չեղարկված է'};
 const line=(title,note,value,attribute='')=>`<li${attribute}><div><strong>${esc(title)}</strong>${note?`<p>${esc(note)}</p>`:''}</div>${value===null?'':`<b>${esc(value)}</b>`}</li>`;
 
-export function mountTeacherSentPractice({root,listRoot,content,client,actorId,klass,isCurrent=()=>true,onSkills=()=>{}}){
+function practiceService({client,actorId,klass,isAlive}){
  const context={assignmentId:klass.assignmentId,curriculumReleaseId:klass.selectedUnit?.curriculumReleaseId,unitId:klass.selectedUnit?.unitId};
- let alive=true,ticket=0,busy=false,view=null,pending=null,opener=null;
- const current=n=>alive&&root.isConnected&&isCurrent()&&(n===undefined||n===ticket);
- const $=selector=>root.querySelector(selector);
- const place=[klass.name,klass.subjectName].filter(Boolean).join(' · ');
- async function sameActor(){const {data}=await client.auth.getSession();if(!alive||data?.session?.user?.id!==actorId)throw Error('stale');}
+ async function sameActor(){const {data}=await client.auth.getSession();if(!isAlive()||data?.session?.user?.id!==actorId)throw Error('stale');}
  async function call(action,payload){
   await sameActor();
   const {data,error}=await invokeRateAware(client,'manage-teacher-task-delivery',{body:{action:'practice_'+action,context,payload}});
@@ -31,6 +27,21 @@ export function mountTeacherSentPractice({root,listRoot,content,client,actorId,k
   }
   return data;
  }
+ return {context,call};
+}
+// The skills of the open unit that have a question to send, or null when that is not known.
+export async function readSendableSkills({client,actorId,klass,isCurrent}){
+ const {context,call}=practiceService({client,actorId,klass,isAlive:isCurrent});
+ if(!uuid(context.unitId))return null;
+ try{const {skillIds}=await call('list',{});return Array.isArray(skillIds)?skillIds:null;}catch{return null;}
+}
+
+export function mountTeacherSentPractice({root,listRoot,content,client,actorId,klass,isCurrent=()=>true,onSkills=()=>{}}){
+ const {context,call}=practiceService({client,actorId,klass,isAlive:()=>alive});
+ let alive=true,ticket=0,busy=false,view=null,pending=null,opener=null;
+ const current=n=>alive&&root.isConnected&&isCurrent()&&(n===undefined||n===ticket);
+ const $=selector=>root.querySelector(selector);
+ const place=[klass.name,klass.subjectName].filter(Boolean).join(' · ');
  const reason=(error,fallback)=>rateLimitMessage(error)??refusals[error.code]??fallback;
  function say(text,bad=false){const node=$('[data-practice-status]');if(node){node.textContent=text;node.classList.toggle('bad',bad);}}
  const back='<div><button type="button" class="ghost" data-practice-back data-testid="practice-back">Վերադառնալ հմտություններին</button></div>';

@@ -80,10 +80,22 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
       const line = doc.createElement('div'); line.className = 'teacher-class-weak-line'; line.dataset.testid = 'class-weak-line';
       line.innerHTML = `<p><strong>${weakSkills.length} հմտություն դեռ ուշադրության կարիք ունի։</strong>${named ? `<br>Ամենացածր արդյունքը՝ «${esc(named)}»։` : ''}</p><button type="button" data-testid="class-weak-open">Դիտել և ուղարկել վարժանք</button>`;
       chips.before(line); cleanups.push(() => line.remove());
-      listen(line.querySelector('button'), 'click', () => {
+      const open = line.querySelector('button');
+      listen(open, 'click', () => {
         if (!activate('skills')) return;
         const list = byId('matrixAttentionSummary'); list.tabIndex = -1; list.focus();
       });
+      // Promise sending only when a skill listed there has a question. Until that is known, the wording stays.
+      void (async () => {
+        try {
+          const {readSendableSkills} = await import('./teacher-sent-practice.mjs');
+          if (!current()) return;
+          const ids = await readSendableSkills({client, actorId, klass, isCurrent: current});
+          if (!ids || !current()) return;
+          if (!weakSkills.slice(0, shownWeakSkills).some(skill => ids.includes(skill.skillId))) open.textContent = 'Դիտել հմտությունները';
+          onPracticeSkills(ids);
+        } catch { /* The skills tab loads the same module and reports its own failure. */ }
+      })();
     }
   }
   const sentRoot = doc.createElement('div'); sentRoot.dataset.testid = 'teacher-class-sent'; panel('assignments').append(sentRoot);
