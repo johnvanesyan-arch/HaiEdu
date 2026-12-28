@@ -1,6 +1,6 @@
 # Sprint 26 rebuilt: regions and the yearly report
 
-Date: 28 December 2026. Status: **built and tested, not released.** Nothing changed on production.
+Date: 28 December 2026. Status: **live since 28 December 2026**; see [Release](#release).
 
 John decided to release Sprint 26 with the necessary corrections, and to keep the backup postponed. This replaces the "do not release" recommendation in the [review](stage-6-national-readiness-review-20261228.md). The old branch is not merged: it conflicts in 64 files and depends on parts production does not have. The useful parts were rebuilt on the live platform.
 
@@ -62,3 +62,15 @@ One database package, `supabase/releases/regions-1/` (tables and functions only;
 Affected production QA: Sprint 14 actions and Sprint 14D analytics. Their scripts use nothing that changed; only their file lists were updated. Production QA not run (paused by owner).
 
 Owner usability acceptance: not given.
+
+## Release
+
+- John approved each step on 28 December 2026: "Watch and install", "Deploy the three functions after the install" and "Confirm and merge PR 647".
+- All checks passed on `e550cc43` before anything was installed. An earlier version had failed on the local test site described above.
+- Package `regions-1` (SHA-256 `cad01d1a…`) was installed at 18:40 UTC as migration `20261228184011`. Read back: the 8 new functions have the expected text, and only the server role can call the two public ones. The 5 new tables are empty, protected, and not readable by any app role. The other 505 functions have the same fingerprint as before the install.
+- The three functions were compared with `main` before the deployment and matched. After it, all 15 deployed files match the reviewed source: `get-admin-dashboard` version 10, `manage-admin-account` version 15, `manage-school-academic-year` version 11. Token checking is still on. Each refuses a request without a sign-in (401).
+- [PR 647](https://github.com/johnvanesyan-arch/HaiEdu/pull/647) merged as `35228a56` at 18:45 UTC. CI passed on the merged commit at 19:15 UTC.
+- `haiedu.am` and `www.haiedu.am` both served that commit when checked at 19:16 UTC. The two scripts and the stylesheet that hold the new screens are identical to the reviewed build.
+- Not done: using the region screens signed in on production.
+- No region, permission or report was created. No Supabase logs were read. No settings changed.
+- To undo: revert the merge, deploy the previous versions of the three functions, then run `supabase/releases/regions-1/restore.sql`. It refuses once a region exists.

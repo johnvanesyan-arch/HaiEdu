@@ -8,7 +8,7 @@ Jump to the [sprint table](#roadmap) and its [status legend](#status-legend) for
 
 <!-- student-course-page-20261224 -->
 <!-- regions-yearly-report-20261228 -->
-**28 December 2026 UTC — [Sprint 26 rebuilt: regions and the yearly report](regions-yearly-report-20261228.md).** John decided to release Sprint 26 with corrections. Built and tested; not released. The curriculum policy and the support and recovery screens are left out with his agreement; the record gives the reasons. No production change.
+**28 December 2026 UTC — [Sprint 26 rebuilt: regions and the yearly report](regions-yearly-report-20261228.md).** John decided to release Sprint 26 with corrections. **[Live](regions-yearly-report-20261228.md#release)**, commit `35228a56`, checked at 19:16 UTC: the master admin groups schools into regions, and can publish one rounded report for each school year. With today's few schools and pupils no report can be published yet. The curriculum policy and the support and recovery screens are left out with his agreement, so Sprint 26 as first planned is not complete. The new screens were not used signed in on production.
 
 <!-- live-backup-postponed-20261228 -->
 **28 December 2026 UTC — [Open: the live site has no automatic backup](stage-6-national-readiness-review-20261228.md#decisions).** John postponed it until he takes the paid Supabase plan; no date is set. After that: check the daily copies, make one test restore, then decide about uploaded files. No production change.
