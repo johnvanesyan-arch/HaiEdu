@@ -28,7 +28,7 @@ Access was read from the code, not tested with real accounts. Compared with the 
 
 - Unit and browser tests cover the notice at 390 and 1280 pixels and at 320 pixels with 200% text, every link to it and the contact address.
 - Not checked signed in on production.
-- John confirmed on 28 December that the Gmail account works. It is temporary; when it is replaced, change the address in `web/index.html`, `web/account-access.html` and `web/data-notice.html` (a unit test fails if they differ), and the Gmail entry in the list of services if email is sent another way.
+- John confirmed on 28 December that the Gmail account works. John answers its messages for now. It is temporary; when it is replaced, change the address in `web/index.html`, `web/account-access.html` and `web/data-notice.html` (a unit test fails if they differ), and the Gmail entry in the list of services if email is sent another way.
 
 Affected production QA: the suites that open the public, sign-in or account pages (teacher feedback, Chapters III–VI and the others that sign in). No script needs a change.
 
