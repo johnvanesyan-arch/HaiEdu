@@ -50,6 +50,8 @@ Read-only count on production, 28 December 2026, with the package's own rule:
 - `tests/results-and-practice-integration.py` on a local database: own help before the skill's, the skill's when there is none, nothing from drafts or error-specific help, no unfilled placeholders, nothing before the end, nothing for an edited question, and the rest of the reply unchanged. Install, failed install, undo and reinstall are exact. All its earlier checks pass.
 - The package expects the exact text of the function that is on production now (compared read-only).
 - `tests/browser/sent-practice.browser.test.mjs`: visible hint, folded example opened by keyboard, a long hint folded, no help, one shared example, one shared hint and example, a single mistake and a partly shared text; 1280 and 390 pixels at 100% and 200% text.
+- All 2,362 unit tests and the 1,282 tests of the 78 browser files that involve pupils or teachers pass locally.
+- The built page was looked at by eye with real help texts from Physics, Algebra and English.
 - **Affected production QA:** none. No suite opens sent practice or matches its wording. Production QA not run (paused by owner).
 - Not done: a signed-in check on production.
 
