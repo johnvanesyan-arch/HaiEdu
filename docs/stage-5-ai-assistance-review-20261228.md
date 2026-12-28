@@ -1,6 +1,6 @@
 # Stage 5 review: Sprint 25, AI assistance
 
-Date: 28 December 2026. Status: **reviewed, not released.** Nothing changed on production. John chose option 1 on 28 December; the [help beside each mistake](sent-practice-help-20261228.md) is prepared.
+Date: 28 December 2026. Status: **reviewed, not released.** Nothing changed on production. John chose option 1 on 28 December; the [help beside each mistake](sent-practice-help-20261228.md#release) is live.
 
 Reviewed: Sprint 25 as built at `ac17d929`, plus the later repairs on `codex/phase5-release-preparation` (`e9c6409c`), against `main` at `3c2852e8`. Tests and screens used made-up schools. Production was only read, as counts, seven sample help texts and object names. No Supabase logs were read.
 
