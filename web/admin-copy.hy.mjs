@@ -412,6 +412,8 @@ export const adminTextHy=Object.freeze({
   "admin.school_admin.todo.expired": "{count} հրավերի ժամկետն անցել է",
   "admin.school_admin.todo.expiredAction": "Բացել հրավերները",
   "admin.school_admin.todo.noClass": "{count} ուսուցիչ դեռ դասարան չունի",
+  "admin.school_admin.todo.noStudents": "{count} դասարան դեռ աշակերտ չունի",
+  "admin.school_admin.todo.noStudentsDetail": "{classes}։ Աշակերտներին կարող է ավելացնել ուսուցիչը։",
   "admin.school_admin.todo.openTeacher": "Բացել ուսուցչի էջը",
   "admin.school_admin.todo.openTeachers": "Բացել ուսուցիչների ցանկը",
   "admin.school_admin.expiredHelp": "Կուղարկվի նոր հրավեր՝ 7 օր ժամկետով։",

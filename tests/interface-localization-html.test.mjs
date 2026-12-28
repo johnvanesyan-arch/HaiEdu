@@ -98,7 +98,7 @@ test('malformed or ambiguous source markup fails closed before source-range repl
 });
 
 test('all thirty authored pages have complete bounded markup inventories and retain every non-marker byte',async()=>{
-  const pages=(await readdir(web)).filter(f=>f.endsWith('.html')).sort();assert.equal(pages.length,30);
+  const pages=(await readdir(web)).filter(f=>f.endsWith('.html')).sort();assert.equal(pages.length,31);
   let references=0,fragments=0,exceptions=0;const used=new Set();
   for(const filename of pages){
     const source=await readFile(web+filename,'utf8'),result=compileInterfaceHtml(source,{dictionary:hyText,filename});

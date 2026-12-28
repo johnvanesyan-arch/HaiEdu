@@ -60,11 +60,11 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
       if (name === 'get-school-teachers') return {data: {teachers: w.teachers.map(row => ({...row, subjects: row.subjects.map(subject => ({authorizationId: `${row.membership_id}-${subject.nameHy}`,
         openClasses: row.classes.filter(item => item.isActive && item.subjectName === subject.nameHy).length, ...subject}))}))}};
       if (name === 'get-school-admin-overview') return {data: {schools: w.schools.map(school => ({id: school.id, name: school.name,
-        teachers: w.teachers.filter(row => row.membership_status === 'active').map(row => ({membershipId: row.membership_id, displayName: row.display_name, email: row.email,
+        teachers: w.teachers.filter(row => row.membership_status === 'active').map(row => ({membershipId: row.membership_id, displayName: row.display_name, email: row.email, accountStatus: row.account_status,
           subjects: row.subjects.map(subject => ({id: w.subjects.find(item => item.nameHy === subject.nameHy)?.id, name: subject.nameHy})),
           // This read only knows the class's own flag, not that its year was archived.
           classes: row.classes.map(item => ({id: item.id, name: item.name, isActive: true, academicYear: item.academicYear, gradeLabel: '7-րդ դասարան',
-            subject: {name: item.subjectName}, students: [{displayName: 'Աշակերտ Ա', email: 'student@example.test'}]}))}))}))}};
+            subject: {name: item.subjectName}, students: w.withoutStudents?.includes(item.id) ? [] : [{displayName: 'Աշակերտ Ա', email: 'student@example.test'}]}))}))}))}};
       if (name === 'get-school-subject-options') return {data: {subjects: w.subjects}};
       if (name === 'manage-school-academic-year') {
         if (body.action === 'list') return {data: {years: w.years}};
@@ -606,16 +606,45 @@ for (const [width, scale] of [[390, 100], [360, 200], [1280, 100]]) test(`the fo
   assert.deepEqual(errors, []);
 });
 
-test('results stay complete when the teachers of the classes cannot be read, and Home never asks for them', async t => {
+test('Home names the open classes without students and leads to their teacher', async t => {
+  const state = world();
+  state.withoutStudents = ['c2', 'c9'];
+  // The archived class c9 has no students either, but belongs to an earlier year.
+  for (const teacher of state.teachers) for (const klass of teacher.classes) klass.academicYear = klass.id === 'c9' ? 'Նախորդ տարի' : 'Այս տարի';
+  const {page, errors, calls} = await open(t, 'school-admin.html', state);
+  const item = page.getByTestId('school-home-todo').getByRole('listitem').filter({hasText: 'աշակերտ չունի'});
+  await expect(item).toContainText('1 դասարան դեռ աշակերտ չունի');
+  await expect(item).toContainText('7Բ · Ուսուցիչ Ա։ Աշակերտներին կարող է ավելացնել ուսուցիչը։');
+  await expect(item.getByRole('link', {name: 'Բացել ուսուցչի էջը'})).toHaveAttribute('href', './school-teacher.html?school=s1&membership=t1');
+  await expect(page.locator('#overviewParticipation')).toHaveText('61 / 84');
+  assert.equal((await calls('get-school-admin-overview')).length, 1, 'asked once');
+  assert.deepEqual(errors, []);
+});
+
+test('Home counts several classes without students, and stays silent when every class has some', async t => {
+  const full = await open(t, 'school-admin.html');
+  await expect.poll(async () => (await full.calls('get-school-admin-overview')).length).toBe(1);
+  await expect(full.page.getByTestId('school-home-todo')).not.toContainText('աշակերտ չունի');
+  const state = world();
+  state.withoutStudents = ['c1', 'c2'];
+  for (const klass of state.teachers[0].classes) klass.academicYear = klass.isActive ? 'Այս տարի' : 'Նախորդ տարի';
+  const {page, errors} = await open(t, 'school-admin.html', state, {width: 390});
+  await expect(page.getByTestId('school-home-todo')).toContainText('2 դասարան դեռ աշակերտ չունի');
+  await fits(page, 'home reminder');
+  assert.deepEqual(errors, []);
+});
+
+test('results stay complete when the teachers of the classes cannot be read, and Home says nothing it does not know', async t => {
   const state = world();
   state.fail = ['get-school-admin-overview'];
   const {page, errors, calls} = await open(t, 'school-admin.html', state);
   await expect(page.locator('#overviewParticipation')).toHaveText('61 / 84');
-  assert.equal((await calls('get-school-admin-overview')).length, 0);
+  await expect.poll(async () => (await calls('get-school-admin-overview')).length).toBe(1);
+  await expect(page.getByTestId('school-home-todo')).not.toContainText('աշակերտ չունի');
   await menu(page, 'Արդյունքներ').click();
   const row = page.getByTestId('school-result-row');
   await expect(row).toContainText('5 / 8 անցած');
-  await expect.poll(async () => (await calls('get-school-admin-overview')).length).toBe(1);
+  await expect.poll(async () => (await calls('get-school-admin-overview')).length).toBe(2);
   await expect(row.getByRole('link')).toHaveCount(0);
   await expect(page.locator('#analyticsMessage')).toBeEmpty();
   await page.evaluate(() => { window.__w.fail = []; location.hash = '#teachersPanel'; });

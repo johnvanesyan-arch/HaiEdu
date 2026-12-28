@@ -89,6 +89,18 @@
           "count": 1
         },
         {
+          "key": "html.account-access.helpText",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.account-access.helpTitle",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
           "key": "html.account-access.loginEmail",
           "kind": "text",
           "attribute": null,
@@ -155,6 +167,18 @@
           "count": 3
         },
         {
+          "key": "html.account-access.registerNotice",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.account-access.registerNoticeLink",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
           "key": "html.account-access.registerPasswordHint",
           "kind": "text",
           "attribute": null,
@@ -210,6 +234,18 @@
         },
         {
           "key": "html.account-access.title",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.h1",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.public.contact",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -2773,6 +2809,173 @@
         }
       ]
     },
+    "web/data-notice.html": {
+      "references": [
+        {
+          "key": "html.data-notice.companies",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.companiesText",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.contact",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.contactText",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.delete",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.deleteText",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.h1",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.kept",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.keptText",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.notAsked",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.notAskedText",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.optional",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.optionalText",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.seen",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.seen1",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.seen2",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.seen3",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.seen4",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.stored",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.stored1",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.stored2",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.stored3",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.stored4",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.stored5",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.data-notice.title",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.privacy.accountHomeLink",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.public.contact",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        }
+      ],
+      "exceptions": []
+    },
     "web/diagnostic.html": {
       "references": [
         {
@@ -3122,6 +3325,18 @@
         },
         {
           "key": "html.index.footer",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.index.footerContact",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.index.footerNotice",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -3530,6 +3745,12 @@
         },
         {
           "key": "html.index.title",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.public.contact",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -14595,16 +14816,32 @@
           "count": 1
         },
         {
+          "key": "admin.school_admin.todo.noStudents",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.todo.noStudentsDetail",
+          "parameters": [
+            "classes"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "admin.school_admin.todo.openTeacher",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "admin.school_admin.todo.openTeachers",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "admin.school_admin.todo.start",

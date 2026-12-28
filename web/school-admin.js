@@ -17,8 +17,8 @@ const dashboardState = {
   schools: [], invitations: [], years: new Map(), teachers: new Map(), analyticsOptions: null,
   // Participation of the whole current year. Filters on the Results page never change Home.
   participation: new Map(), invitationsLoaded: false, failed: new Set(),
-  // Who teaches each class, read only for the Results page.
-  classTeachers: new Map(),
+  // Teachers with their classes and students, read once for Home and Results.
+  classTeachers: new Map(), rosters: new Map(), homeAsked: new Set(),
 };
 let accountVersion = 0;
 let teacherRosterLoadVersion = 0;
@@ -126,6 +126,27 @@ function renderSteps(year, teachers, invitations) {
   }));
 }
 
+// Open classes of this year whose student list arrived and is empty. Without the list nothing is said.
+function emptyClasses(schoolId, year) {
+  const found = new Map();
+  for (const teacher of dashboardState.rosters.get(schoolId) ?? []) {
+    if (teacher.accountStatus !== "active") continue;
+    for (const klass of teacher.classes ?? []) if (klass.isActive && klass.academicYear === year.label && klass.students?.length === 0) {
+      if (!found.has(klass.id)) found.set(klass.id, { klass, teacher });
+    }
+  }
+  return [...found.values()];
+}
+
+const homeIsOpen = () => !["#teachersPanel", "#teacherPanel", "#pendingPanel", "#pupilsPanel", "#resultsPanel", "#yearPanel"].includes(location.hash);
+
+// Home asks once per visit, however many parts of the page arrive after each other.
+async function findEmptyClasses(schoolId) {
+  if (!homeIsOpen() || dashboardState.rosters.has(schoolId) || dashboardState.homeAsked.has(schoolId)) return;
+  dashboardState.homeAsked.add(schoolId);
+  if (await readClassTeachers(schoolId) && $("overviewSchool").value === schoolId) renderOverview();
+}
+
 function renderTodo(schoolId, year, teachers, invitations, fresh) {
   const tasks = [];
   const years = dashboardState.years.get(schoolId) ?? [], draft = draftYear(years), open = runningYear(years);
@@ -151,6 +172,14 @@ function renderTodo(schoolId, year, teachers, invitations, fresh) {
     shortList(idle.map(teacherName)),
     idle.length === 1 ? uiText("admin.school_admin.todo.openTeacher",undefined,adminTextHy) : uiText("admin.school_admin.todo.openTeachers",undefined,adminTextHy),
     idle.length === 1 ? teacherAddress(idle[0], schoolId) : "#teachersPanel"]);
+  const empty = year ? emptyClasses(schoolId, year) : [];
+  if (empty.length) {
+    const owners = new Set(empty.map((item) => item.teacher.membershipId));
+    tasks.push([uiText("admin.school_admin.todo.noStudents",{count:String(empty.length)},adminTextHy),
+      uiText("admin.school_admin.todo.noStudentsDetail",{classes:String(shortList(empty.map(({ klass, teacher }) => `${klass.name} · ${teacher.displayName}`)))},adminTextHy),
+      owners.size === 1 ? uiText("admin.school_admin.todo.openTeacher",undefined,adminTextHy) : uiText("admin.school_admin.todo.openTeachers",undefined,adminTextHy),
+      owners.size === 1 ? teacherAddress({ membership_id: empty[0].teacher.membershipId }, schoolId) : "#teachersPanel"]);
+  }
   $("overviewTodoList").replaceChildren(...tasks.map(([titleText, detailText, label, href]) => {
     const item = document.createElement("li"), body = document.createElement("div");
     const title = document.createElement("strong"), detail = document.createElement("span");
@@ -215,6 +244,7 @@ function renderOverview() {
   $("overviewToday").hidden = fresh;
   if (fresh) renderSteps(year, teachers, invitations);
   if (complete) renderTodo(schoolId, year, teachers, invitations, fresh);
+  if (complete && year && !fresh) void findEmptyClasses(schoolId);
   else $("overviewTodo").hidden = true;
   message("overviewMessage", complete || problems.length ? "" : uiText("admin.school_admin.loadPendingInvites",undefined,adminTextHy));
 }
@@ -254,11 +284,10 @@ function renderSchoolAnalytics(payload) {
   else message("analyticsMessage", "");
 }
 
-// Only the overview says who teaches a class by its id. It is a larger reply, so it is read
-// when Results is open. Without it the results stay complete, only without the links.
-async function linkResultTeachers() {
-  const schoolId = $("overviewSchool").value, version = accountVersion;
-  if (location.hash !== "#resultsPanel" || !$("analyticsResults").childElementCount) return;
+// Only the overview says who teaches a class by its id and which students are in it. It is a
+// larger reply, so it is read once per school. A failed read is tried again on the next visit.
+async function readClassTeachers(schoolId) {
+  const version = accountVersion;
   if (!dashboardState.classTeachers.has(schoolId)) {
     const reading = invokeRateAware(supabase,"get-school-admin-overview",{ body: {} }).then(({ data, error }) => {
       if (error || !Array.isArray(data?.schools)) throw error ?? new Error("overview_unavailable");
@@ -267,13 +296,23 @@ async function linkResultTeachers() {
     dashboardState.classTeachers.set(schoolId, reading);
   }
   const reading = dashboardState.classTeachers.get(schoolId);
-  let teachers;
-  try { teachers = await reading; } catch {
-    // The next visit to Results tries again.
+  try {
+    const teachers = await reading;
+    if (version !== accountVersion) return null;
+    dashboardState.rosters.set(schoolId, teachers);
+    return teachers;
+  } catch {
     if (dashboardState.classTeachers.get(schoolId) === reading) dashboardState.classTeachers.delete(schoolId);
-    return;
+    return null;
   }
-  if (version !== accountVersion || $("overviewSchool").value !== schoolId) return;
+}
+
+// Without the overview the results stay complete, only without the links.
+async function linkResultTeachers() {
+  const schoolId = $("overviewSchool").value;
+  if (location.hash !== "#resultsPanel" || !$("analyticsResults").childElementCount) return;
+  const teachers = await readClassTeachers(schoolId);
+  if (!teachers || $("overviewSchool").value !== schoolId) return;
   showResultTeachers($("analyticsResults"), (classId) => teachers
     .filter((teacher) => teacher.classes?.some((klass) => klass.id === classId))
     .map((teacher) => ({ name: teacher.displayName || uiText("admin.school_admin.nameText",undefined,adminTextHy),
@@ -901,6 +940,7 @@ async function loadSchool() {
 
 // Old links to the invitation sections still land in the right place.
 function followHash() {
+  if (homeIsOpen()) { dashboardState.homeAsked.clear(); renderOverview(); }
   void linkResultTeachers();
   if (location.hash === "#teacherPanel") openInviteForm(true, true);
   if (location.hash === "#pupilsPanel") void pupils.open();
@@ -1001,7 +1041,7 @@ supabase.auth.onAuthStateChange((event) => {
   if (event !== "SIGNED_OUT") return;
   ++analyticsLoadVersion; ++teacherRosterLoadVersion; ++yearLoadVersion; ++inviteLoadVersion; ++subjectLoadVersion;
   ++accountVersion;
-  dashboardState.classTeachers.clear();
+  dashboardState.classTeachers.clear(); dashboardState.rosters.clear(); dashboardState.homeAsked.clear();
   pupils.clear(); editYear(null);
   // Nothing about the school stays on the page after sign-out.
   for (const id of ["analyticsEvidenceGroups", "analyticsResults", "teacherRoster", "teacherArchive", "pendingInvites",

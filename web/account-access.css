@@ -94,3 +94,6 @@ body:has(.account-access) { background: #f7faff; }
   .account-access .access-brand { width: 142px; }
   .account-access #loginPanel { padding: 22px; }
 }
+
+.access-help{margin:.75rem 0 0;font-size:.9375rem;line-height:1.6}
+#registerForm .access-help{margin-block:0 1rem}
