@@ -14595,16 +14595,32 @@
           "count": 1
         },
         {
+          "key": "admin.school_admin.todo.noStudents",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.school_admin.todo.noStudentsDetail",
+          "parameters": [
+            "classes"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "admin.school_admin.todo.openTeacher",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "admin.school_admin.todo.openTeachers",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "admin.school_admin.todo.start",
