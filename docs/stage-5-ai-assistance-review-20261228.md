@@ -23,8 +23,8 @@ It also adds daily limits, a private store of drafts and replies, and a usage vi
 
 | # | Finding | How it was checked |
 |---|---|---|
-| 1 | There is no AI in it. Every reply is one of 13 prepared text patterns, filled with names and counts | Code |
-| 2 | Connecting a real AI model would change little. The model may only choose between two prepared patterns for each button; it cannot write a word or see the work | Code |
+| 1 | There is no AI in it. Every reply is one of 20 prepared text patterns, filled with names and counts | Code |
+| 2 | Connecting a real AI model would change little. The model may only choose between at most two prepared patterns each time; it cannot write a word or see the work | Code |
 | 3 | A pupil's explanation does not explain the mistake. It gives the score, one general hint if there is one, and study advice that would suit any subject | Code; screen |
 | 4 | That general hint is available for only 8 skills on production | Production count, using the sprint's own rule |
 | 5 | The class activity is the same text for every skill and subject; only the names change | Code |
