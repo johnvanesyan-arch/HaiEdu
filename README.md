@@ -8,6 +8,8 @@ HaiEdu is a learning and school management platform for Armenia’s general educ
 
 The [status register](docs/project-status.md) is the source of truth for delivery, unresolved issues and release decisions. The [roadmap](docs/sprint-roadmap.md) defines scope and sequence. Use the [sprint table](docs/sprint-roadmap.md#roadmap) to find a milestone and the [backlog](docs/backlog.md) for individual tasks.
 
+**28 December 2026** — [Teacher class page](docs/practice-without-questions-20261227.md#release): "send practice" appears only where there are questions, and English 7 Units 1–3 can be sent. Live.
+
 **27 December 2026** — [Staff question page](docs/staff-question-buttons-20261227.md#release): switched-off steps now look switched off. Live.
 
 **27 December 2026** — [Pupil pages](docs/pupil-inactive-buttons-20261227.md#release): a switched-off button now looks switched off. Live.

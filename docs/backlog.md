@@ -7,6 +7,9 @@ Use the [status register](project-status.md) to check whether a later decision s
 ## Dated updates
 
 <!-- teacher-screen-release-20261224 -->
+<!-- practice-without-questions-20261227 -->
+**28 December 2026 UTC — [Teacher class page: no "send practice" where there is nothing to send, is live](practice-without-questions-20261227.md#release).** [PR 636](https://github.com/johnvanesyan-arch/HaiEdu/pull/636) merged as `ce111c2a`; both domains serve it. Database package `sent-practice-3` is installed. A weak skill without questions now shows a short note in place of the button. A fault was fixed too: 54 approved questions in 17 skills of English 7 Units 1 to 3 could not be sent because their options are labelled a, b, c. Skills with nothing to send fell from 59 to 42 of 215; most of the rest use question types or materials that sending does not support. No Edge Function change. Known limit: the button on the pupils tab does not know this. Not yet checked: signed in on production. Affected production QA: none. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- staff-question-buttons-20261227 -->
 **27 December 2026 UTC — [Staff question page: switched-off steps now look switched off, is live](staff-question-buttons-20261227.md#release).** [PR 634](https://github.com/johnvanesyan-arch/HaiEdu/pull/634) merged as `cd5ea3c1`; both domains serve it. "Save new version", "run QA" and "approve" now turn grey when they are not available. No wording, behaviour, permission, database or Edge Function change. Not yet checked: signed in on production. Affected production QA: none. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

@@ -1,6 +1,6 @@
 # Teacher class page: no "send practice" where there is nothing to send
 
-27 December 2026. Prepared, not installed or released. John asked for it with "Prepare practice fix", and for the English 7 part with "Add English fix first".
+Prepared 27 December 2026, live since 28 December 2026. John asked for it with "Prepare practice fix", and for the English 7 part with "Add English fix first".
 
 ## Why
 
@@ -36,17 +36,19 @@ Why the other 42 skills have nothing to send:
 - The package expects the exact text of both functions that is on production now (compared read-only).
 - The 54 questions were read on production (for some, only the first 170 characters of the question): each makes sense without other material, and none is used in a check. Their content and approvals do not change.
 - `tests/browser/sent-practice.browser.test.mjs`: the note at 1280 and 390 pixels, at 100% and 200% text, after filtering, with no sendable skill and in an archived class. It fails on the released page.
-- All 2,359 unit tests and the 1,321 tests of every browser file that involves teachers pass. The remaining browser tests were not run locally; CI runs them all.
+- All 2,359 unit tests and the 1,321 tests of every browser file that involves teachers pass. The remaining browser tests were not run locally; CI ran them all and passed.
 - Reading the skills took about 84 ms on production for Physics 7 Unit 1, measured once.
 - Built screens looked at by eye with made-up data.
 - **Affected production QA:** none. No suite matches the send button, the weak-skill list or its wording. Production QA not run (paused by owner).
 - Not done: a signed-in check on production.
 
-## To go live
+## Release
 
-1. Install the database package (needs John's approval).
-2. Merge the page change (needs John's approval).
-
-To undo: revert the merge, then run `restore.sql`. No record depends on either.
+- John approved both steps with "Install and merge".
+- **Database:** installed on 28 December 2026 after all checks had passed on `07db495a`; the automatic review had no findings. Recorded as `20261228055724`; the recorded text equals the file (SHA-256 `10a79414…`), and both functions have the expected text (`4cb1f99b…`, `b2f826a8…`). Who may call them did not change.
+- **Read back on production:** 42 of 215 skills have no question. English 7 Units 1 to 3 offer 54 questions in 17 skills. The 3 practices already sent are still there.
+- **Page:** [PR 636](https://github.com/johnvanesyan-arch/HaiEdu/pull/636) merged as `ce111c2a` at 05:57 UTC. CI on the merged commit passed the first time. `haiedu.am` and `www.haiedu.am` both served it at 06:20 UTC, and the teacher page's live script contains the new note.
+- No Edge Function or settings change. No Supabase logs were read.
+- To undo: revert the merge, then run `restore.sql`. The order does not matter, and practice already sent still opens.
 
 Owner usability acceptance: not given.
