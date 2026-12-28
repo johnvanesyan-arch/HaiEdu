@@ -71,6 +71,6 @@ Owner usability acceptance: not given.
 - The three functions were compared with `main` before the deployment and matched. After it, all 15 deployed files match the reviewed source: `get-admin-dashboard` version 10, `manage-admin-account` version 15, `manage-school-academic-year` version 11. Token checking is still on. Each refuses a request without a sign-in (401).
 - [PR 647](https://github.com/johnvanesyan-arch/HaiEdu/pull/647) merged as `35228a56` at 18:45 UTC. CI passed on the merged commit at 19:15 UTC.
 - `haiedu.am` and `www.haiedu.am` both served that commit when checked at 19:16 UTC. The two scripts and the stylesheet that hold the new screens are identical to the reviewed build.
-- Not done: using the region screens signed in on production.
+- Signed in: John used the region screens on production on 28 December and reported that they worked. See the [check](stage-7-follow-up-repairs-review-20261228.md#region-check-after-sprint-26).
 - No region, permission or report was created. No Supabase logs were read. No settings changed.
 - To undo: revert the merge, deploy the previous versions of the three functions, then run `supabase/releases/regions-1/restore.sql`. It refuses once a region exists.
