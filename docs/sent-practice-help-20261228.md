@@ -42,7 +42,7 @@ Read-only count on production, 28 December 2026, with the package's own rule:
 - 132 of the 142 English hints are in English only.
 - A shared example can fit the skill better than the exact question.
 - The longest hints, up to 854 characters, are in Physics.
-- Four Physics hints (`PHY7-U02-S08-I01` to `I04`) contain stray `**` marks, which pupils see. The same text is used in course practice. A content correction needs its own approval, so nothing was changed in this release. The four questions share one help entry; its [correction](physics-7-hint-marks-20261228.md) is prepared.
+- Four Physics hints (`PHY7-U02-S08-I01` to `I04`) contain stray `**` marks, which pupils see. The same text is used in course practice. A content correction needs its own approval, so nothing was changed in this release. The four questions share one help entry; it was [corrected](physics-7-hint-marks-20261228.md#release) later the same day.
 - The teacher's page of answers does not show the help.
 
 ## Verification
