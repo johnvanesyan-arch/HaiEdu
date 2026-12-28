@@ -280,6 +280,12 @@ body[data-student-page="course"] #courseContent .course-history-section { paddin
 .sent-practice-options .option { margin:0; }
 .sent-practice-score { font-size:1.75rem; font-weight:700; }
 .sent-practice-mistakes { display:grid; gap:1rem; margin-top:.6rem; }
-.sent-practice-mistakes p { margin-top:.25rem; }
+.sent-practice-mistakes>li { min-width:0; overflow-wrap:break-word; }
+.sent-practice-mistakes>li>p { margin-top:.25rem; }
+.sent-practice-help { min-width:0; margin-top:.6rem; padding:.7rem .9rem; border-left:3px solid #265c45; border-radius:.25rem .6rem .6rem .25rem; background:#f1f6f0; overflow-wrap:break-word; }
+.sent-practice-help.is-shared { margin-top:1rem; }
+.sent-practice-help p { line-height:1.6; }
+.sent-practice-help summary { display:list-item; min-height:2.75rem; padding-block:.6rem; color:#285b45; font-weight:600; line-height:1.5; cursor:pointer; }
+.sent-practice-help details p { padding-bottom:.35rem; white-space:pre-line; }
 .sent-practice-sheet form>button { justify-self:start; }
 @media (max-width:480px) { .sent-practice-sheet form>button { justify-self:stretch; } }

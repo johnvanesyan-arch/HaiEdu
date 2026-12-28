@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "buildId": "4a76167ac07e6e7939b27d040a3e9ee5e055e6664a8d7d71fe2b6b9d5673f25f",
+  "buildId": "58f3337f12dd84db988b6db4cf2391efed6e29bf939687fb112445fe543e5af3",
   "inputs": {
     "node_modules/@supabase/auth-js/src/AuthAdminApi.ts": "cb5211a182049bc9ded2626ac9a4a3470b02c5ab71dfd3b20e61b4a3ed6cae9e",
     "node_modules/@supabase/auth-js/src/AuthClient.ts": "c875a97b6c449267eace7825350bdcc6fa2f11267de2f278cc38d869bab28a3e",
@@ -94,7 +94,7 @@
     "web/client-failure-contract.mjs": "3e073cf7b24c9df9372aa9d9ec2a5318cbe46074a1ac567aaf8852c866cdf905",
     "web/client-failure-reporter.mjs": "ab4e02a987d8e94cb274b55f593bafa5da70db694b6723358d4d4b0753254954",
     "web/common-copy.hy.mjs": "7a0b77c954bed8c81dae13c496411dc3dc4e0f34925696ee4f78a0189f4216dd",
-    "web/components.css": "a78e7b265ed8dbbefad4f13464c529b5eced0d8ba3ec09cd27078f7067ca8c18",
+    "web/components.css": "26ad56f2db4e5587fd6670f32e0d33004bcb44a01dfed3e6ae102b68628f0318",
     "web/config.js": "f2972118422c7b95eb4b30038ede106dd814c255ce52e7f129ae40662f735afa",
     "web/content-bank.html": "3dd750c41db6221644d92e0b7ad598794e2692c972f4e8d09784217a01fd597f",
     "web/content-curriculum-map.js": "8876e6400ea7bd2f830eac2459b55dc8db7845df3a54ad7289b44ced44848423",
@@ -147,14 +147,14 @@
     "web/home-class.js": "967e803b4316bc963572c55551988b373a4a73708f0bd9439d473149538dce24",
     "web/home.css": "5dc78c59f75cb82bbcb76f1eb8343cf100fccd2d33d3b824db3df7aa30b0d63c",
     "web/index.html": "15df73a4ce13ef2cbb4925e5ce10cc9f0242b1df2655a9f3a7b8c23ed76af11e",
-    "web/interface-copy-inventory.json": "4ba1579a74919865ee32feb985b85dd6a64390c1bdb4b80d719db22aec161654",
+    "web/interface-copy-inventory.json": "c2da33a5009414c2137997182562aa653cfce777ac607c9b5f78e3461487c569",
     "web/interface-errors.hy.mjs": "14fde6a47b5be470585a697caedaa3460917f5404ea16b0dbd7fe4cd58b3114d",
     "web/interface-locale.mjs": "f9b1f188c96c0c4f2c2fc362e3078303b4ec3515db5a687b0a9cf7e47c3bbfbc",
     "web/join.html": "2f4c6d9e1ea902a216a20d5bad4236e8c73b0d572974751e82282e70058a984d",
     "web/join.js": "4832ec94f79c5adaed2b33097c42e42e838dbc1d604dba41a51e3f19ae124763",
     "web/keyboard-focus.mjs": "5ca4a42cd03873a03f53f49e7dd73c4782686bdc5ba6e97cd551bc433f8ffd01",
     "web/learner-access.mjs": "f714711f7b597e2b6487e2c17e8ed692c4be291f8428650e2884230962f69ca8",
-    "web/learner-workspace-copy.hy.mjs": "8f744cfd0c2aab2ed92291d7417607a65d1b7f10a71db977e85f520ebe6f124c",
+    "web/learner-workspace-copy.hy.mjs": "6ae8981df62217db6561d1e012500527a6f2ef8f5e7dc00ee102f7f5fc6ac244",
     "web/learning-audio.mjs": "69f6f9fda6e47e3357df600f87c645cd0d7a3109680accdcbffbfeee240f4529",
     "web/learning-copy.hy.mjs": "0ffdc4da5e0f8b9889e455dca77c89a96b620f8ccfaa2145bd5c3280544384ad",
     "web/learning-extensions.mjs": "c3c161b1d83fe8de6b3c1f61fce1fc5084103df38db9746b4d5a998c97f7fa11",
@@ -221,7 +221,7 @@
     "web/student-history.mjs": "d48bdf48ec5ecb0f4fb28ed09c3c3e0a4d88215bf3a8cb8c2cf57e2b3c6783e9",
     "web/student-home-model.mjs": "ac9a902ed87e4085bc1051d6a9b0257714fca5378983ac116e37e7e66619d979",
     "web/student-mobile-navigation.mjs": "9fd8a7d54cb85463f12c756e72d5c89f1cad482d1af90726ce719e9e2ec6aed6",
-    "web/student-sent-practice.mjs": "4366f6a4866d20f94e0db6b3d95294baeb0cad6149df49460929601ee33a8cc2",
+    "web/student-sent-practice.mjs": "67a5ba7409d02ffafb1b59ed886396972fc443d0aa52c618d44c64a0e25cf02e",
     "web/student-shell.css": "4e50c8291c892becd09ae27717db784e18ad5676db2e8e32886a22ad37d93ead",
     "web/student-shell.js": "2638631406b464c459b59ab2bf90779174f3d78dd93bdf59a24a44f057a0fe7c",
     "web/student-signout.mjs": "3245fff99ada5b039563586e0f0a7b736c292f66341131b8f0d92ce93e08f8bf",
@@ -314,8 +314,8 @@
       "sha256": "5299f4f748e67485718d9400af5a00d5546d683490fac96ec68d45ff125a5d4b",
       "bytes": 46223
     },
-    "_assets/app-4LXWKLXC.js": {
-      "sha256": "8dad5ed7ff40aadc6284bb03d6d4134550d5b6bfae7aa757815bbe55f3152ed2",
+    "_assets/app-XSSW3JJY.js": {
+      "sha256": "eb087448bb9fcda744bf82357d933e6be4fd25e53a9c0ff14904544d0be0defc",
       "bytes": 23083
     },
     "_assets/assessment-I2UB7WND.css": {
@@ -342,9 +342,9 @@
       "sha256": "fdb9ece4c07945112519df416b6c4605bfa8528336a6d5a87402264a22af3ae2",
       "bytes": 1518
     },
-    "_assets/components-F56XIDMP.css": {
-      "sha256": "7efc38d18616e35251a336ac65008a2782851eda54f90e915b9556e0fa3e78da",
-      "bytes": 9812
+    "_assets/components-GKY67QHL.css": {
+      "sha256": "5a0624b6ad3448caf26bc0233e041451c1fd2569377c1592dfc2afe1c44a7950",
+      "bytes": 10365
     },
     "_assets/content-6UCIOIY4.css": {
       "sha256": "0d694d3af0d20551f8069698d0b9fdd01d925df846581c1007df511045235fd9",
@@ -414,8 +414,8 @@
       "sha256": "138eeafa31318a292ba2d8ee8407c112dd756a4e34d87dc8ffccff5c3ea25c96",
       "bytes": 12867
     },
-    "_assets/course-page-KGQ6KYQ7.js": {
-      "sha256": "b27cef2ca0ac6dece4da8528be14d54107c76cfd8a0674d54a1f75f6fb5ece8b",
+    "_assets/course-page-6CKADEUV.js": {
+      "sha256": "391ca03a1e690f6f9b07c2bdbb0ba8b2bd9e0eff2e72f5841d65d8f582b093eb",
       "bytes": 47674
     },
     "_assets/course-workspace-3LKFRZV6.css": {
@@ -454,8 +454,8 @@
       "sha256": "71e076bc7d2878ff56f0e9db2d96dd9310c2d57f64d8f23be8139a57209000cf",
       "bytes": 15600
     },
-    "_assets/materials-page-QOIR4HOH.js": {
-      "sha256": "a3724f396be7daa803f33a4af6e0bfa65fd60e243317bf5070f236976322c123",
+    "_assets/materials-page-KCWMV25G.js": {
+      "sha256": "4ff420b79d46c33b48500c4b86ffe13358332c055dc582f163f2c3bf78ce8de4",
       "bytes": 986
     },
     "_assets/multi-subject-2LCRVJW7.css": {
@@ -478,13 +478,13 @@
       "sha256": "8fc49cbbad2c1fd74c069d2418f0ed51086028adb1fcc044401b09f0ba6d728a",
       "bytes": 4425
     },
-    "_assets/practice-7VV5TDST.js": {
-      "sha256": "6bfb6ecfad3fe544809e7fabbdfd09f619b6ff6041d0e5253987d43037bc50c1",
-      "bytes": 24454
-    },
     "_assets/practice-PJR2ABOU.css": {
       "sha256": "02b091f4797d56cb4e3724761b327f2151b8d760d9dbf1e8ab330b7c0c07482d",
       "bytes": 3348
+    },
+    "_assets/practice-SGE775QX.js": {
+      "sha256": "1446e0fc440bd7c7518a18e232b6166888a63cd67cefbcd5c6354c8819d968c0",
+      "bytes": 24454
     },
     "_assets/privacy-3OZYNH3M.js": {
       "sha256": "4b6902355a17285ce73e3cbbd5882d82458599f453fa4f9a06e764b93133d5e1",
@@ -542,8 +542,8 @@
       "sha256": "fd28819b26710862e98ae0007432bb9b9e69e58fd438961e6d75f0287ccc1b4b",
       "bytes": 16087
     },
-    "_assets/session-watchdog-5VK2HDFX.js": {
-      "sha256": "90676786173abb018bcd6081b1232f5f3f12caba9cf850d6eba9b1d8a9f624a5",
+    "_assets/session-watchdog-W7V6MBD5.js": {
+      "sha256": "a1c91fef2cfe8dd4c1b59b5fcfc715a28ec46cb7acc2b5eb4824b6fc624ce36e",
       "bytes": 751
     },
     "_assets/shared-2NQ4GVSJ.js": {
@@ -554,17 +554,17 @@
       "sha256": "f445b7e8b426c376da56befdd3d71399e5706e40a285405f129533c60b85be8d",
       "bytes": 5526
     },
-    "_assets/shared-37XFLB4Z.js": {
-      "sha256": "54f4a26bdfcf053906bc308462d2c4ba8eb1fdb2bed8cb3612096528ae76ef0e",
-      "bytes": 628
-    },
     "_assets/shared-3PFUV7NA.js": {
       "sha256": "38eb54baed11a66203d10a4c1dd3f767bcbf0bc47284e98ff6eace3c9c5bbf8d",
       "bytes": 448
     },
-    "_assets/shared-3PGRW3PQ.js": {
-      "sha256": "f57a1a36c7c886184f27351aa203c885f35e6c67f55984ce05a4feba702883d1",
-      "bytes": 11155
+    "_assets/shared-3TFWF77Z.js": {
+      "sha256": "a8e268160702710d60713ee5980c2aebedf8eb172e8610652e3bbced1f892c27",
+      "bytes": 4113
+    },
+    "_assets/shared-5BL4CGEG.js": {
+      "sha256": "f4395ebd13b51e77b23b5e85a11fb8eeed4248f0b7d6778559f80c297d8c4ba0",
+      "bytes": 86404
     },
     "_assets/shared-5H7T6EYT.js": {
       "sha256": "906aa267e2cc4350a967309ee819e5b68ed496c26a698d7c7fc7e375097197cd",
@@ -582,25 +582,21 @@
       "sha256": "0bcd3d14fa09655c39076bace9c3fc2b09624197f14027ba8aa9065b1d984b65",
       "bytes": 525
     },
+    "_assets/shared-AB2M752W.js": {
+      "sha256": "a975d6aee0f67afff93eeada78f7133595ab0fe72abc47e32824e68af3999baf",
+      "bytes": 3224
+    },
     "_assets/shared-AEF7AIMI.js": {
       "sha256": "fda0b7e7ffa6d0b8208ee5387f6066b7407225c185fe6635367efd0e639150ab",
       "bytes": 4208
-    },
-    "_assets/shared-AGBMNI76.js": {
-      "sha256": "a08855d5b9e4882322d7094c83f7e4bc3968959058ace4096b364107898f7c1b",
-      "bytes": 60188
     },
     "_assets/shared-AOHFE3PZ.js": {
       "sha256": "3ff970425f13b4d76203d0aa88f3554fa8627e6ba0c61cad1e39dec8d4795655",
       "bytes": 2574
     },
-    "_assets/shared-C6KFOIQ7.js": {
-      "sha256": "ebe9935f5984b03e69a1504434551357a91935319ef7f3ff17955ef7f6e29829",
-      "bytes": 4113
-    },
-    "_assets/shared-CYTO7ZRX.js": {
-      "sha256": "b3b1104704ec19a41d66bee42dccaef9071c709019f8da9e255d46f00c2525ec",
-      "bytes": 52570
+    "_assets/shared-AOZQSJW4.js": {
+      "sha256": "cc576323e442778535a968e86f622df47a512fb5b32bc9992f4137d46ff5f918",
+      "bytes": 12997
     },
     "_assets/shared-DNO2A6Y7.js": {
       "sha256": "45be65816c6907afb1b35edd89b42e9c9775ecb201b968f8cf87f3c2560cf49d",
@@ -614,9 +610,17 @@
       "sha256": "d46271481d41b6b0be7e9b51fd7b023f7a5c7ca2e9c3348e998853705b08ca81",
       "bytes": 37499
     },
+    "_assets/shared-FKC66BN4.js": {
+      "sha256": "bfd0a8af3716f1d60252f89c67c07e0771dc90d131b08f9783ad08db5d7b0f23",
+      "bytes": 628
+    },
     "_assets/shared-FP7DK7WK.js": {
       "sha256": "3e053e7dbd47eb96a9795a4782571d5231314d5aa837877d34b8354366de36a5",
       "bytes": 332
+    },
+    "_assets/shared-G6JRHUTJ.js": {
+      "sha256": "34cf31b495474c3461bc1c98003372ec5bff36d922303eb4bfcb7d2b1ff3c3cb",
+      "bytes": 52570
     },
     "_assets/shared-GDM766AW.js": {
       "sha256": "965b3f809702337a6e151ae581572afc1b7b89eb9b9a17c0515f4ffc0cde8543",
@@ -638,9 +642,21 @@
       "sha256": "b0b1a962af8233b27bab3c176b4bbcfb80f59e37c041f85f9eee08ab930f118e",
       "bytes": 638
     },
+    "_assets/shared-HR76GJKL.js": {
+      "sha256": "dc0d649b22cf7d98dc1c504d9903a7edd3b73b1045f858c0926a8926320fa7ae",
+      "bytes": 30005
+    },
     "_assets/shared-IK5KJEY6.js": {
       "sha256": "f31585ba6feab4d4877d526b479d95183e04286557bfe7e965ef58fbe31fecda",
       "bytes": 4971
+    },
+    "_assets/shared-IO7OM4TZ.js": {
+      "sha256": "7cb4d2411a25780d6dd7dcd27307fcfa5e686d2abcb0898f0188ecd0e7d470c0",
+      "bytes": 11155
+    },
+    "_assets/shared-IXUC256N.js": {
+      "sha256": "4ce6b2dd4a350770a87db312ac1b285b39e9f7cafa5847646ccecb2cb69e630d",
+      "bytes": 35961
     },
     "_assets/shared-J5OAIOL3.js": {
       "sha256": "f6c70c96ac01d26249cb418ddcbce200b2f69bbe3b9373249a388fe5e87be79d",
@@ -649,6 +665,14 @@
     "_assets/shared-K74MURXX.js": {
       "sha256": "b0b549745b4d3f64edf1b833c7d1f88ecb09552456c6821813b34221cb2c76cb",
       "bytes": 7953
+    },
+    "_assets/shared-KI3CX2AA.js": {
+      "sha256": "1bda267fd23d1df49780b0629eb5b0bf72a7e6f13d76de4c45ceb124bf18f1be",
+      "bytes": 64328
+    },
+    "_assets/shared-KLK2YQOW.js": {
+      "sha256": "b59b59fc3427dadeb7c4fe72095458bc6caee7921a645ae3ee5aa70f093c496c",
+      "bytes": 39331
     },
     "_assets/shared-LMOIXSB6.js": {
       "sha256": "bf79cd33b7eead388dfcd6e36e4f169130d0c5a8d92b2a846c86bd5c24fb8c6c",
@@ -662,10 +686,6 @@
       "sha256": "8ae2b4bab61d5ce4d565002548ed18832e199ed32525f21c50c6f2f15cc8419e",
       "bytes": 2168
     },
-    "_assets/shared-NSJKB3QE.js": {
-      "sha256": "64744b6785ef9fb29b2e58f29a31b945bdb5e3dcd3630e8668798cbeb66bd583",
-      "bytes": 35961
-    },
     "_assets/shared-NXUMGNC5.js": {
       "sha256": "3726dd4c6ab2fa1e56b3098630b57a77c911a8d05cfde4a72e32f82bab94aa96",
       "bytes": 8509
@@ -673,6 +693,10 @@
     "_assets/shared-O6IQX5AQ.js": {
       "sha256": "f45c7e66030176f7a80f2d00819e1da4c155f36e23cf506708c03a8f8460ad6c",
       "bytes": 2479
+    },
+    "_assets/shared-OFYZBVPX.js": {
+      "sha256": "311bf26a09899037c5de02e67f464d83b7980de477a8d0353380d259db23c8d6",
+      "bytes": 13040
     },
     "_assets/shared-OZFV2AR4.js": {
       "sha256": "08257b336ad9609185f896fd278e35880410e1da9f279c0257d48b190f76e9de",
@@ -702,25 +726,21 @@
       "sha256": "e6ac556a15b8d8ac36db4338ae53e57b5d6ef9052a11e2698de414ae800f2c1e",
       "bytes": 4373
     },
+    "_assets/shared-QODB5OJQ.js": {
+      "sha256": "ec604a3e57da5c6d9e2eeed4008e8df69d8406c43e9a8d258117e75be897b414",
+      "bytes": 36173
+    },
     "_assets/shared-R6WZMXDU.js": {
       "sha256": "f7145e43328761db8eff0c6d471836d1a8e7f8e7b1a0316a4c09bcc3cdda3061",
       "bytes": 20479
     },
+    "_assets/shared-RKTWXT3G.js": {
+      "sha256": "69ae5cba10754dc3681b60b0f87827f5817b401a4e80b6e493a31dacb1c307c1",
+      "bytes": 579
+    },
     "_assets/shared-RV44EAVW.js": {
       "sha256": "c4c69efc906eb3b2b2a1c4bb04ecc57ca4c7a86f2282319b5a7a166b9cdf0b74",
       "bytes": 138
-    },
-    "_assets/shared-SA7VVQE2.js": {
-      "sha256": "de5fae4f1f68ed9e7f37ecc9e97279ed794fc2b8e6d3327372d01dd785e73bd3",
-      "bytes": 3154
-    },
-    "_assets/shared-SJSECD5E.js": {
-      "sha256": "3fe69c1e4737a569019e2221708556d707406a3d95dc3f0981a8975be2e07920",
-      "bytes": 86224
-    },
-    "_assets/shared-SO257GWS.js": {
-      "sha256": "d08ddeecf256fc756b1be299d0f023fd5958f59670814c450ffe2a849e8bf08a",
-      "bytes": 12997
     },
     "_assets/shared-SRCHQJBV.js": {
       "sha256": "ccc9d4bc10787bf57cb68e2ec1514f90a224e8173f8bcf39d6ece7bd58ba5490",
@@ -742,6 +762,10 @@
       "sha256": "9ed31cecc4c3a9f15278cb5ea5e68cf5e3a400d8e3c312bdefdc5ad1464ca207",
       "bytes": 8836
     },
+    "_assets/shared-UWAOMQFO.js": {
+      "sha256": "f2939304cf18a4fab57bdd6ebdb5bad2ff418b843adb9519ddd08ef824ef8fb0",
+      "bytes": 60188
+    },
     "_assets/shared-VO4VIDO3.js": {
       "sha256": "f2553ca576687e05891f743c4ad343df500385734b95095a52a76c2d788b8fe4",
       "bytes": 65709
@@ -754,10 +778,6 @@
       "sha256": "6d1be73da0c196fb3a5372744f6b24aa7e4329206efb280fc03d0842336cf0c5",
       "bytes": 4599
     },
-    "_assets/shared-WOQ2YARB.js": {
-      "sha256": "1f0d10236a6c97e0323bc25b3cc995814bb49756cd2e9736bbd377d6ffd8bade",
-      "bytes": 579
-    },
     "_assets/shared-XHZJRGKC.js": {
       "sha256": "407d5496c89334b18cb90765ae3945aa51bd6b2bccf5cd6c1b5159938c277ada",
       "bytes": 2176
@@ -766,13 +786,9 @@
       "sha256": "8d62af543c22f9a379b55dc8ea385db3ec00e79bfe885fea51850354c7333841",
       "bytes": 2206
     },
-    "_assets/shared-XQUELMYG.js": {
-      "sha256": "cc231bb77b9d4fdf4de8a954b026b86bd1e63f33ea52b06cea59ca8d6caed228",
-      "bytes": 3224
-    },
-    "_assets/shared-YHFL4FX2.js": {
-      "sha256": "90cb8904f3957a46acd0faddba537853b2bbfba564d8648052e7d9b0382076dc",
-      "bytes": 30005
+    "_assets/shared-Y3C4JNCO.js": {
+      "sha256": "ff460dc98b9e3cfd234427becf9349c77d560a6516300fb7fbf59116f05e0df9",
+      "bytes": 3154
     },
     "_assets/shared-YHH575T2.js": {
       "sha256": "80381cc9f98906a0aafa2b1a8fe6e8bea011b239835ea5632f5603ae409c1d15",
@@ -782,22 +798,6 @@
       "sha256": "dd460a7fbd8ab41667a8296ecd85d3b19aecf3d4463c4c102ddc54f54c9a949c",
       "bytes": 1124
     },
-    "_assets/shared-YM64BE24.js": {
-      "sha256": "f19477cd23098360626bf13d5757448502db401b7f23699e153431d36c95e7a4",
-      "bytes": 36173
-    },
-    "_assets/shared-YRFUHN3I.js": {
-      "sha256": "5a23db9f91e9ba97f7cab8a8cedcdf9afd0038b6a5c91eb283ebceb0719d6cdd",
-      "bytes": 39331
-    },
-    "_assets/shared-ZKNHNGKR.js": {
-      "sha256": "35b451fee9bcaea5db0485d08acd6cfb51c2bf3cf0159c2e64c0dca364e80205",
-      "bytes": 63674
-    },
-    "_assets/shared-ZP45D67N.js": {
-      "sha256": "0d86683b94fd9cba0d2332ead66a26b8fe826c9240ec9b97f45c188ac81c3a68",
-      "bytes": 13040
-    },
     "_assets/staff-forest-X6UGIVJ7.css": {
       "sha256": "7c0dff1a8f045a631c02550ba0fbd4e9e38846bd7a8b4a3597dedc6878ede694",
       "bytes": 15121
@@ -806,13 +806,13 @@
       "sha256": "9c2083a44d69fb2cb62f177692c0a5524d594a39755845c1e4f97e9a21a54031",
       "bytes": 79049
     },
+    "_assets/student-shell-3GD6B5VJ.js": {
+      "sha256": "4f9dd99db03d53d3dffd0fd93b5879acbf64bb94f098f7d1d152c94d6f60459b",
+      "bytes": 9103
+    },
     "_assets/student-shell-KSUEZ4QZ.css": {
       "sha256": "898b6f67c5e1b1a4251e274858610f5ffc4f9a5f27097bf5710332cd7cf23ce1",
       "bytes": 14185
-    },
-    "_assets/student-shell-VHDZVPWW.js": {
-      "sha256": "bef9a450f734b6342a03492c7a1b9b0b66e8a0ab3c029ea0db29102724f656d6",
-      "bytes": 9103
     },
     "_assets/student-surfaces-3X44AXFC.css": {
       "sha256": "9c1c341e2f98eb3355a86ce401f7c23927e64862c83bf5633b685ec2aab5e6b9",
@@ -826,16 +826,16 @@
       "sha256": "b6dbd3db36235f21cf01b12c75403c36ab11c36d02cf46d319d448028e10a951",
       "bytes": 10940
     },
-    "_assets/teacher-6U2UCXI2.js": {
-      "sha256": "c3f0405cec5818b703d189944c157af99743f891df0b8360c80eccb505403342",
-      "bytes": 97494
-    },
     "_assets/teacher-class-workspace-L3CT67L6.css": {
       "sha256": "89460059b232908891a8f8e42156d162b1cc52116f52dea588ba6c41129c5a8a",
       "bytes": 4671
     },
-    "_assets/teacher-dependencies.bundle-V644U3OV.js": {
-      "sha256": "973d8515ec62f86114a11f7edba9f2c3dc3e4b1ff11c8c0c001375b772233bd2",
+    "_assets/teacher-CYKRONBZ.js": {
+      "sha256": "691df7f0f86cbbee9db875b4428cbb83296ae0436ee113a19c5ed1a64b8ece4c",
+      "bytes": 97494
+    },
+    "_assets/teacher-dependencies.bundle-H32ARL63.js": {
+      "sha256": "27ec90f84dd7dd7063dbfe63fedd519260e1561df6d108730662e6f1059fda9b",
       "bytes": 1684
     },
     "_assets/teacher-GLVTTTE3.css": {
@@ -893,7 +893,7 @@
   },
   "pages": {
     "account-access.html": {
-      "sha256": "60491d5f7067fdd2c1ec7dfcd89cd7738c12acf65ecc26d9969fc4f63c25f0cb",
+      "sha256": "cc2000347637f3347c71f20cf2bf9eb170133842acd4b0bda307ca2de1f6b016",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -905,7 +905,7 @@
       ]
     },
     "admin-security.html": {
-      "sha256": "de8e37bb1c066803378b039b20e2c70840ba2188e69689b367ddda0d2542d2b3",
+      "sha256": "d29eb1c02ee6def01bde88c162513cb26b08d296323892199df74713eedb9ff1",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -920,7 +920,7 @@
       ]
     },
     "admin.html": {
-      "sha256": "d379a2e2107a0f7bb9901e1bc15ae240a75aea44be44d9e9475d18e13d32af0c",
+      "sha256": "1859333d06b32a691f65109f5cb84352ab88a5c9d739d01b962aff636a11760a",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -934,14 +934,14 @@
       ]
     },
     "assessment.html": {
-      "sha256": "b0c816bd87c38ece6769a813e687f97480dcc6a09b000e5fd863e01bf92da0d9",
+      "sha256": "8192963e74739aa50dbf968f6c446549465636183e688595865e3849384db9fe",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/tokens-CRMQSGAY.css",
         "/_assets/base-QRMLSLIF.css",
         "/_assets/styles-T4TKJNSY.css",
         "/_assets/ux-FFXEA6D5.css",
-        "/_assets/components-F56XIDMP.css",
+        "/_assets/components-GKY67QHL.css",
         "/_assets/student-shell-KSUEZ4QZ.css",
         "/_assets/assessment-I2UB7WND.css",
         "/_assets/role-layout-VWF6AI7N.css",
@@ -949,11 +949,11 @@
         "/_assets/role-router-H7MQ7VKL.js",
         "/_assets/assessment-UAQWMAA3.js",
         "/_assets/ux-H33ZLJU2.js",
-        "/_assets/student-shell-VHDZVPWW.js"
+        "/_assets/student-shell-3GD6B5VJ.js"
       ]
     },
     "content-bank.html": {
-      "sha256": "41dc4de29d0e0eb0fc4df4d781b2b3f1b2bc9bb63e5a410f2761e3059942a53b",
+      "sha256": "73fe093d5c544e1ddbbfed0bf2127d87defb9c162c85bcdaa921091462e776ae",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -969,7 +969,7 @@
       ]
     },
     "content-curriculum.html": {
-      "sha256": "c840eada71211455e512767ca2c9bb006faa57d733bd95d2f30433c7134ef751",
+      "sha256": "a4110a7675f168dcc0f34fd917dd4c913460be298bb56d7fe1d8c93ac8d05354",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -983,7 +983,7 @@
       ]
     },
     "content-evidence.html": {
-      "sha256": "22528e49bec92226d9be93f4bc56cb5790343f2911bea2eb5105afe0cb3a6f9e",
+      "sha256": "a71382ed23170c6b5d4a6f5533ea5988f33c5ecccdf6a69403f527a7ffaa8919",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -997,7 +997,7 @@
       ]
     },
     "content-guides.html": {
-      "sha256": "2caa187cc6442106de5c965c018b22cb887c32febb1d9f07da6e3d52dbd9d066",
+      "sha256": "f14c92a3f21060d0faf55d13e8a8b21426d560b8a3fef3603acfa5a49b1d905e",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -1010,7 +1010,7 @@
       ]
     },
     "content-item.html": {
-      "sha256": "344c63368faa48dbdb9bafe70efb033dddfd141b2b1a0f0f844d4b7ad4ffda58",
+      "sha256": "65771681d0ca4b3508de5a0130f01553677085adcdc490567b5e31434a7a0904",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -1025,7 +1025,7 @@
       ]
     },
     "content-materials.html": {
-      "sha256": "b75668eee8459dfbaabce3ae3ac8d4e4157cfd7c0afd89c2614b7e663b286a54",
+      "sha256": "3d5a3458e031ecb56e0224f4d1de88b80b5f67d233a432c18ddfe50230efecf7",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -1040,7 +1040,7 @@
       ]
     },
     "content-misconceptions.html": {
-      "sha256": "61cb60945660adf62bb3d52a8fcf7aad048b69aef351cde1bfeacf66cfce255d",
+      "sha256": "701a9e8dd8d15dc4f3b903150d54485f884e6458091a23753679af04569b0df2",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -1053,7 +1053,7 @@
       ]
     },
     "content-review.html": {
-      "sha256": "cafbb6a897be7511ac6466ef6919b6804465574a26eddce026b6c4405e3cab91",
+      "sha256": "220e6314815d7430f7215a1dfaaf1ad9f70c0dfff74c975f1a9de1007d97ae65",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -1067,7 +1067,7 @@
       ]
     },
     "content.html": {
-      "sha256": "c385a41e38c084fa8514345994b8e0af3f30d8ce35e192ef2422505c877f8367",
+      "sha256": "db55ca89f377e0bb7fe0513067e49ad13c0429e9f6d33d563c50780d34797bea",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -1081,27 +1081,27 @@
       ]
     },
     "course.html": {
-      "sha256": "b9bfdf2d4bb73fb565a413321159c399beb6720e30165b5a3527943fe3d14235",
+      "sha256": "02b13ee473432efcc08b66f40a96b233a85c00eda582c9dd78e963f2f35cb443",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/tokens-CRMQSGAY.css",
         "/_assets/base-QRMLSLIF.css",
         "/_assets/styles-T4TKJNSY.css",
         "/_assets/ux-FFXEA6D5.css",
-        "/_assets/components-F56XIDMP.css",
+        "/_assets/components-GKY67QHL.css",
         "/_assets/student-shell-KSUEZ4QZ.css",
         "/_assets/multi-subject-2LCRVJW7.css",
         "/_assets/role-layout-VWF6AI7N.css",
         "/_assets/course-workspace-3LKFRZV6.css",
         "/_assets/written-work-COXEHCPG.css",
         "/_assets/student-forest-Y2SPMMUU.css",
-        "/_assets/student-shell-VHDZVPWW.js",
-        "/_assets/course-page-KGQ6KYQ7.js",
+        "/_assets/student-shell-3GD6B5VJ.js",
+        "/_assets/course-page-6CKADEUV.js",
         "/_assets/ux-H33ZLJU2.js"
       ]
     },
     "curriculum-transition.html": {
-      "sha256": "175a103d8aa86d68e7acc86bb25332d082bc382e09cadd2ee006712daf57a4db",
+      "sha256": "9ac36d6492f16c4c5a81ad5da5daf016290c7bada1b6818959679785c4193031",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -1116,7 +1116,7 @@
       ]
     },
     "data-notice.html": {
-      "sha256": "d87d6ac4bea05de34a217743271c5cbbe28b4b447cae35acb2f6b298d7ac8685",
+      "sha256": "e460e39cdaa4c594c29d0816bbb492f720660d65328cf1880108623dbd728ab7",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -1126,34 +1126,34 @@
       ]
     },
     "diagnostic.html": {
-      "sha256": "9cc1163affd692cd4d9847047a8e8974bf5bb0b685a8d3a65ad8a09bcbb4b43b",
+      "sha256": "5b9f9231be6cb3f61983c69b1da718ada7b7e1ad93f4438e97e8e38916ae25a7",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/tokens-CRMQSGAY.css",
         "/_assets/base-QRMLSLIF.css",
         "/_assets/styles-T4TKJNSY.css",
         "/_assets/ux-FFXEA6D5.css",
-        "/_assets/components-F56XIDMP.css",
+        "/_assets/components-GKY67QHL.css",
         "/_assets/student-shell-KSUEZ4QZ.css",
         "/_assets/assessment-task-DSMRRM4M.css",
         "/_assets/role-layout-VWF6AI7N.css",
         "/_assets/student-forest-Y2SPMMUU.css",
         "/_assets/role-router-H7MQ7VKL.js",
         "/_assets/diagnostic-MHBHUUNJ.js",
-        "/_assets/session-watchdog-5VK2HDFX.js",
+        "/_assets/session-watchdog-W7V6MBD5.js",
         "/_assets/ux-H33ZLJU2.js",
-        "/_assets/student-shell-VHDZVPWW.js"
+        "/_assets/student-shell-3GD6B5VJ.js"
       ]
     },
     "index.html": {
-      "sha256": "ae83d507f48e3a4b8204c26cfbb7a0ac9ee64f3b3fea363f5ef0670d8412a523",
+      "sha256": "78a8fc5e7c3c8f0a02f351e98ec312b9174f2c4da166410beec3ab38726bd5ca",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/tokens-CRMQSGAY.css",
         "/_assets/base-QRMLSLIF.css",
         "/_assets/styles-T4TKJNSY.css",
         "/_assets/ux-FFXEA6D5.css",
-        "/_assets/components-F56XIDMP.css",
+        "/_assets/components-GKY67QHL.css",
         "/_assets/student-shell-KSUEZ4QZ.css",
         "/_assets/home-VCXJ3AB6.css",
         "/_assets/multi-subject-2LCRVJW7.css",
@@ -1163,22 +1163,22 @@
         "/_assets/resource-assignments-QMFPUKCV.css",
         "/_assets/writing-assignments-X6YKEHWE.css",
         "/_assets/role-router-H7MQ7VKL.js",
-        "/_assets/app-4LXWKLXC.js",
+        "/_assets/app-XSSW3JJY.js",
         "/_assets/home-class-QE6BQX4V.js",
-        "/_assets/session-watchdog-5VK2HDFX.js",
+        "/_assets/session-watchdog-W7V6MBD5.js",
         "/_assets/ux-H33ZLJU2.js",
-        "/_assets/student-shell-VHDZVPWW.js"
+        "/_assets/student-shell-3GD6B5VJ.js"
       ]
     },
     "join.html": {
-      "sha256": "313dd8332d3ae43a0fa73982d4609ff6bd5b5d0835031eb7017fd8fdf10c3a46",
+      "sha256": "e39ccbbd4fb4cb800ca812fe0e324d4309811ab3feb31c551af74617167824c4",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/tokens-CRMQSGAY.css",
         "/_assets/base-QRMLSLIF.css",
         "/_assets/styles-T4TKJNSY.css",
         "/_assets/ux-FFXEA6D5.css",
-        "/_assets/components-F56XIDMP.css",
+        "/_assets/components-GKY67QHL.css",
         "/_assets/responsive-qa-QX32ARRV.css",
         "/_assets/role-layout-VWF6AI7N.css",
         "/_assets/student-forest-Y2SPMMUU.css",
@@ -1187,52 +1187,52 @@
       ]
     },
     "mastery.html": {
-      "sha256": "130004b48ebd7a1f9a0e919340890216fad5cfc6e6173574694f58733bb2f9d4",
+      "sha256": "0d0406345114ced7890e36c9621c1b84a17bd80bd0e2f6113a9f4a97d14aaa88",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/tokens-CRMQSGAY.css",
         "/_assets/base-QRMLSLIF.css",
         "/_assets/styles-T4TKJNSY.css",
         "/_assets/ux-FFXEA6D5.css",
-        "/_assets/components-F56XIDMP.css",
+        "/_assets/components-GKY67QHL.css",
         "/_assets/student-shell-KSUEZ4QZ.css",
         "/_assets/assessment-task-DSMRRM4M.css",
         "/_assets/role-layout-VWF6AI7N.css",
         "/_assets/student-forest-Y2SPMMUU.css",
         "/_assets/role-router-H7MQ7VKL.js",
         "/_assets/mastery-OFWDWQYL.js",
-        "/_assets/session-watchdog-5VK2HDFX.js",
+        "/_assets/session-watchdog-W7V6MBD5.js",
         "/_assets/ux-H33ZLJU2.js",
-        "/_assets/student-shell-VHDZVPWW.js"
+        "/_assets/student-shell-3GD6B5VJ.js"
       ]
     },
     "materials.html": {
-      "sha256": "d8eba99326dc93cbaefbd13c87564abf1bfdf921569d2bc367d09ba7e6309f3c",
+      "sha256": "64e5f658178f522cb8e4937336da264a201aadb6d8b92a482e0e87e821c73bb0",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/tokens-CRMQSGAY.css",
         "/_assets/base-QRMLSLIF.css",
         "/_assets/styles-T4TKJNSY.css",
         "/_assets/ux-FFXEA6D5.css",
-        "/_assets/components-F56XIDMP.css",
+        "/_assets/components-GKY67QHL.css",
         "/_assets/student-shell-KSUEZ4QZ.css",
         "/_assets/student-forest-Y2SPMMUU.css",
         "/_assets/supplementary-resources-WW3LZY2T.css",
         "/_assets/content-materials-IP3IMNMS.css",
-        "/_assets/student-shell-VHDZVPWW.js",
-        "/_assets/materials-page-QOIR4HOH.js",
+        "/_assets/student-shell-3GD6B5VJ.js",
+        "/_assets/materials-page-KCWMV25G.js",
         "/_assets/ux-H33ZLJU2.js"
       ]
     },
     "physics-7.html": {
-      "sha256": "6961dfaf055c4b21153b150531e92e750f544b8258957dad1072c72c27d2eabe",
+      "sha256": "885410d8f246532f7cfca85a29a85000a0b6c88990fffe2379e8cd5ae7e6caab",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/tokens-CRMQSGAY.css",
         "/_assets/base-QRMLSLIF.css",
         "/_assets/styles-T4TKJNSY.css",
         "/_assets/ux-FFXEA6D5.css",
-        "/_assets/components-F56XIDMP.css",
+        "/_assets/components-GKY67QHL.css",
         "/_assets/student-shell-KSUEZ4QZ.css",
         "/_assets/physics-7-T34MKSRT.css",
         "/_assets/role-layout-VWF6AI7N.css",
@@ -1240,31 +1240,31 @@
         "/_assets/role-router-H7MQ7VKL.js",
         "/_assets/physics-7-GPTP7NAM.js",
         "/_assets/ux-H33ZLJU2.js",
-        "/_assets/student-shell-VHDZVPWW.js"
+        "/_assets/student-shell-3GD6B5VJ.js"
       ]
     },
     "practice.html": {
-      "sha256": "b9c44eb32d5630d1854882a797c6ee0172a36bf2ba55cc116a58b3a03cd45d01",
+      "sha256": "7469bf666c938616b226235790bb09d90ca2342a6f84e6641f6be9de484fc61b",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/tokens-CRMQSGAY.css",
         "/_assets/base-QRMLSLIF.css",
         "/_assets/styles-T4TKJNSY.css",
         "/_assets/ux-FFXEA6D5.css",
-        "/_assets/components-F56XIDMP.css",
+        "/_assets/components-GKY67QHL.css",
         "/_assets/student-shell-KSUEZ4QZ.css",
         "/_assets/practice-PJR2ABOU.css",
         "/_assets/role-layout-VWF6AI7N.css",
         "/_assets/student-forest-Y2SPMMUU.css",
         "/_assets/role-router-H7MQ7VKL.js",
-        "/_assets/practice-7VV5TDST.js",
-        "/_assets/session-watchdog-5VK2HDFX.js",
+        "/_assets/practice-SGE775QX.js",
+        "/_assets/session-watchdog-W7V6MBD5.js",
         "/_assets/ux-H33ZLJU2.js",
-        "/_assets/student-shell-VHDZVPWW.js"
+        "/_assets/student-shell-3GD6B5VJ.js"
       ]
     },
     "privacy.html": {
-      "sha256": "6b769abb7e81c2d954615042833acb4620d8042c2de288c48cfa9849a93061d1",
+      "sha256": "bed7d7b69bafed4ef4e0a82a4397c5d94525d1cd9b3178444b0ac55612a858a3",
       "assets": [
         "/_assets/auth-challenge-GUDH7RCV.css",
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
@@ -1279,44 +1279,44 @@
       ]
     },
     "progress.html": {
-      "sha256": "af6373ca5bd7b98a9e55b86f1f918b0fef65bdfea256f21dbc2d5425b8ac68eb",
+      "sha256": "770fbce7bb71369bcf07f682cb0a5968de5cec1e5c3767b3f895b47deaa77f86",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/tokens-CRMQSGAY.css",
         "/_assets/base-QRMLSLIF.css",
         "/_assets/styles-T4TKJNSY.css",
         "/_assets/ux-FFXEA6D5.css",
-        "/_assets/components-F56XIDMP.css",
+        "/_assets/components-GKY67QHL.css",
         "/_assets/student-shell-KSUEZ4QZ.css",
         "/_assets/progress-ATV5XFWF.css",
         "/_assets/role-layout-VWF6AI7N.css",
         "/_assets/student-forest-Y2SPMMUU.css",
         "/_assets/progress-J4LBYXMQ.js",
         "/_assets/ux-H33ZLJU2.js",
-        "/_assets/student-shell-VHDZVPWW.js"
+        "/_assets/student-shell-3GD6B5VJ.js"
       ]
     },
     "resource-library.html": {
-      "sha256": "ec180d2dc0a1aa80351246fe117ecd3ec9b65dcacae75373085d0b7b079b8f16",
+      "sha256": "f715efb795499ce89715e4b7e2136ad711b2015cbdcfcf26a390b67835c653ad",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/tokens-CRMQSGAY.css",
         "/_assets/base-QRMLSLIF.css",
         "/_assets/styles-T4TKJNSY.css",
         "/_assets/ux-FFXEA6D5.css",
-        "/_assets/components-F56XIDMP.css",
+        "/_assets/components-GKY67QHL.css",
         "/_assets/student-shell-KSUEZ4QZ.css",
         "/_assets/student-forest-Y2SPMMUU.css",
         "/_assets/supplementary-resources-WW3LZY2T.css",
         "/_assets/content-materials-IP3IMNMS.css",
         "/_assets/resource-assignments-QMFPUKCV.css",
         "/_assets/staff-forest-X6UGIVJ7.css",
-        "/_assets/materials-page-QOIR4HOH.js",
+        "/_assets/materials-page-KCWMV25G.js",
         "/_assets/ux-H33ZLJU2.js"
       ]
     },
     "school-admin.html": {
-      "sha256": "78e50c950f1b82f1f8cfe6afb8ac5a6e128a2857aefaa68afebf5d649e21b8bd",
+      "sha256": "368fe88b1cf3d43b76049c4b7a911ea576d530fbe3979bc91ab9cb6a6f67da35",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -1328,7 +1328,7 @@
       ]
     },
     "school-teacher.html": {
-      "sha256": "872649a4c12ac524ceb7022b57c3ce460b05c62fc60d1c7f4f1c04aa33abfa3e",
+      "sha256": "406548624bdfb6fb96f0e0b047d806039e7a5d00aa350f0ea5b6efc9fe1e9865",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -1341,7 +1341,7 @@
       ]
     },
     "teacher-workflows.html": {
-      "sha256": "dba061559f9d7420212ca9fdf4c94469820b8c1e8771fba5e0ee2e904d34b54f",
+      "sha256": "01608616d974d92632372341c5690fa98de3159e3916e53e52d9e324ee5a9422",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/tokens-CRMQSGAY.css",
@@ -1351,7 +1351,7 @@
       ]
     },
     "teacher-workspace-preview.html": {
-      "sha256": "ddfbe9cf693a86052827e9d9f4c0d23983351ef862f44a3704f994f4a53b2e70",
+      "sha256": "92ea10f8de667a8c11c640efc6867f6167f885dfc61c361bd7a995782ea1e067",
       "assets": [
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
         "/_assets/styles-T4TKJNSY.css",
@@ -1362,17 +1362,17 @@
       ]
     },
     "teacher.html": {
-      "sha256": "9cf0d1ba3c18a68f6d7844868f9da2018f1e55ed02fdb8f632db8b443d4f69a4",
+      "sha256": "85aad465805b76db901704aa12a46f9c9a12ac225327b9bfb3a29a6a49b6a794",
       "assets": [
         "/_assets/teacher-startup.bundle-MMCLRBTB.js",
         "/_assets/noto-sans-armenian-ui-ded672ae8d54-GUYNGURB.woff2",
-        "/_assets/teacher-6U2UCXI2.js",
-        "/_assets/teacher-dependencies.bundle-V644U3OV.js",
+        "/_assets/teacher-CYKRONBZ.js",
+        "/_assets/teacher-dependencies.bundle-H32ARL63.js",
         "/_assets/tokens-CRMQSGAY.css",
         "/_assets/base-QRMLSLIF.css",
         "/_assets/styles-T4TKJNSY.css",
         "/_assets/ux-FFXEA6D5.css",
-        "/_assets/components-F56XIDMP.css",
+        "/_assets/components-GKY67QHL.css",
         "/_assets/teacher-GLVTTTE3.css",
         "/_assets/responsive-qa-QX32ARRV.css",
         "/_assets/role-layout-VWF6AI7N.css",
@@ -1398,7 +1398,7 @@
     "admin-security.js": "/_assets/admin-security-BE4KK4MN.js",
     "admin.css": "/_assets/admin-OHNA554L.css",
     "admin.js": "/_assets/admin-Z3KDCMAU.js",
-    "app.js": "/_assets/app-4LXWKLXC.js",
+    "app.js": "/_assets/app-XSSW3JJY.js",
     "assessment-task.css": "/_assets/assessment-task-DSMRRM4M.css",
     "assessment.css": "/_assets/assessment-I2UB7WND.css",
     "assessment.js": "/_assets/assessment-UAQWMAA3.js",
@@ -1407,7 +1407,7 @@
     "assignment-activity.css": "/_assets/assignment-activity-3H3QLJS3.css",
     "auth-challenge.css": "/_assets/auth-challenge-GUDH7RCV.css",
     "base.css": "/_assets/base-QRMLSLIF.css",
-    "components.css": "/_assets/components-F56XIDMP.css",
+    "components.css": "/_assets/components-GKY67QHL.css",
     "config.js": "/_assets/shared-RV44EAVW.js",
     "content-curriculum-map.js": "/_assets/content-curriculum-map-OSKXIUY5.js",
     "content-curriculum.css": "/_assets/content-curriculum-7QVRS2Q7.css",
@@ -1427,7 +1427,7 @@
     "content.css": "/_assets/content-6UCIOIY4.css",
     "content.js": "/_assets/content-GKAP5JW2.js",
     "course-gate.js": "/_assets/shared-DNO2A6Y7.js",
-    "course-page.js": "/_assets/course-page-KGQ6KYQ7.js",
+    "course-page.js": "/_assets/course-page-6CKADEUV.js",
     "course-workspace.css": "/_assets/course-workspace-3LKFRZV6.css",
     "curriculum-transition.css": "/_assets/curriculum-transition-L2LI3WGD.css",
     "curriculum-transition.js": "/_assets/curriculum-transition-4JLJ5CJS.js",
@@ -1437,13 +1437,13 @@
     "home.css": "/_assets/home-VCXJ3AB6.css",
     "join.js": "/_assets/join-PKTDLJ5K.js",
     "mastery.js": "/_assets/mastery-OFWDWQYL.js",
-    "materials-page.js": "/_assets/materials-page-QOIR4HOH.js",
-    "multi-subject-home.js": "/_assets/shared-ZKNHNGKR.js",
+    "materials-page.js": "/_assets/materials-page-KCWMV25G.js",
+    "multi-subject-home.js": "/_assets/shared-KI3CX2AA.js",
     "multi-subject.css": "/_assets/multi-subject-2LCRVJW7.css",
     "physics-7.css": "/_assets/physics-7-T34MKSRT.css",
     "physics-7.js": "/_assets/physics-7-GPTP7NAM.js",
     "practice.css": "/_assets/practice-PJR2ABOU.css",
-    "practice.js": "/_assets/practice-7VV5TDST.js",
+    "practice.js": "/_assets/practice-SGE775QX.js",
     "privacy.css": "/_assets/privacy-SDXEJQXH.css",
     "privacy.js": "/_assets/privacy-3OZYNH3M.js",
     "progress.css": "/_assets/progress-ATV5XFWF.css",
@@ -1458,25 +1458,25 @@
     "school-admin.js": "/_assets/school-admin-ZYC22BYH.js",
     "school-teacher.css": "/_assets/school-teacher-RL7ANV2R.css",
     "school-teacher.js": "/_assets/school-teacher-VNTLADAX.js",
-    "session-watchdog.js": "/_assets/session-watchdog-5VK2HDFX.js",
+    "session-watchdog.js": "/_assets/session-watchdog-W7V6MBD5.js",
     "staff-forest.css": "/_assets/staff-forest-X6UGIVJ7.css",
-    "student-courses.js": "/_assets/shared-XQUELMYG.js",
+    "student-courses.js": "/_assets/shared-AB2M752W.js",
     "student-forest.css": "/_assets/student-forest-Y2SPMMUU.css",
     "student-shell.css": "/_assets/student-shell-KSUEZ4QZ.css",
-    "student-shell.js": "/_assets/student-shell-VHDZVPWW.js",
+    "student-shell.js": "/_assets/student-shell-3GD6B5VJ.js",
     "student-surfaces.css": "/_assets/student-surfaces-3X44AXFC.css",
     "styles.css": "/_assets/styles-T4TKJNSY.css",
     "supabase-browser.bundle.mjs": "/_assets/shared-5W7W6DGD.js",
     "supabase-browser.mjs": "/_assets/shared-5W7W6DGD.js",
     "supplementary-resources.css": "/_assets/supplementary-resources-WW3LZY2T.css",
-    "supplementary-resources.mjs": "/_assets/shared-37XFLB4Z.js",
-    "teacher-assignment-workspace.mjs": "/_assets/shared-ZP45D67N.js",
+    "supplementary-resources.mjs": "/_assets/shared-FKC66BN4.js",
+    "teacher-assignment-workspace.mjs": "/_assets/shared-OFYZBVPX.js",
     "teacher-class-workspace.css": "/_assets/teacher-class-workspace-L3CT67L6.css",
-    "teacher-dependencies.bundle.mjs": "/_assets/teacher-dependencies.bundle-V644U3OV.js",
-    "teacher-dependencies.mjs": "/_assets/teacher-dependencies.bundle-V644U3OV.js",
+    "teacher-dependencies.bundle.mjs": "/_assets/teacher-dependencies.bundle-H32ARL63.js",
+    "teacher-dependencies.mjs": "/_assets/teacher-dependencies.bundle-H32ARL63.js",
     "teacher-library.css": "/_assets/teacher-library-4DCAY44R.css",
     "teacher-sent-practice.mjs": "/_assets/shared-OZFV2AR4.js",
-    "teacher-sent-work.mjs": "/_assets/shared-3PGRW3PQ.js",
+    "teacher-sent-work.mjs": "/_assets/shared-IO7OM4TZ.js",
     "teacher-startup.bundle.mjs": "/_assets/teacher-startup.bundle-MMCLRBTB.js",
     "teacher-startup.mjs": "/_assets/teacher-startup.bundle-MMCLRBTB.js",
     "teacher-task-review.mjs": "/_assets/shared-FP7DK7WK.js",
@@ -1486,12 +1486,12 @@
     "teacher-workspace-preview.mjs": "/_assets/teacher-workspace-preview-SFUMYVKU.js",
     "teacher-workspaces.css": "/_assets/teacher-workspaces-5BRVDYUN.css",
     "teacher.css": "/_assets/teacher-GLVTTTE3.css",
-    "teacher.js": "/_assets/teacher-6U2UCXI2.js",
+    "teacher.js": "/_assets/teacher-CYKRONBZ.js",
     "tokens.css": "/_assets/tokens-CRMQSGAY.css",
     "ux.css": "/_assets/ux-FFXEA6D5.css",
     "ux.js": "/_assets/ux-H33ZLJU2.js",
     "writing-assignments.css": "/_assets/writing-assignments-X6YKEHWE.css",
-    "writing-assignments.mjs": "/_assets/shared-WOQ2YARB.js",
+    "writing-assignments.mjs": "/_assets/shared-RKTWXT3G.js",
     "written-work.css": "/_assets/written-work-COXEHCPG.css"
   },
   "graph": {
@@ -1677,7 +1677,7 @@
         }
       ]
     },
-    "_assets/app-4LXWKLXC.js": {
+    "_assets/app-XSSW3JJY.js": {
       "inputs": [
         "web/app.js"
       ],
@@ -1691,7 +1691,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-C6KFOIQ7.js",
+          "path": "_assets/shared-3TFWF77Z.js",
           "kind": "import-statement"
         },
         {
@@ -1711,7 +1711,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-SJSECD5E.js",
+          "path": "_assets/shared-5BL4CGEG.js",
           "kind": "import-statement"
         },
         {
@@ -2308,7 +2308,7 @@
         }
       ]
     },
-    "_assets/course-page-KGQ6KYQ7.js": {
+    "_assets/course-page-6CKADEUV.js": {
       "inputs": [
         "web/course-page.js",
         "web/course-steps.mjs",
@@ -2318,11 +2318,11 @@
       ],
       "imports": [
         {
-          "path": "_assets/shared-YM64BE24.js",
+          "path": "_assets/shared-QODB5OJQ.js",
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-NSJKB3QE.js",
+          "path": "_assets/shared-IXUC256N.js",
           "kind": "import-statement"
         },
         {
@@ -2370,7 +2370,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-SJSECD5E.js",
+          "path": "_assets/shared-5BL4CGEG.js",
           "kind": "import-statement"
         },
         {
@@ -2644,21 +2644,21 @@
         }
       ]
     },
-    "_assets/materials-page-QOIR4HOH.js": {
+    "_assets/materials-page-KCWMV25G.js": {
       "inputs": [
         "web/materials-page.js"
       ],
       "imports": [
         {
-          "path": "_assets/shared-CYTO7ZRX.js",
+          "path": "_assets/shared-G6JRHUTJ.js",
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-YHFL4FX2.js",
+          "path": "_assets/shared-HR76GJKL.js",
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-SA7VVQE2.js",
+          "path": "_assets/shared-Y3C4JNCO.js",
           "kind": "import-statement"
         },
         {
@@ -2682,7 +2682,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-SJSECD5E.js",
+          "path": "_assets/shared-5BL4CGEG.js",
           "kind": "import-statement"
         },
         {
@@ -2766,7 +2766,7 @@
         }
       ]
     },
-    "_assets/practice-7VV5TDST.js": {
+    "_assets/practice-SGE775QX.js": {
       "inputs": [
         "web/practice.js"
       ],
@@ -2776,7 +2776,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-C6KFOIQ7.js",
+          "path": "_assets/shared-3TFWF77Z.js",
           "kind": "import-statement"
         },
         {
@@ -2792,7 +2792,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-SJSECD5E.js",
+          "path": "_assets/shared-5BL4CGEG.js",
           "kind": "import-statement"
         },
         {
@@ -3142,13 +3142,13 @@
         }
       ]
     },
-    "_assets/session-watchdog-5VK2HDFX.js": {
+    "_assets/session-watchdog-W7V6MBD5.js": {
       "inputs": [
         "web/session-watchdog.js"
       ],
       "imports": [
         {
-          "path": "_assets/shared-SJSECD5E.js",
+          "path": "_assets/shared-5BL4CGEG.js",
           "kind": "import-statement"
         },
         {
@@ -3195,71 +3195,6 @@
         }
       ]
     },
-    "_assets/shared-37XFLB4Z.js": {
-      "inputs": [],
-      "imports": [
-        {
-          "path": "_assets/shared-CYTO7ZRX.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-YHFL4FX2.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SA7VVQE2.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-MKMBXD7T.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-HHCBWGZK.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-5SW5A5VX.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-HHIMH6AG.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-O6IQX5AQ.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SJSECD5E.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-Q6S2FGUP.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-TH7E4JKH.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-LMOIXSB6.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SRCHQJBV.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-UKDEMOC3.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-QBCYA7O3.js",
-          "kind": "import-statement"
-        }
-      ]
-    },
     "_assets/shared-3PFUV7NA.js": {
       "inputs": [
         "web/student-signout.mjs"
@@ -3271,57 +3206,17 @@
         }
       ]
     },
-    "_assets/shared-3PGRW3PQ.js": {
+    "_assets/shared-3TFWF77Z.js": {
       "inputs": [
-        "web/teacher-sent-work.mjs"
+        "web/remediation.js"
       ],
       "imports": [
         {
-          "path": "_assets/shared-DRGTFTOD.js",
+          "path": "_assets/shared-YISX2GG4.js",
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-OZKO6444.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-AGBMNI76.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-5H7T6EYT.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-YHFL4FX2.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SA7VVQE2.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-HHCBWGZK.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-5SW5A5VX.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-HHIMH6AG.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-O6IQX5AQ.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SJSECD5E.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-Q6S2FGUP.js",
+          "path": "_assets/shared-5BL4CGEG.js",
           "kind": "import-statement"
         },
         {
@@ -3329,18 +3224,20 @@
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-LMOIXSB6.js",
+          "path": "_assets/shared-VT6KAQQ5.js",
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-UKDEMOC3.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-QBCYA7O3.js",
+          "path": "_assets/shared-SRCHQJBV.js",
           "kind": "import-statement"
         }
       ]
+    },
+    "_assets/shared-5BL4CGEG.js": {
+      "inputs": [
+        "web/learner-workspace-copy.hy.mjs"
+      ],
+      "imports": []
     },
     "_assets/shared-5H7T6EYT.js": {
       "inputs": [
@@ -3378,41 +3275,18 @@
       ],
       "imports": []
     },
-    "_assets/shared-AEF7AIMI.js": {
+    "_assets/shared-AB2M752W.js": {
       "inputs": [
-        "web/auth-challenge-config.mjs",
-        "web/auth-challenge.mjs"
-      ],
-      "imports": []
-    },
-    "_assets/shared-AGBMNI76.js": {
-      "inputs": [
-        "web/teacher-task-draft-workspace.mjs",
-        "web/teacher-task-editor.mjs",
-        "web/teacher-task-form.mjs",
-        "web/teacher-task-send.mjs",
-        "web/teacher-task-source-client.mjs",
-        "web/writing-assignments.mjs"
+        "web/resource-navigation.mjs",
+        "web/student-courses.js"
       ],
       "imports": [
         {
-          "path": "_assets/shared-5H7T6EYT.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SA7VVQE2.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-HHIMH6AG.js",
+          "path": "_assets/shared-HHCBWGZK.js",
           "kind": "import-statement"
         },
         {
           "path": "_assets/shared-O6IQX5AQ.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SJSECD5E.js",
           "kind": "import-statement"
         },
         {
@@ -3424,14 +3298,21 @@
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-LMOIXSB6.js",
+          "path": "_assets/shared-QBCYA7O3.js",
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-QBCYA7O3.js",
-          "kind": "import-statement"
+          "path": "_assets/shared-KI3CX2AA.js",
+          "kind": "dynamic-import"
         }
       ]
+    },
+    "_assets/shared-AEF7AIMI.js": {
+      "inputs": [
+        "web/auth-challenge-config.mjs",
+        "web/auth-challenge.mjs"
+      ],
+      "imports": []
     },
     "_assets/shared-AOHFE3PZ.js": {
       "inputs": [
@@ -3439,47 +3320,13 @@
       ],
       "imports": []
     },
-    "_assets/shared-C6KFOIQ7.js": {
+    "_assets/shared-AOZQSJW4.js": {
       "inputs": [
-        "web/remediation.js"
+        "web/assignment-activity.mjs",
+        "web/student-work-reads.mjs",
+        "web/visible-refresh.mjs"
       ],
       "imports": [
-        {
-          "path": "_assets/shared-YISX2GG4.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SJSECD5E.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-TH7E4JKH.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-VT6KAQQ5.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SRCHQJBV.js",
-          "kind": "import-statement"
-        }
-      ]
-    },
-    "_assets/shared-CYTO7ZRX.js": {
-      "inputs": [
-        "web/resource-file-input.mjs",
-        "web/supplementary-resources.mjs"
-      ],
-      "imports": [
-        {
-          "path": "_assets/shared-YHFL4FX2.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-MKMBXD7T.js",
-          "kind": "import-statement"
-        },
         {
           "path": "_assets/shared-HHCBWGZK.js",
           "kind": "import-statement"
@@ -3489,7 +3336,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-SJSECD5E.js",
+          "path": "_assets/shared-5BL4CGEG.js",
           "kind": "import-statement"
         },
         {
@@ -3502,10 +3349,6 @@
         },
         {
           "path": "_assets/shared-LMOIXSB6.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-QBCYA7O3.js",
           "kind": "import-statement"
         }
       ]
@@ -3582,6 +3425,71 @@
       ],
       "imports": []
     },
+    "_assets/shared-FKC66BN4.js": {
+      "inputs": [],
+      "imports": [
+        {
+          "path": "_assets/shared-G6JRHUTJ.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HR76GJKL.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-Y3C4JNCO.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-MKMBXD7T.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HHCBWGZK.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5SW5A5VX.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HHIMH6AG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-O6IQX5AQ.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5BL4CGEG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-Q6S2FGUP.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-TH7E4JKH.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-LMOIXSB6.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-SRCHQJBV.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-UKDEMOC3.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-QBCYA7O3.js",
+          "kind": "import-statement"
+        }
+      ]
+    },
     "_assets/shared-FP7DK7WK.js": {
       "inputs": [],
       "imports": [
@@ -3615,6 +3523,50 @@
         },
         {
           "path": "_assets/shared-UKDEMOC3.js",
+          "kind": "import-statement"
+        }
+      ]
+    },
+    "_assets/shared-G6JRHUTJ.js": {
+      "inputs": [
+        "web/resource-file-input.mjs",
+        "web/supplementary-resources.mjs"
+      ],
+      "imports": [
+        {
+          "path": "_assets/shared-HR76GJKL.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-MKMBXD7T.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HHCBWGZK.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HHIMH6AG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5BL4CGEG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-Q6S2FGUP.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-TH7E4JKH.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-LMOIXSB6.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-QBCYA7O3.js",
           "kind": "import-statement"
         }
       ]
@@ -3658,6 +3610,46 @@
       ],
       "imports": []
     },
+    "_assets/shared-HR76GJKL.js": {
+      "inputs": [
+        "web/resource-assignments.mjs",
+        "web/resource-learner-view.mjs"
+      ],
+      "imports": [
+        {
+          "path": "_assets/shared-Y3C4JNCO.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HHCBWGZK.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HHIMH6AG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5BL4CGEG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-Q6S2FGUP.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-TH7E4JKH.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-LMOIXSB6.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-QBCYA7O3.js",
+          "kind": "import-statement"
+        }
+      ]
+    },
     "_assets/shared-IK5KJEY6.js": {
       "inputs": [
         "web/answer-response-recovery.mjs"
@@ -3677,6 +3669,117 @@
         },
         {
           "path": "_assets/shared-UKDEMOC3.js",
+          "kind": "import-statement"
+        }
+      ]
+    },
+    "_assets/shared-IO7OM4TZ.js": {
+      "inputs": [
+        "web/teacher-sent-work.mjs"
+      ],
+      "imports": [
+        {
+          "path": "_assets/shared-DRGTFTOD.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-OZKO6444.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-UWAOMQFO.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5H7T6EYT.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HR76GJKL.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-Y3C4JNCO.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HHCBWGZK.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5SW5A5VX.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HHIMH6AG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-O6IQX5AQ.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5BL4CGEG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-Q6S2FGUP.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-TH7E4JKH.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-LMOIXSB6.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-UKDEMOC3.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-QBCYA7O3.js",
+          "kind": "import-statement"
+        }
+      ]
+    },
+    "_assets/shared-IXUC256N.js": {
+      "inputs": [
+        "web/teacher-feedback.mjs",
+        "web/written-work.mjs"
+      ],
+      "imports": [
+        {
+          "path": "_assets/shared-HHIMH6AG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-O6IQX5AQ.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5BL4CGEG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-Q6S2FGUP.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-TH7E4JKH.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-LMOIXSB6.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-UKDEMOC3.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-QBCYA7O3.js",
           "kind": "import-statement"
         }
       ]
@@ -3710,6 +3813,165 @@
         }
       ]
     },
+    "_assets/shared-KI3CX2AA.js": {
+      "inputs": [
+        "web/multi-subject-home.js",
+        "web/student-home-model.mjs",
+        "web/student-sent-practice.mjs",
+        "web/student-teacher-task-client.mjs",
+        "web/student-teacher-tasks.mjs",
+        "web/student-work-list.mjs"
+      ],
+      "imports": [
+        {
+          "path": "_assets/shared-OZKO6444.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-UWAOMQFO.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5H7T6EYT.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-AOZQSJW4.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HR76GJKL.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-Y3C4JNCO.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-QODB5OJQ.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-YHH575T2.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HHCBWGZK.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-K74MURXX.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5SW5A5VX.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HHIMH6AG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-O6IQX5AQ.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-IK5KJEY6.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5BL4CGEG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-R6WZMXDU.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-Q6S2FGUP.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-TH7E4JKH.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-LMOIXSB6.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-VT6KAQQ5.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-SRCHQJBV.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-UKDEMOC3.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-QBCYA7O3.js",
+          "kind": "import-statement"
+        }
+      ]
+    },
+    "_assets/shared-KLK2YQOW.js": {
+      "inputs": [
+        "web/archive-browser.mjs",
+        "web/teacher-dependencies.mjs",
+        "web/teacher-review.mjs",
+        "web/teacher-skill-evidence.mjs",
+        "web/teacher-today.mjs"
+      ],
+      "imports": [
+        {
+          "path": "_assets/shared-GNWGSXGF.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-IXUC256N.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-YHH575T2.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-34EBF6I7.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HHIMH6AG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-Q6S2FGUP.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-LMOIXSB6.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-RKTWXT3G.js",
+          "kind": "dynamic-import"
+        },
+        {
+          "path": "_assets/shared-IO7OM4TZ.js",
+          "kind": "dynamic-import"
+        },
+        {
+          "path": "_assets/shared-OFYZBVPX.js",
+          "kind": "dynamic-import"
+        },
+        {
+          "path": "_assets/shared-FP7DK7WK.js",
+          "kind": "dynamic-import"
+        }
+      ]
+    },
     "_assets/shared-LMOIXSB6.js": {
       "inputs": [
         "web/rate-budget-feedback.mjs"
@@ -3738,12 +4000,48 @@
       ],
       "imports": []
     },
-    "_assets/shared-NSJKB3QE.js": {
+    "_assets/shared-NXUMGNC5.js": {
       "inputs": [
-        "web/teacher-feedback.mjs",
-        "web/written-work.mjs"
+        "web/admin-shared-copy.hy.mjs"
+      ],
+      "imports": []
+    },
+    "_assets/shared-O6IQX5AQ.js": {
+      "inputs": [
+        "web/learning-navigation.mjs"
+      ],
+      "imports": []
+    },
+    "_assets/shared-OFYZBVPX.js": {
+      "inputs": [
+        "web/teacher-assignment-workspace.mjs",
+        "web/teacher-material-choice.mjs"
       ],
       "imports": [
+        {
+          "path": "_assets/shared-UWAOMQFO.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5H7T6EYT.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HR76GJKL.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-Y3C4JNCO.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HHCBWGZK.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5SW5A5VX.js",
+          "kind": "import-statement"
+        },
         {
           "path": "_assets/shared-HHIMH6AG.js",
           "kind": "import-statement"
@@ -3753,7 +4051,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-SJSECD5E.js",
+          "path": "_assets/shared-5BL4CGEG.js",
           "kind": "import-statement"
         },
         {
@@ -3777,18 +4075,6 @@
           "kind": "import-statement"
         }
       ]
-    },
-    "_assets/shared-NXUMGNC5.js": {
-      "inputs": [
-        "web/admin-shared-copy.hy.mjs"
-      ],
-      "imports": []
-    },
-    "_assets/shared-O6IQX5AQ.js": {
-      "inputs": [
-        "web/learning-navigation.mjs"
-      ],
-      "imports": []
     },
     "_assets/shared-OZFV2AR4.js": {
       "inputs": [
@@ -3885,55 +4171,16 @@
         }
       ]
     },
-    "_assets/shared-R6WZMXDU.js": {
+    "_assets/shared-QODB5OJQ.js": {
       "inputs": [
-        "web/learning-copy.hy.mjs"
-      ],
-      "imports": []
-    },
-    "_assets/shared-RV44EAVW.js": {
-      "inputs": [],
-      "imports": [
-        {
-          "path": "_assets/shared-VT6KAQQ5.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-QBCYA7O3.js",
-          "kind": "import-statement"
-        }
-      ]
-    },
-    "_assets/shared-SA7VVQE2.js": {
-      "inputs": [
-        "web/student-work-hub.mjs"
+        "web/baseline-recognition-presentation.mjs",
+        "web/curriculum-work.mjs",
+        "web/learning-extensions.mjs",
+        "web/student-history.mjs"
       ],
       "imports": [
         {
-          "path": "_assets/shared-SJSECD5E.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-TH7E4JKH.js",
-          "kind": "import-statement"
-        }
-      ]
-    },
-    "_assets/shared-SJSECD5E.js": {
-      "inputs": [
-        "web/learner-workspace-copy.hy.mjs"
-      ],
-      "imports": []
-    },
-    "_assets/shared-SO257GWS.js": {
-      "inputs": [
-        "web/assignment-activity.mjs",
-        "web/student-work-reads.mjs",
-        "web/visible-refresh.mjs"
-      ],
-      "imports": [
-        {
-          "path": "_assets/shared-HHCBWGZK.js",
+          "path": "_assets/shared-K74MURXX.js",
           "kind": "import-statement"
         },
         {
@@ -3941,7 +4188,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-SJSECD5E.js",
+          "path": "_assets/shared-O6IQX5AQ.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5BL4CGEG.js",
           "kind": "import-statement"
         },
         {
@@ -3954,6 +4205,74 @@
         },
         {
           "path": "_assets/shared-LMOIXSB6.js",
+          "kind": "import-statement"
+        }
+      ]
+    },
+    "_assets/shared-R6WZMXDU.js": {
+      "inputs": [
+        "web/learning-copy.hy.mjs"
+      ],
+      "imports": []
+    },
+    "_assets/shared-RKTWXT3G.js": {
+      "inputs": [],
+      "imports": [
+        {
+          "path": "_assets/shared-UWAOMQFO.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5H7T6EYT.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-Y3C4JNCO.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HHIMH6AG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-O6IQX5AQ.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5BL4CGEG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-Q6S2FGUP.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-TH7E4JKH.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-LMOIXSB6.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-UKDEMOC3.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-QBCYA7O3.js",
+          "kind": "import-statement"
+        }
+      ]
+    },
+    "_assets/shared-RV44EAVW.js": {
+      "inputs": [],
+      "imports": [
+        {
+          "path": "_assets/shared-VT6KAQQ5.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-QBCYA7O3.js",
           "kind": "import-statement"
         }
       ]
@@ -4089,6 +4408,54 @@
       ],
       "imports": []
     },
+    "_assets/shared-UWAOMQFO.js": {
+      "inputs": [
+        "web/teacher-task-draft-workspace.mjs",
+        "web/teacher-task-editor.mjs",
+        "web/teacher-task-form.mjs",
+        "web/teacher-task-send.mjs",
+        "web/teacher-task-source-client.mjs",
+        "web/writing-assignments.mjs"
+      ],
+      "imports": [
+        {
+          "path": "_assets/shared-5H7T6EYT.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-Y3C4JNCO.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-HHIMH6AG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-O6IQX5AQ.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-5BL4CGEG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-Q6S2FGUP.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-TH7E4JKH.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-LMOIXSB6.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "_assets/shared-QBCYA7O3.js",
+          "kind": "import-statement"
+        }
+      ]
+    },
     "_assets/shared-VO4VIDO3.js": {
       "inputs": [
         "web/admin-copy.hy.mjs"
@@ -4129,55 +4496,6 @@
         }
       ]
     },
-    "_assets/shared-WOQ2YARB.js": {
-      "inputs": [],
-      "imports": [
-        {
-          "path": "_assets/shared-AGBMNI76.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-5H7T6EYT.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SA7VVQE2.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-HHIMH6AG.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-O6IQX5AQ.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SJSECD5E.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-Q6S2FGUP.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-TH7E4JKH.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-LMOIXSB6.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-UKDEMOC3.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-QBCYA7O3.js",
-          "kind": "import-statement"
-        }
-      ]
-    },
     "_assets/shared-XHZJRGKC.js": {
       "inputs": [
         "web/role-router.js"
@@ -4212,74 +4530,17 @@
         }
       ]
     },
-    "_assets/shared-XQUELMYG.js": {
+    "_assets/shared-Y3C4JNCO.js": {
       "inputs": [
-        "web/resource-navigation.mjs",
-        "web/student-courses.js"
+        "web/student-work-hub.mjs"
       ],
       "imports": [
         {
-          "path": "_assets/shared-HHCBWGZK.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-O6IQX5AQ.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-Q6S2FGUP.js",
+          "path": "_assets/shared-5BL4CGEG.js",
           "kind": "import-statement"
         },
         {
           "path": "_assets/shared-TH7E4JKH.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-QBCYA7O3.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-ZKNHNGKR.js",
-          "kind": "dynamic-import"
-        }
-      ]
-    },
-    "_assets/shared-YHFL4FX2.js": {
-      "inputs": [
-        "web/resource-assignments.mjs",
-        "web/resource-learner-view.mjs"
-      ],
-      "imports": [
-        {
-          "path": "_assets/shared-SA7VVQE2.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-HHCBWGZK.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-HHIMH6AG.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SJSECD5E.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-Q6S2FGUP.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-TH7E4JKH.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-LMOIXSB6.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-QBCYA7O3.js",
           "kind": "import-statement"
         }
       ]
@@ -4310,268 +4571,7 @@
         }
       ]
     },
-    "_assets/shared-YM64BE24.js": {
-      "inputs": [
-        "web/baseline-recognition-presentation.mjs",
-        "web/curriculum-work.mjs",
-        "web/learning-extensions.mjs",
-        "web/student-history.mjs"
-      ],
-      "imports": [
-        {
-          "path": "_assets/shared-K74MURXX.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-HHIMH6AG.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-O6IQX5AQ.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SJSECD5E.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-Q6S2FGUP.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-TH7E4JKH.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-LMOIXSB6.js",
-          "kind": "import-statement"
-        }
-      ]
-    },
-    "_assets/shared-YRFUHN3I.js": {
-      "inputs": [
-        "web/archive-browser.mjs",
-        "web/teacher-dependencies.mjs",
-        "web/teacher-review.mjs",
-        "web/teacher-skill-evidence.mjs",
-        "web/teacher-today.mjs"
-      ],
-      "imports": [
-        {
-          "path": "_assets/shared-GNWGSXGF.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-NSJKB3QE.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-YHH575T2.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-34EBF6I7.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-HHIMH6AG.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-Q6S2FGUP.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-LMOIXSB6.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-WOQ2YARB.js",
-          "kind": "dynamic-import"
-        },
-        {
-          "path": "_assets/shared-3PGRW3PQ.js",
-          "kind": "dynamic-import"
-        },
-        {
-          "path": "_assets/shared-ZP45D67N.js",
-          "kind": "dynamic-import"
-        },
-        {
-          "path": "_assets/shared-FP7DK7WK.js",
-          "kind": "dynamic-import"
-        }
-      ]
-    },
-    "_assets/shared-ZKNHNGKR.js": {
-      "inputs": [
-        "web/multi-subject-home.js",
-        "web/student-home-model.mjs",
-        "web/student-sent-practice.mjs",
-        "web/student-teacher-task-client.mjs",
-        "web/student-teacher-tasks.mjs",
-        "web/student-work-list.mjs"
-      ],
-      "imports": [
-        {
-          "path": "_assets/shared-OZKO6444.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-AGBMNI76.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-5H7T6EYT.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SO257GWS.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-YHFL4FX2.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SA7VVQE2.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-YM64BE24.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-YHH575T2.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-HHCBWGZK.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-K74MURXX.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-5SW5A5VX.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-HHIMH6AG.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-O6IQX5AQ.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-IK5KJEY6.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SJSECD5E.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-R6WZMXDU.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-Q6S2FGUP.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-TH7E4JKH.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-LMOIXSB6.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-VT6KAQQ5.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SRCHQJBV.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-UKDEMOC3.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-QBCYA7O3.js",
-          "kind": "import-statement"
-        }
-      ]
-    },
-    "_assets/shared-ZP45D67N.js": {
-      "inputs": [
-        "web/teacher-assignment-workspace.mjs",
-        "web/teacher-material-choice.mjs"
-      ],
-      "imports": [
-        {
-          "path": "_assets/shared-AGBMNI76.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-5H7T6EYT.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-YHFL4FX2.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SA7VVQE2.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-HHCBWGZK.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-5SW5A5VX.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-HHIMH6AG.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-O6IQX5AQ.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-SJSECD5E.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-Q6S2FGUP.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-TH7E4JKH.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-LMOIXSB6.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-UKDEMOC3.js",
-          "kind": "import-statement"
-        },
-        {
-          "path": "_assets/shared-QBCYA7O3.js",
-          "kind": "import-statement"
-        }
-      ]
-    },
-    "_assets/student-shell-VHDZVPWW.js": {
+    "_assets/student-shell-3GD6B5VJ.js": {
       "inputs": [
         "web/student-mobile-navigation.mjs",
         "web/student-shell.js"
@@ -4618,7 +4618,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "_assets/shared-XQUELMYG.js",
+          "path": "_assets/shared-AB2M752W.js",
           "kind": "dynamic-import"
         },
         {
@@ -4627,7 +4627,7 @@
         }
       ]
     },
-    "_assets/teacher-6U2UCXI2.js": {
+    "_assets/teacher-CYKRONBZ.js": {
       "inputs": [
         "web/teacher-class-handoff.mjs",
         "web/teacher-class-workspace.mjs",
@@ -4636,11 +4636,11 @@
       ],
       "imports": [
         {
-          "path": "_assets/shared-SO257GWS.js",
+          "path": "_assets/shared-AOZQSJW4.js",
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-YRFUHN3I.js",
+          "path": "_assets/shared-KLK2YQOW.js",
           "kind": "import-statement"
         },
         {
@@ -4648,7 +4648,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-NSJKB3QE.js",
+          "path": "_assets/shared-IXUC256N.js",
           "kind": "import-statement"
         },
         {
@@ -4684,7 +4684,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-SJSECD5E.js",
+          "path": "_assets/shared-5BL4CGEG.js",
           "kind": "import-statement"
         },
         {
@@ -4736,7 +4736,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "_assets/shared-3PGRW3PQ.js",
+          "path": "_assets/shared-IO7OM4TZ.js",
           "kind": "dynamic-import"
         },
         {
@@ -4744,16 +4744,16 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "_assets/shared-37XFLB4Z.js",
+          "path": "_assets/shared-FKC66BN4.js",
           "kind": "dynamic-import"
         }
       ]
     },
-    "_assets/teacher-dependencies.bundle-V644U3OV.js": {
+    "_assets/teacher-dependencies.bundle-H32ARL63.js": {
       "inputs": [],
       "imports": [
         {
-          "path": "_assets/shared-YRFUHN3I.js",
+          "path": "_assets/shared-KLK2YQOW.js",
           "kind": "import-statement"
         },
         {
@@ -4761,7 +4761,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-NSJKB3QE.js",
+          "path": "_assets/shared-IXUC256N.js",
           "kind": "import-statement"
         },
         {
@@ -4789,7 +4789,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "_assets/shared-SJSECD5E.js",
+          "path": "_assets/shared-5BL4CGEG.js",
           "kind": "import-statement"
         },
         {

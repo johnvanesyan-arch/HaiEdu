@@ -218,7 +218,7 @@ test('an archived class shows no send button',async t=>{
 
 const pupilRow=(state='not_started',more={})=>({id:id(60),title:'Գծային հավասարման լուծում',state,cancelled:false,questionCount:3,answeredCount:0,correct:state==='finished'?2:null,dueOn:'2027-01-15',sentAt:'2026-12-26T09:00:00Z',subjectName:'Հանրահաշիվ',className:'Ա Դասարան',schoolName:'Դպրոց',academicYearLabel:'2026–2027',unitTitle:'Գծային հավասարումներ',teacherName:'Ուսուցիչ',context:{enrollmentId:id(61),curriculumReleaseId:id(62),unitId:id(63)},...more});
 const questions=[{id:id(70),prompt:'Լուծեք հավասարումը՝ 3x + 5 = 20',type:'choice',options:[{id:'B',text:'5'},{id:'A',text:'15'}]},{id:id(71),prompt:'Լուծեք հավասարումը՝ 5 − 2x = −7',type:'numeric',options:[]},{id:id(72),prompt:'Լուծեք հավասարումը՝ x/3 = 6',type:'choice',options:[{id:'A',text:'18'},{id:'B',text:'2'}]}];
-async function pupil(t,{width=390,row=pupilRow()}={}){
+async function pupil(t,{width=390,row=pupilRow(),mistakes=[{prompt:questions[1].prompt,given:'−6',right:'6'}]}={}){
  const context=await browser.newContext({viewport:{width,height:900}});t.after(()=>context.close());
  const page=await context.newPage(),errors=[];page.setDefaultTimeout(8000);page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(`window.__client=(${installStudentHomeFixture.toString()})({combinedWork:true,workEmpty:true});
@@ -228,14 +228,14 @@ async function pupil(t,{width=390,row=pupilRow()}={}){
    if(name==='manage-teacher-task-student-work'&&body.action.startsWith('practice_')){state.calls.push(JSON.parse(JSON.stringify(body)));
     if(state.next.length){const code=state.next.shift();return{data:null,error:Object.assign(Error('failed'),{context:{status:code==='service_unavailable'?503:422,json:async()=>({error:code})}})};}
     if(body.action==='practice_answer')state.answered++;
-    const done=state.answered===3;return{data:{version:'${version}',practice:{id:row.id,title:row.title,dueOn:row.dueOn,total:3,answered:state.answered,finishedAt:done?'2026-12-28T09:00:00Z':null,subjectName:row.subjectName,correct:done?2:null,question:done?null:questions[state.answered],mistakes:done?[{prompt:questions[1].prompt,given:'−6',right:'6'}]:[]}}};}
+    const done=state.answered===3;return{data:{version:'${version}',practice:{id:row.id,title:row.title,dueOn:row.dueOn,total:3,answered:state.answered,finishedAt:done?'2026-12-28T09:00:00Z':null,subjectName:row.subjectName,correct:done?2:null,question:done?null:questions[state.answered],mistakes:done?${JSON.stringify(mistakes)}:[]}}};}
    return original(name,args);};}`);
  await page.route('**/*',async route=>{const url=new URL(route.request().url());
   if(url.pathname==='/supabase-browser.bundle.mjs')return route.fulfill({contentType:'text/javascript',body:'export const createClient=()=>window.__client;'});
   if(url.pathname==='/config.js')return route.fulfill({contentType:'text/javascript',body:'export const SUPABASE_URL="https://fixture.invalid";export const SUPABASE_PUBLISHABLE_KEY="synthetic";'});
   if(url.origin!=='https://student-home.test'||url.pathname.includes('..'))return route.abort();
   try{return route.fulfill({body:await readFile(new URL('../../web'+url.pathname,import.meta.url)),contentType:url.pathname.endsWith('.html')?'text/html':/\.m?js$/.test(url.pathname)?'text/javascript':url.pathname.endsWith('.css')?'text/css':url.pathname.endsWith('.ttf')?'font/ttf':'image/svg+xml'});}catch{return route.fulfill({status:404,body:''});}});
- await page.goto('https://student-home.test/index.html?view=work');await page.locator('.student-work-item').first().waitFor();
+ await page.goto('https://student-home.test/index.html?view=work');if(row.state==='finished')await page.getByText('Ներկայացված · 1',{exact:true}).click();await page.locator('.student-work-item').first().waitFor();
  return {page,errors};
 }
 test('a pupil starts practice from My work, answers one question at a time and sees the mistake at the end',async t=>{
@@ -261,7 +261,8 @@ test('a pupil starts practice from My work, answers one question at a time and s
   await page.getByRole('radio',{name:'18'}).check();await page.getByRole('button',{name:'Պատասխանել'}).click();
   await expect(page.getByRole('heading',{name:'Վարժանքն ավարտված է'})).toBeFocused();
   await expect(page.getByTestId('sent-practice-finished')).toContainText('2/3 ճիշտ');
-  await expect(page.getByText('Ձեր պատասխանը՝ −6 · Ճիշտ պատասխանը՝ 6')).toBeVisible();
+  await expect(page.getByText('Ձեր պատասխանը՝ −6',{exact:true})).toBeVisible();await expect(page.getByText('Ճիշտ պատասխանը՝ 6',{exact:true})).toBeVisible();
+  await expect(page.getByTestId('sent-practice-help')).toHaveCount(0);
   await bothSizes(page,`pupil-done-${width}`);
   await page.getByTestId('sent-practice-exit').click();
   await expect(card).toContainText('Կատարված է');await expect(card).toContainText('2/3 ճիշտ');
@@ -280,4 +281,38 @@ test('a wrong number format keeps the answer editable, and practice that ended s
  await expect(page.getByText('Գրեք թիվ, օրինակ՝ 2,5։')).toBeVisible();await expect(page.locator('#numericAnswer')).toBeEditable();
  await page.getByRole('button',{name:'Պատասխանել'}).click();
  await expect(page.getByText('Այս վարժանքն այլևս հասանելի չէ։')).toBeVisible();
+});
+test('each mistake shows its hint at once and its example on request, and a shared text is shown once',async t=>{
+ const mistake=(n,more)=>({prompt:`Հարց ${n}`,given:'2',right:'3',...more});
+ const finished=async(mistakes,width=390)=>{
+  const opened=await pupil(t,{width,row:pupilRow('finished'),mistakes});
+  await opened.page.locator('[data-practice-id]').click();
+  await expect(opened.page.getByTestId('sent-practice-finished')).toBeVisible();
+  return {...opened,rows:opened.page.locator('.sent-practice-mistakes>li'),help:opened.page.getByTestId('sent-practice-help')};
+ };
+ for(const width of [390,1280]){
+  // Every mistake has its own texts; the third question has none.
+  const {page,errors,rows,help}=await finished([mistake(1,{hint:'Առաջին հուշում <b>',example:'Առաջին օրինակ\nերկրորդ տող'}),mistake(2,{hint:'Երկրորդ հուշում',example:'Երկրորդ օրինակ'}),mistake(3)],width);
+  await expect(help).toHaveCount(2);await expect(rows.nth(2).getByTestId('sent-practice-help')).toHaveCount(0);
+  await expect(rows.first().getByText('Առաջին հուշում <b>')).toBeVisible();await expect(rows.nth(1).getByText('Երկրորդ հուշում')).toBeVisible();
+  await expect(rows.first().getByText('Առաջին օրինակ')).toBeHidden();
+  await rows.first().getByText('Նման օրինակ',{exact:true}).focus();await page.keyboard.press('Enter');
+  await expect(rows.first().getByText('Առաջին օրինակ')).toBeVisible();await expect(rows.nth(1).getByText('Երկրորդ օրինակ')).toBeHidden();
+  assert.ok((await rows.first().locator('summary').boundingBox()).height>=44);
+  await bothSizes(page,`pupil-help-${width}`);assert.deepEqual(errors,[]);
+ }
+ // One example for the whole skill, two different hints: the example follows the list once.
+ const example='x'.repeat(120)+' ընդհանուր օրինակ';
+ const one=await finished([mistake(1,{hint:'Ա',example}),mistake(2,{hint:'Բ',example})]);
+ await expect(one.help).toHaveCount(3);await expect(one.help.locator('details')).toHaveCount(1);await expect(one.rows.locator('details')).toHaveCount(0);
+ await one.page.getByText('Նման օրինակ',{exact:true}).click();await expect(one.page.getByText('ընդհանուր օրինակ')).toBeVisible();await bothSizes(one.page,'pupil-help-shared-390');
+ // The same hint and example everywhere: one block. A single mistake keeps its own; a partly shared text stays with its question.
+ const both=await finished([mistake(1,{hint:'Ա',example}),mistake(2,{hint:'Ա',example})]);
+ await expect(both.help).toHaveCount(1);await expect(both.rows.getByTestId('sent-practice-help')).toHaveCount(0);await expect(both.help).toContainText('Հուշում՝ Ա');await expect(both.help.getByText('Ա',{exact:false}).first()).toBeVisible();
+ // Up to 200 characters the hint is visible; a longer one opens on request, like the example.
+ const long=await finished([mistake(1,{hint:'ա'.repeat(200),example}),mistake(2,{hint:'բ'.repeat(201),example:'Այլ օրինակ'})]);
+ await expect(long.rows.first().getByText('ա'.repeat(200))).toBeVisible();await expect(long.rows.nth(1).getByText('բ'.repeat(201))).toBeHidden();
+ await bothSizes(long.page,'pupil-help-long-390');await long.rows.nth(1).getByText('Հուշում',{exact:true}).click();await expect(long.rows.nth(1).getByText('բ'.repeat(201))).toBeVisible();
+ const single=await finished([mistake(1,{hint:'Ա',example})]);await expect(single.rows.getByTestId('sent-practice-help')).toHaveCount(1);
+ const partly=await finished([mistake(1,{hint:'Ա',example}),mistake(2,{hint:'Ա',example}),mistake(3)]);await expect(partly.rows.getByTestId('sent-practice-help')).toHaveCount(2);await expect(partly.help).toHaveCount(2);
 });

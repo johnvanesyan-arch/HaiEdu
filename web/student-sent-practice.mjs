@@ -34,11 +34,21 @@ export function mountStudentSentPractice({root,client,actorId,item,isCurrent=()=
 <p class="subtle">${esc(heading)}</p><form data-practice-answer><h2 tabindex="-1" class="sent-practice-prompt">${esc(q.prompt)}</h2>${answer}<p data-practice-status role="status" aria-live="polite"></p><button type="submit">${uiText("learn.workspace.sent-practice.answer",undefined,learnerWorkspaceTextHy)}</button></form></section>`;
   if(focus)$('h2').focus();
  }
+ // The published hint, and a worked example behind a fold. A hint as long as a lesson note is folded as well.
+ // A text that every mistake shares is shown once, after the list.
+ const longHint=200,fold=(title,text)=>`<details><summary>${title}</summary><p>${esc(text)}</p></details>`;
+ function help({hint,example},shared=false){
+  if(!hint&&!example)return '';
+  const first=!hint?'':hint.length>longHint?fold(uiText("learn.workspace.sent-practice.hintTitle",undefined,learnerWorkspaceTextHy),hint):`<p><strong>${uiText("learn.workspace.sent-practice.hint",undefined,learnerWorkspaceTextHy)}</strong>${esc(hint)}</p>`;
+  return `<div class="sent-practice-help${shared?' is-shared':''}" data-testid="sent-practice-help">${first}${example?fold(uiText("learn.workspace.sent-practice.example",undefined,learnerWorkspaceTextHy),example):''}</div>`;
+ }
  function finish(){
   const {correct,total,mistakes}=sheet;
+  const same=key=>mistakes.length>1&&mistakes.every(m=>m[key]&&m[key]===mistakes[0][key])?mistakes[0][key]:'';
+  const shared={hint:same('hint'),example:same('example')},own=m=>({hint:shared.hint?'':m.hint,example:shared.example?'':m.example});
   root.innerHTML=`<section class="card sent-practice-sheet" data-testid="sent-practice-finished"><div><h2 tabindex="-1">${uiText("learn.workspace.sent-practice.finished",undefined,learnerWorkspaceTextHy)}</h2><p class="subtle">${esc(heading)}</p></div>
 <p class="sent-practice-score">${correct}/${total}${uiText("learn.workspace.sent-practice.result",undefined,learnerWorkspaceTextHy)}</p><p>${uiText("learn.workspace.sent-practice.note",undefined,learnerWorkspaceTextHy)}</p>
-${mistakes.length?`<div><h3>${mistakes.length===1?uiText("learn.workspace.sent-practice.mistake",undefined,learnerWorkspaceTextHy):uiText("learn.workspace.sent-practice.mistakes",undefined,learnerWorkspaceTextHy)}</h3><ul class="sent-practice-mistakes">${mistakes.map(m=>`<li><strong>${esc(m.prompt)}</strong><p>${uiText("learn.workspace.sent-practice.given",undefined,learnerWorkspaceTextHy)}${esc(m.given)} · ${uiText("learn.workspace.sent-practice.right",undefined,learnerWorkspaceTextHy)}${esc(m.right)}</p></li>`).join('')}</ul></div>`:`<p>${uiText("learn.workspace.sent-practice.allRight",undefined,learnerWorkspaceTextHy)}</p>`}
+${mistakes.length?`<div><h3>${mistakes.length===1?uiText("learn.workspace.sent-practice.mistake",undefined,learnerWorkspaceTextHy):uiText("learn.workspace.sent-practice.mistakes",undefined,learnerWorkspaceTextHy)}</h3><ul class="sent-practice-mistakes">${mistakes.map(m=>`<li><strong>${esc(m.prompt)}</strong><p>${uiText("learn.workspace.sent-practice.given",undefined,learnerWorkspaceTextHy)}${esc(m.given)}</p><p>${uiText("learn.workspace.sent-practice.right",undefined,learnerWorkspaceTextHy)}${esc(m.right)}</p>${help(own(m))}</li>`).join('')}</ul>${help(shared,true)}</div>`:`<p>${uiText("learn.workspace.sent-practice.allRight",undefined,learnerWorkspaceTextHy)}</p>`}
 <div><button type="button" data-practice-exit data-testid="sent-practice-exit">${uiText("learn.workspace.sent-practice.exit",undefined,learnerWorkspaceTextHy)}</button></div></section>`;
   $('h2').focus();
  }
