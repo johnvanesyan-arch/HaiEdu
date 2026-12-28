@@ -1,6 +1,6 @@
 # Large text, menu and recipient names — 28 December 2026
 
-**Status:** built on the working branch. Not merged and not released. John approved building all six fixes from the [Stage 7 review](stage-7-follow-up-repairs-review-20261228.md). No database, Edge Function or permission change.
+**Status:** released on 28 December 2026 through [PR 649](https://github.com/johnvanesyan-arch/HaiEdu/pull/649), merge commit `7e705471`. John approved building all six fixes from the [Stage 7 review](stage-7-follow-up-repairs-review-20261228.md). No database, Edge Function or permission change.
 
 ## What changed
 
@@ -40,3 +40,16 @@ Six workflow path lists now include `web/recipient-names.mjs`. The QA scripts fi
 Affected production QA: `chapter-ii-pilot-read-acceptance`, `chapter-iii-pilot-read-acceptance`, `chapter-iv-pilot-read-acceptance`, `chapter-v-pilot-read-acceptance`, `chapter-vi-pilot-read-acceptance`, `english-unit1-pilot-read-acceptance`, `english-unit2-pilot-read-acceptance`, `english-unit3-pilot-read-acceptance`, `mobile-browser-qa`, `resource-assignments-acceptance`, `sprint-14-actions-qa`, `sprint-14d-analytics-qa`, `sprint-15a3-authenticated-qa`, `teacher-feedback-acceptance`, `teacher-loading-rollout-acceptance`, `teacher-performance`.
 
 Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+## Release
+
+| Step | Result |
+|---|---|
+| Checks on the pull request, commit `e797f5d5` | All passed, including `Platform release checks` |
+| Merge, approved by John | 28 December 2026, about 21:13 UTC, `7e7054713075722a9a3a0bed0c0346d06148525a` |
+| [CI on the merged commit](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/52386707695) | All five jobs passed, finished 21:43 UTC |
+| Live site | `haiedu.am` and `www.haiedu.am` report the merge commit at 21:43 UTC. The 30 style, script and font files behind the course and teacher pages match the merged build on both domains. |
+| Database, Edge Functions, settings | Not changed |
+| Supabase logs | Not read |
+
+The live check compared public files. No one signed in for it, so the signed-in pages were not looked at on production.

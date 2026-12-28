@@ -1,6 +1,6 @@
 # Stage 7 review: Codex follow-up work after Sprint 26 (Phases 1 to 5)
 
-Date: 28 December 2026. Status: **reviewed, not released.** Nothing changed on production. John has not decided yet.
+Date: 28 December 2026. Status: **reviewed.** The review itself changed nothing on production. John then chose option 1; the six fixes were [released the same day](large-text-and-recipients-20261228.md).
 
 Reviewed: `codex/phase1-platform-audit` to `codex/phase5-release-preparation` (`e9c6409c`), against `main` at `fb49c8ba`. Pages were rendered from current source with made-up data. Production was only read, as mode counts for each subject and audit events for the region check below. No Supabase logs were read.
 

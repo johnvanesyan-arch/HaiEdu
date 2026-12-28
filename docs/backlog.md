@@ -8,7 +8,7 @@ Use the [status register](project-status.md) to check whether a later decision s
 
 <!-- teacher-screen-release-20261224 -->
 <!-- large-text-20261228 -->
-**28 December 2026 UTC — [Large text, menu and recipient names](large-text-and-recipients-20261228.md).** John approved building all six fixes from the Stage 7 review. They are built on the working branch, not merged or released. No database or Edge Function change. Production QA not run (paused by owner). Owner usability acceptance: not given.
+**28 December 2026 UTC — [Large text, menu and recipient names](large-text-and-recipients-20261228.md).** John approved building all six fixes from the Stage 7 review. They were released through PR 649 as `7e705471` and are live on both domains since 21:43 UTC. No database or Edge Function change. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
 <!-- stage-7-review-20261228 -->
 **28 December 2026 UTC — [Stage 7 review: Codex follow-up repairs](stage-7-follow-up-repairs-review-20261228.md).** The last unreleased Codex work is reviewed; nothing is released. Six problems were confirmed on current pages, mostly with enlarged text. John has not decided yet. Algebra 7 and Armenian Language 7 still have no final checks.
