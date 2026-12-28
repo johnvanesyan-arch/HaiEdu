@@ -43,3 +43,9 @@ test('BF16 confirmed refusal: published assignment keeps recipients selected and
  await refuseAction(p,'manage-writing-assignments','assign');await p.locator('[data-wa-send]').click();await expect(p.locator('[data-wa-message]')).toHaveText(rateWaitMessage);await expect(p.locator('[name=writingAudience][value=selected]')).toBeEnabled();await expect(p.locator('[data-wa-recipient="'+id(371)+'"]')).toBeChecked();
  assert.equal((await f.db.query('select count(*)::int n from writing_assignments')).rows[0].n,0);assert.equal(await p.evaluate(()=>window.__rateRefusals.length),1);assert.deepEqual(errors,[]);
 });
+
+test('chosen recipients of course writing stay named while a search hides them',async t=>{
+ const f=await fixture();t.after(()=>f.db.close());await addLearner(f.db);const ui=await surface(t,f),p=ui.page;await choose(p);const names=p.getByTestId('recipient-names');await expect(names).toBeHidden();
+ await p.locator('[name=writingAudience][value=selected]').check();const row=p.locator('.wa-roster label').first(),name=(await row.innerText()).trim();await row.locator('input').check();await expect(names).toContainText(name);
+ await p.locator('[data-wa-search]').fill('zzzz');await expect(p.locator('[data-wa-recipient]')).toHaveCount(0);await expect(names).toContainText(name);assert.deepEqual(ui.errors,[]);
+});

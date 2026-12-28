@@ -89,6 +89,7 @@ for (const width of [390, 768, 1280]) for (const zoom of [1, 2]) test(`school ro
   await expect(page.locator('#matrixNeedsSupportTotal')).toHaveText('1', { useInnerText: true });
   await openTeacherClassTab(page, 'students');
   assert.equal(await fits(page, 'main'), true, 'no page overflow');
+  for (const pupil of await page.locator('#roster .school-roster-row').all()) await expect(pupil.locator('.roster-actions [data-open-student]')).toHaveAccessibleName('Դիտել · ' + (await pupil.locator('.roster-name').innerText()).trim());
   for (const cell of await page.locator('#roster .school-roster-row > div').all()) assert.equal(await cell.evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
   assert.deepEqual(errors, []);
 });
@@ -266,6 +267,7 @@ for (const width of [390, 768, 1280]) test(`personal-account teacher keeps today
   await openTeacherNavigation(page, 'classes'); await page.locator('#classList .teacher-class-button').first().click();
   const rows = page.locator('#roster .roster-row'); await expect(rows).toHaveCount(students.length);
   await expect(page.locator('#roster .school-roster-row, #roster [data-testid^="school-"]')).toHaveCount(0);
+  for (const pupil of await rows.all()) await expect(pupil.locator('.roster-actions [data-open-student]')).toHaveAccessibleName('Դիտել · ' + (await pupil.locator('.roster-name').innerText()).trim());
   await expect(rows.first()).toContainText('Ուշադրության հմտություններ'); await expect(rows.first()).toContainText('Հաջորդ առաջարկություն');
   await expect(rows.first().getByRole('button', { name: 'Հեռացնել' })).toBeVisible();
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });

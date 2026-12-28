@@ -429,3 +429,36 @@ test('unit steps carry a done, locked or open marker that assistive technology s
   assert.ok(await markers.evaluateAll(all=>all.every(m=>m.getAttribute('aria-hidden')==='true'&&m.querySelector('svg'))));
   assert.deepEqual(errors,[]);
 });
+
+// Large text and short windows, 28 December 2026.
+for(const [width,height,scale] of [[1366,680,125],[1440,900,200],[1280,560,100]])test(`every side menu link can be reached at ${width}x${height} with ${scale}% text`,async t=>{
+  const {page,errors}=await course(t,{width,height,baseTextSize:scale});
+  const menu=await page.evaluate(()=>{
+    const list=document.querySelector('.amp-nav-list'),rail=document.querySelector('.amp-side-nav');
+    return {hiddenInList:list.scrollHeight-list.clientHeight,scrolls:rail.scrollHeight<=rail.clientHeight+1||getComputedStyle(rail).overflowY==='auto'};
+  });
+  assert.ok(menu.hiddenInList<=1,`The page links are cut by ${menu.hiddenInList}px`);assert.equal(menu.scrolls,true);
+  const last=page.locator('.amp-side-nav a:visible').last();await last.focus();
+  const box=await last.boundingBox();assert.ok(box.y>=0&&box.y+box.height<=height+1,JSON.stringify(box));
+  assert.deepEqual(errors,[]);
+});
+for(const [width,scale] of [[390,130],[390,150],[390,200],[320,200]])test(`Progress rows keep whole words at ${width}px with ${scale}% text`,async t=>{
+  const {page,errors}=await course(t,{width,tab:'progress',baseTextSize:scale});
+  const result=await page.evaluate(()=>{
+    const split=[],rows=[...document.querySelectorAll('#courseContent .course-table tbody tr')].filter(r=>r.getClientRects().length);
+    for(const row of rows){const walk=document.createTreeWalker(row,NodeFilter.SHOW_TEXT);
+      while(walk.nextNode())for(const m of walk.currentNode.data.matchAll(/\p{L}+/gu)){const r=document.createRange();r.setStart(walk.currentNode,m.index);r.setEnd(walk.currentNode,m.index+m[0].length);
+        const holder=walk.currentNode.parentElement,style=getComputedStyle(holder),pen=document.createElement('canvas').getContext('2d');pen.font=`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        // Only a word wider than its whole line may break.
+        const row=getComputedStyle(holder.closest('tr')),side=parseFloat(row.paddingLeft)+parseFloat(row.paddingRight);
+        const fits=pen.measureText(m[0]).width<=holder.closest('tr').clientWidth-side-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+        if(fits&&new Set([...r.getClientRects()].filter(x=>x.width).map(x=>Math.round(x.top))).size>1)split.push(m[0]);}}
+    return {rows:rows.length,split,overflow:document.documentElement.scrollWidth-innerWidth};
+  });
+  assert.ok(result.rows>0);assert.deepEqual(result.split,[]);assert.ok(result.overflow<=1);assert.deepEqual(errors,[]);
+});
+test('Progress rows keep the result beside its status on a phone with normal text',async t=>{
+  const {page}=await course(t,{width:390,tab:'progress'});
+  const sameLine=await page.evaluate(()=>[...document.querySelectorAll('#courseContent .course-table tbody tr')].filter(r=>r.children.length===3).map(r=>{const [,b,c]=[...r.children].map(x=>x.getBoundingClientRect());return b.top<c.bottom&&c.top<b.bottom&&c.right<=b.left+1;}));
+  assert.ok(sameLine.length>0);assert.deepEqual([...new Set(sameLine)],[true]);
+});

@@ -310,3 +310,5 @@ body[data-student-page="home"].amp-multisubject-ready #noCoursesPanel {
 #learningPlayer fieldset { display: grid; gap: .5rem; border: 0; }
 #learningPlayer [data-help-content] { white-space: pre-line; }
 #learningPlayer button { margin: .5rem; }
+/* The browser's default bar is 10em wide, which enlarged text makes wider than a phone. */
+.assessed-audio progress { max-width: 100%; }

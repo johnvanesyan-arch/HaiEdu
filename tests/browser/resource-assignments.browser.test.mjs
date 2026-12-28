@@ -286,3 +286,10 @@ test('BF16 confirmed refusal: material assignment retains instructions and recip
  await refuseAction(p,'manage-resource-assignments','assign');await p.locator('[data-assignment-send]').click();await expect(p.locator('[data-assignment-message]')).toHaveText(rateWaitMessage);await expect(p.locator('[data-assignment-instructions]')).toHaveValue('My retained instructions');await expect(p.locator('[data-assignment-instructions]')).toBeEnabled();
  assert.equal((await f.db.query('select count(*)::int n from resource_assignments')).rows[0].n,0);assert.equal(await p.evaluate(()=>window.__rateRefusals.length),1);assert.deepEqual(errors,[]);
 });
+
+test('chosen recipients of a material stay named while a search hides them',async t=>{
+ const f=await fixture();t.after(()=>f.db.close());await addLearner(f.db);await published(f.db);
+ const {page:p,errors}=await surface(t,f);await compose(p);const names=p.getByTestId('recipient-names');await expect(names).toBeHidden();
+ await p.locator('[name=assignmentAudience][value=selected]').check();const row=p.locator('[data-recipient-list] label').first(),name=(await row.innerText()).trim();await row.locator('input').check();await expect(names).toContainText(name);
+ await p.locator('[data-recipient-search]').fill('zzzz');await expect(p.locator('[data-recipient]')).toHaveCount(0);await expect(names).toContainText(name);assert.deepEqual(errors,[]);
+});

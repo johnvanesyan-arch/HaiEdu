@@ -49,6 +49,7 @@ test('three independent pages retain partial/error states, offsets and current/c
  }});
  await loaded(p,'course');await loaded(p,'custom');await expect(p.locator('[data-sent-retry="material"]')).toBeVisible();
  await expect(p.locator('[data-sent-kind="custom"]')).toContainText('Բեռնված ուղարկումներում այս վիճակով առաջադրանք չկա');
+ for(const item of [p.getByTestId('sent-course-item').nth(0),p.getByTestId('sent-course-item').nth(1)]){const title=(await item.locator('h4').innerText()).trim();await expect(item.locator('[data-sent-open]')).toHaveAccessibleName('Ստացողներ և պատմություն · '+title);await expect(item.locator('[data-sent-review]')).toHaveAccessibleName('Ստուգել աշխատանքները · '+title);}
  assert.equal(await p.getByTestId('sent-course-item').count(),50);await p.locator('[data-sent-more="course"]').click();await expect(p.getByTestId('sent-course-item')).toHaveCount(51);
  await p.locator('[data-sent-more="custom"]').click();await expect(p.getByTestId('sent-custom-item')).toHaveCount(1);
  materialFails=false;await p.locator('[data-sent-retry="material"]').click();await loaded(p,'material');await expect(p.locator('[data-sent-kind="material"]')).toContainText('Այս բաժնում ուղարկված առաջադրանք չկա');
