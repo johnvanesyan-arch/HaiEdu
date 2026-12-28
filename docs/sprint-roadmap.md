@@ -7,8 +7,11 @@ Jump to the [sprint table](#roadmap) and its [status legend](#status-legend) for
 ## Dated updates
 
 <!-- student-course-page-20261224 -->
+<!-- regions-yearly-report-20261228 -->
+**28 December 2026 UTC — [Sprint 26 rebuilt: regions and the yearly report](regions-yearly-report-20261228.md).** John decided to release Sprint 26 with corrections. Built and tested; not released. The curriculum policy and the support and recovery screens are left out, with reasons, and need his confirmation. No production change.
+
 <!-- live-backup-postponed-20261228 -->
-**28 December 2026 UTC — [Open: the live site has no automatic backup](stage-6-national-readiness-review-20261228.md#decisions).** John postponed it until he takes the paid Supabase plan; no date is set. After that: check the daily copies, make one test restore, then decide about uploaded files. The same review recommends leaving Sprint 26 unreleased; John has not yet confirmed that. No production change.
+**28 December 2026 UTC — [Open: the live site has no automatic backup](stage-6-national-readiness-review-20261228.md#decisions).** John postponed it until he takes the paid Supabase plan; no date is set. After that: check the daily copies, make one test restore, then decide about uploaded files. No production change.
 
 <!-- physics-7-hint-marks-20261228 -->
 **28 December 2026 UTC — [Stray marks removed from one Physics 7 help entry](physics-7-hint-marks-20261228.md#release).** Four questions share it. The wording is unchanged and the earlier versions are kept. A content change only: no migration, page, Edge Function or settings change. Not yet checked: signed in on production. Affected production QA: none. Production QA not run (paused by owner). Owner usability acceptance: not given.

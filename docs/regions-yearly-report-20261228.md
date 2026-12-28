@@ -1,0 +1,57 @@
+# Sprint 26 rebuilt: regions and the yearly report
+
+Date: 28 December 2026. Status: **built and tested, not released.** Nothing changed on production.
+
+John decided to release Sprint 26 with the necessary corrections, and to keep the backup postponed. This replaces the "do not release" recommendation in the [review](stage-6-national-readiness-review-20261228.md). The old branch is not merged: it conflicts in 64 files and depends on parts production does not have. The useful parts were rebuilt on the live platform.
+
+## What it adds
+
+| Who | Where | What they can do |
+|---|---|---|
+| Master admin | Home → «Մարզեր» | Add a region, choose a region for a school, see and publish the yearly report |
+| Master admin | A region's own page | Rename it, move its schools, let a school admin read the report for 30 days, 90 days or 1 year, end that permission, delete an empty region |
+| School admin with permission | Results | Read the published report. Everyone else sees no change |
+
+A region only groups schools. It gives nobody access to a school, a class or a pupil. Every change appears in History.
+
+## The yearly report
+
+- It shows schools, pupils and participation for each region and for the whole country. Participation has the same meaning as on the school's Results page: the pupil started at least one piece of work.
+- It covers schools whose school year is running, and is published once for each school year. It cannot be changed afterwards.
+- A group is shown only with at least 3 schools and 20 pupils, and only if the figures would not reveal the largest school. Pupils and percentages are rounded to 5. If the country total would reveal a hidden region, it is hidden too.
+- **With today's 2 schools and 3 active pupils nothing can be published yet.** The page says so and explains what is needed. The year is not used up.
+
+## Corrections to the original sprint
+
+| Original | Now |
+|---|---|
+| Needed parts of Sprints 18.5 and 19 that are not live | Uses the live school years and memberships |
+| A school's region was permanent, and a region could not be renamed | Both can be changed; moving a school ends its admin's permission for the old region |
+| Participation meant a finished activity | Same meaning as the school's own page |
+| A blank report could be published and use up the year | Refused, with the reason |
+| Hidden behind a switch, on a separate page | Part of the normal admin pages |
+
+## Left out
+
+These are exceptions to releasing the whole sprint and need John's confirmation.
+
+1. **Curriculum policy ("adopt nationwide").** On the live site no page reads it, so it would control nothing. Connecting it would open or close courses for pupils, which is a separate decision.
+2. **Support and recovery screens.** The support case list they read does not exist on the live site. The recovery form only records that someone typed "passed"; it makes and checks no copy, and backups are postponed.
+
+## Limits
+
+- The permission does not require a second sign-in step, like the other school admin pages. Every master admin action does.
+- The thresholds of 3 schools and 20 pupils come from the original sprint. They reduce the risk of recognising a pupil; they have not been reviewed by a privacy specialist.
+- Speed with many schools was not measured on this version.
+
+## Installation
+
+One database package, `supabase/releases/regions-1/` (tables and functions only; no released function and no user data changes), then three functions: `get-admin-dashboard`, `manage-admin-account`, `manage-school-academic-year`. The new shared file is used only by these three. Undo is refused once a region exists, because it would lose it.
+
+## Verification
+
+In progress. Passed so far: 5 isolated database tests, 3 handler tests, the new browser tests, and install, undo and reinstall on real Postgres 17 with the whole live schema. The full suites are still running.
+
+Affected production QA: Sprint 14 actions, Sprint 14D analytics and resource assignments. Production QA not run (paused by owner).
+
+Owner usability acceptance: not given.

@@ -9,6 +9,7 @@ import {classHistoryMarkup} from './class-history.mjs';
 import {erasurePresentation} from './task-privacy-view.mjs';
 import { signOutAccount } from './account-signout.mjs';
 import { mountSchoolAnalytics } from "./school-analytics-view.mjs";
+import { createAdminRegions, regionError } from "./admin-regions.mjs";
 import { createClient, createReadOnlyClient, accountSessionIdentity } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 
@@ -24,6 +25,8 @@ const sectionByView = {
   archive: "archiveSection",
   deletions: "deletionsSection",
   audit: "auditSection",
+  regions: "regionsSection",
+  region: "regionSection",
 };
 const accountViews = ["accounts", "archive", "deletions"];
 let actor = null;
@@ -98,7 +101,7 @@ function friendlyError(error) {if(rateLimitMessage(error))return rateLimitMessag
     auth_user_delete_failed:uiText("admin.platform.error.deletionAccount",undefined,adminTextHy),
     deletion_ban_failed:uiText("admin.platform.error.deletionStart",undefined,adminTextHy),
   };
-  return ownErrorLabel(labels,value) ?? errorTextHy.operationRetry;
+  return ownErrorLabel(labels,value) ?? regionError(value) ?? errorTextHy.operationRetry;
 }
 
 async function invoke(name, body = {}) {
@@ -121,6 +124,7 @@ async function invoke(name, body = {}) {
 function requestedView() {
   const section = window.location.hash.slice(1);
   if (section.startsWith("school=")) return "school";
+  if (section.startsWith("region=")) return "region";
   if (section === "invitesPanel") return "schools";
   return Object.keys(sectionByView).find((view) => sectionByView[view] === section) || "overview";
 }
@@ -554,6 +558,10 @@ function eventTitle(action) {
     "admin.deletion_approved": uiText("admin.platform.event.deletionApproved",undefined,adminTextHy), "admin.deletion_rejected": uiText("admin.platform.event.deletionRejected",undefined,adminTextHy),
     "admin.student_account_erased": uiText("admin.platform.event.erased",undefined,adminTextHy), "privacy.deletion_requested": uiText("admin.platform.event.deletionRequested",undefined,adminTextHy),
     "privacy.deletion_cancelled": uiText("admin.platform.event.deletionCancelled",undefined,adminTextHy), "privacy.preferences_updated": uiText("admin.platform.event.preferences",undefined,adminTextHy),
+    "admin.region_created": uiText("admin.regions.event.created",undefined,adminTextHy), "admin.region_renamed": uiText("admin.regions.event.renamed",undefined,adminTextHy),
+    "admin.region_removed": uiText("admin.regions.event.removed",undefined,adminTextHy), "admin.region_school_changed": uiText("admin.regions.event.school",undefined,adminTextHy),
+    "admin.region_viewer_added": uiText("admin.regions.event.viewerAdded",undefined,adminTextHy), "admin.region_viewer_removed": uiText("admin.regions.event.viewerRemoved",undefined,adminTextHy),
+    "admin.region_report_published": uiText("admin.regions.event.published",undefined,adminTextHy),
     "profile.display_name_updated": uiText("admin.platform.event.name",undefined,adminTextHy),
   })[action] || uiText("admin.platform.event.other",undefined,adminTextHy);
 }
@@ -698,7 +706,7 @@ async function loadCurrentView({ allowed, arrived = false } = {}) {
   const loading = { overview:uiText("admin.platform.loading.overview",undefined,adminTextHy), schools:uiText("admin.platform.loading.schools",undefined,adminTextHy), school:uiText("admin.platform.loading.school",undefined,adminTextHy), accounts:uiText("admin.platform.loading.accounts",undefined,adminTextHy), archive:uiText("admin.platform.loading.archive",undefined,adminTextHy), deletions:uiText("admin.platform.loading.deletions",undefined,adminTextHy), audit:uiText("admin.platform.loading.audit",undefined,adminTextHy) };
   setMessage(loading[currentView], false, true);
   try {
-    const loaders = { overview:loadOverview, schools:loadSchools, school:loadSchoolDetail, accounts:loadAccounts, archive:loadArchive, deletions:loadDeletions, audit:loadAudit };
+    const loaders = { overview:loadOverview, schools:loadSchools, school:loadSchoolDetail, accounts:loadAccounts, archive:loadArchive, deletions:loadDeletions, audit:loadAudit, regions:regions.loadRegions, region:regions.loadRegion };
     await loaders[currentView](current, arrived);
     if (!current()) return;
     $(sectionByView[currentView]).dataset.state = "ready";
@@ -739,6 +747,11 @@ async function handleUserAction(action, userId, role) {
     if (epoch === adminSessionEpoch) setMessage(uiText("admin.platform.saved",undefined,adminTextHy));
   } catch (error) { if (epoch === adminSessionEpoch) setMessage((rateLimitMessage(error) ?? (friendlyError(error))), true); }
 }
+
+const regions = createAdminRegions({
+  invoke, ask: askInDialog, say: setMessage, explain: (error) => rateLimitMessage(error) ?? friendlyError(error),
+  session: () => adminSessionEpoch, pager: renderPager, reload: () => loadCurrentView(),
+});
 
 // Asks for more than yes or no. The answer is read by `answer`; closing the window in any way gives none.
 function askInDialog({ title, body, submit, answer }) {
@@ -881,6 +894,7 @@ function observeAdminIdentity(session, { signedOut = false, authorityChanged = f
   invitations = null;
   invitationsFailed = false;
   schoolPage = accountPage = archivePage = 1;
+  regions.forget();
   closeDialog();
   disposeSchoolAnalytics();
   disposeSchoolAnalytics = () => {};
@@ -957,6 +971,7 @@ function bindSearch(formId, inputId, resetPage) {
   });
 }
 bindSearch("schoolSearchForm", "schoolSearch", () => { schoolPage = 1; });
+bindSearch("regionFreeForm", "regionFreeSearch", () => regions.firstFreePage());
 bindSearch("accountFilterForm", "accountSearch", () => { accountPage = 1; });
 bindSearch("archiveFilterForm", "archiveSearch", () => { archivePage = 1; });
 for (const id of ["accountRole", "accountStatus"]) $(id).addEventListener("change", () => { accountPage = 1; void loadCurrentView(); });

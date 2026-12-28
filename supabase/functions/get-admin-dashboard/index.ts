@@ -1,6 +1,7 @@
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2.57.4";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
+import { readRegions } from "../_shared/region-actions.mjs";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -346,6 +347,10 @@ Deno.serve(async (req) => {
     if (view === "accounts") return json(await accounts(admin, actor, actorId, body));
     if (view === "deletions") return json(await deletions(admin, actor, actorId));
     if (view === "audit") return json(await audit(admin, actor, actorId));
+    if (view === "regions") {
+      const result = await readRegions(admin, actorId, body);
+      return json(result.body, result.status);
+    }
     return json({ error:"invalid_view" }, 400);
   } catch (err) {
     console.error("get-admin-dashboard", err);

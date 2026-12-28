@@ -1,6 +1,7 @@
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2.57.4";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
+import { changeRegions } from "../_shared/region-actions.mjs";
 import {taskPrivacyRpc,removeTeacherTaskFiles,taskAuthUserMissing} from "../_shared/teacher-task-privacy.mjs";
 
 const corsHeaders = {
@@ -70,6 +71,11 @@ Deno.serve(async (req) => {
     let body: any = {};
     try { body = await req.json(); } catch { return json({ error: "invalid_json" }, 400); }
     const action = String(body.action ?? "");
+
+    if (action === "region") {
+      const result = await changeRegions(admin, actorId, body);
+      return json(result.body, result.status);
+    }
 
     if (action === "set_role") {
       const targetUserId = String(body.targetUserId ?? "");

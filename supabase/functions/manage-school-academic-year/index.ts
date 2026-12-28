@@ -1,6 +1,7 @@
 import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
+import { readRegionReport } from "../_shared/region-actions.mjs";
 import { runSchoolYearAction } from "../_shared/school-year-actions.mjs";
 
 const cors = {
@@ -50,6 +51,10 @@ Deno.serve(async (req) => {
       (m.valid_to == null || Date.parse(m.valid_to) > now)))
       return json({ error: "school_unavailable" }, 403);
 
+    if (body.action === "region_report") {
+      const result = await readRegionReport(admin, actor, body.schoolId);
+      return json(result.body, result.status);
+    }
     const handled = await runSchoolYearAction(admin, actor, body.schoolId, body);
     if (handled) return json(handled.body, handled.status);
     if (body.action === "list") {

@@ -76,6 +76,8 @@ on:
       - web/school-admin.html
       - web/school-admin.css
       - web/school-admin.js
+      - web/admin-regions.mjs
+      - web/region-report.mjs
       - web/school-pupils.mjs
       - web/school-results.mjs
       # Login, shared navigation and styles can break the same acceptance flow.

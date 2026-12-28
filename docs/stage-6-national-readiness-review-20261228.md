@@ -1,6 +1,6 @@
 # Stage 6 review: Sprint 26, national-scale readiness
 
-Date: 28 December 2026. Status: **reviewed, not released.** Nothing changed on production.
+Date: 28 December 2026. Status: **reviewed.** John then decided to release a corrected version: see [Decisions](#decisions). Nothing changed on production.
 
 Reviewed: Sprint 26 as built at `f834127e`, plus the later repairs on `codex/phase5-release-preparation` (`e9c6409c`), against `main` at `fd592124`. Tests and screens used made-up schools. Production was only read, as counts and object names. No Supabase logs were read. This was the last Codex sprint without a full review.
 
@@ -68,4 +68,4 @@ The figure of 10 schools is a judgement, not a measurement.
 ## Decisions
 
 - **Backups:** on 28 December 2026 John postponed them until he takes the paid Supabase plan (option A). No date is set. Until then the live site has no known backup. When the plan is active: check that daily copies appear, make one test restore into a separate project, then decide about the uploaded files.
-- **Sprint 26:** it stays unreleased. John has not yet confirmed the recommendation.
+- **Sprint 26:** John did not accept the recommendation. On 28 December 2026 he decided to release it with the necessary corrections. The corrected version is described in [Regions and the yearly report](regions-yearly-report-20261228.md).

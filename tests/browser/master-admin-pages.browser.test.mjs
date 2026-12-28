@@ -41,6 +41,7 @@ function world() {
       {invitation_id: 'i2', kind: 'school_admin', recipient_email: 'expired@example.test', school_name: 'Հին դպրոց', expires_at: '2026-12-02T10:00:00Z', expired: true},
       {invitation_id: 'i3', kind: 'teacher', recipient_email: 'teacher@example.test', school_name: 'Դպրոց 1', subject_name: 'Առարկա Ա', expires_at: '2026-12-30T10:00:00Z', expired: false}],
     factors: [{id: 'f1', status: 'verified', friendly_name: 'HaiEdu master admin', factor_type: 'totp'}],
+    regions: [], placed: {}, viewers: [], report: null, safe: true,
     fail: [], refuse: {}, delay: {},
   };
 }
@@ -69,6 +70,23 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
       accounts: body => { const {rows, ...rest} = paged((body.archived ? w.archived : w.users).filter(row => (!body.role || row.role === body.role) && (row.email + row.displayName).includes(searched(body))), body); return {...rest, users: rows}; },
       deletions: () => ({users: w.deletionUsers, deletionRequests: w.deletions}),
       audit: () => ({users: w.users, auditEvents: w.audit}),
+      regions: body => regionReads[body.operation](body),
+    };
+    const inRegion = id => w.schools.filter(row => (w.placed[row.id] ?? null) === (id ?? null));
+    const reportRows = () => [{regionId: null, name: null, schools: 6, pupils: 340}, ...w.regions.map(row => ({regionId: row.id, name: row.name, schools: inRegion(row.id).length, pupils: 170}))];
+    const regionReads = {
+      overview: () => ({year: 2026, regions: w.regions.map(row => ({...row, schools: inRegion(row.id).length})), report: w.report}),
+      schools: body => { const {rows, ...rest} = paged(inRegion(body.regionId).filter(row => row.name.includes(body.search ?? '')), {page: 1, ...body}); return {...rest, schools: rows}; },
+      region: body => ({...w.regions.find(row => row.id === body.regionId), removable: !inRegion(body.regionId).length, viewers: w.viewers,
+        candidates: [{membershipId: 'm1', name: 'Դպրոցի ադմին Ա', schoolName: 'Դպրոց 1'}, {membershipId: 'm2', name: null, schoolName: 'Դպրոց 2'}].filter(row => !w.viewers.some(viewer => viewer.membershipId === row.membershipId))}),
+      preview: () => ({year: 2026, published: false, rows: reportRows().map((row, index) => ({...row, shown: w.safe && index < 2}))}),
+    };
+    const regionChanges = {
+      create: body => w.regions.push({id: `r${w.regions.length + 1}`, name: body.name}), rename: body => { w.regions.find(row => row.id === body.regionId).name = body.name; },
+      remove: body => { w.regions = w.regions.filter(row => row.id !== body.regionId); }, set_school: body => { w.placed[body.schoolId] = body.regionId; },
+      grant: body => w.viewers.push({id: 'v1', membershipId: body.membershipId, name: 'Դպրոցի ադմին Ա', schoolName: 'Դպրոց 1', country: body.country, expiresAt: '2027-12-28T10:00:00Z'}),
+      revoke: body => { w.viewers = w.viewers.filter(row => row.id !== body.viewerId); },
+      publish: body => { w.report = {year: body.year, publishedAt: '2026-12-28T10:00:00Z', rows: reportRows().map((row, index) => index < 2 ? {...row, participation: 45} : {...row, schools: null, pupils: null, participation: null})}; },
     };
     const signedIn = value => (w.signedOut ? null : value);
     window.__haieduSupabaseClient = {
@@ -76,7 +94,7 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
         onAuthStateChange: listener => { window.__auth.push(listener); return {data: {subscription: {unsubscribe() {}}}}; }},
       from: () => ({select() { return this; }, eq() { return this; }, order: async () => ({data: []}), maybeSingle: async () => ({data: {role: w.role, account_status: 'active'}})}),
       functions: {invoke: async (name, {body}) => {
-        const key = `${name}:${body.view ?? body.action ?? ''}`;
+        const key = `${name}:${body.operation ?? body.view ?? body.action ?? ''}`;
         window.__calls.push({name, body});
         const reply = w.fail.includes(key) ? refused(500, 'unavailable') : w.refuse[key] ? refused(...w.refuse[key])
           : name === 'get-admin-dashboard' ? {data: {actor: w.actor, ...views[body.view](body)}}
@@ -84,6 +102,7 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
           : name === 'provision-staff-account' ? (body.schoolId && w.invitations.push({invitation_id: 'i9', kind: 'school_admin', school_id: body.schoolId, recipient_email: body.email, school_name: 'Դպրոց 1', expires_at: '2026-12-31T10:00:00Z', expired: false}), {data: {requestId: 'i9', delivery: w.delivery ?? 'email'}})
           : name === 'get-school-performance-analytics' ? {data: {scope: {}, options: {academicYears: [], programmes: [{id: 'p1', label: 'Առարկա Ա'}], classes: [{id: 'c1', name: '7Ա', isActive: true, subjectProgramIds: ['p1']}], releases: [{id: 'r1', label: 'Թողարկում 1', subjectProgramId: 'p1'}], units: [{id: 'u1', unitCode: 'U1', curriculumReleaseId: 'r1', label: 'Գլուխ I'}]}, analytics: {enrollment: {students: 22}, participation: {students: 7}, diagnostic: {}, mastery: {}, evidence: {completedSessions: 8}, chapterReview: {completedSessions: 0},
             evidenceGroups: [{mode: 'diagnostic', sessions: 8, answered: 100, correct: 58, accuracy: 58, masteryPassed: 0, lastActivityAt: '2026-12-01T10:00:00Z', context: {classId: 'c1', subjectProgramId: 'p1', unitCode: 'U1'}, contract: {mode: 'diagnostic', releaseId: 'r1', unitId: null, blueprintId: 'b1'}}]}}}
+          : body.action === 'region' ? (regionChanges[body.operation](body), {data: {changed: true}})
           : {data: name === 'manage-admin-account' && body.action === 'execute_deletion' ? {deletion: {completed: true}} : {updated: true}};
         const wait = w.delay[key]?.shift?.();
         if (wait) await new Promise(resolve => setTimeout(resolve, wait));
@@ -511,4 +530,127 @@ for (const [width, scale] of [[320, 100], [390, 100], [390, 200], [1280, 100]]) 
     const small = await page.locator('main').evaluate(main => [...main.querySelectorAll('button, a, summary, select, input:not([type=radio])')].filter(item => item.checkVisibility() && item.getClientRects().length && item.getBoundingClientRect().height < 43).map(item => item.outerHTML.slice(0, 120)));
     assert.deepEqual(small, [], `${path} targets are large enough`);
   }
+});
+
+const changes = page => page.evaluate(() => window.__calls.filter(call => call.body.action === 'region').map(({body: {action, ...body}}) => body));
+function mapped() {
+  return Object.assign(world(), {regions: [{id: 'r1', name: 'Տավուշ'}, {id: 'r2', name: 'Սյունիք'}], placed: {s1: 'r1', s2: 'r1', s3: 'r1', s4: 'r2'}});
+}
+
+test('Regions start from Home: a region is added, and a school is placed in it and moved', async t => {
+  const {page, errors} = await open(t, 'admin.html');
+  await ready(page, 'overviewSection');
+  await page.getByRole('link', {name: /^Մարզեր/}).click();
+  await ready(page, 'regionsSection');
+  await expect(page.locator('#regionRows')).toContainText('Մարզ դեռ չկա');
+  // Before the first region there is nothing to place a school in and nothing to publish.
+  await expect(page.getByTestId('admin-region-free')).toBeHidden();
+  await expect(page.getByTestId('admin-region-report')).toBeHidden();
+  for (const name of ['Տավուշ', 'Սյունիք']) {
+    await page.getByTestId('admin-region-add').click();
+    await expect(page.locator('#adminDialogSubmit')).toBeDisabled();
+    await page.locator('#adminDialog').getByLabel('Մարզի անունը').fill(name);
+    await page.locator('#adminDialogSubmit').click();
+    await expect(page.locator('#consoleMessage')).toHaveText('Մարզն ավելացվել է։');
+  }
+  await expect(page.locator('#regionFreeCount')).toHaveText('· 34');
+  await page.getByTestId('admin-region-school').first().getByRole('button').click();
+  await page.locator('#adminDialog select').selectOption({label: 'Տավուշ'});
+  await page.locator('#adminDialogSubmit').click();
+  await expect(page.locator('#regionFreeCount')).toHaveText('· 33');
+  await page.getByTestId('admin-region-row').filter({hasText: 'Տավուշ'}).click();
+  await ready(page, 'regionSection');
+  await expect(page.locator('#regionTitle')).toHaveText('Տավուշ');
+  await expect(page.getByTestId('admin-region-remove')).toBeHidden();
+  await page.getByTestId('admin-region-school').getByRole('button', {name: 'Տեղափոխել'}).click();
+  // A region's page can be opened without the list, and never offers the region the school is in.
+  assert.deepEqual(await page.locator('#adminDialog option').allTextContents(), ['Ընտրեք', 'Սյունիք', 'Առանց մարզի']);
+  await page.locator('#adminDialog select').selectOption({label: 'Առանց մարզի'});
+  await page.locator('#adminDialogSubmit').click();
+  await expect(page.locator('#regionSchoolRows')).toContainText('դպրոց դեռ չկա');
+  await page.getByTestId('admin-region-remove').click();
+  await ready(page, 'regionsSection');
+  await expect(page.getByTestId('admin-region-row')).toHaveCount(1);
+  assert.deepEqual(await changes(page), [{operation: 'create', name: 'Տավուշ'}, {operation: 'create', name: 'Սյունիք'}, {operation: 'set_school', schoolId: 's1', regionId: 'r1'},
+    {operation: 'set_school', schoolId: 's1', regionId: null}, {operation: 'remove', regionId: 'r1'}]);
+  assert.deepEqual(errors, []);
+});
+
+test('a school admin is allowed to see the report for a chosen time, and the permission can be ended', async t => {
+  const {page, errors} = await open(t, 'admin.html#region=r1', mapped(), {width: 390});
+  await ready(page, 'regionSection');
+  await page.getByTestId('admin-region-viewer-add').click();
+  await expect(page.locator('#adminDialogSubmit')).toBeDisabled();
+  await page.locator('#adminDialog').getByLabel('Դպրոցի ադմին').selectOption('m1');
+  await page.locator('#adminDialog').getByLabel('Որքան ժամանակով').selectOption('90');
+  await page.locator('#adminDialogSubmit').click();
+  await expect(page.getByTestId('admin-region-viewer')).toContainText('Տեսնում է իր մարզը · մինչև 28.12.2027');
+  await page.getByTestId('admin-region-viewer').getByRole('button').click();
+  await expect(page.getByTestId('admin-region-viewer')).toHaveCount(0);
+  assert.deepEqual(await changes(page), [{operation: 'grant', membershipId: 'm1', country: false, days: 90}, {operation: 'revoke', viewerId: 'v1'}]);
+  // Nothing about the regions stays after the account changes.
+  await page.evaluate(() => { for (const listener of window.__auth) listener('SIGNED_OUT', null); });
+  assert.equal(await page.locator('#regionSchoolRows').textContent(), '');
+  assert.deepEqual(errors, []);
+});
+
+test('the yearly report is checked first, published once, and small groups stay hidden', async t => {
+  const {page, errors} = await open(t, 'admin.html#regionsSection', Object.assign(mapped(), {safe: false}));
+  await ready(page, 'regionsSection');
+  const publish = page.getByTestId('admin-region-publish');
+  await publish.click();
+  await expect(page.locator('#adminDialogBody')).toContainText('Դեռ հնարավոր չէ հրապարակել');
+  await expect(page.locator('#adminDialogSubmit')).toBeDisabled();
+  await page.locator('#adminDialogClose').click();
+  await page.evaluate(() => { window.__w.safe = true; });
+  await publish.click();
+  await expect(page.getByTestId('admin-region-preview').locator('li')).toHaveCount(3);
+  await expect(page.locator('#adminDialogBody')).toContainText('փոխել կամ ջնջել հնարավոր չէ');
+  await page.locator('#adminDialogClose').click();
+  assert.deepEqual(await changes(page), []);
+  await publish.click();
+  await page.locator('#adminDialogSubmit').click();
+  const rows = page.getByTestId('region-report-row');
+  await expect(rows.nth(0)).toContainText('Ամբողջ երկիրը');
+  await expect(rows.nth(1)).toContainText('մոտ 170 աշակերտ · մասնակցել է մոտ 45%-ը');
+  await expect(rows.nth(2)).toContainText('Քիչ տվյալ կա, թվերը չեն ցուցադրվում');
+  await expect(publish).toBeHidden();
+  assert.deepEqual(await changes(page), [{operation: 'publish', year: 2026}]);
+  assert.deepEqual(errors, []);
+});
+
+test('a refused change is explained and the list stays', async t => {
+  const {page} = await open(t, 'admin.html#regionsSection', Object.assign(mapped(), {refuse: {'manage-admin-account:create': [409, 'region_name_taken']}}));
+  await ready(page, 'regionsSection');
+  await page.getByTestId('admin-region-add').click();
+  await page.locator('#adminDialog').getByLabel('Մարզի անունը').fill('Տավուշ');
+  await page.locator('#adminDialogSubmit').click();
+  await expect(page.locator('#consoleMessage')).toHaveText('Այս անունով մարզ արդեն կա։');
+  await expect(page.getByTestId('admin-region-row')).toHaveCount(2);
+  await page.evaluate(() => { location.hash = '#region=gone'; window.__w.refuse = {'get-admin-dashboard:region': [404, 'region_unavailable']}; });
+  await expect(page.getByTestId('admin-problem')).toContainText('Այս մարզն այլևս չկա');
+});
+
+for (const [width, scale] of [[320, 100], [390, 100], [390, 200], [1280, 100]]) test(`the region pages and their question windows fit at ${width}px with ${scale}% text`, async t => {
+  const state = Object.assign(mapped(), {viewers: [{id: 'v1', membershipId: 'm2', name: 'Դպրոցի ադմին Ա', schoolName: 'Երևանի թիվ 999 միջնակարգ դպրոց', country: true, expiresAt: '2027-12-28T10:00:00Z'}]});
+  const {page, errors} = await open(t, 'admin.html#regionsSection', state, {width, scale});
+  const shot = async name => {
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name} is not wider than the screen`);
+    assert.ok(await page.evaluate(() => { const box = document.querySelector('#adminDialog'); return !box.open || box.scrollWidth <= box.clientWidth; }), `${name} window`);
+    if (process.env.HAIEDU_SHOTS) await page.screenshot({path: `${process.env.HAIEDU_SHOTS}/${name}-${width}-${scale}.png`, fullPage: true});
+  };
+  await ready(page, 'regionsSection');
+  await shot('regions');
+  await page.getByTestId('admin-region-publish').click();
+  await expect(page.locator('#adminDialog')).toBeVisible();
+  await shot('region-preview');
+  await page.locator('#adminDialogSubmit').click();
+  await expect(page.getByTestId('region-report-row')).toHaveCount(3);
+  await shot('region-report');
+  await page.getByTestId('admin-region-row').first().click();
+  await ready(page, 'regionSection');
+  await shot('region');
+  await page.getByTestId('admin-region-viewer-add').click();
+  await shot('region-viewer');
+  assert.deepEqual(errors, []);
 });
