@@ -68,4 +68,4 @@ The figure of 10 schools is a judgement, not a measurement.
 ## Decisions
 
 - **Backups:** on 28 December 2026 John postponed them until he takes the paid Supabase plan (option A). No date is set. Until then the live site has no known backup. When the plan is active: check that daily copies appear, make one test restore into a separate project, then decide about the uploaded files.
-- **Sprint 26:** John did not accept the recommendation. On 28 December 2026 he decided to release it with the necessary corrections. The corrected version is described in [Regions and the yearly report](regions-yearly-report-20261228.md).
+- **Sprint 26:** John did not accept the recommendation. On 28 December 2026 he decided to release it with the necessary corrections. The corrected version is [live](regions-yearly-report-20261228.md#release).
