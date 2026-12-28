@@ -14,7 +14,7 @@ repeat = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(repeat)
 years, names, handover, staff, work, locks = repeat.years, repeat.names, repeat.handover, repeat.staff, repeat.work, repeat.locks
 require, check, value, execute, p0001, Pupil = repeat.require, repeat.check, repeat.value, repeat.execute, repeat.p0001, repeat.Pupil
-RESULTS, PRACTICE, EDITED = (f'supabase/releases/{n}/' for n in ('pupil-results-1', 'sent-practice-1', 'sent-practice-2'))
+RESULTS, PRACTICE, EDITED, SKILLS = (f'supabase/releases/{n}/' for n in ('pupil-results-1', 'sent-practice-1', 'sent-practice-2', 'sent-practice-3'))
 HISTORY, TEACHER, STUDENT = 'service_student_history', 'service_sent_practice_teacher', 'service_sent_practice_student'
 BAD, STALE = p0001('assignment_request_invalid'), p0001('assignment_preview_stale')
 
@@ -51,13 +51,14 @@ def questions(profile, pupil):
         for name, kind, answer, changes in (
                 ('choice', 'single_choice', 'B', {}), ('second', 'single_choice', 'A', {}), ('number', 'numeric', -0.25, {}), ('thousands', 'numeric', 1200, {}),
                 ('picture', 'single_choice', 'A', {'stimulus': {'type': 'text', 'textHy': 'x'}}), ('checked', 'single_choice', 'A', {}),
-                ('unapproved', 'single_choice', 'A', {}), ('switched_off', 'single_choice', 'A', {}), ('retired', 'single_choice', 'A', {})):
+                ('unapproved', 'single_choice', 'A', {}), ('switched_off', 'single_choice', 'A', {}), ('retired', 'single_choice', 'A', {}),
+                ('small', 'single_choice', 'b', {})):
             item, code = str(uuid4()), 'zz_' + name
             c.execute("""INSERT INTO items SELECT (jsonb_populate_record(i,%s)).* FROM items i WHERE i.id=%s""",
                       [Jsonb({'id': item, 'code': code, 'variant_key': code, 'item_type': kind, 'status': 'draft', 'prompt_hy': 'Question ' + name,
                               'published_at': None, **changes}), source])
             if kind == 'single_choice':
-                for order, key in enumerate('ABC', 1):
+                for order, key in enumerate('abc' if name == 'small' else 'ABC', 1):
                     c.execute('INSERT INTO item_options(item_id,option_key,content_hy,display_order) VALUES (%s,%s,%s,%s)', [item, key, f'{name} option {key}', order])
             c.execute('INSERT INTO item_answer_keys(item_id,answer,tolerance) VALUES (%s,%s,%s)', [item, Jsonb(answer), 0.000001 if kind == 'numeric' else None])
             c.execute("""INSERT INTO item_curriculum_scopes SELECT (jsonb_populate_record(s,jsonb_build_object('id',gen_random_uuid(),'item_id',%s::text))).* FROM item_curriculum_scopes s WHERE s.item_id=%s""", [item, source])
@@ -146,6 +147,19 @@ def run(profile):
     require([ready[e] for e in enrolled] == [True] * 4 + [False], f'practice_ready:{ready}')
     teach('choices', {'skillId': str(uuid4())}, p0001('assignment_unavailable'))
     check('a teacher is offered only approved practice questions that no check uses, and sees who cannot start yet')
+
+    # The list names exactly the skills that have a question to send, and nothing else in it changes.
+    listed = teach('list')
+    require('skillIds' not in listed, 'practice_skills_too_early')
+    install(profile, SKILLS)
+    allowed.add(made['small'])  # Its options are labelled a, b, c.
+    require({q['id'] for q in teach('choices', {'skillId': skill})['questions']} == allowed, 'practice_small_letters_missing')
+    require(teach('list') == {**listed, 'skillIds': [skill]}, f'practice_skills:{teach("list")}')
+    execute(profile, 'UPDATE items SET retired_at=now() WHERE id=ANY(%s)', [sorted(allowed)])
+    require(teach('choices', {'skillId': skill})['questions'] == [] and teach('list')['skillIds'] == [], 'practice_skills_without_questions')
+    execute(profile, 'UPDATE items SET retired_at=NULL WHERE id=ANY(%s)', [sorted(allowed)])
+    require(teach('list')['skillIds'] == [skill], 'practice_skills_back')
+    check('the page is told which skills have a question to send, and options labelled with small letters can be sent')
 
     items = [made[n] for n in ('choice', 'number', 'thousands')]
     due = value(profile, "SELECT ((now() AT TIME ZONE 'Asia/Yerevan')::date+3)::text")
@@ -245,6 +259,17 @@ def run(profile):
     require(learn(helped, 'open', {'id': later})['practice'] == seen, 'practice_edited_options_moved')
     first_choice = next(o['id'] for o in seen['question']['options'] if o['text'] == 'second option A')
     require(learn(helped, 'answer', {'id': later, 'itemId': made['second'], 'value': first_choice})['practice']['correct'] == 1, 'practice_edited_mark')
+    # Small letters: chosen by place, marked by the saved label, and still opened after the package is undone.
+    for picked, right in (('b', 1), ('c', 0)):
+        small = teach('send', order(itemIds=[made['small']], enrollmentIds=[enrolled[0]]))['id']
+        locks.package(profile, SKILLS + 'restore.sql')
+        sheet = learn(learner, 'open', {'id': small})['practice']['question']
+        locks.package(profile, SKILLS + 'forward.sql')
+        require([o['id'] for o in sheet['options']] == ['A', 'B', 'C'] and sorted(o['text'] for o in sheet['options']) == [f'small option {k}' for k in 'abc'], f'practice_small_sheet:{sheet}')
+        chosen = next(o['id'] for o in sheet['options'] if o['text'] == f'small option {picked}')
+        done = learn(learner, 'answer', {'id': small, 'itemId': made['small'], 'value': chosen})['practice']
+        require(done['correct'] == right and [m['right'] for m in done['mistakes']] == ['small option b'] * (1 - right), f'practice_small_mark:{done}')
+    check('a question with small-letter options is opened, chosen and marked correctly')
     # The order is still mixed, and the platform setting for a fixed order still applies.
     openings = lambda: {tuple(o['text'][-1] for o in again()['question']['options']) for _ in range(40)}
 

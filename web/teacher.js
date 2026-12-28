@@ -793,6 +793,7 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
       isSupport:studentHasNeedsSupport,weakSkills:weakClassSkills(klass),shownWeakSkills:SHOWN_WEAK_SKILLS,canLeave:allowTeacherLeave,
       onBeforeTab:()=>{closeDrawer({restoreFocus:false});disposeWriting();disposeWriting=()=>{};$("teacherWrittenWork").replaceChildren();},
       onFilterChange:()=>renderSchoolRoster(klass),
+      onPracticeSkills:ids=>{if(String(klass.practiceSkillIds)===String(ids))return;klass.practiceSkillIds=ids;renderMatrixSummary(klass);},
       onInvites:()=>{void loadSchoolList(klass);},
       onRoute:url=>navigateTeacherView(url.searchParams.get('view'),true,url),
       libraryHref:$("teacherResourcesLink").getAttribute('href')});
@@ -1258,11 +1259,13 @@ function renderMatrixSummary(klass) {
 
   // Practice is sent from a school class that still teaches; an archived class only shows what was sent.
   const canSend = Boolean(dashboard?.institutionalTeacher && klass.isActive && klass.assignmentId && klass.selectedUnit);
+  // Until the service has named the skills with questions, every weak skill keeps its button; the form then says if none exist.
+  const hasQuestions = (skillId) => !klass.practiceSkillIds || klass.practiceSkillIds.includes(skillId);
   $("matrixAttentionSummary").innerHTML = attention.length
     ? attention.map((row, index) => `
         <div class="matrix-attention-skill" data-testid="weak-skill">
           <div><strong>${escapeHtml(row.nameHy)}</strong><p>${row.needsSupport ? `${row.needsSupport} աշակերտի աջակցություն է պետք` : `${row.developing} աշակերտ դեռ զարգացնում է`}</p></div>
-          ${canSend && row.skillId ? `<button type="button" class="${index ? "ghost" : ""}" data-send-practice="${escapeHtml(row.skillId)}" data-send-practice-name="${escapeHtml(row.nameHy)}" aria-label="${escapeHtml(`Ուղարկել վարժանք՝ ${row.nameHy}`)}">Ուղարկել վարժանք</button>` : ""}
+          ${!canSend || !row.skillId ? "" : !hasQuestions(row.skillId) ? '<p data-testid="weak-skill-no-questions">Ուղարկելու հարց դեռ չկա</p>' : `<button type="button" class="${index ? "ghost" : ""}" data-send-practice="${escapeHtml(row.skillId)}" data-send-practice-name="${escapeHtml(row.nameHy)}" aria-label="${escapeHtml(`Ուղարկել վարժանք՝ ${row.nameHy}`)}">Ուղարկել վարժանք</button>`}
         </div>`).join("")
     : '<span class="subtle small">Կարմիր կամ դեղին դասակարգված ցուցանիշ չկա։ Առանձին արդյունքներն ու չգնահատված տվյալները բացեք աղյուսակից։</span>';
 }
