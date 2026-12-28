@@ -33,7 +33,7 @@ A region only groups schools. It gives nobody access to a school, a class or a p
 
 ## Left out
 
-These are exceptions to releasing the whole sprint and need John's confirmation.
+John confirmed on 28 December 2026 that the sprint goes ahead without these two parts.
 
 1. **Curriculum policy ("adopt nationwide").** On the live site no page reads it, so it would control nothing. Connecting it would open or close courses for pupils, which is a separate decision.
 2. **Support and recovery screens.** The support case list they read does not exist on the live site. The recovery form only records that someone typed "passed"; it makes and checks no copy, and backups are postponed.

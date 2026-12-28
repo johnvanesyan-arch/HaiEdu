@@ -8,7 +8,7 @@ Use the [status register](project-status.md) to check whether a later decision s
 
 <!-- teacher-screen-release-20261224 -->
 <!-- regions-yearly-report-20261228 -->
-**28 December 2026 UTC — [Sprint 26 rebuilt: regions and the yearly report](regions-yearly-report-20261228.md).** John decided to release Sprint 26 with corrections. Built and tested; not released. The curriculum policy and the support and recovery screens are left out, with reasons, and need his confirmation. No production change.
+**28 December 2026 UTC — [Sprint 26 rebuilt: regions and the yearly report](regions-yearly-report-20261228.md).** John decided to release Sprint 26 with corrections. Built and tested; not released. The curriculum policy and the support and recovery screens are left out with his agreement; the record gives the reasons. No production change.
 
 <!-- live-backup-postponed-20261228 -->
 **28 December 2026 UTC — [Open: the live site has no automatic backup](stage-6-national-readiness-review-20261228.md#decisions).** John postponed it until he takes the paid Supabase plan; no date is set. After that: check the daily copies, make one test restore, then decide about uploaded files. No production change.
