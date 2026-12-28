@@ -87,12 +87,12 @@ body:is([data-haiedu-student],[data-forest-surface]) .student-account-link {
 .student-icon { width: 1.25rem; height: 1.25rem; flex: 0 0 1.25rem; }
 body:is([data-haiedu-student],[data-forest-surface]) .amp-side-nav {
   width: var(--amp-nav-width); background: var(--student-surface); color: var(--student-ink);
-  padding: 2rem 1rem 1rem; gap: 1.5rem; border-right: 1px solid var(--student-divider);
+  padding: 2rem 1rem 1rem; gap: 1.5rem; border-right: 1px solid var(--student-divider); scrollbar-width: thin;
 }
 body:is([data-haiedu-student],[data-forest-surface]) .amp-nav-brand { padding: 0 .5rem 1.5rem; border-bottom: 1px solid var(--student-divider); }
 body:is([data-haiedu-student],[data-forest-surface]) .amp-brand-link { background: transparent; padding: 0; box-shadow: none; }
 body:is([data-haiedu-student],[data-forest-surface]) .amp-nav-brand span { color: var(--student-muted); font-size: .75rem; line-height: 1.5; }
-body:is([data-haiedu-student],[data-forest-surface]) .amp-nav-list { gap: .5rem; scrollbar-width: thin; }
+body:is([data-haiedu-student],[data-forest-surface]) .amp-nav-list { gap: .5rem; }
 body:is([data-haiedu-student],[data-forest-surface]) .amp-nav-link { padding: .75rem; color: var(--student-muted); font-weight: 600; font-size: 1rem; border-radius: .75rem; line-height: 1.5; }
 body:is([data-haiedu-student],[data-forest-surface]) .amp-nav-link:hover { background: var(--student-quiet); color: var(--student-accent); }
 body:is([data-haiedu-student],[data-forest-surface]) .amp-nav-link[aria-current=page] { background: var(--student-selected); color: var(--student-accent); box-shadow: inset 3px 0 var(--student-accent); }
@@ -334,10 +334,11 @@ body:is([data-haiedu-student],[data-forest-surface]) [data-path-state=done] .stu
 body:is([data-haiedu-student],[data-forest-surface]) :is([data-path-state=current],[data-path-state=next]) .student-path-marker { background: var(--student-accent); color: #fff; }
 
 /* Home: compact course cards (refinement mockup). Readiness shows on the selected course only. */
-body:is([data-haiedu-student],[data-forest-surface]) .student-course-compact { display: flex; gap: .75rem; align-items: flex-start; padding: 1rem; }
+body:is([data-haiedu-student],[data-forest-surface]) .student-course-compact { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-start; padding: 1rem; }
 body:is([data-haiedu-student],[data-forest-surface]) .student-course-mark { flex: 0 0 4.5rem; height: 3.5rem; border-radius: .75rem; background: var(--student-quiet); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
 body:is([data-haiedu-student],[data-forest-surface]) .student-course-mark svg { width: 100%; height: 100%; }
 body:is([data-haiedu-student],[data-forest-surface]) .student-course-body { display: grid; gap: .5rem; flex: 1; min-width: 0; }
+body:is([data-haiedu-student],[data-forest-surface]) .student-course-compact > .student-course-body { flex-basis: 9rem; }
 body:is([data-haiedu-student],[data-forest-surface]) .student-course-readiness-slot:empty { display: none; }
 body:is([data-haiedu-student],[data-forest-surface]) .student-course-readiness-slot { display: grid; gap: .375rem; }
 body:is([data-haiedu-student],[data-forest-surface]) .student-course-readiness-line { display: flex; justify-content: space-between; gap: .5rem; }
@@ -400,7 +401,7 @@ body[data-haiedu-student] .student-custom-tasks [data-task-status]:empty { margi
 body[data-haiedu-student] .student-custom-tasks .wa-actions { gap: .5rem; }
 @media (max-width:600px) {
  body[data-haiedu-student] :is(.student-work-list,.student-work-sources,.student-writing-card,.student-custom-tasks) :is(h2,h3,h4) { font-size: 1rem; }
- body[data-haiedu-student] .student-work-home #mySubjects h2 { overflow-wrap: normal; }
+ body[data-haiedu-student] .student-work-home #mySubjects h2 { overflow-wrap: break-word; }
  body[data-haiedu-student] .student-writing-head { flex-wrap: wrap; }
  body[data-haiedu-student] .student-writing-head .student-course-body { flex: 1 1 16rem; }
  body[data-haiedu-student] .student-work-toolbar .student-work-filter { flex-basis: 100%; }
@@ -498,13 +499,14 @@ body:is([data-haiedu-student],[data-forest-surface]) :is(.student-evidence-badge
 body:is([data-haiedu-student],[data-forest-surface]) .option { font-weight: 600; }
 body:is([data-haiedu-student],[data-forest-surface]) .amp-mobile-link { font-weight: 700; }
 
-/* My work keeps its title whole when enlarged text moves the account control to
+/* Phone page titles stay whole when enlarged text moves the account control to
    another row. The normal title reaches the shared 24px phone scale at 384px;
-   narrower phones reflow it, and enlarged text never falls below the body size. */
+   narrower phones reflow it, and enlarged text never falls below the body size.
+   A word breaks only when it is wider than the whole line. */
 @media (max-width:600px) {
- body[data-haiedu-student]:has(.student-work-home):not([data-student-utility]) main.shell > .topbar { padding-inline: 12px; }
- body[data-haiedu-student]:has(.student-work-home):not([data-student-utility]) main.shell > .topbar > div:first-child { flex: 1 1 12rem; }
- body[data-haiedu-student]:has(.student-work-home):not([data-student-utility]) main.shell > .topbar h1 { font-size: clamp(1rem,6.25vw,var(--student-text-title)); overflow-wrap: normal; word-break: normal; }
+ body[data-haiedu-student]:not([data-student-utility]):not([data-student-page=course]) main.shell > .topbar { padding-inline: 12px; }
+ body[data-haiedu-student]:not([data-student-utility]):not([data-student-page=course]) main.shell > .topbar > div:first-child { flex: 1 1 12rem; }
+ body[data-haiedu-student]:not([data-student-utility]):not([data-student-page=course]) main.shell > .topbar h1 { font-size: clamp(1rem,6.25vw,var(--student-text-title)); overflow-wrap: break-word; word-break: normal; }
 }
 
 /* Student course page: one next step, a short list of the unit's other steps and
@@ -641,4 +643,24 @@ body:is([data-haiedu-student],[data-forest-surface]) .unit-guides > .ghost { wid
   body:is([data-haiedu-student],[data-forest-surface]) .amp-subject-card:not(.student-course-compact, .student-writing-card) > .student-card-art { grid-row: span 3; }
   body:is([data-haiedu-student],[data-forest-surface]) .amp-subject-card:not(.student-course-compact, .student-writing-card) > .button-link { grid-column: 2; justify-self: start; width: auto; padding-block: .5rem; }
   body:is([data-haiedu-student],[data-forest-surface]) .amp-subject-card:not(.student-course-compact, .student-writing-card) > details { margin-top: 0; padding-top: 0; }
+}
+
+/* Enlarged text on phones: a row that no longer fits moves its second part to the
+   next line instead of breaking words beside it. Normal text keeps the same rows. */
+#mySubjects .amp-subject-grid { container: course-cards / inline-size; }
+@container course-cards (max-width: 17rem) {
+  #mySubjects .amp-subject-card:not(.student-course-compact, .student-writing-card) { grid-template-columns: minmax(0, 1fr); }
+  #mySubjects .amp-subject-card:not(.student-course-compact, .student-writing-card) > * { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 640px) {
+  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tbody tr:not(:has(> td:nth-child(4))) { display: flex; flex-wrap: wrap; padding-inline: min(.875rem, 4vw); }
+  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tbody tr:not(:has(> td:nth-child(4))) > td:first-child { flex: 1 1 100%; }
+  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tbody tr:not(:has(> td:nth-child(4))) .student-evidence-badge { padding-inline: min(.5rem, 3vw); }
+  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tbody tr:not(:has(> td:nth-child(4))) > td:nth-child(2) { order: 2; flex: 1 1 7.5rem; }
+  body:is([data-haiedu-student],[data-forest-surface]) #courseContent .course-table tbody tr:not(:has(> td:nth-child(4))) > td:nth-child(3) { order: 1; flex: 0 1 auto; }
+}
+/* On the narrowest phones one enlarged word can be wider than the whole line. */
+@media (max-width: 389px) {
+  body[data-haiedu-student] :is(.student-work-list,.student-work-sources,.student-writing-card,.student-custom-tasks) :is(h2,h3,h4,button,summary,label) { overflow-wrap: break-word; }
+  body[data-haiedu-student] .student-work-sources .wa-heading > * { max-width: 100%; }
 }

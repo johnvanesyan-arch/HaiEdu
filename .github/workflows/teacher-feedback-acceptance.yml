@@ -156,6 +156,7 @@ on:
       - web/privacy.css
       - web/privacy.html
       - web/privacy.js
+      - web/recipient-names.mjs
       - web/resource-assignments.mjs
       - web/resource-navigation.mjs
       - web/responsive-qa.css

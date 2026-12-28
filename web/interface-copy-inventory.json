@@ -20465,7 +20465,7 @@
           "value": "<div class=\"written-state-filters\" role=\"group\" aria-label=\"Աշխատանքների կարգավիճակ\">",
           "kind": "TemplateHead",
           "context": "function:list",
-          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
+          "contextSha256": "1031639e747e1cff1f71025c18df7380dbf8e421b99af766d7513640d03b4963",
           "parentSha256": "accc3de5b2167db093889e8b32a0bf2ae4f3e0378fb6f9fe3de1e156cef91560",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -20474,7 +20474,7 @@
           "value": "<label>Ցուցադրել <select data-writing-filter>",
           "kind": "TemplateHead",
           "context": "function:list",
-          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
+          "contextSha256": "1031639e747e1cff1f71025c18df7380dbf8e421b99af766d7513640d03b4963",
           "parentSha256": "de1316a5ee61095b8b920977e60748e61aba3f587ba5fe9badc3a73530737923",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -20492,8 +20492,8 @@
           "value": "<p>Այս բաժնում աշխատանքներ չկան։</p>",
           "kind": "StringLiteral",
           "context": "function:list",
-          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
-          "parentSha256": "0e9e69590f6c4ad68f00938e8a9d6c2dcd920a18431c41b326b57990ff1e2690",
+          "contextSha256": "1031639e747e1cff1f71025c18df7380dbf8e421b99af766d7513640d03b4963",
+          "parentSha256": "e92759a5b6fa33f0402a8eb4bc64a7dec95576332a7dd47cf4bee61f3f3f70f9",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
         },
@@ -20501,7 +20501,7 @@
           "value": "<p>Արխիվ․ աշխատանքները հասանելի են միայն դիտման համար։</p>",
           "kind": "StringLiteral",
           "context": "function:list",
-          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
+          "contextSha256": "1031639e747e1cff1f71025c18df7380dbf8e421b99af766d7513640d03b4963",
           "parentSha256": "a2e75277bf4672054d7f03ed61eda863aabf166349b7f09b8dbb897772b2b5a4",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -20519,7 +20519,7 @@
           "value": ">Հաջորդը</button><button type=\"button\" class=\"ghost\" data-writing-refresh>Թարմացնել</button></div>",
           "kind": "LastTemplateToken",
           "context": "function:list",
-          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
+          "contextSha256": "1031639e747e1cff1f71025c18df7380dbf8e421b99af766d7513640d03b4963",
           "parentSha256": "c416eee3c2affe3f77865cbdee162381806b1a221a112e72936f71bd02ca49e2",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -20528,7 +20528,7 @@
           "value": ">Նախորդը</button><button type=\"button\" class=\"ghost\" data-writing-next",
           "kind": "TemplateMiddle",
           "context": "function:list",
-          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
+          "contextSha256": "1031639e747e1cff1f71025c18df7380dbf8e421b99af766d7513640d03b4963",
           "parentSha256": "66592c3dcd8122245f2577238c5939024d2c6f1523b45e0b59b5a2366155485a",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
@@ -20537,8 +20537,8 @@
           "value": "\">Բացել</button></article>",
           "kind": "LastTemplateToken",
           "context": "function:list",
-          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
-          "parentSha256": "9b79d50a13117657b1e37ac5ccf93b61a1da168de416f852057713e51acf7606",
+          "contextSha256": "1031639e747e1cff1f71025c18df7380dbf8e421b99af766d7513640d03b4963",
+          "parentSha256": "00e284add4e93846cff0cc54f7ca4c4b1d2df16beafa6ed86d040886c5efa471",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 1
         },
@@ -20552,10 +20552,19 @@
           "count": 1
         },
         {
+          "value": "Բացել",
+          "kind": "StringLiteral",
+          "context": "function:list",
+          "contextSha256": "1031639e747e1cff1f71025c18df7380dbf8e421b99af766d7513640d03b4963",
+          "parentSha256": "2969aec0da6cd4cc314440c1cfc29c3f6a6e034e84602cd16d9b5720190859ac",
+          "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
+          "count": 1
+        },
+        {
           "value": "Բոլորը",
           "kind": "StringLiteral",
           "context": "function:list",
-          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
+          "contextSha256": "1031639e747e1cff1f71025c18df7380dbf8e421b99af766d7513640d03b4963",
           "parentSha256": "b62b8a1747e12651336df12ad69f4d570ae429c39df15bca162b5bfd63c3543b",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 2
@@ -20618,7 +20627,7 @@
           "value": "Սպասում են ստուգման",
           "kind": "StringLiteral",
           "context": "function:list",
-          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
+          "contextSha256": "1031639e747e1cff1f71025c18df7380dbf8e421b99af766d7513640d03b4963",
           "parentSha256": "acdbdbe9a4b44e346a8131c330b88b1eaef4c457467f55078afb47f3ab0ea8c9",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 2
@@ -20627,7 +20636,7 @@
           "value": "Ստուգված են",
           "kind": "StringLiteral",
           "context": "function:list",
-          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
+          "contextSha256": "1031639e747e1cff1f71025c18df7380dbf8e421b99af766d7513640d03b4963",
           "parentSha256": "d12331c64553d79a7ca570221d33a85225a8fb4b20c0804a9c3b7b0faa47114e",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 2
@@ -20636,7 +20645,7 @@
           "value": "Վերադարձված են",
           "kind": "StringLiteral",
           "context": "function:list",
-          "contextSha256": "87a02a78c5a81c852769d48e451a9a40906da066fc8beb6e9406468cda683864",
+          "contextSha256": "1031639e747e1cff1f71025c18df7380dbf8e421b99af766d7513640d03b4963",
           "parentSha256": "b40e771fee8564498c284b95db7b230b4f2face12041576d305f13eb4d625d5b",
           "reason": "Teacher-only feedback/review queue, review publication or review-navigation guard; learner and shared rendering use the dictionary.",
           "count": 2
@@ -22589,7 +22598,7 @@
           "value": " «Նյութերի գրադարան» բաժնում։</p><fieldset><legend>Ստացողները</legend><label class=\"assignment-choice\"><input type=\"radio\" name=\"assignmentAudience\" value=\"class\"",
           "kind": "StringLiteral",
           "context": "function:drawCompose",
-          "contextSha256": "0ffb89f99359f69747e121f327ca47ebcdba33ebb19a8a21fde0e4898b028783",
+          "contextSha256": "350e82bf1d851a249857ca62d2da8d9e05c42cb30cf88410b96492ad88116ee9",
           "parentSha256": "e1b8f6aa2de9f38214d652b753d1dcf052683b4ca3a46172370b80a71f82f92a",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22607,7 +22616,7 @@
           "value": " աշակերտ</label><label class=\"assignment-choice\"><input type=\"radio\" name=\"assignmentAudience\" value=\"selected\"",
           "kind": "StringLiteral",
           "context": "function:drawCompose",
-          "contextSha256": "0ffb89f99359f69747e121f327ca47ebcdba33ebb19a8a21fde0e4898b028783",
+          "contextSha256": "350e82bf1d851a249857ca62d2da8d9e05c42cb30cf88410b96492ad88116ee9",
           "parentSha256": "f573f92ba4091a71bd52d2f11b86003e99d517132ce6cf9e84a6fa67e236b091",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22616,7 +22625,7 @@
           "value": " ստացող",
           "kind": "StringLiteral",
           "context": "function:summary",
-          "contextSha256": "7227ab70d9fc35084d5ab9d67499c1d889ec123b969156100fda9094ed697eee",
+          "contextSha256": "a8d459254e8230e8dce9495eb3f22c6cd2f0b56c3152a094931e579821c89761",
           "parentSha256": "b0505beac7082bc91e67f7d076d2beebd1a9f1023ab160f0db12a9cec641da84",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22625,7 +22634,7 @@
           "value": "</h4><p class=\"assignment-audience\">Առաջադրանքը կտեսնեն ընտրված ստացողները։ Հրապարակված նյութը շարունակում է հասանելի մնալ ",
           "kind": "StringLiteral",
           "context": "function:drawCompose",
-          "contextSha256": "0ffb89f99359f69747e121f327ca47ebcdba33ebb19a8a21fde0e4898b028783",
+          "contextSha256": "350e82bf1d851a249857ca62d2da8d9e05c42cb30cf88410b96492ad88116ee9",
           "parentSha256": "c764e1731d04b88565d256b8f70674346af884ace90e69fb3629fea4f09ac993",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22634,7 +22643,7 @@
           "value": "</p></div><div class=\"row\"><button type=\"button\" class=\"ghost\" data-assignment-history-list>Ուղարկված առաջադրանքները</button><button type=\"button\" class=\"ghost\" data-assignment-close>Վերադառնալ նյութերին</button></div></div><p data-assignment-message role=\"status\" aria-live=\"polite\"></p><div data-assignment-body></div></section>",
           "kind": "StringLiteral",
           "context": "function:mountTeacherResourceAssignments",
-          "contextSha256": "4d31d635d5cbbd0dfc0a7e4dae964a70ef70e9034c0f87946db461881274c7fb",
+          "contextSha256": "5a69a087e89f3520b37f54cd47bbf03d82cc9062d6f7d16747880a6b8916aee8",
           "parentSha256": "191a309915e53fb3e441c89d7c22780d1f96ad93f966dca63484aea7426247e8",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22652,8 +22661,8 @@
           "value": "</p><p>Ուսուցչի անունը և ուղարկման ամսաթիվը կավելանան ուղարկելուց հետո։</p><div data-assignment-student-card></div></details><p class=\"assignment-meta\">Ստացողների ցանկը պահպանվում է ուղարկման պահին։ Ավելի ուշ միացած աշակերտի համար ուղարկեք նոր առաջադրանք։</p><button type=\"button\" data-assignment-send>Ուղարկել առաջադրանքը</button></div><button type=\"button\" data-assignment-retry-send hidden>Կրկնել նույն ուղարկումը</button>",
           "kind": "StringLiteral",
           "context": "function:drawCompose",
-          "contextSha256": "0ffb89f99359f69747e121f327ca47ebcdba33ebb19a8a21fde0e4898b028783",
-          "parentSha256": "9f3bc493ff625943a0679ddbab2dca84d4f4c36b13e2bd8c03f0b093c73171fa",
+          "contextSha256": "350e82bf1d851a249857ca62d2da8d9e05c42cb30cf88410b96492ad88116ee9",
+          "parentSha256": "87ad43916b965794afe54f7ce36fc9e8a90eb60c880853c8109f4355d9488b1d",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
         },
@@ -22667,11 +22676,11 @@
           "count": 1
         },
         {
-          "value": "</textarea></label><p data-recipient-summary aria-live=\"polite\"></p><details data-assignment-student-preview><summary>Նախադիտում․ ինչ կտեսնի աշակերտը</summary><p>",
+          "value": "</textarea></label><p data-recipient-summary aria-live=\"polite\"></p><p class=\"recipient-names\" data-testid=\"recipient-names\" hidden></p><details data-assignment-student-preview><summary>Նախադիտում․ ինչ կտեսնի աշակերտը</summary><p>",
           "kind": "StringLiteral",
           "context": "function:drawCompose",
-          "contextSha256": "0ffb89f99359f69747e121f327ca47ebcdba33ebb19a8a21fde0e4898b028783",
-          "parentSha256": "f7c7b2195675ecb752c6712df78dea95327e5fb9daa4be3906e4ef3f44543d72",
+          "contextSha256": "350e82bf1d851a249857ca62d2da8d9e05c42cb30cf88410b96492ad88116ee9",
+          "parentSha256": "310d660dc8144199bf852c9df6bc21efe65384bade3a0cd80ce3e9dbb7a27004",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
         },
@@ -22706,7 +22715,7 @@
           "value": "<button type=\"button\" data-assignment-preview-retry>Փորձել նորից</button>",
           "kind": "StringLiteral",
           "context": "function:loadPreview",
-          "contextSha256": "e0594640964d20c3ad8ce673b41f1f5c6931b1ab43a1b63b036fbb7a3fb9d40f",
+          "contextSha256": "c8993fa9385097bdf2542b5334e39756f2c9229934ed6b71be15902f6e11eddd",
           "parentSha256": "2eaf7f5cb89910d85a41274e2fc094db94f0c8486bf0714c91d5647189cdbaea",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22751,7 +22760,7 @@
           "value": "<div data-assignment-compose><p class=\"assignment-context\">Քայլ 2․ ընտրեք ստացողներին և հաստատեք ուղարկումը։</p><h4 lang=\"",
           "kind": "StringLiteral",
           "context": "function:drawCompose",
-          "contextSha256": "0ffb89f99359f69747e121f327ca47ebcdba33ebb19a8a21fde0e4898b028783",
+          "contextSha256": "350e82bf1d851a249857ca62d2da8d9e05c42cb30cf88410b96492ad88116ee9",
           "parentSha256": "faa5dde40ab74ea8369315731bd71badc5bf73b8e642100d9df28390e829fa16",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22796,7 +22805,7 @@
           "value": "<section class=\"card assignment-teacher-panel\"><div class=\"assignment-heading\"><div><h3 tabindex=\"-1\" data-assignment-title>Ուղարկել առաջադրանք</h3><p class=\"assignment-context\">",
           "kind": "StringLiteral",
           "context": "function:mountTeacherResourceAssignments",
-          "contextSha256": "4d31d635d5cbbd0dfc0a7e4dae964a70ef70e9034c0f87946db461881274c7fb",
+          "contextSha256": "5a69a087e89f3520b37f54cd47bbf03d82cc9062d6f7d16747880a6b8916aee8",
           "parentSha256": "0903e6782f04ad2b21867570d0289747de303d107a1f4e46c795ff5f251bf1d4",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22805,7 +22814,7 @@
           "value": ">Ամբողջ դասարանը՝ ",
           "kind": "StringLiteral",
           "context": "function:drawCompose",
-          "contextSha256": "0ffb89f99359f69747e121f327ca47ebcdba33ebb19a8a21fde0e4898b028783",
+          "contextSha256": "350e82bf1d851a249857ca62d2da8d9e05c42cb30cf88410b96492ad88116ee9",
           "parentSha256": "e543c0a7c38e2f1e96b58d085b8fa0d6f0ce45e167b4531b8949c03e977bf110",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22814,7 +22823,7 @@
           "value": ">Ընտրված աշակերտները</label></fieldset><div data-recipient-picker hidden><label>Գտնել աշակերտ<input type=\"search\" data-recipient-search maxlength=\"120\" placeholder=\"Անուն\"></label><div data-recipient-list></div><button type=\"button\" class=\"ghost\" data-recipient-more hidden>Բեռնել ավելին</button></div><label>Հրահանգ աշակերտներին (ըստ ցանկության)<textarea data-assignment-instructions maxlength=\"2000\" rows=\"3\">",
           "kind": "StringLiteral",
           "context": "function:drawCompose",
-          "contextSha256": "0ffb89f99359f69747e121f327ca47ebcdba33ebb19a8a21fde0e4898b028783",
+          "contextSha256": "350e82bf1d851a249857ca62d2da8d9e05c42cb30cf88410b96492ad88116ee9",
           "parentSha256": "7a5a5e60e20142e731282997d0feace83d367146ca7ff9ce10b813eeaa6bd40a",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22850,7 +22859,7 @@
           "value": "Ամբողջ դասարանը",
           "kind": "StringLiteral",
           "context": "function:summary",
-          "contextSha256": "7227ab70d9fc35084d5ab9d67499c1d889ec123b969156100fda9094ed697eee",
+          "contextSha256": "a8d459254e8230e8dce9495eb3f22c6cd2f0b56c3152a094931e579821c89761",
           "parentSha256": "508a492768b1bef8929c4696760767faa3acbf9eb2d892ca24f34c13493222cb",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22868,7 +22877,7 @@
           "value": "Աշակերտների ցանկը փոխվել է։ Ստուգեք ստացողներին։",
           "kind": "StringLiteral",
           "context": "function:loadPreview",
-          "contextSha256": "e0594640964d20c3ad8ce673b41f1f5c6931b1ab43a1b63b036fbb7a3fb9d40f",
+          "contextSha256": "c8993fa9385097bdf2542b5334e39756f2c9229934ed6b71be15902f6e11eddd",
           "parentSha256": "681bd1ed57b55708bd0d8f5bade1cb70021dcb044e77116965e659a99882d639",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22931,7 +22940,7 @@
           "value": "Ընտրել ստացողներին և ուղարկել",
           "kind": "StringLiteral",
           "context": "function:drawCompose",
-          "contextSha256": "0ffb89f99359f69747e121f327ca47ebcdba33ebb19a8a21fde0e4898b028783",
+          "contextSha256": "350e82bf1d851a249857ca62d2da8d9e05c42cb30cf88410b96492ad88116ee9",
           "parentSha256": "ecd86d0b580c522520a783b8fbbf3e3635f3e3662087f26298792abad9050357",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22958,7 +22967,7 @@
           "value": "Ընտրված աշակերտները",
           "kind": "StringLiteral",
           "context": "function:summary",
-          "contextSha256": "7227ab70d9fc35084d5ab9d67499c1d889ec123b969156100fda9094ed697eee",
+          "contextSha256": "a8d459254e8230e8dce9495eb3f22c6cd2f0b56c3152a094931e579821c89761",
           "parentSha256": "508a492768b1bef8929c4696760767faa3acbf9eb2d892ca24f34c13493222cb",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22994,7 +23003,7 @@
           "value": "Մուտք գործեք առաջադրանքները կառավարելու համար։",
           "kind": "StringLiteral",
           "context": "function:mountTeacherResourceAssignments",
-          "contextSha256": "4d31d635d5cbbd0dfc0a7e4dae964a70ef70e9034c0f87946db461881274c7fb",
+          "contextSha256": "5a69a087e89f3520b37f54cd47bbf03d82cc9062d6f7d16747880a6b8916aee8",
           "parentSha256": "fef9bfe0f758cfda5de6e33f068ba3d62cb26e373f80d37dea1e112e20f19512",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -23003,7 +23012,7 @@
           "value": "Մուտքը ստուգել չհաջողվեց։ Թարմացրեք էջը։",
           "kind": "StringLiteral",
           "context": "function:mountTeacherResourceAssignments",
-          "contextSha256": "4d31d635d5cbbd0dfc0a7e4dae964a70ef70e9034c0f87946db461881274c7fb",
+          "contextSha256": "5a69a087e89f3520b37f54cd47bbf03d82cc9062d6f7d16747880a6b8916aee8",
           "parentSha256": "81df89a8d481484325796e073c82f93765b6a428e2a4449650c3cb992cb1a049",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -23183,7 +23192,7 @@
           "value": "Ստացողների ցանկը բեռնվում է…",
           "kind": "StringLiteral",
           "context": "function:loadPreview",
-          "contextSha256": "e0594640964d20c3ad8ce673b41f1f5c6931b1ab43a1b63b036fbb7a3fb9d40f",
+          "contextSha256": "c8993fa9385097bdf2542b5334e39756f2c9229934ed6b71be15902f6e11eddd",
           "parentSha256": "af11cf253ae1f3efff51d378a0a72f605ace0ce428b4eda45c1a8d629c086b6c",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -23192,7 +23201,7 @@
           "value": "Վերադառնալ ցանկին",
           "kind": "StringLiteral",
           "context": "function:mountTeacherResourceAssignments",
-          "contextSha256": "4d31d635d5cbbd0dfc0a7e4dae964a70ef70e9034c0f87946db461881274c7fb",
+          "contextSha256": "5a69a087e89f3520b37f54cd47bbf03d82cc9062d6f7d16747880a6b8916aee8",
           "parentSha256": "89ba08a3d4baf2b487d2076f4073f0ae36fa5b0b6fb13962cb99b607e91c70c5",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -23201,7 +23210,7 @@
           "value": "այս ծրագրի և բաժնի բոլոր իրավասու աշակերտներին",
           "kind": "StringLiteral",
           "context": "function:drawCompose",
-          "contextSha256": "0ffb89f99359f69747e121f327ca47ebcdba33ebb19a8a21fde0e4898b028783",
+          "contextSha256": "350e82bf1d851a249857ca62d2da8d9e05c42cb30cf88410b96492ad88116ee9",
           "parentSha256": "6dea35f28fefab3af265cf1b046ca0929501c9c0ee861ecec3458a3d92e9eb3b",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -23210,7 +23219,7 @@
           "value": "դասարանի բոլոր իրավասու աշակերտներին",
           "kind": "StringLiteral",
           "context": "function:drawCompose",
-          "contextSha256": "0ffb89f99359f69747e121f327ca47ebcdba33ebb19a8a21fde0e4898b028783",
+          "contextSha256": "350e82bf1d851a249857ca62d2da8d9e05c42cb30cf88410b96492ad88116ee9",
           "parentSha256": "6dea35f28fefab3af265cf1b046ca0929501c9c0ee861ecec3458a3d92e9eb3b",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -23219,7 +23228,7 @@
           "value": "։ Նշեք առնվազն մեկ աշակերտի։",
           "kind": "StringLiteral",
           "context": "function:summary",
-          "contextSha256": "7227ab70d9fc35084d5ab9d67499c1d889ec123b969156100fda9094ed697eee",
+          "contextSha256": "a8d459254e8230e8dce9495eb3f22c6cd2f0b56c3152a094931e579821c89761",
           "parentSha256": "48b0f705240ea362aa6af6fa22b9992b1112b065a0b9a51c3277a10674295ab4",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -23409,7 +23418,7 @@
           "value": " · Արդեն հանձնարարված է",
           "kind": "StringLiteral",
           "context": "function:recipients",
-          "contextSha256": "d340d22282683aac6cc151dbab5d3f9adcd6cc033e704ce09875afca964926e1",
+          "contextSha256": "6dd7e388d38122fdc29d0921efa37b40877ad6ea428a526c05f9bcecec1ba6eb",
           "parentSha256": "e7cc5c5a48ae593b4e53cd9ac3dcd08d147461f42b332119845828b8eede91ac",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -23418,7 +23427,7 @@
           "value": " աշակերտ</label><label><input type=\"radio\" name=\"writingAudience\" value=\"selected\"",
           "kind": "TemplateMiddle",
           "context": "function:recipients",
-          "contextSha256": "d340d22282683aac6cc151dbab5d3f9adcd6cc033e704ce09875afca964926e1",
+          "contextSha256": "6dd7e388d38122fdc29d0921efa37b40877ad6ea428a526c05f9bcecec1ba6eb",
           "parentSha256": "a3fea44772387ad403c083fcc774c832b853a8455b8c67c8780caaf3e425eb0b",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -23427,7 +23436,7 @@
           "value": " աշակերտի արդեն հանձնարարված է։ Ընտրեք մնացած ստացողներին։</p>",
           "kind": "StringLiteral",
           "context": "function:recipients",
-          "contextSha256": "d340d22282683aac6cc151dbab5d3f9adcd6cc033e704ce09875afca964926e1",
+          "contextSha256": "6dd7e388d38122fdc29d0921efa37b40877ad6ea428a526c05f9bcecec1ba6eb",
           "parentSha256": "bf39712e190305aacc105ccc54b156778442520c1ff9cb26b363b9db5a0db0ee",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -23481,8 +23490,8 @@
           "value": "2 · Ստացողներ",
           "kind": "StringLiteral",
           "context": "function:recipients",
-          "contextSha256": "d340d22282683aac6cc151dbab5d3f9adcd6cc033e704ce09875afca964926e1",
-          "parentSha256": "3f3e612c357da49db7c2a4ab9c408130edceea02dced27f6e31bd9b8f3583eae",
+          "contextSha256": "6dd7e388d38122fdc29d0921efa37b40877ad6ea428a526c05f9bcecec1ba6eb",
+          "parentSha256": "27db071511729aeb812a37aef91ecdb82a139a3c87b7abb32fa300b5f519a1f0",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
         },
@@ -23496,11 +23505,11 @@
           "count": 1
         },
         {
-          "value": "</div><p data-wa-summary aria-live=\"polite\"></p><p class=\"subtle\">Աշխատանքը կհայտնվի ստացողների «Իմ աշխատանքները» բաժնում։ Նախկին սևագիրը կամ ներկայացումը պահպանվում է։</p><button type=\"button\" data-wa-send>Հաստատել և ուղարկել</button>",
+          "value": "</div><p data-wa-summary aria-live=\"polite\"></p><p class=\"recipient-names\" data-testid=\"recipient-names\" hidden></p><p class=\"subtle\">Աշխատանքը կհայտնվի ստացողների «Իմ աշխատանքները» բաժնում։ Նախկին սևագիրը կամ ներկայացումը պահպանվում է։</p><button type=\"button\" data-wa-send>Հաստատել և ուղարկել</button>",
           "kind": "LastTemplateToken",
           "context": "function:recipients",
-          "contextSha256": "d340d22282683aac6cc151dbab5d3f9adcd6cc033e704ce09875afca964926e1",
-          "parentSha256": "f44d0ea69aaf01bef3fc7ad1ebf1e744bf5422b2cb5f002f2ae4806fc0c2076e",
+          "contextSha256": "6dd7e388d38122fdc29d0921efa37b40877ad6ea428a526c05f9bcecec1ba6eb",
+          "parentSha256": "d37ae8e37e413e6de3b9ad8d44b2fbae4ebc6b6e0533b6b3346dd05df00ef4ea",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
         },
@@ -23508,7 +23517,7 @@
           "value": "</p><fieldset class=\"wa-audience\"><legend>Ստացողները</legend><label><input type=\"radio\" name=\"writingAudience\" value=\"class\"",
           "kind": "TemplateMiddle",
           "context": "function:recipients",
-          "contextSha256": "d340d22282683aac6cc151dbab5d3f9adcd6cc033e704ce09875afca964926e1",
+          "contextSha256": "6dd7e388d38122fdc29d0921efa37b40877ad6ea428a526c05f9bcecec1ba6eb",
           "parentSha256": "6897154b8ebfcc683ef2a8a75b32f02c07dfd8beea079f918665f04fa2744244",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -23553,7 +23562,7 @@
           "value": "<button type=\"button\" class=\"ghost\" data-wa-more-roster>Բեռնել հաջորդ աշակերտներին</button>",
           "kind": "StringLiteral",
           "context": "function:recipients",
-          "contextSha256": "d340d22282683aac6cc151dbab5d3f9adcd6cc033e704ce09875afca964926e1",
+          "contextSha256": "6dd7e388d38122fdc29d0921efa37b40877ad6ea428a526c05f9bcecec1ba6eb",
           "parentSha256": "87e08ba6b98bc1e5bee6cc0577c294aeb506f6854429e62b4a6cb305329f8b76",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -23571,8 +23580,8 @@
           "value": "<button type=\"button\" class=\"ghost\" data-wa-preview>Վերադառնալ առաջադրանքին</button><h2>Ո՞ւմ եք հանձնարարում</h2><p lang=\"",
           "kind": "TemplateHead",
           "context": "function:recipients",
-          "contextSha256": "d340d22282683aac6cc151dbab5d3f9adcd6cc033e704ce09875afca964926e1",
-          "parentSha256": "2436c2c6c9dbb64ecc60f21a95f092e4e38e27c3c89d72f0d99b47423bb8d178",
+          "contextSha256": "6dd7e388d38122fdc29d0921efa37b40877ad6ea428a526c05f9bcecec1ba6eb",
+          "parentSha256": "cfc5f44a81863f1722341196932e47ca19f1a40b505664d1604b596c6b0540ea",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
         },
@@ -23661,7 +23670,7 @@
           "value": "<p class=\"subtle\">Այս առաջադրանքը ",
           "kind": "StringLiteral",
           "context": "function:recipients",
-          "contextSha256": "d340d22282683aac6cc151dbab5d3f9adcd6cc033e704ce09875afca964926e1",
+          "contextSha256": "6dd7e388d38122fdc29d0921efa37b40877ad6ea428a526c05f9bcecec1ba6eb",
           "parentSha256": "b3234d3a345de13826bea451569d57f5ed4065fdf4cc05fe5438ffd6defed310",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -23697,7 +23706,7 @@
           "value": "<p>Այս որոնմամբ աշակերտ չկա։</p>",
           "kind": "StringLiteral",
           "context": "function:recipients",
-          "contextSha256": "d340d22282683aac6cc151dbab5d3f9adcd6cc033e704ce09875afca964926e1",
+          "contextSha256": "6dd7e388d38122fdc29d0921efa37b40877ad6ea428a526c05f9bcecec1ba6eb",
           "parentSha256": "df6ae8dafd994039a5a778bc2617a9dc9f547b13e4ba70f2641f35d1ce082ff1",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -23724,7 +23733,7 @@
           "value": "<section class=\"card wa-panel\"><div class=\"wa-heading\"><p data-wa-step></p><button type=\"button\" class=\"ghost\" data-wa-history>Ուղարկվածները</button></div><p data-wa-message role=\"status\" aria-live=\"polite\" tabindex=\"-1\"></p><div data-wa-body></div></section>",
           "kind": "StringLiteral",
           "context": "function:mountTeacherWritingAssignments",
-          "contextSha256": "255ba42312bc8f70dc7dbe2f1839db77e37a99f1af97971e60a4faf5c4ec5516",
+          "contextSha256": "2ddb0c709d656d1a5462751f9182856ea64bb68dd9049b26b4aa8322625dc690",
           "parentSha256": "e80c367b688084609775d69fea1e97b25fa57d59b111a0bbbb0220ab0303838b",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -23733,7 +23742,7 @@
           "value": "><label>Գտնել աշակերտին<input type=\"search\" maxlength=\"120\" data-wa-search value=\"",
           "kind": "TemplateMiddle",
           "context": "function:recipients",
-          "contextSha256": "d340d22282683aac6cc151dbab5d3f9adcd6cc033e704ce09875afca964926e1",
+          "contextSha256": "6dd7e388d38122fdc29d0921efa37b40877ad6ea428a526c05f9bcecec1ba6eb",
           "parentSha256": "53e79a29e6b3cec069eef1e3cdbe5bdd795660f6c2e3ea2e7ad4dc3b8a3bca42",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -23742,7 +23751,7 @@
           "value": ">Ամբողջ դասարանին՝ ",
           "kind": "TemplateMiddle",
           "context": "function:recipients",
-          "contextSha256": "d340d22282683aac6cc151dbab5d3f9adcd6cc033e704ce09875afca964926e1",
+          "contextSha256": "6dd7e388d38122fdc29d0921efa37b40877ad6ea428a526c05f9bcecec1ba6eb",
           "parentSha256": "b2a60179ee2d1129671eb2b3de3f0043ce6040cc0e3b37c7ac544f28e75ee214",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -23751,7 +23760,7 @@
           "value": ">Ընտրված աշակերտներին</label></fieldset>",
           "kind": "TemplateMiddle",
           "context": "function:recipients",
-          "contextSha256": "d340d22282683aac6cc151dbab5d3f9adcd6cc033e704ce09875afca964926e1",
+          "contextSha256": "6dd7e388d38122fdc29d0921efa37b40877ad6ea428a526c05f9bcecec1ba6eb",
           "parentSha256": "dd1ae9c21596802080b81df0753bfe6bb1f9e22a0858f4d6c932f3a92a417070",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -23814,7 +23823,7 @@
           "value": "Աշակերտների ցանկը բեռնվում է…",
           "kind": "StringLiteral",
           "context": "function:loadRoster",
-          "contextSha256": "d0ea655ad59bd10cc40fbc06aedcb7ce8b2acdbcd3c2cf4accac393228e86200",
+          "contextSha256": "0c310b091650351c8e288dc2796f783ad9f3b9c4ea2ca2c65cde2d59a76b92d5",
           "parentSha256": "375901ff1ae78c476761d7387a7a25e287feb265e4f96c8ca957bcd39cf3d001",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -23886,7 +23895,7 @@
           "value": "Դասարանում ակտիվ աշակերտ դեռ չկա։ Նախ աշակերտներին հրավիրեք միանալ դասարանին։",
           "kind": "StringLiteral",
           "context": "function:loadRoster",
-          "contextSha256": "d0ea655ad59bd10cc40fbc06aedcb7ce8b2acdbcd3c2cf4accac393228e86200",
+          "contextSha256": "0c310b091650351c8e288dc2796f783ad9f3b9c4ea2ca2c65cde2d59a76b92d5",
           "parentSha256": "8a894e2c1b6b4d6a4363563582bc409016938ad554d627f2a0ac134ba60b0cfa",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -23922,7 +23931,7 @@
           "value": "Մուտք գործեք ուսուցչի հաշվով։",
           "kind": "StringLiteral",
           "context": "function:mountTeacherWritingAssignments",
-          "contextSha256": "255ba42312bc8f70dc7dbe2f1839db77e37a99f1af97971e60a4faf5c4ec5516",
+          "contextSha256": "2ddb0c709d656d1a5462751f9182856ea64bb68dd9049b26b4aa8322625dc690",
           "parentSha256": "cd84e20735fe4c3240cf6ccae4c2533b68bc7948697f9cb8b47ba733f94cbcb0",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -23931,7 +23940,7 @@
           "value": "Մուտքը ստուգել չհաջողվեց։ Փորձեք թարմացնել էջը։",
           "kind": "StringLiteral",
           "context": "function:mountTeacherWritingAssignments",
-          "contextSha256": "255ba42312bc8f70dc7dbe2f1839db77e37a99f1af97971e60a4faf5c4ec5516",
+          "contextSha256": "2ddb0c709d656d1a5462751f9182856ea64bb68dd9049b26b4aa8322625dc690",
           "parentSha256": "807b8d1a10c62862a8e968f34edc2879c72b65dcd31cccb9861301424997f89c",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -24012,7 +24021,7 @@
           "value": "Ստացողներ՝ ",
           "kind": "TemplateHead",
           "context": "function:summary",
-          "contextSha256": "95a8662346505cf63be93e3303a1186a8bd70e0fd2231320416ea5572d4c780f",
+          "contextSha256": "d145b9aaf609d19d058bfe9f68e376b8da14f9d18f741c4c35f83c30f463fdc5",
           "parentSha256": "d7880cdfaa655d55a8fcdcf503e081059e35195ad408ce3f2baafce24a04cde1",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -24030,7 +24039,7 @@
           "value": "ամբողջ դասարանը",
           "kind": "StringLiteral",
           "context": "function:summary",
-          "contextSha256": "95a8662346505cf63be93e3303a1186a8bd70e0fd2231320416ea5572d4c780f",
+          "contextSha256": "d145b9aaf609d19d058bfe9f68e376b8da14f9d18f741c4c35f83c30f463fdc5",
           "parentSha256": "fd7006207d8564c4c710d063ec38ac9bb04a247015867e613f6b753599ecb977",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1
@@ -24039,7 +24048,7 @@
           "value": "ընտրված աշակերտները",
           "kind": "StringLiteral",
           "context": "function:summary",
-          "contextSha256": "95a8662346505cf63be93e3303a1186a8bd70e0fd2231320416ea5572d4c780f",
+          "contextSha256": "d145b9aaf609d19d058bfe9f68e376b8da14f9d18f741c4c35f83c30f463fdc5",
           "parentSha256": "fd7006207d8564c4c710d063ec38ac9bb04a247015867e613f6b753599ecb977",
           "reason": "Teacher-only assignment authoring/recipient selection/send/cancel or rubric preview; shared session and learner open/inbox are localized.",
           "count": 1

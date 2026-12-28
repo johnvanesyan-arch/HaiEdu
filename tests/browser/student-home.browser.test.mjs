@@ -706,3 +706,20 @@ test('a pupil the school has placed, but no teacher has added, is told their cla
     assert.deepEqual(errors,[]);
   }
 });
+
+for(const view of ['','courses'])for(const [width,scale] of [[390,200],[320,200]])test(`${view||'home'} course cards and title keep whole words at ${width}px with ${scale}% text`,async t=>{
+  const {page,errors}=await fixture(t,{width,view});
+  await page.locator('#mySubjects .amp-subject-card').first().waitFor();await page.evaluate(()=>document.fonts.ready);
+  await page.evaluate(scale=>{document.documentElement.style.fontSize=scale+'%';},scale);
+  const result=await page.evaluate(()=>{
+    const bodies=[...document.querySelectorAll('#mySubjects .amp-subject-card h3')].filter(e=>e.getClientRects().length),split=[];
+    for(const e of [...bodies,document.querySelector('main.shell>.topbar h1')]){const walk=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);
+      while(walk.nextNode())for(const m of walk.currentNode.data.matchAll(/\p{L}+/gu)){const r=document.createRange();r.setStart(walk.currentNode,m.index);r.setEnd(walk.currentNode,m.index+m[0].length);
+        const holder=walk.currentNode.parentElement,style=getComputedStyle(holder),pen=document.createElement('canvas').getContext('2d');pen.font=`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        // Only a word wider than its whole line may break.
+        const fits=pen.measureText(m[0]).width<=(holder.closest('tr,h1,h3')??holder).clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+        if(fits&&new Set([...r.getClientRects()].filter(x=>x.width).map(x=>Math.round(x.top))).size>1)split.push(m[0]);}}
+    return {cards:bodies.length,narrowest:Math.min(...bodies.map(e=>e.getBoundingClientRect().width)),split,overflow:document.documentElement.scrollWidth-innerWidth};
+  });
+  assert.ok(result.cards>0);assert.deepEqual(result.split,[],JSON.stringify(result));assert.ok(result.narrowest>150,JSON.stringify(result));assert.ok(result.overflow<=1);assert.deepEqual(errors,[]);
+});

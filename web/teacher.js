@@ -1332,7 +1332,7 @@ function renderRoster(klass) {
       <div><span class="stat-label">Ուշադրության հմտություններ</span><strong>${escapeHtml(weak)}</strong></div>
       <div><span class="stat-label">Գլուխ I-ի կրկնություն</span><strong>${escapeHtml(reviewSummary)}</strong></div>
       <div class="intervention-cell"><span class="stat-label">Հաջորդ առաջարկություն</span><strong>${escapeHtml(student.intervention?.messageHy ?? "—")}</strong></div>
-      <div class="roster-actions"><button class="secondary small-button" type="button" data-open-student="${student.id}">Դիտել</button>${dashboard?.institutionalTeacher ? "" : `<button class="ghost small-button roster-remove" type="button" data-remove-student="${student.id}" data-student-name="${escapeHtml(student.displayName)}">Հեռացնել</button>`}</div>`;
+      <div class="roster-actions"><button class="secondary small-button" type="button" data-open-student="${student.id}" aria-label="${escapeHtml(`Դիտել · ${student.displayName}`)}">Դիտել</button>${dashboard?.institutionalTeacher ? "" : `<button class="ghost small-button roster-remove" type="button" data-remove-student="${student.id}" data-student-name="${escapeHtml(student.displayName)}">Հեռացնել</button>`}</div>`;
     roster.appendChild(card);
   }
 
@@ -1381,7 +1381,7 @@ function renderSchoolRoster(klass) {
       <div data-testid="school-check-cell"><span class="stat-label">Յուրացման ստուգում՝ այս դասարանում</span>${checkCell}</div>
       <div data-testid="school-support-cell"><span class="stat-label">Աջակցության կարիք</span>${supportCell}</div>
       <div class="intervention-cell" data-testid="school-next-cell"><span class="stat-label">Հաջորդ քայլը</span>${progress ? `<span>${escapeHtml(progress)}</span>` : ""}<span>${escapeHtml(next ?? "—")}</span></div>
-      <div class="roster-actions"><button class="secondary small-button" type="button" data-open-student="${escapeHtml(student.id)}">Դիտել</button></div>
+      <div class="roster-actions"><button class="secondary small-button" type="button" data-open-student="${escapeHtml(student.id)}" aria-label="${escapeHtml(`Դիտել · ${student.displayName}`)}">Դիտել</button></div>
     </article>`;
   }).join("");
   roster.querySelectorAll("[data-open-student]").forEach((el) => el.addEventListener("click", () => openStudent(el.dataset.openStudent, null, el, el.dataset.focusSupport ? "support" : null)));

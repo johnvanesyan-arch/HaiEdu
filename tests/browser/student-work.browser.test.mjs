@@ -345,3 +345,8 @@ test('with one course the states and the refresh share one row on a phone',async
  }
  assert.deepEqual(errors,[]);
 });
+
+test('My work fits a 320px phone with 200% text',async t=>{
+ const {page,errors}=await work(t,{width:320,large:true,workItems:true});await page.evaluate(()=>document.fonts.ready);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1);assert.deepEqual(errors,[]);
+});

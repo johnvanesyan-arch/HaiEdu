@@ -1,3 +1,4 @@
+import {recipientNames} from './recipient-names.mjs';
 import {uiText} from './interface-locale.mjs';
 import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
 import {ownErrorLabel} from './interface-errors.hy.mjs';
@@ -99,6 +100,7 @@ export function mountStudentResourceAssignments({root,client,hubRefresh=false,on
 }
 export function mountTeacherResourceAssignments({root,client,context,materialId=null,initialAssignmentId=null,actorId=null,isCurrent=()=>true,onClose=()=>{}}){
  const life=lifetime(root,client,{actorId,isCurrent});let generation=0,busy=false,preview=null,mode='class',selected=new Set(),offset=0,search='',timer=null,pending=null,pendingCancel=null,listRows=[],listOffset=0,listState='current',currentReceipt=null,previewNotice='';
+ const names=recipientNames();
  const ctx=exactContext(context),$=q=>root.querySelector(q);
  root.classList.add('resource-assignment-workspace');root.hidden=false;
  root.innerHTML='<section class="card assignment-teacher-panel"><div class="assignment-heading"><div><h3 tabindex="-1" data-assignment-title>Ուղարկել առաջադրանք</h3><p class="assignment-context">'+esc(scopeText(context))+'</p></div><div class="row"><button type="button" class="ghost" data-assignment-history-list>Ուղարկված առաջադրանքները</button><button type="button" class="ghost" data-assignment-close>Վերադառնալ նյութերին</button></div></div><p data-assignment-message role="status" aria-live="polite"></p><div data-assignment-body></div></section>';
@@ -131,7 +133,7 @@ export function mountTeacherResourceAssignments({root,client,context,materialId=
  function drawCompose(instructions=''){
   title('Ընտրել ստացողներին և ուղարկել');
   const m=preview.material;
-  $('[data-assignment-body]').innerHTML='<div data-assignment-compose><p class="assignment-context">Քայլ 2․ ընտրեք ստացողներին և հաստատեք ուղարկումը։</p><h4 lang="'+esc(m.definition.locale)+'">'+esc(m.definition.title)+' · v'+m.version+'</h4><p class="assignment-audience">Առաջադրանքը կտեսնեն ընտրված ստացողները։ Հրապարակված նյութը շարունակում է հասանելի մնալ '+(m.provider==='teacher'?'դասարանի բոլոր իրավասու աշակերտներին':'այս ծրագրի և բաժնի բոլոր իրավասու աշակերտներին')+' «Նյութերի գրադարան» բաժնում։</p><fieldset><legend>Ստացողները</legend><label class="assignment-choice"><input type="radio" name="assignmentAudience" value="class"'+(mode==='class'?' checked':'')+'>Ամբողջ դասարանը՝ '+preview.total+' աշակերտ</label><label class="assignment-choice"><input type="radio" name="assignmentAudience" value="selected"'+(mode==='selected'?' checked':'')+'>Ընտրված աշակերտները</label></fieldset><div data-recipient-picker hidden><label>Գտնել աշակերտ<input type="search" data-recipient-search maxlength="120" placeholder="Անուն"></label><div data-recipient-list></div><button type="button" class="ghost" data-recipient-more hidden>Բեռնել ավելին</button></div><label>Հրահանգ աշակերտներին (ըստ ցանկության)<textarea data-assignment-instructions maxlength="2000" rows="3">'+esc(instructions)+'</textarea></label><p data-recipient-summary aria-live="polite"></p><details data-assignment-student-preview><summary>Նախադիտում․ ինչ կտեսնի աշակերտը</summary><p>'+esc(previewExplanation)+'</p><p>Ուսուցչի անունը և ուղարկման ամսաթիվը կավելանան ուղարկելուց հետո։</p><div data-assignment-student-card></div></details><p class="assignment-meta">Ստացողների ցանկը պահպանվում է ուղարկման պահին։ Ավելի ուշ միացած աշակերտի համար ուղարկեք նոր առաջադրանք։</p><button type="button" data-assignment-send>Ուղարկել առաջադրանքը</button></div><button type="button" data-assignment-retry-send hidden>Կրկնել նույն ուղարկումը</button>';
+  $('[data-assignment-body]').innerHTML='<div data-assignment-compose><p class="assignment-context">Քայլ 2․ ընտրեք ստացողներին և հաստատեք ուղարկումը։</p><h4 lang="'+esc(m.definition.locale)+'">'+esc(m.definition.title)+' · v'+m.version+'</h4><p class="assignment-audience">Առաջադրանքը կտեսնեն ընտրված ստացողները։ Հրապարակված նյութը շարունակում է հասանելի մնալ '+(m.provider==='teacher'?'դասարանի բոլոր իրավասու աշակերտներին':'այս ծրագրի և բաժնի բոլոր իրավասու աշակերտներին')+' «Նյութերի գրադարան» բաժնում։</p><fieldset><legend>Ստացողները</legend><label class="assignment-choice"><input type="radio" name="assignmentAudience" value="class"'+(mode==='class'?' checked':'')+'>Ամբողջ դասարանը՝ '+preview.total+' աշակերտ</label><label class="assignment-choice"><input type="radio" name="assignmentAudience" value="selected"'+(mode==='selected'?' checked':'')+'>Ընտրված աշակերտները</label></fieldset><div data-recipient-picker hidden><label>Գտնել աշակերտ<input type="search" data-recipient-search maxlength="120" placeholder="Անուն"></label><div data-recipient-list></div><button type="button" class="ghost" data-recipient-more hidden>Բեռնել ավելին</button></div><label>Հրահանգ աշակերտներին (ըստ ցանկության)<textarea data-assignment-instructions maxlength="2000" rows="3">'+esc(instructions)+'</textarea></label><p data-recipient-summary aria-live="polite"></p><p class="recipient-names" data-testid="recipient-names" hidden></p><details data-assignment-student-preview><summary>Նախադիտում․ ինչ կտեսնի աշակերտը</summary><p>'+esc(previewExplanation)+'</p><p>Ուսուցչի անունը և ուղարկման ամսաթիվը կավելանան ուղարկելուց հետո։</p><div data-assignment-student-card></div></details><p class="assignment-meta">Ստացողների ցանկը պահպանվում է ուղարկման պահին։ Ավելի ուշ միացած աշակերտի համար ուղարկեք նոր առաջադրանք։</p><button type="button" data-assignment-send>Ուղարկել առաջադրանքը</button></div><button type="button" data-assignment-retry-send hidden>Կրկնել նույն ուղարկումը</button>';
   drawRoster(preview.roster);summary();drawStudentPreview();lockControls();
  }
  function drawStudentPreview(){
@@ -144,7 +146,7 @@ export function mountTeacherResourceAssignments({root,client,context,materialId=
   if(more)list.insertAdjacentHTML('beforeend',html);else list.innerHTML=html||'<p>Ոչ մի աշակերտ չի համապատասխանում որոնմանը։</p>';
   $('[data-recipient-more]').hidden=!preview.hasMore;
  }
- function summary(){const s=$('[data-recipient-summary]'),count=mode==='class'?preview?.total??0:selected.size;if(s)s.textContent=(mode==='class'?'Ամբողջ դասարանը':'Ընտրված աշակերտները')+' · '+count+' ստացող'+(mode==='selected'&&!count?'։ Նշեք առնվազն մեկ աշակերտի։':'');const picker=$('[data-recipient-picker]');if(picker)picker.hidden=mode!=='selected';lockControls();}
+ function summary(){const s=$('[data-recipient-summary]'),count=mode==='class'?preview?.total??0:selected.size;if(s)s.textContent=(mode==='class'?'Ամբողջ դասարանը':'Ընտրված աշակերտները')+' · '+count+' ստացող'+(mode==='selected'&&!count?'։ Նշեք առնվազն մեկ աշակերտի։':'');names.show($('[data-testid="recipient-names"]'),selected,mode==='selected');const picker=$('[data-recipient-picker]');if(picker)picker.hidden=mode!=='selected';lockControls();}
  async function loadPreview(more=false,reset=false){
   if(!materialId||busy||pending)return;const token=++generation;message('Ստացողների ցանկը բեռնվում է…');
   try{
@@ -152,7 +154,7 @@ export function mountTeacherResourceAssignments({root,client,context,materialId=
    if(!life.current()||token!==generation)return;
    const changed=preview&&data.rosterFingerprint!==preview.rosterFingerprint;
    if(changed||reset)selected.clear();
-   const first=!preview||reset||changed;preview=data;offset=data.nextOffset;
+   const first=!preview||reset||changed;preview=data;names.add(data.roster);offset=data.nextOffset;
    if(first)drawCompose($('[data-assignment-instructions]')?.value??'');else{drawRoster(data.roster,more);summary();}
    message(previewNotice||(changed?'Աշակերտների ցանկը փոխվել է։ Ստուգեք ստացողներին։':''));lockControls();
   }catch(e){if(life.current()&&token===generation&&e.message!=='assignment_stale'){message((rateLimitMessage(e) ?? (errorText(e))),true);if(!preview)$('[data-assignment-body]').innerHTML='<button type="button" data-assignment-preview-retry>Փորձել նորից</button>';}}

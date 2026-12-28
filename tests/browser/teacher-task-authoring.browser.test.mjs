@@ -104,3 +104,16 @@ test('editing saved teacher instructions clears the saved indicator without send
  await p.locator('[data-editor-save]').click();await expect(p.getByTestId('teacher-task-draft-state')).toContainText('Պահպանված սևագիր');
  assert.equal((await f.db.query('select definition from teacher_task_drafts')).rows[0].definition.instructions,'A changed private instruction.');assert.deepEqual(f.errors,[]);
 });
+
+test('chosen recipients stay named beside the send button while a search hides them',async t=>{
+ const f=await surface(t),p=f.page;await fill(p);await p.locator('[data-editor-prepare]').click();await expect(p.locator('[data-send-confirm]')).toBeEnabled();
+ const names=p.getByTestId('recipient-names');await expect(names).toBeHidden();
+ await p.locator('[name=customAudience][value=selected]').check();const row=p.locator('label').filter({has:p.locator('[data-send-recipient]')}).first(),name=(await row.innerText()).trim();
+ await row.locator('input').check();await expect(names).toContainText(name);
+ await p.locator('[data-send-search]').fill('zzzz');await expect(p.locator('[data-send-recipient]')).toHaveCount(0);await expect(names).toContainText(name);
+ await p.locator('[name=customAudience][value=class]').check();await expect(names).toBeHidden();assert.deepEqual(f.errors,[]);
+});
+test('saved draft buttons name their draft',async t=>{
+ const f=await surface(t),p=f.page;await fill(p,'Named draft');await save(p);await p.locator('[data-editor-close]').click();
+ await expect(p.locator('[data-drafts-open]')).toHaveAccessibleName('Շարունակել խմբագրումը · Named draft');await expect(p.locator('[data-drafts-copy]')).toHaveAccessibleName('Ստեղծել պատճեն · Named draft');
+});

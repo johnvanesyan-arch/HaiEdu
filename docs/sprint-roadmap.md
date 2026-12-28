@@ -7,8 +7,14 @@ Jump to the [sprint table](#roadmap) and its [status legend](#status-legend) for
 ## Dated updates
 
 <!-- student-course-page-20261224 -->
+<!-- large-text-20261228 -->
+**28 December 2026 UTC — [Large text, menu and recipient names](large-text-and-recipients-20261228.md).** John approved building all six fixes from the Stage 7 review. They are built on the working branch, not merged or released. No database or Edge Function change. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+<!-- stage-7-review-20261228 -->
+**28 December 2026 UTC — [Stage 7 review: Codex follow-up repairs](stage-7-follow-up-repairs-review-20261228.md).** The last unreleased Codex work is reviewed; nothing is released. Six problems were confirmed on current pages, mostly with enlarged text. John has not decided yet. Algebra 7 and Armenian Language 7 still have no final checks.
+
 <!-- regions-yearly-report-20261228 -->
-**28 December 2026 UTC — [Sprint 26 rebuilt: regions and the yearly report](regions-yearly-report-20261228.md).** John decided to release Sprint 26 with corrections. **[Live](regions-yearly-report-20261228.md#release)**, commit `35228a56`, checked at 19:16 UTC: the master admin groups schools into regions, and can publish one rounded report for each school year. With today's few schools and pupils no report can be published yet. The curriculum policy and the support and recovery screens are left out with his agreement, so Sprint 26 as first planned is not complete. The new screens were not used signed in on production.
+**28 December 2026 UTC — [Sprint 26 rebuilt: regions and the yearly report](regions-yearly-report-20261228.md).** John decided to release Sprint 26 with corrections. **[Live](regions-yearly-report-20261228.md#release)**, commit `35228a56`, checked at 19:16 UTC: the master admin groups schools into regions, and can publish one rounded report for each school year. With today's few schools and pupils no report can be published yet. The curriculum policy and the support and recovery screens are left out with his agreement, so Sprint 26 as first planned is not complete. John then used the region screens signed in on production and reported that they worked.
 
 <!-- live-backup-postponed-20261228 -->
 **28 December 2026 UTC — [Open: the live site has no automatic backup](stage-6-national-readiness-review-20261228.md#decisions).** John postponed it until he takes the paid Supabase plan; no date is set. After that: check the daily copies, make one test restore, then decide about uploaded files. No production change.

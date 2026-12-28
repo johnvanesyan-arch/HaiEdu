@@ -209,3 +209,14 @@ test('assessed player can load and play after a successful five-second initial s
  assert.equal(f.stateDelayed,true);assert.equal(f.audioActions.includes('failed'),false);
  assert.equal(f.audioActions.filter(x=>x==='begin').length,1);assert.equal((await f.db.query('select completed_plays from learning_assessed_audio')).rows[0].completed_plays,1);assert.deepEqual(errors,[]);
 });
+
+for(const width of [320,390])test(`the listening bar stays inside a ${width}px phone with 200% text`,async t=>{
+ const page=await browser.newPage({viewport:{width,height:800}});t.after(()=>page.close());
+ const read=file=>readFile(new URL('../../web/'+file,import.meta.url),'utf8');
+ const files=[...(await read('course.html')).matchAll(/rel="stylesheet" href="\.\/([^"]+)"/g)].map(m=>m[1]);assert.ok(files.includes('multi-subject.css'));
+ const css=(await Promise.all(files.map(read))).join('\n');
+ await page.setContent(`<!doctype html><meta name="viewport" content="width=device-width"><style>${css.replace(/@import[^;]*;/g,'')}</style><body data-haiedu-student class="amp-student-shell-active"><main class="shell"><section id="courseContent"><section id="learningPlayer" class="card"><section class="learning-audio assessed-audio"><p>Audio</p><progress max="100" value="30"></progress></section></section></section></main>`);
+ await page.evaluate(()=>{document.documentElement.style.fontSize='200%';});
+ const fit=await page.locator('.assessed-audio').evaluate(e=>({bar:e.querySelector('progress').getBoundingClientRect().right,box:e.getBoundingClientRect().right,overflow:document.documentElement.scrollWidth-innerWidth}));
+ assert.ok(fit.bar<=fit.box+1&&fit.overflow<=1,JSON.stringify(fit));
+});

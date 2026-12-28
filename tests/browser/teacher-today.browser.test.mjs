@@ -70,6 +70,7 @@ test('Today opens exact work directly, reloads context, reviews and advances acr
  assert.equal((await calls(p,'get-teacher-workspace')).length,0);
  assert.equal((await calls(p,'get-teacher-dashboard')).length,1);
  await p.getByTestId('teacher-home-review-open').click();await expect(summary(p)).toContainText('2 դասընթացի գրավոր');
+ for(const row of await p.locator('.today-work-row').all())await expect(row.locator('[data-today-open]')).toHaveAccessibleName('Բացել ստուգման համար · '+(await row.locator('p').first().innerText()).trim()+' · '+(await row.locator('strong').innerText()).trim());
  const first=await p.locator('[data-today-continue] [data-today-open]').getAttribute('data-today-open');
  await p.locator('[data-today-continue] button').click();
  await p.locator('[data-writing-feedback]').waitFor();
