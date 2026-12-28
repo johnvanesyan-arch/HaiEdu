@@ -903,7 +903,9 @@ for (const [width, scale] of [[1280, 100], [390, 100], [320, 200]]) test(`Pupils
   await page.getByTestId('school-year-draft').getByRole('button', {name: 'Սկսել տարին'}).click();
   await expect(page.getByTestId('school-year-start')).toContainText('Չորոշված');
   await shot('year-start');
+  // Home is a fresh page load. Measured too early, the page has no styles yet and nothing is drawn.
   await menu(page, 'Գլխավոր').click();
+  await expect(page.getByTestId('school-home-todo')).toBeVisible();
   await shot('home');
   await page.evaluate(() => { window.__w.years = window.__w.years.filter(row => row.status === 'active').map(row => ({...row, ends_on: '2099-01-01'})); });
   await page.locator('#overviewSchool').dispatchEvent('change');
