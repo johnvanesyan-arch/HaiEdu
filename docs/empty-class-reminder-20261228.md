@@ -1,6 +1,6 @@
 # Empty-class reminder on the school admin's Home
 
-Date: 28 December 2026. Status: **built, not released.** John approved the mock-up on 28 December and asked for this part to be released first. It comes from the [review of Sprint 19](stage-4-school-onboarding-review-20261228.md). No database or Edge Function change.
+Date: 28 December 2026. Status: **live** ([release](#release)). John approved the mock-up on 28 December and asked for this part to be released first. It comes from the [review of Sprint 19](stage-4-school-onboarding-review-20261228.md). No database or Edge Function change.
 
 ## What changed
 
@@ -28,3 +28,11 @@ The public privacy page and contact line were built in the same round (commit `5
 Affected production QA: Sprint 14D analytics (triggered by `web/school-admin.js`). Its script needs no change: it reads the Results request and does not count requests on Home.
 
 Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+## Release
+
+- John approved the merge with "Yes, merge 640".
+- [PR 640](https://github.com/johnvanesyan-arch/HaiEdu/pull/640) merged as `1bb4e93a` at 11:43 UTC on 28 December 2026. All checks had passed on `3d9fa11e`. The automatic review of the first version found the hidden reminders described above; they were fixed before the merge.
+- CI on the merged commit passed the first time. By 12:11 UTC `haiedu.am`, which forwards to `www.haiedu.am`, served it, and the page's live script was the same file as the merged one.
+- No database, Edge Function or settings change. No Supabase logs were read.
+- To undo: revert the merge. No record depends on it.

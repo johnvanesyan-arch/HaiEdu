@@ -6,6 +6,12 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- privacy-page-contact-20261228 -->
+**28 December 2026 UTC — [Public privacy page and contact line are live](privacy-page-contact-20261228.md#release).** [PR 641](https://github.com/johnvanesyan-arch/HaiEdu/pull/641) merged as `781d5c57`; both domains serve it. Anyone can read how student data is used without signing in, and the sign-in, public and privacy pages show a support address. No database, Edge Function or settings change. Not yet checked: signed in on production. Open: no recorded legal review of the wording; the mailbox is temporary. Affected production QA: teacher feedback and the Chapter III to VI pilot reads (no script change). Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+<!-- empty-class-reminder-20261228 -->
+**28 December 2026 UTC — [School admin Home: a reminder about classes without students is live](empty-class-reminder-20261228.md#release).** [PR 640](https://github.com/johnvanesyan-arch/HaiEdu/pull/640) merged as `1bb4e93a`; both domains serve it. Home names open classes of the current year without students and links to the teacher. It makes one more, larger read per visit. This and the privacy page replace releasing Sprint 19 as built, after its [review](stage-4-school-onboarding-review-20261228.md). No database, Edge Function or settings change. Not yet checked: signed in on production. Affected production QA: Sprint 14D analytics (no script change). Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- pupils-tab-button-20261228 -->
 **28 December 2026 UTC — [Teacher class page: the pupils tab promises sending only when there is something to send, is live](pupils-tab-button-20261228.md#release).** [PR 638](https://github.com/johnvanesyan-arch/HaiEdu/pull/638) merged as `306e0f19`; both domains serve it. When none of the listed weak skills has a question, the button says "view the skills" and opens the same list. The class page now reads the practice list once when it opens with weak skills. No database, Edge Function or settings change. Not yet checked: signed in on production. Affected production QA: resource assignments, teacher feedback, English Unit 1 and Unit 2 learner (scripts updated, not run); teacher performance, mobile and written work (no script change). Production QA not run (paused by owner). Owner usability acceptance: not given.
 
