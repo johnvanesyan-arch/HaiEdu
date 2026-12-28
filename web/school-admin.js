@@ -9,6 +9,7 @@ import { renderSchoolResults, showResultTeachers } from "./school-results.mjs";
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 import { createSchoolPupils } from "./school-pupils.mjs";
+import { renderReportRows, reportPublished } from "./region-report.mjs";
 import { schoolMembershipStatus } from "./school-membership-status.js";
 
 const supabase = window.__haieduSupabaseClient ||= createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -26,6 +27,7 @@ let analyticsLoadVersion = 0;
 let yearLoadVersion = 0;
 let inviteLoadVersion = 0;
 let subjectLoadVersion = 0;
+let regionReportVersion = 0;
 
 function message(id, text, error = false) {
   const element = $(id);
@@ -923,6 +925,23 @@ const startYear = (year, undecided, button) => schoolAction(async (signedIn) => 
   if (signedIn()) message("yearMessage", uiText("admin.school_admin.yearStarted",{year:String(year.label)},adminTextHy));
 });
 
+// The yearly report of the region, only for an admin the platform has allowed to see it.
+// Most admins have no such permission, so neither its absence nor a failed reading adds anything to the page.
+async function loadRegionReport() {
+  const version = ++regionReportVersion, schoolId = $("overviewSchool").value;
+  $("regionReport").hidden = true;
+  $("regionReportRows").replaceChildren();
+  if (location.hash !== "#resultsPanel" || !schoolId) return;
+  let report;
+  try { report = (await invokeRateAware(supabase,"manage-school-academic-year", { body: { action: "region_report", schoolId } })).data; } catch { return; }
+  if (version !== regionReportVersion || report?.access !== true) return;
+  $("regionReportState").textContent = report.year ? reportPublished(report) : uiText("admin.regions.notPublished",undefined,adminTextHy);
+  renderReportRows($("regionReportRows"), report.rows ?? []);
+  $("regionReportNote").hidden = !report.year;
+  $("regionReportAccess").textContent = uiText("admin.regions.accessUntil",{date:String(numericDate(report.expiresAt) ?? "—")},adminTextHy);
+  $("regionReport").hidden = false;
+}
+
 async function reloadAfterYearChange() {
   await Promise.all([loadYears(), loadTeacherRoster(), loadSchoolAnalytics({ resetFilters: true })]);
 }
@@ -942,6 +961,7 @@ async function loadSchool() {
 function followHash() {
   if (homeIsOpen()) { dashboardState.homeAsked.clear(); renderOverview(); }
   void linkResultTeachers();
+  void loadRegionReport();
   if (location.hash === "#teacherPanel") openInviteForm(true, true);
   if (location.hash === "#pupilsPanel") void pupils.open();
 }
@@ -950,6 +970,7 @@ $("overviewSchool").addEventListener("change", async () => {
   for (const id of ["teacherMessage", "teachersMessage", "yearMessage", "yearFormMessage", "pupilsMessage", "transfersMessage"]) message(id, "");
   $("teacherSearch").value = "";
   renderPendingInvites();
+  void loadRegionReport();
   await loadSchool();
 });
 $("overviewRetry").addEventListener("click", async () => {
@@ -1039,12 +1060,13 @@ $("teacherForm").addEventListener("submit", async (event) => {
 });
 supabase.auth.onAuthStateChange((event) => {
   if (event !== "SIGNED_OUT") return;
-  ++analyticsLoadVersion; ++teacherRosterLoadVersion; ++yearLoadVersion; ++inviteLoadVersion; ++subjectLoadVersion;
+  ++analyticsLoadVersion; ++teacherRosterLoadVersion; ++yearLoadVersion; ++inviteLoadVersion; ++subjectLoadVersion; ++regionReportVersion;
   ++accountVersion;
   dashboardState.classTeachers.clear(); dashboardState.rosters.clear(); dashboardState.homeAsked.clear();
   pupils.clear(); editYear(null);
   // Nothing about the school stays on the page after sign-out.
-  for (const id of ["analyticsEvidenceGroups", "analyticsResults", "teacherRoster", "teacherArchive", "pendingInvites",
+  $("regionReport").hidden = true;
+  for (const id of ["regionReportRows", "analyticsEvidenceGroups", "analyticsResults", "teacherRoster", "teacherArchive", "pendingInvites",
     "overviewTodoList", "overviewStepList", "yearList", "yearArchive", "overviewSchool",
     "analyticsYearFilter", "analyticsProgrammeFilter", "analyticsClassFilter", "analyticsReleaseFilter", "analyticsUnitFilter"]) $(id).replaceChildren();
   for (const id of ["overviewTitle", "overviewSchoolCode", "analyticsScope", "overviewYear", "overviewYearNote"]) $(id).textContent = "";

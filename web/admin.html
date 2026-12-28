@@ -62,6 +62,7 @@
         <section class="sa-group" aria-labelledby="otherTitle">
           <h2 id="otherTitle" data-ui-copy="html.admin.otherTitle">Այլ էջեր</h2>
           <ul class="card sa-card sa-rows admin-links">
+            <li><a class="sa-row" href="#regionsSection"><div><strong data-ui-copy="html.admin.regions">Մարզեր</strong><span data-ui-copy="html.admin.regionsText">Խմբավորել դպրոցները և հրապարակել տարեկան հաշվետվությունը</span></div><i aria-hidden="true"></i></a></li>
             <li><a class="sa-row" href="./curriculum-transition.html"><div><strong data-ui-copy="html.admin.curriculum">Ծրագրի փոփոխություններ</strong><span data-ui-copy="html.admin.curriculumText">Փոխել դասարանների ծրագրի տարբերակը</span></div><i aria-hidden="true"></i></a></li>
             <li><a class="sa-row" href="./admin-security.html"><div><strong data-ui-copy="html.admin.security">Մուտքի անվտանգություն</strong><span data-ui-copy="html.admin.securityText">Կոդերի հավելված և պահուստային սարք</span></div><i aria-hidden="true"></i></a></li>
           </ul>
@@ -173,8 +174,57 @@
 
       <section id="auditSection" class="admin-view sa-page" hidden aria-labelledby="auditTitle">
         <header class="sa-head"><h1 id="auditTitle" data-ui-copy="html.admin.history">Պատմություն</h1></header>
-        <p class="sa-muted" data-ui-copy="html.admin.historyNote">Հաշիվների, դերերի և գաղտնիության վերջին 100 գործողությունը։ Հրավերները, ուսումնական տարիներն ու դասարանները այստեղ դեռ չեն երևում։</p>
+        <p class="sa-muted" data-ui-copy="html.admin.historyNote">Հաշիվների, դերերի, մարզերի և գաղտնիության վերջին 100 գործողությունը։ Հրավերները, ուսումնական տարիներն ու դասարանները այստեղ դեռ չեն երևում։</p>
         <div id="auditRows" class="sa-page" data-needs-data></div>
+      </section>
+
+      <section id="regionsSection" class="admin-view sa-page" hidden aria-labelledby="regionsTitle">
+        <a class="sa-back" href="#overviewSection"><span data-ui-copy="html.admin.home">Գլխավոր</span></a>
+        <header class="sa-head">
+          <h1 id="regionsTitle" data-ui-copy="html.admin.regions">Մարզեր</h1>
+          <button id="regionAddBtn" type="button" data-testid="admin-region-add" data-ui-copy="html.admin.regionAdd">Ավելացնել մարզ</button>
+        </header>
+        <p class="sa-muted" data-ui-copy="html.admin.regionsNote">Մարզը միայն խմբավորում է դպրոցները տարեկան հաշվետվության համար։ Դպրոցների աշխատանքն ու մուտքի իրավունքները չեն փոխվում։</p>
+        <section class="card sa-card" aria-labelledby="regionsListTitle" data-needs-data>
+          <h2 id="regionsListTitle"><span data-ui-copy="html.admin.regionsAll">Բոլոր մարզերը</span> <span id="regionsCount" data-ui-copy-exempt="runtime-data"></span></h2>
+          <ul id="regionRows" class="sa-rows"></ul>
+        </section>
+        <section id="regionReportCard" class="card sa-card" aria-labelledby="regionReportTitle" data-testid="admin-region-report" data-needs-data>
+          <h2 id="regionReportTitle" data-ui-copy="html.admin.regionReport">Տարեկան հաշվետվություն</h2>
+          <p id="regionReportState"></p>
+          <ul id="regionReportRows" class="sa-rows"></ul>
+          <p id="regionReportNote" class="sa-muted" data-ui-copy="html.admin.regionReportNote">Մասնակցել է այն աշակերտը, որը սկսել է գոնե մեկ աշխատանք։ Թվերը կլորացված են մինչև մոտակա 5-ը։ Փոքր խմբերի թվերը չեն ցուցադրվում, որպեսզի հնարավոր չլինի ճանաչել առանձին դպրոց կամ աշակերտ։</p>
+          <button id="regionPublishBtn" type="button" class="ghost" data-testid="admin-region-publish" data-ui-copy-exempt="runtime-data"></button>
+        </section>
+        <section id="regionFree" class="card sa-card" aria-labelledby="regionFreeTitle" data-testid="admin-region-free" data-needs-data>
+          <h2 id="regionFreeTitle"><span data-ui-copy="html.admin.regionFree">Դպրոցներ, որոնք մարզ չունեն</span> <span id="regionFreeCount" data-ui-copy-exempt="runtime-data"></span></h2>
+          <form id="regionFreeForm" class="sa-search" role="search">
+            <label class="sr-only" for="regionFreeSearch" data-ui-copy="html.admin.schoolSearch">Որոնել անունով կամ կոդով</label>
+            <input id="regionFreeSearch" type="search" autocomplete="off" placeholder="Որոնել անունով կամ կոդով" data-ui-copy-placeholder="html.admin.schoolSearch" />
+          </form>
+          <ul id="regionFreeRows" class="sa-invites"></ul>
+          <div id="regionFreePager" class="admin-pager"></div>
+        </section>
+      </section>
+
+      <section id="regionSection" class="admin-view sa-page" hidden aria-labelledby="regionTitle">
+        <a class="sa-back" href="#regionsSection"><span data-ui-copy="html.admin.regions">Մարզեր</span></a>
+        <header class="sa-head">
+          <h1 id="regionTitle" data-ui-copy="html.admin.region">Մարզ</h1>
+          <button id="regionRename" type="button" class="ghost" data-testid="admin-region-rename" data-ui-copy="html.admin.regionRename">Փոխել անունը</button>
+        </header>
+        <section class="card sa-card" aria-labelledby="regionSchoolsTitle" data-needs-data>
+          <h2 id="regionSchoolsTitle"><span data-ui-copy="html.admin.schools">Դպրոցներ</span> <span id="regionSchoolsCount" data-ui-copy-exempt="runtime-data"></span></h2>
+          <ul id="regionSchoolRows" class="sa-invites"></ul>
+          <div id="regionSchoolPager" class="admin-pager"></div>
+        </section>
+        <section class="card sa-card" aria-labelledby="regionViewersTitle" data-needs-data>
+          <h2 id="regionViewersTitle" data-ui-copy="html.admin.regionViewers">Ով է տեսնում տարեկան հաշվետվությունը</h2>
+          <p class="sa-muted" data-ui-copy="html.admin.regionViewersNote">Թույլտվություն կարելի է տալ այս մարզի դպրոցների ադմիններին։ Նրանք տեսնում են միայն հաշվետվության ընդհանուր թվերը։</p>
+          <ul id="regionViewerRows" class="sa-invites"></ul>
+          <button id="regionViewerAdd" type="button" class="ghost" data-testid="admin-region-viewer-add" data-ui-copy="html.admin.regionViewerAdd">Տալ թույլտվություն</button>
+        </section>
+        <div class="sa-actions" data-needs-data><button id="regionRemove" type="button" class="ghost danger-ghost" data-testid="admin-region-remove" data-ui-copy="html.admin.regionRemove">Ջնջել մարզը</button></div>
       </section>
 
       <p id="consoleMessage" class="message admin-console-message" role="status" aria-live="polite"></p>

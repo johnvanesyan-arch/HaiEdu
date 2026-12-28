@@ -94,3 +94,14 @@ body:not(.hm-has-role-sidebar) > .admin-shell { padding: 24px 16px; }
 /* The invitation of another admin belongs to the list above it, but starts a new step. */
 #schoolAdminInvites { border-top: 1px solid var(--forest-divider); padding-top: 12px; }
 #schoolAdminForm, [data-invite-admin] { margin-top: 16px; }
+
+/* Regions: choices in the question window, and what a report would show before it is published. */
+.admin-dialog .admin-field + .admin-field { margin-top: 14px; }
+.admin-dialog select { width: 100%; min-height: 2.875rem; margin-top: 6px; }
+.admin-dialog select + p, .admin-field + p { margin-top: 14px; }
+.admin-preview { margin: 0; padding: 0; list-style: none; }
+.admin-preview li { padding: 10px 0; border-top: 1px solid var(--forest-divider); }
+.admin-preview :is(strong, span) { display: block; overflow-wrap: anywhere; }
+.admin-preview span { color: var(--forest-muted); font-size: .9375rem; }
+#regionReportNote { margin-top: 12px !important; }
+#regionViewerRows { margin-top: 12px; }

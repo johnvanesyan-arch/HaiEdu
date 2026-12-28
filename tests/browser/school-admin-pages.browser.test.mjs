@@ -68,6 +68,7 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
       if (name === 'get-school-subject-options') return {data: {subjects: w.subjects}};
       if (name === 'manage-school-academic-year') {
         if (body.action === 'list') return {data: {years: w.years}};
+        if (body.action === 'region_report') return w.region === 'failed' ? refused(500, 'region_request_failed') : {data: w.region ?? {access: false}};
         if (body.action === 'create') { w.years = [{id: 'new', label: body.label, starts_on: body.startsOn, ends_on: body.endsOn, status: 'active'}]; return {data: {yearId: 'new'}}; }
         if (body.action === 'prepare') { w.years = [...w.years.filter(row => row.id !== 'next'), {id: 'next', label: body.label, starts_on: body.startsOn, ends_on: body.endsOn, status: 'draft'}]; return {data: {yearId: 'next'}}; }
         if (body.action === 'transfers') return {data: {transfers: w.offers}};
@@ -914,4 +915,33 @@ for (const [width, scale] of [[1280, 100], [390, 100], [320, 200]]) test(`Pupils
   await page.getByRole('button', {name: 'Տեղափոխել այլ դպրոց'}).or(page.getByRole('button', {name: 'Հեռացել է դպրոցից'})).first().click();
   await shot('pupils-now');
   assert.deepEqual(errors, []);
+});
+
+test('the yearly report of the region appears on Results only for an admin who may see it', async t => {
+  const region = {access: true, country: false, regionName: 'Տավուշ', expiresAt: '2027-12-28T10:00:00Z', year: 2026, publishedAt: '2026-12-28T10:00:00Z',
+    rows: [{regionId: 'r1', name: 'Տավուշ', schools: 3, pupils: 170, participation: 45}]};
+  for (const [width, scale] of [[1280, 100], [390, 200]]) {
+    const {page, errors} = await open(t, 'school-admin.html#resultsPanel', Object.assign(world(), {region}), {width, scale});
+    const card = page.getByTestId('school-region-report');
+    await expect(card.getByTestId('region-report-row')).toHaveText('Տավուշ3 դպրոց · մոտ 170 աշակերտ · մասնակցել է մոտ 45%-ը');
+    await expect(card).toContainText('հասանելի է մինչև 28.12.2027');
+    await fits(page, 'region report');
+    if (process.env.HAIEDU_SHOTS) await page.screenshot({path: `${process.env.HAIEDU_SHOTS}/school-region-${width}-${scale}.png`, fullPage: true});
+    await page.evaluate(() => { for (const listener of window.__auth) listener('SIGNED_OUT', null); });
+    await expect(card).toBeHidden();
+    assert.equal(await card.getByTestId('region-report-row').count(), 0);
+    assert.deepEqual(errors, []);
+  }
+  const waiting = await open(t, 'school-admin.html#resultsPanel', Object.assign(world(), {region: {...region, year: null, publishedAt: null, rows: []}}));
+  await expect(waiting.page.getByTestId('school-region-report')).toContainText('Հաշվետվություն դեռ չի հրապարակվել։');
+  for (const answer of [undefined, 'failed']) {
+    const {page} = await open(t, 'school-admin.html#resultsPanel', Object.assign(world(), {region: answer}));
+    await expect.poll(() => page.evaluate(() => window.__calls.filter(call => call.body.action === 'region_report').length)).toBeGreaterThan(0);
+    await page.waitForTimeout(200);
+    await expect(page.getByTestId('school-region-report')).toBeHidden();
+  }
+  // The other pages never ask.
+  const home = await open(t, 'school-admin.html');
+  await expect(home.page.getByTestId('school-home-todo')).toBeVisible();
+  assert.equal(await home.page.evaluate(() => window.__calls.filter(call => call.body.action === 'region_report').length), 0);
 });
