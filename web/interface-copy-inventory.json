@@ -20602,6 +20602,12 @@
           "count": 1
         },
         {
+          "key": "learn.workspace.sent-practice.example",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "learn.workspace.sent-practice.exit",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
@@ -20633,6 +20639,18 @@
         },
         {
           "key": "learn.workspace.sent-practice.given",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.sent-practice.hint",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.sent-practice.hintTitle",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
           "count": 1

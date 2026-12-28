@@ -14,7 +14,7 @@ repeat = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(repeat)
 years, names, handover, staff, work, locks = repeat.years, repeat.names, repeat.handover, repeat.staff, repeat.work, repeat.locks
 require, check, value, execute, p0001, Pupil = repeat.require, repeat.check, repeat.value, repeat.execute, repeat.p0001, repeat.Pupil
-RESULTS, PRACTICE, EDITED, SKILLS = (f'supabase/releases/{n}/' for n in ('pupil-results-1', 'sent-practice-1', 'sent-practice-2', 'sent-practice-3'))
+RESULTS, PRACTICE, EDITED, SKILLS, HELP = (f'supabase/releases/{n}/' for n in ('pupil-results-1', 'sent-practice-1', 'sent-practice-2', 'sent-practice-3', 'sent-practice-4'))
 HISTORY, TEACHER, STUDENT = 'service_student_history', 'service_sent_practice_teacher', 'service_sent_practice_student'
 BAD, STALE = p0001('assignment_request_invalid'), p0001('assignment_preview_stale')
 
@@ -270,6 +270,54 @@ def run(profile):
         done = learn(learner, 'answer', {'id': small, 'itemId': made['small'], 'value': chosen})['practice']
         require(done['correct'] == right and [m['right'] for m in done['mistakes']] == ['small option b'] * (1 - right), f'practice_small_mark:{done}')
     check('a question with small-letter options is opened, chosen and marked correctly')
+
+    # ---- The published help beside a mistake.
+    plain = learn(learner, 'open', {'id': practice})['practice']
+    missed = lambda who=learner, which=practice: learn(who, 'open', {'id': which})['practice']['mistakes']
+    question = plain['mistakes'][0]
+    template, wanted = str(uuid4()), {'hint': 'Own hint', 'example': 'Own example'}
+    install(profile, HELP)
+
+    def guides(rows):
+        with profile.connect() as c:
+            for table in ('items', 'item_template_remediation_guides', 'skill_remediation_guides'):
+                c.execute(f'ALTER TABLE {table} DISABLE TRIGGER USER')
+            c.execute('DELETE FROM item_template_remediation_guides WHERE item_template_id=%s', [template])
+            c.execute('DELETE FROM skill_remediation_guides WHERE skill_id=%s', [skill])
+            for scope_name, status, error, hint, example in rows:
+                if scope_name == 'skill':
+                    c.execute("""INSERT INTO skill_remediation_guides(skill_id,misconception_code,title_hy,strategy_hy,hint_1_hy,hint_2_hy,worked_example_hy,status)
+                        VALUES (%s,%s,'T',%s,'Not shown','Not shown',%s,%s)""", [skill, 'zz_' + status, hint, example, status])
+                else:
+                    c.execute("""INSERT INTO item_template_remediation_guides(item_template_id,trigger_error_code,title_hy,strategy_hy,hint_1_hy,hint_2_hy,worked_example_hy,status)
+                        VALUES (%s,%s,'T',%s,'Not shown','Not shown',%s,%s)""", [template, error, hint, example, status])
+            for table in ('items', 'item_template_remediation_guides', 'skill_remediation_guides'):
+                c.execute(f'ALTER TABLE {table} ENABLE TRIGGER USER')
+    with profile.connect() as c:
+        c.execute('ALTER TABLE items DISABLE TRIGGER USER')
+        c.execute("""INSERT INTO item_templates SELECT (jsonb_populate_record(t,jsonb_build_object('id',%s::text,'code','zz_template'))).* FROM item_templates t
+            WHERE t.id=(SELECT item_template_id FROM items WHERE id=%s)""", [template, made['choice']])
+        c.execute('UPDATE items SET item_template_id=%s WHERE id=%s', [template, made['choice']])
+        c.execute('ALTER TABLE items ENABLE TRIGGER USER')
+    own, shared = ('own', 'published', None, 'Own hint', 'Own example'), ('skill', 'published', None, 'Skill hint', ' Skill example ')
+    for rows, expected in (
+            ([], {}), ([own, shared], wanted), ([shared], {'hint': 'Skill hint', 'example': 'Skill example'}),
+            ([('own', 'draft', None, 'Draft', 'Draft'), ('own', 'published', 'some_error', 'Other', 'Other')], {}),
+            ([('own', 'published', None, 'Take {{a}}', 'Own example')], {'example': 'Own example'})):
+        guides(rows)
+        require(missed() == [question | expected], f'practice_help:{rows}:{missed()}')
+    guides([own, shared])
+    require(learn(learner, 'open', {'id': practice})['practice'] == plain | {'mistakes': [question | wanted]}, 'practice_help_changed_something_else')
+    require(missed(slow) is None and 'Own hint' not in str(learn(slow, 'open', {'id': practice})) and 'Skill hint' not in str(learn(slow, 'open', {'id': practice})), 'practice_help_before_finish')
+    execute(profile, 'ALTER TABLE items DISABLE TRIGGER USER')
+    execute(profile, 'UPDATE items SET version_no=version_no+1 WHERE id=%s', [made['choice']])
+    require(missed() == [question], 'practice_help_for_an_edited_question')
+    execute(profile, 'UPDATE items SET version_no=version_no-1 WHERE id=%s', [made['choice']])
+    execute(profile, 'ALTER TABLE items ENABLE TRIGGER USER')
+    locks.package(profile, HELP + 'restore.sql')
+    require(learn(learner, 'open', {'id': practice})['practice'] == plain, 'practice_help_undo')
+    locks.package(profile, HELP + 'forward.sql')
+    check('a finished practice carries the published help for each mistake, never before the end and never for an edited question')
     # The order is still mixed, and the platform setting for a fixed order still applies.
     openings = lambda: {tuple(o['text'][-1] for o in again()['question']['options']) for _ in range(40)}
 
