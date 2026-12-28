@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {classPupilReadAllowed,teacherSentListReadAllowed as allowed} from '../scripts/teacher-sent-qa-read.mjs';
+import {classPupilReadAllowed,sentPracticeListReadAllowed,teacherSentListReadAllowed as allowed} from '../scripts/teacher-sent-qa-read.mjs';
 
 const context={assignmentId:'assignment-a',curriculumReleaseId:'release-a',unitId:'unit-a'};
 const services={'manage-writing-assignments':'list','manage-resource-assignments':'list','manage-teacher-task-review':'deliveries'};
@@ -33,6 +33,21 @@ test('teacher Sent QA refuses writes, foreign scopes, malformed and widened requ
   assert.equal(allowed('manage-student-invitation',body('manage-writing-assignments'),[context]),false);
   assert.equal(allowed('manage-writing-assignments',{...body('manage-writing-assignments'),payload:{offset:0,state:'all'}},[context]),false);
   assert.equal(allowed('manage-teacher-task-review',{...body('manage-teacher-task-review'),payload:{offset:0,state:'current'}},[context]),false);
+});
+
+test('suites that open a class may read its sent practice, and nothing else of that service',async()=>{
+  const fn='manage-teacher-task-delivery',body={action:'practice_list',context,payload:{}};
+  assert.equal(sentPracticeListReadAllowed(fn,body),true);
+  for(const wrong of [{...body,action:'practice_send'},{...body,action:'practice_cancel'},{...body,action:'practice_choices'},{...body,action:'assign'},{...body,payload:{id:'x'}},{...body,context:{...context,unitId:''}},{...body,context:{}},{action:'practice_list',payload:{}},{...body,extra:1},null,[]])
+    assert.equal(sentPracticeListReadAllowed(fn,wrong),false,JSON.stringify(wrong));
+  for(const service of Object.keys(services))assert.equal(sentPracticeListReadAllowed(service,{action:services[service],context,payload:{offset:0,state:'current'}}),false);
+  for(const unit of [1,2]){
+    const {browserAllowed}=await import(`./live/english-unit${unit}-learner-acceptance.mjs`);
+    const request={pathname:'/functions/v1/'+fn,method:'POST',search:'',body,ledger:{},current:null};
+    assert.equal(browserAllowed({...request,actor:'A_teacher'}),true);
+    assert.equal(browserAllowed({...request,actor:'A_student'}),false);
+    assert.equal(browserAllowed({...request,actor:'A_teacher',body:{...body,action:'practice_send'}}),false);
+  }
 });
 
 test('the school list may be read for a class, but adding pupils stays blocked everywhere',async()=>{

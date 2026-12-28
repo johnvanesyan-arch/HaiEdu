@@ -40,10 +40,10 @@ const answers=cancelled=>({version,id:id(50),skillId:id(1),title:skills[0].nameH
  pupils:[{enrollmentId:id(20),name:names[0],state:'finished',correct:4,finishedAt:'2026-12-28T09:00:00Z'},{enrollmentId:id(21),name:names[1],state:'finished',correct:2,finishedAt:'2026-12-29T09:00:00Z'},{enrollmentId:id(22),name:names[2],state:cancelled?'cancelled':'not_started',correct:null,finishedAt:null}],
  questions:[[2,'8',0],[4,'6',1],[1,'7',1],[0,'5',2],[3,'18',2]].map(([i,right,correct])=>({id:id(30+i),prompt:prompts[i],right,answered:2,correct}))});
 
-async function openSkills(t,{width=1280,active=true,pupils=students,taught=skills,sendable}={}){
+async function openSkills(t,{width=1280,active=true,pupils=students,taught=skills,sendable,listFails=false,tab='skills'}={}){
  const f=await fixture(browser,t,{archives:0,mobile:width<500,viewport:{width,height:1000},analytics:{students:pupils,studentCount:pupils.length,skills:taught,isActive:active}});
  // The shared fixture uses short ids; this one gives the open unit the real id shape and adds the practice service.
- await f.page.evaluate(({bank,answers,cancelled,id3,unit,sendable})=>{
+ await f.page.evaluate(({bank,answers,cancelled,id3,unit,sendable,listFails})=>{
   const functions=window.__haieduSupabaseClient.functions,original=functions.invoke.bind(functions);
   const state=window.__practice={calls:[],sent:[],next:[]};
   functions.invoke=async(fn,args)=>{
@@ -53,6 +53,7 @@ async function openSkills(t,{width=1280,active=true,pupils=students,taught=skill
     if(planned)return {data:null,error:Object.assign(Error('failed'),{context:{status:planned.status,json:async()=>({error:planned.code})}})};
     if(action==='practice_choices')return {data:bank};
     if(action==='practice_send'){state.sent=[{id:answers.id,skillId:answers.skillId,title:answers.title,questionCount:5,dueOn:answers.dueOn,sentAt:answers.sentAt,pupilCount:3,finishedCount:2,cancelledCount:0}];return {data:{version:bank.version,id:answers.id,title:answers.title,pupilCount:payload.enrollmentIds.length}};}
+    if(action==='practice_list'&&listFails)return {data:null,error:Object.assign(Error('failed'),{context:{status:503,json:async()=>({error:'service_unavailable'})}})};
     if(action==='practice_list')return {data:{version:bank.version,sent:state.sent,hasMore:false,...sendable&&{skillIds:sendable}}};
     return {data:action==='practice_cancel'?cancelled:answers};
    }
@@ -60,10 +61,10 @@ async function openSkills(t,{width=1280,active=true,pupils=students,taught=skill
    if(fn==='get-teacher-dashboard'&&args.body.readMode==='class')for(const c of result.data.classes){c.selectedUnit={...c.selectedUnit,curriculumReleaseId:id3,unitId:unit};c.unitOptions=[c.selectedUnit];}
    return result;
   };
- },{bank,answers:answers(false),cancelled:answers(true),id3:id(3),unit:id(4),sendable});
+ },{bank,answers:answers(false),cancelled:answers(true),id3:id(3),unit:id(4),sendable,listFails});
  await openTeacherNavigation(f.page,'classes');
  await f.page.locator('#classList .teacher-class-button').first().click();
- await openTeacherClassTab(f.page,'skills',{timeout:5000});
+ await openTeacherClassTab(f.page,tab,{timeout:5000});
  return f;
 }
 const calls=(page,action)=>page.evaluate(a=>window.__practice.calls.filter(c=>c.action==='practice_'+a),action);
@@ -173,11 +174,40 @@ test('a weak skill without questions says so instead of offering to send',async 
   // It stays so when the table is filtered, and the other skill still sends and gets its focus back.
   await page.locator('#matrixStudentFilter').selectOption('needs_support');await expect(page.getByTestId('weak-skill-no-questions')).toHaveCount(1);
   await rows.first().getByRole('button',send).click();await expect(page.getByRole('heading',{name:'Ուղարկել վարժանք'})).toBeFocused();
-  await page.getByTestId('practice-back').click();await expect.poll(async()=>(await calls(page,'list')).length).toBe(2);
+  // Read when the class opens, when the skills tab opens, and after coming back.
+  await page.getByTestId('practice-back').click();await expect.poll(async()=>(await calls(page,'list')).length).toBe(3);
   await expect(rows.first().getByRole('button',send)).toBeFocused();assert.deepEqual(errors,[]);
  }
  const {page}=await openSkills(t,{sendable:[]});
  await expect(page.getByTestId('weak-skill-no-questions')).toHaveCount(2);await expect(page.getByRole('button',{name:/Ուղարկել վարժանք/})).toHaveCount(0);
+});
+test('the pupils tab promises sending only when a listed skill has a question',async t=>{
+ const both={name:'Դիտել և ուղարկել վարժանք',exact:true},view={name:'Դիտել հմտությունները',exact:true};
+ for(const width of [1280,390]){
+  const {page,errors}=await openSkills(t,{width,sendable:[id(9)],tab:'students'}),line=page.getByTestId('class-weak-line');
+  await expect(line.getByRole('button',view)).toBeVisible();await expect(line.getByRole('button',both)).toHaveCount(0);
+  assert.deepEqual((await calls(page,'list')).map(c=>[c.context,c.payload]),[[{assignmentId:'assignment-a',curriculumReleaseId:id(3),unitId:id(4)},{}]],'One read for the open unit');
+  await bothSizes(page,`pupils-no-questions-${width}`);
+  await line.getByRole('button',view).click();
+  await expect(page.locator('#matrixAttentionSummary')).toBeFocused();await expect(page.getByTestId('weak-skill-no-questions')).toHaveCount(2);
+  assert.deepEqual(errors,[]);
+ }
+ // One listed skill is enough. An unknown or failed answer changes nothing.
+ for(const options of [{sendable:[id(2)]},{},{listFails:true}]){
+  const {page,errors}=await openSkills(t,{...options,tab:'students'});
+  await expect.poll(async()=>(await calls(page,'list')).length).toBe(1);await page.waitForTimeout(200);
+  await expect(page.getByTestId('class-weak-line').getByRole('button',both)).toBeVisible();assert.deepEqual(errors,[]);
+ }
+ // A sendable skill that the skills tab leaves out does not count.
+ const taught=[1,2,3,4].map(n=>skill(n,`Հմտություն ${n}`));
+ const pupil=(i,...p)=>({...students[i],matrix:p.map((percent,j)=>skill(j+1,`Հմտություն ${j+1}`,percent>74?'secure':'developing',percent))});
+ const {page}=await openSkills(t,{taught,pupils:[pupil(0,60,60,60,46),pupil(1,61,61,61,90)],sendable:[id(4)],tab:'students'});
+ await expect(page.getByTestId('class-weak-line').getByRole('button',view)).toBeVisible();
+ // No weak skill, or an archived class: no line and no read.
+ for(const options of [{taught,pupils:[pupil(0,90,90,90,90)]},{active:false}]){
+  const calm=await openSkills(t,{...options,tab:'students'});await calm.page.waitForTimeout(200);
+  await expect(calm.page.getByTestId('class-weak-line')).toHaveCount(0);assert.equal((await calls(calm.page,'list')).length,0);
+ }
 });
 test('an archived class shows no send button',async t=>{
  const {page}=await openSkills(t,{active:false,sendable:[id(1)]});
