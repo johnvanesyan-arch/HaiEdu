@@ -19,7 +19,8 @@ The public privacy page and contact line were built in the same round (commit `5
 ## Verification
 
 - Unit tests: 2,360 pass.
-- Browser tests: 256 tests in the 10 files that use the school admin pages pass. The two new tests fail on the released `school-admin.js`.
+- Browser tests: 257 tests in the 10 files that use the school admin pages pass. The two new tests fail on the released `school-admin.js`.
+- The review of the pull request found that the first version hid the other reminders in a school with no active year or no classes. Fixed; a third new test fails on that version.
 - Covered: one and several empty classes, none, a class of an earlier year, a failed read, a 390-pixel screen.
 - Web asset, teacher bundle, wording and QA trigger checks pass. The finished page was looked at at 390 and 1280 pixels.
 - Not checked signed in on production.

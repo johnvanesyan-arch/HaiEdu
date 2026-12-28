@@ -634,6 +634,21 @@ test('Home counts several classes without students, and stays silent when every 
   assert.deepEqual(errors, []);
 });
 
+test('Home keeps its other reminders when there is no year or no class to look into', async t => {
+  const closed = Object.assign(world(), {years: []});
+  const first = await open(t, 'school-admin.html', closed);
+  await expect(first.page.getByTestId('school-home-todo')).toContainText('Ընթացիկ ուսումնական տարին բացված չէ');
+  await expect(first.page.getByTestId('school-home-todo')).toContainText('expired@example.test');
+  await expect(first.page.getByTestId('school-home-todo')).toBeVisible();
+  const empty = Object.assign(world(), {teachers: []});
+  const second = await open(t, 'school-admin.html', empty);
+  await expect(second.page.getByTestId('school-home-steps')).toBeVisible();
+  await expect(second.page.getByTestId('school-home-todo')).toContainText('expired@example.test');
+  await expect(second.page.getByTestId('school-home-todo')).toBeVisible();
+  assert.equal((await second.calls('get-school-admin-overview')).length, 0, 'nothing to look into');
+  assert.deepEqual([...first.errors, ...second.errors], []);
+});
+
 test('results stay complete when the teachers of the classes cannot be read, and Home says nothing it does not know', async t => {
   const state = world();
   state.fail = ['get-school-admin-overview'];

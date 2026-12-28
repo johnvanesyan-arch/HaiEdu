@@ -244,8 +244,8 @@ function renderOverview() {
   $("overviewToday").hidden = fresh;
   if (fresh) renderSteps(year, teachers, invitations);
   if (complete) renderTodo(schoolId, year, teachers, invitations, fresh);
-  if (complete && year && !fresh) void findEmptyClasses(schoolId);
   else $("overviewTodo").hidden = true;
+  if (complete && year && !fresh) void findEmptyClasses(schoolId);
   message("overviewMessage", complete || problems.length ? "" : uiText("admin.school_admin.loadPendingInvites",undefined,adminTextHy));
 }
 
