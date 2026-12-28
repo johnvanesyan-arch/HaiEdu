@@ -33,6 +33,8 @@
       </form>
       <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
       <p class="subtle" data-ui-copy-text="html.account-access.p.3">Դեռ աշակերտի հաշիվ չունե՞ք։ <a id="showRegisterLink" data-ui-copy="html.account-access.a.2">Ստեղծել հաշիվ</a></p>
+      <p class="access-help" data-testid="access-help"><strong data-ui-copy="html.account-access.helpTitle">Չե՞ք կարողանում մուտք գործել։</strong> <span data-ui-copy="html.account-access.helpText">Նախ դիմեք ձեր ուսուցչին կամ դպրոցին։ Եթե հարցը չլուծվի, գրեք մեզ՝</span> <a data-public-contact href="mailto:haiedusupport@gmail.com" data-ui-copy-exempt="technical">haiedusupport@gmail.com</a></p>
+      <p class="access-help"><a href="./data-notice.html" data-ui-copy="html.data-notice.h1">Ինչպես ենք օգտագործում աշակերտի տվյալները</a></p>
     </section>
     <section id="registerPanel" class="card auth-card hidden">
       <h2 data-ui-copy="html.account-access.h2">Ստեղծել աշակերտի հաշիվ</h2>
@@ -42,6 +44,7 @@
         <label data-ui-copy-text="html.account-access.loginPassword">Գաղտնաբառ<input id="registerPassword" type="password" autocomplete="new-password" minlength="6" aria-describedby="registerPasswordHint" required /></label>
         <p id="registerPasswordHint" class="subtle small" data-ui-copy="html.account-access.registerPasswordHint">Օգտագործեք առնվազն 6 նիշ։</p>
         <label data-ui-copy-text="html.account-access.registerConfirm">Կրկնել գաղտնաբառը<input id="registerConfirm" type="password" autocomplete="new-password" minlength="6" aria-describedby="registerPasswordHint" required /></label>
+        <p class="access-help" data-testid="register-notice"><span data-ui-copy="html.account-access.registerNotice">Նախքան հաշիվ ստեղծելը կարդացեք՝</span> <a href="./data-notice.html" target="_blank" rel="noopener" data-ui-copy="html.account-access.registerNoticeLink">ինչպես ենք օգտագործում աշակերտի տվյալները</a></p>
         <div class="auth-actions">
           <button type="submit" data-ui-copy="html.account-access.a.2">Ստեղծել հաշիվ</button>
           <button id="registerBackBtn" type="button" class="ghost" data-ui-copy="html.account-access.registerBackBtn">Արդեն հաշիվ ունե՞ք։ Մուտք գործել</button>
@@ -61,7 +64,7 @@
         </div>
         <label class="student-consent">
           <input id="studentConsent" type="checkbox" required />
-          <span data-ui-copy-fragments="html.account-access.span.fragment1 html.account-access.span.fragment2">Կարդացել եմ <a href="./privacy.html" target="_blank" rel="noopener" data-ui-copy="html.account-access.a.3">գաղտնիության տեղեկությունը</a> և համաձայն եմ, որ այս հաշիվը միացվի հրավերում նշված դպրոցի դասարանին։</span>
+          <span data-ui-copy-fragments="html.account-access.span.fragment1 html.account-access.span.fragment2">Կարդացել եմ <a href="./data-notice.html" target="_blank" rel="noopener" data-ui-copy="html.account-access.a.3">գաղտնիության տեղեկությունը</a> և համաձայն եմ, որ այս հաշիվը միացվի հրավերում նշված դպրոցի դասարանին։</span>
         </label>
         <button type="submit" data-ui-copy="html.account-access.button">Ընդունել և միանալ դասարանին</button>
       </form>

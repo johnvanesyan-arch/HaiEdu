@@ -505,7 +505,8 @@ body[data-student-page="home"]:not(.amp-student-shell-active):not([data-role-rou
 .public-access { display: flex; align-items: flex-start; gap: 24px; padding: 21px 24px; background: var(--public-soft); border-radius: 12px; }
 .public-access h2 { flex: 0 0 240px; margin: 0; font-size: 1.15rem; }
 .public-access p { margin: 0; color: var(--public-muted); line-height: 1.6; }
-.public-footer { border-top: 1px solid var(--public-line); color: var(--public-muted); padding: 20px max(24px, calc((100vw - 1120px) / 2)); }
+.public-footer { display: flex; flex-wrap: wrap; gap: 6px 24px; border-top: 1px solid var(--public-line); color: var(--public-muted); padding: 20px max(24px, calc((100vw - 1120px) / 2)); }
+.public-footer a { color: inherit; text-decoration: underline; }
 @media (max-width: 760px) {
   .public-header { padding: 15px 20px; }
   .public-header nav { gap: 12px; }
