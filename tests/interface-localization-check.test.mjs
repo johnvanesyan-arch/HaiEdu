@@ -20,9 +20,9 @@ async function rejected(options,error) {
   await assert.rejects(checkInterfaceLocalization(options),failure=>failure.code==='interface_localization_check_failed'&&failure.failures.some(f=>f.error===error));
 }
 
-test('current bounded inventory pins all31 pages,123 exemptions and55 finite runtime consumers',async()=>{
+test('current bounded inventory pins all30 pages,123 exemptions and55 finite runtime consumers',async()=>{
   const result=await checkInterfaceLocalization();
-  assert.deepEqual([result.authoredPages,result.htmlReferences,result.explicitExceptions,result.governedModules],[31,1221,123,58]);
+  assert.deepEqual([result.authoredPages,result.htmlReferences,result.explicitExceptions,result.governedModules],[30,1185,123,58]);
   assert.equal(governedInterfaceFiles.length,58);assert.equal(new Set(governedInterfaceFiles).size,58);
   assert.equal(Object.keys(scopedInterfaceCatalogues).length,52);
   assert.ok(result.javascriptReferences>268);

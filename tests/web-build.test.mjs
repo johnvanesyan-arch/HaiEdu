@@ -164,7 +164,7 @@ test('all page dependencies are local hashed files; teacher startup and student 
   assert.throws(()=>compileInterfaceHtml(source,{dictionary:drift,filename:'index.html'}),error=>error.code==='interface_localization_invalid'&&error.failures.some(f=>f.error==='fallback_drift'));
   assert.ok(manifest.inputs['node_modules/@supabase/auth-js/src/GoTrueClient.ts'], 'compiled pages use the reviewed Auth source graph');
   assert.ok(!manifest.inputs['node_modules/@supabase/auth-js/dist/module/GoTrueClient.js'], 'the unguarded distribution must not enter the compiled release');
-  assert.equal(Object.keys(manifest.pages).length, 31);
+  assert.equal(Object.keys(manifest.pages).length, 30);
   assert.ok(manifest.pages['curriculum-transition.html'], 'the approved operator page is part of the hashed build');
   for (const page of Object.values(manifest.pages)) for (const asset of page.assets) assert.ok(manifest.assets[asset.slice(1)], asset);
   function reachable(entries) {

@@ -59,12 +59,3 @@ body[data-student-utility="account"] .privacy-shell #accountStatus::before{conte
 @media(max-width:359px){
  body[data-student-utility="account"] .privacy-shell .privacy-card{padding:12px 0;border:0;border-block-start:1px solid var(--forest-divider,#ccd7ca);border-radius:0;background:transparent;box-shadow:none}
 }
-
-/* The public notice is one plain text page: a heading and a short answer for each question. */
-.data-notice section{padding-block:1rem;border-top:1px solid var(--forest-divider,#ccd7ca)}
-.data-notice section:first-child{padding-top:0;border-top:0}
-.data-notice section:last-child{padding-bottom:0}
-.data-notice h2{margin:0 0 .4rem}
-.data-notice :is(p,ul){margin:0;max-width:46rem;line-height:1.65}
-.data-notice ul{padding-left:1.25rem}
-@media(max-width:359px){body[data-student-utility="account"] .privacy-shell.data-notice-page .topbar h1{font-size:1.15rem}.data-notice ul{padding-left:0;list-style:none}.data-notice li{font-size:.9rem}.data-notice li + li{margin-top:.5rem}}

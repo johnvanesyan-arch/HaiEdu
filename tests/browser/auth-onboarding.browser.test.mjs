@@ -510,7 +510,7 @@ test('a password changed while the first one is being saved is saved too, not ta
 });
 
 for (const view of ['reset', 'register']) {
-  const open = view === 'reset' ? '#showResetBtn' : '#showRegisterLink';
+  const open = view === 'reset' ? '#showResetBtn' : '#loginPanel a';
   const back = view === 'reset' ? '#backBtn' : '#registerBackBtn';
   test(`class join survives a ${view} round trip through sign-in`, async t => {
     const p = await fixture(t, { view: 'join-login', code: null });

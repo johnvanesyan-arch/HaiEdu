@@ -1,6 +1,6 @@
 # Stage 4 review: Sprint 19, school onboarding and support
 
-Date: 28 December 2026. Status: **reviewed, not released.** Nothing changed on production. John has not decided yet.
+Date: 28 December 2026. Status: **reviewed, not released.** Nothing changed on production. John chose option 1 on 28 December; the [Home reminder](empty-class-reminder-20261228.md) comes first.
 
 Reviewed: Sprint 19 as built at `b07db94a`, plus the later repairs on `codex/phase5-release-preparation` (`e9c6409c`), against `main` at `3428c0d6`. Tests and screens used made-up schools. Production was only read, as counts and table names. No Supabase logs were read.
 
