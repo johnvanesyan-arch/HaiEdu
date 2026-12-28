@@ -508,7 +508,6 @@ body:is([data-haiedu-student],[data-forest-surface]) .amp-mobile-link { font-wei
  body[data-haiedu-student]:not([data-student-utility]):not([data-student-page=course]) main.shell > .topbar > div:first-child { flex: 1 1 12rem; }
  body[data-haiedu-student]:not([data-student-utility]):not([data-student-page=course]) main.shell > .topbar h1 { font-size: clamp(1rem,6.25vw,var(--student-text-title)); overflow-wrap: break-word; word-break: normal; }
 }
-}
 
 /* Student course page: one next step, a short list of the unit's other steps and
    compact skill rows. */

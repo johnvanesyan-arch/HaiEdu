@@ -21,6 +21,7 @@ Normal text size keeps its layout, except that at 320 px the Progress row side m
 - The names are display only. The ids sent to the server are unchanged.
 - Sent practice needs no names line: its form always lists every pupil with their tick.
 - On a 320 px phone with 200% text, a word wider than its whole line still breaks.
+- Not fixed: on a desktop with 200% text, the status column of the skills table is still narrow and wraps between words. The approved fix covered phones.
 - The student side menu now scrolls the sign-out control below the fold in short windows, where before it cut off page links.
 - The interface copy inventory was re-pinned for three teacher modules. Their reviewed Armenian texts are unchanged; one teacher label, «Բացել», was added.
 

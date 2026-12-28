@@ -97,7 +97,7 @@ for (const width of [390, 768, 1280]) for (const zoom of [1, 2]) test(`school ro
 for (const width of [390, 768, 1280]) test(`school panel: saved results, separate evidence, recent history and closed details at ${width}px, 200% root text`, async t => {
   const { page, errors, row } = await school(t, { viewport: { width, height: 950 } });
   await doubleRootText(page);
-  await row('Դավիթ Հակոբյան').getByRole('button', { name: 'Դիտել', exact: true }).click();
+  await row('Դավիթ Հակոբյան').getByRole('button', { name: /^Դիտել · / }).click();
   const panel = page.locator('#studentDrawerContent [data-teacher-view="school"]'); await expect(panel).toBeVisible();
   const box1 = panel.locator('.school-fact').first();
   assert.equal((await box1.innerText()).match(/15 ?\/ ?18 · 83%/g)?.length, 1, 'saved pass score once');
@@ -145,10 +145,10 @@ for (const width of [390, 768, 1280]) test(`school panel: saved results, separat
 
 test('school panel: older check counts from one matching session; several scored groups show the combined score once', async t => {
   const { page, errors, row } = await school(t);
-  await row('Անի Պետրոսյան').getByRole('button', { name: 'Դիտել', exact: true }).click();
+  await row('Անի Պետրոսյան').getByRole('button', { name: /^Դիտել · / }).click();
   await expect(page.locator('#studentDrawerContent .school-fact').first()).toContainText('18 / 20 · 90%');
   await page.locator('#closeDrawerBtn').click();
-  await row('Մարիամ Սարգսյան').getByRole('button', { name: 'Դիտել', exact: true }).click();
+  await row('Մարիամ Սարգսյան').getByRole('button', { name: /^Դիտել · / }).click();
   const box1 = page.locator('#studentDrawerContent .school-fact').first(); await expect(box1).toContainText('Օժանդակ հմտություններ՝ 2/2');
   const text = await box1.innerText();
   assert.equal(text.match(/10 \/ 12 · 83%/g)?.length, 1);
@@ -159,7 +159,7 @@ test('school panel: older check counts from one matching session; several scored
 
 test('school panel keyboard: containment after a text click, Escape and Close return focus, support and skill-cell focus', async t => {
   const { page, errors, row } = await school(t);
-  const opener = row('Դավիթ Հակոբյան').getByRole('button', { name: 'Դիտել', exact: true });
+  const opener = row('Դավիթ Հակոբյան').getByRole('button', { name: /^Դիտել · / });
   const inPanel = () => page.locator('.student-drawer-panel').evaluate(el => el.contains(document.activeElement));
   await opener.focus(); await page.keyboard.press('Enter'); await expect(page.locator('#studentDrawerContent [data-teacher-view="school"]')).toBeVisible();
   for (let i = 0; i < 30; i++) { await page.keyboard.press('Tab'); assert.equal(await inPanel(), true, 'Tab ' + i); }
@@ -201,9 +201,9 @@ for (const width of [320, 1280]) test(`two pupils with one name keep their short
 test('school panel: a late response for an earlier student never fills the newer panel; class change and sign-out discard it', async t => {
   const { page, errors, row } = await school(t);
   await page.evaluate(() => window.__teacherFixture.holds.push('get-teacher-student'));
-  await row('Անի Պետրոսյան').getByRole('button', { name: 'Դիտել', exact: true }).click(); await expect(page.locator('#studentDrawerName')).toHaveText('Բեռնվում է…');
+  await row('Անի Պետրոսյան').getByRole('button', { name: /^Դիտել · / }).click(); await expect(page.locator('#studentDrawerName')).toHaveText('Բեռնվում է…');
   await page.locator('#closeDrawerBtn').click();
-  await row('Դավիթ Հակոբյան').getByRole('button', { name: 'Դիտել', exact: true }).click();
+  await row('Դավիթ Հակոբյան').getByRole('button', { name: /^Դիտել · / }).click();
   await page.evaluate(() => window.__teacherFixture.release('get-teacher-student'));
   await expect(page.locator('#studentDrawerName')).toHaveText('Դավիթ Հակոբյան');
   await expect(page.locator('#studentDrawerContent')).toContainText('15/18 · 83%'); await expect(page.locator('#studentDrawerContent')).not.toContainText('18 / 20 · 90%');
@@ -211,14 +211,14 @@ test('school panel: a late response for an earlier student never fills the newer
   await page.locator('#closeDrawerBtn').click();
   // Class change while loading.
   await page.evaluate(() => window.__teacherFixture.holds.push('get-teacher-student'));
-  await row('Դավիթ Հակոբյան').getByRole('button', { name: 'Դիտել', exact: true }).click(); await page.locator('#closeDrawerBtn').click();
+  await row('Դավիթ Հակոբյան').getByRole('button', { name: /^Դիտել · / }).click(); await page.locator('#closeDrawerBtn').click();
   await openTeacherNavigation(page, 'classes'); await page.locator('#classList .teacher-class-button').nth(1).click();
   await page.evaluate(() => window.__teacherFixture.release('get-teacher-student'));
   await expect(page.locator('#studentDrawer')).toBeHidden(); await expect(page.locator('#studentDrawerContent')).toBeEmpty();
   // Sign-out while a response is held.
-  await row('Դավիթ Հակոբյան').getByRole('button', { name: 'Դիտել', exact: true }).click(); await page.locator('#closeDrawerBtn').click();
+  await row('Դավիթ Հակոբյան').getByRole('button', { name: /^Դիտել · / }).click(); await page.locator('#closeDrawerBtn').click();
   await page.evaluate(() => window.__teacherFixture.holds.push('get-teacher-student'));
-  await row('Դավիթ Հակոբյան').getByRole('button', { name: 'Դիտել', exact: true }).click();
+  await row('Դավիթ Հակոբյան').getByRole('button', { name: /^Դիտել · / }).click();
   await page.evaluate(() => { const s = window.__teacherFixture; s.listeners.forEach(fn => fn('SIGNED_OUT', null)); s.release('get-teacher-student'); });
   await expect(page.locator('#studentDrawer')).toBeHidden(); await expect(page.locator('#studentDrawerContent')).toBeEmpty();
   assert.deepEqual(errors, []);
@@ -241,7 +241,7 @@ for (const institutionalTeacher of [true, false]) for (const [timezoneId, date, 
   const rows = page.locator('#roster .roster-row');
   await expect(rows.first()).toContainText(`Վերջին ակտիվություն՝ ${dateTime}`);
   await expect(rows.nth(1)).toContainText('Վերջին ակտիվություն՝ —');
-  await rows.first().getByRole('button', { name: 'Դիտել', exact: true }).click();
+  await rows.first().getByRole('button', { name: /^Դիտել · / }).click();
   const content = page.locator('#studentDrawerContent');
   if (institutionalTeacher) {
     await expect(content.locator('.school-fact').first()).toContainText(`Ավարտի ամսաթիվը՝ ${date}`);
@@ -255,7 +255,7 @@ for (const institutionalTeacher of [true, false]) for (const [timezoneId, date, 
   const recentTable = content.locator('.attempt-table').filter({ hasText: 'ՕգնությունԺամանակ' });
   await expect(recentTable.locator('tbody td').last()).toHaveText(dateTime);
   await page.locator('#closeDrawerBtn').click();
-  await rows.nth(1).getByRole('button', { name: 'Դիտել', exact: true }).click();
+  await rows.nth(1).getByRole('button', { name: /^Դիտել · / }).click();
   if (institutionalTeacher) await content.getByTestId('more-details').locator('summary').click();
   await expect(recentTable.locator('tbody td').last()).toHaveText('—');
   assert.doesNotMatch(await content.innerText(), /Invalid Date|not-a-date/);
@@ -272,7 +272,7 @@ for (const width of [390, 768, 1280]) test(`personal-account teacher keeps today
   await expect(rows.first().getByRole('button', { name: 'Հեռացնել' })).toBeVisible();
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   assert.equal(await fits(page, 'main'), true);
-  const opener = rows.first().getByRole('button', { name: 'Դիտել', exact: true }); await opener.focus(); await page.keyboard.press('Enter');
+  const opener = rows.first().getByRole('button', { name: /^Դիտել · / }); await opener.focus(); await page.keyboard.press('Enter');
   const content = page.locator('#studentDrawerContent'); await expect(content).toContainText('Վերջին փորձերը');
   await expect(content.locator('[data-teacher-view="school"], [data-testid="more-details"], .school-fact')).toHaveCount(0);
   await expect(content.locator('h3', { hasText: 'Յուրացման ստուգում և կրկնություն' })).toHaveCount(1);
@@ -290,7 +290,7 @@ test('an unreadable saved record stays neutral in the roster, check box and hist
   const e = row('Լիլիթ Կարապետյան').locator('[data-testid="school-check-cell"]');
   await expect(e).toContainText('Տվյալը հասանելի չէ');
   assert.doesNotMatch(await e.innerHTML(), /school-pill (?:passed|not-passed)/);
-  await row('Լիլիթ Կարապետյան').getByRole('button', { name: 'Դիտել', exact: true }).click();
+  await row('Լիլիթ Կարապետյան').getByRole('button', { name: /^Դիտել · / }).click();
   const panel = page.locator('#studentDrawerContent [data-teacher-view="school"]'); await expect(panel).toBeVisible();
   const box1 = panel.locator('.school-fact').first();
   await expect(box1.locator('[data-assessment-state="unavailable"]')).toHaveText('Տվյալը հասանելի չէ');
