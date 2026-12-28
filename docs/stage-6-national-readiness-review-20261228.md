@@ -65,7 +65,7 @@ The figure of 10 schools is a judgement, not a measurement.
 
 **I recommend A before the first real class starts, because it is the only option that does not depend on someone remembering or on a script that can fail unnoticed.** B is worth adding later for the files. Until then the risk stays open.
 
-## Decision needed from John
+## Decisions
 
-1. Leave Sprint 26 unreleased?
-2. Which backup option?
+- **Backups:** on 28 December 2026 John postponed them until he takes the paid Supabase plan (option A). No date is set. Until then the live site has no known backup. When the plan is active: check that daily copies appear, make one test restore into a separate project, then decide about the uploaded files.
+- **Sprint 26:** it stays unreleased. John has not yet confirmed the recommendation.
