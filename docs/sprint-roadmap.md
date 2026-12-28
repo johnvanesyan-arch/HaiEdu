@@ -7,6 +7,9 @@ Jump to the [sprint table](#roadmap) and its [status legend](#status-legend) for
 ## Dated updates
 
 <!-- student-course-page-20261224 -->
+<!-- algebra-7-u01-rehearsal-20261228 -->
+**28 December 2026 UTC — [Algebra 7 Chapter 1 final check: rehearsal](algebra-7-chapter-01-rehearsal-20261228.md).** The [plan](algebra-7-chapter-01-final-check-plan-20261228.md) was rehearsed on a throwaway database with invented questions; all 39 checks passed. No real question was written and production was not changed. Open problem, already on production for eight Physics and English final checks: when pupils start a final check together, most are refused. A fix is recommended before a class uses one; John has not decided. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- large-text-20261228 -->
 **28 December 2026 UTC — [Large text, menu and recipient names](large-text-and-recipients-20261228.md).** John approved building all six fixes from the Stage 7 review. They were released through PR 649 as `7e705471` and are live on both domains since 21:43 UTC. No database or Edge Function change. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

@@ -1,0 +1,56 @@
+[   20s] PASS invented course installed: 52 practice and 28 starting-check questions 
+[   23s] PASS before: final check and review shown as not ready 
+[   23s] PASS before: the placeholder final check cannot be started 
+   open practice before update: [('active', 3, 8, True, {'assessmentFormId': None, 'practiceSkillSelection': {'source': 'automatic', 'targetSkillId': 'b87b8265-415f-4c9d-ac8a-81a8a9bc3ca9', 'selectionPolicyVersion': 'haiedu-practice-skill-order-v1'}, 'assessmentPolicyFingerprint': 'f07c6c67b141423c66492bce74ddea70'})]
+[   48s] PASS a failure at the last moment leaves every row unchanged 
+  changed {'assessment_blueprints': 3, 'learning_model_runtime_bindings': 1} new {'private.mastery_form_selection_bindings': 1, 'private.mastery_form_serialization_fences': 52, 'assessment_blueprint_items': 180, 'assessment_blueprints': 7, 'assessment_form_items': 48, 'assessment_forms': 3, 'assessment_policy_bindings': 4, 'assessment_pool_items': 48, 'assessment_pools': 1, 'item_answer_keys': 48,
+[   49s] PASS the step changes only three version-1 records and one pointer 
+[   49s] PASS a second run is refused 
+[   50s] PASS undo before use brings back the old records 
+[   50s] PASS after undo a pupil still sees the old course 
+  stage 1 done
+[   51s] PASS a corrected package can be installed after an undo 
+   open practice after update: [('active', 3, 8, {'assessmentFormId': None, 'practiceSkillSelection': {'source': 'automatic', 'targetSkillId': 'b87b8265-415f-4c9d-ac8a-81a8a9bc3ca9', 'selectionPolicyVersion': 'haiedu-practice-skill-order-v1'}, 'assessmentPolicyFingerprint': 'f07c6c67b141423c66492bce74ddea70'})]
+[   51s] PASS after: final check and review configured 
+[   51s] PASS starting check and practice done earlier still count 
+[   51s] PASS the additional lesson S06 is shown but not required 
+[   52s] PASS final check refused before the skills are ready 
+[   53s] PASS final check refused without the starting check 
+[   54s] PASS practice refused without the starting check 
+   launch diagnostic True True {'status': 'active', 'answered_count': 3, 'planned_item_count': 14} {'resumed': True, 'modeConflict': False}
+[   58s] PASS a diagnostic left open before the update can be finished 
+   launch practice True True {'status': 'active', 'answered_count': 3, 'planned_item_count': 8} {'resumed': True, 'modeConflict': False}
+[   61s] PASS a practice left open before the update can be finished 
+[   63s] PASS a page opened before the update is refused cleanly when it starts new practice 
+[   74s] PASS the pupil becomes ready without practising S06 
+[   82s] PASS mid-course pupil passes with 13 of 16 
+   result: {'correct': 13, 'percent': 81, 'result': 'passed'}
+[   82s] PASS no form mixes in practice questions 
+   SIX PUPILS START TOGETHER: [('curriculum_transition_busy', 0.01), ('curriculum_transition_busy', 0.01), ('curriculum_transition_busy', 0.02), ('curriculum_transition_busy', 0.02), ('curriculum_transition_busy', 0.03), ('started', 0.58)]
+[  171s] PASS all six can start when they try again 
+   SAME, WITH THE STAFF RETRY: [('refused', 1.1), ('refused', 1.3), ('started', 0.7), ('started', 1.3), ('started', 2.0), ('started', 2.7)]
+   ANOTHER PUPIL OPENING QUESTIONS DURING ONE START: {'busy': 9, 'ok': 2}
+   practice sessions from nothing: 8
+[  229s] PASS 12 of 16 fails 
+[  238s] PASS a new pupil passes with 16 of 16 
+[  238s] PASS 14 of 16 fails when both S01 answers are wrong 
+[  239s] PASS second attempt refused before the review 
+[  244s] PASS review stays open after a pass and does not remove it 
+[  245s] PASS required review has 12 practice questions 
+[  252s] PASS second attempt uses a different form and passes 
+[  259s] PASS three failures end the attempts, on three separate forms 
+[  260s] PASS a fourth attempt is refused 
+[  279s] PASS a pupil in the second school passes separately 
+   teacher keys {'units': 1, 'years': 1, 'grades': 2, 'grants': 2, 'classes': 1, 'profile': 4, 'schools': 1, 'releases': 1, 'subjects': 2, 'programmes': 2, 'assignments': 1, 'enrollments': 21, 'memberships': 1, 'releaseUnits': 1, 'studentProfiles': 21, 'studentMemberships': 21, 'institutionalTeacher': True}
+[  279s] PASS teacher in school A reads only their own class list 
+   teacher keys {'units': 1, 'years': 1, 'grades': 3, 'grants': 3, 'classes': 1, 'profile': 4, 'schools': 1, 'releases': 1, 'subjects': 3, 'programmes': 3, 'assignments': 1, 'enrollments': 1, 'memberships': 1, 'releaseUnits': 1, 'studentProfiles': 1, 'studentMemberships': 1, 'institutionalTeacher': True}
+[  279s] PASS teacher in school B reads only their own class list 
+[  279s] PASS undo refuses once a pupil has used the new version 
+[  279s] PASS finished final checks are stored under the right class 
+   busy answers retried in total: 748
+[  279s] PASS one current version of each part 
+   later full release, old versions retired -> accepted
+[  279s] PASS later full release with old versions retired 
+   later full release, old versions kept -> curriculum_release_unit_blueprints_incomplete:reh missing_or_duplicated=1
+[  279s] PASS later full release with old versions kept 
+39 passed, 0 failed []
