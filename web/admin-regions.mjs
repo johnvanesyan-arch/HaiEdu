@@ -1,6 +1,7 @@
 import {numericDate} from './local-dates.mjs';
 import {uiText} from './interface-locale.mjs';
 import {adminTextHy} from './admin-copy.hy.mjs';
+import {ownErrorLabel} from './interface-errors.hy.mjs';
 import {escapeHtml as esc} from './text-safety.mjs';
 import {renderReportRows, reportPlace, reportPublished, reportYear} from './region-report.mjs';
 
@@ -10,7 +11,7 @@ const countText = (count) => `· ${count}`;
 const empty = (text) => `<li class="admin-empty">${esc(text)}</li>`;
 
 export function regionError(code) {
-  return ({
+  return ownErrorLabel({
     region_name_taken: uiText('admin.regions.error.taken', undefined, adminTextHy),
     region_name_invalid: uiText('admin.regions.error.name', undefined, adminTextHy),
     region_limit: uiText('admin.regions.error.limit', undefined, adminTextHy),
@@ -22,7 +23,7 @@ export function regionError(code) {
     region_report_changed: uiText('admin.regions.error.reportChanged', undefined, adminTextHy),
     region_report_exists: uiText('admin.regions.error.reportExists', undefined, adminTextHy),
     region_report_empty: uiText('admin.regions.error.reportEmpty', undefined, adminTextHy),
-  })[code] ?? null;
+  }, code);
 }
 
 export function createAdminRegions({invoke, ask, say, explain, session, pager, reload}) {

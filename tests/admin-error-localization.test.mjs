@@ -6,6 +6,7 @@ import {readFile} from 'node:fs/promises';
 import ts from 'typescript';
 import {errorTextHy, ownErrorLabel, mappedErrorLabel} from '../web/interface-errors.hy.mjs';
 import {rateLimitMessage} from '../web/rate-budget-feedback.mjs';
+import {regionError} from '../web/admin-regions.mjs';
 import * as interfaceCopyBindings from './fixtures/interface-copy-bindings.mjs';
 
 async function pageFunction(relative, name) {
@@ -13,8 +14,8 @@ async function pageFunction(relative, name) {
   const tree = ts.createSourceFile(relative, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
   const declaration = tree.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === name);
   assert.ok(declaration, 'Missing page function ' + name);
-  return new Function('errorTextHy', 'ownErrorLabel', 'mappedErrorLabel', 'rateLimitMessage', ...Object.keys(interfaceCopyBindings),
-    'return (' + declaration.getText(tree) + ');')(errorTextHy, ownErrorLabel, mappedErrorLabel, rateLimitMessage, ...Object.values(interfaceCopyBindings));
+  return new Function('errorTextHy', 'ownErrorLabel', 'mappedErrorLabel', 'rateLimitMessage', 'regionError', ...Object.keys(interfaceCopyBindings),
+    'return (' + declaration.getText(tree) + ');')(errorTextHy, ownErrorLabel, mappedErrorLabel, rateLimitMessage, regionError, ...Object.values(interfaceCopyBindings));
 }
 
 const privateDetail = 'PRIVATE_PROVIDER_CANARY SQL detail synthetic-account@example.invalid';
@@ -26,6 +27,7 @@ test('admin known codes select existing Armenian copy without appending provider
     code: 'deletion_execution_started', status: 409, detail: privateDetail,
   });
   assert.equal(friendly(error), deletionStarted);
+  assert.equal(friendly(new Error('region_name_taken')), 'Այս անունով մարզ արդեն կա։');
   assert.doesNotMatch(friendly(error), /PRIVATE_PROVIDER_CANARY|SQL detail|synthetic-account/);
   assert.equal(error.message, 'deletion_execution_started');
   assert.equal(error.code, 'deletion_execution_started');
