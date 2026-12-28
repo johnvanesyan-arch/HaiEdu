@@ -56,6 +56,7 @@ One database package, `supabase/releases/regions-1/` (tables and functions only;
 - Full unit suite: 2,372 tests, 15 failed. All 15 were in two harnesses that did not know the new module. One also led to a real correction: an unexpected error name such as `constructor` could have reached the page. After the fix, the 97 test files that read the changed pages, wording or documents passed; the rest of the suite was not repeated.
 - Full browser suite: 1,433 tests, 2 failed, both from the tests themselves (a harness without the new module, and a locator that matched any back link). Both files then passed in full.
 - The automatic review of the pull request found two faults in the report before anything was installed: schools without a region were missing from the country total, and near the end of a school year the same pupils could be published again under the next year. Both are fixed. The two new tests fail on the earlier version; the 7 isolated database tests and the real Postgres 17 run pass on the new one.
+- The local test site with real sign-in first failed on the school admin page: its setup lacked the new package and did not permit the new request. Both were added, and the journey then passed with the real functions for every role.
 - Screens checked at 320, 390 and 1280 pixels and with 200% text. All schools and people in them are made up.
 
 Affected production QA: Sprint 14 actions and Sprint 14D analytics. Their scripts use nothing that changed; only their file lists were updated. Production QA not run (paused by owner).
