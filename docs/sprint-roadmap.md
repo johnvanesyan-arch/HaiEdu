@@ -7,6 +7,9 @@ Jump to the [sprint table](#roadmap) and its [status legend](#status-legend) for
 ## Dated updates
 
 <!-- student-course-page-20261224 -->
+<!-- pupils-tab-button-20261228 -->
+**28 December 2026 UTC — [Teacher class page: the pupils tab promises sending only when there is something to send, is live](pupils-tab-button-20261228.md#release).** [PR 638](https://github.com/johnvanesyan-arch/HaiEdu/pull/638) merged as `306e0f19`; both domains serve it. When none of the listed weak skills has a question, the button says "view the skills" and opens the same list. The class page now reads the practice list once when it opens with weak skills. No database, Edge Function or settings change. Not yet checked: signed in on production. Affected production QA: resource assignments, teacher feedback, English Unit 1 and Unit 2 learner (scripts updated, not run); teacher performance, mobile and written work (no script change). Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- practice-without-questions-20261227 -->
 **28 December 2026 UTC — [Teacher class page: no "send practice" where there is nothing to send, is live](practice-without-questions-20261227.md#release).** [PR 636](https://github.com/johnvanesyan-arch/HaiEdu/pull/636) merged as `ce111c2a`; both domains serve it. Database package `sent-practice-3` is installed. A weak skill without questions now shows a short note in place of the button. A fault was fixed too: 54 approved questions in 17 skills of English 7 Units 1 to 3 could not be sent because their options are labelled a, b, c. Skills with nothing to send fell from 59 to 42 of 215; most of the rest use question types or materials that sending does not support. No Edge Function change. Known limit: the button on the pupils tab does not know this. Not yet checked: signed in on production. Affected production QA: none. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

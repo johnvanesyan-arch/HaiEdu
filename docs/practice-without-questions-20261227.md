@@ -21,6 +21,8 @@ Shared core: nothing in it depends on a subject or grade. School classes only; a
 
 ## Known limit
 
+Removed on 28 December 2026 by [the pupils tab change](pupils-tab-button-20261228.md#release). As released here:
+
 The button on the pupils tab still says "view and send practice", also when none of the listed skills can be sent. The list is read only on the skills tab.
 
 ## Found, not in this change
@@ -36,7 +38,7 @@ Why the other 42 skills have nothing to send:
 - The package expects the exact text of both functions that is on production now (compared read-only).
 - The 54 questions were read on production (for some, only the first 170 characters of the question): each makes sense without other material, and none is used in a check. Their content and approvals do not change.
 - `tests/browser/sent-practice.browser.test.mjs`: the note at 1280 and 390 pixels, at 100% and 200% text, after filtering, with no sendable skill and in an archived class. It fails on the released page.
-- All 2,359 unit tests and the 1,321 tests of every browser file that involves teachers pass. The remaining browser tests were not run locally; CI ran them all and passed.
+- All 2,359 unit tests and the 1,036 tests of every browser file that involves teachers pass. (Corrected on 28 December 2026: this said 1,321, but the saved logs show 771 and 256, plus 9 in the sent practice file.) The remaining browser tests were not run locally; CI ran them all and passed.
 - Reading the skills took about 84 ms on production for Physics 7 Unit 1, measured once.
 - Built screens looked at by eye with made-up data.
 - **Affected production QA:** none. No suite matches the send button, the weak-skill list or its wording. Production QA not run (paused by owner).
