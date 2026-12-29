@@ -1,6 +1,6 @@
 # Starting final checks together: lock fix, 29 December 2026
 
-**Prepared and tested locally. Not installed on production.** John asked for the fix to be prepared and tested. Installing it needs his separate approval.
+**Installed on production on 29 December 2026, 07:01 UTC, with John's approval.** The functions were read back and match. No pupil has used them on production yet, and simultaneous use there is untested.
 
 ## Problem
 
@@ -60,11 +60,17 @@ All 2,374 unit tests passed. Calls were started together deliberately, so these 
 - Starts from a recommendation on the older practice page, staff previews of recordings, and class, account and content administration also keep it, so a short clash with these remains possible.
 - Only local tests support this. Simultaneous use on production has not been tested.
 
+## Installation record
+
+- At 07:00:35 UTC no request or advisory lock was open, no workflow was running, and the last learning session had started on 24 December.
+- `forward.sql` ran once as migration `20261229070132`; the ledger moved from 237 to 238 entries.
+- Readback at 07:02:17 UTC: all six functions have the tested versions, all 78 recorded binding hashes match their functions, browsers have no direct access to the six functions, and no advisory lock was left.
+- The 41 learning sessions, the 8 registered form sets and the shared counters are unchanged.
+- No production logs were read.
+
 ## Installing and undoing
 
-Apply `forward.sql` once in a quiet window, with John's approval. It stops by itself if anyone is using the platform at that moment. Then read back the six function hashes and the two binding hashes. [restore.sql](../supabase/releases/final-check-start-1/restore.sql) returns the previous versions exactly.
-
-A read-only check on 29 December found that all six starting hashes and the four named triggers match.
+The package is applied once, in a quiet window; it stops by itself if anyone is using the platform at that moment. Undoing it needs John's approval. [restore.sql](../supabase/releases/final-check-start-1/restore.sql) returns the previous versions exactly.
 
 | File | SHA-256 |
 | --- | --- |
