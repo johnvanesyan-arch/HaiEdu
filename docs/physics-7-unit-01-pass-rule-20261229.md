@@ -1,6 +1,6 @@
 # Physics 7 Unit 1 final check: new pass rule — 29 December 2026
 
-**Prepared and rehearsed on a throwaway database. Nothing is installed or deployed.** The live site keeps the earlier rule. Each of the four steps below needs John's approval.
+**Steps 1 and 2 of 4 are done on production with John's approval. The earlier rule is still in force, so results are unchanged.** Steps 3 (pages) and 4 (the switch) each need his separate approval.
 
 ## The rule
 
@@ -27,9 +27,27 @@ Unit 1 uses the older format, whose rule is written into the server functions. T
 | 3. Pages | Show the wording and score that belong to the rule | None: same wording |
 | 4. [activate.sql](../supabase/releases/physics-7-u01-pass-rule-1/activate.sql) | Adds one line that puts the new rule in force | New checks use the new rule |
 
-The functions are `get-mastery-check-status`, `start-learning-session`, `submit-mastery-answer`, `get-student-dashboard`, `get-teacher-dashboard`, `get-teacher-student` and `get-school-performance-analytics`. Step 2 must not come before step 1: the new functions refuse to work without the record. Before deploying, compare each deployed function with the repository.
+The functions are `get-mastery-check-status`, `start-learning-session`, `submit-mastery-answer`, `get-student-dashboard`, `get-teacher-dashboard`, `get-teacher-student` and `get-school-performance-analytics`. Step 2 must not come before step 1: the new functions refuse to work without the record.
 
 [deactivate.sql](../supabase/releases/physics-7-u01-pass-rule-1/deactivate.sql) returns to the earlier rule at any time. [restore.sql](../supabase/releases/physics-7-u01-pass-rule-1/restore.sql) removes everything, but only if the new rule was never in force and the functions were returned first.
+
+## Installed on production, 29 December 2026
+
+**Step 1.** `forward.sql` ran once, as migration `20261229212343`. The recorded text matches the tested file. Both rules are recorded and the earlier one, `phy7-u01-v1`, is in force. The course-page function has the tested checksum.
+
+**Step 2.** Before the deployment, all seven functions matched `main`. Afterwards, every file read back from the server matched the repository. Each function answers a preflight request and refuses a request with no sign-in.
+
+| Function | Version | Bundle SHA-256 |
+| --- | --- | --- |
+| `submit-mastery-answer` | 22 → 23 | `d566898e25513d2b853d086ceb28a7419198112aed65ad9ae097f6c3c5191513` |
+| `get-mastery-check-status` | 27 → 28 | `1d34504426349b42b6f039d3a57e870a22ae148cab5151c56a54ac20973a84b3` |
+| `start-learning-session` | 41 → 42 | `b698b5217f757f1bdc177e35c234398e8be08e94e606076c8de6f524c099c694` |
+| `get-student-dashboard` | 37 → 38 | `b8104d215314dc48f95d076565349590fcad611ca4b132ca2f4f4d9cb776550c` |
+| `get-teacher-dashboard` | 36 → 37 | `13d1d27804c051e664fc60042033921bc9f789a53e5c5fa00cca6c19d004317e` |
+| `get-teacher-student` | 28 → 29 | `1ce9305c2ff0c31ed6a5e677f13f852bc5886f6844854f565f0a4f0df6df867d` |
+| `get-school-performance-analytics` | 12 → 13 | `d196b56e64623ab8687beb2f4d06914f5e16ea398cf8546d03f9d5ac38db5a7c` |
+
+After both steps there were still 41 learning sessions, the Unit 1 session records were unchanged, and no final check was open. No Supabase logs were read. The new functions have not yet been used by a signed-in pupil or teacher as part of this check.
 
 ## Rehearsal
 
@@ -49,7 +67,7 @@ The functions are `get-mastery-check-status`, `start-learning-session`, `submit-
 
 **Pages.** The final check, assessments, unit, progress and course pages were opened with invented data at 1280 and 375 pixels, and at 375 with 200% text: no errors and no sideways scrolling. This found three problems, now fixed: the long rule was printed twice, it was squeezed into a narrow column, and S07 was marked confirmed after a pass it did not decide.
 
-**Production, read-only.** The course-page function matches the tested one by checksum. Step 1 refuses to run if it differs. The deployed server functions have not been compared yet. No pupil has finished a Unit 1 final check: the only completed one is a synthetic QA record. No Supabase logs were read.
+**Production, read-only.** The course-page function matches the tested one by checksum. Step 1 refuses to run if it differs. No pupil has finished a Unit 1 final check: the only completed one is a synthetic QA record. No Supabase logs were read.
 
 ## Effects to know
 
@@ -62,7 +80,7 @@ The functions are `get-mastery-check-status`, `start-learning-session`, `submit-
 
 - Sign-in, access checks, the choice of question set and the separate grading function were stand-ins in the rehearsal.
 - Teacher and school-admin results were tested through their calculations, not by opening those pages with this data.
-- Nothing was run on the live site.
+- On the live site, no signed-in page and no final check has been tried with the new functions.
 
 | File | SHA-256 |
 | --- | --- |
