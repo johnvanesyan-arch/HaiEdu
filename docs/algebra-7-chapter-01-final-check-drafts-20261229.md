@@ -7,7 +7,7 @@ This repository is public, so no question, option, answer or textbook text is re
 ## Decisions
 
 - John accepted all 48 questions on 29 December, including seven that are close to existing questions, and then approved loading them as hidden drafts.
-- This is owner acceptance. It is not an individual or specialist review. Whether a mathematics teacher reads the questions before pupils do is still open; recommended: yes.
+- This is owner acceptance. It is not an individual or specialist review. On 29 December 2026 John decided that a mathematics teacher reads the questions before pupils do. A private Armenian review document was prepared; the review has not started, and release waits for it. Any corrected question needs a new version, checks and acceptance.
 
 ## Content
 
