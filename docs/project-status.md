@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- algebra-7-u01-final-check-drafts-20261229 -->
+**29 December 2026 UTC — [Algebra 7 Chapter 1 final check: 48 hidden drafts](algebra-7-chapter-01-final-check-drafts-20261229.md).** John accepted the 48 questions and approved loading them. They are on production as **unpublished drafts** and read back; pupils cannot see them and the final check is still unavailable. No specialist review has taken place. Next: decide on a mathematics teacher's review, then prepare the release. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- legacy-learning-locks-20261229 -->
 **29 December 2026 UTC — [Physics 7 Unit 1 together with other learning: lock fix](legacy-learning-locks-20261229.md).** **Installed on production** at 09:30 UTC with John's approval and read back; not yet used there by a pupil. Every Unit 1 step, not only starting, could be refused while anyone else had a request open, and refuse others in turn. In local tests after the change, six pupils worked through a whole older-format course at once with no refusals and the same saved results. Questions, scoring and saved work do not change. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

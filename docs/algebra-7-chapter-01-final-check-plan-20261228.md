@@ -63,6 +63,8 @@ New questions needed: **48**.
 | 4 | Load them as drafts, not visible to pupils | Approve the load, review the questions, then accept or return them |
 | 5 | Publish the final check and chapter review; run one full pupil attempt | Approve the release and the postponed specialist review |
 
+**Status, 29 December 2026:** phases 1 to 4 are done; see the [drafts record](algebra-7-chapter-01-final-check-drafts-20261229.md). Phase 5 has not started.
+
 If phase 2 fails, stop before writing the questions and choose the release route again.
 
 ## 6. Decisions
