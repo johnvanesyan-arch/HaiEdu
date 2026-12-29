@@ -41,6 +41,8 @@ A final check with protected forms can start only when no other protected learni
 - **What the pupil sees:** a general "not available now, try again" message with no retry button. The learning functions do not retry by themselves.
 - **Not measured on production.** These are deliberate collisions on a fast local machine. How often it happens in a real class is unknown. A class told to start together is the worst case.
 
+**Update, 29 December 2026:** a [fix is prepared and tested locally](final-check-start-locks-20261229.md), not installed. It narrows the lock instead of waiting.
+
 **Recommendation:** fix this before Algebra or any class uses final checks. The start should wait briefly for its turn instead of refusing. The lock should also cover less than the whole platform if that proves safe. This needs its own database package and John's approval.
 
 Scripts and output of the final run: [rehearsal files](evidence/algebra-7-u01-rehearsal/).
