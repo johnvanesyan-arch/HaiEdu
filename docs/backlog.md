@@ -8,7 +8,7 @@ Use the [status register](project-status.md) to check whether a later decision s
 
 <!-- teacher-screen-release-20261224 -->
 <!-- teacher-question-access-20261229 -->
-**29 December 2026 UTC — [Direct access to questions and answers: administrators only](teacher-question-access-20261229.md).** **Prepared, not installed.** Teacher accounts lose direct database access to questions, answers and check contents in all subjects. No page or server function uses that access, so teacher pages stay the same. Four production QA scripts are updated to expect the refusal. Production QA not run (paused by owner). Owner usability acceptance: not given.
+**29 December 2026 UTC — [Direct access to questions and answers: administrators only](teacher-question-access-20261229.md).** **Installed on production at 11:51 UTC with John's approval.** Teacher accounts no longer have direct database access to questions, answers and check contents in all subjects. No page or server function uses that access, so teacher pages stay the same. Four production QA scripts are updated to expect the refusal. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
 <!-- algebra-7-u01-final-check-drafts-20261229 -->
 **29 December 2026 UTC — [Algebra 7 Chapter 1 final check: 48 hidden drafts](algebra-7-chapter-01-final-check-drafts-20261229.md).** John accepted the 48 questions and approved loading them. They are on production as **unpublished drafts** and read back; pupils cannot see them and the final check is still unavailable. No specialist review has taken place. Next: decide on a mathematics teacher's review, then prepare the release. Production QA not run (paused by owner). Owner usability acceptance: not given.
