@@ -1,7 +1,8 @@
 """Two invented courses with protected final-check forms, for the owned local stack only.
 
 `media` courses also carry a recording in the starting check, in practice and in every final-check form,
-and a shared text in practice. No real question, recording or curriculum text is used.
+and a shared text in practice. `legacy` courses have no assessment policy and are registered as an older course,
+so their sessions are started by the older services. No real question, recording or curriculum text is used.
 """
 from datetime import datetime, timedelta, timezone
 import hashlib
@@ -52,7 +53,7 @@ def policy(mode, course):
     return result
 
 
-def seed(database, fixture, reviewer, key, media=False):
+def seed(database, fixture, reviewer, key, media=False, legacy=False):
     names = ('subject', 'framework', 'programme', 'auth', 'national', 'standard', 'official', 'unit', 'topic', 'outcome',
              'reconciliation', 'release', 'model', 'runtime', 'lifecycle')
     course = {'key': key, 'media': media, 'skills': [new(), new()], 'blueprints': {}, 'forms': [], 'items': {}, 'people': {},
@@ -176,8 +177,8 @@ def seed(database, fixture, reviewer, key, media=False):
         pools['chapter_review'], questions['chapter_review'] = pools['practice'], questions['practice']
         for mode in PURPOSES:
             blueprint = course['blueprints'][mode] = new()
-            snapshot = {'provenance': 'exact_snapshot', 'assessmentPolicy': policies[mode]}
-            if mode == 'mastery_check':
+            snapshot = {'provenance': 'exact_snapshot', **({} if legacy else {'assessmentPolicy': policies[mode]})}
+            if mode == 'mastery_check' and not legacy:
                 snapshot['masteryFormSelection'] = {'schemaVersion': 'haiedu-mastery-form-selection-v1', 'formIds': course['forms'],
                                                     'selectionStrategy': 'ordered-unseen-whole-form-v1'}
             if mode == 'chapter_review':
@@ -191,6 +192,16 @@ def seed(database, fixture, reviewer, key, media=False):
             c.execute('SET CONSTRAINTS ALL IMMEDIATE')
             c.execute('SET CONSTRAINTS ALL DEFERRED')
             c.execute("UPDATE assessment_blueprints SET status='pilot',published_at=now() WHERE id=%s", [blueprint])
+            if legacy:
+                insert('legacy_learning_blueprint_mappings', assessment_blueprint_id=blueprint, curriculum_release_id=course['release'],
+                       subject_program_id=course['programme'], unit_id=course['unit'], unit_code_snapshot=code,
+                       source_configuration_fingerprint=digest(key + mode), extension_key='legacy-physics7-u01-v1')
+        course['code'], course['questions'] = code, {mode: [(q['skill'], q['id']) for q in questions[mode]] for mode in PURPOSES}
+        if legacy:
+            c.execute("""INSERT INTO academic_mastery_policy_activation(singleton,policy_id,activated_at,notes) VALUES (true,%s,now(),'Invented')
+                         ON CONFLICT (singleton) DO NOTHING""", [course['lifecycle']])
+            for skill in course['skills']:
+                insert('remediation_guide_versions', guide_scope='skill', guide_source_id=skill, guide_version=1, content_snapshot=SYNTHETIC)
         course['practicePool'], course['practiceItem'] = pools['practice'], questions['practice'][0]['id']
         for gate in ('official_programme_identified', 'normative_sources_registered', 'outcomes_reconciled', 'skills_mapped',
                      'assessment_scope_bound', 'content_qa_passed'):
