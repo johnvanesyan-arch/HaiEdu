@@ -205,6 +205,9 @@ jobs:
       - name: Verify pupils of an older-format course learn together
         timeout-minutes: 12
         run: python tests/legacy-learning-locks-integration.py
+      - name: Verify the Physics 7 Unit 2 pass-rule package
+        timeout-minutes: 12
+        run: python tests/physics-7-u02-pass-rule-integration.py
       - name: Verify staff invitations and teacher subject changes
         timeout-minutes: 8
         run: python tests/staff-changes-integration.py

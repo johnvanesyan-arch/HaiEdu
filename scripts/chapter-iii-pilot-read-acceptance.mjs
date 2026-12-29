@@ -82,7 +82,7 @@ export async function runReadChecks({ fixture, activation, request, check }) {
     for (const [index, context] of contexts[side].entries()) {
       const d = await dashboard(side, context);
       check(`${side}: ${['preserved Chapter I', 'preserved Chapter II', 'Chapter III'][index]} history stays in its original release`, Array.isArray(d.history) && d.history.every(s => s.curriculumReleaseId === context.curriculumReleaseId) && (!d.baseline || d.baseline.curriculumReleaseId === context.curriculumReleaseId));
-      if (index === 1) check(`${side}: preserved Chapter II retains its v1 scoring contract`, chapterIIContract(d, context));
+      if (index === 1) check(`${side}: preserved Chapter II retains its scoring contract`, chapterIIContract(d, context));
       if (index === 2) {
         check(`${side}: Chapter III 16 delivered, 10 scored, four required skills and 10/2/4 groups`, chapterIIIContract(d, context));
         // The designated QA learner may have completed the diagnostic by hand (9 November 2026).

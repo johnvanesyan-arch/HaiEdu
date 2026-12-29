@@ -7,11 +7,17 @@ Use the [status register](project-status.md) to check whether a later decision s
 ## Dated updates
 
 <!-- teacher-screen-release-20261224 -->
+<!-- physics-7-unit-02-pass-rule-20261229 -->
+**29 December 2026 UTC — [Physics 7 Unit 2 final check: new pass rule](physics-7-unit-02-pass-rule-20261229.md).** **Installed on production at 18:48 UTC with John's approval.** The check is now decided by 12 questions on six lessons (at least 10 right, one or more in each). S07 and S09 are shown separately and no longer hold back the start. No pupil has used the new rule yet. The Unit 1 and readiness choices are still undecided. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+<!-- unreleased-branches-review-20261229 -->
+**29 December 2026 UTC — [Last check of unreleased work](unreleased-branches-review-20261229.md).** No numbered sprint is left to review. The remaining branches hold one unreleased decision: John's 20 November choice for the Physics 7 Unit 1 and 2 pass rules and for readiness, approved then for rehearsal only. The current rules are unchanged. John has not decided yet. Nothing was changed on production. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- teacher-question-access-20261229 -->
 **29 December 2026 UTC — [Direct access to questions and answers: administrators only](teacher-question-access-20261229.md).** **Installed on production at 11:51 UTC with John's approval.** Teacher accounts no longer have direct database access to questions, answers and check contents in all subjects. No page or server function uses that access, so teacher pages stay the same. Four production QA scripts are updated to expect the refusal. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
 <!-- algebra-7-u01-final-check-drafts-20261229 -->
-**29 December 2026 UTC — [Algebra 7 Chapter 1 final check: 48 hidden drafts](algebra-7-chapter-01-final-check-drafts-20261229.md).** John accepted the 48 questions and approved loading them. They are on production as **unpublished drafts** and read back; pupils cannot see them and the final check is still unavailable. No specialist review has taken place. Next: decide on a mathematics teacher's review, then prepare the release. Production QA not run (paused by owner). Owner usability acceptance: not given.
+**29 December 2026 UTC — [Algebra 7 Chapter 1 final check: 48 hidden drafts](algebra-7-chapter-01-final-check-drafts-20261229.md).** John accepted the 48 questions and approved loading them. They are on production as **unpublished drafts** and read back; pupils cannot see them and the final check is still unavailable. No specialist review has taken place. Next: a mathematics teacher reads the questions before pupils do (decided by John on 29 December; not started), then prepare the release. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
 <!-- legacy-learning-locks-20261229 -->
 **29 December 2026 UTC — [Physics 7 Unit 1 together with other learning: lock fix](legacy-learning-locks-20261229.md).** **Installed on production** at 09:30 UTC with John's approval and read back; not yet used there by a pupil. Every Unit 1 step, not only starting, could be refused while anyone else had a request open, and refuse others in turn. In local tests after the change, six pupils worked through a whole older-format course at once with no refusals and the same saved results. Questions, scoring and saved work do not change. Production QA not run (paused by owner). Owner usability acceptance: not given.
