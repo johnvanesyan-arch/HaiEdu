@@ -129,8 +129,16 @@ with tempfile.TemporaryDirectory(prefix='haiedu-client-sql-') as scratch, owned_
   job,command=c.execute("select jobid,command from cron.job where jobname='haiedu-bf22-client-failure-retention'").fetchone()
   c.execute("select cron.schedule('haiedu-bf22-client-failure-retention','1 second',%s)",[command])
   deadline=time.monotonic()+20
-  while c.execute('select count(*) from private.client_failure_events').fetchone()[0] and time.monotonic()<deadline:time.sleep(.2)
-  assert c.execute("select count(*) from cron.job_run_details where jobid=%s and status='succeeded'",[job]).fetchone()[0]>=1
+  # The scheduler records 'succeeded' in a separate commit after the job's deletions, so wait for both.
+  def retention_state():
+   return (c.execute('select count(*) from private.client_failure_events').fetchone()[0],
+    c.execute("select count(*) from cron.job_run_details where jobid=%s and status='succeeded'",[job]).fetchone()[0])
+  while time.monotonic()<deadline:
+   remaining,succeeded=retention_state()
+   if remaining==0 and succeeded:break
+   time.sleep(.2)
+  remaining,succeeded=retention_state()
+  assert remaining==0 and succeeded>=1,(remaining,succeeded)
   c.execute('select cron.unschedule(%s)',[job])
   assert c.execute('select jobname,schedule,command,active from cron.job order by jobname').fetchall()==existing_jobs
   proof['realRetentionSchedulerVerified']=True
