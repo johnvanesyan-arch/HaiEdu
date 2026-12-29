@@ -22,7 +22,7 @@ Unit 1 uses the older format, whose rule is written into the server functions. T
 
 | Step | What it does | Effect for pupils |
 | --- | --- | --- |
-| 1. [forward.sql](../supabase/releases/physics-7-u01-pass-rule-1/forward.sql) | Records both rules; the earlier one stays in force | None |
+| 1. [forward.sql](../supabase/releases/physics-7-u01-pass-rule-1/forward.sql) | Records both rules; the earlier one stays in force. Updates the database function behind the course page to read them | None: same page data |
 | 2. Seven server functions | Read the rule from the record | None: same rule |
 | 3. Pages | Show the wording and score that belong to the rule | None: same wording |
 | 4. [activate.sql](../supabase/releases/physics-7-u01-pass-rule-1/activate.sql) | Adds one line that puts the new rule in force | New checks use the new rule |
@@ -49,7 +49,7 @@ The functions are `get-mastery-check-status`, `start-learning-session`, `submit-
 
 **Pages.** The final check, assessments, unit, progress and course pages were opened with invented data at 1280 and 375 pixels, and at 375 with 200% text: no errors and no sideways scrolling. This found three problems, now fixed: the long rule was printed twice, it was squeezed into a narrow column, and S07 was marked confirmed after a pass it did not decide.
 
-**Production, read-only.** The course-page function matches the tested one by checksum. No pupil has finished a Unit 1 final check: the only completed one is a synthetic QA record. No Supabase logs were read.
+**Production, read-only.** The course-page function matches the tested one by checksum. Step 1 refuses to run if it differs. The deployed server functions have not been compared yet. No pupil has finished a Unit 1 final check: the only completed one is a synthetic QA record. No Supabase logs were read.
 
 ## Effects to know
 
