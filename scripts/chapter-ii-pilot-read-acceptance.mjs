@@ -87,8 +87,15 @@ export function chapterIIContract(data, context) {
     const spec = data.modes?.[mode];
     if (spec?.status !== 'configured' || spec.questions !== count || spec.hintsAllowed !== ['practice', 'chapter_review'].includes(mode)) return false;
   }
-  const minima = data.modes.mastery_check.minimumCorrectBySkill;
-  return data.modes.mastery_check.minimumPercent === 80 && minima && Object.keys(minima).length === 8 && data.skills.every(s => minima[s.id] === 1);
+  // Exactly the original rule (all eight skills) or exactly owner decision II-2 (S07 and S09 reported separately).
+  const final = data.modes.mastery_check, minima = final.minimumCorrectBySkill;
+  const separate = final.schemaVersion === 'haiedu-assessment-policy-v2' ? data.skills.filter(s => /S0[79]$/.test(s.code)) : [];
+  const needed = data.skills.filter(s => !separate.includes(s));
+  if (final.minimumPercent !== 80 || !minima || Object.keys(minima).length !== needed.length || needed.some(s => minima[s.id] !== 1)) return false;
+  if (final.schemaVersion !== 'haiedu-assessment-policy-v2') return data.skills.every(s => s.requiredForReadiness !== false);
+  const exactly = ids => Array.isArray(ids) && ids.length === 6 && needed.every(s => ids.includes(s.id));
+  return separate.length === 2 && exactly(final.scoredSkillIds) && exactly(final.readinessSkillIds) &&
+    data.skills.every(s => s.requiredForReadiness === !separate.includes(s));
 }
 
 function preservedEvidence(data) {
@@ -155,7 +162,7 @@ export async function runReadChecks({ fixture, activation, request, check }) {
       const d = await dashboard(side, context);
       check(`${side}: ${index === 0 ? 'preserved Chapter I' : 'Chapter II'} history stays in its original release`, Array.isArray(d.history) && d.history.every(s => s.curriculumReleaseId === context.curriculumReleaseId) && (!d.baseline || d.baseline.curriculumReleaseId === context.curriculumReleaseId));
       if (index === 1) {
-        check(`${side}: Chapter II 16/16, 80%, eight minima, practice 8 and review 12`, chapterIIContract(d, context));
+        check(`${side}: Chapter II 16/16, 80%, its exact skill minima, practice 8 and review 12`, chapterIIContract(d, context));
         const state = d.baseline === null ? 'incomplete' : 'completed';
         check(`${side}: ${state} Chapter II baseline retains its history and practice gate`, chapterIIBaselinePreserved(d, context));
         chapterIIStates[side] = { activeSession: d.activeSession, practiceUnlocked: d.practiceAccess.unlocked };

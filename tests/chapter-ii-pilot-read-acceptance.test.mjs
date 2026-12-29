@@ -94,6 +94,19 @@ test('browser safety allows only exact reads and token refresh, denying learning
   ]) assert.equal(allowedBrowserRequest(request), false);
 });
 
+test('contract accepts the II-2 rule only in its exact form', () => {
+  const m = mock(inputs()), d = m.dashboards.A[1], context = m.contexts.A[1], final = d.modes.mastery_check;
+  d.skills.forEach((s, k) => { s.code = `PHY7-U02-S0${k + 2}`; s.requiredForReadiness = ![5, 7].includes(k); });
+  const six = d.skills.filter(s => s.requiredForReadiness).map(s => s.id);
+  Object.assign(final, { schemaVersion: 'haiedu-assessment-policy-v2', scoredSkillIds: six, readinessSkillIds: [...six],
+    minimumCorrectBySkill: Object.fromEntries(six.map(s => [s, 1])) });
+  assert.equal(chapterIIContract(d, context), true);
+  for (const mutate of [x => x.modes.mastery_check.schemaVersion = 'haiedu-assessment-policy-v1', x => x.modes.mastery_check.scoredSkillIds.pop(),
+    x => x.modes.mastery_check.readinessSkillIds[0] = x.skills[5].id, x => x.modes.mastery_check.minimumCorrectBySkill[x.skills[5].id] = 1,
+    x => x.skills[5].requiredForReadiness = true, x => x.skills[1].requiredForReadiness = false, x => x.modes.mastery_check.minimumPercent = 83,
+  ]) { const changed = structuredClone(d); mutate(changed); assert.equal(chapterIIContract(changed, context), false); }
+});
+
 test('contract requires all eight exact skill minima, count configuration, and protected content absence', () => {
   const m = mock(inputs()), d = m.dashboards.A[1], context = m.contexts.A[1];
   assert.equal(chapterIIContract(d, context), true);

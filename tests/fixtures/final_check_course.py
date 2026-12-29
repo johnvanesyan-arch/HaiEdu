@@ -2,7 +2,8 @@
 
 `media` courses also carry a recording in the starting check, in practice and in every final-check form,
 and a shared text in practice. `legacy` courses have no assessment policy and are registered as an older course,
-so their sessions are started by the older services. No real question, recording or curriculum text is used.
+so their sessions are started by the older services. A `plan` gives a course the identities and rules of a real unit,
+so that its release package can run unchanged. No real question, recording or curriculum text is used.
 """
 from datetime import datetime, timedelta, timezone
 import hashlib
@@ -53,13 +54,17 @@ def policy(mode, course):
     return result
 
 
-def seed(database, fixture, reviewer, key, media=False, legacy=False):
+def seed(database, fixture, reviewer, key, media=False, legacy=False, plan=None):
     names = ('subject', 'framework', 'programme', 'auth', 'national', 'standard', 'official', 'unit', 'topic', 'outcome',
              'reconciliation', 'release', 'model', 'runtime', 'lifecycle')
     course = {'key': key, 'media': media, 'skills': [new(), new()], 'blueprints': {}, 'forms': [], 'items': {}, 'people': {},
               **{name: new() for name in names}}
     code, now = key.upper() + '_U1', datetime.now(timezone.utc)
-    policies = {mode: policy(mode, course) for mode in PURPOSES}
+    codes = [f'{key.upper()}_S{n}' for n in (1, 2)]
+    if plan:
+        course.update({name: plan[name] for name in ('release', 'unit', 'programme', 'lifecycle', 'model')}, skills=[s[1] for s in plan['skills']])
+        code, codes = plan['code'], [s[0] for s in plan['skills']]
+    policies = {mode: plan['snapshots'][mode]['assessmentPolicy'] if plan else policy(mode, course) for mode in PURPOSES}
     subprocess.run(['node', '--input-type=module', '-e', "import {readAssessmentPolicy} from './supabase/functions/_shared/assessment-policy.mjs';"
                     "let t='';for await(const c of process.stdin)t+=c;for(const p of JSON.parse(t))readAssessmentPolicy({assessmentPolicy:p},p);"],
                    input=json.dumps(list(policies.values())), text=True, cwd=ROOT, check=True)
@@ -98,20 +103,22 @@ def seed(database, fixture, reviewer, key, media=False, legacy=False):
                source_document_id=course['official'], statement_hy_snapshot='x', source_locator_snapshot='f:1', requirement_level_snapshot='mandatory',
                framework_references_snapshot=[], subject_standard_references_snapshot=[], mapping_notes_snapshot='x', sequence_order_snapshot=1)
         for n, skill in enumerate(course['skills'], 1):
-            insert('skills', id=skill, subject_id=course['subject'], grade_id=grade, code=f'{key.upper()}_S{n}', name_hy=f'S{n}', layer='knowledge',
+            insert('skills', id=skill, subject_id=course['subject'], grade_id=grade, code=codes[n - 1], name_hy=f'S{n}', layer='knowledge',
                    sequence_order=n, status='published')
-            insert('curriculum_release_skills', curriculum_release_id=course['release'], skill_id=skill, skill_code_snapshot=f'{key.upper()}_S{n}',
+            insert('curriculum_release_skills', curriculum_release_id=course['release'], skill_id=skill, skill_code_snapshot=codes[n - 1],
                    name_hy_snapshot=f'S{n}', layer_snapshot='knowledge', sequence_order_snapshot=n, disposition_snapshot='synthetic',
                    rationale_snapshot='x', outcome_mapping_snapshot=Jsonb([]))
         insert('academic_mastery_policy_versions', id=course['lifecycle'], policy_key=key, version_number=version, status='active', maximum_mastery_attempts=3,
                review_required_after_failed_attempts=[1, 2], review_optional_after_pass=True, review_available_after_final_failure=True,
-               additional_attempt_after_final_failure=False, target_review_question_count=4, effective_from=now, notes='Invented')
+               additional_attempt_after_final_failure=False, target_review_question_count=plan['review'] if plan else 4, effective_from=now, notes='Invented')
         insert('runtime_builds', id=course['runtime'], build_key=key, source_commit=source, implementation_manifest=SYNTHETIC, notes='x')
         model = json.loads((ROOT / 'tests/fixtures/governed-runtime-model.json').read_text())
         model['assessmentPolicyContracts'] = list(policies.values())
+        if plan:
+            model = plan['configuration']
         insert('learning_model_configurations', id=course['model'], model_key=key, version_label=key, configuration_kind='approved',
                reference_curriculum_release_id=course['release'], source_commit=source, configuration=model, deployment_manifest=SYNTHETIC, notes='x')
-        insert('learning_model_runtime_bindings', id=new(), binding_key=key, curriculum_release_id=course['release'], unit_code=code,
+        insert('learning_model_runtime_bindings', id=plan['pointer'] if plan else new(), binding_key=key, curriculum_release_id=course['release'], unit_code=code,
                learning_model_configuration_id=course['model'], runtime_build_id=course['runtime'], status='active', notes='x')
 
         def question(mode, skill, number):
@@ -149,10 +156,10 @@ def seed(database, fixture, reviewer, key, media=False, legacy=False):
                 c.execute('UPDATE items SET stimulus=%s WHERE id=%s',
                           [Jsonb({'kind': 'task_set', 'schemaVersion': 'haiedu-task-set-v1', 'taskSetVersionId': shared}), member['id']])
 
-        one, two = course['skills']
+        one, two = course['skills'][:2]
         pools, questions = {}, {}
         for mode in PURPOSES[:3]:
-            count = {'diagnostic': 2, 'practice': 8, 'mastery_check': 6}[mode]
+            count = (plan['counts'] if plan else {'diagnostic': 2, 'practice': 8, 'mastery_check': 6})[mode]
             by_skill = {skill: [question(mode, skill, n) for n in range(count)] for skill in course['skills']}
             if media:
                 for start in range(0, count if mode == 'mastery_check' else 2, 2):
@@ -166,8 +173,8 @@ def seed(database, fixture, reviewer, key, media=False, legacy=False):
             for q in questions[mode]:
                 course['items'][q['id']] = q.get('shared')
                 insert('assessment_pool_items', pool_id=pools[mode], item_id=q['id'], enabled=True, metadata=SYNTHETIC)
-            for form in range(0 if mode == 'practice' else count // 2):
-                identity = new()
+            for form in range(0 if mode == 'practice' else len(plan['forms']) if plan and mode == 'mastery_check' else count // 2):
+                identity = plan['forms'][form] if plan and mode == 'mastery_check' else new()
                 if mode == 'mastery_check':
                     course['forms'].append(identity)
                 insert('assessment_forms', id=identity, pool_id=pools[mode], code=f'{key}_{mode}_{form}', name='x', form_version=1,
@@ -176,13 +183,15 @@ def seed(database, fixture, reviewer, key, media=False, legacy=False):
                     insert('assessment_form_items', form_id=identity, item_id=q['id'], slot_order=slot, metadata=SYNTHETIC)
         pools['chapter_review'], questions['chapter_review'] = pools['practice'], questions['practice']
         for mode in PURPOSES:
-            blueprint = course['blueprints'][mode] = new()
+            blueprint = course['blueprints'][mode] = plan['blueprints'][mode] if plan else new()
             snapshot = {'provenance': 'exact_snapshot', **({} if legacy else {'assessmentPolicy': policies[mode]})}
             if mode == 'mastery_check' and not legacy:
                 snapshot['masteryFormSelection'] = {'schemaVersion': 'haiedu-mastery-form-selection-v1', 'formIds': course['forms'],
                                                     'selectionStrategy': 'ordered-unseen-whole-form-v1'}
             if mode == 'chapter_review':
                 snapshot['sourceBlueprintId'] = course['blueprints']['practice']
+            if plan:
+                snapshot = plan['snapshots'][mode]
             insert('assessment_blueprints', id=blueprint, blueprint_key=f'{key}_{mode}', curriculum_release_id=course['release'], unit_id=course['unit'],
                    assessment_pool_id=pools[mode], purpose=mode, version_number=1, status='draft', selection_policy_version='x',
                    configuration_snapshot=snapshot, item_set_fingerprint=digest(key + mode))

@@ -85,7 +85,7 @@ export async function runReadChecks({ fixture, activation, request, check }) {
     for (const [index, context] of contexts[side].entries()) {
       const d = await dashboard(side, context);
       check(`${side}: ${['preserved Chapter I', 'preserved Chapter II', 'preserved Chapter III', 'Chapter IV'][index]} history stays in its original release`, Array.isArray(d.history) && d.history.every(s => s.curriculumReleaseId === context.curriculumReleaseId) && (!d.baseline || d.baseline.curriculumReleaseId === context.curriculumReleaseId));
-      if (index === 1) check(`${side}: preserved Chapter II retains its v1 scoring contract`, chapterIIContract(d, context));
+      if (index === 1) check(`${side}: preserved Chapter II retains its scoring contract`, chapterIIContract(d, context));
       if (index === 2) check(`${side}: preserved Chapter III v2 contract`, chapterIIIContract(d, context));
       if (index === 3) {
         check(`${side}: Chapter IV 19 Diagnostic, 15 scored Mastery and ten required knowledge skills`, chapterIVContract(d, context));
