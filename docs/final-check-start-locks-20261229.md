@@ -55,7 +55,7 @@ All 2,374 unit tests passed. Calls were started together deliberately, so these 
 
 ## Limits
 
-- **Physics 7 Unit 1** uses the older session format, which still takes the exclusive lock. Its pupils can still be refused, and can refuse others. This needs separate work.
+- **Physics 7 Unit 1** uses the older session format, which still takes the exclusive lock. Its pupils can still be refused, and can refuse others. A [separate fix](legacy-learning-locks-20261229.md) was installed later the same day.
 - The first start of a newly published form set still takes the exclusive lock. On 29 December no published form set on production was waiting for its first start.
 - Starts from a recommendation on the older practice page, staff previews of recordings, and class, account and content administration also keep it, so a short clash with these remains possible.
 - Only local tests support this. Simultaneous use on production has not been tested.

@@ -202,6 +202,9 @@ jobs:
       - name: Verify pupils start final checks and play recordings together
         timeout-minutes: 12
         run: python tests/final-check-start-integration.py
+      - name: Verify pupils of an older-format course learn together
+        timeout-minutes: 12
+        run: python tests/legacy-learning-locks-integration.py
       - name: Verify staff invitations and teacher subject changes
         timeout-minutes: 8
         run: python tests/staff-changes-integration.py

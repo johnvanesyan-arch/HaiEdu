@@ -7,6 +7,9 @@ Use the [status register](project-status.md) to check whether a later decision s
 ## Dated updates
 
 <!-- teacher-screen-release-20261224 -->
+<!-- legacy-learning-locks-20261229 -->
+**29 December 2026 UTC — [Physics 7 Unit 1 together with other learning: lock fix](legacy-learning-locks-20261229.md).** **Installed on production** at 09:30 UTC with John's approval and read back; not yet used there by a pupil. Every Unit 1 step, not only starting, could be refused while anyone else had a request open, and refuse others in turn. In local tests after the change, six pupils worked through a whole older-format course at once with no refusals and the same saved results. Questions, scoring and saved work do not change. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- final-check-start-locks-20261229 -->
 **29 December 2026 UTC — [Starting final checks together: lock fix](final-check-start-locks-20261229.md).** **Installed on production** at 07:01 UTC with John's approval and read back; not yet used there by a pupil. In local tests, before: five of six pupils starting a final check together were refused; after: none. It also covers opening and playing English recordings. Physics 7 Unit 1 uses the older session format and is not covered. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
