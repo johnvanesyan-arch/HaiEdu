@@ -7,6 +7,9 @@ Jump to the [sprint table](#roadmap) and its [status legend](#status-legend) for
 ## Dated updates
 
 <!-- student-course-page-20261224 -->
+<!-- unreleased-branches-review-20261229 -->
+**29 December 2026 UTC — [Last check of unreleased work](unreleased-branches-review-20261229.md).** No numbered sprint is left to review. The remaining branches hold one unreleased decision: John's 20 November choice for the Physics 7 Unit 1 and 2 pass rules and for readiness, approved then for rehearsal only. The current rules are unchanged. John has not decided yet. Nothing was changed on production. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- teacher-question-access-20261229 -->
 **29 December 2026 UTC — [Direct access to questions and answers: administrators only](teacher-question-access-20261229.md).** **Installed on production at 11:51 UTC with John's approval.** Teacher accounts no longer have direct database access to questions, answers and check contents in all subjects. No page or server function uses that access, so teacher pages stay the same. Four production QA scripts are updated to expect the refusal. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
