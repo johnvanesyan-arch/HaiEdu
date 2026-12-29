@@ -8,7 +8,7 @@ Use the [status register](project-status.md) to check whether a later decision s
 
 <!-- teacher-screen-release-20261224 -->
 <!-- physics-7-unit-02-pass-rule-20261229 -->
-**29 December 2026 UTC — [Physics 7 Unit 2 final check: new pass rule](physics-7-unit-02-pass-rule-20261229.md).** **Prepared and rehearsed locally; not installed.** The check would be decided by 12 questions on six lessons (at least 10 right, one or more in each). S07 and S09 would be shown separately and would no longer hold back the start. The live rule is unchanged and John has not decided on installing. Production QA not run (paused by owner). Owner usability acceptance: not given.
+**29 December 2026 UTC — [Physics 7 Unit 2 final check: new pass rule](physics-7-unit-02-pass-rule-20261229.md).** **Installed on production at 18:48 UTC with John's approval.** The check is now decided by 12 questions on six lessons (at least 10 right, one or more in each). S07 and S09 are shown separately and no longer hold back the start. No pupil has used the new rule yet. The Unit 1 and readiness choices are still undecided. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
 <!-- unreleased-branches-review-20261229 -->
 **29 December 2026 UTC — [Last check of unreleased work](unreleased-branches-review-20261229.md).** No numbered sprint is left to review. The remaining branches hold one unreleased decision: John's 20 November choice for the Physics 7 Unit 1 and 2 pass rules and for readiness, approved then for rehearsal only. The current rules are unchanged. John has not decided yet. Nothing was changed on production. Production QA not run (paused by owner). Owner usability acceptance: not given.
