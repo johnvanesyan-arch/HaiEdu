@@ -1,6 +1,6 @@
 # Physics 7 Unit 1 together with other learning: lock fix, 29 December 2026
 
-**Prepared and tested locally. Not installed on production.** Installing it needs John's approval.
+**Installed on production on 29 December 2026, 09:30 UTC, with John's approval.** The functions were read back and match. No pupil has used them on production yet, and simultaneous use there is untested.
 
 ## Problem
 
@@ -56,7 +56,7 @@ It also checks:
 - another pupil's, unknown and disagreeing requests keep the exclusive lock, and foreign requests are still denied;
 - a failed install changes nothing, a second install is refused, and the undo is exact.
 
-The start-fix regression, which shares the invented course file, still passes, and so do all 2,374 unit tests. The new regression is added to the required CI job; it has not run there yet.
+The start-fix regression, which shares the invented course file, still passes, and so do all 2,374 unit tests. The new regression also passed in the required CI job on commit `26b42110`.
 
 A read-only check on production found that all 14 saved Unit 1 sessions match their registration, so they would use the narrower lock.
 
@@ -66,6 +66,14 @@ A read-only check on production found that all 14 saved Unit 1 sessions match th
 - An unused older version of the review start keeps the exclusive lock.
 - Reporting that advice was shown or clicked still takes the exclusive lock in the **newer** courses. Production has no such saved report so far. That is separate from Unit 1 and not part of this package.
 - Only local tests support this. Simultaneous use on production has not been tested.
+
+## Installation record
+
+- At 09:29:54 UTC no request or advisory lock was open, no workflow was running, and the last learning session had started on 24 December.
+- `forward.sql` ran once as migration `20261229093053`; the ledger moved from 238 to 239 entries.
+- Readback at 09:33 UTC: the six functions and three helpers have the tested versions, all 78 recorded binding hashes match, browsers cannot call the helpers, and no advisory lock was left.
+- All 14 saved Unit 1 sessions now resolve to one programme. The 41 learning sessions and 334 answers are unchanged.
+- No production logs were read.
 
 ## Installing and undoing
 
