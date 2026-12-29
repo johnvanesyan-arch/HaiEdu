@@ -113,9 +113,8 @@ export async function runReadChecks({ fixture, activation, request, check }) {
   }
   for (const table of ['items', 'item_options', 'item_answer_keys']) for (const actor of [
     null, 'A_student', 'B_student', 'A_admin', 'B_admin',
-    // Current items_staff_read and answer_keys_staff_only explicitly retain
-    // teacher access. Options have no teacher SELECT policy; probe both sides.
-    ...(table === 'item_options' ? ['A_teacher', 'B_teacher'] : []),
+    // Only administrators and content administrators read question rows directly.
+    'A_teacher', 'B_teacher',
   ]) {
     // IDs alone establish visibility without fetching protected question text/keys.
     const column = table === 'items' ? 'id' : 'item_id';
