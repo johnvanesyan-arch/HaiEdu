@@ -7,6 +7,9 @@ Use the [status register](project-status.md) to check whether a later decision s
 ## Dated updates
 
 <!-- teacher-screen-release-20261224 -->
+<!-- physics-7-unit-01-pass-rule-20261229 -->
+**29 December 2026 UTC — [Physics 7 Unit 1 final check: new pass rule](physics-7-unit-01-pass-rule-20261229.md).** **Prepared and rehearsed; not installed.** The check would be decided by 18 questions on nine skills (at least 15 right, one or more in each). S07 would be shown separately and no longer hold back the start. It needs four steps, each with John's approval; pupils notice nothing until the last one. The readiness choice is still undecided. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- physics-7-unit-02-pass-rule-20261229 -->
 **29 December 2026 UTC — [Physics 7 Unit 2 final check: new pass rule](physics-7-unit-02-pass-rule-20261229.md).** **Installed on production at 18:48 UTC with John's approval.** The check is now decided by 12 questions on six lessons (at least 10 right, one or more in each). S07 and S09 are shown separately and no longer hold back the start. No pupil has used the new rule yet. The Unit 1 and readiness choices are still undecided. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

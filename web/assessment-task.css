@@ -169,3 +169,5 @@
     width: 100%;
   }
 }
+/* A versioned pass rule is a full sentence and needs the whole row. */
+.assessment-task-rules .assessment-rule-wide { grid-column: 1 / -1; }

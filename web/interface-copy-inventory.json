@@ -11787,6 +11787,15 @@
           "count": 1
         },
         {
+          "key": "learn.pages.mastery.prepare.018",
+          "parameters": [
+            "questions",
+            "value1"
+          ],
+          "catalogue": "web/learning-pages-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "learn.pages.mastery.renderFinalResult.021",
           "parameters": [],
           "catalogue": "web/learning-pages-copy.hy.mjs",
@@ -12651,6 +12660,12 @@
         },
         {
           "key": "learn.pages.physics-7.renderTopics.041",
+          "parameters": [],
+          "catalogue": "web/learning-pages-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.pages.physics-7.renderTopics.042",
           "parameters": [],
           "catalogue": "web/learning-pages-copy.hy.mjs",
           "count": 1

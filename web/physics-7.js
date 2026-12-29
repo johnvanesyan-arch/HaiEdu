@@ -55,7 +55,9 @@ function setMessage(message, isError = false) {
 }
 
 function skillState(skill) {
-  if (masteryStatus?.unitComplete) return "verified";
+  // A passed check confirms the skills it was decided by; a saved result record names them.
+  const deciding = masteryStatus?.latestCheck?.assessmentResult?.scoredSkillIds;
+  if (masteryStatus?.unitComplete && (!deciding || deciding.includes(skill.id))) return "verified";
   if (skill.complete && skill.completionSource === "mastery") return "secure";
   if (skill.complete && skill.completionSource === "recent_recovery") return "recovered";
   if (skill.mastery?.status === "needs_support") return "needs_support";
@@ -69,7 +71,11 @@ function skillState(skill) {
 }
 
 function renderSummary() {
-  const progress = dashboard?.progress ?? { completedSkills: 0, totalSkills: 10, percent: 0 };
+  const allSkills = dashboard?.progress ?? { completedSkills: 0, totalSkills: 10, percent: 0 };
+  // Counts follow the skills the active check rule requires (all of them when the server names none).
+  const progress = allSkills.requiredTotal
+    ? { completedSkills: allSkills.requiredCompleted, totalSkills: allSkills.requiredTotal, percent: Math.round((allSkills.requiredCompleted / allSkills.requiredTotal) * 100) }
+    : allSkills;
   $("chapterProgressText").textContent = `${progress.completedSkills} / ${progress.totalSkills}`;
   $("chapterProgressMeta").textContent = masteryStatus?.unitComplete
     ? uiText("learn.pages.progress.renderSummary.007",undefined,learningPagesTextHy)
@@ -88,7 +94,8 @@ function renderSummary() {
     assessmentMeta = uiText("learn.pages.physics-7.renderSummary.010",undefined,learningPagesTextHy);
   } else if (masteryStatus?.unitComplete || masteryStatus?.lifecycleState === "mastery_passed") {
     assessmentTitle = uiText("learn.pages.mastery.renderFinalResult.021",undefined,learningPagesTextHy);
-    assessmentMeta = uiText("learn.pages.physics-7.renderSummary.012",{value1:`${masteryStatus.passedOnAttempt ? uiText("learn.pages.physics-7.renderSummary.011",{passedOnAttempt:`${masteryStatus.passedOnAttempt}`},learningPagesTextHy) : ""}`,value2:`${masteryStatus.latestCheck?.percent != null ? ` · ${masteryStatus.latestCheck.percent}%` : ""}`},learningPagesTextHy);
+    const passPercent = masteryStatus.latestCheck?.assessmentResult?.score?.percent ?? masteryStatus.latestCheck?.percent;
+    assessmentMeta = uiText("learn.pages.physics-7.renderSummary.012",{value1:`${masteryStatus.passedOnAttempt ? uiText("learn.pages.physics-7.renderSummary.011",{passedOnAttempt:`${masteryStatus.passedOnAttempt}`},learningPagesTextHy) : ""}`,value2:`${passPercent != null ? ` · ${passPercent}%` : ""}`},learningPagesTextHy);
   } else if (masteryStatus?.finalFailure || masteryStatus?.lifecycleState === "mastery_failed_final") {
     assessmentTitle = uiText("learn.pages.physics-7.renderSummary.013",undefined,learningPagesTextHy);
     assessmentMeta = uiText("learn.pages.physics-7.renderSummary.014",undefined,learningPagesTextHy);
@@ -98,7 +105,7 @@ function renderSummary() {
   } else if (masteryStatus?.eligible) {
     const nextAttempt = Number(masteryStatus.nextAttemptNumber ?? 1);
     assessmentTitle = nextAttempt > 1 ? uiText("learn.pages.physics-7.renderSummary.016",{nextAttempt:`${nextAttempt}`},learningPagesTextHy) : uiText("learn.pages.mastery.prepare.012",undefined,learningPagesTextHy);
-    assessmentMeta = nextAttempt > 1 ? uiText("learn.pages.physics-7.renderSummary.017",undefined,learningPagesTextHy) : uiText("learn.pages.physics-7.renderSummary.018",undefined,learningPagesTextHy);
+    assessmentMeta = nextAttempt > 1 ? uiText("learn.pages.physics-7.renderSummary.017",undefined,learningPagesTextHy) : masteryStatus.rule?.textsHy?.ready ?? uiText("learn.pages.physics-7.renderSummary.018",undefined,learningPagesTextHy);
   } else if (masteryStatus?.retryBlocked) {
     assessmentTitle = uiText("learn.pages.physics-7.renderSummary.019",undefined,learningPagesTextHy);
   }
@@ -257,6 +264,7 @@ function renderTopics() {
             ${skill.id === recommendedId ? `<span class="status-badge info">${escapeHtml(uiText("learn.pages.physics-7.renderTopics.040",undefined,learningPagesTextHy))}</span>` : ""}
           </div>
           <h4>${escapeHtml(skill.nameHy)}</h4>
+          ${skill.requiredForReadiness === false ? `<small class="student-skill-note">${escapeHtml(uiText("learn.pages.physics-7.renderTopics.042",undefined,learningPagesTextHy))}</small>` : ""}
           <span class="subtle small">${escapeHtml(diagnosticText)}</span>
         </div>
         <div class="skill-browser-state">
