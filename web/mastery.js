@@ -6,7 +6,11 @@ import {invokeLearnerFunction,createAnswerRequest,showAnswerRecovery,clearAnswer
 import {captureFocusHandoff} from './keyboard-focus.mjs';
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
-import { assessmentScopeText } from './assessment-reporting.mjs';
+import { assessmentScopeText, assessmentGroupMarkup } from './assessment-reporting.mjs';
+// A check scored by a versioned rule (I-2) brings its rule text and saved result record.
+// Without them the page keeps today's wording and scores.
+const savedScore = (record, fallback) => record?.score ?? fallback;
+const groupsMarkup = record => (record?.groups ?? []).map((g) => assessmentGroupMarkup(g)).join("");
 
 const supabase = window.__haieduSupabaseClient ||= createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = (id) => document.getElementById(id);
@@ -81,6 +85,10 @@ async function prepare() {
   try {
     const s = await status();
     const active = s.activeSession;
+    if (s.rule?.textsHy?.rule) {
+      $("masteryRuleText").textContent = s.rule.textsHy.rule;
+      $("masteryRuleText").parentElement.classList.add("assessment-rule-wide");
+    }
 
     if ((s.unitComplete || lifecycleState(s) === "mastery_passed") && s.latestCheck) {
       return renderStoredResult(s.latestCheck, true, s);
@@ -134,7 +142,10 @@ async function prepare() {
     setStateBadge(uiText("learn.pages.mastery.prepare.012",undefined,learningPagesTextHy), "info");
     const nextAttempt = Number(s.nextAttemptNumber ?? s.attemptNumber ?? 1);
     $("stateTitle").textContent = nextAttempt > 1 ? uiText("learn.pages.app.renderDashboard.023",undefined,learningPagesTextHy) : uiText("learn.pages.mastery.prepare.013",undefined,learningPagesTextHy);
-    $("stateText").textContent = uiText("learn.pages.mastery.prepare.015",{value1:`${nextAttempt > 1 ? uiText("learn.pages.mastery.prepare.014",{nextAttempt:`${nextAttempt}`},learningPagesTextHy) : ""}`},learningPagesTextHy);
+    const attemptText = nextAttempt > 1 ? uiText("learn.pages.mastery.prepare.014",{nextAttempt:`${nextAttempt}`},learningPagesTextHy) : "";
+    $("stateText").textContent = s.rule?.textsHy?.rule
+      ? uiText("learn.pages.mastery.prepare.018",{value1:`${attemptText}`,questions:`${s.rule.questions}`},learningPagesTextHy)
+      : uiText("learn.pages.mastery.prepare.015",{value1:`${attemptText}`},learningPagesTextHy);
     $("startBtn").classList.remove("hidden");
   } catch (err) {
     setStateBadge(uiText("learn.pages.mastery.prepare.016",undefined,learningPagesTextHy), "danger");
@@ -343,9 +354,10 @@ function renderFinalResult(result) {
   $("resultTitle").textContent = result.passed
     ? uiText("learn.pages.mastery.renderFinalResult.021",undefined,learningPagesTextHy)
     : finalFailure ? uiText("learn.pages.mastery.renderFinalResult.022",undefined,learningPagesTextHy) : uiText("learn.pages.mastery.prepare.006",undefined,learningPagesTextHy);
-  $("resultScore").textContent = `${result.score.correct}/${result.score.answered} · ${result.score.percent}%`;
-  $("resultRule").textContent = uiText("learn.pages.mastery.renderFinalResult.023",undefined,learningPagesTextHy);
-  renderSkillResults(result.skillResults ?? []);
+  const score = savedScore(result.assessmentResult, result.score);
+  $("resultScore").textContent = `${score.correct}/${score.answered} · ${score.percent}%`;
+  $("resultRule").textContent = result.ruleTextsHy?.rule ?? uiText("learn.pages.mastery.renderFinalResult.023",undefined,learningPagesTextHy);
+  renderSkillResults(result.skillResults ?? [], result.assessmentResult);
 
   if (result.passed) {
     $("resultRule").textContent += uiText("learn.pages.mastery.renderFinalResult.024",{value1:`${attemptNumber(result) || 1}`},learningPagesTextHy);
@@ -368,13 +380,14 @@ function renderStoredResult(check, passed, statusPayload = {}) {
   $("resultTitle").textContent = passed
     ? uiText("learn.pages.mastery.renderFinalResult.021",undefined,learningPagesTextHy)
     : finalFailure ? uiText("learn.pages.mastery.renderFinalResult.022",undefined,learningPagesTextHy) : uiText("learn.pages.mastery.prepare.006",undefined,learningPagesTextHy);
-  $("resultScore").textContent = `${check.correct}/${check.answered} · ${check.percent ?? 0}%`;
+  const score = savedScore(check.assessmentResult, { correct: check.correct, answered: check.answered, percent: check.percent ?? 0 });
+  $("resultScore").textContent = `${score.correct}/${score.answered} · ${score.percent}%`;
   $("resultRule").textContent = passed
     ? uiText("learn.pages.mastery.renderStoredResult.029",{value1:`${attemptNumber(check) ? uiText("learn.pages.mastery.renderStoredResult.028",{value1:`${attemptNumber(check)}`},learningPagesTextHy) : ""}`},learningPagesTextHy)
     : finalFailure
       ? uiText("learn.pages.mastery.renderFinalResult.025",undefined,learningPagesTextHy)
       : uiText("learn.pages.mastery.renderStoredResult.030",undefined,learningPagesTextHy);
-  renderSkillResults(check.skillResults ?? []);
+  renderSkillResults(check.skillResults ?? [], check.assessmentResult);
   $("resultRule").textContent += ` ${assessmentScopeText}`;
   if (passed) setResultActions({ primaryHref: "./physics-7.html", primaryText: uiText("learn.pages.practice.renderCompletion.059",undefined,learningPagesTextHy), showReview: true });
   else setResultActions({
@@ -383,13 +396,16 @@ function renderStoredResult(check, passed, statusPayload = {}) {
   });
 }
 
-function renderSkillResults(results) {
-  $("resultSkills").innerHTML = results.map((r) => {
+function renderSkillResults(results, record = null) {
+  // A saved result record says which skills decide the pass; the others are shown without a pass/fail tone.
+  const scored = Array.isArray(record?.scoredSkillIds) ? new Set(record.scoredSkillIds) : null;
+  $("resultSkills").innerHTML = groupsMarkup(record) + results.map((r) => {
     const passed = Number(r.correct) >= 1;
+    const tone = scored && !scored.has(r.skillId) ? "neutral" : passed ? "success" : "danger";
     return `<article class="assessment-skill-result">
       <div class="skill-top">
         <div><div class="skill-code">${escapeHtml(r.code)}</div><div class="skill-title">${escapeHtml(r.nameHy)}</div></div>
-        <span class="status-badge ${passed ? "success" : "danger"}">${r.correct}/${r.total}</span>
+        <span class="status-badge ${tone}">${r.correct}/${r.total}</span>
       </div>
     </article>`;
   }).join("");

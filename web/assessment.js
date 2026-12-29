@@ -95,6 +95,10 @@ function renderMastery(mastery) {
     return;
   }
   const latest = mastery.latestCheck;
+  // A versioned rule brings its own wording and a saved pass score; otherwise the page's text stays.
+  const rule = mastery.rule?.textsHy ?? null;
+  if (rule) $("masteryRuleItem").textContent = rule.rule;
+  const latestScore = latest?.assessmentResult?.score ?? (latest ? { correct: latest.correct, answered: latest.answered, percent: latest.percent ?? 0 } : null);
 
   if (mastery?.unitComplete) {
     setBadge("masteryStatus", uiText("learn.pages.progress.renderSummary.006",undefined,learningPagesTextHy), "success");
@@ -110,7 +114,7 @@ function renderMastery(mastery) {
     action.textContent = uiText("learn.pages.assessment.renderMastery.016",undefined,learningPagesTextHy);
   } else if (mastery?.eligible) {
     setBadge("masteryStatus", uiText("learn.pages.mastery.prepare.012",undefined,learningPagesTextHy), "info");
-    $("masterySummary").textContent = uiText("learn.pages.progress.renderSummary.019",undefined,learningPagesTextHy);
+    $("masterySummary").textContent = rule?.ready ?? uiText("learn.pages.progress.renderSummary.019",undefined,learningPagesTextHy);
     action.textContent = latest?.result === "failed" ? uiText("learn.pages.practice.loadSessionItem.038",undefined,learningPagesTextHy) : uiText("learn.pages.assessment.renderMastery.017",undefined,learningPagesTextHy);
   } else {
     setBadge("masteryStatus", uiText("learn.pages.mastery.prepare.009",undefined,learningPagesTextHy), "neutral");
@@ -120,7 +124,7 @@ function renderMastery(mastery) {
 
   action.href = "./mastery.html";
   $("masteryMeta").textContent = latest ? uiText("learn.pages.assessment.renderMastery.020",{value1:`${fmtDate(latest.completedAt)}`},learningPagesTextHy) : uiText("learn.pages.assessment.renderDiagnostic.010",undefined,learningPagesTextHy);
-  $("latestMasteryScore").textContent = latest ? `${latest.correct}/${latest.answered} · ${latest.percent ?? 0}%` : uiText("learn.pages.app.renderDashboard.016",undefined,learningPagesTextHy);
+  $("latestMasteryScore").textContent = latestScore ? `${latestScore.correct}/${latestScore.answered} · ${latestScore.percent}%` : uiText("learn.pages.app.renderDashboard.016",undefined,learningPagesTextHy);
   $("latestMasteryDate").textContent = latest ? `${fmtDate(latest.completedAt)} · ${latest.result === "passed" ? uiText("learn.pages.assessment.renderMastery.021",undefined,learningPagesTextHy) : uiText("learn.pages.assessment.renderMastery.022",undefined,learningPagesTextHy)}` : uiText("learn.pages.assessment.renderMastery.023",undefined,learningPagesTextHy);
 }
 

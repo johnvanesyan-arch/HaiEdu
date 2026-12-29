@@ -3,7 +3,7 @@
 `media` courses also carry a recording in the starting check, in practice and in every final-check form,
 and a shared text in practice. `legacy` courses have no assessment policy and are registered as an older course,
 so their sessions are started by the older services. A `plan` gives a course the identities and rules of a real unit,
-so that its release package can run unchanged. No real question, recording or curriculum text is used.
+so that its release package can run unchanged. `named` gives only a unit code and its skill codes. No real question, recording or curriculum text is used.
 """
 from datetime import datetime, timedelta, timezone
 import hashlib
@@ -38,7 +38,7 @@ def policy(mode, course):
     skills, assessed = course['skills'], mode in ('diagnostic', 'mastery_check')
     result = {'schemaVersion': 'haiedu-assessment-policy-v4' if course['media'] and assessed else 'haiedu-assessment-policy-v3',
               'policyKey': f"{course['key']}-{mode}", 'version': 1, 'mode': mode, 'subjectProgramId': course['programme'],
-              'curriculumReleaseId': course['release'], 'unitId': course['unit'], 'plannedQuestionCount': 4,
+              'curriculumReleaseId': course['release'], 'unitId': course['unit'], 'plannedQuestionCount': 2 * len(skills),
               'learningModelConfigurationId': course['model'], 'academicMasteryPolicyId': course['lifecycle'],
               'responseTypes': ['single_choice'], 'responseCapabilities': {}, 'itemWeight': 1, 'scoringStrategy': 'normalized-item-score-v1',
               'hintsAllowed': not assessed, 'baselineRequired': mode != 'diagnostic', 'deliveredSkillIds': skills,
@@ -54,13 +54,15 @@ def policy(mode, course):
     return result
 
 
-def seed(database, fixture, reviewer, key, media=False, legacy=False, plan=None):
+def seed(database, fixture, reviewer, key, media=False, legacy=False, plan=None, named=None):
     names = ('subject', 'framework', 'programme', 'auth', 'national', 'standard', 'official', 'unit', 'topic', 'outcome',
              'reconciliation', 'release', 'model', 'runtime', 'lifecycle')
-    course = {'key': key, 'media': media, 'skills': [new(), new()], 'blueprints': {}, 'forms': [], 'items': {}, 'people': {},
+    course = {'key': key, 'media': media, 'skills': [new() for _ in (named[1] if named else 'ab')], 'blueprints': {}, 'forms': [], 'items': {}, 'people': {},
               **{name: new() for name in names}}
     code, now = key.upper() + '_U1', datetime.now(timezone.utc)
     codes = [f'{key.upper()}_S{n}' for n in (1, 2)]
+    if named:
+        code, codes = named
     if plan:
         course.update({name: plan[name] for name in ('release', 'unit', 'programme', 'lifecycle', 'model')}, skills=[s[1] for s in plan['skills']])
         code, codes = plan['code'], [s[0] for s in plan['skills']]
@@ -110,7 +112,7 @@ def seed(database, fixture, reviewer, key, media=False, legacy=False, plan=None)
                    rationale_snapshot='x', outcome_mapping_snapshot=Jsonb([]))
         insert('academic_mastery_policy_versions', id=course['lifecycle'], policy_key=key, version_number=version, status='active', maximum_mastery_attempts=3,
                review_required_after_failed_attempts=[1, 2], review_optional_after_pass=True, review_available_after_final_failure=True,
-               additional_attempt_after_final_failure=False, target_review_question_count=plan['review'] if plan else 4, effective_from=now, notes='Invented')
+               additional_attempt_after_final_failure=False, target_review_question_count=plan['review'] if plan else 12 if named else 4, effective_from=now, notes='Invented')
         insert('runtime_builds', id=course['runtime'], build_key=key, source_commit=source, implementation_manifest=SYNTHETIC, notes='x')
         model = json.loads((ROOT / 'tests/fixtures/governed-runtime-model.json').read_text())
         model['assessmentPolicyContracts'] = list(policies.values())
@@ -190,6 +192,8 @@ def seed(database, fixture, reviewer, key, media=False, legacy=False, plan=None)
                                                     'selectionStrategy': 'ordered-unseen-whole-form-v1'}
             if mode == 'chapter_review':
                 snapshot['sourceBlueprintId'] = course['blueprints']['practice']
+                if legacy:
+                    snapshot['targetQuestions'] = 12 if named else 4
             if plan:
                 snapshot = plan['snapshots'][mode]
             insert('assessment_blueprints', id=blueprint, blueprint_key=f'{key}_{mode}', curriculum_release_id=course['release'], unit_id=course['unit'],

@@ -9,11 +9,12 @@ import {escapeHtml} from '../web/text-safety.mjs';
 import {learningPagesTextHy} from '../web/learning-pages-copy.hy.mjs';
 
 // Each normalized digest is bound to the real archived pre-extraction module.
+// The Unit 1 pass rule (29 December 2026) changed app, mastery, progress, physics-7 and assessment; their digests are the reviewed new sources.
 // Expanding fixed copy is a source-equivalent control, not a browser/provider run.
 const EXPECTED = {
   "app.js": {
     "beforeSha256": "5c1c7b16082a76c85a3c17f8a7d81f5d684c5e6311624218d4efa2e362b9d970",
-    "normalizedSha256": "e40cbfeaf2f39ab31b00de5fcdd58fb1183c0e603919e93faa0e78571de08e0f"
+    "normalizedSha256": "726602561790fde5dc23bcc24b997c733721384febfdf59e7cfb04cb9dcc5e2a"
   },
   "practice.js": {
     "beforeSha256": "e4d6c7839f1037abda897a1842a7ff97f251060a2e41290152893d5d6f223094",
@@ -25,19 +26,19 @@ const EXPECTED = {
   },
   "mastery.js": {
     "beforeSha256": "458fee0f3417601162eafc919664dcae26e31b0e85195dd5f60ee40bcf2703d4",
-    "normalizedSha256": "a281152c1176fd0598f7f452ffcfeca2463550b528c8f67c67d4fa0185a30c4d"
+    "normalizedSha256": "554ded43453400317ea90e35ad2345ad7457d2e1bc5e8fd43640400a7c7d8fa7"
   },
   "progress.js": {
     "beforeSha256": "1164a65185afbeea25aeb57895e15fd3cb2b8089d70651c729d58cfb3b1ce3e7",
-    "normalizedSha256": "1740aa3655fff15d9d8fd6b65e9a523a298fe044f9496c4b9059ab112e6ed692"
+    "normalizedSha256": "d11baa1f2e88046101c9978e51259ea987f08cf1df2e61cff52d0fb7d63534c2"
   },
   "physics-7.js": {
     "beforeSha256": "a019f090ba491f21dacb18bcd614d0b6cde3d9d5880da4a269c7cf078c8922d7",
-    "normalizedSha256": "f25836dbed0c21e0a2ed8779db92d9ad66d0c64ff3ca3aa43412e74e329ce807"
+    "normalizedSha256": "e540900f0466bcd1d789e21f7c96cb35d6de600e96d8470b2740a68ca830b9f8"
   },
   "assessment.js": {
     "beforeSha256": "db77b436ddf76331a0508488a391d6f5cb3b94f4db7f725ebae41227fe2e26bb",
-    "normalizedSha256": "6edc44a9f913b4731b7f248ff4779c8c76c095302efab4da9842dd110bc95a9e"
+    "normalizedSha256": "3c309301f23c72e393ad71a0786bee020587bd2626c29621fc46285d49019094"
   }
 };
 const files=['app.js','practice.js','diagnostic.js','mastery.js','progress.js','physics-7.js','assessment.js'];
@@ -114,7 +115,7 @@ test('all seven normalized modules match their real archived pre-extraction prog
 
 test('finite catalogue is plain copy and every key is used through its explicit scoped import',()=>{
   const used=new Set();for(const filename of files){const sf=ts.createSourceFile(filename,read(filename),ts.ScriptTarget.Latest,true);function visit(n){if(ts.isCallExpression(n)&&ts.isIdentifier(n.expression)&&n.expression.text==='uiText'){assert.ok(ts.isStringLiteral(n.arguments[0]));assert.equal(n.arguments[2].getText(sf),'learningPagesTextHy');used.add(n.arguments[0].text);}ts.forEachChild(n,visit);}visit(sf);}
-  assert.equal(Object.keys(learningPagesTextHy).length,317);assert.deepEqual([...used].sort(),Object.keys(learningPagesTextHy).sort());
+  assert.equal(Object.keys(learningPagesTextHy).length,319);assert.deepEqual([...used].sort(),Object.keys(learningPagesTextHy).sort());
   for(const value of Object.values(learningPagesTextHy)){assert.equal(typeof value,'string');assert.doesNotMatch(value,/<\/?[a-z][^>]*>/i);copyParameters(value);}
 });
 

@@ -49,7 +49,9 @@ const diagnosticLabels = {
 
 
 function skillState(skill) {
-  if (masteryStatus?.unitComplete) return "verified";
+  // A passed check confirms the skills it was decided by; a saved result record names them.
+  const deciding = masteryStatus?.latestCheck?.assessmentResult?.scoredSkillIds;
+  if (masteryStatus?.unitComplete && (!deciding || deciding.includes(skill.id))) return "verified";
   if (skill.complete && skill.completionSource === "mastery") return "secure";
   if (skill.complete && skill.completionSource === "recent_recovery") return "recovered";
   if (skill.mastery?.status === "needs_support") return "needs_support";
@@ -73,7 +75,11 @@ function activeRoute(session) {
 }
 
 function renderSummary() {
-  const progress = dashboard?.progress ?? { completedSkills: 0, totalSkills: 10, percent: 0 };
+  const allSkills = dashboard?.progress ?? { completedSkills: 0, totalSkills: 10, percent: 0 };
+  // Counts follow the skills the active check rule requires (all of them when the server names none).
+  const progress = allSkills.requiredTotal
+    ? { completedSkills: allSkills.requiredCompleted, totalSkills: allSkills.requiredTotal, percent: Math.round((allSkills.requiredCompleted / allSkills.requiredTotal) * 100) }
+    : allSkills;
   const bar = $("chapterProgressBar");
   bar.style.width = `${progress.percent ?? 0}%`;
   bar.parentElement?.setAttribute("aria-valuenow", String(progress.percent ?? 0));
@@ -96,23 +102,25 @@ function renderSummary() {
   }
 
   const latestCheck = masteryStatus?.latestCheck;
+  // The saved result record holds the score that decided the pass; otherwise the whole-check figures.
+  const latestScore = latestCheck?.assessmentResult?.score ?? latestCheck;
   if (!masteryStatus) {
     $("masterySummary").textContent = uiText("learn.pages.progress.renderSummary.012",undefined,learningPagesTextHy);
     $("masterySummaryMeta").textContent = uiText("learn.pages.progress.renderSummary.013",undefined,learningPagesTextHy);
   } else if (masteryStatus?.unitComplete) {
     $("masterySummary").textContent = uiText("learn.pages.progress.renderSummary.006",undefined,learningPagesTextHy);
     $("masterySummaryMeta").textContent = latestCheck?.percent != null
-      ? uiText("learn.pages.progress.renderSummary.014",{correct:`${latestCheck.correct}`,answered:`${latestCheck.answered}`,percent:`${latestCheck.percent}`},learningPagesTextHy)
+      ? uiText("learn.pages.progress.renderSummary.014",{correct:`${latestScore.correct}`,answered:`${latestScore.answered}`,percent:`${latestScore.percent}`},learningPagesTextHy)
       : uiText("learn.pages.progress.renderSummary.015",undefined,learningPagesTextHy);
   } else if (masteryStatus?.activeSession?.mode === "mastery_check") {
     $("masterySummary").textContent = uiText("learn.pages.mastery.prepare.001",undefined,learningPagesTextHy);
     $("masterySummaryMeta").textContent = uiText("learn.pages.progress.renderSummary.016",{value1:`${masteryStatus.activeSession.answered_count ?? 0}`,value2:`${masteryStatus.activeSession.planned_item_count ?? 20}`},learningPagesTextHy);
   } else if (latestCheck?.result === "failed") {
     $("masterySummary").textContent = uiText("learn.pages.progress.renderSummary.017",undefined,learningPagesTextHy);
-    $("masterySummaryMeta").textContent = uiText("learn.pages.progress.renderSummary.018",{correct:`${latestCheck.correct}`,answered:`${latestCheck.answered}`,value3:`${latestCheck.percent ?? 0}`},learningPagesTextHy);
+    $("masterySummaryMeta").textContent = uiText("learn.pages.progress.renderSummary.018",{correct:`${latestScore.correct}`,answered:`${latestScore.answered}`,value3:`${latestScore.percent ?? 0}`},learningPagesTextHy);
   } else if (masteryStatus?.eligible) {
     $("masterySummary").textContent = uiText("learn.pages.mastery.prepare.012",undefined,learningPagesTextHy);
-    $("masterySummaryMeta").textContent = uiText("learn.pages.progress.renderSummary.019",undefined,learningPagesTextHy);
+    $("masterySummaryMeta").textContent = masteryStatus.rule?.textsHy?.ready ?? uiText("learn.pages.progress.renderSummary.019",undefined,learningPagesTextHy);
   } else {
     $("masterySummary").textContent = uiText("learn.pages.mastery.prepare.009",undefined,learningPagesTextHy);
     $("masterySummaryMeta").textContent = masteryStatus?.messageHy ?? uiText("learn.pages.progress.renderSummary.020",undefined,learningPagesTextHy);
@@ -165,7 +173,7 @@ function recommendedAction() {
   if (masteryStatus?.eligible) {
     return {
       title: uiText("learn.pages.progress.recommendedAction.032",undefined,learningPagesTextHy),
-      reason: uiText("learn.pages.progress.recommendedAction.033",undefined,learningPagesTextHy),
+      reason: masteryStatus.rule?.textsHy?.ready ?? uiText("learn.pages.progress.recommendedAction.033",undefined,learningPagesTextHy),
       href: "./mastery.html",
       label: uiText("learn.pages.progress.recommendedAction.034",undefined,learningPagesTextHy),
     };
