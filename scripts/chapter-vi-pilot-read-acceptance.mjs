@@ -6,7 +6,7 @@ import path from 'node:path';
 import { roles, sides, runIsolation } from './sprint-14-isolation.mjs';
 import { chapterII, chapterIUnitId, chapterIIContract, validateActivation as validateChapterIIActivation, clientHeaders, anonymousDashboardDenied, allowedBrowserRequest, containsProtectedContent, browserErrorDiagnostic, blockedRequestDiagnostic, incompleteBaselinePreserved } from './chapter-ii-pilot-read-acceptance.mjs';
 import { chapterIII, chapterIIIContract } from './chapter-iii-pilot-read-acceptance.mjs';
-import { chapterIV, chapterIVContract } from './chapter-iv-pilot-read-acceptance.mjs';
+import { chapterIV, chapterIVContract, contractsInForce } from './chapter-iv-pilot-read-acceptance.mjs';
 import { chapterV, chapterVContract } from './chapter-v-pilot-read-acceptance.mjs';
 import { waitForRelease } from './wait-for-production-release.mjs';
 import { writtenWorkReadAcceptance } from './written-work-read-acceptance.mjs';
@@ -51,7 +51,7 @@ export function validateActivation(input) {
 }
 
 export function chapterVIContract(data, context) {
-  const byMode = Object.fromEntries(recipe.contracts.map(p => [p.mode, p])), common = byMode.diagnostic, required = byMode.mastery_check.readinessSkillIds;
+  const byMode = Object.fromEntries(contractsInForce(recipe.contracts, data, 'cdca6771-0373-414e-80aa-6137f8fc3cb6').map(p => [p.mode, p])), common = byMode.diagnostic, required = byMode.mastery_check.readinessSkillIds;
   if (data?.dashboardVersion !== 'authorized-learning-dashboard-v1' || data.readOnly !== true || !same(data.context, context)) return false;
   if (!sameSet(data.skills?.map(s => s.id), byMode.practice.deliveredSkillIds) || data.maximumAttempts !== 3 || containsProtectedContent(data)) return false;
   if (data.skills.some(s => s.requiredForReadiness !== required.includes(s.id))) return false;

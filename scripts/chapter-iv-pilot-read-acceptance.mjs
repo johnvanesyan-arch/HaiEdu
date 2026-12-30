@@ -36,8 +36,17 @@ export function validateActivation(input) {
   return errors;
 }
 
+// Exactly the original contracts, or exactly the owner decision of 30 December 2026: version 2 of all four parts, where a
+// skill with one final-check question counts only in the total. Chapters V and VI share it.
+export function contractsInForce(original, data, model) {
+  if (data?.modes?.mastery_check?.policyVersion !== 2) return original;
+  return original.map(p => ({ ...p, version: 2, learningModelConfigurationId: model, ...(p.minimumCorrectBySkill && {
+    minimumCorrectBySkill: Object.fromEntries(Object.entries(p.minimumCorrectBySkill).filter(([id]) => p.questionCountBySkill[id] > 1)),
+  }) }));
+}
+
 export function chapterIVContract(data, context) {
-  const byMode = Object.fromEntries(recipe.contracts.map(p => [p.mode, p])), common = byMode.diagnostic, required = byMode.mastery_check.readinessSkillIds;
+  const byMode = Object.fromEntries(contractsInForce(recipe.contracts, data, '160a82bb-a1a2-40bc-ad89-c9eaeac25700').map(p => [p.mode, p])), common = byMode.diagnostic, required = byMode.mastery_check.readinessSkillIds;
   if (data?.dashboardVersion !== 'authorized-learning-dashboard-v1' || data.readOnly !== true || !same(data.context, context)) return false;
   if (!sameSet(data.skills?.map(s => s.id), common.deliveredSkillIds) || data.maximumAttempts !== 3 || containsProtectedContent(data)) return false;
   if (data.skills.some(s => s.requiredForReadiness !== required.includes(s.id))) return false;

@@ -3,7 +3,8 @@
 `media` courses also carry a recording in the starting check, in practice and in every final-check form,
 and a shared text in practice. `legacy` courses have no assessment policy and are registered as an older course,
 so their sessions are started by the older services. A `plan` gives a course the identities and rules of a real unit,
-so that its release package can run unchanged. `named` gives only a unit code and its skill codes. No real question, recording or curriculum text is used.
+so that its release package can run unchanged; its question counts are per skill where the real unit's are.
+`beside` puts the unit in the programme, classes and enrolments of an earlier course. `named` gives only a unit code and its skill codes. No real question, recording or curriculum text is used.
 """
 from datetime import datetime, timedelta, timezone
 import hashlib
@@ -54,7 +55,7 @@ def policy(mode, course):
     return result
 
 
-def seed(database, fixture, reviewer, key, media=False, legacy=False, plan=None, named=None):
+def seed(database, fixture, reviewer, key, media=False, legacy=False, plan=None, named=None, beside=None):
     names = ('subject', 'framework', 'programme', 'auth', 'national', 'standard', 'official', 'unit', 'topic', 'outcome',
              'reconciliation', 'release', 'model', 'runtime', 'lifecycle')
     course = {'key': key, 'media': media, 'skills': [new() for _ in (named[1] if named else 'ab')], 'blueprints': {}, 'forms': [], 'items': {}, 'people': {},
@@ -66,6 +67,9 @@ def seed(database, fixture, reviewer, key, media=False, legacy=False, plan=None,
     if plan:
         course.update({name: plan[name] for name in ('release', 'unit', 'programme', 'lifecycle', 'model')}, skills=[s[1] for s in plan['skills']])
         code, codes = plan['code'], [s[0] for s in plan['skills']]
+    if beside:
+        course.update({name: beside[name] for name in ('subject', 'framework', 'programme', 'auth', 'national', 'standard', 'official', 'lifecycle', 'people')})
+    place = int(code[-2:]) if beside else 1
     policies = {mode: plan['snapshots'][mode]['assessmentPolicy'] if plan else policy(mode, course) for mode in PURPOSES}
     subprocess.run(['node', '--input-type=module', '-e', "import {readAssessmentPolicy} from './supabase/functions/_shared/assessment-policy.mjs';"
                     "let t='';for await(const c of process.stdin)t+=c;for(const p of JSON.parse(t))readAssessmentPolicy({assessmentPolicy:p},p);"],
@@ -79,30 +83,32 @@ def seed(database, fixture, reviewer, key, media=False, legacy=False, plan=None,
 
         grade = c.execute('SELECT id FROM grades ORDER BY grade_number LIMIT 1').fetchone()[0]
         version = c.execute('SELECT max(version_number)+1 FROM academic_mastery_policy_versions').fetchone()[0]
-        insert('curriculum_frameworks', id=course['framework'], country_code='ZZ', title=key, version_label=key, status='published')
-        insert('subjects', id=course['subject'], code=key.upper(), name_hy=key, status='published')
-        insert('subject_programs', id=course['programme'], curriculum_framework_id=course['framework'], subject_id=course['subject'],
-               grade_id=grade, version_label=key, status='published')
-        insert('curriculum_authorities', id=course['auth'], code=key, name_hy=key, country_code='ZZ', authority_type='other', lifecycle_status='active')
-        for name, kind, subject, level in (('national', 'national_framework', None, None), ('standard', 'subject_standard', course['subject'], None),
-                                           ('official', 'grade_programme', course['subject'], grade)):
-            insert('curriculum_source_documents', id=course[name], source_key=f'{key}_{kind}', authority_id=course['auth'], source_class='normative',
-                   document_type=kind, subject_id=subject, grade_id=level, title_hy=key, version_label=key, official_url='https://example.invalid/' + key,
-                   revision_status='current', verification_status='verified', notes='Invented')
-        insert('units', id=course['unit'], subject_program_id=course['programme'], code=code, title_hy=key, sequence_order=1, status='published')
+        if not beside:
+            insert('curriculum_frameworks', id=course['framework'], country_code='ZZ', title=key, version_label=key, status='published')
+            insert('subjects', id=course['subject'], code=key.upper(), name_hy=key, status='published')
+            insert('subject_programs', id=course['programme'], curriculum_framework_id=course['framework'], subject_id=course['subject'],
+                   grade_id=grade, version_label=key, status='published')
+            insert('curriculum_authorities', id=course['auth'], code=key, name_hy=key, country_code='ZZ', authority_type='other', lifecycle_status='active')
+            for name, kind, subject, level in (('national', 'national_framework', None, None), ('standard', 'subject_standard', course['subject'], None),
+                                               ('official', 'grade_programme', course['subject'], grade)):
+                insert('curriculum_source_documents', id=course[name], source_key=f'{key}_{kind}', authority_id=course['auth'], source_class='normative',
+                       document_type=kind, subject_id=subject, grade_id=level, title_hy=key, version_label=key, official_url='https://example.invalid/' + key,
+                       revision_status='current', verification_status='verified', notes='Invented')
+        insert('units', id=course['unit'], subject_program_id=course['programme'], code=code, title_hy=key, sequence_order=place,
+               status='published')
         insert('topics', id=course['topic'], unit_id=course['unit'], title_hy=key, sequence_order=1, status='published')
         insert('learning_outcomes', id=course['outcome'], topic_id=course['topic'], statement_hy='x', sequence_order=1, status='published',
-               source_document_id=course['official'], source_locator='f:1', requirement_level='mandatory')
+               source_document_id=course['official'], source_locator=f'f:{code}' if beside else 'f:1', requirement_level='mandatory')
         insert('curriculum_reconciliation_runs', id=course['reconciliation'], reconciliation_key=key, subject_program_id=course['programme'],
                unit_id=course['unit'], framework_document_id=course['national'], subject_standard_document_id=course['standard'],
                programme_document_id=course['official'], status='complete', completed_at=now, source_snapshot=SYNTHETIC, notes='Invented')
-        insert('curriculum_releases', id=course['release'], release_key=key, subject_program_id=course['programme'], release_number=1, version_label=key,
+        insert('curriculum_releases', id=course['release'], release_key=key, subject_program_id=course['programme'], release_number=place, version_label=key,
                status='draft', provenance_quality='exact', source_snapshot=SYNTHETIC, content_fingerprint=digest(key), notes='Invented')
         insert('curriculum_release_units', curriculum_release_id=course['release'], unit_id=course['unit'], unit_code_snapshot=code,
                title_hy_snapshot=key, sequence_order_snapshot=1)
         insert('curriculum_release_reconciliations', curriculum_release_id=course['release'], reconciliation_id=course['reconciliation'], unit_id=course['unit'])
         insert('curriculum_release_outcomes', curriculum_release_id=course['release'], learning_outcome_id=course['outcome'],
-               source_document_id=course['official'], statement_hy_snapshot='x', source_locator_snapshot='f:1', requirement_level_snapshot='mandatory',
+               source_document_id=course['official'], statement_hy_snapshot='x', source_locator_snapshot=f'f:{code}' if beside else 'f:1', requirement_level_snapshot='mandatory',
                framework_references_snapshot=[], subject_standard_references_snapshot=[], mapping_notes_snapshot='x', sequence_order_snapshot=1)
         for n, skill in enumerate(course['skills'], 1):
             insert('skills', id=skill, subject_id=course['subject'], grade_id=grade, code=codes[n - 1], name_hy=f'S{n}', layer='knowledge',
@@ -110,9 +116,10 @@ def seed(database, fixture, reviewer, key, media=False, legacy=False, plan=None,
             insert('curriculum_release_skills', curriculum_release_id=course['release'], skill_id=skill, skill_code_snapshot=codes[n - 1],
                    name_hy_snapshot=f'S{n}', layer_snapshot='knowledge', sequence_order_snapshot=n, disposition_snapshot='synthetic',
                    rationale_snapshot='x', outcome_mapping_snapshot=Jsonb([]))
-        insert('academic_mastery_policy_versions', id=course['lifecycle'], policy_key=key, version_number=version, status='active', maximum_mastery_attempts=3,
-               review_required_after_failed_attempts=[1, 2], review_optional_after_pass=True, review_available_after_final_failure=True,
-               additional_attempt_after_final_failure=False, target_review_question_count=plan['review'] if plan else 12 if named else 4, effective_from=now, notes='Invented')
+        if not beside:
+            insert('academic_mastery_policy_versions', id=course['lifecycle'], policy_key=key, version_number=version, status='active', maximum_mastery_attempts=3,
+                   review_required_after_failed_attempts=[1, 2], review_optional_after_pass=True, review_available_after_final_failure=True,
+                   additional_attempt_after_final_failure=False, target_review_question_count=plan['review'] if plan else 12 if named else 4, effective_from=now, notes='Invented')
         insert('runtime_builds', id=course['runtime'], build_key=key, source_commit=source, implementation_manifest=SYNTHETIC, notes='x')
         model = json.loads((ROOT / 'tests/fixtures/governed-runtime-model.json').read_text())
         model['assessmentPolicyContracts'] = list(policies.values())
@@ -162,7 +169,8 @@ def seed(database, fixture, reviewer, key, media=False, legacy=False, plan=None,
         pools, questions = {}, {}
         for mode in PURPOSES[:3]:
             count = (plan['counts'] if plan else {'diagnostic': 2, 'practice': 8, 'mastery_check': 6})[mode]
-            by_skill = {skill: [question(mode, skill, n) for n in range(count)] for skill in course['skills']}
+            each = {skill: count if isinstance(count, int) else count.get(codes[n][-3:], 0) for n, skill in enumerate(course['skills'])}
+            by_skill = {skill: [question(mode, skill, n) for n in range(each[skill])] for skill in course['skills']}
             if media:
                 for start in range(0, count if mode == 'mastery_check' else 2, 2):
                     share('audio', by_skill[one][start:start + 2])
@@ -175,13 +183,14 @@ def seed(database, fixture, reviewer, key, media=False, legacy=False, plan=None,
             for q in questions[mode]:
                 course['items'][q['id']] = q.get('shared')
                 insert('assessment_pool_items', pool_id=pools[mode], item_id=q['id'], enabled=True, metadata=SYNTHETIC)
-            for form in range(0 if mode == 'practice' else len(plan['forms']) if plan and mode == 'mastery_check' else count // 2):
+            for form in range(0 if mode == 'practice' else len(plan['forms']) if plan and mode == 'mastery_check' else count // 2 if isinstance(count, int) else 2):
                 identity = plan['forms'][form] if plan and mode == 'mastery_check' else new()
                 if mode == 'mastery_check':
                     course['forms'].append(identity)
                 insert('assessment_forms', id=identity, pool_id=pools[mode], code=f'{key}_{mode}_{form}', name='x', form_version=1,
                        status='active', metadata=SYNTHETIC)
-                for slot, q in enumerate([x for skill in course['skills'] for x in by_skill[skill][form * 2:form * 2 + 2]], 1):
+                parts = {skill: 2 if isinstance(count, int) else each[skill] // (2 if mode == 'diagnostic' else len(plan['forms'])) for skill in each}
+                for slot, q in enumerate([x for skill in course['skills'] for x in by_skill[skill][form * parts[skill]:(form + 1) * parts[skill]]], 1):
                     insert('assessment_form_items', form_id=identity, item_id=q['id'], slot_order=slot, metadata=SYNTHETIC)
         pools['chapter_review'], questions['chapter_review'] = pools['practice'], questions['practice']
         for mode in PURPOSES:
@@ -222,7 +231,7 @@ def seed(database, fixture, reviewer, key, media=False, legacy=False, plan=None,
                    notes='Invented', checked_at=now)
         c.execute("UPDATE curriculum_releases SET status='pilot' WHERE id=%s", [course['release']])
         c.execute("UPDATE private.assessment_presentation_configuration SET enabled=true WHERE config_key='mcq_option_order'")
-        for school in fixture['schools']:
+        for school in fixture['schools'] if not beside else ():
             staff = {a['role']: a['id'] for a in fixture['accounts'] if a.get('school') == school['label']}
             class_id, assignment, invitation, enrollment = new(), new(), new(), new()
             insert('classes', id=class_id, school_id=school['school'], teacher_id=staff['teacher'], subject_id=course['subject'], grade_id=grade,

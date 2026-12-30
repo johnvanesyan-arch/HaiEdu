@@ -7,6 +7,9 @@ Jump to the [sprint table](#roadmap) and its [status legend](#status-legend) for
 ## Dated updates
 
 <!-- student-course-page-20261224 -->
+<!-- physics-7-units-04-06-pass-rule-20261230 -->
+**30 December 2026 UTC — [Physics 7 Units 4, 5 and 6 final checks: new pass rule](physics-7-units-04-06-pass-rule-20261230.md).** **Built and rehearsed; not installed.** John chose the rule: a skill with one question counts only in the total, so one slip no longer fails the whole check. The questions, the 80% limit and the readiness needed to start stay the same. Next: John's approval to install. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- deletion-rejection-reason-20261230 -->
 **30 December 2026 UTC — [Deletion request: the reason for a rejection](deletion-rejection-reason-20261230.md).** **Live since 18:25 UTC** ([PR 661](https://github.com/johnvanesyan-arch/HaiEdu/pull/661), merged as `3c42fe0c`; `get-my-privacy` version 18). A person whose account-deletion request is rejected now reads the reason and what to do next on their account page, and the master admin sees the exact sentence before rejecting. An admin's own page no longer shows a request made for a pupil. No email is sent. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
