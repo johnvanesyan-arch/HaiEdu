@@ -2,7 +2,7 @@
 
 Date: 30 December 2026. Approved by John after seeing the mock-up and the Armenian wording. Scope: the shared account page, the master admin's rejection window and `get-my-privacy`.
 
-**Status: built and tested in the working branch; not merged, not deployed.** Production QA not run (paused by owner). Owner usability acceptance: not given.
+**Status: live since 30 December 2026, 18:25 UTC.** Merged as `3c42fe0c` ([PR 661](https://github.com/johnvanesyan-arch/HaiEdu/pull/661)); `get-my-privacy` version 18 is deployed. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
 ## The problem
 
@@ -41,9 +41,17 @@ On 30 December 2026 production held three past requests: two completed, one canc
 
 Teacher feedback acceptance and Sprint 14D analytics (new file in their dependency map), and resource assignments acceptance (it compares the served files with the source). The trigger lists and both file comparisons include the new file.
 
-## Release order
+## Release evidence — 30 December 2026
 
-1. Deploy `get-my-privacy` and read it back.
-2. Merge the pages.
+John approved the function update and the merge together and confirmed that no other agent was merging or releasing.
 
-The two parts work in either order.
+| Step | Result |
+|---|---|
+| Checks on the pull request | All required checks passed on `ba1b4511`. The first commit failed the public-address check; the account page was added to the reviewed list. The automated review of the first commit had no findings |
+| `get-my-privacy` | Before the update, version 17 matched the previous source. Version 18 was deployed at 17:48 UTC and read back: both files match the repository byte for byte, and sign-in is still required (a request without it returns 401) |
+| Merge | `3c42fe0c`, 17:48 UTC, with no workflow running or queued on `main` |
+| CI on `main` | [Run 52806160357](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/52806160357) passed at 18:25 UTC |
+| Live pages | `haiedu.am` and `www.haiedu.am` serve `3c42fe0c`, build `da733bcf…`; the account page on both contains the rejection box |
+| Error monitor | The new build was registered automatically ([run 52812588606](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/52812588606)) |
+
+No database change was needed. No Supabase logs were read. Production QA not run (paused by owner).
