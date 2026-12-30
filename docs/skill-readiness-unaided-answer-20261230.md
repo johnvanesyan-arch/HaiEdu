@@ -44,7 +44,7 @@ For a pupil with a very long history, the Unit 1 functions now read the latest a
 | Database package | Migration `20261230130521 skill_readiness_unaided_1`. The three changed functions match the tested versions. Ready skills were the same before and after for all 25 model configurations, and no skill lacked only the new answer. |
 | Four functions | `get-mastery-check-status` 29, `get-session-item` 32, `get-student-dashboard` 39, `start-learning-session` 43. Every file read back equals the source at `0455f386`. All four refuse a request without sign-in. |
 | Importing functions | Only these four import `_shared/skill-readiness.mjs`. No other shared function file changed. |
-| Pages | Merged at `0e15424c`; Vercel built the production version. CI on the merged commit and the build served by both site addresses: confirmation pending when this row was written. |
+| Pages | Merged at `0e15424c`. [CI on the merged commit](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/52762472080) passed at 14:31 UTC, including `Platform release checks`. Both site addresses served build `7a243086…` from the same minute. The rule was live on the server before the pages explained it, from the function deployments shortly after 13:05 until 14:31. |
 
 ## Verification
 
