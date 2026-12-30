@@ -1,0 +1,2603 @@
+[
+ {
+  "code": "PHY7-U04",
+  "unit": "5ebe46f5-5542-5a1e-bfbd-14e4e5b784ca",
+  "forms": [
+   "66f411aa-4744-50da-98df-038f0c13aeb1",
+   "29f4e3ae-d4f3-5d52-8eb6-88ff4058225a",
+   "bb660b11-05f6-5530-8bcc-4ec293bbf53b"
+  ],
+  "model": "232fe3fd-ddac-503c-9a55-99a4e866a7f4",
+  "review": 12,
+  "skills": [
+   [
+    "PHY7-U04-S01",
+    "e50673ec-767a-51c8-9936-9cfe31c438dd",
+    "Զանգվածը՝ որպես իներտության չափ"
+   ],
+   [
+    "PHY7-U04-S02",
+    "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+    "Նյութի խտության ֆիզիկական իմաստը"
+   ],
+   [
+    "PHY7-U04-S03",
+    "81e71d34-04bf-5fcb-ace8-41f7e78e33c8",
+    "Խտության, զանգվածի և ծավալի հաշվում"
+   ],
+   [
+    "PHY7-U04-S04",
+    "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+    "Խտության որոշումը չափումներով"
+   ],
+   [
+    "PHY7-U04-S05",
+    "43734dc0-44fd-5e1d-9924-d94db5383a18",
+    "Մարմինների փոխազդեցությունը, ուժը և նրա միավորը"
+   ],
+   [
+    "PHY7-U04-S06",
+    "356028b3-ad67-5f97-a340-568473d378e3",
+    "Ծանրության ուժի հաշվում"
+   ],
+   [
+    "PHY7-U04-S07",
+    "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+    "Առաձգական և պլաստիկ դեֆորմացիաներ"
+   ],
+   [
+    "PHY7-U04-S08",
+    "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+    "Հուկի օրենքը և փորձի արդյունքները"
+   ],
+   [
+    "PHY7-U04-S09",
+    "382b5279-9c50-5765-b916-8eaa14f050e7",
+    "Ուժաչափի աստիճանավորումը և ցուցմունքը"
+   ],
+   [
+    "PHY7-U04-S10",
+    "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+    "Զանգվածը, ծանրության ուժը և կշիռը"
+   ],
+   [
+    "PHY7-U04-S11",
+    "ff9e438a-6741-5c57-9825-06e1d01912df",
+    "Շփման ուժի տեսակները, պատճառները և դերը"
+   ],
+   [
+    "PHY7-U04-S12",
+    "6373b7a6-74fe-53a0-b759-3a3a5f618061",
+    "Շփման ուժի ուսումնասիրությունը փորձով"
+   ],
+   [
+    "PHY7-U04-S13",
+    "78b7bde8-69d1-53aa-8553-16001cf86e5c",
+    "Մի ուղղով ուղղված ուժերի համազորը"
+   ],
+   [
+    "PHY7-U04-S14",
+    "d3aa893b-07f9-591e-89a4-ecce14306ecf",
+    "Ծանրության ուժը և տիեզերական ձգողությունը"
+   ]
+  ],
+  "pointer": "92963492-cf09-5832-8d1b-fb88afa8dadd",
+  "release": "18eb78e8-79f7-5307-bef2-38c4baa1d809",
+  "lifecycle": "514229ff-31e6-406b-a92d-eedda258d4eb",
+  "programme": "258955e9-30e7-43ef-95c5-324a53143270",
+  "snapshots": {
+   "practice": {
+    "provenance": "exact_snapshot",
+    "assessmentPolicy": {
+     "mode": "practice",
+     "unitId": "5ebe46f5-5542-5a1e-bfbd-14e4e5b784ca",
+     "version": 1,
+     "policyKey": "physics7-u04-pilot-20261018-practice",
+     "hintsAllowed": true,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ փորձերի կատարումը չի գնահատվում",
+       "skillIds": [
+        "e50673ec-767a-51c8-9936-9cfe31c438dd",
+        "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+        "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+        "43734dc0-44fd-5e1d-9924-d94db5383a18",
+        "356028b3-ad67-5f97-a340-568473d378e3",
+        "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+        "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+        "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+        "ff9e438a-6741-5c57-9825-06e1d01912df",
+        "78b7bde8-69d1-53aa-8553-16001cf86e5c"
+       ]
+      },
+      {
+       "key": "supporting",
+       "label": "Օժանդակ հմտություններ",
+       "skillIds": [
+        "81e71d34-04bf-5fcb-ace8-41f7e78e33c8",
+        "382b5279-9c50-5765-b916-8eaa14f050e7",
+        "6373b7a6-74fe-53a0-b759-3a3a5f618061"
+       ]
+      },
+      {
+       "key": "additional",
+       "label": "Լրացուցիչ վերջնարդյունքներ",
+       "skillIds": [
+        "d3aa893b-07f9-591e-89a4-ecce14306ecf"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "e50673ec-767a-51c8-9936-9cfe31c438dd",
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+      "81e71d34-04bf-5fcb-ace8-41f7e78e33c8",
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+      "43734dc0-44fd-5e1d-9924-d94db5383a18",
+      "356028b3-ad67-5f97-a340-568473d378e3",
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+      "382b5279-9c50-5765-b916-8eaa14f050e7",
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+      "ff9e438a-6741-5c57-9825-06e1d01912df",
+      "6373b7a6-74fe-53a0-b759-3a3a5f618061",
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c",
+      "d3aa893b-07f9-591e-89a4-ecce14306ecf"
+     ],
+     "curriculumReleaseId": "18eb78e8-79f7-5307-bef2-38c4baa1d809",
+     "plannedQuestionCount": 8,
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "232fe3fd-ddac-503c-9a55-99a4e866a7f4"
+    },
+    "enabledItemCount": 138,
+    "independentSmeReview": "deferred",
+    "historicalExposureDisposition": "pending_final_review"
+   },
+   "diagnostic": {
+    "provenance": "exact_snapshot",
+    "assessmentPolicy": {
+     "mode": "diagnostic",
+     "unitId": "5ebe46f5-5542-5a1e-bfbd-14e4e5b784ca",
+     "version": 1,
+     "policyKey": "physics7-u04-pilot-20261018-diagnostic",
+     "hintsAllowed": false,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ փորձերի կատարումը չի գնահատվում",
+       "skillIds": [
+        "e50673ec-767a-51c8-9936-9cfe31c438dd",
+        "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+        "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+        "43734dc0-44fd-5e1d-9924-d94db5383a18",
+        "356028b3-ad67-5f97-a340-568473d378e3",
+        "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+        "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+        "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+        "ff9e438a-6741-5c57-9825-06e1d01912df",
+        "78b7bde8-69d1-53aa-8553-16001cf86e5c"
+       ]
+      },
+      {
+       "key": "supporting",
+       "label": "Օժանդակ հմտություններ",
+       "skillIds": [
+        "81e71d34-04bf-5fcb-ace8-41f7e78e33c8",
+        "382b5279-9c50-5765-b916-8eaa14f050e7",
+        "6373b7a6-74fe-53a0-b759-3a3a5f618061"
+       ]
+      },
+      {
+       "key": "additional",
+       "label": "Լրացուցիչ վերջնարդյունքներ",
+       "skillIds": [
+        "d3aa893b-07f9-591e-89a4-ecce14306ecf"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": false,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "e50673ec-767a-51c8-9936-9cfe31c438dd",
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+      "81e71d34-04bf-5fcb-ace8-41f7e78e33c8",
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+      "43734dc0-44fd-5e1d-9924-d94db5383a18",
+      "356028b3-ad67-5f97-a340-568473d378e3",
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+      "382b5279-9c50-5765-b916-8eaa14f050e7",
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+      "ff9e438a-6741-5c57-9825-06e1d01912df",
+      "6373b7a6-74fe-53a0-b759-3a3a5f618061",
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c",
+      "d3aa893b-07f9-591e-89a4-ecce14306ecf"
+     ],
+     "curriculumReleaseId": "18eb78e8-79f7-5307-bef2-38c4baa1d809",
+     "plannedQuestionCount": 19,
+     "questionCountBySkill": {
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b": 1,
+      "356028b3-ad67-5f97-a340-568473d378e3": 1,
+      "382b5279-9c50-5765-b916-8eaa14f050e7": 1,
+      "43734dc0-44fd-5e1d-9924-d94db5383a18": 2,
+      "6373b7a6-74fe-53a0-b759-3a3a5f618061": 1,
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c": 2,
+      "81e71d34-04bf-5fcb-ace8-41f7e78e33c8": 1,
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b": 1,
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd": 1,
+      "d3aa893b-07f9-591e-89a4-ecce14306ecf": 1,
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650": 2,
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a": 2,
+      "e50673ec-767a-51c8-9936-9cfe31c438dd": 1,
+      "ff9e438a-6741-5c57-9825-06e1d01912df": 2
+     },
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "maximumCompletedBaselines": 1,
+     "learningModelConfigurationId": "232fe3fd-ddac-503c-9a55-99a4e866a7f4"
+    },
+    "enabledItemCount": 38,
+    "independentSmeReview": "deferred",
+    "historicalExposureDisposition": "pending_final_review"
+   },
+   "mastery_check": {
+    "provenance": "exact_snapshot",
+    "assessmentPolicy": {
+     "mode": "mastery_check",
+     "unitId": "5ebe46f5-5542-5a1e-bfbd-14e4e5b784ca",
+     "version": 1,
+     "policyKey": "physics7-u04-pilot-20261018-mastery_check",
+     "hintsAllowed": false,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "minimumPercent": 80,
+     "scoredSkillIds": [
+      "e50673ec-767a-51c8-9936-9cfe31c438dd",
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+      "43734dc0-44fd-5e1d-9924-d94db5383a18",
+      "356028b3-ad67-5f97-a340-568473d378e3",
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+      "ff9e438a-6741-5c57-9825-06e1d01912df",
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c"
+     ],
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ փորձերի կատարումը չի գնահատվում",
+       "skillIds": [
+        "e50673ec-767a-51c8-9936-9cfe31c438dd",
+        "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+        "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+        "43734dc0-44fd-5e1d-9924-d94db5383a18",
+        "356028b3-ad67-5f97-a340-568473d378e3",
+        "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+        "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+        "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+        "ff9e438a-6741-5c57-9825-06e1d01912df",
+        "78b7bde8-69d1-53aa-8553-16001cf86e5c"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "e50673ec-767a-51c8-9936-9cfe31c438dd",
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+      "43734dc0-44fd-5e1d-9924-d94db5383a18",
+      "356028b3-ad67-5f97-a340-568473d378e3",
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+      "ff9e438a-6741-5c57-9825-06e1d01912df",
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c"
+     ],
+     "readinessSkillIds": [
+      "e50673ec-767a-51c8-9936-9cfe31c438dd",
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+      "43734dc0-44fd-5e1d-9924-d94db5383a18",
+      "356028b3-ad67-5f97-a340-568473d378e3",
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+      "ff9e438a-6741-5c57-9825-06e1d01912df",
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c"
+     ],
+     "curriculumReleaseId": "18eb78e8-79f7-5307-bef2-38c4baa1d809",
+     "plannedQuestionCount": 15,
+     "questionCountBySkill": {
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b": 1,
+      "356028b3-ad67-5f97-a340-568473d378e3": 1,
+      "43734dc0-44fd-5e1d-9924-d94db5383a18": 2,
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c": 2,
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b": 1,
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd": 1,
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650": 2,
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a": 2,
+      "e50673ec-767a-51c8-9936-9cfe31c438dd": 1,
+      "ff9e438a-6741-5c57-9825-06e1d01912df": 2
+     },
+     "minimumCorrectBySkill": {
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b": 1,
+      "356028b3-ad67-5f97-a340-568473d378e3": 1,
+      "43734dc0-44fd-5e1d-9924-d94db5383a18": 1,
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c": 1,
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b": 1,
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd": 1,
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650": 1,
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a": 1,
+      "e50673ec-767a-51c8-9936-9cfe31c438dd": 1,
+      "ff9e438a-6741-5c57-9825-06e1d01912df": 1
+     },
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "232fe3fd-ddac-503c-9a55-99a4e866a7f4"
+    },
+    "enabledItemCount": 45,
+    "independentSmeReview": "deferred",
+    "masteryFormSelection": {
+     "formIds": [
+      "66f411aa-4744-50da-98df-038f0c13aeb1",
+      "29f4e3ae-d4f3-5d52-8eb6-88ff4058225a",
+      "bb660b11-05f6-5530-8bcc-4ec293bbf53b"
+     ],
+     "schemaVersion": "haiedu-mastery-form-selection-v1",
+     "selectionStrategy": "ordered-unseen-whole-form-v1"
+    },
+    "historicalExposureDisposition": "pending_final_review"
+   },
+   "chapter_review": {
+    "provenance": "exact_snapshot",
+    "assessmentPolicy": {
+     "mode": "chapter_review",
+     "unitId": "5ebe46f5-5542-5a1e-bfbd-14e4e5b784ca",
+     "version": 1,
+     "policyKey": "physics7-u04-pilot-20261018-chapter_review",
+     "hintsAllowed": true,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ փորձերի կատարումը չի գնահատվում",
+       "skillIds": [
+        "e50673ec-767a-51c8-9936-9cfe31c438dd",
+        "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+        "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+        "43734dc0-44fd-5e1d-9924-d94db5383a18",
+        "356028b3-ad67-5f97-a340-568473d378e3",
+        "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+        "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+        "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+        "ff9e438a-6741-5c57-9825-06e1d01912df",
+        "78b7bde8-69d1-53aa-8553-16001cf86e5c"
+       ]
+      },
+      {
+       "key": "supporting",
+       "label": "Օժանդակ հմտություններ",
+       "skillIds": [
+        "81e71d34-04bf-5fcb-ace8-41f7e78e33c8",
+        "382b5279-9c50-5765-b916-8eaa14f050e7",
+        "6373b7a6-74fe-53a0-b759-3a3a5f618061"
+       ]
+      },
+      {
+       "key": "additional",
+       "label": "Լրացուցիչ վերջնարդյունքներ",
+       "skillIds": [
+        "d3aa893b-07f9-591e-89a4-ecce14306ecf"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "e50673ec-767a-51c8-9936-9cfe31c438dd",
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+      "81e71d34-04bf-5fcb-ace8-41f7e78e33c8",
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+      "43734dc0-44fd-5e1d-9924-d94db5383a18",
+      "356028b3-ad67-5f97-a340-568473d378e3",
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+      "382b5279-9c50-5765-b916-8eaa14f050e7",
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+      "ff9e438a-6741-5c57-9825-06e1d01912df",
+      "6373b7a6-74fe-53a0-b759-3a3a5f618061",
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c",
+      "d3aa893b-07f9-591e-89a4-ecce14306ecf"
+     ],
+     "curriculumReleaseId": "18eb78e8-79f7-5307-bef2-38c4baa1d809",
+     "plannedQuestionCount": 12,
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "232fe3fd-ddac-503c-9a55-99a4e866a7f4"
+    },
+    "enabledItemCount": 138,
+    "sourceBlueprintId": "b98cdb98-b695-57a0-9c16-55db4a4d3fef",
+    "independentSmeReview": "deferred",
+    "historicalExposureDisposition": "pending_final_review"
+   }
+  },
+  "blueprints": {
+   "practice": "b98cdb98-b695-57a0-9c16-55db4a4d3fef",
+   "diagnostic": "fac2012d-e49f-5e67-be0c-082ac2b28058",
+   "mastery_check": "615d72f2-f973-5e11-ad25-64164d4cadbd",
+   "chapter_review": "54d14a6b-0e2f-5222-a569-a4b2cc55edee"
+  },
+  "configuration": {
+   "hinting": {
+    "levels": [
+     "orient",
+     "strategy",
+     "analogous_worked_example"
+    ],
+    "practiceOnly": true,
+    "resolverOrder": [
+     "error_specific_template",
+     "default_template",
+     "skill_fallback"
+    ],
+    "liveAiGeneration": false,
+    "postErrorHelpAllowed": true,
+    "independentConfirmationRequired": true,
+    "preAnswerHelpRequiresBlankDraft": true
+   },
+   "mastery": {
+    "priorBeta": 2,
+    "priorAlpha": 2,
+    "initialScore": 0.5,
+    "secureAtOrAbove": 0.72,
+    "difficultyWeight": {
+     "formula": "0.8 + 0.1*difficulty",
+     "weightMax": 1.3,
+     "weightMin": 0.9,
+     "difficultyMax": 5,
+     "difficultyMin": 1
+    },
+    "needsSupportBelow": 0.45,
+    "minimumEvidenceCount": 3,
+    "hintedPositiveMultiplier": 0.65,
+    "incorrectEvidenceHintReduction": false
+   },
+   "practice": {
+    "selectionPreference": [
+     "unseen",
+     "spaced_unresolved_error",
+     "least_recent_review",
+     "explicit_pool_exhaustion_repeat"
+    ],
+    "plannedSessionLength": 8,
+    "desiredDifficultyBands": [
+     {
+      "difficulty": 1,
+      "masteryBelow": 0.35
+     },
+     {
+      "difficulty": 2,
+      "masteryBelow": 0.55
+     },
+     {
+      "difficulty": 3,
+      "masteryBelow": 0.72
+     },
+     {
+      "difficulty": 4,
+      "masteryAtOrAbove": 0.72
+     }
+    ],
+    "selectionPolicyVersion": "11B-v1",
+    "consecutiveWrongAdjustment": {
+     "oneWrong": -1,
+     "twoOrMoreWrong": -2
+    },
+    "exactVariantCooldownRecentDistinctVariants": 3
+   },
+   "diagnostic": {
+    "bands": {
+     "strong": "2/2",
+     "developing": "1/2",
+     "not_assessed": "no evidence",
+     "needs_support": "0/2"
+    },
+    "feedbackMode": "deferred",
+    "itemsPerSkill": 2
+   },
+   "masteryCheck": {
+    "selection": "protected unseen-first / least-exposed",
+    "hintsAllowed": false,
+    "itemsPerSkill": 2,
+    "overallPassPercent": 80,
+    "minimumCorrectPerSkill": 1,
+    "failedRetestRequiresRemediation": true
+   },
+   "recentRecovery": {
+    "recentWindow": 5,
+    "hintFreeRequired": true,
+    "minimumUniqueItems": 4,
+    "minimumIndependentCorrect": 4
+   },
+   "recommendation": {
+    "scopeMode": "dual_scope_baseline",
+    "corePolicy": {
+     "default": "continue_current_skill",
+     "secureWithNextSkill": "advance_skill",
+     "insufficientEvidence": "collect_more_evidence",
+     "weakWithUnmetPrerequisite": "review_prerequisite"
+    },
+    "disposition": "intentionally separate scopes pending later policy-abstraction decision",
+    "dashboardPolicy": {
+     "priorityOrder": [
+      "resume_active_session",
+      "take_diagnostic_if_missing",
+      "needs_support_unfinished_skill",
+      "developing_unfinished_skill",
+      "first_unfinished_skill",
+      "unit_complete"
+     ],
+     "prerequisiteResolution": "recurse to earliest unmet prerequisite unless prerequisite diagnostic band is strong"
+    }
+   },
+   "assessmentPolicyContracts": [
+    {
+     "mode": "diagnostic",
+     "unitId": "5ebe46f5-5542-5a1e-bfbd-14e4e5b784ca",
+     "version": 1,
+     "policyKey": "physics7-u04-pilot-20261018-diagnostic",
+     "hintsAllowed": false,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ փորձերի կատարումը չի գնահատվում",
+       "skillIds": [
+        "e50673ec-767a-51c8-9936-9cfe31c438dd",
+        "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+        "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+        "43734dc0-44fd-5e1d-9924-d94db5383a18",
+        "356028b3-ad67-5f97-a340-568473d378e3",
+        "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+        "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+        "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+        "ff9e438a-6741-5c57-9825-06e1d01912df",
+        "78b7bde8-69d1-53aa-8553-16001cf86e5c"
+       ]
+      },
+      {
+       "key": "supporting",
+       "label": "Օժանդակ հմտություններ",
+       "skillIds": [
+        "81e71d34-04bf-5fcb-ace8-41f7e78e33c8",
+        "382b5279-9c50-5765-b916-8eaa14f050e7",
+        "6373b7a6-74fe-53a0-b759-3a3a5f618061"
+       ]
+      },
+      {
+       "key": "additional",
+       "label": "Լրացուցիչ վերջնարդյունքներ",
+       "skillIds": [
+        "d3aa893b-07f9-591e-89a4-ecce14306ecf"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": false,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "e50673ec-767a-51c8-9936-9cfe31c438dd",
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+      "81e71d34-04bf-5fcb-ace8-41f7e78e33c8",
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+      "43734dc0-44fd-5e1d-9924-d94db5383a18",
+      "356028b3-ad67-5f97-a340-568473d378e3",
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+      "382b5279-9c50-5765-b916-8eaa14f050e7",
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+      "ff9e438a-6741-5c57-9825-06e1d01912df",
+      "6373b7a6-74fe-53a0-b759-3a3a5f618061",
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c",
+      "d3aa893b-07f9-591e-89a4-ecce14306ecf"
+     ],
+     "curriculumReleaseId": "18eb78e8-79f7-5307-bef2-38c4baa1d809",
+     "plannedQuestionCount": 19,
+     "questionCountBySkill": {
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b": 1,
+      "356028b3-ad67-5f97-a340-568473d378e3": 1,
+      "382b5279-9c50-5765-b916-8eaa14f050e7": 1,
+      "43734dc0-44fd-5e1d-9924-d94db5383a18": 2,
+      "6373b7a6-74fe-53a0-b759-3a3a5f618061": 1,
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c": 2,
+      "81e71d34-04bf-5fcb-ace8-41f7e78e33c8": 1,
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b": 1,
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd": 1,
+      "d3aa893b-07f9-591e-89a4-ecce14306ecf": 1,
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650": 2,
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a": 2,
+      "e50673ec-767a-51c8-9936-9cfe31c438dd": 1,
+      "ff9e438a-6741-5c57-9825-06e1d01912df": 2
+     },
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "maximumCompletedBaselines": 1,
+     "learningModelConfigurationId": "232fe3fd-ddac-503c-9a55-99a4e866a7f4"
+    },
+    {
+     "mode": "practice",
+     "unitId": "5ebe46f5-5542-5a1e-bfbd-14e4e5b784ca",
+     "version": 1,
+     "policyKey": "physics7-u04-pilot-20261018-practice",
+     "hintsAllowed": true,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ փորձերի կատարումը չի գնահատվում",
+       "skillIds": [
+        "e50673ec-767a-51c8-9936-9cfe31c438dd",
+        "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+        "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+        "43734dc0-44fd-5e1d-9924-d94db5383a18",
+        "356028b3-ad67-5f97-a340-568473d378e3",
+        "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+        "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+        "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+        "ff9e438a-6741-5c57-9825-06e1d01912df",
+        "78b7bde8-69d1-53aa-8553-16001cf86e5c"
+       ]
+      },
+      {
+       "key": "supporting",
+       "label": "Օժանդակ հմտություններ",
+       "skillIds": [
+        "81e71d34-04bf-5fcb-ace8-41f7e78e33c8",
+        "382b5279-9c50-5765-b916-8eaa14f050e7",
+        "6373b7a6-74fe-53a0-b759-3a3a5f618061"
+       ]
+      },
+      {
+       "key": "additional",
+       "label": "Լրացուցիչ վերջնարդյունքներ",
+       "skillIds": [
+        "d3aa893b-07f9-591e-89a4-ecce14306ecf"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "e50673ec-767a-51c8-9936-9cfe31c438dd",
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+      "81e71d34-04bf-5fcb-ace8-41f7e78e33c8",
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+      "43734dc0-44fd-5e1d-9924-d94db5383a18",
+      "356028b3-ad67-5f97-a340-568473d378e3",
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+      "382b5279-9c50-5765-b916-8eaa14f050e7",
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+      "ff9e438a-6741-5c57-9825-06e1d01912df",
+      "6373b7a6-74fe-53a0-b759-3a3a5f618061",
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c",
+      "d3aa893b-07f9-591e-89a4-ecce14306ecf"
+     ],
+     "curriculumReleaseId": "18eb78e8-79f7-5307-bef2-38c4baa1d809",
+     "plannedQuestionCount": 8,
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "232fe3fd-ddac-503c-9a55-99a4e866a7f4"
+    },
+    {
+     "mode": "mastery_check",
+     "unitId": "5ebe46f5-5542-5a1e-bfbd-14e4e5b784ca",
+     "version": 1,
+     "policyKey": "physics7-u04-pilot-20261018-mastery_check",
+     "hintsAllowed": false,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "minimumPercent": 80,
+     "scoredSkillIds": [
+      "e50673ec-767a-51c8-9936-9cfe31c438dd",
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+      "43734dc0-44fd-5e1d-9924-d94db5383a18",
+      "356028b3-ad67-5f97-a340-568473d378e3",
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+      "ff9e438a-6741-5c57-9825-06e1d01912df",
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c"
+     ],
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ փորձերի կատարումը չի գնահատվում",
+       "skillIds": [
+        "e50673ec-767a-51c8-9936-9cfe31c438dd",
+        "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+        "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+        "43734dc0-44fd-5e1d-9924-d94db5383a18",
+        "356028b3-ad67-5f97-a340-568473d378e3",
+        "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+        "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+        "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+        "ff9e438a-6741-5c57-9825-06e1d01912df",
+        "78b7bde8-69d1-53aa-8553-16001cf86e5c"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "e50673ec-767a-51c8-9936-9cfe31c438dd",
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+      "43734dc0-44fd-5e1d-9924-d94db5383a18",
+      "356028b3-ad67-5f97-a340-568473d378e3",
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+      "ff9e438a-6741-5c57-9825-06e1d01912df",
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c"
+     ],
+     "readinessSkillIds": [
+      "e50673ec-767a-51c8-9936-9cfe31c438dd",
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+      "43734dc0-44fd-5e1d-9924-d94db5383a18",
+      "356028b3-ad67-5f97-a340-568473d378e3",
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+      "ff9e438a-6741-5c57-9825-06e1d01912df",
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c"
+     ],
+     "curriculumReleaseId": "18eb78e8-79f7-5307-bef2-38c4baa1d809",
+     "plannedQuestionCount": 15,
+     "questionCountBySkill": {
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b": 1,
+      "356028b3-ad67-5f97-a340-568473d378e3": 1,
+      "43734dc0-44fd-5e1d-9924-d94db5383a18": 2,
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c": 2,
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b": 1,
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd": 1,
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650": 2,
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a": 2,
+      "e50673ec-767a-51c8-9936-9cfe31c438dd": 1,
+      "ff9e438a-6741-5c57-9825-06e1d01912df": 2
+     },
+     "minimumCorrectBySkill": {
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b": 1,
+      "356028b3-ad67-5f97-a340-568473d378e3": 1,
+      "43734dc0-44fd-5e1d-9924-d94db5383a18": 1,
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c": 1,
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b": 1,
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd": 1,
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650": 1,
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a": 1,
+      "e50673ec-767a-51c8-9936-9cfe31c438dd": 1,
+      "ff9e438a-6741-5c57-9825-06e1d01912df": 1
+     },
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "232fe3fd-ddac-503c-9a55-99a4e866a7f4"
+    },
+    {
+     "mode": "chapter_review",
+     "unitId": "5ebe46f5-5542-5a1e-bfbd-14e4e5b784ca",
+     "version": 1,
+     "policyKey": "physics7-u04-pilot-20261018-chapter_review",
+     "hintsAllowed": true,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ փորձերի կատարումը չի գնահատվում",
+       "skillIds": [
+        "e50673ec-767a-51c8-9936-9cfe31c438dd",
+        "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+        "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+        "43734dc0-44fd-5e1d-9924-d94db5383a18",
+        "356028b3-ad67-5f97-a340-568473d378e3",
+        "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+        "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+        "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+        "ff9e438a-6741-5c57-9825-06e1d01912df",
+        "78b7bde8-69d1-53aa-8553-16001cf86e5c"
+       ]
+      },
+      {
+       "key": "supporting",
+       "label": "Օժանդակ հմտություններ",
+       "skillIds": [
+        "81e71d34-04bf-5fcb-ace8-41f7e78e33c8",
+        "382b5279-9c50-5765-b916-8eaa14f050e7",
+        "6373b7a6-74fe-53a0-b759-3a3a5f618061"
+       ]
+      },
+      {
+       "key": "additional",
+       "label": "Լրացուցիչ վերջնարդյունքներ",
+       "skillIds": [
+        "d3aa893b-07f9-591e-89a4-ecce14306ecf"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "e50673ec-767a-51c8-9936-9cfe31c438dd",
+      "15aabee0-a1b4-55f9-aa85-050c02baeb4b",
+      "81e71d34-04bf-5fcb-ace8-41f7e78e33c8",
+      "8f63124a-f78e-51d5-86a4-2d30df2b039b",
+      "43734dc0-44fd-5e1d-9924-d94db5383a18",
+      "356028b3-ad67-5f97-a340-568473d378e3",
+      "cabe4921-4a09-5312-ba67-b50e5eddd8fd",
+      "debbb0d7-e49a-5bf1-b85c-17ecc4024650",
+      "382b5279-9c50-5765-b916-8eaa14f050e7",
+      "dfb69d6c-690e-5b60-8d66-1289d8f6865a",
+      "ff9e438a-6741-5c57-9825-06e1d01912df",
+      "6373b7a6-74fe-53a0-b759-3a3a5f618061",
+      "78b7bde8-69d1-53aa-8553-16001cf86e5c",
+      "d3aa893b-07f9-591e-89a4-ecce14306ecf"
+     ],
+     "curriculumReleaseId": "18eb78e8-79f7-5307-bef2-38c4baa1d809",
+     "plannedQuestionCount": 12,
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "232fe3fd-ddac-503c-9a55-99a4e866a7f4"
+    }
+   ]
+  },
+  "counts": {
+   "practice": {
+    "S01": 8,
+    "S02": 8,
+    "S03": 12,
+    "S04": 10,
+    "S05": 12,
+    "S06": 10,
+    "S07": 8,
+    "S08": 12,
+    "S09": 8,
+    "S10": 12,
+    "S11": 12,
+    "S12": 8,
+    "S13": 12,
+    "S14": 6
+   },
+   "diagnostic": {
+    "S01": 2,
+    "S02": 2,
+    "S03": 2,
+    "S04": 2,
+    "S05": 4,
+    "S06": 2,
+    "S07": 2,
+    "S08": 4,
+    "S09": 2,
+    "S10": 4,
+    "S11": 4,
+    "S12": 2,
+    "S13": 4,
+    "S14": 2
+   },
+   "mastery_check": {
+    "S01": 3,
+    "S02": 3,
+    "S04": 3,
+    "S05": 6,
+    "S06": 3,
+    "S07": 3,
+    "S08": 6,
+    "S10": 6,
+    "S11": 6,
+    "S13": 6
+   }
+  }
+ },
+ {
+  "code": "PHY7-U05",
+  "unit": "502f9a3e-6b4b-51a3-bf33-16d919299364",
+  "forms": [
+   "85c066da-da29-5281-b407-645250fdca42",
+   "e491d2ec-bdfb-5044-8715-20e5e7c09a47",
+   "a089313b-9e4b-5e75-8507-6e400af25b7e"
+  ],
+  "model": "a57c0430-7f37-5eaf-820f-b7c0711da2ad",
+  "review": 12,
+  "skills": [
+   [
+    "PHY7-U05-S01",
+    "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+    "Մեխանիկական աշխատանքի իմաստը և միավորը"
+   ],
+   [
+    "PHY7-U05-S02",
+    "f49578d7-0728-5a2d-b042-46c2609d54a9",
+    "Մեխանիկական աշխատանքի հաշվում"
+   ],
+   [
+    "PHY7-U05-S03",
+    "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+    "Հզորության իմաստը, միավորը և հաշվումը"
+   ],
+   [
+    "PHY7-U05-S04",
+    "6361692a-0026-5cd5-ac67-b9999a54f012",
+    "Լծակի կառուցվածքը և ուժի բազուկը"
+   ],
+   [
+    "PHY7-U05-S05",
+    "c7c50e44-4f94-5522-a237-ad88a13a7600",
+    "Լծակի հավասարակշռության պայմանը"
+   ],
+   [
+    "PHY7-U05-S06",
+    "c342bfdc-fd31-5e55-915c-bb3722954f23",
+    "Անշարժ և շարժական ճախարակներ"
+   ],
+   [
+    "PHY7-U05-S07",
+    "3b3836b1-1171-5d57-b78e-dd08af74273d",
+    "Թեք հարթությունը և մեխանիկայի «ոսկի կանոնը»"
+   ],
+   [
+    "PHY7-U05-S08",
+    "96bee62d-2e14-51ff-8f16-5d2eb41704e0",
+    "Օգտակար գործողության գործակիցը"
+   ],
+   [
+    "PHY7-U05-S09",
+    "270751b7-3838-5487-9a56-5682ad24f647",
+    "Ձիաուժը՝ որպես հզորության միավոր"
+   ],
+   [
+    "PHY7-U05-S10",
+    "e8ef6e09-017e-5458-9165-4b9be4faa6f8",
+    "Պարզ մեխանիզմների կիրառությունները"
+   ]
+  ],
+  "pointer": "0c909281-1b38-5098-8582-8698dbd4047a",
+  "release": "a2d0c2da-c04f-5900-a45d-dd325fe24324",
+  "lifecycle": "514229ff-31e6-406b-a92d-eedda258d4eb",
+  "programme": "258955e9-30e7-43ef-95c5-324a53143270",
+  "snapshots": {
+   "practice": {
+    "provenance": "exact_snapshot",
+    "assessmentPolicy": {
+     "mode": "practice",
+     "unitId": "502f9a3e-6b4b-51a3-bf33-16d919299364",
+     "version": 1,
+     "policyKey": "physics7-u05-pilot-20261019-practice",
+     "hintsAllowed": true,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ լաբորատոր աշխատանքների կատարումը չի գնահատվում",
+       "skillIds": [
+        "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+        "f49578d7-0728-5a2d-b042-46c2609d54a9",
+        "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+        "6361692a-0026-5cd5-ac67-b9999a54f012",
+        "c7c50e44-4f94-5522-a237-ad88a13a7600",
+        "c342bfdc-fd31-5e55-915c-bb3722954f23",
+        "3b3836b1-1171-5d57-b78e-dd08af74273d",
+        "96bee62d-2e14-51ff-8f16-5d2eb41704e0"
+       ]
+      },
+      {
+       "key": "additional",
+       "label": "Լրացուցիչ վերջնարդյունքներ",
+       "skillIds": [
+        "270751b7-3838-5487-9a56-5682ad24f647",
+        "e8ef6e09-017e-5458-9165-4b9be4faa6f8"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+      "f49578d7-0728-5a2d-b042-46c2609d54a9",
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+      "6361692a-0026-5cd5-ac67-b9999a54f012",
+      "c7c50e44-4f94-5522-a237-ad88a13a7600",
+      "c342bfdc-fd31-5e55-915c-bb3722954f23",
+      "3b3836b1-1171-5d57-b78e-dd08af74273d",
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0",
+      "270751b7-3838-5487-9a56-5682ad24f647",
+      "e8ef6e09-017e-5458-9165-4b9be4faa6f8"
+     ],
+     "curriculumReleaseId": "a2d0c2da-c04f-5900-a45d-dd325fe24324",
+     "plannedQuestionCount": 8,
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "a57c0430-7f37-5eaf-820f-b7c0711da2ad"
+    },
+    "enabledItemCount": 88,
+    "independentSmeReview": "deferred",
+    "historicalExposureDisposition": "pending_final_review"
+   },
+   "diagnostic": {
+    "provenance": "exact_snapshot",
+    "assessmentPolicy": {
+     "mode": "diagnostic",
+     "unitId": "502f9a3e-6b4b-51a3-bf33-16d919299364",
+     "version": 1,
+     "policyKey": "physics7-u05-pilot-20261019-diagnostic",
+     "hintsAllowed": false,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ լաբորատոր աշխատանքների կատարումը չի գնահատվում",
+       "skillIds": [
+        "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+        "f49578d7-0728-5a2d-b042-46c2609d54a9",
+        "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+        "6361692a-0026-5cd5-ac67-b9999a54f012",
+        "c7c50e44-4f94-5522-a237-ad88a13a7600",
+        "c342bfdc-fd31-5e55-915c-bb3722954f23",
+        "3b3836b1-1171-5d57-b78e-dd08af74273d",
+        "96bee62d-2e14-51ff-8f16-5d2eb41704e0"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": false,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+      "f49578d7-0728-5a2d-b042-46c2609d54a9",
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+      "6361692a-0026-5cd5-ac67-b9999a54f012",
+      "c7c50e44-4f94-5522-a237-ad88a13a7600",
+      "c342bfdc-fd31-5e55-915c-bb3722954f23",
+      "3b3836b1-1171-5d57-b78e-dd08af74273d",
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0"
+     ],
+     "curriculumReleaseId": "a2d0c2da-c04f-5900-a45d-dd325fe24324",
+     "plannedQuestionCount": 12,
+     "questionCountBySkill": {
+      "3b3836b1-1171-5d57-b78e-dd08af74273d": 1,
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75": 2,
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd": 1,
+      "6361692a-0026-5cd5-ac67-b9999a54f012": 1,
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0": 2,
+      "c342bfdc-fd31-5e55-915c-bb3722954f23": 2,
+      "c7c50e44-4f94-5522-a237-ad88a13a7600": 2,
+      "f49578d7-0728-5a2d-b042-46c2609d54a9": 1
+     },
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "maximumCompletedBaselines": 1,
+     "learningModelConfigurationId": "a57c0430-7f37-5eaf-820f-b7c0711da2ad"
+    },
+    "enabledItemCount": 24,
+    "independentSmeReview": "deferred",
+    "historicalExposureDisposition": "pending_final_review"
+   },
+   "mastery_check": {
+    "provenance": "exact_snapshot",
+    "assessmentPolicy": {
+     "mode": "mastery_check",
+     "unitId": "502f9a3e-6b4b-51a3-bf33-16d919299364",
+     "version": 1,
+     "policyKey": "physics7-u05-pilot-20261019-mastery_check",
+     "hintsAllowed": false,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "minimumPercent": 80,
+     "scoredSkillIds": [
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+      "f49578d7-0728-5a2d-b042-46c2609d54a9",
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+      "6361692a-0026-5cd5-ac67-b9999a54f012",
+      "c7c50e44-4f94-5522-a237-ad88a13a7600",
+      "c342bfdc-fd31-5e55-915c-bb3722954f23",
+      "3b3836b1-1171-5d57-b78e-dd08af74273d",
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0"
+     ],
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ լաբորատոր աշխատանքների կատարումը չի գնահատվում",
+       "skillIds": [
+        "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+        "f49578d7-0728-5a2d-b042-46c2609d54a9",
+        "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+        "6361692a-0026-5cd5-ac67-b9999a54f012",
+        "c7c50e44-4f94-5522-a237-ad88a13a7600",
+        "c342bfdc-fd31-5e55-915c-bb3722954f23",
+        "3b3836b1-1171-5d57-b78e-dd08af74273d",
+        "96bee62d-2e14-51ff-8f16-5d2eb41704e0"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+      "f49578d7-0728-5a2d-b042-46c2609d54a9",
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+      "6361692a-0026-5cd5-ac67-b9999a54f012",
+      "c7c50e44-4f94-5522-a237-ad88a13a7600",
+      "c342bfdc-fd31-5e55-915c-bb3722954f23",
+      "3b3836b1-1171-5d57-b78e-dd08af74273d",
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0"
+     ],
+     "readinessSkillIds": [
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+      "f49578d7-0728-5a2d-b042-46c2609d54a9",
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+      "6361692a-0026-5cd5-ac67-b9999a54f012",
+      "c7c50e44-4f94-5522-a237-ad88a13a7600",
+      "c342bfdc-fd31-5e55-915c-bb3722954f23",
+      "3b3836b1-1171-5d57-b78e-dd08af74273d",
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0"
+     ],
+     "curriculumReleaseId": "a2d0c2da-c04f-5900-a45d-dd325fe24324",
+     "plannedQuestionCount": 12,
+     "questionCountBySkill": {
+      "3b3836b1-1171-5d57-b78e-dd08af74273d": 1,
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75": 2,
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd": 1,
+      "6361692a-0026-5cd5-ac67-b9999a54f012": 1,
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0": 2,
+      "c342bfdc-fd31-5e55-915c-bb3722954f23": 2,
+      "c7c50e44-4f94-5522-a237-ad88a13a7600": 2,
+      "f49578d7-0728-5a2d-b042-46c2609d54a9": 1
+     },
+     "minimumCorrectBySkill": {
+      "3b3836b1-1171-5d57-b78e-dd08af74273d": 1,
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75": 1,
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd": 1,
+      "6361692a-0026-5cd5-ac67-b9999a54f012": 1,
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0": 1,
+      "c342bfdc-fd31-5e55-915c-bb3722954f23": 1,
+      "c7c50e44-4f94-5522-a237-ad88a13a7600": 1,
+      "f49578d7-0728-5a2d-b042-46c2609d54a9": 1
+     },
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "a57c0430-7f37-5eaf-820f-b7c0711da2ad"
+    },
+    "enabledItemCount": 36,
+    "independentSmeReview": "deferred",
+    "masteryFormSelection": {
+     "formIds": [
+      "85c066da-da29-5281-b407-645250fdca42",
+      "e491d2ec-bdfb-5044-8715-20e5e7c09a47",
+      "a089313b-9e4b-5e75-8507-6e400af25b7e"
+     ],
+     "schemaVersion": "haiedu-mastery-form-selection-v1",
+     "selectionStrategy": "ordered-unseen-whole-form-v1"
+    },
+    "historicalExposureDisposition": "pending_final_review"
+   },
+   "chapter_review": {
+    "provenance": "exact_snapshot",
+    "assessmentPolicy": {
+     "mode": "chapter_review",
+     "unitId": "502f9a3e-6b4b-51a3-bf33-16d919299364",
+     "version": 1,
+     "policyKey": "physics7-u05-pilot-20261019-chapter_review",
+     "hintsAllowed": true,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ լաբորատոր աշխատանքների կատարումը չի գնահատվում",
+       "skillIds": [
+        "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+        "f49578d7-0728-5a2d-b042-46c2609d54a9",
+        "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+        "6361692a-0026-5cd5-ac67-b9999a54f012",
+        "c7c50e44-4f94-5522-a237-ad88a13a7600",
+        "c342bfdc-fd31-5e55-915c-bb3722954f23",
+        "3b3836b1-1171-5d57-b78e-dd08af74273d",
+        "96bee62d-2e14-51ff-8f16-5d2eb41704e0"
+       ]
+      },
+      {
+       "key": "additional",
+       "label": "Լրացուցիչ վերջնարդյունքներ",
+       "skillIds": [
+        "270751b7-3838-5487-9a56-5682ad24f647",
+        "e8ef6e09-017e-5458-9165-4b9be4faa6f8"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+      "f49578d7-0728-5a2d-b042-46c2609d54a9",
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+      "6361692a-0026-5cd5-ac67-b9999a54f012",
+      "c7c50e44-4f94-5522-a237-ad88a13a7600",
+      "c342bfdc-fd31-5e55-915c-bb3722954f23",
+      "3b3836b1-1171-5d57-b78e-dd08af74273d",
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0",
+      "270751b7-3838-5487-9a56-5682ad24f647",
+      "e8ef6e09-017e-5458-9165-4b9be4faa6f8"
+     ],
+     "curriculumReleaseId": "a2d0c2da-c04f-5900-a45d-dd325fe24324",
+     "plannedQuestionCount": 12,
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "a57c0430-7f37-5eaf-820f-b7c0711da2ad"
+    },
+    "enabledItemCount": 88,
+    "sourceBlueprintId": "430e6d2b-5ac3-5408-90d3-2f6d085ea76a",
+    "independentSmeReview": "deferred",
+    "historicalExposureDisposition": "pending_final_review"
+   }
+  },
+  "blueprints": {
+   "practice": "430e6d2b-5ac3-5408-90d3-2f6d085ea76a",
+   "diagnostic": "d3fce45e-97e5-58aa-bccc-6bfce27959f1",
+   "mastery_check": "0b570e04-c2d9-5692-914a-e88fc3769806",
+   "chapter_review": "20d78561-048d-5925-a77e-e716def45b3e"
+  },
+  "configuration": {
+   "hinting": {
+    "levels": [
+     "orient",
+     "strategy",
+     "analogous_worked_example"
+    ],
+    "practiceOnly": true,
+    "resolverOrder": [
+     "error_specific_template",
+     "default_template",
+     "skill_fallback"
+    ],
+    "liveAiGeneration": false,
+    "postErrorHelpAllowed": true,
+    "independentConfirmationRequired": true,
+    "preAnswerHelpRequiresBlankDraft": true
+   },
+   "mastery": {
+    "priorBeta": 2,
+    "priorAlpha": 2,
+    "initialScore": 0.5,
+    "secureAtOrAbove": 0.72,
+    "difficultyWeight": {
+     "formula": "0.8 + 0.1*difficulty",
+     "weightMax": 1.3,
+     "weightMin": 0.9,
+     "difficultyMax": 5,
+     "difficultyMin": 1
+    },
+    "needsSupportBelow": 0.45,
+    "minimumEvidenceCount": 3,
+    "hintedPositiveMultiplier": 0.65,
+    "incorrectEvidenceHintReduction": false
+   },
+   "practice": {
+    "selectionPreference": [
+     "unseen",
+     "spaced_unresolved_error",
+     "least_recent_review",
+     "explicit_pool_exhaustion_repeat"
+    ],
+    "plannedSessionLength": 8,
+    "desiredDifficultyBands": [
+     {
+      "difficulty": 1,
+      "masteryBelow": 0.35
+     },
+     {
+      "difficulty": 2,
+      "masteryBelow": 0.55
+     },
+     {
+      "difficulty": 3,
+      "masteryBelow": 0.72
+     },
+     {
+      "difficulty": 4,
+      "masteryAtOrAbove": 0.72
+     }
+    ],
+    "selectionPolicyVersion": "11B-v1",
+    "consecutiveWrongAdjustment": {
+     "oneWrong": -1,
+     "twoOrMoreWrong": -2
+    },
+    "exactVariantCooldownRecentDistinctVariants": 3
+   },
+   "diagnostic": {
+    "bands": {
+     "strong": "2/2",
+     "developing": "1/2",
+     "not_assessed": "no evidence",
+     "needs_support": "0/2"
+    },
+    "feedbackMode": "deferred",
+    "itemsPerSkill": 2
+   },
+   "masteryCheck": {
+    "selection": "protected unseen-first / least-exposed",
+    "hintsAllowed": false,
+    "itemsPerSkill": 2,
+    "overallPassPercent": 80,
+    "minimumCorrectPerSkill": 1,
+    "failedRetestRequiresRemediation": true
+   },
+   "recentRecovery": {
+    "recentWindow": 5,
+    "hintFreeRequired": true,
+    "minimumUniqueItems": 4,
+    "minimumIndependentCorrect": 4
+   },
+   "recommendation": {
+    "scopeMode": "dual_scope_baseline",
+    "corePolicy": {
+     "default": "continue_current_skill",
+     "secureWithNextSkill": "advance_skill",
+     "insufficientEvidence": "collect_more_evidence",
+     "weakWithUnmetPrerequisite": "review_prerequisite"
+    },
+    "disposition": "intentionally separate scopes pending later policy-abstraction decision",
+    "dashboardPolicy": {
+     "priorityOrder": [
+      "resume_active_session",
+      "take_diagnostic_if_missing",
+      "needs_support_unfinished_skill",
+      "developing_unfinished_skill",
+      "first_unfinished_skill",
+      "unit_complete"
+     ],
+     "prerequisiteResolution": "recurse to earliest unmet prerequisite unless prerequisite diagnostic band is strong"
+    }
+   },
+   "assessmentPolicyContracts": [
+    {
+     "mode": "diagnostic",
+     "unitId": "502f9a3e-6b4b-51a3-bf33-16d919299364",
+     "version": 1,
+     "policyKey": "physics7-u05-pilot-20261019-diagnostic",
+     "hintsAllowed": false,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ լաբորատոր աշխատանքների կատարումը չի գնահատվում",
+       "skillIds": [
+        "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+        "f49578d7-0728-5a2d-b042-46c2609d54a9",
+        "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+        "6361692a-0026-5cd5-ac67-b9999a54f012",
+        "c7c50e44-4f94-5522-a237-ad88a13a7600",
+        "c342bfdc-fd31-5e55-915c-bb3722954f23",
+        "3b3836b1-1171-5d57-b78e-dd08af74273d",
+        "96bee62d-2e14-51ff-8f16-5d2eb41704e0"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": false,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+      "f49578d7-0728-5a2d-b042-46c2609d54a9",
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+      "6361692a-0026-5cd5-ac67-b9999a54f012",
+      "c7c50e44-4f94-5522-a237-ad88a13a7600",
+      "c342bfdc-fd31-5e55-915c-bb3722954f23",
+      "3b3836b1-1171-5d57-b78e-dd08af74273d",
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0"
+     ],
+     "curriculumReleaseId": "a2d0c2da-c04f-5900-a45d-dd325fe24324",
+     "plannedQuestionCount": 12,
+     "questionCountBySkill": {
+      "3b3836b1-1171-5d57-b78e-dd08af74273d": 1,
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75": 2,
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd": 1,
+      "6361692a-0026-5cd5-ac67-b9999a54f012": 1,
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0": 2,
+      "c342bfdc-fd31-5e55-915c-bb3722954f23": 2,
+      "c7c50e44-4f94-5522-a237-ad88a13a7600": 2,
+      "f49578d7-0728-5a2d-b042-46c2609d54a9": 1
+     },
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "maximumCompletedBaselines": 1,
+     "learningModelConfigurationId": "a57c0430-7f37-5eaf-820f-b7c0711da2ad"
+    },
+    {
+     "mode": "practice",
+     "unitId": "502f9a3e-6b4b-51a3-bf33-16d919299364",
+     "version": 1,
+     "policyKey": "physics7-u05-pilot-20261019-practice",
+     "hintsAllowed": true,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ լաբորատոր աշխատանքների կատարումը չի գնահատվում",
+       "skillIds": [
+        "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+        "f49578d7-0728-5a2d-b042-46c2609d54a9",
+        "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+        "6361692a-0026-5cd5-ac67-b9999a54f012",
+        "c7c50e44-4f94-5522-a237-ad88a13a7600",
+        "c342bfdc-fd31-5e55-915c-bb3722954f23",
+        "3b3836b1-1171-5d57-b78e-dd08af74273d",
+        "96bee62d-2e14-51ff-8f16-5d2eb41704e0"
+       ]
+      },
+      {
+       "key": "additional",
+       "label": "Լրացուցիչ վերջնարդյունքներ",
+       "skillIds": [
+        "270751b7-3838-5487-9a56-5682ad24f647",
+        "e8ef6e09-017e-5458-9165-4b9be4faa6f8"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+      "f49578d7-0728-5a2d-b042-46c2609d54a9",
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+      "6361692a-0026-5cd5-ac67-b9999a54f012",
+      "c7c50e44-4f94-5522-a237-ad88a13a7600",
+      "c342bfdc-fd31-5e55-915c-bb3722954f23",
+      "3b3836b1-1171-5d57-b78e-dd08af74273d",
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0",
+      "270751b7-3838-5487-9a56-5682ad24f647",
+      "e8ef6e09-017e-5458-9165-4b9be4faa6f8"
+     ],
+     "curriculumReleaseId": "a2d0c2da-c04f-5900-a45d-dd325fe24324",
+     "plannedQuestionCount": 8,
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "a57c0430-7f37-5eaf-820f-b7c0711da2ad"
+    },
+    {
+     "mode": "mastery_check",
+     "unitId": "502f9a3e-6b4b-51a3-bf33-16d919299364",
+     "version": 1,
+     "policyKey": "physics7-u05-pilot-20261019-mastery_check",
+     "hintsAllowed": false,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "minimumPercent": 80,
+     "scoredSkillIds": [
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+      "f49578d7-0728-5a2d-b042-46c2609d54a9",
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+      "6361692a-0026-5cd5-ac67-b9999a54f012",
+      "c7c50e44-4f94-5522-a237-ad88a13a7600",
+      "c342bfdc-fd31-5e55-915c-bb3722954f23",
+      "3b3836b1-1171-5d57-b78e-dd08af74273d",
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0"
+     ],
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ լաբորատոր աշխատանքների կատարումը չի գնահատվում",
+       "skillIds": [
+        "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+        "f49578d7-0728-5a2d-b042-46c2609d54a9",
+        "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+        "6361692a-0026-5cd5-ac67-b9999a54f012",
+        "c7c50e44-4f94-5522-a237-ad88a13a7600",
+        "c342bfdc-fd31-5e55-915c-bb3722954f23",
+        "3b3836b1-1171-5d57-b78e-dd08af74273d",
+        "96bee62d-2e14-51ff-8f16-5d2eb41704e0"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+      "f49578d7-0728-5a2d-b042-46c2609d54a9",
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+      "6361692a-0026-5cd5-ac67-b9999a54f012",
+      "c7c50e44-4f94-5522-a237-ad88a13a7600",
+      "c342bfdc-fd31-5e55-915c-bb3722954f23",
+      "3b3836b1-1171-5d57-b78e-dd08af74273d",
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0"
+     ],
+     "readinessSkillIds": [
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+      "f49578d7-0728-5a2d-b042-46c2609d54a9",
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+      "6361692a-0026-5cd5-ac67-b9999a54f012",
+      "c7c50e44-4f94-5522-a237-ad88a13a7600",
+      "c342bfdc-fd31-5e55-915c-bb3722954f23",
+      "3b3836b1-1171-5d57-b78e-dd08af74273d",
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0"
+     ],
+     "curriculumReleaseId": "a2d0c2da-c04f-5900-a45d-dd325fe24324",
+     "plannedQuestionCount": 12,
+     "questionCountBySkill": {
+      "3b3836b1-1171-5d57-b78e-dd08af74273d": 1,
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75": 2,
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd": 1,
+      "6361692a-0026-5cd5-ac67-b9999a54f012": 1,
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0": 2,
+      "c342bfdc-fd31-5e55-915c-bb3722954f23": 2,
+      "c7c50e44-4f94-5522-a237-ad88a13a7600": 2,
+      "f49578d7-0728-5a2d-b042-46c2609d54a9": 1
+     },
+     "minimumCorrectBySkill": {
+      "3b3836b1-1171-5d57-b78e-dd08af74273d": 1,
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75": 1,
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd": 1,
+      "6361692a-0026-5cd5-ac67-b9999a54f012": 1,
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0": 1,
+      "c342bfdc-fd31-5e55-915c-bb3722954f23": 1,
+      "c7c50e44-4f94-5522-a237-ad88a13a7600": 1,
+      "f49578d7-0728-5a2d-b042-46c2609d54a9": 1
+     },
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "a57c0430-7f37-5eaf-820f-b7c0711da2ad"
+    },
+    {
+     "mode": "chapter_review",
+     "unitId": "502f9a3e-6b4b-51a3-bf33-16d919299364",
+     "version": 1,
+     "policyKey": "physics7-u05-pilot-20261019-chapter_review",
+     "hintsAllowed": true,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ լաբորատոր աշխատանքների կատարումը չի գնահատվում",
+       "skillIds": [
+        "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+        "f49578d7-0728-5a2d-b042-46c2609d54a9",
+        "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+        "6361692a-0026-5cd5-ac67-b9999a54f012",
+        "c7c50e44-4f94-5522-a237-ad88a13a7600",
+        "c342bfdc-fd31-5e55-915c-bb3722954f23",
+        "3b3836b1-1171-5d57-b78e-dd08af74273d",
+        "96bee62d-2e14-51ff-8f16-5d2eb41704e0"
+       ]
+      },
+      {
+       "key": "additional",
+       "label": "Լրացուցիչ վերջնարդյունքներ",
+       "skillIds": [
+        "270751b7-3838-5487-9a56-5682ad24f647",
+        "e8ef6e09-017e-5458-9165-4b9be4faa6f8"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "5218a327-8621-588d-9d42-2f1b8ec25ccd",
+      "f49578d7-0728-5a2d-b042-46c2609d54a9",
+      "43f25da2-909d-5ef2-bdfb-4bf15f7f8d75",
+      "6361692a-0026-5cd5-ac67-b9999a54f012",
+      "c7c50e44-4f94-5522-a237-ad88a13a7600",
+      "c342bfdc-fd31-5e55-915c-bb3722954f23",
+      "3b3836b1-1171-5d57-b78e-dd08af74273d",
+      "96bee62d-2e14-51ff-8f16-5d2eb41704e0",
+      "270751b7-3838-5487-9a56-5682ad24f647",
+      "e8ef6e09-017e-5458-9165-4b9be4faa6f8"
+     ],
+     "curriculumReleaseId": "a2d0c2da-c04f-5900-a45d-dd325fe24324",
+     "plannedQuestionCount": 12,
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "a57c0430-7f37-5eaf-820f-b7c0711da2ad"
+    }
+   ]
+  },
+  "counts": {
+   "practice": {
+    "S01": 8,
+    "S02": 10,
+    "S03": 12,
+    "S04": 8,
+    "S05": 10,
+    "S06": 10,
+    "S07": 10,
+    "S08": 12,
+    "S09": 2,
+    "S10": 6
+   },
+   "diagnostic": {
+    "S01": 2,
+    "S02": 2,
+    "S03": 4,
+    "S04": 2,
+    "S05": 4,
+    "S06": 4,
+    "S07": 2,
+    "S08": 4
+   },
+   "mastery_check": {
+    "S01": 3,
+    "S02": 3,
+    "S03": 6,
+    "S04": 3,
+    "S05": 6,
+    "S06": 6,
+    "S07": 3,
+    "S08": 6
+   }
+  }
+ },
+ {
+  "code": "PHY7-U06",
+  "unit": "32fef232-5c51-56f0-85ec-274b9de712c6",
+  "forms": [
+   "7889ed7e-51e7-5c4a-a154-b46ae8ea89c1",
+   "0c29131c-22c0-50a9-b573-51eda6ecd0a0",
+   "61579673-d627-5e71-9b18-0efa451b9f27"
+  ],
+  "model": "46632f38-1c09-5575-b362-ac6b81c1c3af",
+  "review": 12,
+  "skills": [
+   [
+    "PHY7-U06-S01",
+    "df096120-4696-535e-8e14-4354667056cc",
+    "Ճնշման ֆիզիկական իմաստը, միավորը և հաշվումը"
+   ],
+   [
+    "PHY7-U06-S02",
+    "2172d40e-4589-5330-a3ad-7c81dd9245db",
+    "Ճնշումը մեծացնելու և փոքրացնելու եղանակները"
+   ],
+   [
+    "PHY7-U06-S03",
+    "1714925e-656e-52b1-89d3-c32dadb159f1",
+    "Գազի ճնշումը և դրա կախումը ծավալից"
+   ],
+   [
+    "PHY7-U06-S04",
+    "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+    "Պասկալի օրենքը և ճնշման հաղորդումը"
+   ],
+   [
+    "PHY7-U06-S05",
+    "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+    "Հիդրոստատիկ ճնշումը և p=ρgh կապը"
+   ],
+   [
+    "PHY7-U06-S06",
+    "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+    "Հաղորդակից անոթները և հեղուկների հավասարակշռությունը"
+   ],
+   [
+    "PHY7-U06-S07",
+    "71155603-a474-5eaf-afce-31028bcc58b1",
+    "Ջրաբաշխական մամլիչի կառուցվածքը և ուժի շահումը"
+   ],
+   [
+    "PHY7-U06-S08",
+    "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+    "Մթնոլորտային ճնշումը, դրա գոյության փորձերը և չափումը"
+   ],
+   [
+    "PHY7-U06-S09",
+    "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+    "Արքիմեդյան ուժի առաջացումը և Արքիմեդի օրենքը"
+   ],
+   [
+    "PHY7-U06-S10",
+    "60c60768-b1ae-506a-be1a-f9f0b453f083",
+    "Արքիմեդյան ուժի հաշվումը և ուժաչափի ցուցմունքը"
+   ],
+   [
+    "PHY7-U06-S11",
+    "0db94e18-7eba-5440-8bab-c3069deafa1a",
+    "Մարմինների լողալու պայմանները"
+   ],
+   [
+    "PHY7-U06-S12",
+    "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed",
+    "Արքիմեդյան ուժը բնության մեջ, նավագնացությունում և օդագնացությունում"
+   ],
+   [
+    "PHY7-U06-S13",
+    "1f2fa89e-ea77-5a63-a960-9724a155156a",
+    "Արքիմեդյան ուժի փորձերի պլանավորումը և տվյալների մեկնաբանումը"
+   ],
+   [
+    "PHY7-U06-S14",
+    "df24a296-7f00-59d7-8e63-ccdef61aa6d7",
+    "Ճնշման առաջացման մեխանիզմները տարբեր միջավայրերում"
+   ],
+   [
+    "PHY7-U06-S15",
+    "23619b6a-59c4-5e90-bb51-592b97438441",
+    "Գազի և հեղուկի ճնշման չափումը"
+   ],
+   [
+    "PHY7-U06-S16",
+    "c82de1f3-13d8-5cc1-86e7-34e205cadc8d",
+    "Մխոցավոր հեղուկային պոմպի աշխատանքը"
+   ]
+  ],
+  "pointer": "679836b9-f7aa-51d9-94dc-6edbd7580ee0",
+  "release": "44e5e99a-43bc-5937-8793-b2c614e38700",
+  "lifecycle": "514229ff-31e6-406b-a92d-eedda258d4eb",
+  "programme": "258955e9-30e7-43ef-95c5-324a53143270",
+  "snapshots": {
+   "practice": {
+    "provenance": "exact_snapshot",
+    "assessmentPolicy": {
+     "mode": "practice",
+     "unitId": "32fef232-5c51-56f0-85ec-274b9de712c6",
+     "version": 1,
+     "policyKey": "physics7-u06-pilot-20261020-practice",
+     "hintsAllowed": true,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ գործնական աշխատանքների կատարումը չի գնահատվում",
+       "skillIds": [
+        "df096120-4696-535e-8e14-4354667056cc",
+        "2172d40e-4589-5330-a3ad-7c81dd9245db",
+        "1714925e-656e-52b1-89d3-c32dadb159f1",
+        "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+        "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+        "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+        "71155603-a474-5eaf-afce-31028bcc58b1",
+        "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+        "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+        "60c60768-b1ae-506a-be1a-f9f0b453f083",
+        "0db94e18-7eba-5440-8bab-c3069deafa1a",
+        "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed"
+       ]
+      },
+      {
+       "key": "practice_only",
+       "label": "Փորձերի պլանավորում և լրացուցիչ թեմաներ",
+       "skillIds": [
+        "1f2fa89e-ea77-5a63-a960-9724a155156a",
+        "df24a296-7f00-59d7-8e63-ccdef61aa6d7",
+        "23619b6a-59c4-5e90-bb51-592b97438441",
+        "c82de1f3-13d8-5cc1-86e7-34e205cadc8d"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "df096120-4696-535e-8e14-4354667056cc",
+      "2172d40e-4589-5330-a3ad-7c81dd9245db",
+      "1714925e-656e-52b1-89d3-c32dadb159f1",
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+      "71155603-a474-5eaf-afce-31028bcc58b1",
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+      "60c60768-b1ae-506a-be1a-f9f0b453f083",
+      "0db94e18-7eba-5440-8bab-c3069deafa1a",
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed",
+      "1f2fa89e-ea77-5a63-a960-9724a155156a",
+      "df24a296-7f00-59d7-8e63-ccdef61aa6d7",
+      "23619b6a-59c4-5e90-bb51-592b97438441",
+      "c82de1f3-13d8-5cc1-86e7-34e205cadc8d"
+     ],
+     "curriculumReleaseId": "44e5e99a-43bc-5937-8793-b2c614e38700",
+     "plannedQuestionCount": 8,
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "46632f38-1c09-5575-b362-ac6b81c1c3af"
+    },
+    "enabledItemCount": 146,
+    "independentSmeReview": "deferred",
+    "historicalExposureDisposition": "pending_final_review"
+   },
+   "diagnostic": {
+    "provenance": "exact_snapshot",
+    "assessmentPolicy": {
+     "mode": "diagnostic",
+     "unitId": "32fef232-5c51-56f0-85ec-274b9de712c6",
+     "version": 1,
+     "policyKey": "physics7-u06-pilot-20261020-diagnostic",
+     "hintsAllowed": false,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ գործնական աշխատանքների կատարումը չի գնահատվում",
+       "skillIds": [
+        "df096120-4696-535e-8e14-4354667056cc",
+        "2172d40e-4589-5330-a3ad-7c81dd9245db",
+        "1714925e-656e-52b1-89d3-c32dadb159f1",
+        "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+        "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+        "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+        "71155603-a474-5eaf-afce-31028bcc58b1",
+        "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+        "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+        "60c60768-b1ae-506a-be1a-f9f0b453f083",
+        "0db94e18-7eba-5440-8bab-c3069deafa1a",
+        "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": false,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "df096120-4696-535e-8e14-4354667056cc",
+      "2172d40e-4589-5330-a3ad-7c81dd9245db",
+      "1714925e-656e-52b1-89d3-c32dadb159f1",
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+      "71155603-a474-5eaf-afce-31028bcc58b1",
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+      "60c60768-b1ae-506a-be1a-f9f0b453f083",
+      "0db94e18-7eba-5440-8bab-c3069deafa1a",
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed"
+     ],
+     "curriculumReleaseId": "44e5e99a-43bc-5937-8793-b2c614e38700",
+     "plannedQuestionCount": 19,
+     "questionCountBySkill": {
+      "0db94e18-7eba-5440-8bab-c3069deafa1a": 2,
+      "1714925e-656e-52b1-89d3-c32dadb159f1": 1,
+      "2172d40e-4589-5330-a3ad-7c81dd9245db": 1,
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4": 2,
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1": 2,
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a": 1,
+      "60c60768-b1ae-506a-be1a-f9f0b453f083": 2,
+      "71155603-a474-5eaf-afce-31028bcc58b1": 2,
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf": 1,
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902": 2,
+      "df096120-4696-535e-8e14-4354667056cc": 2,
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed": 1
+     },
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "maximumCompletedBaselines": 1,
+     "learningModelConfigurationId": "46632f38-1c09-5575-b362-ac6b81c1c3af"
+    },
+    "enabledItemCount": 38,
+    "independentSmeReview": "deferred",
+    "historicalExposureDisposition": "pending_final_review"
+   },
+   "mastery_check": {
+    "provenance": "exact_snapshot",
+    "assessmentPolicy": {
+     "mode": "mastery_check",
+     "unitId": "32fef232-5c51-56f0-85ec-274b9de712c6",
+     "version": 1,
+     "policyKey": "physics7-u06-pilot-20261020-mastery_check",
+     "hintsAllowed": false,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "minimumPercent": 80,
+     "scoredSkillIds": [
+      "df096120-4696-535e-8e14-4354667056cc",
+      "2172d40e-4589-5330-a3ad-7c81dd9245db",
+      "1714925e-656e-52b1-89d3-c32dadb159f1",
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+      "71155603-a474-5eaf-afce-31028bcc58b1",
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+      "60c60768-b1ae-506a-be1a-f9f0b453f083",
+      "0db94e18-7eba-5440-8bab-c3069deafa1a",
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed"
+     ],
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ գործնական աշխատանքների կատարումը չի գնահատվում",
+       "skillIds": [
+        "df096120-4696-535e-8e14-4354667056cc",
+        "2172d40e-4589-5330-a3ad-7c81dd9245db",
+        "1714925e-656e-52b1-89d3-c32dadb159f1",
+        "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+        "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+        "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+        "71155603-a474-5eaf-afce-31028bcc58b1",
+        "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+        "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+        "60c60768-b1ae-506a-be1a-f9f0b453f083",
+        "0db94e18-7eba-5440-8bab-c3069deafa1a",
+        "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "df096120-4696-535e-8e14-4354667056cc",
+      "2172d40e-4589-5330-a3ad-7c81dd9245db",
+      "1714925e-656e-52b1-89d3-c32dadb159f1",
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+      "71155603-a474-5eaf-afce-31028bcc58b1",
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+      "60c60768-b1ae-506a-be1a-f9f0b453f083",
+      "0db94e18-7eba-5440-8bab-c3069deafa1a",
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed"
+     ],
+     "readinessSkillIds": [
+      "df096120-4696-535e-8e14-4354667056cc",
+      "2172d40e-4589-5330-a3ad-7c81dd9245db",
+      "1714925e-656e-52b1-89d3-c32dadb159f1",
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+      "71155603-a474-5eaf-afce-31028bcc58b1",
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+      "60c60768-b1ae-506a-be1a-f9f0b453f083",
+      "0db94e18-7eba-5440-8bab-c3069deafa1a",
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed"
+     ],
+     "curriculumReleaseId": "44e5e99a-43bc-5937-8793-b2c614e38700",
+     "plannedQuestionCount": 17,
+     "questionCountBySkill": {
+      "0db94e18-7eba-5440-8bab-c3069deafa1a": 2,
+      "1714925e-656e-52b1-89d3-c32dadb159f1": 1,
+      "2172d40e-4589-5330-a3ad-7c81dd9245db": 1,
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4": 2,
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1": 2,
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a": 1,
+      "60c60768-b1ae-506a-be1a-f9f0b453f083": 2,
+      "71155603-a474-5eaf-afce-31028bcc58b1": 2,
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf": 1,
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902": 1,
+      "df096120-4696-535e-8e14-4354667056cc": 1,
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed": 1
+     },
+     "minimumCorrectBySkill": {
+      "0db94e18-7eba-5440-8bab-c3069deafa1a": 1,
+      "1714925e-656e-52b1-89d3-c32dadb159f1": 1,
+      "2172d40e-4589-5330-a3ad-7c81dd9245db": 1,
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4": 1,
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1": 1,
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a": 1,
+      "60c60768-b1ae-506a-be1a-f9f0b453f083": 1,
+      "71155603-a474-5eaf-afce-31028bcc58b1": 1,
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf": 1,
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902": 1,
+      "df096120-4696-535e-8e14-4354667056cc": 1,
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed": 1
+     },
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "46632f38-1c09-5575-b362-ac6b81c1c3af"
+    },
+    "enabledItemCount": 51,
+    "independentSmeReview": "deferred",
+    "masteryFormSelection": {
+     "formIds": [
+      "7889ed7e-51e7-5c4a-a154-b46ae8ea89c1",
+      "0c29131c-22c0-50a9-b573-51eda6ecd0a0",
+      "61579673-d627-5e71-9b18-0efa451b9f27"
+     ],
+     "schemaVersion": "haiedu-mastery-form-selection-v1",
+     "selectionStrategy": "ordered-unseen-whole-form-v1"
+    },
+    "historicalExposureDisposition": "pending_final_review"
+   },
+   "chapter_review": {
+    "provenance": "exact_snapshot",
+    "assessmentPolicy": {
+     "mode": "chapter_review",
+     "unitId": "32fef232-5c51-56f0-85ec-274b9de712c6",
+     "version": 1,
+     "policyKey": "physics7-u06-pilot-20261020-chapter_review",
+     "hintsAllowed": true,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ գործնական աշխատանքների կատարումը չի գնահատվում",
+       "skillIds": [
+        "df096120-4696-535e-8e14-4354667056cc",
+        "2172d40e-4589-5330-a3ad-7c81dd9245db",
+        "1714925e-656e-52b1-89d3-c32dadb159f1",
+        "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+        "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+        "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+        "71155603-a474-5eaf-afce-31028bcc58b1",
+        "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+        "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+        "60c60768-b1ae-506a-be1a-f9f0b453f083",
+        "0db94e18-7eba-5440-8bab-c3069deafa1a",
+        "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed"
+       ]
+      },
+      {
+       "key": "practice_only",
+       "label": "Փորձերի պլանավորում և լրացուցիչ թեմաներ",
+       "skillIds": [
+        "1f2fa89e-ea77-5a63-a960-9724a155156a",
+        "df24a296-7f00-59d7-8e63-ccdef61aa6d7",
+        "23619b6a-59c4-5e90-bb51-592b97438441",
+        "c82de1f3-13d8-5cc1-86e7-34e205cadc8d"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "df096120-4696-535e-8e14-4354667056cc",
+      "2172d40e-4589-5330-a3ad-7c81dd9245db",
+      "1714925e-656e-52b1-89d3-c32dadb159f1",
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+      "71155603-a474-5eaf-afce-31028bcc58b1",
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+      "60c60768-b1ae-506a-be1a-f9f0b453f083",
+      "0db94e18-7eba-5440-8bab-c3069deafa1a",
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed",
+      "1f2fa89e-ea77-5a63-a960-9724a155156a",
+      "df24a296-7f00-59d7-8e63-ccdef61aa6d7",
+      "23619b6a-59c4-5e90-bb51-592b97438441",
+      "c82de1f3-13d8-5cc1-86e7-34e205cadc8d"
+     ],
+     "curriculumReleaseId": "44e5e99a-43bc-5937-8793-b2c614e38700",
+     "plannedQuestionCount": 12,
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "46632f38-1c09-5575-b362-ac6b81c1c3af"
+    },
+    "enabledItemCount": 146,
+    "sourceBlueprintId": "223e7868-4d0d-5255-9c51-be848a359b34",
+    "independentSmeReview": "deferred",
+    "historicalExposureDisposition": "pending_final_review"
+   }
+  },
+  "blueprints": {
+   "practice": "223e7868-4d0d-5255-9c51-be848a359b34",
+   "diagnostic": "a2a3ca7e-f9c6-5183-a3d7-12dd77db3d34",
+   "mastery_check": "e4eb4c9a-a3ef-54dc-a363-5ea95f351221",
+   "chapter_review": "ff796974-ab1b-5494-8a92-e7d95a37f81d"
+  },
+  "configuration": {
+   "hinting": {
+    "levels": [
+     "orient",
+     "strategy",
+     "analogous_worked_example"
+    ],
+    "practiceOnly": true,
+    "resolverOrder": [
+     "error_specific_template",
+     "default_template",
+     "skill_fallback"
+    ],
+    "liveAiGeneration": false,
+    "postErrorHelpAllowed": true,
+    "independentConfirmationRequired": true,
+    "preAnswerHelpRequiresBlankDraft": true
+   },
+   "mastery": {
+    "priorBeta": 2,
+    "priorAlpha": 2,
+    "initialScore": 0.5,
+    "secureAtOrAbove": 0.72,
+    "difficultyWeight": {
+     "formula": "0.8 + 0.1*difficulty",
+     "weightMax": 1.3,
+     "weightMin": 0.9,
+     "difficultyMax": 5,
+     "difficultyMin": 1
+    },
+    "needsSupportBelow": 0.45,
+    "minimumEvidenceCount": 3,
+    "hintedPositiveMultiplier": 0.65,
+    "incorrectEvidenceHintReduction": false
+   },
+   "practice": {
+    "selectionPreference": [
+     "unseen",
+     "spaced_unresolved_error",
+     "least_recent_review",
+     "explicit_pool_exhaustion_repeat"
+    ],
+    "plannedSessionLength": 8,
+    "desiredDifficultyBands": [
+     {
+      "difficulty": 1,
+      "masteryBelow": 0.35
+     },
+     {
+      "difficulty": 2,
+      "masteryBelow": 0.55
+     },
+     {
+      "difficulty": 3,
+      "masteryBelow": 0.72
+     },
+     {
+      "difficulty": 4,
+      "masteryAtOrAbove": 0.72
+     }
+    ],
+    "selectionPolicyVersion": "11B-v1",
+    "consecutiveWrongAdjustment": {
+     "oneWrong": -1,
+     "twoOrMoreWrong": -2
+    },
+    "exactVariantCooldownRecentDistinctVariants": 3
+   },
+   "diagnostic": {
+    "bands": {
+     "strong": "2/2",
+     "developing": "1/2",
+     "not_assessed": "no evidence",
+     "needs_support": "0/2"
+    },
+    "feedbackMode": "deferred",
+    "itemsPerSkill": 2
+   },
+   "masteryCheck": {
+    "selection": "protected unseen-first / least-exposed",
+    "hintsAllowed": false,
+    "itemsPerSkill": 2,
+    "overallPassPercent": 80,
+    "minimumCorrectPerSkill": 1,
+    "failedRetestRequiresRemediation": true
+   },
+   "recentRecovery": {
+    "recentWindow": 5,
+    "hintFreeRequired": true,
+    "minimumUniqueItems": 4,
+    "minimumIndependentCorrect": 4
+   },
+   "recommendation": {
+    "scopeMode": "dual_scope_baseline",
+    "corePolicy": {
+     "default": "continue_current_skill",
+     "secureWithNextSkill": "advance_skill",
+     "insufficientEvidence": "collect_more_evidence",
+     "weakWithUnmetPrerequisite": "review_prerequisite"
+    },
+    "disposition": "intentionally separate scopes pending later policy-abstraction decision",
+    "dashboardPolicy": {
+     "priorityOrder": [
+      "resume_active_session",
+      "take_diagnostic_if_missing",
+      "needs_support_unfinished_skill",
+      "developing_unfinished_skill",
+      "first_unfinished_skill",
+      "unit_complete"
+     ],
+     "prerequisiteResolution": "recurse to earliest unmet prerequisite unless prerequisite diagnostic band is strong"
+    }
+   },
+   "assessmentPolicyContracts": [
+    {
+     "mode": "diagnostic",
+     "unitId": "32fef232-5c51-56f0-85ec-274b9de712c6",
+     "version": 1,
+     "policyKey": "physics7-u06-pilot-20261020-diagnostic",
+     "hintsAllowed": false,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ գործնական աշխատանքների կատարումը չի գնահատվում",
+       "skillIds": [
+        "df096120-4696-535e-8e14-4354667056cc",
+        "2172d40e-4589-5330-a3ad-7c81dd9245db",
+        "1714925e-656e-52b1-89d3-c32dadb159f1",
+        "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+        "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+        "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+        "71155603-a474-5eaf-afce-31028bcc58b1",
+        "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+        "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+        "60c60768-b1ae-506a-be1a-f9f0b453f083",
+        "0db94e18-7eba-5440-8bab-c3069deafa1a",
+        "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": false,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "df096120-4696-535e-8e14-4354667056cc",
+      "2172d40e-4589-5330-a3ad-7c81dd9245db",
+      "1714925e-656e-52b1-89d3-c32dadb159f1",
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+      "71155603-a474-5eaf-afce-31028bcc58b1",
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+      "60c60768-b1ae-506a-be1a-f9f0b453f083",
+      "0db94e18-7eba-5440-8bab-c3069deafa1a",
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed"
+     ],
+     "curriculumReleaseId": "44e5e99a-43bc-5937-8793-b2c614e38700",
+     "plannedQuestionCount": 19,
+     "questionCountBySkill": {
+      "0db94e18-7eba-5440-8bab-c3069deafa1a": 2,
+      "1714925e-656e-52b1-89d3-c32dadb159f1": 1,
+      "2172d40e-4589-5330-a3ad-7c81dd9245db": 1,
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4": 2,
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1": 2,
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a": 1,
+      "60c60768-b1ae-506a-be1a-f9f0b453f083": 2,
+      "71155603-a474-5eaf-afce-31028bcc58b1": 2,
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf": 1,
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902": 2,
+      "df096120-4696-535e-8e14-4354667056cc": 2,
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed": 1
+     },
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "maximumCompletedBaselines": 1,
+     "learningModelConfigurationId": "46632f38-1c09-5575-b362-ac6b81c1c3af"
+    },
+    {
+     "mode": "practice",
+     "unitId": "32fef232-5c51-56f0-85ec-274b9de712c6",
+     "version": 1,
+     "policyKey": "physics7-u06-pilot-20261020-practice",
+     "hintsAllowed": true,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ գործնական աշխատանքների կատարումը չի գնահատվում",
+       "skillIds": [
+        "df096120-4696-535e-8e14-4354667056cc",
+        "2172d40e-4589-5330-a3ad-7c81dd9245db",
+        "1714925e-656e-52b1-89d3-c32dadb159f1",
+        "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+        "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+        "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+        "71155603-a474-5eaf-afce-31028bcc58b1",
+        "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+        "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+        "60c60768-b1ae-506a-be1a-f9f0b453f083",
+        "0db94e18-7eba-5440-8bab-c3069deafa1a",
+        "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed"
+       ]
+      },
+      {
+       "key": "practice_only",
+       "label": "Փորձերի պլանավորում և լրացուցիչ թեմաներ",
+       "skillIds": [
+        "1f2fa89e-ea77-5a63-a960-9724a155156a",
+        "df24a296-7f00-59d7-8e63-ccdef61aa6d7",
+        "23619b6a-59c4-5e90-bb51-592b97438441",
+        "c82de1f3-13d8-5cc1-86e7-34e205cadc8d"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "df096120-4696-535e-8e14-4354667056cc",
+      "2172d40e-4589-5330-a3ad-7c81dd9245db",
+      "1714925e-656e-52b1-89d3-c32dadb159f1",
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+      "71155603-a474-5eaf-afce-31028bcc58b1",
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+      "60c60768-b1ae-506a-be1a-f9f0b453f083",
+      "0db94e18-7eba-5440-8bab-c3069deafa1a",
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed",
+      "1f2fa89e-ea77-5a63-a960-9724a155156a",
+      "df24a296-7f00-59d7-8e63-ccdef61aa6d7",
+      "23619b6a-59c4-5e90-bb51-592b97438441",
+      "c82de1f3-13d8-5cc1-86e7-34e205cadc8d"
+     ],
+     "curriculumReleaseId": "44e5e99a-43bc-5937-8793-b2c614e38700",
+     "plannedQuestionCount": 8,
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "46632f38-1c09-5575-b362-ac6b81c1c3af"
+    },
+    {
+     "mode": "mastery_check",
+     "unitId": "32fef232-5c51-56f0-85ec-274b9de712c6",
+     "version": 1,
+     "policyKey": "physics7-u06-pilot-20261020-mastery_check",
+     "hintsAllowed": false,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "minimumPercent": 80,
+     "scoredSkillIds": [
+      "df096120-4696-535e-8e14-4354667056cc",
+      "2172d40e-4589-5330-a3ad-7c81dd9245db",
+      "1714925e-656e-52b1-89d3-c32dadb159f1",
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+      "71155603-a474-5eaf-afce-31028bcc58b1",
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+      "60c60768-b1ae-506a-be1a-f9f0b453f083",
+      "0db94e18-7eba-5440-8bab-c3069deafa1a",
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed"
+     ],
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ գործնական աշխատանքների կատարումը չի գնահատվում",
+       "skillIds": [
+        "df096120-4696-535e-8e14-4354667056cc",
+        "2172d40e-4589-5330-a3ad-7c81dd9245db",
+        "1714925e-656e-52b1-89d3-c32dadb159f1",
+        "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+        "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+        "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+        "71155603-a474-5eaf-afce-31028bcc58b1",
+        "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+        "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+        "60c60768-b1ae-506a-be1a-f9f0b453f083",
+        "0db94e18-7eba-5440-8bab-c3069deafa1a",
+        "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "df096120-4696-535e-8e14-4354667056cc",
+      "2172d40e-4589-5330-a3ad-7c81dd9245db",
+      "1714925e-656e-52b1-89d3-c32dadb159f1",
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+      "71155603-a474-5eaf-afce-31028bcc58b1",
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+      "60c60768-b1ae-506a-be1a-f9f0b453f083",
+      "0db94e18-7eba-5440-8bab-c3069deafa1a",
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed"
+     ],
+     "readinessSkillIds": [
+      "df096120-4696-535e-8e14-4354667056cc",
+      "2172d40e-4589-5330-a3ad-7c81dd9245db",
+      "1714925e-656e-52b1-89d3-c32dadb159f1",
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+      "71155603-a474-5eaf-afce-31028bcc58b1",
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+      "60c60768-b1ae-506a-be1a-f9f0b453f083",
+      "0db94e18-7eba-5440-8bab-c3069deafa1a",
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed"
+     ],
+     "curriculumReleaseId": "44e5e99a-43bc-5937-8793-b2c614e38700",
+     "plannedQuestionCount": 17,
+     "questionCountBySkill": {
+      "0db94e18-7eba-5440-8bab-c3069deafa1a": 2,
+      "1714925e-656e-52b1-89d3-c32dadb159f1": 1,
+      "2172d40e-4589-5330-a3ad-7c81dd9245db": 1,
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4": 2,
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1": 2,
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a": 1,
+      "60c60768-b1ae-506a-be1a-f9f0b453f083": 2,
+      "71155603-a474-5eaf-afce-31028bcc58b1": 2,
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf": 1,
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902": 1,
+      "df096120-4696-535e-8e14-4354667056cc": 1,
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed": 1
+     },
+     "minimumCorrectBySkill": {
+      "0db94e18-7eba-5440-8bab-c3069deafa1a": 1,
+      "1714925e-656e-52b1-89d3-c32dadb159f1": 1,
+      "2172d40e-4589-5330-a3ad-7c81dd9245db": 1,
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4": 1,
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1": 1,
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a": 1,
+      "60c60768-b1ae-506a-be1a-f9f0b453f083": 1,
+      "71155603-a474-5eaf-afce-31028bcc58b1": 1,
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf": 1,
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902": 1,
+      "df096120-4696-535e-8e14-4354667056cc": 1,
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed": 1
+     },
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "46632f38-1c09-5575-b362-ac6b81c1c3af"
+    },
+    {
+     "mode": "chapter_review",
+     "unitId": "32fef232-5c51-56f0-85ec-274b9de712c6",
+     "version": 1,
+     "policyKey": "physics7-u06-pilot-20261020-chapter_review",
+     "hintsAllowed": true,
+     "responseTypes": [
+      "single_choice"
+     ],
+     "schemaVersion": "haiedu-assessment-policy-v2",
+     "reportingGroups": [
+      {
+       "key": "knowledge",
+       "label": "Գիտելիքներ․ գործնական աշխատանքների կատարումը չի գնահատվում",
+       "skillIds": [
+        "df096120-4696-535e-8e14-4354667056cc",
+        "2172d40e-4589-5330-a3ad-7c81dd9245db",
+        "1714925e-656e-52b1-89d3-c32dadb159f1",
+        "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+        "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+        "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+        "71155603-a474-5eaf-afce-31028bcc58b1",
+        "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+        "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+        "60c60768-b1ae-506a-be1a-f9f0b453f083",
+        "0db94e18-7eba-5440-8bab-c3069deafa1a",
+        "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed"
+       ]
+      },
+      {
+       "key": "practice_only",
+       "label": "Փորձերի պլանավորում և լրացուցիչ թեմաներ",
+       "skillIds": [
+        "1f2fa89e-ea77-5a63-a960-9724a155156a",
+        "df24a296-7f00-59d7-8e63-ccdef61aa6d7",
+        "23619b6a-59c4-5e90-bb51-592b97438441",
+        "c82de1f3-13d8-5cc1-86e7-34e205cadc8d"
+       ]
+      }
+     ],
+     "scoringStrategy": "selected-response-v1",
+     "baselineRequired": true,
+     "subjectProgramId": "258955e9-30e7-43ef-95c5-324a53143270",
+     "deliveredSkillIds": [
+      "df096120-4696-535e-8e14-4354667056cc",
+      "2172d40e-4589-5330-a3ad-7c81dd9245db",
+      "1714925e-656e-52b1-89d3-c32dadb159f1",
+      "7f1f2343-bc56-5ad0-b5cc-3a2da5d6c6cf",
+      "317e60a8-a89e-5f82-a812-0ecb43fe52a1",
+      "2ad925a1-fabe-5d5d-b165-a120f867a9e4",
+      "71155603-a474-5eaf-afce-31028bcc58b1",
+      "40505a40-8ba6-5731-b1b5-4006e651bb7a",
+      "bed9371d-bbf0-5a28-94c2-f094ceb57902",
+      "60c60768-b1ae-506a-be1a-f9f0b453f083",
+      "0db94e18-7eba-5440-8bab-c3069deafa1a",
+      "f60b4fc2-6ea2-5f68-8a24-db4bcc41d8ed",
+      "1f2fa89e-ea77-5a63-a960-9724a155156a",
+      "df24a296-7f00-59d7-8e63-ccdef61aa6d7",
+      "23619b6a-59c4-5e90-bb51-592b97438441",
+      "c82de1f3-13d8-5cc1-86e7-34e205cadc8d"
+     ],
+     "curriculumReleaseId": "44e5e99a-43bc-5937-8793-b2c614e38700",
+     "plannedQuestionCount": 12,
+     "academicMasteryPolicyId": "514229ff-31e6-406b-a92d-eedda258d4eb",
+     "learningModelConfigurationId": "46632f38-1c09-5575-b362-ac6b81c1c3af"
+    }
+   ]
+  },
+  "counts": {
+   "practice": {
+    "S01": 12,
+    "S02": 8,
+    "S03": 10,
+    "S04": 8,
+    "S05": 12,
+    "S06": 10,
+    "S07": 10,
+    "S08": 10,
+    "S09": 10,
+    "S10": 12,
+    "S11": 10,
+    "S12": 8,
+    "S13": 8,
+    "S14": 6,
+    "S15": 6,
+    "S16": 6
+   },
+   "diagnostic": {
+    "S01": 4,
+    "S02": 2,
+    "S03": 2,
+    "S04": 2,
+    "S05": 4,
+    "S06": 4,
+    "S07": 4,
+    "S08": 2,
+    "S09": 4,
+    "S10": 4,
+    "S11": 4,
+    "S12": 2
+   },
+   "mastery_check": {
+    "S01": 3,
+    "S02": 3,
+    "S03": 3,
+    "S04": 3,
+    "S05": 6,
+    "S06": 6,
+    "S07": 6,
+    "S08": 3,
+    "S09": 3,
+    "S10": 6,
+    "S11": 6,
+    "S12": 3
+   }
+  }
+ }
+]

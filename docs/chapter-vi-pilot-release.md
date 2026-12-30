@@ -8,6 +8,8 @@ All 242 current questions are published and approved with passing version-bound 
 
 Diagnostic 19 / Practice 8 / Mastery 17 / Chapter Review 12. Mastery passes with **14/17 correct and at least one correct in each of twelve required skills (S01–S12)**. The existing 80% threshold, three-attempt lifecycle, review after failures one/two and numerical readiness model are retained. S13–S16 are Practice/Review only and do not gate readiness or passing. Seven one-question Mastery skills have a strict minimum: missing that question fails the skill condition even with a high total. These are provisional checks, not independently validated certification.
 
+**Since 30 December 2026** a skill with one final-check question counts only in the total; see [the new pass rule](physics-7-units-04-06-pass-rule-20261230.md).
+
 | Required skills | Diagnostic per form | Mastery per form |
 | --- | ---: | ---: |
 | S01, S09 | 2 | 1 |

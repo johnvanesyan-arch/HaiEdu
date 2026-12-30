@@ -96,6 +96,21 @@ test('v2 acceptance rejects wrong denominator, nonmandatory readiness, wrong gro
     const changed = structuredClone(d); change(changed); assert.equal(chapterVIContract(changed, c), false);
   }
 });
+test('the unit is accepted with exactly the original rules or exactly the installed 30 December 2026 rules', async () => {
+  const installed = (await readFile('supabase/releases/physics-7-u04-u06-pass-rule-1/forward.sql', 'utf8')).match(/"code": "PHY7-U06".*?"newModel": "([0-9a-f-]+)"/)[1];
+  const m = mock(inputs()), d = m.dashboards.A[5], c = m.contexts.A[5], final = contracts.mastery_check;
+  const single = Object.keys(final.questionCountBySkill).filter(id => final.questionCountBySkill[id] === 1);
+  const next = structuredClone(d);
+  for (const mode of Object.values(next.modes)) Object.assign(mode, { policyVersion: 2, learningModelConfigurationId: installed });
+  assert.equal(chapterVIContract(next, c), false);
+  for (const id of single) delete next.modes.mastery_check.minimumCorrectBySkill[id];
+  assert.equal(chapterVIContract(next, c), true);
+  for (const change of [x => x.modes.mastery_check.minimumCorrectBySkill[single[0]] = 1, x => x.modes.mastery_check.policyVersion = 1,
+    x => x.modes.mastery_check.minimumCorrectBySkill[Object.keys(final.questionCountBySkill).find(id => !single.includes(id))] = 0,
+    x => x.modes.mastery_check.minimumPercent = 75, x => x.modes.mastery_check.readinessSkillIds.pop()]) {
+    const x = structuredClone(next); change(x); assert.equal(chapterVIContract(x, c), false);
+  }
+});
 test('six chapter contexts, cross-school and all thirty mixed release/unit pairs are checked without learning writes', async () => {
   const input = inputs(), m = mock(input), r = await runReadChecks({ ...input, ...m }); await r.verifyPreserved();
   assert.equal(r.contexts.A.length, 6); assert.equal(r.contexts.B.length, 6);
