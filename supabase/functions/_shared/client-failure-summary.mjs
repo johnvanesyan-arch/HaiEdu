@@ -15,6 +15,15 @@ export function validateClientSummary(value) {
   }
   return value;
 }
+// The database query is fast, but the first connection after a quiet period can take
+// longer than two seconds. The read is safe to repeat, so allow one more bounded try.
+export async function readSummaryWithRetry(attempt,{timeouts=[4000,4000]}={}){
+  let failure;
+  for(const timeout of timeouts){
+    try{return await attempt(AbortSignal.timeout(timeout));}catch(error){failure=error;}
+  }
+  throw failure;
+}
 export function createClientSummaryHandler({mode=()=> 'off',secret=()=>'',read,now=()=>new Date()}={}){
   let running=false,last=-Infinity;
   return async request=>{
