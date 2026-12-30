@@ -1,6 +1,6 @@
 # BF-22 — signed-in reporting activation
 
-**30 December 2026:** builds released after PR560 were not registered, so their reports were refused. Automatic registration is prepared and not yet live. See the [repair record](../browser-error-monitor-repair-20261230.md).
+**30 December 2026:** builds released after PR560 were not registered, so their reports were refused. The monitoring job now registers each build automatically, which replaces the manual registration and reminder described below. The first automatic registration was `ad40c351…` at 07:36 UTC. See the [repair record](../browser-error-monitor-repair-20261230.md).
 
 **Current-build registration update — 2 December 2026, PR560:** the owner-approved build `25e7306bf9d71afea2307d2e7a50a614748887c3fc148639bd468af11ac7690c` was registered and independently read back active at **2 December, 00:10:30 Asia/Yerevan**, expiring **1 January 2027, 00:10:30**. The existing enabled maintenance reminder is read back for **23 December, 00:10:31**, 21 days after registration rounded up to the next second. All older rows retain their values; reporting settings, secrets, collector and alert switches are unchanged. Exact-head/main CI and primary full static delivery plus bounded two-alias reads pass. This is not fresh signed-in capture. [Release and timestamp receipt](../practice-skill-selection-release-20261202.md). Machine timestamps retain subsecond precision; earlier entries below are historical.
 
