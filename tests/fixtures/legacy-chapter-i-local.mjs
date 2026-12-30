@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import ts from 'typescript';
 import * as rules from '../../supabase/functions/_shared/legacy-mastery-rules.mjs';
+import * as readiness from '../../supabase/functions/_shared/skill-readiness.mjs';
 import { endpoint } from './phase3-endpoint-harness.mjs';
 
 const lines = createInterface({ input: process.stdin })[Symbol.asyncIterator]();
@@ -27,12 +28,13 @@ const made = new Map();
 async function handler(name, authSession) {
   const key = name + authSession;
   if (!made.has(key)) made.set(key, await endpoint(db, name, {
-    ...rules, ...integrity, fixtureAuthSessionId: authSession,
+    ...rules, ...readiness, ...integrity, fixtureAuthSessionId: authSession,
     enforceRateBudget: async () => null, routeGovernedLearning: async () => null, routeStudentDashboard: async () => null,
     hasPhysics7Access: async () => true, resolveActiveCurriculumRelease: async () => course.release,
     resolveRuntimeLearningModel: async () => ({ id: course.model, provenanceStatus: 'exact' }),
     issueRecommendationEvent: async () => null, getPracticeDiagnosticBlock: async () => null, confirmRecommendationActionStarted: async () => null,
     resolveCurriculumBlueprint: async (_admin, _unit, mode) => ({ releaseId: course.release, blueprintId: course.blueprints[mode], itemIds: course.items[mode] }),
+    getBlueprintItemIds: async () => course.items.practice,
     chooseInitialDiagnosticForm: () => { throw Error('not used'); },
     fetch: async (_url, init) => {
       const answer = await ask({ grade: JSON.parse(init.body) });

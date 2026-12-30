@@ -14,6 +14,7 @@ import {
   type SelectableItem,
 } from "../_shared/assessment-integrity.ts";
 import { incompleteReadinessSkills, loadActiveRule, ruleErrorStatus, ruleSnapshot } from "../_shared/legacy-mastery-rules.mjs";
+import { loadSkillAttempts, skillReadiness } from "../_shared/skill-readiness.mjs";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -38,19 +39,6 @@ function json(body: unknown, status = 200) {
     status,
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
-}
-
-function isComplete(
-  mastery: { score: number; evidenceCount: number } | undefined,
-  attempts: AttemptRow[],
-  skillId: string,
-) {
-  if (mastery && mastery.evidenceCount >= 3 && mastery.score >= MASTERY_THRESHOLD) return true;
-  const rows = attempts.filter((a) => a.skill_id === skillId);
-  const unique = new Set(rows.map((a) => a.item_id)).size;
-  const recent = rows.slice(0, 5);
-  const independentCorrect = recent.filter((a) => a.correct && !a.hint_used).length;
-  return unique >= 4 && recent.length >= 5 && independentCorrect >= 4;
 }
 
 function shuffle<T>(values: T[]): T[] {
@@ -177,13 +165,14 @@ Deno.serve(async (req) => {
     score: Number(r.mastery_score), evidenceCount: Number(r.evidence_count),
   }]));
 
-  const { data: attemptRows } = await admin
+  const { data: attemptRows, error: attemptError } = await loadSkillAttempts((ids: string[], limit: number) => admin
     .from("current_attempts_v")
     .select("skill_id, item_id, correct, hint_used, created_at")
     .eq("student_id", studentId)
-    .in("skill_id", skillIds)
+    .in("skill_id", ids)
     .order("created_at", { ascending: false })
-    .limit(1000);
+    .limit(limit), skillIds, 1000);
+  if (attemptError) return json({ error: "attempt_history_failed" }, 503);
   const attempts = (attemptRows ?? []) as AttemptRow[];
 
   if (body.mode === "diagnostic") {
@@ -559,12 +548,15 @@ Deno.serve(async (req) => {
       || !skills.every((skill) => delivered.includes(skill.code))) {
       return json({ error: "legacy_mastery_rule_scope_mismatch" }, 409);
     }
-    const incompleteSkills = incompleteReadinessSkills(activeRule.criteria, skills, (skill: { id: string }) => isComplete(mastery.get(skill.id), attempts, skill.id));
+    const incompleteSkills = incompleteReadinessSkills(activeRule.criteria, skills, (skill: { id: string }) => skillReadiness(mastery.get(skill.id), attempts, skill.id, MASTERY_THRESHOLD).complete);
     if (!retryReady && incompleteSkills.length) {
       return json({
         masteryEligible: false,
         reason: "skills_not_ready",
-        requiredSkills: incompleteSkills.map((s) => ({ id: s.id, code: s.code, nameHy: s.name_hy })),
+        requiredSkills: incompleteSkills.map((s) => ({
+          id: s.id, code: s.code, nameHy: s.name_hy,
+          needsUnaidedAnswer: skillReadiness(mastery.get(s.id), attempts, s.id, MASTERY_THRESHOLD).needsUnaidedAnswer,
+        })),
         messageHy: activeRule.criteria.textsHy?.locked ?? "Յուրացման ստուգումից առաջ ավարտեք դեռ չամրապնդված հմտությունների վարժանքը։",
       });
     }
@@ -686,7 +678,7 @@ Deno.serve(async (req) => {
     target = skills.find((skill) => skill.id === body.targetSkillId) ?? null;
     if (!target) return json({ error: "invalid_target_skill" }, 400);
   } else {
-    target = skills.find((skill) => !isComplete(mastery.get(skill.id), attempts, skill.id)) ?? null;
+    target = skills.find((skill) => !skillReadiness(mastery.get(skill.id), attempts, skill.id, MASTERY_THRESHOLD).complete) ?? null;
   }
 
   if (!target) return json({

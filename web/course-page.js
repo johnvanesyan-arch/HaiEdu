@@ -2,7 +2,7 @@ import {uiText} from './interface-locale.mjs';
 import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {learnerAccess,publishLearnerAccess} from './learner-access.mjs';
-import {courseHero,modeIcon,readinessSummary,skillStatus} from './student-course-presentation.mjs';
+import {courseHero,modeIcon,readinessSummary,skillStatus,unaidedNote} from './student-course-presentation.mjs';
 import {studentIcon} from './student-visuals.mjs';
 import {courseSteps,missingStepNotes,nextStepText,questionSummary,stepStatus} from './course-steps.mjs';
 import {assessmentRules,assessmentSkillRules,assessmentResultMarkup,assessmentScopeMarkup} from './assessment-reporting.mjs';
@@ -154,7 +154,7 @@ async function load() {
     const skillLabel = s => !s.nameHy ? esc(s.code) : data.skills.filter(other => other.nameHy === s.nameHy).length > 1 ? `${esc(s.nameHy)} <small class="student-skill-code">${esc(s.code)}</small>` : esc(s.nameHy);
     const withheld = ['diagnostic','mastery_check'].includes(active?.mode);
     const canPractise = data.practiceAccess.unlocked && view.steps.practice.enabled;
-    const skillRow = (s,status) => `<tr role="row"${status.started ? '' : ' data-skill-unstarted'}><td role="cell">${skillLabel(s)}${s.requiredForReadiness === false ? `<small class="student-skill-note">${uiText("learn.workspace.course-page.load.035",undefined,learnerWorkspaceTextHy)}</small>` : ''}</td><td role="cell">${status.evidence}</td><td role="cell">${status.badge}</td>${tab === 'progress' ? '' : `<td role="cell">${canPractise ? `<a href="${esc(action('practice',data.modes.practice,s.id))}">${uiText("learn.workspace.course-page.load.036",undefined,learnerWorkspaceTextHy)}</a>` : ''}</td>`}</tr>`;
+    const skillRow = (s,status) => `<tr role="row"${status.started ? '' : ' data-skill-unstarted'}><td role="cell">${skillLabel(s)}${s.requiredForReadiness === false ? `<small class="student-skill-note">${uiText("learn.workspace.course-page.load.035",undefined,learnerWorkspaceTextHy)}</small>` : ''}${withheld ? '' : unaidedNote(s)}</td><td role="cell">${status.evidence}</td><td role="cell">${status.badge}</td>${tab === 'progress' ? '' : `<td role="cell">${canPractise ? `<a href="${esc(action('practice',data.modes.practice,s.id))}">${uiText("learn.workspace.course-page.load.036",undefined,learnerWorkspaceTextHy)}</a>` : ''}</td>`}</tr>`;
     const skillRows = data.skills.map(skill => ({skill,status:skillStatus(skill,withheld)}));
     const legacyCourse = registeredExtensionHref(context.extensionKey,'course',context);
     const history = data.history.map(s=>`<li><div class="assessment-record-heading"><h3>${esc(modes[s.mode])}</h3><time datetime="${esc(s.completedAt)}" title="${uiText("learn.workspace.course-page.load.037",undefined,learnerWorkspaceTextHy)}">${esc(completionDate(s.completedAt))}</time></div><div>${assessmentResultMarkup(s.assessmentResult,{includeScope:false,hideUnassessed:true}) || `${s.correct}/${s.answered}${s.percent==null?'':` · ${s.percent}%`}`}</div></li>`).join('');

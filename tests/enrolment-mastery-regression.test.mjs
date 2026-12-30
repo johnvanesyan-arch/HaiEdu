@@ -4,6 +4,7 @@ import * as rateFeedbackBindings from '../web/rate-budget-feedback.mjs';
 import * as rateBudgetBindings from '../supabase/functions/_shared/rate-budget.mjs';
 import { routeGovernedLearning } from '../supabase/functions/_shared/governed-learning-runtime.mjs';
 import * as legacyMasteryRules from '../supabase/functions/_shared/legacy-mastery-rules.mjs';
+import * as skillReadinessRule from '../supabase/functions/_shared/skill-readiness.mjs';
 import { registryDatabase, ruleRow } from './fixtures/legacy-mastery-rules-db.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -80,7 +81,7 @@ async function endpoint(name, db) {
   let handler;
   const source = (await read(`supabase/functions/${name}/index.ts`)).replace(/^import .*;\n/gm, '');
   vm.runInNewContext(`${accessSource}\n${authSource}\n${stripTypeScriptTypes(source)}`, Object.assign({...rateBudgetBindings,
-    routeGovernedLearning, ...legacyMasteryRules, createClient: () => db, resolveActiveCurriculumRelease: async () => 'release',
+    routeGovernedLearning, ...legacyMasteryRules,...skillReadinessRule, createClient: () => db, resolveActiveCurriculumRelease: async () => 'release',
     Deno: { env: { get: () => 'configured' }, serve: fn => { handler = fn; } },
     Response, atob, console,
   },rateFeedbackBindings));

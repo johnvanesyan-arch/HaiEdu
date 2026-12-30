@@ -7,6 +7,7 @@ import { resolveRuntimeLearningModel } from "../_shared/learning-model.ts";
 import { issueRecommendationEvent } from "../_shared/recommendation-telemetry.ts";
 import { routeStudentDashboard } from "../_shared/student-dashboard-handler.mjs";
 import { isReadinessSkill, loadActiveRule, publicRule, ruleErrorStatus } from "../_shared/legacy-mastery-rules.mjs";
+import { loadSkillAttempts, skillReadiness } from "../_shared/skill-readiness.mjs";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -32,21 +33,6 @@ function band(correct: number, total: number): Band {
   if (ratio >= 0.999) return "strong";
   if (ratio >= 0.5) return "developing";
   return "needs_support";
-}
-
-function completionState(
-  mastery: { score: number; evidenceCount: number; status: string } | undefined,
-  attempts: AttemptRow[],
-  skillId: string,
-) {
-  if (mastery && mastery.evidenceCount >= 3 && mastery.score >= MASTERY_THRESHOLD) {
-    return { complete: true, source: "mastery" };
-  }
-  const rows = attempts.filter((a) => a.skill_id === skillId);
-  const unique = new Set(rows.map((a) => a.item_id)).size;
-  const recent = rows.slice(0, 5);
-  const recovered = unique >= 4 && recent.length >= 5 && recent.filter((a) => a.correct && !a.hint_used).length >= 4;
-  return { complete: recovered, source: recovered ? "recent_recovery" : null };
 }
 
 Deno.serve(async (req) => {
@@ -114,19 +100,20 @@ Deno.serve(async (req) => {
 
   const [
     { data: masteryRows },
-    { data: attemptRows },
+    { data: attemptRows, error: attemptError },
     { data: activeRows },
     { data: diagnosticRows, error: diagnosticError },
     { data: prerequisiteRows },
     { data: chapterMasteryRows },
   ] = await Promise.all([
     admin.from("student_skill_mastery_by_release").select("skill_id, mastery_score, evidence_count, status").eq("curriculum_release_id", curriculumReleaseId).eq("student_id", studentId).in("skill_id", skillIds),
-    admin.from("current_attempts_v").select("skill_id, item_id, correct, hint_used, created_at").eq("curriculum_release_id", curriculumReleaseId).eq("student_id", studentId).in("skill_id", skillIds).order("created_at", { ascending: false }).limit(500),
+    loadSkillAttempts((ids: string[], limit: number) => admin.from("current_attempts_v").select("skill_id, item_id, correct, hint_used, created_at").eq("curriculum_release_id", curriculumReleaseId).eq("student_id", studentId).in("skill_id", ids).order("created_at", { ascending: false }).limit(limit), skillIds, 500),
     admin.from("current_learning_sessions_v").select("id, mode, status, target_skill_id, planned_item_count, answered_count, correct_count, started_at").eq("student_id", studentId).eq("unit_code", UNIT_CODE).eq("status", "active").order("started_at", { ascending: false }),
     admin.from("current_learning_sessions_v").select("id, mode, status, planned_item_count, answered_count, correct_count, completed_at, started_at").eq("student_id", studentId).eq("unit_code", UNIT_CODE).eq("mode", "diagnostic").eq("status", "completed").order("completed_at", { ascending: true }).order("id", { ascending: true }).limit(1),
     admin.from("skill_prerequisites").select("skill_id, prerequisite_skill_id").in("skill_id", skillIds),
     admin.from("current_chapter_mastery_states_v").select("lifecycle_state, attempts_used, passed_on_attempt").eq("student_id", studentId).eq("curriculum_release_id", curriculumReleaseId).eq("unit_code", UNIT_CODE).limit(1),
   ]);
+  if (attemptError) return json({ error: "attempt_history_failed" }, 503);
   if (diagnosticError) return json({ error: "diagnostic_history_failed" }, 503);
   // Compatibility field latestDiagnostic now always contains the initial baseline.
   const chapterMastery = chapterMasteryRows?.[0] ?? null;
@@ -165,7 +152,7 @@ Deno.serve(async (req) => {
   const skillMap = skills.map((skill) => {
     const mastery = masteryMap.get(skill.id);
     const diagnostic = diagnosticBySkill.get(skill.id) ?? { correct: 0, total: 0 };
-    const completion = completionState(mastery, attempts, skill.id);
+    const completion = skillReadiness(mastery, attempts, skill.id, MASTERY_THRESHOLD);
     return {
       id: skill.id,
       code: skill.code,
@@ -184,6 +171,7 @@ Deno.serve(async (req) => {
         : null,
       complete: completion.complete,
       completionSource: completion.source,
+      needsUnaidedAnswer: completion.needsUnaidedAnswer,
       requiredForReadiness: isReadinessSkill(activeRule.criteria, skill.code),
     };
   });

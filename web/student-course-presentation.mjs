@@ -37,8 +37,12 @@ function readinessState(skill) {
 }
 export function readinessBadge(skill) {
  const state=readinessState(skill);
- const label={ready:uiText("learn.workspace.student-course-presentation.readinessBadge.082",undefined,learnerWorkspaceTextHy),insufficient:uiText("learn.workspace.student-course-presentation.readinessBadge.083",undefined,learnerWorkspaceTextHy),developing:uiText("learn.workspace.student-course-presentation.readinessBadge.084",undefined,learnerWorkspaceTextHy),unknown:uiText("learn.workspace.student-course-presentation.readinessBadge.085",undefined,learnerWorkspaceTextHy)}[state];
+ const label={ready:uiText("learn.workspace.student-course-presentation.readinessBadge.082",undefined,learnerWorkspaceTextHy),insufficient:uiText("learn.workspace.student-course-presentation.readinessBadge.083",undefined,learnerWorkspaceTextHy),developing:skill.needsUnaidedAnswer===true?uiText("learn.workspace.student-course-presentation.readinessBadge.unaided",undefined,learnerWorkspaceTextHy):uiText("learn.workspace.student-course-presentation.readinessBadge.084",undefined,learnerWorkspaceTextHy),unknown:uiText("learn.workspace.student-course-presentation.readinessBadge.085",undefined,learnerWorkspaceTextHy)}[state];
  return `<span class="student-evidence-badge" data-readiness="${state}">${label}</span>`;
+}
+// The score is high enough and only a recent right answer without help is missing; the server decides this.
+export function unaidedNote(skill) {
+ return skill.needsUnaidedAnswer===true && skill.ready!==true ? `<small class="student-skill-note" data-testid="needs-unaided-answer">${uiText("learn.workspace.student-course-presentation.unaidedNote",undefined,learnerWorkspaceTextHy)}</small>` : '';
 }
 export function skillEvidence(skill) {
  if(!skill.mastery) return uiText("learn.workspace.student-course-presentation.skillEvidence.086",undefined,learnerWorkspaceTextHy);

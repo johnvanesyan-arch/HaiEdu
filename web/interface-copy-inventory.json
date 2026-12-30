@@ -11892,6 +11892,12 @@
           "parameters": [],
           "catalogue": "web/learning-pages-copy.hy.mjs",
           "count": 2
+        },
+        {
+          "key": "learn.pages.skill.unaidedNote",
+          "parameters": [],
+          "catalogue": "web/learning-pages-copy.hy.mjs",
+          "count": 1
         }
       ],
       "legacyIdentities": [],
@@ -12293,6 +12299,12 @@
         },
         {
           "key": "learn.pages.progress.renderSummary.020",
+          "parameters": [],
+          "catalogue": "web/learning-pages-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.pages.skill.unaidedNote",
           "parameters": [],
           "catalogue": "web/learning-pages-copy.hy.mjs",
           "count": 1
@@ -12741,6 +12753,12 @@
           "parameters": [],
           "catalogue": "web/learning-pages-copy.hy.mjs",
           "count": 2
+        },
+        {
+          "key": "learn.pages.skill.unaidedNote",
+          "parameters": [],
+          "catalogue": "web/learning-pages-copy.hy.mjs",
+          "count": 1
         }
       ],
       "legacyIdentities": [],
@@ -18944,6 +18962,12 @@
           "count": 1
         },
         {
+          "key": "learn.workspace.student-course-presentation.readinessBadge.unaided",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "learn.workspace.student-course-presentation.readinessSummary.080",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
@@ -18975,6 +18999,12 @@
         },
         {
           "key": "learn.workspace.student-course-presentation.skillStatus.071",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.student-course-presentation.unaidedNote",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
           "count": 1

@@ -12,6 +12,7 @@ import ts from 'typescript';
 import { registryDatabase } from './legacy-mastery-rules-db.mjs';
 import { endpoint } from './phase3-endpoint-harness.mjs';
 import * as rules from '../../supabase/functions/_shared/legacy-mastery-rules.mjs';
+import { loadSkillAttempts, skillReadiness } from '../../supabase/functions/_shared/skill-readiness.mjs';
 
 export const lid = n => `72000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 export const STUDENT = lid(10), RELEASE = lid(501), BLUEPRINT = lid(540), POLICY = lid(601), MODEL = lid(611);
@@ -79,12 +80,15 @@ export async function legacyDatabase() {
   } catch (e) { await db.close(); throw e; }
 }
 
-// Readiness through the score route (>= 3 answers, score >= 0.72), as the handlers compute it.
-export async function setReadiness(db, readyBySkill) {
+// Readiness through the score route (>= 3 answers, score >= 0.72), as the handlers compute it,
+// with one recent right answer without help. `helped` names skills whose right answers all used help.
+export async function setReadiness(db, readyBySkill, helped = []) {
   for (const [k, s] of SKILLS.entries()) {
     const score = readyBySkill[k] ? 0.9 : 0.3;
     await db.query('insert into student_skill_mastery values($1,$2,$3,6,$4) on conflict(student_id,skill_id) do update set mastery_score=excluded.mastery_score', [STUDENT, s.id, score, readyBySkill[k] ? 'secure' : 'needs_support']);
     await db.query('insert into student_skill_mastery_by_release values($1,$2,$3,$4,6,$5) on conflict(curriculum_release_id,student_id,skill_id) do update set mastery_score=excluded.mastery_score', [RELEASE, STUDENT, s.id, score, readyBySkill[k] ? 'secure' : 'needs_support']);
+    await db.query('insert into attempts(student_id,skill_id,item_id,correct,hint_used,curriculum_release_id) values($1,$2,$3,$4,$5,$6)',
+      [STUDENT, s.id, itemId(k, 0), Boolean(readyBySkill[k]), helped.includes(k), RELEASE]);
   }
 }
 
@@ -115,7 +119,7 @@ function graderFetch(db) {
 export async function handlers(db) {
   const ai = await assessmentIntegrity();
   const common = {
-    ...rules, enforceRateBudget: async () => null, routeGovernedLearning: async () => null, hasPhysics7Access: async () => true,
+    ...rules, loadSkillAttempts, skillReadiness, enforceRateBudget: async () => null, routeGovernedLearning: async () => null, hasPhysics7Access: async () => true,
     resolveActiveCurriculumRelease: async () => RELEASE,
   };
   const make = (name, extra = {}) => endpoint(db, name, { ...common, ...extra });

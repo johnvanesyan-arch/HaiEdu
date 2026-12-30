@@ -229,6 +229,7 @@ function renderSkills() {
           ${skill.id === recommendedId && !masteryStatus?.unitComplete ? `<span class="status-badge info">${escapeHtml(uiText("learn.pages.progress.renderSkills.043",undefined,learningPagesTextHy))}</span>` : ""}
         </div>
         <h3>${escapeHtml(skill.nameHy)}</h3>
+        ${skill.needsUnaidedAnswer === true ? `<small class="student-skill-note" data-testid="needs-unaided-answer">${escapeHtml(uiText("learn.pages.skill.unaidedNote",undefined,learningPagesTextHy))}</small>` : ""}
         <span class="subtle small">${escapeHtml(uiText("learn.pages.progress.renderSkills.039",undefined,learningPagesTextHy))} ${historyCount}</span>
         <a class="text-link progress-skill-detail" href="./physics-7.html#skill-${encodeURIComponent(skill.code)}">${escapeHtml(uiText("learn.pages.progress.renderSkills.040",undefined,learningPagesTextHy))}</a>
       </div>

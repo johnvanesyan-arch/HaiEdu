@@ -211,6 +211,9 @@ jobs:
       - name: Verify the Physics 7 Unit 1 pass-rule package
         timeout-minutes: 12
         run: python tests/physics-7-u01-pass-rule-integration.py
+      - name: Verify the skill-readiness package
+        timeout-minutes: 12
+        run: python tests/skill-readiness-integration.py
       - name: Verify staff invitations and teacher subject changes
         timeout-minutes: 8
         run: python tests/staff-changes-integration.py

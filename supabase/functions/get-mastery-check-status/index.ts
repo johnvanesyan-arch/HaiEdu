@@ -5,6 +5,7 @@ import { hasActiveLiveSession } from "../_shared/auth.ts";
 import { hasPhysics7Access } from "../_shared/course-access.ts";
 import { resolveActiveCurriculumRelease } from "../_shared/curriculum-release.ts";
 import { incompleteReadinessSkills, loadActiveRule, loadSessionCriteria, publicRule, ruleErrorStatus } from "../_shared/legacy-mastery-rules.mjs";
+import { loadSkillAttempts, skillReadiness } from "../_shared/skill-readiness.mjs";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -19,14 +20,6 @@ type AttemptRow = { skill_id: string; item_id: string; correct: boolean; hint_us
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-}
-
-function skillComplete(mastery: { score: number; evidenceCount: number } | undefined, attempts: AttemptRow[], skillId: string) {
-  if (mastery && mastery.evidenceCount >= 3 && mastery.score >= MASTERY_THRESHOLD) return true;
-  const rows = attempts.filter((a) => a.skill_id === skillId);
-  const unique = new Set(rows.map((a) => a.item_id)).size;
-  const recent = rows.slice(0, 5);
-  return unique >= 4 && recent.length >= 5 && recent.filter((a) => a.correct && !a.hint_used).length >= 4;
 }
 
 Deno.serve(async (req) => {
@@ -77,15 +70,16 @@ Deno.serve(async (req) => {
       return json({ error: "curriculum_release_unavailable" }, 503);
     }
 
-    const [{ data: masteryRows }, { data: attemptRows }, { data: activeRows }, { data: checkRows }, { data: lifecycleRows }] = await Promise.all([
+    const [{ data: masteryRows }, { data: attemptRows, error: attemptError }, { data: activeRows }, { data: checkRows }, { data: lifecycleRows }] = await Promise.all([
       admin.from("student_skill_mastery_by_release").select("skill_id, mastery_score, evidence_count").eq("curriculum_release_id", curriculumReleaseId).eq("student_id", studentId).in("skill_id", skillIds),
-      admin.from("current_attempts_v").select("skill_id, item_id, correct, hint_used, created_at").eq("curriculum_release_id", curriculumReleaseId).eq("student_id", studentId).in("skill_id", skillIds).order("created_at", { ascending: false }).limit(1000),
+      loadSkillAttempts((ids: string[], limit: number) => admin.from("current_attempts_v").select("skill_id, item_id, correct, hint_used, created_at").eq("curriculum_release_id", curriculumReleaseId).eq("student_id", studentId).in("skill_id", ids).order("created_at", { ascending: false }).limit(limit), skillIds, 1000),
       admin.from("current_learning_sessions_v").select("id, mode, status, planned_item_count, answered_count, correct_count, started_at, metadata").eq("student_id", studentId).eq("unit_code", UNIT_CODE).eq("status", "active").order("started_at", { ascending: false }).limit(1),
       admin.from("current_learning_sessions_v").select("id, assessment_result, score_percent, completed_at, metadata, answered_count, correct_count, planned_item_count, mastery_attempt_number").eq("curriculum_release_id", curriculumReleaseId).eq("student_id", studentId).eq("unit_code", UNIT_CODE).eq("mode", "mastery_check").eq("status", "completed").order("completed_at", { ascending: false }).limit(1),
       admin.from("current_chapter_mastery_states_v").select("id, lifecycle_state, attempts_used, passed_on_attempt, academic_mastery_policy_id, history_provenance").eq("curriculum_release_id", curriculumReleaseId).eq("student_id", studentId).eq("unit_code", UNIT_CODE).limit(1),
     ]);
 
     const mastery = new Map((masteryRows ?? []).map((r) => [r.skill_id, { score: Number(r.mastery_score), evidenceCount: Number(r.evidence_count) }]));
+    if (attemptError) return json({ error: "attempt_history_failed" }, 503);
     const attempts = (attemptRows ?? []) as AttemptRow[];
     const latest = checkRows?.[0] ?? null;
     const activeRow = activeRows?.[0] ?? null;
@@ -107,7 +101,8 @@ Deno.serve(async (req) => {
       console.error("mastery rule unavailable", err);
       return json({ error: (err as { code?: string })?.code ?? "legacy_mastery_rule_unavailable" }, ruleErrorStatus(err));
     }
-    const incompleteSkills = incompleteReadinessSkills(rule.readiness, skills, (s: { id: string }) => skillComplete(mastery.get(s.id), attempts, s.id));
+    const readiness = (skillId: string) => skillReadiness(mastery.get(skillId), attempts, skillId, MASTERY_THRESHOLD);
+    const incompleteSkills = incompleteReadinessSkills(rule.readiness, skills, (s: { id: string }) => readiness(s.id).complete);
 
     const lifecycle = lifecycleRows?.[0] ?? null;
     const lifecycleState = lifecycle?.lifecycle_state ?? null;
@@ -184,7 +179,7 @@ Deno.serve(async (req) => {
         historyProvenance: lifecycle.history_provenance,
       } : null,
       activeSession: active,
-      requiredSkills: requiredSkills.map((s) => ({ id: s.id, code: s.code, nameHy: s.name_hy })),
+      requiredSkills: requiredSkills.map((s) => ({ id: s.id, code: s.code, nameHy: s.name_hy, needsUnaidedAnswer: readiness(s.id).needsUnaidedAnswer })),
       latestCheck: latest ? {
         id: latest.id,
         result: latest.assessment_result,

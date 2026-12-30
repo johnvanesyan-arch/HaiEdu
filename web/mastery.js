@@ -46,7 +46,7 @@ async function status() {
 
 function renderRequired(skills = []) {
   $("requiredSkills").innerHTML = skills.length
-    ? `<div class="assessment-skill-results" style="margin-top:1rem">${skills.map((s) => `<article class="assessment-skill-result"><div class="skill-code">${escapeHtml(s.code)}</div><div class="skill-title">${escapeHtml(s.nameHy)}</div></article>`).join("")}</div>`
+    ? `<div class="assessment-skill-results" style="margin-top:1rem">${skills.map((s) => `<article class="assessment-skill-result"><div class="skill-code">${escapeHtml(s.code)}</div><div class="skill-title">${escapeHtml(s.nameHy)}</div>${s.needsUnaidedAnswer === true ? `<small class="student-skill-note" data-testid="needs-unaided-answer">${escapeHtml(uiText("learn.pages.skill.unaidedNote",undefined,learningPagesTextHy))}</small>` : ""}</article>`).join("")}</div>`
     : "";
 }
 

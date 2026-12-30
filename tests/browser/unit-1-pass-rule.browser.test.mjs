@@ -19,10 +19,10 @@ before(async()=>{
 });
 after(async()=>{await browser?.close();});
 
-function replies(version,{state='ready',marks=PASS_15}={}) {
+function replies(version,{state='ready',marks=PASS_15,almost=false}={}) {
   const row=rules[version],c=row.criteria,skills=CODES.map((code,n)=>({id:id(100+n),code,nameHy:names[n],layer:'core',sequenceOrder:n+1,prerequisiteIds:[],
     diagnostic:{correct:1,total:2,percent:50,band:'developing'},mastery:{score:n===6?.4:.9,percent:n===6?40:90,evidenceCount:6,status:n===6?'needs_support':'secure'},
-    complete:n!==6,completionSource:n===6?null:'mastery',requiredForReadiness:isReadinessSkill(c,code)}));
+    complete:n!==6&&!(almost&&n===0),completionSource:n===6||almost&&n===0?null:'mastery',needsUnaidedAnswer:almost&&n===0,requiredForReadiness:isReadinessSkill(c,code)}));
   const required=skills.filter(s=>s.requiredForReadiness),missing=required.filter(s=>!s.complete),done=['passed','failed'].includes(state);
   const results=CODES.map((code,n)=>({skillId:id(100+n),code,nameHy:names[n],correct:marks[n],total:2})),overall=totals(results);
   const outcome=evaluateMastery(c,results,overall),latest=done?{id:id(500),result:state,percent:Math.round(100*overall.correct/20),correct:overall.correct,answered:20,planned:20,
@@ -32,7 +32,7 @@ function replies(version,{state='ready',marks=PASS_15}={}) {
   const status={unitCode:'PHY7-U01',passCriteria:{overallPercent:80,minCorrectPerSkill:1,questions:20,hints:false},rule:publicRule(c,row),unitComplete:state==='passed',
     eligible:!done&&!missing.length,retryBlocked:state==='failed',reviewRequired:state==='failed',reviewAvailable:done,finalFailure:false,activeSession:null,
     lifecycle:{state:lifecycleState,attemptsUsed:done?1:0,passedOnAttempt:state==='passed'?1:null},passedOnAttempt:state==='passed'?1:null,
-    requiredSkills:missing.map(s=>({id:s.id,code:s.code,nameHy:s.nameHy})),latestCheck:latest,
+    requiredSkills:missing.map(s=>({id:s.id,code:s.code,nameHy:s.nameHy,needsUnaidedAnswer:s.needsUnaidedAnswer})),latestCheck:latest,
     messageHy:missing.length?(c.textsHy?.locked??'Յուրացման ստուգումը կբացվի, երբ բոլոր հմտություններն ամրապնդվեն։'):(c.textsHy?.ready??'Պատրաստ է')};
   const minimum=Object.fromEntries(skills.filter(s=>c.scoredSkillCodes.includes(s.code)).map(s=>[s.id,1]));
   return {outcome,status,legacy:{latestDiagnostic:{correct:12,answered:20,percent:60,completedAt:'2026-12-01T00:00:00Z'},progress,skills,activeSession:null,
@@ -104,5 +104,16 @@ for(const [width,scale] of sizes) {
     await tidy(now.page,now.errors,'course-new-'+tag);
     const before=await open(t,'course.html',TODAY,size);await expect(before.page.locator('#courseContent .assessment-skill-rules')).toHaveCount(1);await expect(before.page.getByTestId('check-rule-text')).toHaveCount(0);
     await tidy(before.page,before.errors,'course-today-'+tag);
+  });
+  test(`a skill that only lacks an answer without help says so once on every page at ${at}`,async t=>{
+    for(const route of ['course.html','physics-7.html','progress.html','mastery.html']) {
+      const {page,errors}=await open(t,route,DECIDED,{...size,almost:true}),note=page.getByTestId('needs-unaided-answer');
+      await expect(note).toHaveCount(1);await expect(note).toBeVisible();await expect(note).toHaveText('Ճիշտ պատասխանեք գոնե մեկ հարցի առանց օգնության։');
+      const row=page.locator('tr,article,.assessment-skill-result').filter({has:note}).last();await expect(row).toContainText(names[0]);
+      if(route==='course.html')await expect(row.locator('.student-evidence-badge')).toHaveText('Գրեթե պատրաստ է');
+      if(route==='mastery.html')await expect(page.locator('#startBtn')).toBeHidden();
+      await tidy(page,errors,`almost-${route.split('.')[0]}-${tag}`);
+      const without=await open(t,route,DECIDED,size);await expect(without.page.getByTestId('needs-unaided-answer')).toHaveCount(0);
+    }
   });
 }

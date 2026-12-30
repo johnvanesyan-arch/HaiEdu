@@ -260,6 +260,7 @@ export const learningPagesTextHy = Object.freeze({
   "learn.pages.physics-7.renderSummary.007": "Գլուխ I-ի սկզբնական ախտորոշիչ",
   "learn.pages.physics-7.renderSummary.008": "Սկսեք ախտորոշիչը Գլխավոր էջից",
   "learn.pages.physics-7.renderSummary.009": "Ամրապնդեք բոլոր հմտությունները։",
+  "learn.pages.skill.unaidedNote": "Ճիշտ պատասխանեք գոնե մեկ հարցի առանց օգնության։",
   "learn.pages.physics-7.renderSummary.010": "Չհաջողվեց ստուգել պատրաստվածությունը։ Թարմացրեք էջը՝ կրկին փորձելու համար։",
   "learn.pages.physics-7.renderSummary.011": " · փորձ {passedOnAttempt}/3",
   "learn.pages.physics-7.renderSummary.012": "Անցած է{value1}{value2}։ Գլխի կրկնությունը լրացուցիչ է։",

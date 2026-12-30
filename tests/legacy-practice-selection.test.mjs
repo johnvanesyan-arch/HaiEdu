@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
+import {loadSkillAttempts,skillReadiness} from '../supabase/functions/_shared/skill-readiness.mjs';
 
 // Execute the real legacy HTTP handler. Auth, the catalogue and PostgREST are
 // explicit synthetic inputs; this is not deployed/database acceptance.
@@ -17,14 +18,14 @@ function endpoint({ready=false,active=null,diagnosticBlocked=false}={}){
    insert(data){inserted=data;inserts.push(data);return q;},single(){return q;},maybeSingle(){return q;},
    then(resolve,reject){
     reads.push(table);
-    let data=table==='skills'?[...skills]:table==='student_skill_mastery'&&ready?skills.map(s=>({skill_id:s.id,mastery_score:.9,evidence_count:8})):['learning_sessions','current_learning_sessions_v'].includes(table)?(inserted?{id:'new-session',...inserted}:active?[active]:[]):[];
+    let data=table==='skills'?[...skills]:table==='student_skill_mastery'&&ready?skills.map(s=>({skill_id:s.id,mastery_score:.9,evidence_count:8})):table==='current_attempts_v'&&ready?skills.map(s=>({skill_id:s.id,item_id:'question',correct:true,hint_used:false})):['learning_sessions','current_learning_sessions_v'].includes(table)?(inserted?{id:'new-session',...inserted}:active?[active]:[]):[];
     if(table==='skills')for(const [key,{ascending=true}]of [...orders].reverse())data.sort((a,b)=>(a[key]>b[key]?1:a[key]<b[key]?-1:0)*(ascending?1:-1));
     return Promise.resolve({data,error:null}).then(resolve,reject);
    }};return q;
  }};
  vm.runInNewContext(code,{
   Deno:{env:{get:()=> 'fixture'},serve:fn=>handler=fn},createClient:()=>admin,Response,
-  hasActiveLiveSession:async()=>true,enforceRateBudget:async()=>null,routeGovernedLearning:async()=>null,hasPhysics7Access:async()=>true,
+  loadSkillAttempts,skillReadiness,hasActiveLiveSession:async()=>true,enforceRateBudget:async()=>null,routeGovernedLearning:async()=>null,hasPhysics7Access:async()=>true,
   getPracticeDiagnosticBlock:async()=>diagnosticBlocked?{status:403,body:{error:'chapter_diagnostic_required'}}:null,
   resolveCurriculumBlueprint:async()=>({releaseId:'release',blueprintId:'practice-blueprint'}),
   confirmRecommendationActionStarted:async input=>confirmations.push(input),CHAPTER_I_POOLS:{practice:'fixture-practice'},console,

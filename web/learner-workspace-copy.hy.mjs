@@ -122,6 +122,8 @@ export const learnerWorkspaceTextHy = Object.freeze({
   "learn.workspace.student-course-presentation.readinessBadge.082": "Պատրաստ է",
   "learn.workspace.student-course-presentation.readinessBadge.083": "Դեռ քիչ պատասխաններ",
   "learn.workspace.student-course-presentation.readinessBadge.084": "Ամրապնդում է պետք",
+  "learn.workspace.student-course-presentation.readinessBadge.unaided": "Գրեթե պատրաստ է",
+  "learn.workspace.student-course-presentation.unaidedNote": "Ճիշտ պատասխանեք գոնե մեկ հարցի առանց օգնության։",
   "learn.workspace.student-course-presentation.readinessBadge.085": "Տվյալը դեռ չկա",
   "learn.workspace.student-course-presentation.skillEvidence.086": "Տվյալը հասանելի չէ",
   "learn.workspace.student-course-presentation.skillEvidence.087": "՝ վարժանքի ցուցանիշ",

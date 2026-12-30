@@ -265,6 +265,7 @@ function renderTopics() {
           </div>
           <h4>${escapeHtml(skill.nameHy)}</h4>
           ${skill.requiredForReadiness === false ? `<small class="student-skill-note">${escapeHtml(uiText("learn.pages.physics-7.renderTopics.042",undefined,learningPagesTextHy))}</small>` : ""}
+          ${skill.needsUnaidedAnswer === true ? `<small class="student-skill-note" data-testid="needs-unaided-answer">${escapeHtml(uiText("learn.pages.skill.unaidedNote",undefined,learningPagesTextHy))}</small>` : ""}
           <span class="subtle small">${escapeHtml(diagnosticText)}</span>
         </div>
         <div class="skill-browser-state">
