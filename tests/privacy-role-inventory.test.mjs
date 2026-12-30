@@ -17,7 +17,7 @@ const studentTables = [
   "remediation_events",
 ];
 
-async function invokePrivacy(role, {body = {}, compatibilityError = false, curriculumWorkError = false, curriculumTransitionError = false} = {}) {
+async function invokePrivacy(role, {body = {}, compatibilityError = false, curriculumWorkError = false, curriculumTransitionError = false, deletionRequests = []} = {}) {
   let handler;
   const reads = [];
   const compatibilityCalls = [];
@@ -78,6 +78,17 @@ async function invokePrivacy(role, {body = {}, compatibilityError = false, curri
     },
     from(table) {
       reads.push(table);
+      if (table === "account_deletion_requests") {
+        // Enough of the query builder to answer with the rows the filters ask for.
+        let rows = [...deletionRequests].sort((a, b) => b.requested_at.localeCompare(a.requested_at));
+        const requests = {
+          select: () => requests, order: () => requests, limit: () => requests,
+          eq: (key, value) => { rows = rows.filter((row) => row[key] === value); return requests; },
+          or: (text) => { const pairs = text.split(",").map((part) => part.split(".eq.")); rows = rows.filter((row) => pairs.some(([key, value]) => row[key] === value)); return requests; },
+          maybeSingle: async () => ({ data: rows[0] ?? null, error: null }),
+        };
+        return requests;
+      }
       const query = new Proxy({}, {
         get(_, key) {
           if (key === "then") {
@@ -235,4 +246,12 @@ test("privacy interface has role-specific inventory copy and anchors", () => {
   assert.match(js, /Դասավանդման նշանակումներ/);
   assert.match(js, /Բովանդակության ստուգումներ/);
   assert.match(js, /Հարթակի ադմինի պրոֆիլում/);
+});
+
+test("an administrator's own page never shows a deletion request made for someone else", async () => {
+  const own = { id: "own", user_id: "user-a", requester_user_id: "user-a", status: "rejected", resolution_code: "legal_hold", requested_at: "2026-12-01T00:00:00Z" };
+  const forPupil = { id: "pupil", user_id: "user-b", requester_user_id: "user-a", status: "pending", resolution_code: "admin_archived_account", requested_at: "2026-12-20T00:00:00Z" };
+  assert.equal((await invokePrivacy("admin", { deletionRequests: [forPupil] })).payload.latestDeletionRequest, null);
+  assert.equal((await invokePrivacy("admin", { deletionRequests: [forPupil, own] })).payload.latestDeletionRequest.id, "own");
+  assert.equal((await invokePrivacy("student", { deletionRequests: [own] })).payload.latestDeletionRequest.resolution_code, "legal_hold");
 });

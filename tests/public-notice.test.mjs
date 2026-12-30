@@ -15,10 +15,10 @@ test('no public text still waits for a decision', async () => {
 
 test('every public contact line gives one and the same address', async () => {
   const found = [];
-  for (const name of ['index.html', 'account-access.html', 'data-notice.html']) {
+  for (const name of ['index.html', 'account-access.html', 'data-notice.html', 'privacy.html']) {
     const html = await readFile(new URL(`../web/${name}`, import.meta.url), 'utf8');
     for (const [, href, text] of html.matchAll(/<a data-public-contact href="mailto:([^"]+)"[^>]*>([^<]+)<\/a>/g)) { assert.equal(href, text, name); found.push(href); }
   }
-  assert.equal(found.length, 3);
+  assert.equal(found.length, 4);
   assert.equal(new Set(found).size, 1);
 });

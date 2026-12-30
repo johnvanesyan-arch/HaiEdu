@@ -17,9 +17,14 @@
       "reason": "Public support contact address chosen by John on 2026-12-28; temporary. Public page footer."
     },
     {
+      "path": "web/privacy.html",
+      "email": "haiedusupport@gmail.com",
+      "reason": "Public support contact address chosen by John on 2026-12-28; temporary. Account page, next step after a rejected deletion request, approved by John on 2026-12-30."
+    },
+    {
       "path": "web/interface-copy-inventory.json",
       "email": "haiedusupport@gmail.com",
-      "reason": "Public support contact address chosen by John on 2026-12-28; temporary. Generated wording inventory of the three pages."
+      "reason": "Public support contact address chosen by John on 2026-12-28; temporary. Generated wording inventory of the four pages."
     }
   ]
 }

@@ -1,5 +1,6 @@
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {taskPrivacyRows,erasurePresentation} from './task-privacy-view.mjs';
+import {deletionRejection} from './deletion-rejection.hy.mjs';
 import { signOutAccount, showSessionReadFailure, clearSessionReadFailure } from './account-signout.mjs';
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
@@ -26,6 +27,7 @@ function clearAccount(signedOut = false) {
   for (const id of ['analyticsOptIn', 'researchOptIn']) $(id).checked = false;
   for (const id of ['accountTitle', 'accountRole', 'accountStatus', 'accountEmail', 'inventory',
     'nameMessage', 'emailChangeMessage', 'passwordChangeMessage', 'privacyMessage', 'deletionMessage']) $(id).textContent = '';
+  renderRejection(null);
   document.body.removeAttribute("data-haiedu-student");
   document.body.removeAttribute("data-staff-account");
   document.documentElement.removeAttribute("data-haiedu-student-root");
@@ -178,10 +180,19 @@ function deletionLabel(request) {
     pending: "Հարցումն ուղարկված է և սպասում է ադմինի ստուգմանը։ Մինչև վերջնական ջնջումը կարող եք չեղարկել այն։",
     processing: "Ադմինը հաստատել է հարցումը, բայց վերջնական ջնջումը դեռ չի իրականացվել։ Դուք դեռ կարող եք չեղարկել այն։",
     completed: "Վերջին ջնջման հարցումն ավարտվել է։",
-    rejected: "Վերջին ջնջման հարցումը մերժվել է։",
     cancelled: "Վերջին ջնջման հարցումը չեղարկվել է։",
   };
   return labels[request.status] || request.status;
+}
+
+function renderRejection(request) {
+  const rejected = request?.status === "rejected", text = deletionRejection(request?.resolution_code);
+  $("deletionState").hidden = rejected;
+  $("deletionRejected").hidden = $("deletionRejectedTag").hidden = !rejected;
+  $("deletionReasonLine").hidden = !text.reason;
+  $("deletionReason").textContent = text.reason;
+  $("deletionNext").textContent = text.next;
+  $("deletionAfter").textContent = text.after;
 }
 
 function render(data) {
@@ -218,6 +229,7 @@ function render(data) {
 
   const request = data.latestDeletionRequest;
   $("deletionState").textContent = deletionLabel(request);
+  renderRejection(request);
   const deletion=erasurePresentation(request);
   $("requestDeletionBtn").classList.toggle("hidden",deletion.open);
   $("cancelDeletionBtn").classList.toggle("hidden",!deletion.canCancel);

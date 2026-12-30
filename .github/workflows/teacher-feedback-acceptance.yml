@@ -93,6 +93,7 @@ on:
       - web/student-teacher-task-client.mjs
       - web/account-signout.mjs
       - web/task-privacy-view.mjs
+      - web/deletion-rejection.hy.mjs
       - web/teacher-*.mjs
       - web/teacher-class-workspace.css
       - web/teacher-library.css

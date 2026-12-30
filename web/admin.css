@@ -66,6 +66,9 @@ body:not(.hm-has-role-sidebar) > .admin-shell { padding: 24px 16px; }
 .admin-dialog .admin-choice { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-top: 1px solid var(--forest-divider); cursor: pointer; }
 .admin-choice input { flex: none; width: 1.375rem; height: 1.375rem; min-height: 0; margin: 2px 0 0; }
 .admin-choice :is(strong, small) { display: block; }
+/* With large text on a phone the words move under the button instead of splitting. */
+.admin-dialog .admin-choice { flex-wrap: wrap; }
+.admin-choice > span { flex: 1 1 10rem; min-width: 0; overflow-wrap: break-word; }
 .admin-choice strong { font-weight: 600; }
 .admin-choice small { color: var(--forest-muted); font-size: .9375rem; font-weight: 400; }
 

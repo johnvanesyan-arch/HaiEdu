@@ -4,19 +4,19 @@ import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {chromium} from '@playwright/test';
 let browser;before(async()=>{browser=await chromium.launch({headless:true});});after(async()=>browser?.close());
-async function fixture(t,{route='privacy.html',role='student',width=360,held=false,offline=false}={}){
+async function fixture(t,{route='privacy.html',role='student',width=360,held=false,offline=false,deletion=null}={}){
  const context=await browser.newContext({viewport:{width,height:1000}});t.after(()=>context.close());const page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
- await page.addInitScript(({role,register,held,offline})=>{
+ await page.addInitScript(({role,register,held,offline,deletion})=>{
   let session=register?null:{user:{id:'synthetic-student'}};const listeners=[];window.__calls=[];let currentRole=role;
   window.__switchAccount=()=>{currentRole='teacher';session={user:{id:'synthetic-teacher'}};listeners.forEach(fn=>fn('SIGNED_IN',session));};
   let release;const gate=new Promise(resolve=>{release=resolve;});window.__releasePrivacy=release;
   window.__signout=()=>{session=null;listeners.forEach(fn=>fn('SIGNED_OUT',null));};
   window.__client={auth:{getSession:async()=>({data:{session}}),getUser:async()=>({data:{user:session?.user}}),onAuthStateChange:fn=>listeners.push(fn)},functions:{invoke:async(name,{body})=>{
-   window.__calls.push({name,body});if(name==='get-my-privacy'){const requestedRole=currentRole;if(held&&requestedRole===role)await gate;if(offline)throw Error('Synthetic service unavailable');return {data:{account:{role:requestedRole,status:'active',email:'learner@example.invalid',displayName:'Փորձնական աշակերտ'},preferences:{},dataInventory:{learningSessions:4}}};}
+   window.__calls.push({name,body});if(name==='get-my-privacy'){const requestedRole=currentRole;if(held&&requestedRole===role)await gate;if(offline)throw Error('Synthetic service unavailable');return {data:{account:{role:requestedRole,status:'active',email:'learner@example.invalid',displayName:'Փորձնական աշակերտ'},preferences:{},latestDeletionRequest:requestedRole===role?deletion:null,dataInventory:{learningSessions:4}}};}
    throw Error('Unexpected mutation '+name);
   }}};
- },{role,held,offline,register:route.includes('account-access')});
+ },{deletion,role,held,offline,register:route.includes('account-access')});
  await page.route('**/*',async r=>{
   const u=new URL(r.request().url());if(u.pathname==='/supabase-browser.bundle.mjs')return r.fulfill({contentType:'text/javascript',body:'export const createClient=()=>window.__client;'});
   if(u.pathname==='/config.js')return r.fulfill({contentType:'text/javascript',body:'export const SUPABASE_URL="https://fixture.invalid";export const SUPABASE_PUBLISHABLE_KEY="synthetic";'});
@@ -44,6 +44,29 @@ for(const role of ['student','teacher','admin'])test(`account puts the ${role}'s
  await page.getByTestId('delete-account').locator('summary').click();
  assert.equal(await page.locator('#deletionStudentNote').isVisible(),role==='student');assert.equal(await page.locator('#deletionStaffNote').isVisible(),role!=='student');assert.equal(await page.locator('#requestDeletionBtn').isVisible(),true);
  assert.deepEqual(errors,[]);
+});
+
+const rejectedRequest=code=>({id:'r',status:'rejected',requested_at:'2026-12-28T10:00:00Z',resolved_at:'2026-12-29T10:00:00Z',resolution_code:code});
+for(const [role,code,reason] of [['student','not_verified','Չկարողացանք հաստատել, որ հարցումն ուղարկել եք դուք։'],['student','legal_hold','Օրենքով պահանջվում է, որ ձեր տվյալները դեռ պահպանվեն։'],['teacher','staff_offboarding_required','Նախ պետք է ձեր դասարաններն ու նյութերը փոխանցել մեկ այլ աշխատակցի։'],['student','duplicate_request',null]])test(`a rejected deletion request tells the ${role} why and what to do: ${code}`,async t=>{
+ for(const [width,scale] of [[320,100],[390,200],[1280,100]]){
+  const {page,errors}=await fixture(t,{role,width,deletion:rejectedRequest(code)});await page.evaluate(s=>{document.documentElement.style.fontSize=s+'%';},scale);
+  const fold=page.getByTestId('delete-account'),box=page.getByTestId('deletion-rejected');
+  // The folded line already says it; the reason itself waits inside.
+  assert.equal(await fold.evaluate(e=>e.open),false);assert.equal(await page.getByTestId('deletion-rejected-tag').isVisible(),true);assert.equal(await box.isVisible(),false);
+  await fold.locator('summary').click();const text=(await box.innerText()).replace(/\s+/g,' ');
+  assert.match(text,/Հաշվի ջնջման հարցումը մերժվել է։/);assert.match(text,/գրեք մեզ՝ haiedusupport@gmail\.com։/);assert.match(text,/մնացել են նույնը/);
+  if(reason)assert.ok(text.includes('Պատճառը՝ '+reason),text);else assert.doesNotMatch(text,/Պատճառը/);
+  assert.equal(await page.locator('#deletionState').isVisible(),false);assert.equal(await page.locator('#requestDeletionBtn').isVisible(),true);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);await page.context().close();
+ }
+});
+test('no rejection is shown for another request state, after a switch of account or after signout',async t=>{
+ for(const deletion of [null,{...rejectedRequest('not_verified'),status:'cancelled'},{...rejectedRequest(null),status:'pending'}]){
+  const {page}=await fixture(t,{deletion});assert.equal(await page.getByTestId('deletion-rejected-tag').isVisible(),false);assert.equal(await page.locator('#deletionRejected').evaluate(e=>e.hidden),true);assert.equal(await page.locator('#deletionState').evaluate(e=>e.hidden),false);
+ }
+ const shown=()=>fixture(t,{deletion:rejectedRequest('not_verified')}),switched=await shown();await switched.page.evaluate(()=>window.__switchAccount());await switched.page.locator('body[data-staff-account]').waitFor();
+ const left=await shown();await left.page.evaluate(()=>window.__signout());await left.page.locator('#signedOut:not(.hidden)').waitFor();
+ for(const {page} of [switched,left]){assert.equal(await page.locator('#deletionRejectedTag').evaluate(e=>e.hidden),true);assert.equal(await page.locator('#deletionReason').textContent(),'');}
 });
 
 test('shared account keeps staff presentation and removes learner theme on signout',async t=>{

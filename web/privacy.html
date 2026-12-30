@@ -86,10 +86,16 @@
       </details>
 
       <details class="card privacy-card danger-zone account-fold" id="studentDeletion" data-testid="delete-account">
-        <summary data-ui-copy="html.privacy.span.3">Հաշվի ջնջում</summary>
+        <summary><span data-ui-copy="html.privacy.span.3">Հաշվի ջնջում</span> <span id="deletionRejectedTag" class="deletion-tag" data-testid="deletion-rejected-tag" data-ui-copy="html.privacy.deletionRejectedTag" hidden>Հարցումը մերժվել է</span></summary>
         <p id="deletionStudentNote" data-ui-copy="html.privacy.p.7">Աշակերտի հաշվի ջնջումը հեռացնում է նրա ուսումնական տվյալները, ներկայացրած պատասխաններն ու դրանց ստուգումները, ապա՝ մուտքի հաշիվը։</p>
         <p id="deletionStaffNote" data-ui-copy="html.privacy.p.8">Ուսուցչի կամ ադմինի հաշվի համար նախ անհրաժեշտ է առանձին ստուգում և դասարանների ու գործերի փոխանցում։</p>
         <div id="deletionState" class="privacy-state" data-ui-copy-exempt="runtime-data">—</div>
+        <div id="deletionRejected" class="privacy-state" data-testid="deletion-rejected" hidden>
+          <p><strong data-ui-copy="html.privacy.deletionRejectedTitle">Հաշվի ջնջման հարցումը մերժվել է։</strong></p>
+          <p id="deletionReasonLine"><strong data-ui-copy="html.privacy.deletionReasonLabel">Պատճառը՝</strong> <span id="deletionReason"></span></p>
+          <p><strong data-ui-copy="html.privacy.deletionNextLabel">Ինչ անել՝</strong> <span id="deletionNext"></span> <a data-public-contact href="mailto:haiedusupport@gmail.com" data-ui-copy-exempt="technical">haiedusupport@gmail.com</a><span id="deletionAfter"></span></p>
+          <p data-ui-copy="html.privacy.deletionUnchanged">Ձեր հաշիվն ու տվյալները մնացել են նույնը։</p>
+        </div>
         <div class="row">
           <button id="requestDeletionBtn" type="button" class="danger-btn" data-ui-copy="html.privacy.requestDeletionBtn">Ուղարկել ջնջման հարցում</button>
           <button id="cancelDeletionBtn" type="button" class="secondary hidden" data-ui-copy="html.privacy.cancelDeletionBtn">Չեղարկել հարցումը</button>

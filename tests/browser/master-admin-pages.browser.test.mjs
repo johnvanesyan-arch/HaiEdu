@@ -4,6 +4,7 @@ import test, {before, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {chromium, expect} from '@playwright/test';
+import {deletionRejection} from '../../web/deletion-rejection.hy.mjs';
 
 let browser;
 before(async () => { browser = await chromium.launch({headless: true}); });
@@ -360,6 +361,27 @@ test('closing the reject window decides nothing; a chosen reason is sent', async
   await expect(page.locator('#consoleMessage')).toHaveText('Հարցումը մերժվել է։');
   assert.deepEqual(await calls(page, 'manage-admin-account'), [{action: 'reject_deletion', requestId: 'd-new', resolutionCode: 'legal_hold'}]);
   assert.deepEqual(errors, []);
+});
+
+test('the reject window quotes what the person will read and offers only reasons that can apply', async t => {
+  for (const [width, scale] of [[390, 100], [390, 200], [1280, 100]]) {
+    const {page, errors} = await open(t, 'admin.html#deletionsSection', world(), {width, scale});
+    await ready(page, 'deletionsSection');
+    const rows = page.locator('#deletionRows li'), dialog = page.getByRole('dialog');
+    const offered = async row => {
+      await rows.nth(row).getByRole('button', {name: 'Մերժել'}).click();
+      await expect(dialog).toContainText('Օգտատերն այն կտեսնի «Իմ հաշիվը» էջում');
+      assert.deepEqual(await dialog.evaluate(box => [...box.querySelectorAll('.admin-choice *')].filter(e => e.getBoundingClientRect().right > box.getBoundingClientRect().right).map(e => e.textContent)), []);
+      assert.deepEqual(await dialog.evaluate(box => [...box.querySelectorAll('.admin-choice small')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)), [], `${width} ${scale}`);
+      const codes = await dialog.getByRole('radio').evaluateAll(inputs => inputs.map(input => input.value));
+      for (const code of codes) await expect(dialog.locator(`label:has(input[value=${code}])`)).toContainText(`«${deletionRejection(code).reason}»`);
+      await dialog.getByRole('button', {name: 'Փակել'}).click();
+      return codes;
+    };
+    assert.deepEqual(await offered(0), ['not_verified', 'legal_hold']);
+    assert.deepEqual(await offered(2), ['not_verified', 'legal_hold', 'staff_offboarding_required']);
+    assert.deepEqual(errors, []);
+  }
 });
 
 test('erasing needs the student\'s own address, and staff accounts are never offered it', async t => {
