@@ -69,3 +69,10 @@ body[data-student-utility="account"] .privacy-shell #accountStatus::before{conte
 .data-notice ul{padding-left:1.25rem}
 @media(max-width:359px){body[data-student-utility="account"] .privacy-shell.data-notice-page .topbar h1{font-size:1.15rem}.data-notice ul{padding-left:0;list-style:none}.data-notice li{font-size:.9rem}.data-notice li + li{margin-top:.5rem}}
 [data-public-contact]{overflow-wrap:anywhere}
+
+/* A rejected deletion request: a label on the folded line, then the reason and the next step. */
+.deletion-tag{display:inline-block;margin-inline-start:.5rem;padding:.1rem .6rem;border-radius:999px;background:var(--forest-error-bg,#fbeceb);color:var(--forest-error,#8c2f2a);font-size:.875rem;font-weight:600}
+.deletion-tag[hidden],#deletionState[hidden],#deletionRejected[hidden]{display:none}
+#deletionRejected p{margin:0 0 .6rem}
+#deletionRejected p:last-child{margin:0}
+#deletionRejected a{overflow-wrap:anywhere}

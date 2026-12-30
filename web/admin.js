@@ -7,6 +7,7 @@ import {escapeHtml as esc,isSafeInternalHref} from './text-safety.mjs';
 import { schoolMembershipStatus } from "./school-membership-status.js";
 import {classHistoryMarkup} from './class-history.mjs';
 import {erasurePresentation} from './task-privacy-view.mjs';
+import {deletionRejection} from './deletion-rejection.hy.mjs';
 import { signOutAccount } from './account-signout.mjs';
 import { mountSchoolAnalytics } from "./school-analytics-view.mjs";
 import { createAdminRegions, regionError } from "./admin-regions.mjs";
@@ -835,10 +836,11 @@ async function executeDeletion(requestId,started=false) {
 
 async function rejectDeletion(requestId) {
   const user = accountCache.get([...document.querySelectorAll("[data-delete-reject]")].find((button) => button.dataset.deleteReject === requestId)?.dataset.user);
-  const reasons = [["not_verified", uiText("admin.platform.reject.notVerifiedText",undefined,adminTextHy)], ["duplicate_request", uiText("admin.platform.reject.duplicateText",undefined,adminTextHy)], ["legal_hold", uiText("admin.platform.reject.legalHoldText",undefined,adminTextHy)], ["staff_offboarding_required", uiText("admin.platform.reject.staffText",undefined,adminTextHy)]];
+  // One account cannot have two open requests, and only staff have classes or materials to hand over.
+  const reasons = ["not_verified", "legal_hold", ...(user?.role === "student" ? [] : ["staff_offboarding_required"])];
   const resolutionCode = await askInDialog({
     title: uiText("admin.platform.reject.title",undefined,adminTextHy), submit: uiText("admin.platform.reject.submit",undefined,adminTextHy),
-    body: `${requestPerson(user)}<p>${esc(uiText("admin.platform.reject.text",undefined,adminTextHy))}</p>${reasons.map(([code, text]) => `<label class="admin-choice"><input type="radio" name="reason" value="${code}"><span><strong>${esc(rejectionLabel(code))}</strong><small>${esc(text)}</small></span></label>`).join("")}`,
+    body: `${requestPerson(user)}<p>${esc(uiText("admin.platform.reject.text",undefined,adminTextHy))}</p>${reasons.map((code) => `<label class="admin-choice"><input type="radio" name="reason" value="${code}"><span><strong>${esc(rejectionLabel(code))}</strong><small>${esc(uiText("admin.platform.reject.reads",{text:String(deletionRejection(code).reason)},adminTextHy))}</small></span></label>`).join("")}`,
     answer: (form) => form.querySelector("input[name=reason]:checked")?.value ?? null,
   });
   if (resolutionCode) await decideDeletion(requestId, { action:"reject_deletion", resolutionCode }, uiText("admin.platform.deletions.rejected",undefined,adminTextHy));

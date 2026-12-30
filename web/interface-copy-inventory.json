@@ -5037,6 +5037,36 @@
           "count": 1
         },
         {
+          "key": "html.privacy.deletionNextLabel",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.privacy.deletionReasonLabel",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.privacy.deletionRejectedTag",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.privacy.deletionRejectedTitle",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.privacy.deletionUnchanged",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
           "key": "html.privacy.displayNameInput",
           "kind": "text",
           "attribute": null,
@@ -5206,6 +5236,15 @@
         }
       ],
       "exceptions": [
+        {
+          "tag": "a",
+          "id": null,
+          "kind": "text",
+          "attribute": null,
+          "fallback": "haiedusupport@gmail.com",
+          "reason": "technical",
+          "count": 1
+        },
         {
           "tag": "div",
           "id": "deletionState",
@@ -13847,19 +13886,7 @@
           "count": 1
         },
         {
-          "key": "admin.platform.reject.duplicateText",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
           "key": "admin.platform.reject.legalHold",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.platform.reject.legalHoldText",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
@@ -13871,19 +13898,15 @@
           "count": 1
         },
         {
-          "key": "admin.platform.reject.notVerifiedText",
-          "parameters": [],
+          "key": "admin.platform.reject.reads",
+          "parameters": [
+            "text"
+          ],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
           "key": "admin.platform.reject.staff",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.platform.reject.staffText",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1

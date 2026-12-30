@@ -175,7 +175,8 @@ Deno.serve(async (req) => {
     const { data: deletionRequest } = await admin
       .from("account_deletion_requests")
       .select("id, status, requested_at, resolved_at, resolution_code, execution_started_at")
-      .or(`user_id.eq.${userId},requester_user_id.eq.${userId}`)
+      // An administrator who asks to delete an archived account is its requester; that request is not about them.
+      .eq("user_id", userId)
       .order("requested_at", { ascending: false })
       .limit(1)
       .maybeSingle();

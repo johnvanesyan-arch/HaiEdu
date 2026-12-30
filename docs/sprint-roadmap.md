@@ -7,6 +7,9 @@ Jump to the [sprint table](#roadmap) and its [status legend](#status-legend) for
 ## Dated updates
 
 <!-- student-course-page-20261224 -->
+<!-- deletion-rejection-reason-20261230 -->
+**30 December 2026 UTC — [Deletion request: the reason for a rejection](deletion-rejection-reason-20261230.md).** **Built and tested in the working branch; not merged, not deployed.** A person whose account-deletion request is rejected now reads the reason and what to do next on their account page, and the master admin sees the exact sentence before rejecting. An admin's own page no longer shows a request made for a pupil. No email is sent. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- skill-readiness-unaided-answer-20261230 -->
 **30 December 2026 UTC — [Skill readiness: one recent right answer without help](skill-readiness-unaided-answer-20261230.md).** **Live**, [PR 659](https://github.com/johnvanesyan-arch/HaiEdu/pull/659) merged as `0e15424c`. John chose the rule after seeing its effect. A high score opens a skill for the final check only when one of the pupil's latest answers was right without help. The rule covers all newer courses and Physics 7 Unit 1. Open checks and later attempts are unchanged. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

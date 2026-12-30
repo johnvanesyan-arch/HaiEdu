@@ -64,6 +64,7 @@ on:
       - web/account-signout.mjs
       - web/navigation-focus.mjs
       - web/task-privacy-view.mjs
+      - web/deletion-rejection.hy.mjs
       - 'web/student-forest.css'
       - 'web/student-surfaces.css'
       - 'web/assets/fonts/**'
