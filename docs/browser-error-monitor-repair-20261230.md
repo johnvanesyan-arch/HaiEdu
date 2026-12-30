@@ -1,6 +1,6 @@
 # Browser error monitor repair — 30 December 2026
 
-**Both repairs are built and tested locally. Nothing is installed, deployed or merged.** John chose automatic registration on 30 December 2026.
+**Both repairs are live since 30 December 2026.** Automatic registration is confirmed on the live site. The repaired scheduled read has not run yet. [PR 657](https://github.com/johnvanesyan-arch/HaiEdu/pull/657) merged as `40a9fee5`. John chose automatic registration and approved each release step.
 
 The monitor collects error reports from signed-in pages and opens a GitHub notice when several arrive. The check found two separate faults.
 
@@ -20,9 +20,9 @@ The monitor collects error reports from signed-in pages and opens a GitHub notic
 
 ## Fault 2: reports from the current pages are refused
 
-The collector accepts reports only from page builds registered in the database, for 30 days each. Registration is a manual step after each release. It was last done for PR 560 on 2 December. The page builds released since then were not registered, including the current one (`ad40c351…`). The table holds that one build, which expires on 31 December at 20:10 UTC.
+The collector accepts reports only from page builds registered in the database, for 30 days each. Registration is a manual step after each release. It was last done for PR 560 on 2 December. The page builds released since then were not registered, including the current one (`ad40c351…`). The table held that one build, which expires on 31 December at 20:10 UTC.
 
-So a green monitor currently does not mean that pages have no errors. The website and CI alerts are separate and are not affected. Past missed reports cannot be recovered.
+So until this release a green monitor did not mean that pages have no errors. The website and CI alerts are separate and are not affected. Past missed reports cannot be recovered.
 
 **Repair:** the monitoring job registers the page build committed on `main`, after each completed CI run on `main` and on every scheduled run. Each registration lasts 30 days and is renewed. This replaces the manual step and its per-build approval.
 
@@ -34,24 +34,37 @@ So a green monitor currently does not mean that pages have no errors. The websit
 
 **New permission:** the monitor's key could only read totals. It can now also add a build number. It gives no access to pupil data.
 
-## Release order
+## Release
 
-1. Install `client-build-registration-1`.
-2. Deploy `register-client-failure-build` and `get-client-failure-summary`, both with the gateway JWT check off, and read them back.
-3. Merge. Merging first would make the new job fail until the function exists.
-4. Confirm that the first run registers the current build.
+All times are 30 December 2026, UTC.
+
+| Step | Result |
+| --- | --- |
+| Checks on PR 657 | All required checks passed on `6c319238` |
+| Database package, 07:01 | Migration `20261230070148_client_build_registration_1`; the recorded SQL matches the repository (`3751a834…`) |
+| `register-client-failure-build` | Version 1, all 4 files identical to the repository |
+| `get-client-failure-summary` | Version 5, all 3 files identical to the repository |
+| Requests without a key or with a wrong key | Refused with 401 by both functions |
+| Merge, 07:05 | `40a9fee5`; CI on `main` passed |
+| First registration, 07:36 | The job registered the build `ad40c351…`, which expires on 29 January 2027 |
+| Domains | `haiedu.am` and `www.haiedu.am` serve that same build |
+
+No Supabase logs were read.
+
+**Rollback:** `restore.sql` removes the database function. The registration job then fails visibly, so revert the workflow job as well.
 
 ## Verification
 
 - The database test, on a private local database, covers: a new build refused before registration and accepted after it, renewal, the ceiling, invalid values, access and removal.
 - Unit tests cover the key check, request limits, fixed address, failure reasons and which events may register.
-- The new Edge Function was not run in the local Edge runtime. Its request handler is tested directly.
+- The new Edge Function was not run in the local Edge runtime before release. Its first full run was the live registration at 07:36.
 
 ## Not covered
 
+- No scheduled read has run since the release. Several runs are needed to show that the timeout repair works.
+- No signed-in page has sent a report since the registration, so acceptance of a live report is not shown.
 - GitHub starts the hourly schedule only a few times a day, and each read covers the last 70 minutes. Reports between reads are stored for up to seven days but raise no notice. This gap is not changed here.
 
-- No signed-in browser report was sent on the live site.
 - The size of the first fault was read from job logs; its cause is an interpretation.
 
 Affected production QA: none. Production QA not run (paused by owner). Owner usability acceptance: not given.
