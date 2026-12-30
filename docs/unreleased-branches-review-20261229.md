@@ -1,6 +1,6 @@
 # Last check of unreleased work: older branches
 
-Date: 29 December 2026. Status: **reviewed; nothing changed on production by this review.** Later the same day John approved the Unit 2 rule and it was [installed](physics-7-unit-02-pass-rule-20261229.md). Unit 1 and readiness are still undecided.
+Date: 29 December 2026. Status: **reviewed; nothing changed on production by this review.** Later the same day John approved the Unit 2 rule and it was [installed](physics-7-unit-02-pass-rule-20261229.md). The [Unit 1 rule](physics-7-unit-01-pass-rule-20261229.md) followed on 30 December. Readiness is still undecided.
 
 All numbered Codex sprints (18 to 26, Sprint 20 and Phases 1 to 5) were already reviewed in [stages 1 to 7](stage-7-follow-up-repairs-review-20261228.md). This check covers every other branch without a merged pull request. Production was only read. No Supabase logs were read.
 

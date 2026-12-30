@@ -1,12 +1,12 @@
 # Physics 7 Unit 1 final check: new pass rule — 29 December 2026
 
-**Steps 1 to 3 of 4 are done on production with John's approval. The earlier rule is still in force, so results are unchanged.** Step 4 (the switch) needs his separate approval.
+**All four steps are done on production with John's approval. The new rule has been in force since 30 December 2026, 05:08 UTC.** A check started from then on uses it.
 
 ## The rule
 
 Owner decision I-2 of 20 November 2026, approved then for rehearsal only.
 
-| | Now | After the switch |
+| | Earlier rule | New rule, in force |
 | --- | --- | --- |
 | Questions in the check | 20, two per skill | Same 20 |
 | To pass | 16 of 20, and at least one right in all ten skills | 15 of 18 on S01–S06 and S08–S10, and at least one right in each of the nine |
@@ -31,7 +31,7 @@ The functions are `get-mastery-check-status`, `start-learning-session`, `submit-
 
 [deactivate.sql](../supabase/releases/physics-7-u01-pass-rule-1/deactivate.sql) returns to the earlier rule at any time. [restore.sql](../supabase/releases/physics-7-u01-pass-rule-1/restore.sql) removes everything, but only if the new rule was never in force and the functions were returned first.
 
-## Installed on production, 29 December 2026
+## Installed on production, 29 and 30 December 2026
 
 **Step 1.** `forward.sql` ran once, as migration `20261229212343`. The recorded text matches the tested file. Both rules are recorded and the earlier one, `phy7-u01-v1`, is in force. The course-page function has the tested checksum.
 
@@ -49,7 +49,11 @@ The functions are `get-mastery-check-status`, `start-learning-session`, `submit-
 
 **Step 3.** [PR 655](https://github.com/johnvanesyan-arch/HaiEdu/pull/655) was merged at 22:28 UTC as `dc96f4470d83e9736682af05510945c2268b3624`. The required CI checks passed on the merged branch and again on `main`. `haiedu.am` and `www.haiedu.am` have served that commit since 23:06 UTC, and the ten changed page files match the repository.
 
-After all three steps there were still 41 learning sessions, the Unit 1 session records were unchanged, and no final check was open. No Supabase logs were read. No signed-in page was opened as part of these checks.
+After all three steps there were still 41 learning sessions, the Unit 1 session records were unchanged, and no final check was open. No Supabase logs were read.
+
+**Step 4.** John approved the switch on 30 December, after seeing that a pupil equally strong in everything is estimated to pass less often (73% before, 66% after; simplified calculation from November). `activate.sql` ran once, as migration `20261230050858`; its recorded text matches the tested file. Read back afterwards: `phy7-u01-i2-v1` is active with the tested fingerprint, the earlier rule stays in the log, and the 41 sessions and the Unit 1 session records are unchanged. No final check was open. The four pupil functions answer.
+
+No signed-in page was opened as part of these checks, and no pupil has used the new rule yet.
 
 ## Rehearsal
 
