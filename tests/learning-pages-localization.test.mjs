@@ -10,6 +10,7 @@ import {learningPagesTextHy} from '../web/learning-pages-copy.hy.mjs';
 
 // Each normalized digest is bound to the real archived pre-extraction module.
 // The Unit 1 pass rule (29 December 2026) changed app, mastery, progress, physics-7 and assessment; their digests are the reviewed new sources.
+// The readiness note (30 December 2026) changed mastery, progress and physics-7 the same way.
 // Expanding fixed copy is a source-equivalent control, not a browser/provider run.
 const EXPECTED = {
   "app.js": {
@@ -26,15 +27,15 @@ const EXPECTED = {
   },
   "mastery.js": {
     "beforeSha256": "458fee0f3417601162eafc919664dcae26e31b0e85195dd5f60ee40bcf2703d4",
-    "normalizedSha256": "554ded43453400317ea90e35ad2345ad7457d2e1bc5e8fd43640400a7c7d8fa7"
+    "normalizedSha256": "2168919e3168bed66df1e61cf390639fb33ee9bd5dacde40209b7d1a95f7c483"
   },
   "progress.js": {
     "beforeSha256": "1164a65185afbeea25aeb57895e15fd3cb2b8089d70651c729d58cfb3b1ce3e7",
-    "normalizedSha256": "d11baa1f2e88046101c9978e51259ea987f08cf1df2e61cff52d0fb7d63534c2"
+    "normalizedSha256": "268c095af0c01e553137e4a14c24d18d5c8bc0a847d32cfb37b2a8bfabffc3e2"
   },
   "physics-7.js": {
     "beforeSha256": "a019f090ba491f21dacb18bcd614d0b6cde3d9d5880da4a269c7cf078c8922d7",
-    "normalizedSha256": "e540900f0466bcd1d789e21f7c96cb35d6de600e96d8470b2740a68ca830b9f8"
+    "normalizedSha256": "d5b66e7f6279a5ffa0fd91cbb7b3723f76ca1e975aa06f847fa8a96107b1a4ba"
   },
   "assessment.js": {
     "beforeSha256": "db77b436ddf76331a0508488a391d6f5cb3b94f4db7f725ebae41227fe2e26bb",
@@ -115,7 +116,7 @@ test('all seven normalized modules match their real archived pre-extraction prog
 
 test('finite catalogue is plain copy and every key is used through its explicit scoped import',()=>{
   const used=new Set();for(const filename of files){const sf=ts.createSourceFile(filename,read(filename),ts.ScriptTarget.Latest,true);function visit(n){if(ts.isCallExpression(n)&&ts.isIdentifier(n.expression)&&n.expression.text==='uiText'){assert.ok(ts.isStringLiteral(n.arguments[0]));assert.equal(n.arguments[2].getText(sf),'learningPagesTextHy');used.add(n.arguments[0].text);}ts.forEachChild(n,visit);}visit(sf);}
-  assert.equal(Object.keys(learningPagesTextHy).length,319);assert.deepEqual([...used].sort(),Object.keys(learningPagesTextHy).sort());
+  assert.equal(Object.keys(learningPagesTextHy).length,320);assert.deepEqual([...used].sort(),Object.keys(learningPagesTextHy).sort());
   for(const value of Object.values(learningPagesTextHy)){assert.equal(typeof value,'string');assert.doesNotMatch(value,/<\/?[a-z][^>]*>/i);copyParameters(value);}
 });
 
