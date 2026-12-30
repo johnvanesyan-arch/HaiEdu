@@ -6,6 +6,8 @@ Owner approval: 2026-10-19T17:11:56+04:00, adopting the exact proposal from `218
 
 152 approved questions (88 Practice, 24 Diagnostic, 40 Mastery), 88 published guides and 108 active definitions are unchanged. Diagnostic 12 / Practice 8 / Mastery 12 / Review 12. Mastery requires 10/12 and one correct answer in each of eight required skills, with three attempts and the existing review-after-failure lifecycle. S09/S10 remain optional Practice/Review only. Numerical readiness and runtime code are unchanged.
 
+**Since 30 December 2026** a skill with one final-check question counts only in the total; see [the new pass rule](physics-7-units-04-06-pass-rule-20261230.md).
+
 Two Diagnostic and three Mastery forms contain 60 distinct approved v1 questions. Four other Mastery questions remain approved, retained and unallocated. Exact form membership and snapshot/approval/QA bindings remain in restricted evidence; there is no independent qualification, empirical-equivalence or historical non-exposure claim. No question, hint, guide or misconception wording changed.
 
 ## Activation evidence

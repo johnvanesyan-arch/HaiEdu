@@ -13,6 +13,8 @@ Activated **2026-10-18 10:38:33 UTC**, following John’s explicit approval at 1
 
 Mastery requires **12/15 and at least one correct response in each required skill**. Five skills have one item per form, so missing any of those fails the skill minimum even at 14/15. Existing numerical readiness thresholds are unchanged. The learner label explicitly states that experiment performance is not assessed. Density and Hooke performed experiments remain unassessed; no practical competence, independent qualification, historical non-exposure or empirical form equivalence is claimed.
 
+**Since 30 December 2026** a skill with one final-check question counts only in the total; see [the new pass rule](physics-7-units-04-06-pass-rule-20261230.md).
+
 ## Content and protected forms
 
 The bank remains 236 questions: 138 Practice, 38 Diagnostic and 60 Mastery. The exact five owner-approved revisions are current v2; the other 231 stay unchanged. All 236 current versions have ordinary content approval and passing QA. The 138 published guides and 150 active definitions remain unchanged.

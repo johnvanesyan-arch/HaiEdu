@@ -1,10 +1,10 @@
 # Physics 7 Units 4, 5 and 6 final checks: new pass rule — 30 December 2026
 
-**Built and rehearsed. Not installed on production.** John chose the rule on 30 December ("option A"). Installing needs his separate approval.
+**Installed on production on 30 December 2026, 21:52 UTC, with John's approval.** John chose the rule the same day ("option A"). No pupil has used the new rule yet, and the pages were not opened on the live site after the install.
 
 ## The rule
 
-| | Now on production | After the install |
+| | Before | Now |
 | --- | --- | --- |
 | Questions and sets | 15, 12 and 17 questions; three sets each | Same |
 | Right answers needed (80%) | 12, 10 and 14 | Same |
@@ -18,7 +18,7 @@ Skills with one question: Unit 4 S01, S02, S04, S06, S07; Unit 5 S01, S02, S04, 
 
 **Expected effect.** Calculated, not measured: it assumes equally hard, independent questions. Chance to pass at the first try:
 
-| Pupil answers right | Unit 4 now → new | Unit 5 now → new | Unit 6 now → new |
+| Pupil answers right | Unit 4 before → now | Unit 5 before → now | Unit 6 before → now |
 | --- | --- | --- | --- |
 | 60% | 2% → 8% | 4% → 8% | 1% → 4% |
 | 85% | 39% → 78% | 45% → 72% | 28% → 72% |
@@ -54,7 +54,15 @@ Passed, unready, two-wrong, open-practice and three-failure pupils ran in Unit 4
 
 **Pages.** The pupil course page was opened with the rehearsal's data (Unit 4 at 1280 and 375 pixels, Unit 5 at 375, Unit 6 at 1280): no errors and no sideways scrolling. It states 12 of 15 and 14 of 17, and lists a minimum only for the two-question skills.
 
-**Compared with production, read-only.** The current rules match the test exactly by checksum. All 524 database functions in the test are identical. All 976 question places are current. One pupil has a starting check open in Unit 4; nothing else has been started in these units, so no result is affected. No Supabase logs were read.
+**Compared with production before the install, read-only.** The rules then in force matched the test exactly by checksum. All 524 database functions in the test are identical. All 976 question places are current. One pupil has a starting check open in Unit 4; nothing else has been started in these units, so no result is affected. No Supabase logs were read.
+
+## Installation record
+
+- `forward.sql` ran once as migration `20261230215224`, after all required checks passed on commit `e17c953d`; the ledger moved from 245 to 246 entries. The recorded package body matches the tested file.
+- Readback: the twelve version 2 records are in use with the same number of questions as before, and the twelve version 1 records are retired. Each version 2 record has its saved check. The three pointers name the new settings.
+- The live rules keep 80% of 15, 12 and 17 questions, and require one or more right only in the two-question skills. All 10, 8 and 12 tested skills are still needed to start.
+- The one starting check open in Unit 4 is still open under its own version. No advisory lock was left. No Supabase logs were read.
+- Undoing needs John's approval and works only until a pupil starts new work in any of the three units.
 
 | File | SHA-256 |
 | --- | --- |
