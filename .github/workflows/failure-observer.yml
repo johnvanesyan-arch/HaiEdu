@@ -27,6 +27,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Reports are accepted only from registered page builds. Runs after CI on main
+  # and on schedule; a failure here is visible and does not stop collection.
+  register_build:
+    if: >-
+      github.repository == 'johnvanesyan-arch/HaiEdu' &&
+      github.ref == 'refs/heads/main' &&
+      vars.BF22_CLIENT_FAILURE_ALERTS == 'true' &&
+      (github.event_name != 'workflow_dispatch' || inputs.mode == 'notify') &&
+      (github.event_name != 'workflow_run' ||
+        (github.event.workflow_run.event == 'push' &&
+         github.event.workflow_run.head_branch == 'main' &&
+         github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      # The trusted default-branch commit, never the triggering run's head.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Register the committed page build
+        run: node scripts/register-client-build.mjs
+        env:
+          BF22_CLIENT_FAILURE_ALERTS: ${{ vars.BF22_CLIENT_FAILURE_ALERTS }}
+          BF22_CLIENT_FAILURE_SUMMARY_KEY: ${{ secrets.BF22_CLIENT_FAILURE_SUMMARY_KEY }}
+
   observe_client:
     if: >-
       github.repository == 'johnvanesyan-arch/HaiEdu' &&

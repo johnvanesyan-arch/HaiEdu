@@ -1,6 +1,6 @@
 # Browser error monitor repair — 30 December 2026
 
-**Part 1 is prepared and tested locally. Nothing is deployed. Part 2 needs John's decision.**
+**Both repairs are built and tested locally. Nothing is installed, deployed or merged.** John chose automatic registration on 30 December 2026.
 
 The monitor collects error reports from signed-in pages and opens a GitHub notice when several arrive. The check found two separate faults.
 
@@ -18,15 +18,38 @@ The monitor collects error reports from signed-in pages and opens a GitHub notic
 
 **Repair:** the function allows two tries of up to 4 seconds each. The read is safe to repeat. The job waits up to 15 seconds and now names a fixed reason (`timeout`, `status_503`), so a later failure can be told apart. A lasting outage still fails.
 
-**Release order:** deploy `get-client-failure-summary` (gateway JWT check stays off, as now). The job works with either version of the function.
-
 ## Fault 2: reports from the current pages are refused
 
 The collector accepts reports only from page builds registered in the database, for 30 days each. Registration is a manual step after each release. It was last done for PR 560 on 2 December. The page builds released since then were not registered, including the current one (`ad40c351…`). The table holds that one build, which expires on 31 December at 20:10 UTC.
 
 So a green monitor currently does not mean that pages have no errors. The website and CI alerts are separate and are not affected. Past missed reports cannot be recovered.
 
+**Repair:** the monitoring job registers the page build committed on `main`, after each completed CI run on `main` and on every scheduled run. Each registration lasts 30 days and is renewed. This replaces the manual step and its per-build approval.
+
+| Part | Change |
+| --- | --- |
+| Database package `client-build-registration-1` | One new function. It saves one build number for 30 days, never shortens an expiry and refuses new builds once 200 are listed. Browser roles cannot call it. `restore.sql` removes it. |
+| Edge Function `register-client-failure-build` | New. Accepts only the monitor's existing dedicated key and one build number. Returns no data. Gateway JWT check off, because the job is not a signed-in person. |
+| Job `register_build` | New, in the existing workflow. A failure turns the run red and does not stop the collection of reports. |
+
+**New permission:** the monitor's key could only read totals. It can now also add a build number. It gives no access to pupil data.
+
+## Release order
+
+1. Install `client-build-registration-1`.
+2. Deploy `register-client-failure-build` and `get-client-failure-summary`, both with the gateway JWT check off, and read them back.
+3. Merge. Merging first would make the new job fail until the function exists.
+4. Confirm that the first run registers the current build.
+
+## Verification
+
+- The database test, on a private local database, covers: a new build refused before registration and accepted after it, renewal, the ceiling, invalid values, access and removal.
+- Unit tests cover the key check, request limits, fixed address, failure reasons and which events may register.
+- The new Edge Function was not run in the local Edge runtime. Its request handler is tested directly.
+
 ## Not covered
+
+- GitHub starts the hourly schedule only a few times a day, and each read covers the last 70 minutes. Reports between reads are stored for up to seven days but raise no notice. This gap is not changed here.
 
 - No signed-in browser report was sent on the live site.
 - The size of the first fault was read from job logs; its cause is an interpretation.
