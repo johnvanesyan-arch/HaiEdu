@@ -1,6 +1,6 @@
 # Physics 7 Unit 1 final check: new pass rule — 29 December 2026
 
-**Steps 1 and 2 of 4 are done on production with John's approval. The earlier rule is still in force, so results are unchanged.** Steps 3 (pages) and 4 (the switch) each need his separate approval.
+**Steps 1 to 3 of 4 are done on production with John's approval. The earlier rule is still in force, so results are unchanged.** Step 4 (the switch) needs his separate approval.
 
 ## The rule
 
@@ -47,7 +47,9 @@ The functions are `get-mastery-check-status`, `start-learning-session`, `submit-
 | `get-teacher-student` | 28 → 29 | `1ce9305c2ff0c31ed6a5e677f13f852bc5886f6844854f565f0a4f0df6df867d` |
 | `get-school-performance-analytics` | 12 → 13 | `d196b56e64623ab8687beb2f4d06914f5e16ea398cf8546d03f9d5ac38db5a7c` |
 
-After both steps there were still 41 learning sessions, the Unit 1 session records were unchanged, and no final check was open. No Supabase logs were read. The new functions have not yet been used by a signed-in pupil or teacher as part of this check.
+**Step 3.** [PR 655](https://github.com/johnvanesyan-arch/HaiEdu/pull/655) was merged at 22:28 UTC as `dc96f4470d83e9736682af05510945c2268b3624`. The required CI checks passed on the merged branch and again on `main`. `haiedu.am` and `www.haiedu.am` have served that commit since 23:06 UTC, and the ten changed page files match the repository.
+
+After all three steps there were still 41 learning sessions, the Unit 1 session records were unchanged, and no final check was open. No Supabase logs were read. No signed-in page was opened as part of these checks.
 
 ## Rehearsal
 
