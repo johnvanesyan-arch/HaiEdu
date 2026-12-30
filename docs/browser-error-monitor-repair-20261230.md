@@ -1,6 +1,6 @@
 # Browser error monitor repair — 30 December 2026
 
-**Both repairs are live since 30 December 2026.** Automatic registration is confirmed on the live site. The repaired scheduled read has not run yet. [PR 657](https://github.com/johnvanesyan-arch/HaiEdu/pull/657) merged as `40a9fee5`. John chose automatic registration and approved each release step.
+**Both repairs are live since 30 December 2026.** Automatic registration is confirmed on the live site. The repaired scheduled read has succeeded once. [PR 657](https://github.com/johnvanesyan-arch/HaiEdu/pull/657) merged as `40a9fee5`. John chose automatic registration and approved each release step.
 
 The monitor collects error reports from signed-in pages and opens a GitHub notice when several arrive. The check found two separate faults.
 
@@ -61,7 +61,7 @@ No Supabase logs were read.
 
 ## Not covered
 
-- No scheduled read has run since the release. Several runs are needed to show that the timeout repair works.
+- Only one scheduled read has run since the release: [30 December, 09:27 UTC](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/52721163552), successful, no reports found. Several runs are needed to show that the timeout repair works.
 - No signed-in page has sent a report since the registration, so acceptance of a live report is not shown.
 - GitHub starts the hourly schedule only a few times a day, and each read covers the last 70 minutes. Reports between reads are stored for up to seven days but raise no notice. This gap is not changed here.
 

@@ -1,6 +1,6 @@
 # Skill readiness: one recent right answer without help — 30 December 2026
 
-**Built and tested. Not installed or deployed.** John chose this rule on 30 December 2026 after seeing its measured effect. It is stricter than option B, which he had chosen on 20 November for rehearsal only.
+**Live since 30 December 2026.** [PR 659](https://github.com/johnvanesyan-arch/HaiEdu/pull/659) merged as `0e15424c`; John approved each release step. John chose this rule on 30 December 2026 after seeing its measured effect. It is stricter than option B, which he had chosen on 20 November for rehearsal only.
 
 ## The rule
 
@@ -37,14 +37,19 @@ For a pupil with a very long history, the Unit 1 functions now read the latest a
 
 **Known limit:** teacher pages still show the score band only. A skill can look strong to the teacher while the pupil needs one more answer without help. This is not changed here.
 
-## Release steps
+## Release
 
-Each needs John's approval: the database package, the four functions, then the pages with the merge. The parts work in any order. Until all are live, Physics 7 Unit 1 and the newer courses may follow different rules.
+| Step | Evidence, 30 December 2026 |
+| --- | --- |
+| Database package | Migration `20261230130521 skill_readiness_unaided_1`. The three changed functions match the tested versions. Ready skills were the same before and after for all 25 model configurations, and no skill lacked only the new answer. |
+| Four functions | `get-mastery-check-status` 29, `get-session-item` 32, `get-student-dashboard` 39, `start-learning-session` 43. Every file read back equals the source at `0455f386`. All four refuse a request without sign-in. |
+| Importing functions | Only these four import `_shared/skill-readiness.mjs`. No other shared function file changed. |
+| Pages | Merged at `0e15424c`. [CI on the merged commit](https://github.com/johnvanesyan-arch/HaiEdu/actions/runs/52762472080) passed at 14:31 UTC, including `Platform release checks`. Both site addresses served build `7a243086…` from the same minute. The rule was live on the server before the pages explained it, from the function deployments shortly after 13:05 until 14:31. |
 
 ## Verification
 
 - [The database test](../tests/skill-readiness-integration.py) ran the unchanged package on a throwaway PostgreSQL 17 database, with invented questions and pupils. It reproduced the problem first. It covers the refusal and its reason, the one missing answer, the five-answer window, practice, open checks, a second attempt, Physics 7 Unit 1 through its real handlers, a failed install and the exact undo.
 - The [unit tests](../tests/skill-readiness.test.mjs) cover the shared rule. The [page tests](../tests/browser/unit-1-pass-rule.browser.test.mjs) cover the four pages on a phone, on a computer and with 200% text.
-- Not checked: the live site with a real pupil.
+- Not checked: the live site with a signed-in pupil.
 
 No Supabase logs were read. Production QA not run (paused by owner). Its scripts match no changed wording or element, and no fixture account loses a ready skill. Owner usability acceptance: not given.
