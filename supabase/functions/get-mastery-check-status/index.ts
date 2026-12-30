@@ -5,6 +5,7 @@ import { hasActiveLiveSession } from "../_shared/auth.ts";
 import { hasPhysics7Access } from "../_shared/course-access.ts";
 import { resolveActiveCurriculumRelease } from "../_shared/curriculum-release.ts";
 import { incompleteReadinessSkills, loadActiveRule, loadSessionCriteria, publicRule, ruleErrorStatus } from "../_shared/legacy-mastery-rules.mjs";
+import { skillReadiness } from "../_shared/skill-readiness.mjs";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -19,14 +20,6 @@ type AttemptRow = { skill_id: string; item_id: string; correct: boolean; hint_us
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-}
-
-function skillComplete(mastery: { score: number; evidenceCount: number } | undefined, attempts: AttemptRow[], skillId: string) {
-  if (mastery && mastery.evidenceCount >= 3 && mastery.score >= MASTERY_THRESHOLD) return true;
-  const rows = attempts.filter((a) => a.skill_id === skillId);
-  const unique = new Set(rows.map((a) => a.item_id)).size;
-  const recent = rows.slice(0, 5);
-  return unique >= 4 && recent.length >= 5 && recent.filter((a) => a.correct && !a.hint_used).length >= 4;
 }
 
 Deno.serve(async (req) => {
@@ -107,7 +100,8 @@ Deno.serve(async (req) => {
       console.error("mastery rule unavailable", err);
       return json({ error: (err as { code?: string })?.code ?? "legacy_mastery_rule_unavailable" }, ruleErrorStatus(err));
     }
-    const incompleteSkills = incompleteReadinessSkills(rule.readiness, skills, (s: { id: string }) => skillComplete(mastery.get(s.id), attempts, s.id));
+    const readiness = (skillId: string) => skillReadiness(mastery.get(skillId), attempts, skillId, MASTERY_THRESHOLD);
+    const incompleteSkills = incompleteReadinessSkills(rule.readiness, skills, (s: { id: string }) => readiness(s.id).complete);
 
     const lifecycle = lifecycleRows?.[0] ?? null;
     const lifecycleState = lifecycle?.lifecycle_state ?? null;
@@ -184,7 +178,7 @@ Deno.serve(async (req) => {
         historyProvenance: lifecycle.history_provenance,
       } : null,
       activeSession: active,
-      requiredSkills: requiredSkills.map((s) => ({ id: s.id, code: s.code, nameHy: s.name_hy })),
+      requiredSkills: requiredSkills.map((s) => ({ id: s.id, code: s.code, nameHy: s.name_hy, needsUnaidedAnswer: readiness(s.id).needsUnaidedAnswer })),
       latestCheck: latest ? {
         id: latest.id,
         result: latest.assessment_result,

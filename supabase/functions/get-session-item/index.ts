@@ -11,6 +11,7 @@ import {
   recordSessionItemExposure,
   type SelectableItem,
 } from "../_shared/assessment-integrity.ts";
+import { READINESS, skillReadiness } from "../_shared/skill-readiness.mjs";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -271,7 +272,19 @@ Deno.serve(async (req) => {
       (row) => row.correct === true && Number(row.hint_level_used ?? 0) === 0,
     ).length;
     const recovered = uniqueSeen >= 4 && recentFive.length >= 5 && independentCorrect >= 4;
-    const mastered = evidenceCount >= 3 && masteryScore >= MASTERY_THRESHOLD;
+    // The score alone does not end practice: the pupil also needs a recent right answer without help.
+    const { data: latestAttempts, error: attemptsError } = await admin
+      .from("current_attempts_v")
+      .select("skill_id, item_id, correct, hint_used")
+      .eq("curriculum_release_id", session.curriculum_release_id)
+      .eq("student_id", studentId)
+      .eq("skill_id", session.target_skill_id)
+      .order("created_at", { ascending: false })
+      .limit(READINESS.recentWindow);
+    if (attemptsError) return json({ error: "attempt_history_query_failed", detail: attemptsError.message }, 500);
+    const mastered = skillReadiness(
+      { score: masteryScore, evidenceCount }, latestAttempts ?? [], session.target_skill_id, MASTERY_THRESHOLD,
+    ).source === "mastery";
 
     if (mastered || recovered) {
       return json(await completeSession(admin, session, mastered ? "mastery_reached" : "independent_recovery"));

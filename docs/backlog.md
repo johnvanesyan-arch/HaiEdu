@@ -7,6 +7,9 @@ Use the [status register](project-status.md) to check whether a later decision s
 ## Dated updates
 
 <!-- teacher-screen-release-20261224 -->
+<!-- skill-readiness-unaided-answer-20261230 -->
+**30 December 2026 UTC — [Skill readiness: one recent right answer without help](skill-readiness-unaided-answer-20261230.md).** **Built and tested, not installed or deployed.** John chose the rule after seeing its effect. A high score opens a skill for the final check only when one of the pupil's latest answers was right without help. The rule covers all newer courses and Physics 7 Unit 1. Open checks and later attempts are unchanged. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- browser-error-monitor-repair-20261230 -->
 **30 December 2026 UTC — [Browser error monitor repair](browser-error-monitor-repair-20261230.md).** **Live**, [PR 657](https://github.com/johnvanesyan-arch/HaiEdu/pull/657) merged as `40a9fee5`. Reports from pages released since 2 December had been refused, because their builds were not registered; the monitoring job now registers each build, and the first registration is confirmed. Separately, 40 of the last 100 scheduled reads had failed on a 2-second limit; the read now has two longer tries, and no scheduled run has tested this yet. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
