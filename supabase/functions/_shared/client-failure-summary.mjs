@@ -15,6 +15,23 @@ export function validateClientSummary(value) {
   }
   return value;
 }
+// Constant-time check of the monitoring job's dedicated key.
+export async function diagnosticCapability(request,expected){
+  const actual=request.headers.get('authorization')?.replace(/^Bearer /,'');
+  if(!/^[a-f0-9]{64}$/.test(expected)||!/^[a-f0-9]{64}$/.test(actual??''))return false;
+  const [a,b]=await Promise.all([expected,actual].map(s=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))));
+  let mismatch=0;new Uint8Array(a).forEach((v,i)=>mismatch|=v^new Uint8Array(b)[i]);
+  return mismatch===0;
+}
+// The database query is fast, but the first connection after a quiet period can take
+// longer than two seconds. The read is safe to repeat, so allow one more bounded try.
+export async function readSummaryWithRetry(attempt,{timeouts=[4000,4000]}={}){
+  let failure;
+  for(const timeout of timeouts){
+    try{return await attempt(AbortSignal.timeout(timeout));}catch(error){failure=error;}
+  }
+  throw failure;
+}
 export function createClientSummaryHandler({mode=()=> 'off',secret=()=>'',read,now=()=>new Date()}={}){
   let running=false,last=-Infinity;
   return async request=>{
@@ -22,10 +39,7 @@ export function createClientSummaryHandler({mode=()=> 'off',secret=()=>'',read,n
     const reject=status=>new Response(JSON.stringify({error:'summary_unavailable'}),{status,headers});
     if(request.method!=='POST'||new URL(request.url).search)return reject(405);
     if(mode()!=='observe')return reject(503);
-    const expected=secret(),actual=request.headers.get('authorization')?.replace(/^Bearer /,'');
-    if(!/^[a-f0-9]{64}$/.test(expected)||!/^[a-f0-9]{64}$/.test(actual??''))return reject(401);
-    const [a,b]=await Promise.all([expected,actual].map(s=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))));
-    let mismatch=0;new Uint8Array(a).forEach((v,i)=>mismatch|=v^new Uint8Array(b)[i]);if(mismatch)return reject(401);
+    if(!await diagnosticCapability(request,secret()))return reject(401);
     if(running||now().getTime()-last<60000)return reject(429);
     running=true;last=now().getTime();
     try{

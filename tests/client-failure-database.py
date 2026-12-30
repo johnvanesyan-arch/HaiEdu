@@ -34,6 +34,39 @@ with tempfile.TemporaryDirectory(prefix='haiedu-client-sql-') as scratch, owned_
   with psycopg.connect(db.stack['uri'],autocommit=True) as c:
    c.execute('set role service_role')
    return c.execute('select public.service_record_client_failure(%s,%s,%s::jsonb)',[*actor,json.dumps(value)]).fetchone()[0]
+ # Automatic registration: a report from a new build is refused until the job registers it.
+ release=ROOT/'supabase/releases/client-build-registration-1'
+ def register(connection,build):
+  connection.execute('set local role service_role')
+  outcome=connection.execute('select public.service_register_client_failure_build(%s)',[build]).fetchone()[0]
+  connection.execute('reset role')
+  return outcome
+ assert record(actors[100],report(buildId='d'*64))=='invalid'
+ with db.connect() as c:
+  before=c.execute('select count(*) from pg_proc').fetchone()[0]
+  c.execute((release/'forward.sql').read_text())
+  try:c.execute((release/'forward.sql').read_text());raise AssertionError('second install accepted')
+  except psycopg.errors.RaiseException as error:assert 'client_build_registration_unexpected_state' in str(error);c.execute('rollback')
+  with c.transaction(force_rollback=True):
+   assert register(c,'d'*64)=='registered'
+   c.execute('set local role service_role')
+   assert c.execute('select public.service_record_client_failure(%s,%s,%s::jsonb)',[*actors[100],json.dumps(report(buildId='d'*64))]).fetchone()[0]=='accepted'
+   c.execute('reset role')
+   days=c.execute("select extract(epoch from expires_at-clock_timestamp())/86400 from private.client_failure_builds where build_id=%s",['d'*64]).fetchone()[0]
+   assert 29.9<days<=30,days
+   c.execute("update private.client_failure_builds set expires_at=clock_timestamp()+interval '90 days' where build_id=%s",['a'*64])
+   assert register(c,'a'*64)=='registered'
+   assert c.execute("select expires_at>clock_timestamp()+interval '89 days' from private.client_failure_builds where build_id=%s",['a'*64]).fetchone()[0],'registration must never shorten'
+   for bad in [None,'','A'*64,'a'*63,'a'*64+'\n']:assert register(c,bad)=='invalid',bad
+   c.execute("insert into private.client_failure_builds select lpad(to_hex(n),64,'0'),clock_timestamp()+interval '1 day' from generate_series(1,198) n")
+   assert register(c,'e'*64)=='limited' and register(c,'d'*64)=='registered'
+  for role in ['anon','authenticated']:
+   assert c.execute('select has_function_privilege(%s,%s,%s)',[role,'public.service_register_client_failure_build(text)','EXECUTE']).fetchone()[0] is False
+  c.execute((release/'restore.sql').read_text())
+  assert c.execute('select count(*) from pg_proc').fetchone()[0]==before
+  assert c.execute('select count(*) from private.client_failure_builds').fetchone()[0]==1
+ proof['automaticBuildRegistrationVerified']=True
+ print('PASS automatic build registration, ceiling, renewal, access and removal',flush=True)
  # Fixed two-bucket evidence, independent of when this process starts. These
  # owner-seeded aggregates exercise the real summary without changing its SQL.
  with db.connect() as c:

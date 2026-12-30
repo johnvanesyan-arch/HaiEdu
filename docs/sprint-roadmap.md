@@ -7,6 +7,9 @@ Jump to the [sprint table](#roadmap) and its [status legend](#status-legend) for
 ## Dated updates
 
 <!-- student-course-page-20261224 -->
+<!-- browser-error-monitor-repair-20261230 -->
+**30 December 2026 UTC — [Browser error monitor repair](browser-error-monitor-repair-20261230.md).** **Built, not installed or deployed.** 40 of the last 100 scheduled reads failed because the database read has a 2-second limit and one try; two longer tries are prepared. Separately, reports from the current pages are refused because no build has been registered since 2 December. Automatic registration by the monitoring job is built, as John chose. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- physics-7-unit-01-pass-rule-20261229 -->
 **29 December 2026 UTC — [Physics 7 Unit 1 final check: new pass rule](physics-7-unit-01-pass-rule-20261229.md).** **In force on production since 30 December, 05:08 UTC, with John's approval.** The check is now decided by 18 questions on nine skills (at least 15 right, one or more in each). S07 is shown separately and no longer holds back the start. No pupil has used the new rule yet. The readiness choice is still undecided. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

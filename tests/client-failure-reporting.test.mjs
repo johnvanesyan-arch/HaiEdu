@@ -6,9 +6,9 @@ import {createClientFailureReporter} from '../web/client-failure-reporter.mjs';
 import {failureCategory,failureOperation,failurePage} from '../web/client-failure-catalog.mjs';
 import {validateClientFailure} from '../web/client-failure-contract.mjs';
 import {createClientFailureHandler} from '../supabase/functions/_shared/client-failure-handler.mjs';
-import {createClientSummaryHandler} from '../supabase/functions/_shared/client-failure-summary.mjs';
+import {createClientSummaryHandler,readSummaryWithRetry} from '../supabase/functions/_shared/client-failure-summary.mjs';
 import {publishClientIncidents} from '../scripts/client-failure-incidents.mjs';
-import {fetchClientSummary,clientObserverEnabled} from '../scripts/observe-client-failures.mjs';
+import {fetchClientSummary,clientObserverEnabled,observerFailure,SUMMARY_TIMEOUT_MS} from '../scripts/observe-client-failures.mjs';
 import {buildRegistration} from '../scripts/client-failure-build-registration.mjs';
 const buildId='a'.repeat(64),report=()=>({schemaVersion:1,buildId,page:'student',operation:'draft_save',category:'service_failure',status:503,durationMs:100,eventId:randomUUID()});
 const token='e30.'+Buffer.from(JSON.stringify({session_id:randomUUID()})).toString('base64url')+'.signature';
@@ -104,6 +104,24 @@ test('summary polling uses one fixed destination, a read capability, and bounded
  assert.deepEqual(await fetchClientSummary('c'.repeat(64),{fetchImpl}),summary);assert.equal(calls,1);
  await assert.rejects(fetchClientSummary('service-role-placeholder',{fetchImpl}),/configuration/);assert.equal(calls,1);
  await assert.rejects(fetchClientSummary('c'.repeat(64),{fetchImpl:async()=>new Response('x'.repeat(16385))}),/unavailable/);
+});
+test('one slow first database connection does not fail the summary read',async()=>{
+ const secret='b'.repeat(64),signals=[];
+ const slowOnce=signal=>{signals.push(signal);return signals.length===1?new Promise((_,reject)=>{const keep=setTimeout(()=>{},1000);signal.addEventListener('abort',()=>{clearTimeout(keep);reject(signal.reason);},{once:true});}):Promise.resolve([]);};
+ const ask=()=>new Request('http://localhost',{method:'POST',headers:{authorization:'Bearer '+secret}});
+ const handler=createClientSummaryHandler({mode:()=> 'observe',secret:()=>secret,read:()=>readSummaryWithRetry(slowOnce,{timeouts:[20,20]})});
+ const reply=await handler(ask());assert.equal(reply.status,200);assert.deepEqual((await reply.json()).candidates,[]);assert.equal(signals.length,2);
+ let tries=0;const down=createClientSummaryHandler({mode:()=> 'observe',secret:()=>secret,read:()=>readSummaryWithRetry(async()=>{tries++;throw Error('down');})});
+ assert.equal((await down(ask())).status,503,'a lasting outage still fails');assert.equal(tries,2,'tries are bounded');
+ const source=readFileSync('supabase/functions/get-client-failure-summary/index.ts','utf8');
+ assert.match(source,/read:\(\)=>readSummaryWithRetry\(async signal=>/);assert.doesNotMatch(source,/AbortSignal\.timeout/);
+ assert.ok(SUMMARY_TIMEOUT_MS>8000+2000,'the job outlasts both database attempts');
+});
+test('observer failure names only a fixed reason or status',async()=>{
+ const failed=async fetchImpl=>{try{await fetchClientSummary('c'.repeat(64),{fetchImpl});}catch(error){return observerFailure(error);}};
+ assert.equal(await failed(async()=>new Response('canary',{status:503})),'status_503');
+ assert.equal(await failed(async()=>{throw new DOMException('canary','TimeoutError');}),'timeout');
+ assert.equal(await failed(async()=>{throw Error('canary');}),'unavailable');
 });
 test('build registration emits only a validated committed identity and never performs a write',()=>{
  const manifest={buildId,inputs:{'web/client-failure-reporter.mjs':'fixture'}};

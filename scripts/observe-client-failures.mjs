@@ -13,10 +13,19 @@ export function clientObserverEnabled(command,environment,event){
  if(command==='publish'&&inspect)return false;
  return environment.BF22_CLIENT_FAILURE_ALERTS==='true'||command==='collect'&&inspect&&[true,'true'].includes(event.inputs.client_reports);
 }
+// Longer than both database attempts together (8 s) plus a cold function start.
+export const SUMMARY_TIMEOUT_MS=15000;
+// Fixed words and a status number only: this log is public.
+export function observerFailure(error){
+ if(error?.name==='TimeoutError')return 'timeout';
+ const status=/^client_summary_unavailable_([1-5][0-9]{2})$/.exec(error?.message??'')?.[1];
+ return status?'status_'+status:'unavailable';
+}
 export async function fetchClientSummary(key,{fetchImpl=fetch}={}){
  if(!/^[a-f0-9]{64}$/.test(key??''))throw Error('client_summary_configuration');
- const response=await fetchImpl(endpoint,{method:'POST',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(5000),headers:{authorization:'Bearer '+key,'content-type':'application/json'},body:'{}'});
- if(!response.ok||Number(response.headers.get('content-length'))>16384){await response.body?.cancel();throw Error('client_summary_unavailable');}
+ const response=await fetchImpl(endpoint,{method:'POST',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(SUMMARY_TIMEOUT_MS),headers:{authorization:'Bearer '+key,'content-type':'application/json'},body:'{}'});
+ if(!response.ok){await response.body?.cancel();throw Error('client_summary_unavailable_'+response.status);}
+ if(Number(response.headers.get('content-length'))>16384){await response.body?.cancel();throw Error('client_summary_unavailable');}
  const reader=response.body?.getReader();if(!reader)throw Error('client_summary_unavailable');const chunks=[];let size=0;
  try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>16384)throw Error('client_summary_unavailable');chunks.push(Buffer.from(value));}}
  finally{void reader.cancel().catch(()=>{});reader.releaseLock();}
@@ -37,5 +46,5 @@ export async function main(command,environment=process.env){
  }else throw Error('client_observer_configuration');
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- try{await main(process.argv[2]);}catch{console.error('BF22_CLIENT_OBSERVER_ERROR unavailable');process.exitCode=1;}
+ try{await main(process.argv[2]);}catch(error){console.error('BF22_CLIENT_OBSERVER_ERROR '+observerFailure(error));process.exitCode=1;}
 }
