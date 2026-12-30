@@ -31,6 +31,8 @@ A skill counts as ready for the final check when either of these is true:
 
 Practice no longer stops on the score alone. It goes on until the rule is met or the session's questions run out.
 
+For a pupil with a very long history, the Unit 1 functions now read the latest answers of each skill separately, so practice in other skills cannot hide the needed answer. If the answers cannot be read, the function returns an error instead of "not ready".
+
 **Not affected:** final checks already open, second and third attempts, saved answers, scores and results.
 
 **Known limit:** teacher pages still show the score band only. A skill can look strong to the teacher while the pupil needs one more answer without help. This is not changed here.

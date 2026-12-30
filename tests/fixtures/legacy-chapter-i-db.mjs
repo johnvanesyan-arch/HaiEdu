@@ -12,7 +12,7 @@ import ts from 'typescript';
 import { registryDatabase } from './legacy-mastery-rules-db.mjs';
 import { endpoint } from './phase3-endpoint-harness.mjs';
 import * as rules from '../../supabase/functions/_shared/legacy-mastery-rules.mjs';
-import { skillReadiness } from '../../supabase/functions/_shared/skill-readiness.mjs';
+import { loadSkillAttempts, skillReadiness } from '../../supabase/functions/_shared/skill-readiness.mjs';
 
 export const lid = n => `72000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 export const STUDENT = lid(10), RELEASE = lid(501), BLUEPRINT = lid(540), POLICY = lid(601), MODEL = lid(611);
@@ -119,7 +119,7 @@ function graderFetch(db) {
 export async function handlers(db) {
   const ai = await assessmentIntegrity();
   const common = {
-    ...rules, skillReadiness, enforceRateBudget: async () => null, routeGovernedLearning: async () => null, hasPhysics7Access: async () => true,
+    ...rules, loadSkillAttempts, skillReadiness, enforceRateBudget: async () => null, routeGovernedLearning: async () => null, hasPhysics7Access: async () => true,
     resolveActiveCurriculumRelease: async () => RELEASE,
   };
   const make = (name, extra = {}) => endpoint(db, name, { ...common, ...extra });

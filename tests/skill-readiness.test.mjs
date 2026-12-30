@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { READINESS, skillReadiness } from '../supabase/functions/_shared/skill-readiness.mjs';
+import { READINESS, loadSkillAttempts, skillReadiness } from '../supabase/functions/_shared/skill-readiness.mjs';
 import { legacyDatabase, handlers, setReadiness, STUDENT, SKILLS, RELEASE, itemId } from './fixtures/legacy-chapter-i-db.mjs';
 
 const helped = { skill_id: 'a', correct: true, hint_used: true }, alone = { ...helped, hint_used: false }, wrong = { ...alone, correct: false };
@@ -43,6 +43,23 @@ test('the older-format status, start and dashboard all name the skill that lacks
   await db.query("insert into attempts(student_id,skill_id,item_id,correct,curriculum_release_id,created_at) values($1,$2,$3,true,$4,now()+interval '1 second')",
     [STUDENT, SKILLS[2].id, itemId(2, 1), RELEASE]);
   assert.equal((await h.status.call({}, as)).body.eligible, true, 'one right answer without help opens the check');
+});
+
+test('a long history of other skills does not hide the right answer without help', async t => {
+  const db = await legacyDatabase(); t.after(() => db.close());
+  const h = await handlers(db), as = { actor: STUDENT };
+  await setReadiness(db, SKILLS.map(() => true));
+  await db.query(`insert into attempts(student_id,skill_id,item_id,correct,curriculum_release_id,created_at)
+    select $1,$2,$3,true,$4,now()+n*interval '1 second' from generate_series(1,1100) n`, [STUDENT, SKILLS[0].id, itemId(0, 1), RELEASE]);
+  assert.equal((await h.status.call({}, as)).body.eligible, true);
+  assert.equal((await h.dashboard.call({}, as)).body.skills.some(s => s.needsUnaidedAnswer), false);
+  assert.notEqual((await h.start.call({ mode: 'mastery_check' }, as)).body.reason, 'skills_not_ready');
+});
+
+test('a failed read of the answers is an error, not "not ready"', async () => {
+  const error = { code: 'x' }, row = { skill_id: 'a' };
+  assert.deepEqual(await loadSkillAttempts(async () => ({ data: null, error }), ['a'], 1), { data: null, error });
+  assert.deepEqual(await loadSkillAttempts(async ids => ids.length > 1 ? { data: [row], error: null } : { data: null, error }, ['a', 'b'], 1), { data: null, error });
 });
 
 test('every place that decides readiness uses the shared rule', () => {

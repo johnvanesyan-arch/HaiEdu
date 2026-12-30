@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
-import {skillReadiness} from '../supabase/functions/_shared/skill-readiness.mjs';
+import {loadSkillAttempts,skillReadiness} from '../supabase/functions/_shared/skill-readiness.mjs';
 
 // Execute the real legacy HTTP handler. Auth, the catalogue and PostgREST are
 // explicit synthetic inputs; this is not deployed/database acceptance.
@@ -25,7 +25,7 @@ function endpoint({ready=false,active=null,diagnosticBlocked=false}={}){
  }};
  vm.runInNewContext(code,{
   Deno:{env:{get:()=> 'fixture'},serve:fn=>handler=fn},createClient:()=>admin,Response,
-  skillReadiness,hasActiveLiveSession:async()=>true,enforceRateBudget:async()=>null,routeGovernedLearning:async()=>null,hasPhysics7Access:async()=>true,
+  loadSkillAttempts,skillReadiness,hasActiveLiveSession:async()=>true,enforceRateBudget:async()=>null,routeGovernedLearning:async()=>null,hasPhysics7Access:async()=>true,
   getPracticeDiagnosticBlock:async()=>diagnosticBlocked?{status:403,body:{error:'chapter_diagnostic_required'}}:null,
   resolveCurriculumBlueprint:async()=>({releaseId:'release',blueprintId:'practice-blueprint'}),
   confirmRecommendationActionStarted:async input=>confirmations.push(input),CHAPTER_I_POOLS:{practice:'fixture-practice'},console,

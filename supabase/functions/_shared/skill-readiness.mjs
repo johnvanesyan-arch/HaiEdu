@@ -7,6 +7,21 @@ export const READINESS = Object.freeze({
   minimumEvidence: 3, recentWindow: 5, recoveryUniqueItems: 4, recoveryIndependentCorrect: 4,
 });
 
+// The latest answers for every skill. `query(skillIds, limit)` reads newest first across those skills.
+// When the pupil has more answers than `limit`, a skill practised long ago can be cut off,
+// so each such skill is read on its own.
+export async function loadSkillAttempts(query, skillIds, limit) {
+  const { data, error } = await query(skillIds, limit);
+  if (error) return { data: null, error };
+  const rows = data ?? [];
+  if (rows.length < limit) return { data: rows, error: null };
+  const cut = skillIds.filter(id => rows.filter(row => row.skill_id === id).length < READINESS.recentWindow);
+  const own = await Promise.all(cut.map(id => query([id], 50)));
+  const failed = own.find(result => result.error);
+  if (failed) return { data: null, error: failed.error };
+  return { data: [...rows.filter(row => !cut.includes(row.skill_id)), ...own.flatMap(result => result.data ?? [])], error: null };
+}
+
 const unaidedCorrect = row => row.correct === true && !row.hint_used;
 
 // `attempts`: rows newest first, already limited to the pupil, the course release and its current start.

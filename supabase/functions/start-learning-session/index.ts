@@ -14,7 +14,7 @@ import {
   type SelectableItem,
 } from "../_shared/assessment-integrity.ts";
 import { incompleteReadinessSkills, loadActiveRule, ruleErrorStatus, ruleSnapshot } from "../_shared/legacy-mastery-rules.mjs";
-import { skillReadiness } from "../_shared/skill-readiness.mjs";
+import { loadSkillAttempts, skillReadiness } from "../_shared/skill-readiness.mjs";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -165,13 +165,14 @@ Deno.serve(async (req) => {
     score: Number(r.mastery_score), evidenceCount: Number(r.evidence_count),
   }]));
 
-  const { data: attemptRows } = await admin
+  const { data: attemptRows, error: attemptError } = await loadSkillAttempts((ids: string[], limit: number) => admin
     .from("current_attempts_v")
     .select("skill_id, item_id, correct, hint_used, created_at")
     .eq("student_id", studentId)
-    .in("skill_id", skillIds)
+    .in("skill_id", ids)
     .order("created_at", { ascending: false })
-    .limit(1000);
+    .limit(limit), skillIds, 1000);
+  if (attemptError) return json({ error: "attempt_history_failed" }, 503);
   const attempts = (attemptRows ?? []) as AttemptRow[];
 
   if (body.mode === "diagnostic") {
