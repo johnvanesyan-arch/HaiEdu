@@ -33,6 +33,7 @@ On 30 December 2026 production held three past requests: two completed, one canc
 
 - New tests fail on the previous source: the service answer, the account page and the rejection window.
 - The account page and the window were checked in Chromium with made-up accounts at phone and desktop widths and at 200% text.
+- The support address on the account page is on the reviewed public-address list, and the test that keeps every contact line on one address covers the page.
 - The localization check, the web build and the browser QA trigger check pass.
 - Not checked: a signed-in page on the live site.
 
