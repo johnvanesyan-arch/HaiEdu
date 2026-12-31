@@ -60,7 +60,8 @@ Read on 31 December 2026, before step 1.
 | --- | --- | --- |
 | 1. School admin Home | Clear ("yes") | The school admin account signed in at 16:04 UTC |
 | 2. Teacher finds who needs help | First **unclear**: the data should be more intuitive. After the release of the new pages: **clear** ("Class data is clear") | See the findings below |
-| 3. Send a practice | Sent | Five Unit 3 questions on S04, saved at 16:19 UTC, due 3 January; not started by the pupil |
+| 3. Send a practice | Sent | Five Unit 3 questions on S04, saved at 16:19 UTC, due 3 January |
+| 4. Pupil finishes the sent practice | "For now it looks good" | Started 19:08, finished 19:21 UTC; 3 of 5 right. Both wrong answers were marked correctly |
 
 **Findings from step 2.** Traced in the code and repeated with made-up pupils. All four are fixed in [Teacher class data](teacher-class-data-20261231.md), live since 31 December 2026.
 
@@ -70,6 +71,8 @@ Read on 31 December 2026, before step 1.
 4. **The pupil's skill list can show the milder result.** S04 shows 43% from the starting check, not 25% from practice.
 
 John approved the mock-ups of the pupils tab, the skills tab and the pupil's panel. After the release he judged step 2 again: clear.
+
+**Finding from step 4. Open; waiting for John's decision.** A finished sent practice does not change the pupil's skill result. This is the [documented design](results-and-sent-practice-20261226.md), but on the new teacher pages it leaves a loop: S04 still shows 25% and the page still suggests sending practice, without saying that one was just finished. Its results are only under the skills tab, in the list of sent practice.
 
 ## Which test pupil
 
