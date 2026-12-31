@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {skillEvidenceState,skillAttentionBand,lowestWeakPercent,skillMatrixCell,skillEvidenceMarkup} from '../web/teacher-skill-evidence.mjs';
 
-test('mixed assessment evidence stays separate and retains only existing support classifications',()=>{
+test('mixed results are never combined: the table shows the current one and names the others',()=>{
   const row={skillId:'s',code:'ANY-U-S',nameHy:'Հմտություն',percent:null,band:'not_assessed',status:'mixed_contracts',evidenceCount:8,estimates:[
     {percent:88,band:'secure',status:'secure',evidenceCount:4,contract:{mode:'diagnostic',modelId:'old'}},
     {percent:38,band:'needs_support',status:'needs_support',evidenceCount:4,contract:{mode:'practice',modelId:'new'}},
@@ -11,7 +11,9 @@ test('mixed assessment evidence stays separate and retains only existing support
   assert.equal(skillEvidenceState(row).kind,'separate');
   assert.equal(skillAttentionBand(row),'needs_support');
   const cell=skillMatrixCell(row,'student');
-  assert.match(cell,/Առանձին արդյունքներ/);assert.doesNotMatch(cell,/not_assessed|88%|38%/);
+  assert.match(cell,/class="matrix-cell needs_support"/);assert.match(cell,/>38%<small[^>]*>Վարժություն</);
+  assert.match(cell,/aria-label="[^"]*Վարժություն · Ախտորոշիչ՝ Կայուն · 88%"/,'the starting result is still named');
+  assert.doesNotMatch(cell,/63%/,'never an average');
   const detail=skillEvidenceMarkup([row],'ANY-U');
   for(const text of ['Ախտորոշիչ','Վարժություն','Կայուն · 88%','Աջակցություն է պետք · 38%','old','new'])assert.ok(detail.includes(text));
   assert.deepEqual(row,before,'presentation must not mutate or combine evidence');
@@ -24,7 +26,7 @@ test('missing, insufficient and unavailable evidence cannot become weak or secur
   const mixed={status:'mixed_contracts',estimates:rows};
   assert.equal(skillAttentionBand(mixed),null);
   const html=skillEvidenceMarkup(rows.map((r,i)=>({...r,code:'S'+i,nameHy:'Հմտություն',skillId:String(i)})));
-  for(const text of ['Տվյալ դեռ չկա','Դիտարկումները դեռ քիչ են','Ցուցանիշը հասանելի չէ','Նախնական ցուցանիշ՝ 60%'])assert.ok(html.includes(text));
+  for(const text of ['Տվյալ դեռ չկա','Տվյալները դեռ քիչ են','Ցուցանիշը հասանելի չէ','Նախնական ցուցանիշ՝ 60%'])assert.ok(html.includes(text));
   assert.doesNotMatch(html,/skill-estimate secure|skill-estimate needs_support/);
 });
 

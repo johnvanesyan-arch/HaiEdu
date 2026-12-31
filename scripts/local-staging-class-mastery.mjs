@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {expect} from '@playwright/test';
 import {createClassLearningHooks} from './local-staging-class-learning.mjs';
 import {contextHref,studentHomeHref} from '../web/learning-navigation.mjs';
-import {openTeacherClassTab} from './teacher-class-qa.mjs';
+import {openTeacherClassTab,openTeacherPupilHistory} from './teacher-class-qa.mjs';
 
 export function createClassMasteryHooks(config) {
   // The baseline enforces the strict loopback provider and exercises the actual
@@ -141,9 +141,10 @@ export function createClassMasteryHooks(config) {
     await openTeacherClassTab(page,'students');
     const rosterRow=page.getByTestId('school-roster-row').filter({has:page.locator('[data-open-student="'+student.id+'"]')});
     await expect(rosterRow.getByTestId('school-check-cell')).toContainText(s.label==='A'?'Անցած է':'Չի անցել');
-    await expect(rosterRow.getByTestId('school-next-cell')).toContainText(s.label==='A'?detail.intervention.messageHy:'Առաջարկվում է կրկնել գլուխը։');
+    // A finished unit is said once, by the check beside it.
+    if(s.label!=='A')await expect(rosterRow.getByTestId('school-next-cell')).toContainText('Առաջարկվում է կրկնել գլուխը։');
     await page.locator('#roster [data-open-student="'+student.id+'"]').filter({visible:true}).first().click();
-    const teacherHistory=page.locator('#studentDrawerContent').getByRole('region',{name:'Աշխատանքների պատմություն',exact:true}).getByRole('list');await expect(teacherHistory.getByRole('listitem')).toHaveCount(expectedIds.length);
+    await openTeacherPupilHistory(page);const teacherHistory=page.getByTestId('school-work-history').getByRole('list');await expect(teacherHistory.getByRole('listitem')).toHaveCount(expectedIds.length);
     await expect(page.locator('#studentDrawerContent')).toContainText(s.label==='A'?detail.intervention.messageHy:'Առաջարկվում է կրկնել գլուխը։');
     for(const record of records){const row=detail.sessions.find(x=>x.id===record.sessionId);assert.equal(row.correct,record.correct);assert.equal(row.answered,2);assert.ok(Number.isFinite(Date.parse(row.completedAt)));}
     for(const [name,body] of [['start-learning-session',{...selection(c),mode:'mastery_check'}],['get-chapter-mastery-lifecycle',{...selection(c),mode:'mastery_check'}],['get-session-item',{sessionId:records[0].sessionId}],['submit-mastery-answer',records[0].answer]])denied(await call(name,body));

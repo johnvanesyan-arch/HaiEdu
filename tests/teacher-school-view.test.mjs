@@ -3,10 +3,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  supportEvidence, supportFlag, answeredBeforeCheck, skillCardOrder, schoolNextStep, activeWorkProgress,
-  recentAccuracySummary, schoolSkillCardsMarkup, skillAttentionBand, workKindLabel,
+  supportEvidence, answeredBeforeCheck, schoolNextStep, pupilNextStep, activeWorkProgress,
+  recentAccuracySummary, schoolSkillCardsMarkup, skillAttentionBand, currentSkillResult, classSkillOverview, workKindLabel,
 } from '../web/teacher-skill-evidence.mjs';
-import { schoolCheckResultMarkup, schoolAttemptMarkup, matchedCheckCounts, assessmentResultMarkup } from '../web/assessment-reporting.mjs';
+import { schoolCheckResultMarkup, schoolCheckPercent, schoolAttemptMarkup, matchedCheckCounts, assessmentResultMarkup } from '../web/assessment-reporting.mjs';
 
 const contract = (mode, extra = {}) => ({ mode, releaseId: 'r1', unitId: 'u1', blueprintId: 'b1', policyBindingId: null, modelId: 'm1',
   academicPolicyId: 'a1', runtimeBuildId: 'x1', provenanceStatus: 'exact', modelProvenanceStatus: 'exact', runtimeProvenanceStatus: 'exact', ...extra });
@@ -16,30 +16,53 @@ const row = (skillId, estimates, extra = {}) => ({ skillId, code: `U-${skillId}`
   status: estimates.length > 1 ? 'mixed_contracts' : estimates[0]?.status ?? 'not_assessed', band: estimates.length === 1 ? estimates[0].band : 'not_assessed', estimates, ...extra });
 const textOf = html => html.replace(/<[^>]+>/g, '\n').split('\n').map(s => s.trim()).filter(Boolean);
 
-test('support flag: classified needs_support only; newest full timestamp first, then curriculum order', () => {
+test('support list: one entry per skill, weakest first; sparse and unavailable results never count', () => {
   const student = { matrix: [
-    row('S01', [est('needs_support', 'practice', '2026-11-14T08:00:00Z')]),
+    row('S01', [est('needs_support', 'practice', '2026-11-14T08:00:00Z', { percent: 40 })]),
     row('S02', [est('insufficient_evidence', 'practice', '2026-11-20T08:00:00Z', { band: 'not_assessed', percent: 20 })]),
     row('S03', [est('provenance_unavailable', 'practice', '2026-11-20T09:00:00Z', { band: 'not_assessed', percent: null })]),
-    row('S07', [est('needs_support', 'practice', '2026-11-14T09:30:00Z'), est('needs_support', 'mastery_check', '2026-11-12T10:00:00Z')]),
+    row('S07', [est('needs_support', 'practice', '2026-11-14T09:30:00Z', { percent: 25 }), est('needs_support', 'diagnostic', '2026-11-02T10:00:00Z', { percent: 10 })]),
   ] };
-  const evidence = supportEvidence(student);
-  assert.deepEqual(evidence.map(e => [e.row.skillId, e.kind]), [['S07', 'Վարժություն'], ['S01', 'Վարժություն'], ['S07', 'Յուրացման ստուգում']],
-    'same day: 09:30 beats 08:00; sparse and unavailable never count');
-  const flag = supportFlag(student);
-  assert.equal(flag.row.skillId, 'S07');
-  assert.equal(flag.moreSkills, 1, 'two S07 estimates are one skill; S01 is the only other skill');
-  assert.equal(supportFlag({ matrix: [row('S01', [est('developing', 'practice', '2026-11-14')])] }), null);
-  // Ties fall back to curriculum order; invalid dates sort last.
-  const tie = supportEvidence({ matrix: [row('S05', [est('needs_support', 'practice', 'not-a-date')]), row('S02', [est('needs_support', 'practice', '2026-11-01T00:00:00Z')]), row('S03', [est('needs_support', 'practice', '2026-11-01T00:00:00Z')])] });
-  assert.deepEqual(tie.map(e => e.row.skillId), ['S02', 'S03', 'S05']);
+  assert.deepEqual(supportEvidence(student).map(e => [e.row.skillId, e.kind, e.estimate.percent]), [['S07', 'Վարժություն', 25], ['S01', 'Վարժություն', 40]]);
+  assert.deepEqual(supportEvidence({ matrix: [row('S01', [est('developing', 'practice', '2026-11-14')])] }), []);
+  const tie = supportEvidence({ matrix: ['S05', 'S02', 'S03'].map(id => row(id, [est('needs_support', 'practice', 'not-a-date')])) });
+  assert.deepEqual(tie.map(e => e.row.skillId), ['S05', 'S02', 'S03'], 'equal results keep the unit order');
 });
 
-test('support count semantics are today’s: a student counts when any classified estimate needs support', () => {
-  const rows = [row('S01', [est('secure', 'practice', 'x'), est('needs_support', 'mastery_check', 'x')]), row('S02', [est('insufficient_evidence', 'practice', 'x', { band: 'not_assessed' })])];
-  assert.equal(skillAttentionBand(rows[0]), 'needs_support');
-  assert.equal(skillAttentionBand(rows[1]), null);
-  assert.equal(supportEvidence({ matrix: rows }).length > 0, rows.some(r => skillAttentionBand(r) === 'needs_support'));
+test('one rule: enough later work replaces the starting check in both directions, and is never averaged', () => {
+  const start = (band, percent) => est(band, 'diagnostic', '2026-11-01T00:00:00Z', { percent });
+  const improved = row('S01', [start('needs_support', 25), est('secure', 'practice', '2026-11-10T00:00:00Z', { percent: 88 })]);
+  assert.equal(currentSkillResult(improved).percent, 88);
+  assert.equal(skillAttentionBand(improved), null, 'an improved pupil is no longer flagged');
+  const slipped = row('S02', [start('secure', 90), est('needs_support', 'practice', '2026-11-10T00:00:00Z', { percent: 30 })]);
+  assert.equal(skillAttentionBand(slipped), 'needs_support');
+  const few = row('S03', [start('needs_support', 25), est('insufficient_evidence', 'practice', '2026-11-10T00:00:00Z', { band: 'not_assessed', percent: 100, evidenceCount: 2 })]);
+  assert.equal(currentSkillResult(few).percent, 25, 'too few answers: the starting check still speaks');
+  // An undated or older-dated practice result still counts as later work; the newest later work wins.
+  assert.equal(currentSkillResult(row('S04', [start('needs_support', 25), est('secure', 'practice', null)])).band, 'secure');
+  assert.equal(skillAttentionBand(row('S05', [est('secure', 'practice', '2026-11-10T00:00:00Z'), est('needs_support', 'mastery_check', '2026-11-12T00:00:00Z')])), 'needs_support');
+  assert.equal(skillAttentionBand(row('S06', [est('needs_support', 'mastery_check', '2026-11-12T00:00:00Z'), est('secure', 'practice', '2026-11-14T00:00:00Z')])), null);
+});
+
+test('next step: the lowest skill by name, including skills with several results; course steps come first', () => {
+  const matrix = [row('S01', [est('needs_support', 'practice', '2026-11-10T00:00:00Z', { percent: 43 })]),
+    row('S02', [est('needs_support', 'diagnostic', '2026-11-01T00:00:00Z', { percent: 40 }), est('needs_support', 'practice', '2026-11-10T00:00:00Z', { percent: 25 })])];
+  const suggested = { action: 'practice_skill', messageHy: 'Աշխատել S01 հմտության վրա' };
+  const next = pupilNextStep({ matrix, intervention: suggested });
+  assert.deepEqual([next.kind, next.text], ['practice', 'Աշխատել «Հմտություն S02» հմտության վրա']);
+  for (const [action, text] of [['required_chapter_review', 'Նախ պետք է ավարտի գլխի կրկնությունը։'], ['take_diagnostic', 'Նախ պետք է անցնի ախտորոշիչը։'], ['finish_active_session', 'server']]) {
+    const step = pupilNextStep({ matrix, intervention: { action, messageHy: 'server' } });
+    assert.deepEqual([step.kind, step.text, step.weakest.row.skillId], ['course', text, 'S02']);
+  }
+  assert.equal(pupilNextStep({ matrix: [row('S01', [est('secure', 'practice', 'x')])], intervention: { action: 'monitor' } }).text, 'Աջակցության կարիք չի երևում։');
+  assert.equal(pupilNextStep({ matrix: [row('S01', [])] }).text, 'Տվյալները դեռ քիչ են։');
+});
+
+test('class overview: most pupils needing support first, then the lowest result; unknown pupils are counted apart', () => {
+  const skills = ['S01', 'S02', 'S03'].map(id => ({ skillId: id, nameHy: id }));
+  const pupil = (...p) => ({ matrix: p.map((percent, i) => row(skills[i].skillId, percent === null ? [] : [est(percent < 50 ? 'needs_support' : percent < 75 ? 'developing' : 'secure', 'practice', 'x', { percent })])) });
+  const rows = classSkillOverview([pupil(40, 30, 90), pupil(90, 60, 90), pupil(null, null, null)], skills);
+  assert.deepEqual(rows.map(r => [r.skillId, r.needsSupport.length, r.developing.length, r.secure, r.unknown]), [['S02', 1, 1, 0, 1], ['S01', 1, 0, 1, 1], ['S03', 0, 0, 2, 1]]);
 });
 
 test('«before the check» needs two valid timestamps and a strictly earlier answer', () => {
@@ -56,31 +79,34 @@ test('«before the check» needs two valid timestamps and a strictly earlier ans
 test('evidence: estimates stay separate; a shared blueprint and model with another runtime build is not merged', () => {
   const a = est('needs_support', 'practice', '2026-11-10T00:00:00Z'), b = est('secure', 'practice', '2026-11-11T00:00:00Z', { contract: contract('practice', { runtimeBuildId: 'x2' }) });
   const html = schoolSkillCardsMarkup([row('S01', [a, b])]);
-  assert.match(html, /Վարժություն՝ Առանձին արդյունքներ · 2/);
+  assert.match(html.match(/data-skill-evidence="S01"[\s\S]*?<\/summary>/)[0], /Կայուն · 90%/, 'the newest result speaks');
   assert.equal((html.match(/class="skill-estimate /g) || []).length, 2, 'both estimates rendered');
   assert.equal((html.match(/evidence-technical-details/g) || []).length, 2, 'each estimate keeps its own contract');
   const single = schoolSkillCardsMarkup([row('S02', [est('developing', 'practice', '2026-11-10T00:00:00Z')])]);
   assert.doesNotMatch(single, /Առանձին արդյունքներ/);
-  assert.match(single, /Վարժություն՝ Զարգացող · 55%/);
+  assert.match(single, /Վարժություն<\/span><span class="school-pill developing">Զարգացող · 55%/);
 });
 
-test('skill cards: red, then yellow, then the rest, curriculum order within each; neutral states stay neutral', () => {
-  const rows = [row('S01', [est('secure', 'practice', 'x')]), row('S02', [est('developing', 'practice', 'x')]), row('S03', [est('needs_support', 'practice', 'x')]),
-    row('S04', [], { evidenceCount: 0, status: 'not_assessed' }), row('S05', [est('needs_support', 'mastery_check', 'x')])];
-  assert.deepEqual(skillCardOrder(rows).map(r => r.skillId), ['S03', 'S05', 'S02', 'S01', 'S04']);
+test('panel skills: support is open and weakest first, the rest are folded, and both results are shown', () => {
+  const rows = [row('S01', [est('secure', 'practice', 'x')]), row('S02', [est('developing', 'practice', 'x')]),
+    row('S03', [est('needs_support', 'diagnostic', '2026-11-01T00:00:00Z', { percent: 40 })]), row('S04', []),
+    row('S05', [est('needs_support', 'diagnostic', '2026-11-01T00:00:00Z', { percent: 43 }), est('needs_support', 'practice', '2026-11-10T00:00:00Z', { percent: 25 })])];
   const html = schoolSkillCardsMarkup(rows);
-  assert.match(html, /data-skill-evidence="S04"[\s\S]*?Տվյալ դեռ չկա/);
-  assert.equal((html.match(/data-testid="school-skill-card"/g) || []).length, 5);
-  assert.match(html, /data-testid="school-skill-code">U-S03<\/p>/);
-  assert.doesNotMatch(html.match(/<summary>[\s\S]*?<\/summary>/)[0], /U-S03/, 'the summary keeps the skill name; its code is inside the card');
-  const escaped = schoolSkillCardsMarkup([row('S01', [], { code: '<script>code</script>' })]);
-  assert.match(escaped, /&lt;script&gt;code&lt;\/script&gt;/);
+  assert.deepEqual([...html.matchAll(/data-skill-evidence="(S\d+)"/g)].map(m => m[1]), ['S05', 'S03', 'S02', 'S01', 'S04']);
+  assert.match(html, /<h3[^>]*>2 հմտության համար աջակցություն է պետք<\/h3>/);
+  assert.deepEqual([...html.matchAll(/data-skill-group="(\w+)"( open)?/g)].map(m => [m[1], m[2]]), [['developing', undefined], ['secure', undefined], ['unknown', undefined]]);
+  const first = html.match(/data-skill-evidence="S05"[\s\S]*?<\/summary>/)[0];
+  assert.match(first, /Վարժություն<\/span><span class="school-pill needs_support">Աջակցություն է պետք · 25%/);
+  assert.match(first, /Ախտորոշիչ \(սկզբում\)<\/span><span class="subtle">43%/);
+  assert.match(html.match(/data-skill-evidence="S04"[\s\S]*?<\/summary>/)[0], /Դեռ չկա/);
+  assert.doesNotMatch(html, /U-S0/, 'names, not codes');
+  assert.match(schoolSkillCardsMarkup([row('S01', [], { nameHy: '<script>x</script>' })]), /&lt;script&gt;x/);
 });
 
-test('next step: two approved school-only texts; every other action keeps the server text', () => {
+test('next step: school-only texts for class-based actions; every other action keeps the server text', () => {
   assert.equal(schoolNextStep({ action: 'mastery_check_retry', messageHy: 'server' }), 'Այս դասարանում ավարտվել է գլխի պարտադիր կրկնություն։');
   assert.equal(schoolNextStep({ action: 'review_chapter', messageHy: 'server' }), 'Առաջարկվում է կրկնել գլուխը։');
-  for (const action of ['unit_complete', 'required_chapter_review', 'practice_skill', 'take_diagnostic', 'monitor', 'finish_active_session'])
+  for (const action of ['unit_complete', 'practice_skill', 'monitor', 'finish_active_session'])
     assert.equal(schoolNextStep({ action, messageHy: `server ${action}` }), `server ${action}`);
   assert.equal(schoolNextStep(null), null);
   assert.equal(activeWorkProgress({ mode: 'practice', answered_count: 3, planned_item_count: 8 }), 'Վարժությունն ընթացքի մեջ է · պատասխանել է 8 հարցից 3-ին');
@@ -123,6 +149,9 @@ test('school check result: single scored group equal to the score is shown once,
   assert.ok(lines.includes('Պարտադիր և օժանդակ հմտություններ՝ 15/18 · 83% · հաշվի է առնվում ստուգարքը հանձնելիս'));
   assert.ok(lines.includes('Լրացուցիչ վերջնարդյունք՝ 0/2 · 0%'), '0/2 is an assessed zero');
   assert.doesNotMatch(html, /75%|15 \/ 20/, 'raw whole-check figures never replace the saved result');
+  assert.equal(schoolCheckPercent({ result: 'passed', percent: 75, assessmentResult: record }), 83, 'the list says the same as the panel');
+  assert.equal(schoolCheckPercent({ result: 'passed', percent: 90, assessmentResult: null }), 90);
+  assert.equal(schoolCheckPercent({ result: 'passed', percent: 75, assessmentResult: { schemaVersion: 'x', passed: true } }), null);
 });
 
 test('school check result: several scored groups show the saved combined score once, then every group', () => {

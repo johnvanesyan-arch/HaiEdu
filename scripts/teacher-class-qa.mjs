@@ -36,3 +36,14 @@ export async function openTeacherClassLegacyWorkflows(page, options={}) {
   if (await details.getAttribute('open')===null) await details.locator('summary').click(options);
   await expect(details).toHaveAttribute('open','',options);
 }
+
+// The pupil table and the pupil's history are folded on the school pages. Open them as a person does.
+async function openFold(page, testId, {timeout=45000}={}) {
+  const fold=page.getByTestId(testId);
+  await expect(fold).toBeVisible({timeout});
+  if (await fold.getAttribute('open')===null) await fold.locator(':scope > summary').click({timeout});
+  await expect(fold).toHaveAttribute('open','',{timeout});
+  return fold;
+}
+export const openTeacherSkillsTable=(page,options)=>openFold(page,'skills-table',options);
+export const openTeacherPupilHistory=(page,options)=>openFold(page,'school-work-history',options);

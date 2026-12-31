@@ -387,8 +387,8 @@ test('an empty school class starts with invitations and keeps unmeasured roster 
 test('the pupil filters appear once, beside the list they filter', async t => {
   for (const width of [390, 1280]) {
     const { page, errors } = await school(t, { mobile: width < 500, viewport: { width, height: 1000 } });
-    await expect(page.locator('[data-class-roster-filter]')).toHaveCount(3);
-    await expect(panel(page, 'students').locator('[data-class-roster-filter]')).toHaveCount(3);
+    await expect(page.locator('[data-class-roster-filter]')).toHaveCount(4);
+    await expect(panel(page, 'students').locator('[data-class-roster-filter]')).toHaveCount(4);
     await chip(page, 'support').click();
     await expect(chip(page, 'support')).toHaveAttribute('aria-pressed', 'true');
     await expect(rows(page)).toHaveCount(2);
@@ -480,18 +480,19 @@ test('TOKEN_REFRESHED keeps the same teacher controls live and allows a pending 
 });
 
 
-test('school Skills summary labels fit their cards at 390px and doubled text', async t => {
+test('school skill rows, bars and legend fit at 390px and doubled text', async t => {
   const { page, errors } = await school(t, { viewport: { width: 390, height: 960 } });
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   await tab(page, 'skills').click();
   await expect(panel(page, 'skills')).toBeVisible();
-  const clipped = await page.locator('#matrixAnalyticsCard .matrix-summary-card').evaluateAll(cards => cards.flatMap(card => {
+  const clipped = await page.locator('#matrixAnalyticsCard .skill-overview-row,#matrixAnalyticsCard .skill-overview-lead').evaluateAll(cards => cards.flatMap(card => {
     const parent = card.getBoundingClientRect();
-    return [...card.querySelectorAll('span,strong')].filter(node => {
+    return [...card.querySelectorAll('span,strong,p,button')].filter(node => {
       const range = document.createRange(); range.selectNodeContents(node);
       return [...range.getClientRects()].some(rect => rect.left < parent.left - 1 || rect.right > parent.right + 1);
     }).map(node => node.textContent);
   }));
+  assert.notEqual(await page.locator('#matrixAnalyticsCard .skill-overview-row').count(), 0);
   assert.deepEqual(clipped, [], 'summary label text stays inside each visible card');
   await assertPageFits(page, 390);
   assert.deepEqual(errors, []);

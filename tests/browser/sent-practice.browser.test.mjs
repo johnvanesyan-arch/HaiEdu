@@ -8,7 +8,7 @@ import {chromium,expect} from '@playwright/test';
 import {fixture} from '../fixtures/teacher-performance-browser.mjs';
 import {installStudentHomeFixture} from '../fixtures/student-home-fixture.mjs';
 import {openTeacherNavigation} from '../../scripts/teacher-navigation-qa.mjs';
-import {openTeacherClassTab} from '../../scripts/teacher-class-qa.mjs';
+import {openTeacherClassTab,openTeacherSkillsTable} from '../../scripts/teacher-class-qa.mjs';
 const id=n=>`86000000-0000-4000-8000-${String(n).padStart(12,'0')}`,version='sent-practice-v1';
 let browser;
 before(async()=>{browser=await chromium.launch({headless:true});});
@@ -73,8 +73,10 @@ test('weak skills are named, and practice goes from the row to the answers',asyn
  for(const width of [1280,390]){
   const {page,errors}=await openSkills(t,{width}),rows=page.getByTestId('weak-skill');
   await expect(rows).toHaveCount(2);
-  await expect(rows.first()).toContainText('Գծային հավասարման լուծում');await expect(rows.first()).toContainText('3 աշակերտի աջակցություն է պետք');
-  await expect(rows.nth(1)).toContainText('1 աշակերտ դեռ զարգացնում է');
+  await expect(rows.first()).toContainText('Գծային հավասարման լուծում');await expect(rows.first()).toContainText('Աջակցություն է պետք՝ Անի Պետրոսյան, Դավիթ Սարգսյան, Նարեկ Գրիգորյան');
+  await expect(rows.first().getByRole('img',{name:'3 աշակերտ՝ աջակցություն է պետք, 1 աշակերտ՝ կայուն, 1 աշակերտ՝ տվյալները քիչ են կամ դեռ չկան'})).toBeVisible();
+  await expect(page.getByTestId('skills-headline')).toHaveText('Ամենից շատ աջակցություն է պետք «Գծային հավասարման լուծում» հմտության համար');
+  await expect(rows.nth(1)).toContainText('Զարգացող՝ Անի Պետրոսյան');
   await bothSizes(page,`skills-${width}`);
   await rows.first().getByRole('button',{name:/Ուղարկել վարժանք/}).click();
   await expect(page.getByRole('heading',{name:'Ուղարկել վարժանք'})).toBeFocused();
@@ -110,7 +112,7 @@ test('weak skills are named, and practice goes from the row to the answers',asyn
 });
 test('a lost reply asks again with the same request, and a refusal sends nothing',async t=>{
  const {page,errors}=await openSkills(t);
- await page.getByRole('button',{name:/Ուղարկել վարժանք՝ Գծային/}).click();
+ await page.getByRole('button',{name:/Ուղարկել վարժանք · Գծային/}).click();
  const send=page.locator('[data-practice-send]');await expect(send).toHaveText('Ուղարկել 3 աշակերտի');
  await page.evaluate(()=>window.__practice.next.push({status:503,code:'service_unavailable'},{status:409,code:'assignment_preview_stale'}));
  await send.click();
@@ -133,37 +135,47 @@ test('equally common weak skills start with the lowest result, not the skill cod
   return percents.length===1?s:{...s,status:'mixed_contracts',band:'not_assessed',percent:null,estimates:percents.map(percent=>({status:'developing',band:'developing',percent,evidenceCount:8}))};};
  const matrix=[row(3,65),row(5,62,71),row(7,65,56),row(8,49)];
  const {page,errors}=await openSkills(t,{taught:matrix.map(({skillId,id,code,nameHy})=>({skillId,id,code,nameHy})),pupils:[{...students[0],matrix}]});
- await expect(page.getByTestId('weak-skill').locator('strong')).toHaveText(['Հմտություն 8','Հմտություն 7','Հմտություն 5']);
+ await expect(page.getByTestId('weak-skill').locator('strong')).toHaveText(['Հմտություն 8','Հմտություն 7','Հմտություն 5','Հմտություն 3']);
  assert.deepEqual(errors,[]);
 });
-test('the pupils tab says how many skills are weak and leads to sending practice',async t=>{
- for(const width of [1280,390]){
-  const {page,errors}=await openSkills(t,{width}),line=page.getByTestId('class-weak-line');
-  await openTeacherClassTab(page,'students',{timeout:5000});
-  await expect(line).toContainText('2 հմտություն դեռ ուշադրության կարիք ունի։');
-  await expect(line).toContainText('Ամենացածր արդյունքը՝ «Գծային հավասարման լուծում»։');
-  await bothSizes(page,`pupils-${width}`);
-  await line.getByRole('button',{name:'Դիտել և ուղարկել վարժանք'}).click();
+test('sending from the pupil list or the panel opens the form for that pupil alone',async t=>{
+ for(const width of [1280,390])for(const from of ['list','panel']){
+  const {page,errors}=await openSkills(t,{width,tab:'students'});
+  await expect(page.getByTestId('class-lead')).toHaveText('5 աշակերտից 3-ին աջակցություն է պետք');
+  const row=page.getByTestId('school-roster-row').filter({hasText:'Դավիթ Սարգսյան'});
+  if(from==='list'){await bothSizes(page,`pupils-${width}`);await row.getByRole('button',{name:/^Ուղարկել վարժանք/}).click();}
+  else{
+   await page.evaluate(student=>{window.__teacherFixture.studentDetailsById={[student.id]:{...student,student,unitCode:'SYN-1',skills:student.matrix,recentAttempts:[],sessions:[],modeSummary:{}}};},students[1]);
+   await row.locator('.roster-name').click();
+   const next=page.getByTestId('school-next-step');await expect(next).toContainText('Աշխատել «Գծային հավասարման լուծում» հմտության վրա');
+   await next.getByRole('button',{name:/^Ուղարկել վարժանք/}).click();await expect(page.locator('#studentDrawer')).toBeHidden();
+  }
   await expect(page.getByRole('tab',{name:'Հմտություններ',exact:true})).toHaveAttribute('aria-selected','true');
-  await expect(page.locator('#matrixAttentionSummary')).toBeFocused();
-  await expect(page.getByTestId('weak-skill').first()).toBeInViewport();
-  await page.getByTestId('weak-skill').first().getByRole('button',{name:/Ուղարկել վարժանք/}).click();
   await expect(page.getByRole('heading',{name:'Ուղարկել վարժանք'})).toBeFocused();
+  await expect(page.getByRole('group',{name:'Աշակերտներ · ընտրված է 1-ը'})).toBeVisible();
+  assert.deepEqual(await page.getByRole('group',{name:/Աշակերտներ/}).getByRole('checkbox').evaluateAll(all=>all.map(b=>b.checked)),[false,true,false,false,false]);
+  await page.locator('[data-practice-send]').click();await expect(page.getByTestId('practice-finished')).toBeVisible();
+  assert.deepEqual((await calls(page,'send'))[0].payload.enrollmentIds,[id(21)]);
   assert.deepEqual(errors,[]);
  }
 });
-test('the line names no skill that the skills tab leaves out, and disappears when nothing is weak',async t=>{
- // Three skills are weak for both pupils; the lowest single result is in a fourth, weak for one.
- const pupil=(i,...p)=>({...students[i],matrix:p.map((percent,j)=>skill(j+1,`Հմտություն ${j+1}`,percent>74?'secure':'developing',percent))});
- const taught=[1,2,3,4].map(n=>skill(n,`Հմտություն ${n}`));
- const {page}=await openSkills(t,{taught,pupils:[pupil(0,60,60,60,46),pupil(1,61,61,61,90)]});
- await openTeacherClassTab(page,'students',{timeout:5000});
- await expect(page.getByTestId('class-weak-line')).toContainText('4 հմտություն դեռ ուշադրության կարիք ունի։');
- await expect(page.getByTestId('class-weak-line')).not.toContainText('Ամենացածր');
- const calm=await openSkills(t,{taught,pupils:[pupil(0,90,90,90,90)]});
- await openTeacherClassTab(calm.page,'students',{timeout:5000});
- await expect(calm.page.getByTestId('school-roster-row')).toHaveCount(1);
- await expect(calm.page.getByTestId('class-weak-line')).toHaveCount(0);
+test('a failed load for one pupil retries for that pupil, not for the class',async t=>{
+ const {page}=await openSkills(t,{tab:'students'});
+ await page.evaluate(()=>window.__practice.next.push({status:503,code:'service_unavailable'}));
+ await page.getByTestId('school-roster-row').filter({hasText:'Դավիթ Սարգսյան'}).getByRole('button',{name:/^Ուղարկել վարժանք/}).click();
+ await page.getByRole('button',{name:'Կրկին փորձել'}).click();
+ await expect(page.getByRole('group',{name:'Աշակերտներ · ընտրված է 1-ը'})).toBeVisible();
+ await expect(page.getByRole('checkbox',{name:/Դավիթ/})).toBeChecked();
+});
+test('a pupil whose practice is now strong is not flagged anywhere',async t=>{
+ const e=(mode,percent,day)=>({status:percent>74?'secure':'needs_support',band:percent>74?'secure':'needs_support',percent,evidenceCount:6,lastAttemptAt:`2026-12-${day}T09:00:00Z`,contract:{mode,modelId:'m-'+mode}});
+ const matrix=[{...skill(1,skills[0].nameHy),status:'mixed_contracts',band:'not_assessed',percent:null,estimates:[e('diagnostic',30,'01'),e('practice',88,'20')]}];
+ const {page}=await openSkills(t,{taught:[skills[0]],pupils:[{...students[0],matrix}],tab:'students'});
+ await expect(page.getByTestId('class-lead')).toHaveText('Աջակցության կարիք չի երևում');
+ await expect(page.getByTestId('school-roster-row').getByTestId('school-support-cell').locator('.school-pill')).toHaveCount(0);
+ await openTeacherClassTab(page,'skills',{timeout:5000});
+ await expect(page.getByTestId('weak-skill')).toHaveCount(0);await expect(page.getByTestId('steady-skill')).toHaveCount(1);
+ await expect(page.getByTestId('skills-headline')).toHaveText('Աջակցության կարիք չի երևում');
 });
 test('a weak skill without questions says so instead of offering to send',async t=>{
  for(const width of [1280,390]){
@@ -172,7 +184,7 @@ test('a weak skill without questions says so instead of offering to send',async 
   await expect(rows.first().getByRole('button',send)).toBeVisible();await expect(page.getByTestId('weak-skill-no-questions')).toHaveCount(1);
   await bothSizes(page,`no-questions-${width}`);
   // It stays so when the table is filtered, and the other skill still sends and gets its focus back.
-  await page.locator('#matrixStudentFilter').selectOption('needs_support');await expect(page.getByTestId('weak-skill-no-questions')).toHaveCount(1);
+  await openTeacherSkillsTable(page);await page.locator('#matrixStudentFilter').selectOption('needs_support');await expect(page.getByTestId('weak-skill-no-questions')).toHaveCount(1);
   await rows.first().getByRole('button',send).click();await expect(page.getByRole('heading',{name:'Ուղարկել վարժանք'})).toBeFocused();
   // Read when the class opens, when the skills tab opens, and after coming back.
   await page.getByTestId('practice-back').click();await expect.poll(async()=>(await calls(page,'list')).length).toBe(3);
@@ -181,39 +193,33 @@ test('a weak skill without questions says so instead of offering to send',async 
  const {page}=await openSkills(t,{sendable:[]});
  await expect(page.getByTestId('weak-skill-no-questions')).toHaveCount(2);await expect(page.getByRole('button',{name:/Ուղարկել վարժանք/})).toHaveCount(0);
 });
-test('the pupils tab promises sending only when a listed skill has a question',async t=>{
- const both={name:'Դիտել և ուղարկել վարժանք',exact:true},view={name:'Դիտել հմտությունները',exact:true};
+test('the pupils tab offers sending only for a skill that has a question',async t=>{
+ const send={name:/^Ուղարկել վարժանք/},weak=page=>page.getByTestId('school-roster-row').filter({hasText:'Դավիթ Սարգսյան'});
  for(const width of [1280,390]){
-  const {page,errors}=await openSkills(t,{width,sendable:[id(9)],tab:'students'}),line=page.getByTestId('class-weak-line');
-  await expect(line.getByRole('button',view)).toBeVisible();await expect(line.getByRole('button',both)).toHaveCount(0);
+  const {page,errors}=await openSkills(t,{width,sendable:[id(9)],tab:'students'});
+  await expect(weak(page).getByRole('button',{name:'Դիտել · Դավիթ Սարգսյան',exact:true})).toBeVisible();await expect(page.locator('#roster').getByRole('button',send)).toHaveCount(0);
   assert.deepEqual((await calls(page,'list')).map(c=>[c.context,c.payload]),[[{assignmentId:'assignment-a',curriculumReleaseId:id(3),unitId:id(4)},{}]],'One read for the open unit');
   await bothSizes(page,`pupils-no-questions-${width}`);
-  await line.getByRole('button',view).click();
-  await expect(page.locator('#matrixAttentionSummary')).toBeFocused();await expect(page.getByTestId('weak-skill-no-questions')).toHaveCount(2);
   assert.deepEqual(errors,[]);
  }
- // One listed skill is enough. An unknown or failed answer changes nothing.
- for(const options of [{sendable:[id(2)]},{},{listFails:true}]){
+ // A skill with a question keeps its button. An unknown or failed answer changes nothing.
+ for(const options of [{sendable:[id(1)]},{},{listFails:true}]){
   const {page,errors}=await openSkills(t,{...options,tab:'students'});
   await expect.poll(async()=>(await calls(page,'list')).length).toBe(1);await page.waitForTimeout(200);
-  await expect(page.getByTestId('class-weak-line').getByRole('button',both)).toBeVisible();assert.deepEqual(errors,[]);
+  await expect(weak(page).getByRole('button',send)).toBeVisible();assert.deepEqual(errors,[]);
  }
- // A sendable skill that the skills tab leaves out does not count.
- const taught=[1,2,3,4].map(n=>skill(n,`Հմտություն ${n}`));
- const pupil=(i,...p)=>({...students[i],matrix:p.map((percent,j)=>skill(j+1,`Հմտություն ${j+1}`,percent>74?'secure':'developing',percent))});
- const {page}=await openSkills(t,{taught,pupils:[pupil(0,60,60,60,46),pupil(1,61,61,61,90)],sendable:[id(4)],tab:'students'});
- await expect(page.getByTestId('class-weak-line').getByRole('button',view)).toBeVisible();
- // No weak skill, or an archived class: no line and no read.
- for(const options of [{taught,pupils:[pupil(0,90,90,90,90)]},{active:false}]){
+ // No weak skill, or an archived class: no send button and no read.
+ const calmPupil={...students[0],matrix:[skill(1,'Հմտություն 1','secure',90)]};
+ for(const options of [{taught:[skill(1,'Հմտություն 1')],pupils:[calmPupil]},{active:false}]){
   const calm=await openSkills(t,{...options,tab:'students'});await calm.page.waitForTimeout(200);
-  await expect(calm.page.getByTestId('class-weak-line')).toHaveCount(0);assert.equal((await calls(calm.page,'list')).length,0);
+  await expect(calm.page.locator('#roster').getByRole('button',send)).toHaveCount(0);assert.equal((await calls(calm.page,'list')).length,0);
  }
 });
 test('an archived class shows no send button',async t=>{
  const {page}=await openSkills(t,{active:false,sendable:[id(1)]});
  await expect(page.getByTestId('weak-skill')).toHaveCount(2);
  await expect(page.getByRole('button',{name:/Ուղարկել վարժանք/})).toHaveCount(0);
- await expect(page.getByTestId('class-weak-line')).toHaveCount(0);await expect(page.getByTestId('weak-skill-no-questions')).toHaveCount(0);
+ await expect(page.getByTestId('weak-skill-no-questions')).toHaveCount(0);
 });
 
 const pupilRow=(state='not_started',more={})=>({id:id(60),title:'Գծային հավասարման լուծում',state,cancelled:false,questionCount:3,answeredCount:0,correct:state==='finished'?2:null,dueOn:'2027-01-15',sentAt:'2026-12-26T09:00:00Z',subjectName:'Հանրահաշիվ',className:'Ա Դասարան',schoolName:'Դպրոց',academicYearLabel:'2026–2027',unitTitle:'Գծային հավասարումներ',teacherName:'Ուսուցիչ',context:{enrollmentId:id(61),curriculumReleaseId:id(62),unitId:id(63)},...more});

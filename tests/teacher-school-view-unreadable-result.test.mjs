@@ -40,7 +40,7 @@ function payload(record, result='failed') {
 function render(data) {
   const nodes = new Map();
   const $ = id => {
-    if (!nodes.has(id)) nodes.set(id,{innerHTML:'',textContent:'',querySelectorAll:()=>[]});
+    if (!nodes.has(id)) nodes.set(id,{innerHTML:'',textContent:'',querySelectorAll:()=>[],querySelector:()=>null});
     return nodes.get(id);
   };
   const klass={students:[data],name:'Synthetic class',selectedUnit:{unitTitleHy:'Synthetic unit'}};
@@ -93,7 +93,7 @@ test('attempt history stays neutral for each unreadable saved record',()=>{
 test('unreadable pass:true never causes the panel to say required review is optional',()=>{
   const data=payload(badRecords[0]);
   const {panel}=render(data);
-  assert.match(panel,/Առաջնահերթ քայլ՝ ավարտել պահանջվող Գլխի կրկնությունը։/);
+  assert.match(panel,/Նախ պետք է ավարտի գլխի կրկնությունը։/);
   assert.doesNotMatch(panel,/Գլխի կրկնությունը պարտադիր չէ։/);
 });
 test('older no-record pass/fail keeps the stored status and real session counts',()=>{
@@ -110,7 +110,8 @@ test('supported saved result remains authoritative, including I-2 deciding score
     {label:'Scored',determinesPass:true,correct:15,answered:18,percent:83},
     {label:'Additional',determinesPass:false,correct:0,answered:2,percent:0}]};
   const data=payload(goodV2,'passed'),{row,panel}=render(data);
-  assert.match(row,/school-pill passed/);
+  assert.match(row,/school-pill passed">Անցած է · 83%/,'the row states the same deciding score as the panel');
+  assert.doesNotMatch(row,/75%/);
   assert.match(panel,/15\/18 · 83%/);
   assert.match(panel,/Additional՝ 0\/2 · 0%/);
   assert.doesNotMatch(panel,/75%|15 \/ 20/);

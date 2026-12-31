@@ -110,7 +110,7 @@ export async function runTeacherLibraryClassExtensions({page,fixture,target,chec
       await page.goto(classroom(s));await openTeacherClassTab(page,'students');
       for(const learner of [student,account(s,'peer')]){
         // Each of the two enrolled pupils has their name and View control.
-        await expect(page.locator('#roster [data-open-student="'+learner.id+'"]').filter({visible:true})).toHaveCount(2);
+        await expect(page.locator('#roster [data-testid="school-roster-row"][data-roster-student="'+learner.id+'"]').filter({visible:true})).toHaveCount(1);
       }
       await expect(page.locator('#roster [data-open-student="'+account(s,'other_class').id+'"]')).toHaveCount(0);
       await openTeacherClassTab(page,'skills');await expect(page.locator('#matrixAnalyticsCard')).toBeVisible();

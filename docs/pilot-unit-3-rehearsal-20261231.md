@@ -1,0 +1,87 @@
+# Pilot unit and rehearsal plan: Physics 7 Unit 3
+
+31 December 2026 UTC. **John chose Physics 7 Unit 3 («Մեխանիկական շարժում») for the first class pilot** ("Use Unit 3"). Reserve: Unit 2. Steps 1 to 3 were handed to John on 31 December, with the existing pupil in Test Physics 7A ("Start with 7A pupil"). See the [results](#results).
+
+If the class is already past Unit 3 in its textbook when the pilot starts, the choice needs another look.
+
+## What the pilot is, and is not
+
+One Grade 7 class uses one unit for a few weeks. This is smaller than Sprint 17 in the roadmap, which asks for four subjects, several classes and several teachers. This pilot alone does not close Sprint 17.
+
+## Unit 3 as it is live
+
+Read from production on 30 December 2026.
+
+| Part | Rule |
+| --- | --- |
+| Starting check | 16 questions, once, no help |
+| Practice | 8 questions a session, help allowed |
+| Final check | 16 questions, no help. 10 of them, on four skills, decide the result: at least 8 right, and one or more in each of the four skills |
+| Before the final check | The same four skills must be ready |
+| After a failed attempt | A review of 12 questions; three attempts in all |
+
+The unit has 168 questions. The owner accepted them; no independent physics teacher has reviewed them.
+
+## Already covered by the required checks
+
+These run with invented content and accounts on every merge: creating a class, joining by code, practice that is interrupted and resumed, the final check with a review and retries, the teacher's view, and separation of two schools. They do not use the real Unit 3 questions, the live site or a person's judgement. The rehearsal covers those.
+
+## Rehearsal, on the live site
+
+John does each step in a browser where the test account is already signed in. The agent prepares each step, and checks the saved records afterwards with read-only queries. The agent does not sign in.
+
+| # | Who | Step | Good result |
+| --- | --- | --- | --- |
+| 1 | School admin | Open Home | The class, teacher and pupil counts are right; nothing asks for an action that makes no sense |
+| 2 | Teacher | Open the class, choose Unit 3 | It is clear who needs help and with which skill |
+| 3 | Teacher | Send a practice for a weak skill | The button leads to questions that can be sent |
+| 4 | Pupil | Finish the sent practice, with one deliberate mistake | The mistake shows the right answer, a hint and an example |
+| 5 | Pupil | Practise until the final check opens | The page always says what is still missing |
+| 6 | Pupil | Take the final check | The result and the next step are clear |
+| 7 | Pupil | If not passed: do the review and try again | The review is found without help |
+| 8 | Teacher | Look at the pupil's new results | They match what the pupil saw |
+| 9 | School admin | Open Results for Unit 3 | The numbers include the new work |
+| 10 | Pupil, on a phone | Repeat steps 4 and 5 for a few questions | Nothing is cut off or hard to tap |
+
+For every step John notes: clear, unclear or broken. Unclear and broken steps are fixed one at a time, each with his approval, before the pilot.
+
+## Starting point
+
+Read on 31 December 2026, before step 1.
+
+- **School.** 4 open classes with teachers; two have no pupils (Test Physics 7B and the English demonstration class). No open or expired invitations.
+- **Pupil in Unit 3.** Starting check 3 of 16 right; one practice 1 of 8 right, both on 9 November. Three skills need support, S04 lowest at 26%. The other five have too little evidence. The final check has not been attempted.
+- **Open elsewhere.** A Unit 1 practice (2 of 8 answered), a Unit 4 starting check and an English starting check. The rehearsal also shows whether these get in the way.
+- The four skills that decide the final check are S01, S03, S04 and S06.
+
+## Results
+
+| Step | John's answer, 31 December | Checked in the records |
+| --- | --- | --- |
+| 1. School admin Home | Clear ("yes") | The school admin account signed in at 16:04 UTC |
+| 2. Teacher finds who needs help | **Unclear**: the data should be more intuitive | See the findings below |
+| 3. Send a practice | Sent | Five Unit 3 questions on S04, saved at 16:19 UTC, due 3 January; not started by the pupil |
+
+**Findings from step 2.** Traced in the code and repeated with made-up pupils. All four are fixed in [Teacher class data](teacher-class-data-20261231.md), which is built but not released.
+
+1. **The next step can name the wrong skill.** It skips every skill that has results from more than one kind of work. For the test pupil it recommends S07 (29%) although S04 is lowest (25% in practice).
+2. **An old starting check keeps a pupil flagged.** The check is taken once and never changes. A made-up pupil with 88% in practice on every skill still counts as needing support.
+3. **The skills table hides weak skills.** A cell with two kinds of results says only "separate results", in a green tint, even when one is weak. Columns show codes, not names.
+4. **The pupil's skill list can show the milder result.** S04 shows 43% from the starting check, not 25% from practice.
+
+John approved the mock-ups of the pupils tab, the skills tab and the pupil's panel. He judges step 2 again after the release.
+
+## Which test pupil
+
+| Option | For | Against |
+| --- | --- | --- |
+| **A. The pupil in Test Physics 7A** | Ready now; no new account. Has the Unit 3 starting check and one practice finished | The starting check cannot be repeated, so that step and joining are not rehearsed by a person. The same account is also in an English QA class, so its Unit 3 progress will change for later QA runs |
+| B. A new pupil joining the empty Test Physics 7B | Rehearses joining and the starting check too | Someone must create an account and its password. John does not type passwords, so this needs his own decision |
+
+Recommendation: A first, because it reaches the final check soonest and needs no new account. Then B, if John finds a way to create the account, before real pupils join. Joining is the first thing they will do.
+
+## Conditions before real pupils
+
+Delayed by John on 30 December and still required: backups with a tested restore, a permanent email address, and a legal check of the privacy wording. Also needed: a school, a teacher, a person who answers questions, and a physics teacher who reads the Unit 3 questions, starting with the 48 in the final check.
+
+Affected production QA: none; this is a document. Production QA not run (paused by owner). Owner usability acceptance: not given.

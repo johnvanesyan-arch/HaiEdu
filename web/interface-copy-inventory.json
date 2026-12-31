@@ -7201,12 +7201,6 @@
           "count": 2
         },
         {
-          "key": "html.teacher.div.aria_label",
-          "kind": "attribute",
-          "attribute": "aria-label",
-          "count": 1
-        },
-        {
           "key": "html.teacher.div.aria_label.2",
           "kind": "attribute",
           "attribute": "aria-label",
@@ -7669,43 +7663,7 @@
           "count": 1
         },
         {
-          "key": "html.teacher.span.19",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
           "key": "html.teacher.span.2",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.teacher.span.20",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.teacher.span.21",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.teacher.span.22",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.teacher.span.23",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.teacher.span.24",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -7730,12 +7688,6 @@
         },
         {
           "key": "html.teacher.span.28",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.teacher.span.29",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -8187,51 +8139,6 @@
           "attribute": null,
           "fallback": "—",
           "reason": "runtime-data",
-          "count": 1
-        },
-        {
-          "tag": "strong",
-          "id": "matrixMasteredTotal",
-          "kind": "text",
-          "attribute": null,
-          "fallback": "0",
-          "reason": "technical",
-          "count": 1
-        },
-        {
-          "tag": "strong",
-          "id": "matrixNeedsSupportTotal",
-          "kind": "text",
-          "attribute": null,
-          "fallback": "0",
-          "reason": "technical",
-          "count": 1
-        },
-        {
-          "tag": "strong",
-          "id": "matrixNoActivityTotal",
-          "kind": "text",
-          "attribute": null,
-          "fallback": "0",
-          "reason": "technical",
-          "count": 1
-        },
-        {
-          "tag": "strong",
-          "id": "matrixRequiredReviewTotal",
-          "kind": "text",
-          "attribute": null,
-          "fallback": "0",
-          "reason": "technical",
-          "count": 1
-        },
-        {
-          "tag": "strong",
-          "id": "matrixStudentTotal",
-          "kind": "text",
-          "attribute": null,
-          "fallback": "0",
-          "reason": "technical",
           "count": 1
         },
         {

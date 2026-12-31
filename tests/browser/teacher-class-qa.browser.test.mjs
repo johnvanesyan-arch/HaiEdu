@@ -1,7 +1,7 @@
 import test,{before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import {chromium,expect} from '@playwright/test';
-import {openTeacherClassTab,openTeacherClassMore,confirmTeacherClassAction,openTeacherClassLegacyWorkflows} from '../../scripts/teacher-class-qa.mjs';
+import {openTeacherClassTab,openTeacherClassMore,confirmTeacherClassAction,openTeacherClassLegacyWorkflows,openTeacherSkillsTable,openTeacherPupilHistory} from '../../scripts/teacher-class-qa.mjs';
 import {fixture as teacherFixture} from '../fixtures/teacher-performance-browser.mjs';
 
 let browser;
@@ -18,7 +18,7 @@ async function fixture(t,{duplicate=false,blocked=false}={}) {
     <div hidden><button role="tab">Հմտություններ</button></div>
   </div>
   <section data-testid="teacher-class-panel-students">Roster</section>
-  <section data-testid="teacher-class-panel-skills" hidden>Skills</section>
+  <section data-testid="teacher-class-panel-skills" hidden>Skills<details data-testid="skills-table"><summary>Table</summary><p>Cells</p></details><details data-testid="school-work-history"><summary>History</summary><details><summary>Inner</summary></details></details></section>
   <section data-testid="teacher-class-panel-invites" hidden>Invitations</section>
   <section data-testid="teacher-class-panel-assignments" hidden><details data-testid="teacher-class-legacy-workflows"><summary>Լրացուցիչ մանրամասներ</summary><button>Existing writer</button></details></section>
   <button data-testid="teacher-class-more" aria-expanded="false">Ավելին</button>
@@ -83,4 +83,13 @@ test('class QA helpers follow the actual teacher tabs and preserved writer contr
   await openTeacherClassLegacyWorkflows(page);await page.locator('#teacherOpenWrittenWork').click();
   await expect(page.locator('[data-writing-filter]')).toBeVisible();
   assert.deepEqual(errors,[]);
+});
+
+test('table and history helpers open each fold once, only when it is visible',async t=>{
+  const page=await fixture(t);
+  await assert.rejects(openTeacherSkillsTable(page,{timeout:50}));
+  await openTeacherClassTab(page,'skills',{timeout:500});
+  for(const [open,id] of [[openTeacherSkillsTable,'skills-table'],[openTeacherPupilHistory,'school-work-history']])for(let i=0;i<2;i++){
+    await open(page,{timeout:500});await expect(page.getByTestId(id)).toHaveAttribute('open','');
+  }
 });
