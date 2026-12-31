@@ -109,6 +109,12 @@ export function schoolCheckStatus(check = null) {
   return check.result === 'passed' ? true : check.result === 'failed' ? false : null;
 }
 
+// The percentage the panel shows, for short lists: the saved deciding score, never the whole paper's raw figure.
+export function schoolCheckPercent(check = null) {
+  const percent = check?.assessmentResult != null ? readableRecord(check.assessmentResult)?.record.score?.percent : check?.percent;
+  return finite(percent) ? percent : null;
+}
+
 // Box 1 of the school student panel. `check` is latestMasteryCheck; `sessions` the returned recent sessions.
 export function schoolCheckResultMarkup(check = null, sessions = []) {
   if (!check) return `<p data-testid="school-check-empty">${uiText('learning.reporting.schoolCheckResultMarkup.text.1', undefined, learningTextHy)}</p>`;

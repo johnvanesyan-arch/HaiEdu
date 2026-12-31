@@ -143,13 +143,13 @@ export async function runClassEntryJourney({page,fixture,target,check,diagnostic
       assert.equal(positive(await call('get-student-classes',{})).contexts.length,1);
       await signout('student');await signin(teacher);await page.goto(classUrl(s,c));
       await openTeacherClassTab(page,'students');
-      await expect(page.locator('#roster [data-open-student="'+fresh.id+'"]').filter({visible:true})).toHaveCount(2);
+      await expect(page.locator('#roster [data-testid="school-roster-row"][data-roster-student="'+fresh.id+'"]').filter({visible:true})).toHaveCount(1);
       await expect(page.locator('#roster [data-open-student="'+existing.id+'"]')).toHaveCount(0);
       const after=positive(await call('get-teacher-dashboard',{readMode:'class',classId:c.id,assignmentId:c.assignmentId}));
       const roster=after.classes.find(row=>row.id===c.id).students;
       assert.equal(roster.length,1);assert.equal(roster[0].id,fresh.id);
       await page.reload();await openTeacherClassTab(page,'students');
-      await expect(page.locator('#roster [data-open-student="'+fresh.id+'"]').filter({visible:true})).toHaveCount(2);
+      await expect(page.locator('#roster [data-testid="school-roster-row"][data-roster-student="'+fresh.id+'"]').filter({visible:true})).toHaveCount(1);
       check(s.label+' teacher: new learner alone appears in the exact roster after reload; used code cannot admit another learner or duplicate enrollment');
       if(learning)await learning.afterRoster(learningContext);
       results.push({school:s.label,classId:c.id,assignmentId:c.assignmentId,enrollmentId:ctx.enrollmentId});

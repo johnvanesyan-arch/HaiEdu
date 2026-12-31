@@ -2,14 +2,14 @@
 import assert from 'node:assert/strict';
 import {expect} from '@playwright/test';
 import {contextHref} from '../web/learning-navigation.mjs';
-import {openTeacherClassTab} from './teacher-class-qa.mjs';
+import {openTeacherClassTab,openTeacherPupilHistory,openTeacherSkillsTable} from './teacher-class-qa.mjs';
 import {loopbackOrigin} from './staging-target.mjs';
 
 export function createClassLearningHooks({page,fixture,target,check,diagnostics}) {
   for(const origin of [target.frontendOrigin,target.backendOrigin])loopbackOrigin(origin);
   const evidence=new Map();
   const learnerHistory=()=>page.getByRole('list',{name:'Ավարտված աշխատանքների պատմություն',exact:true});
-  const teacherHistory=()=>page.locator('#studentDrawerContent').getByRole('region',{name:'Աշխատանքների պատմություն',exact:true}).getByRole('list');
+  const teacherHistory=()=>page.getByTestId('school-work-history').getByRole('list');
   const ok=r=>{assert.equal(r.status,200,r.value?.error);return r.value;};
   const denied=r=>assert.ok([403,404].includes(r.status),'foreign context accepted');
   const selection=c=>({enrollmentId:c.enrollmentId,curriculumReleaseId:c.curriculumReleaseId,unitId:c.unitId});
@@ -115,7 +115,7 @@ export function createClassLearningHooks({page,fixture,target,check,diagnostics}
     for(const session of detail.sessions){assert.equal(session.answered,2);assert.equal(session.correct,2);assert.ok(Number.isFinite(Date.parse(session.completedAt)));}
     await openTeacherClassTab(page,'students');
     await page.locator('#roster [data-open-student="'+student.id+'"]').filter({visible:true}).first().click();
-    await expect(teacherHistory().getByRole('listitem')).toHaveCount(2);
+    await openTeacherPupilHistory(page);await expect(teacherHistory().getByRole('listitem')).toHaveCount(2);
     for(const session of detail.sessions) {
       const label={diagnostic:'Ախտորոշիչ',practice:'Վարժություն'}[session.mode];
       const record=teacherHistory().getByRole('listitem').filter({has:page.getByRole('heading',{name:label+' · Ավարտված',exact:true})});
@@ -124,7 +124,7 @@ export function createClassLearningHooks({page,fixture,target,check,diagnostics}
     }
     await page.getByRole('button',{name:'Փակել',exact:true}).filter({visible:true}).click();
     await openTeacherClassTab(page,'skills');
-    await expect(page.getByTestId('teacher-class-panel-skills')).toContainText('Առանձին արդյունքներ');
+    await openTeacherSkillsTable(page);
     assert.ok(detail.matrix.length>0);
     assert.ok(detail.matrix.every(x=>x.band==='not_assessed'),'sparse class evidence must remain unassessed');
     for(const skill of detail.matrix) {
@@ -133,7 +133,7 @@ export function createClassLearningHooks({page,fixture,target,check,diagnostics}
       assert.ok(skill.estimates.every(x=>x.status==='insufficient_evidence'&&x.band==='not_assessed'));
     }
     for(const skill of detail.matrix) {
-      await expect(page.getByTestId('teacher-class-panel-skills').getByRole('button',{name:new RegExp(skill.nameHy+' · Առանձին արդյունքներ')})).toHaveCount(1);
+      await expect(page.getByTestId('teacher-class-panel-skills').getByTestId('skills-table').getByRole('button',{name:new RegExp(skill.nameHy+' · Տվյալները դեռ քիչ են')})).toHaveCount(1);
     }
     denied(await call('get-teacher-dashboard',{readMode:'class',classId:otherSchool.class,assignmentId:otherSchool.assignment}));
     denied(await call('get-teacher-student',{studentId:student.id,classId:classRecord.id,...teacherSelection,unitId:otherSchool.unit}));

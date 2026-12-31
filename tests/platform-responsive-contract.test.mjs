@@ -35,7 +35,7 @@ test("role dashboards respond to usable container width after sidebars", async (
   assert.match(css, /container-name:\s*hm-workspace/);
   assert.match(css, /container-name:\s*hm-student-workspace/);
   assert.match(css, /@container hm-workspace \(max-width:\s*70rem\)/);
-  assert.match(css, /\.teacher-onboarding-steps[\s\S]*\.matrix-summary-grid[\s\S]*\.overview-stats[\s\S]*\.admin-stats[\s\S]*\.quality-stats/);
+  assert.match(css, /\.teacher-onboarding-steps[\s\S]*\.overview-stats[\s\S]*\.admin-stats[\s\S]*\.quality-stats/);
   assert.match(css, /@container hm-student-workspace[\s\S]*\.dashboard-summary[\s\S]*\.mode-grid[\s\S]*\.skill-map/);
 });
 

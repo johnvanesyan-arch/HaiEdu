@@ -1,5 +1,7 @@
 # B.12.3 — Teacher analytics colours and class-workspace layout
 
+> Historical record. Since [31 December 2026](teacher-class-data-20261231.md) (not yet released) the table shows the current result instead of a separate-results state, and the number cards are gone.
+
 2026-11-02 Asia/Yerevan. UX-ANALYTICS-03 and UX-CLASS-LAYOUT-01 are technically corrected, deployed and source/native verified through [PR387](https://github.com/johnvanesyan-arch/HaiEdu/pull/387), main `5b4f1f04c94d33b514b3650ad2b1302e64455f79`. [Verified receipt](evidence/teacher-analytics-colours-20261102.json). B.12.3/B.12 and owner usability acceptance remain open; subjects stay paused.
 
 ## Reported problem and correction

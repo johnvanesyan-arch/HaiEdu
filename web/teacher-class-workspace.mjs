@@ -9,6 +9,7 @@ export function isClassInactive(student, now = Date.now()) {
 }
 export function matchesClassRosterFilter(student, filter, isSupport, now = Date.now()) {
   if (filter === 'support') return isSupport(student);
+  if (filter === 'not_started') return !student?.latestActivityAt;
   if (filter === 'inactive') return isClassInactive(student, now);
   return true;
 }
@@ -16,7 +17,7 @@ export function matchesClassRosterFilter(student, filter, isSupport, now = Date.
 // Existing school readers and action handlers remain authoritative. Reversible
 // moves preserve their IDs/listeners and leave the personal-account DOM intact.
 export function mountTeacherClassWorkspace({ document: doc, klass, client, actorId,
-  isCurrent, isSupport, weakSkills = [], shownWeakSkills = 3, canLeave = () => true, onFilterChange = () => {}, onPracticeSkills = () => {},
+  isCurrent, isSupport, hasWeakSkills = false, canLeave = () => true, onFilterChange = () => {}, onPracticeSkills = () => {},
   onRoute = () => {}, libraryHref = null, onBeforeTab = () => {}, onInvites = () => {} }) {
   const byId = id => doc.getElementById(id);
   const host = byId('teacherClassDetailView');
@@ -41,8 +42,9 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
   byId('teacherClassDetailTitle').textContent = klass.name;
   const root = doc.createElement('div'); root.className = 'teacher-class-workspace';
   const tabs = [['students', 'Աշակերտներ'], ['skills', 'Հմտություններ'], ['assignments', 'Հանձնարարություններ'], ['invites', 'Հրավերներ']];
-  const total = students.length, support = students.filter(isSupport).length, inactive = students.filter(s => isClassInactive(s, clock)).length;
-  const filterButtons = () => [['all', 'Բոլորը', total], ...(available ? [['support', 'Աջակցության կարիք', support], ['inactive', 'Ոչ ակտիվ 7+ օր', inactive]] : [])]
+  const total = students.length, support = students.filter(isSupport).length, inactive = students.filter(s => isClassInactive(s, clock)).length,
+    notStarted = students.filter(s => !s.latestActivityAt).length;
+  const filterButtons = () => [['all', 'Բոլորը', total], ...(available ? [['support', 'Աջակցություն է պետք', support], ['not_started', 'Չի սկսել', notStarted], ['inactive', 'Վերջին 7 օրում չի աշխատել', inactive]] : [])]
     .map(([key, label, count]) => `<button type="button" class="ghost" data-class-roster-filter="${key}" aria-pressed="${key === filter}">${label} · ${count}</button>`).join('');
   root.innerHTML = `<div class="teacher-class-tabs" role="tablist" aria-label="Դասարանի բաժիններ" data-testid="teacher-class-tabs">${tabs.map(([key, label]) => `<button type="button" role="tab" id="teacherClassTab-${key}" data-class-tab="${key}" aria-controls="teacherClassPanel-${key}" aria-selected="${key === active}" tabindex="${key === active ? '0' : '-1'}"${!total && ['students', 'skills'].includes(key) ? ' hidden' : ''}${key === 'skills' && !available ? ' disabled aria-disabled="true"' : ''}>${label}</button>`).join('')}</div>
     ${tabs.map(([key]) => `<section id="teacherClassPanel-${key}" role="tabpanel" aria-labelledby="teacherClassTab-${key}" data-testid="teacher-class-panel-${key}"${key === active ? '' : ' hidden'}></section>`).join('')}`;
@@ -54,7 +56,7 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
   // Sent practice belongs beside the weak skills; its open sending takes the table's place.
   const practiceRoot = doc.createElement('div'), practiceList = doc.createElement('div');
   practiceRoot.hidden = true; panel('skills').append(practiceRoot);
-  practiceList.className = 'sent-practice-list'; byId('matrixAttentionSummary').closest('.matrix-insight-row').after(practiceList);
+  practiceList.className = 'sent-practice-list'; byId('matrixAttentionSummary').after(practiceList);
   cleanups.push(() => practiceList.remove());
   const invitationBox = header.querySelector('.institutional-invite-box');
   move(invitationBox, panel('invites'));
@@ -69,30 +71,17 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
     const chips = doc.createElement('div'); chips.className = 'teacher-class-roster-filters';
     chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Ֆիլտր'); chips.innerHTML = filterButtons();
     byId('rosterCount').before(chips); cleanups.push(() => chips.remove());
-    const note = doc.createElement('p'); note.className = 'subtle small';
-    note.textContent = 'Ոչ ակտիվ 7+ օր՝ ըստ այս դասարանի ընտրված բաժնի վերջին ակտիվության։ Գործունեություն չունեցող աշակերտները այս խմբում չեն հաշվվում։';
-    chips.after(note); cleanups.push(() => note.remove());
-    // The pupil list alone does not say what to do next. Only a class that still teaches can send practice.
-    if (weakSkills.length && klass.isActive && klass.assignmentId && klass.selectedUnit) {
-      const lowest = weakSkills.reduce((a, b) => b.lowest < a.lowest ? b : a);
-      // Name a skill only when the next tab also lists it.
-      const named = weakSkills.indexOf(lowest) < shownWeakSkills ? lowest.nameHy : '';
-      const line = doc.createElement('div'); line.className = 'teacher-class-weak-line'; line.dataset.testid = 'class-weak-line';
-      line.innerHTML = `<p><strong>${weakSkills.length} հմտություն դեռ ուշադրության կարիք ունի։</strong>${named ? `<br>Ամենացածր արդյունքը՝ «${esc(named)}»։` : ''}</p><button type="button" data-testid="class-weak-open">Դիտել և ուղարկել վարժանք</button>`;
-      chips.before(line); cleanups.push(() => line.remove());
-      const open = line.querySelector('button');
-      listen(open, 'click', () => {
-        if (!activate('skills')) return;
-        const list = byId('matrixAttentionSummary'); list.tabIndex = -1; list.focus();
-      });
-      // Promise sending only when a skill listed there has a question. Until that is known, the wording stays.
+    const lead = doc.createElement('div'); lead.className = 'teacher-class-lead'; lead.dataset.testid = 'class-lead';
+    lead.innerHTML = `<p class="class-data-headline">${support ? `${total} աշակերտից ${support}-ին աջակցություն է պետք` : notStarted === total ? 'Այս գլուխը դեռ ոչ ոք չի սկսել' : 'Աջակցության կարիք չի երևում'}</p>${notStarted && notStarted < total ? `<p class="subtle small">${notStarted} աշակերտ դեռ չի սկսել այս գլուխը։</p>` : ''}`;
+    chips.before(lead); cleanups.push(() => lead.remove());
+    if (hasWeakSkills && klass.isActive && klass.assignmentId && klass.selectedUnit) {
+      // Offer sending only for a skill that has a question. Until that is known, the buttons stay.
       void (async () => {
         try {
           const {readSendableSkills} = await import('./teacher-sent-practice.mjs');
           if (!current()) return;
           const ids = await readSendableSkills({client, actorId, klass, isCurrent: current});
           if (!ids || !current()) return;
-          if (!weakSkills.slice(0, shownWeakSkills).some(skill => ids.includes(skill.skillId))) open.textContent = 'Դիտել հմտությունները';
           onPracticeSkills(ids);
         } catch { /* The skills tab loads the same module and reports its own failure. */ }
       })();
@@ -162,7 +151,12 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
         practice ??= mountTeacherSentPractice({root: practiceRoot, listRoot: practiceList, content: byId('matrixAnalyticsCard'), client, actorId, klass, isCurrent: current, onSkills: onPracticeSkills});
       } catch { if (current() && version === practiceEpoch) practiceList.innerHTML = '<p role="status">Վարժանքի բաժինը չբացվեց։ Թարմացրեք էջը։</p>'; return; }
     }
-    if (button) void practice.compose(button.dataset.sendPractice, button.dataset.sendPracticeName);
+    if (button) void practice.compose(button.dataset.sendPractice, button.dataset.sendPracticeName, button.dataset.sendPracticeStudent || null);
+  }
+  // From the pupil list or a pupil's panel the form opens on the skills tab, for that pupil alone.
+  function sendFor(dataset) {
+    if (!current() || active !== 'skills' && !activate('skills')) return;
+    void openPractice({ dataset });
   }
   function activate(key) {
     const button = root.querySelector(`[data-class-tab="${key}"]`);
@@ -180,7 +174,7 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
   }
   listen(root, 'click', event => {
     const send = event.target.closest('[data-send-practice]');
-    if (send) { void openPractice(send); return; }
+    if (send) { sendFor(send.dataset); return; }
     const tab = event.target.closest('[data-class-tab]');
     if (tab) { activate(tab.dataset.classTab); return; }
     const chip = event.target.closest('[data-class-roster-filter]');
@@ -217,6 +211,7 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
       context.className = name;
       sent?.updateClassName(name);
     },
+    sendPractice(skillId, name, studentId) { sendFor({ sendPractice: skillId, sendPracticeName: name, sendPracticeStudent: studentId }); },
     status(message) { if (current()) tools.querySelector('[data-class-operation-status]').textContent = message; },
     confirm(message, trigger) {
       if (!current()) return Promise.resolve(false);

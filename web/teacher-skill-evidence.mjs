@@ -1,56 +1,21 @@
 import { escapeHtml as esc } from './learning-navigation.mjs';
+import { teacherDate } from './teacher-dates.mjs';
+import { skillEvidenceState, skillEstimates, currentSkillResult, skillBand, weakSkillResults, SKILL_BANDS } from './teacher-skill-status.mjs';
 import { contractMarkup, evidencePurposeGroups, evidenceSeparationMarkup, evidenceVersionsMarkup } from './analytics-provenance.mjs';
 
-const bands = {
-  secure: 'Կայուն', developing: 'Զարգացող', needs_support: 'Աջակցություն է պետք',
-};
-
-
-// Present the server's governed classifications; never combine contracts or
-// derive a skill classification from an assessment's overall pass decision.
-export function skillEvidenceState(row = {}) {
-  if (row.status === 'mixed_contracts' || row.estimates?.length > 1) {
-    return { kind: 'separate', label: 'Առանձին արդյունքներ', band: 'separate' };
-  }
-  if (row.status === 'provenance_unavailable') {
-    return { kind: 'unavailable', label: 'Ցուցանիշը հասանելի չէ', band: 'not_assessed' };
-  }
-  if (row.status === 'insufficient_evidence') {
-    return { kind: 'insufficient', label: 'Դիտարկումները դեռ քիչ են', band: 'not_assessed' };
-  }
-  if (Object.hasOwn(bands, row.band) && Number.isFinite(row.percent)) {
-    return { kind: 'classified', label: `${bands[row.band]} · ${row.percent}%`, band: row.band };
-  }
-  return Number(row.evidenceCount) > 0 || Number(row.observedEvidenceCount) > 0 || Number(row.excludedEvidenceCount) > 0
-    ? { kind: 'unavailable', label: 'Ցուցանիշը հասանելի չէ', band: 'not_assessed' }
-    : { kind: 'none', label: 'Տվյալ դեռ չկա', band: 'not_assessed' };
-}
-
-export function skillAttentionBand(row = {}) {
-  const evidence = row.estimates?.length ? row.estimates : [row];
-  const classified = evidence.map(skillEvidenceState).filter(state => state.kind === 'classified');
-  if (classified.some(state => state.band === 'needs_support')) return 'needs_support';
-  if (classified.some(state => state.band === 'developing')) return 'developing';
-  return null;
-}
-
-// Only for ordering equally urgent skills: the lowest single weak result, never a combined score.
-export function lowestWeakPercent(row = {}) {
-  const evidence = row.estimates?.length ? row.estimates : [row];
-  return Math.min(Infinity, ...evidence.filter(item => {
-    const state = skillEvidenceState(item);
-    return state.kind === 'classified' && state.band !== 'secure';
-  }).map(item => item.percent));
-}
-
+// One table cell: the result that speaks for the pupil now, with its kind of work; the other results are named for screen readers.
 export function skillMatrixCell(row, studentId) {
-  const state = skillEvidenceState(row);
-  const purposes = state.kind === 'separate' ? evidencePurposeGroups(row.estimates ?? []).map(p => p.label).join(' · ') : '';
-  const label = `${row.nameHy} · ${state.label}${purposes ? ' · ' + purposes : ''}`;
-  const content = state.kind === 'classified' ? `${row.percent}%` : state.label;
+  const current = currentSkillResult(row);
+  const estimates = skillEstimates(row);
+  const state = current ? skillEvidenceState(current)
+    : estimates.map(skillEvidenceState).find(item => item.kind === 'insufficient') ?? skillEvidenceState(estimates.length === 1 ? estimates[0] : { ...row, estimates: [], status: estimates.length ? 'provenance_unavailable' : row.status });
+  const kind = current ? workKindLabel(current) : null;
+  const others = current ? estimates.filter(item => item !== current).map(item => [workKindLabel(item), skillEvidenceState(item).label].filter(Boolean).join('՝ ')) : [];
+  const label = [row.nameHy, state.label, kind, ...others].filter(Boolean).join(' · ');
+  const content = current ? `${current.percent}%` : state.label;
   return `<td class="matrix-cell ${state.band}" title="${esc(label)}">${state.kind === 'none'
     ? `<span aria-label="${esc(label)}">${esc(content)}</span>`
-    : `<button type="button" class="skill-evidence-link" data-student="${esc(studentId)}" data-skill="${esc(row.skillId ?? row.id)}" aria-label="${esc(label)}">${esc(content)}${purposes ? `<small class="evidence-purpose-caption">${esc(purposes)}</small>` : ''}</button>`}</td>`;
+    : `<button type="button" class="skill-evidence-link" data-student="${esc(studentId)}" data-skill="${esc(row.skillId ?? row.id)}" aria-label="${esc(label)}">${esc(content)}${kind ? `<small class="evidence-purpose-caption">${esc(kind)}</small>` : ''}</button>`}</td>`;
 }
 
 export function skillEvidenceMarkup(rows = [], unitCode = '', context = {}) {
@@ -60,7 +25,7 @@ export function skillEvidenceMarkup(rows = [], unitCode = '', context = {}) {
     ${scope.length ? `<p class="evidence-context-label">${scope.map(esc).join(' · ')}</p>` : ''}
     <p class="subtle small">Ցուցադրվում են ընտրված դասարանի տվյալները։ Տարբեր աշխատանքների կամ կանոնների արդյունքները ներկայացված են առանձին։ Գույները ուսումնական ցուցանիշներ են, ոչ ստուգարքի գնահատական։</p>
     ${rows.map(row => {
-      const state = skillEvidenceState(row);
+      const state = skillEvidenceState(currentSkillResult(row) ?? row);
       const code = prefix && String(row.code).startsWith(prefix) ? String(row.code).slice(prefix.length) : row.code;
       return `<details data-skill-evidence="${esc(row.skillId ?? row.id)}"><summary><strong>${esc(code)}</strong> ${esc(row.nameHy)}<span>${esc(state.label)}</span></summary>
         ${skillEvidenceBody(row)}</details>`;
@@ -87,32 +52,16 @@ function skillEvidenceBody(row) {
 
 const time = value => { const t = Date.parse(value ?? ''); return Number.isFinite(t) ? t : null; };
 
-// The server's separate estimates for one skill row (one per full evidence contract).
-export const skillEstimates = (row = {}) => (row.estimates?.length ? row.estimates : Number(row.evidenceCount) > 0 ? [row] : []);
-
 // Kind-of-work label from the estimate's own contract, using the existing purpose labels.
 export function workKindLabel(estimate = {}) {
   const mode = estimate.contract?.mode;
   return mode ? evidencePurposeGroups([{ contract: { mode } }])[0]?.label ?? null : null;
 }
 
-// Every classified «needs support» estimate in the student's class evidence, newest included answer
-// first (full timestamps), then curriculum order. Sparse, unavailable and unclassified evidence never counts.
+// Every skill whose current result asks for support, weakest first.
 export function supportEvidence(student = {}) {
-  const rows = student.matrix ?? [];
-  return rows.flatMap((row, index) => skillEstimates(row)
-    .filter(estimate => { const state = skillEvidenceState(estimate); return state.kind === 'classified' && state.band === 'needs_support'; })
-    .map(estimate => ({ row, index, estimate, kind: workKindLabel(estimate), lastAttemptAt: estimate.lastAttemptAt ?? null })))
-    .sort((a, b) => ((time(b.lastAttemptAt) ?? -Infinity) - (time(a.lastAttemptAt) ?? -Infinity)) || a.index - b.index);
-}
-
-// The roster flag: the most recent qualifying estimate and the number of OTHER distinct skills.
-export function supportFlag(student = {}) {
-  const evidence = supportEvidence(student);
-  if (!evidence.length) return null;
-  const top = evidence[0];
-  const others = new Set(evidence.map(item => item.row.skillId ?? item.row.id).filter(id => id !== (top.row.skillId ?? top.row.id)));
-  return { ...top, moreSkills: others.size };
+  return weakSkillResults(student).filter(item => item.estimate.band === 'needs_support')
+    .map(item => ({ ...item, kind: workKindLabel(item.estimate), lastAttemptAt: item.estimate.lastAttemptAt ?? null }));
 }
 
 // «ստուգման ավարտից առաջ» only when both timestamps are valid and the estimate's latest included answer
@@ -122,18 +71,27 @@ export function answeredBeforeCheck(lastAttemptAt, check = null) {
   return a !== null && c !== null && a < c;
 }
 
-// Skill cards: red, then yellow, then the rest; curriculum order within each group.
-export function skillCardOrder(rows = []) {
-  const rank = row => ({ needs_support: 0, developing: 1 })[skillAttentionBand(row)] ?? 2;
-  return rows.map((row, index) => ({ row, index })).sort((a, b) => rank(a.row) - rank(b.row) || a.index - b.index).map(item => item.row);
-}
-
-// School-only wording for two class-based actions (approved in V12); every other action keeps the server text.
+// School-only wording for class-based actions; every other action keeps the server text.
 const SCHOOL_NEXT_STEP = Object.freeze({
   mastery_check_retry: 'Այս դասարանում ավարտվել է գլխի պարտադիր կրկնություն։',
   review_chapter: 'Առաջարկվում է կրկնել գլուխը։',
+  required_chapter_review: 'Նախ պետք է ավարտի գլխի կրկնությունը։',
+  take_diagnostic: 'Նախ պետք է անցնի ախտորոշիչը։',
 });
 export const schoolNextStep = (intervention = null) => SCHOOL_NEXT_STEP[intervention?.action] ?? intervention?.messageHy ?? null;
+
+// The pupil's next step. Course steps (unfinished work, a required review, a retry) are the server's and come
+// first. When the server only suggests a skill, the skill is the weakest one shown on this page, by name.
+export function pupilNextStep(student = {}) {
+  const intervention = student.intervention ?? student.recommendation ?? null;
+  const weakest = weakSkillResults(student)[0] ?? null;
+  if (intervention && !['practice_skill', 'monitor'].includes(intervention.action)) {
+    return { kind: 'course', action: intervention.action, text: schoolNextStep(intervention), weakest };
+  }
+  if (weakest) return { kind: 'practice', text: `Աշխատել «${weakest.row.nameHy ?? weakest.row.code}» հմտության վրա`, weakest };
+  const known = (student.matrix ?? []).some(row => currentSkillResult(row));
+  return { kind: 'none', text: known ? 'Աջակցության կարիք չի երևում։' : 'Տվյալները դեռ քիչ են։', weakest: null };
+}
 
 // Active work shown under the next step (approved texts exist for practice and chapter review only).
 export function activeWorkProgress(active = null) {
@@ -154,29 +112,37 @@ export function recentAccuracySummary(student = {}) {
   return { percent: student.recentAccuracy, kind: workKindLabel(sample[0]), count: sample.length };
 }
 
-// School skill cards (V12): ordered red, yellow, rest; the summary names the skill and its strongest
-// classified estimate with its kind of work, or a neutral state; «Առանձին արդյունքներ · N» when one kind
-// has several estimates. Opened, the card shows the same separate estimates and contracts as today.
-export function schoolSkillCardsMarkup(rows = [], context = {}) {
+// The school panel's skills: one row per skill with its practice and starting-check results side by side.
+// Skills that need support stay open to view; the rest are folded by where they stand. An opened row shows
+// every separate result with its own contract.
+const resultDate = estimate => teacherDate(estimate.lastAttemptAt);
+export function schoolSkillCardsMarkup(rows = [], context = {}, check = null) {
   const scope = [context.subjectNameHy, context.gradeLabelHy, context.unitTitleHy].filter(Boolean);
-  const rank = { needs_support: 0, developing: 1, secure: 2 };
-  const cards = skillCardOrder(rows).map(row => {
-    const estimates = skillEstimates(row);
-    const classified = estimates.map(estimate => ({ estimate, state: skillEvidenceState(estimate) })).filter(item => item.state.kind === 'classified')
-      .sort((a, b) => rank[a.state.band] - rank[b.state.band]);
-    const strongest = classified[0];
-    const neutral = skillEvidenceState(estimates.length > 1 ? { ...row, status: 'mixed_contracts', estimates: [] } : estimates[0] ?? row);
-    const cue = strongest
-      ? `<span class="school-pill ${esc(strongest.state.band)}">${esc([workKindLabel(strongest.estimate), strongest.state.label].filter(Boolean).join('՝ '))}</span>`
-      : `<span class="school-pill neutral">${esc(neutral.kind === 'separate' ? 'Առանձին արդյունքներ' : neutral.label)}</span>`;
-    const several = evidencePurposeGroups(estimates).find(group => group.entries.length > 1);
-    const separate = several ? `<span class="school-pill separate">${esc(several.label)}՝ Առանձին արդյունքներ · ${several.entries.length}</span>` : '';
-    return `<details class="school-skill-card" data-skill-evidence="${esc(row.skillId ?? row.id)}" data-testid="school-skill-card"><summary><span class="school-skill-name">${esc(row.nameHy)}</span><span class="school-cues">${cue}${separate}</span></summary>
-      ${row.code ? `<p class="subtle small school-skill-code" data-testid="school-skill-code">${esc(row.code)}</p>` : ''}
+  const cell = (estimate, current, label) => {
+    if (!estimate) return `<span class="school-skill-result"><span class="school-skill-label">${label}</span><span class="subtle">Դեռ չկա</span></span>`;
+    const state = skillEvidenceState(estimate), chosen = estimate === current;
+    const value = chosen ? `<span class="school-pill ${esc(state.band)}">${esc(state.label)}</span>`
+      : `<span class="subtle">${esc(state.kind === 'classified' ? `${estimate.percent}%` : state.label)}</span>`;
+    const meta = [`${estimate.evidenceCount} պատասխան`, resultDate(estimate), chosen && answeredBeforeCheck(estimate.lastAttemptAt, check) ? 'ստուգման ավարտից առաջ' : ''].filter(Boolean).join(' · ');
+    return `<span class="school-skill-result"><span class="school-skill-label">${esc(label)}</span>${value}<span class="subtle small">${esc(meta)}</span></span>`;
+  };
+  const card = row => {
+    const current = currentSkillResult(row), estimates = skillEstimates(row);
+    const newest = [...estimates].sort((a, b) => (time(b.lastAttemptAt) ?? -Infinity) - (time(a.lastAttemptAt) ?? -Infinity));
+    const starting = newest.find(item => item.contract?.mode === 'diagnostic') ?? null;
+    const later = current && current !== starting ? current : newest.find(item => item !== starting) ?? null;
+    return `<details class="school-skill-card" data-skill-evidence="${esc(row.skillId ?? row.id)}" data-testid="school-skill-card"><summary><span class="school-skill-name">${esc(row.nameHy)}</span>${cell(later, current, (later && workKindLabel(later)) ?? 'Վարժություն')}${cell(starting, current, 'Ախտորոշիչ (սկզբում)')}</summary>
       ${skillEvidenceBody(row)}</details>`;
-  }).join('');
-  return `<section class="teacher-skill-evidence school-skill-evidence" aria-labelledby="schoolSkillCardsTitle"><h3 id="schoolSkillCardsTitle">Տվյալներ ըստ հմտության</h3>
+  };
+  const weakOrder = weakSkillResults({ matrix: rows }).map(item => item.row);
+  const inBand = band => weakOrder.filter(row => skillBand(row) === band);
+  const support = inBand('needs_support');
+  const fold = (key, title, list) => list.length ? `<details class="school-skill-group" data-skill-group="${key}"><summary>${esc(title)} · ${list.length} հմտություն</summary><div class="school-skill-cards">${list.map(card).join('')}</div></details>` : '';
+  return `<section class="teacher-skill-evidence school-skill-evidence" id="schoolSupportEvidence" tabindex="-1" data-testid="school-support-evidence" aria-labelledby="schoolSkillCardsTitle"><h3 id="schoolSkillCardsTitle">${support.length ? `${support.length} հմտության համար աջակցություն է պետք` : 'Աջակցություն պահանջող հմտություն չի երևում'}</h3>
     ${scope.length ? `<p class="evidence-context-label">${scope.map(esc).join(' · ')}</p>` : ''}
-    <p class="subtle small">Ցուցադրվում են ընտրված դասարանի տվյալները։ Տարբեր աշխատանքների կամ կանոնների արդյունքները ներկայացված են առանձին։ Գույները ուսումնական ցուցանիշներ են, ոչ ստուգարքի գնահատական։</p>
-    <div class="school-skill-cards">${cards}</div></section>`;
+    <p class="subtle small">Գույնը ցույց է տալիս վարժության կամ հետագա աշխատանքի վերջին արդյունքը, իսկ եթե այն դեռ չկա՝ ախտորոշիչինը։ Սա ստուգարքի գնահատական չէ։</p>
+    ${support.length ? `<div class="school-skill-cards">${support.map(card).join('')}</div>` : ''}
+    ${fold('developing', SKILL_BANDS.developing, inBand('developing'))}${fold('secure', SKILL_BANDS.secure, rows.filter(row => skillBand(row) === 'secure'))}${fold('unknown', 'Տվյալները քիչ են կամ դեռ չկան', rows.filter(row => !skillBand(row)))}</section>`;
 }
+
+export { skillEvidenceState, skillEstimates, currentSkillResult, skillBand, skillAttentionBand, lowestWeakPercent, weakSkillResults, classSkillOverview } from './teacher-skill-status.mjs';

@@ -1,6 +1,7 @@
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml as esc} from './text-safety.mjs';
 import {teacherDate} from './teacher-dates.mjs';
+import {currentSkillResult,SKILL_BANDS} from './teacher-skill-status.mjs';
 
 // A class's skills tab: send a few practice questions on one skill, then see how pupils did.
 // The service chooses which questions and pupils are allowed; nothing here scores or decides access.
@@ -67,10 +68,11 @@ export function mountTeacherSentPractice({root,listRoot,content,client,actorId,k
  }
  function level(pupil,skillId){
   const cell=(klass.students??[]).find(s=>s.id===pupil.studentId)?.matrix?.find(c=>c.skillId===skillId);
-  const text={needs_support:'Աջակցություն է պետք',developing:'Զարգացող',secure:'Կայուն'}[cell?.band];
-  return {band:cell?.band,text:text?`${text}${cell.percent==null?'':` · ${cell.percent}%`}`:'Դեռ չի գնահատվել'};
+  const result=cell?currentSkillResult(cell):null;
+  return {band:result?.band,text:result?`${SKILL_BANDS[result.band]} · ${result.percent}%`:'Դեռ չի գնահատվել'};
  }
- async function compose(skillId,name=''){
+ // Opened for one pupil, only that pupil is ticked; opened for the class, everyone in the weakest group is.
+ async function compose(skillId,name='',studentId=null){
   if(busy||!current()||!uuid(skillId))return;
   const n=++ticket;busy=true;opener??={skill:skillId};
   show(`<div><h2 tabindex="-1">Ուղարկել վարժանք</h2><p class="subtle">${esc([name,place].filter(Boolean).join(' · '))}</p></div><div data-practice-body></div>`,'send');
@@ -78,16 +80,16 @@ export function mountTeacherSentPractice({root,listRoot,content,client,actorId,k
   try{
    const data=await call('choices',{skillId});if(!current(n))return;
    if(!Array.isArray(data.questions)||!Array.isArray(data.pupils))throw Error('service_unavailable');
-   busy=false;draw(data);say('');
-  }catch(error){if(current(n)&&error.message!=='stale'){say(reason(error,'Հարցերը չբեռնվեցին։ Փորձեք կրկին։'),true);$('[data-practice-body]').innerHTML=`<button type="button" class="secondary" data-practice-retry="${esc(skillId)}">Կրկին փորձել</button>`;}}
+   busy=false;draw(data,studentId);say('');
+  }catch(error){if(current(n)&&error.message!=='stale'){say(reason(error,'Հարցերը չբեռնվեցին։ Փորձեք կրկին։'),true);$('[data-practice-body]').innerHTML=`<button type="button" class="secondary" data-practice-retry="${esc(skillId)}" data-practice-pupil-only="${esc(studentId??'')}">Կրկին փորձել</button>`;}}
   finally{if(current(n))busy=false;}
  }
- function draw(data){
+ function draw(data,studentId=null){
   const skillId=data.skill.id;
   $('.subtle').textContent=[data.skill.name,place].filter(Boolean).join(' · ');
   const pupils=data.pupils.map(p=>({...p,...level(p,skillId)}));
   const wanted=['needs_support','developing'].find(band=>pupils.some(p=>p.ready&&p.band===band));
-  const chosen=new Set(pupils.filter(p=>p.ready&&p.band===wanted).map(p=>p.enrollmentId));
+  const chosen=new Set(pupils.filter(p=>p.ready&&(studentId?p.studentId===studentId:p.band===wanted)).map(p=>p.enrollmentId));
   // Questions the chosen pupils have not met come first; the bank's own order decides the rest.
   const met=q=>q.answeredBy.filter(id=>chosen.has(id)).length;
   const questions=data.questions.map((q,i)=>[q,i]).sort(([a,i],[b,j])=>met(a)-met(b)||i-j).map(([q])=>q);
@@ -168,7 +170,7 @@ ${data.readOnly?'':`<div class="sent-practice-actions"><button type="button" dat
   const b=event.target.closest('button');if(!b)return;const d=b.dataset;
   if('practiceBack' in d){if(canLeave())close();}
   else if('practiceMore' in d){const rest=$('[data-practice-rest]');rest.hidden=false;b.remove();rest.querySelector('input')?.focus();}
-  else if(d.practiceRetry)void compose(d.practiceRetry);
+  else if(d.practiceRetry)void compose(d.practiceRetry,'',d.practicePupilOnly||null);
   else if(d.practiceNew)void compose(d.practiceNew);
   else if(d.practiceOpen)void results(d.practiceOpen);
   else if('practiceList' in d)void list();

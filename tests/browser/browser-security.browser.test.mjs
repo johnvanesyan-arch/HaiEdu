@@ -11,7 +11,7 @@ import {installStudentHomeFixture} from '../fixtures/student-home-fixture.mjs';
 import {installTeacherPerformanceFixture} from '../fixtures/teacher-performance-browser.mjs';
 import {installAdminTextFixture,installTaskTextFixture,installAuthFlowFixture} from '../fixtures/browser-text-safety.mjs';
 import {installSyntheticTurnstile} from '../fixtures/turnstile-browser.mjs';
-import {openTeacherClassTab} from '../../scripts/teacher-class-qa.mjs';
+import {openTeacherClassTab,openTeacherSkillsTable} from '../../scripts/teacher-class-qa.mjs';
 
 let browser,server,scratch,outdir,manifest;
 before(async()=>{
@@ -88,7 +88,8 @@ test('compiled school teacher renders stored roster and skill metadata without e
  await page.addInitScript(installTeacherPerformanceFixture,{archives:0,initialFailure:false,institutionalTeacher:true,analytics:{students:[student],studentCount:1,skills:[skill]},studentDetails:{student,skills:[skill],matrix:[skill],recentAttempts:[],sessions:[]}});
  await page.goto(server.origin+'/teacher.html?view=classes');await page.locator('#classList .teacher-class-button').first().click();
  await openTeacherClassTab(page,'skills',{timeout:5000});
- await page.locator('#matrixSkillNames summary').click();await expect(page.locator('#matrixSkillNameList dd')).toHaveText(payload);
+ await expect(page.getByTestId('steady-skill').locator('strong')).toHaveText(payload);
+ await openTeacherSkillsTable(page,{timeout:5000});await expect(page.locator('#matrixWrap thead th').nth(1)).toHaveText(payload);
  await expect(page.locator('.student-matrix-name button')).toHaveText(payload);await cleanApplication(page);
 });
 

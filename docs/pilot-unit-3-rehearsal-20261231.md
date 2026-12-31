@@ -62,14 +62,14 @@ Read on 31 December 2026, before step 1.
 | 2. Teacher finds who needs help | **Unclear**: the data should be more intuitive | See the findings below |
 | 3. Send a practice | Sent | Five Unit 3 questions on S04, saved at 16:19 UTC, due 3 January; not started by the pupil |
 
-**Findings from step 2.** Traced in the code and repeated with made-up pupils. Nothing is fixed yet.
+**Findings from step 2.** Traced in the code and repeated with made-up pupils. All four are fixed in [Teacher class data](teacher-class-data-20261231.md), which is built but not released.
 
 1. **The next step can name the wrong skill.** It skips every skill that has results from more than one kind of work. For the test pupil it recommends S07 (29%) although S04 is lowest (25% in practice).
 2. **An old starting check keeps a pupil flagged.** The check is taken once and never changes. A made-up pupil with 88% in practice on every skill still counts as needing support.
 3. **The skills table hides weak skills.** A cell with two kinds of results says only "separate results", in a green tint, even when one is weak. Columns show codes, not names.
 4. **The pupil's skill list can show the milder result.** S04 shows 43% from the starting check, not 25% from practice.
 
-A mock-up of the pupils tab, the skills tab and the pupil's panel is waiting for John's decision.
+John approved the mock-ups of the pupils tab, the skills tab and the pupil's panel. He judges step 2 again after the release.
 
 ## Which test pupil
 

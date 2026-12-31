@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { chromium, expect } from '@playwright/test';
 import { fixture } from '../fixtures/teacher-performance-browser.mjs';
 import { wordBreaks } from '../fixtures/word-boundaries.mjs';
-import { openTeacherClassTab } from '../../scripts/teacher-class-qa.mjs';
+import { openTeacherClassTab, openTeacherSkillsTable } from '../../scripts/teacher-class-qa.mjs';
 
 // Real teacher HTML/controller/styles; synthetic identities and service data.
 // These cases never acquire production credentials or submit learner work.
@@ -70,13 +70,15 @@ async function counterContrast(page) {
   });
 }
 
-test('skill names are available by touch at 375px and 200% text', async t => {
+const overviewNames = page => page.locator('#matrixAttentionSummary strong');
+// Weakest first, then the unit's own order.
+const shownOrder = [skills[1], skills[2], skills[0], skills[3]].map(skill => skill.nameHy);
+
+test('full skill names are visible without opening anything at 375px and 200% text', async t => {
   const { page, errors } = await classroom(t);
-  const summary = page.getByText('Հմտությունների անվանումները', { exact: true });
-  await expect(summary).toBeVisible();
-  await summary.tap();
-  for (const skill of skills) await expect(page.locator('#matrixSkillNameList').getByText(skill.nameHy, { exact: true })).toBeVisible();
-  assert.deepEqual(await wordBreaks(page, '#matrixSkillNames>summary,#matrixSkillNameList dd'), []);
+  await expect(overviewNames(page)).toHaveText(shownOrder);
+  for (const name of await overviewNames(page).all()) await expect(name).toBeVisible();
+  assert.deepEqual(await wordBreaks(page, '#matrixAttentionSummary strong,#matrixTable>summary'), []);
   assert.deepEqual(errors, []);
 });
 
@@ -89,25 +91,22 @@ test('invite counter meets ordinary-text contrast at 375px and 200% text', async
   assert.deepEqual(errors, []);
 });
 
-for (const institutionalTeacher of [true, false]) test((institutionalTeacher ? 'school' : 'retained personal') + ' teacher opens and closes the legend with a keyboard', async t => {
+for (const institutionalTeacher of [true, false]) test((institutionalTeacher ? 'school' : 'retained personal') + ' teacher opens and closes the pupil table with a keyboard', async t => {
   const { page, errors } = await classroom(t, { mobile: false, width: 1280, institutionalTeacher });
-  const summary = page.getByText('Հմտությունների անվանումները', { exact: true });
+  const summary = page.locator('#matrixTable > summary');
+  await expect(page.locator('#matrixWrap')).toBeHidden();
   await summary.focus();
   await page.keyboard.press('Enter');
-  for (const skill of skills) await expect(page.locator('#matrixSkillNameList').getByText(skill.nameHy, { exact: true })).toBeVisible();
+  await expect(page.locator('#matrixWrap')).toBeVisible();
+  for (const skill of skills) await expect(page.getByRole('columnheader', { name: skill.nameHy, exact: true })).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#matrixStudentFilter')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.locator('#matrixWrap')).toBeFocused();
-  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Shift+Tab');
   await expect(summary).toBeFocused();
   await page.keyboard.press('Space');
-  await expect(page.locator('#matrixSkillNameList').getByText(skills[0].nameHy, { exact: true })).toBeHidden();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('#matrixSkillNameList').getByText(skills[0].nameHy, { exact: true })).toBeVisible();
-  const narrow = await page.locator('#matrixSkillNames').evaluate(node => ({
-    ownWidth: node.scrollWidth <= node.clientWidth + 1,
-    namesFit: [...node.querySelectorAll('dt,dd')].every(el => el.scrollWidth <= el.clientWidth + 1),
-  }));
-  assert.deepEqual(narrow, { ownWidth: true, namesFit: true });
+  await expect(page.locator('#matrixWrap')).toBeHidden();
   assert.deepEqual(errors, []);
 });
 
@@ -130,62 +129,60 @@ test('counter contrast and error cue survive empty, full, over-limit and recover
   assert.deepEqual(errors, []);
 });
 
-test('legend opening and filtering preserve matrix classifications, support counts and reads', async t => {
+test('opening and filtering the table preserve classifications, class bars and reads', async t => {
   const { page, errors } = await classroom(t);
+  const bars = await page.locator('#matrixAttentionSummary').innerText();
+  const calls = await page.evaluate(() => window.__teacherFixture.calls);
+  await openTeacherSkillsTable(page, { timeout: 5000 });
   const snapshot = () => page.locator('#matrixWrap td').evaluateAll(nodes => nodes.map(n => ({
     text: n.textContent, classes: n.className, color: getComputedStyle(n).color, background: getComputedStyle(n).backgroundColor,
   })));
-  const before = await snapshot();
-  const counts = await page.locator('.matrix-summary-card strong').allTextContents();
-  const calls = await page.evaluate(() => window.__teacherFixture.calls);
-  await page.getByText('Հմտությունների անվանումները', { exact: true }).tap();
+  // The full word would break in this narrow column; screen readers still hear it.
+  const heading = page.getByRole('columnheader', { name: 'Աշակերտ', exact: true });
+  await expect(heading).toHaveText('Աշկրտ', { useInnerText: true });
+  assert.deepEqual(await wordBreaks(page, '#matrixWrap .pupil-short'), []);
+  const before = await snapshot(), options = await page.locator('#matrixStudentFilter option').allTextContents();
   await page.locator('#matrixStudentFilter').selectOption('needs_support');
-  for (const skill of skills) await expect(page.locator('#matrixSkillNameList').getByText(skill.nameHy, { exact: true })).toBeVisible();
   assert.deepEqual(await snapshot(), before);
-  assert.deepEqual(await page.locator('.matrix-summary-card strong').allTextContents(), counts);
   await page.locator('#matrixStudentFilter').selectOption('required_review');
   await expect(page.locator('.matrix-empty-filter')).toBeVisible();
-  for (const skill of skills) await expect(page.locator('#matrixSkillNameList').getByText(skill.nameHy, { exact: true })).toBeVisible();
+  assert.equal(await page.locator('#matrixAttentionSummary').innerText(), bars, 'the filter belongs to the table only');
+  assert.deepEqual(await page.locator('#matrixStudentFilter option').allTextContents(), options);
   assert.deepEqual(await page.evaluate(() => window.__teacherFixture.calls), calls);
   assert.deepEqual(errors, []);
 });
 
-test('a new unit replaces the legend, escapes names and keeps long labels inside a phone', async t => {
+test('a new unit replaces the skills, escapes names and keeps long labels inside a phone', async t => {
   const { page, errors } = await classroom(t);
-  await page.getByText('Հմտությունների անվանումները', { exact: true }).tap();
   const unusual = 'Նոր հմտություն <img src=x onerror="window.__unsafeName=true">';
   await page.evaluate(({ skills, student, unusual }) => {
     const next = skills.map((s, i) => ({ ...s, skillId: s.skillId + '-u2', code: 'SYN-2-S0' + (i + 1), nameHy: i ? 'Նոր բաժնի ' + s.nameHy : unusual }));
     window.__teacherFixture.analytics = { skills: next, studentCount: 1, students: [{ ...student, matrix: next }] };
   }, { skills, student, unusual });
   await page.locator('#teacherUnitFilter').selectOption({ index: 1 });
-  await expect(page.locator('#matrixSkillNameList')).toContainText(unusual);
+  await expect(page.locator('#matrixAttentionSummary')).toContainText(unusual);
   await openTeacherClassTab(page, 'skills', { timeout: 5000 });
-  const summary = page.getByText('Հմտությունների անվանումները', { exact: true });
-  if (!(await page.locator('#matrixSkillNames').evaluate(el => el.open))) await summary.tap();
-  await expect(page.getByText(unusual, { exact: true })).toBeVisible();
-  await expect(page.locator('#matrixSkillNameList dt')).toHaveText(['S01', 'S02', 'S03', 'S04']);
-  await expect(page.locator('#matrixSkillNameList').getByText(skills[0].nameHy, { exact: true })).toHaveCount(0);
+  await expect(overviewNames(page).filter({ hasText: unusual })).toBeVisible();
+  await expect(page.locator('#matrixAttentionSummary').getByText(skills[0].nameHy, { exact: true })).toHaveCount(0);
   assert.equal(await page.evaluate(() => Boolean(window.__unsafeName)), false);
-  await expect(page.locator('#matrixSkillNameList img')).toHaveCount(0);
-  assert.equal(await page.locator('#matrixSkillNameList').evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
-  await expect(page.getByRole('columnheader', { name: 'S01 — ' + unusual, exact: true })).toBeVisible();
+  await expect(page.locator('#matrixAttentionSummary img:not([role])')).toHaveCount(0);
+  assert.equal(await page.locator('#matrixAnalyticsCard').evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
+  await openTeacherSkillsTable(page, { timeout: 5000 });
+  await expect(page.getByRole('columnheader', { name: unusual, exact: true })).toBeVisible();
   assert.deepEqual(errors, []);
 });
 
-test('an empty replacement unit removes the old skill names', async t => {
+test('an empty replacement unit removes the old skills', async t => {
   const { page, errors } = await classroom(t);
-  await page.getByText('Հմտությունների անվանումները', { exact: true }).tap();
   await page.evaluate(() => { window.__teacherFixture.analytics = { skills: [], students: [], studentCount: 0 }; });
   await page.locator('#teacherUnitFilter').selectOption({ index: 1 });
-  await expect(page.locator('#matrixSkillNames')).toBeHidden();
-  await expect(page.locator('#matrixSkillNameList')).toBeEmpty();
+  await expect(page.locator('#matrixAttentionSummary')).toBeEmpty();
+  await expect(page.locator('#skillOverviewHeadline')).toBeEmpty();
   assert.deepEqual(errors, []);
 });
 
-test('sign-out clears the legend and a pending old unit cannot restore it', async t => {
+test('sign-out clears the skills and a pending old unit cannot restore them', async t => {
   const { page, errors } = await classroom(t);
-  await page.getByText('Հմտությունների անվանումները', { exact: true }).tap();
   await page.evaluate(() => { window.__teacherFixture.holds.push('class:a'); });
   await page.locator('#teacherUnitFilter').selectOption({ index: 1 });
   await page.evaluate(() => {
@@ -193,7 +190,8 @@ test('sign-out clears the legend and a pending old unit cannot restore it', asyn
     window.__teacherFixture.release('class:a');
   });
   await expect(page.locator('#dashboardPanel')).toBeHidden();
-  await expect(page.locator('#matrixSkillNameList')).toBeEmpty();
-  await expect(page.locator('#matrixSkillNames')).toBeHidden();
+  assert.doesNotMatch(await page.locator('#dashboardPanel').evaluate(el => el.textContent), /Փորձնական աշակերտ/, 'no pupil name stays in the hidden page');
+  await expect(page.locator('#matrixAttentionSummary')).toBeEmpty();
+  await expect(page.locator('#skillOverviewHeadline')).toBeEmpty();
   assert.deepEqual(errors, []);
 });
