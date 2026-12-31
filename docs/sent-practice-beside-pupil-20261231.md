@@ -47,3 +47,9 @@ Shared core: nothing depends on a subject or grade.
 - One earlier test changed on purpose: a class without weak skills and an archived class now make one read instead of none.
 
 Affected production QA: teacher feedback, Sprint 14 actions, teacher performance, mobile browser and resource assignments. The Sprint 14 actions script would have blocked the read a class now always makes, and reported a false failure; it now allows that read and still blocks sending and cancelling. The other suites already allow it, and none uses the buttons or texts that change.
+
+## Found while the pull request was checked
+
+- **Known limit of the last work date.** A sent practice that is opened but not finished keeps the day it was opened, because single answers have no time of their own. If a pupil opened a practice more than seven days ago, answers again and still does not finish, the page shows the old date and the seven-day filter counts the pupil. The date is right once the practice is finished. A fix needs a new column and a change to how answers are saved; not done here.
+- **Sprint 14 workflow.** The guard's new import added five files to the suite's dependencies; they are now in its trigger list.
+- **A pupil Home browser test failed once in CI.** This change does not touch that page. The test read three positions in separate calls just after a resize, while the whole page still moves up by about 100 px. In 240 repeats the order was right in every frame. The test now reads all positions at one moment; what it requires is the same.

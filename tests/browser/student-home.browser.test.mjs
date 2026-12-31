@@ -428,14 +428,16 @@ test('Home shows no teacher line without news, and a retry when the news cannot 
 test('Home desktop places the path beside the next step, then teacher news, then the courses',async t=>{
   const {page,errors}=await fixture(t,{width:1280,selected:true,activity:true});
   await page.locator('#studentPath li').first().waitFor();await page.locator('[data-activity-line]').waitFor();
-  const box=s=>page.locator(s).boundingBox();
-  const [next,path,courses,line]=await Promise.all(['.student-next-section','#studentPath','#mySubjects','[data-activity-line]'].map(box));
+  // One read for all blocks: the page settles for a few frames after a resize, so
+  // separate reads can mix positions from before and after it moves.
+  const boxes=(...list)=>page.evaluate(list=>list.map(s=>{const {x,y,width,height}=document.querySelector(s).getBoundingClientRect();return {x,y,width,height};}),list);
+  const [next,path,courses,line]=await boxes('.student-next-section','#studentPath','#mySubjects','[data-activity-line]');
   assert.ok(path.x>next.x+next.width-1,'Path is right of the next step');
   assert.ok(line.y>=Math.max(next.y+next.height,path.y+path.height)-1&&courses.y>=line.y+line.height-1);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   // Phone keeps one column.
   await page.setViewportSize({width:390,height:900});
-  const [n2,l2,p2]=await Promise.all(['.student-next-section','[data-activity-line]','#studentPath'].map(box));
+  const [n2,l2,p2]=await boxes('.student-next-section','[data-activity-line]','#studentPath');
   assert.ok(l2.y>=n2.y+n2.height-1&&p2.y>=l2.y+l2.height-1,'News, then the path, below the next step on a phone');
   assert.deepEqual(errors,[]);
 });
