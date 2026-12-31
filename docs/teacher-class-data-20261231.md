@@ -1,6 +1,6 @@
 # Teacher class data: one rule, one next step
 
-31 December 2026. **Built and tested on the branch; not released.** John approved building all five items ("Build all five") from the mock-ups of the same day. Merging needs his separate approval.
+31 December 2026. **Live since 31 December 2026.** John approved building all five items ("Build all five") from the mock-ups of the same day. See [Release](#release).
 
 ## Why
 
@@ -23,7 +23,7 @@ Bars and legend carry signs (`!`, `~`, `✓`, `–`) and words, so colour is nev
 ## The rule, exactly
 
 - The bands (needs support, developing, steady) and percentages are the server's. The page only chooses which result to show.
-- "Later" means practice, a chapter review or the final check. **Assumption for John to confirm:** a weak recent final check therefore flags a pupil even after good practice, and good practice after a weak check clears the flag.
+- "Later" means practice, a chapter review or the final check. John confirmed this on 31 December. A weak recent final check therefore flags a pupil even after good practice, and good practice after a weak check clears the flag.
 - "Enough answers" is the server's existing limit. Nothing about it changed.
 - **Trade-off John accepted:** a pupil weak in the starting check and good in practice is no longer flagged. The starting result stays visible in the panel.
 - Scores, the final check, access to it and what pupils see did not change.
@@ -55,3 +55,13 @@ Affected production QA: teacher feedback, Sprint 14 actions, teacher performance
 - Test totals: 2,420 unit tests and 1,475 browser tests passed. After one last styling change (arrows on the folded sections) all unit tests and the 364 browser tests that cover the teacher pages passed again.
 
 Supabase logs read: none. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+## Release
+
+- John approved the merge with "Merge PR 664 when green" and confirmed that no other agent was merging.
+- [PR 664](https://github.com/johnvanesyan-arch/HaiEdu/pull/664) merged as `d53d352a` at 17:59 UTC on 31 December 2026. All checks had passed on `b8567975`, and nothing was running on `main`.
+- CI passed on the merged commit. `haiedu.am` and `www.haiedu.am` both served it when checked at 18:39 UTC, and their teacher page files match the repository.
+- The production QA workflows were skipped, as intended by the pause. The signed-in page was not opened after the release.
+- No database, Edge Function or settings change.
+- To undo: revert the merge. No record depends on it.
+- Next: John judges rehearsal step 2 again on the live class page.
