@@ -43,7 +43,7 @@ John does each step in a browser where the test account is already signed in. Th
 | 9 | School admin | Open Results for Unit 3 | The numbers include the new work |
 | 10 | Pupil, on a phone | Repeat steps 4 and 5 for a few questions | Nothing is cut off or hard to tap |
 
-**Exception for step 5, 31 December 2026.** John asked the agent to do step 5 itself, with occasional mistakes ("do it yourself"), and chose to have it done on his computer ("Use my computer"). He signs in as the 7A test pupil himself; no password is shared. The agent may then use that account for step 5 only: the course's own practice in Unit 3, a screenshot after each round, and a stop when the final check opens, without starting it. John judges from the screenshots whether the pages are clear. If the sign-in check refuses the browser, the agent does not work around it and John does the step.
+**Step 5, 31 December 2026.** John considered letting the agent do this step in a browser on his computer, then decided to do it himself ("never mind I'll do it myself"). No exception is in force: the agent does not use the test pupil's account.
 
 For every step John notes: clear, unclear or broken. Unclear and broken steps are fixed one at a time, each with his approval, before the pilot.
 
