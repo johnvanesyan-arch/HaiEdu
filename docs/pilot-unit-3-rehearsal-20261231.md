@@ -59,7 +59,7 @@ Read on 31 December 2026, before step 1.
 | Step | John's answer, 31 December | Checked in the records |
 | --- | --- | --- |
 | 1. School admin Home | Clear ("yes") | The school admin account signed in at 16:04 UTC |
-| 2. Teacher finds who needs help | **Unclear**: the data should be more intuitive | See the findings below |
+| 2. Teacher finds who needs help | First **unclear**: the data should be more intuitive. After the release of the new pages: **clear** ("Class data is clear") | See the findings below |
 | 3. Send a practice | Sent | Five Unit 3 questions on S04, saved at 16:19 UTC, due 3 January; not started by the pupil |
 
 **Findings from step 2.** Traced in the code and repeated with made-up pupils. All four are fixed in [Teacher class data](teacher-class-data-20261231.md), live since 31 December 2026.
@@ -69,7 +69,7 @@ Read on 31 December 2026, before step 1.
 3. **The skills table hides weak skills.** A cell with two kinds of results says only "separate results", in a green tint, even when one is weak. Columns show codes, not names.
 4. **The pupil's skill list can show the milder result.** S04 shows 43% from the starting check, not 25% from practice.
 
-John approved the mock-ups of the pupils tab, the skills tab and the pupil's panel. He judges step 2 again on the live page.
+John approved the mock-ups of the pupils tab, the skills tab and the pupil's panel. After the release he judged step 2 again: clear.
 
 ## Which test pupil
 

@@ -64,4 +64,4 @@ Supabase logs read: none. Production QA not run (paused by owner). Owner usabili
 - The production QA workflows were skipped, as intended by the pause. The signed-in page was not opened after the release.
 - No database, Edge Function or settings change.
 - To undo: revert the merge. No record depends on it.
-- Next: John judges rehearsal step 2 again on the live class page.
+- After the release John judged rehearsal step 2 again: "Class data is clear". This covers that step only, not the phone view or the other pages.
