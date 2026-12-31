@@ -72,7 +72,7 @@ Read on 31 December 2026, before step 1.
 
 John approved the mock-ups of the pupils tab, the skills tab and the pupil's panel. After the release he judged step 2 again: clear.
 
-**Finding from step 4. [The fix](sent-practice-beside-pupil-20261231.md#release) is live; John has not yet looked at it.** A finished sent practice does not change the pupil's skill result. This is the [documented design](results-and-sent-practice-20261226.md), but on the new teacher pages it leaves a loop: S04 still shows 25% and the page still suggests sending practice, without saying that one was just finished. Its results are only under the skills tab, in the list of sent practice.
+**Finding from step 4. [The fix](sent-practice-beside-pupil-20261231.md#release) is live, and John finds it clear ("Yes, it is clear").** A finished sent practice does not change the pupil's skill result. This is the [documented design](results-and-sent-practice-20261226.md), but on the new teacher pages it leaves a loop: S04 still shows 25% and the page still suggests sending practice, without saying that one was just finished. Its results are only under the skills tab, in the list of sent practice.
 
 ## Which test pupil
 

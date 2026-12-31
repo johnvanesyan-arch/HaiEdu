@@ -7,7 +7,7 @@ Read the newest dated entry for the area you are checking. Older inventories and
 ## Dated updates
 
 <!-- pilot-unit-3-rehearsal-20261231 -->
-**31 December 2026 UTC — [Sent practice shown beside the pupil](sent-practice-beside-pupil-20261231.md#release), is live.** [PR 665](https://github.com/johnvanesyan-arch/HaiEdu/pull/665) merged as `2a3a12b1`; both domains serve it. Database package `sent-practice-5` is installed. The teacher's pupils tab and panel say what became of a sent practice and lead to its answers. Scores do not change. From rehearsal step 4. Production QA not run (paused by owner). Owner usability acceptance: not given.
+**31 December 2026 UTC — [Sent practice shown beside the pupil](sent-practice-beside-pupil-20261231.md#release), is live.** [PR 665](https://github.com/johnvanesyan-arch/HaiEdu/pull/665) merged as `2a3a12b1`; both domains serve it. Database package `sent-practice-5` is installed. The teacher's pupils tab and panel say what became of a sent practice and lead to its answers. Scores do not change. From rehearsal step 4. Production QA not run (paused by owner). John on the live page: "Yes, it is clear".
 
 **31 December 2026 UTC — [Teacher class data: one rule, one next step](teacher-class-data-20261231.md#release).** **Live.** The pupils tab, the skills tab and the pupil's panel now use one rule for where a pupil stands and name the lowest skill as the next step. Fixes the four findings from rehearsal step 2. No server change; scores and access do not change. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

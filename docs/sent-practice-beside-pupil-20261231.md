@@ -59,6 +59,6 @@ Affected production QA: teacher feedback, Sprint 14 actions, teacher performance
 - **Database:** John approved the install ("Install database update"). `sent-practice-5` was applied on 31 December 2026 at 21:15 UTC as migration `20261231211543`. The function read back has the tested hash (`f25950d5…`) and can still be run only by the server role. No records changed. Read-only check: the rehearsal practice on S04 is stored as finished, 3 of 5 right, for a pupil still in the class.
 - **Pages:** [PR 665](https://github.com/johnvanesyan-arch/HaiEdu/pull/665) was merged with John's approval ("Confirm and merge PR 665") as `2a3a12b1`. All required checks passed on `ad59f062` and again on the merge commit.
 - **Live:** `haiedu.am` and `www.haiedu.am` both serve `2a3a12b1`. The 24 files the teacher page loads directly are identical to the build on both domains.
-- **Not done:** no signed-in check of the live page. No Supabase logs were read.
+- No signed-in check was made by the agent. No Supabase logs were read.
 - **Production QA not run (paused by owner).** Affected suites: teacher feedback, Sprint 14 actions, teacher performance, mobile browser, resource assignments.
-- **Owner usability acceptance: not given.**
+- **Owner check:** asked whether the live teacher's page makes the finished practice and the next step clear, John answered "Yes, it is clear" (after the release). This covers this change only, not the whole teacher area.
