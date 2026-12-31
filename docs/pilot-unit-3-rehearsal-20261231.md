@@ -1,6 +1,6 @@
 # Pilot unit and rehearsal plan: Physics 7 Unit 3
 
-31 December 2026 UTC. **John chose Physics 7 Unit 3 («Մեխանիկական շարժում») for the first class pilot** ("Use Unit 3"). Reserve: Unit 2. The rehearsal has not started. Nothing changed on production.
+31 December 2026 UTC. **John chose Physics 7 Unit 3 («Մեխանիկական շարժում») for the first class pilot** ("Use Unit 3"). Reserve: Unit 2. Steps 1 to 3 were handed to John on 31 December, with the existing pupil in Test Physics 7A ("Start with 7A pupil"). Nothing has been judged yet.
 
 If the class is already past Unit 3 in its textbook when the pilot starts, the choice needs another look.
 
@@ -44,6 +44,15 @@ John does each step in a browser where the test account is already signed in. Th
 | 10 | Pupil, on a phone | Repeat steps 4 and 5 for a few questions | Nothing is cut off or hard to tap |
 
 For every step John notes: clear, unclear or broken. Unclear and broken steps are fixed one at a time, each with his approval, before the pilot.
+
+## Starting point
+
+Read on 31 December 2026, before step 1.
+
+- **School.** 4 open classes with teachers; two have no pupils (Test Physics 7B and the English demonstration class). No open or expired invitations.
+- **Pupil in Unit 3.** Starting check 3 of 16 right; one practice 1 of 8 right, both on 9 November. Three skills need support, S04 lowest at 26%. The other five have too little evidence. The final check has not been attempted.
+- **Open elsewhere.** A Unit 1 practice (2 of 8 answered), a Unit 4 starting check and an English starting check. The rehearsal also shows whether these get in the way.
+- The four skills that decide the final check are S01, S03, S04 and S06.
 
 ## Which test pupil
 
