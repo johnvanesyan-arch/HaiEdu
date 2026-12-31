@@ -1,6 +1,6 @@
 # Teacher class page: sent practice shown beside the pupil
 
-31 December 2026 UTC. **Built and tested on the branch; not released, and the database package is not installed.** John chose this from three options ("let's do A") and approved the mock-up ("Build as drawn"). Installing the package and merging each need his separate approval.
+31 December 2026 UTC. **Live since 31 December 2026; see [Release](#release).** John chose this from three options ("let's do A") and approved the mock-up ("Build as drawn").
 
 Production QA not run (paused by owner). Owner usability acceptance: not given.
 
@@ -53,3 +53,12 @@ Affected production QA: teacher feedback, Sprint 14 actions, teacher performance
 - **Known limit of the last work date.** A sent practice that is opened but not finished keeps the day it was opened, because single answers have no time of their own. If a pupil opened a practice more than seven days ago, answers again and still does not finish, the page shows the old date and the seven-day filter counts the pupil. The date is right once the practice is finished. A fix needs a new column and a change to how answers are saved; not done here.
 - **Sprint 14 workflow.** The guard's new import added five files to the suite's dependencies; they are now in its trigger list.
 - **A pupil Home browser test failed once in CI.** This change does not touch that page. The test read three positions in separate calls just after a resize, while the whole page still moves up by about 100 px. In 240 repeats the order was right in every frame. The test now reads all positions at one moment; what it requires is the same.
+
+## Release
+
+- **Database:** John approved the install ("Install database update"). `sent-practice-5` was applied on 31 December 2026 at 21:15 UTC as migration `20261231211543`. The function read back has the tested hash (`f25950d5…`) and can still be run only by the server role. No records changed. Read-only check: the rehearsal practice on S04 is stored as finished, 3 of 5 right, for a pupil still in the class.
+- **Pages:** [PR 665](https://github.com/johnvanesyan-arch/HaiEdu/pull/665) was merged with John's approval ("Confirm and merge PR 665") as `2a3a12b1`. All required checks passed on `ad59f062` and again on the merge commit.
+- **Live:** `haiedu.am` and `www.haiedu.am` both serve `2a3a12b1`. The 24 files the teacher page loads directly are identical to the build on both domains.
+- **Not done:** no signed-in check of the live page. No Supabase logs were read.
+- **Production QA not run (paused by owner).** Affected suites: teacher feedback, Sprint 14 actions, teacher performance, mobile browser, resource assignments.
+- **Owner usability acceptance: not given.**
