@@ -52,6 +52,11 @@ on:
       - supabase/updates/sql/20261124212613_assignment_activity_summary.sql
       - supabase/functions/_shared/student-work-handler.mjs
       - supabase/functions/_shared/teacher-workspace-handler.mjs
+      - scripts/teacher-sent-qa-read.mjs
+      - supabase/functions/manage-resource-assignments/index.ts
+      - supabase/functions/manage-teacher-task-delivery/index.ts
+      - supabase/functions/manage-teacher-task-review/index.ts
+      - supabase/functions/manage-writing-assignments/index.ts
       - web/recipient-names.mjs
       - web/resource-assignments.mjs
       - web/resource-learner-view.mjs
