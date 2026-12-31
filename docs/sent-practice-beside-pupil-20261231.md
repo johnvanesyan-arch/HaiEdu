@@ -1,0 +1,49 @@
+# Teacher class page: sent practice shown beside the pupil
+
+31 December 2026 UTC. **Built and tested on the branch; not released, and the database package is not installed.** John chose this from three options ("let's do A") and approved the mock-up ("Build as drawn"). Installing the package and merging each need his separate approval.
+
+Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+## Why
+
+Step 4 of the [pilot rehearsal](pilot-unit-3-rehearsal-20261231.md): the pupil finished the sent practice, and the teacher's page still showed 25% and "send practice", with no sign of it. A sent practice does not change a skill result; that is the [design](results-and-sent-practice-20261226.md) and stays so. The page simply did not say what had happened.
+
+## What changes
+
+| Situation, for the pupil's weakest skill | Pupils tab | Button | Next step in the panel |
+| --- | --- | --- | --- |
+| Finished | «Ուղարկված վարժանք՝ 5-ից 3-ը ճիշտ» and the date | See the answers | See where the pupil went wrong, or that every answer was right. One sentence says the percentage does not change, and why |
+| Sent, not finished | Sent, not started or not finished, and the last day | View | Wait until the pupil finishes |
+| Not finished and the last day has passed | The same, with "the day has passed" | Send practice | The usual one |
+
+- The answers open on the existing answers page, where a new practice can also be sent.
+- In the panel, each skill that needs support also shows its own sent practice.
+- A finished practice stops being shown once the pupil does newer course work on that skill. The page then makes the usual suggestion.
+- The pupil's last work date and the seven-day filter on this page count sent practice. An unfinished review or other course step still comes first.
+- A class now asks for its sent practice once when it opens, also when no pupil has a weak skill and when it is archived. Before, those two cases did not ask. Without it the last work date would be wrong there.
+
+Not changed: scores, the final check, pupil pages, the skills tab, access, and the personal-account teacher page.
+
+## How it works
+
+- **Database:** package `supabase/releases/sent-practice-5`. `practice_list` also returns `pupils`: for each pupil still in the class and each skill, the newest practice that was not cancelled, its state, the number right when finished, and when the pupil last worked on one. One function changes; no records change. `restore.sql` undoes it exactly.
+- **Edge Functions:** no change. `manage-teacher-task-delivery` passes the answer on.
+- **Page:** `web/teacher-pupil-practice.mjs` holds the rule and the wording.
+- **Order:** either can go first. Without the package the page works as it does today.
+
+Shared core: nothing depends on a subject or grade.
+
+## Known limits
+
+- The pupils tab speaks about the weakest skill only. Practice on another skill is in the panel, if that skill needs support, and in the list on the skills tab.
+- The "send practice" buttons on the skills tab are for the whole class and stay as they are.
+- Other pages that show a last work date still count course work only.
+
+## Verification
+
+- `tests/results-and-practice-integration.py` on a local database: install, exact undo and reinstall; finished, started and not started; the newest practice wins; cancelled practice and pupils who left are not named; the last day; the rest of the list is unchanged and no course record moves.
+- The package expects the exact text of the function on production now (compared read-only).
+- `tests/browser/sent-practice.browser.test.mjs`: every row of the table above, at 1280 and 390 pixels and at 100% and 200% text, the way to the answers and back, none or all right, newer course work, an impossible result, and the seven-day filter.
+- One earlier test changed on purpose: a class without weak skills and an archived class now make one read instead of none.
+
+Affected production QA: teacher feedback, Sprint 14 actions, teacher performance, mobile browser and resource assignments. The Sprint 14 actions script would have blocked the read a class now always makes, and reported a false failure; it now allows that read and still blocks sending and cancelling. The other suites already allow it, and none uses the buttons or texts that change.

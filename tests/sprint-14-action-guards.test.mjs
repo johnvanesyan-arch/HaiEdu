@@ -34,4 +34,7 @@ test('the school list reads are allowed, and its changes are not',()=>{
   for(const action of ['prepare','start','place','offer_transfer','close_transfer','accept_transfer'])assert.equal(allowed('manage-school-academic-year',{action},resources),false);
   assert.equal(allowed('manage-institutional-teacher-class',{action:'pupil_choices',classId:'new-class'},resources),true);
   for(const body of [{action:'pupil_choices',classId:'original-class'},{action:'add_pupils',classId:'new-class'}])assert.equal(allowed('manage-institutional-teacher-class',body,resources),false);
+  const context={assignmentId:'a',curriculumReleaseId:'r',unitId:'u'};
+  assert.equal(allowed('manage-teacher-task-delivery',{action:'practice_list',context,payload:{}},resources),true);
+  for(const action of ['practice_send','practice_cancel','assign'])assert.equal(allowed('manage-teacher-task-delivery',{action,context,payload:{}},resources),false);
 });

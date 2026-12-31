@@ -1,5 +1,6 @@
 import { escapeHtml as esc } from './learning-navigation.mjs';
 import { teacherDate } from './teacher-dates.mjs';
+import { sentPracticeNote, sentPracticeStatus } from './teacher-pupil-practice.mjs';
 import { skillEvidenceState, skillEstimates, currentSkillResult, skillBand, weakSkillResults, SKILL_BANDS } from './teacher-skill-status.mjs';
 import { contractMarkup, evidencePurposeGroups, evidenceSeparationMarkup, evidenceVersionsMarkup } from './analytics-provenance.mjs';
 
@@ -116,22 +117,22 @@ export function recentAccuracySummary(student = {}) {
 // Skills that need support stay open to view; the rest are folded by where they stand. An opened row shows
 // every separate result with its own contract.
 const resultDate = estimate => teacherDate(estimate.lastAttemptAt);
-export function schoolSkillCardsMarkup(rows = [], context = {}, check = null) {
+export function schoolSkillCardsMarkup(rows = [], context = {}, check = null, pupil = null) {
   const scope = [context.subjectNameHy, context.gradeLabelHy, context.unitTitleHy].filter(Boolean);
-  const cell = (estimate, current, label) => {
-    if (!estimate) return `<span class="school-skill-result"><span class="school-skill-label">${label}</span><span class="subtle">Դեռ չկա</span></span>`;
+  const cell = (estimate, current, label, note = '') => {
+    if (!estimate) return `<span class="school-skill-result"><span class="school-skill-label">${label}</span><span class="subtle">Դեռ չկա</span>${note}</span>`;
     const state = skillEvidenceState(estimate), chosen = estimate === current;
     const value = chosen ? `<span class="school-pill ${esc(state.band)}">${esc(state.label)}</span>`
       : `<span class="subtle">${esc(state.kind === 'classified' ? `${estimate.percent}%` : state.label)}</span>`;
     const meta = [`${estimate.evidenceCount} պատասխան`, resultDate(estimate), chosen && answeredBeforeCheck(estimate.lastAttemptAt, check) ? 'ստուգման ավարտից առաջ' : ''].filter(Boolean).join(' · ');
-    return `<span class="school-skill-result"><span class="school-skill-label">${esc(label)}</span>${value}<span class="subtle small">${esc(meta)}</span></span>`;
+    return `<span class="school-skill-result"><span class="school-skill-label">${esc(label)}</span>${value}<span class="subtle small">${esc(meta)}</span>${note}</span>`;
   };
   const card = row => {
     const current = currentSkillResult(row), estimates = skillEstimates(row);
     const newest = [...estimates].sort((a, b) => (time(b.lastAttemptAt) ?? -Infinity) - (time(a.lastAttemptAt) ?? -Infinity));
     const starting = newest.find(item => item.contract?.mode === 'diagnostic') ?? null;
     const later = current && current !== starting ? current : newest.find(item => item !== starting) ?? null;
-    return `<details class="school-skill-card" data-skill-evidence="${esc(row.skillId ?? row.id)}" data-testid="school-skill-card"><summary><span class="school-skill-name">${esc(row.nameHy)}</span>${cell(later, current, (later && workKindLabel(later)) ?? 'Վարժություն')}${cell(starting, current, 'Ախտորոշիչ (սկզբում)')}</summary>
+    return `<details class="school-skill-card" data-skill-evidence="${esc(row.skillId ?? row.id)}" data-testid="school-skill-card"><summary><span class="school-skill-name">${esc(row.nameHy)}</span>${cell(later, current, (later && workKindLabel(later)) ?? 'Վարժություն', sentPracticeNote(sentPracticeStatus(pupil, row)))}${cell(starting, current, 'Ախտորոշիչ (սկզբում)')}</summary>
       ${skillEvidenceBody(row)}</details>`;
   };
   const weakOrder = weakSkillResults({ matrix: rows }).map(item => item.row);

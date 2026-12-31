@@ -30,14 +30,15 @@ function practiceService({client,actorId,klass,isAlive}){
  }
  return {context,call};
 }
-// The skills of the open unit that have a question to send, or null when that is not known.
-export async function readSendableSkills({client,actorId,klass,isCurrent}){
+// The open unit's skills that have a question to send, and where each pupil's newest sent practice stands.
+// Null when that is not known.
+export async function readSentPractice({client,actorId,klass,isCurrent}){
  const {context,call}=practiceService({client,actorId,klass,isAlive:isCurrent});
  if(!uuid(context.unitId))return null;
- try{const {skillIds}=await call('list',{});return Array.isArray(skillIds)?skillIds:null;}catch{return null;}
+ try{const {skillIds,pupils}=await call('list',{});return {skillIds:Array.isArray(skillIds)?skillIds:null,pupils:Array.isArray(pupils)?pupils:null};}catch{return null;}
 }
 
-export function mountTeacherSentPractice({root,listRoot,content,client,actorId,klass,isCurrent=()=>true,onSkills=()=>{}}){
+export function mountTeacherSentPractice({root,listRoot,content,client,actorId,klass,isCurrent=()=>true,onSkills=()=>{},onPupils=()=>{}}){
  const {context,call}=practiceService({client,actorId,klass,isAlive:()=>alive});
  let alive=true,ticket=0,busy=false,view=null,pending=null,opener=null;
  const current=n=>alive&&root.isConnected&&isCurrent()&&(n===undefined||n===ticket);
@@ -63,6 +64,7 @@ export function mountTeacherSentPractice({root,listRoot,content,client,actorId,k
   try{
    const data=await call('list',{});if(!current(n)||!Array.isArray(data.sent))return;
    if(Array.isArray(data.skillIds))onSkills(data.skillIds);
+   if(Array.isArray(data.pupils))onPupils(data.pupils);
    listRoot.innerHTML=data.sent.length?`<h4>Ուղարկված վարժանքներ</h4><ul class="sent-practice-lines" data-testid="practice-sent-list">${data.sent.map(row=>`<li><div><strong>${esc(row.title)}</strong><p>${esc([teacherDate(row.sentAt),`${row.questionCount} հարց`,row.dueOn?`Մինչև ${day(row.dueOn)}`:'',row.pupilCount?`Կատարել է ${row.finishedCount} աշակերտ՝ ${row.pupilCount}-ից`:'Չեղարկված է'].filter(Boolean).join(' · '))}</p></div><button type="button" class="ghost" data-practice-open="${esc(row.id)}" aria-label="${esc(`Տեսնել պատասխանները՝ ${row.title}, ${teacherDate(row.sentAt)}`)}">Տեսնել պատասխանները</button></li>`).join('')}</ul>${data.hasMore?'<p class="subtle">Ցուցադրված է վերջին 50 վարժանքը։</p>':''}`:'';
   }catch(error){if(current(n)&&error.message!=='stale')listRoot.innerHTML=`<p class="subtle" role="status">${esc(reason(error,'Ուղարկված վարժանքների ցանկը չբեռնվեց։'))} <button type="button" class="ghost" data-practice-list>Կրկին փորձել</button></p>`;}
  }
@@ -183,7 +185,7 @@ ${data.readOnly?'':`<div class="sent-practice-actions"><button type="button" dat
  const unload=event=>{if(alive&&pending){event.preventDefault();event.returnValue='';}};
  root.addEventListener('click',click);listRoot.addEventListener('click',click);root.addEventListener('submit',submit);root.addEventListener('change',change);globalThis.addEventListener?.('beforeunload',unload);
  void list();
- return {compose,canLeave,hasUnsaved,dispose(){
+ return {compose,results,canLeave,hasUnsaved,dispose(){
   if(!alive)return;alive=false;ticket++;root.removeEventListener('click',click);listRoot.removeEventListener('click',click);root.removeEventListener('submit',submit);root.removeEventListener('change',change);
   globalThis.removeEventListener?.('beforeunload',unload);root.replaceChildren();listRoot.replaceChildren();root.hidden=true;content.hidden=false;
  }};
