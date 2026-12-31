@@ -1,6 +1,6 @@
 # Pilot unit and rehearsal plan: Physics 7 Unit 3
 
-31 December 2026 UTC. **John chose Physics 7 Unit 3 («Մեխանիկական շարժում») for the first class pilot** ("Use Unit 3"). Reserve: Unit 2. Steps 1 to 3 were handed to John on 31 December, with the existing pupil in Test Physics 7A ("Start with 7A pupil"). Nothing has been judged yet.
+31 December 2026 UTC. **John chose Physics 7 Unit 3 («Մեխանիկական շարժում») for the first class pilot** ("Use Unit 3"). Reserve: Unit 2. Steps 1 to 3 were handed to John on 31 December, with the existing pupil in Test Physics 7A ("Start with 7A pupil"). See the [results](#results).
 
 If the class is already past Unit 3 in its textbook when the pilot starts, the choice needs another look.
 
@@ -53,6 +53,23 @@ Read on 31 December 2026, before step 1.
 - **Pupil in Unit 3.** Starting check 3 of 16 right; one practice 1 of 8 right, both on 9 November. Three skills need support, S04 lowest at 26%. The other five have too little evidence. The final check has not been attempted.
 - **Open elsewhere.** A Unit 1 practice (2 of 8 answered), a Unit 4 starting check and an English starting check. The rehearsal also shows whether these get in the way.
 - The four skills that decide the final check are S01, S03, S04 and S06.
+
+## Results
+
+| Step | John's answer, 31 December | Checked in the records |
+| --- | --- | --- |
+| 1. School admin Home | Clear ("yes") | The school admin account signed in at 16:04 UTC |
+| 2. Teacher finds who needs help | **Unclear**: the data should be more intuitive | See the findings below |
+| 3. Send a practice | Sent | Five Unit 3 questions on S04, saved at 16:19 UTC, due 3 January; not started by the pupil |
+
+**Findings from step 2.** Traced in the code and repeated with made-up pupils. Nothing is fixed yet.
+
+1. **The next step can name the wrong skill.** It skips every skill that has results from more than one kind of work. For the test pupil it recommends S07 (29%) although S04 is lowest (25% in practice).
+2. **An old starting check keeps a pupil flagged.** The check is taken once and never changes. A made-up pupil with 88% in practice on every skill still counts as needing support.
+3. **The skills table hides weak skills.** A cell with two kinds of results says only "separate results", in a green tint, even when one is weak. Columns show codes, not names.
+4. **The pupil's skill list can show the milder result.** S04 shows 43% from the starting check, not 25% from practice.
+
+A mock-up of the pupils tab, the skills tab and the pupil's panel is waiting for John's decision.
 
 ## Which test pupil
 

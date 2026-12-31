@@ -8,7 +8,7 @@ Use the [status register](project-status.md) to check whether a later decision s
 
 <!-- teacher-screen-release-20261224 -->
 <!-- pilot-unit-3-rehearsal-20261231 -->
-**31 December 2026 UTC — [Pilot unit and rehearsal plan: Physics 7 Unit 3](pilot-unit-3-rehearsal-20261231.md).** **Unit chosen by John; rehearsal started, no step judged yet.** One Grade 7 class, one unit, for a few weeks. This is smaller than Sprint 17 and does not close it. The plan has ten steps on the live site with test accounts. Nothing changed on production. Production QA not run (paused by owner). Owner usability acceptance: not given.
+**31 December 2026 UTC — [Pilot unit and rehearsal plan: Physics 7 Unit 3](pilot-unit-3-rehearsal-20261231.md).** **Unit chosen by John; steps 1 to 3 of 10 done.** Step 2, the teacher's class data, was unclear; four findings are recorded and none is fixed yet. One Grade 7 class, one unit, for a few weeks. This is smaller than Sprint 17 and does not close it. The plan has ten steps on the live site with test accounts. Nothing changed on production. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
 <!-- physics-7-units-04-06-pass-rule-20261230 -->
 **30 December 2026 UTC — [Physics 7 Units 4, 5 and 6 final checks: new pass rule](physics-7-units-04-06-pass-rule-20261230.md).** **Installed on production at 21:52 UTC with John's approval.** A skill with one question counts only in the total, so one slip no longer fails the whole check. The questions, the 80% limit and the readiness needed to start stay the same. No pupil has used the new rule yet. Production QA not run (paused by owner). Owner usability acceptance: not given.
