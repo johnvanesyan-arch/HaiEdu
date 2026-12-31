@@ -90,3 +90,5 @@ Recommendation: A first, because it reaches the final check soonest and needs no
 Delayed by John on 30 December and still required: backups with a tested restore, a permanent email address, and a legal check of the privacy wording. Also needed: a school, a teacher, a person who answers questions, and a physics teacher who reads the Unit 3 questions, starting with the 48 in the final check.
 
 Affected production QA: none; this is a document. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+**Finding while starting step 5 (31 December 2026, not decided).** The pupil's unit list shows names without numbers. Asked to open "Unit 3", John opened Unit 2 first and had to ask which name is Unit 3. A teacher who says "open Unit 3" would cause the same question. Possible fix: show the unit's number before its name. Nothing is changed.
