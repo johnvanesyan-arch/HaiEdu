@@ -6,6 +6,7 @@ export {mountWrittenWork} from './written-work.mjs';
 export {assessmentResultMarkup,assessmentScopeMarkup,schoolCheckResultMarkup,schoolCheckStatus,schoolCheckPercent,schoolAttemptMarkup} from './assessment-reporting.mjs';
 export {contractMarkup} from './analytics-provenance.mjs';
 export {skillAttentionBand,classSkillOverview,skillMatrixCell,skillEvidenceMarkup,schoolSkillCardsMarkup,supportEvidence,answeredBeforeCheck,pupilNextStep,activeWorkProgress,recentAccuracySummary,workKindLabel} from './teacher-skill-evidence.mjs';
+export {rememberSentPractice,sentPracticeStatus,sentPracticeNote,sentPracticeStep} from './teacher-pupil-practice.mjs';
 export {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY} from './config.js';
 export {roleDestination} from './account-roles.js';
 export {createClient} from './supabase-browser.bundle.mjs';

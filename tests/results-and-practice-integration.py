@@ -14,7 +14,7 @@ repeat = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(repeat)
 years, names, handover, staff, work, locks = repeat.years, repeat.names, repeat.handover, repeat.staff, repeat.work, repeat.locks
 require, check, value, execute, p0001, Pupil = repeat.require, repeat.check, repeat.value, repeat.execute, repeat.p0001, repeat.Pupil
-RESULTS, PRACTICE, EDITED, SKILLS, HELP = (f'supabase/releases/{n}/' for n in ('pupil-results-1', 'sent-practice-1', 'sent-practice-2', 'sent-practice-3', 'sent-practice-4'))
+RESULTS, PRACTICE, EDITED, SKILLS, HELP, PUPILS = (f'supabase/releases/{n}/' for n in ('pupil-results-1', 'sent-practice-1', 'sent-practice-2', 'sent-practice-3', 'sent-practice-4', 'sent-practice-5'))
 HISTORY, TEACHER, STUDENT = 'service_student_history', 'service_sent_practice_teacher', 'service_sent_practice_student'
 BAD, STALE = p0001('assignment_request_invalid'), p0001('assignment_preview_stale')
 
@@ -270,6 +270,41 @@ def run(profile):
         done = learn(learner, 'answer', {'id': small, 'itemId': made['small'], 'value': chosen})['practice']
         require(done['correct'] == right and [m['right'] for m in done['mistakes']] == ['small option b'] * (1 - right), f'practice_small_mark:{done}')
     check('a question with small-letter options is opened, chosen and marked correctly')
+
+    # ---- Where each pupil's newest practice stands, for the teacher's pupil list.
+    listed = teach('list')
+    install(profile, PUPILS)
+    require('pupils' not in listed and {k: v for k, v in teach('list').items() if k != 'pupils'} == listed, 'practice_pupils_changed_the_list')
+    number = lambda pupil: str(pupil.person['studentId'])
+    stands = lambda: {p['studentId']: p for p in teach('list')['pupils']}
+    now = stands()
+    # Pupil 3's cancelled practice is not named; the newer one, which was not opened, is.
+    require({k: (v['id'], v['state'], v['correct'], v['questionCount']) for k, v in now.items()} == {
+        number(learner): (small, 'finished', 0, 1), number(helped): (later, 'finished', 1, 1),
+        number(slow): (practice, 'started', None, 3), number(idle): (later, 'not_started', None, 1)}, f'practice_pupils:{now}')
+    require(all(p['skillId'] == skill and p['overdue'] is False for p in now.values()) and now[number(learner)]['workedAt'] == now[number(learner)]['finishedAt']
+            and now[number(slow)]['workedAt'] and now[number(slow)]['finishedAt'] is None and now[number(idle)]['workedAt'] is None, f'practice_pupils_times:{now}')
+    unopened = teach('send', order(itemIds=[made['number']], enrollmentIds=[enrolled[0]], dueOn=None))['id']
+    # A newer practice speaks for the pupil, and the day they last worked stays.
+    require((stands()[number(learner)]['id'], stands()[number(learner)]['state']) == (unopened, 'not_started')
+            and stands()[number(learner)]['workedAt'] == now[number(learner)]['workedAt'], 'practice_pupils_newest')
+    teach('cancel', {'id': unopened})
+    require(stands() == now, 'practice_pupils_after_cancel')
+
+    def with_change(table, change, where, wanted):
+        with profile.connect() as c:
+            c.execute(f'ALTER TABLE {table} DISABLE TRIGGER USER')
+            before = c.execute(f'SELECT {change[0]} FROM {table} WHERE {where[0]}=%s', [where[1]]).fetchone()[0]
+            c.execute(f'UPDATE {table} SET {change[0]}=%s WHERE {where[0]}=%s', [change[1], where[1]])
+        seen = stands()
+        with profile.connect() as c:
+            c.execute(f'UPDATE {table} SET {change[0]}=%s WHERE {where[0]}=%s', [before, where[1]])
+            c.execute(f'ALTER TABLE {table} ENABLE TRIGGER USER')
+        require(wanted(seen) and stands() == now, f'practice_pupils_{change[0]}:{seen}')
+    with_change('private.sent_practice', ('due_on', '2020-01-01'), ('id', practice), lambda seen: seen[number(slow)]['overdue'] is True and seen[number(learner)]['overdue'] is False)
+    with_change('public.institutional_class_enrollments', ('status', 'ended'), ('id', enrolled[2]), lambda seen: number(slow) not in seen and len(seen) == 3)
+    require([repeat.kept(profile, p) for p in people] == records and [repeat.skills(profile, p) for p in people] == totals, 'practice_pupils_changed_course_records')
+    check('the class list says where each pupil stands with their newest practice, and forgets cancelled practice and pupils who left')
 
     # ---- The published help beside a mistake.
     plain = learn(learner, 'open', {'id': practice})['practice']

@@ -5,7 +5,7 @@ const object=value=>value&&typeof value==='object'&&!Array.isArray(value);
 // Opening the class Assignments tab reads three lists. Permit only those exact
 // read operations in already inspected class/unit scopes; no delivery, draft,
 // review, upload, cancellation or publication operation is authorized here.
-// Opening a class with weak skills, or its Skills tab, also lists sent practice; choosing, sending and cancelling it stay blocked.
+// Opening a class, or its Skills tab, also lists sent practice; choosing, sending and cancelling it stay blocked.
 export function teacherSentListReadAllowed(service,body,contexts=[]) {
   const practice=service==='manage-teacher-task-delivery'&&body?.action==='practice_list';
   if (!practice&&(!Object.hasOwn(actions,service)||body?.action!==actions[service])||!object(body)||Object.keys(body).length!==3) return false;
@@ -18,7 +18,7 @@ export function teacherSentListReadAllowed(service,body,contexts=[]) {
     && (custom||['current','history'].includes(payload.state)));
 }
 
-// Opening a class with weak skills lists its sent practice at once. For suites
+// Opening a class lists its sent practice at once. For suites
 // without an inspected scope list; the service still checks the class itself.
 export function sentPracticeListReadAllowed(service,body) {
   return teacherSentListReadAllowed(service,body,[body?.context])&&service==='manage-teacher-task-delivery';

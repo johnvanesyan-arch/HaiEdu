@@ -59,17 +59,20 @@ Read on 31 December 2026, before step 1.
 | Step | John's answer, 31 December | Checked in the records |
 | --- | --- | --- |
 | 1. School admin Home | Clear ("yes") | The school admin account signed in at 16:04 UTC |
-| 2. Teacher finds who needs help | **Unclear**: the data should be more intuitive | See the findings below |
-| 3. Send a practice | Sent | Five Unit 3 questions on S04, saved at 16:19 UTC, due 3 January; not started by the pupil |
+| 2. Teacher finds who needs help | First **unclear**: the data should be more intuitive. After the release of the new pages: **clear** ("Class data is clear") | See the findings below |
+| 3. Send a practice | Sent | Five Unit 3 questions on S04, saved at 16:19 UTC, due 3 January |
+| 4. Pupil finishes the sent practice | "For now it looks good" | Started 19:08, finished 19:21 UTC; 3 of 5 right. Both wrong answers were marked correctly |
 
-**Findings from step 2.** Traced in the code and repeated with made-up pupils. All four are fixed in [Teacher class data](teacher-class-data-20261231.md), which is built but not released.
+**Findings from step 2.** Traced in the code and repeated with made-up pupils. All four are fixed in [Teacher class data](teacher-class-data-20261231.md), live since 31 December 2026.
 
 1. **The next step can name the wrong skill.** It skips every skill that has results from more than one kind of work. For the test pupil it recommends S07 (29%) although S04 is lowest (25% in practice).
 2. **An old starting check keeps a pupil flagged.** The check is taken once and never changes. A made-up pupil with 88% in practice on every skill still counts as needing support.
 3. **The skills table hides weak skills.** A cell with two kinds of results says only "separate results", in a green tint, even when one is weak. Columns show codes, not names.
 4. **The pupil's skill list can show the milder result.** S04 shows 43% from the starting check, not 25% from practice.
 
-John approved the mock-ups of the pupils tab, the skills tab and the pupil's panel. He judges step 2 again after the release.
+John approved the mock-ups of the pupils tab, the skills tab and the pupil's panel. After the release he judged step 2 again: clear.
+
+**Finding from step 4. [The fix](sent-practice-beside-pupil-20261231.md) is built, not released.** A finished sent practice does not change the pupil's skill result. This is the [documented design](results-and-sent-practice-20261226.md), but on the new teacher pages it leaves a loop: S04 still shows 25% and the page still suggests sending practice, without saying that one was just finished. Its results are only under the skills tab, in the list of sent practice.
 
 ## Which test pupil
 

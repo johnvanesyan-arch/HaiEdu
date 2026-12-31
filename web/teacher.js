@@ -7,7 +7,7 @@ import { teacherDate, teacherDateTime } from './teacher-dates.mjs';
 import { mountTeacherClassWorkspace } from './teacher-class-workspace.mjs';
 import { mountTeacherLibrary } from './teacher-library-workspace.mjs';
 import {mountAssignmentActivity} from './assignment-activity.mjs';
-import {mountTeacherReview,mountTeacherToday,todayRequest,rememberTeacherClass,clearTeacherRecent,subjectArtwork,renderArchive,mountWrittenWork,assessmentResultMarkup,assessmentScopeMarkup,contractMarkup,skillAttentionBand,classSkillOverview,skillMatrixCell,skillEvidenceMarkup,schoolCheckResultMarkup,schoolCheckStatus,schoolCheckPercent,schoolAttemptMarkup,schoolSkillCardsMarkup,supportEvidence,answeredBeforeCheck,pupilNextStep,activeWorkProgress,recentAccuracySummary,workKindLabel,SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,roleDestination,createClient} from "./teacher-dependencies.bundle.mjs";
+import {mountTeacherReview,mountTeacherToday,todayRequest,rememberTeacherClass,clearTeacherRecent,subjectArtwork,renderArchive,mountWrittenWork,assessmentResultMarkup,assessmentScopeMarkup,contractMarkup,skillAttentionBand,classSkillOverview,skillMatrixCell,skillEvidenceMarkup,schoolCheckResultMarkup,schoolCheckStatus,schoolCheckPercent,schoolAttemptMarkup,schoolSkillCardsMarkup,supportEvidence,answeredBeforeCheck,pupilNextStep,activeWorkProgress,recentAccuracySummary,workKindLabel,rememberSentPractice,sentPracticeStatus,sentPracticeNote,sentPracticeStep,SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,roleDestination,createClient} from "./teacher-dependencies.bundle.mjs";
 
 // A delayed async head entry must not start a second read after SDK startup.
 window.__haieduTeacherHomeStartup ||= Object.freeze({claim:()=>null,cancel:()=>{}});
@@ -788,10 +788,11 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
       isCurrent:()=>Boolean(dashboard?.institutionalTeacher) && owner===actorId && viewVersion===dashboardLoadVersion
         && classVersion===institutionalUnitLoadVersion && selectedClassId===klass.id
         && selectedClass()?.assignmentId===klass.assignmentId,
-      isSupport:studentHasNeedsSupport,hasWeakSkills:(klass.students??[]).some(student=>supportOrDeveloping(student)),canLeave:allowTeacherLeave,
+      isSupport:studentHasNeedsSupport,canLeave:allowTeacherLeave,
       onBeforeTab:()=>{closeDrawer({restoreFocus:false});disposeWriting();disposeWriting=()=>{};$("teacherWrittenWork").replaceChildren();},
       onFilterChange:()=>renderSchoolRoster(klass),
       onPracticeSkills:ids=>{if(String(klass.practiceSkillIds)===String(ids))return;klass.practiceSkillIds=ids;renderSkillOverview(klass);refreshRoster(klass);},
+      onSentPractice:rows=>{if(rememberSentPractice(klass.students,rows))refreshRoster(klass);},
       onInvites:()=>{void loadSchoolList(klass);},
       onRoute:url=>navigateTeacherView(url.searchParams.get('view'),true,url),
       libraryHref:$("teacherResourcesLink").getAttribute('href')});
@@ -1201,8 +1202,6 @@ function studentHasNeedsSupport(student) {
   return (student.matrix ?? []).some((skill) => skillAttentionBand(skill) === "needs_support");
 }
 
-const supportOrDeveloping = (student) => (student.matrix ?? []).some((skill) => skillAttentionBand(skill));
-
 function studentHasRequiredReview(student) {
   return ["review_required_attempt_2", "review_required_attempt_3"].includes(student.chapterReview?.lifecycleState);
 }
@@ -1225,6 +1224,11 @@ const canSendPractice = (klass) => Boolean(dashboard?.institutionalTeacher && kl
 const hasPracticeQuestions = (klass, skillId) => !klass.practiceSkillIds || klass.practiceSkillIds.includes(skillId);
 const sendPracticeButton = (skillId, nameHy, { primary = true, student = null } = {}) =>
   `<button type="button" class="${primary ? "" : "ghost"}" data-send-practice="${escapeHtml(skillId)}" data-send-practice-name="${escapeHtml(nameHy)}"${student ? ` data-send-practice-student="${escapeHtml(student.id)}"` : ""} aria-label="${escapeHtml(["Ուղարկել վարժանք", student?.displayName, nameHy].filter(Boolean).join(" · "))}">Ուղարկել վարժանք</button>`;
+
+// A finished practice leads to its answers, where a new one can also be sent.
+const canOpenPractice = (klass) => Boolean(dashboard?.institutionalTeacher && klass?.assignmentId && klass.selectedUnit);
+const sentPracticeButton = (sent, nameHy, { primary, student }) =>
+  `<button type="button" class="${primary ? "" : "ghost"}" data-sent-practice-open="${escapeHtml(sent.id)}" aria-label="${escapeHtml(["Տեսնել պատասխանները", student.displayName, nameHy].filter(Boolean).join(" · "))}">Տեսնել պատասխանները</button>`;
 
 function classOverview(klass) {
   return classSkillOverview(klass.students ?? [], klass.skills ?? dashboard?.skills ?? []);
@@ -1384,9 +1388,12 @@ function renderSchoolRoster(klass) {
     // A finished unit is already said by the check beside it.
     const step = next.kind === "practice" || next.action === "unit_complete" ? "" : next.action === "finish_active_session" && progress ? "" : next.text;
     const estimate = weakest?.estimate;
-    const support = weakest ? `<strong>${escapeHtml(weakest.row.nameHy ?? weakest.row.code)}</strong><span><span class="school-pill ${escapeHtml(estimate.band)}">${estimate.band === "needs_support" ? "Աջակցություն է պետք" : "Զարգացող"} · ${escapeHtml(estimate.percent)}%</span> <span class="subtle small">${escapeHtml([workKindLabel(estimate), `${estimate.evidenceCount} պատասխան`, answeredBeforeCheck(estimate.lastAttemptAt, student.latestMasteryCheck) ? "ստուգման ավարտից առաջ" : ""].filter(Boolean).join(" · "))}</span></span>${more ? `<button class="link-button school-more-support" type="button" data-open-student="${escapeHtml(student.id)}" data-focus-support="true">և ևս ${more} հմտություն</button>` : ""}` : "";
-    const sendable = weakest && canSendPractice(klass) && hasPracticeQuestions(klass, weakest.row.skillId);
-    const action = sendable ? sendPracticeButton(weakest.row.skillId, weakest.row.nameHy ?? weakest.row.code, { primary: next.kind === "practice" && estimate.band === "needs_support", student })
+    const sent = weakest ? sentPracticeStatus(student, weakest.row) : null;
+    const support = weakest ? `<strong>${escapeHtml(weakest.row.nameHy ?? weakest.row.code)}</strong><span><span class="school-pill ${escapeHtml(estimate.band)}">${estimate.band === "needs_support" ? "Աջակցություն է պետք" : "Զարգացող"} · ${escapeHtml(estimate.percent)}%</span> <span class="subtle small">${escapeHtml([workKindLabel(estimate), `${estimate.evidenceCount} պատասխան`, answeredBeforeCheck(estimate.lastAttemptAt, student.latestMasteryCheck) ? "ստուգման ավարտից առաջ" : ""].filter(Boolean).join(" · "))}</span></span>${sentPracticeNote(sent)}${more ? `<button class="link-button school-more-support" type="button" data-open-student="${escapeHtml(student.id)}" data-focus-support="true">և ևս ${more} հմտություն</button>` : ""}` : "";
+    const primary = next.kind === "practice" && estimate?.band === "needs_support";
+    const sendable = weakest && sent?.kind !== "open" && canSendPractice(klass) && hasPracticeQuestions(klass, weakest.row.skillId);
+    const action = sent?.kind === "finished" && canOpenPractice(klass) ? sentPracticeButton(sent, weakest.row.nameHy ?? weakest.row.code, { primary, student })
+      : sendable ? sendPracticeButton(weakest.row.skillId, weakest.row.nameHy ?? weakest.row.code, { primary, student })
       : `<button class="ghost" type="button" data-open-student="${escapeHtml(student.id)}" aria-label="${escapeHtml(`Դիտել · ${student.displayName}`)}">Դիտել</button>`;
     return `<article class="roster-row school-roster-row" data-testid="school-roster-row" data-roster-student="${escapeHtml(student.id)}" aria-label="${escapeHtml(student.displayName)}">
       <div><button class="link-button roster-name" type="button" data-open-student="${escapeHtml(student.id)}">${escapeHtml(student.displayName)}</button><span class="subtle small">${student.latestActivityAt ? `Վերջին աշխատանքը՝ ${schoolDate(student.latestActivityAt) ?? "—"}` : "Դեռ չի սկսել"}</span></div>
@@ -1413,9 +1420,13 @@ function renderSchoolStudentPanel(data, klass, skillId, focusTarget) {
   const unitTitle = data.selectedUnit?.unitTitleHy ?? klass?.selectedUnit?.unitTitleHy ?? null;
   const weakest = next.weakest;
   const pupil = { id: data.student?.id ?? data.id, displayName: $("studentDrawerName").textContent };
-  const canSend = weakest && canSendPractice(klass) && hasPracticeQuestions(klass, weakest.row.skillId);
-  const reason = next.kind === "practice" ? `<p class="subtle small">Սա ամենացածր արդյունքն է՝ ${escapeHtml([`${weakest.estimate.percent}%`, workKindLabel(weakest.estimate), `${weakest.estimate.evidenceCount} պատասխան`].filter(Boolean).join(" · "))}։</p>` : "";
-  const nextCard = `<section class="school-fact school-next" aria-labelledby="schoolNextTitle" data-testid="school-next-step"><div><h3 id="schoolNextTitle">Հաջորդ քայլը</h3>${progress ? `<p>${escapeHtml(progress)}</p>` : ""}<p class="class-data-headline">${escapeHtml(next.text ?? "—")}</p>${reason}</div>${canSend ? sendPracticeButton(weakest.row.skillId, weakest.row.nameHy ?? weakest.row.code, { primary: next.kind === "practice", student: pupil }) : ""}</section>`;
+  // The class list knows what was sent; one pupil's own record does not.
+  const inClass = klass?.students?.find((student) => student.id === pupil.id);
+  const sent = weakest ? sentPracticeStatus(inClass, weakest.row) : null;
+  const sentStep = next.kind === "practice" ? sentPracticeStep(sent, weakest.row.nameHy ?? weakest.row.code, weakest.estimate.percent) : null;
+  const canSend = weakest && sent?.kind !== "open" && canSendPractice(klass) && hasPracticeQuestions(klass, weakest.row.skillId);
+  const reason = sentStep ? `<p class="subtle small">${sentStep.reason}</p>` : next.kind === "practice" ? `<p class="subtle small">Սա ամենացածր արդյունքն է՝ ${escapeHtml([`${weakest.estimate.percent}%`, workKindLabel(weakest.estimate), `${weakest.estimate.evidenceCount} պատասխան`].filter(Boolean).join(" · "))}։</p>` : "";
+  const nextCard = `<section class="school-fact school-next" aria-labelledby="schoolNextTitle" data-testid="school-next-step"><div><h3 id="schoolNextTitle">Հաջորդ քայլը</h3>${progress ? `<p>${escapeHtml(progress)}</p>` : ""}<p class="class-data-headline">${escapeHtml(sentStep?.text ?? next.text ?? "—")}</p>${reason}</div>${sent?.kind === "finished" && canOpenPractice(klass) ? sentPracticeButton(sent, weakest.row.nameHy ?? weakest.row.code, { primary: next.kind === "practice", student: pupil }) : canSend ? sendPracticeButton(weakest.row.skillId, weakest.row.nameHy ?? weakest.row.code, { primary: next.kind === "practice", student: pupil }) : ""}</section>`;
   const reviewsDone = Number(review?.requiredReviewsCompleted ?? 0) + Number(review?.optionalReviewsCompleted ?? 0);
   const checkCard = `<section class="school-fact" aria-labelledby="schoolCheckTitle"><h3 id="schoolCheckTitle">Յուրացման ստուգում</h3>${schoolCheckResultMarkup(check, sessions)}${check && schoolCheckPassed(check) ? "<p>Գլխի կրկնությունը պարտադիր չէ։</p>" : ""}${check?.assessmentResult ? assessmentScopeMarkup({ disclosure: true }) : ""}</section>`;
   const accuracyLine = accuracy ? `<p class="school-recent-accuracy" data-testid="school-recent-accuracy"><span class="stat-label">Վերջին պատասխանների ընդհանուր ճշգրտություն</span><span>${escapeHtml(`${accuracy.kind} · վերջին ${accuracy.count} պատասխաններից ${accuracy.percent}%-ը ճիշտ է`)}</span></p>` : "";
@@ -1435,7 +1446,7 @@ function renderSchoolStudentPanel(data, klass, skillId, focusTarget) {
     <div class="school-panel" data-teacher-view="school">
     <p class="subtle small">${escapeHtml(["Այս դասարանի գրառումները", klass?.name, unitTitle].filter(Boolean).join(" · "))}</p>
     ${nextCard}
-    ${schoolSkillCardsMarkup(data.matrix ?? data.skills ?? [], data.academicContext ?? {}, check)}
+    ${schoolSkillCardsMarkup(data.matrix ?? data.skills ?? [], data.academicContext ?? {}, check, inClass)}
     ${checkCard}
     <details class="school-more-details" data-testid="school-work-history"><summary>Աշխատանքների պատմություն · ${sessions.length}</summary><section class="teacher-assessment-history">
       ${sessionRows ? `<p class="subtle small" data-testid="history-recent-notice">Ցուցադրվում են այս դասարանի վերջին աշխատանքները։</p>${assessmentScopeMarkup({ disclosure: true })}<ol class="assessment-history-list">${sessionRows}</ol>` : "<p>Աշխատանքների պատմությունը դեռ դատարկ է։</p>"}</section></details>
@@ -1453,11 +1464,12 @@ function renderSchoolStudentPanel(data, klass, skillId, focusTarget) {
       <div class="matrix-wrap"><table class="attempt-table"><thead><tr><th>Հարց</th><th>Արդյունք</th><th>Օգնություն</th><th>Ժամանակ</th></tr></thead><tbody>${attempts || '<tr><td colspan="4">Տվյալ չկա</td></tr>'}</tbody></table></div>
     </details>
     </div>`;
-  $("studentDrawerContent").querySelector("[data-send-practice]")?.addEventListener("click", (event) => {
+  $("studentDrawerContent").querySelector("[data-send-practice],[data-sent-practice-open]")?.addEventListener("click", (event) => {
     const button = event.currentTarget;
     if (!classWorkspace?.canLeave()) return;
     closeDrawer({ restoreFocus: false });
-    classWorkspace.sendPractice(button.dataset.sendPractice, button.dataset.sendPracticeName, button.dataset.sendPracticeStudent);
+    if (button.dataset.sentPracticeOpen) classWorkspace.openSentPractice(button.dataset.sentPracticeOpen);
+    else classWorkspace.sendPractice(button.dataset.sendPractice, button.dataset.sendPracticeName, button.dataset.sendPracticeStudent);
   });
   if (skillId) {
     const card = [...$("studentDrawerContent").querySelectorAll("[data-skill-evidence]")].find((node) => node.dataset.skillEvidence === skillId);

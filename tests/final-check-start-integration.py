@@ -25,7 +25,7 @@ require, check, held, close, value, p0001 = repeat.require, repeat.check, work.h
 FORWARD = 'supabase/releases/final-check-start-1/forward.sql'
 RESTORE = 'supabase/releases/final-check-start-1/restore.sql'
 LATER = [f'supabase/releases/{name}/forward.sql' for name in ('pupil-results-1', 'sent-practice-1', 'sent-practice-2', 'sent-practice-3',
-                                                              'sent-practice-4', 'regions-1')]
+                                                              'sent-practice-4', 'sent-practice-5', 'regions-1')]
 CLASS = 6
 ASSESSED, PRACTICE = ('SELECT public.service_assessed_audio(%s,%s,%s,%s,%s,%s)', 'SELECT public.service_learning_audio(%s,%s,%s,%s,%s,NULL)')
 

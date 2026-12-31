@@ -48,6 +48,7 @@ PRACTICE = 'supabase/releases/sent-practice-1/forward.sql'
 PRACTICE_EDITED = 'supabase/releases/sent-practice-2/forward.sql'
 PRACTICE_SKILLS = 'supabase/releases/sent-practice-3/forward.sql'
 PRACTICE_HELP = 'supabase/releases/sent-practice-4/forward.sql'
+PRACTICE_PUPILS = 'supabase/releases/sent-practice-5/forward.sql'
 REGIONS = 'supabase/releases/regions-1/forward.sql'
 
 
@@ -99,7 +100,7 @@ def main():
     runner_files += ['scripts/local-staging-class-entry.mjs', 'scripts/class-entry-layout.mjs', 'tests/fixtures/staging_class_entry.py']
     runner_files += ['scripts/local-staging-class-learning.mjs', 'tests/fixtures/staging_class_learning.py']
     runner_files += ['scripts/local-staging-class-mastery.mjs', 'tests/fixtures/staging_class_mastery.py']
-    runner_files += (*RELEASES, RESULTS_BASE, RESULTS, PRACTICE, PRACTICE_EDITED, PRACTICE_SKILLS, PRACTICE_HELP, REGIONS)
+    runner_files += (*RELEASES, RESULTS_BASE, RESULTS, PRACTICE, PRACTICE_EDITED, PRACTICE_SKILLS, PRACTICE_HELP, PRACTICE_PUPILS, REGIONS)
     proof['runnerSources'] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in runner_files}
     # Generated identities, service keys and data exist only in private temporary
     # files/owned containers. Only the sanitized result survives cleanup.
@@ -125,8 +126,9 @@ def main():
                     connection.execute((ROOT / PRACTICE_EDITED).read_text())
                     connection.execute((ROOT / PRACTICE_SKILLS).read_text())
                     connection.execute((ROOT / PRACTICE_HELP).read_text())
+                    connection.execute((ROOT / PRACTICE_PUPILS).read_text())
                     connection.execute((ROOT / REGIONS).read_text())
-                proof['laterReleases'] = {'packages': (*RELEASES, RESULTS, PRACTICE, PRACTICE_EDITED, PRACTICE_SKILLS, PRACTICE_HELP, REGIONS), 'curriculumLock': 'stand-in', 'currentStartViews': 'stand-in',
+                proof['laterReleases'] = {'packages': (*RELEASES, RESULTS, PRACTICE, PRACTICE_EDITED, PRACTICE_SKILLS, PRACTICE_HELP, PRACTICE_PUPILS, REGIONS), 'curriculumLock': 'stand-in', 'currentStartViews': 'stand-in',
                                           'guardedFunctionRecord': 'stand-in', 'practiceHostedEdits': 'not installed'}
                 fixture = seed_roles(database, assessment_files=assessment_files, mastery=mastery or class_learning or class_mastery, pilot=pilot)
                 if class_entry:
