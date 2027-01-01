@@ -168,6 +168,12 @@ for (const width of [390, 768, 1280]) for (const zoom of [1, 2]) test(`school pa
   await expect(rows.nth(0)).toContainText('Աջակցություն է պետք · 41%'); await expect(rows.nth(0)).toContainText('0 / 1');
   await expect(rows.nth(1)).toContainText('Աջակցություն է պետք · 44%'); await expect(rows.nth(1)).toContainText('օգնությամբ՝ 2'); await expect(rows.nth(1)).toContainText('Այո');
   await expect(rows.nth(2)).toContainText('Կայուն · 86%'); await expect(rows.nth(2)).not.toContainText('օգնությամբ');
+  // A screen reader hears what each value means in both layouts: from the headings when wide, beside the value when stacked.
+  const stacked = await box.locator('thead').evaluate(el => getComputedStyle(el).display === 'none');
+  assert.equal(stacked, width === 390 || zoom === 2);
+  const spoken = await box.ariaSnapshot(), heading = 'Սխալ՝ վերջին ստուգման ժամանակ';
+  assert.equal(spoken.split('\n').filter(line => line.includes(heading) && line.trim().startsWith('- cell')).length, stacked ? 3 : 0, spoken);
+  assert.equal(spoken.includes('columnheader "' + heading), !stacked, spoken);
   await expect(box).not.toContainText('SYN-1'); await expect(page.getByTestId('review-status-note')).toBeVisible();
   assert.equal(await fits(page, '[data-testid="review-skills"]'), true, 'no sideways scrolling');
   if (width === 390 && zoom === 1) assert.equal(await rows.nth(0).locator('td').last().evaluate(td => { const [label, pill] = [...td.children].map(el => el.getBoundingClientRect()); return pill.top < label.bottom; }), true, 'the status sits beside its label on a phone');

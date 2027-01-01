@@ -132,7 +132,7 @@ export function reviewSkillsMarkup(reviewSkills = [], rows = []) {
     const helped = Number(skill.hintAssistedResponses) || 0;
     const cells = [`<span class="review-skill-value">${esc(skill.independentCorrect)} / ${esc(skill.independentObservations)}${helped ? `<span class="subtle small">օգնությամբ՝ ${helped}</span>` : ''}</span>`,
       `<span class="review-skill-value">${skill.failedLatestMastery ? 'Այո' : 'Ոչ'}</span>`, status(row)];
-    return `<tr role="row" data-testid="review-skill-row"><th role="rowheader" scope="row">${esc(skill.nameHy ?? row?.nameHy ?? skill.code ?? '—')}</th>${cells.map((cell, i) => `<td role="cell"><span class="review-skill-label" aria-hidden="true">${REVIEW_COLUMNS[i]}</span>${cell}</td>`).join('')}</tr>`;
+    return `<tr role="row" data-testid="review-skill-row"><th role="rowheader" scope="row">${esc(skill.nameHy ?? row?.nameHy ?? skill.code ?? '—')}</th>${cells.map((cell, i) => `<td role="cell"><span class="review-skill-label">${REVIEW_COLUMNS[i]}</span>${cell}</td>`).join('')}</tr>`;
   };
   return `<div class="review-skills" data-testid="review-skills"><table role="table" aria-label="Գլխի կրկնության հմտությունների տվյալներ"><thead role="rowgroup"><tr role="row">${['Հմտություն', ...REVIEW_COLUMNS].map(label => `<th role="columnheader" scope="col">${label}</th>`).join('')}</tr></thead><tbody role="rowgroup">${reviewSkills.map(line).join('')}</tbody></table></div>
     <p class="subtle small" data-testid="review-status-note">Վիճակը ցույց է տալիս վերջին այն աշխատանքի արդյունքը, որտեղ բավարար պատասխաններ կան։</p>`;
