@@ -145,7 +145,8 @@ export function createClassMasteryHooks(config) {
     if(s.label!=='A')await expect(rosterRow.getByTestId('school-next-cell')).toContainText('Առաջարկվում է կրկնել գլուխը։');
     await page.locator('#roster [data-open-student="'+student.id+'"]').filter({visible:true}).first().click();
     await openTeacherPupilHistory(page);const teacherHistory=page.getByTestId('school-work-history').getByRole('list');await expect(teacherHistory.getByRole('listitem')).toHaveCount(expectedIds.length);
-    await expect(page.locator('#studentDrawerContent')).toContainText(s.label==='A'?detail.intervention.messageHy:'Առաջարկվում է կրկնել գլուխը։');
+    await expect(page.getByTestId('school-next-step')).toContainText(s.label==='A'?'Ստուգումը հանձնված է։':'Առաջարկվում է կրկնել գլուխը։');
+    await page.getByTestId('more-details').locator(':scope > summary').click();await expect(page.getByTestId('review-skill-row')).toHaveCount(1);await expect(page.getByTestId('review-skill-row')).toContainText(detail.matrix[0].nameHy);
     for(const record of records){const row=detail.sessions.find(x=>x.id===record.sessionId);assert.equal(row.correct,record.correct);assert.equal(row.answered,2);assert.ok(Number.isFinite(Date.parse(row.completedAt)));}
     for(const [name,body] of [['start-learning-session',{...selection(c),mode:'mastery_check'}],['get-chapter-mastery-lifecycle',{...selection(c),mode:'mastery_check'}],['get-session-item',{sessionId:records[0].sessionId}],['submit-mastery-answer',records[0].answer]])denied(await call(name,body));
     const controlDetail=positive(await call('get-teacher-student',{studentId:student.id,classId:s.class,...teacherSelection,assignmentId:s.assignment}));assert.deepEqual(controlDetail.sessions,[]);assert.deepEqual(controlDetail.recentAttempts,[]);assert.equal(controlDetail.attempts,0);assert.equal(controlDetail.chapterReview,null);assert.ok(controlDetail.matrix.every(x=>x.evidenceCount===0&&x.estimates.length===0&&x.percent===null));
