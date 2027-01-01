@@ -45,6 +45,10 @@ The list, the order and the count are shared core and use only each course's own
 - New tests cover the unit name on pupil, teacher and school views, and the order and numbers on the course page.
 - Not done: a signed-in check on the live site.
 
+## Also in this pull request: a development package update
+
+`ws` goes from 8.23.0 to 8.23.4 in `package-lock.json`, with the refreshed build record. John approved adding it here. It closes two high-severity alerts (GHSA-w7p6-25gg-jppr, GHSA-25qv-j4h4-x525) and two more findings of `npm audit`, which then reports none. The package comes in only through the tool that builds test versions of server functions. No page file changed. The deployed functions' own copies were not inspected. It replaces Dependabot's pull request 666, whose checks fail because the build record was not refreshed.
+
 ## Affected production QA
 
 Unaffected scripts: the suites that read the course title check that it contains the unit title, which stays true. No script matched the changed wording or groups. Trigger paths were added to seven workflows.
