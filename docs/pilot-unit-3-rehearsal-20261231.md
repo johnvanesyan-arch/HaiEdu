@@ -108,3 +108,11 @@ Affected production QA: none; this is a document. Production QA not run (paused 
 **Practising toward step 6, 1 January 2027.** John finished one practice on S06 (4 of 5 right, no help). The live data and his screenshots agree: S06 is ready, 1 of 4 required skills, and S01, S03 and S04 still need 3, 4 and 4 right answers.
 
 - **Finding, not built:** the ready skill S06 shows 47% while S02, not ready, shows 49%. Both labels follow the rules: the percentage is an overall score, and recent answers can make a skill ready. Side by side they look contradictory. Proposed: change what the page shows for a skill that is ready through recent answers, not the rule. To be drawn after steps 6 to 10.
+
+**Step 6, 1 January 2027: taken, John's judgement not given yet.** All four required skills became ready and the check opened (13:56 UTC). It ended at 14:02 UTC as not passed: 5 of 10 counted answers, 50%, attempt 1 of 3, deliberately. The page and the live data agree. Findings by the agent, not built:
+
+1. The result page names no weak skill. The required skills with mistakes were S06 (0 of 2), S03 (1 of 3) and S01 (1 of 2).
+2. It does not say that 80% is needed.
+3. «Ստուգարքը չի անցել» says that the check, not the pupil, did not pass. The page also mixes «ստուգարք» and «ստուգում».
+4. After the check the skills list no longer puts required skills first: optional S02 and S05 are at the top and required S06 is folded.
+5. «Չի սահմանափակում ստուգարքի հասանելիությունը» is heavy for Grade 7. Possible wording: «Ստուգման համար պարտադիր չէ».
