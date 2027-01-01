@@ -142,6 +142,8 @@ on:
       - web/app.js
       - web/assessment-reporting.mjs
       - web/teacher-dates.mjs
+      - web/unit-names.mjs
+      - web/unit-numbering.mjs
       - web/base.css
       - web/components.css
       - web/config.js

@@ -35,15 +35,31 @@ export function courseSteps(data, baselineKind = 'native') {
     : steps.diagnostic.available ? 'diagnostic' : null;
   const readiness = required.length && required.every(skill => typeof skill.ready === 'boolean')
     ? {ready: readyCount, required: required.length} : null;
-  return {steps, next, readiness, reviewRequired, passed, finished};
+  // What the final check still waits for, nearest first. The server counts the missing answers;
+  // a reply without the count keeps the unit's own order.
+  const waiting = readiness && unlocked && !finished && !reviewRequired && !retryReady && steps.mastery_check.enabled;
+  const needed = waiting ? required.filter(skill => !skill.ready)
+    .sort((a, b) => (a.answersNeeded ?? Infinity) - (b.answersNeeded ?? Infinity) || 0) : [];
+  return {steps, next, readiness, needed, reviewRequired, passed, finished};
 }
 
 export function questionSummary(spec) {
   return `${spec.questions}${uiText("learn.workspace.course-page.load.024",undefined,learnerWorkspaceTextHy)}${spec.hintsAllowed ? uiText("learn.workspace.course-page.load.025",undefined,learnerWorkspaceTextHy) : uiText("learn.workspace.course-page.load.026",undefined,learnerWorkspaceTextHy)}`;
 }
 
+// The fewest right answers without help the server still needs for one skill, or '' when it sent no count.
+export const answersNeededText = skill => skill?.ready === false && skill.answersNeeded > 0
+  ? `${uiText("learn.workspace.course-steps.answersNeeded.before",undefined,learnerWorkspaceTextHy)}${skill.answersNeeded}${uiText("learn.workspace.course-steps.answersNeeded.after",undefined,learnerWorkspaceTextHy)}` : '';
+
+const readyCountText = readiness => readiness ? `${uiText("learn.workspace.course-steps.nextStepText.009",undefined,learnerWorkspaceTextHy)}${readiness.ready}${uiText("learn.workspace.course-steps.nextStepText.026",undefined,learnerWorkspaceTextHy)}${readiness.required}${uiText("learn.workspace.course-steps.nextStepText.027",undefined,learnerWorkspaceTextHy)}` : '';
+
 export function nextStepText(view, data) {
   const {next, readiness, passed, steps} = view;
+  const [nearest] = view.needed ?? [], needed = answersNeededText(nearest);
+  // Practising any skill would not open the check, so the step names the one that is nearest to ready.
+  if (next === 'practice' && needed && nearest.nameHy) return {skillId: nearest.id,
+    title: `${uiText("learn.workspace.course-steps.nextStepText.028",undefined,learnerWorkspaceTextHy)}${nearest.nameHy}${uiText("learn.workspace.course-steps.nextStepText.029",undefined,learnerWorkspaceTextHy)}`,
+    description: needed + readyCountText(readiness), action: uiText("learn.workspace.course-steps.nextStepText.010",undefined,learnerWorkspaceTextHy)};
   if (next === 'finished') return {
     title: passed ? uiText("learn.workspace.course-steps.nextStepText.001",undefined,learnerWorkspaceTextHy) : uiText("learn.workspace.course-steps.nextStepText.002",undefined,learnerWorkspaceTextHy),
     description: steps.practice.available || steps.chapter_review.available ? uiText("learn.workspace.course-steps.nextStepText.003",undefined,learnerWorkspaceTextHy) : '', action: ''};
@@ -51,7 +67,7 @@ export function nextStepText(view, data) {
   const copy = {
     diagnostic: [uiText("learn.workspace.course-steps.nextStepText.004",undefined,learnerWorkspaceTextHy), uiText("learn.workspace.course-steps.nextStepText.005",undefined,learnerWorkspaceTextHy), uiText("learn.workspace.course-steps.nextStepText.006",undefined,learnerWorkspaceTextHy)],
     practice: [practised ? uiText("learn.workspace.course-steps.nextStepText.007",undefined,learnerWorkspaceTextHy) : uiText("learn.workspace.course-steps.nextStepText.008",undefined,learnerWorkspaceTextHy),
-      readiness ? `${uiText("learn.workspace.course-steps.nextStepText.009",undefined,learnerWorkspaceTextHy)}${readiness.ready}${uiText("learn.workspace.course-steps.nextStepText.026",undefined,learnerWorkspaceTextHy)}${readiness.required}${uiText("learn.workspace.course-steps.nextStepText.027",undefined,learnerWorkspaceTextHy)}` : '', uiText("learn.workspace.course-steps.nextStepText.010",undefined,learnerWorkspaceTextHy)],
+      readyCountText(readiness), uiText("learn.workspace.course-steps.nextStepText.010",undefined,learnerWorkspaceTextHy)],
     mastery_check: [uiText("learn.workspace.course-steps.nextStepText.011",undefined,learnerWorkspaceTextHy), uiText("learn.workspace.course-steps.nextStepText.012",undefined,learnerWorkspaceTextHy), uiText("learn.workspace.course-steps.nextStepText.013",undefined,learnerWorkspaceTextHy)],
     chapter_review: [uiText("learn.workspace.course-steps.nextStepText.014",undefined,learnerWorkspaceTextHy), uiText("learn.workspace.course-steps.nextStepText.015",undefined,learnerWorkspaceTextHy), uiText("learn.workspace.course-steps.nextStepText.016",undefined,learnerWorkspaceTextHy)],
   }[next];

@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {recipientNames} from './recipient-names.mjs';
 import {uiText} from './interface-locale.mjs';
 import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
@@ -21,7 +22,7 @@ const errors={
  assignment_file_invalid:uiText("learn.workspace.resource-assignments._top_.551",undefined,learnerWorkspaceTextHy),
 };
 const errorText=e=>rateLimitMessage(e)||ownErrorLabel(errors,e.message)||uiText("learn.workspace.resource-assignments.errorText.552",undefined,learnerWorkspaceTextHy);
-const scopeText=c=>[c.subjectNameHy??c.subjectName,c.gradeLabelHy,c.unitTitleHy??c.unitTitle,c.className,c.schoolName,c.academicYearLabel].filter(Boolean).join(' · ');
+const scopeText=c=>[c.subjectNameHy??c.subjectName,c.gradeLabelHy,unitName(c),c.className,c.schoolName,c.academicYearLabel].filter(Boolean).join(' · ');
 const exactContext=c=>Object.fromEntries(['assignmentId','enrollmentId','curriculumReleaseId','unitId'].filter(k=>c?.[k]).map(k=>[k,c[k]]));
 function lifetime(root,client,{actorId=null,isCurrent=()=>true}={}){
  let disposed=false,invalidated=false,epoch=0,actor=actorId,events=0;
@@ -138,7 +139,7 @@ export function mountTeacherResourceAssignments({root,client,context,materialId=
  }
  function drawStudentPreview(){
   const target=$('[data-assignment-student-card]');if(!target||!preview)return;
-  target.innerHTML=studentAssignmentCard({subjectName:context.subjectNameHy,unitTitle:context.unitTitleHy,className:context.className,schoolName:context.schoolName,material:preview.material,instructions:$('[data-assignment-instructions]').value.trim(),available:true},{preview:true});
+  target.innerHTML=studentAssignmentCard({subjectName:context.subjectNameHy,unitId:context.unitId,unitTitle:context.unitTitleHy,className:context.className,schoolName:context.schoolName,material:preview.material,instructions:$('[data-assignment-instructions]').value.trim(),available:true},{preview:true});
  }
  function drawRoster(roster,more=false){
   const list=$('[data-recipient-list]');if(!list)return;

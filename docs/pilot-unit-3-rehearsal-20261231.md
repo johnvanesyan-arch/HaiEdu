@@ -43,6 +43,8 @@ John does each step in a browser where the test account is already signed in. Th
 | 9 | School admin | Open Results for Unit 3 | The numbers include the new work |
 | 10 | Pupil, on a phone | Repeat steps 4 and 5 for a few questions | Nothing is cut off or hard to tap |
 
+**Step 5, 31 December 2026.** John considered letting the agent do this step in a browser on his computer, then decided to do it himself ("never mind I'll do it myself"). No exception is in force: the agent does not use the test pupil's account.
+
 For every step John notes: clear, unclear or broken. Unclear and broken steps are fixed one at a time, each with his approval, before the pilot.
 
 ## Starting point
@@ -72,7 +74,7 @@ Read on 31 December 2026, before step 1.
 
 John approved the mock-ups of the pupils tab, the skills tab and the pupil's panel. After the release he judged step 2 again: clear.
 
-**Finding from step 4. [The fix](sent-practice-beside-pupil-20261231.md) is built, not released.** A finished sent practice does not change the pupil's skill result. This is the [documented design](results-and-sent-practice-20261226.md), but on the new teacher pages it leaves a loop: S04 still shows 25% and the page still suggests sending practice, without saying that one was just finished. Its results are only under the skills tab, in the list of sent practice.
+**Finding from step 4. [The fix](sent-practice-beside-pupil-20261231.md#release) is live, and John finds it clear ("Yes, it is clear").** A finished sent practice does not change the pupil's skill result. This is the [documented design](results-and-sent-practice-20261226.md), but on the new teacher pages it leaves a loop: S04 still shows 25% and the page still suggests sending practice, without saying that one was just finished. Its results are only under the skills tab, in the list of sent practice.
 
 ## Which test pupil
 
@@ -88,3 +90,14 @@ Recommendation: A first, because it reaches the final check soonest and needs no
 Delayed by John on 30 December and still required: backups with a tested restore, a permanent email address, and a legal check of the privacy wording. Also needed: a school, a teacher, a person who answers questions, and a physics teacher who reads the Unit 3 questions, starting with the 48 in the final check.
 
 Affected production QA: none; this is a document. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
+**Finding while starting step 5 (31 December 2026, not decided).** The pupil's unit list shows names without numbers. Asked to open "Unit 3", John opened Unit 2 first and had to ask which name is Unit 3. A teacher who says "open Unit 3" would cause the same question. Possible fix: show the unit's number before its name. Nothing is changed.
+
+**Step 5, 1 January 2027: unclear.** John practised with many mistakes, as agreed, and expected the final check to open ("I did all the chapters in the unit but Յուրացման ստուգում is still blocked"). Read-only check:
+
+- The lock is correct. None of the four required skills is ready. A skill becomes ready when four of its latest five answers are right without help, or when its score is high enough.
+- Four of John's six practice sessions were on skills the final check does not wait for (S02 twice, S05, S08). Two were on required skills (S01, S06). S03 and S04 had no new course practice.
+- Cause on the page: required and optional skills stand in one list with the same label, and no text says how many right answers are still needed.
+- Proposed, not built: required skills first, with the number of right answers still needed; the next step names the nearest skill; optional skills folded.
+
+**Unit numbers, 1 January 2027.** John approved showing them "the same way it is in the book". The Algebra book prints «Գլուխ 1» (checked in the book) and its titles already include it. The Physics 7 book (2023), which John then supplied, prints «ԳԼՈՒԽ I» to «ԳԼՈՒԽ VI», and its six chapter titles match the six units in HaiEdu. The stored titles are part of published releases and must not be edited, so the pages add the number from one shared setting for each course. Built with the clearer skill list: [record](unit-numbers-and-needed-skills-20270101.md). English and Armenian still need a check.

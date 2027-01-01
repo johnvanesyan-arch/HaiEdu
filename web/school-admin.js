@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {numericDate} from './local-dates.mjs';
 import {uiText} from './interface-locale.mjs';
 import {adminTextHy} from './admin-copy.hy.mjs';
@@ -391,7 +392,7 @@ async function loadSchoolAnalytics({ resetFilters = false } = {}) {
   }).map(row=>({...row,label:analyticsClassLabel(row)}));
   replaceAnalyticsOptions($("analyticsClassFilter"), classRows, uiText("admin.school_admin.loadSchoolAnalytics.6",undefined,adminTextHy), data.scope?.classId ?? "");
   replaceAnalyticsOptions($("analyticsReleaseFilter"),data.options.releases ?? [],uiText("admin.school_admin.loadSchoolAnalytics.7",undefined,adminTextHy),data.scope?.curriculumReleaseId ?? "");
-  replaceAnalyticsOptions($("analyticsUnitFilter"),(data.options.units ?? []).filter(row=>row.curriculumReleaseId===data.scope?.curriculumReleaseId),uiText("admin.school_admin.loadSchoolAnalytics.8",undefined,adminTextHy),data.scope?.unitId ?? "");
+  replaceAnalyticsOptions($("analyticsUnitFilter"),(data.options.units ?? []).filter(row=>row.curriculumReleaseId===data.scope?.curriculumReleaseId).map(row=>({...row,label:unitName(row.id,row.label)})),uiText("admin.school_admin.loadSchoolAnalytics.8",undefined,adminTextHy),data.scope?.unitId ?? "");
   renderSchoolAnalytics(data);
 }
 

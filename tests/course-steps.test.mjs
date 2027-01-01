@@ -59,3 +59,20 @@ test('skill rows separate not started, withheld, scored without readiness and st
   assert.match(skillStatus({nameHy:'S',ready:null,mastery:{percent:50,evidenceCount:2,status:'insufficient_evidence'}}).badge,/Դեռ քիչ պատասխաններ/);
   assert.match(skillStatus({nameHy:'S',ready:false,mastery:{percent:58,evidenceCount:4,status:'developing'}}).badge,/Ամրապնդում է պետք/);
 });
+
+test('the next step names the required skill that is nearest to ready, only while the check waits for skills',()=>{
+  const skill=(id,answersNeeded,extra={})=>({id,nameHy:'Հմտություն '+id,ready:false,answersNeeded,...extra});
+  const skills=[skill('a',3),skill('b',1,{requiredForReadiness:false}),skill('c',2),skill('d',2),{id:'e',nameHy:'E',ready:true,answersNeeded:0}];
+  const data=(extra={})=>({modes:Object.fromEntries(courseModes.map(mode=>[mode,spec()])),skills,practiceAccess:{unlocked:true},baseline:{correct:6,answered:8},history:[],activeSession:null,lifecycle:null,...extra});
+  const view=courseSteps(data());
+  assert.deepEqual(view.needed.map(s=>s.id),['c','d','a'],'nearest first, equal ones in the unit order, optional and ready ones left out');
+  const text=nextStepText(view,data());
+  assert.equal(text.skillId,'c');assert.match(text.title,/«Հմտություն c»/);assert.match(text.description,/առնվազն ևս 2 հարցի/);assert.match(text.description,/1 հմտություն 4-ից/);
+  assert.deepEqual(courseSteps(data({activeSession:{mode:'practice'}})).needed.map(s=>s.id),['c','d','a'],'the list does not change shape while practice is open');
+  for(const state of ['review_required_attempt_1','mastery_retry_2_ready','mastery_passed','mastery_failed_final'])assert.deepEqual(courseSteps(data({lifecycle:{state}})).needed,[],state);
+  assert.deepEqual(courseSteps(data({practiceAccess:{unlocked:false},baseline:null})).needed,[]);
+  assert.deepEqual(courseSteps(data({modes:{...data().modes,mastery_check:{status:'unconfigured'}}})).needed,[]);
+  assert.deepEqual(courseSteps(data({skills:skills.map(s=>({...s,ready:null,answersNeeded:null}))})).needed,[]);
+  const without=data({skills:skills.map(({answersNeeded,...s})=>s)}),plain=nextStepText(courseSteps(without),without);
+  assert.equal(plain.skillId,undefined);assert.doesNotMatch(JSON.stringify(plain),/undefined|null|NaN|առնվազն/);
+});

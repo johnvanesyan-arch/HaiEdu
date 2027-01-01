@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml as esc} from './learning-navigation.mjs';
 import {subjectArtwork} from './subject-visuals.mjs';
@@ -41,7 +42,7 @@ export function mountTeacherToday({root,supabase,actorId,isCurrent=()=>true,init
  // While one work is open, only that work is on screen; the queue returns with "Back".
  function clearReview(){writing();writing=()=>{};selected=null;delete root.dataset.todayMarking;$('[data-today-review]').classList.add('hidden');$('[data-today-writing]').replaceChildren();}
  function unknown(text,denied=false){data=null;place(true);$('[data-today-summary]').textContent=text;$('[data-today-time]').textContent='Թարմ ամփոփ տվյալները հասանելի չեն։';$('[data-today-continue]')?.replaceChildren();$('[data-today-list]').replaceChildren();$('[data-today-cards]').replaceChildren();for(const s of ['more','next','first'])$(`[data-today-${s}]`).classList.add('hidden');if(denied)clearReview();$('[data-today-all]').classList.remove('hidden');}
- const entry=r=>`<article class="today-work-row"><div><strong>${esc(r.studentName)}</strong><p>${esc(r.taskTitle)}</p><p class="subtle">${esc(r.className)} · ${esc(r.subjectName)} · ${esc(r.unitTitle)} · ${esc(r.schoolName)}</p><small>Ներկայացվել է՝ ${esc(date(r.submittedAt))}</small></div><button type="button" data-today-open="${esc(r.id)}" aria-label="${esc(['Բացել ստուգման համար',r.taskTitle,r.studentName].filter(Boolean).join(' · '))}">Բացել ստուգման համար</button></article>`;
+ const entry=r=>`<article class="today-work-row"><div><strong>${esc(r.studentName)}</strong><p>${esc(r.taskTitle)}</p><p class="subtle">${esc(r.className)} · ${esc(r.subjectName)} · ${esc(unitName(r))} · ${esc(r.schoolName)}</p><small>Ներկայացվել է՝ ${esc(date(r.submittedAt))}</small></div><button type="button" data-today-open="${esc(r.id)}" aria-label="${esc(['Բացել ստուգման համար',r.taskTitle,r.studentName].filter(Boolean).join(' · '))}">Բացել ստուգման համար</button></article>`;
  function draw(){
   const partial=!institutionalTeacher||data.coverage!=='active_writable_school_contexts';
   place(partial||data.pendingCount>0);
@@ -67,7 +68,7 @@ export function mountTeacherToday({root,supabase,actorId,isCurrent=()=>true,init
  function openWork(row,navigate=false){
   if(!active()||!row||!leave())return;
   if(navigate)route(row.id);clearReview();selected=row;root.dataset.todayMarking='';$('[data-today-review]').classList.remove('hidden');
-  $('[data-today-context]').textContent=[row.className,row.subjectName,row.unitTitle,row.schoolName,row.academicYear].filter(Boolean).join(' · ');
+  $('[data-today-context]').textContent=[row.className,row.subjectName,unitName(row),row.schoolName,row.academicYear].filter(Boolean).join(' · ');
   rememberTeacherClass(actorId,row.classId);
   writing=mountWrittenWork({root:$('[data-today-writing]'),supabase,teacher:true,actorId,context:{assignmentId:row.assignmentId,curriculumReleaseId:row.curriculumReleaseId,unitId:row.unitId},initialWorkId:row.id,
    isCurrent:()=>active()&&selected?.id===row.id,

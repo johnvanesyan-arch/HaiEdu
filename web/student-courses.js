@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import { groupLearningContexts, readLearningSelection, resolveNavigationContext, sameContext, sameCourse, contextHref, studentHomeHref, escapeHtml as esc } from './learning-navigation.mjs';
 import { resourceHref } from './resource-navigation.mjs';
 import { studentIcon } from './student-visuals.mjs';
@@ -20,7 +21,7 @@ function renderChapterNavigation(detail, courses, selected) {
   const units = course?.units ?? [];
   const tab = page === 'progress' ? 'progress' : page === 'assessment' ? 'assessment' : 'course';
   const markup = selected && units.length
-    ? `<p>${esc(uiText('shell.student.currentUnitLead'))} <strong>${esc(selected.unitTitleHy)}</strong></p><details class="student-unit-links"${page === 'physics' && document.body.dataset.focusedTask !== 'true' ? ' open' : ''}><summary>${esc(uiText('shell.student.chapterCount', {count:units.length}))}</summary><nav class="amp-subject-class-list" aria-label="${esc(uiText('shell.student.chaptersAria'))}">${units.map(unit => `<a href="${esc(contextHref(unit, tab))}"${sameContext(unit, selected) ? ' aria-current="page"' : ''}>${esc(unit.unitTitleHy)}</a>`).join('')}</nav></details>`
+    ? `<p>${esc(uiText('shell.student.currentUnitLead'))} <strong>${esc(unitName(selected))}</strong></p><details class="student-unit-links"${page === 'physics' && document.body.dataset.focusedTask !== 'true' ? ' open' : ''}><summary>${esc(uiText('shell.student.chapterCount', {count:units.length}))}</summary><nav class="amp-subject-class-list" aria-label="${esc(uiText('shell.student.chaptersAria'))}">${units.map(unit => `<a href="${esc(contextHref(unit, tab))}"${sameContext(unit, selected) ? ' aria-current="page"' : ''}>${esc(unitName(unit))}</a>`).join('')}</nav></details>`
     : `<p role="status">${esc(detail.accessStatus === 'unavailable' ? uiText('shell.student.accessUnavailable') : detail.accessStatus === 'signed_out' ? uiText('shell.student.accessSignedOut') : uiText('shell.student.accessChecking'))}</p>`;
   // Same-account refreshes must retain keyboard focus and disclosure state.
   if (root.dataset.navigationMarkup === markup) return;

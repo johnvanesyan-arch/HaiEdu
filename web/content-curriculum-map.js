@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import { $, esc, mountContentWorkspace } from "./content-workspace.js";
 
 function statsFor(items) {
@@ -22,7 +23,7 @@ function render(dashboard) {
       <div class="curriculum-units">${programUnits.map((unit) => {
         const items = programItems.filter((item) => item.curriculum?.unit?.id === unit.id);
         const s = statsFor(items);
-        return `<div class="curriculum-unit-row"><div><strong>${esc(unit.code)} · ${esc(unit.titleHy || unit.titleEn || "Բաժին")}</strong></div><span>Հարցեր <strong>${s.total}</strong></span><span>Ստուգման <strong>${s.review}</strong></span><span>QA <strong>${s.qa}</strong></span><span>Հաստատված <strong>${s.approved}</strong></span><a class="ghost button-link" href="./content-bank.html?program=${encodeURIComponent(program.id)}&unit=${encodeURIComponent(unit.id)}">Բացել բանկում</a></div>`;
+        return `<div class="curriculum-unit-row"><div><strong>${esc(unit.code)} · ${esc(unitName(unit.id, unit.titleHy || unit.titleEn) || "Բաժին")}</strong></div><span>Հարցեր <strong>${s.total}</strong></span><span>Ստուգման <strong>${s.review}</strong></span><span>QA <strong>${s.qa}</strong></span><span>Հաստատված <strong>${s.approved}</strong></span><a class="ghost button-link" href="./content-bank.html?program=${encodeURIComponent(program.id)}&unit=${encodeURIComponent(unit.id)}">Բացել բանկում</a></div>`;
       }).join("") || '<p class="subtle">Այս ծրագրի համար բաժիններ չկան։</p>'}</div>
     </details>`;
   }).join("") : '<div class="card content-work-card">Ուսումնական ծրագրեր չեն գտնվել։</div>';

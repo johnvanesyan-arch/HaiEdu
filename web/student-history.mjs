@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {uiText} from './interface-locale.mjs';
 import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
@@ -19,6 +20,8 @@ const date=value=>{
  const parts=Object.fromEntries(new Intl.DateTimeFormat('hy-AM',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(value)).map(({type,value})=>[type,value]));
  return `${parts.day}.${parts.month}.${parts.year} · ${parts.hour}:${parts.minute}`;
 };
+// A saved session carries its unit's title as its own; a written task has its own title.
+const itemTitle=item=>item.kind==='writing'?safeLabel(item.title):unitName(item.context,safeLabel(item.title));
 const safeLabel=value=>text(value)&&value.trim()&&!/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.test(value)?value:null;
 
 export function validHistoryItem(item,filter){
@@ -82,7 +85,7 @@ function originalResult(item){
 function originalContext(item){
  const c=item.context;
  if(c.status!=='exact')return `<p class="subtle" data-history-unavailable>${uiText("learn.workspace.student-history.originalContext.211",undefined,learnerWorkspaceTextHy)}</p>`;
- const unit=safeLabel(c.unitTitle),label=safeLabel(c.releaseLabel);
+ const unit=unitName(c,safeLabel(c.unitTitle)),label=safeLabel(c.releaseLabel);
  const version=integer(c.releaseNumber)&&c.releaseNumber>0?`${uiText("learn.workspace.student-history.originalContext.212",undefined,learnerWorkspaceTextHy)}${c.releaseNumber}`:null;
  return `<p class="subtle">${[unit,label,version].filter(Boolean).map(esc).join(' · ')||uiText("learn.workspace.student-history.originalContext.213",undefined,learnerWorkspaceTextHy)}</p>`;
 }
@@ -109,7 +112,7 @@ function writingVersion(item){
   ?`<p class="subtle">${[integer(item.writing.taskVersion)?`${uiText("learn.workspace.student-history.historyItemMarkup.225",undefined,learnerWorkspaceTextHy)}${item.writing.taskVersion}`:null,integer(item.writing.submissionVersion)?`${uiText("learn.workspace.student-history.historyItemMarkup.226",undefined,learnerWorkspaceTextHy)}${item.writing.submissionVersion}`:null,integer(item.writing.wordCount)?`${item.writing.wordCount}${uiText("learn.workspace.student-history.historyItemMarkup.227",undefined,learnerWorkspaceTextHy)}`:null].filter(Boolean).map(esc).join(' · ')}</p>`:'';
 }
 export function historyItemMarkup(item){
- const title=safeLabel(item.title)||(item.kind==='writing'?uiText("learn.workspace.student-history.historyItemMarkup.224",undefined,learnerWorkspaceTextHy):modes[item.mode]);
+ const title=itemTitle(item)||(item.kind==='writing'?uiText("learn.workspace.student-history.historyItemMarkup.224",undefined,learnerWorkspaceTextHy):modes[item.mode]);
  const version=writingVersion(item);
  return `<li data-history-key="${esc(key(item))}"><div class="assessment-record-heading"><h3>${esc(title)}</h3>${item.occurredAt===null?`<span>${uiText("learn.workspace.student-history.historyItemMarkup.228",undefined,learnerWorkspaceTextHy)}</span>`:`<time datetime="${esc(item.occurredAt)}">${esc(date(item.occurredAt))}</time>`}</div>${originalContext(item)}${item.kind==='writing'?`<p>${uiText("learn.workspace.student-history.historyItemMarkup.229",undefined,learnerWorkspaceTextHy)}</p>`:originalResult(item)}${version}<details class="assessment-scope" data-history-detail><summary>${uiText("learn.workspace.student-history.historyItemMarkup.230",undefined,learnerWorkspaceTextHy)}</summary><div data-history-detail-body aria-live="polite"></div></details></li>`;
 }
@@ -123,8 +126,8 @@ function resultLine(item){
 }
 export function resultRowMarkup(item){
  const writing=item.kind==='writing',kind=writing?safeLabel(item.title)||uiText("learn.workspace.student-history.historyItemMarkup.224",undefined,learnerWorkspaceTextHy):modes[item.mode];
- const title=[safeLabel(item.context.subjectName)||(writing?'':safeLabel(item.title)),kind].filter(Boolean).join(' · ');
- const place=[item.context.status==='exact'?safeLabel(item.context.unitTitle):uiText("learn.workspace.student-history.results.noPlace",undefined,learnerWorkspaceTextHy),item.occurredAt===null?uiText("learn.workspace.student-history.historyItemMarkup.228",undefined,learnerWorkspaceTextHy):teacherDate(item.occurredAt)].filter(Boolean).join(' · ');
+ const title=[safeLabel(item.context.subjectName)||(writing?'':itemTitle(item)),kind].filter(Boolean).join(' · ');
+ const place=[item.context.status==='exact'?unitName(item.context,safeLabel(item.context.unitTitle)):uiText("learn.workspace.student-history.results.noPlace",undefined,learnerWorkspaceTextHy),item.occurredAt===null?uiText("learn.workspace.student-history.historyItemMarkup.228",undefined,learnerWorkspaceTextHy):teacherDate(item.occurredAt)].filter(Boolean).join(' · ');
  return `<li data-history-key="${esc(key(item))}"><div class="student-result-row"><div><h4>${esc(title)}</h4><p class="subtle">${esc(place)||uiText("learn.workspace.student-history.date.197",undefined,learnerWorkspaceTextHy)}</p></div><strong>${writing?uiText("learn.workspace.student-history.results.sent",undefined,learnerWorkspaceTextHy):resultLine(item)}</strong></div><details class="assessment-scope" data-history-detail><summary>${uiText("learn.workspace.student-history.historyItemMarkup.230",undefined,learnerWorkspaceTextHy)}</summary>${originalContext(item)}${writing?`<p>${uiText("learn.workspace.student-history.historyItemMarkup.229",undefined,learnerWorkspaceTextHy)}</p>${writingVersion(item)}`:originalResult(item)}<div data-history-detail-body aria-live="polite"></div></details></li>`;
 }
 // Results of one school year and grade stand together. A pupil who changed school keeps one heading for the year.

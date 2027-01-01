@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {uiText} from './interface-locale.mjs';
 import {adminSharedTextHy} from './admin-shared-copy.hy.mjs';
 import { escapeHtml as esc } from './learning-navigation.mjs';
@@ -41,7 +42,7 @@ export function evidenceContextMarkup(payload = {}, group = {}) {
   const units = (options.units ?? []).filter(r => r.curriculumReleaseId === group.contract?.releaseId && (group.contract?.unitId != null
     ? r.id === group.contract.unitId : scope.unitCode != null && r.unitCode === scope.unitCode));
   const unit = units.length === 1 ? units[0] : null;
-  const labels = [programme?.label ?? programme?.name, klass?.label ?? klass?.name, unit?.label ?? uiText('admin.shared.provenance.unknownUnit',undefined,adminSharedTextHy), release?.label].filter(Boolean);
+  const labels = [programme?.label ?? programme?.name, klass?.label ?? klass?.name, unitName(unit?.id, unit?.label) ?? uiText('admin.shared.provenance.unknownUnit',undefined,adminSharedTextHy), release?.label].filter(Boolean);
   return labels.length ? `<p class="evidence-context-label">${labels.map(esc).join(' · ')}</p>` : '';
 }
 export function contractMarkup(contract = {}) {

@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {readStudentWork} from './student-work-reads.mjs';
 import {uiText} from './interface-locale.mjs';
 import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
@@ -24,7 +25,7 @@ const practiceStates={not_started:uiText("learn.workspace.sent-practice.notStart
 const practiceDay=value=>String(value).split('-').reverse().join('.');
 
 export function describeWorkItem({source,row},history=false){
- const subject=row.subjectNameHy??row.subjectName,unit=row.unitTitleHy??row.unitTitle;
+ const subject=row.subjectNameHy??row.subjectName,unit=unitName(row);
  const course={key:row.context?.enrollmentId??'',label:[subject,row.className,row.schoolName,row.academicYearLabel].filter(Boolean).join(' · ')};
  const scope=[subject,row.className,unit,row.schoolName,row.academicYearLabel].filter(Boolean).join(' · ');
  if(source==='task')return {source,course,scope,title:row.title,locale:null,teacher:row.teacherName,

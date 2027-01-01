@@ -89,6 +89,8 @@ on:
       - web/analytics-provenance.mjs
       - web/assessment-reporting.mjs
       - web/teacher-dates.mjs
+      - web/unit-names.mjs
+      - web/unit-numbering.mjs
       - web/school-analytics-view.mjs
       - web/class-history.mjs
       - web/config.js

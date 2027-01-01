@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {beginClientFailure} from './client-failure-reporter.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {errorTextHy,mappedErrorLabel} from './interface-errors.hy.mjs';
@@ -279,7 +280,7 @@ function renderRows() {
   body.innerHTML = items.map((item) => {
     const qa = !item.latestQa ? '<span class="qa-missing">QA չկա</span>' : item.latestQa.passed ? '<span class="qa-pass">QA անցած</span>' : '<span class="qa-fail">QA խնդիր</span>';
     if (contentMode === "bank") {
-      const context = [item.curriculum?.grade?.labelHy || (item.curriculum?.grade?.number ? `${item.curriculum.grade.number}-րդ դասարան` : ""), item.curriculum?.subject?.nameHy || item.curriculum?.subject?.nameEn || "", item.curriculum?.unit?.titleHy || item.curriculum?.unit?.code || ""].filter(Boolean).join(" · ") || "Չկապակցված";
+      const context = [item.curriculum?.grade?.labelHy || (item.curriculum?.grade?.number ? `${item.curriculum.grade.number}-րդ դասարան` : ""), item.curriculum?.subject?.nameHy || item.curriculum?.subject?.nameEn || "", unitName(item.curriculum?.unit?.id, item.curriculum?.unit?.titleHy) || item.curriculum?.unit?.code || ""].filter(Boolean).join(" · ") || "Չկապակցված";
       const review = ({ unreviewed:"Չստուգված", needs_review:"Ստուգման է սպասում", in_review:"Ստուգման փուլում", changes_requested:"Փոփոխություն է պահանջվում", approved:"Հաստատված" })[item.reviewStatus] || item.reviewStatus;
       return `<tr data-id="${item.id}" class="${item.retiredAt ? "retired-row" : ""}">
         <td><strong>${esc(item.code)}</strong><div class="subtle tiny">${esc(itemTypeLabel(item.type))}</div></td>

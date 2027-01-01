@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {uiText} from './interface-locale.mjs';
 import {adminTextHy} from './admin-copy.hy.mjs';
 import {analyticsClassLabel} from './class-history.mjs';
@@ -29,7 +30,7 @@ export function schoolResultsModel(payload = {}) {
     programme.classes.set(classId, klass);
     const chapter = klass.chapters.get(chapterId) ?? {id: chapterId, label: '', lastActivityAt: null, results: {}};
     klass.chapters.set(chapterId, chapter);
-    if (unit?.label && !chapter.label) chapter.label = unit.label;
+    if (unit?.label && !chapter.label) chapter.label = unitName(unit.id, unit.label);
     if (time(group.lastActivityAt) > time(chapter.lastActivityAt)) chapter.lastActivityAt = group.lastActivityAt;
     (chapter.results[mode] ??= []).push(group);
   }

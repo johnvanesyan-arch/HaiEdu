@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import { escapeHtml as esc } from './learning-navigation.mjs';
 import { teacherDate } from './teacher-dates.mjs';
 import { sentPracticeNote, sentPracticeStatus } from './teacher-pupil-practice.mjs';
@@ -21,7 +22,7 @@ export function skillMatrixCell(row, studentId) {
 
 export function skillEvidenceMarkup(rows = [], unitCode = '', context = {}) {
   const prefix = unitCode ? `${unitCode}-` : '';
-  const scope = [context.subjectNameHy, context.gradeLabelHy, context.unitTitleHy].filter(Boolean);
+  const scope = [context.subjectNameHy, context.gradeLabelHy, unitName(context)].filter(Boolean);
   return `<section class="teacher-skill-evidence" aria-label="Հմտությունների տվյալներ"><h3>Հմտությունների տվյալներ</h3>
     ${scope.length ? `<p class="evidence-context-label">${scope.map(esc).join(' · ')}</p>` : ''}
     <p class="subtle small">Ցուցադրվում են ընտրված դասարանի տվյալները։ Տարբեր աշխատանքների կամ կանոնների արդյունքները ներկայացված են առանձին։ Գույները ուսումնական ցուցանիշներ են, ոչ ստուգարքի գնահատական։</p>
@@ -118,7 +119,7 @@ export function recentAccuracySummary(student = {}) {
 // every separate result with its own contract.
 const resultDate = estimate => teacherDate(estimate.lastAttemptAt);
 export function schoolSkillCardsMarkup(rows = [], context = {}, check = null, pupil = null) {
-  const scope = [context.subjectNameHy, context.gradeLabelHy, context.unitTitleHy].filter(Boolean);
+  const scope = [context.subjectNameHy, context.gradeLabelHy, unitName(context)].filter(Boolean);
   const cell = (estimate, current, label, note = '') => {
     if (!estimate) return `<span class="school-skill-result"><span class="school-skill-label">${label}</span><span class="subtle">Դեռ չկա</span>${note}</span>`;
     const state = skillEvidenceState(estimate), chosen = estimate === current;

@@ -1,3 +1,4 @@
+import {unitName,unitOptionName} from './unit-names.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml as esc} from './learning-navigation.mjs';
 import {mountWrittenWork} from './written-work.mjs';
@@ -32,7 +33,7 @@ export function mountTeacherReview({root,lead=null,supabase,actorId,initialDirec
  }
  function filterState(){
   if(!filter)return;const unit=context&&chosen?.unitOptions?.find(u=>u.unitId===context.unitId&&u.curriculumReleaseId===context.curriculumReleaseId);
-  filter.querySelector('[data-review-filter-state]').textContent=chosen?.name?[chosen.name,chosen.subjectName,allUnits?'բոլոր գործող բաժինները':unit?.unitTitleHy].filter(Boolean).join(' · '):allUnits?'Բոլոր ակտիվ դասարանները':archive?'Արխիվ · ընտրեք դասարանը':'Ընտրեք դասարանը';
+  filter.querySelector('[data-review-filter-state]').textContent=chosen?.name?[chosen.name,chosen.subjectName,allUnits?'բոլոր գործող բաժինները':unitName(unit)].filter(Boolean).join(' · '):allUnits?'Բոլոր ակտիվ դասարանները':archive?'Արխիվ · ընտրեք դասարանը':'Ընտրեք դասարանը';
  }
  function askForChoice(){filterState();if(filter&&!context&&!allUnits)filter.open=true;}
  const message=text=>{if(active())$('[data-review-message]').textContent=text;};
@@ -93,7 +94,7 @@ export function mountTeacherReview({root,lead=null,supabase,actorId,initialDirec
  async function openQueue(klass,unit){
   allUnits=false;
   context={assignmentId:klass.assignmentId,curriculumReleaseId:unit.curriculumReleaseId,unitId:unit.unitId};
-  $('[data-review-context]').textContent=[klass.name,klass.subjectName,unit.unitTitleHy,klass.schoolName,klass.academicYear].filter(Boolean).join(' · ');
+  $('[data-review-context]').textContent=[klass.name,klass.subjectName,unitName(unit),klass.schoolName,klass.academicYear].filter(Boolean).join(' · ');
   filterState();
   const request=ticket,scope=context;
   if(scopedOnly){
@@ -145,7 +146,7 @@ export function mountTeacherReview({root,lead=null,supabase,actorId,initialDirec
    if(error||!detail)throw (rateLimitMessage(error) ? error : (Error('class_unavailable')));
    chosen=detail;if(!rows.some(c=>c.id===detail.id&&c.assignmentId===detail.assignmentId))rows.push(detail);options();
    if(!data.institutionalTeacher||!detail.selectedUnit){unit.innerHTML='<option value="">Հասանելի բաժին չկա</option>';message('Այս դասարանի համար գրավոր աշխատանքների ստուգումը հասանելի չէ։');route(true);return;}
-   unit.innerHTML=(workspaceMode==='review'&&!archive?'<option value="all">Բոլոր գործող բաժինները · սպասող գրավորներ</option>':'')+(detail.unitOptions??[]).map((u,i)=>`<option value="${i}">${esc(`${u.unitSequence}. ${u.unitTitleHy} · Թողարկում ${u.releaseNumber}`)}</option>`).join('');
+   unit.innerHTML=(workspaceMode==='review'&&!archive?'<option value="all">Բոլոր գործող բաժինները · սպասող գրավորներ</option>':'')+(detail.unitOptions??[]).map((u,i)=>`<option value="${i}">${esc(`${unitOptionName(u)} · Թողարկում ${u.releaseNumber}`)}</option>`).join('');
    const index=detail.unitOptions.findIndex(u=>u.unitId===detail.selectedUnit.unitId&&u.curriculumReleaseId===detail.selectedUnit.curriculumReleaseId);
    if(index<0)throw Error('unit_unavailable');unit.value=String(index);unit.disabled=detail.unitOptions.length<2&&!(workspaceMode==='review'&&!archive);
    rememberTeacherClass(actorId,detail.id);if(detail.isActive)rememberTeacherContext(actorId,{classId:detail.id,assignmentId:detail.assignmentId,curriculumReleaseId:detail.selectedUnit.curriculumReleaseId,unitId:detail.selectedUnit.unitId});message(detail.isActive?'':'Արխիվացված համատեքստում աշխատանքները հասանելի են միայն դիտման համար։');if(wantAll||initial&&q.get('queue')==='course'){unit.value='all';openAllUnits(initial);}else{void openQueue(detail,detail.selectedUnit);route(true);}

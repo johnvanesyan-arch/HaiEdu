@@ -18577,7 +18577,7 @@
           "key": "learn.workspace.course-page.load.076",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "learn.workspace.course-page.load.077",
@@ -18610,6 +18610,24 @@
           "count": 1
         },
         {
+          "key": "learn.workspace.course-page.load.082",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-page.load.083",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-page.load.084",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "learn.workspace.course-page.showPlayerExit.005",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
@@ -18635,6 +18653,18 @@
         },
         {
           "key": "learn.workspace.course-page.load.026",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.answersNeeded.after",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.answersNeeded.before",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
           "count": 1
@@ -18709,7 +18739,7 @@
           "key": "learn.workspace.course-steps.nextStepText.010",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "learn.workspace.course-steps.nextStepText.011",
@@ -18755,6 +18785,18 @@
         },
         {
           "key": "learn.workspace.course-steps.nextStepText.027",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.028",
+          "parameters": [],
+          "catalogue": "web/learner-workspace-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "learn.workspace.course-steps.nextStepText.029",
           "parameters": [],
           "catalogue": "web/learner-workspace-copy.hy.mjs",
           "count": 1
@@ -22064,7 +22106,7 @@
           "value": " · ձեր կազմած աշխատանքներ՝ ",
           "kind": "TemplateMiddle",
           "context": "function:render",
-          "contextSha256": "0ddc17a31b4c9461f9255865e3b3a3c2b79dfe47290ce4cf8917f98df206abb3",
+          "contextSha256": "3c3c444d46e259ceffe880c6ddbfd8b8235dd34bf24a5a5735b64404a329c07b",
           "parentSha256": "9ae1b82620f9d2cd91680e651ebc1d8215bbb57bcaafc688cb1e4a49e82213ff",
           "reason": "Teacher-only review queue/source/count/action wording; student and shared activity interface uses the dictionary.",
           "count": 1
@@ -22073,7 +22115,7 @@
           "value": " աշխատանք է սպասում ստուգման</strong> <span class=\"subtle\">դասընթացի գրավորներ՝ ",
           "kind": "TemplateMiddle",
           "context": "function:render",
-          "contextSha256": "0ddc17a31b4c9461f9255865e3b3a3c2b79dfe47290ce4cf8917f98df206abb3",
+          "contextSha256": "3c3c444d46e259ceffe880c6ddbfd8b8235dd34bf24a5a5735b64404a329c07b",
           "parentSha256": "3206be43ef3209c1276bbd07e581b3da8d9ea4eeec784e7c8eafeb8faa896490",
           "reason": "Reviewed teacher-only waiting-work summary; retained outside the learner catalogue.",
           "count": 1
@@ -22091,7 +22133,7 @@
           "value": "<section class=\"card assignment-activity-card\" data-testid=\"assignment-activity\"><h2>Ստուգման սպասող աշխատանքներ</h2><div class=\"assignment-activity-main\"><p data-activity-counts data-testid=\"assignment-activity-counts\"></p><a class=\"button-link\" data-activity-review data-testid=\"teacher-home-review-open\" href=\"./teacher.html?view=review&queue=course\" hidden>Ստուգել</a></div><p data-activity-status role=\"status\" aria-live=\"polite\"></p><details data-activity-details><summary></summary><div data-activity-items></div><nav class=\"assignment-activity-queues\" aria-label=\"Գրավորի ստուգում\"><a data-home-review data-testid=\"teacher-home-course-queue\" href=\"./teacher.html?view=review&queue=course\">Դասընթացի գրավորները</a><a data-testid=\"teacher-home-custom-queue\" href=\"./teacher.html?view=review&taskKind=custom\">Իմ կազմած աշխատանքների ստուգում</a></nav></details><div class=\"assignment-activity-tools\"><p class=\"subtle small\" data-activity-time data-testid=\"assignment-activity-time\"></p><button type=\"button\" class=\"ghost\" data-activity-refresh data-testid=\"assignment-activity-refresh\">",
           "kind": "TemplateHead",
           "context": "function:mountAssignmentActivity",
-          "contextSha256": "980ca4a80d7e70d965c52fd107b911d5528737dc21814adfa5da31f59e594ed6",
+          "contextSha256": "77d8131ac66d4ee83c70fb1965f8ab0da73445c26cdc7ae93c99b6db6e97cc6c",
           "parentSha256": "9acdf0931644c063576392d2e68e24459023400a4824add7af72c9b5e99b7e3f",
           "reason": "Reviewed teacher-only waiting-work summary; retained outside the learner catalogue.",
           "count": 1
@@ -22100,7 +22142,7 @@
           "value": "Բացել ստուգումը",
           "kind": "StringLiteral",
           "context": "function:render",
-          "contextSha256": "0ddc17a31b4c9461f9255865e3b3a3c2b79dfe47290ce4cf8917f98df206abb3",
+          "contextSha256": "3c3c444d46e259ceffe880c6ddbfd8b8235dd34bf24a5a5735b64404a329c07b",
           "parentSha256": "aa301e9071bb818931d5e6188b572984d9e1fa78582eafa86c25d01cf150b515",
           "reason": "Teacher-only review queue/source/count/action wording; student and shared activity interface uses the dictionary.",
           "count": 1
@@ -22618,7 +22660,7 @@
           "value": "</p></div><div class=\"row\"><button type=\"button\" class=\"ghost\" data-assignment-history-list>Ուղարկված առաջադրանքները</button><button type=\"button\" class=\"ghost\" data-assignment-close>Վերադառնալ նյութերին</button></div></div><p data-assignment-message role=\"status\" aria-live=\"polite\"></p><div data-assignment-body></div></section>",
           "kind": "StringLiteral",
           "context": "function:mountTeacherResourceAssignments",
-          "contextSha256": "5a69a087e89f3520b37f54cd47bbf03d82cc9062d6f7d16747880a6b8916aee8",
+          "contextSha256": "863778dd89df8ac66cc6600c128ce2b48d2594c94eff124f96833e9e81fe5345",
           "parentSha256": "191a309915e53fb3e441c89d7c22780d1f96ad93f966dca63484aea7426247e8",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22780,7 +22822,7 @@
           "value": "<section class=\"card assignment-teacher-panel\"><div class=\"assignment-heading\"><div><h3 tabindex=\"-1\" data-assignment-title>Ուղարկել առաջադրանք</h3><p class=\"assignment-context\">",
           "kind": "StringLiteral",
           "context": "function:mountTeacherResourceAssignments",
-          "contextSha256": "5a69a087e89f3520b37f54cd47bbf03d82cc9062d6f7d16747880a6b8916aee8",
+          "contextSha256": "863778dd89df8ac66cc6600c128ce2b48d2594c94eff124f96833e9e81fe5345",
           "parentSha256": "0903e6782f04ad2b21867570d0289747de303d107a1f4e46c795ff5f251bf1d4",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22978,7 +23020,7 @@
           "value": "Մուտք գործեք առաջադրանքները կառավարելու համար։",
           "kind": "StringLiteral",
           "context": "function:mountTeacherResourceAssignments",
-          "contextSha256": "5a69a087e89f3520b37f54cd47bbf03d82cc9062d6f7d16747880a6b8916aee8",
+          "contextSha256": "863778dd89df8ac66cc6600c128ce2b48d2594c94eff124f96833e9e81fe5345",
           "parentSha256": "fef9bfe0f758cfda5de6e33f068ba3d62cb26e373f80d37dea1e112e20f19512",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -22987,7 +23029,7 @@
           "value": "Մուտքը ստուգել չհաջողվեց։ Թարմացրեք էջը։",
           "kind": "StringLiteral",
           "context": "function:mountTeacherResourceAssignments",
-          "contextSha256": "5a69a087e89f3520b37f54cd47bbf03d82cc9062d6f7d16747880a6b8916aee8",
+          "contextSha256": "863778dd89df8ac66cc6600c128ce2b48d2594c94eff124f96833e9e81fe5345",
           "parentSha256": "81df89a8d481484325796e073c82f93765b6a428e2a4449650c3cb992cb1a049",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1
@@ -23176,7 +23218,7 @@
           "value": "Վերադառնալ ցանկին",
           "kind": "StringLiteral",
           "context": "function:mountTeacherResourceAssignments",
-          "contextSha256": "5a69a087e89f3520b37f54cd47bbf03d82cc9062d6f7d16747880a6b8916aee8",
+          "contextSha256": "863778dd89df8ac66cc6600c128ce2b48d2594c94eff124f96833e9e81fe5345",
           "parentSha256": "89ba08a3d4baf2b487d2076f4073f0ae36fa5b0b6fb13962cb99b607e91c70c5",
           "reason": "Teacher-only recipient selection/send/cancel/history management, or its exclusive error label; shared opener/session and learner inbox are localized.",
           "count": 1

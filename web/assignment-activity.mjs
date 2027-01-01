@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {readStudentWork} from './student-work-reads.mjs';
 import {uiText} from './interface-locale.mjs';
 import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
@@ -79,7 +80,7 @@ export function mountAssignmentActivity({root,client,actorId,role,isCurrent=()=>
   // Do not rebuild links while the reader is navigating the same results.
   if(root.dataset.activitySignature!==signature){
    const focused=$('[data-activity-items]')?.contains(document.activeElement)?{eventId:document.activeElement.dataset.activityEvent,href:document.activeElement.getAttribute('href')}:null;
-   $('[data-activity-items]').innerHTML=items.map(item=>`<article class="assignment-activity-item"><p class="subtle">${esc(sources[item.source])} · ${esc(labels[item.kind])}</p><a data-activity-event="${esc(item.eventId)}" href="${esc(activityHref(item,role))}">${esc(item.title)}</a><p>${esc([item.studentName,item.teacherName,item.className,item.subjectName,item.unitTitle,item.schoolName].filter(Boolean).join(' · '))}</p><small>${esc(teacherDateTime(item.at))}</small></article>`).join('')||`<p>${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.504",undefined,learnerWorkspaceTextHy)}</p>`;
+   $('[data-activity-items]').innerHTML=items.map(item=>`<article class="assignment-activity-item"><p class="subtle">${esc(sources[item.source])} · ${esc(labels[item.kind])}</p><a data-activity-event="${esc(item.eventId)}" href="${esc(activityHref(item,role))}">${esc(item.title)}</a><p>${esc([item.studentName,item.teacherName,item.className,item.subjectName,unitName(item),item.schoolName].filter(Boolean).join(' · '))}</p><small>${esc(teacherDateTime(item.at))}</small></article>`).join('')||`<p>${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.504",undefined,learnerWorkspaceTextHy)}</p>`;
    if(!data.complete)$('[data-activity-items]').insertAdjacentHTML('beforeend',`<p class="subtle">${uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.505",undefined,learnerWorkspaceTextHy)}</p><a href="${surface==='review'?'./teacher.html?view=review&taskKind=custom':role==='teacher'?'./teacher.html?view=review':'./index.html?view=work'}">${role==='teacher'?'Բացել ստուգումը':uiText("learn.workspace.assignment-activity.mountAssignmentActivity.render.506",undefined,learnerWorkspaceTextHy)}</a>`);
    if(focused){const target=[...$('[data-activity-items]').querySelectorAll('a')].find(e=>focused.eventId?e.dataset.activityEvent===focused.eventId:e.getAttribute('href')===focused.href);if(target)target.focus();else $('[data-activity-details] summary').focus();}
    root.dataset.activitySignature=signature;

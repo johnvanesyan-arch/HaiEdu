@@ -6,6 +6,7 @@ course goes through its real Edge handlers. HAIEDU_READINESS_EVIDENCE=<directory
 """
 from concurrent.futures import ThreadPoolExecutor
 import importlib.util
+import itertools
 import json
 import os
 from pathlib import Path
@@ -21,6 +22,7 @@ spec.loader.exec_module(rule)
 final, names, work, locks, years, repeat = rule.final, rule.names, rule.work, rule.locks, rule.years, rule.repeat
 require, check, value, p0001 = rule.require, rule.check, rule.value, rule.p0001
 FORWARD, RESTORE = (f'supabase/releases/skill-readiness-unaided-1/{n}.sql' for n in ('forward', 'restore'))
+NEEDED_FORWARD, NEEDED_RESTORE = (f'supabase/releases/skill-answers-needed-1/{n}.sql' for n in ('forward', 'restore'))
 WINDOW = 5
 DASHBOARD = 'public.service_student_learning_dashboard(uuid,uuid,uuid,uuid,uuid)'
 
@@ -177,6 +179,8 @@ def run(profile):
     require(x.state() == 'mastery_passed', 'readiness_second_attempt')
     check('a final check already open is finished, and the second attempt after a review needs no new readiness')
 
+    answers_needed(profile, course, pupil)
+
     old = rule.Pupil(profile, one, names.second_pupil(profile, one['people']['A']))
     old.good = False
     old.go('diagnostic')
@@ -210,6 +214,79 @@ def run(profile):
     kept = rule.rows(profile)
     require(rows['public.attempts'] - kept['public.attempts'] == {r for r in rows['public.attempts'] if json.loads(r)['student_id'] == old.id}, 'readiness_history_changed')
     check('saved answers from before the change are unchanged')
+
+
+def answers_needed(profile, course, pupil):
+    """The page's «how many more right answers» is exactly what the unchanged readiness rule then asks for."""
+    x, y = pupil(), pupil()
+    for each in (x, y):
+        each.go('diagnostic', correct=False)
+    require('answersNeeded' not in x.skill(), 'needed_before')
+    catalogue, rows = repeat.catalogue(profile), rule.rows(profile)
+    locks.package(profile, NEEDED_FORWARD, late_failure=True, expected=p0001('forced_late_abort'))
+    require(repeat.catalogue(profile) == catalogue and rule.difference(rows, rule.rows(profile)) == ({}, {}), 'needed_failed_install_left_changes')
+    locks.package(profile, NEEDED_FORWARD)
+    lost, gained = rule.difference(rows, rule.rows(profile))
+    require(lost == gained == {'private.curriculum_transition_entry_bindings': 1}, f'needed_unexpected_change:{lost}:{gained}')
+    locks.package(profile, NEEDED_FORWARD, expected=p0001('answers_needed_already_installed'))
+    require(value(profile, """SELECT count(*) FROM unnest(ARRAY['anon','authenticated','service_role']) r
+        WHERE has_function_privilege(r,'private.governed_skill_answers_needed(uuid,uuid,uuid,uuid)','EXECUTE')""") == 0, 'needed_helper_open')
+    locks.package(profile, NEEDED_RESTORE)
+    require(repeat.catalogue(profile) == catalogue and rule.difference(rows, rule.rows(profile)) == ({}, {}), 'needed_restore_not_exact')
+    locks.package(profile, NEEDED_RESTORE, expected=p0001('answers_needed_not_installed'))
+    locks.package(profile, NEEDED_FORWARD)
+    check('answers needed: a failed install leaves nothing, undo is exact, and only one new helper and one recorded hash change')
+
+    # Every pattern of up to six earlier answers, each replayed through the real rule in a transaction that is undone.
+    # A zero score keeps the score route out, so the number is exact and not only an upper bound.
+    with profile.connect() as c:
+        c.autocommit = False
+        c.execute('SET session_replication_role=replica')
+        student, skill = x.person['studentId'], course['skills'][0]
+        release = value(profile, 'SELECT curriculum_release_id FROM attempts WHERE student_id=%s LIMIT 1', [student])
+        model = value(profile, 'SELECT learning_model_configuration_id FROM learning_sessions WHERE student_id=%s LIMIT 1', [student])
+        sample = value(profile, 'SELECT id FROM attempts WHERE student_id=%s AND skill_id=%s LIMIT 1', [student, skill])
+        c.execute('CREATE TEMP TABLE sample_attempt AS SELECT * FROM attempts WHERE id=%s', [sample])
+        c.execute('UPDATE student_skill_mastery_by_release SET mastery_score=0 WHERE student_id=%s AND skill_id=%s', [student, skill])
+        ask = lambda name: c.execute(f'SELECT private.{name}(%s,%s,%s,%s)', [student, release, skill, model]).fetchone()[0]
+        clock = 0
+
+        def write(kind):
+            nonlocal clock
+            clock += 1
+            c.execute("""INSERT INTO attempts SELECT (jsonb_populate_record(a,jsonb_build_object('id',gen_random_uuid(),'item_id',gen_random_uuid(),
+                'learning_session_item_id',NULL,'correct',%s::boolean,'hint_used',%s::boolean,'created_at',clock_timestamp()+%s*interval '1 second'))).* FROM sample_attempt a""",
+                      [kind != 'wrong', kind == 'helped', clock])
+        seen_numbers = set()
+        for length in range(0, 7):
+            for pattern in itertools.product(('alone', 'helped', 'wrong') if length < 4 else ('alone', 'wrong'), repeat=length):
+                c.execute('DELETE FROM attempts WHERE student_id=%s AND skill_id=%s', [student, skill])
+                for kind in pattern:
+                    write(kind)
+                needed = ask('governed_skill_answers_needed')
+                seen_numbers.add(needed)
+                require(ask('governed_skill_ready') is (needed == 0), f'needed_ready:{pattern}:{needed}')
+                for left in range(needed, 0, -1):
+                    write('alone')
+                    require(ask('governed_skill_ready') is (left == 1) and ask('governed_skill_answers_needed') == left - 1, f'needed_number:{pattern}:{needed}:{left}')
+        c.rollback()
+    require(seen_numbers == {0, 1, 2, 3, 4}, f'needed_numbers:{seen_numbers}')
+    check('answers needed: for every pattern of earlier answers, that many right answers without help open the skill and one fewer does not')
+
+    # Through real sessions: the number on the page falls with each right answer and is hidden during an assessment.
+    need = y.skill()['answersNeeded']
+    require(need and y.skill()['ready'] is False, f'needed_page:{y.skill()}')
+    practice = y.begin()
+    y.reply(practice)
+    require(y.skill()['answersNeeded'] < need, 'needed_page_falls')
+    while not y.reply(practice):
+        pass
+    require((y.skill()['ready'], y.skill()['answersNeeded']) == (True, 0), f'needed_page_ready:{y.skill()}')
+    for number in range(1, len(course['skills'])):
+        y.practise(number)
+    y.launch('mastery_check')
+    require(all(s['answersNeeded'] is None and s['ready'] is None for s in y.dashboard()['skills']), 'needed_shown_during_check')
+    check('answers needed: the page number falls with each right answer, reaches 0 when ready and is hidden during a check')
 
 
 def write_helped(profile, pupil):

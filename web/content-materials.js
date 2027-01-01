@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {numericDateTime} from './local-dates.mjs';
 import {ownErrorLabel} from './interface-errors.hy.mjs';
 import {rateLimitMessage} from './rate-budget-feedback.mjs';
@@ -12,13 +13,13 @@ function errorText(error){if(rateLimitMessage(error))return rateLimitMessage(err
 const canLeave=()=>!dirty||window.confirm('Չպահպանված փոփոխությունները կհեռացվեն։ Շարունակե՞լ։');
 const kindLabel=kind=>kind==='guide'?'Ուղեցույց':'Գրավոր աշխատանք';
 const scopeKey=r=>`${r.curriculum_release_id}:${r.unit_id}`;
-const contextLabel=r=>[r.grade_label,r.subject_name,r.unit_title].filter(Boolean).join(' · ');
+const contextLabel=r=>[r.grade_label,r.subject_name,unitName(r,r.unit_title)].filter(Boolean).join(' · ');
 const qaLabel=m=>m.qa?.passed?'QA անցած':m.qa?.passed===false?'QA խնդիր':'QA չի գործարկվել';
 const badges=m=>`<span class="material-badges"><span class="material-badge">${kindLabel(m.kind)}</span><span class="material-badge ${m.status==='approved'?'good':m.status==='draft'?'warn':''}">${statusLabel[m.status]}</span><span class="material-badge ${m.qa?.passed?'good':m.qa?.passed===false?'bad':''}">${qaLabel(m)}</span></span>`;
 function drawScopes(){const selected=$('unitFilter').value,scopes=new Map(rows.map(r=>[scopeKey(r),contextLabel(r)]));$('unitFilter').innerHTML='<option value="">Բոլոր բեռնված բաժինները</option>'+[...scopes].map(([key,label])=>`<option value="${esc(key)}">${esc(label)}</option>`).join('');if(scopes.has(selected))$('unitFilter').value=selected;}
 function drawList(){
  const query=$('materialSearch').value.trim().toLowerCase(),kind=$('kindFilter').value,status=$('statusFilter').value,unit=$('unitFilter').value;
- const shown=rows.filter(r=>(!unit||scopeKey(r)===unit)&&(!kind||r.kind===kind)&&(!status||(status==='ready'?r.status==='draft'&&r.qa?.passed:r.status===status))&&[r.title,r.material_key,r.subject_name,r.grade_label,r.unit_title].join(' ').toLowerCase().includes(query));
+ const shown=rows.filter(r=>(!unit||scopeKey(r)===unit)&&(!kind||r.kind===kind)&&(!status||(status==='ready'?r.status==='draft'&&r.qa?.passed:r.status===status))&&[r.title,r.material_key,r.subject_name,r.grade_label,unitName(r,r.unit_title)].join(' ').toLowerCase().includes(query));
  $('materialCount').textContent=`Ցուցադրվում է ${shown.length} նյութ · բեռնված՝ ${rows.length}${hasMore?' · կան այլ նյութեր':''}`;
  $('materialList').innerHTML=shown.map(r=>`<button type="button" class="material-entry" data-open="${esc(r.id)}" aria-current="${r.id===current?.id}"><strong>${esc(r.title)}</strong><span class="material-context">${esc(contextLabel(r))}</span>${badges(r)}<span class="material-identity">${esc(r.material_key)} · v${r.version_no}</span></button>`).join('')||'<div class="material-empty"><p>Նյութ չի գտնվել։ Փոխեք որոնումը կամ զտիչները։</p></div>';
  $('clearMaterialFilters').classList.toggle('hidden',!query&&!kind&&!status&&!unit);

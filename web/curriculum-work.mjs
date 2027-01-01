@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {numericDate} from './local-dates.mjs';
 import {uiText} from './interface-locale.mjs';
 import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
@@ -57,7 +58,7 @@ export function validCurriculumWorkReply(data,{filter,offset=0,detail}={}){
 function contextMarkup(i){
  const c=i.context;
  if(c.status!=='exact')return `<p class="subtle">${uiText("learn.workspace.curriculum-work.contextMarkup.145",undefined,learnerWorkspaceTextHy)}</p>`;
- return `<p class="subtle">${[safeLabel(c.unitTitle),safeLabel(c.releaseLabel),integer(c.releaseNumber)&&c.releaseNumber>0?`${uiText("learn.workspace.curriculum-work.contextMarkup.146",undefined,learnerWorkspaceTextHy)}${c.releaseNumber}`:null].filter(Boolean).map(esc).join(' · ')||uiText("learn.workspace.curriculum-work.contextMarkup.147",undefined,learnerWorkspaceTextHy)}</p>`;
+ return `<p class="subtle">${[unitName(c,safeLabel(c.unitTitle)),safeLabel(c.releaseLabel),integer(c.releaseNumber)&&c.releaseNumber>0?`${uiText("learn.workspace.curriculum-work.contextMarkup.146",undefined,learnerWorkspaceTextHy)}${c.releaseNumber}`:null].filter(Boolean).map(esc).join(' · ')||uiText("learn.workspace.curriculum-work.contextMarkup.147",undefined,learnerWorkspaceTextHy)}</p>`;
 }
 function statusMarkup(i){
  const status=({active:uiText("learn.workspace.curriculum-work.statusMarkup.148",undefined,learnerWorkspaceTextHy),completed:uiText("learn.workspace.curriculum-work.statusMarkup.149",undefined,learnerWorkspaceTextHy),abandoned:uiText("learn.workspace.curriculum-work.statusMarkup.150",undefined,learnerWorkspaceTextHy),draft:uiText("learn.workspace.curriculum-work.statusMarkup.151",undefined,learnerWorkspaceTextHy),changes_requested:uiText("learn.workspace.curriculum-work.statusMarkup.152",undefined,learnerWorkspaceTextHy),submitted:uiText("learn.workspace.curriculum-work.statusMarkup.153",undefined,learnerWorkspaceTextHy),reviewed:uiText("learn.workspace.curriculum-work.statusMarkup.154",undefined,learnerWorkspaceTextHy)})[i.state];
@@ -68,7 +69,7 @@ function holdMarkup(h){
  if(!h)return '';
  return `<section data-cw-hold><strong>${h.isStale?uiText("learn.workspace.curriculum-work.holdMarkup.158",undefined,learnerWorkspaceTextHy):uiText("learn.workspace.curriculum-work.holdMarkup.159",undefined,learnerWorkspaceTextHy)}</strong><p style="white-space:pre-wrap">${esc(h.reason)}</p><p class="subtle">${h.isStale?uiText("learn.workspace.curriculum-work.holdMarkup.160",undefined,learnerWorkspaceTextHy):uiText("learn.workspace.curriculum-work.holdMarkup.161",undefined,learnerWorkspaceTextHy)}</p></section>`;
 }
-const summaryMarkup=i=>`<div class="assessment-record-heading"><h3>${esc(safeLabel(i.title)||modes[i.mode])}</h3><span>${esc(date(i.occurredAt))}</span></div>${contextMarkup(i)}${statusMarkup(i)}`;
+const summaryMarkup=i=>`<div class="assessment-record-heading"><h3>${esc((i.kind==='writing'?safeLabel(i.title):unitName(i.context,safeLabel(i.title)))||modes[i.mode])}</h3><span>${esc(date(i.occurredAt))}</span></div>${contextMarkup(i)}${statusMarkup(i)}`;
 export function curriculumWorkItemMarkup(i){
  return `<li data-cw-key="${esc(key(i))}"><div data-cw-summary>${summaryMarkup(i)}</div><details class="assessment-scope" data-cw-detail><summary>${uiText("learn.workspace.curriculum-work.curriculumWorkItemMarkup.162",undefined,learnerWorkspaceTextHy)}</summary><div data-cw-detail-body aria-live="polite"></div></details></li>`;
 }

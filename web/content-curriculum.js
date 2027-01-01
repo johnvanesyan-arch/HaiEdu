@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {errorTextHy} from './interface-errors.hy.mjs';
 import {rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml as esc} from './text-safety.mjs';
@@ -113,7 +114,7 @@ function rebuildSelectors(source = "") {
   const currentUnit = unit.value || unit.dataset.preferred || "";
   const eligibleProgramIds = programValue ? [programValue] : programRows.map((p) => p.id);
   const unitRows = unitsFor(eligibleProgramIds);
-  setOptions(unit, unitRows, "Բոլոր բաժինները / գլուխները", currentUnit, (u) => `${u.code} · ${u.titleHy || u.titleEn || "Բաժին"}`);
+  setOptions(unit, unitRows, "Բոլոր բաժինները / գլուխները", currentUnit, (u) => `${u.code} · ${unitName(u.id, u.titleHy || u.titleEn) || "Բաժին"}`);
 
   delete grade.dataset.preferred;
   delete subject.dataset.preferred;
@@ -200,7 +201,7 @@ function addContextToDetail() {
   card.innerHTML = `
     <div><span class="curriculum-context-kicker">Ուսումնական համատեքստ</span><strong>${esc(context.subject?.nameHy || context.subject?.nameEn || "—")} · ${esc(context.grade?.labelHy || (context.grade?.number ? `${context.grade.number}-րդ դասարան` : "—"))}</strong></div>
     <div><span class="curriculum-context-kicker">Ծրագիր</span><span>${esc(context.program?.versionLabel || "—")}</span></div>
-    <div><span class="curriculum-context-kicker">Բաժին</span><span>${esc(context.unit?.code || "—")} · ${esc(context.unit?.titleEn || context.unit?.titleHy || "—")}</span></div>`;
+    <div><span class="curriculum-context-kicker">Բաժին</span><span>${esc(context.unit?.code || "—")} · ${esc(unitName(context.unit?.id, context.unit?.titleEn || context.unit?.titleHy) || "—")}</span></div>`;
   panel.querySelector(".detail-heading")?.insertAdjacentElement("afterend", card);
 }
 

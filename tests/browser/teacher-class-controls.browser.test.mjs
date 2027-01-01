@@ -2,6 +2,7 @@
 // These checks cover the approved school-class presentation, not production services.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { unitNumbering } from '../../web/unit-numbering.mjs';
 import { readFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium, expect } from '@playwright/test';
@@ -225,14 +226,14 @@ test('More disclosure and inline archive cancellation preserve focus and perform
   assert.deepEqual(errors, []);
 });
 
-async function uuidSchool(t) {
+async function uuidSchool(t, units = {}) {
   const { page, errors } = await fixture(browser, t, { analytics: classAnalytics(), timezoneId: 'UTC' });
-  await page.evaluate(() => {
+  await page.evaluate(units => {
     const ids = {
       a: '10000000-0000-4000-8000-000000000001', b: '10000000-0000-4000-8000-000000000002',
       'assignment-a': '20000000-0000-4000-8000-000000000001', 'assignment-b': '20000000-0000-4000-8000-000000000002',
       'release-a': '30000000-0000-4000-8000-000000000001',
-      'unit-1': '40000000-0000-4000-8000-000000000001', 'unit-2': '40000000-0000-4000-8000-000000000002',
+      'unit-1': '40000000-0000-4000-8000-000000000001', 'unit-2': '40000000-0000-4000-8000-000000000002', ...units,
     };
     const reverse = Object.fromEntries(Object.entries(ids).map(([key, value]) => [value, key]));
     const translate = (value, map) => Array.isArray(value) ? value.map(item => translate(item, map))
@@ -261,7 +262,7 @@ async function uuidSchool(t) {
     const fixture = window.__teacherFixture;
     fixture.actor = '60000000-0000-4000-8000-000000000001';
     for (const listener of [...fixture.listeners]) listener('SIGNED_IN', { user: { id: fixture.actor, email: 'fixture@example.invalid' } });
-  });
+  }, units);
   await expect.poll(async () => (await calls(page)).filter(row => row.fn === 'get-teacher-dashboard' && row.actor.startsWith('60000000')).length).toBeGreaterThan(0);
   await openTeacherNavigation(page, 'classes');
   await page.locator('#classList .teacher-class-button').first().click();
@@ -269,6 +270,18 @@ async function uuidSchool(t) {
   assert.equal(new URL(page.url()).searchParams.get('class'), '10000000-0000-4000-8000-000000000001');
   return { page, errors };
 }
+
+test('a numbered unit shows its book number once in the unit list, the class page and the sent work', async t => {
+  const { page, errors } = await uuidSchool(t, { 'unit-1': Object.keys(unitNumbering.courses[0].units)[2] });
+  const number = `${unitNumbering.courses[0].word} ${Object.values(unitNumbering.courses[0].units)[2]}`;
+  const times = async locator => (await locator.innerText()).split(number + '.').length - 1;
+  assert.equal(await times(page.locator('#teacherUnitFilter option:checked')), 1);
+  assert.doesNotMatch(await page.locator('#teacherUnitFilter option:checked').innerText(), /^\d/);
+  await tab(page, 'assignments').click();
+  await expect(page.getByTestId('sent-custom-item')).toHaveCount(1);
+  assert.equal(await times(page.locator('[data-sent-context]')), 1, await page.locator('[data-sent-context]').innerText());
+  assert.deepEqual(errors, []);
+});
 
 test('Assignments lazily loads all three exact-scope services and discards old-unit results', async t => {
   const { page, errors } = await uuidSchool(t);
