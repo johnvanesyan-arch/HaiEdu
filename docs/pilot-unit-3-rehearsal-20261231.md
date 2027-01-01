@@ -64,6 +64,7 @@ Read on 31 December 2026, before step 1.
 | 2. Teacher finds who needs help | First **unclear**: the data should be more intuitive. After the release of the new pages: **clear** ("Class data is clear") | See the findings below |
 | 3. Send a practice | Sent | Five Unit 3 questions on S04, saved at 16:19 UTC, due 3 January |
 | 4. Pupil finishes the sent practice | "For now it looks good" | Started 19:08, finished 19:21 UTC; 3 of 5 right. Both wrong answers were marked correctly |
+| 5. Pupil sees what is still missing | First **unclear**. After the release of the unit numbers and the clearer skill list: **clear** ("Yes, it is clear") | John's answer and a screenshot of the unit list on the live site, 1 January 2027 |
 
 **Findings from step 2.** Traced in the code and repeated with made-up pupils. All four are fixed in [Teacher class data](teacher-class-data-20261231.md), live since 31 December 2026.
 
@@ -102,4 +103,4 @@ Affected production QA: none; this is a document. Production QA not run (paused 
 
 **Unit numbers, 1 January 2027.** John approved showing them "the same way it is in the book". The Algebra book prints «Գլուխ 1» (checked in the book) and its titles already include it. The Physics 7 book (2023), which John then supplied, prints «ԳԼՈՒԽ I» to «ԳԼՈՒԽ VI», and its six chapter titles match the six units in HaiEdu. The stored titles are part of published releases and must not be edited, so the pages add the number from one shared setting for each course. Built with the clearer skill list: [record](unit-numbers-and-needed-skills-20270101.md). English and Armenian still need a check.
 
-**Step 5 follow-up, 1 January 2027.** The book numbers and the clearer list of missing skills are live ([record](unit-numbers-and-needed-skills-20270101.md)). Step 5 is to be repeated by John with the test pupil.
+**Step 5 follow-up, 1 January 2027.** The book numbers and the clearer list of missing skills are live ([record](unit-numbers-and-needed-skills-20270101.md)). John looked again as the test pupil and answered "Yes, it is clear".

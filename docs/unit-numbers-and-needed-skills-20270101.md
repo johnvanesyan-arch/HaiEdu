@@ -65,4 +65,4 @@ Unaffected scripts: the suites that read the course title check that it contains
 
 Affected suites: Chapters II to VI read checks, English Units 1 to 3 read checks, mobile browser, resource assignments, Sprint 14 actions, Sprint 14D analytics, Sprint 15A3, teacher feedback, teacher loading, teacher performance. Production QA not run (paused by owner).
 
-Owner usability acceptance: not given.
+Owner usability acceptance: for rehearsal step 5 only, John answered "Yes, it is clear" on 1 January 2027 after looking at the live page as the test pupil. Not given for the teacher, school admin and content staff pages.
