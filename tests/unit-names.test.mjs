@@ -41,11 +41,13 @@ test('no page prints a stored unit title without going through the shared name',
   const web = new URL('../web/', import.meta.url), raw = [];
   for (const file of readdirSync(web).filter(name => /\.m?js$/.test(name) && !name.includes('.bundle.') && name !== 'unit-names.mjs'))
     readFileSync(new URL(file, web), 'utf8').split('\n').forEach((line, n) => {
-      // The preview passes the title on, with its unit, to a card that names it.
-      const rest = line.replace('unitId:context.unitId,unitTitle:context.unitTitleHy', '').replace(/unitName\((?:[^()]|\([^()]*\))*\)/g, '');
+      // Handing the stored title on to another view is right: the view that shows it adds the number.
+      const rest = line.replace(/unitTitle: ?[\w.?]+[.]unitTitleHy\b/g, '').replace(/unitName\((?:[^()]|\([^()]*\))*\)/g, '');
       if (/[.]\s*(unitTitleHy|unitTitle|unit_title|title_hy_snapshot)\b/.test(rest)) raw.push(`${file}:${n + 1}`);
     });
   assert.deepEqual(raw, []);
+  const passedOn = readdirSync(web).filter(name => /\.m?js$/.test(name) && !name.includes('.bundle.') && /unitTitle(Hy)?: ?unitName\(/.test(readFileSync(new URL(name, web), 'utf8')));
+  assert.deepEqual(passedOn, [], 'a numbered title passed on would be numbered twice');
 });
 
 test('pupil, teacher and school views name the same unit the same way', async () => {

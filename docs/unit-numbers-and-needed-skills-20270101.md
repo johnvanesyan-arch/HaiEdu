@@ -43,6 +43,7 @@ The list, the order and the count are shared core and use only each course's own
 - **Browser, invented data:** course page at 1280 and 390 px and at 390 px with 200% text; the next-step button opens the skill it names; no sideways scrolling.
 - **Full suites:** 2,426 unit tests pass. In the browser suite, 1,470 tests passed and 13 failed because two test files serve a fixed list of page files that lacked the two new ones; after adding them, both files pass in full (18 tests).
 - New tests cover the unit name on pupil, teacher and school views, and the order and numbers on the course page.
+- **Review finding, fixed before release:** the teacher's sent work, opened from a class, showed the number twice («Գլուխ III. Գլուխ III. …»), because the class page passed on a title that already had it. A new browser test reproduced it and passes with the fix.
 - Not done: a signed-in check on the live site.
 
 ## Also in this pull request: a development package update

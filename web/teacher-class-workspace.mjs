@@ -1,4 +1,3 @@
-import {unitName} from './unit-names.mjs';
 import { escapeHtml as esc } from './text-safety.mjs';
 
 const WEEK = 7 * 24 * 60 * 60 * 1000;
@@ -108,7 +107,7 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
   const assign = byId('teacherClassAssignLink'), library = byId('teacherClassLibraryLink');
   const context = { classId: klass.id, className: klass.name, assignmentId: klass.assignmentId,
     curriculumReleaseId: klass.selectedUnit?.curriculumReleaseId, unitId: klass.selectedUnit?.unitId,
-    subjectName: klass.subjectName, unitTitle: unitName(klass.selectedUnit) };
+    subjectName: klass.subjectName, unitTitle: klass.selectedUnit?.unitTitleHy };
   const routeUrl = view => {
     const url = new URL('./teacher.html', doc.location.href);
     url.search = new URLSearchParams({view, class: klass.id, assignment: klass.assignmentId,
