@@ -104,3 +104,7 @@ Affected production QA: none; this is a document. Production QA not run (paused 
 **Unit numbers, 1 January 2027.** John approved showing them "the same way it is in the book". The Algebra book prints «Գլուխ 1» (checked in the book) and its titles already include it. The Physics 7 book (2023), which John then supplied, prints «ԳԼՈՒԽ I» to «ԳԼՈՒԽ VI», and its six chapter titles match the six units in HaiEdu. The stored titles are part of published releases and must not be edited, so the pages add the number from one shared setting for each course. Built with the clearer skill list: [record](unit-numbers-and-needed-skills-20270101.md). English and Armenian still need a check.
 
 **Step 5 follow-up, 1 January 2027.** The book numbers and the clearer list of missing skills are live ([record](unit-numbers-and-needed-skills-20270101.md)). John looked again as the test pupil and answered "Yes, it is clear".
+
+**Practising toward step 6, 1 January 2027.** John finished one practice on S06 (4 of 5 right, no help). The live data and his screenshots agree: S06 is ready, 1 of 4 required skills, and S01, S03 and S04 still need 3, 4 and 4 right answers.
+
+- **Finding, not built:** the ready skill S06 shows 47% while S02, not ready, shows 49%. Both labels follow the rules: the percentage is an overall score, and recent answers can make a skill ready. Side by side they look contradictory. Proposed: change what the page shows for a skill that is ready through recent answers, not the rule. To be drawn after steps 6 to 10.
