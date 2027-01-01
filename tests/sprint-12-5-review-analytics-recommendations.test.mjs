@@ -58,9 +58,10 @@ test("recommendations follow the authoritative mastery lifecycle", () => {
   assert.match(homeUi, /Յուրացման երեք փորձերն ավարտված են/);
 });
 
-test("teacher UI labels ungoverned attention evidence honestly", () => {
-  assert.match(teacherUi, /Շեմերը դեռ սահմանված չեն/);
-  assert.match(teacherUi, /ցուցադրվում են միայն դիտարկելի փաստերը/);
+test("teacher UI shows the governed skill status, never an unset attention threshold", () => {
+  // Owner decision of 1 January 2027: the placeholder column shows the skill's existing status instead.
+  assert.doesNotMatch(teacherUi, /Շեմերը դեռ սահմանված չեն|«ուշադրության» շեմերը/);
+  assert.equal(teacherUi.match(/reviewSkillsMarkup\(review\?\.skills/g)?.length, 2, "school and personal views share one table");
   assert.match(teacherUi, /Պարտադիր կրկնություններ/);
   assert.match(teacherUi, /Լրացուցիչ կրկնություններ/);
   assert.match(teacherUi, /Ընթացիկ ծածկույթ/);

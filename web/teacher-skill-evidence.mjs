@@ -79,6 +79,7 @@ const SCHOOL_NEXT_STEP = Object.freeze({
   review_chapter: 'Առաջարկվում է կրկնել գլուխը։',
   required_chapter_review: 'Նախ պետք է ավարտի գլխի կրկնությունը։',
   take_diagnostic: 'Նախ պետք է անցնի ախտորոշիչը։',
+  unit_complete: 'Ստուգումը հանձնված է։',
 });
 export const schoolNextStep = (intervention = null) => SCHOOL_NEXT_STEP[intervention?.action] ?? intervention?.messageHy ?? null;
 
@@ -112,6 +113,29 @@ export function recentAccuracySummary(student = {}) {
   const keys = new Set(sample.map(row => JSON.stringify(row.contract ?? null)));
   if (keys.size !== 1 || !sample[0].contract?.mode) return null;
   return { percent: student.recentAccuracy, kind: workKindLabel(sample[0]), count: sample.length };
+}
+
+// The review, skill by skill, beside where the pupil stands now. The status is the one the skill cards show,
+// read from the same rows, so the two places cannot disagree.
+const REVIEW_COLUMNS = ['Ճիշտ՝ կրկնության ժամանակ', 'Սխալ՝ վերջին ստուգման ժամանակ', 'Վիճակ'];
+export function reviewSkillsMarkup(reviewSkills = [], rows = []) {
+  if (!reviewSkills.length) return '<p class="subtle small">Գլխի կրկնության բավարար տվյալ դեռ չկա</p>';
+  const idOf = row => row.skillId ?? row.id ?? null;
+  const status = row => {
+    const current = row ? currentSkillResult(row) : null;
+    if (current) { const state = skillEvidenceState(current); return `<span class="school-pill ${esc(state.band)}">${esc(state.label)}</span>`; }
+    const states = row ? skillEstimates(row).map(skillEvidenceState) : [];
+    return `<span class="subtle">${esc((states.find(state => state.kind === 'insufficient') ?? skillEvidenceState(row ?? {})).label)}</span>`;
+  };
+  const line = skill => {
+    const row = rows.find(item => idOf(item) !== null && idOf(item) === idOf(skill)) ?? rows.find(item => item.code && item.code === skill.code);
+    const helped = Number(skill.hintAssistedResponses) || 0;
+    const cells = [`<span class="review-skill-value">${esc(skill.independentCorrect)} / ${esc(skill.independentObservations)}${helped ? `<span class="subtle small">օգնությամբ՝ ${helped}</span>` : ''}</span>`,
+      `<span class="review-skill-value">${skill.failedLatestMastery ? 'Այո' : 'Ոչ'}</span>`, status(row)];
+    return `<tr role="row" data-testid="review-skill-row"><th role="rowheader" scope="row">${esc(skill.nameHy ?? row?.nameHy ?? skill.code ?? '—')}</th>${cells.map((cell, i) => `<td role="cell"><span class="review-skill-label" aria-hidden="true">${REVIEW_COLUMNS[i]}</span>${cell}</td>`).join('')}</tr>`;
+  };
+  return `<div class="review-skills" data-testid="review-skills"><table role="table" aria-label="Գլխի կրկնության հմտությունների տվյալներ"><thead role="rowgroup"><tr role="row">${['Հմտություն', ...REVIEW_COLUMNS].map(label => `<th role="columnheader" scope="col">${label}</th>`).join('')}</tr></thead><tbody role="rowgroup">${reviewSkills.map(line).join('')}</tbody></table></div>
+    <p class="subtle small" data-testid="review-status-note">Վիճակը ցույց է տալիս վերջին այն աշխատանքի արդյունքը, որտեղ բավարար պատասխաններ կան։</p>`;
 }
 
 // The school panel's skills: one row per skill with its practice and starting-check results side by side.

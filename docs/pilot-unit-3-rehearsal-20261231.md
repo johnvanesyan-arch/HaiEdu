@@ -128,3 +128,5 @@ Affected production QA: none; this is a document. Production QA not run (paused 
 9. Nothing tells the pupil to go on to the next unit.
 
 **After the release of PR 668, 1 January 2027.** Asked to check the course, «Գնահատումներ» and past-work pages live as the test pupil, John answered "New pages are clear". Findings 1 and 9 are built. Finding 8 stays as it is by John's decision. John did not say whether a phone was used, so the phone check in step 10 stays open.
+
+**Step 8, 1 January 2027.** John sent screenshots of the pupil's page as the test teacher. The final check (8 of 10, passed) and the required review (12 questions) match the saved records, and so do the four skills marked with a mistake in the latest check. The first attempt was outside the screenshots. John asked what «Շեմերը դեռ սահմանված չեն» means: it was a placeholder with no rule behind it. Three fixes approved and built: [the teacher's pupil page](teacher-pupil-page-20270101.md).

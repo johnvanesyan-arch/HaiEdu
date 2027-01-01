@@ -7,7 +7,7 @@ import { teacherDate, teacherDateTime } from './teacher-dates.mjs';
 import { mountTeacherClassWorkspace } from './teacher-class-workspace.mjs';
 import { mountTeacherLibrary } from './teacher-library-workspace.mjs';
 import {mountAssignmentActivity} from './assignment-activity.mjs';
-import {mountTeacherReview,mountTeacherToday,todayRequest,rememberTeacherClass,clearTeacherRecent,subjectArtwork,renderArchive,mountWrittenWork,assessmentResultMarkup,assessmentScopeMarkup,contractMarkup,skillAttentionBand,classSkillOverview,skillMatrixCell,skillEvidenceMarkup,schoolCheckResultMarkup,schoolCheckStatus,schoolCheckPercent,schoolAttemptMarkup,schoolSkillCardsMarkup,supportEvidence,answeredBeforeCheck,pupilNextStep,activeWorkProgress,recentAccuracySummary,workKindLabel,unitName,unitNumber,unitOptionName,rememberSentPractice,sentPracticeStatus,sentPracticeNote,sentPracticeStep,SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,roleDestination,createClient} from "./teacher-dependencies.bundle.mjs";
+import {mountTeacherReview,mountTeacherToday,todayRequest,rememberTeacherClass,clearTeacherRecent,subjectArtwork,renderArchive,mountWrittenWork,assessmentResultMarkup,assessmentScopeMarkup,contractMarkup,skillAttentionBand,classSkillOverview,skillMatrixCell,skillEvidenceMarkup,schoolCheckResultMarkup,schoolCheckStatus,schoolCheckPercent,schoolAttemptMarkup,schoolSkillCardsMarkup,reviewSkillsMarkup,supportEvidence,answeredBeforeCheck,pupilNextStep,activeWorkProgress,recentAccuracySummary,workKindLabel,unitName,unitNumber,unitOptionName,rememberSentPractice,sentPracticeStatus,sentPracticeNote,sentPracticeStep,SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,roleDestination,createClient} from "./teacher-dependencies.bundle.mjs";
 
 // A delayed async head entry must not start a second read after SDK startup.
 window.__haieduTeacherHomeStartup ||= Object.freeze({claim:()=>null,cancel:()=>{}});
@@ -1426,7 +1426,9 @@ function renderSchoolStudentPanel(data, klass, skillId, focusTarget) {
   const sentStep = next.kind === "practice" ? sentPracticeStep(sent, weakest.row.nameHy ?? weakest.row.code, weakest.estimate.percent) : null;
   const canSend = weakest && sent?.kind !== "open" && canSendPractice(klass) && hasPracticeQuestions(klass, weakest.row.skillId);
   const reason = sentStep ? `<p class="subtle small">${sentStep.reason}</p>` : next.kind === "practice" ? `<p class="subtle small">Սա ամենացածր արդյունքն է՝ ${escapeHtml([`${weakest.estimate.percent}%`, workKindLabel(weakest.estimate), `${weakest.estimate.evidenceCount} պատասխան`].filter(Boolean).join(" · "))}։</p>` : "";
-  const nextCard = `<section class="school-fact school-next" aria-labelledby="schoolNextTitle" data-testid="school-next-step"><div><h3 id="schoolNextTitle">Հաջորդ քայլը</h3>${progress ? `<p>${escapeHtml(progress)}</p>` : ""}<p class="class-data-headline">${escapeHtml(sentStep?.text ?? next.text ?? "—")}</p>${reason}</div>${sent?.kind === "finished" && canOpenPractice(klass) ? sentPracticeButton(sent, weakest.row.nameHy ?? weakest.row.code, { primary: next.kind === "practice", student: pupil }) : canSend ? sendPracticeButton(weakest.row.skillId, weakest.row.nameHy ?? weakest.row.code, { primary: next.kind === "practice", student: pupil }) : ""}</section>`;
+  // After a passed check more practice is a choice, so the card names the skill its button is for.
+  const offer = canSend && next.action === "unit_complete" ? `<p data-testid="school-next-offer">Ցանկության դեպքում ուղարկեք վարժանք՝ «${escapeHtml(weakest.row.nameHy ?? weakest.row.code)}»։</p>` : "";
+  const nextCard = `<section class="school-fact school-next" aria-labelledby="schoolNextTitle" data-testid="school-next-step"><div><h3 id="schoolNextTitle">Հաջորդ քայլը</h3>${progress ? `<p>${escapeHtml(progress)}</p>` : ""}<p class="class-data-headline">${escapeHtml(sentStep?.text ?? next.text ?? "—")}</p>${reason}${offer}</div>${sent?.kind === "finished" && canOpenPractice(klass) ? sentPracticeButton(sent, weakest.row.nameHy ?? weakest.row.code, { primary: next.kind === "practice", student: pupil }) : canSend ? sendPracticeButton(weakest.row.skillId, weakest.row.nameHy ?? weakest.row.code, { primary: next.kind === "practice", student: pupil }) : ""}</section>`;
   const reviewsDone = Number(review?.requiredReviewsCompleted ?? 0) + Number(review?.optionalReviewsCompleted ?? 0);
   const checkCard = `<section class="school-fact" aria-labelledby="schoolCheckTitle"><h3 id="schoolCheckTitle">Յուրացման ստուգում</h3>${schoolCheckResultMarkup(check, sessions)}${check && schoolCheckPassed(check) ? "<p>Գլխի կրկնությունը պարտադիր չէ։</p>" : ""}${check?.assessmentResult ? assessmentScopeMarkup({ disclosure: true }) : ""}</section>`;
   const accuracyLine = accuracy ? `<p class="school-recent-accuracy" data-testid="school-recent-accuracy"><span class="stat-label">Վերջին պատասխանների ընդհանուր ճշգրտություն</span><span>${escapeHtml(`${accuracy.kind} · վերջին ${accuracy.count} պատասխաններից ${accuracy.percent}%-ը ճիշտ է`)}</span></p>` : "";
@@ -1440,7 +1442,6 @@ function renderSchoolStudentPanel(data, klass, skillId, focusTarget) {
   }).join("");
   const coverage = review?.currentCycleEligiblePoolSize ? `${review.currentCycleUniqueSeen ?? 0} / ${review.currentCycleEligiblePoolSize}` : "—";
   const mini = (label, value) => `<div class="mini-card"><span>${label}</span><strong>${escapeHtml(String(value))}</strong></div>`;
-  const reviewSkills = (review?.skills ?? []).map((s) => `<tr><td>${escapeHtml(shortSkillCode(s.code, data.unitCode))}</td><td>${s.reviewObservations}</td><td>${s.independentCorrect} / ${s.independentObservations}</td><td>${s.hintAssistedResponses}</td><td>${s.failedLatestMastery ? "Այո" : "Ոչ"}</td><td>Շեմերը դեռ սահմանված չեն</td></tr>`).join("");
   const attempts = (data.recentAttempts ?? []).map((a) => `<tr><td>${escapeHtml(a.itemCode ?? "—")}</td><td>${a.correct ? "✓" : "✗"}</td><td>${a.hintUsed ? "այո" : "ոչ"}</td><td>${teacherDateTime(a.createdAt) ?? "—"}</td></tr>`).join("");
   $("studentDrawerContent").innerHTML = `
     <div class="school-panel" data-teacher-view="school">
@@ -1453,13 +1454,12 @@ function renderSchoolStudentPanel(data, klass, skillId, focusTarget) {
     <details class="school-more-details" data-testid="school-review-history"><summary>Կրկնությունների պատմություն · ${reviewsDone}</summary>${reviewRows ? `<ul class="school-list">${reviewRows}</ul>` : '<p class="subtle small">Այս դասարանում ավարտված կրկնություն դեռ չկա։</p>'}</details>
     <details class="school-more-details" data-testid="more-details"><summary>Լրացուցիչ մանրամասներ</summary>
       ${accuracyLine}
-      <p class="subtle small" data-testid="review-thresholds-note">Գլխի կրկնության «ուշադրության» շեմերը դեռ չեն հաստատվել։ Ստորև ցուցադրվում են միայն դիտարկելի փաստերը, ոչ վերջնական դասակարգում։</p>
       <h4>Յուրացման ստուգում և կրկնություն</h4>
       <section class="drawer-summary-grid">${mini("Պարտադիր կրկնություններ", review?.requiredReviewsCompleted ?? 0)}${mini("Լրացուցիչ կրկնություններ", review?.optionalReviewsCompleted ?? 0)}${mini("Ընթացիկ ծածկույթ", coverage)}${mini("Ծածկույթի տոկոս", review?.currentCycleCoveragePercent == null ? "—" : `${review.currentCycleCoveragePercent}%`)}${mini("Տեսած տարբեր հարցեր", review?.lifetimeUniqueItemsSeen ?? 0)}${mini("Նույն հարցի կրկնություններ", review?.exactRepeatCount ?? 0)}${mini("Դեպքեր, երբ նոր հարց չէր մնացել", review?.poolExhaustionEventCount ?? "—")}${mini("Ինքնուրույն ճիշտ պատասխանների տոկոս", review?.independentAccuracyPercent == null ? "—" : `${review.independentAccuracyPercent}%`)}${mini("Օգնություն օգտագործած պատասխաններ", review?.hintAssistedResponses ?? 0)}</section>
       <h4>Կրկնությունների պատմություն</h4>
       <div class="matrix-wrap" tabindex="0" role="region" aria-label="Կրկնությունների պատմություն"><table class="attempt-table" data-testid="school-review-history-details"><thead><tr><th>Տեսակ</th><th>Ցիկլ / սեսիա</th><th>Հարցեր</th><th>Ավարտ</th></tr></thead><tbody>${reviewTableRows || '<tr><td colspan="4">Տվյալ չկա</td></tr>'}</tbody></table></div>
       <h4>Գլխի կրկնության հմտությունների տվյալներ</h4>
-      <div class="matrix-wrap"><table class="attempt-table"><thead><tr><th>Հմտություն</th><th>Դիտարկումներ</th><th>Ինքնուրույն ճիշտ</th><th>Օգնություն օգտագործած</th><th>Սխալ՝ վերջին յուրացման ստուգման ժամանակ</th><th>Վիճակ</th></tr></thead><tbody>${reviewSkills || '<tr><td colspan="6">Գլխի կրկնության բավարար տվյալ դեռ չկա</td></tr>'}</tbody></table></div>
+      ${reviewSkillsMarkup(review?.skills, data.matrix ?? data.skills)}
       <h4>Վերջին փորձերը</h4>
       <div class="matrix-wrap"><table class="attempt-table"><thead><tr><th>Հարց</th><th>Արդյունք</th><th>Օգնություն</th><th>Ժամանակ</th></tr></thead><tbody>${attempts || '<tr><td colspan="4">Տվյալ չկա</td></tr>'}</tbody></table></div>
     </details>
@@ -1512,8 +1512,6 @@ async function openStudent(studentId, skillId = null, opener = document.activeEl
   const review = data.chapterReview;
   const reviewHistory = (review?.history ?? []).map((row) => `
     <tr><td>${row.qualifying ? "Պարտադիր" : "Լրացուցիչ"}</td><td>${row.cycleNumber ?? "—"} / ${row.sessionNumber ?? "—"}</td><td>${row.targetQuestions}</td><td>${row.completedAt ? teacherDateTime(row.completedAt) ?? "—" : "Ընթացքի մեջ"}</td></tr>`).join("");
-  const reviewSkills = (review?.skills ?? []).map((s) => `
-    <tr><td>${escapeHtml(shortSkillCode(s.code, data.unitCode))}</td><td>${s.reviewObservations}</td><td>${s.independentCorrect} / ${s.independentObservations}</td><td>${s.hintAssistedResponses}</td><td>${s.failedLatestMastery ? "Այո" : "Ոչ"}</td><td>Շեմերը դեռ սահմանված չեն</td></tr>`).join("");
   const masteryStatus = review?.masteryStatus === "confirmed" ? "Ստուգումը հանձնված է"
     : review?.masteryStatus === "not_demonstrated" ? "Ստուգումը դեռ չի հանձնվել" : "Ընթացքի մեջ";
   const masteryResult = data.latestMasteryCheck?.result === "passed" ? "Հանձնված է"
@@ -1557,11 +1555,10 @@ async function openStudent(studentId, skillId = null, opener = document.activeEl
       <div class="mini-card"><span>Ինքնուրույն ճիշտ պատասխանների տոկոս</span><strong>${review?.independentAccuracyPercent == null ? "—" : `${review.independentAccuracyPercent}%`}</strong></div>
       <div class="mini-card"><span>Օգնություն օգտագործած պատասխաններ</span><strong>${review?.hintAssistedResponses ?? 0}</strong></div>
     </section>
-    <p class="subtle small">Գլխի կրկնության «ուշադրության» շեմերը դեռ չեն հաստատվել։ Ստորև ցուցադրվում են միայն դիտարկելի փաստերը, ոչ վերջնական դասակարգում։</p>
     <h3>Կրկնությունների պատմություն</h3>
     <div class="matrix-wrap"><table class="attempt-table"><thead><tr><th>Տեսակ</th><th>Ցիկլ / սեսիա</th><th>Հարցեր</th><th>Ավարտ</th></tr></thead><tbody>${reviewHistory || '<tr><td colspan="4">Տվյալ չկա</td></tr>'}</tbody></table></div>
     <h3>Գլխի կրկնության հմտությունների տվյալներ</h3>
-    <div class="matrix-wrap"><table class="attempt-table"><thead><tr><th>Հմտություն</th><th>Դիտարկումներ</th><th>Ինքնուրույն ճիշտ</th><th>Օգնություն օգտագործած</th><th>Սխալ՝ վերջին յուրացման ստուգման ժամանակ</th><th>Վիճակ</th></tr></thead><tbody>${reviewSkills || '<tr><td colspan="6">Գլխի կրկնության բավարար տվյալ դեռ չկա</td></tr>'}</tbody></table></div>
+    ${reviewSkillsMarkup(review?.skills, data.matrix ?? data.skills)}
     <section class="teacher-assessment-history" aria-labelledby="teacherHistoryTitle">
     <h3 id="teacherHistoryTitle">Աշխատանքների պատմություն</h3>
     ${recentSessions?assessmentScopeMarkup({disclosure:true}):''}

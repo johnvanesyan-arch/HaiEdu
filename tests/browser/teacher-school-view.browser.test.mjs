@@ -5,6 +5,7 @@ import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium, expect } from '@playwright/test';
 import { fixture } from '../fixtures/teacher-performance-browser.mjs';
+import { wordBreaks } from '../fixtures/word-boundaries.mjs';
 import { openTeacherClassTab, openTeacherPupilHistory, openTeacherSkillsTable } from '../../scripts/teacher-class-qa.mjs';
 
 let browser; before(async () => browser = await chromium.launch({ headless: true })); after(async () => browser?.close());
@@ -118,7 +119,6 @@ for (const width of [390, 768, 1280]) test(`school panel: saved results, separat
   const details = panel.locator('[data-testid="more-details"]');
   await expect(details).not.toHaveAttribute('open', ''); await expect(details.locator('summary')).toHaveText('Լրացուցիչ մանրամասներ');
   assert.equal(await panel.evaluate(el => { const h = el.querySelector('.teacher-assessment-history'), d = el.querySelector('[data-testid="more-details"]'); return Boolean(h.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING); }), true);
-  await expect(panel.locator('[data-testid="review-thresholds-note"]')).toBeHidden();
   assert.doesNotMatch(await details.evaluate(el => el.textContent), /Փորձեր<|Հանձնված փորձ|Յուրացման ստուգման արդյունք/);
   const cards = panel.locator('[data-testid="school-skill-card"]');
   assert.deepEqual(await panel.locator('.school-more-details > summary, .school-skill-group > summary').evaluateAll(all => all.map(el => getComputedStyle(el, '::before').content.includes('▸'))), [true, true, true, true], 'every fold shows that it opens');
@@ -136,7 +136,7 @@ for (const width of [390, 768, 1280]) test(`school panel: saved results, separat
   await expect(cards.nth(1).locator('[data-evidence-purpose="mastery_check"]')).toContainText('20%');
   await expect(details.getByTestId('school-review-history-details')).toBeHidden();
   await details.locator('summary').click(); await expect(details).toHaveAttribute('open', '');
-  await expect(panel.locator('[data-testid="review-thresholds-note"]')).toBeVisible();
+  await expect(details).not.toContainText('շեմերը');
   await expect(panel.locator('[data-testid="school-recent-accuracy"]')).toContainText('Վարժություն · վերջին 20 պատասխաններից 40%-ը ճիշտ է');
   const reviewTable = details.getByTestId('school-review-history-details');
   await expect(reviewTable.locator('thead th')).toHaveText(['Տեսակ', 'Ցիկլ / սեսիա', 'Հարցեր', 'Ավարտ']);
@@ -146,6 +146,35 @@ for (const width of [390, 768, 1280]) test(`school panel: saved results, separat
   await details.locator('summary').focus(); await page.keyboard.press('Tab');
   await expect(details.getByRole('region', { name: 'Կրկնությունների պատմություն' })).toBeFocused();
   assert.equal(await fits(page, '.student-drawer-panel'), true, 'panel fits');
+  assert.deepEqual(errors, []);
+});
+
+for (const width of [390, 768, 1280]) for (const zoom of [1, 2]) test(`school panel after a passed check: optional practice and review skills by name at ${width}px, ${zoom * 100}% root text`, async t => {
+  const reviewed = [['s5', 0, 1, 0, false], ['s7', 1, 1, 2, true], ['s1', 5, 5, 0, false]].map(([skillId, independentCorrect, independentObservations, hintAssistedResponses, failedLatestMastery]) =>
+    ({ skillId, code: 'SYN-1-S0' + skillId.slice(1), independentCorrect, independentObservations, hintAssistedResponses, failedLatestMastery, reviewObservations: 1 }));
+  const pupil = { ...studentB, chapterReview: { ...studentB.chapterReview, skills: reviewed } };
+  const { page, errors, row } = await school(t, { viewport: { width, height: 950 } });
+  await page.evaluate(d => { window.__teacherFixture.studentDetailsById['student-b'] = d; }, { ...detailsB, ...pupil, student: pupil });
+  if (zoom === 2) await doubleRootText(page);
+  await row('Դավիթ Հակոբյան').locator('.roster-name').click();
+  const step = page.getByTestId('school-next-step');
+  await expect(step.locator('.class-data-headline')).toHaveText('Ստուգումը հանձնված է։');
+  await expect(step.getByTestId('school-next-offer')).toHaveText('Ցանկության դեպքում ուղարկեք վարժանք՝ «Վարկածի շղթա»։');
+  await expect(step.getByRole('button')).toHaveAccessibleName(/Վարկածի շղթա/);
+  await page.getByTestId('more-details').locator(':scope > summary').click();
+  const box = page.getByTestId('review-skills'), rows = box.getByRole('row').filter({ has: page.getByRole('rowheader') });
+  await expect(rows).toHaveCount(3);
+  await expect(rows.nth(0).getByRole('rowheader')).toHaveText('Վարկածի շղթա');
+  await expect(rows.nth(0)).toContainText('Աջակցություն է պետք · 41%'); await expect(rows.nth(0)).toContainText('0 / 1');
+  await expect(rows.nth(1)).toContainText('Աջակցություն է պետք · 44%'); await expect(rows.nth(1)).toContainText('օգնությամբ՝ 2'); await expect(rows.nth(1)).toContainText('Այո');
+  await expect(rows.nth(2)).toContainText('Կայուն · 86%'); await expect(rows.nth(2)).not.toContainText('օգնությամբ');
+  await expect(box).not.toContainText('SYN-1'); await expect(page.getByTestId('review-status-note')).toBeVisible();
+  assert.equal(await fits(page, '[data-testid="review-skills"]'), true, 'no sideways scrolling');
+  if (width === 390 && zoom === 1) assert.equal(await rows.nth(0).locator('td').last().evaluate(td => { const [label, pill] = [...td.children].map(el => el.getBoundingClientRect()); return pill.top < label.bottom; }), true, 'the status sits beside its label on a phone');
+  assert.equal(await box.evaluate(el => [...el.querySelectorAll('th,td')].every(c => !c.getClientRects().length || c.scrollWidth <= c.clientWidth + 1)), true, 'no cell is cut off');
+  assert.equal(await fits(page, '.student-drawer-panel'), true);
+  assert.deepEqual(await wordBreaks(page, '.review-skills :is(th,.school-pill,.review-skill-value)'), []);
+  if (process.env.SHOT_DIR) { await box.screenshot({ path: `${process.env.SHOT_DIR}/review-${width}-${zoom}.png` }); await step.screenshot({ path: `${process.env.SHOT_DIR}/step-${width}-${zoom}.png` }); }
   assert.deepEqual(errors, []);
 });
 
