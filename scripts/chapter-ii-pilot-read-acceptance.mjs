@@ -6,6 +6,7 @@ import path from 'node:path';
 import { validateFixture, roles, sides, runIsolation } from './sprint-14-isolation.mjs';
 import { waitForRelease } from './wait-for-production-release.mjs';
 import { studentWorkReadBody } from './student-work-qa-read.mjs';
+import { courseAssessmentWork, expectQuestionCounts } from './course-assessment-work.mjs';
 
 // Deliberately bounded production acceptance, not a reusable release mechanism.
 // No answers, sessions, exposures, invitations, memberships or content are written.
@@ -231,21 +232,21 @@ async function verifyChapterIIActionLink({ page, expect, link, context, action }
 export async function verifyChapterIIPracticeGate({ page, expect, cards, context, practiceUnlocked }) {
   const practice = cards.nth(1);
   if (!practiceUnlocked) {
-    await expect(practice).toContainText('Նախ ավարտեք այս գլխի ախտորոշիչը');
+    await expect(practice).toContainText('Ախտորոշիչից հետո');
     await expect(practice.locator('a')).toHaveCount(0);
     return;
   }
-  await expect(cards.nth(0)).toContainText('Ախտորոշիչն ավարտված է։');
+  await expect(cards.nth(0)).toContainText('Ավարտված է');
   await expect(cards.nth(0).locator('a')).toHaveCount(0);
   await verifyChapterIIActionLink({ page, expect, link: practice.locator('a'), context, action: 'practice' });
 }
 
 export async function verifyChapterIIVisibleState({ page, expect, activeSession, context, practiceUnlocked }) {
-  const cards = page.locator('.course-mode-card');
+  const cards = courseAssessmentWork(page);
   if (activeSession) {
     // The course intentionally hides launch cards while a session is active.
     // Inspect the existing resume link without following it or serving an item.
-    await expect(cards).toHaveCount(0);
+    await expect(cards.all).toHaveCount(0);
     const resume = page.locator('.course-active-session');
     await expect(resume).toContainText(`Պատասխանված է ${activeSession.answered}/${activeSession.planned} հարցի`);
     const link = resume.locator('a.course-resume');
@@ -255,9 +256,9 @@ export async function verifyChapterIIVisibleState({ page, expect, activeSession,
     await verifyChapterIIActionLink({ page, expect, link, context, action: activeSession.mode });
   } else {
     await expect(page.locator('.course-active-session')).toHaveCount(0);
-    await expect(cards).toHaveCount(4);
-    for (const [index, count] of [16, 8, 16, 12].entries()) await expect(cards.nth(index)).toContainText(`${count} հարց`);
-    await expect(cards.nth(2)).toContainText('80%');
+    await expect(cards.all).toHaveCount(4);
+    await expectQuestionCounts(expect, cards, [16, 8, 16, 12]);
+    await expect(cards.rules).toContainText('80%');
     await verifyChapterIIPracticeGate({ page, expect, cards, context, practiceUnlocked });
   }
 }

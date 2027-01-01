@@ -140,7 +140,7 @@ export function createClassMasteryHooks(config) {
     assert.equal(detail.modeSummary.mastery_check.completed,maximum);assert.equal(detail.modeSummary.chapter_review.completed,maximum);
     await openTeacherClassTab(page,'students');
     const rosterRow=page.getByTestId('school-roster-row').filter({has:page.locator('[data-open-student="'+student.id+'"]')});
-    await expect(rosterRow.getByTestId('school-check-cell')).toContainText(s.label==='A'?'Անցած է':'Չի անցել');
+    await expect(rosterRow.getByTestId('school-check-cell')).toContainText(s.label==='A'?'Հանձնված է':'Չի հանձնվել');
     // A finished unit is said once, by the check beside it.
     if(s.label!=='A')await expect(rosterRow.getByTestId('school-next-cell')).toContainText('Առաջարկվում է կրկնել գլուխը։');
     await page.locator('#roster [data-open-student="'+student.id+'"]').filter({visible:true}).first().click();

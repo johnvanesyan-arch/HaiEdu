@@ -6,6 +6,7 @@ import path from 'node:path';
 import { validateFixture, roles, sides, runIsolation } from './sprint-14-isolation.mjs';
 import { clientHeaders, anonymousDashboardDenied, allowedBrowserRequest, containsProtectedContent } from './chapter-ii-pilot-read-acceptance.mjs';
 import { waitForRelease } from './wait-for-production-release.mjs';
+import { courseAssessmentWork, expectQuestionCounts } from './course-assessment-work.mjs';
 
 // Subject-aware acceptance extension, not a shared runtime or an activation tool.
 // Only read operations are allowed. Opening writing work can create a draft, so
@@ -191,9 +192,9 @@ export async function browserChecks({ contexts, dashboards, sessions, url, check
       await expect(page.locator('#courseTitle')).toContainText(c.unitTitleHy);
       await page.locator('.course-tabs a[href*="tab=assessment"]').click();
       if (!dashboards[side].activeSession) {
-        const cards = page.locator('.course-mode-card'); await expect(cards).toHaveCount(4);
-        for (const [index, n] of [28, 8, 28, 12].entries()) await expect(cards.nth(index)).toContainText(`${n} հարց`);
-        await expect(cards.nth(2).locator('[data-assessment-scope]')).toBeVisible();
+        const cards = courseAssessmentWork(page); await expect(cards.all).toHaveCount(4);
+        await expectQuestionCounts(expect, cards, [28, 8, 28, 12]);
+        await expect(cards.rules.locator('[data-assessment-scope]')).toHaveCount(1);
       } else await expect(page.locator('.course-active-session')).toBeVisible();
       check(`${side}: desktop course has no horizontal overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       await page.setViewportSize({ width: 390, height: 844 });

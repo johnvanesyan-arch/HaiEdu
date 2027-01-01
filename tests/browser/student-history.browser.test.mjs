@@ -327,7 +327,7 @@ test('My work shows every result with one tap, under its school year, and narrow
     await expect(f.archive.getByRole('heading', {level: 3})).toHaveText(['2026–2027 · 7-րդ դասարան', '2025–2026 · 6-րդ դասարան', 'Ուսումնական տարին նշված չէ']);
     await expect(f.archive.locator('[data-history-key]').first()).toContainText('Հանրահաշիվ · Վարժանք');
     await expect(f.archive.locator('[data-history-key]').first()).toContainText('6/8 · 75%');
-    await expect(f.archive.locator('[data-history-key]').nth(1)).toContainText('Անցել է · 75%');
+    await expect(f.archive.locator('[data-history-key]').nth(1)).toContainText('Հանձնված է · 75%');
     for (const scale of [100, 200]) {
       await f.page.evaluate(scale => { document.documentElement.style.fontSize = scale + '%'; }, scale);
       assert.equal(await f.page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);

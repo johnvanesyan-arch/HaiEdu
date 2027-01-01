@@ -4,7 +4,8 @@ import {courseModes,courseSteps,missingStepNotes,nextStepText,stepStatus} from '
 import {skillStatus} from '../web/student-course-presentation.mjs';
 
 // The availability rule of the course page before the next-step redesign, kept verbatim as
-// the reference: the redesign may change presentation, never what a student can open.
+// the reference: the redesign may change presentation, never what a student can open. One stated difference: a review is
+// offered only in the states where the server starts one.
 function previouslyOpen(mode,data,baselineKind) {
   const active=data.activeSession,spec=data.modes[mode];
   const enabled=spec?.status==='configured'||spec?.status==='registered_legacy';
@@ -14,7 +15,8 @@ function previouslyOpen(mode,data,baselineKind) {
   const state=data.lifecycle?.state,retryReady=/^mastery_retry_\d+_ready$/.test(state??''),reviewRequired=/^review_required_attempt_\d+$/.test(state??'');
   const masteryBlocked=mode==='mastery_check'&&!active&&(reviewRequired||(!retryReady&&!masteryReady));
   const final=['mastery_passed','mastery_failed_final'].includes(state);
-  return !(Boolean(active)||!enabled||locked||done||(mode==='mastery_check'&&(masteryBlocked||final)));
+  const reviewClosed=mode==='chapter_review'&&!reviewRequired&&!final;
+  return !(Boolean(active)||!enabled||locked||done||reviewClosed||(mode==='mastery_check'&&(masteryBlocked||final)));
 }
 const spec=(status='configured')=>({status,questions:8,hintsAllowed:true});
 const skillSets=[[],[{ready:true}],[{ready:true},{ready:false}],[{ready:null}],[{ready:true},{ready:false,requiredForReadiness:false}],[{ready:true,requiredForReadiness:false}]];
@@ -75,4 +77,16 @@ test('the next step names the required skill that is nearest to ready, only whil
   assert.deepEqual(courseSteps(data({skills:skills.map(s=>({...s,ready:null,answersNeeded:null}))})).needed,[]);
   const without=data({skills:skills.map(({answersNeeded,...s})=>s)}),plain=nextStepText(courseSteps(without),without);
   assert.equal(plain.skillId,undefined);assert.doesNotMatch(JSON.stringify(plain),/undefined|null|NaN|առնվազն/);
+});
+test('the next unit is offered only after the check is passed, and a review only when one can start',()=>{
+  const skills=[{id:'a',nameHy:'Ա',ready:true}],nextUnit={unitTitleHy:'Հաջորդ <b>բաժին</b>'};
+  const data=state=>({modes:Object.fromEntries(courseModes.map(mode=>[mode,spec()])),skills,practiceAccess:{unlocked:true},baseline:{correct:6,answered:8},history:[],activeSession:null,lifecycle:state?{state,attemptsUsed:1}:null,maximumAttempts:3});
+  const text=(state,options)=>nextStepText(courseSteps(data(state)),data(state),options);
+  assert.equal(text('mastery_passed',{nextUnit}).action,'Բացել՝ Հաջորդ <b>բաժին</b>');
+  assert.equal(text('mastery_passed',{nextUnit}).description,'Կարող եք անցնել հաջորդ գլխին կամ շարունակել աշխատանքը այս բաժնում։');
+  assert.ok(!text('mastery_passed').action);assert.ok(!text('mastery_failed_final',{nextUnit}).action);
+  for(const [state,open] of [[null,false],['mastery_retry_2_ready',false],['review_required_attempt_2',true],['review_required_attempt_3',true],['mastery_passed',true],['mastery_failed_final',true]]){
+    const view=courseSteps(data(state));assert.equal(view.steps.chapter_review.available,open,String(state));
+    if(!open)assert.equal(stepStatus(view.steps.chapter_review,view,data(state)),'Բացվում է ստուգման փորձից հետո');
+  }
 });

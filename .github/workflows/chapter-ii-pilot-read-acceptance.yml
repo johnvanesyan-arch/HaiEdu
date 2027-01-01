@@ -63,11 +63,13 @@ on:
       - scripts/verify-built-release.mjs
       - web-build/**
       - scripts/chapter-ii-pilot-read-acceptance.mjs
+      - scripts/course-assessment-work.mjs
       - .github/workflows/chapter-ii-pilot-read-acceptance.yml
       # Verify preserved pilot access after reviewed shared reporting/runtime changes.
       - web/assessment-reporting.mjs
       - web/course-page.js
       - web/course-steps.mjs
+      - web/course-results.mjs
       - web/unit-guides.mjs
       - web/learning-player.mjs
       - web/learning-audio.mjs

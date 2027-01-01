@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFile,mkdir} from 'node:fs/promises';
 import {chromium,expect} from '@playwright/test';
+import {courseAssessmentWork} from '../../scripts/course-assessment-work.mjs';
 import {verifyChapterIIPracticeGate,verifyChapterIIVisibleState} from '../../scripts/chapter-ii-pilot-read-acceptance.mjs';
 import {acceptanceFixture,answerBody,finishThroughAPI,href,id,selection} from '../fixtures/learning-acceptance.mjs';
 import {installTyped,configureTyped} from '../fixtures/typed-fields-db.mjs';
@@ -53,11 +54,11 @@ async function fixture(t,{studentSurface=false}={}) {
 test('native course, actual Edge handlers and real SQL complete independent baselines in four contexts',async t=>{
  const {f,page,origin,errors}=await fixture(t);
  for(let idx=0;idx<4;idx++){
-  await page.goto(origin+href(idx)+'&tab=assessment');await page.waitForSelector('#courseContent article');
+  await page.goto(origin+href(idx)+'&tab=assessment');await page.waitForSelector('#courseContent [data-testid=unit-step-diagnostic]');
   const query = new URL(page.url()).searchParams;
   const context = { enrollmentId: query.get('enrollment'), curriculumReleaseId: query.get('release'), unitId: query.get('unit') };
   assert.match(await page.locator('.topbar').innerText(),idx<2?/Առարկա Ա/:/Առարկա Բ/); // course name in the subtitle since D1
-  const cards=page.locator('#courseContent article');assert.match(await cards.nth(0).innerText(),new RegExp(`${idx===3?5:3} հարց`));
+  const cards=courseAssessmentWork(page);assert.match(await cards.nth(0).innerText(),new RegExp(`${idx===3?5:3} հարց`));
   await verifyChapterIIPracticeGate({page,expect,cards,context,practiceUnlocked:false});
   await cards.nth(0).locator('a').click();
   for(let n=0;n<(idx===3?5:3);n++){
@@ -67,7 +68,7 @@ test('native course, actual Edge handlers and real SQL complete independent base
    await page.locator('#learningPlayer button').filter({hasText:'Հաջորդը'}).click();
   }
   await page.getByTestId('session-finish').click();
-  await page.waitForSelector('#courseContent article');
+  await page.waitForSelector('#courseContent [data-testid=unit-step-diagnostic]');
   assert.equal(new URL(page.url()).searchParams.has('action'),false);
   await verifyChapterIIPracticeGate({page,expect,cards,context,practiceUnlocked:true});
  }
@@ -79,9 +80,9 @@ test('native course, actual Edge handlers and real SQL complete independent base
 test('native switching and revoked SQL authorization cannot expose another chapter or create practice evidence',async t=>{
  const {f,page,origin,errors}=await fixture(t);
  for(const idx of [0,1,2,3]){
-  await page.goto(origin+href(idx)+'&tab=assessment');await page.waitForSelector('#courseContent article');
+  await page.goto(origin+href(idx)+'&tab=assessment');await page.waitForSelector('#courseContent [data-testid=unit-step-diagnostic]');
   assert.match(await page.locator('#courseTitle').innerText(),idx%2?/Գլուխ Բ/:/Գլուխ Ա/);
-  assert.match(await page.locator('#courseContent article').nth(1).innerText(),/Նախ ավարտեք այս գլխի ախտորոշիչը/);
+  assert.match(await page.getByTestId('unit-step-practice').innerText(),/Ախտորոշիչից հետո/);
  }
  await f.db.query("update institutional_class_enrollments set status='ended' where id=$1",[id(373)]);
  await page.goto(origin+href(3,'practice'));
@@ -122,9 +123,9 @@ test('v2 native player and history show the 10/2/4 scales and preserve mandatory
  await assert.rejects(verifyChapterIIVisibleState({page,expect,activeSession:active,context:{...selected,unitId:id(9999)}}));
  assert.equal(f.calls.filter(c=>c.name==='get-session-item'||c.name==='start-learning-session').length,0);
  await finish(f.db,baseline.session.id);await makeReady(f.db,policy.readinessSkillIds);
- await page.goto(origin+href(0)+'&tab=assessment');await page.waitForSelector('#courseContent article');
- const mastery=page.locator('#courseContent article').nth(2);
- assert.match(await mastery.innerText(),/գնահատվող 10 հարցից առնվազն 8/);
+ await page.goto(origin+href(0)+'&tab=assessment');await page.waitForSelector('#courseContent [data-testid=unit-step-diagnostic]');
+ const mastery=page.getByTestId('unit-step-mastery_check');
+ await expect(page.getByTestId('check-rules')).toContainText('գնահատվող 10 հարցից առնվազն 8');
  await mastery.locator('a').click();
  const remaining=Object.fromEntries(skills.map((s,n)=>[s,[2,0,2,2,0,2,0,0][n]]));
  for(let n=0;n<16;n++){
@@ -137,12 +138,13 @@ test('v2 native player and history show the 10/2/4 scales and preserve mandatory
   await page.locator('#learningPlayer button').filter({hasText:'Հաջորդը'}).click();
  }
  await page.waitForSelector('#learningPlayer button');
- await page.waitForFunction(()=>document.querySelector('#learningPlayer').textContent.includes('Ստուգարքն անցած է'));
+ await page.waitForFunction(()=>document.querySelector('#learningPlayer').textContent.includes('Ստուգումը հանձնված է'));
  const result=await page.locator('#learningPlayer').innerText();assert.match(result,/8\/10/);assert.match(result,/Օժանդակ հմտություններ՝ 0\/2/);assert.match(result,/Լրացուցիչ վերջնարդյունքներ՝ 0\/4/);
  assert.match(await page.locator('#learningPlayer [data-assessment-scope]').innerText(),/միայն այս ստուգմամբ գնահատված հմտություններին/);
  await page.getByTestId('session-finish').click();await page.locator('#courseHistoryTitle').click();
- assert.match(await page.locator('#courseContent').innerText(),/Պարտադիր վերջնարդյունքներ՝ 8\/10/);
- const historyScope=page.locator('.course-history-fold [data-past-panel=finished] .assessment-scope');await historyScope.locator('summary').click();
+ const past=page.getByTestId('past-work-row').first();await expect(past.getByText('Պարտադիր վերջնարդյունքներ՝ 8/10')).toBeHidden();
+ await past.locator('summary').click();await expect(past.getByText('Պարտադիր վերջնարդյունքներ՝ 8/10')).toBeVisible();
+ const historyScope=page.locator('.course-history-fold [data-past-panel=finished] > .assessment-scope');await historyScope.locator('summary').click();
  await expect(historyScope.locator('[data-assessment-scope]')).toBeVisible();assert.match(await historyScope.innerText(),/ամբողջ դասընթացի ընդհանուր գնահատականը չէ/);
  await page.setViewportSize({width:375,height:812});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
  assert.deepEqual(errors,[]);assert.deepEqual(f.logs,[]);

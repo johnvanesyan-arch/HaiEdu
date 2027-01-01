@@ -6,6 +6,7 @@ import path from 'node:path';
 import { roles, sides, runIsolation } from './sprint-14-isolation.mjs';
 import { chapterII, chapterIUnitId, chapterIIContract, chapterIIBaselinePreserved, validateActivation as validateChapterIIActivation, clientHeaders, anonymousDashboardDenied, allowedBrowserRequest, containsProtectedContent, browserErrorDiagnostic, blockedRequestDiagnostic, incompleteBaselinePreserved } from './chapter-ii-pilot-read-acceptance.mjs';
 import { waitForRelease } from './wait-for-production-release.mjs';
+import { courseAssessmentWork, expectQuestionCounts } from './course-assessment-work.mjs';
 
 // Deliberately bounded production acceptance, not a reusable release mechanism.
 // No answers, sessions, exposures, invitations, memberships or content are written.
@@ -144,11 +145,11 @@ async function verifyChapterIIIActionLink({ page, expect, link, context, action 
 }
 
 export async function verifyChapterIIIVisibleState({ page, expect, activeSession, context, practiceUnlocked = false }) {
-  const cards = page.locator('.course-mode-card');
+  const cards = courseAssessmentWork(page);
   if (activeSession) {
     // The course intentionally hides launch cards while a session is active.
     // Inspect the existing resume link without following it or serving an item.
-    await expect(cards).toHaveCount(0);
+    await expect(cards.all).toHaveCount(0);
     const resume = page.locator('.course-active-session');
     await expect(resume).toContainText(`Պատասխանված է ${activeSession.answered}/${activeSession.planned} հարցի`);
     const link = resume.locator('a.course-resume');
@@ -156,18 +157,18 @@ export async function verifyChapterIIIVisibleState({ page, expect, activeSession
     await verifyChapterIIIActionLink({ page, expect, link, context, action: activeSession.mode });
   } else {
     await expect(page.locator('.course-active-session')).toHaveCount(0);
-    await expect(cards).toHaveCount(4);
-    for (const [index, count] of [16, 8, 16, 12].entries()) await expect(cards.nth(index)).toContainText(`${count} հարց`);
-    await expect(cards.nth(2)).toContainText('գնահատվող 10 հարցից առնվազն 8-ին');
-    for (const [label, count] of [['Պարտադիր վերջնարդյունքներ', 10], ['Օժանդակ հմտություններ', 2], ['Լրացուցիչ վերջնարդյունքներ', 4]]) await expect(cards.nth(2)).toContainText(`${label}՝ ${count} հարց`);
-    await expect(cards.nth(2)).toContainText('Բոլոր հարցերին պատասխանելը պարտադիր է');
+    await expect(cards.all).toHaveCount(4);
+    await expectQuestionCounts(expect, cards, [16, 8, 16, 12]);
+    await expect(cards.rules).toContainText('գնահատվող 10 հարցից առնվազն 8-ին');
+    for (const [label, count] of [['Պարտադիր վերջնարդյունքներ', 10], ['Օժանդակ հմտություններ', 2], ['Լրացուցիչ վերջնարդյունքներ', 4]]) await expect(cards.rules).toContainText(`${label}՝ ${count} հարց`);
+    await expect(cards.rules).toContainText('Բոլոր հարցերին պատասխանելը պարտադիր է');
     if (practiceUnlocked) {
       // Completed baseline: the diagnostic is done and practice opens for this exact unit.
-      await expect(cards.nth(0)).toContainText('Ախտորոշիչն ավարտված է։');
+      await expect(cards.nth(0)).toContainText('Ավարտված է');
       await expect(cards.nth(0).locator('a')).toHaveCount(0);
       await verifyChapterIIIActionLink({ page, expect, link: cards.nth(1).locator('a'), context, action: 'practice' });
     } else {
-      await expect(cards.nth(1)).toContainText('Նախ ավարտեք այս գլխի ախտորոշիչը');
+      await expect(cards.nth(1)).toContainText('Ախտորոշիչից հետո');
       await expect(cards.nth(1).locator('a')).toHaveCount(0);
     }
   }

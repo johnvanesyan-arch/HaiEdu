@@ -25,7 +25,7 @@ export function skillEvidenceMarkup(rows = [], unitCode = '', context = {}) {
   const scope = [context.subjectNameHy, context.gradeLabelHy, unitName(context)].filter(Boolean);
   return `<section class="teacher-skill-evidence" aria-label="Հմտությունների տվյալներ"><h3>Հմտությունների տվյալներ</h3>
     ${scope.length ? `<p class="evidence-context-label">${scope.map(esc).join(' · ')}</p>` : ''}
-    <p class="subtle small">Ցուցադրվում են ընտրված դասարանի տվյալները։ Տարբեր աշխատանքների կամ կանոնների արդյունքները ներկայացված են առանձին։ Գույները ուսումնական ցուցանիշներ են, ոչ ստուգարքի գնահատական։</p>
+    <p class="subtle small">Ցուցադրվում են ընտրված դասարանի տվյալները։ Տարբեր աշխատանքների կամ կանոնների արդյունքները ներկայացված են առանձին։ Գույները ուսումնական ցուցանիշներ են, ոչ ստուգման գնահատական։</p>
     ${rows.map(row => {
       const state = skillEvidenceState(currentSkillResult(row) ?? row);
       const code = prefix && String(row.code).startsWith(prefix) ? String(row.code).slice(prefix.length) : row.code;
@@ -142,7 +142,7 @@ export function schoolSkillCardsMarkup(rows = [], context = {}, check = null, pu
   const fold = (key, title, list) => list.length ? `<details class="school-skill-group" data-skill-group="${key}"><summary>${esc(title)} · ${list.length} հմտություն</summary><div class="school-skill-cards">${list.map(card).join('')}</div></details>` : '';
   return `<section class="teacher-skill-evidence school-skill-evidence" id="schoolSupportEvidence" tabindex="-1" data-testid="school-support-evidence" aria-labelledby="schoolSkillCardsTitle"><h3 id="schoolSkillCardsTitle">${support.length ? `${support.length} հմտության համար աջակցություն է պետք` : 'Աջակցություն պահանջող հմտություն չի երևում'}</h3>
     ${scope.length ? `<p class="evidence-context-label">${scope.map(esc).join(' · ')}</p>` : ''}
-    <p class="subtle small">Գույնը ցույց է տալիս վարժության կամ հետագա աշխատանքի վերջին արդյունքը, իսկ եթե այն դեռ չկա՝ ախտորոշիչինը։ Սա ստուգարքի գնահատական չէ։</p>
+    <p class="subtle small">Գույնը ցույց է տալիս վարժության կամ հետագա աշխատանքի վերջին արդյունքը, իսկ եթե այն դեռ չկա՝ ախտորոշիչինը։ Սա ստուգման գնահատական չէ։</p>
     ${support.length ? `<div class="school-skill-cards">${support.map(card).join('')}</div>` : ''}
     ${fold('developing', SKILL_BANDS.developing, inBand('developing'))}${fold('secure', SKILL_BANDS.secure, rows.filter(row => skillBand(row) === 'secure'))}${fold('unknown', 'Տվյալները քիչ են կամ դեռ չկան', rows.filter(row => !skillBand(row)))}</section>`;
 }

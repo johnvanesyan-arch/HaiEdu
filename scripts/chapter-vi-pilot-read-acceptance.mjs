@@ -12,6 +12,7 @@ import { waitForRelease } from './wait-for-production-release.mjs';
 import { writtenWorkReadAcceptance } from './written-work-read-acceptance.mjs';
 import { learningAudioReadAcceptance } from './learning-audio-read-acceptance.mjs';
 import { sharedTaskSetsReadAcceptance } from './shared-task-sets-read-acceptance.mjs';
+import { courseAssessmentWork, expectQuestionCounts } from './course-assessment-work.mjs';
 
 // Deliberately bounded production acceptance, not a reusable release mechanism.
 // No answers, sessions, exposures, invitations, memberships or content are written.
@@ -152,11 +153,11 @@ export async function runReadChecks({ fixture, activation, request, check }) {
 }
 
 export async function verifyChapterVIVisibleState({ page, expect, activeSession, context }) {
-  const cards = page.locator('.course-mode-card');
+  const cards = courseAssessmentWork(page);
   if (activeSession) {
     // The course intentionally hides launch cards while a session is active.
     // Inspect the existing resume link without following it or serving an item.
-    await expect(cards).toHaveCount(0);
+    await expect(cards.all).toHaveCount(0);
     const resume = page.locator('.course-active-session');
     await expect(resume).toContainText(`Պատասխանված է ${activeSession.answered}/${activeSession.planned} հարցի`);
     const link = resume.locator('a.course-resume');
@@ -169,12 +170,12 @@ export async function verifyChapterVIVisibleState({ page, expect, activeSession,
     expect(destination.searchParams.has('skill')).toBe(false);
   } else {
     await expect(page.locator('.course-active-session')).toHaveCount(0);
-    await expect(cards).toHaveCount(4);
-    for (const [index, count] of [19, 8, 17, 12].entries()) await expect(cards.nth(index)).toContainText(`${count} հարց`);
-    await expect(cards.nth(2)).toContainText('գնահատվող 17 հարցից առնվազն 14-ին');
-    for (const [label, count] of [['Գիտելիքներ․ գործնական աշխատանքների կատարումը չի գնահատվում', 17]]) await expect(cards.nth(2)).toContainText(`${label}՝ ${count} հարց`);
-    await expect(cards.nth(2)).toContainText('Բոլոր հարցերին պատասխանելը պարտադիր է');
-    await expect(cards.nth(1)).toContainText('Նախ ավարտեք այս գլխի ախտորոշիչը');
+    await expect(cards.all).toHaveCount(4);
+    await expectQuestionCounts(expect, cards, [19, 8, 17, 12]);
+    await expect(cards.rules).toContainText('գնահատվող 17 հարցից առնվազն 14-ին');
+    for (const [label, count] of [['Գիտելիքներ․ գործնական աշխատանքների կատարումը չի գնահատվում', 17]]) await expect(cards.rules).toContainText(`${label}՝ ${count} հարց`);
+    await expect(cards.rules).toContainText('Բոլոր հարցերին պատասխանելը պարտադիր է');
+    await expect(cards.nth(1)).toContainText('Ախտորոշիչից հետո');
     await expect(cards.nth(1).locator('a')).toHaveCount(0);
   }
 }

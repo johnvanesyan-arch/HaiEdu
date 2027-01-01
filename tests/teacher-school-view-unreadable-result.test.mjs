@@ -86,7 +86,7 @@ test('panel check box stays neutral and does not fall back to the raw score',()=
 test('attempt history stays neutral for each unreadable saved record',()=>{
   for(const record of badRecords) {
     const html=reporting.schoolAttemptMarkup(payload(record).sessions[0]);
-    assert.doesNotMatch(plain(html),/Ստուգարքն անցած է|Ստուգարքը չի անցել|75%|15\s*\/\s*20/);
+    assert.doesNotMatch(plain(html),/Ստուգումը հանձնված է|Ստուգումը դեռ չի հանձնվել|75%|15\s*\/\s*20/);
     assert.match(html,/data-assessment-state="unavailable"/);
   }
 });
@@ -110,7 +110,7 @@ test('supported saved result remains authoritative, including I-2 deciding score
     {label:'Scored',determinesPass:true,correct:15,answered:18,percent:83},
     {label:'Additional',determinesPass:false,correct:0,answered:2,percent:0}]};
   const data=payload(goodV2,'passed'),{row,panel}=render(data);
-  assert.match(row,/school-pill passed">Անցած է · 83%/,'the row states the same deciding score as the panel');
+  assert.match(row,/school-pill passed">Հանձնված է · 83%/,'the row states the same deciding score as the panel');
   assert.doesNotMatch(row,/75%/);
   assert.match(panel,/15\/18 · 83%/);
   assert.match(panel,/Additional՝ 0\/2 · 0%/);

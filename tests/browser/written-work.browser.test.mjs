@@ -253,7 +253,7 @@ test('accepted English writing definition completes separately from automatic ev
  assert.equal(await s.locator('#courseTitle').getAttribute('lang'),accepted.definition.locale);
  assert.equal(await s.locator('[data-writing-assistance]').innerText(),accepted.definition.assistance.policy);
  assert.equal(await s.locator('[data-writing-text]').getAttribute('spellcheck'),'false');
- assert.match(await s.locator('[data-writing-scope]').innerText(),/չի ազդում ավտոմատ ստուգարքի արդյունքի վրա/);
+ assert.match(await s.locator('[data-writing-scope]').innerText(),/չի ազդում ավտոմատ ստուգման արդյունքի վրա/);
  assert.match(await s.locator('.written-work').innerText(),/առաջարկվում է 80–100/);
  await s.locator('.written-rubric summary').click();
  for(const criterion of accepted.definition.criteria)assert.ok((await s.locator('.written-rubric').innerText()).includes(criterion.descriptors[3]));
@@ -274,7 +274,7 @@ test('accepted English writing definition completes separately from automatic ev
  await m.locator('[data-writing-grade]').click();await m.waitForSelector('.written-score');
  await s.reload();await s.locator('[data-writing-open]').click();await s.waitForSelector('.written-score');
  assert.equal(await s.locator('.written-score').innerText(),'Արդյունք՝ 8/12');
- assert.doesNotMatch(await s.locator('.written-work').innerText(),/Ստուգարքն անցած է|Ստուգարքը չի անցել/);
+ assert.doesNotMatch(await s.locator('.written-work').innerText(),/Ստուգումը հանձնված է|Ստուգումը դեռ չի հանձնվել/);
  assert.deepEqual(await evidence(),before);
  const other=await f.request({action:'tasks',context:context(1),payload:{}});assert.ok((await other.json()).tasks.every(task=>task.title!==accepted.definition.title));
  assert.ok(await s.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

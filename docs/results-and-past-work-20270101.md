@@ -1,0 +1,50 @@
+# Results, past work and the next unit — 1 January 2027
+
+**Status:** built, not released. From [rehearsal step 7](pilot-unit-3-rehearsal-20261231.md). John approved the drawings and four small fixes on 1 January 2027. The database package needs its own approval and is not installed.
+
+## Why
+
+John passed Unit 3 as the test pupil and found the «Գնահատումներ» page and «Իմ նախորդ աշխատանքները» messy. The Assessments page also still told a pupil who had passed to strengthen the skills first.
+
+## What changes
+
+| Before | After |
+|---|---|
+| After passing, no way on | Button «Բացել՝ Գլուխ IV. …», only if the pupil may already open a later unit of the course |
+| «Ստուգարքն անցած է», «Ստուգարքը չի անցել» | «Ստուգումը հանձնված է», «Ստուգումը դեռ չի հանձնվել»; short labels «Հանձնված է», «Չի հանձնվել» on pupil, teacher and school pages |
+| Assessments: an overview card and four cards with repeated rules | Three blocks: attempts at the final check against the needed mark, the unit's other work, and the check's rules in up to four lines with the detail folded |
+| Past work: one long block per work | One row per work under its day, with the practised skill named. The first eight show; the rest and each row's parts open on request |
+| A failed check showed only the score | It also says what was needed and names the weak skills |
+| «Չի սահմանափակում ստուգարքի հասանելիությունը» | «Ստուգման համար պարտադիր չէ» |
+| «Գլխի կրկնություն» had a button that the server would refuse before the first attempt | The button shows only when a review can start |
+| After a failed check, skills in order of state | Skills the check requires come first |
+
+Scoring, pass marks, access and questions do not change. At double text size the Progress banner also squeezed its text into one letter per line; that is fixed here.
+
+## Database package, not installed
+
+`supabase/releases/work-history-skills-1` adds two fields to each finished work in `service_student_learning_dashboard`: `targetSkillId` (the practised skill) and `weakSkillIds` (the saved weak skills of a final check). It reads only. `get-student-dashboard` passes the reply through, so no Edge Function is deployed. Without the package the pages work, but do not name practised or weak skills.
+
+## Scope against the subject-neutral core
+
+All of this is shared core. It reads each course's saved policy, results and unit order, and holds no subject, grade or unit.
+
+## Exceptions
+
+- The teacher analytics functions can still send a sentence with the old word «Ստուգարքի» (`supabase/functions/_shared/institutional-teacher-analytics.ts`). Changing it needs a function deploy, which John has not been asked to approve yet.
+- At double text size on a computer, the skills table on Progress still breaks words inside its columns. That was so before and is not part of this change.
+
+## Verification
+
+- **Database, real functions on an isolated copy:** install, undo and the new fields pass in `tests/skill-readiness-integration.py`.
+- **Browser, invented data:** Assessments and past work at 1280 and 390 px, and at 1280, 768 and 390 px with 200% text; no sideways scrolling and no one-letter columns.
+- **Full suites:** all 1,498 browser tests pass. The full unit run passed 2,422 of 2,432 tests; the other 10 compare the pages with frozen old wording or pin the number of governed files. After recording the approved change in those four test files, all four pass. The whole unit suite was not run again locally; CI runs it.
+- Not done: a signed-in check on the live site.
+
+## Affected production QA
+
+Scripts updated in this change: Chapters II to VI read checks and English Units 1 to 3 read checks, now on `data-testid` hooks through `scripts/course-assessment-work.mjs`. Their shared assertions ran against the isolated page only for Chapter II; the other seven were updated but not run.
+
+Affected suites: Chapters II to VI read checks, English Units 1 to 3 read checks, mobile browser, resource assignments, Sprint 14 actions, Sprint 14D analytics, teacher feedback, and the other suites that load the course or teacher pages. Production QA not run (paused by owner).
+
+Owner usability acceptance: not given.

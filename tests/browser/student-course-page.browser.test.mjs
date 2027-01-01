@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {chromium,expect} from '@playwright/test';
 import {installStudentHomeFixture} from '../fixtures/student-home-fixture.mjs';
+import {failed,early,passed as passedUnit} from '../fixtures/course-results.mjs';
 const origin='https://student-home.test';
 const id=n=>`76000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
 let browser;
@@ -209,7 +210,7 @@ test('opening a unit records it as this account\'s last unit for Home, and Home 
 });
 
 // Real governed rendering with isolated read fixtures: no learning operations.
-const lockText={course:'Կրկնությունից հետո',assessment:'Նախ ամրապնդեք պահանջվող հմտությունները կամ ավարտեք պարտադիր կրկնությունը։'};
+const lockText={course:'Կրկնությունից հետո',assessment:'Կրկնությունից հետո'};
 for(const tab of ['course','assessment'])for(const subject of ['english','biology']) {
   const skill={id:id(70),code:'S1',nameHy:'Synthetic required skill',requiredForReadiness:true};
   const contexts=[{enrollmentId:id(6),curriculumReleaseId:id(7),unitId:id(8),subjectProgramId:id(9),unitSequence:1,subjectCode:subject,subjectNameHy:subject,gradeLabelHy:'7-րդ դասարան',gradeNumber:7,unitTitleHy:'Synthetic governed unit',className:'Synthetic class',schoolName:'Synthetic school',academicYearLabel:'2026–2027',releaseNumber:1}];
@@ -266,7 +267,7 @@ for(const width of [390,768,1280])for(const tab of ['course','writing'])test(`co
 const recognizedDashboard=()=>({activeSession:null,baseline:{id:id(95),curriculumReleaseId:id(96),correct:12,answered:16,percent:75,assessmentResult:{schemaVersion:'haiedu-assessment-result-v2',passed:true,score:{correct:12,answered:16,percent:75},groups:[]}},baselineRecognition:{mappingId:id(93),compatibilityVersionId:id(94),sourceSessionId:id(95),sourceReleaseId:id(96),targetReleaseId:id(7),sourceEnrollmentId:id(6),targetEnrollmentId:id(6),scope:'baseline_prerequisite_only',carriesMastery:false}});
 for(const width of [390,1280])for(const scale of [100,200])for(const tab of ['course','assessment','progress'])test(`recognized baseline preserves its original score and origin on ${tab} ${width}px/${scale}%`,async t=>{
  const {page,errors}=await course(t,{width,tab,active:false,baseTextSize:scale,dashboardState:recognizedDashboard()});
- const result=page.locator({progress:'.student-course-hero [data-baseline-origin=recognized]',assessment:'.course-overview [data-baseline-origin=recognized]',course:'[data-testid=unit-step-diagnostic][data-baseline-origin=recognized]'}[tab]);
+ const result=page.locator({progress:'.student-course-hero [data-baseline-origin=recognized]',assessment:'[data-testid=unit-step-diagnostic][data-baseline-origin=recognized]',course:'[data-testid=unit-step-diagnostic][data-baseline-origin=recognized]'}[tab]);
  await expect(result).toContainText('Նախորդ ծրագրի մեկնարկային արդյունքը');
  await expect(result).toContainText('12/16 · 75%');
  await expect(result).toContainText('Նոր գնահատում չի կատարվել');
@@ -274,9 +275,9 @@ for(const width of [390,1280])for(const scale of [100,200])for(const tab of ['co
  assert.equal(await result.locator('[data-assessment-scope]').count(),0);
  if(tab==='course')assert.equal(await page.getByTestId('open-diagnostic').count(),0);
  if(tab==='assessment'){
-  const card=page.locator('.course-mode-card[data-baseline-origin=recognized]');
-  await expect(card).toContainText('Նախորդ ծրագրի արդյունքը ճանաչված է');
-  assert.doesNotMatch(await card.innerText(),/8 հարց|Ախտորոշիչն ավարտված է/);
+  const card=page.getByTestId('unit-step-diagnostic');
+  await expect(card).toContainText('Նախորդ ծրագրի մեկնարկային արդյունքը');
+  assert.doesNotMatch(await card.innerText(),/8 հարց|Ավարտված է/);
   assert.equal(await card.locator('a').count(),0);
  }
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
@@ -287,16 +288,16 @@ for(const width of [390,1280])for(const scale of [100,200])for(const tab of ['co
 test('explicit stale recognition hides attributed scores while native and legacy earlier results retain their original scores',async t=>{
  const stale=recognizedDashboard();stale.baselineRecognition.sourceSessionId=id(99);
  const bad=await course(t,{width:390,tab:'assessment',active:false,dashboardState:stale});
- await expect(bad.page.locator('.course-overview')).toContainText('Թարմացրեք էջը');
- assert.doesNotMatch(await bad.page.locator('.course-overview').innerText(),/75%|12\/16|ճանաչված/);
- assert.equal(await bad.page.locator('.course-mode-card[data-baseline-origin=unavailable] a').count(),0);
+ await expect(bad.page.getByTestId('unit-step-diagnostic')).toContainText('Թարմացրեք էջը');
+ assert.doesNotMatch(await bad.page.getByTestId('unit-step-diagnostic').innerText(),/75%|12\/16|ճանաչված/);
+ assert.equal(await bad.page.locator('[data-testid=unit-step-diagnostic][data-baseline-origin=unavailable] a').count(),0);
  for(const earlier of [false,true]){
   const data=recognizedDashboard();data.baselineRecognition=null;if(!earlier)data.baseline.curriculumReleaseId=id(7);
   const {page,errors}=await course(t,{width:390,tab:'assessment',active:false,dashboardState:data});
-  await expect(page.locator('.course-overview')).toContainText('12/16 · 75%');
-  await expect(page.locator('.course-mode-card').first()).toContainText('Ախտորոշիչն ավարտված է');
-  assert.doesNotMatch(await page.locator('.course-overview').innerText(),/ճանաչված/);
-  if(earlier)await expect(page.locator('.course-overview')).toContainText('Ծրագրի նախորդ տարբերակի արդյունք');
+  await expect(page.getByTestId('unit-step-diagnostic')).toContainText('12/16');
+  await expect(page.getByTestId('unit-step-diagnostic')).toContainText('Ավարտված է');
+  assert.doesNotMatch(await page.getByTestId('unit-step-diagnostic').innerText(),/ճանաչված/);
+  if(earlier)await expect(page.getByTestId('unit-step-diagnostic')).toContainText('Ծրագրի նախորդ տարբերակի արդյունք');
   assert.deepEqual(errors,[]);
  }
  assert.deepEqual(bad.errors,[]);
@@ -326,7 +327,7 @@ for(const stage of stages)for(const [width,scale] of [[390,100],[1280,100],[390,
   const next=page.getByTestId('course-next-step'),content=page.locator('#courseContent');
   await expect(next).toHaveCount(1);await expect(next).toHaveAttribute('data-next-step',stage.next);
   await expect(next.getByRole('heading')).toHaveText(stage.title);
-  await expect(next.getByRole('link')).toHaveCount(stage.action?1:0);
+  await expect(next.getByRole('link')).toHaveCount(stage.action||stage.name==='passed'?1:0);
   if(stage.action){
     const link=next.getByRole('link',{name:stage.action,exact:true});assert.match(await link.getAttribute('href'),new RegExp('action='+stage.next));
     await expect(page.getByTestId('open-'+stage.next)).toHaveCount(1);
@@ -334,7 +335,7 @@ for(const stage of stages)for(const [width,scale] of [[390,100],[1280,100],[390,
   }
   if(stage.text)await expect(content).toContainText(stage.text);
   await expect(page.getByTestId('missing-step')).toHaveCount(stage.missing?1:0);
-  await expect(page.locator('.course-mode-card')).toHaveCount(0);
+  await expect(page.getByTestId('check-rules')).toHaveCount(0);
   await expect(page.locator('.course-table').getByText('Դեռ չի սկսվել',{exact:true})).toHaveCount(stage.unstarted??0);
   const skillText=await page.locator('#courseSkills').textContent();
   assert.doesNotMatch(skillText,/Տվյալը/,'No "no data" label');
@@ -353,9 +354,9 @@ for(const stage of stages)for(const [width,scale] of [[390,100],[1280,100],[390,
   assert.equal(await noLearningWrites(page),false);assert.deepEqual(errors,[]);
 });
 
-test('Assessments keeps full open rules for prepared work and one line for a missing check',async t=>{
+test('Assessments lists prepared work and one line for a missing check, without rules for it',async t=>{
   const {page,errors}=await course(t,{width:390,tab:'assessment',active:false,dashboardState:{...begun,modes:noCheck,skills:rows(()=>({ready:null,mastery:null}))}});
-  await expect(page.locator('.course-mode-card')).toHaveCount(2);await expect(page.getByTestId('course-next-step')).toHaveCount(0);
+  await expect(page.locator('#courseContent [data-testid^=unit-step-]')).toHaveCount(2);await expect(page.getByTestId('check-rules')).toHaveCount(0);await expect(page.getByTestId('course-next-step')).toHaveCount(0);
   await expect(page.getByTestId('missing-step')).toHaveText('Այս բաժնի յուրացման ստուգումը դեռ պատրաստ չէ։');
   assert.doesNotMatch(await page.locator('#courseContent').innerText(),/Կանոնները դեռ չեն ակտիվացվել/);
   assert.deepEqual(errors,[]);
@@ -483,12 +484,12 @@ for(const [width,scale] of [[1280,100],[390,100],[390,200]])test(`the course tab
   await expect(optional.locator('summary')).toHaveText('Մյուս հմտությունները · 2 · ստուգումը բացելու համար պարտադիր չեն');
   await optional.locator('summary').click();
   await expect(optional.locator('tbody tr')).toHaveCount(2);await expect(optional.getByTestId('answers-needed')).toHaveCount(0);
-  await expect(optional.getByText('Չի սահմանափակում',{exact:false})).toHaveCount(0);
+  await expect(optional.getByText('Ստուգման համար պարտադիր չէ',{exact:false})).toHaveCount(0);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   await page.locator('.course-tabs').getByRole('link',{name:'Առաջընթաց',exact:true}).click();
   await expect(page.locator('.student-course-hero')).toBeVisible();
   await expect(page.getByTestId('answers-needed')).toHaveCount(4);
-  await expect(page.getByText('Չի սահմանափակում',{exact:false})).toHaveCount(2);
+  await expect(page.getByText('Ստուգման համար պարտադիր չէ',{exact:false})).toHaveCount(2);
   assert.equal(await noLearningWrites(page),false);assert.deepEqual(errors,[]);
 });
 test('without the count from the server the required skills still come first and no number is shown',async t=>{
@@ -504,4 +505,55 @@ test('a unit shows its book number in the title and the unit list; a unit withou
   assert.equal(await numbered.page.locator('#courseTitle').innerText(),'Մաս IV. '+title);
   assert.deepEqual(await numbered.page.locator('#courseUnitPicker a').allTextContents(),titles.map(x=>x===title?'Մաս IV. '+x:x));
   assert.deepEqual([...plain.errors,...numbered.errors],[]);
+});
+
+// January 2027 results round: assessments in three blocks, one row per past work, the next unit after passing.
+const wraps=page=>page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,outside:[...document.querySelectorAll('#courseContent :is(.course-check,.course-work-list,.course-check-rules) *')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>innerWidth+1).map(e=>e.textContent),
+  // Text squeezed into a one-letter column does not overflow, so it is looked for separately.
+  squeezed:[...document.querySelectorAll('#courseContent :is(h2,h3,h4,p,time,strong)')].filter(e=>e.getClientRects().length&&e.textContent.trim().length>3&&e.getBoundingClientRect().width<2.5*parseFloat(getComputedStyle(e).fontSize)&&e.getBoundingClientRect().height>3*parseFloat(getComputedStyle(e).fontSize)).map(e=>e.textContent)}));
+for(const [width,scale] of [[1280,100],[390,100],[390,200],[768,200],[1280,200]])test(`Assessments shows attempts, other work and short rules at ${width}px/${scale}%`,async t=>{
+  const {page,errors}=await course(t,{width,tab:'assessment',active:false,baseTextSize:scale,dashboardState:passedUnit});
+  const check=page.getByTestId('unit-step-mastery_check'),attempts=check.getByTestId('check-attempt');
+  await expect(attempts).toHaveCount(2);
+  await expect(attempts.nth(0)).toContainText('2-րդ փորձ');await expect(attempts.nth(0)).toContainText('8/10 · 80%');await expect(attempts.nth(0)).toContainText('Հանձնված է');
+  await expect(attempts.nth(1)).toContainText('1-ին փորձ');await expect(attempts.nth(1)).toContainText('Չի հանձնվել');
+  await expect(attempts.nth(1)).toContainText('Ամրապնդեք՝ Հավասարաչափ և անհավասարաչափ շարժում · Ճանապարհային արագության իմաստը');
+  assert.doesNotMatch(await page.locator('#courseContent').innerText(),/ամրապնդեք պահանջվող հմտությունները/,'a passed check is not told to strengthen skills');
+  await expect(page.getByTestId('open-mastery_check')).toHaveCount(0);await expect(page.getByTestId('open-chapter_review')).toBeVisible();
+  const rules=page.getByTestId('check-rules');await expect(rules.locator(':scope > ul > li')).toHaveCount(4);
+  await expect(rules.locator('[data-assessment-scope]')).toBeHidden();await rules.locator(':scope > details > summary').click();await expect(rules.locator('[data-assessment-scope]')).toBeVisible();
+  assert.deepEqual(await wraps(page),{overflow:false,outside:[],squeezed:[]});
+  assert.equal(await noLearningWrites(page),false);assert.deepEqual(errors,[]);
+});
+for(const [width,scale] of [[1280,100],[390,100],[390,200],[768,200],[1280,200]])test(`past work is one row each, grouped by day and folded, at ${width}px/${scale}%`,async t=>{
+  const {page,errors}=await course(t,{width,tab:'progress',active:false,baseTextSize:scale,dashboardState:passedUnit});
+  const past=page.locator('.course-work-days'),rows=past.getByTestId('past-work-row');
+  await expect(rows).toHaveCount(passedUnit.history.length);await expect(rows.filter({visible:true})).toHaveCount(8);
+  await expect(past.getByRole('heading',{level:3}).first()).toHaveText(/^\d+ հունվարի 2027$/);
+  await expect(rows.nth(3)).toContainText('Վարժանք');await expect(rows.nth(3)).toContainText('Հավասարաչափ և անհավասարաչափ շարժում');
+  const parts=rows.nth(0).getByText('Պարտադիր վերջնարդյունքներ՝ 8/10');await expect(parts).toBeHidden();await rows.nth(0).locator('summary').click();await expect(parts).toBeVisible();
+  await expect(rows.nth(1).locator('summary')).toHaveCount(0);
+  const more=past.getByRole('button',{name:'Ցույց տալ ևս 4 աշխատանք',exact:true});await more.focus();await page.keyboard.press('Enter');
+  await expect(more).toHaveCount(0);await expect(rows.filter({visible:true})).toHaveCount(passedUnit.history.length);
+  assert.equal(await page.evaluate(()=>document.activeElement.hasAttribute('data-past-rest')),true,'focus moves to what was revealed');
+  assert.deepEqual(await wraps(page),{overflow:false,outside:[],squeezed:[]});assert.deepEqual(errors,[]);
+});
+test('the next unit opens from a passed check only when the learner has one',async t=>{
+  const open=await course(t,{width:390,active:false,dashboardState:passedUnit});
+  const link=open.page.getByTestId('open-next-unit');await expect(link).toHaveText(/^Բացել՝ /);
+  const target=new URL(await link.getAttribute('href'),origin).searchParams;
+  assert.notEqual(target.get('unit'),id(8));assert.equal(target.has('action'),false);assert.equal(target.get('enrollment'),id(6));
+  const last=[{enrollmentId:id(6),curriculumReleaseId:id(7),unitId:id(8),subjectProgramId:id(9),unitSequence:3,subjectCode:'x',subjectNameHy:'Առարկա',gradeLabelHy:'7-րդ դասարան',gradeNumber:7,unitTitleHy:'Վերջին բաժին',className:'7Ա',schoolName:'Դպրոց',academicYearLabel:'2026–2027',releaseNumber:1}];
+  const alone=await course(t,{width:390,active:false,contexts:last,dashboardState:passedUnit});
+  await expect(alone.page.getByTestId('course-next-step')).toContainText('Յուրացման ստուգումը հանձնված է');await expect(alone.page.getByTestId('course-next-step').getByRole('link')).toHaveCount(0);
+  const not=await course(t,{width:390,active:false,dashboardState:failed});await expect(not.page.getByTestId('open-next-unit')).toHaveCount(0);
+  for(const p of [open,alone,not])assert.deepEqual(p.errors,[]);
+});
+test('after a failed check the required skills come first; before any check no review is offered',async t=>{
+  const not=await course(t,{width:390,active:false,dashboardState:failed});
+  await expect(not.page.getByTestId('skills-practise').locator('tbody tr').last()).toContainText('Ստուգման համար պարտադիր չէ');
+  const fresh=await course(t,{width:390,tab:'assessment',active:false,dashboardState:early});
+  await expect(fresh.page.getByTestId('open-chapter_review')).toHaveCount(0);await expect(fresh.page.getByTestId('unit-step-chapter_review')).toContainText('Բացվում է ստուգման փորձից հետո');
+  await expect(fresh.page.getByTestId('check-attempt')).toHaveCount(0);await expect(fresh.page.getByTestId('unit-step-mastery_check')).not.toContainText('Գծի վրա');
+  assert.deepEqual(not.errors,[]);assert.deepEqual(fresh.errors,[]);
 });

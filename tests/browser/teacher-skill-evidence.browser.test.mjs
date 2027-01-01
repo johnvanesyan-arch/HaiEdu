@@ -134,7 +134,7 @@ test('teacher saved history distinguishes unassessed groups from zero, keeps ver
  await expect(history.locator('[data-assessment-state=unassessed]')).toHaveCount(3);
  assert.doesNotMatch(await history.innerText(),/0\/0/);
  await expect(history).toContainText('0/3 միավոր · 0%');await expect(history).toContainText('2/3 · 66.67%');
- await expect(history).toContainText('Ստուգարքը չի անցել · 22.39/28 միավոր · 80%');
+ await expect(history).toContainText('Ստուգումը դեռ չի հանձնվել · 22.39/28 միավոր · 80%');
  await expect(history.locator('[data-assessment-scope]')).toHaveCount(1);await expect(history.locator('[data-assessment-scope]')).toBeHidden();
  await history.locator('.assessment-scope summary').focus();await p.keyboard.press('Enter');
  await expect(history.locator('[data-assessment-scope]')).toBeVisible();await expect(history.locator('[data-assessment-scope]')).toContainText('ամբողջ դասընթացի ընդհանուր գնահատականը չէ');
