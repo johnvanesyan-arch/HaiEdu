@@ -81,7 +81,7 @@ function workDays(works, modes, skills, shownDay = null) {
 const firstRows = 8;
 export function pastWorkMarkup(history = [], modes = {}, skills = []) {
   const label = uiText("learn.workspace.course-page.load.065",undefined,learnerWorkspaceTextHy);
-  if (!history.length) return `<p class="subtle">${uiText("learn.workspace.course-page.load.066",undefined,learnerWorkspaceTextHy)}</p>`;
+  if (!history.length) return `<p class="subtle" data-testid="past-work-empty">${uiText("learn.workspace.course-page.load.066",undefined,learnerWorkspaceTextHy)}</p>`;
   // One leftover row is not worth a button.
   const shown = history.length > firstRows + 1 ? history.slice(0, firstRows) : history, rest = history.slice(shown.length);
   const top = workDays(shown, modes, skills);

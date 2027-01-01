@@ -43,6 +43,8 @@ All of this is shared core. It reads each course's saved policy, results and uni
 
 **Review finding, fixed before release:** the updated QA scripts expected a question count in rows that are locked or waiting, which show a reason instead. They would have reported false failures. Each row now carries `data-question-count`, and the shared check is tested against the page before the diagnostic, before the first check, after a failed check and after a pass.
 
+**CI finding, fixed before release:** two signed-in test journeys in CI looked for past work as one list. They now use `data-testid` hooks, and both pass locally with the real database functions: 5 final checks and 5 reviews, including a pass and a final failure. The four-subject journey had the same lookup; it was updated but not run.
+
 ## Affected production QA
 
 Scripts updated in this change: Chapters II to VI read checks and English Units 1 to 3 read checks, now on `data-testid` hooks through `scripts/course-assessment-work.mjs`. Their shared assertions ran against the isolated page only for Chapter II; the other seven were updated but not run.
