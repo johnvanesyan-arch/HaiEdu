@@ -60,7 +60,7 @@ This is shared core. It reads programmes, releases and chapter order, and holds 
 
 - **Browser, invented data:** all six views at 1630, 1024 and 390 px, and at 390 and 320 px with 200% text, for a school with 12 classes, one with six chapters, and one with 1 or 2 pupils per class. No page scrolls sideways.
 - **Regressions:** six new browser tests fail on the previous source and pass now. New tests cover repeated checks, weekly counts, the drop rule, missing server figures, filters that must not change Home, and sign-out.
-- **Full suites:** the final full browser and unit runs had not finished when this record was first committed. The result is added when they finish.
+- **Full suites:** all 1,508 browser tests and all 2,437 unit tests pass locally, as do the type, bundle, browser build, copy, font and syntax checks. The database suites were not run locally, because no database file changed; CI runs them.
 - Not done: a signed-in check on the live site, and any reading of live data through the new function code.
 
 ## Affected production QA
