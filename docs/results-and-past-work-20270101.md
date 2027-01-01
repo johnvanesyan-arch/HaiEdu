@@ -39,7 +39,7 @@ All of this is shared core. It reads each course's saved policy, results and uni
 - **Database, real functions on an isolated copy:** install, undo and the new fields pass in `tests/skill-readiness-integration.py`.
 - **Browser, invented data:** Assessments and past work at 1280 and 390 px, and at 1280, 768 and 390 px with 200% text; no sideways scrolling and no one-letter columns.
 - **Full suites:** all 1,498 browser tests pass. The full unit run passed 2,422 of 2,432 tests; the other 10 compare the pages with frozen old wording or pin the number of governed files. After recording the approved change in those four test files, all four pass. CI then passed the whole suite.
-- Not done: a signed-in check on the live site.
+- A signed-in check on the live site was not done by the agent; John looked at the pupil pages (see the end of this record).
 
 **Review finding, fixed before release:** the updated QA scripts expected a question count in rows that are locked or waiting, which show a reason instead. They would have reported false failures. Each row now carries `data-question-count`, and the shared check is tested against the page before the diagnostic, before the first check, after a failed check and after a pass.
 
@@ -59,4 +59,4 @@ Scripts updated in this change: Chapters II to VI read checks and English Units 
 
 Affected suites: Chapters II to VI read checks, English Units 1 to 3 read checks, mobile browser, resource assignments, Sprint 14 actions, Sprint 14D analytics, teacher feedback, and the other suites that load the course or teacher pages. Production QA not run (paused by owner).
 
-Owner usability acceptance: not given.
+Owner usability acceptance: given for the pupil pages. Asked to open them live as the test pupil, John answered "New pages are clear" on 1 January 2027. Not given for the teacher and school pages, where only wording changed.

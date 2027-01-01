@@ -126,3 +126,5 @@ Affected production QA: none; this is a document. Production QA not run (paused 
 
 8. After passing, the page still says 3 of 4 required skills are ready for the check, which reads as if something were missing. The count should go, and the list should be offered as optional practice.
 9. Nothing tells the pupil to go on to the next unit.
+
+**After the release of PR 668, 1 January 2027.** Asked to check the course, «Գնահատումներ» and past-work pages live as the test pupil, John answered "New pages are clear". Findings 1 and 9 are built. Finding 8 stays as it is by John's decision. John did not say whether a phone was used, so the phone check in step 10 stays open.
