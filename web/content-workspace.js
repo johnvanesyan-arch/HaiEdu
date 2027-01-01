@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml as esc} from './text-safety.mjs';
 import { signOutAccount } from './account-signout.mjs';
@@ -121,7 +122,7 @@ export function curriculumContext(item) {
   return [
     context.grade?.labelHy || (context.grade?.number ? `${context.grade.number}-րդ դասարան` : ""),
     context.subject?.nameHy || context.subject?.nameEn || "",
-    context.unit?.titleHy || context.unit?.code || "",
+    unitName(context.unit?.id, context.unit?.titleHy) || context.unit?.code || "",
   ].filter(Boolean).join(" · ");
 }
 

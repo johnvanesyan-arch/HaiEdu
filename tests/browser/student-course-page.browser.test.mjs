@@ -11,7 +11,7 @@ const id=n=>`76000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
 let browser;
 before(async()=>{browser=await chromium.launch({headless:true,...(process.env.WRITING_QA_CHROMIUM?{executablePath:process.env.WRITING_QA_CHROMIUM}:{})});});
 after(async()=>{await browser?.close();});
-async function course(t,{width=1280,height=900,tab='',unit=8,dashboardState,baseTextSize=100,...options}={}) {
+async function course(t,{width=1280,height=900,tab='',unit=8,dashboardState,baseTextSize=100,files={},...options}={}) {
   const context=await browser.newContext({viewport:{width,height}});t.after(()=>context.close());
   const page=await context.newPage(),errors=[];page.setDefaultTimeout(8000);
   page.on('pageerror',error=>errors.push(error.message));
@@ -22,6 +22,7 @@ async function course(t,{width=1280,height=900,tab='',unit=8,dashboardState,base
     const url=new URL(route.request().url());
     if(url.pathname==='/supabase-browser.bundle.mjs')return route.fulfill({contentType:'text/javascript',body:'export const createClient=()=>window.__client;'});
     if(url.pathname==='/config.js')return route.fulfill({contentType:'text/javascript',body:'export const SUPABASE_URL="https://fixture.invalid";export const SUPABASE_PUBLISHABLE_KEY="synthetic";'});
+    if(files[url.pathname])return route.fulfill({contentType:'text/javascript',body:files[url.pathname]});
     if(url.origin!==origin||url.pathname.includes('..'))return route.abort();
     try {
       const body=await readFile(url.pathname==='/course-page.js'&&process.env.STUDENT_COURSE_SOURCE_OVERRIDE||new URL('../../web'+url.pathname,import.meta.url));
@@ -74,7 +75,7 @@ for(const width of [375,1280]) test(`course tab leads with current work under th
 
 test('phone skills render as compact accessible rows while desktop keeps the table',async t=>{
   const {page,errors}=await course(t,{width:375,active:false});
-  const table=page.getByTestId('skills-practise').locator('.course-table');
+  const table=page.getByTestId('skills-needed').locator('.course-table');
   assert.equal(await table.getAttribute('role'),'table');
   const skillRows=await table.locator('tbody tr').count();assert.ok(skillRows>0);
   assert.equal(await table.getByRole('row').count(),skillRows+1,'Header and skill rows keep their table-row role in the compact layout');
@@ -165,8 +166,8 @@ test('a skill with too few answers shows the server status instead of needing st
   await expect(badge).toHaveText('Դեռ քիչ պատասխաններ');
   assert.equal(await badge.getAttribute('data-readiness'),'insufficient');
   assert.deepEqual(await badge.evaluate(el=>[getComputedStyle(el).backgroundColor,getComputedStyle(el).color]),['rgb(238, 241, 235)','rgb(88, 105, 95)']);
-  await expect(page.getByTestId('skills-practise').locator('tbody tr').first().locator('.student-evidence-badge')).toHaveText('Ամրապնդում է պետք');
-  await expect(page.getByTestId('skills-practise').locator('tbody tr').last().locator('.student-evidence-badge')).toHaveText('Դեռ քիչ պատասխաններ');
+  await expect(page.getByTestId('skills-needed').locator('tbody tr').first().locator('.student-evidence-badge')).toHaveText('Դեռ քիչ պատասխաններ');
+  await expect(page.getByTestId('skills-needed').locator('tbody tr').last().locator('.student-evidence-badge')).toHaveText('Ամրապնդում է պետք');
   assert.deepEqual(errors,[]);
 });
 
@@ -313,7 +314,7 @@ const begun={...fresh,baseline:{correct:18,answered:28,percent:64},practiceAcces
 const ready=rows(()=>({ready:true,mastery:scored(90,7,'secure')}));
 const stages=[
   {name:'new student',groups:{unstarted:4},next:'diagnostic',title:'Սկսեք ախտորոշիչից',action:'Սկսել ախտորոշիչը',state:{...fresh,skills:rows(()=>({ready:false,mastery:null}))},unstarted:4},
-  {name:'practising',groups:{practise:3,ready:1},next:'practice',title:'Անցեք վարժանքին',action:'Սկսել վարժանքը',state:{...begun,skills:rows(n=>n?{ready:false,mastery:scored(58,4,'developing')}:{ready:true,mastery:scored(86,6,'secure')})},text:'Ստուգմանը պատրաստ է 1 հմտություն 4-ից։'},
+  {name:'practising',groups:{needed:3,ready:1},next:'practice',title:'Անցեք վարժանքին',action:'Սկսել վարժանքը',state:{...begun,skills:rows(n=>n?{ready:false,mastery:scored(58,4,'developing')}:{ready:true,mastery:scored(86,6,'secure')})},text:'Ստուգմանը պատրաստ է 1 հմտություն 4-ից։'},
   {name:'ready for the check',groups:{ready:4},next:'mastery_check',title:'Անցեք յուրացման ստուգմանը',action:'Սկսել ստուգումը',state:{...begun,skills:ready}},
   {name:'review required',groups:{ready:4},next:'chapter_review',title:'Անցեք գլխի կրկնությունը',action:'Սկսել կրկնությունը',state:{...begun,skills:ready,lifecycle:{state:'review_required_attempt_1',attemptsUsed:1},maximumAttempts:3},text:'Կրկնությունից հետո · օգտագործված փորձեր՝ 1/3'},
   {name:'passed',groups:{ready:4},next:'finished',title:'Յուրացման ստուգումը հանձնված է',state:{...begun,skills:ready,lifecycle:{state:'mastery_passed',attemptsUsed:1},maximumAttempts:3},text:'Հանձնված է · օգտագործված փորձեր՝ 1/3'},
@@ -339,7 +340,7 @@ for(const stage of stages)for(const [width,scale] of [[390,100],[1280,100],[390,
   assert.doesNotMatch(skillText,/Տվյալը/,'No "no data" label');
   if(stage.unstarted===4)assert.doesNotMatch(skillText,/Ամրապնդում է պետք/);
   // Every skill appears once, in the group that says what to do with it.
-  for(const [group,count] of Object.entries({practise:0,ready:0,unstarted:0,...stage.groups}))await expect(page.getByTestId('skills-'+group).locator('tbody tr')).toHaveCount(count);
+  for(const [group,count] of Object.entries({needed:0,practise:0,ready:0,unstarted:0,...stage.groups}))await expect(page.getByTestId('skills-'+group).locator('tbody tr')).toHaveCount(count);
   for(const group of ['ready','unstarted'])if(stage.groups[group])await expect(page.getByTestId('skills-'+group)).toHaveJSProperty('open',false);
   assert.equal(await page.locator('.course-history-fold').getAttribute('open'),null,'Past work is folded');
   const layout=await page.evaluate(()=>{
@@ -370,7 +371,7 @@ test('skills withheld during an open check are not reported as not started',asyn
 });
 
 test('skills to practise lead with those needing strengthening; Progress keeps the unit order',async t=>{
-  const state={...begun,skills:rows(n=>[{ready:true,mastery:scored(86,6,'secure')},{ready:false,mastery:scored(50,2,'insufficient_evidence')},{ready:false,mastery:scored(58,4,'developing')},{ready:false,mastery:null}][n])};
+  const state={...begun,lifecycle:{state:'mastery_retry_2_ready',attemptsUsed:1},maximumAttempts:3,skills:rows(n=>[{ready:true,mastery:scored(86,6,'secure')},{ready:false,mastery:scored(50,2,'insufficient_evidence')},{ready:false,mastery:scored(58,4,'developing')},{ready:false,mastery:null}][n])};
   const {page,errors}=await course(t,{width:390,active:false,dashboardState:state});
   const practise=page.getByTestId('skills-practise');
   await expect(practise.getByRole('heading')).toHaveText('Վարժվելու հմտություններ · 2');
@@ -408,12 +409,12 @@ test('past work is one section whose archives read only when chosen',async t=>{
 const developing=n=>Array.from({length:n},(_,i)=>({id:id(200+i),code:`S${i}`,nameHy:`Synthetic skill ${i}`,requiredForReadiness:true,ready:false,mastery:{percent:60-i,evidenceCount:5,status:'developing'}}));
 for(const [count,shown] of [[7,3],[4,4]])test(`the course tab shows ${shown} of ${count} skills to practise first`,async t=>{
   const {page,errors}=await course(t,{width:390,height:844,active:false,dashboardState:{skills:developing(count)}});
-  const group=page.getByTestId('skills-practise'),rows=group.locator('tbody tr');
+  const group=page.getByTestId('skills-needed'),rows=group.locator('tbody tr');
   await expect(rows.filter({visible:true})).toHaveCount(shown);
   await expect(group.getByRole('heading',{level:3})).toContainText(String(count));
-  const more=page.getByTestId('skills-more');await expect(more).toHaveCount(count>shown?1:0);
+  const more=page.getByTestId('skills-needed-more');await expect(more).toHaveCount(count>shown?1:0);
   if(count>shown){
-    await expect(more.locator('summary')).toHaveText('Մյուս հմտությունները · '+(count-shown));
+    await expect(more.locator('summary')).toHaveText('Մնացած պահանջվող հմտությունները · '+(count-shown));
     await more.locator('summary').focus();await page.keyboard.press('Enter');
     await expect(rows.filter({visible:true})).toHaveCount(count);
     await expect(rows.last().getByRole('link',{name:'Վարժանք',exact:true})).toBeVisible();
@@ -461,4 +462,46 @@ test('Progress rows keep the result beside its status on a phone with normal tex
   const {page}=await course(t,{width:390,tab:'progress'});
   const sameLine=await page.evaluate(()=>[...document.querySelectorAll('#courseContent .course-table tbody tr')].filter(r=>r.children.length===3).map(r=>{const [,b,c]=[...r.children].map(x=>x.getBoundingClientRect());return b.top<c.bottom&&c.top<b.bottom&&c.right<=b.left+1;}));
   assert.ok(sameLine.length>0);assert.deepEqual([...new Set(sameLine)],[true]);
+});
+
+// January 2027: the page says what the final check still waits for, and a unit carries its book number.
+const waitingSkills=[['Մեխանիկական շարժումը և հաշվարկման մարմինը',true,3],['Մարմինը որպես նյութական կետ',false,2],['Շարժման հետագիծը և անցած ճանապարհը',true,4],['Հավասարաչափ և անհավասարաչափ շարժում',true,4],['Արագության միավորների ձևափոխում',true,1],['Ճանապարհային արագության իմաստը',false,null]]
+  .map(([nameHy,requiredForReadiness,answersNeeded],n)=>({id:id(300+n),code:'W'+n,nameHy,requiredForReadiness,ready:false,answersNeeded,mastery:n===5?null:scored(36,10,'developing')}));
+for(const [width,scale] of [[1280,100],[390,100],[390,200]])test(`the course tab names what the check still needs, nearest first, at ${width}px/${scale}%`,async t=>{
+  const {page,errors}=await course(t,{width,height:844,baseTextSize:scale,active:false,dashboardState:{...begun,skills:waitingSkills}});
+  const next=page.getByTestId('course-next-step');
+  await expect(next.getByRole('heading')).toHaveText('Վարժվեք «Արագության միավորների ձևափոխում» հմտությունում');
+  await expect(next).toContainText('Ճիշտ պատասխանեք առնվազն ևս 1 հարցի՝ առանց օգնության։ Ստուգմանը պատրաստ է 0 հմտություն 4-ից։');
+  const target=new URL(await next.getByTestId('open-practice').getAttribute('href'),origin).searchParams;
+  assert.deepEqual([target.get('action'),target.get('skill')],['practice',id(304)],'The button opens the skill it names');
+  const needed=page.getByTestId('skills-needed');
+  await expect(needed.getByRole('heading')).toHaveText('Պետք են ստուգումը բացելու համար · 4');
+  await expect(needed.getByTestId('answers-needed')).toHaveText([1,3,4,4].map(n=>`Ճիշտ պատասխանեք առնվազն ևս ${n} հարցի՝ առանց օգնության`));
+  await expect(needed.locator('tbody tr').first()).toContainText('Արագության միավորների ձևափոխում');
+  const optional=page.getByTestId('skills-optional');
+  await expect(optional).toHaveJSProperty('open',false);
+  await expect(optional.locator('summary')).toHaveText('Մյուս հմտությունները · 2 · ստուգումը բացելու համար պարտադիր չեն');
+  await optional.locator('summary').click();
+  await expect(optional.locator('tbody tr')).toHaveCount(2);await expect(optional.getByTestId('answers-needed')).toHaveCount(0);
+  await expect(optional.getByText('Չի սահմանափակում',{exact:false})).toHaveCount(0);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+  await page.locator('.course-tabs').getByRole('link',{name:'Առաջընթաց',exact:true}).click();
+  await expect(page.locator('.student-course-hero')).toBeVisible();
+  await expect(page.getByTestId('answers-needed')).toHaveCount(4);
+  await expect(page.getByText('Չի սահմանափակում',{exact:false})).toHaveCount(2);
+  assert.equal(await noLearningWrites(page),false);assert.deepEqual(errors,[]);
+});
+test('without the count from the server the required skills still come first and no number is shown',async t=>{
+  const {page,errors}=await course(t,{width:390,active:false,dashboardState:{...begun,skills:waitingSkills.map(({answersNeeded,...skill})=>skill)}});
+  await expect(page.getByTestId('course-next-step').getByRole('heading')).toHaveText('Անցեք վարժանքին');
+  await expect(page.getByTestId('skills-needed').locator('tbody tr')).toHaveCount(4);
+  await expect(page.getByTestId('answers-needed')).toHaveCount(0);assert.deepEqual(errors,[]);
+});
+test('a unit shows its book number in the title and the unit list; a unit without one keeps its name',async t=>{
+  const plain=await course(t,{width:390});
+  const titles=await plain.page.locator('#courseUnitPicker a').allTextContents(),title=await plain.page.locator('#courseTitle').innerText();
+  const numbered=await course(t,{width:390,files:{'/unit-numbering.mjs':`export const unitNumbering={version:'synthetic',courses:[{word:'Մաս',units:{'${id(8)}':'IV'}}]};`}});
+  assert.equal(await numbered.page.locator('#courseTitle').innerText(),'Մաս IV. '+title);
+  assert.deepEqual(await numbered.page.locator('#courseUnitPicker a').allTextContents(),titles.map(x=>x===title?'Մաս IV. '+x:x));
+  assert.deepEqual([...plain.errors,...numbered.errors],[]);
 });

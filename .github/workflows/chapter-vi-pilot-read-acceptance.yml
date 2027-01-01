@@ -212,6 +212,8 @@ on:
       - web/index.html
       - web/learning-extensions.mjs
       - web/learning-navigation.mjs
+      - web/unit-names.mjs
+      - web/unit-numbering.mjs
       - web/learning-player.mjs
       - web/remediation-request.mjs
       - web/learning-audio.mjs

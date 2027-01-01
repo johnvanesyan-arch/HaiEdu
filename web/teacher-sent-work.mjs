@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {escapeHtml as esc} from './learning-navigation.mjs';
 import {teacherDate} from './teacher-dates.mjs';
@@ -29,7 +30,7 @@ export function mountTeacherSentWork({root,client,actorId,context,isCurrent=()=>
  const makePage=()=>({rows:[],offset:0,hasMore:false,loading:false,loaded:false,error:null,readOnly:false,ticket:0});
  let pages=Object.fromEntries(Object.keys(kinds).map(key=>[key,makePage()]));
  const contextMatches=value=>value&&scopeKeys.every(key=>value[key]===scope[key]);
- const contextLabel=name=>[name,context?.subjectNameHy??context?.subjectName,context?.unitTitleHy??context?.unitTitle].filter(Boolean).join(' · ');
+ const contextLabel=name=>[name,context?.subjectNameHy??context?.subjectName,unitName(context)].filter(Boolean).join(' · ');
  root.classList.add('teacher-sent-work','writing-assignment-workspace');
  root.innerHTML=`<section data-testid="teacher-sent-overview"><h2>Ուղարկվածները</h2><p data-sent-context>${esc(contextLabel(context?.className??context?.name))}</p><p class="subtle">Այս դասարանի ընտրված բաժնի՝ ձեր ուղարկած առաջադրանքները։</p><div class="wa-actions" role="group" aria-label="Ցույց տալ"><button type="button" data-sent-state="current" aria-pressed="true">Ակտիվ</button><button type="button" class="secondary" data-sent-state="history" aria-pressed="false">Չեղարկված ուղարկումները</button></div><p data-sent-status role="status" aria-live="polite"></p>${Object.entries(kinds).map(([key,kind])=>`<section class="card wa-panel" data-sent-kind="${key}" aria-label="${kind.label}"><h3 tabindex="-1">${kind.label}</h3><div data-sent-list="${key}"></div></section>`).join('')}</section><section data-sent-detail hidden><button type="button" class="ghost" data-sent-back>Վերադառնալ ուղարկվածներին</button><div data-sent-controller></div></section>`;
  function disposeDetail(){detail?.dispose();detail=null;}

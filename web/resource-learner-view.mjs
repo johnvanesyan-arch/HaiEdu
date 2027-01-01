@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {numericDate} from './local-dates.mjs';
 import {uiText} from './interface-locale.mjs';
 import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
@@ -5,7 +6,7 @@ import {escapeHtml as esc} from './learning-navigation.mjs';
 import {workStateAttribute} from './student-work-hub.mjs';
 import {studentIcon} from './student-visuals.mjs';
 const purposes={practice:uiText("learn.workspace.resource-learner-view._top_.510",undefined,learnerWorkspaceTextHy),reading:uiText("learn.workspace.resource-learner-view._top_.511",undefined,learnerWorkspaceTextHy)};
-const scopeText=c=>[c.subjectNameHy??c.subjectName,c.gradeLabelHy,c.unitTitleHy??c.unitTitle,c.className,c.schoolName,c.academicYearLabel].filter(Boolean).join(' · ');
+const scopeText=c=>[c.subjectNameHy??c.subjectName,c.gradeLabelHy,unitName(c),c.className,c.schoolName,c.academicYearLabel].filter(Boolean).join(' · ');
 export const materialAssignmentExplanation=uiText("learn.workspace.resource-learner-view._top_.512",undefined,learnerWorkspaceTextHy);
 // The actual learner surfaces and teacher previews share this allowlisted display projection.
 // It intentionally has no rights/source/QA/storage/URL or recipient information.

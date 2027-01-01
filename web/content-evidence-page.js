@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {rateLimitMessage} from './rate-budget-feedback.mjs';
 import {errorTextHy,mappedErrorLabel} from './interface-errors.hy.mjs';
 import { $, esc, contentSupabase, invokeContent, mountContentWorkspace } from "./content-workspace.js";
@@ -30,7 +31,7 @@ function pct(value) {
 
 function contextForUnit(unit) {
   const program = dashboard?.catalog?.programs?.find((p) => p.id === unit.programId);
-  return [program?.gradeLabelHy || (program?.gradeNumber ? `${program.gradeNumber}-րդ դասարան` : ""), program?.subjectNameHy || program?.subjectNameEn || "", unit.code, unit.titleHy || unit.titleEn || ""].filter(Boolean).join(" · ");
+  return [program?.gradeLabelHy || (program?.gradeNumber ? `${program.gradeNumber}-րդ դասարան` : ""), program?.subjectNameHy || program?.subjectNameEn || "", unit.code, unitName(unit.id, unit.titleHy || unit.titleEn) || ""].filter(Boolean).join(" · ");
 }
 
 function populateUnits() {

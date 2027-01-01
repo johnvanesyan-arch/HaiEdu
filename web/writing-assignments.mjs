@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {recipientNames} from './recipient-names.mjs';
 import {numericDate} from './local-dates.mjs';
 import {uiText} from './interface-locale.mjs';
@@ -9,7 +10,7 @@ import {mountTeacherTaskDraftWorkspace} from './teacher-task-draft-workspace.mjs
 import {escapeHtml as esc,contextHref} from './learning-navigation.mjs';
 const messages={unauthorized:uiText("learn.workspace.writing-assignments._top_.570",undefined,learnerWorkspaceTextHy),assignment_forbidden:uiText("learn.workspace.writing-assignments._top_.571",undefined,learnerWorkspaceTextHy),assignment_unavailable:uiText("learn.workspace.writing-assignments._top_.572",undefined,learnerWorkspaceTextHy),assignment_preview_stale:'Առաջադրանքը կամ աշակերտների ցանկը փոխվել է։ Նորից ստուգեք ստացողներին։',assignment_recipients_invalid:'Ընտրեք այս դասարանի առնվազն մեկ ակտիվ աշակերտի։',assignment_recipient_limit:'Մեկ ուղարկումը կարող է ունենալ մինչև 500 ստացող։',assignment_already_assigned:'Այս առաջադրանքը որոշ ընտրված աշակերտներին արդեն հանձնարարված է։ Ստուգեք ուղարկված առաջադրանքները։',assignment_conflict:'Գործողության տվյալները փոխվել են։ Ստուգեք ուղարկված առաջադրանքները։',assignment_request_invalid:uiText("learn.workspace.writing-assignments._top_.573",undefined,learnerWorkspaceTextHy),assignment_reason_required:'Նշեք չեղարկման պատճառը։'};
 const text=e=>rateLimitMessage(e)??ownErrorLabel(messages,e.message)??uiText("learn.workspace.writing-assignments.text.574",undefined,learnerWorkspaceTextHy);
-const scopeText=c=>[c.className??c.name,c.subjectNameHy??c.subjectName,c.unitTitleHy??c.unitTitle,c.schoolName].filter(Boolean).join(' · ');
+const scopeText=c=>[c.className??c.name,c.subjectNameHy??c.subjectName,unitName(c),c.schoolName].filter(Boolean).join(' · ');
 const stateText={not_started:uiText("learn.workspace.writing-assignments._top_.575",undefined,learnerWorkspaceTextHy),draft:uiText("learn.workspace.writing-assignments._top_.576",undefined,learnerWorkspaceTextHy),submitted:uiText("learn.workspace.writing-assignments._top_.577",undefined,learnerWorkspaceTextHy),changes_requested:uiText("learn.workspace.writing-assignments._top_.578",undefined,learnerWorkspaceTextHy),reviewed:uiText("learn.workspace.writing-assignments._top_.579",undefined,learnerWorkspaceTextHy)};
 function session(root,client){
  let alive=true,invalid=false,epoch=0,actor=null,events=0;

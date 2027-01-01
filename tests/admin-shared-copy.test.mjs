@@ -12,6 +12,8 @@ import {uiText} from '../web/interface-locale.mjs';
 // layout was redesigned on purpose (master admin audit item 4).
 const baseline=JSON.parse(readFileSync(new URL('./fixtures/admin-shared-copy-baseline.json',import.meta.url),'utf8'));
 const source=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+// Approved change of 1 January 2027: a unit's label also carries its book number. Everything else stays compared.
+const beforeUnitNumbers=text=>text.replace("import {unitName} from './unit-names.mjs';\n",'').replace('unitName(unit?.id, unit?.label)','unit?.label');
 const hash=text=>createHash('sha256').update(text).digest('hex');
 function canonical(text) {
  const ast=ts.createSourceFile('copy.mjs',text,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS);
@@ -51,7 +53,7 @@ for(const [path,before] of Object.entries(baseline))test(`complete archived sour
  assert.equal(hash(before.source),before.sourceSha256);
  const current=source(path);
  assert.doesNotMatch(current,/[\u0530-\u058f]/);
- assert.equal(canonical(current),canonical(before.source));
+ assert.equal(canonical(beforeUnitNumbers(current)),canonical(before.source));
 });
 
 test('scoped dictionary is immutable plain text and every literal key resolves exactly',()=>{

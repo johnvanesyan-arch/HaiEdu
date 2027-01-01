@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import {uiText} from '../web/interface-locale.mjs';
+import {unitName} from '../web/unit-names.mjs';
 import * as navigation from '../web/learning-navigation.mjs';
 import {escapeHtml as esc} from '../web/text-safety.mjs';
 const source=readFileSync(process.env.HOME_CHROME_SOURCE??'web/multi-subject-home.js','utf8');
@@ -18,7 +19,7 @@ function render(moduleSource,view,releaseNumber,missing=false){
  // prepared accepted context data then exercises all actual card branches.
  const api=vm.runInNewContext(`(()=>{${moduleSource.replace(/^import .*;\n/gm,'')}
  return {prepare(value){courses=[value];requestedCourse=value.key;selected=null;},render(){return {cards:courseCards()};}};})()`,{
-  ...navigation,uiText,esc,subjectArtwork:()=>'<svg></svg>',URLSearchParams,
+  ...navigation,uiText,unitName,esc,subjectArtwork:()=>'<svg></svg>',URLSearchParams,
   location:{search:view==='home'?'':'?view='+view},document:{getElementById:()=>null},
   window:{addEventListener(){},__haieduSupabaseClient:{auth:{onAuthStateChange(){}}}},
  });api.prepare(course);return api.render();

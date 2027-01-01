@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {invokeRateAware,rateLimitMessage,isRateBudgetRefusal} from './rate-budget-feedback.mjs';
 import {renderTeacherTaskText} from './teacher-task-text.mjs';
 import {escapeHtml as esc} from './learning-navigation.mjs';
@@ -8,7 +9,7 @@ export function mountTeacherTaskSend({root,client,context,actorId,draft,onClose=
  const names=recipientNames();
  let alive=true,epoch=0,busy=false,mutating=false,pending=null,preview=null,rows=[],search='',timer=null,mode='class',selected=new Set(),receipt=null,retry=null;
  const ctx=Object.fromEntries(['assignmentId','curriculumReleaseId','unitId'].map(k=>[k,context[k]]));
- const scopeLabel=[context.className??context.name,context.subjectNameHy??context.subjectName,context.unitTitleHy??context.unitTitle].filter(Boolean).join(' · ');
+ const scopeLabel=[context.className??context.name,context.subjectNameHy??context.subjectName,unitName(context)].filter(Boolean).join(' · ');
  function destination(view){const params=new URLSearchParams({view,...(view==='assignments'?{tab:'sent'}:{taskKind:'custom',state:'submitted'}),class:context.classId??context.id,assignment:ctx.assignmentId,release:ctx.curriculumReleaseId,unit:ctx.unitId});if(context.isActive===false||new URLSearchParams(location.search).get('source')==='archive')params.set('source','archive');return './teacher.html?'+params;}
  const current=()=>alive&&isCurrent()&&root.isConnected,$=s=>root.querySelector(s);
  root.innerHTML='<section class="card wa-panel"><h2>Ո՞ւմ ուղարկել</h2><p data-send-status role="status" aria-live="polite" tabindex="-1"></p><div data-send-body></div></section>';

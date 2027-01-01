@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {uiText} from './interface-locale.mjs';
 import {adminTextHy} from './admin-copy.hy.mjs';
 import {ownErrorLabel} from './interface-errors.hy.mjs';
@@ -123,7 +124,7 @@ export function mountCurriculumTransition({client,authority,projectId,createClie
       :promotion?uiText("admin.curriculum_transition.renderScope.19",undefined,adminTextHy)
       :uiText("admin.curriculum_transition.renderScope.20",undefined,adminTextHy);
     const unitLabels=new Map((metadata?.units??[]).map(u=>[u.unit_id.toLowerCase(),u]));
-    const units=node('ul');for(const id of plan.unitIds.slice(0,unitLimit)){const label=unitLabels.get(id.toLowerCase());units.append(node('li',label?`${label.unit_code_snapshot} · ${label.title_hy_snapshot}`:id));}
+    const units=node('ul');for(const id of plan.unitIds.slice(0,unitLimit)){const label=unitLabels.get(id.toLowerCase());units.append(node('li',label?`${label.unit_code_snapshot} · ${unitName(label,label.title_hy_snapshot)}`:id));}
     hide('moreUnitsBtn',unitLimit>=plan.unitIds.length);
     $('unitList').replaceChildren(node('h4',uiText("admin.curriculum_transition.renderScope.21",undefined,adminTextHy)),units);
     const grants=node('ol',undefined,'transition-grants');

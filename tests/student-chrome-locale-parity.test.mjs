@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {dirname,resolve} from 'node:path';
 import vm from 'node:vm';
 import {uiText} from '../web/interface-locale.mjs';
+import {unitName} from '../web/unit-names.mjs';
 import * as navigation from '../web/learning-navigation.mjs';
 import {resourceHref} from '../web/resource-navigation.mjs';
 import {studentIcon} from '../web/student-visuals.mjs';
@@ -110,7 +111,7 @@ async function harness(kind,{source=current[kind],page='home',search='',signedOu
  const leaf=async path=>{assert.ok(['./student-courses.js','./course-gate.js','./multi-subject-home.js'].includes(path),'explicit dynamic leaf boundary');leafImports.push(path);return {};};
  const executable=source.replace(/^import .*;\n/gm,'').replace(/\bimport\((['"])([^'"]+)\1\)/g,(_all,_quote,path)=>`__leafImport(${JSON.stringify(path)})`);
  const api=vm.runInNewContext(`(()=>{${kind==='shell'?helpers:''}\n${executable};return ${kind==='shell'?'{syncHomeHeader,syncShellState}':'{render}'};})()`,{
-  document,window,location:{search},URLSearchParams,uiText,esc:navigation.escapeHtml,...navigation,resourceHref,studentIcon,
+  document,window,location:{search},URLSearchParams,uiText,unitName,esc:navigation.escapeHtml,...navigation,resourceHref,studentIcon,
   signOutStudent:async()=>{},__leafImport:leaf,
   requestAnimationFrame:fn=>{frames.push(fn);return frames.length;},
   ResizeObserver:class {observe(){}},MutationObserver:class {observe(){}},CustomEvent:class {constructor(type,init){this.type=type;this.detail=init?.detail;}},

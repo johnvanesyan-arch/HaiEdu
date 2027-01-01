@@ -7,7 +7,7 @@ import { teacherDate, teacherDateTime } from './teacher-dates.mjs';
 import { mountTeacherClassWorkspace } from './teacher-class-workspace.mjs';
 import { mountTeacherLibrary } from './teacher-library-workspace.mjs';
 import {mountAssignmentActivity} from './assignment-activity.mjs';
-import {mountTeacherReview,mountTeacherToday,todayRequest,rememberTeacherClass,clearTeacherRecent,subjectArtwork,renderArchive,mountWrittenWork,assessmentResultMarkup,assessmentScopeMarkup,contractMarkup,skillAttentionBand,classSkillOverview,skillMatrixCell,skillEvidenceMarkup,schoolCheckResultMarkup,schoolCheckStatus,schoolCheckPercent,schoolAttemptMarkup,schoolSkillCardsMarkup,supportEvidence,answeredBeforeCheck,pupilNextStep,activeWorkProgress,recentAccuracySummary,workKindLabel,rememberSentPractice,sentPracticeStatus,sentPracticeNote,sentPracticeStep,SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,roleDestination,createClient} from "./teacher-dependencies.bundle.mjs";
+import {mountTeacherReview,mountTeacherToday,todayRequest,rememberTeacherClass,clearTeacherRecent,subjectArtwork,renderArchive,mountWrittenWork,assessmentResultMarkup,assessmentScopeMarkup,contractMarkup,skillAttentionBand,classSkillOverview,skillMatrixCell,skillEvidenceMarkup,schoolCheckResultMarkup,schoolCheckStatus,schoolCheckPercent,schoolAttemptMarkup,schoolSkillCardsMarkup,supportEvidence,answeredBeforeCheck,pupilNextStep,activeWorkProgress,recentAccuracySummary,workKindLabel,unitName,unitNumber,unitOptionName,rememberSentPractice,sentPracticeStatus,sentPracticeNote,sentPracticeStep,SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,roleDestination,createClient} from "./teacher-dependencies.bundle.mjs";
 
 // A delayed async head entry must not start a second read after SDK startup.
 window.__haieduTeacherHomeStartup ||= Object.freeze({claim:()=>null,cancel:()=>{}});
@@ -743,7 +743,7 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
     unitFilter.replaceChildren(...(klass.unitOptions ?? []).map((unit) => {
       const option = document.createElement("option");
       option.value = `${unit.curriculumReleaseId}:${unit.unitId}`;
-      option.textContent = `${unit.unitSequence}. ${unit.unitTitleHy} · Թողարկում ${unit.releaseNumber}`;
+      option.textContent = `${unitOptionName(unit)} · Թողարկում ${unit.releaseNumber}`;
       option.selected = unit.unitId === klass.selectedUnit?.unitId
         && unit.curriculumReleaseId === klass.selectedUnit?.curriculumReleaseId;
       return option;
@@ -755,8 +755,8 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
     $("rosterAnalyticsCard").classList.toggle("hidden", !analyticsAvailable);
     $("matrixAnalyticsCard").classList.toggle("hidden", !analyticsAvailable);
     if (analyticsAvailable) {
-      $("matrixContextKicker").textContent = [klass.subjectName, klass.gradeNumber ? `${klass.gradeNumber}-րդ դասարան` : "", klass.selectedUnit?.unitSequence ? `Գլուխ ${klass.selectedUnit.unitSequence}` : ""].filter(Boolean).join(" · ");
-      $("matrixUnitTitle").textContent = klass.selectedUnit?.unitTitleHy ?? "—";
+      $("matrixContextKicker").textContent = [klass.subjectName, klass.gradeNumber ? `${klass.gradeNumber}-րդ դասարան` : "", klass.selectedUnit?.unitSequence && !unitNumber(klass.selectedUnit) ? `Գլուխ ${klass.selectedUnit.unitSequence}` : ""].filter(Boolean).join(" · ");
+      $("matrixUnitTitle").textContent = unitName(klass.selectedUnit) ?? "—";
       renderMatrix(klass);
       renderRoster(klass);
     }
@@ -768,7 +768,7 @@ async function selectClass(id, { pushNavigation = false, navigate = true, detail
       $("teacherAssignResourceLink").href='./teacher.html?view=library&'+resourceParams+'&intent=assign';
       $("teacherAssignWritingLink").href='./teacher.html?view=assign-writing&class='+encodeURIComponent(klass.id)+'&'+resourceParams+(klass.isActive?'':'&source=archive');
       $("teacherAssignWritingLink").textContent=klass.isActive?'Ընտրել գրավոր առաջադրանքը':'Դիտել ուղարկված գրավորները';
-      $("teacherWorkflowContext").textContent=[klass.name,klass.subjectName,klass.selectedUnit.unitTitleHy,klass.schoolName,klass.academicYear].filter(Boolean).join(' · ');
+      $("teacherWorkflowContext").textContent=[klass.name,klass.subjectName,unitName(klass.selectedUnit),klass.schoolName,klass.academicYear].filter(Boolean).join(' · ');
       $("teacherOpenWrittenWork").onclick = () => {
         if (!allowTeacherLeave()) return;
         disposeWriting();
@@ -1417,7 +1417,7 @@ function renderSchoolStudentPanel(data, klass, skillId, focusTarget) {
   const next = pupilNextStep(data);
   const progress = activeWorkProgress(data.activeSession);
   const accuracy = recentAccuracySummary(data);
-  const unitTitle = data.selectedUnit?.unitTitleHy ?? klass?.selectedUnit?.unitTitleHy ?? null;
+  const unitTitle = unitName(data.selectedUnit) ?? unitName(klass?.selectedUnit) ?? null;
   const weakest = next.weakest;
   const pupil = { id: data.student?.id ?? data.id, displayName: $("studentDrawerName").textContent };
   // The class list knows what was sent; one pupil's own record does not.
@@ -1526,9 +1526,9 @@ async function openStudent(studentId, skillId = null, opener = document.activeEl
     const labels = { diagnostic: "Ախտորոշիչ", practice: "Վարժություն", chapter_review: "Գլխի կրկնություն", mastery_check: "Յուրացման ստուգում" };
     return `<li><div class="assessment-record-heading"><h4>${escapeHtml(labels[session.mode] ?? session.mode)} · ${escapeHtml(({completed:"Ավարտված",active:"Ընթացքի մեջ",abandoned:"Դադարեցված"})[session.status] ?? "Վիճակը հասանելի չէ")}</h4><span>${session.completedAt ? teacherDateTime(session.completedAt) ?? "—" : "Ընթացքի մեջ"}</span></div><div>${assessmentResultMarkup(session.reporting,{includeScope:false}) || `${session.correct ?? "—"} / ${session.answered}`}</div>${contractMarkup(session.contract)}</li>`;
   }).join("");
-  const unitTitle = data.selectedUnit?.unitTitleHy ?? klass?.selectedUnit?.unitTitleHy ?? "—";
+  const unitTitle = unitName(data.selectedUnit) ?? unitName(klass?.selectedUnit) ?? "—";
   const contextKicker = dashboard?.institutionalTeacher
-    ? [klass?.subjectName, klass?.gradeNumber ? `${klass.gradeNumber}-րդ դասարան` : "", klass?.selectedUnit?.unitSequence ? `Գլուխ ${klass.selectedUnit.unitSequence}` : ""].filter(Boolean).join(" · ")
+    ? [klass?.subjectName, klass?.gradeNumber ? `${klass.gradeNumber}-րդ դասարան` : "", klass?.selectedUnit?.unitSequence && !unitNumber(klass.selectedUnit) ? `Գլուխ ${klass.selectedUnit.unitSequence}` : ""].filter(Boolean).join(" · ")
     : "Ֆիզիկա 7 · Գլուխ I";
   $("studentDrawerContent").innerHTML = `
     <section class="drawer-summary-grid">

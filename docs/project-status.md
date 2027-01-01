@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- unit-numbers-and-needed-skills-20270101 -->
+**1 January 2027 UTC — [Unit numbers and what the final check still needs](unit-numbers-and-needed-skills-20270101.md).** **Built, not released.** Physics 7 units show the book's number, «Գլուխ III», on every page that names a unit. The pupil's course page puts the skills the final check waits for first and says how many right answers each still needs. Needs the small database package `skill-answers-needed-1`, which waits for John's approval. The rule for opening the check does not change. From rehearsal step 5. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- pilot-unit-3-rehearsal-20261231 -->
 **31 December 2026 UTC — [Sent practice shown beside the pupil](sent-practice-beside-pupil-20261231.md#release), is live.** [PR 665](https://github.com/johnvanesyan-arch/HaiEdu/pull/665) merged as `2a3a12b1`; both domains serve it. Database package `sent-practice-5` is installed. The teacher's pupils tab and panel say what became of a sent practice and lead to its answers. Scores do not change. From rehearsal step 4. Production QA not run (paused by owner). John on the live page: "Yes, it is clear".
 

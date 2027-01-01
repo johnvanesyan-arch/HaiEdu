@@ -131,6 +131,8 @@ on:
       - web/ux.*
       - web/account-roles.js
       - web/learning-navigation.mjs
+      - web/unit-names.mjs
+      - web/unit-numbering.mjs
       - web/analytics-provenance.mjs
       - web/school-analytics-view.mjs
       - web/class-history.mjs

@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {numericDateTime} from './local-dates.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {errorTextHy,mappedErrorLabel,ownErrorLabel} from './interface-errors.hy.mjs';
@@ -164,7 +165,7 @@ function populateFilters() {
   for (const guide of byProgramme) {
     for (const unit of guide.units ?? []) units.push(unit);
   }
-  fillSelect("unitFilter", uniqueBy(units, (u) => u.id, (u) => `${u.code || ""} ${u.titleHy || ""}`.trim()));
+  fillSelect("unitFilter", uniqueBy(units, (u) => u.id, (u) => `${u.code || ""} ${unitName(u.id, u.titleHy) || ""}`.trim()));
 
   const byUnit = catalog.filter((g) => matchesAcademicSelection(g, "unit"));
   fillSelect("skillFilter", uniqueBy(byUnit, (g) => g.skillId, (g) => `${g.skillCode} — ${g.skillNameHy}`));
@@ -191,7 +192,7 @@ function filteredGuides() {
     const haystack = [guide.subjectNameHy, guide.gradeLabelHy, guide.skillCode, guide.skillNameHy, guide.itemTemplateCode,
       guide.specializationCode, guide.content?.titleHy,
       ...(guide.programmes ?? []).map((p) => p.versionLabel),
-      ...(guide.units ?? []).flatMap((u) => [u.code, u.titleHy]),
+      ...(guide.units ?? []).flatMap((u) => [u.code, unitName(u.id, u.titleHy)]),
     ].join(" ").toLocaleLowerCase("hy");
     if (query && !haystack.includes(query)) return false;
     if (subject && guide.subjectId !== subject) return false;
@@ -237,7 +238,7 @@ function renderRows() {
     const code = guide.guideScope === "template" ? guide.itemTemplateCode : guide.skillCode;
     const scope = guide.guideScope === "template" ? "Ձևանմուշ" : "Հմտություն";
     const programme = (guide.programmes ?? []).map((entry) => entry.versionLabel).filter(Boolean).join(" · ") || "—";
-    const units = (guide.units ?? []).map((entry) => `${entry.code || ""} ${entry.titleHy || ""}`.trim()).filter(Boolean).join(" · ") || "—";
+    const units = (guide.units ?? []).map((entry) => `${entry.code || ""} ${unitName(entry.id, entry.titleHy) || ""}`.trim()).filter(Boolean).join(" · ") || "—";
     return `<tr data-guide-id="${esc(id)}" class="${selectedId === id ? "selected" : ""}">
       <td><span class="guide-chip">${scope}</span></td>
       <td><strong>${esc(guide.subjectNameHy)}</strong><div class="subtle small">${esc(guide.gradeLabelHy || `${guide.gradeNumber}-րդ դասարան`)}</div></td>

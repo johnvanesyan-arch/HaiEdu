@@ -148,6 +148,8 @@ on:
       - web/learning-audio.mjs
       - web/learning-extensions.mjs
       - web/learning-navigation.mjs
+      - web/unit-names.mjs
+      - web/unit-numbering.mjs
       - web/learning-player.mjs
       - web/remediation-request.mjs
       - web/learning-stimulus.mjs

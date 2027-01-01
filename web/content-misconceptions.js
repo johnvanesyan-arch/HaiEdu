@@ -1,3 +1,4 @@
+import {unitName} from './unit-names.mjs';
 import {numericDateTime} from './local-dates.mjs';
 import {ownErrorLabel} from './interface-errors.hy.mjs';
 import {rateLimitMessage} from './rate-budget-feedback.mjs';
@@ -82,7 +83,7 @@ async function list(prefetched = null) {
     if (a !== authEpoch || epoch !== listEpoch || !userId) return;
     fillSelect('mcSubject',result.filters.subjects,r=>r.name);
     fillSelect('mcGrade',result.filters.grades,r=>r.name || String(r.number));
-    fillSelect('mcUnit',result.filters.units,r=>`${r.code} · ${r.titleHy}`);
+    fillSelect('mcUnit',result.filters.units,r=>`${r.code} · ${unitName(r.id,r.titleHy)}`);
     fillSelect('mcSkill',result.filters.skills,r=>`${r.code} · ${r.name}`);
     total = result.total;
     $('mcStats').textContent = `Սևագիր՝ ${result.counts?.draft || 0} · Գործող՝ ${result.counts?.active || 0} · Արխիվացված՝ ${result.counts?.retired || 0}`;
@@ -95,7 +96,7 @@ function renderDetail(result) {
   detail = result; stale = false;
   const d=result.definition, editable=d.status==='draft';
   $('mcDetail').innerHTML = `<h2>${esc(d.title_hy)}</h2><p class="mc-identity">${esc(d.subject_name_hy)} · ${esc(d.grade_label_hy)} · ${esc(d.skill_code)} · ${esc(d.skill_name_hy)}</p>
-    <p class="subtle">${esc(d.units.map(u=>u.titleHy).join(' · '))}</p><p><strong>${esc(statusLabel[d.status])}</strong> · <code>${esc(d.code)}</code></p>
+    <p class="subtle">${esc(d.units.map(u=>unitName(u.id,u.titleHy)).join(' · '))}</p><p><strong>${esc(statusLabel[d.status])}</strong> · <code>${esc(d.code)}</code></p>
     ${editable ? '<p class="subtle">Ստուգեք սահմանումը և ստորև ներկայացված պատասխանները։ Սահմանման հաստատումը չի հաստատում հարցերը կամ ուսումնական թողարկումը։</p>' : '<p class="subtle">Գործող և արխիվացված սահմանումները այստեղ միայն դիտելու համար են՝ նախկին տվյալների իմաստը պահպանելու նպատակով։</p>'}
     <div class="mc-definition"><label>Վերնագիր<input id="mcTitle" maxlength="240" value="${esc(d.title_hy)}" ${editable?'':'readonly'} /></label>
     <label>Նկարագրություն<textarea id="mcDescription" maxlength="4000" ${editable?'':'readonly'}>${esc(d.description_hy)}</textarea></label></div>
