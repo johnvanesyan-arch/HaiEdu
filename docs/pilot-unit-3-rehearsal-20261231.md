@@ -116,3 +116,8 @@ Affected production QA: none; this is a document. Production QA not run (paused 
 3. «Ստուգարքը չի անցել» says that the check, not the pupil, did not pass. The page also mixes «ստուգարք» and «ստուգում».
 4. After the check the skills list no longer puts required skills first: optional S02 and S05 are at the top and required S06 is folded.
 5. «Չի սահմանափակում ստուգարքի հասանելիությունը» is heavy for Grade 7. Possible wording: «Ստուգման համար պարտադիր չէ».
+6. «Գլխի կրկնություն» shows an active button before the first check and again after the review, while by the server's rules a review can start only after a check that was not passed, or after the final outcome. Found by reading the code; not tried on the site.
+
+**Step 7, first half, 1 January 2027.** John finished the review and the second attempt opened. Further finding, not built:
+
+7. The page shows 3 of 4 required skills ready while the check is open. This is correct, because after a review the second attempt does not need all skills ready, but the page does not say so. It also does not name the required skill that is still weak (S03).
