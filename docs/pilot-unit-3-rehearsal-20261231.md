@@ -92,3 +92,12 @@ Delayed by John on 30 December and still required: backups with a tested restore
 Affected production QA: none; this is a document. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
 **Finding while starting step 5 (31 December 2026, not decided).** The pupil's unit list shows names without numbers. Asked to open "Unit 3", John opened Unit 2 first and had to ask which name is Unit 3. A teacher who says "open Unit 3" would cause the same question. Possible fix: show the unit's number before its name. Nothing is changed.
+
+**Step 5, 1 January 2027: unclear.** John practised with many mistakes, as agreed, and expected the final check to open ("I did all the chapters in the unit but Յուրացման ստուգում is still blocked"). Read-only check:
+
+- The lock is correct. None of the four required skills is ready. A skill becomes ready when four of its latest five answers are right without help, or when its score is high enough.
+- Four of John's six practice sessions were on skills the final check does not wait for (S02 twice, S05, S08). Two were on required skills (S01, S06). S03 and S04 had no new course practice.
+- Cause on the page: required and optional skills stand in one list with the same label, and no text says how many right answers are still needed.
+- Proposed, not built: required skills first, with the number of right answers still needed; the next step names the nearest skill; optional skills folded.
+
+**Unit numbers, 1 January 2027.** John approved showing them "the same way it is in the book". The Algebra book prints «Գլուխ 1» (checked in the book) and its titles already include it. Older project records cite the Physics book as «Գլուխ II»; the book itself was not available to check. English and Armenian still need a check.
