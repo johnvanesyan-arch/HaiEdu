@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {chromium,expect} from '@playwright/test';
 import {installStudentHomeFixture} from '../fixtures/student-home-fixture.mjs';
+import {courseAssessmentWork,expectQuestionCounts} from '../../scripts/course-assessment-work.mjs';
 import {failed,early,passed as passedUnit} from '../fixtures/course-results.mjs';
 const origin='https://student-home.test';
 const id=n=>`76000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
@@ -556,4 +557,13 @@ test('after a failed check the required skills come first; before any check no r
   await expect(fresh.page.getByTestId('open-chapter_review')).toHaveCount(0);await expect(fresh.page.getByTestId('unit-step-chapter_review')).toContainText('Բացվում է ստուգման փորձից հետո');
   await expect(fresh.page.getByTestId('check-attempt')).toHaveCount(0);await expect(fresh.page.getByTestId('unit-step-mastery_check')).not.toContainText('Գծի վրա');
   assert.deepEqual(not.errors,[]);assert.deepEqual(fresh.errors,[]);
+});
+// The production read checks share this helper; locked and waiting rows show a reason in place of a count.
+for(const [name,state] of Object.entries({passed:passedUnit,failed,'before the first check':early,'before the diagnostic':{...early,baseline:null,history:[],practiceAccess:{unlocked:false}}}))
+test(`the production question-count check holds ${name}`,async t=>{
+  const {page,errors}=await course(t,{tab:'assessment',active:false,dashboardState:state});
+  const work=courseAssessmentWork(page);await expect(work.all).toHaveCount(4);
+  await expectQuestionCounts(expect,work,[16,8,16,12]);
+  for(const wrong of [[15,8,16,12],[16,9,16,12],[16,8,15,12],[16,8,16,11]])await assert.rejects(expectQuestionCounts(expect.configure({timeout:100}),work,wrong));
+  assert.deepEqual(errors,[]);
 });

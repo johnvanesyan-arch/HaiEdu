@@ -8,9 +8,13 @@ export function courseAssessmentWork(page) {
     rules: page.getByTestId('check-rules'),
   };
 }
-// A finished diagnostic shows its result out of the same number of questions; the final check's number is in its rules.
+// Every prepared row carries its number of questions. A row that is waiting or locked says why instead of
+// showing the number, so the visible text is checked only where the learner can open the work.
 export async function expectQuestionCounts(expect, work, counts) {
   for (const [index, count] of counts.entries()) {
-    await expect(modes[index] === 'mastery_check' ? work.rules : work.nth(index)).toContainText(index === 0 ? new RegExp(`(?:^|\\D)${count} հարց|/${count}(?!\\d)`) : `${count} հարց`);
+    const row = work.nth(index);
+    await expect(row).toHaveAttribute('data-question-count', String(count));
+    if (modes[index] === 'mastery_check') await expect(work.rules).toContainText(`${count} հարց`);
+    else if (await row.locator('a').count()) await expect(row).toContainText(`${count} հարց`);
   }
 }
