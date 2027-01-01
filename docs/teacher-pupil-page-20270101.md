@@ -32,7 +32,7 @@ None needs a change: no production QA script reads the changed table, note or wo
 
 - New browser regression at 390, 768 and 1280 px with normal and double text: step wording, skill names, status, help, no sideways scrolling, no cut-off cell, no broken word. All six cases fail on the previous source and pass now.
 - New unit test for the table, including skills without a result, missing skills and unsafe text.
-- RESULTS_LINE
+- All 2,433 unit tests and 1,508 browser tests pass locally, and so do the browser-QA trigger, syntax and generated-file checks.
 - A signed-in check on the live site is not done.
 
 Owner usability acceptance: not given.
