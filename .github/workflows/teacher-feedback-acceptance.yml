@@ -141,6 +141,7 @@ on:
       - web/course-gate.js
       - web/course-page.js
       - web/course-steps.mjs
+      - web/course-results.mjs
       - web/course-workspace.css
       - web/course.html
       - web/assets/fonts/**

@@ -94,7 +94,7 @@ export function createClassMasteryHooks(config) {
       if(mode==='mastery_check'){assert.equal(finalAnswer.finalResult.passed,correct===2);assert.equal(finalAnswer.finalResult.score.percent,correct*50);await expect(page.locator('#learningPlayer')).toContainText(correct*50+'%');}
       records.push({sessionId,mode,correct,answer:firstAnswer,items});
       await page.getByTestId('session-finish').click();
-      await expect(page.locator('#courseContent').getByRole('article').first()).toBeVisible();
+      await expect(page.getByTestId('unit-step-mastery_check')).toBeVisible();
       return records.at(-1);
     }
     for(let attempt=1;attempt<=maximum;attempt++) {
@@ -122,13 +122,13 @@ export function createClassMasteryHooks(config) {
     async function savedProgress() {
       const d=await dashboard(c);assert.deepEqual(d.history.map(x=>x.id).sort(),expectedIds);assert.equal(d.activeSession,null);
       for(const record of records){const row=d.history.find(x=>x.id===record.sessionId);assert.equal(row.correct,record.correct);assert.equal(row.answered,2);assert.ok(Number.isFinite(Date.parse(row.completedAt)));if(record.mode==='mastery_check'){assert.equal(row.assessmentResult,null,'synthetic v1 has no versioned reporting object');assert.equal(row.result,record.correct===2?'passed':'failed');assert.equal(row.percent,record.correct*50);}}
-      await page.goto(url(c,'progress'));await expect(page.getByRole('list',{name:'Ավարտված աշխատանքների պատմություն',exact:true}).getByRole('listitem')).toHaveCount(expectedIds.length);
+      await page.goto(url(c,'progress'));await expect(page.getByTestId('past-work-row')).toHaveCount(expectedIds.length);
       await stateIs(terminal,maximum,s.label==='A'?2:null);return d;
     }
     await savedProgress();await page.reload();await savedProgress();await signout('student');await signin(student);const persisted=await savedProgress();
     const nav=positive(await call('get-student-classes',{}));const control=nav.contexts.find(x=>x.classId===s.class&&x.curriculumReleaseId===c.curriculumReleaseId&&x.unitId===c.unitId);assert.ok(control);
     const empty=await dashboard(control);assert.deepEqual(empty.history,[]);assert.equal(empty.activeSession,null);assert.deepEqual(empty.skills,persisted.skills);await stateIs(terminal,maximum,s.label==='A'?2:null,control);
-    await page.goto(url(control,'progress'));await expect(page.getByRole('list',{name:'Ավարտված աշխատանքների պատմություն',exact:true})).toContainText('Ավարտված աշխատանք դեռ չկա');
+    await page.goto(url(control,'progress'));await expect(page.getByTestId('past-work-empty')).toContainText('Ավարտված աշխատանք դեռ չկա');
     await signout('student');await signin(teacher);await page.goto(classUrl(s,classRecord));
     const teacherSelection={assignmentId:classRecord.assignmentId,curriculumReleaseId:c.curriculumReleaseId,unitId:c.unitId};
     const detail=positive(await call('get-teacher-student',{studentId:student.id,classId:classRecord.id,...teacherSelection}));
@@ -140,7 +140,7 @@ export function createClassMasteryHooks(config) {
     assert.equal(detail.modeSummary.mastery_check.completed,maximum);assert.equal(detail.modeSummary.chapter_review.completed,maximum);
     await openTeacherClassTab(page,'students');
     const rosterRow=page.getByTestId('school-roster-row').filter({has:page.locator('[data-open-student="'+student.id+'"]')});
-    await expect(rosterRow.getByTestId('school-check-cell')).toContainText(s.label==='A'?'Անցած է':'Չի անցել');
+    await expect(rosterRow.getByTestId('school-check-cell')).toContainText(s.label==='A'?'Հանձնված է':'Չի հանձնվել');
     // A finished unit is said once, by the check beside it.
     if(s.label!=='A')await expect(rosterRow.getByTestId('school-next-cell')).toContainText('Առաջարկվում է կրկնել գլուխը։');
     await page.locator('#roster [data-open-student="'+student.id+'"]').filter({visible:true}).first().click();

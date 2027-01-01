@@ -137,7 +137,7 @@ test('school check result: older check counts only from one matching session; ot
   assert.match(ambiguous, />90%</); assert.doesNotMatch(ambiguous, /\/ 20/);
   // A failed check at 80% stays failed: status comes from the saved result, never from the percentage.
   const failed = schoolCheckResultMarkup({ result: 'failed', percent: 80, completedAt: '2026-11-05T10:00:00Z' }, [s('2026-11-05T10:00:00Z', 16, 20)]);
-  assert.match(failed, /Չի անցել/); assert.match(failed, /16 \/ 20 · 80%/); assert.doesNotMatch(failed, /Անցած է/);
+  assert.match(failed, /Չի հանձնվել/); assert.match(failed, /16 \/ 20 · 80%/); assert.doesNotMatch(failed, /Հանձնված է/);
   assert.match(schoolCheckResultMarkup(null), /Այս դասարանում ստուգման արդյունք դեռ չի գրանցվել։/);
 });
 
@@ -146,7 +146,7 @@ test('school check result: single scored group equal to the score is shown once,
   const html = schoolCheckResultMarkup({ result: 'passed', percent: 75, completedAt: '2026-11-12T10:00:00Z', assessmentResult: record });
   const lines = textOf(html);
   assert.equal(lines.filter(l => /15\/18 · 83%|15 \/ 18 · 83%/.test(l)).length, 1);
-  assert.ok(lines.includes('Պարտադիր և օժանդակ հմտություններ՝ 15/18 · 83% · հաշվի է առնվում ստուգարքը հանձնելիս'));
+  assert.ok(lines.includes('Պարտադիր և օժանդակ հմտություններ՝ 15/18 · 83% · հաշվի է առնվում ստուգումը հանձնելիս'));
   assert.ok(lines.includes('Լրացուցիչ վերջնարդյունք՝ 0/2 · 0%'), '0/2 is an assessed zero');
   assert.doesNotMatch(html, /75%|15 \/ 20/, 'raw whole-check figures never replace the saved result');
   assert.equal(schoolCheckPercent({ result: 'passed', percent: 75, assessmentResult: record }), 83, 'the list says the same as the panel');
@@ -158,8 +158,8 @@ test('school check result: several scored groups show the saved combined score o
   const record = v2([g('Պարտադիր վերջնարդյունքներ', 8, 10, true), g('Օժանդակ հմտություններ', 2, 2, true), g('Լրացուցիչ վերջնարդյունքներ', 0, 0, false)], { correct: 10, answered: 12, percent: 83 });
   const lines = textOf(schoolCheckResultMarkup({ result: 'passed', percent: 69, completedAt: '2026-11-13T10:00:00Z', assessmentResult: record }));
   assert.equal(lines.filter(l => l === '10 / 12 · 83%').length, 1);
-  assert.ok(lines.includes('Պարտադիր վերջնարդյունքներ՝ 8/10 · 80% · հաշվի է առնվում ստուգարքը հանձնելիս'));
-  assert.ok(lines.includes('Օժանդակ հմտություններ՝ 2/2 · 100% · հաշվի է առնվում ստուգարքը հանձնելիս'));
+  assert.ok(lines.includes('Պարտադիր վերջնարդյունքներ՝ 8/10 · 80% · հաշվի է առնվում ստուգումը հանձնելիս'));
+  assert.ok(lines.includes('Օժանդակ հմտություններ՝ 2/2 · 100% · հաշվի է առնվում ստուգումը հանձնելիս'));
   assert.ok(lines.includes('Լրացուցիչ վերջնարդյունքներ՝ Չի գնահատվել'), '0/0 is unassessed');
 });
 
@@ -167,7 +167,7 @@ test('school check result: v3 points, malformed records and label escaping', () 
   const points = { schemaVersion: 'haiedu-assessment-result-v3', passed: false, score: { earned: 7.5, possible: 10, percent: 75 },
     groups: [{ key: 'm', label: 'Գնահատվող <i>', earned: 7.5, possible: 10, percent: 75, determinesPass: true }, { key: 'a', label: 'Լրացուցիչ', earned: 1, possible: 2, percent: 50, determinesPass: false }] };
   const html = schoolCheckResultMarkup({ result: 'failed', percent: 75, completedAt: '2026-11-13T10:00:00Z', assessmentResult: points });
-  assert.match(html, /Չի անցել/); assert.match(html, /Գնահատվող &lt;i&gt;՝ 7\.5\/10 միավոր/); assert.match(html, /Լրացուցիչ՝ 1\/2 միավոր/);
+  assert.match(html, /Չի հանձնվել/); assert.match(html, /Գնահատվող &lt;i&gt;՝ 7\.5\/10 միավոր/); assert.match(html, /Լրացուցիչ՝ 1\/2 միավոր/);
   assert.doesNotMatch(html, /<i>/);
   for (const bad of [{ schemaVersion: 'haiedu-assessment-result-v9', passed: true, score: { correct: 1, answered: 1 }, groups: [] },
     v2([g('x', 1, 2, true)], { correct: 3, answered: 2 }), { schemaVersion: 'haiedu-assessment-result-v2', score: { correct: 1, answered: 2 }, groups: [] }]) {
@@ -177,13 +177,13 @@ test('school check result: v3 points, malformed records and label escaping', () 
 });
 
 test('history attempt lines carry each attempt’s own saved score', () => {
-  assert.deepEqual(textOf(schoolAttemptMarkup({ assessmentResult: 'failed', correct: 16, answered: 20, scorePercent: 80, reporting: null })), ['Ստուգարքը չի անցել · 16 / 20 · 80%']);
+  assert.deepEqual(textOf(schoolAttemptMarkup({ assessmentResult: 'failed', correct: 16, answered: 20, scorePercent: 80, reporting: null })), ['Ստուգումը դեռ չի հանձնվել · 16 / 20 · 80%']);
   const record = v2([g('Պարտադիր և օժանդակ հմտություններ', 15, 18, true), g('Լրացուցիչ վերջնարդյունք', 0, 2, false)], { correct: 15, answered: 18, percent: 83 });
   assert.deepEqual(textOf(schoolAttemptMarkup({ assessmentResult: 'passed', correct: 15, answered: 20, scorePercent: 75, reporting: record })),
-    ['Ստուգարքն անցած է · 15 / 18 · 83%', 'Լրացուցիչ վերջնարդյունք՝ 0/2 · 0%']);
+    ['Ստուգումը հանձնված է · 15 / 18 · 83%', 'Լրացուցիչ վերջնարդյունք՝ 0/2 · 0%']);
 });
 
 test('the student and personal displays are unchanged by the school renderer', () => {
   const record = v2([g('Պարտադիր', 8, 10, true)], { correct: 8, answered: 10, percent: 80 });
-  assert.match(assessmentResultMarkup(record, { includeScope: false }), /Ստուգարքն անցած է · 8\/10 · 80%/);
+  assert.match(assessmentResultMarkup(record, { includeScope: false }), /Ստուգումը հանձնված է · 8\/10 · 80%/);
 });

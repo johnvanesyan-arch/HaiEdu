@@ -24,7 +24,7 @@ test("learner lifecycle API is authenticated and student-scoped", () => {
 });
 
 test("pass and final failure have distinct natural Armenian learner states", () => {
-  copy(mastery,"learn.pages.mastery.renderFinalResult.021","Գլխի յուրացման ստուգարքն անցած է");
+  copy(mastery,"learn.pages.mastery.renderFinalResult.021","Գլխի յուրացման ստուգումը հանձնված է");
   copy(mastery,"learn.pages.mastery.renderFinalResult.022","Յուրացման ստուգման փորձերն ավարտված են");
   copy(mastery,"learn.pages.mastery.renderFinalResult.025","Դուք ավարտել եք այս գլխի յուրացման ստուգման բոլոր երեք փորձերը։ Կարող եք շարունակել կրկնել գլուխը և ամրապնդել ուշադրություն պահանջող հմտությունները։");
   copy(mastery,"learn.pages.app.renderDashboard.024","Կրկնել գլուխը");
@@ -37,7 +37,7 @@ test("required and optional Chapter Review experiences are explicit", () => {
   copy(practice,"learn.pages.practice.renderReviewContext.003","Այս կրկնությունը պետք է ավարտեք՝ յուրացման ստուգումը կրկին անցնելու համար։ Հարցերն ընտրվում են ամբողջ գլխից, իսկ ուշադրություն պահանջող հմտությունները կարող են հանդիպել ավելի հաճախ։");
   copy(practice,"learn.pages.practice.renderReviewContext.002","Լրացուցիչ կրկնություն");
   copy(practice,"learn.pages.app.renderDashboard.023","Կրկին անցնել յուրացման ստուգումը");
-  copy(practice,"learn.pages.practice.renderCompletion.056","Արդյունքը պահպանվել է որպես Գլխի կրկնության առանձին ապացույց և չի փոխում անցած ստուգարքի արդյունքը։");
+  copy(practice,"learn.pages.practice.renderCompletion.056","Արդյունքը պահպանվել է որպես Գլխի կրկնության առանձին ապացույց և չի փոխում հանձնված ստուգման արդյունքը։");
 });
 
 test("learner copy does not surface internal lifecycle completion codes", () => {

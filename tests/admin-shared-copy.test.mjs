@@ -14,6 +14,8 @@ const baseline=JSON.parse(readFileSync(new URL('./fixtures/admin-shared-copy-bas
 const source=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 // Approved change of 1 January 2027: a unit's label also carries its book number. Everything else stays compared.
 const beforeUnitNumbers=text=>text.replace("import {unitName} from './unit-names.mjs';\n",'').replace('unitName(unit?.id, unit?.label)','unit?.label');
+// Approved change of 1 January 2027: the final check is «ստուգում», passed is «հանձնված է». Only these words may differ.
+const approvedWording=text=>[['Ստուգարքն անցած աշխատանքներ','Հանձնված ստուգումներ'],['ստուգարքի','ստուգման']].reduce((t,[old,now])=>t.replaceAll(old,now),text);
 const hash=text=>createHash('sha256').update(text).digest('hex');
 function canonical(text) {
  const ast=ts.createSourceFile('copy.mjs',text,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS);
@@ -53,7 +55,7 @@ for(const [path,before] of Object.entries(baseline))test(`complete archived sour
  assert.equal(hash(before.source),before.sourceSha256);
  const current=source(path);
  assert.doesNotMatch(current,/[\u0530-\u058f]/);
- assert.equal(canonical(beforeUnitNumbers(current)),canonical(before.source));
+ assert.equal(canonical(beforeUnitNumbers(current)),canonical(approvedWording(before.source)));
 });
 
 test('scoped dictionary is immutable plain text and every literal key resolves exactly',()=>{
@@ -77,7 +79,7 @@ test('scoped dictionary is immutable plain text and every literal key resolves e
 });
 
 async function modules(path) {
- const oldSource=baseline[path].source.replace(/from\s+(['"])(\.\/[^'"]+)\1/g,(_,quote,specifier)=>
+ const oldSource=approvedWording(baseline[path].source).replace(/from\s+(['"])(\.\/[^'"]+)\1/g,(_,quote,specifier)=>
   'from '+quote+new URL('../web/'+specifier.slice(2),import.meta.url).href+quote);
  return [await import('data:text/javascript;base64,'+Buffer.from(oldSource).toString('base64')),await import(new URL('../'+path,import.meta.url))];
 }

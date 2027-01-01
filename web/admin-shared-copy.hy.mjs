@@ -48,11 +48,11 @@ export const adminSharedTextHy=Object.freeze({
   "admin.shared.schoolAnalytics.completedSuffix": " ավարտված աշխատանք · ",
   "admin.shared.schoolAnalytics.reviewSuffix": " կրկնություն",
   "admin.shared.provenance.practice": "Վարժություն",
-  "admin.shared.provenance.practiceDescription": "Վարժության ցուցանիշը նկարագրում է ուսումնական ընթացքը․ այն ստուգարքի գնահատական չէ։",
+  "admin.shared.provenance.practiceDescription": "Վարժության ցուցանիշը նկարագրում է ուսումնական ընթացքը․ այն ստուգման գնահատական չէ։",
   "admin.shared.provenance.diagnostic": "Ախտորոշիչ",
-  "admin.shared.provenance.diagnosticDescription": "Մեկնարկային արդյունքը պահվում է վարժության և ստուգարքի արդյունքներից առանձին։",
+  "admin.shared.provenance.diagnosticDescription": "Մեկնարկային արդյունքը պահվում է վարժության և ստուգման արդյունքներից առանձին։",
   "admin.shared.provenance.mastery": "Յուրացման ստուգում",
-  "admin.shared.provenance.masteryDescription": "Պահպանվում են ստուգարքի սկզբնական արդյունքն ու անցնելու կանոնները։",
+  "admin.shared.provenance.masteryDescription": "Պահպանվում են ստուգման սկզբնական արդյունքն ու անցնելու կանոնները։",
   "admin.shared.provenance.review": "Գլխի կրկնություն",
   "admin.shared.provenance.reviewDescription": "Կրկնության արդյունքները ներկայացված են առանձին։",
   "admin.shared.provenance.unknownPurpose": "Ուսումնական աշխատանք",
@@ -88,6 +88,6 @@ export const adminSharedTextHy=Object.freeze({
   "admin.shared.provenance.completedSuffix": " ավարտված աշխատանք · ",
   "admin.shared.provenance.correctSuffix": " ճիշտ պատասխան",
   "admin.shared.provenance.descriptiveSuffix": " · բոլոր պատասխանների նկարագրական արդյունք",
-  "admin.shared.provenance.passedPrefix": "Ստուգարքն անցած աշխատանքներ՝ ",
+  "admin.shared.provenance.passedPrefix": "Հանձնված ստուգումներ՝ ",
   "admin.shared.provenance.empty": "Ընտրված տվյալներով ավարտված աշխատանք դեռ չկա։"
 });

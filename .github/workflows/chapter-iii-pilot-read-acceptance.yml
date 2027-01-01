@@ -106,6 +106,7 @@ on:
       - supabase/functions/_shared/student-work-handler.mjs
       - supabase/functions/get-student-work/index.ts
       - scripts/chapter-iii-pilot-read-acceptance.mjs
+      - scripts/course-assessment-work.mjs
       - scripts/sprint-14-isolation.mjs
       - scripts/qa-request-diagnostics.mjs
       - scripts/stamp-release.mjs
@@ -149,6 +150,7 @@ on:
       - web/course-gate.js
       - web/course-page.js
       - web/course-steps.mjs
+      - web/course-results.mjs
       - web/unit-guides.mjs
       - web/course-workspace.css
       - web/course.html

@@ -69,7 +69,7 @@ function patchPrimaryForMastery(data) {
     $("nextStepLabel").textContent = "Գլուխ I-ը հաստատված է";
     $("nextStepSkill").textContent = "Mastery check · հաջող";
     $("recommendationTitle").textContent = "Գլուխ I-ը ավարտված է";
-    $("recommendationText").textContent = "Անկախ յուրացման ստուգումը հաջողությամբ անցել եք։";
+    $("recommendationText").textContent = "Անկախ յուրացման ստուգումը հաջողությամբ հանձնել եք։";
     resume.disabled = false;
     resume.textContent = "Դիտել արդյունքը";
     resume.dataset.masteryRoute = "true";
@@ -122,8 +122,8 @@ function renderAssessment(data) {
     setAssessment("Հաջորդ փորձը հասանելի է", `Յուրացման ստուգում · Փորձ ${data.nextAttemptNumber ?? "—"} / 3`, "info", "./mastery.html", "Բացել ստուգումը");
   } else if (data.unitComplete || data.lifecycleState === "mastery_passed") {
     setAssessment(
-      "Ստուգարքն անցած է",
-      `Գլուխ I-ի յուրացման ստուգարքն անցած է${data.latestCheck?.percent != null ? ` · ${data.latestCheck.percent}%` : ""}։`,
+      "Ստուգումը հանձնված է",
+      `Գլուխ I-ի յուրացման ստուգումը հանձնված է${data.latestCheck?.percent != null ? ` · ${data.latestCheck.percent}%` : ""}։`,
       "success",
       "./assessment.html",
       "Դիտել գնահատումը",

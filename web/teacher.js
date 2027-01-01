@@ -1358,7 +1358,7 @@ function schoolCheckCell(student) {
   const passed = schoolCheckStatus(check), percent = schoolCheckPercent(check);
   const left = Number(student.chapterReview?.maximumAttempts) - Number(student.chapterReview?.attemptsUsed);
   const date = schoolDate(check.completedAt);
-  return `<span><span class="school-pill ${passed === null ? "neutral" : passed ? "passed" : "not-passed"}">${passed === null ? "Տվյալը հասանելի չէ" : passed ? ["Անցած է", percent === null ? "" : `${percent}%`].filter(Boolean).join(" · ") : "Չի անցել"}</span></span>${passed === false && student.chapterReview?.maximumAttempts != null && left >= 0 ? `<span>${left ? `${left} փորձ է մնացել` : "Փորձ չի մնացել"}</span>` : ""}${date ? `<span class="subtle small">${escapeHtml(date)}</span>` : ""}`;
+  return `<span><span class="school-pill ${passed === null ? "neutral" : passed ? "passed" : "not-passed"}">${passed === null ? "Տվյալը հասանելի չէ" : passed ? ["Հանձնված է", percent === null ? "" : `${percent}%`].filter(Boolean).join(" · ") : "Չի հանձնվել"}</span></span>${passed === false && student.chapterReview?.maximumAttempts != null && left >= 0 ? `<span>${left ? `${left} փորձ է մնացել` : "Փորձ չի մնացել"}</span>` : ""}${date ? `<span class="subtle small">${escapeHtml(date)}</span>` : ""}`;
 }
 
 // Practice names arrive after the list is drawn; keep the teacher's place when the buttons change.
@@ -1514,10 +1514,10 @@ async function openStudent(studentId, skillId = null, opener = document.activeEl
     <tr><td>${row.qualifying ? "Պարտադիր" : "Լրացուցիչ"}</td><td>${row.cycleNumber ?? "—"} / ${row.sessionNumber ?? "—"}</td><td>${row.targetQuestions}</td><td>${row.completedAt ? teacherDateTime(row.completedAt) ?? "—" : "Ընթացքի մեջ"}</td></tr>`).join("");
   const reviewSkills = (review?.skills ?? []).map((s) => `
     <tr><td>${escapeHtml(shortSkillCode(s.code, data.unitCode))}</td><td>${s.reviewObservations}</td><td>${s.independentCorrect} / ${s.independentObservations}</td><td>${s.hintAssistedResponses}</td><td>${s.failedLatestMastery ? "Այո" : "Ոչ"}</td><td>Շեմերը դեռ սահմանված չեն</td></tr>`).join("");
-  const masteryStatus = review?.masteryStatus === "confirmed" ? "Ստուգարքն անցած է"
-    : review?.masteryStatus === "not_demonstrated" ? "Ստուգարքը չի անցել" : "Ընթացքի մեջ";
-  const masteryResult = data.latestMasteryCheck?.result === "passed" ? "Անցած է"
-    : data.latestMasteryCheck?.result === "failed" ? "Չի անցել"
+  const masteryStatus = review?.masteryStatus === "confirmed" ? "Ստուգումը հանձնված է"
+    : review?.masteryStatus === "not_demonstrated" ? "Ստուգումը դեռ չի հանձնվել" : "Ընթացքի մեջ";
+  const masteryResult = data.latestMasteryCheck?.result === "passed" ? "Հանձնված է"
+    : data.latestMasteryCheck?.result === "failed" ? "Չի հանձնվել"
     : data.latestMasteryCheck?.result ?? null;
   const coverage = review?.currentCycleEligiblePoolSize
     ? `${review.currentCycleUniqueSeen ?? 0} / ${review.currentCycleEligiblePoolSize}` : "—";
@@ -1546,7 +1546,7 @@ async function openStudent(studentId, skillId = null, opener = document.activeEl
     <section class="drawer-summary-grid">
       <div class="mini-card"><span>Յուրացման ստուգման արդյունք</span><strong>${escapeHtml(masteryStatus)}</strong></div>
       <div class="mini-card"><span>Փորձեր</span><strong>${review ? `${review.attemptsUsed} / ${review.maximumAttempts}` : "—"}</strong></div>
-      <div class="mini-card"><span>Անցած փորձ</span><strong>${review?.passedOnAttempt ?? "—"}</strong></div>
+      <div class="mini-card"><span>Հանձնված փորձ</span><strong>${review?.passedOnAttempt ?? "—"}</strong></div>
       <div class="mini-card"><span>Պարտադիր կրկնություններ</span><strong>${review?.requiredReviewsCompleted ?? 0}</strong></div>
       <div class="mini-card"><span>Լրացուցիչ կրկնություններ</span><strong>${review?.optionalReviewsCompleted ?? 0}</strong></div>
       <div class="mini-card"><span>Ընթացիկ ծածկույթ</span><strong>${escapeHtml(coverage)}</strong></div>

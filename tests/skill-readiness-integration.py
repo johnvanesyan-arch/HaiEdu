@@ -23,6 +23,7 @@ final, names, work, locks, years, repeat = rule.final, rule.names, rule.work, ru
 require, check, value, p0001 = rule.require, rule.check, rule.value, rule.p0001
 FORWARD, RESTORE = (f'supabase/releases/skill-readiness-unaided-1/{n}.sql' for n in ('forward', 'restore'))
 NEEDED_FORWARD, NEEDED_RESTORE = (f'supabase/releases/skill-answers-needed-1/{n}.sql' for n in ('forward', 'restore'))
+HISTORY_FORWARD, HISTORY_RESTORE = (f'supabase/releases/work-history-skills-1/{n}.sql' for n in ('forward', 'restore'))
 WINDOW = 5
 DASHBOARD = 'public.service_student_learning_dashboard(uuid,uuid,uuid,uuid,uuid)'
 
@@ -180,6 +181,7 @@ def run(profile):
     check('a final check already open is finished, and the second attempt after a review needs no new readiness')
 
     answers_needed(profile, course, pupil)
+    history_skills(profile, course, pupil)
 
     old = rule.Pupil(profile, one, names.second_pupil(profile, one['people']['A']))
     old.good = False
@@ -287,6 +289,37 @@ def answers_needed(profile, course, pupil):
     y.launch('mastery_check')
     require(all(s['answersNeeded'] is None and s['ready'] is None for s in y.dashboard()['skills']), 'needed_shown_during_check')
     check('answers needed: the page number falls with each right answer, reaches 0 when ready and is hidden during a check')
+
+
+def history_skills(profile, course, pupil):
+    """Each finished practice names its own skill, and a failed final check the skills the server itself saved as weak."""
+    z = pupil()
+    z.prepare()
+    z.practise(1)
+    z.go('mastery_check', correct=False)
+    before = z.dashboard()
+    require(not any('targetSkillId' in work or 'weakSkillIds' in work for work in before['history']), 'history_skills_before')
+    catalogue, rows = repeat.catalogue(profile), rule.rows(profile)
+    locks.package(profile, HISTORY_FORWARD, late_failure=True, expected=p0001('forced_late_abort'))
+    require(repeat.catalogue(profile) == catalogue and rule.difference(rows, rule.rows(profile)) == ({}, {}), 'history_skills_failed_install_left_changes')
+    locks.package(profile, HISTORY_FORWARD)
+    lost, gained = rule.difference(rows, rule.rows(profile))
+    require(lost == gained == {'private.curriculum_transition_entry_bindings': 1}, f'history_skills_unexpected_change:{lost}:{gained}')
+    locks.package(profile, HISTORY_FORWARD, expected=p0001('work_history_skills_already_installed'))
+    after = z.dashboard()
+    check_work = next(work for work in after['history'] if work['mode'] == 'mastery_check')
+    saved = value(profile, "SELECT metadata->'failedSkillIds' FROM learning_sessions WHERE id=%s", [check_work['id']])
+    require(saved and check_work['weakSkillIds'] == saved and set(saved) <= {s['id'] for s in after['skills']}, f'history_skills_weak:{check_work}')
+    practised = [work for work in after['history'] if work['mode'] == 'practice']
+    require(practised and practised[0]['targetSkillId'] == course['skills'][1], f'history_skills_target:{practised[:1]}')
+    require(all(work['weakSkillIds'] is None for work in after['history'] if work['mode'] != 'mastery_check'), 'history_skills_extra')
+    stripped = {**after, 'history': [{k: v for k, v in work.items() if k not in ('targetSkillId', 'weakSkillIds')} for work in after['history']]}
+    require(stripped == before, 'history_skills_changed_something_else')
+    locks.package(profile, HISTORY_RESTORE)
+    require(repeat.catalogue(profile) == catalogue and rule.difference(rows, rule.rows(profile)) == ({}, {}), 'history_skills_restore_not_exact')
+    locks.package(profile, HISTORY_RESTORE, expected=p0001('work_history_skills_not_installed'))
+    locks.package(profile, HISTORY_FORWARD)
+    check('finished work names the practised skill and a failed check its weak skills; nothing else in the reply changes, and undo is exact')
 
 
 def write_helped(profile, pupil):

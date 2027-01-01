@@ -64,6 +64,7 @@ Read on 31 December 2026, before step 1.
 | 2. Teacher finds who needs help | First **unclear**: the data should be more intuitive. After the release of the new pages: **clear** ("Class data is clear") | See the findings below |
 | 3. Send a practice | Sent | Five Unit 3 questions on S04, saved at 16:19 UTC, due 3 January |
 | 4. Pupil finishes the sent practice | "For now it looks good" | Started 19:08, finished 19:21 UTC; 3 of 5 right. Both wrong answers were marked correctly |
+| 5. Pupil sees what is still missing | First **unclear**. After the release of the unit numbers and the clearer skill list: **clear** ("Yes, it is clear") | John's answer and a screenshot of the unit list on the live site, 1 January 2027 |
 
 **Findings from step 2.** Traced in the code and repeated with made-up pupils. All four are fixed in [Teacher class data](teacher-class-data-20261231.md), live since 31 December 2026.
 
@@ -101,3 +102,27 @@ Affected production QA: none; this is a document. Production QA not run (paused 
 - Proposed, not built: required skills first, with the number of right answers still needed; the next step names the nearest skill; optional skills folded.
 
 **Unit numbers, 1 January 2027.** John approved showing them "the same way it is in the book". The Algebra book prints «Գլուխ 1» (checked in the book) and its titles already include it. The Physics 7 book (2023), which John then supplied, prints «ԳԼՈՒԽ I» to «ԳԼՈՒԽ VI», and its six chapter titles match the six units in HaiEdu. The stored titles are part of published releases and must not be edited, so the pages add the number from one shared setting for each course. Built with the clearer skill list: [record](unit-numbers-and-needed-skills-20270101.md). English and Armenian still need a check.
+
+**Step 5 follow-up, 1 January 2027.** The book numbers and the clearer list of missing skills are live ([record](unit-numbers-and-needed-skills-20270101.md)). John looked again as the test pupil and answered "Yes, it is clear".
+
+**Practising toward step 6, 1 January 2027.** John finished one practice on S06 (4 of 5 right, no help). The live data and his screenshots agree: S06 is ready, 1 of 4 required skills, and S01, S03 and S04 still need 3, 4 and 4 right answers.
+
+- **Finding, not built:** the ready skill S06 shows 47% while S02, not ready, shows 49%. Both labels follow the rules: the percentage is an overall score, and recent answers can make a skill ready. Side by side they look contradictory. Proposed: change what the page shows for a skill that is ready through recent answers, not the rule. To be drawn after steps 6 to 10.
+
+**Step 6, 1 January 2027: taken, John's judgement not given yet.** All four required skills became ready and the check opened (13:56 UTC). It ended at 14:02 UTC as not passed: 5 of 10 counted answers, 50%, attempt 1 of 3, deliberately. The page and the live data agree. Findings by the agent, not built:
+
+1. The result page names no weak skill. The required skills with mistakes were S06 (0 of 2), S03 (1 of 3) and S01 (1 of 2).
+2. It does not say that 80% is needed.
+3. «Ստուգարքը չի անցել» says that the check, not the pupil, did not pass. The page also mixes «ստուգարք» and «ստուգում».
+4. After the check the skills list no longer puts required skills first: optional S02 and S05 are at the top and required S06 is folded.
+5. «Չի սահմանափակում ստուգարքի հասանելիությունը» is heavy for Grade 7. Possible wording: «Ստուգման համար պարտադիր չէ».
+6. «Գլխի կրկնություն» shows an active button before the first check and again after the review, while by the server's rules a review can start only after a check that was not passed, or after the final outcome. Found by reading the code; not tried on the site.
+
+**Step 7, first half, 1 January 2027.** John finished the review and the second attempt opened. Further finding, not built:
+
+7. The page shows 3 of 4 required skills ready while the check is open. This is correct, because after a review the second attempt does not need all skills ready, but the page does not say so. It also does not name the required skill that is still weak (S03).
+
+**Step 7, second half, 1 January 2027.** Second attempt finished at 15:14 UTC and passed: 8 of 10 counted answers, 80%, with at least one right answer in each required skill. The unit's state is "passed", 2 of 3 attempts used. The page and the live data agree. This is the first Physics final check passed on the live site. Further findings, not built:
+
+8. After passing, the page still says 3 of 4 required skills are ready for the check, which reads as if something were missing. The count should go, and the list should be offered as optional practice.
+9. Nothing tells the pupil to go on to the next unit.

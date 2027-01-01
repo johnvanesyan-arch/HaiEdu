@@ -30,6 +30,6 @@ test("teacher-facing recommendations do not leak Chapter or mastery check Englis
 });
 
 test("raw mastery assessment result is localized before rendering", () => {
-  assert.match(teacherUi, /result === "passed" \? "Անցած է"/);
-  assert.match(teacherUi, /result === "failed" \? "Չի անցել"/);
+  assert.match(teacherUi, /result === "passed" \? "Հանձնված է"/);
+  assert.match(teacherUi, /result === "failed" \? "Չի հանձնվել"/);
 });

@@ -27,7 +27,7 @@ const matrixB = Array.from({ length: 10 }, (_, i) => i + 1).map(n => skill(n, n 
   ? [estimate('needs_support', 'practice', '2026-11-14T09:30:00Z', 44, 16), estimate('needs_support', 'mastery_check', '2026-11-12T10:00:00Z', 20, 4)]
   : n === 5 ? [estimate('needs_support', 'practice', '2026-11-03T09:00:00Z', 41)] : [estimate('secure', 'practice', '2026-11-04T09:00:00Z', 86)]));
 const studentB = { id: 'student-b', displayName: 'Դավիթ Հակոբյան', matrix: matrixB, weakSkills: [], latestActivityAt: '2026-11-14T09:30:00Z', recentAccuracy: 40,
-  latestMasteryCheck: { result: 'passed', percent: 75, completedAt: '2026-11-12T10:00:00Z', assessmentResult: i2 }, intervention: { action: 'unit_complete', messageHy: 'Ստուգարքի պահանջները կատարված են։' },
+  latestMasteryCheck: { result: 'passed', percent: 75, completedAt: '2026-11-12T10:00:00Z', assessmentResult: i2 }, intervention: { action: 'unit_complete', messageHy: 'Ստուգման պահանջները կատարված են։' },
   activeSession: null, chapterReview: { requiredReviewsCompleted: 1, optionalReviewsCompleted: 0, totalReviewsCompleted: 1, history: [{ qualifying: true, cycleNumber: 3, sessionNumber: 2, completedAt: '2026-11-08T10:00:00Z', targetQuestions: 12 }], skills: [] } };
 const detailsB = { ...studentB, student: studentB, unitCode: 'SYN-1', skills: matrixB, modeSummary: {}, academicContext: { subjectNameHy: 'Ֆիզիկա', gradeLabelHy: '7-րդ դասարան', unitTitleHy: 'Բաժին 1' },
   recentAttempts: Array.from({ length: 20 }, (_, i) => ({ id: 'a' + i, itemCode: 'SYN-Q' + i, correct: i % 5 < 2, hintUsed: false, createdAt: '2026-11-14T09:00:00Z', contract: contract('practice') })),
@@ -72,9 +72,9 @@ for (const width of [390, 768, 1280]) for (const zoom of [1, 2]) test(`school ro
   const { page, errors, row } = await school(t, { viewport: { width, height: 950 } });
   if (zoom === 2) await doubleRootText(page);
   const b = row('Դավիթ Հակոբյան');
-  await expect(b.locator('[data-testid="school-check-cell"]')).toContainText('Անցած է · 83%');
+  await expect(b.locator('[data-testid="school-check-cell"]')).toContainText('Հանձնված է · 83%');
   await expect(b.locator('[data-testid="school-check-cell"]')).toContainText('12.11.2026');
-  await expect(row('Մարիամ Սարգսյան').locator('[data-testid="school-check-cell"]')).toContainText('Անցած է · 83%');
+  await expect(row('Մարիամ Սարգսյան').locator('[data-testid="school-check-cell"]')).toContainText('Հանձնված է · 83%');
   await expect(page.getByTestId('class-lead')).toHaveText('5 աշակերտից 1-ին աջակցություն է պետք');
   const support = b.locator('[data-testid="school-support-cell"]');
   await expect(support).toContainText('Վարկածի շղթա'); await expect(support).toContainText('Աջակցություն է պետք · 41%');
@@ -85,7 +85,7 @@ for (const width of [390, 768, 1280]) for (const zoom of [1, 2]) test(`school ro
   const d = row('Արամ Գրիգորյան');
   await expect(d.locator('[data-testid="school-next-cell"]')).toContainText('Վարժությունն ընթացքի մեջ է · պատասխանել է 8 հարցից 3-ին');
   await expect(d.locator('[data-testid="school-next-cell"]')).toContainText('Այս դասարանում ավարտվել է գլխի պարտադիր կրկնություն։');
-  await expect(d.locator('[data-testid="school-check-cell"]')).toContainText('Չի անցել');
+  await expect(d.locator('[data-testid="school-check-cell"]')).toContainText('Չի հանձնվել');
   await expect(page.locator('#roster')).not.toContainText('Հեռացնել');
   await openTeacherClassTab(page, 'skills');
   await openTeacherSkillsTable(page); await expect(page.locator('#matrixStudentFilter option[value="needs_support"]')).toHaveText(/ · 1$/);
@@ -106,20 +106,20 @@ for (const width of [390, 768, 1280]) test(`school panel: saved results, separat
   const panel = page.locator('#studentDrawerContent [data-teacher-view="school"]'); await expect(panel).toBeVisible();
   const box1 = panel.locator('.school-fact').filter({ has: page.locator('#schoolCheckTitle') });
   assert.equal((await box1.innerText()).match(/15 ?\/ ?18 · 83%/g)?.length, 1, 'saved pass score once');
-  await expect(box1).toContainText('Պարտադիր և օժանդակ հմտություններ՝ 15/18 · 83% · հաշվի է առնվում ստուգարքը հանձնելիս');
+  await expect(box1).toContainText('Պարտադիր և օժանդակ հմտություններ՝ 15/18 · 83% · հաշվի է առնվում ստուգումը հանձնելիս');
   await expect(box1).toContainText('Լրացուցիչ վերջնարդյունք՝ 0/2 · 0%');
   assert.doesNotMatch(await box1.innerText(), /75%|15 ?\/ ?20/);
   await openTeacherPupilHistory(page);
   const history = panel.locator('.teacher-assessment-history');
   await expect(history.locator('[data-testid="history-recent-notice"]')).toHaveText('Ցուցադրվում են այս դասարանի վերջին աշխատանքները։');
-  await expect(history).toContainText('Ստուգարքը չի անցել · 16 / 20 · 80%');
-  await expect(history).toContainText('Ստուգարքն անցած է · 15 / 18 · 83%');
+  await expect(history).toContainText('Ստուգումը դեռ չի հանձնվել · 16 / 20 · 80%');
+  await expect(history).toContainText('Ստուգումը հանձնված է · 15 / 18 · 83%');
   assert.equal(await history.locator('.evidence-technical-details').count(), 5, 'each session keeps its own contract');
   const details = panel.locator('[data-testid="more-details"]');
   await expect(details).not.toHaveAttribute('open', ''); await expect(details.locator('summary')).toHaveText('Լրացուցիչ մանրամասներ');
   assert.equal(await panel.evaluate(el => { const h = el.querySelector('.teacher-assessment-history'), d = el.querySelector('[data-testid="more-details"]'); return Boolean(h.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING); }), true);
   await expect(panel.locator('[data-testid="review-thresholds-note"]')).toBeHidden();
-  assert.doesNotMatch(await details.evaluate(el => el.textContent), /Փորձեր<|Անցած փորձ|Յուրացման ստուգման արդյունք/);
+  assert.doesNotMatch(await details.evaluate(el => el.textContent), /Փորձեր<|Հանձնված փորձ|Յուրացման ստուգման արդյունք/);
   const cards = panel.locator('[data-testid="school-skill-card"]');
   assert.deepEqual(await panel.locator('.school-more-details > summary, .school-skill-group > summary').evaluateAll(all => all.map(el => getComputedStyle(el, '::before').content.includes('▸'))), [true, true, true, true], 'every fold shows that it opens');
   // Weakest first: 41% before 44%. The two skills are open to view; the eight steady ones are folded.
@@ -158,7 +158,7 @@ test('school panel: older check counts from one matching session; several scored
   const box1 = page.locator('#studentDrawerContent .school-fact').filter({ has: page.locator('#schoolCheckTitle') }); await expect(box1).toContainText('Օժանդակ հմտություններ՝ 2/2');
   const text = await box1.innerText();
   assert.equal(text.match(/10 \/ 12 · 83%/g)?.length, 1);
-  for (const line of ['Պարտադիր վերջնարդյունքներ՝ 8/10 · 80% · հաշվի է առնվում ստուգարքը հանձնելիս', 'Օժանդակ հմտություններ՝ 2/2 · 100% · հաշվի է առնվում ստուգարքը հանձնելիս', 'Լրացուցիչ վերջնարդյունքներ՝ 1/4 · 25%']) assert.ok(text.includes(line), line);
+  for (const line of ['Պարտադիր վերջնարդյունքներ՝ 8/10 · 80% · հաշվի է առնվում ստուգումը հանձնելիս', 'Օժանդակ հմտություններ՝ 2/2 · 100% · հաշվի է առնվում ստուգումը հանձնելիս', 'Լրացուցիչ վերջնարդյունքներ՝ 1/4 · 25%']) assert.ok(text.includes(line), line);
   assert.doesNotMatch(text, /69%|11 \/ 16/);
   assert.deepEqual(errors, []);
 });
@@ -306,6 +306,6 @@ test('an unreadable saved record stays neutral in the roster, check box and hist
   await expect(panel).toContainText('Նախ պետք է ավարտի գլխի կրկնությունը։');
   await openTeacherPupilHistory(page); const history = panel.locator('.teacher-assessment-history');
   await expect(history.locator('[data-assessment-state="unavailable"]')).toHaveText('Տվյալը հասանելի չէ');
-  assert.doesNotMatch(await history.innerText(), /Ստուգարքն անցած է|Ստուգարքը չի անցել|75%|15 \/ 20/);
+  assert.doesNotMatch(await history.innerText(), /Ստուգումը հանձնված է|Ստուգումը դեռ չի հանձնվել|75%|15 \/ 20/);
   assert.deepEqual(errors, []);
 });

@@ -19,8 +19,6 @@ body[data-student-page="course"].amp-student-shell-active .topbar h1 {
   border-color: var(--amp-color-primary);
 }
 .course-tabs .button-link { overflow-wrap: anywhere; }
-.course-overview p { margin: 0; }
-.course-overview p + p { margin-top: var(--amp-space-2); }
 .course-active-session {
   display: flex;
   align-items: center;
@@ -39,9 +37,6 @@ body[data-student-page="course"].amp-student-shell-active .topbar h1 {
   border-color: var(--amp-color-primary);
 }
 #courseContent .course-resume:hover { background: var(--amp-color-primary-hover); }
-.course-mode-card { display: flex; flex-direction: column; gap: var(--amp-space-3); }
-.course-mode-card h3, .course-mode-card p { margin: 0; }
-.course-mode-card .button-link { align-self: flex-start; margin-top: auto; }
 .course-data-section h2 { margin: 0 0 var(--amp-space-4); font-size: var(--amp-font-size-xl); }
 .course-table {
   width: 100%;

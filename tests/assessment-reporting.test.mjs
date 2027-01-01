@@ -43,30 +43,30 @@ test('v5 exact numeric rules use configured point thresholds without claiming co
 
 test('display follows the saved pass decision even when rounded percentage looks sufficient',()=>{
  const saved=result();saved.passed=false;saved.score={earned:26,possible:28,percent:92.86};
- assert.match(assessmentResultMarkup(saved),/Ստուգարքը չի անցել/);
+ assert.match(assessmentResultMarkup(saved),/Ստուգումը դեռ չի հանձնվել/);
  saved.score={earned:22.3888,possible:28,percent:80};
- const html=assessmentResultMarkup(saved);assert.match(html,/Ստուգարքը չի անցել/);assert.doesNotMatch(html,/Ստուգարքն անցած է/);
+ const html=assessmentResultMarkup(saved);assert.match(html,/Ստուգումը դեռ չի հանձնվել/);assert.doesNotMatch(html,/Ստուգումը հանձնված է/);
  assert.ok(html.includes(assessmentScopeText));
 });
 
 test('completed Diagnostic is descriptive even with perfect scores; Mastery is explicitly scoped',()=>{
  const saved=result();saved.score=null;saved.passed=null;saved.groups.forEach(g=>{g.earned=g.possible;g.percent=100;g.determinesPass=false;});
  const diagnostic=assessmentResultMarkup(saved);
- assert.doesNotMatch(diagnostic,/Ստուգարքն անցած է|Ստուգարքը չի անցել|հանձնելիս/);
+ assert.doesNotMatch(diagnostic,/Ստուգումը հանձնված է|Ստուգումը դեռ չի հանձնվել|հանձնելիս/);
  assert.ok(diagnostic.includes(assessmentScopeText));
- const mastery=assessmentResultMarkup(result());assert.match(mastery,/Ստուգարքն անցած է · 22.5\/28 միավոր/);
+ const mastery=assessmentResultMarkup(result());assert.match(mastery,/Ստուգումը հանձնված է · 22.5\/28 միավոր/);
  for(const g of groups)assert.ok(mastery.includes(g.label));
 });
 
 test('historical v2 results retain their own assessed denominator and supporting groups',()=>{
  const saved={schemaVersion:'haiedu-assessment-result-v2',passed:true,score:{correct:8,answered:10,percent:80},overallScore:{correct:14,answered:16,percent:87.5},groups:[{label:'Mandatory',correct:8,answered:10,percent:80,determinesPass:true},{label:'Supporting',correct:2,answered:2,percent:100,determinesPass:false},{label:'Additional',correct:4,answered:4,percent:100,determinesPass:false}]};
- const html=assessmentResultMarkup(saved);assert.match(html,/Ստուգարքն անցած է · 8\/10/);assert.match(html,/Supporting՝ 2\/2/);assert.match(html,/Additional՝ 4\/4/);assert.doesNotMatch(html,/14\/16/);assert.ok(html.includes(assessmentScopeText));
+ const html=assessmentResultMarkup(saved);assert.match(html,/Ստուգումը հանձնված է · 8\/10/);assert.match(html,/Supporting՝ 2\/2/);assert.match(html,/Additional՝ 4\/4/);assert.doesNotMatch(html,/14\/16/);assert.ok(html.includes(assessmentScopeText));
 });
 
 test('teacher and school aggregate renderer keeps saved group scopes separate',()=>{
  const root={innerHTML:''};
  renderEvidenceGroups(root,{analytics:{evidenceGroups:[{mode:'mastery_check',sessions:2,correct:42,answered:56,accuracy:75,reportingGroups:groups,passScore:{earned:45,possible:56},masteryPassed:1,contract:{policyBindingId:'english-fixture'}},{mode:'mastery_check',sessions:1,correct:8,answered:10,accuracy:80,reportingGroups:[{label:'Different scope',correct:8,answered:10,determinesPass:true}],passScore:{correct:8,answered:10},masteryPassed:1,contract:{policyBindingId:'other-fixture'}}]}});
- assert.ok(root.innerHTML.includes(assessmentScopeText));assert.match(root.innerHTML,/Ստուգարքն անցած աշխատանքներ՝ 1\/2/);assert.match(root.innerHTML,/Ստուգարքն անցած աշխատանքներ՝ 1\/1/);assert.match(root.innerHTML,/Different scope՝ 8\/10/);
+ assert.ok(root.innerHTML.includes(assessmentScopeText));assert.match(root.innerHTML,/Հանձնված ստուգումներ՝ 1\/2/);assert.match(root.innerHTML,/Հանձնված ստուգումներ՝ 1\/1/);assert.match(root.innerHTML,/Different scope՝ 8\/10/);
  for(const g of groups)assert.ok(root.innerHTML.includes(g.label));
 });
 
@@ -84,7 +84,7 @@ test('saved v2/v3 groups distinguish no assessment from a genuine zero without c
   const before=structuredClone(saved),html=assessmentResultMarkup(saved);
   assert.match(html,/Assessed՝ 0\/3(?: միավոր)? · 0%/);
   assert.match(html,/data-assessment-state="unassessed">Other group՝ Չի գնահատվել/);
-  assert.doesNotMatch(html,/0\/0|Ստուգարքն անցած է|Ստուգարքը չի անցել/);
+  assert.doesNotMatch(html,/0\/0|Ստուգումը հանձնված է|Ստուգումը դեռ չի հանձնվել/);
   assert.deepEqual(saved,before);
  }
  for(const group of [{possible:null,earned:0},{possible:3,earned:null},{possible:0,earned:2}]){
@@ -99,7 +99,7 @@ test('history can retain one accessible scope explanation while standalone resul
  const section=assessmentScopeMarkup({disclosure:true})+row+row;
  assert.equal((section.match(/data-assessment-scope/g)??[]).length,1);
  assert.match(section,/<details class="assessment-scope"><summary>Արդյունքների սահմանները<\/summary>/);
- assert.match(row,/Ստուգարքն անցած է · 22.5\/28 միավոր/);
+ assert.match(row,/Ստուգումը հանձնված է · 22.5\/28 միավոր/);
 });
 
 test('school and master aggregates use the same empty-group distinction without combining contracts or adding percentages',()=>{
@@ -107,7 +107,7 @@ test('school and master aggregates use the same empty-group distinction without 
  const before=structuredClone(payload),root={innerHTML:''};renderEvidenceGroups(root,payload);
  assert.match(root.innerHTML,/Observed zero՝ 0\/3 միավոր<\/p>/);assert.match(root.innerHTML,/Legacy group՝ 2\/3/);
  assert.equal((root.innerHTML.match(/data-assessment-state="unassessed"/g)??[]).length,2);
- assert.doesNotMatch(root.innerHTML,/0\/0|Ստուգարքն անցած է|Ստուգարքը չի անցել/);
+ assert.doesNotMatch(root.innerHTML,/0\/0|Ստուգումը հանձնված է|Ստուգումը դեռ չի հանձնվել/);
  assert.ok(root.innerHTML.includes('points-contract')&&root.innerHTML.includes('legacy-contract'));
  assert.deepEqual(payload,before);
 });
@@ -119,7 +119,7 @@ test('student results drop unassessed groups and a group that repeats the score;
     {label:'Պարտադիր հմտություններ',earned:22.3888,possible:28,percent:80,determinesPass:true},
     {label:'Այլ հմտություն',earned:0,possible:0,percent:null,determinesPass:false}]};
   const student=assessmentResultMarkup(result,{hideUnassessed:true}),teacher=assessmentResultMarkup(result);
-  assert.equal(student.match(/22\.39\/28/g).length,1);assert.doesNotMatch(student,/Չի գնահատվել|Պարտադիր հմտություններ/);assert.match(student,/Ստուգարքը չի անցել/);
+  assert.equal(student.match(/22\.39\/28/g).length,1);assert.doesNotMatch(student,/Չի գնահատվել|Պարտադիր հմտություններ/);assert.match(student,/Ստուգումը դեռ չի հանձնվել/);
   assert.equal(teacher.match(/22\.39\/28/g).length,2);assert.match(teacher,/Չի գնահատվել/);
   const differs={...result,groups:[{...result.groups[0],earned:20,percent:71.43}]};
   assert.match(assessmentResultMarkup(differs,{hideUnassessed:true}),/Պարտադիր հմտություններ՝ 20\/28/,'a group that differs from the score stays');

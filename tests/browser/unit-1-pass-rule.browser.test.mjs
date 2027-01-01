@@ -94,7 +94,7 @@ for(const [width,scale] of sizes) {
     const check=await open(t,'assessment.html',DECIDED,size);await expect(check.page.locator('#masteryRuleItem')).toContainText(text);await tidy(check.page,check.errors,'assessment-new-'+tag);
     const failed=await open(t,'assessment.html',DECIDED,{...size,state:'failed',marks:FAIL_14});await expect(failed.page.locator('#latestMasteryScore')).toHaveText('14/18 · 78%');await tidy(failed.page,failed.errors,'assessment-failed-'+tag);
     const unit=await open(t,'physics-7.html',DECIDED,size);await expect(unit.page.locator('#subjectContent')).toContainText('9 / 9');
-    await expect(unit.page.getByText('Չի սահմանափակում ստուգարքի հասանելիությունը')).toHaveCount(1);await tidy(unit.page,unit.errors,'physics-7-new-'+tag);
+    await expect(unit.page.getByText('Ստուգման համար պարտադիր չէ')).toHaveCount(1);await tidy(unit.page,unit.errors,'physics-7-new-'+tag);
     const mine=await open(t,'progress.html',DECIDED,{...size,state:'passed'});await expect(mine.page.locator('#progressContent')).toContainText('15/18');
     const row=mine.page.locator('.progress-skill-row');await expect(row.filter({hasText:'Հաստատված'})).toHaveCount(9);await expect(row.filter({hasText:names[6]})).not.toContainText('Հաստատված');
     await tidy(mine.page,mine.errors,'progress-passed-'+tag);

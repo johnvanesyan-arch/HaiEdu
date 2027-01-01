@@ -22,26 +22,27 @@ export function assessmentSkillRules(policy, skills = []) {
   const minima=Object.entries(policy?.minimumCorrectBySkill ?? {}).map(([id,n],index)=>`<li>${uiText('learning.reporting.assessmentSkillRules.text.1', {value1: String(esc(skills.find(s=>s.id===id)?.nameHy || uiText('learning.reporting.assessmentSkillRules.template.1', {value1: String(index+1)}, learningTextHy))), value2: String(esc(n))}, learningTextHy)}</li>`).join('');
   return minima ? `<details class="assessment-skill-rules"><summary>${uiText('learning.reporting.assessmentSkillRules.text.2', undefined, learningTextHy)}</summary><p>${uiText('learning.reporting.assessmentSkillRules.text.3', undefined, learningTextHy)}</p><ul>${minima}</ul></details>` : '';
 }
-export function assessmentRules(policy, skills = []) {
+export function assessmentRules(policy, skills = [], {includeScope=true}={}) {
+  const scope=includeScope?assessmentScopeMarkup():'';
   const points=['haiedu-assessment-policy-v3','haiedu-assessment-policy-v4','haiedu-assessment-policy-v5'].includes(policy?.schemaVersion);
   if (!points && policy?.schemaVersion !== 'haiedu-assessment-policy-v2') return '';
   if (!policy.questionCountBySkill) return '';
   const counts=policy.questionCountBySkill;
   const groups=(policy.reportingGroups ?? []).map(g=>uiText('learning.reporting.assessmentRules.template.1', {value1: String(esc(g.label)), value2: String(g.skillIds.reduce((n,id)=>n+(counts[id] ?? 0),0))}, learningTextHy)).join(' · ');
-  if (policy.minimumPercent == null) return groups ? `<p>${groups}</p>${assessmentScopeMarkup()}` : '';
+  if (policy.minimumPercent == null) return groups ? `<p>${groups}</p>${scope}` : '';
   const total=policy.scoredSkillIds.reduce((n,id)=>n+counts[id],0);
   const skillRules=assessmentSkillRules(policy,skills);
   if(points){
     const partial=policy.responseTypes.some(type=>['typed_fields','matching'].includes(type));
     const ordering=policy.responseTypes.includes('ordering');
-    return `<p>${groups}</p><p>${uiText('learning.reporting.assessmentRules.text.1', {value1: String(partial?uiText('learning.reporting.assessmentRules.literal.1', undefined, learningTextHy):''), value2: String(ordering?uiText('learning.reporting.assessmentRules.literal.2', undefined, learningTextHy):''), value3: String(policy.minimumPercent)}, learningTextHy)}</p>${skillRules}${assessmentScopeMarkup()}`;
+    return `<p>${groups}</p><p>${uiText('learning.reporting.assessmentRules.text.1', {value1: String(partial?uiText('learning.reporting.assessmentRules.literal.1', undefined, learningTextHy):''), value2: String(ordering?uiText('learning.reporting.assessmentRules.literal.2', undefined, learningTextHy):''), value3: String(policy.minimumPercent)}, learningTextHy)}</p>${skillRules}${scope}`;
   }
-  return `<p>${groups}</p><p>${uiText('learning.reporting.assessmentRules.text.2', {value1: String(total), value2: String(Math.ceil(total*policy.minimumPercent/100)), value3: String(Object.entries(counts).some(([id,n])=>n>0 && !policy.scoredSkillIds.includes(id)) ? uiText('learning.reporting.assessmentRules.literal.3', undefined, learningTextHy) : '')}, learningTextHy)}</p>${skillRules}${assessmentScopeMarkup()}`;
+  return `<p>${groups}</p><p>${uiText('learning.reporting.assessmentRules.text.2', {value1: String(total), value2: String(Math.ceil(total*policy.minimumPercent/100)), value3: String(Object.entries(counts).some(([id,n])=>n>0 && !policy.scoredSkillIds.includes(id)) ? uiText('learning.reporting.assessmentRules.literal.3', undefined, learningTextHy) : '')}, learningTextHy)}</p>${skillRules}${scope}`;
 }
 // hideUnassessed (student pages, 16.5B review, Phase 4): omit groups with nothing assessed
 // (R3) and a lone pass-determining group that only repeats the overall score (R4). Teacher views
 // keep every group. Nothing is inferred: only saved groups and the saved score are shown.
-export function assessmentResultMarkup(result,{includeScope=true,hideUnassessed=false}={}) {
+export function assessmentResultMarkup(result,{includeScope=true,hideUnassessed=false,includeScore=true}={}) {
   const scope=includeScope?assessmentScopeMarkup():'';
   const total=result?.score;
   const repeatsScore=group=>Boolean(total&&group.determinesPass&&group.percent===total.percent&&
@@ -55,11 +56,11 @@ export function assessmentResultMarkup(result,{includeScope=true,hideUnassessed=
   }
   if (result?.schemaVersion === 'haiedu-assessment-result-v3') {
     const format=s=>uiText('learning.reporting.assessmentResultMarkup.template.1', {value1: String(Number(Number(s.earned).toFixed(2))), value2: String(s.possible), value3: String(s.percent==null?'':` · ${s.percent}%`)}, learningTextHy);
-    return `${result.score?`<p><strong>${result.passed?uiText('learning.reporting.assessmentResultMarkup.literal.1', undefined, learningTextHy):uiText('learning.reporting.assessmentResultMarkup.literal.2', undefined, learningTextHy)} · ${format(result.score)}</strong></p>`:''}${result.groups.map(g=>assessmentGroupMarkup(g,{points:true})).join('')}${scope}`;
+    return `${result.score&&includeScore?`<p><strong>${result.passed?uiText('learning.reporting.assessmentResultMarkup.literal.1', undefined, learningTextHy):uiText('learning.reporting.assessmentResultMarkup.literal.2', undefined, learningTextHy)} · ${format(result.score)}</strong></p>`:''}${result.groups.map(g=>assessmentGroupMarkup(g,{points:true})).join('')}${scope}`;
   }
   if (result?.schemaVersion !== 'haiedu-assessment-result-v2') return '';
   const score=result.score;
-  return `${score ? `<p><strong>${result.passed ? uiText('learning.reporting.assessmentResultMarkup.literal.3', undefined, learningTextHy) : uiText('learning.reporting.assessmentResultMarkup.literal.4', undefined, learningTextHy)} · ${score.correct}/${score.answered} · ${score.percent}%</strong></p>` : ''}${result.groups.map(g=>assessmentGroupMarkup(g)).join('')}${scope}`;
+  return `${score && includeScore ? `<p><strong>${result.passed ? uiText('learning.reporting.assessmentResultMarkup.literal.3', undefined, learningTextHy) : uiText('learning.reporting.assessmentResultMarkup.literal.4', undefined, learningTextHy)} · ${score.correct}/${score.answered} · ${score.percent}%</strong></p>` : ''}${result.groups.map(g=>assessmentGroupMarkup(g)).join('')}${scope}`;
 }
 
 // ---- School teacher check results (V12/V13; provisionally accepted 20–21 Nov 2026) ----

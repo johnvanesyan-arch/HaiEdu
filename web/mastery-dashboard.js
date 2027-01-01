@@ -57,7 +57,7 @@ function render(data) {
   }
 
   if (data.unitComplete) {
-    title.textContent = `Անցած է · ${data.latestCheck?.percent ?? 0}%`;
+    title.textContent = `Հանձնված է · ${data.latestCheck?.percent ?? 0}%`;
     text.textContent = "Բաժնի unit-completion չափանիշը կատարված է։";
     btn.disabled = false;
     btn.textContent = "Դիտել արդյունքը";

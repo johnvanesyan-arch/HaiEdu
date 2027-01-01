@@ -11,6 +11,7 @@ import {learningPagesTextHy} from '../web/learning-pages-copy.hy.mjs';
 // Each normalized digest is bound to the real archived pre-extraction module.
 // The Unit 1 pass rule (29 December 2026) changed app, mastery, progress, physics-7 and assessment; their digests are the reviewed new sources.
 // The readiness note (30 December 2026) changed mastery, progress and physics-7 the same way.
+// The approved pass wording (1 January 2027) changed only copy used by practice, mastery, progress, physics-7 and assessment; no module source changed.
 // Expanding fixed copy is a source-equivalent control, not a browser/provider run.
 const EXPECTED = {
   "app.js": {
@@ -19,7 +20,7 @@ const EXPECTED = {
   },
   "practice.js": {
     "beforeSha256": "e4d6c7839f1037abda897a1842a7ff97f251060a2e41290152893d5d6f223094",
-    "normalizedSha256": "39afc33174eb452fb65c540a21373e39ff695c22cec96b1197448d8c3037c899"
+    "normalizedSha256": "acf734a272b4dee2152ef5c4104beb2881dab3a80215411723aac0c02c364836"
   },
   "diagnostic.js": {
     "beforeSha256": "9fd846218dd79e392375b16508d604c1a6c60f1f46a1a3892ce0f6435d8b30eb",
@@ -27,19 +28,19 @@ const EXPECTED = {
   },
   "mastery.js": {
     "beforeSha256": "458fee0f3417601162eafc919664dcae26e31b0e85195dd5f60ee40bcf2703d4",
-    "normalizedSha256": "2168919e3168bed66df1e61cf390639fb33ee9bd5dacde40209b7d1a95f7c483"
+    "normalizedSha256": "4b1947c52a91f07e75ce411c3af49016eee45f17e6d784d2782af7d1b9773943"
   },
   "progress.js": {
     "beforeSha256": "1164a65185afbeea25aeb57895e15fd3cb2b8089d70651c729d58cfb3b1ce3e7",
-    "normalizedSha256": "268c095af0c01e553137e4a14c24d18d5c8bc0a847d32cfb37b2a8bfabffc3e2"
+    "normalizedSha256": "00ad57444eece4fee72dab97341940b325b2ca38589d689e3f842f33f040732c"
   },
   "physics-7.js": {
     "beforeSha256": "a019f090ba491f21dacb18bcd614d0b6cde3d9d5880da4a269c7cf078c8922d7",
-    "normalizedSha256": "d5b66e7f6279a5ffa0fd91cbb7b3723f76ca1e975aa06f847fa8a96107b1a4ba"
+    "normalizedSha256": "51250d00bf8822ef8e25a9d94d19c74fa2dbeb4d8ce6fa5cab06fd85a28f5958"
   },
   "assessment.js": {
     "beforeSha256": "db77b436ddf76331a0508488a391d6f5cb3b94f4db7f725ebae41227fe2e26bb",
-    "normalizedSha256": "3c309301f23c72e393ad71a0786bee020587bd2626c29621fc46285d49019094"
+    "normalizedSha256": "ef4638d55bd89d1312f2f250711c161a261fbb1b8f68476170bd4ddd65254783"
   }
 };
 const files=['app.js','practice.js','diagnostic.js','mastery.js','progress.js','physics-7.js','assessment.js'];

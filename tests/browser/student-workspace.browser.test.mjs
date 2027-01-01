@@ -51,13 +51,14 @@ for(const kind of ['legacy','points'])for(const width of [390,768,1280])test(`Ma
  const {page,errors}=await fixture(t,{width,active:false,contextIndex:1,configuredRules:kind});
  await page.evaluate(()=>document.documentElement.style.fontSize='32px');
  const rule=page.locator('.assessment-skill-rules');await expect(rule).toHaveCount(1);
+ await page.locator('.course-check-rules > .student-rule-details > summary').click();
  assert.equal(await rule.getAttribute('open'),null);
  await rule.locator('summary').focus();await page.keyboard.press('Enter');
  await expect(rule.locator('li')).toHaveText('Կիրառական խնդիրների լուծում և արդյունքների համեմատություն՝ 2');await expect(rule.locator('li')).toBeVisible();
  const text=await page.locator('#courseContent').innerText();assert.doesNotMatch(text.split('Հմտություններ')[0],/MATH8|minimumCorrectBySkill/);
  const metrics=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,clipped:[...document.querySelectorAll('.assessment-skill-rules li,.assessment-skill-rules summary')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)}));
  assert.equal(metrics.overflow,false,JSON.stringify(metrics));assert.deepEqual(metrics.clipped,[]);
- await capture(page,'readable-mastery-requirements-'+kind+'-'+width,metrics);assert.deepEqual(await wordBreaks(page,'.course-mode-card .student-rule-details'),[]);assert.deepEqual(errors,[]);
+ await capture(page,'readable-mastery-requirements-'+kind+'-'+width,metrics);assert.deepEqual(await wordBreaks(page,'.course-check-rules .student-rule-details'),[]);assert.deepEqual(errors,[]);
 });
 
 for(const width of [390,768,1280])test(`focused Mastery player retains full words and thresholds at ${width}px/200%`,async t=>{
@@ -93,7 +94,7 @@ async function fixture(t, { width=1280, height=900, isMobile=false, view=null, a
       window.__calls.push({name,body});
       if(name==='get-student-work'&&body.action==='activity'&&Object.keys(body).length===2&&Object.keys(body.payload).length===0)return{data:{version:'assignment-activity-v1',role:'student',supported:true,snapshotAt:new Date().toISOString(),counts:{todo:0,feedback:0},countsComplete:true,complete:true,items:[]}};
       if(name==='get-student-classes') return { data:{ contexts:denied?[]:window.__authorizedContexts, navigationVersion:'v1' } };
-      if(name==='get-student-dashboard') return { data:body.navigation?{contexts:denied?[]:window.__authorizedContexts,navigationVersion:'v1'}:finish==='unavailable'&&window.__calls.filter(c=>c.name===name&&!c.body.navigation).length>1?{error:'unavailable'}:finish==='practice'?{...dashboard(),skills:dashboard().skills.map(s=>({...s,ready:false}))}:dashboard() };
+      if(name==='get-student-dashboard') return { data:body.navigation?{contexts:denied?[]:window.__authorizedContexts,navigationVersion:'v1'}:finish==='unavailable'&&window.__calls.filter(c=>c.name===name&&!c.body.navigation).length>1?{error:'unavailable'}:finish==='failed-check'?{...dashboard(),lifecycle:{state:'review_required_attempt_2',attemptsUsed:1},history:[{id:'player-fixture',mode:'mastery_check',correct:5,answered:10,percent:50,attemptNumber:1,completedAt:'2027-01-01T10:00:00Z',weakSkillIds:[dashboard().skills[0].id],assessmentResult:{schemaVersion:'haiedu-assessment-result-v2',passed:false,score:{correct:5,answered:10,percent:50},groups:[],passCriteria:{minimumPercent:80}}}]}:finish==='practice'?{...dashboard(),skills:dashboard().skills.map(s=>({...s,ready:false}))}:dashboard() };
       if(name==='get-unit-guides') return {data:{guidesVersion:'unit-guides-v1',availability:'available',guides:[{id:'guide',schemaVersion:'teaching-guide-v1',locale:'en',title:'Read for meaning',text:'Identify the main idea, then find details.',workedExample:'Compare the reasons given by the speakers.'}]}};
       if(name==='manage-written-work') {
         if(body.action==='tasks')return {data:{version:'written-work-v1',tasks:[{id:'task',title:'My view',locale:'en',available:true,state:'changes_requested'}]}};
@@ -282,14 +283,14 @@ test('full student shell switches between course documents without browser error
 for(const width of [1280,768,360]) test(`full student assessment shell is readable and contained at ${width}px`,async t=>{
   const {page,errors}=await fixture(t,{width});
   const metrics=await page.evaluate(()=>{
-    const record=document.querySelector('#courseContent .assessment-history-list>li');
+    const record=document.querySelector('#courseContent .course-work-list>li');
     const nav=document.querySelector('.amp-mobile-nav');
     return { viewport:innerWidth, documentWidth:document.documentElement.scrollWidth,
-      historyDisplay:getComputedStyle(record.parentElement).display, recordPadding:parseFloat(getComputedStyle(record).paddingTop),
-      rawDateVisible:[...document.querySelectorAll('#courseContent .assessment-history-list time')].some(el=>/^\d{4}-\d\d-\d\dT/.test(el.textContent.trim())),
+      historyDisplay:getComputedStyle(record.querySelector('.course-work-row')).display, recordPadding:parseFloat(getComputedStyle(record).paddingTop),
+      rawDateVisible:[...document.querySelectorAll('#courseContent .course-work-list time')].some(el=>/^\d{4}-\d\d-\d\dT/.test(el.textContent.trim())),
       emptyParagraphs:[...document.querySelectorAll('#courseContent > p')].filter(el=>!el.textContent.trim()).length,
       emptyPlayerDisplay:getComputedStyle(document.getElementById('learningPlayer')).display,
-      dateText:document.querySelector('#courseContent time')?.textContent,
+      dateText:document.querySelector('#courseContent .course-work-days h3')?.textContent,
       clippedTabs:[...document.querySelectorAll('.course-tabs a')].filter(el=>el.scrollWidth>el.clientWidth+1).length,
       mobileWidth:nav.clientWidth, mobileLastRight:nav.lastElementChild.getBoundingClientRect().right,
       resumeHref:[...document.querySelectorAll('#courseContent a')].find(el=>el.textContent.startsWith('Շարունակել'))?.href
@@ -299,7 +300,7 @@ for(const width of [1280,768,360]) test(`full student assessment shell is readab
   assert.equal(metrics.historyDisplay,'grid','History must retain its readable activity list');
   assert.ok(metrics.recordPadding>=10,'Saved activities need readable spacing');
   assert.equal(metrics.rawDateVisible,false,'Student history must format timestamps');
-  assert.match(metrics.dateText,/^\d{2}\.\d{2}\.\d{4} · \d{2}:\d{2}$/,'History must remain readable without Armenian locale data');
+  assert.match(metrics.dateText,/^\d{1,2} [ա-ֆ]+ի \d{4}$/,'History must remain readable without Armenian locale data');
   assert.equal(metrics.clippedTabs,0,'Tab labels must fit their buttons');
   assert.equal(metrics.emptyParagraphs,0,'Empty sections must not add blank grid rows');
   assert.equal(metrics.emptyPlayerDisplay,'none','An inactive player must not occupy layout space');
@@ -308,7 +309,7 @@ for(const width of [1280,768,360]) test(`full student assessment shell is readab
   assert.ok(metrics.resumeHref.includes('action=practice'));
   assert.deepEqual(errors,[]);
   await page.getByRole('link',{name:'Առաջընթաց',exact:true}).last().click();
-  await page.waitForFunction(()=>new URL(location.href).searchParams.get('tab')==='progress' && document.querySelectorAll('#courseContent table').length===1 && document.querySelector('#courseContent .assessment-history-list>li'));
+  await page.waitForFunction(()=>new URL(location.href).searchParams.get('tab')==='progress' && document.querySelectorAll('#courseContent table').length===1 && document.querySelector('#courseContent .course-work-list>li'));
   assert.match(await page.locator('#courseContent').innerText(),/75%/);
   assert.equal(await page.evaluate(()=>window.__calls.some(c=>c.name==='start-learning-session')),false);
 });
@@ -345,7 +346,7 @@ test('an unavailable enrollment exposes no student evidence in the full shell',a
 test('history without internal version IDs stays contained at 200 percent text size',async t=>{
   const {page,errors}=await fixture(t);
   await page.addStyleTag({content:'html { font-size: 200%; }'});
-  const currentHistory=page.getByRole('list',{name:'Ավարտված աշխատանքների պատմություն',exact:true});
+  const currentHistory=page.getByRole('group',{name:'Ավարտված աշխատանքների պատմություն',exact:true});
   await page.locator('#courseHistoryTitle').click();
   await expect(currentHistory.locator('li')).not.toHaveCount(0);
   await expect(currentHistory.locator('li details')).toHaveCount(0);
@@ -419,10 +420,10 @@ for(const width of [320,360,1280]) for(const [route,ready] of studentRoutes) tes
 
 test('shared assessment entry presents a styled diagnostic prerequisite without opening practice',async t=>{
   const {page,errors}=await fixture(t,{active:false,locked:true,contextIndex:1,width:360});
-  assert.equal(await page.locator('.course-mode-card').count(),4);
-  assert.match(await page.locator('#courseContent').innerText(),/Նախ ավարտեք այս գլխի ախտորոշիչը/);
-  assert.equal(await page.locator('.course-mode-card a').count(),1);
-  assert.match(await page.locator('.course-mode-card a').getAttribute('href'),/action=diagnostic/);
+  assert.equal(await page.locator('#courseContent [data-testid^=unit-step-]').count(),4);
+  assert.match(await page.locator('#courseContent').innerText(),/Ախտորոշիչից հետո/);
+  assert.equal(await page.locator('#courseContent [data-testid^=open-]').count(),1);
+  assert.match(await page.locator('#courseContent [data-testid^=open-]').getAttribute('href'),/action=diagnostic/);
   await capture(page,'assessment-locked-360',{});
   assert.deepEqual(errors,[]);
 });
@@ -463,23 +464,23 @@ test('generic focused player retains readable rules and suppresses competing ove
 test('student saved Practice cards retain assessed zeros, historical scales and accessible scope without a wide history table',async t=>{
   const {page:p,errors}=await fixture(t,{contextIndex:1,tab:'progress',active:false,reportingHistory:historyEntries()});
   const history=p.locator('section[aria-labelledby=courseHistoryTitle]');
-  await expect(history.locator('.assessment-history-list>li')).toHaveCount(3);await expect(history.locator('table')).toHaveCount(0);
+  await expect(history.getByTestId('past-work-row')).toHaveCount(3);await expect(history.locator('table')).toHaveCount(0);
   await expect(history.locator('[data-assessment-state=unassessed]')).toHaveCount(0);assert.doesNotMatch(await history.innerText(),/0\/0|Չի գնահատվել|Սկզբնական տարբերակները/);
   await expect(history).toContainText('0/3 միավոր · 0%');await expect(history).toContainText('2/3 · 66.67%');
-  await expect(history).toContainText('Ստուգարքը չի անցել · 22.39/28 միավոր · 80%');
+  await expect(history).toContainText('22.39/28 միավոր · 80%');await expect(history.locator('.course-work-badge')).toHaveText('Չի հանձնվել');
   await expect(history.locator('[data-assessment-scope]')).toHaveCount(1);await expect(history.locator('[data-assessment-scope]')).toBeHidden();
   await history.locator('[data-past-panel=finished] .assessment-scope summary').focus();await p.keyboard.press('Enter');
   await expect(history.locator('[data-assessment-scope]')).toBeVisible();await expect(history.locator('[data-assessment-scope]')).toContainText('ամբողջ դասընթացի ընդհանուր գնահատականը չէ');await p.keyboard.press('Enter');
   // Phase 4: the internal version IDs are not shown on student cards (teachers keep them), and the
   // pass-determining line that only repeats the Mastery score is shown once.
-  await expect(history.locator('.assessment-history-list>li details')).toHaveCount(0);assert.doesNotMatch(await history.innerText(),/policy-\d|blueprint-\d/);
+  await expect(history.locator('.course-work-list>li details')).toHaveCount(0);assert.doesNotMatch(await history.innerText(),/policy-\d|blueprint-\d/);
   assert.equal((await history.innerText()).match(/22\.39\/28/g).length,1);
   await p.emulateMedia({reducedMotion:'reduce'});
   for(const width of [1280,960,768,390,360]){
     await p.setViewportSize({width,height:1000});await p.evaluate(()=>document.documentElement.style.fontSize='200%');
     if(width<=1100){await expect(p.locator('.amp-side-nav')).toBeHidden();await expect(p.locator('.amp-mobile-nav')).toBeVisible();}
     await history.locator('h2').scrollIntoViewIfNeeded();assert.deepEqual(await p.evaluate(historyReadability,'section[aria-labelledby=courseHistoryTitle]'),[],String(width));
-    await history.locator('.assessment-history-list>li').first().evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+    await history.locator('.course-work-list>li').first().evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
     if(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR){await mkdir(process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR,{recursive:true});await p.screenshot({path:process.env.STUDENT_LAYOUT_SCREENSHOTS_DIR+'/student-practice-history-'+width+'.png'});}
   }
   await p.setViewportSize({width:1280,height:1000});await p.evaluate(()=>document.documentElement.style.fontSize='100%');await history.locator('h2').scrollIntoViewIfNeeded();
@@ -677,6 +678,13 @@ test(`a finished session names ${name} as the next step from a fresh reply`,asyn
   await page.getByTestId('session-finish').click();
   await page.getByTestId('unit-steps').waitFor();
   assert.equal(new URL(page.url()).searchParams.has('action'),false);
+  assert.deepEqual(errors,[]);
+});
+test('a failed check says what was needed and which skills held it back, then offers the review',async t=>{
+  const {page,errors}=await fixture(t,{width:390,active:false,player:true,contextIndex:1,finish:'failed-check'});
+  const why=page.getByTestId('session-weak-skills');await expect(why).toContainText('Հանձնելու համար պետք է առնվազն 80%։');
+  await expect(why.getByRole('listitem')).toHaveCount(1);await expect(why.getByRole('listitem')).toHaveText('Կիրառական խնդիրների լուծում և արդյունքների համեմատություն');
+  const href=new URL(await page.getByTestId('session-next-action').getAttribute('href'),page.url());assert.equal(href.searchParams.get('action'),'chapter_review');
   assert.deepEqual(errors,[]);
 });
 test('a finished session keeps its way back when progress cannot be read again',async t=>{

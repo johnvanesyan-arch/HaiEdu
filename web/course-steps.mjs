@@ -1,5 +1,6 @@
 import {uiText} from './interface-locale.mjs';
 import {learnerWorkspaceTextHy} from './learner-workspace-copy.hy.mjs';
+import {unitName} from './unit-names.mjs';
 
 export const courseModes = Object.freeze(['diagnostic', 'practice', 'mastery_check', 'chapter_review']);
 
@@ -21,10 +22,12 @@ export function courseSteps(data, baselineKind = 'native') {
     const done = mode === 'diagnostic' && Boolean(data.baseline);
     const attributed = mode === 'diagnostic' && ['recognized', 'unavailable'].includes(baselineKind);
     const blocked = mode === 'mastery_check' && !active && (reviewRequired || (!retryReady && !(required.length && readyCount === required.length)));
-    const available = !active && enabled && !locked && !done && !attributed && !(mode === 'mastery_check' && (blocked || finished));
+    // The server starts a review only after a failed attempt or once the check is finished.
+    const waiting = mode === 'chapter_review' && !active && !reviewRequired && !finished;
+    const available = !active && enabled && !locked && !done && !attributed && !waiting && !(mode === 'mastery_check' && (blocked || finished));
     // A step nobody has prepared yet is reported once in words, never as an empty card.
     const missing = !enabled && !done && !attributed && !(mode === 'mastery_check' && finished);
-    return [mode, {mode, spec, enabled, locked, done, attributed, blocked, available, missing}];
+    return [mode, {mode, spec, enabled, locked, done, attributed, blocked, waiting, available, missing}];
   }));
   const next = active ? null
     : steps.diagnostic.available && !unlocked ? 'diagnostic'
@@ -53,16 +56,22 @@ export const answersNeededText = skill => skill?.ready === false && skill.answer
 
 const readyCountText = readiness => readiness ? `${uiText("learn.workspace.course-steps.nextStepText.009",undefined,learnerWorkspaceTextHy)}${readiness.ready}${uiText("learn.workspace.course-steps.nextStepText.026",undefined,learnerWorkspaceTextHy)}${readiness.required}${uiText("learn.workspace.course-steps.nextStepText.027",undefined,learnerWorkspaceTextHy)}` : '';
 
-export function nextStepText(view, data) {
+// nextUnit: the course's next unit this learner may open, offered once the final check is passed.
+export function nextStepText(view, data, {nextUnit = null} = {}) {
   const {next, readiness, passed, steps} = view;
   const [nearest] = view.needed ?? [], needed = answersNeededText(nearest);
   // Practising any skill would not open the check, so the step names the one that is nearest to ready.
   if (next === 'practice' && needed && nearest.nameHy) return {skillId: nearest.id,
     title: `${uiText("learn.workspace.course-steps.nextStepText.028",undefined,learnerWorkspaceTextHy)}${nearest.nameHy}${uiText("learn.workspace.course-steps.nextStepText.029",undefined,learnerWorkspaceTextHy)}`,
     description: needed + readyCountText(readiness), action: uiText("learn.workspace.course-steps.nextStepText.010",undefined,learnerWorkspaceTextHy)};
+  const more = steps.practice.available || steps.chapter_review.available;
+  if (next === 'finished' && passed && nextUnit) return {
+    title: uiText("learn.workspace.course-steps.nextStepText.001",undefined,learnerWorkspaceTextHy),
+    description: more ? uiText("learn.workspace.course-steps.nextStepText.030",undefined,learnerWorkspaceTextHy) : uiText("learn.workspace.course-steps.nextStepText.031",undefined,learnerWorkspaceTextHy),
+    action: uiText("learn.workspace.course-page.load.033",undefined,learnerWorkspaceTextHy) + unitName(nextUnit)};
   if (next === 'finished') return {
     title: passed ? uiText("learn.workspace.course-steps.nextStepText.001",undefined,learnerWorkspaceTextHy) : uiText("learn.workspace.course-steps.nextStepText.002",undefined,learnerWorkspaceTextHy),
-    description: steps.practice.available || steps.chapter_review.available ? uiText("learn.workspace.course-steps.nextStepText.003",undefined,learnerWorkspaceTextHy) : '', action: ''};
+    description: more ? uiText("learn.workspace.course-steps.nextStepText.003",undefined,learnerWorkspaceTextHy) : '', action: ''};
   const practised = (data.history || []).some(session => session.mode === 'practice');
   const copy = {
     diagnostic: [uiText("learn.workspace.course-steps.nextStepText.004",undefined,learnerWorkspaceTextHy), uiText("learn.workspace.course-steps.nextStepText.005",undefined,learnerWorkspaceTextHy), uiText("learn.workspace.course-steps.nextStepText.006",undefined,learnerWorkspaceTextHy)],
@@ -82,6 +91,7 @@ export function stepStatus(step, view, data) {
   if (step.mode === 'mastery_check' && view.finished) return withAttempts(view.passed ? uiText("learn.workspace.course-steps.stepStatus.019",undefined,learnerWorkspaceTextHy) : uiText("learn.workspace.course-steps.stepStatus.020",undefined,learnerWorkspaceTextHy));
   if (step.locked) return uiText("learn.workspace.course-steps.stepStatus.021",undefined,learnerWorkspaceTextHy);
   if (step.blocked) return withAttempts(view.reviewRequired ? uiText("learn.workspace.course-steps.stepStatus.022",undefined,learnerWorkspaceTextHy) : uiText("learn.workspace.course-steps.stepStatus.023",undefined,learnerWorkspaceTextHy));
+  if (step.waiting) return uiText("learn.workspace.course-steps.stepStatus.032",undefined,learnerWorkspaceTextHy);
   return questionSummary(step.spec);
 }
 

@@ -8,7 +8,7 @@ import {loopbackOrigin} from './staging-target.mjs';
 export function createClassLearningHooks({page,fixture,target,check,diagnostics}) {
   for(const origin of [target.frontendOrigin,target.backendOrigin])loopbackOrigin(origin);
   const evidence=new Map();
-  const learnerHistory=()=>page.getByRole('list',{name:'Ավարտված աշխատանքների պատմություն',exact:true});
+  const learnerHistory=()=>page.getByTestId('past-work-row');
   const teacherHistory=()=>page.getByTestId('school-work-history').getByRole('list');
   const ok=r=>{assert.equal(r.status,200,r.value?.error);return r.value;};
   const denied=r=>assert.ok([403,404].includes(r.status),'foreign context accepted');
@@ -90,11 +90,11 @@ export function createClassLearningHooks({page,fixture,target,check,diagnostics}
     assert.equal(learned.mastery?.scope,'learner_release_skill');
     assert.equal(learned.mastery.evidenceCount,4);assert.equal(learned.ready,true);
     for(const row of completed.history){assert.equal(row.answered,2);assert.equal(row.correct,2);assert.ok(Number.isFinite(Date.parse(row.completedAt)));}
-    await page.goto(href(c,'progress'));await expect(learnerHistory().getByRole('listitem')).toHaveCount(2);
-    await page.reload();await expect(learnerHistory().getByRole('listitem')).toHaveCount(2);
+    await page.goto(href(c,'progress'));await expect(learnerHistory()).toHaveCount(2);
+    await page.reload();await expect(learnerHistory()).toHaveCount(2);
     await signout('student');await signin(student);
     const reopened=await history(call,c,[diagnostic,practice]);assert.deepEqual(snapshot(reopened),snapshot(completed));
-    await page.goto(href(c,'progress'));await expect(learnerHistory().getByRole('listitem')).toHaveCount(2);
+    await page.goto(href(c,'progress'));await expect(learnerHistory()).toHaveCount(2);
     denied(await call('get-student-dashboard',{enrollmentId:otherSchool.enrollment,curriculumReleaseId:otherSchool.release,unitId:otherSchool.unit}));
     evidence.set(s.label,{ids:[diagnostic,practice],mastery:snapshot(completed)});
     await page.goto(target.frontendOrigin+'/index.html');await expect(page.locator('#mySubjects')).toContainText(s.classEntryName);
@@ -143,7 +143,7 @@ export function createClassLearningHooks({page,fixture,target,check,diagnostics}
     const navigation=ok(await call('get-student-classes',{}));
     const second=navigation.contexts.find(x=>x.classId===s.class&&x.curriculumReleaseId===c.curriculumReleaseId&&x.unitId===c.unitId);assert.ok(second);assert.notEqual(second.enrollmentId,c.enrollmentId);
     const secondDashboard=await history(call,second,[]);assert.equal(secondDashboard.activeSession,null);assert.deepEqual(snapshot(secondDashboard),saved.mastery);
-    await page.goto(href(second,'progress'));await expect(learnerHistory().getByRole('listitem')).toHaveCount(1);await expect(learnerHistory()).toContainText('Ավարտված աշխատանք դեռ չկա');
+    await page.goto(href(second,'progress'));await expect(learnerHistory()).toHaveCount(0);await expect(page.getByTestId('past-work-empty')).toContainText('Ավարտված աշխատանք դեռ չկա');
     await signout('student');await signin(teacher);await page.goto(classUrl(s,control));
     const isolated=await teacherRead(control,{...teacherSelection,assignmentId:s.assignment});const empty=isolated.students.find(x=>x.id===student.id);assert.ok(empty);assert.equal(empty.attempts,0);assert.equal(empty.latestActivityAt,null);
     const emptyDetail=ok(await call('get-teacher-student',{studentId:student.id,classId:s.class,...teacherSelection,assignmentId:s.assignment}));assert.deepEqual(emptyDetail.sessions,[]);assert.deepEqual(emptyDetail.recentAttempts,[]);

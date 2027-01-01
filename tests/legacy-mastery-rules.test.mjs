@@ -92,8 +92,8 @@ test('I-2 result record: deciding score 15/18, S07 reported separately in the sh
   assert.equal(reporting.scoredSkillIds.includes('skill-7'), false);
   assert.equal(Object.hasOwn(reporting.passCriteria.minimumCorrectBySkill, 'skill-7'), false);
   const html = assessmentResultMarkup(reporting, { includeScope: false });
-  assert.match(html, /Ստուգարքն անցած է · 15\/18 · 83%/);
-  assert.match(html, /Պարտադիր և օժանդակ հմտություններ՝ 15\/18 · 83% · հաշվի է առնվում ստուգարքը հանձնելիս/);
+  assert.match(html, /Ստուգումը հանձնված է · 15\/18 · 83%/);
+  assert.match(html, /Պարտադիր և օժանդակ հմտություններ՝ 15\/18 · 83% · հաշվի է առնվում ստուգումը հանձնելիս/);
   assert.match(html, /Լրացուցիչ վերջնարդյունք՝ 0\/2 · 0%<\/p>/);
   assert.doesNotMatch(html, /15\/20|75%/);
 });

@@ -88,8 +88,10 @@ export function mountLearningPlayer({root,supabase,context,skills=[],mode,target
     focusHandoff?.move(root.querySelector('h2'));
     if(!nextStep)return;
     const request=serial;
-    Promise.resolve().then(nextStep).then(next=>{
+    Promise.resolve().then(()=>nextStep(session.id)).then(next=>{
       if(!next||!valid()||request!==serial||!slot.isConnected)return;
+      if(next.checkNote||next.weakSkills?.length)slot.insertAdjacentHTML('beforebegin',`<div class="student-session-again" data-testid="session-weak-skills">${next.checkNote?`<p>${esc(next.checkNote)}</p>`:''}${next.weakSkills?.length?`<h3>${uiText('learning.player.finish.text.3', undefined, learningTextHy)}</h3><ul>${next.weakSkills.map(name=>`<li>${esc(name)}</li>`).join('')}</ul>`:''}</div>`);
+      if(!next.title)return;
       slot.innerHTML=`<p class="student-context">${uiText('learning.player.finish.text.2', undefined, learningTextHy)}</p><h3>${esc(next.title)}</h3>${next.description?`<p>${esc(next.description)}</p>`:''}${next.href?`<a class="button-link" data-testid="session-next-action" href="${esc(next.href)}">${esc(next.action)}</a>`:''}`;
       if(next.href)back.classList.add('ghost');
     }).catch(()=>{});

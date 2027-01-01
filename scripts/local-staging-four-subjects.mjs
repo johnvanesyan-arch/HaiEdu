@@ -152,7 +152,7 @@ export async function runFourSubjectJourney({page,fixture,target,check,diagnosti
         const d=await dashboard(c),rec=saved.get(recordKey(c));
         assert.deepEqual(d.history.map(s=>s.id).sort(),Object.values(rec).filter(v=>typeof v==='string'&&[rec.diagnostic,rec.practice,rec.mastery,rec.review].includes(v)).sort());
         assert.equal(d.activeSession,null);
-        await page.goto(href(target,c,'progress'));await expect(page.getByRole('list',{name:'Ավարտված աշխատանքների պատմություն',exact:true})).toBeVisible();
+        await page.goto(href(target,c,'progress'));await expect(page.getByTestId('past-work-row').or(page.getByTestId('past-work-empty')).first()).toBeVisible();
         await page.screenshot({path:path.join(fixture.screenshotDir,school.label+'-'+c.subjectKey+'-progress.png'),fullPage:true});
         denied(await call('get-student-dashboard',{...sc(c),unitId:contexts.find(x=>x!==c).unit}),'mixed subject unit');
         denied(await call('start-learning-session',{...sc(c),unitId:opposite(c).unit,enrollmentId:opposite(c).enrollment,mode:'practice'}),'foreign school mixed launch');

@@ -25,13 +25,13 @@ test('saved v2 score, groups.total and decision override whole-session scalars w
  const item=sample();item.result.reporting={schemaVersion:'haiedu-assessment-result-v2',passed:false,
   overallScore:{correct:12,answered:16,percent:75},score:{correct:8,answered:10,percent:80},groups:[{label:'Պարտադիր',correct:8,total:10,percent:80},{label:'Լրացուցիչ',correct:4,total:6,percent:67}]};
  const before=JSON.stringify(item),html=historyItemMarkup(item);
- assert.match(html,/8\/10.*80%/);assert.match(html,/4\/6.*67%/);assert.match(html,/Ստուգարքը չի անցել/);
- assert.doesNotMatch(html,/75%|Ստուգարքն անցած է/);assert.equal(JSON.stringify(item),before);
+ assert.match(html,/8\/10.*80%/);assert.match(html,/4\/6.*67%/);assert.match(html,/Ստուգումը դեռ չի հանձնվել/);
+ assert.doesNotMatch(html,/75%|Ստուգումը հանձնված է/);assert.equal(JSON.stringify(item),before);
  item.result.reporting.groups[0].answered=9;assert.match(historyItemMarkup(item),/Պահպանված արդյունքի տվյալները հասանելի չեն/);
 });
 test('diagnostic overall score and fractional point scores stay saved and do not invent a pass',()=>{
  const item=sample();item.mode='diagnostic';item.result.reporting={schemaVersion:'haiedu-assessment-result-v2',overallScore:{correct:12,answered:16,percent:75},groups:[]};
- assert.match(historyItemMarkup(item),/12\/16.*75%/);assert.doesNotMatch(historyItemMarkup(item),/Ստուգարքն անցած է/);
+ assert.match(historyItemMarkup(item),/12\/16.*75%/);assert.doesNotMatch(historyItemMarkup(item),/Ստուգումը հանձնված է/);
  item.result.reporting={schemaVersion:'haiedu-assessment-result-v3',overallScore:{earned:7.25,possible:10,percent:73},groups:[]};
  assert.match(historyItemMarkup(item),/7.25\/10 միավոր.*73%/);
  item.result.reporting.score={earned:'<img>',possible:10,percent:73};
