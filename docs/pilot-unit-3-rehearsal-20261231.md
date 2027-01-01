@@ -101,3 +101,5 @@ Affected production QA: none; this is a document. Production QA not run (paused 
 - Proposed, not built: required skills first, with the number of right answers still needed; the next step names the nearest skill; optional skills folded.
 
 **Unit numbers, 1 January 2027.** John approved showing them "the same way it is in the book". The Algebra book prints «Գլուխ 1» (checked in the book) and its titles already include it. The Physics 7 book (2023), which John then supplied, prints «ԳԼՈՒԽ I» to «ԳԼՈՒԽ VI», and its six chapter titles match the six units in HaiEdu. The stored titles are part of published releases and must not be edited, so the pages add the number from one shared setting for each course. Built with the clearer skill list: [record](unit-numbers-and-needed-skills-20270101.md). English and Armenian still need a check.
+
+**Step 5 follow-up, 1 January 2027.** The book numbers and the clearer list of missing skills are live ([record](unit-numbers-and-needed-skills-20270101.md)). Step 5 is to be repeated by John with the test pupil.

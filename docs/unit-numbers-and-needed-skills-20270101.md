@@ -1,6 +1,6 @@
 # Unit numbers and what the final check still needs — 1 January 2027
 
-**Status:** built and tested on the branch. Not released. Database package not installed. From [rehearsal step 5](pilot-unit-3-rehearsal-20261231.md). John approved both changes as drawn on 1 January 2027.
+**Status:** live since 1 January 2027, 12:59 UTC. From [rehearsal step 5](pilot-unit-3-rehearsal-20261231.md). John approved both changes as drawn on 1 January 2027.
 
 ## Why
 
@@ -49,6 +49,15 @@ The list, the order and the count are shared core and use only each course's own
 ## Also in this pull request: a development package update
 
 `ws` goes from 8.23.0 to 8.23.4 in `package-lock.json`, with the refreshed build record. John approved adding it here. It closes two high-severity alerts (GHSA-w7p6-25gg-jppr, GHSA-25qv-j4h4-x525) and two more findings of `npm audit`, which then reports none. The package comes in only through the tool that builds test versions of server functions. No page file changed. The deployed functions' own copies were not inspected. It replaces Dependabot's pull request 666, whose checks fail because the build record was not refreshed.
+
+## Release evidence, 1 January 2027
+
+- PR 667: all required checks passed on `ba8137ad`. John approved the database install and the merge, and confirmed that no other agent was active.
+- Database package installed at 12:19 UTC as migration `20270101121923`. Read back: the dashboard function and its guard record have the expected fingerprint `416a87c9…`, the new function matches the file, and no application role can call it directly.
+- Read-only check on the live data: of 61 pupil and skill records, the 29 ready ones return 0 and the 32 others return 1 to 4.
+- Merged as `7268448c` at 12:22 UTC. CI passed on that commit, and `haiedu.am` and `www.haiedu.am` were both serving it at 12:59 UTC.
+- GitHub shows no open security alert after the merge, and Dependabot's pull request 666 is closed.
+- No Edge Function was deployed. No Supabase logs were read.
 
 ## Affected production QA
 
