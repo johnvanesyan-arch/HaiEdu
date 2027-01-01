@@ -121,3 +121,8 @@ Affected production QA: none; this is a document. Production QA not run (paused 
 **Step 7, first half, 1 January 2027.** John finished the review and the second attempt opened. Further finding, not built:
 
 7. The page shows 3 of 4 required skills ready while the check is open. This is correct, because after a review the second attempt does not need all skills ready, but the page does not say so. It also does not name the required skill that is still weak (S03).
+
+**Step 7, second half, 1 January 2027.** Second attempt finished at 15:14 UTC and passed: 8 of 10 counted answers, 80%, with at least one right answer in each required skill. The unit's state is "passed", 2 of 3 attempts used. The page and the live data agree. This is the first Physics final check passed on the live site. Further findings, not built:
+
+8. After passing, the page still says 3 of 4 required skills are ready for the check, which reads as if something were missing. The count should go, and the list should be offered as optional practice.
+9. Nothing tells the pupil to go on to the next unit.
