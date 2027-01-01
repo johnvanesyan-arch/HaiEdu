@@ -1,6 +1,6 @@
 # Results, past work and the next unit — 1 January 2027
 
-**Status:** built, not released. From [rehearsal step 7](pilot-unit-3-rehearsal-20261231.md). John approved the drawings and four small fixes on 1 January 2027. The database package needs its own approval and is not installed.
+**Status:** live since 1 January 2027 (seen at 20:00 UTC). From [rehearsal step 7](pilot-unit-3-rehearsal-20261231.md). John approved the drawings and four small fixes on 1 January 2027.
 
 ## Why
 
@@ -21,7 +21,7 @@ John passed Unit 3 as the test pupil and found the «Գնահատումներ» 
 
 Scoring, pass marks, access and questions do not change. At double text size the Progress banner also squeezed its text into one letter per line; that is fixed here.
 
-## Database package, not installed
+## Database package
 
 `supabase/releases/work-history-skills-1` adds two fields to each finished work in `service_student_learning_dashboard`: `targetSkillId` (the practised skill) and `weakSkillIds` (the saved weak skills of a final check). It reads only. `get-student-dashboard` passes the reply through, so no Edge Function is deployed. Without the package the pages work, but do not name practised or weak skills.
 
@@ -38,12 +38,20 @@ All of this is shared core. It reads each course's saved policy, results and uni
 
 - **Database, real functions on an isolated copy:** install, undo and the new fields pass in `tests/skill-readiness-integration.py`.
 - **Browser, invented data:** Assessments and past work at 1280 and 390 px, and at 1280, 768 and 390 px with 200% text; no sideways scrolling and no one-letter columns.
-- **Full suites:** all 1,498 browser tests pass. The full unit run passed 2,422 of 2,432 tests; the other 10 compare the pages with frozen old wording or pin the number of governed files. After recording the approved change in those four test files, all four pass. The whole unit suite was not run again locally; CI runs it.
+- **Full suites:** all 1,498 browser tests pass. The full unit run passed 2,422 of 2,432 tests; the other 10 compare the pages with frozen old wording or pin the number of governed files. After recording the approved change in those four test files, all four pass. CI then passed the whole suite.
 - Not done: a signed-in check on the live site.
 
 **Review finding, fixed before release:** the updated QA scripts expected a question count in rows that are locked or waiting, which show a reason instead. They would have reported false failures. Each row now carries `data-question-count`, and the shared check is tested against the page before the diagnostic, before the first check, after a failed check and after a pass.
 
 **CI finding, fixed before release:** two signed-in test journeys in CI looked for past work as one list. They now use `data-testid` hooks, and both pass locally with the real database functions: 5 final checks and 5 reviews, including a pass and a final failure. The four-subject journey had the same lookup; it was updated but not run.
+
+## Release evidence, 1 January 2027
+
+- PR 668: all required checks passed on `ebcc355f`. John approved the database install and the merge, and confirmed that no other agent was active.
+- Database package installed at 17:42 UTC as migration `20270101174219`. Read back: the dashboard function and its guard record have the expected fingerprint `824abcfe…`, and who may call it is unchanged.
+- Read-only check on the live data: all 36 finished practices have their skill saved, and all 6 finished final checks have a weak-skills list.
+- Merged as `0eb6ef2f` at 19:07 UTC. All required checks passed on that commit at 19:59 UTC, and `haiedu.am` and `www.haiedu.am` were both serving it at 20:00 UTC.
+- No Edge Function was deployed. No Supabase logs were read.
 
 ## Affected production QA
 
