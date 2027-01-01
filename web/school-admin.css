@@ -159,6 +159,9 @@
 .sa-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 /* Choosing a menu item shows the page from the top, with the menu still in view. */
 main > .sa-page { max-width: 56rem; scroll-margin-top: 100vh; }
+/* The school's own pages compare classes side by side, so they use the width of the screen. */
+body[data-role-workspace="school"] main > .sa-page { max-width: 80rem; }
+.school-admin-page .sa-page p { max-width: 75ch; }
 .sa-page:empty { display: none; }
 .school-admin-page .sa-page :is(p, ul, ol, h2) { margin: 0; }
 .school-admin-page .sa-page .message:empty { display: none; }
@@ -231,35 +234,103 @@ a.sa-stat:hover { border-color: var(--forest-control); background: var(--forest-
 a.sa-row:hover strong { text-decoration: underline; }
 
 .sa-fold { min-width: 0; padding: 0 18px; border: 1px solid var(--forest-divider); border-radius: 14px; background: var(--forest-surface); }
-.school-admin-page :is(.sa-fold, .sa-inner-fold, .sa-results details, .class-history) > summary { padding: 10px 0; color: var(--forest-accent); font-weight: 600; line-height: 1.5; cursor: pointer; }
+.school-admin-page :is(.sa-fold, .sa-inner-fold, .class-history) > summary { padding: 10px 0; color: var(--forest-accent); font-weight: 600; line-height: 1.5; cursor: pointer; }
 .sa-fold[open] { padding-bottom: 12px; }
 .sa-fold .sa-fold { border-radius: 10px; }
 .sa-fold-body { min-width: 0; }
 .analytics-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; }
 .analytics-filters .form-field { min-width: 0; margin: 0; }
 
-.sa-results table { display: table; width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; }
-.sa-results thead th:first-child { width: 34%; }
-.sa-results :is(th, td) { padding: 10px 8px; border: 0; border-top: 1px solid var(--forest-divider); background: none; text-align: left; vertical-align: top; }
-.sa-results :is(th, td):first-child { padding-left: 0; }
-.sa-results thead th { padding-top: 0; border-top: 0; color: var(--forest-muted); font-size: .875rem; font-weight: 600; }
-.sa-results tbody th :is(strong, span) { display: block; }
-.sa-results tbody th span { color: var(--forest-muted); font-size: .9rem; font-weight: 400; }
-.sa-results tbody th .sa-result-teachers { display: flex; flex-wrap: wrap; gap: 0 16px; }
+/* Numbers always stand beside their bar. One hue, darker for more. */
+.sa-track { display: block; min-width: 0; height: 8px; overflow: hidden; border-radius: 4px; background: var(--forest-selected); }
+.sa-track > i { display: block; height: 100%; border-radius: 4px; background: var(--forest-accent); }
+.sa-bar { display: flex; align-items: center; gap: 10px; }
+.sa-bar > .sa-track { flex: 1; }
+.sa-bar > b { flex: none; min-width: 4.2rem; white-space: nowrap; }
+.sa-bar.is-low .sa-track > i { background: var(--forest-attention); }
+.sa-dropped { display: block; color: var(--forest-attention); font-size: .9rem; font-style: normal; font-weight: 600; }
+.sa-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sa-kpis strong { color: var(--forest-ink); }
+.sa-kpis .sa-track { margin: 6px 0; }
+
+.sa-home-top { display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; }
+.sa-home-top > #overviewActivity { flex: 3 1 24rem; min-width: 0; }
+.sa-home-top > #overviewTodo { order: 1; flex: 2 1 20rem; min-width: 0; }
+.sa-home-top:not(:has(> :not([hidden]))) { display: none; }
+#overviewActivity > h2 { margin-bottom: 0 !important; color: var(--forest-muted); font-weight: 600; }
+.sa-big { color: var(--forest-accent); font-size: 3rem; font-weight: 700; line-height: 1.2; }
+.sa-weeks { display: flex; }
+.sa-page ol.sa-weeks:not(:empty) { margin-top: 16px; }
+.sa-weeks li { flex: 1; min-width: 0; text-align: center; }
+.sa-week-space { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 9.5rem; padding-top: 1.6rem; border-bottom: 1px solid var(--forest-divider); }
+.sa-weeks b { margin-top: -1.6rem; color: var(--forest-muted); font-size: .875rem; font-weight: 400; line-height: 1.6rem; }
+.sa-weeks i { flex: 0 0 auto; width: calc(100% - 6px); max-width: 2.25rem; border-radius: 4px 4px 0 0; background: #93bfa2; }
+.sa-weeks li:last-child i { background: var(--forest-accent); }
+.sa-weeks li:last-child b { color: var(--forest-ink); font-weight: 700; }
+.sa-weeks small { color: var(--forest-muted); font-size: .8rem; white-space: nowrap; }
+
+.sa-page table.sa-table { display: table; width: 100%; min-width: 0; margin-top: 12px; table-layout: fixed; border-collapse: collapse; }
+.sa-table :is(th, td) { padding: 10px 16px 10px 0; border: 0; border-top: 1px solid var(--forest-divider); background: none; text-align: left; vertical-align: middle; overflow-wrap: anywhere; }
+.sa-table thead th { padding-top: 0; border-top: 0; color: var(--forest-muted); font-size: .875rem; font-weight: 600; }
+.sa-table tbody th > span { display: block; color: var(--forest-muted); font-size: .9rem; font-weight: 400; }
+.sa-class-table th:first-child { width: 24%; }
+.sa-class-table th:nth-child(3) { width: 34%; }
+.sa-chapter-table th:first-child { width: 28%; }
+.sa-class-link, .sa-back { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--forest-accent); font-weight: 700; }
+.sa-table .sa-class-link { align-items: flex-end; }
+.sa-back { justify-self: start; font-weight: 600; text-decoration: none; }
+.sa-cell-label, .sa-row .sa-cell-label { display: none; }
+.sa-results .sa-cell-label { display: none !important; }
+#classTeachers { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
+#classTeachers:has(> .sa-result-teachers:empty) { display: none; }
+.sa-result-teachers { display: flex; flex-wrap: wrap; gap: 0 16px; }
 .sa-result-teachers:empty { display: none !important; }
 .sa-result-teachers a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--forest-accent); font-weight: 600; overflow-wrap: anywhere; }
-.sa-results td { font-weight: 600; }
-.sa-cell-label { display: none; }
-.sa-results .sa-results-more td { padding-top: 0; border-top: 0; font-weight: 400; }
-.sa-results-more li { padding: 6px 0; }
-.sa-results-more li :is(strong, span) { display: block; }
+.sa-class-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: start; gap: 16px; }
+.sa-class-body:has(> #classActivity[hidden]) { grid-template-columns: minmax(0, 1fr); }
+
+.sa-filters .sa-inner-fold { margin-top: 4px; }
+.sa-grids { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); align-items: start; gap: 16px; }
+.sa-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--forest-muted); font-size: .9rem; }
+.sa-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.sa-legend i { width: 1rem; height: 1rem; border: 1px solid var(--forest-divider); border-radius: 4px; }
+.sa-scroll { overflow-x: auto; }
+.sa-results table { display: table; width: 100%; min-width: calc(10rem + var(--chapters) * 5.5rem); table-layout: fixed; border-collapse: collapse; }
+.sa-results table { max-width: calc(10rem + var(--chapters) * 12rem); }
+/* Many chapters take the whole row, so that none is out of sight on a computer. */
+.sa-results.is-wide { grid-column: 1 / -1; }
+.sa-results :is(th, td) { padding: 3px; border: 0; background: var(--forest-surface); text-align: left; vertical-align: middle; }
+.sa-results th:first-child { position: sticky; left: 0; width: 10rem; padding-left: 0; }
+.sa-results thead th { color: var(--forest-muted); font-size: .875rem; font-weight: 600; overflow-wrap: anywhere; }
+.sa-results thead th:not(:first-child) { text-align: center; }
+.sa-results tbody th :is(a, strong) { overflow-wrap: anywhere; }
+.sa-results tbody th > strong { display: block; }
+.sa-results .sa-result-teachers a { font-size: .9rem; font-weight: 400; }
+.sa-heat { display: block; padding: 12px 4px; border-radius: 8px; font-weight: 600; text-align: center; white-space: nowrap; }
+.sa-heat:not([data-step]) { color: var(--forest-muted); }
+[data-step="0"] { background: #edf4ee; }
+[data-step="1"] { background: #c9dfce; }
+[data-step="2"] { background: #93bfa2; }
+[data-step="3"] { background: #3a7557; }
+.sa-heat[data-step="3"] { color: #fff; }
+@media (forced-colors: active) { .sa-track > i, .sa-weeks i { background: CanvasText !important; } .sa-track, .sa-heat { border: 1px solid CanvasText; } }
+
+/* Teachers: one row each, in columns while there is room. */
+.sa-teacher-columns, .sa-teacher-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr) 1rem; align-items: center; gap: 12px 16px; }
+.sa-teacher-columns { padding: 6px 0; color: var(--forest-muted); font-size: .875rem; font-weight: 600; }
+.sa-chips { display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px; }
+.sa-chips b { padding: 2px 9px; border-radius: 8px; background: var(--forest-selected); color: var(--forest-ink); font-weight: 600; }
+.sa-row .sa-bar { display: flex; }
+.sa-row .sa-bar b { color: var(--forest-ink); }
+.sa-pupils .sa-row { min-height: 3rem; padding: 2px 0; }
+.sa-pupils .sa-place { flex: 0 0 30%; color: var(--forest-ink); }
 
 .sa-year p { margin-bottom: 12px !important; color: var(--forest-muted); }
 .sa-year p:last-child { margin: 10px 0 0 !important; }
 .sa-year strong { display: block; }
 
 /* Pupils: the choice for next year sits beside the name; on a phone it moves below. */
-.sa-years button[aria-pressed="true"] { border-color: var(--forest-accent); background: var(--forest-accent); color: #fff; }
+:is(.sa-years, #pupilsClasses) button[aria-pressed="true"] { border-color: var(--forest-accent); background: var(--forest-accent); color: #fff; }
 .sa-fold-body > .sa-actions { margin: 6px 0 12px; }
 .sa-plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 9rem; align-items: center; gap: 8px 12px; padding: 10px 0; }
 .sa-plan strong { overflow-wrap: anywhere; }
@@ -290,17 +361,27 @@ a.sa-row:hover strong { text-decoration: underline; }
   .sa-todo-list li a { margin-top: 10px; }
   .sa-form, .analytics-filters { grid-template-columns: minmax(0, 1fr); }
   .sa-form-wide { grid-column: auto; }
-  .sa-results :is(table, tbody) { display: block; }
-  .sa-results thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .sa-results tbody tr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 10px 0; border-top: 1px solid var(--forest-divider); }
-  .sa-results tbody tr:not(.sa-results-more) td { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
-  .sa-results tbody tr:first-child { padding-top: 0; border-top: 0; }
-  .sa-results :is(tbody th, td) { min-width: 0; padding: 0; border: 0; }
-  .sa-results tbody th { margin-bottom: 4px; }
-  .sa-results tbody th :is(strong, span) { display: inline; }
-  .sa-results tbody th > span:not(.sa-result-teachers) { margin-left: 8px; }
-  .sa-cell-label { display: block; color: var(--forest-muted); font-size: .9375rem; font-weight: 400; }
-  .sa-results tbody tr.sa-results-more { display: block; padding: 0 0 8px; border-top: 0; }
+  .sa-kpis { grid-template-columns: minmax(0, 1fr); }
+  .sa-class-body { grid-template-columns: minmax(0, 1fr); }
+  .sa-home-top > #overviewTodo { order: 0; flex-basis: 100%; }
+  .sa-home-top > #overviewActivity { flex-basis: 100%; }
+  .sa-big { font-size: 2.5rem; }
+  /* The class page names the teacher and the chapter; here the class and its pupils matter. */
+  .sa-class-table :is(th, td):is(:nth-child(2), :nth-child(4)) { display: none; }
+  .sa-class-table th:first-child { width: 42%; }
+  .sa-class-table th:nth-child(3) { width: auto; }
+  .sa-chapter-table, .sa-chapter-table tbody { display: block !important; }
+  .sa-chapter-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sa-chapter-table tr { display: block; padding: 10px 0; border-top: 1px solid var(--forest-divider); }
+  .sa-chapter-table :is(tbody th, td) { display: block; width: auto !important; padding: 4px 0; border: 0; }
+  .sa-cell-label, .sa-row .sa-cell-label { display: block; color: var(--forest-muted); font-size: .9rem; font-weight: 400; }
+  .sa-results table { min-width: calc(5.5rem + var(--chapters) * 4.75rem); }
+  .sa-results th:first-child { width: 5.5rem; }
+  .sa-teacher-columns { display: none; }
+  .sa-teacher-row { grid-template-columns: minmax(0, 1fr) 1rem; }
+  .sa-teacher-row > * { grid-column: 1; }
+  .sa-teacher-row > i { grid-column: 2; grid-row: 1; }
+  .sa-teacher-active:empty { display: none !important; }
 }
 
 /* Enlarged text on a phone: one column everywhere. */
@@ -314,6 +395,23 @@ a.sa-row:hover strong { text-decoration: underline; }
   .sa-invites li > div { flex: 1 1 100% !important; }
   .sa-row { flex-wrap: wrap; }
   .sa-row > div { flex: 1 0 80%; }
+  /* Half of the weeks, so that the dates stay readable. */
+  .sa-weeks li:nth-child(-n+4) { display: none; }
+  .sa-class-table, .sa-class-table tbody { display: block !important; }
+  .sa-class-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sa-class-table tr { display: block; padding: 10px 0; border-top: 1px solid var(--forest-divider); }
+  .sa-class-table tbody :is(th, td):is(:first-child, :nth-child(3)) { display: block; width: auto !important; padding: 0; border: 0; }
+  /* One class under another: chapters outside the screen would be easy to miss. */
+  .sa-results table { min-width: 0; max-width: none; }
+  .sa-results :is(table, tbody, tbody th) { display: block; }
+  .sa-results tbody th { position: static !important; width: auto !important; }
+  .sa-results thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sa-results tr { display: block; padding: 10px 0; border-top: 1px solid var(--forest-divider); }
+  .sa-results td { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sa-results .sa-heat { min-width: 50%; padding: 6px; }
+  .sa-results .sa-cell-label { display: block !important; }
+  .sa-pupils .sa-row { padding: 10px 0; }
+  .sa-pupils .sa-place { flex-basis: 100%; }
 }
 .sa-actions > :is(a, button) { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .sa-year [data-testid="school-year-start"]:not(:empty) { margin-top: 16px; }

@@ -190,3 +190,46 @@ test('school admin cannot select another school and platform admin requires AAL2
   assert.equal(weakAdmin.status, 403);
   assert.equal(weakAdmin.body.error, 'mfa_required');
 });
+
+const classPupil = (id, student_id, values = {}) => ({ id, student_id, class_id: classA, subject_program_id: programmeA, status: 'active', valid_from: '2026-09-01T00:00:00Z', valid_to: null, ...values });
+const now = Date.parse('2026-12-10T12:00:00Z');
+const daysAgo = (days) => new Date(now - days * 86400000).toISOString();
+const work = (id, pupil, days, values = {}) => session({ id, institutional_class_enrollment_id: `e-${pupil}`, student_id: pupil,
+  class_id: classA, subject_program_id: programmeA, started_at: daysAgo(days), completed_at: daysAgo(days), ...values });
+
+test('a class counts pupils who passed, so a second attempt adds nobody and takes no pass away', () => {
+  const { classes: [klass] } = aggregateSchoolPerformanceAnalytics({
+    enrollments: [classPupil('e-a', 'a'), classPupil('e-b', 'b'), classPupil('e-c', 'c')],
+    sessions: [
+      work('1', 'a', 5, { mode: 'mastery_check', assessment_result: 'failed' }), work('2', 'a', 4, { mode: 'mastery_check', assessment_result: 'passed' }),
+      work('3', 'a', 3, { mode: 'mastery_check', assessment_result: 'failed', curriculum_release_id: 'release-b' }),
+      work('4', 'b', 2, { mode: 'mastery_check', assessment_result: 'failed' }), work('5', 'b', 20, { mode: 'diagnostic' }), work('6', 'b', 1),
+      work('7', 'c', 1, { mode: 'diagnostic', status: 'in_progress', completed_at: null }),
+    ], reviewSessions: [], now,
+  });
+  assert.deepEqual(klass, { classId: classA, subjectProgramId: programmeA, students: 3, currentStudents: 3, weeks: [0, 0, 0, 0, 0, 1, 0, 3],
+    units: [{ unitCode: 'UNIT-A', started: 3, diagnosticCompleted: 1, practiceCompleted: 1, checkAttempted: 2, checkPassed: 1, recent: 3, lastActivityAt: daysAgo(1) }] });
+});
+
+test('a week counts different pupils who started or finished work in it, and only pupils who are in the class now', () => {
+  const analytics = aggregateSchoolPerformanceAnalytics({
+    enrollments: [classPupil('e-a', 'a'), classPupil('e-b', 'b'), classPupil('e-left', 'left', { status: 'ended', valid_to: daysAgo(1) }),
+      { ...classPupil('other', 'a'), class_id: 'class-b' }],
+    sessions: [work('1', 'a', 1), work('2', 'a', 2), work('3', 'a', 8, { completed_at: daysAgo(6) }), work('4', 'left', 2), work('5', 'b', 7),
+      work('6', 'b', 60), work('7', 'b', -1), work('8', 'a', 3, { institutional_class_enrollment_id: 'other', class_id: 'class-b' })],
+    reviewSessions: [], now,
+  });
+  assert.equal(analytics.activity.currentStudents, 2);
+  assert.deepEqual(analytics.activity.weeks.map((week) => week.students), [0, 0, 0, 0, 0, 0, 2, 1]);
+  assert.deepEqual(analytics.activity.weeks.at(-1), { from: daysAgo(7), to: daysAgo(0), students: 1 });
+  const [first, second] = analytics.classes;
+  assert.deepEqual([first.students, first.currentStudents, first.weeks.at(-1)], [3, 2, 1]);
+  assert.deepEqual([second.classId, second.students, second.weeks.at(-1)], ['class-b', 1, 1]);
+});
+
+test('the class and week figures carry no pupil name, address or id', async () => {
+  const { body } = await invokeEndpoint();
+  assert.equal(body.analytics.classes[0].students, 1);
+  assert.equal(body.analytics.activity.weeks.length, 8);
+  assert.doesNotMatch(JSON.stringify(body), /student-a|enrollment-a|student_id|studentId|email/);
+});

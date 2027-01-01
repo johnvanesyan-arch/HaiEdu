@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- school-admin-dashboard-20270101 -->
+**1 January 2027 UTC — [School admin pages: activity, class results and compact lists](school-admin-dashboard-20270101.md).** **Built, not released.** Home shows how many pupils worked in the last 7 days, eight weeks of activity and the least active classes first. Results are one grid of classes and chapters per subject, and each class has its own page. Passes count pupils, not attempts, everywhere. Teachers and Pupils are compact lists. The function `get-school-performance-analytics` must be deployed first and waits for John's approval; there is no database change. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- results-and-past-work-20270101 -->
 **1 January 2027 UTC — [Results, past work and the next unit](results-and-past-work-20270101.md).** **Built, not released.** After a passed final check the pupil gets a button to the next unit. The Assessments page shows the attempts against the needed mark, the other work and short rules. Past work is one row each under its day. The pass wording is now «Ստուգումը հանձնված է» on pupil, teacher and school pages. Database package `work-history-skills-1` names the practised and weak skills; it is not installed and waits for John's approval. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

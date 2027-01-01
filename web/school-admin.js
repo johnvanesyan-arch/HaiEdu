@@ -6,7 +6,7 @@ import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import {analyticsClassOptions,analyticsClassLabel} from './class-history.mjs';
 import { signOutAccount } from './account-signout.mjs';
 import { renderEvidenceGroups } from "./analytics-provenance.mjs";
-import { renderSchoolResults, showResultTeachers } from "./school-results.mjs";
+import { renderSchoolResults, showResultTeachers, classResults, classAddress, classFromAddress, className, element, partOf, passTotals, setBar, shareBar, teacherPlace, weekChart } from "./school-results.mjs";
 import { createClient } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 import { createSchoolPupils } from "./school-pupils.mjs";
@@ -17,9 +17,10 @@ const supabase = window.__haieduSupabaseClient ||= createClient(SUPABASE_URL, SU
 const $ = (id) => document.getElementById(id);
 const dashboardState = {
   schools: [], invitations: [], years: new Map(), teachers: new Map(), analyticsOptions: null,
-  // Participation of the whole current year. Filters on the Results page never change Home.
-  participation: new Map(), invitationsLoaded: false, failed: new Set(),
-  // Teachers with their classes and students, read once for Home and Results.
+  // Results of the whole current year, for Home, Teachers and the class pages. Filters on the
+  // Results page only change what that page shows.
+  results: new Map(), shownResults: null, allClasses: false, invitationsLoaded: false, failed: new Set(),
+  // Teachers with their classes and students, read once for Home's reminder about empty classes.
   classTeachers: new Map(), rosters: new Map(), homeAsked: new Set(),
 };
 let accountVersion = 0;
@@ -141,7 +142,7 @@ function emptyClasses(schoolId, year) {
   return [...found.values()];
 }
 
-const homeIsOpen = () => !["#teachersPanel", "#teacherPanel", "#pendingPanel", "#pupilsPanel", "#resultsPanel", "#yearPanel"].includes(location.hash);
+const homeIsOpen = () => !["#teachersPanel", "#teacherPanel", "#pendingPanel", "#pupilsPanel", "#resultsPanel", "#yearPanel"].includes(location.hash) && !classFromAddress(location.hash);
 
 // Home asks once per visit, however many parts of the page arrive after each other.
 async function findEmptyClasses(schoolId) {
@@ -183,6 +184,10 @@ function renderTodo(schoolId, year, teachers, invitations, fresh) {
       owners.size === 1 ? uiText("admin.school_admin.todo.openTeacher",undefined,adminTextHy) : uiText("admin.school_admin.todo.openTeachers",undefined,adminTextHy),
       owners.size === 1 ? teacherAddress({ membership_id: empty[0].teacher.membershipId }, schoolId) : "#teachersPanel"]);
   }
+  for (const item of currentClasses(schoolId).filter((row) => row.dropped).slice(0, 3)) tasks.push([
+    uiText("admin.school_admin.todo.dropped",{name:String(item.label)},adminTextHy),
+    uiText("admin.school_admin.todo.droppedDetail",{programme:String(item.programme),part:String(partOf(item.last, item.size)),before:String(item.previous)},adminTextHy),
+    uiText("admin.school_admin.todo.openClass",undefined,adminTextHy), classAddress(item)]);
   $("overviewTodoList").replaceChildren(...tasks.map(([titleText, detailText, label, href]) => {
     const item = document.createElement("li"), body = document.createElement("div");
     const title = document.createElement("strong"), detail = document.createElement("span");
@@ -197,18 +202,102 @@ function renderTodo(schoolId, year, teachers, invitations, fresh) {
   $("overviewTodo").hidden = fresh && !tasks.length;
 }
 
+// Classes with pupils in the running year. Without class figures, or between years, there are none to show.
+function currentClasses(schoolId) {
+  if (!runningYear(dashboardState.years.get(schoolId))) return [];
+  return (classResults(dashboardState.results.get(schoolId)) ?? []).filter((item) => item.active && item.size > 0);
+}
+
+function teachersOfClass(classId) {
+  const schoolId = $("overviewSchool").value;
+  return (dashboardState.teachers.get(schoolId) ?? [])
+    .filter((teacher) => teacher.membership_status === "active" && teacher.classes?.some((klass) => klass.classId === classId))
+    .map((teacher) => ({ name: teacherName(teacher), href: teacherAddress(teacher, schoolId) }));
+}
+
+function renderActivity(schoolId, year, fresh) {
+  const payload = dashboardState.results.get(schoolId), activity = payload?.analytics?.activity;
+  const shown = Boolean(payload && year && !fresh && runningYear(dashboardState.years.get(schoolId)));
+  const total = Number(activity?.currentStudents ?? 0), weeks = activity?.weeks ?? [], values = weeks.map((week) => Number(week.students));
+  $("overviewActivity").hidden = !shown;
+  $("overviewActive").textContent = partOf(values.at(-1), total);
+  $("overviewActiveNote").textContent = !activity ? uiText("admin.school_admin.activityMissing",undefined,adminTextHy)
+    : total ? uiText("admin.school_admin.activeBefore",{count:String(values.at(-2) ?? 0)},adminTextHy) : uiText("admin.school_admin.activityNone",undefined,adminTextHy);
+  weekChart($("overviewWeeks"), weeks, total ? values : [], total);
+
+  const classes = shown ? currentClasses(schoolId).sort((a, b) => a.last / a.size - b.last / b.size) : [], first = 6;
+  const listed = dashboardState.allClasses ? classes : classes.slice(0, first);
+  $("overviewClassList").hidden = !classes.length;
+  $("overviewClassRows").replaceChildren(...listed.map((item) => {
+    const row = element("tr"), name = element("th"), teacher = element("td"), active = element("td");
+    row.dataset.testid = "school-home-class";
+    name.scope = "row";
+    name.append(className(item, true), element("span", "", item.programme));
+    teacher.append(teacherPlace(item.classId));
+    active.append(shareBar(item.last, item.size, item.dropped));
+    if (item.dropped) active.append(element("em", "sa-dropped", uiText("admin.school_admin.dropped",undefined,adminTextHy)));
+    row.append(name, teacher, active, element("td", "", item.lately?.short ?? "—"));
+    return row;
+  }));
+  showResultTeachers($("overviewClassRows"), teachersOfClass);
+  $("overviewClassMore").hidden = listed.length === classes.length;
+  $("overviewClassMore").textContent = uiText("admin.school_admin.showAllClasses",{count:String(classes.length)},adminTextHy);
+}
+
+// One class and subject: how many pupils work, and how far they are in each chapter.
+function renderClassPage() {
+  const wanted = classFromAddress(location.hash), schoolId = $("overviewSchool").value;
+  if (!wanted) return;
+  const whole = dashboardState.results.get(schoolId);
+  const find = (payload) => (classResults(payload) ?? []).find((row) => row.classId === wanted.classId && row.programmeId === wanted.programmeId);
+  // The whole year first: a chosen chapter on the Results page must not hide the others here.
+  const item = find(whole) ?? find(dashboardState.shownResults);
+  $("classBody").hidden = !item;
+  $("classTitle").textContent = item?.label ?? uiText("admin.school_results.class",undefined,adminTextHy);
+  $("classScope").textContent = item ? `${item.programme} · ${item.size && item.size < item.students
+    ? uiText("admin.school_admin.class.studentsLeft",{count:String(item.size),total:String(item.students)},adminTextHy)
+    : uiText("admin.school_admin.class.students",{count:String(item.students)},adminTextHy)}` : "";
+  $("classTeachers").replaceChildren(...(item ? [element("span", "", uiText("admin.school_admin.class.teacher",undefined,adminTextHy)), teacherPlace(item.classId)] : []));
+  if (!item) {
+    const failed = loadFailed("results", schoolId) && !whole;
+    for (const id of ["classWeeks", "classChapters"]) $(id).replaceChildren();
+    return message("classMessage", failed ? uiText("admin.school_admin.loadSchoolAnalytics.4",undefined,adminTextHy)
+      : !whole ? uiText("admin.school_admin.loadSchoolAnalytics",undefined,adminTextHy)
+        : classResults(whole) ? uiText("admin.school_admin.class.missing",undefined,adminTextHy)
+          : uiText("admin.school_results.unavailable",undefined,adminTextHy), failed);
+  }
+  showResultTeachers($("classTeachers"), teachersOfClass);
+  message("classMessage", item.chapters.length ? "" : uiText("admin.school_admin.class.noWork",undefined,adminTextHy));
+  $("classActivity").hidden = !currentClasses(schoolId).some((row) => row.classId === item.classId && row.programmeId === item.programmeId);
+  $("classActiveTitle").textContent = uiText("admin.school_admin.class.active",{part:String(partOf(item.last, item.size))},adminTextHy);
+  weekChart($("classWeeks"), whole?.analytics?.activity?.weeks ?? [], item.weeks, item.size);
+  const names = { diagnosticCompleted: uiText("admin.school_results.diagnostic",undefined,adminTextHy),
+    practiceCompleted: uiText("admin.school_results.practice",undefined,adminTextHy), checkPassed: uiText("admin.school_results.mastery",undefined,adminTextHy) };
+  $("classChapters").replaceChildren(...item.chapters.map((chapter) => {
+    const row = element("tr"), name = element("th", "", chapter.label);
+    row.dataset.testid = "school-class-chapter";
+    name.scope = "row";
+    row.append(name, ...Object.entries(names).map(([key, label]) => {
+      const cell = element("td");
+      cell.append(element("span", "sa-cell-label", label), shareBar(Number(chapter[key] ?? 0), item.students));
+      return cell;
+    }));
+    return row;
+  }));
+}
+
 function renderOverview() {
   const schoolId = $("overviewSchool")?.value;
   const school = dashboardState.schools.find((item) => item.id === schoolId);
   if (!school) return;
   const years = dashboardState.years.get(schoolId), teachers = dashboardState.teachers.get(schoolId);
-  const participation = dashboardState.participation.get(schoolId);
+  const results = dashboardState.results.get(schoolId)?.analytics;
   const invitations = dashboardState.invitationsLoaded
     ? dashboardState.invitations.filter((invite) => invite.school_id === schoolId) : null;
   const year = currentYear(years);
   const failed = {
     invitations: loadFailed("invitations", ""), years: loadFailed("years", schoolId),
-    teachers: loadFailed("teachers", schoolId), results: loadFailed("results", schoolId) && !participation,
+    teachers: loadFailed("teachers", schoolId), results: loadFailed("results", schoolId) && !results,
   };
   const missing = uiText("admin.school_admin.notLoaded",undefined,adminTextHy);
   $("overviewTitle").textContent = school.name;
@@ -221,10 +310,10 @@ function renderOverview() {
       : waiting ? uiText("admin.school_admin.waitingInvites",{count:String(waiting)},adminTextHy) : "";
   $("overviewClasses").textContent = teachers ? String(teachers.filter(isWorking).flatMap(activeClasses).length) : "—";
   $("overviewClassesNote").textContent = failed.teachers ? missing : "";
-  $("overviewParticipation").textContent = participation?.enrolled
-    ? `${participation.students} / ${participation.enrolled}` : "—";
-  $("overviewParticipationNote").textContent = failed.results ? missing
-    : participation && !participation.enrolled ? uiText("admin.school_admin.noStudents",undefined,adminTextHy) : "";
+  const enrolled = results ? Number(results.activity?.currentStudents ?? results.enrollment?.students ?? 0) : null;
+  $("overviewPupils").textContent = enrolled ? String(enrolled) : "—";
+  $("overviewPupilsNote").textContent = failed.results ? missing
+    : enrolled === 0 ? uiText("admin.school_admin.noStudents",undefined,adminTextHy) : "";
   $("overviewYear").textContent = year?.label ?? "—";
   $("overviewYearNote").textContent = failed.years ? missing
     : year ? uiText("admin.school_admin.yearUntil",{date:String(numericDate(year.ends_on) ?? "—")},adminTextHy)
@@ -246,6 +335,7 @@ function renderOverview() {
   $("overviewSteps").hidden = !fresh;
   $("overviewToday").hidden = fresh;
   if (fresh) renderSteps(year, teachers, invitations);
+  renderActivity(schoolId, year, fresh);
   if (complete) renderTodo(schoolId, year, teachers, invitations, fresh);
   else $("overviewTodo").hidden = true;
   if (complete && year && !fresh) void findEmptyClasses(schoolId);
@@ -260,26 +350,29 @@ function replaceAnalyticsOptions(select, rows, allLabel, selectedValue = "") {
   select.value = available ? selectedValue : "";
 }
 
-function partOf(value, total) {
-  return Number(total ?? 0) > 0 ? `${Number(value ?? 0)} / ${Number(total)}` : "—";
+function showTotal(id, value, total) {
+  $(id).textContent = partOf(value, total);
+  setBar($(`${id}Bar`), Number(value ?? 0), Number(total ?? 0));
 }
 
 function renderSchoolAnalytics(payload) {
   const analytics = payload?.analytics;
   if (!analytics) return;
   const enrollmentContexts = Number(analytics.enrollment?.contexts ?? 0);
-  $("analyticsParticipation").textContent = partOf(analytics.participation?.students, analytics.enrollment?.students);
-  $("analyticsDiagnostic").textContent = partOf(analytics.diagnostic?.completedContexts, analytics.diagnostic?.eligibleContexts ?? enrollmentContexts);
-  $("analyticsMastery").textContent = partOf(analytics.mastery?.passedContexts, analytics.mastery?.attemptedContexts);
-  $("analyticsReview").textContent = String(Number(analytics.chapterReview?.completedSessions ?? 0));
+  // Passes come from the class grid itself, so the total and the grid always agree.
+  const classes = classResults(payload), passes = passTotals(classes ?? []);
+  showTotal("analyticsParticipation", analytics.participation?.students, analytics.enrollment?.students);
+  showTotal("analyticsDiagnostic", analytics.diagnostic?.completedContexts, analytics.diagnostic?.eligibleContexts ?? enrollmentContexts);
+  showTotal("analyticsMastery", classes ? passes.passed : analytics.mastery?.passedContexts, classes ? passes.attempted : analytics.mastery?.attemptedContexts);
+  $("analyticsReview").textContent = uiText("admin.school_admin.reviews",{count:String(Number(analytics.chapterReview?.completedSessions ?? 0))},adminTextHy);
   const chosen = ["analyticsYearFilter", "analyticsProgrammeFilter", "analyticsClassFilter", "analyticsReleaseFilter", "analyticsUnitFilter"]
     .filter((id) => $(id).value).map((id) => $(id).selectedOptions[0].textContent);
   if (!$("analyticsProgrammeFilter").value && !$("analyticsClassFilter").value)
     chosen.splice(1, 0, uiText("admin.school_admin.allSubjects",undefined,adminTextHy));
   $("analyticsScope").textContent = chosen.join(" · ");
 
-  renderSchoolResults($("analyticsResults"), payload);
-  void linkResultTeachers();
+  renderSchoolResults($("analyticsResults"), payload, { linked: true });
+  showResultTeachers($("analyticsResults"), teachersOfClass);
   renderEvidenceGroups($("analyticsEvidenceGroups"),payload);
   $("analyticsDetails").hidden = false;
   if (!enrollmentContexts) message("analyticsMessage", uiText("admin.school_admin.renderSchoolAnalytics.6",undefined,adminTextHy));
@@ -287,8 +380,8 @@ function renderSchoolAnalytics(payload) {
   else message("analyticsMessage", "");
 }
 
-// Only the overview says who teaches a class by its id and which students are in it. It is a
-// larger reply, so it is read once per school. A failed read is tried again on the next visit.
+// Only the overview says which students are in a class. It is a larger reply, so Home alone asks
+// for it, once per school. A failed read is tried again on the next visit.
 async function readClassTeachers(schoolId) {
   const version = accountVersion;
   if (!dashboardState.classTeachers.has(schoolId)) {
@@ -310,18 +403,6 @@ async function readClassTeachers(schoolId) {
   }
 }
 
-// Without the overview the results stay complete, only without the links.
-async function linkResultTeachers() {
-  const schoolId = $("overviewSchool").value;
-  if (location.hash !== "#resultsPanel" || !$("analyticsResults").childElementCount) return;
-  const teachers = await readClassTeachers(schoolId);
-  if (!teachers || $("overviewSchool").value !== schoolId) return;
-  showResultTeachers($("analyticsResults"), (classId) => teachers
-    .filter((teacher) => teacher.classes?.some((klass) => klass.id === classId))
-    .map((teacher) => ({ name: teacher.displayName || uiText("admin.school_admin.nameText",undefined,adminTextHy),
-      href: teacherAddress({ membership_id: teacher.membershipId }, schoolId) })));
-}
-
 async function loadSchoolAnalytics({ resetFilters = false } = {}) {
   const version = ++analyticsLoadVersion;
   const schoolId = $("overviewSchool")?.value;
@@ -338,7 +419,9 @@ async function loadSchoolAnalytics({ resetFilters = false } = {}) {
   const requestedReleaseId = resetFilters ? "" : $("analyticsReleaseFilter").value;
   const requestedUnitId = resetFilters ? "" : $("analyticsUnitFilter").value;
   const wholeYear = !requestedYearId && !requestedProgrammeId && !requestedClassId && !requestedReleaseId && !requestedUnitId;
-  for (const id of ["analyticsParticipation","analyticsDiagnostic","analyticsMastery","analyticsReview"]) $(id).textContent = "—";
+  dashboardState.shownResults = null;
+  for (const id of ["analyticsParticipation","analyticsDiagnostic","analyticsMastery"]) showTotal(id, 0, 0);
+  $("analyticsReview").textContent = "";
   $("analyticsScope").textContent = "";
   $("analyticsEvidenceGroups").replaceChildren();
   $("analyticsResults").replaceChildren();
@@ -367,7 +450,7 @@ async function loadSchoolAnalytics({ resetFilters = false } = {}) {
     const code = await functionErrorCode(error);
     if (version !== analyticsLoadVersion || $("overviewSchool").value !== schoolId) return;
     refresh.hidden = false;
-    if (wholeYear) { markLoad("results", schoolId, true); renderOverview(); }
+    if (wholeYear) { markLoad("results", schoolId, true); renderOverview(); renderClassPage(); }
     message("analyticsMessage", (rateLimitMessage(error) ?? (code === "analytics_scope_unavailable"
       ? uiText("admin.school_admin.loadSchoolAnalytics.3",undefined,adminTextHy)
       : uiText("admin.school_admin.loadSchoolAnalytics.4",undefined,adminTextHy))), true);
@@ -377,10 +460,12 @@ async function loadSchoolAnalytics({ resetFilters = false } = {}) {
   refresh.hidden = true;
   if (wholeYear) {
     markLoad("results", schoolId, false);
-    dashboardState.participation.set(schoolId, {students: Number(data.analytics.participation?.students ?? 0),
-      enrolled: Number(data.analytics.enrollment?.students ?? 0)});
+    dashboardState.results.set(schoolId, data);
     renderOverview();
+    if (dashboardState.teachers.has(schoolId)) renderTeacherRoster(dashboardState.teachers.get(schoolId), schoolId);
   }
+  dashboardState.shownResults = data;
+  renderClassPage();
   dashboardState.analyticsOptions = data.options;
   replaceAnalyticsOptions($("analyticsYearFilter"), data.options.academicYears ?? [], null, data.scope?.academicYearId ?? "");
   replaceAnalyticsOptions($("analyticsProgrammeFilter"), data.options.programmes ?? [], uiText("admin.school_admin.loadSchoolAnalytics.5",undefined,adminTextHy), data.scope?.subjectProgramId ?? "");
@@ -628,14 +713,24 @@ function teacherRow(teacher, schoolId) {
   detail.textContent = ended ? (teacher.email || uiText("admin.school_admin.teacherCard.2",undefined,adminTextHy))
     : subjects.join(", ") || uiText("admin.school_admin.teacherCard.16",undefined,adminTextHy);
   main.append(name, detail);
-  const state = document.createElement("em");
-  const count = activeClasses(teacher).length;
+  const state = document.createElement("em"), classes = activeClasses(teacher);
   state.textContent = teacher.account_status === "suspended" ? uiText("admin.school_admin.teacherCard.3",undefined,adminTextHy)
     : teacher.account_status === "archived" ? uiText("admin.school_admin.teacherCard.4",undefined,adminTextHy)
       : teacher.account_status !== "active" ? uiText("admin.school_admin.teacherCard.5",undefined,adminTextHy)
         : membership.key !== "active" ? ""
-          : count ? uiText("admin.school_admin.classCount",{count:String(count)},adminTextHy) : uiText("admin.school_admin.noClass",undefined,adminTextHy);
-  row.append(main, state);
+          : classes.length ? "" : uiText("admin.school_admin.noClass",undefined,adminTextHy);
+  row.append(main);
+  if (membership.key !== "active") row.append(state);
+  else {
+    row.classList.add("sa-teacher-row");
+    const place = element("span", "sa-chips"), ids = new Set(classes.map((klass) => klass.classId));
+    place.append(...classes.map((klass) => element("b", "", klass.name)));
+    if (state.textContent) place.append(state);
+    const working = currentClasses(schoolId).filter((item) => ids.has(item.classId));
+    const active = element("span", "sa-teacher-active"), sum = (key) => working.reduce((total, item) => total + item[key], 0);
+    if (working.length) active.append(element("span", "sa-cell-label", uiText("admin.school_admin.teacherActivity",undefined,adminTextHy)), shareBar(sum("last"), sum("size")));
+    row.append(place, active);
+  }
   if (!ended) {
     const arrow = document.createElement("i");
     arrow.textContent = "›";
@@ -681,6 +776,10 @@ function renderTeacherRoster(teachers, schoolId) {
   const active = teachers.filter((teacher) => teacher.membership_status === "active");
   $("teacherRoster").replaceChildren(...(active.length ? [teacherList(active, schoolId)] : []));
   $("rosterCount").textContent = `· ${active.length}`;
+  const counted = Boolean($("teacherRoster").querySelector(".sa-bar"));
+  $("teacherColumns").hidden = !active.length;
+  $("teacherColumns").lastElementChild.hidden = !counted;
+  $("teacherActivityNote").hidden = !counted;
   $("teacherSearchField").hidden = teachers.length < 2;
   const archive = $("teacherArchive");
   archive.replaceChildren();
@@ -700,6 +799,7 @@ async function loadTeacherRoster() {
   list.replaceChildren();
   $("teacherArchive").replaceChildren();
   $("rosterCount").textContent = "";
+  $("teacherColumns").hidden = $("teacherActivityNote").hidden = true;
   if (!schoolId) {
     setButtonBusy(refresh, false, "");
     return;
@@ -729,6 +829,8 @@ async function loadTeacherRoster() {
   dashboardState.teachers.set(schoolId, data.teachers);
   renderOverview();
   renderTeacherRoster(data.teachers, schoolId);
+  showResultTeachers($("analyticsResults"), teachersOfClass);
+  renderClassPage();
 }
 
 async function loadTeacherSubjects(schoolId) {
@@ -799,6 +901,8 @@ async function loadYears() {
   pupils.setYears(schoolId, data.years);
   if (location.hash === "#pupilsPanel" || draftYear(data.years)) void pupils.open();
   renderOverview();
+  renderClassPage();
+  if (dashboardState.teachers.has(schoolId)) renderTeacherRoster(dashboardState.teachers.get(schoolId), schoolId);
   const active = data.years.filter((year) => year.status === "active");
   const draft = draftYear(data.years);
   const archived = data.years.filter((year) => !["active", "draft"].includes(year.status));
@@ -961,13 +1065,16 @@ async function loadSchool() {
 // Old links to the invitation sections still land in the right place.
 function followHash() {
   if (homeIsOpen()) { dashboardState.homeAsked.clear(); renderOverview(); }
-  void linkResultTeachers();
+  renderClassPage();
   void loadRegionReport();
   if (location.hash === "#teacherPanel") openInviteForm(true, true);
   if (location.hash === "#pupilsPanel") void pupils.open();
 }
 
 $("overviewSchool").addEventListener("change", async () => {
+  dashboardState.allClasses = false;
+  // A class belongs to one school, so another school opens with its results.
+  if (classFromAddress(location.hash)) location.hash = "#resultsPanel";
   for (const id of ["teacherMessage", "teachersMessage", "yearMessage", "yearFormMessage", "pupilsMessage", "transfersMessage"]) message(id, "");
   $("teacherSearch").value = "";
   renderPendingInvites();
@@ -984,6 +1091,11 @@ $("overviewRetry").addEventListener("click", async () => {
       loadFailed("results", schoolId) && loadSchoolAnalytics({ resetFilters: true }),
     ]);
   } finally { setButtonBusy(button, false, ""); }
+});
+$("overviewClassMore").addEventListener("click", () => {
+  dashboardState.allClasses = true;
+  renderOverview();
+  $("overviewClassRows").children[6]?.querySelector("a")?.focus();
 });
 $("inviteTeacherBtn").addEventListener("click", () => openInviteForm(true, true));
 $("closeInviteBtn").addEventListener("click", () => openInviteForm(false, true));
@@ -1063,15 +1175,16 @@ supabase.auth.onAuthStateChange((event) => {
   if (event !== "SIGNED_OUT") return;
   ++analyticsLoadVersion; ++teacherRosterLoadVersion; ++yearLoadVersion; ++inviteLoadVersion; ++subjectLoadVersion; ++regionReportVersion;
   ++accountVersion;
+  dashboardState.results.clear(); dashboardState.teachers.clear(); dashboardState.shownResults = null;
   dashboardState.classTeachers.clear(); dashboardState.rosters.clear(); dashboardState.homeAsked.clear();
   pupils.clear(); editYear(null);
   // Nothing about the school stays on the page after sign-out.
   $("regionReport").hidden = true;
   for (const id of ["regionReportRows", "analyticsEvidenceGroups", "analyticsResults", "teacherRoster", "teacherArchive", "pendingInvites",
-    "overviewTodoList", "overviewStepList", "yearList", "yearArchive", "overviewSchool",
+    "overviewTodoList", "overviewStepList", "overviewWeeks", "overviewClassRows", "classTeachers", "classWeeks", "classChapters", "yearList", "yearArchive", "overviewSchool",
     "analyticsYearFilter", "analyticsProgrammeFilter", "analyticsClassFilter", "analyticsReleaseFilter", "analyticsUnitFilter"]) $(id).replaceChildren();
-  for (const id of ["overviewTitle", "overviewSchoolCode", "analyticsScope", "overviewYear", "overviewYearNote"]) $(id).textContent = "";
-  for (const id of ["overviewPanel", "teachersPanel", "pupilsPanel", "resultsPanel", "yearPanel", "schoolSwitch"]) $(id).classList.add("hidden");
+  for (const id of ["overviewTitle", "overviewSchoolCode", "analyticsScope", "overviewYear", "overviewYearNote", "overviewActive", "overviewActiveNote", "overviewPupils", "classTitle", "classScope", "classActiveTitle", "classMessage"]) $(id).textContent = "";
+  for (const id of ["overviewPanel", "teachersPanel", "pupilsPanel", "resultsPanel", "classPanel", "yearPanel", "schoolSwitch"]) $(id).classList.add("hidden");
 });
 $("signOutBtn").addEventListener("click", async () => {
   await signOutAccount(supabase, { redirect: "./account-access" });
@@ -1108,7 +1221,7 @@ if (profile?.account_status !== "active" || !["admin", "school_admin"].includes(
       // One choice of school serves every section, and only when there is a choice.
       $("schoolSwitch").classList.toggle("hidden", schools.length < 2);
       $("staffHeader").classList.add("hidden");
-      for (const id of ["overviewPanel", "teachersPanel", "pupilsPanel", "resultsPanel", "yearPanel"]) $(id).classList.remove("hidden");
+      for (const id of ["overviewPanel", "teachersPanel", "pupilsPanel", "resultsPanel", "classPanel", "yearPanel"]) $(id).classList.remove("hidden");
       followHash();
       void loadPendingInvites();
       await loadSchool();
