@@ -42,7 +42,9 @@ None. No production suite reads these details; `scripts/teacher-class-qa.mjs` op
 
 - New unit and browser checks cover the sources, the summary line and the grouped answers at 390, 768 and 1280px, each at normal and doubled text. They pass.
 - Rendered pages looked at: 1280px, 390px, and 390px with doubled text; nothing is cut off.
-- Full suites and the signed-in class-mastery journey: running when this was first committed; results follow here.
+- Full suites on this source: 2,441 of 2,441 unit tests and 1,521 of 1,521 browser tests pass.
+- The signed-in class-mastery journey passes locally with the real database and functions. It now checks that the latest answers show the skill name and no question code.
+- Not exercised: a signed-in live check.
 
 Production QA not run (paused by owner). Affected suites: none.
 
