@@ -188,8 +188,10 @@ body.school-admin-page .sa-page .sa-attention { border-left: 4px solid var(--for
 body.school-admin-page .sa-page .sa-problem { border-left: 4px solid var(--forest-error); }
 body.school-admin-page .sa-page :is(.sa-problem, .sa-card) > button { margin-top: 12px; }
 body.school-admin-page .sa-page .sa-year > button { margin-top: 0; }
-.sa-todo-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--forest-divider); }
+/* The button goes under its text when the card is too narrow for both. */
+.sa-todo-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--forest-divider); }
 .sa-todo-list li > div, .sa-invites li > div:first-child { min-width: 0; }
+.sa-todo-list li > div { flex: 1 1 20rem; }
 .sa-todo-list li strong, .sa-todo-list li span, .sa-invites li strong, .sa-invites li span { display: block; overflow-wrap: anywhere; }
 .sa-todo-list li span, .sa-invites :is(span, small) { color: var(--forest-muted); font-size: .9375rem; }
 .sa-todo-list li a { flex: 0 0 auto; }
@@ -275,7 +277,8 @@ a.sa-row:hover strong { text-decoration: underline; }
 .sa-table tbody th > span { display: block; color: var(--forest-muted); font-size: .9rem; font-weight: 400; }
 .sa-class-table th:first-child { width: 24%; }
 .sa-class-table th:nth-child(3) { width: 34%; }
-.sa-chapter-table th:first-child { width: 28%; }
+.sa-chapter-table th:first-child { width: 34%; }
+.sa-chapter-table tbody th { font-size: .9375rem; }
 .sa-class-link, .sa-back { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--forest-accent); font-weight: 700; }
 .sa-table .sa-class-link { align-items: flex-end; }
 .sa-back { justify-self: start; font-weight: 600; text-decoration: none; }
@@ -384,12 +387,18 @@ a.sa-row:hover strong { text-decoration: underline; }
   .sa-teacher-active:empty { display: none !important; }
 }
 
+/* The chapters take the whole row while a column of their own would cut their names. */
+@container hm-workspace (max-width: 60rem) {
+  .sa-class-body { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Enlarged text on a phone: one column everywhere. */
 @container hm-workspace (max-width: 17rem) {
   .sa-plan { grid-template-columns: minmax(0, 1fr); }
   .sa-stats { grid-template-columns: minmax(0, 1fr); }
   .school-admin-page .sa-head h1 { font-size: 1.35rem; }
   body.school-admin-page .sa-page h2 { font-size: 1rem; }
+  .sa-chapter-table tbody th { font-size: .875rem; }
   .sa-actions, .sa-todo-list li a { display: flex; flex-direction: column; align-items: stretch; width: 100%; text-align: center; }
   body.school-admin-page .sa-page button { width: 100%; }
   .sa-invites li > div { flex: 1 1 100% !important; }
