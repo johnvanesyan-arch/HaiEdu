@@ -1,6 +1,6 @@
 # Master admin pages: new design and participation totals — 2 January 2027
 
-**Status:** built, not released. John approved the drawings and asked for all seven items on 2 January 2027. Merge, database install and function deployment each wait for his separate approval.
+**Status:** server side live and PR 672 merged on 2 January 2027; the domains do not serve the new pages yet (see [Release](#release)). John approved the drawings, asked for all seven items and approved the full release on 2 January 2027.
 
 ## What changes
 
@@ -44,6 +44,24 @@ Schools are compared by participation and activity only, never by scores. Every 
 
 PR 670 was merged into `main` while this one was open and gave both admins one grid: how many pupils of each class passed the check of each chapter. The drawing approved for the master admin had a table with the latest percentages instead. This page now uses the shared grid, with a participation column, so that both admins read the same numbers for a school. The percentages stay in «Ինչպես են հաշվվում արդյունքները». The total for the final check also counts the same pupils as the grid.
 
+## Release
+
+2 January 2027, times in UTC.
+
+| Step | Evidence |
+|---|---|
+| Approval | John: "Approve full release", for the database package, the two functions and the merge of PR 672, with no other agent merging |
+| PR checks | All required checks, including `Platform release checks`, passed on `c2c492cd` |
+| Database | `platform-learning-1` installed at 10:38, migration `20270102103845`. Read back: the function body equals the repository; only `postgres` and `service_role` may call it. A test read returned totals for the platform and both schools |
+| Functions | `get-admin-dashboard` version 10 to 11, bundle `3232eaad3450…`; `get-school-performance-analytics` version 14 to 15, bundle `8deb94051d70…`; `verify_jwt` on for both. Before the deploy the live files matched `main`; after it all ten files matched the branch. A preflight request reached each function; an unsigned POST was refused with 401 |
+| Merge | [PR 672](https://github.com/johnvanesyan-arch/HaiEdu/pull/672), `618c0ef8`, 10:43. `main` had not moved and no workflow was running or queued on it |
+| `main` checks | CI run 53286294651 is still running |
+| Domains | Waiting: at 10:45 both domains still served `c66c641b` |
+| Production QA | Not run (paused by owner) |
+| Supabase logs | No reads |
+
+Not done: a signed-in check of the new pages.
+
 ## Affected production QA
 
 Sprint 14 actions and Sprint 14D analytics: their workflow file lists gained the new files. No production QA script reads a changed locator or wording. Production QA not run (paused by owner).
@@ -60,6 +78,6 @@ Sprint 14 actions and Sprint 14D analytics: their workflow file lists gained the
 - Every master admin page fits at 320, 390 and 1280 px and at 390 px with double text, and its controls are large enough to tap. Screenshots were also looked at, at 1440 px and at 1280 px with double text.
 - The database function is tested on an isolated PostgreSQL engine: rights, install, undo, counting rules and weeks. The check on PostgreSQL 17 with the whole live schema runs in CI only.
 - All 2,449 unit tests and 1,521 browser tests pass locally on the code merged with PRs 670 and 671. The later merge of PR 673 changed documents only. The browser-QA trigger, wording and generated-file checks pass.
-- No signed-in check on the live site. Nothing was installed or deployed.
+- No signed-in check on the live site.
 
 Owner usability acceptance: not given.

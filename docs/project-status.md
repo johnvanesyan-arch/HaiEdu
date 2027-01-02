@@ -7,7 +7,7 @@ Read the newest dated entry for the area you are checking. Older inventories and
 ## Dated updates
 
 <!-- master-admin-design-20270102 -->
-**2 January 2027 UTC — [Master admin pages: new design and participation totals](master-admin-design-20270102.md).** **Built, not released.** A school opens on its results, accounts are a table, the history names what each action was about, and Home and the school list show how many pupils take part. Needs database package `platform-learning-1` and two function deployments before the merge; each waits for John's approval. Production QA not run (paused by owner). Owner usability acceptance: not given.
+**2 January 2027 UTC — [Master admin pages: new design and participation totals](master-admin-design-20270102.md).** **Merged 2 January 2027; the domains do not serve it yet** (PR 672, commit `618c0ef8`). A school opens on its results, accounts are a table, the history names what each action was about, and Home and the school list show how many pupils take part. Database package `platform-learning-1`, `get-admin-dashboard` version 11 and `get-school-performance-analytics` version 15 were released before the merge. Not checked signed in on the live site. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
 <!-- teacher-practice-names-20270102 -->
 **2 January 2027 UTC — [The teacher's work history names each practice](teacher-practice-names-20270102.md).** **Built, not released.** Each practice in the teacher's work history shows the skill it was for. Needs two Edge Function deploys (`get-teacher-student`, `get-teacher-dashboard`) and a page release; no database change. Production QA not run (paused by owner). Owner usability acceptance: not given.
