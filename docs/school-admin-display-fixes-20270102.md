@@ -29,7 +29,9 @@ None. No production suite reads these parts.
 
 ## Verification
 
-VERIFY
+- A new browser test opens the class page, Results and Home with the longest live chapter names at nine sizes: 390 to 1,630 px, three of them with doubled text. All nine fail on the previous source and pass now.
+- Rendered pages looked at: class page, Results and Home at 1,280 px, and the class page at 768 px.
+- Wider test runs: in progress when this was first committed.
 
 Production QA not run (paused by owner). Affected suites: none.
 
