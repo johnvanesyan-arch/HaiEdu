@@ -284,7 +284,7 @@ Deno.serve(async (req) => {
         createdAt: a.created_at,
       })),
       sessions: sessionRows.slice(0, 12).map((s: any) => ({
-        id: s.id, mode: s.mode, status: s.status, answered: Number(s.answered_count), planned: Number(s.planned_item_count),
+        id: s.id, mode: s.mode, status: s.status, targetSkillId: s.target_skill_id ?? null, answered: Number(s.answered_count), planned: Number(s.planned_item_count),
         correct: Number(s.correct_count), assessmentResult: s.assessment_result, scorePercent: s.score_percent === null ? null : Number(s.score_percent),
         startedAt: s.started_at, completedAt: s.completed_at,
         reporting: s.status === "completed" ? s.metadata?.assessmentResultReporting ?? null : null,

@@ -121,6 +121,9 @@ export function createClassLearningHooks({page,fixture,target,check,diagnostics}
       const record=teacherHistory().getByRole('listitem').filter({has:page.getByRole('heading',{name:label+' · Ավարտված',exact:true})});
       const date=await page.evaluate(async value=>(await import('./teacher-dates.mjs')).teacherDate(value),session.completedAt);
       await expect(record).toHaveCount(1);await expect(record).toContainText(date);
+      // Only the practice names a skill, and it is the one the server saved for it.
+      if(session.mode==='practice'){const skill=detail.matrix.find(x=>x.skillId===session.targetSkillId);assert.ok(skill);await expect(record.getByTestId('history-skill')).toHaveText(skill.nameHy);}
+      else{assert.equal(session.targetSkillId,null);await expect(record.getByTestId('history-skill')).toHaveCount(0);}
     }
     await page.getByRole('button',{name:'Փակել',exact:true}).filter({visible:true}).click();
     await openTeacherClassTab(page,'skills');

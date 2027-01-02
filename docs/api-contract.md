@@ -893,6 +893,8 @@ get-student-classes, get-teacher-academic-context, get-teacher-student, get-teac
 
 ## Teacher recorded and frozen evidence — prepared 3 November 2026
 
+Each `sessions` entry from `get-teacher-student`, and in the institutional pupil records of `get-teacher-dashboard`, has `targetSkillId`: the skill a practice was started for, or `null` for work that covers the whole unit. Repository source on 2 January 2027; not deployed yet.
+
 The institutional `get-teacher-dashboard` and `get-teacher-student` skill matrix and short skill rows add `observedEvidenceCount` (authorized visible recorded answers) and `excludedEvidenceCount` (recorded answers without a matching frozen item/skill). Existing `evidenceCount` continues to count matching frozen observations. Student analytics also add `observedAttempts` and total `excludedEvidenceCount`; `attempts` retains its existing frozen-observation meaning. Original-contract estimates and scoring/readiness are unchanged. A zero frozen count with recorded answers uses existing `provenance_unavailable` and a neutral `not_assessed` band; it is not no activity. Unfinished assessment visibility, exact tenant/class/enrollment/release/unit scopes and final revocation checks remain. These additive fields are prepared in PR397, **not deployed or live-verified**. [Detailed counting rule and deployment consumers](qa/u1-teacher-evidence-investigation.md).
 
 

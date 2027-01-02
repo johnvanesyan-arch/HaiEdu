@@ -52,7 +52,7 @@ test('empty current and historical classrooms load no question bank or learner e
 
 test('class analytics replay only the exact attempts supplied for the authorized context', () => {
   const sessions = [
-    { id: 'session-a', student_id: 'student-a', institutional_class_enrollment_id:'enrollment-a', curriculum_release_id:'release-a', learning_model_configuration_id:'model-a', academic_mastery_policy_id:'life-a', originalLifecyclePolicy:{maximum_mastery_attempts:3}, mode: 'practice', status: 'completed',
+    { id: 'session-a', student_id: 'student-a', institutional_class_enrollment_id:'enrollment-a', curriculum_release_id:'release-a', learning_model_configuration_id:'model-a', academic_mastery_policy_id:'life-a', originalLifecyclePolicy:{maximum_mastery_attempts:3}, mode: 'practice', status: 'completed', target_skill_id: 'skill-a',
       answered_count: 1, correct_count: 1, planned_item_count: 1,
       score_percent: null, assessment_result: null,
       started_at: '2026-09-26T10:00:00Z', completed_at: '2026-09-26T10:05:00Z' },
@@ -72,6 +72,7 @@ test('class analytics replay only the exact attempts supplied for the authorized
   assert.equal(result.matrix[1].percent, null);
   assert.equal(result.recentAccuracy, 100);
   assert.equal(result.modeSummary.practice.completed, 1);
+  assert.equal(result.sessions[0].targetSkillId, 'skill-a');
 });
 
 test('review and mastery summaries use only exact-context session IDs', () => {
@@ -102,6 +103,7 @@ test('review and mastery summaries use only exact-context session IDs', () => {
     context, skills, sessions, attempts: attempts.map(a=>({...a,originalModel:model,originalSession:sessions.find(s=>s.id===a.learning_session_id),frozenItem:{...a.items,skill_id:a.skill_id}})), reviewSessions,
   });
   assert.equal(result.chapterReview.lifecycleState, 'mastery_retry_2_ready');
+  assert.ok(result.sessions.every(s => s.targetSkillId === null), 'work for the whole unit names no skill');
   assert.equal(result.chapterReview.requiredReviewsCompleted, 1);
   assert.equal(result.chapterReview.currentCycleUniqueSeen, 2);
   assert.equal(result.chapterReview.currentCycleCoveragePercent, 25);
