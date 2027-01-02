@@ -6,6 +6,7 @@ import {escapeHtml as esc} from './text-safety.mjs';
 import { signOutAccount } from './account-signout.mjs';
 import {rememberReviewItem} from './content-review-resume.mjs';
 import * as reviewNavigation from './content-list-navigation.mjs';
+import {needsReviewAction,nextWaitingId,readSource,reviewBriefHtml,sourceHtml} from './question-review-brief.mjs';
 import {arrangementEditorMarkup,bindArrangementEditor,collectArrangementEditor} from './arrangement-editor.mjs';
 import {arrangementMarkup} from './arrangement-ui.mjs';
 import {typedEditorMarkup,bindTypedEditor,collectTypedEditor} from './typed-fields-editor.mjs';
@@ -54,6 +55,15 @@ function updateReviewNavigation() {
     button.disabled = workflowBusy || !selectedDetail || !id;
     button.onclick = () => { if (!workflowBusy && selectedDetail && id) location.assign(reviewNavigation.itemHref(id,context.source,context)); };
   }
+}
+// The list the reviewer came from decides what is next; a direct link falls back to all waiting questions.
+function nextWaitingHref() {
+  const context = reviewNavigation.readNavigation(activeSession?.user?.id);
+  const items = dashboard?.items ?? [];
+  const ids = context?.ids ?? items.filter(item => item.id === selectedId || needsReviewAction(item))
+    .sort((a,b) => String(a.code).localeCompare(String(b.code))).map(item => item.id);
+  const id = nextWaitingId(ids, selectedId, items);
+  return id ? reviewNavigation.itemHref(id, context?.source ?? 'review', context) : null;
 }
 function setWorkflowBusy(value, action = "") {
   workflowBusy = value;
@@ -407,7 +417,7 @@ function answerEditorHtml(detail, disabled) {
 function learnerPreviewHtml(detail) {
   const item = detail.item;
   const options = item.type === "single_choice"
-    ? (detail.options ?? []).map((option) => `<div class="learner-preview-option"><strong>${esc(option.key)}.</strong> ${esc(option.contentHy || "")}</div>`).join("")
+    ? (detail.options ?? []).map((option) => `<div class="learner-preview-option${option.key === detail.answerKey?.answer ? " is-correct" : ""}"><strong>${esc(option.key)}.</strong> ${esc(option.contentHy || "")}${option.key === detail.answerKey?.answer ? ' <span class="correct-option-mark">✓ Ճիշտ պատասխան</span>' : ""}</div>`).join("")
     : item.type === "true_false"
       ? '<div class="learner-preview-option">Ճիշտ</div><div class="learner-preview-option">Սխալ</div>'
       : ['matching','ordering'].includes(item.type) ? arrangementMarkup(item.type,item.config.responseDefinition,null,true) : item.type === 'typed_fields' ? typedFieldsMarkup(item.config.responseDefinition,null,true) : item.type === 'exact_number' ? exactNumberMarkup(item.config.responseDefinition,null,true) : '<div class="learner-preview-option subtle">Սովորողը այստեղ մուտքագրում է իր պատասխանը։</div>';
@@ -526,6 +536,7 @@ function renderDetail() {
   })[item.reviewStatus] || item.reviewStatus || "—";
 
   const purposes = (detail.pools ?? []).map((p) => `${purposeLabel(p.purpose)}${p.protected ? " (պաշտպանված)" : ""}${p.enabled ? "" : " · փուլային"}`).join(" · ") || purposeLabel(detail.item.config?.sprint11dBucket) || "—";
+  const structuredSource = readSource(item.sourceReference).kind === "record";
   const generatedWarning = detail.editing?.reason === "generated_variant_requires_template_edit"
     ? `<div class="editor-warning"><strong>Գեներացված տարբերակ։</strong> Այս հարցը վերարտադրվում է ձևանմուշից և seed-ից, ուստի հարցի և պատասխանի ուղղակի խմբագրումն արգելափակված է։ Փոխեք կամ վերագեներացրեք սկզբնական ձևանմուշը․ մետատվյալների և ստուգման գործողությունները հասանելի են։</div>`
     : detail.item.retiredAt ? `<div class="editor-warning"><strong>Արխիվացված հարց։</strong> Խմբագրելուց առաջ վերականգնեք այն։</div>` : "";
@@ -533,20 +544,8 @@ function renderDetail() {
   $("detailPanel").innerHTML = `
     <div class="detail-heading">
       <div><p class="eyebrow">${esc(item.skill?.code)}</p><h2>${esc(item.code)}</h2></div>
-      <span class="review-chip">v${esc(item.versionNo)}</span>
+      <div class="content-status-line"><span class="content-chip">${esc(reviewStatusLabel)}</span><span class="content-chip ${qaPassed ? "good" : item.latestQa ? "fail" : ""}">${!item.latestQa ? "QA չի գործարկվել" : qaPassed ? "QA անցած" : "QA խնդիր"}</span><span class="review-chip">v${esc(item.versionNo)}</span></div>
     </div>
-    <div class="immutable-summary"><span><strong>Տեսակ՝</strong> ${esc(itemTypeLabel(item.type))}</span><span><strong>Հմտություն՝</strong> ${esc(item.skill?.code)}</span><span><strong>Նպատակ՝</strong> ${esc(purposes)}</span></div>
-    <section id="actionStatusPanel" class="action-status-panel" aria-labelledby="actionStatusTitle">
-      <div class="action-status-heading"><div><p class="eyebrow">ՀԱՐՑԻ ԸՆԹԱՑԻԿ ՎԻՃԱԿԸ</p><h3 id="actionStatusTitle" role="status" aria-live="polite"></h3><p id="actionStatusHint"></p></div><button id="actionStatusDetails" type="button" class="ghost hidden"></button></div>
-      <div id="unsavedChangesNotice" class="hidden">Չպահպանված փոփոխություններ կան։</div>
-      <div class="action-status-steps">
-        <div id="saveStatusStep" class="action-status-step"><strong>1. Պահպանել</strong><p id="saveStatusReason"></p><button id="saveRevisionBtn" type="button" aria-describedby="saveStatusReason">Պահպանել նոր տարբերակը</button></div>
-        <div id="qaStatusStep" class="action-status-step"><strong>2. Տեխնիկական QA</strong><p id="qaStatusReason"></p><button id="runQaBtn" type="button" class="secondary" aria-describedby="qaStatusReason">Գործարկել QA</button></div>
-        <div id="reviewStatusStep" class="action-status-step"><strong>3. Բովանդակային ստուգում</strong><p id="reviewStatusReason"></p><button id="approveBtn" type="button" aria-describedby="reviewStatusReason">Հաստատել</button></div>
-      </div>
-      <p id="actionStatusGovernance" class="subtle tiny"></p>
-      <p id="actionStatusFeedback" class="message" role="status" aria-live="polite"></p>
-    </section>
     ${generatedWarning}
     <nav class="item-tab-nav" aria-label="Հարցի աշխատանքային բաժիններ">
       <button type="button" class="item-tab-button" data-item-tab-button="preview">Նախադիտում</button>
@@ -555,7 +554,8 @@ function renderDetail() {
       <button type="button" class="item-tab-button" data-item-tab-button="review">QA և ստուգում</button>
       <button type="button" class="item-tab-button" data-item-tab-button="history">Պատմություն</button>
     </nav>
-    ${learnerPreviewHtml(detail)}
+    <div class="review-reading" data-item-tab="preview">${learnerPreviewHtml(detail)}${reviewBriefHtml(detail)}</div>
+    <div class="immutable-summary"><span><strong>Տեսակ՝</strong> ${esc(itemTypeLabel(item.type))}</span><span><strong>Հմտություն՝</strong> ${esc(item.skill?.nameHy || item.skill?.code)}</span><span><strong>Նպատակ՝</strong> ${esc(purposes)}</span></div>
     ${authoringReviewHtml(detail)}
 
     <section class="detail-section editor-section" data-item-tab="content">
@@ -573,7 +573,7 @@ function renderDetail() {
       <h3>Մետատվյալներ</h3>
       <div class="metadata-grid">
         <label>Դժվարություն<select id="metaDifficulty" ${disabled ? "disabled" : ""}>${[1,2,3,4,5].map((n)=>`<option value="${n}" ${n===item.difficulty?"selected":""}>${n}</option>`).join("")}</select></label>
-        <label class="wide">Աղբյուրի հղում / նշում<input id="metaSource" value="${esc(item.sourceReference ?? "")}" ${disabled ? "disabled" : ""} /></label>
+        ${structuredSource ? `<div class="wide"><strong>Աղբյուր</strong>${sourceHtml(item.sourceReference)}</div>` : `<label class="wide">Աղբյուրի հղում / նշում<input id="metaSource" value="${esc(item.sourceReference ?? "")}" ${disabled ? "disabled" : ""} /></label>`}
         <div class="wide metadata-governance-field"><span>Մասնագիտական (SME) կարգավիճակ</span><strong>${esc(smeValidationLabel(item.validationState))}</strong><small>Այս կարգավիճակը բովանդակության ստուգողը չի փոխում։ Այն գրանցվում է առանձին SME գործընթացով։</small></div>
       </div>
     </section>
@@ -582,6 +582,7 @@ function renderDetail() {
       <summary>Ընդլայնված · ընտանիք և սխալ պատկերացումների կապակցումներ</summary>
       <label>Հարցերի ընտանիք<input id="metaFamily" value="${esc(item.itemFamily)}" ${disabled ? "disabled" : ""} /></label>
       <div class="section-heading"><div><h3>Սխալ պատկերացումների կապակցում</h3><p class="subtle tiny">Կապակցումները սահմանափակված են ${esc(item.skill?.code)} հմտության գործող սխալ պատկերացումներով։</p></div>${editable && (detail.availableMisconceptions ?? []).length ? `<button type="button" id="addMisconceptionBtn" class="ghost">Ավելացնել կապակցում</button>` : ""}</div>
+      ${structuredSource ? `<label>Աղբյուրի ամբողջական գրառում (JSON)<textarea id="metaSource" class="code-field" rows="6" spellcheck="false" ${disabled ? "disabled" : ""}>${esc(item.sourceReference)}</textarea></label>` : ""}
       <div id="misconceptionEditor">${misconceptionRowsHtml(detail, disabled) || `<p class="subtle tiny">Կապակցումներ չկան։</p>`}</div>
     </details>
 
@@ -599,7 +600,7 @@ function renderDetail() {
       <p><strong>${!item.latestQa ? "Ընթացիկ տարբերակի համար QA դեռ չի գործարկվել։" : qaPassed ? "✓ QA անցած" : "✕ QA չի անցել"}</strong>${item.latestQa ? ` · v${esc(item.latestQa.versionNo)}` : ""}</p>
       ${qaErrors.length ? `<ul class="error-list">${qaErrors.map((x)=>`<li>${esc(qaMessageHy(x))}</li>`).join("")}</ul>` : ""}
       ${qaWarnings.length ? `<ul class="warning-list">${qaWarnings.map((x)=>`<li>${esc(qaMessageHy(x))}</li>`).join("")}</ul>` : ""}
-
+      ${qaPassed ? '<button id="rerunQaBtn" type="button" class="secondary" aria-describedby="qaStatusReason">Կրկին գործարկել QA</button>' : ""}
     </section>
     <section class="detail-section governance-status-section" data-item-tab="review">
       <h3>Կառավարման կարգավիճակ</h3>
@@ -638,6 +639,29 @@ function renderDetail() {
       Տարբերակ՝ ${esc(detail.item.variantKey ?? "—")}${detail.item.variantSeed ? ` · seed ${esc(detail.item.variantSeed)}` : ""}<br/>
       Վերջին տարբերակի գրառում՝ ${item.latestSnapshot ? `v${esc(item.latestSnapshot.versionNo)} · ${esc(item.latestSnapshot.changeSummary || "")}` : "—"}<br/>
       Վերջին ստուգում՝ ${item.latestReview ? `${esc(reviewDecisionLabel(item.latestReview.decision))} · ${esc(reviewTypeLabel(item.latestReview.type))}` : "—"}
+    </section>
+
+    <section id="actionStatusPanel" class="action-status-panel" aria-labelledby="actionStatusTitle">
+      <div class="action-status-bar">
+        <div class="action-status-text"><h3 id="actionStatusTitle" role="status" aria-live="polite"></h3><p id="actionStatusHint"></p></div>
+        <span id="unsavedChangesNotice" class="content-chip warn hidden">Չպահպանված փոփոխություններ կան</span>
+        <div class="action-status-actions">
+          <button id="actionStatusDetails" type="button" class="ghost hidden"></button>
+          <button id="saveRevisionBtn" type="button" aria-describedby="saveStatusReason">Պահպանել նոր տարբերակը</button>
+          <button id="runQaBtn" type="button" aria-describedby="qaStatusReason">Գործարկել QA</button>
+          <button id="approveBtn" type="button" aria-describedby="reviewStatusReason">Հաստատել</button>
+          <a id="nextWaitingItem" class="button-link hidden" data-testid="next-waiting-question" href="./content-review.html">Հաջորդ սպասող հարցը →</a>
+        </div>
+      </div>
+      <p id="actionStatusFeedback" class="message" role="status" aria-live="polite"></p>
+      <details class="action-status-details"><summary>Քայլերի վիճակը</summary>
+        <ol class="action-status-steps">
+          <li id="saveStatusStep"><strong>Պահպանել</strong> <span id="saveStatusReason"></span></li>
+          <li id="qaStatusStep"><strong>Տեխնիկական QA</strong> <span id="qaStatusReason"></span></li>
+          <li id="reviewStatusStep"><strong>Բովանդակային ստուգում</strong> <span id="reviewStatusReason"></span></li>
+        </ol>
+        <p id="actionStatusGovernance" class="subtle tiny"></p>
+      </details>
     </section>`;
 
   const stimulusRoot = $("learnerPreviewStimulus");
@@ -650,6 +674,7 @@ function renderDetail() {
   }
 
   $("runQaBtn")?.addEventListener("click", runQaCurrent);
+  $("rerunQaBtn")?.addEventListener("click", runQaCurrent);
   $("chooseAudioBtn")?.addEventListener("click",async()=>{
     const button=$("chooseAudioBtn"),host=$("audioCatalog");button.disabled=true;host.textContent='Ձայնագրությունները բեռնվում են…';
     try{
@@ -719,7 +744,7 @@ function questionActionStatus(item, detail) {
   let next = editorDirty ? "save" : !passed ? "qa" : !approved ? "review" : "done";
   let title = editorDirty ? "Հաջորդ քայլը՝ պահպանել փոփոխությունները" : stale ? "Հաջորդ քայլը՝ կրկին գործարկել QA-ն" : !item?.latestQa ? "Հաջորդ քայլը՝ գործարկել QA-ն" : !passed ? "Հաջորդ քայլը՝ ուսումնասիրել QA-ի խնդիրները" : !approved ? "Հաջորդ քայլը՝ ստուգել և հաստատել հարցը" : "Ընթացիկ տարբերակը բովանդակային հաստատում ունի";
   let hint = editorDirty ? "Պահպանելուց հետո նոր տարբերակի համար կրկին անհրաժեշտ կլինեն QA և բովանդակային հաստատում։" : !passed ? qaReason : approved ? "Նոր խմբագրումը կպահանջի նոր տարբերակ, QA և հաստատում։" : item?.reviewStatus === "changes_requested" ? "«QA և ստուգում» բաժնում ուսումնասիրեք պահանջված փոփոխությունները, ապա որոշեք՝ հարցը պատրաստ է հաստատման, թե խմբագրման կարիք ունի։" : "Ուսումնասիրեք հարցը, պատասխանը և հուշումները։ QA-ի հաջող արդյունքը չի փոխարինում բովանդակային ստուգմանը։";
-  let destination = archived ? "history" : editorDirty ? "content" : !passed ? (item?.latestQa && !stale ? "review" : "") : !approved ? "review" : "";
+  let destination = archived ? "history" : editorDirty ? "content" : !passed ? (item?.latestQa && !stale ? "review" : "") : !approved ? (item?.reviewStatus === "changes_requested" ? "review" : editable ? "content" : "") : "";
   if (archived) { next="restore"; title="Հարցն արխիվացված է"; hint=locked; }
   if (pending) { next="pending"; title=workflowBusy ? busy : "Հաջորդ քայլը՝ թարմացնել տվյալները"; hint=pending; destination=workflowNeedsRefresh && !workflowBusy ? "refresh" : ""; }
   return {next,title,hint,destination,
@@ -737,17 +762,25 @@ function updateEditorDirtyUi() {
   text("actionStatusTitle",state.title);
   text("actionStatusHint",state.hint);
   for (const [key,button,reason,step] of [["save","saveRevisionBtn","saveStatusReason","saveStatusStep"],["qa","runQaBtn","qaStatusReason","qaStatusStep"],["review","approveBtn","reviewStatusReason","reviewStatusStep"]]) {
-    if ($(button)) $(button).disabled=state[key].disabled;
+    // Only the step that can be taken now is offered; the others explain themselves under «Քայլերի վիճակը».
+    if ($(button)) { $(button).disabled=state[key].disabled; $(button).classList.toggle("hidden",state.next!==key && !(workflowBusy && workflowAction===({review:"approve"}[key] ?? key))); }
     text(reason,state[key].reason);
     $(step)?.classList.toggle("is-next",state.next===key);
   }
   text("runQaBtn",item?.latestQa ? "Կրկին գործարկել QA" : "Գործարկել QA");
   text("approveBtn",item?.reviewStatus === "approved" ? "Հաստատված" : "Հաստատել");
   text("actionStatusGovernance",item?.validationState === "provisional_no_sme_review" ? "Մասնագիտական (SME) ստուգումը դեռ սպասում է առանձին գործընթացի։ Այն տեխնիկական QA-ի սխալ չէ։ Բովանդակային հաստատումը ինքնին չի ակտիվացնում ուսումնական թողարկումը։" : "Բովանդակային հաստատումը ինքնին չի ակտիվացնում ուսումնական թողարկումը։");
+  if ($("rerunQaBtn")) $("rerunQaBtn").disabled=state.qa.disabled;
+  if (document.body.dataset.reviewNavigation && $("nextWaitingItem")) {
+    const href = state.next === "done" ? nextWaitingHref() : null;
+    $("nextWaitingItem").classList.toggle("hidden",!href);
+    if (href) $("nextWaitingItem").href=href;
+    else if (state.next === "done") text("actionStatusHint",`${state.hint} Ստուգման սպասող այլ հարց այս ցանկում չկա։`);
+  }
   const details=$("actionStatusDetails");
   if(details){
     details.classList.toggle("hidden",!state.destination);
-    text("actionStatusDetails",({content:"Բացել խմբագրումը",review:"Բացել QA-ն և ստուգումը",history:"Բացել պատմությունը",refresh:"Թարմացնել տվյալները"})[state.destination] || "");
+    text("actionStatusDetails",({content:"Խմբագրել",review:"Բացել QA-ն և ստուգումը",history:"Բացել պատմությունը",refresh:"Թարմացնել տվյալները"})[state.destination] || "");
     details.onclick=()=>{ if(workflowBusy)return; if(state.destination==="refresh"){$("refreshBtn")?.click();return;} activateItemTab(state.destination); const target=state.destination==="content" ? $("editPromptHy") : state.destination==="history" ? $("restoreBtn") : $("technicalQaSection"); target?.scrollIntoView?.({block:"nearest"}); target?.focus?.(); };
   }
   // Freeze fields during a write; editing them then could otherwise be lost on refresh.
@@ -999,6 +1032,7 @@ async function approveCurrent() {
   const item = dashboard.items.find((i) => i.id === selectedId);
   if (!item) return;
   const check = sessionCheck;
+  let approved = false;
   if (editorDirty) {
     activateItemTab("content");
     setMessage("Նախ պահպանեք փոփոխությունները որպես նոր տարբերակ։ Հաստատումը հնարավոր է միայն պահպանված և QA անցած տարբերակի համար։", true);
@@ -1023,12 +1057,13 @@ async function approveCurrent() {
     if (!(await refresh(selectedId, { force: true }))) return;
     if (check !== sessionCheck || !activeSession) return;
     setMessage(`${item.code}: հարցը հաստատված է։`);
+    approved = true;
   } catch (err) {
     if (check !== sessionCheck || !activeSession) return;
     if (err.requiresQaRerun) { qaRerunRequired=true; activateItemTab("review"); }
     setMessage(contentErrorMessage(err), true);
   } finally {
-    if (check === sessionCheck) setWorkflowBusy(false);
+    if (check === sessionCheck) { setWorkflowBusy(false); if (approved) $("nextWaitingItem")?.focus?.({preventScroll:true}); }
   }
 }
 

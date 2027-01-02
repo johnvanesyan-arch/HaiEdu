@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- reviewer-question-page-20270102 -->
+**2 January 2027 UTC — [Content reviewer: the question page reads first, then decides](reviewer-question-page-20270102.md).** **Built, not released.** The question, its marked correct answer, explanation, hint and readable source now come first. One bar shows the next step, and approval offers the next waiting question. Page change only; approval rules stay the same. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- teacher-practice-names-20270102 -->
 **2 January 2027 UTC — [The teacher's work history names each practice](teacher-practice-names-20270102.md).** **Built, not released.** Each practice in the teacher's work history shows the skill it was for. Needs two Edge Function deploys (`get-teacher-student`, `get-teacher-dashboard`) and a page release; no database change. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

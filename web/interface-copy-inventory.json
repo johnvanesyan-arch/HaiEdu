@@ -1887,18 +1887,6 @@
           "count": 1
         },
         {
-          "key": "html.content-item.p",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
-          "key": "html.content-item.p.2",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
           "key": "html.content-item.previousReviewItem",
           "kind": "text",
           "attribute": null,

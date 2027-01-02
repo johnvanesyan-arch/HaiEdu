@@ -56,7 +56,7 @@ test('dirty next navigation can be cancelled; pending QA cannot navigate or subm
 });
 test('direct links and different accounts cannot inherit another list; signout clears navigation during a pending request',async t=>{
  const ui=await fixture(t),p=ui.page;await p.goto(origin+'/content-item.html?id=p1u1i0');await expect(p.locator('.detail-heading')).toBeVisible();await expect(p.locator('#reviewListNavigation')).toBeHidden();
- await ui.bank();await p.locator('#itemRows tr:visible').first().click();await expect(p.locator('#nextReviewItem')).toBeEnabled();const url=p.url();await p.locator('[data-item-tab-button=review]').click();const pending=ui.holdNext('run_qa');await p.locator('#runQaBtn').click();await expect.poll(()=>typeof pending.resolve).toBe('function');await p.evaluate(()=>window.__authEvent('SIGNED_OUT',null));pending.resolve();await expect(p.locator('#console')).toBeHidden();assert.equal(await p.evaluate(()=>Object.keys(sessionStorage).filter(k=>k.startsWith('haiedu:review-navigation:')).length),0);
+ await ui.bank();await p.locator('#itemRows tr:visible').first().click();await expect(p.locator('#nextReviewItem')).toBeEnabled();const url=p.url();await p.locator('[data-item-tab-button=review]').click();const pending=ui.holdNext('run_qa');await p.locator('#rerunQaBtn').click();await expect.poll(()=>typeof pending.resolve).toBe('function');await p.evaluate(()=>window.__authEvent('SIGNED_OUT',null));pending.resolve();await expect(p.locator('#console')).toBeHidden();assert.equal(await p.evaluate(()=>Object.keys(sessionStorage).filter(k=>k.startsWith('haiedu:review-navigation:')).length),0);
  await p.evaluate(()=>window.__authEvent('SIGNED_IN','actor-B'));await p.goto(url);await expect(p.locator('.detail-heading')).toBeVisible();await expect(p.locator('#reviewListNavigation')).toBeHidden();assert.deepEqual(ui.errors,[]);
 });
 
@@ -146,4 +146,37 @@ test('home handles expired or malformed pointers and expired list context withou
 });
 test('blocked browser storage leaves the reviewer home and question editor usable',async t=>{
  const ui=await fixture(t),p=ui.page;await p.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Storage unavailable','SecurityError');}}));await p.goto(origin+'/content-item.html?id=p1u1i0');await expect(p.locator('#actionStatusPanel')).toBeVisible();await p.goto(origin+'/content.html');await expect(p.locator('#console')).toBeVisible();await expect(p.locator('#startReviewLink')).toBeVisible();assert.deepEqual(ui.errors,[]);
+});
+
+const structuredSource=JSON.stringify({book:'Fixture book',bookSha256:'f'.repeat(64),chapter:1,section:'1.1',printedPages:[12,17],exactAnchor:'p12',programmeReferences:['P-1']});
+for(const width of [1365,390])test(`the question, its correct answer, explanation and readable source come before any action at ${width}px`,async t=>{
+ const ui=await fixture(t,{width}),p=ui.page,item=ui.items.find(i=>i.id==='p1u1i0');item.sourceReference=structuredSource;item.config={feedback:'Fixture explanation <b>',hint:'Fixture hint'};item.answerKey={answer:'B'};
+ await p.goto(origin+'/content-item.html?id='+item.id+'&from=review');await expect(p.locator('.learner-preview')).toBeVisible();
+ const top=await p.locator('.learner-preview').evaluate(e=>e.getBoundingClientRect().top+scrollY);assert.ok(top<(width>760?420:520),`the question starts at ${top}px`);
+ await expect(p.locator('.learner-preview-option.is-correct')).toHaveCount(1);await expect(p.locator('.learner-preview-option.is-correct')).toContainText('Two');await expect(p.getByTestId('question-correct-answer')).toHaveText('B. Two');
+ const brief=p.getByTestId('question-review-brief');await expect(brief).toContainText('Fixture explanation <b>');await expect(brief).toContainText('Fixture hint');await expect(brief).toContainText('Fixture book');await expect(brief).toContainText('12, 17');await expect(brief).not.toContainText('bookSha256');
+ const order=await p.evaluate(()=>Boolean(document.querySelector('.learner-preview').compareDocumentPosition(document.querySelector('#approveBtn'))&Node.DOCUMENT_POSITION_FOLLOWING));assert.equal(order,true,'reading comes before the decision');
+ const bar=await p.locator('#actionStatusPanel').evaluate(e=>{const b=e.getBoundingClientRect();return{bottom:b.bottom,height:b.height,view:innerHeight};});assert.ok(bar.bottom<=bar.view+1,'the next step is on screen without scrolling');assert.ok(bar.height<bar.view*.35,`the bar takes ${bar.height}px`);
+ for(const [id,shown] of [['approveBtn',true],['saveRevisionBtn',false],['runQaBtn',false]])await expect(p.locator('#'+id)).toBeVisible({visible:shown});
+ await expect(p.locator('.hm-role-nav [aria-current=page]')).toHaveAttribute('href','./content-review.html');
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(ui.errors,[]);
+});
+test('a structured source is readable in the metadata tab and is saved unchanged',async t=>{
+ const ui=await fixture(t),p=ui.page,item=ui.items.find(i=>i.id==='p1u1i0');item.sourceReference=structuredSource;
+ await p.goto(origin+'/content-item.html?id='+item.id);await p.locator('[data-item-tab-button=metadata]').click();await expect(p.locator('.metadata-grid .review-source')).toContainText('Fixture book');await expect(p.locator('#metaSource')).toBeHidden();
+ await p.locator('#metaDifficulty').selectOption('4');await p.locator('#saveRevisionBtn').click();await expect(p.locator('#runQaBtn')).toBeEnabled();assert.equal(ui.calls.find(c=>c.body.action==='save_content_revision').body.payload.sourceReference,structuredSource);assert.deepEqual(ui.errors,[]);
+});
+test('a question opened from Home keeps the waiting list, and approval offers the next waiting question',async t=>{
+ const ui=await fixture(t),p=ui.page;for(const item of ui.items)if(!item.id.startsWith('p1u1'))Object.assign(item,{reviewStatus:'approved',latestQa:{passed:true,versionNo:1}});
+ await p.goto(origin+'/content.html');await p.locator('.content-priority-row').first().click();await expect(p.locator('#reviewListPosition')).toContainText('1 / 3');await expect(p.locator('#nextWaitingItem')).toBeHidden();
+ ui.items.find(i=>i.id==='p1u1i1').reviewStatus='approved';
+ await p.locator('#approveBtn').click();await expect(p.locator('#nextWaitingItem')).toBeVisible();await expect(p.locator('#nextWaitingItem')).toBeFocused();await p.locator('#nextWaitingItem').click();
+ await expect(p.locator('.detail-heading h2')).toHaveText('p1u1-Q02');await expect(p.locator('#reviewListPosition')).toContainText('3 / 3');
+ await p.locator('#approveBtn').click();await expect(p.locator('#actionStatusTitle')).toContainText('բովանդակային հաստատում ունի');await expect(p.locator('#nextWaitingItem')).toBeHidden();await expect(p.locator('#actionStatusHint')).toContainText('այլ հարց այս ցանկում չկա');assert.deepEqual(ui.errors,[]);
+});
+test('200% text on a phone reflows and the action bar does not cover the question',async t=>{
+ const ui=await fixture(t,{width:390}),p=ui.page;await p.goto(origin+'/content-item.html?id=p1u1i0');await expect(p.locator('.learner-preview')).toBeVisible();await p.addStyleTag({content:'html{font-size:200%!important}'});
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);await p.locator('.learner-preview').scrollIntoViewIfNeeded();
+ const overlap=await p.evaluate(()=>{const a=document.querySelector('.learner-preview').getBoundingClientRect(),b=document.querySelector('#actionStatusPanel').getBoundingClientRect();return Math.max(0,Math.min(a.bottom,b.bottom,innerHeight)-Math.max(a.top,b.top));});assert.equal(overlap,0);
+ await p.locator('[data-item-tab-button=history]').click();await expect(p.locator('#retireBtn')).toBeVisible();assert.deepEqual(ui.errors,[]);
 });

@@ -1,10 +1,12 @@
 import { $, esc, contentSupabase, curriculumContext, mountContentWorkspace, qaLabel, reviewLabel } from "./content-workspace.js";
 import {readReviewResume, isReviewResumeKey} from './content-review-resume.mjs';
-import {readNavigation, itemHref} from './content-list-navigation.mjs';
+import {readNavigation, saveNavigation, itemHref} from './content-list-navigation.mjs';
+import {needsReviewAction as needsAction} from './question-review-brief.mjs';
 
 let homeDashboard = null;
 let homeUserId = null;
 let resumeMarkup = null;
+let waitingIds = [];
 
 function renderResume() {
   const host = $("reviewResume");
@@ -38,10 +40,6 @@ function priority(item) {
   return 9;
 }
 
-function needsAction(item) {
-  return !item.retiredAt && (priority(item) < 9);
-}
-
 function render(dashboard, session) {
   homeDashboard = dashboard;
   homeUserId = session.user.id;
@@ -57,10 +55,12 @@ function render(dashboard, session) {
   ];
   $("homeAttentionStats").innerHTML = cards.map(([label,value,href,copy]) => `<a class="card content-action-card" href="./${href}"><span>${esc(label)}</span><strong>${esc(value)}</strong><p>${esc(copy)}</p></a>`).join("");
 
-  const priorityItems = (dashboard.items ?? []).filter(needsAction).sort((a,b) => priority(a)-priority(b) || String(a.code).localeCompare(String(b.code))).slice(0,8);
+  const waiting = (dashboard.items ?? []).filter(needsAction).sort((a,b) => priority(a)-priority(b) || String(a.code).localeCompare(String(b.code)));
+  waitingIds = waiting.map(item => item.id);
+  const priorityItems = waiting.slice(0,8);
   $("priorityList").innerHTML = priorityItems.length ? priorityItems.map((item) => {
     const qa = qaLabel(item);
-    return `<a class="content-priority-row" href="./content-item.html?id=${encodeURIComponent(item.id)}&from=review">
+    return `<a class="content-priority-row" data-review-item="${esc(item.id)}" href="./content-item.html?id=${encodeURIComponent(item.id)}&from=review">
       <div><strong>${esc(item.code)}</strong><small>${esc(curriculumContext(item))} · ${esc(item.skill?.code || "—")}</small></div>
       <div class="content-status-line"><span class="content-chip ${item.reviewStatus === "changes_requested" ? "warn" : ""}">${esc(reviewLabel(item.reviewStatus))}</span><span class="content-chip ${qa.key === "fail" ? "fail" : qa.key === "pass" ? "good" : ""}">${esc(qa.text)}</span></div>
     </a>`;
@@ -78,7 +78,14 @@ contentSupabase.auth.onAuthStateChange((event, session) => {
   homeDashboard = null;
   homeUserId = null;
   resumeMarkup = null;
+  waitingIds = [];
   for (const id of ['reviewResume','priorityList','homeAttentionStats']) if ($(id)) $(id).innerHTML = '';
+});
+// Opening a question from Home keeps the whole waiting list for Previous, Next and the return link.
+$('priorityList')?.addEventListener('click', event => {
+  const link = event.target.closest('a[data-review-item]');
+  if (!link || !homeUserId) return;
+  link.href = itemHref(link.dataset.reviewItem,'review',saveNavigation(homeUserId,'review',waitingIds,{queue:'all',queueSearch:''}));
 });
 window.addEventListener('focus',renderResume);
 window.addEventListener('storage',event => { if (isReviewResumeKey(event.key,homeUserId)) renderResume(); });

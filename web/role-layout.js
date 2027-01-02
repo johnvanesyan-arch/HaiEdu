@@ -605,12 +605,14 @@ function syncRoleSidebar() {
   nav.className = "hm-role-nav";
   nav.setAttribute("aria-label", uiText('shell.navigationAria'));
   if (config.compact) sidebar.classList.add("hm-nav-compact");
+  // A question belongs to the list it was opened from; the bank is the default.
+  const origin = page === "contentItem" ? ({review: "./content-review.html", evidence: "./content-evidence.html"})[new URLSearchParams(location.search).get("from")] : null;
   config.links.forEach(([label, href, home, icon]) => {
     const link = document.createElement("a");
     link.href = href;
     if (config.compact) fillCompactLink(link, label, icon);
     else link.textContent = label;
-    if (home) link.setAttribute("aria-current", "page");
+    if (origin ? href === origin : home) link.setAttribute("aria-current", "page");
     nav.append(link);
   });
   const footer = document.createElement("div");
