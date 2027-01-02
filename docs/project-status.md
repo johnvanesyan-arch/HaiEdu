@@ -9,6 +9,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 <!-- teacher-practice-names-20270102 -->
 **2 January 2027 UTC — [The teacher's work history names each practice](teacher-practice-names-20270102.md).** **Built, not released.** Each practice in the teacher's work history shows the skill it was for. Needs two Edge Function deploys (`get-teacher-student`, `get-teacher-dashboard`) and a page release; no database change. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
+<!-- school-admin-dashboard-20270101 -->
+**1 January 2027 UTC — [School admin pages: activity, class results and compact lists](school-admin-dashboard-20270101.md).** **Built, not released.** Home shows how many pupils worked in the last 7 days, eight weeks of activity and the least active classes first. Results are one grid of classes and chapters per subject, and each class has its own page. Passes count pupils, not attempts, everywhere. Teachers and Pupils are compact lists. The function `get-school-performance-analytics` must be deployed first and waits for John's approval; there is no database change. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- teacher-pupil-page-20270101 -->
 **1 January 2027 UTC — [The teacher's pupil page after a final check](teacher-pupil-page-20270101.md).** **Live since 2 January 2027, seen at 00:27 UTC** (PR 669, commit `7e4655ca`). The review table names each skill, fits the page and shows the skill's real status instead of an unset-threshold placeholder. After a passed check the next step says so and names the skill an optional practice would be for. Page change only. Production QA not run (paused by owner). Owner usability acceptance: the next step only, 2 January 2027.
 
