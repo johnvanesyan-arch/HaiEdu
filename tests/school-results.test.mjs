@@ -51,3 +51,14 @@ test('a result without a comparable percentage shows its count, and no result is
   assert.equal(resultText('practice', {accuracy: 0, answered: 5, correct: 0}), '0%');
   assert.equal(resultText('mastery_check', {sessions: 8, masteryPassed: 5}), '5 / 8 անցած');
 });
+
+test('with participation every class that has pupils is listed, even before any work is finished', () => {
+  const payload = {options, scope: {}, analytics: {evidenceGroups: [group('practice', 'c7', 'U1', '05')],
+    classes: [{classId: 'c7', subjectProgramId: 'p1', students: 20, participating: 12}, {classId: 'c10', subjectProgramId: 'p1', students: 18, participating: 0}, {classId: 'old', subjectProgramId: 'p1', students: 9, participating: 9}]}};
+  const classes = value => schoolResultsModel(value, {participation: true})[0].classes;
+  assert.deepEqual(classes(payload).map(row => [row.id, row.participation, Boolean(row.lead)]),
+    [['c7', {students: 20, participating: 12}, true], ['c10', {students: 18, participating: 0}, false]]);
+  assert.ok(classes({...payload, scope: {classId: 'old'}}).some(row => row.id === 'old'), 'a chosen archived class is shown');
+  // The school's own page asks for no participation and stays as it was.
+  assert.deepEqual(schoolResultsModel(payload), model(payload.analytics.evidenceGroups));
+});

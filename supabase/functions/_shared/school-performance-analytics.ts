@@ -130,7 +130,23 @@ export function aggregateSchoolPerformanceAnalytics(args: {
     .filter((value): value is string => Boolean(value)));
   const qualifyingReviews = reviews.filter((row) => row.qualifying === true);
 
+  // The same two numbers for every class and programme. A pupil in two programmes of one class counts once in each.
+  const classGroups = new Map<string, { classId: string; subjectProgramId: string | null; students: Set<string>; participating: Set<string> }>();
+  for (const row of enrollments) {
+    if (!row.class_id) continue;
+    const key = `${row.class_id}:${row.subject_program_id ?? ""}`;
+    const group = classGroups.get(key) ?? { classId: row.class_id, subjectProgramId: row.subject_program_id ?? null, students: new Set<string>(), participating: new Set<string>() };
+    group.students.add(row.student_id);
+    classGroups.set(key, group);
+  }
+  for (const session of sessions) {
+    const enrollment = enrollmentById.get(String(session.institutional_class_enrollment_id));
+    if (enrollment?.class_id) classGroups.get(`${enrollment.class_id}:${enrollment.subject_program_id ?? ""}`)?.participating.add(session.student_id);
+  }
+
   return {
+    classes: [...classGroups.values()].map((group) => ({ classId: group.classId, subjectProgramId: group.subjectProgramId,
+      students: group.students.size, participating: group.participating.size })),
     enrollment: {
       students: enrolledStudentIds.size,
       contexts: enrollments.length,

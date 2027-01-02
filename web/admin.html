@@ -59,12 +59,25 @@
           <h2 id="todayTitle" data-ui-copy="html.admin.todayTitle">Հարթակն այսօր</h2>
           <div id="stats" class="sa-stats"></div>
         </section>
+        <div class="admin-columns" data-needs-data>
+          <section class="card sa-card" aria-labelledby="weeksTitle" data-testid="admin-weeks">
+            <h2 id="weeksTitle" data-ui-copy="html.admin.weeksTitle">Սովորող աշակերտներն ըստ շաբաթների</h2>
+            <p class="sa-muted" data-ui-copy="html.admin.weeksNote">Քանի աշակերտ է աշխատել տվյալ շաբաթում։ Շաբաթը նշված է երկուշաբթի օրով։ Վերջին շաբաթը դեռ չի ավարտվել։</p>
+            <div id="weeksChart"></div>
+          </section>
+          <section class="card sa-card" aria-labelledby="participationTitle" data-testid="admin-participation">
+            <h2 id="participationTitle" data-ui-copy="html.admin.participationTitle">Մասնակցությունն ըստ դպրոցների</h2>
+            <p class="sa-muted"><span id="participationTotal"></span> <span data-ui-copy="html.admin.participationNote">Հաշվվում է այն աշակերտը, որն այս տարի սկսել է գոնե մեկ աշխատանք։</span></p>
+            <div id="participationRows"></div>
+            <a id="participationMore" class="admin-open-account" href="#schoolsSection" hidden data-ui-copy="html.admin.participationMore">Դիտել բոլոր դպրոցները</a>
+          </section>
+        </div>
         <section class="sa-group" aria-labelledby="otherTitle">
           <h2 id="otherTitle" data-ui-copy="html.admin.otherTitle">Այլ էջեր</h2>
-          <ul class="card sa-card sa-rows admin-links">
-            <li><a class="sa-row" href="#regionsSection"><div><strong data-ui-copy="html.admin.regions">Մարզեր</strong><span data-ui-copy="html.admin.regionsText">Խմբավորել դպրոցները և հրապարակել տարեկան հաշվետվությունը</span></div><i aria-hidden="true"></i></a></li>
-            <li><a class="sa-row" href="./curriculum-transition.html"><div><strong data-ui-copy="html.admin.curriculum">Ծրագրի փոփոխություններ</strong><span data-ui-copy="html.admin.curriculumText">Փոխել դասարանների ծրագրի տարբերակը</span></div><i aria-hidden="true"></i></a></li>
-            <li><a class="sa-row" href="./admin-security.html"><div><strong data-ui-copy="html.admin.security">Մուտքի անվտանգություն</strong><span data-ui-copy="html.admin.securityText">Կոդերի հավելված և պահուստային սարք</span></div><i aria-hidden="true"></i></a></li>
+          <ul class="admin-links">
+            <li><a href="#regionsSection"><strong data-ui-copy="html.admin.regions">Մարզեր</strong><span data-ui-copy="html.admin.regionsText">Խմբավորել դպրոցները և հրապարակել տարեկան հաշվետվությունը</span></a></li>
+            <li><a href="./curriculum-transition.html"><strong data-ui-copy="html.admin.curriculum">Ծրագրի փոփոխություններ</strong><span data-ui-copy="html.admin.curriculumText">Փոխել դասարանների ծրագրի տարբերակը</span></a></li>
+            <li><a href="./admin-security.html"><strong data-ui-copy="html.admin.security">Մուտքի անվտանգություն</strong><span data-ui-copy="html.admin.securityText">Կոդերի հավելված և պահուստային սարք</span></a></li>
           </ul>
         </section>
       </section>
@@ -103,12 +116,15 @@
         </section>
         <section class="card sa-card" aria-labelledby="directoryTitle">
           <h2 id="directoryTitle"><span id="directoryHeading" data-ui-copy="html.admin.allSchools">Բոլոր դպրոցները</span> <span id="directoryCount" data-ui-copy-exempt="runtime-data"></span></h2>
-          <form id="schoolSearchForm" class="sa-search" role="search">
+          <form id="schoolSearchForm" class="admin-filters" role="search">
             <label class="sr-only" for="schoolSearch" data-ui-copy="html.admin.schoolSearch">Որոնել անունով կամ կոդով</label>
             <input id="schoolSearch" type="search" autocomplete="off" placeholder="Որոնել անունով կամ կոդով" data-ui-copy-placeholder="html.admin.schoolSearch" />
+            <label class="sr-only" for="schoolSort" data-ui-copy="html.admin.sort">Դասավորել</label>
+            <select id="schoolSort"><option value="name" data-ui-copy="html.admin.sortName">Ըստ անվան</option><option value="participation" data-ui-copy="html.admin.sortParticipation">Նախ՝ քիչ մասնակցածները</option><option value="activity" data-ui-copy="html.admin.sortActivity">Նախ՝ վաղուց չաշխատածները</option></select>
           </form>
           <div data-needs-data>
-            <ul id="schoolDirectory" class="sa-rows"></ul>
+            <p id="schoolLearningNote" class="sa-muted" hidden data-ui-copy="html.admin.learningUnavailable">Մասնակցության թվերն այս պահին հասանելի չեն, ուստի դպրոցները դասավորված են ըստ անվան։</p>
+            <div id="schoolDirectory"></div>
             <div id="schoolPager" class="admin-pager"></div>
           </div>
         </section>
@@ -117,30 +133,28 @@
       <section id="schoolSection" class="admin-view sa-page" hidden aria-labelledby="schoolTitle">
         <a class="sa-back" href="#schoolsSection"><span data-ui-copy="html.admin.schools">Դպրոցներ</span></a>
         <header class="sa-head"><div><h1 id="schoolTitle" data-ui-copy="html.admin.school">Դպրոց</h1><p id="schoolCode"></p></div></header>
+        <p id="schoolNoAdmin" class="admin-bad" data-needs-data hidden data-ui-copy="html.admin.schoolNoAdmin">Այս դպրոցն ակտիվ ադմին չունի։ Հրավիրեք նրան «Ադմիններ» բաժնում։</p>
+        <nav id="schoolTabs" class="admin-tabs" aria-label="Դպրոցի բաժիններ" data-ui-copy-aria-label="html.admin.schoolTabs" data-needs-data>
+          <a href="#schoolSection" data-school-tab="results" data-ui-copy="html.admin.schoolResults">Արդյունքներ</a>
+          <a href="#schoolSection" data-school-tab="teachers"><span data-ui-copy="html.admin.schoolTeachers">Ուսուցիչներ</span> <span id="schoolTeachersCount" data-ui-copy-exempt="runtime-data"></span></a>
+          <a href="#schoolSection" data-school-tab="admins"><span data-ui-copy="html.admin.schoolAdmins">Ադմիններ</span> <span id="schoolAdminsCount" data-ui-copy-exempt="runtime-data"></span></a>
+        </nav>
+        <section id="schoolResults" class="sa-page" data-testid="admin-school-results" data-needs-data aria-label="Արդյունքներ" data-ui-copy-aria-label="html.admin.schoolResults"><div id="schoolResultsBody" class="sa-page"></div></section>
         <div id="schoolDetail" class="sa-page" data-needs-data></div>
-        <details id="schoolResults" class="sa-fold" data-testid="admin-school-results" data-needs-data>
-          <summary data-ui-copy="html.admin.schoolResults">Դպրոցի արդյունքները</summary>
-          <div id="schoolResultsBody" class="sa-fold-body sa-page"></div>
-        </details>
       </section>
 
       <section id="accountsSection" class="admin-view sa-page" hidden aria-label="Ընթացիկ հաշիվներ" data-ui-copy-aria-label="html.admin.currentAccounts">
         <section class="card sa-card">
-          <form id="accountFilterForm" role="search">
-            <div class="sa-search">
-              <label class="sr-only" for="accountSearch" data-ui-copy="html.admin.accountSearch">Որոնել անունով կամ էլ. հասցեով</label>
-              <input id="accountSearch" type="search" autocomplete="off" placeholder="Որոնել անունով կամ էլ. հասցեով" data-ui-copy-placeholder="html.admin.accountSearch" />
-            </div>
-            <details id="accountFilters" class="sa-inner-fold">
-              <summary data-ui-copy="html.admin.filters">Ընտրել ըստ դերի կամ վիճակի</summary>
-              <div class="sa-form">
-                <label class="form-field"><span data-ui-copy="html.admin.role">Դեր</span><select id="accountRole"><option value="" data-ui-copy="html.admin.roleAll">Բոլոր դերերը</option><option value="admin" data-ui-copy="roles.platformAdmin">Հարթակի ադմին</option><option value="content_admin" data-ui-copy="roles.contentTeam">Բովանդակության թիմ</option><option value="school_admin" data-ui-copy="roles.schoolAdmin">Դպրոցի ադմին</option><option value="teacher" data-ui-copy="roles.teacher">Ուսուցիչ</option><option value="student" data-ui-copy="html.admin.roleStudent">Աշակերտ</option></select></label>
-                <label class="form-field"><span data-ui-copy="html.admin.status">Վիճակ</span><select id="accountStatus"><option value="" data-ui-copy="html.admin.statusAll">Բոլոր ընթացիկները</option><option value="active" data-ui-copy="html.admin.statusActive">Ակտիվ</option><option value="suspended" data-ui-copy="html.admin.statusSuspended">Կասեցված</option><option value="deletion_pending" data-ui-copy="html.admin.statusDeletion">Սպասում է ջնջման</option></select></label>
-              </div>
-            </details>
+          <form id="accountFilterForm" class="admin-filters" role="search">
+            <label class="sr-only" for="accountSearch" data-ui-copy="html.admin.accountSearch">Որոնել անունով կամ էլ. հասցեով</label>
+            <input id="accountSearch" type="search" autocomplete="off" placeholder="Որոնել անունով կամ էլ. հասցեով" data-ui-copy-placeholder="html.admin.accountSearch" />
+            <label class="sr-only" for="accountRole" data-ui-copy="html.admin.role">Դեր</label>
+            <select id="accountRole"><option value="" data-ui-copy="html.admin.roleAll">Բոլոր դերերը</option><option value="admin" data-ui-copy="roles.platformAdmin">Հարթակի ադմին</option><option value="content_admin" data-ui-copy="roles.contentTeam">Բովանդակության թիմ</option><option value="school_admin" data-ui-copy="roles.schoolAdmin">Դպրոցի ադմին</option><option value="teacher" data-ui-copy="roles.teacher">Ուսուցիչ</option><option value="student" data-ui-copy="html.admin.roleStudent">Աշակերտ</option></select>
+            <label class="sr-only" for="accountStatus" data-ui-copy="html.admin.status">Վիճակ</label>
+            <select id="accountStatus"><option value="" data-ui-copy="html.admin.statusAll">Բոլոր ընթացիկները</option><option value="active" data-ui-copy="html.admin.statusActive">Ակտիվ</option><option value="suspended" data-ui-copy="html.admin.statusSuspended">Կասեցված</option><option value="deletion_pending" data-ui-copy="html.admin.statusDeletion">Սպասում է ջնջման</option></select>
           </form>
           <div data-needs-data>
-            <ul id="userRows" class="sa-invites admin-accounts"></ul>
+            <div id="userRows"></div>
             <div id="accountPager" class="admin-pager"></div>
           </div>
         </section>
@@ -149,12 +163,12 @@
       <section id="archiveSection" class="admin-view sa-page" hidden aria-label="Արխիվացված հաշիվներ" data-ui-copy-aria-label="html.admin.archivedAccounts">
         <p class="sa-muted" data-ui-copy="html.admin.archiveNote">Այս մարդիկ չեն կարող մուտք գործել, բայց նրանց տվյալները պահպանված են։ Հաշիվը կարելի է վերականգնել։</p>
         <section class="card sa-card">
-          <form id="archiveFilterForm" class="sa-search" role="search">
+          <form id="archiveFilterForm" class="admin-filters" role="search">
             <label class="sr-only" for="archiveSearch" data-ui-copy="html.admin.accountSearch">Որոնել անունով կամ էլ. հասցեով</label>
             <input id="archiveSearch" type="search" autocomplete="off" placeholder="Որոնել անունով կամ էլ. հասցեով" data-ui-copy-placeholder="html.admin.accountSearch" />
           </form>
           <div data-needs-data>
-            <ul id="archiveRows" class="sa-invites admin-accounts"></ul>
+            <div id="archiveRows"></div>
             <div id="archivePager" class="admin-pager"></div>
           </div>
         </section>
@@ -175,6 +189,12 @@
       <section id="auditSection" class="admin-view sa-page" hidden aria-labelledby="auditTitle">
         <header class="sa-head"><h1 id="auditTitle" data-ui-copy="html.admin.history">Պատմություն</h1></header>
         <p class="sa-muted" data-ui-copy="html.admin.historyNote">Հաշիվների, դերերի, մարզերի և գաղտնիության վերջին 100 գործողությունը։ Հրավերները, ուսումնական տարիներն ու դասարանները այստեղ դեռ չեն երևում։</p>
+        <div id="auditFilters" class="admin-tabs" role="group" aria-label="Ընտրել գործողությունները" data-ui-copy-aria-label="html.admin.historyFilters" data-needs-data>
+          <button type="button" class="ghost" data-audit="" aria-pressed="true" data-ui-copy="html.admin.historyAll">Բոլորը</button>
+          <button type="button" class="ghost" data-audit="accounts" aria-pressed="false" data-ui-copy="html.admin.historyAccounts">Հաշիվներ և դերեր</button>
+          <button type="button" class="ghost" data-audit="regions" aria-pressed="false" data-ui-copy="html.admin.regions">Մարզեր</button>
+          <button type="button" class="ghost" data-audit="privacy" aria-pressed="false" data-ui-copy="html.admin.historyPrivacy">Գաղտնիություն</button>
+        </div>
         <div id="auditRows" class="sa-page" data-needs-data></div>
       </section>
 

@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- master-admin-design-20270102 -->
+**2 January 2027 UTC — [Master admin pages: new design and participation totals](master-admin-design-20270102.md).** **Built, not released.** A school opens on its results, accounts are a table, the history names what each action was about, and Home and the school list show how many pupils take part. Needs database package `platform-learning-1` and two function deployments before the merge; each waits for John's approval. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- teacher-pupil-page-20270101 -->
 **1 January 2027 UTC — [The teacher's pupil page after a final check](teacher-pupil-page-20270101.md).** **Built, not released.** The review table names each skill, fits the page and shows the skill's real status instead of an unset-threshold placeholder. After a passed check the next step says so and names the skill an optional practice would be for. Page change only. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

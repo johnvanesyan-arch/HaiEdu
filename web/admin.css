@@ -1,6 +1,8 @@
 /* Master admin pages. Cards, rows and lists come from school-admin.css; this file holds only what those pages lack. */
 .admin-shell { max-width: 1120px; margin: 0 auto; }
-#console, .security-layout { max-width: 56rem; }
+#console, main > .security-layout { max-width: 80rem; }
+/* The page is wide for its tables; running text keeps a comfortable line. */
+#console :is(.sa-muted, .admin-text > p), .security-layout p { max-width: 48rem; }
 .admin-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 body.hm-has-role-sidebar .admin-topbar { padding: 0; border: 0; background: none; box-shadow: none; }
 #entryHeader.hidden, .hm-has-role-sidebar .security-head > button { display: none !important; }
@@ -16,16 +18,20 @@ body:not(.hm-has-role-sidebar) > .admin-shell { padding: 24px 16px; }
 #console [hidden] { display: none !important; }
 #console .sa-problem > button, #console .sa-card > button { margin-top: 12px; }
 .sa-group > h2 { margin-bottom: 10px !important; }
-.admin-links { padding-block: 4px !important; }
-.admin-links .sa-row > i::before { content: "›"; }
+.admin-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.admin-links a { display: block; height: 100%; padding: 14px 16px; border: 1px solid var(--forest-divider); border-radius: 14px; background: var(--forest-surface); color: var(--forest-accent); text-decoration: none; overflow-wrap: anywhere; }
+.admin-links a:hover { border-color: var(--forest-control); background: var(--forest-quiet); }
+.admin-links :is(strong, span) { display: block; }
+.admin-links span { color: var(--forest-muted); font-size: .9375rem; line-height: 1.45; }
+.admin-columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+.admin-columns h2 { margin-bottom: 4px !important; }
 .sa-back { justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--forest-accent); font-weight: 600; }
 .sa-back::before { content: "‹"; content: "‹" / ""; margin-right: .35rem; }
 .admin-bad { color: var(--forest-error) !important; font-weight: 600; }
 
-#accountFilters[open] { margin-bottom: 12px; }
 .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-.admin-tabs a { display: flex; align-items: center; gap: .3em; min-height: 2.75rem; padding: 0 12px; border: 1px solid var(--forest-divider); border-radius: 99px; background: var(--forest-surface); color: var(--forest-accent); font-size: .9375rem; font-weight: 600; text-decoration: none; }
-.admin-tabs a[aria-current] { border-color: var(--forest-accent); background: var(--forest-accent); color: #fff; }
+.admin-tabs :is(a, button) { display: flex; align-items: center; gap: .3em; min-height: 2.75rem; padding: 0 12px; border: 1px solid var(--forest-divider); border-radius: 99px; background: var(--forest-surface); color: var(--forest-accent); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+body[data-role-workspace] .admin-tabs :is(a[aria-current], button[aria-pressed="true"]) { border-color: var(--forest-accent); background: var(--forest-accent); color: #fff; }
 
 .admin-people > li { border-top: 1px solid var(--forest-divider); }
 .admin-people > li:first-child { border-top: 0; }
@@ -39,16 +45,64 @@ body:not(.hm-has-role-sidebar) > .admin-shell { padding: 24px 16px; }
 .admin-roster li :is(strong, span) { display: block; overflow-wrap: anywhere; }
 .admin-open-account { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--forest-accent); font-weight: 600; }
 
-.admin-accounts li > div:first-child > b { font-weight: inherit; }
-.admin-accounts .sa-actions { gap: 8px; }
+/* Filters share one line above the list they narrow. */
+.admin-filters { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-flow: column; grid-auto-columns: minmax(0, 15rem); gap: 10px; margin-bottom: 12px; }
+.admin-filters select { padding-inline: 12px; }
+.admin-filters input { min-width: 0; margin: 0; }
+
+.admin-table { display: table; width: 100%; min-width: 0; margin: 0; border-collapse: collapse; }
+.admin-table :is(th, td) { padding: 12px 14px 12px 0; border: 0; border-top: 1px solid var(--forest-divider); background: none; text-align: left; vertical-align: middle; font-size: 1rem; overflow-wrap: anywhere; }
+.admin-table :is(th, td):last-child { padding-right: 0; }
+.admin-table thead th { padding-top: 4px; border-top: 0; color: var(--forest-muted); font-size: .875rem; font-weight: 600; overflow-wrap: normal; }
+.admin-table tbody th { font-weight: 600; }
+.admin-table tbody th a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--forest-accent); }
+.admin-table small { display: block; color: var(--forest-muted); font-size: .9375rem; font-weight: 400; }
+.admin-table small:empty { display: none; }
+.admin-table .is-number { padding-right: 20px; text-align: right; font-variant-numeric: tabular-nums; }
+.admin-schools tbody :is(th, td) { padding-block: 6px 10px; }
+.admin-schools thead th:first-child { width: 26%; }
+.admin-schools thead th:nth-child(5) { width: 30%; }
+.admin-table .sa-actions { justify-content: flex-end; gap: 8px; }
+.admin-tag { display: inline-block; padding: 3px 9px; border-radius: 99px; background: var(--forest-attention-bg); color: var(--forest-attention); font-size: .875rem; font-weight: 600; line-height: 1.4; }
+.admin-tag.is-good { background: var(--forest-success-bg); color: var(--forest-success); }
+.admin-tag.is-bad { background: var(--forest-error-bg); color: var(--forest-error); }
+
+/* How many of how many: the bar repeats the numbers beside it. */
+.sa-meter { display: grid; grid-template-columns: minmax(3.5rem, 1fr) auto; align-items: center; gap: 10px; font-weight: 400; }
+.sa-meter > span:last-child { min-width: 5rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sa-meter-track { display: block; height: 8px; border-radius: 0 4px 4px 0; background: var(--forest-selected); overflow: hidden; }
+.sa-meter-track i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--admin-data); }
+#console { --admin-data: #3d7f61; }
+.sa-stat > .sa-meter-track { margin: 8px 0; }
+.sa-stat strong .sa-stat-whole { display: inline; color: var(--forest-muted); font-size: 1rem; }
+.admin-meters li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: 4px 14px; border-top: 1px solid var(--forest-divider); }
+.admin-meters li:first-child { border-top: 0; }
+.admin-meters a { display: flex; align-items: center; min-height: 2.75rem; color: var(--forest-accent); font-weight: 600; overflow-wrap: anywhere; }
+
+.admin-chart { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; margin-top: 14px; container-type: inline-size; color: var(--forest-muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.admin-chart-scale { display: flex; flex-direction: column; justify-content: space-between; height: 11rem; margin-top: 1rem; text-align: right; line-height: 0; }
+.admin-chart-plot { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 1rem; }
+.admin-chart-column > div { position: relative; height: 11rem; border-bottom: 1px solid var(--forest-control); background: linear-gradient(var(--forest-divider) 1px, transparent 1px) 0 0 / 100% 25%; }
+.admin-chart-column i { position: absolute; inset: auto 0 0; width: min(24px, 60%); margin-inline: auto; border-radius: 4px 4px 0 0; background: var(--admin-data); }
+.admin-chart-column b { position: absolute; bottom: calc(100% + 2px); left: 50%; translate: -50%; padding: 0 4px; border-radius: 4px; background: var(--forest-surface); color: var(--forest-ink); font-style: normal; visibility: hidden; }
+.admin-chart-column:is([data-shown], :hover) b { visibility: visible; }
+.admin-chart-column:hover b { z-index: 1; }
+.admin-chart-column > span { display: block; padding: 6px 1px 0; font-size: min(.8125rem, 4cqi); text-align: center; }
+
+.school-analytics-filters > div, .school-analytics-filters > details > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 12px; }
+.school-analytics-filters .form-field { display: grid; gap: 6px; min-width: 0; margin: 0; }
+.school-analytics-filters .class-archive-toggle { display: flex; align-items: center; gap: 10px; min-height: 2.875rem; margin: 0; }
+.school-analytics-filters .class-archive-toggle input { flex: none; width: 1.375rem; height: 1.375rem; min-height: 0; margin: 0; }
+.school-analytics-filters .class-archive-toggle span { min-width: 0; overflow-wrap: anywhere; }
+#schoolResults [role="status"]:empty { display: none; }
+#schoolResults .sa-results thead th:is(:first-child, :nth-child(2)) { width: 27%; }
 .admin-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .admin-pager:not(:empty) { margin-top: 12px; }
 .admin-empty { padding: 4px 0; color: var(--forest-muted); }
 
-.admin-events li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--forest-divider); }
+.admin-events li { display: grid; grid-template-columns: 4rem minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(0, 1fr); gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--forest-divider); }
 .admin-events li:first-child { padding-top: 0; border-top: 0; }
 .admin-events li:last-child { padding-bottom: 0; }
-.admin-events li > div { min-width: 0; }
 .admin-events :is(strong, span) { display: block; overflow-wrap: anywhere; }
 .admin-events :is(span, time) { color: var(--forest-muted); font-size: .9375rem; }
 .admin-technical { margin: 0 !important; font-size: .875rem; overflow-wrap: anywhere; }
@@ -85,14 +139,7 @@ body:not(.hm-has-role-sidebar) > .admin-shell { padding: 24px 16px; }
 }
 @container hm-workspace (max-width: 17rem) {
   .admin-tabs { flex-direction: column; }
-  .admin-tabs a { border-radius: 14px; flex-wrap: wrap; }
-  .admin-events li { flex-direction: column; gap: 4px; }
 }
-
-/* School results sit inside a fold, so their tables need no frame of their own. */
-#schoolResults .sa-results { padding: 0; border: 0; box-shadow: none; }
-
-#archiveFilterForm { margin-bottom: 8px; }
 
 /* The invitation of another admin belongs to the list above it, but starts a new step. */
 #schoolAdminInvites { border-top: 1px solid var(--forest-divider); padding-top: 12px; }
@@ -108,3 +155,34 @@ body:not(.hm-has-role-sidebar) > .admin-shell { padding: 24px 16px; }
 .admin-preview span { color: var(--forest-muted); font-size: .9375rem; }
 #regionReportNote { margin-top: 12px !important; }
 #regionViewerRows { margin-top: 12px; }
+
+/* The choices stay open where there is room for them. */
+@container hm-workspace (min-width: 42.01rem) {
+  .school-analytics-choice[open] > summary { display: none !important; }
+  .school-analytics-choice[open] { padding-top: 16px; }
+}
+/* Too narrow for columns: each row becomes a block, and every number says what it is. */
+@container hm-workspace (max-width: 52rem) {
+  .admin-table, .admin-table tbody { display: block; }
+  .admin-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .admin-table tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 12px 0; border-top: 1px solid var(--forest-divider); }
+  .admin-table tbody tr:first-child { padding-top: 0; border-top: 0; }
+  .admin-table :is(tbody th, td), .admin-table .is-number { min-width: 0; padding: 0; border: 0; text-align: left; }
+  .admin-table tbody th, .admin-table .is-wide { flex: 1 0 100%; }
+  .admin-table td[data-label]::before { content: attr(data-label) "՝ "; color: var(--forest-muted); font-size: .9375rem; }
+  .admin-table .sa-actions { justify-content: flex-start; }
+  .admin-table .sa-actions:empty { display: none; }
+  .admin-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@container hm-workspace (max-width: 42rem) {
+  .admin-links, .school-analytics-filters > div, .school-analytics-filters > details > div { grid-template-columns: minmax(0, 1fr); }
+  .admin-filters { grid-auto-flow: row; }
+  .admin-events li { grid-template-columns: 3.5rem minmax(0, 1fr); }
+  .admin-events li > :nth-child(n + 3) { grid-column: 2; }
+  .sa-results .sa-results-part .sa-meter { flex: 1 1 10rem; }
+}
+@container hm-workspace (max-width: 17rem) {
+  .admin-meters li, .admin-events li, .sa-meter { grid-template-columns: minmax(0, 1fr); }
+  .admin-events li > :nth-child(n + 3) { grid-column: auto; }
+  .admin-tabs :is(a, button) { border-radius: 16px; flex-wrap: wrap; }
+}
