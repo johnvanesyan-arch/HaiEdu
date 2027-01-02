@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- design-framework-20270102 -->
+**2 January 2027 UTC — [Design framework for all pages](design-framework.md).** **Built, not released; waiting for John's acceptance.** One set of rules, shared styles and a visual guide for every role, and a check that stops new differences between pages. No page uses it yet, so nothing changes for users. The pupil home with the climb is proposed as the first page. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- teacher-pupil-details-20270102 -->
 **2 January 2027 UTC — [The teacher's extra pupil details are shorter and say where a status comes from](teacher-pupil-details-20270102.md).** **Built, not released.** In «Լրացուցիչ մանրամասներ» each status names the work and the number of answers behind it, one line replaces nine number boxes, the duplicate review history is gone, and the latest answers are grouped by work with skill names. Percentages and learning rules do not change. Page change only; the personal-account page is left for after the pilot. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

@@ -1,0 +1,284 @@
+{
+  "account-access.css": {
+    "colour": 15,
+    "text": 3,
+    "radius": 2,
+    "width": 2
+  },
+  "admin-security.css": {
+    "colour": 2,
+    "text": 0,
+    "radius": 2,
+    "width": 1
+  },
+  "admin.css": {
+    "colour": 4,
+    "text": 17,
+    "radius": 10,
+    "width": 7
+  },
+  "assessment-task.css": {
+    "colour": 0,
+    "text": 2,
+    "radius": 3,
+    "width": 1
+  },
+  "assessment.css": {
+    "colour": 0,
+    "text": 1,
+    "radius": 0,
+    "width": 2
+  },
+  "assignment-activity.css": {
+    "colour": 5,
+    "text": 2,
+    "radius": 1,
+    "width": 0
+  },
+  "auth-challenge.css": {
+    "colour": 0,
+    "text": 0,
+    "radius": 0,
+    "width": 1
+  },
+  "base.css": {
+    "colour": 1,
+    "text": 5,
+    "radius": 0,
+    "width": 0
+  },
+  "components.css": {
+    "colour": 31,
+    "text": 12,
+    "radius": 11,
+    "width": 1
+  },
+  "content-curriculum.css": {
+    "colour": 1,
+    "text": 2,
+    "radius": 1,
+    "width": 1
+  },
+  "content-guides.css": {
+    "colour": 13,
+    "text": 12,
+    "radius": 17,
+    "width": 2
+  },
+  "content-materials.css": {
+    "colour": 3,
+    "text": 13,
+    "radius": 8,
+    "width": 3
+  },
+  "content-misconceptions.css": {
+    "colour": 16,
+    "text": 1,
+    "radius": 3,
+    "width": 3
+  },
+  "content-pilot-analytics.css": {
+    "colour": 9,
+    "text": 4,
+    "radius": 3,
+    "width": 1
+  },
+  "content-workspace.css": {
+    "colour": 15,
+    "text": 18,
+    "radius": 15,
+    "width": 1
+  },
+  "content.css": {
+    "colour": 24,
+    "text": 12,
+    "radius": 8,
+    "width": 2
+  },
+  "course-workspace.css": {
+    "colour": 1,
+    "text": 7,
+    "radius": 1,
+    "width": 3
+  },
+  "curriculum-transition.css": {
+    "colour": 18,
+    "text": 5,
+    "radius": 8,
+    "width": 2
+  },
+  "home.css": {
+    "colour": 4,
+    "text": 3,
+    "radius": 1,
+    "width": 1
+  },
+  "multi-subject.css": {
+    "colour": 0,
+    "text": 6,
+    "radius": 4,
+    "width": 1
+  },
+  "physics-7.css": {
+    "colour": 7,
+    "text": 11,
+    "radius": 1,
+    "width": 1
+  },
+  "practice.css": {
+    "colour": 0,
+    "text": 6,
+    "radius": 1,
+    "width": 0
+  },
+  "privacy.css": {
+    "colour": 29,
+    "text": 7,
+    "radius": 5,
+    "width": 3
+  },
+  "progress.css": {
+    "colour": 8,
+    "text": 5,
+    "radius": 2,
+    "width": 4
+  },
+  "remediation.css": {
+    "colour": 6,
+    "text": 1,
+    "radius": 1,
+    "width": 0
+  },
+  "resource-assignments.css": {
+    "colour": 18,
+    "text": 1,
+    "radius": 7,
+    "width": 1
+  },
+  "responsive-qa.css": {
+    "colour": 0,
+    "text": 0,
+    "radius": 0,
+    "width": 2
+  },
+  "role-layout.css": {
+    "colour": 23,
+    "text": 12,
+    "radius": 11,
+    "width": 6
+  },
+  "school-admin.css": {
+    "colour": 13,
+    "text": 31,
+    "radius": 11,
+    "width": 4
+  },
+  "school-teacher.css": {
+    "colour": 0,
+    "text": 3,
+    "radius": 1,
+    "width": 2
+  },
+  "staff-forest.css": {
+    "colour": 2,
+    "text": 11,
+    "radius": 6,
+    "width": 1
+  },
+  "student-forest.css": {
+    "colour": 7,
+    "text": 88,
+    "radius": 37,
+    "width": 26
+  },
+  "student-shell.css": {
+    "colour": 45,
+    "text": 22,
+    "radius": 10,
+    "width": 4
+  },
+  "student-surfaces.css": {
+    "colour": 1,
+    "text": 16,
+    "radius": 17,
+    "width": 2
+  },
+  "styles.css": {
+    "colour": 74,
+    "text": 16,
+    "radius": 16,
+    "width": 0
+  },
+  "supplementary-resources.css": {
+    "colour": 53,
+    "text": 6,
+    "radius": 13,
+    "width": 2
+  },
+  "teacher-class-workspace.css": {
+    "colour": 20,
+    "text": 0,
+    "radius": 2,
+    "width": 1
+  },
+  "teacher-library.css": {
+    "colour": 5,
+    "text": 2,
+    "radius": 2,
+    "width": 1
+  },
+  "teacher-today.css": {
+    "colour": 0,
+    "text": 9,
+    "radius": 4,
+    "width": 2
+  },
+  "teacher-workflows.css": {
+    "colour": 17,
+    "text": 3,
+    "radius": 3,
+    "width": 1
+  },
+  "teacher-workspace-preview.css": {
+    "colour": 0,
+    "text": 0,
+    "radius": 6,
+    "width": 2
+  },
+  "teacher-workspaces.css": {
+    "colour": 3,
+    "text": 5,
+    "radius": 3,
+    "width": 2
+  },
+  "teacher.css": {
+    "colour": 35,
+    "text": 41,
+    "radius": 29,
+    "width": 9
+  },
+  "tokens.css": {
+    "colour": 23,
+    "text": 0,
+    "radius": 0,
+    "width": 0
+  },
+  "ux.css": {
+    "colour": 16,
+    "text": 4,
+    "radius": 3,
+    "width": 2
+  },
+  "writing-assignments.css": {
+    "colour": 1,
+    "text": 6,
+    "radius": 3,
+    "width": 4
+  },
+  "written-work.css": {
+    "colour": 30,
+    "text": 5,
+    "radius": 10,
+    "width": 6
+  }
+}
