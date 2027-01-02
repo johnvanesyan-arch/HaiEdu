@@ -122,14 +122,21 @@ export function workSkillMarkup(work, rows = []) {
 }
 
 // The review, skill by skill, beside where the pupil stands now. The status is the one the skill cards show,
-// read from the same rows, so the two places cannot disagree.
+// read from the same rows, so the two places cannot disagree. With `source`, each status also says which kind of
+// work it was counted from: one status can hold a failed and a later passed check together.
 const REVIEW_COLUMNS = ['Ճիշտ՝ կրկնության ժամանակ', 'Սխալ՝ վերջին ստուգման ժամանակ', 'Վիճակ'];
-export function reviewSkillsMarkup(reviewSkills = [], rows = []) {
+const nowrap = text => `<span class="nowrap">${esc(text)}</span>`;
+function statusSource(estimate) {
+  const kind = workKindLabel(estimate), times = Number(estimate.sessionCount);
+  const counted = [times > 1 ? `${times} անգամ` : '', `${estimate.evidenceCount} պատասխան`].filter(Boolean);
+  return `<span class="review-skill-source" data-testid="review-skill-source">${kind ? `<span>${esc(kind)}</span>` : ''}<span>${counted.map(nowrap).join(' · ')}</span></span>`;
+}
+export function reviewSkillsMarkup(reviewSkills = [], rows = [], { source = false } = {}) {
   if (!reviewSkills.length) return '<p class="subtle small">Գլխի կրկնության բավարար տվյալ դեռ չկա</p>';
   const idOf = row => row.skillId ?? row.id ?? null;
   const status = row => {
     const current = row ? currentSkillResult(row) : null;
-    if (current) { const state = skillEvidenceState(current); return `<span class="school-pill ${esc(state.band)}">${esc(state.label)}</span>`; }
+    if (current) { const state = skillEvidenceState(current); const pill = `<span class="school-pill ${esc(state.band)}">${esc(state.label)}</span>`; return source ? `<span class="review-skill-status">${pill}${statusSource(current)}</span>` : pill; }
     const states = row ? skillEstimates(row).map(skillEvidenceState) : [];
     return `<span class="subtle">${esc((states.find(state => state.kind === 'insufficient') ?? skillEvidenceState(row ?? {})).label)}</span>`;
   };
@@ -141,7 +148,48 @@ export function reviewSkillsMarkup(reviewSkills = [], rows = []) {
     return `<tr role="row" data-testid="review-skill-row"><th role="rowheader" scope="row">${esc(skill.nameHy ?? row?.nameHy ?? skill.code ?? '—')}</th>${cells.map((cell, i) => `<td role="cell"><span class="review-skill-label">${REVIEW_COLUMNS[i]}</span>${cell}</td>`).join('')}</tr>`;
   };
   return `<div class="review-skills" data-testid="review-skills"><table role="table" aria-label="Գլխի կրկնության հմտությունների տվյալներ"><thead role="rowgroup"><tr role="row">${['Հմտություն', ...REVIEW_COLUMNS].map(label => `<th role="columnheader" scope="col">${label}</th>`).join('')}</tr></thead><tbody role="rowgroup">${reviewSkills.map(line).join('')}</tbody></table></div>
-    <p class="subtle small" data-testid="review-status-note">Վիճակը ցույց է տալիս վերջին այն աշխատանքի արդյունքը, որտեղ բավարար պատասխաններ կան։</p>`;
+    <p class="subtle small" data-testid="review-status-note">${source ? 'Վիճակը հաշվված է նշված աշխատանքի բոլոր պատասխաններով, այդ թվում՝ նախորդ փորձերի։' : 'Վիճակը ցույց է տալիս վերջին այն աշխատանքի արդյունքը, որտեղ բավարար պատասխաններ կան։'}</p>`;
+}
+
+// One line for the unit's reviews: how many were done and how the pupil answered without help.
+export function reviewSummaryMarkup(review = null) {
+  const required = Number(review?.requiredReviewsCompleted) || 0, optional = Number(review?.optionalReviewsCompleted) || 0;
+  if (!required && !optional) return '';
+  const sum = key => (review.skills ?? []).reduce((total, skill) => total + (Number(skill[key]) || 0), 0);
+  const answered = sum('independentObservations'), helped = sum('hintAssistedResponses');
+  const part = (label, value) => `${label}՝ <strong class="nowrap">${value}</strong>`;
+  return `<p class="review-summary" data-testid="review-summary">${[part('Պարտադիր կրկնություն', required), optional ? part('լրացուցիչ կրկնություն', optional) : '',
+    answered ? part('ինքնուրույն ճիշտ', `${sum('independentCorrect')} / ${answered}`) : '', helped ? part('օգնությամբ պատասխան', helped) : ''].filter(Boolean).join(' · ')}</p>`;
+}
+
+// The latest answers, grouped by the work they belong to and named by skill. An answer carries its kind of work but
+// not the work itself, so it goes to the newest work of that kind that was open then; without one it is grouped by kind.
+export function recentAnswersMarkup(student = {}, rows = []) {
+  const answers = student.recentAttempts ?? [];
+  if (!answers.length) return '<h4>Վերջին պատասխանները</h4><p class="subtle small">Տվյալ չկա</p>';
+  const sessions = [...(student.sessions ?? [])].sort((a, b) => (time(b.startedAt) ?? -Infinity) - (time(a.startedAt) ?? -Infinity));
+  const groups = [];
+  for (const answer of answers) {
+    const mode = answer.contract?.mode ?? null, at = time(answer.createdAt);
+    const started = at === null ? [] : sessions.filter(item => item.mode === mode && time(item.startedAt) !== null && time(item.startedAt) <= at);
+    const work = started.find(item => time(item.completedAt) === null || time(item.completedAt) >= at) ?? started[0] ?? null;
+    let group = groups.find(item => item.mode === mode && item.work === work);
+    if (!group) groups.push(group = { mode, work, answers: [] });
+    group.answers.push(answer);
+  }
+  const section = (group, index) => {
+    const { work, answers: own } = group, kind = workKindLabel(own[0]) ?? 'Աշխատանք';
+    const when = work?.status === 'active' ? 'Ընթացքի մեջ' : teacherDate(work?.completedAt ?? own[0].createdAt);
+    const cut = index === groups.length - 1 && Number(work?.answered) > own.length;
+    const names = new Map(rows.map(row => [row.skillId ?? row.id, row.nameHy]));
+    const order = [...names.keys()], ids = [...new Set(own.map(answer => answer.skillId))].sort((a, b) => (order.indexOf(a) + 1 || Infinity) - (order.indexOf(b) + 1 || Infinity) || 0);
+    const line = id => {
+      const list = own.filter(answer => answer.skillId === id), right = list.filter(answer => answer.correct).length, helped = list.filter(answer => answer.hintUsed).length;
+      return `<li data-testid="recent-answer-skill"><span>${esc(names.get(id) ?? 'Հմտության անունը հասանելի չէ')}</span><span class="recent-answer-result${right < list.length ? ' has-mistake' : ''}"><span class="nowrap">${right} / ${list.length} ճիշտ</span>${helped ? `<span class="subtle small">օգնությամբ՝ ${helped}</span>` : ''}</span></li>`;
+    };
+    return `<section class="recent-answers" data-testid="recent-answers"><div class="recent-answers-heading"><h5>${esc(kind)}</h5><span class="subtle small">${[when ? nowrap(when) : '', cut ? `վերջին ${own.length} պատասխանը ${work.answered}-ից` : `${own.length} պատասխան`].filter(Boolean).join(' · ')}</span></div><ul>${ids.map(line).join('')}</ul></section>`;
+  };
+  return `<h4>${answers.length > 1 ? `Վերջին ${answers.length} պատասխանները` : 'Վերջին պատասխանը'}</h4>${groups.map(section).join('')}`;
 }
 
 // The school panel's skills: one row per skill with its practice and starting-check results side by side.

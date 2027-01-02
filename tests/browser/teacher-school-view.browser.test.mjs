@@ -137,17 +137,17 @@ for (const width of [390, 768, 1280]) test(`school panel: saved results, separat
   await expect(panel).not.toContainText('SYN-1-S07');
   await cards.nth(1).locator(':scope > summary').click();
   await expect(cards.nth(1).locator('[data-evidence-purpose="mastery_check"]')).toContainText('20%');
-  await expect(details.getByTestId('school-review-history-details')).toBeHidden();
+  await expect(details.getByTestId('review-summary')).toBeHidden();
   await details.locator('summary').click(); await expect(details).toHaveAttribute('open', '');
   await expect(details).not.toContainText('շեմերը');
   await expect(panel.locator('[data-testid="school-recent-accuracy"]')).toContainText('Վարժություն · վերջին 20 պատասխաններից 40%-ը ճիշտ է');
-  const reviewTable = details.getByTestId('school-review-history-details');
-  await expect(reviewTable.locator('thead th')).toHaveText(['Տեսակ', 'Ցիկլ / սեսիա', 'Հարցեր', 'Ավարտ']);
-  await expect(reviewTable.locator('tbody td')).toHaveText(['Պարտադիր', '3 / 2', '12', '08.11.2026 10:00']);
+  // The review history has one home: its own fold above. The details hold neither a second copy nor the number boxes.
+  await expect(details.locator('.mini-card, .attempt-table')).toHaveCount(0);
+  await expect(details.getByTestId('review-summary')).toHaveText('Պարտադիր կրկնություն՝ 1');
   await panel.getByTestId('school-review-history').locator('summary').click();
   await expect(panel.getByTestId('school-review-history')).toContainText('Ավարտված · 08.11.2026');
   await details.locator('summary').focus(); await page.keyboard.press('Tab');
-  await expect(details.getByRole('region', { name: 'Կրկնությունների պատմություն' })).toBeFocused();
+  await expect(page.locator('#closeDrawerBtn')).toBeFocused();
   assert.equal(await fits(page, '.student-drawer-panel'), true, 'panel fits');
   assert.deepEqual(errors, []);
 });
@@ -183,7 +183,35 @@ for (const width of [390, 768, 1280]) for (const zoom of [1, 2]) test(`school pa
   assert.equal(await box.evaluate(el => [...el.querySelectorAll('th,td')].every(c => !c.getClientRects().length || c.scrollWidth <= c.clientWidth + 1)), true, 'no cell is cut off');
   assert.equal(await fits(page, '.student-drawer-panel'), true);
   assert.deepEqual(await wordBreaks(page, '.review-skills :is(th,.school-pill,.review-skill-value)'), []);
+  // Each status says which work it was counted from and how many answers it uses.
+  const source = rows.nth(0).getByTestId('review-skill-source'); await expect(source).toContainText('Վարժություն'); await expect(source).toContainText('8 պատասխան');
+  await expect(page.getByTestId('review-summary')).toHaveText('Պարտադիր կրկնություն՝ 1 · ինքնուրույն ճիշտ՝ 6 / 7 · օգնությամբ պատասխան՝ 2');
   if (process.env.SHOT_DIR) { await box.screenshot({ path: `${process.env.SHOT_DIR}/review-${width}-${zoom}.png` }); await step.screenshot({ path: `${process.env.SHOT_DIR}/step-${width}-${zoom}.png` }); }
+  assert.deepEqual(errors, []);
+});
+
+for (const width of [390, 768, 1280]) for (const zoom of [1, 2]) test(`school panel: the latest answers are grouped by work and named by skill at ${width}px, ${zoom * 100}% root text`, async t => {
+  const answer = (skillId, mode, createdAt, correct, hintUsed = false) => ({ id: skillId + createdAt, skillId, itemCode: 'SYN-Q1', correct, hintUsed, createdAt, contract: contract(mode) });
+  const sessions = [session('mastery_check', '2026-11-12T10:00:00Z', 2, 3, { startedAt: '2026-11-12T09:30:00Z' }), session('practice', '2026-11-10T10:00:00Z', 5, 8, { startedAt: '2026-11-10T09:30:00Z' })];
+  const recentAttempts = [answer('s7', 'mastery_check', '2026-11-12T10:00:00Z', false), answer('s5', 'mastery_check', '2026-11-12T09:50:00Z', true), answer('s7', 'mastery_check', '2026-11-12T09:40:00Z', true),
+    answer('s5', 'practice', '2026-11-10T10:00:00Z', true, true)];
+  const { page, errors, row } = await school(t, { viewport: { width, height: 950 } });
+  await page.evaluate(d => { window.__teacherFixture.studentDetailsById['student-b'] = d; }, { ...detailsB, sessions, recentAttempts });
+  if (zoom === 2) await doubleRootText(page);
+  await row('Դավիթ Հակոբյան').locator('.roster-name').click();
+  const more = page.getByTestId('more-details'); await more.locator(':scope > summary').click();
+  const works = more.getByTestId('recent-answers'); await expect(works).toHaveCount(2);
+  await expect(more.getByRole('heading', { name: 'Վերջին 4 պատասխանները' })).toBeVisible();
+  await expect(works.nth(0).getByRole('heading')).toHaveText('Յուրացման ստուգում'); await expect(works.nth(0)).toContainText('12.11.2026 · 3 պատասխան');
+  const lines = works.nth(0).getByTestId('recent-answer-skill'); await expect(lines).toHaveCount(2);
+  await expect(lines.nth(0)).toContainText('Վարկածի շղթա'); await expect(lines.nth(0)).toContainText('1 / 1 ճիշտ');
+  await expect(lines.nth(1)).toContainText('Միավորների փոխարկում'); await expect(lines.nth(1)).toContainText('1 / 2 ճիշտ');
+  await expect(works.nth(1)).toContainText('վերջին 1 պատասխանը 8-ից'); await expect(works.nth(1)).toContainText('օգնությամբ՝ 1');
+  await expect(more).not.toContainText('SYN-');
+  assert.equal(await works.evaluateAll(all => all.every(work => [work, ...work.querySelectorAll('*')].every(el => !el.clientWidth || el.scrollWidth <= el.clientWidth + 1))), true, 'nothing is cut off');
+  assert.equal(await fits(page, '.student-drawer-panel'), true);
+  assert.deepEqual(await wordBreaks(page, '.recent-answers li > span:first-child, .recent-answers h5'), []);
+  if (process.env.SHOT_DIR) { await page.setViewportSize({ width, height: 4000 }); await more.screenshot({ path: `${process.env.SHOT_DIR}/answers-${width}-${zoom}.png` }); }
   assert.deepEqual(errors, []);
 });
 
@@ -291,17 +319,19 @@ for (const institutionalTeacher of [true, false]) for (const [timezoneId, date, 
     await expect(content.locator('.school-fact').filter({ has: page.locator('#schoolCheckTitle') })).toContainText(`Ավարտի ամսաթիվը՝ ${date}`);
     await expect(content.getByTestId('school-review-history')).toContainText(`Ավարտված · ${date}`);
     await content.getByTestId('more-details').locator('summary').click();
-    await expect(content.getByTestId('school-review-history-details').locator('tbody td').last()).toHaveText(dateTime);
+    await expect(content.getByTestId('recent-answers')).toContainText(`${date} · 1 պատասխան`);
   } else {
     await expect(content.locator('.teacher-assessment-history .assessment-record-heading > span')).toHaveText(dateTime);
     await expect(content.locator('.attempt-table').filter({ hasText: 'Ցիկլ / սեսիա' }).locator('tbody td').last()).toHaveText(dateTime);
   }
   const recentTable = content.locator('.attempt-table').filter({ hasText: 'ՕգնությունԺամանակ' });
-  await expect(recentTable.locator('tbody td').last()).toHaveText(dateTime);
+  if (!institutionalTeacher) await expect(recentTable.locator('tbody td').last()).toHaveText(dateTime);
   await page.locator('#closeDrawerBtn').click();
   await rows.nth(1).locator('.roster-name').click();
-  if (institutionalTeacher) await content.getByTestId('more-details').locator('summary').click();
-  await expect(recentTable.locator('tbody td').last()).toHaveText('—');
+  if (institutionalTeacher) {
+    await content.getByTestId('more-details').locator('summary').click();
+    await expect(content.getByTestId('recent-answers').locator('.recent-answers-heading > span')).toHaveText('1 պատասխան');
+  } else await expect(recentTable.locator('tbody td').last()).toHaveText('—');
   assert.doesNotMatch(await content.innerText(), /Invalid Date|not-a-date/);
   assert.deepEqual(errors, []);
 });

@@ -7,11 +7,14 @@ Jump to the [sprint table](#roadmap) and its [status legend](#status-legend) for
 ## Dated updates
 
 <!-- student-course-page-20261224 -->
+<!-- teacher-pupil-details-20270102 -->
+**2 January 2027 UTC — [The teacher's extra pupil details are shorter and say where a status comes from](teacher-pupil-details-20270102.md).** **Built, not released.** In «Լրացուցիչ մանրամասներ» each status names the work and the number of answers behind it, one line replaces nine number boxes, the duplicate review history is gone, and the latest answers are grouped by work with skill names. Percentages and learning rules do not change. Page change only; the personal-account page is left for after the pilot. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- master-admin-design-20270102 -->
 **2 January 2027 UTC — [Master admin pages: new design and participation totals](master-admin-design-20270102.md).** **Live since 2 January 2027, 11:32 UTC** (PR 672, commit `618c0ef8`). A school opens on its results, accounts are a table, the history names what each action was about, and Home and the school list show how many pupils take part. Database package `platform-learning-1`, `get-admin-dashboard` version 11 and `get-school-performance-analytics` version 15 were released before the merge. Not checked signed in on the live site. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
 <!-- teacher-practice-names-20270102 -->
-**2 January 2027 UTC — [The teacher's work history names each practice](teacher-practice-names-20270102.md).** **Built, not released.** Each practice in the teacher's work history shows the skill it was for. Needs two Edge Function deploys (`get-teacher-student`, `get-teacher-dashboard`) and a page release; no database change. Production QA not run (paused by owner). Owner usability acceptance: not given.
+**2 January 2027 UTC — [The teacher's work history names each practice](teacher-practice-names-20270102.md).** **Live since 2 January 2027, seen at 08:48 UTC** (PR 671, commit `5ecae5d3`; `get-teacher-student` version 30 and `get-teacher-dashboard` version 38 deployed first). Each practice in the teacher's work history shows the skill it was for. No database change. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
 <!-- school-admin-dashboard-20270101 -->
 **1 January 2027 UTC — [School admin pages: activity, class results and compact lists](school-admin-dashboard-20270101.md).** **Live since 2 January 2027** (PR 670). Home shows how many pupils worked in the last 7 days, eight weeks of activity and the least active classes first. Results are one grid of classes and chapters per subject, and each class has its own page. Passes count pupils, not attempts, everywhere. Teachers and Pupils are compact lists. The function `get-school-performance-analytics` is live as version 14; there is no database change. Not checked signed in on the live site. Production QA not run (paused by owner). Owner usability acceptance: not given.
