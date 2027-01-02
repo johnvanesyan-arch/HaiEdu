@@ -174,10 +174,11 @@ body[data-role-workspace] .institutional-email-count.is-over-limit{color:var(--f
 .review-skills table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed}
 .review-skills :is(th,td){padding:10px 12px;text-align:start;vertical-align:middle;border:0;white-space:normal;overflow-wrap:break-word;font-size:.9375rem}
 .review-skills thead th{font-size:.8125rem;font-weight:600;color:var(--forest-muted)}
-.review-skills thead th:nth-child(1){width:34%}.review-skills thead th:nth-child(2){width:20%}.review-skills thead th:nth-child(3){width:19%}
+.review-skills thead th:nth-child(1){width:33%}.review-skills thead th:nth-child(2){width:18%}.review-skills thead th:nth-child(3){width:18%}
 .review-skills tbody tr{border-top:1px solid var(--forest-divider)}
 .review-skills tbody th{font-weight:600}
 .review-skill-value{white-space:nowrap}.review-skill-value>.small{display:block}
+.review-skill-source{display:grid;margin-top:4px;font-size:.8125rem;color:var(--forest-muted)}
 .review-skill-label{display:none}.review-skills .school-pill{overflow-wrap:break-word}
 @container review-skills (max-width:38em){
   .review-skills thead{display:none}
@@ -186,8 +187,16 @@ body[data-role-workspace] .institutional-email-count.is-over-limit{color:var(--f
   .review-skills tbody th{padding:0 0 4px}
   .review-skills td{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:4px 0}
   .review-skill-label{display:block;flex:1 1 7rem;min-width:0;color:var(--forest-muted)}
-  .review-skills td:last-child>.review-skill-label{flex-basis:3.5rem}.review-skill-label+*{margin-inline-start:auto}.review-skill-value{text-align:end}
+  .review-skills td:last-child>.review-skill-label{flex-basis:3.5rem}.review-skill-label+*{margin-inline-start:auto}:is(.review-skill-value,.review-skill-status){text-align:end}
 }
+
+/* The latest answers, one box for each work. */
+.review-summary{margin:0 0 10px}:is(.review-summary,.review-skills,.recent-answers) .nowrap{white-space:nowrap}
+.recent-answers{border:1px solid var(--forest-divider);border-radius:12px;min-width:0}.recent-answers+.recent-answers{margin-top:10px}
+.recent-answers-heading,.recent-answers li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;padding:9px 12px}
+.recent-answers h5{margin:0;font-size:.9375rem}.recent-answers ul{list-style:none;margin:0;padding:0}
+.recent-answers li{border-top:1px solid var(--forest-divider);font-size:.9375rem}.recent-answers li>span:first-child{flex:1 1 9rem;min-width:0;overflow-wrap:break-word}
+.recent-answer-result{flex:none;margin-inline-start:auto;text-align:end}.recent-answer-result>.small{display:block}.recent-answer-result.has-mistake>.nowrap{font-weight:700}
 
 /* Pupils the school placed in this grade, above e-mail invitations. */
 .school-list-box { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--forest-divider); }

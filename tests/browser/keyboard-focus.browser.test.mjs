@@ -26,7 +26,7 @@ for (const institutionalTeacher of [true, false]) test(`${institutionalTeacher ?
   await opener.focus(); await page.keyboard.press('Enter');
   const close = page.locator('#closeDrawerBtn');
   await expect(close).toBeFocused();
-  await expect(page.locator('#studentDrawerContent')).toContainText('Վերջին փորձերը');
+  await expect(page.locator('#studentDrawerContent')).toContainText(institutionalTeacher ? 'Վերջին պատասխանները' : 'Վերջին փորձերը');
   assert.equal(await page.locator('#studentDrawer').evaluate(node => Boolean(node.closest('[inert]'))), false);
   assert.equal(await page.locator('#teacherPageTitle').evaluate(node => Boolean(node.closest('[inert]'))), true);
   await page.keyboard.press('Shift+Tab');
@@ -41,20 +41,22 @@ for (const institutionalTeacher of [true, false]) test(`${institutionalTeacher ?
   await expect(second).toBeFocused(); assert.deepEqual(errors, []);
 });
 
-test('teacher drawer skips collapsed review details and includes the expanded scroll region in its focus loop', async t => {
+test('teacher drawer skips collapsed details and includes the links of an expanded fold in its focus loop', async t => {
   const { page, opener, errors } = await teacher(t);
   await opener.click();
   const close = page.locator('#closeDrawerBtn');
   const details = page.getByTestId('more-details');
   const summary = details.locator(':scope > summary');
-  const region = details.getByRole('region', { name: 'Կրկնությունների պատմություն' });
+  // Nothing in this fold takes focus today; a probe stands in for a control that may be added later.
+  await details.evaluate(node => { const probe = document.createElement('button'); probe.id = 'foldProbe'; probe.textContent = 'x'; node.append(probe); });
+  const inside = page.locator('#foldProbe');
   await expect(details).not.toHaveAttribute('open', '');
   await close.focus(); await page.keyboard.press('Shift+Tab'); await expect(summary).toBeFocused();
   await page.keyboard.press('Tab'); await expect(close).toBeFocused();
   await summary.focus(); await page.keyboard.press('Enter'); await expect(details).toHaveAttribute('open', '');
-  await page.keyboard.press('Tab'); await expect(region).toBeFocused();
+  await page.keyboard.press('Tab'); await expect(inside).toBeFocused();
   await page.keyboard.press('Tab'); await expect(close).toBeFocused();
-  await page.keyboard.press('Shift+Tab'); await expect(region).toBeFocused();
+  await page.keyboard.press('Shift+Tab'); await expect(inside).toBeFocused();
   await page.keyboard.press('Shift+Tab'); await expect(summary).toBeFocused();
   await page.keyboard.press('Enter'); await expect(details).not.toHaveAttribute('open', '');
   await page.keyboard.press('Tab'); await expect(close).toBeFocused();
@@ -78,7 +80,7 @@ for (const error of [false, true]) test(`teacher drawer focus works while ${erro
 
 test('removed drawer opener falls back safely; navigation and account changes release the background', async t => {
   const { page, opener, errors } = await teacher(t);
-  await opener.click(); await expect(page.locator('#studentDrawerContent')).toContainText('Վերջին փորձերը');
+  await opener.click(); await expect(page.locator('#studentDrawerContent')).toContainText('Վերջին պատասխանները');
   await opener.evaluate(node => node.remove()); await page.keyboard.press('Escape');
   await expect(page.locator('#teacherPageTitle')).toBeFocused();
   for (const action of ['navigate', 'signout']) {

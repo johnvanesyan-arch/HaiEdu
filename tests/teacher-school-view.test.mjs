@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  supportEvidence, reviewSkillsMarkup, answeredBeforeCheck, schoolNextStep, pupilNextStep, activeWorkProgress,
+  supportEvidence, reviewSkillsMarkup, reviewSummaryMarkup, recentAnswersMarkup, answeredBeforeCheck, schoolNextStep, pupilNextStep, activeWorkProgress,
   recentAccuracySummary, schoolSkillCardsMarkup, skillAttentionBand, currentSkillResult, classSkillOverview, workKindLabel,
 } from '../web/teacher-skill-evidence.mjs';
 import { schoolCheckResultMarkup, schoolCheckPercent, schoolAttemptMarkup, matchedCheckCounts, assessmentResultMarkup } from '../web/assessment-reporting.mjs';
@@ -116,6 +116,41 @@ test('review table: names, the card\'s own status, help only when used, and no i
   assert.doesNotMatch(html, /Շեմերը/);
   assert.match(reviewSkillsMarkup([], rows), /բավարար տվյալ դեռ չկա/);
   assert.match(reviewSkillsMarkup(undefined, undefined), /բավարար տվյալ դեռ չկա/);
+});
+
+test('review table with sources: each status names its work and counts its answers, without changing the percentage', () => {
+  const rows = [row('S06', [est('developing', 'mastery_check', '2027-01-01T15:14:00Z', { percent: 50, evidenceCount: 4, sessionCount: 2 }), est('developing', 'practice', '2027-01-01T13:37:00Z', { percent: 53, evidenceCount: 13, sessionCount: 2 })]), row('S03', [])];
+  const review = rows.map(r => ({ skillId: r.skillId, independentCorrect: 5, independentObservations: 5 }));
+  const html = reviewSkillsMarkup(review, rows, { source: true });
+  assert.deepEqual(textOf(html.slice(html.indexOf('<tbody'))).filter(text => /%|ստուգում$|անգամ|պատասխան$/.test(text)), ['Զարգացող · 50%', 'Յուրացման ստուգում', '2 անգամ', '4 պատասխան']);
+  assert.equal(html.match(/review-skill-source"/g).length, 2, 'one source (class and test id); a skill without a status has none');
+  assert.match(html, /այդ թվում՝ նախորդ փորձերի/);
+  assert.doesNotMatch(reviewSkillsMarkup(review, rows), /review-skill-source|նախորդ փորձերի/, 'the personal-account page is unchanged');
+});
+
+test('review summary: one line, optional and helped answers only when there are any, nothing before the first review', () => {
+  const text = review => textOf(reviewSummaryMarkup(review)).join(' ').replace(/\s+/g, ' ');
+  const skills = [{ independentCorrect: 5, independentObservations: 5 }, { independentCorrect: 6, independentObservations: 7, hintAssistedResponses: 0 }];
+  assert.equal(text({ requiredReviewsCompleted: 1, optionalReviewsCompleted: 0, skills }), 'Պարտադիր կրկնություն՝ 1 · ինքնուրույն ճիշտ՝ 11 / 12');
+  assert.equal(text({ requiredReviewsCompleted: 1, optionalReviewsCompleted: 2, skills: [{ hintAssistedResponses: 3 }] }), 'Պարտադիր կրկնություն՝ 1 · լրացուցիչ կրկնություն՝ 2 · օգնությամբ պատասխան՝ 3');
+  for (const empty of [null, undefined, {}, { requiredReviewsCompleted: 0 }]) assert.equal(reviewSummaryMarkup(empty), '');
+});
+
+test('latest answers: each goes to the work that was open then, in the unit order, with names and no codes', () => {
+  const rows = [row('S01', [], { nameHy: 'Առաջին' }), row('S02', [], { nameHy: 'Երկրորդ <b>' })];
+  const work = (id, mode, startedAt, completedAt, answered) => ({ id, mode, status: completedAt ? 'completed' : 'active', startedAt, completedAt, answered });
+  const answer = (skillId, mode, createdAt, correct = true, hintUsed = false) => ({ skillId, itemCode: 'U-Q1', correct, hintUsed, createdAt, contract: contract(mode) });
+  const sessions = [work('p2', 'practice', '2027-01-02T10:00:00Z', '2027-01-02T10:10:00Z', 1), work('p1', 'practice', '2027-01-01T10:00:00Z', '2027-01-02T10:20:00Z', 5)];
+  const recentAttempts = [answer('S02', 'practice', '2027-01-02T10:15:00Z', false), answer('S01', 'practice', '2027-01-02T10:14:00Z', true, true), answer('S01', 'practice', '2027-01-02T10:05:00Z')];
+  const html = recentAnswersMarkup({ sessions, recentAttempts }, rows), works = html.split('<section').slice(1);
+  assert.equal(works.length, 2, 'two practices of one day stay apart, also when one was finished inside the other');
+  assert.match(works[0], /2 պատասխան[\s\S]*Առաջին[\s\S]*1 \/ 1 ճիշտ[\s\S]*օգնությամբ՝ 1[\s\S]*Երկրորդ &lt;b&gt;[\s\S]*has-mistake[\s\S]*0 \/ 1 ճիշտ/);
+  assert.match(works[1], /1 պատասխան[\s\S]*1 \/ 1 ճիշտ/); assert.doesNotMatch(html, /U-/);
+  const last = recentAnswersMarkup({ sessions: [sessions[1]], recentAttempts: recentAttempts.slice(0, 2) }, rows);
+  assert.match(last, /վերջին 2 պատասխանը 5-ից/, 'the list stops at the latest answers, so the oldest work can be partial');
+  const loose = recentAnswersMarkup({ sessions: [], recentAttempts: [answer('S09', 'practice', 'not-a-date'), { correct: true }] }, rows);
+  assert.match(loose, /Վարժություն[\s\S]*Հմտության անունը հասանելի չէ[\s\S]*Աշխատանք/); assert.doesNotMatch(loose, /Invalid|NaN|undefined/);
+  assert.match(recentAnswersMarkup({}, rows), /Տվյալ չկա/);
 });
 
 test('next step: school-only texts for class-based actions; every other action keeps the server text', () => {
