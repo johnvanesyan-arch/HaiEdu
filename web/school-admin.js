@@ -985,7 +985,9 @@ const pupils = createSchoolPupils({
     try { return await invokeRateAware(supabase, name, { body }); } catch (error) { return { data: null, error }; }
   },
   act: schoolAction, message, busy: setButtonBusy, refusal: functionErrorCode, waitMessage: rateLimitMessage,
-  onYears: renderDraftYear, onMoved: () => { void loadSchoolAnalytics(); }, onOffers: renderOverview,
+  onYears: renderDraftYear,
+  // The whole year again, not the filtered part: Home, Teachers and the class pages count from it.
+  onMoved: () => { void loadSchoolAnalytics({ resetFilters: true }); }, onOffers: renderOverview,
 });
 
 // The prepared year stands next to the running one. The form below only makes or corrects it.

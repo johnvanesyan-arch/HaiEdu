@@ -54,6 +54,7 @@ This is shared core. It reads programmes, releases and chapter order, and holds 
 - On a phone, a grid with more than three chapters scrolls inside its card.
 - On a phone, Home leaves out the teacher and the current chapter; the class page shows them.
 - The activity column on Teachers can be read as a rating of teachers. It is not one: it depends on the classes and the time of year.
+- Figures count the pupils of the teachers' classes. The Pupils page shows the school's own list, so the two can differ until teachers add their pupils.
 - The Armenian wording needs John's check.
 
 ## Verification
@@ -62,6 +63,10 @@ This is shared core. It reads programmes, releases and chapter order, and holds 
 - **Regressions:** six new browser tests fail on the previous source and pass now. New tests cover repeated checks, weekly counts, the drop rule, missing server figures, filters that must not change Home, and sign-out.
 - **Full suites:** all 1,508 browser tests and all 2,437 unit tests pass locally, as do the type, bundle, browser build, copy, font and syntax checks. The database suites were not run locally, because no database file changed; CI runs them.
 - Not done: a signed-in check on the live site, and any reading of live data through the new function code.
+
+**Review finding, fixed before release:** after a pupil left or arrived, Home, Teachers and the class page kept the earlier figures until the page was loaded again. The whole-year figures are now read again, which also resets the filters on Results. A browser regression covers it.
+
+**Merge with `main` on 2 January:** the branch includes PR 669. After the merge 706 tests of the school, teacher, master admin and wording areas passed locally; CI runs the full suites on the merged code.
 
 ## Affected production QA
 

@@ -630,6 +630,24 @@ test('a class has its own page with an address, a way back, and every chapter ev
   assert.deepEqual(errors, []);
 });
 
+test('a pupil leaving the school refreshes the figures of Home, Teachers and the class page, even after filtering', async t => {
+  const {page, errors} = await open(t, 'school-admin.html#resultsPanel', schoolWithPupils());
+  await page.locator('#analyticsClassFilter').selectOption('c1');
+  await expect(page.getByTestId('school-result-row')).toHaveCount(1);
+  await menu(page, 'Աշակերտներ').click();
+  await page.getByRole('button', {name: 'Փոխել՝ Անի Օրինակ'}).click();
+  const editor = page.getByTestId('pupil-editor');
+  await page.evaluate(() => { window.__w.weeks = [18, 17, 19, 20, 18, 19, 17, 13]; });
+  await editor.getByRole('button', {name: 'Հեռացել է դպրոցից'}).click();
+  await editor.locator('button.danger-ghost').click();
+  await expect(editor).toBeHidden();
+  await page.evaluate(() => { location.hash = '#class=c1/p1'; });
+  await expect(page.getByTestId('school-class-page')).toContainText('Վերջին 7 օրում աշխատել են՝ 13 / 24');
+  await page.evaluate(() => { location.hash = '#teachersPanel'; });
+  await expect(page.getByTestId('school-teacher-row').filter({hasText: 'Ուսուցիչ Ա'})).toContainText('18 / 47');
+  assert.deepEqual(errors, []);
+});
+
 test('without class figures the pages say so and show no zeros', async t => {
   const {page, errors} = await open(t, 'school-admin.html', Object.assign(world(), {oldService: true}));
   await expect(page.locator('#overviewActive')).toHaveText('—');
