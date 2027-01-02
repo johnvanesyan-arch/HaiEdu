@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {baselineFile, counts, findings, measure, regressions} from '../scripts/check-design-framework.mjs';
+import {baselineFile, counts, findings, measure, pictureProblem, pictures, picturesFile, regressions} from '../scripts/check-design-framework.mjs';
 
 const read = file => readFile(new URL('../' + file, import.meta.url), 'utf8');
 
@@ -38,4 +38,23 @@ test('every text pair in the framework has at least 4.5:1 contrast, and control 
     ['muted', 'canvas'], ['muted', 'surface'], ['muted', 'quiet'], ['accent', 'surface'], ['accent', 'canvas'], ['accent', 'selected'], ['surface', 'accent'], ['surface', 'hover'], ['hero-ink', 'hero'], ['hero-muted', 'hero'],
     ['success', 'success-bg'], ['attention', 'attention-bg'], ['attention', 'surface'], ['attention', 'canvas'], ['surface', 'attention'], ['success', 'surface'], ['success', 'canvas'], ['error', 'canvas'], ['error', 'error-bg'], ['error', 'surface'], ['feedback', 'feedback-bg']]) assert.ok(ratio(text, back) >= 4.5, `${text} on ${back}: ${ratio(text, back).toFixed(2)}`);
   for (const back of ['surface', 'canvas']) assert.ok(ratio('control', back) >= 3, `control on ${back}`);
+});
+
+test('every picture is native or was there before the rule', async () => {
+  const known = JSON.parse(await read(picturesFile)).files;
+  assert.deepEqual(Object.keys(await pictures()).filter(name => !known.includes(name)), []);
+});
+
+test('the picture check refuses scans, wrapped scans, loose text and outside files', () => {
+  const svg = inside => `<svg viewBox="0 0 1 1">${inside}</svg>`;
+  for (const [name, text] of [['a/b.png'], ['a.JPG'], ['a.webp'], ['a.svg', svg('<image href="data:image/png;base64,AA"/>')], ['a.svg', svg('<text>4</text>')], ['a.svg', svg('<use href="https://x.test/a.svg#b"/>')], ['a.svg', svg('<script>1</script>')], ['a.svg', '<svg width="1"></svg>']]) assert.ok(pictureProblem(name, text), `${name} ${text}`);
+  for (const [name, text] of [['a.svg', svg('<path d="M0 0"/><use href="#b"/>')], ['font.woff2'], ['README.md']]) assert.equal(pictureProblem(name, text), null);
+});
+
+test('the three example figures are native', async () => {
+  for (const name of ['work-time', 'force', 'vessels']) {
+    const svg = await read(`docs/design/framework/figures/${name}.svg`);
+    assert.equal(pictureProblem(name + '.svg', svg), null);
+    assert.match(svg, /<title>[^<]+<\/title><desc>Redrawn from: [^<]+p\. \d+/);
+  }
 });

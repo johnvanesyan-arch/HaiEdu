@@ -1,5 +1,6 @@
-// Keeps page styles on the design framework (docs/design-framework.md). Existing differences are
-// counted per stylesheet and may only go down; a new stylesheet starts at zero.
+// Keeps page styles and pictures on the design framework (docs/design-framework.md). Existing differences are
+// counted per stylesheet and may only go down; a new stylesheet starts at zero. Pictures under
+// web/assets must be native drawings; the book crops made before the rule are listed by name.
 //   node scripts/check-design-framework.mjs            check
 //   node scripts/check-design-framework.mjs --update   record lower counts; refuses higher ones
 //   node scripts/check-design-framework.mjs --list web/teacher.css   show what is off the framework
@@ -9,6 +10,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 export const baselineFile = 'docs/design/framework/baseline.json';
+export const picturesFile = 'docs/design/framework/pictures-before-rule.json';
 // The only files that may hold literal colours and sizes.
 export const sources = ['forest-tokens.css', 'design-framework.css'];
 const widths = new Set(['760px', '761px', '1100px', '1101px']);
@@ -43,6 +45,26 @@ export async function measure(directory = path.join(root, 'web')) {
   return Object.fromEntries(await Promise.all(files.map(async name => [name, counts(findings(await readFile(path.join(directory, name), 'utf8')))])));
 }
 
+// Why a picture is not native, or null. A photo or scan, also when wrapped in an SVG, is not native.
+// Text must be outlines: a picture shown through <img> cannot use the platform font.
+export function pictureProblem(name, text = '') {
+  if (/\.(?:png|jpe?g|webp|gif|avif|bmp)$/i.test(name)) return 'is a photo or scan';
+  if (!/\.svg$/i.test(name)) return null;
+  if (/<image\b|data:image/i.test(text)) return 'contains a photo or scan';
+  if (/<text\b/i.test(text)) return 'has labels that are not outlines';
+  if (/<(?:script|foreignObject)\b|(?:href|src)\s*=\s*["'](?!#)/i.test(text)) return 'loads or runs something';
+  return /\bviewBox=/.test(text) ? null : 'has no viewBox';
+}
+
+export async function pictures(directory = path.join(root, 'web/assets')) {
+  const found = {};
+  for (const name of (await readdir(directory, {recursive: true})).sort()) {
+    const problem = pictureProblem(name, /\.svg$/i.test(name) ? await readFile(path.join(directory, name), 'utf8') : '');
+    if (problem) found[name.split(path.sep).join('/')] = problem;
+  }
+  return found;
+}
+
 async function main() {
   const [flag, target] = process.argv.slice(2);
   if (flag === '--list') {
@@ -60,8 +82,15 @@ async function main() {
     process.exitCode = 1;
     return;
   }
+  const known = new Set(JSON.parse(await readFile(path.join(root, picturesFile), 'utf8')).files), found = await pictures();
+  const added = Object.entries(found).filter(([name]) => !known.has(name));
+  if (added.length) {
+    for (const [name, problem] of added) console.error(`web/assets/${name} ${problem}. Redraw it as a native figure: docs/question-illustration-policy.md`);
+    process.exitCode = 1;
+    return;
+  }
   if (flag === '--update') await writeFile(path.join(root, baselineFile), JSON.stringify(current, null, 2) + '\n');
   const total = Object.fromEntries(kinds.map(kind => [kind, Object.values(current).reduce((sum, item) => sum + item[kind], 0)]));
-  console.log(JSON.stringify({stylesheets: Object.keys(current).length, offFramework: total, verified: true}));
+  console.log(JSON.stringify({stylesheets: Object.keys(current).length, offFramework: total, picturesBeforeRule: Object.keys(found).length, verified: true}));
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

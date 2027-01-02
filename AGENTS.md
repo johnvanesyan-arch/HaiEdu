@@ -112,3 +112,10 @@ Supabase counts every gigabyte scanned by a log read (Log Query). The Free organ
 - Plan for at most three log reads per incident. Ask John before going beyond that.
 - The allowance is already exceeded for the billing cycle that includes 26 December 2026. Ask John before any log read until that cycle ends on 13 January 2027. Exception: during a live outage, one filtered read of 15 minutes or less is allowed without asking; report it to John. If John reports a later overage, the same restriction applies until that cycle ends.
 - When logs were read, state in the delivery record how many reads were made and why.
+
+## Owner rule: design framework and native pictures — 2027-01-02
+
+- Every user-facing page follows [`docs/design-framework.md`](docs/design-framework.md). Use its shared parts and values. If something is missing, propose an addition to John; do not create a one-off.
+- Every picture taken from a book is made native before it is used: redrawn for HaiEdu from the same facts, never cropped, traced or recoloured. Follow the definition, source record and exceptions in [`docs/question-illustration-policy.md`](docs/question-illustration-policy.md).
+- Replacing a picture in an existing question is a content change: a new version, a comparison with the book and fresh approval.
+- Run `node scripts/check-design-framework.mjs`. Do not raise its recorded limits or add to its picture list without John's approval.

@@ -7,7 +7,7 @@ Jump to the [sprint table](#roadmap) and its [status legend](#status-legend) for
 ## Dated updates
 
 <!-- design-framework-20270102 -->
-**2 January 2027 UTC — [Design framework for all pages](design-framework.md).** **Built, not released.** John accepted version 1; the seven additions in version 1.1 wait for his look. One set of rules, shared styles and a visual guide for every role, and a check that stops new differences between pages. No page uses it yet. The class page's assignments tab is renamed «Առաջադրանքներ». The pupil home with the climb is proposed as the first page. Production QA not run (paused by owner). Owner usability acceptance: not given.
+**2 January 2027 UTC — [Design framework for all pages](design-framework.md).** **Built, not released.** John accepted version 1; the seven additions in version 1.1 wait for his look. One set of rules, shared styles and a visual guide for every role, and a check that stops new differences between pages. No page uses it yet. The class page's assignments tab is renamed «Առաջադրանքներ». New rule from John: [pictures from books are redrawn as native figures](question-illustration-policy.md); the 46 existing files are not replaced yet. The pupil home with the climb is proposed as the first page. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
 <!-- student-course-page-20261224 -->
 <!-- teacher-pupil-details-20270102 -->

@@ -37,6 +37,7 @@ Measured in `web/*.css` on 2 January 2027, leaving out the two files above: **59
 | Screen widths | 760 and 1100 px. Parts wrap by themselves between them |
 | Touch | 44 px at least; 52 px for the main button and answers |
 | Motion | 140 ms on buttons. Nothing loops, bounces or plays by itself. Reduced motion removes it |
+| Pictures | Every picture from a book is redrawn as a native figure: same facts, white background, our font and colours. [The rule](question-illustration-policy.md) |
 | Icons | Outlined, 22 px, 1.8 px line, beside a word. The same icon always means the same thing |
 
 ## Shared parts
@@ -156,6 +157,8 @@ A page moves as a whole, never one button at a time. Add `data-hf` to `<html>`, 
 - After a clean-up, `node scripts/check-design-framework.mjs --update` records the lower numbers. It refuses higher ones.
 - `--list web/<file>` shows what is off the framework in one file.
 
+It also refuses new photos and scans under `web/assets`; the 46 files from before the rule are [listed by name](design/framework/pictures-before-rule.json).
+
 It does not read styles inside HTML or JavaScript, judge layout or wording, or prove accessibility. Those need the page's own tests and a person looking at it.
 
 Another branch that adds literal values to an existing stylesheet will fail this check after the merge. The fix is to use the tokens.
@@ -172,7 +175,8 @@ Add a part only when two pages need it and no existing part fits. Change this pa
 | «դու» for pupils | Decided. Not done: about 240 lines of pupil text use the formal form (rough count). They change together, after a teacher has checked them |
 | «Առաջադրանքներ» everywhere | Decided; the class page tab is changed on this branch |
 | The seven additions in 1.1 | Requested by John; waiting for his look at the pictures |
-| A rule in `AGENTS.md` | Approved by John, to be added when the framework is complete |
+| Pictures from books are made native | John's rule, 2 January 2027. The definition is proposed in the [picture policy](question-illustration-policy.md). The 46 existing files are not replaced yet |
+| A rule in `AGENTS.md` | Approved by John; added on this branch |
 
 Left out on purpose: dark mode, points and badges, and print layouts. There is no evidence that they are needed now.
 
