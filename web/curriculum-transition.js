@@ -153,6 +153,8 @@ export function mountCurriculumTransition({client,authority,projectId,createClie
     visible('console',Boolean(allowed));visible('signOutBtn',Boolean(authState.actorId));
     visible('authPanel',!allowed && authState.status!=='mfa_required');visible('mfaPanel',authState.status==='mfa_required');
     visible('adminSecurityLink',authState.role==='admin');
+    // The content team opens this page from its own menu; only the platform administrator came from Home.
+    visible('adminHomeLink',authState.role==='admin');
     $('loginLink').hidden=!['signed_out','forbidden'].includes(authState.status);
     visible('authRetryBtn',['unavailable','forbidden'].includes(authState.status));
     $('authMessage').textContent=({loading:uiText("admin.curriculum_transition.render.10",undefined,adminTextHy),signed_out:uiText("admin.curriculum_transition.render.11",undefined,adminTextHy),forbidden:uiText("admin.curriculum_transition.render.12",undefined,adminTextHy),unavailable:uiText("admin.curriculum_transition.render.13",undefined,adminTextHy)})[authState.status] || '';

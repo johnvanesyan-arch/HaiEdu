@@ -10,6 +10,9 @@ Use the [status register](project-status.md) to check whether a later decision s
 <!-- teacher-pupil-details-20270102 -->
 **2 January 2027 UTC — [The teacher's extra pupil details are shorter and say where a status comes from](teacher-pupil-details-20270102.md).** **Built, not released.** In «Լրացուցիչ մանրամասներ» each status names the work and the number of answers behind it, one line replaces nine number boxes, the duplicate review history is gone, and the latest answers are grouped by work with skill names. Percentages and learning rules do not change. Page change only; the personal-account page is left for after the pilot. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
+<!-- master-admin-design-20270102 -->
+**2 January 2027 UTC — [Master admin pages: new design and participation totals](master-admin-design-20270102.md).** **Built, not released.** A school opens on its results, accounts are a table, the history names what each action was about, and Home and the school list show how many pupils take part. Needs database package `platform-learning-1` and two function deployments before the merge; each waits for John's approval. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- teacher-practice-names-20270102 -->
 **2 January 2027 UTC — [The teacher's work history names each practice](teacher-practice-names-20270102.md).** **Live since 2 January 2027, seen at 08:48 UTC** (PR 671, commit `5ecae5d3`; `get-teacher-student` version 30 and `get-teacher-dashboard` version 38 deployed first). Each practice in the teacher's work history shows the skill it was for. No database change. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

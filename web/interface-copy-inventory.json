@@ -568,12 +568,6 @@
           "count": 1
         },
         {
-          "key": "html.admin.filters",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
           "key": "html.admin.h1",
           "kind": "text",
           "attribute": null,
@@ -586,7 +580,31 @@
           "count": 1
         },
         {
+          "key": "html.admin.historyAccounts",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.historyAll",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.historyFilters",
+          "kind": "attribute",
+          "attribute": "aria-label",
+          "count": 1
+        },
+        {
           "key": "html.admin.historyNote",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.historyPrivacy",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -634,6 +652,12 @@
           "count": 1
         },
         {
+          "key": "html.admin.learningUnavailable",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
           "key": "html.admin.mfaAction",
           "kind": "text",
           "attribute": null,
@@ -653,6 +677,24 @@
         },
         {
           "key": "html.admin.otherTitle",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.participationMore",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.participationNote",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.participationTitle",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -727,7 +769,7 @@
           "key": "html.admin.regions",
           "kind": "text",
           "attribute": null,
-          "count": 3
+          "count": 4
         },
         {
           "key": "html.admin.regionsAll",
@@ -784,9 +826,27 @@
           "count": 1
         },
         {
+          "key": "html.admin.schoolAdmins",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
           "key": "html.admin.schoolName",
           "kind": "text",
           "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.schoolNoAdmin",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.schoolResults",
+          "kind": "attribute",
+          "attribute": "aria-label",
           "count": 1
         },
         {
@@ -808,6 +868,18 @@
           "count": 2
         },
         {
+          "key": "html.admin.schoolTabs",
+          "kind": "attribute",
+          "attribute": "aria-label",
+          "count": 1
+        },
+        {
+          "key": "html.admin.schoolTeachers",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
           "key": "html.admin.schools",
           "kind": "text",
           "attribute": null,
@@ -827,6 +899,30 @@
         },
         {
           "key": "html.admin.sendInvite",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.sort",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.sortActivity",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.sortName",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.sortParticipation",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -899,6 +995,18 @@
         },
         {
           "key": "html.admin.todayTitle",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.weeksNote",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "html.admin.weeksTitle",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -2722,12 +2830,6 @@
           "count": 1
         },
         {
-          "key": "html.curriculum-transition.p",
-          "kind": "text",
-          "attribute": null,
-          "count": 1
-        },
-        {
           "key": "html.curriculum-transition.p.2",
           "kind": "text",
           "attribute": null,
@@ -2861,6 +2963,12 @@
         },
         {
           "key": "html.curriculum-transition.title",
+          "kind": "text",
+          "attribute": null,
+          "count": 1
+        },
+        {
+          "key": "nav.home",
           "kind": "text",
           "attribute": null,
           "count": 1
@@ -13130,10 +13238,22 @@
     "web/admin.js": {
       "references": [
         {
-          "key": "admin.platform.accounts.archivedOn",
+          "key": "admin.learning.quiet",
           "parameters": [
-            "date"
+            "count"
           ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.accounts.actions",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.accounts.archived",
+          "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
@@ -13144,15 +13264,31 @@
           "count": 1
         },
         {
-          "key": "admin.platform.accounts.lastSignIn",
-          "parameters": [
-            "date"
-          ],
+          "key": "admin.platform.accounts.name",
+          "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
           "key": "admin.platform.accounts.neverSignedIn",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.accounts.role",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.accounts.signedIn",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.accounts.status",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
@@ -13195,12 +13331,6 @@
         },
         {
           "key": "admin.platform.action.suspend",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.platform.admin",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
@@ -13603,10 +13733,25 @@
           "count": 1
         },
         {
+          "key": "admin.platform.history.moved",
+          "parameters": [
+            "from",
+            "to"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "admin.platform.history.newRole",
           "parameters": [
             "role"
           ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.history.none",
+          "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
@@ -13682,7 +13827,7 @@
           "key": "admin.platform.home.openSchools",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
+          "count": 2
         },
         {
           "key": "admin.platform.home.schoolAdmins",
@@ -13959,19 +14104,7 @@
           "count": 1
         },
         {
-          "key": "admin.platform.school.admin",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
           "key": "admin.platform.school.admins",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.platform.school.class",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
@@ -13986,6 +14119,15 @@
           "key": "admin.platform.school.code",
           "parameters": [
             "code"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.facts",
+          "parameters": [
+            "classes",
+            "students"
           ],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
@@ -14079,18 +14221,6 @@
           "count": 1
         },
         {
-          "key": "admin.platform.school.student",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.platform.school.teacher",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
           "key": "admin.platform.school.title",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
@@ -14110,12 +14240,6 @@
         },
         {
           "key": "admin.platform.schools.found",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
-          "count": 1
-        },
-        {
-          "key": "admin.platform.schools.noAdmin",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
@@ -14184,12 +14308,6 @@
           "key": "admin.platform.studentLower",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
-          "count": 2
-        },
-        {
-          "key": "admin.platform.teacher",
-          "parameters": [],
-          "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
         },
         {
@@ -14238,6 +14356,18 @@
         },
         {
           "key": "admin.regions.event.viewerRemoved",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.regions.noRegion",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.regions.unnamed",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
@@ -15909,6 +16039,12 @@
           "count": 1
         },
         {
+          "key": "admin.school_results.participated",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "admin.school_results.unavailable",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
@@ -16538,6 +16674,205 @@
         },
         {
           "key": "admin.school_pupils.wrongCode",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        }
+      ],
+      "legacyIdentities": [],
+      "rawArmenianExceptions": []
+    },
+    "web/admin-learning.mjs": {
+      "references": [
+        {
+          "key": "admin.learning.daysAgo",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.lastWork",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.month.1",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.month.10",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.month.11",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.month.12",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.month.2",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.month.3",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.month.4",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.month.5",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.month.6",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.month.7",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.month.8",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.month.9",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.never",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.noPupils",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.noYear",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.participated",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.pupilCount",
+          "parameters": [
+            "count"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.pupils",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.today",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.total",
+          "parameters": [
+            "active",
+            "pupils"
+          ],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.unavailable",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.week",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.weeks",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.learning.yesterday",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.admin",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.class",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.teacher",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.school.title",
+          "parameters": [],
+          "catalogue": "web/admin-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.platform.schools.noAdmin",
           "parameters": [],
           "catalogue": "web/admin-copy.hy.mjs",
           "count": 1
@@ -18030,13 +18365,19 @@
           "count": 1
         },
         {
-          "key": "admin.shared.schoolAnalytics.completedSuffix",
+          "key": "admin.shared.schoolAnalytics.completed",
           "parameters": [],
           "catalogue": "web/admin-shared-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.shared.schoolAnalytics.enrollmentSuffix",
+          "key": "admin.shared.schoolAnalytics.diagnostic",
+          "parameters": [],
+          "catalogue": "web/admin-shared-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.shared.schoolAnalytics.diagnosticNote",
           "parameters": [],
           "catalogue": "web/admin-shared-copy.hy.mjs",
           "count": 1
@@ -18054,13 +18395,55 @@
           "count": 1
         },
         {
+          "key": "admin.shared.schoolAnalytics.lastPrefix",
+          "parameters": [],
+          "catalogue": "web/admin-shared-copy.hy.mjs",
+          "count": 1
+        },
+        {
           "key": "admin.shared.schoolAnalytics.loading",
           "parameters": [],
           "catalogue": "web/admin-shared-copy.hy.mjs",
           "count": 1
         },
         {
-          "key": "admin.shared.schoolAnalytics.participationSuffix",
+          "key": "admin.shared.schoolAnalytics.mastery",
+          "parameters": [],
+          "catalogue": "web/admin-shared-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.shared.schoolAnalytics.masteryNote",
+          "parameters": [],
+          "catalogue": "web/admin-shared-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.shared.schoolAnalytics.more",
+          "parameters": [],
+          "catalogue": "web/admin-shared-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.shared.schoolAnalytics.noPupils",
+          "parameters": [],
+          "catalogue": "web/admin-shared-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.shared.schoolAnalytics.noWork",
+          "parameters": [],
+          "catalogue": "web/admin-shared-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.shared.schoolAnalytics.participated",
+          "parameters": [],
+          "catalogue": "web/admin-shared-copy.hy.mjs",
+          "count": 1
+        },
+        {
+          "key": "admin.shared.schoolAnalytics.participatedNote",
           "parameters": [],
           "catalogue": "web/admin-shared-copy.hy.mjs",
           "count": 1
@@ -18090,7 +18473,7 @@
           "count": 1
         },
         {
-          "key": "admin.shared.schoolAnalytics.reviewSuffix",
+          "key": "admin.shared.schoolAnalytics.reviewPrefix",
           "parameters": [],
           "catalogue": "web/admin-shared-copy.hy.mjs",
           "count": 1

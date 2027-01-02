@@ -2,6 +2,7 @@ import { enforceRateBudget } from "../_shared/rate-budget.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2.57.4";
 import { hasActiveLiveSession } from "../_shared/auth.ts";
 import { readRegions } from "../_shared/region-actions.mjs";
+import { learningOf, readPlatformLearning, schoolSorts, sortSchools } from "../_shared/platform-learning.mjs";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -107,7 +108,7 @@ async function activeProfileIds(admin: any, ids: string[]) {
 
 async function overview(admin: any, actor: any, actorId: string) {
   const now = new Date().toISOString();
-  const [schoolsResult, teacherCount, studentCount, pendingInvites, pendingDeletions, archivedCount, masterCount, auditResult] = await Promise.all([
+  const [schoolsResult, teacherCount, studentCount, pendingInvites, pendingDeletions, archivedCount, masterCount, auditResult, learning] = await Promise.all([
     admin.from("schools").select("id,name,school_code").order("name", { ascending: true }),
     admin.from("institutional_memberships").select("id", { count:"exact", head:true }).eq("role", "teacher").eq("status", "active"),
     admin.from("profiles").select("id", { count:"exact", head:true }).eq("role", "student").eq("account_status", "active"),
@@ -116,6 +117,7 @@ async function overview(admin: any, actor: any, actorId: string) {
     admin.from("profiles").select("id", { count:"exact", head:true }).eq("account_status", "archived"),
     admin.from("profiles").select("id", { count:"exact", head:true }).eq("role", "admin").eq("account_status", "active"),
     admin.from("security_audit_log").select("id,actor_user_id,actor_role,action,outcome,target_user_id,target_type,target_key,created_at").order("created_at", { ascending:false }).limit(8),
+    readPlatformLearning(admin, actorId),
   ]);
   const failed = [schoolsResult, teacherCount, studentCount, pendingInvites, pendingDeletions, archivedCount, masterCount, auditResult].find((result: any) => result.error);
   if (failed?.error) throw failed.error;
@@ -145,6 +147,7 @@ async function overview(admin: any, actor: any, actorId: string) {
       attentionCount: attention.length,
     },
     attention,
+    learning,
     recentAudit: (auditResult.data ?? []).map((event: any) => ({
       action:event.action, actorRole:event.actor_role, actorDisplayName:userById.get(event.actor_user_id)?.displayName ?? null,
       targetType:event.target_type, targetDisplayName:userById.get(event.target_user_id)?.displayName ?? null,
@@ -157,12 +160,34 @@ async function schoolDirectory(admin: any, actor: any, actorId: string, body: an
   const page = clamp(body.page, 1, 1, 100000);
   const pageSize = clamp(body.pageSize, 20, 5, 50);
   const search = safeSearch(body.search);
-  let query = admin.from("schools").select("id,name,school_code", { count:"exact" }).order("name", { ascending:true });
-  if (search) query = query.or(`name.ilike.%${search}%,school_code.ilike.%${search}%`);
-  const { data: schools, count, error } = await query.range((page - 1) * pageSize, page * pageSize - 1);
-  if (error) throw error;
-  const ids = (schools ?? []).map((school: any) => school.id);
-  if (!ids.length) return { actor:{ id:actorId, role:actor.role }, schools:[], page, pageSize, total:count ?? 0 };
+  const matching = () => {
+    const query = admin.from("schools").select("id,name,school_code", { count:"exact" }).order("name", { ascending:true }).order("id", { ascending:true });
+    return search ? query.or(`name.ilike.%${search}%,school_code.ilike.%${search}%`) : query;
+  };
+  const wanted = schoolSorts.includes(String(body.sort)) ? String(body.sort) : "name";
+  // Any other order needs every matching school before the page is cut. Without the totals the list stays by name.
+  let learning = wanted === "name" ? null : await readPlatformLearning(admin, actorId);
+  const sort = learning ? wanted : "name";
+  let schools: any[] = [], count = 0;
+  if (sort === "name") {
+    const result = await matching().range((page - 1) * pageSize, page * pageSize - 1);
+    if (result.error) throw result.error;
+    schools = result.data ?? [];
+    count = result.count ?? 0;
+  } else {
+    for (let offset = 0; offset < 100000; offset += 1000) {
+      const result = await matching().range(offset, offset + 999);
+      if (result.error) throw result.error;
+      schools.push(...(result.data ?? []));
+      if ((result.data ?? []).length < 1000) break;
+    }
+    count = schools.length;
+    schools = sortSchools(schools, learning, sort).slice((page - 1) * pageSize, page * pageSize);
+  }
+  const ids = schools.map((school: any) => school.id);
+  if (!ids.length) return { actor:{ id:actorId, role:actor.role }, schools:[], page, pageSize, sort, total:count };
+  if (!learning && wanted === "name") learning = await readPlatformLearning(admin, actorId, ids);
+  const learningById = new Map((learning?.schools ?? []).map((school: any) => [school.id, learningOf(school)]));
   const [memberships, classes, enrollments] = await Promise.all([
     admin.from("institutional_memberships").select("school_id,role,status,person_id").in("school_id", ids).eq("status", "active"),
     admin.from("classes").select("id,school_id,is_active").in("school_id", ids).eq("is_active", true),
@@ -186,8 +211,10 @@ async function schoolDirectory(admin: any, actor: any, actorId: string, body: an
     if (total) total.studentCount = studentSets.get(id)?.size ?? 0;
   }
   return {
-    actor:{ id:actorId, role:actor.role }, page, pageSize, total:count ?? 0,
-    schools:(schools ?? []).map((school: any) => ({ id:school.id, name:school.name, schoolCode:school.school_code, ...totals.get(school.id) })),
+    actor:{ id:actorId, role:actor.role }, page, pageSize, sort, total:count,
+    // learning is null when the totals could not be read; a school without a current year has no numbers of its own.
+    learningAvailable:Boolean(learning),
+    schools:schools.map((school: any) => ({ id:school.id, name:school.name, schoolCode:school.school_code, ...totals.get(school.id), learning:learningById.get(school.id) ?? null })),
   };
 }
 

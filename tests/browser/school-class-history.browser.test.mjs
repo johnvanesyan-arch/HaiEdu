@@ -53,7 +53,7 @@ async function screenshot(page,name){if(process.env.STUDENT_LAYOUT_SCREENSHOTS_D
 for(const file of ['school-admin','admin'])for(const width of [390,1280])test(`${file} preserves separate practice versions and baseline at ${width}px/200%`,async t=>{
  const {page:p,errors}=await fixture(t,file,{width,large:true,evidence:true});
  if(file==='admin'){
-  await p.getByTestId('admin-school-row').click();await p.getByTestId('admin-school-results').locator('summary').first().click();
+  await p.getByTestId('admin-school-row').click();
   await expect(p.getByTestId('school-result-row')).toHaveCount(1);await expect(p.getByTestId('school-result-row')).toContainText('0 / 2');
   await p.locator('#schoolResultsBody [data-record]>summary').click();
  }else{
@@ -104,12 +104,12 @@ for(const width of [390,1280])test(`School Admin uses scoped active classes and 
  await screenshot(p,'school-teacher-history-'+width);assert.deepEqual(await wordBreaks(p,'#teacherClassesTitle,.teacher-class-title strong'),[]);assert.deepEqual(errors,[]);
 });
 for(const width of [390,1280])test(`Master Admin filters exact programmes and retains history at ${width}px/200%`,async t=>{
- const {page:p,errors}=await fixture(t,'admin',{width,large:true});await p.getByTestId('admin-school-row').click();
+ const {page:p,errors}=await fixture(t,'admin',{width,large:true});await p.getByTestId('admin-school-row').click();await p.locator('[data-school-tab=teachers]').click();
  const teacher=p.getByTestId('admin-school-teachers').locator('.admin-people>li>details');await teacher.locator(':scope>summary').click();
  const history=teacher.locator('details.class-history');await expect(history).toHaveJSProperty('open',false);await expect(history).toContainText('Պահպանված դասարան Ա');
  assert.ok(['none','normal'].includes(await history.locator(':scope>summary').evaluate(e=>getComputedStyle(e,'::after').content)),'nested history must not inherit the open parent card’s Close action');
  await history.locator(':scope>summary').press('Enter');await expect(history).toHaveAttribute('open','');await expect(teacher).toHaveAttribute('open','');await history.locator(':scope>summary').press('Enter');await expect(history).toHaveJSProperty('open',false);
- const openFilters=async()=>{await p.getByTestId('admin-school-results').locator('summary').first().click();await p.locator('#schoolResultsBody details').filter({has:p.locator('form')}).locator(':scope>summary').click();};
+ const openFilters=async()=>{await p.locator('[data-school-tab=results]').click();await p.locator('#schoolResultsBody [data-filters]>summary').click();await p.locator('#schoolResultsBody [data-more-filters]>summary').click();};
  await openFilters();const form=p.locator('#schoolResultsBody form');
  await expect(form.locator('[name=classId] option')).toHaveCount(3);await form.locator('[name=subjectProgramId]').selectOption('a');await expect(form.locator('[name=classId] option')).toHaveCount(2);
  await form.locator('[name=includeArchived]').check();await expect(form.locator('[name=classId] option')).toHaveCount(3);await form.locator('[name=classId]').selectOption('archived-a');

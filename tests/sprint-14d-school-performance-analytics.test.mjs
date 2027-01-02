@@ -207,7 +207,7 @@ test('a class counts pupils who passed, so a second attempt adds nobody and take
       work('7', 'c', 1, { mode: 'diagnostic', status: 'in_progress', completed_at: null }),
     ], reviewSessions: [], now,
   });
-  assert.deepEqual(klass, { classId: classA, subjectProgramId: programmeA, students: 3, currentStudents: 3, weeks: [0, 0, 0, 0, 0, 1, 0, 3],
+  assert.deepEqual(klass, { classId: classA, subjectProgramId: programmeA, students: 3, participating: 3, currentStudents: 3, weeks: [0, 0, 0, 0, 0, 1, 0, 3],
     units: [{ unitCode: 'UNIT-A', started: 3, diagnosticCompleted: 1, practiceCompleted: 1, checkAttempted: 2, checkPassed: 1, recent: 3, lastActivityAt: daysAgo(1) }] });
 });
 

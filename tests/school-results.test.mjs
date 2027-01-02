@@ -54,3 +54,8 @@ test('a class address survives unusual ids and rejects a broken one', () => {
   assert.deepEqual(classFromAddress(classAddress(item)), item);
   for (const hash of ['', '#resultsPanel', '#class=', '#class=%E0']) assert.equal(classFromAddress(hash), null);
 });
+
+test('the pupils who took part are kept for each class, and an older service that does not send them is not read as zero', () => {
+  const classes = model([row('c7', {participating: 12}), row('c10', {participating: 0}), row('old')]);
+  assert.deepEqual(classes.map(item => [item.classId, item.participating]), [['c7', 12], ['c10', 0], ['old', null]]);
+});

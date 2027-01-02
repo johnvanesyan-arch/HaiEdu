@@ -45,6 +45,8 @@ on:
       - 'tests/home-chrome-parameters.test.mjs'
       - supabase/updates/sql/20261128130813_exact_number.sql
       - supabase/migrations/20261112172643_bf16_actor_rate_budgets.sql
+      - web/admin-learning.mjs
+      - web/learning-meter.mjs
       - web/rate-budget-feedback.mjs
       - 'web/interface-errors.hy.mjs'
       - 'web/client-failure-*.mjs'

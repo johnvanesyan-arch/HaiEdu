@@ -119,6 +119,8 @@ test('signed-out, nonstaff, inactive and AAL1 accounts never expose the operator
 test('both authorized roles review four independent programmes and both change directions', async t => {
   for (let programme = 0; programme < 4; programme++) {
     const f = await fixture(t, {role: programme % 2 ? 'content_admin' : 'admin'});
+    // Only the platform administrator comes here from Home; the content team has its own menu.
+    await expect(f.page.getByTestId('admin-home-link')).toBeVisible({visible: programme % 2 === 0});
     const plan = transitionPlan(programme, programme % 2 ? 'rollback' : 'forward');
     await loadPlan(f, plan); await preview(f);
     assert.deepEqual((await f.calls()).map(call => call.body), [{action: 'preview', payload: plan}]);
