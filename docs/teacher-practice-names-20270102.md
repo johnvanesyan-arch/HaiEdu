@@ -41,7 +41,8 @@ None needs a change. Only `scripts/teacher-class-qa.mjs` opens this history for 
 - Teacher, analytics and staging-script unit tests: 321 pass. Teacher browser tests: 107 pass.
 - The signed-in class-learning journey passes locally with the real database and functions. It now checks that the page shows exactly the skill the server saved.
 - Rendered pages looked at: 1280px, 390px, and 390px with doubled text; no sideways scrolling.
-- Full unit and browser suites: running when this line was written.
+- Full suites on this source: 2,433 of 2,433 unit tests and 1,508 of 1,508 browser tests pass.
+- The signed-in class-mastery journey also passes locally.
 
 Production QA not run (paused by owner).
 
