@@ -52,6 +52,10 @@ Sprint 14 actions and Sprint 14D analytics: their workflow file lists gained the
 
 ## Verification
 
-VERIFICATION
+- New browser tests cover the charts and their text version, unknown totals, the school order, the results with every filter, the account table and the history. They fail on the previous source and pass now. The back link on the curriculum-change page has its own check.
+- Every master admin page fits at 320, 390 and 1280 px and at 390 px with double text, and its controls are large enough to tap. Screenshots were also looked at, at 1440 px and at 1280 px with double text.
+- The database function is tested on an isolated PostgreSQL engine: rights, install, undo, counting rules and weeks. The check on PostgreSQL 17 with the whole live schema runs in CI only.
+- All 2,444 unit tests and 1,513 browser tests pass locally. In the full run 39 failed: one still expected the old number of copy entries, and 38 read a build made before the last page edit. All 39 passed after the count and the build were renewed. The browser-QA trigger, wording and generated-file checks pass.
+- No signed-in check on the live site. Nothing was installed or deployed.
 
 Owner usability acceptance: not given.
