@@ -116,6 +116,6 @@ Supabase counts every gigabyte scanned by a log read (Log Query). The Free organ
 ## Owner rule: design framework and native pictures — 2027-01-02
 
 - Every user-facing page follows [`docs/design-framework.md`](docs/design-framework.md). Use its shared parts and values. If something is missing, propose an addition to John; do not create a one-off.
-- Every picture taken from a book is made native before it is used: redrawn for HaiEdu from the same facts, never cropped, traced or recoloured. Follow the definition, source record and exceptions in [`docs/question-illustration-policy.md`](docs/question-illustration-policy.md).
+- Every picture taken from a book is made native before it is used: drawings are redrawn in the platform's style, exactly as in the book where the task needs it; photographs stay the same and are adapted to the platform. Raw page crops and scans are not used. Follow the definition and source record in [`docs/question-illustration-policy.md`](docs/question-illustration-policy.md).
 - Replacing a picture in an existing question is a content change: a new version, a comparison with the book and fresh approval.
-- Run `node scripts/check-design-framework.mjs`. Do not raise its recorded limits or add to its picture list without John's approval.
+- Run `node scripts/check-design-framework.mjs`. Do not raise its recorded limits or add to its list of older pictures without John's approval.

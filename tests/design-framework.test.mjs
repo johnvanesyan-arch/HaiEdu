@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {baselineFile, counts, findings, measure, pictureProblem, pictures, picturesFile, regressions} from '../scripts/check-design-framework.mjs';
+import {baselineFile, counts, findings, listedPhotographs, measure, photographsFile, pictureProblem, pictures, picturesFile, regressions} from '../scripts/check-design-framework.mjs';
 
 const read = file => readFile(new URL('../' + file, import.meta.url), 'utf8');
 
@@ -41,7 +41,7 @@ test('every text pair in the framework has at least 4.5:1 contrast, and control 
 });
 
 test('every picture is native or was there before the rule', async () => {
-  const known = JSON.parse(await read(picturesFile)).files;
+  const known = [...JSON.parse(await read(picturesFile)).files, ...listedPhotographs(JSON.parse(await read(photographsFile)))];
   assert.deepEqual(Object.keys(await pictures()).filter(name => !known.includes(name)), []);
 });
 
@@ -57,4 +57,8 @@ test('the three example figures are native', async () => {
     assert.equal(pictureProblem(name + '.svg', svg), null);
     assert.match(svg, /<title>[^<]+<\/title><desc>Redrawn from: [^<]+p\. \d+/);
   }
+});
+
+test('a photograph counts as listed only with its source', () => {
+  assert.deepEqual(listedPhotographs({photographs: [{file: 'photos/a.jpg', source: 'Authors, Book, 2023, p. 29'}, {file: 'photos/b.jpg'}, {file: 'photos/c.jpg', source: 'a book'}]}), ['photos/a.jpg']);
 });

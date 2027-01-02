@@ -10,6 +10,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 export const baselineFile = 'docs/design/framework/baseline.json';
+export const photographsFile = 'docs/design/framework/photographs.json';
 export const picturesFile = 'docs/design/framework/pictures-before-rule.json';
 // The only files that may hold literal colours and sizes.
 export const sources = ['forest-tokens.css', 'design-framework.css'];
@@ -65,6 +66,9 @@ export async function pictures(directory = path.join(root, 'web/assets')) {
   return found;
 }
 
+// Photographs from books that were adapted to the platform. Each needs its authors, book and page.
+export const listedPhotographs = list => list.photographs.filter(({file, source}) => file && /\d/.test(source ?? '')).map(({file}) => file);
+
 async function main() {
   const [flag, target] = process.argv.slice(2);
   if (flag === '--list') {
@@ -82,10 +86,10 @@ async function main() {
     process.exitCode = 1;
     return;
   }
-  const known = new Set(JSON.parse(await readFile(path.join(root, picturesFile), 'utf8')).files), found = await pictures();
+  const known = new Set([...JSON.parse(await readFile(path.join(root, picturesFile), 'utf8')).files, ...listedPhotographs(JSON.parse(await readFile(path.join(root, photographsFile), 'utf8')))]), found = await pictures();
   const added = Object.entries(found).filter(([name]) => !known.has(name));
   if (added.length) {
-    for (const [name, problem] of added) console.error(`web/assets/${name} ${problem}. Redraw it as a native figure: docs/question-illustration-policy.md`);
+    for (const [name, problem] of added) console.error(`web/assets/${name} ${problem}. Redraw it, or list a real photograph with its source: docs/question-illustration-policy.md`);
     process.exitCode = 1;
     return;
   }
