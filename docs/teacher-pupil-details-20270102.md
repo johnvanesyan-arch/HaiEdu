@@ -58,4 +58,4 @@ None. No production suite reads these details; `scripts/teacher-class-qa.mjs` op
 
 Production QA not run (paused by owner). Affected suites: none.
 
-Owner usability acceptance: not given.
+Owner usability acceptance: given for the extra details on the live page, 2 January 2027 ("Yes, it is clear"). He was not asked about other parts of the page.
