@@ -1,6 +1,6 @@
 # The teacher's pupil page after a final check — 1 January 2027
 
-**Status:** built, not released. From [rehearsal step 8](pilot-unit-3-rehearsal-20261231.md). John approved the drawing and asked for all three fixes on 1 January 2027.
+**Status:** live since 2 January 2027 (seen at 00:27 UTC). From [rehearsal step 8](pilot-unit-3-rehearsal-20261231.md). John approved the drawing and asked for all three fixes on 1 January 2027.
 
 ## What changes
 
@@ -23,6 +23,12 @@ Shared core; no subject, grade or unit is assumed. The personal teacher account'
 
 - On the personal account's page the server marks a mistake in the latest check only when that check was not passed, so «Ոչ» there can mean "passed". This was so before. On the school page it means no mistake in the latest check.
 - «Աշխատանքների պատմություն» does not name the skill each practice was for. Not part of this change; whether it needs a server update is not checked yet.
+
+## Release evidence, 2 January 2027
+
+- PR 669: all required checks passed on `28441e13`. John approved the merge and confirmed that no other agent was active.
+- Merged as `7e4655ca` on 1 January 2027 at 23:24 UTC. All required checks passed on that commit at 00:04 UTC, and `haiedu.am` and `www.haiedu.am` were both serving it at 00:27 UTC.
+- No database change and no Edge Function deploy. No Supabase logs were read.
 
 ## Affected production QA
 
