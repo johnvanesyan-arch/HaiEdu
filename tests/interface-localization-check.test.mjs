@@ -22,7 +22,7 @@ async function rejected(options,error) {
 
 test('current bounded inventory pins all31 pages,122 exemptions and56 finite runtime consumers',async()=>{
   const result=await checkInterfaceLocalization();
-  assert.deepEqual([result.authoredPages,result.htmlReferences,result.explicitExceptions,result.governedModules],[31,1259,122,62]);
+  assert.deepEqual([result.authoredPages,result.htmlReferences,result.explicitExceptions,result.governedModules],[31,1278,122,62]);
   assert.equal(governedInterfaceFiles.length,62);assert.equal(new Set(governedInterfaceFiles).size,62);
   assert.equal(Object.keys(scopedInterfaceCatalogues).length,56);
   assert.ok(result.javascriptReferences>268);

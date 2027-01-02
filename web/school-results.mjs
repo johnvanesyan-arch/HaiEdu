@@ -1,91 +1,103 @@
-import {unitName} from './unit-names.mjs';
+import {unitName, unitNumber} from './unit-names.mjs';
+import {numericDate} from './local-dates.mjs';
 import {uiText} from './interface-locale.mjs';
 import {adminTextHy} from './admin-copy.hy.mjs';
 import {analyticsClassLabel} from './class-history.mjs';
-import {meter} from './learning-meter.mjs';
 
-// One line per class and chapter. Results from different test versions are never added
-// together: the newest result of each kind leads, and every other version keeps its own line.
-const columns = ['diagnostic', 'practice', 'mastery_check'];
+// Every figure here counts different pupils of a class, never attempts, so a repeated check
+// neither adds a pupil nor changes the total. Percentages of different test versions are not
+// part of it: they stay apart in the detailed record.
+const count = value => Number(value ?? 0);
 const time = value => Date.parse(value ?? '') || 0;
-const byActivity = (a, b) => time(b.lastActivityAt) - time(a.lastActivityAt);
 
-export function schoolResultsModel(payload = {}, {participation = false} = {}) {
-  const options = payload.options ?? {}, programmes = new Map();
-  for (const group of payload.analytics?.evidenceGroups ?? []) {
-    const mode = group.contract?.mode ?? group.mode;
-    if (!columns.includes(mode) || !(Number(group.sessions) > 0)) continue;
-    const context = {...payload.scope, ...group.context}, releaseId = group.contract?.releaseId;
-    const release = (options.releases ?? []).find(row => row.id === releaseId);
-    const programmeId = context.subjectProgramId ?? release?.subjectProgramId ?? '';
-    const units = (options.units ?? []).filter(row => row.curriculumReleaseId === releaseId
-      && (group.contract?.unitId ? row.id === group.contract.unitId : context.unitCode && row.unitCode === context.unitCode));
-    const unit = units.length === 1 ? units[0] : null;
-    // The same chapter can appear in two releases; its code keeps the lines together.
-    const chapterId = context.unitCode ?? unit?.unitCode ?? group.contract?.unitId ?? '';
-    const programme = programmes.get(programmeId) ?? {id: programmeId, classes: new Map(),
-      label: (options.programmes ?? []).find(row => row.id === programmeId)?.label ?? release?.label ?? ''};
-    programmes.set(programmeId, programme);
-    const classId = context.classId ?? '', known = (options.classes ?? []).find(row => row.id === classId);
-    const klass = programme.classes.get(classId) ?? {id: classId, label: known ? analyticsClassLabel(known) : '', chapters: new Map()};
-    programme.classes.set(classId, klass);
-    const chapter = klass.chapters.get(chapterId) ?? {id: chapterId, label: '', lastActivityAt: null, results: {}};
-    klass.chapters.set(chapterId, chapter);
-    if (unit?.label && !chapter.label) chapter.label = unitName(unit.id, unit.label);
-    if (time(group.lastActivityAt) > time(chapter.lastActivityAt)) chapter.lastActivityAt = group.lastActivityAt;
-    (chapter.results[mode] ??= []).push(group);
-  }
-  // With participation, a class whose pupils have not finished anything yet is listed too. An archived class is
-  // listed only for its results or when it was chosen.
-  if (participation) for (const counted of payload.analytics?.classes ?? []) {
-    const programmeId = counted.subjectProgramId ?? '', known = (options.classes ?? []).find(row => row.id === counted.classId);
-    let klass = programmes.get(programmeId)?.classes.get(counted.classId);
-    if (!klass) {
-      if (!known || known.isActive === false && payload.scope?.classId !== counted.classId) continue;
-      const programme = programmes.get(programmeId) ?? {id: programmeId, classes: new Map(), label: (options.programmes ?? []).find(row => row.id === programmeId)?.label ?? ''};
-      programmes.set(programmeId, programme);
-      klass = {id: counted.classId, label: analyticsClassLabel(known), chapters: new Map()};
-      programme.classes.set(klass.id, klass);
-    }
-    klass.participation = {students: counted.students, participating: counted.participating};
-  }
-  const order = new Map((options.programmes ?? []).map((row, index) => [row.id, index]));
-  const lines = chapter => {
-    for (const list of Object.values(chapter.results)) list.sort(byActivity);
-    const first = {label: chapter.label, version: false,
-      cells: Object.fromEntries(columns.map(mode => [mode, chapter.results[mode]?.[0] ?? null]))};
-    const versions = columns.flatMap(mode => (chapter.results[mode] ?? []).slice(1)
-      .map(group => ({label: chapter.label, version: true, cells: {[mode]: group}})));
-    return [first, ...versions];
-  };
-  return [...programmes.values()]
-    .sort((a, b) => (order.get(a.id) ?? order.size) - (order.get(b.id) ?? order.size) || a.label.localeCompare(b.label, 'hy'))
-    .map(programme => ({id: programme.id, label: programme.label,
-      classes: [...programme.classes.values()]
-        .sort((a, b) => a.label.localeCompare(b.label, 'hy', {numeric: true}))
-        .map(klass => {
-          if (!klass.chapters.size) return {id: klass.id, label: klass.label, participation: klass.participation, lead: null, others: []};
-          const [latest, ...earlier] = [...klass.chapters.values()].sort(byActivity).map(lines);
-          const [lead, ...versions] = latest;
-          return {id: klass.id, label: klass.label, ...(klass.participation ? {participation: klass.participation} : {}), lead, others: [...versions, ...earlier.flat()]};
-        })}));
+export const classAddress = item => `#class=${encodeURIComponent(item.classId)}/${encodeURIComponent(item.programmeId)}`;
+export function classFromAddress(hash) {
+  const [classId, programmeId = ''] = hash.startsWith('#class=') ? hash.slice(7).split('/') : [];
+  try { return classId ? {classId: decodeURIComponent(classId), programmeId: decodeURIComponent(programmeId)} : null; } catch { return null; }
 }
 
-export function resultText(mode, group) {
-  if (!group) return '—';
-  if (mode === 'mastery_check')
-    return uiText('admin.school_results.passed', {passed: String(Number(group.masteryPassed ?? 0)), total: String(group.sessions)}, adminTextHy);
-  if (group.accuracy !== null && group.accuracy !== undefined && Number.isFinite(Number(group.accuracy)))
-    return `${Number(group.accuracy).toLocaleString('hy-AM', {maximumFractionDigits: 0})}%`;
-  return Number(group.answered) > 0 ? `${group.correct}/${group.answered}` : '—';
+// Well below the usual of the four weeks before. Small classes and quiet weeks say nothing.
+function hasDropped(weeks, size) {
+  const before = weeks.slice(-5, -1), usual = before.reduce((sum, value) => sum + value, 0) / (before.length || 1);
+  return size >= 5 && usual >= 3 && weeks.at(-1) < usual * .6;
 }
 
-const element = (tag, className, text) => {
+// null when the service has not sent class figures: the page then says so instead of showing zeros.
+export function classResults(payload) {
+  const analytics = payload?.analytics, options = payload?.options ?? {};
+  if (!Array.isArray(analytics?.classes)) return null;
+  const weeksOf = row => (row.weeks ?? []).map(count);
+  // When the whole school works less, as in the holidays, no single class is singled out.
+  const quiet = hasDropped((analytics.activity?.weeks ?? []).map(week => count(week.students)), count(analytics.activity?.currentStudents));
+  const programmeOrder = new Map((options.programmes ?? []).map((row, index) => [row.id, index]));
+  return analytics.classes.map(row => {
+    const known = (options.classes ?? []).find(item => item.id === row.classId), programmeId = row.subjectProgramId ?? '';
+    const releases = new Set((options.releases ?? []).filter(item => item.subjectProgramId === programmeId).map(item => item.id));
+    const units = (options.units ?? []).filter(item => releases.has(item.curriculumReleaseId));
+    const weeks = weeksOf(row), size = count(row.currentStudents);
+    const chapters = (row.units ?? []).map(item => {
+      const unit = units.find(other => other.unitCode === item.unitCode);
+      const label = unit?.label ? unitName(unit.id, unit.label) : uiText('admin.school_results.unknownChapter', undefined, adminTextHy);
+      return {...item, label, short: unitNumber(unit?.id) || label, order: unit?.sequenceOrder ?? Number.MAX_SAFE_INTEGER};
+    }).sort((a, b) => a.order - b.order || a.label.localeCompare(b.label, 'hy', {numeric: true}));
+    // The chapter most pupils worked on lately, not the one a single pupil went back to.
+    const lately = [...chapters].sort((a, b) => count(b.recent) - count(a.recent) || (count(a.recent) ? b.order - a.order : 0)
+      || time(b.lastActivityAt) - time(a.lastActivityAt))[0] ?? null;
+    return {classId: row.classId, programmeId, label: known ? analyticsClassLabel(known) : uiText('home.class.kicker'), active: known?.isActive !== false,
+      programme: (options.programmes ?? []).find(item => item.id === programmeId)?.label || uiText('admin.school_results.unknownProgramme', undefined, adminTextHy),
+      order: programmeOrder.get(programmeId) ?? programmeOrder.size, students: count(row.students), participating: row.participating === undefined ? null : count(row.participating), size, weeks,
+      last: weeks.at(-1) ?? 0, previous: weeks.at(-2) ?? 0, dropped: !quiet && hasDropped(weeks, size), chapters, lately};
+  }).sort((a, b) => a.order - b.order || Number(b.active) - Number(a.active) || a.label.localeCompare(b.label, 'hy', {numeric: true}));
+}
+
+// Passes of every class and chapter together: exactly what the grid adds up to.
+export const passTotals = classes => classes.flatMap(item => item.chapters)
+  .reduce((sum, row) => ({passed: sum.passed + count(row.checkPassed), attempted: sum.attempted + count(row.checkAttempted)}), {passed: 0, attempted: 0});
+
+export const partOf = (value, total) => count(total) > 0 ? `${count(value)} / ${count(total)}` : '—';
+
+export const element = (tag, className, text) => {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
 };
+
+const width = (value, total) => `${total > 0 ? Math.min(100, Math.round(100 * value / total)) : 0}%`;
+export function setBar(track, value, total) {
+  track.replaceChildren();
+  if (!(total > 0)) return;
+  const fill = element('i');
+  fill.style.width = width(value, total);
+  track.append(fill);
+}
+// A bar always stands next to its own two numbers; the picture alone says nothing to a screen reader.
+export function shareBar(value, total, low = false) {
+  const box = element('span', `sa-bar${low ? ' is-low' : ''}`), track = element('span', 'sa-track');
+  track.setAttribute('aria-hidden', 'true');
+  setBar(track, value, total);
+  box.append(track, element('b', '', partOf(value, total)));
+  return box;
+}
+
+const shortDate = value => (numericDate(value) ?? '').slice(0, 5);
+export function weekChart(list, weeks, values, total) {
+  list.replaceChildren(...values.map((value, index) => {
+    const item = element('li'), from = shortDate(weeks[index]?.from), to = shortDate(weeks[index]?.to);
+    const column = element('i');
+    column.style.height = width(value, total);
+    column.setAttribute('aria-hidden', 'true');
+    const label = element('small', '', from);
+    label.setAttribute('aria-hidden', 'true');
+    const number = element('b', '', String(value)), space = element('span', 'sa-week-space');
+    number.setAttribute('aria-hidden', 'true');
+    const text = uiText('admin.school_results.week', {from: String(from), to: String(to), count: String(value)}, adminTextHy);
+    item.title = text;
+    space.append(number, column);
+    item.append(element('span', 'sr-only', text), space, label);
+    return item;
+  }));
+}
 
 // Names who teaches each class now, with a link to that teacher's page.
 export function showResultTeachers(root, teachersOf) {
@@ -97,71 +109,95 @@ export function showResultTeachers(root, teachersOf) {
     }));
   }
 }
+export function teacherPlace(classId) {
+  const place = element('span', 'sa-result-teachers');
+  place.dataset.classId = classId;
+  return place;
+}
+export function className(item, linked) {
+  const name = element(linked ? 'a' : 'strong', linked ? 'sa-class-link' : '', item.label);
+  if (linked) name.href = classAddress(item);
+  return name;
+}
 
-// The platform administrator's page also shows how many pupils of a class take part.
-export function renderSchoolResults(root, payload, {participation = false} = {}) {
-  const names = {
-    diagnostic: uiText('admin.school_results.diagnostic', undefined, adminTextHy),
-    practice: uiText('admin.school_results.practice', undefined, adminTextHy),
-    mastery_check: uiText('admin.school_results.mastery', undefined, adminTextHy),
-  };
-  const chapterName = line => (line.label || uiText('admin.school_results.unknownChapter', undefined, adminTextHy))
-    + (line.version ? uiText('admin.school_results.versionSuffix', undefined, adminTextHy) : '');
-  const programmes = schoolResultsModel(payload, {participation});
-  const participated = participation ? uiText('admin.school_results.participated', undefined, adminTextHy) : '';
+function legend() {
+  const list = element('ul', 'sa-legend');
+  list.append(...['0–24%', '25–49%', '50–74%', '75–100%'].map((text, index) => {
+    const item = element('li', '', text), sample = element('i');
+    sample.dataset.step = String(index);
+    sample.setAttribute('aria-hidden', 'true');
+    item.prepend(sample);
+    return item;
+  }));
+  return list;
+}
+
+function passCell(chapter, students, name) {
+  const cell = element('td'), box = element('span', 'sa-heat');
+  if (!count(chapter?.started) || !students) {
+    box.textContent = '—';
+    cell.title = uiText('admin.school_results.notStarted', undefined, adminTextHy);
+  } else {
+    const passed = count(chapter.checkPassed);
+    box.textContent = partOf(passed, students);
+    box.dataset.step = String(Math.min(3, Math.floor(4 * passed / students)));
+    cell.title = uiText('admin.school_results.attempted', {count: String(count(chapter.checkAttempted))}, adminTextHy);
+  }
+  // With enlarged text on a phone there is no heading row, so each number names its chapter.
+  cell.append(element('span', 'sa-cell-label', name), box);
+  return cell;
+}
+
+function partCell(item, name) {
+  const cell = element('td', 'sa-results-part');
+  // An older service does not send this number: unknown is not zero.
+  cell.append(element('span', 'sa-cell-label', name), item.participating === null ? element('b', '', '—') : shareBar(item.participating, item.students));
+  return cell;
+}
+
+// One grid per subject: a row for each class, a column for each chapter anyone has worked on.
+// The platform administrator's page also shows how many pupils of each class take part, so it lists a class before any work.
+export function renderSchoolResults(root, payload, {linked = false, participation = false} = {}) {
+  const classes = classResults(payload);
   root.replaceChildren();
-  for (const programme of programmes) {
-    const card = element('section', 'card sa-card sa-results');
-    const title = element('h2', '', programme.label || uiText('admin.school_results.unknownProgramme', undefined, adminTextHy));
-    const table = element('table'), head = element('thead'), headRow = element('tr'), body = element('tbody');
-    for (const label of [uiText('admin.school_results.class', undefined, adminTextHy), ...(participation ? [participated] : []), ...columns.map(mode => names[mode])]) {
+  if (!classes) {
+    root.append(element('p', 'sa-muted', uiText('admin.school_results.unavailable', undefined, adminTextHy)));
+    return 0;
+  }
+  const programmes = new Map(), participated = participation ? uiText('admin.school_results.participated', undefined, adminTextHy) : '';
+  for (const item of classes) programmes.set(item.programmeId, [...(programmes.get(item.programmeId) ?? []), item]);
+  const grids = element('div', 'sa-grids');
+  for (const rows of programmes.values()) {
+    const chapters = [...new Map(rows.flatMap(item => item.chapters).map(chapter => [chapter.unitCode, chapter])).values()].sort((a, b) => a.order - b.order);
+    if (!chapters.length && !participation) continue;
+    const card = element('section', `card sa-card sa-results${chapters.length > 4 ? ' is-wide' : ''}`), scroll = element('div', 'sa-scroll'), table = element('table');
+    const head = element('thead'), headRow = element('tr'), body = element('tbody'), title = element('h2', '', rows[0].programme);
+    for (const [label, full] of [[uiText('admin.school_results.class', undefined, adminTextHy)], ...(participation ? [[participated]] : []), ...chapters.map(chapter => [chapter.short, chapter.label])]) {
       const cell = element('th', '', label);
       cell.scope = 'col';
+      if (full && full !== label) cell.title = full;
       headRow.append(cell);
     }
     head.append(headRow);
-    for (const klass of programme.classes) {
+    for (const item of rows) {
       const row = element('tr'), name = element('th');
       row.dataset.testid = 'school-result-row';
       name.scope = 'row';
-      name.append(element('strong', '', klass.label || uiText('home.class.kicker')), ...(klass.lead ? [element('span', '', chapterName(klass.lead))] : []));
-      const teachers = element('span', 'sa-result-teachers');
-      teachers.dataset.classId = klass.id;
-      name.append(teachers);
-      row.append(name);
-      if (participation) {
-        const cell = element('td', 'sa-results-part');
-        cell.append(element('span', 'sa-cell-label', participated));
-        cell.insertAdjacentHTML('beforeend', klass.participation ? meter(klass.participation.participating, klass.participation.students) : '<span class="sa-cell-value">—</span>');
-        row.append(cell);
-      }
-      for (const mode of columns) {
-        const cell = element('td');
-        cell.append(element('span', 'sa-cell-label', names[mode]), element('span', 'sa-cell-value', resultText(mode, klass.lead?.cells[mode])));
-        row.append(cell);
-      }
+      name.append(className(item, linked), teacherPlace(item.classId));
+      row.append(name, ...(participation ? [partCell(item, participated)] : []), ...chapters.map(chapter => passCell(item.chapters.find(other => other.unitCode === chapter.unitCode), item.students, chapter.short)));
       body.append(row);
-      if (!klass.others.length) continue;
-      const more = element('tr', 'sa-results-more'), cell = element('td'), fold = element('details'), list = element('ul');
-      cell.colSpan = columns.length + (participation ? 2 : 1);
-      fold.append(element('summary', '', klass.others.some(line => line.version)
-        ? uiText('admin.school_results.otherVersions', {count: String(klass.others.length)}, adminTextHy)
-        : uiText('admin.school_results.otherChapters', {count: String(klass.others.length)}, adminTextHy)));
-      for (const line of klass.others) {
-        const item = element('li');
-        item.append(element('strong', '', chapterName(line)), element('span', '', columns
-          .filter(mode => line.cells[mode]).map(mode => `${names[mode]} ${resultText(mode, line.cells[mode])}`).join(' · ')));
-        list.append(item);
-      }
-      fold.append(list);
-      cell.append(fold);
-      more.append(cell);
-      body.append(more);
     }
     table.append(head, body);
-    card.append(title, table);
-    root.append(card);
+    table.style.setProperty('--chapters', String(chapters.length + (participation ? 2 : 0)));
+    // Many chapters move inside their own frame, which the keyboard can reach; the page itself never moves sideways.
+    scroll.tabIndex = 0;
+    scroll.setAttribute('role', 'region');
+    scroll.setAttribute('aria-label', rows[0].programme);
+    scroll.append(table);
+    card.append(title, scroll);
+    grids.append(card);
   }
-  if (programmes.length) root.append(element('p', 'sa-muted', uiText('admin.school_results.note', undefined, adminTextHy)));
-  return programmes.length;
+  if (grids.childElementCount) root.append(element('p', 'sa-muted', uiText('admin.school_results.heading', undefined, adminTextHy)), legend(), grids,
+    element('p', 'sa-muted', uiText('admin.school_results.note', undefined, adminTextHy)));
+  return grids.childElementCount;
 }

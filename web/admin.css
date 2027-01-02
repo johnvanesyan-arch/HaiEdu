@@ -95,7 +95,7 @@ body[data-role-workspace] .admin-tabs :is(a[aria-current], button[aria-pressed="
 .school-analytics-filters .class-archive-toggle input { flex: none; width: 1.375rem; height: 1.375rem; min-height: 0; margin: 0; }
 .school-analytics-filters .class-archive-toggle span { min-width: 0; overflow-wrap: anywhere; }
 #schoolResults [role="status"]:empty { display: none; }
-#schoolResults .sa-results thead th:is(:first-child, :nth-child(2)) { width: 27%; }
+#schoolResults .sa-results thead th:nth-child(2) { width: 11rem; }
 .admin-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .admin-pager:not(:empty) { margin-top: 12px; }
 .admin-empty { padding: 4px 0; color: var(--forest-muted); }
@@ -177,12 +177,21 @@ body[data-role-workspace] .admin-tabs :is(a[aria-current], button[aria-pressed="
 @container hm-workspace (max-width: 42rem) {
   .admin-links, .school-analytics-filters > div, .school-analytics-filters > details > div { grid-template-columns: minmax(0, 1fr); }
   .admin-filters { grid-auto-flow: row; }
+  /* The number alone on a phone, so that the chapters stay in view. */
+  #schoolResults .sa-results thead th:nth-child(2) { width: 6.5rem; }
+  #schoolResults .sa-results table { min-width: calc(7.5rem + (var(--chapters) - 2) * 4.75rem + 4.5rem); }
+  #schoolResults .sa-stat { padding-inline: 8px; }
+  .sa-results-part .sa-track { display: none; }
+  .sa-results-part .sa-bar { justify-content: center; }
+  .sa-results-part .sa-bar > b { min-width: 0; }
   .admin-events li { grid-template-columns: 3.5rem minmax(0, 1fr); }
   .admin-events li > :nth-child(n + 3) { grid-column: 2; }
-  .sa-results .sa-results-part .sa-meter { flex: 1 1 10rem; }
 }
 @container hm-workspace (max-width: 17rem) {
   .admin-meters li, .admin-events li, .sa-meter { grid-template-columns: minmax(0, 1fr); }
   .admin-events li > :nth-child(n + 3) { grid-column: auto; }
   .admin-tabs :is(a, button) { border-radius: 16px; flex-wrap: wrap; }
+  #schoolResults .sa-results table { min-width: 0; }
+  .sa-results td.sa-results-part { flex-wrap: wrap; }
+  .sa-results-part .sa-bar { min-width: 50%; margin-left: auto; }
 }

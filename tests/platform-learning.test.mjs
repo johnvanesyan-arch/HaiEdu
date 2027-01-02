@@ -132,5 +132,5 @@ test('a class shows how many of its pupils started work, for each programme', ()
     academic_context_status: 'exact', mode: 'practice', status: 'active', started_at: '2026-12-01T10:00:00Z'});
   const rows = [enrollment('e1', 's1', 'c1', 'p1'), enrollment('e2', 's2', 'c1', 'p1'), enrollment('e3', 's1', 'c1', 'p2'), enrollment('e4', 's3', 'c2', 'p1')];
   const {classes} = aggregateSchoolPerformanceAnalytics({enrollments: rows, sessions: [session('w1', rows[0]), session('w2', rows[0]), session('w3', rows[2]), {...session('w4', rows[3]), academic_context_status: 'unbound_legacy'}], reviewSessions: []});
-  assert.deepEqual(classes, [{classId: 'c1', subjectProgramId: 'p1', students: 2, participating: 1}, {classId: 'c1', subjectProgramId: 'p2', students: 1, participating: 1}, {classId: 'c2', subjectProgramId: 'p1', students: 1, participating: 0}]);
+  assert.deepEqual(classes.map(({classId, subjectProgramId, students, participating}) => ({classId, subjectProgramId, students, participating})), [{classId: 'c1', subjectProgramId: 'p1', students: 2, participating: 1}, {classId: 'c1', subjectProgramId: 'p2', students: 1, participating: 1}, {classId: 'c2', subjectProgramId: 'p1', students: 1, participating: 0}]);
 });

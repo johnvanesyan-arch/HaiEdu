@@ -2,7 +2,7 @@ import {uiText} from './interface-locale.mjs';
 import {adminSharedTextHy} from './admin-shared-copy.hy.mjs';
 import {invokeRateAware,rateLimitMessage} from './rate-budget-feedback.mjs';
 import { escapeHtml as esc } from './learning-navigation.mjs';
-import { renderSchoolResults } from './school-results.mjs';
+import { classResults, passTotals, renderSchoolResults } from './school-results.mjs';
 import { renderEvidenceGroups } from './analytics-provenance.mjs';
 import {numericDate} from './local-dates.mjs';
 import {meterBar} from './learning-meter.mjs';
@@ -32,13 +32,15 @@ export function mountSchoolAnalytics(root,supabase,schoolId) {
         }
         select.innerHTML=`<option value="">${uiText('admin.shared.schoolAnalytics.all',undefined,adminSharedTextHy)}</option>`+(key==='classId'?analyticsClassOptionsMarkup(rows):rows.map(row=>`<option value="${esc(row.id)}">${esc(row.label||row.name)}</option>`).join(''));select.value=selected;
       }
-      const a=data.analytics;
+      const a=data.analytics,classes=classResults(data);
+      // The same pupils as in the grid below; an older service sends no classes.
+      const checks=classes?passTotals(classes):{passed:a.mastery?.passedContexts,attempted:a.mastery?.attemptedContexts};
       const tile=(label,value,note,bar='')=>`<div class="sa-stat"><strong>${value}</strong><span>${label}</span>${bar}<small>${note}</small></div>`;
       const part=(label,done,all,note)=>Number(all)>0?tile(label,`${esc(done)} <span class="sa-stat-whole">/ ${esc(all)}</span>`,note,meterBar(done,all)):tile(label,'—',note);
       const last=numericDate(a.evidence.lastActivityAt);
       root.querySelector('[data-metrics]').innerHTML=part(uiText('admin.shared.schoolAnalytics.participated',undefined,adminSharedTextHy),a.participation.students,a.enrollment.students,uiText('admin.shared.schoolAnalytics.participatedNote',undefined,adminSharedTextHy))
         +part(uiText('admin.shared.schoolAnalytics.diagnostic',undefined,adminSharedTextHy),a.diagnostic?.completedContexts,a.diagnostic?.eligibleContexts,uiText('admin.shared.schoolAnalytics.diagnosticNote',undefined,adminSharedTextHy))
-        +part(uiText('admin.shared.schoolAnalytics.mastery',undefined,adminSharedTextHy),a.mastery?.passedContexts,a.mastery?.attemptedContexts,uiText('admin.shared.schoolAnalytics.masteryNote',undefined,adminSharedTextHy))
+        +part(uiText('admin.shared.schoolAnalytics.mastery',undefined,adminSharedTextHy),checks.passed,checks.attempted,uiText('admin.shared.schoolAnalytics.masteryNote',undefined,adminSharedTextHy))
         +tile(uiText('admin.shared.schoolAnalytics.completed',undefined,adminSharedTextHy),esc(a.evidence.completedSessions),[uiText('admin.shared.schoolAnalytics.reviewPrefix',undefined,adminSharedTextHy)+a.chapterReview.completedSessions,last?uiText('admin.shared.schoolAnalytics.lastPrefix',undefined,adminSharedTextHy)+last:''].filter(Boolean).join(' · '));
       const listed=renderSchoolResults(root.querySelector('[data-results]'),data,{participation:true});
       renderEvidenceGroups(root.querySelector('[data-evidence]'),data);record.hidden=false;

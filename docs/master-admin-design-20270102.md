@@ -6,7 +6,7 @@
 
 | # | Before | After |
 |---|---|---|
-| 1 | A school's results waited in a closed fold under teachers and admins | The school opens on its results: four totals with bars, then a table for each subject. Teachers and Admins are tabs with their own address |
+| 1 | A school's results waited in a closed fold under teachers and admins | The school opens on its results: four totals with bars, then a grid of classes and chapters for each subject. Teachers and Admins are tabs with their own address |
 | 2 | Pages used 56rem of the width | All master admin pages use up to 80rem; running text keeps a shorter line |
 | 3 | Accounts were a list; the filters were in a fold; a nameless person showed the email twice | A table with name, role, status, last sign-in and actions. The role and status filters are always visible. A nameless person is «Անունը նշված չէ» |
 | 4 | Some history lines did not say what the action was about | The line names the region or school, or says «Ջնջված հաշիվ». Four filters: all, accounts and roles, regions, privacy |
@@ -28,7 +28,7 @@ Schools are compared by participation and activity only, never by scores. Every 
 
 - Database package [`platform-learning-1`](../supabase/releases/platform-learning-1/forward.sql): one read-only function that returns totals to the server role only. No table, existing function or data changes. [Undo](../supabase/releases/platform-learning-1/restore.sql) removes it.
 - `get-admin-dashboard`: Home gets `learning`; the school list gets `learning` for each school and accepts `sort`.
-- `get-school-performance-analytics`: gets `analytics.classes` through the shared `school-performance-analytics.ts`. This is the only function that imports that file.
+- `get-school-performance-analytics`: each entry of `analytics.classes`, added by [PR 670](school-admin-dashboard-20270101.md), also gets `participating`. The change is in the shared `school-performance-analytics.ts`; this is the only function that imports it.
 - Access does not change: an active master admin with the second sign-in step.
 
 **Release order:** install the package, deploy the two functions and read them back, then merge. Each step works with the older version of the next one.
@@ -36,9 +36,13 @@ Schools are compared by participation and activity only, never by scores. Every 
 ## Scope and exceptions
 
 - Shared core; no subject, grade or unit is assumed.
-- The school admin's Results page uses the same table module. It does not ask for the participation column, so it looks the same as before.
+- The school admin's Results page uses the same grid. It does not ask for the participation column, so it does not change.
 - The content team also uses the curriculum-change page. They get the simpler header but no link to the master admin's Home.
 - The tile for the final check says «Հանձնել է», the wording approved on 1 January, where the drawing said «Անցել է».
+
+## Joined with the school admin pages
+
+PR 670 was merged into `main` while this one was open and gave both admins one grid: how many pupils of each class passed the check of each chapter. The drawing approved for the master admin had a table with the latest percentages instead. This page now uses the shared grid, with a participation column, so that both admins read the same numbers for a school. The percentages stay in «Ինչպես են հաշվվում արդյունքները». The total for the final check also counts the same pupils as the grid.
 
 ## Affected production QA
 

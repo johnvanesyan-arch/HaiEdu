@@ -43,7 +43,7 @@ export async function dashboardReady(page, account, school, other) {
     await expect(page.locator('#overviewTitle')).toHaveText('Synthetic school '+label);
     await expect(page.locator('#overviewTeachers')).toHaveText('1');
     await expect(page.locator('#overviewClasses')).toHaveText('1');
-    await expect(page.locator('#teacherRoster')).toContainText('1 դասարան');
+    await expect(page.locator('#teacherRoster')).toContainText('Synthetic class '+label);
     await expect(page.locator('#analyticsClassFilter')).toContainText('Synthetic class '+label);
     await expect(page.locator('#analyticsMessage')).toHaveText('Աշակերտները դեռ աշխատանք չեն ավարտել։');
     await expect(page.getByTestId('school-home-problem')).toBeHidden();
@@ -126,7 +126,7 @@ export async function dashboardScreenshots(page, account, directory) {
 }
 
 async function privateDashboardHidden(page,role) {
-  for(const id of ({student:['modePanel'],teacher:['dashboardPanel'],school_admin:['overviewPanel','teachersPanel','pupilsPanel','resultsPanel','yearPanel']}[role]))
+  for(const id of ({student:['modePanel'],teacher:['dashboardPanel'],school_admin:['overviewPanel','teachersPanel','pupilsPanel','resultsPanel','classPanel','yearPanel']}[role]))
     await expect(page.locator('#'+id)).toBeHidden();
   await expect.poll(()=>page.locator('body').innerText()).not.toMatch(/Synthetic (school|class) [AB]/);
 }
@@ -169,7 +169,6 @@ export async function dashboardLateLogout(page,account,school,other,backendOrigi
     } else if(account.role==='school_admin') {
       // Results have no refresh button unless loading failed; choosing a class asks the server again.
       await page.locator('.hm-role-nav').getByRole('link',{name:'Արդյունքներ',exact:true}).click();
-      await page.getByText('Ընտրել տարի, առարկա կամ դասարան',{exact:true}).click();
       await page.locator('#analyticsClassFilter').selectOption({index:1});
     } else await page.locator('[data-today-refresh]').click();
     await expect.poll(()=>delayed.status,{timeout:15000}).toBe(200);

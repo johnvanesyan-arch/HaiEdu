@@ -17,7 +17,7 @@ async function fixture(t,file,{width=1280,large=false,evidence=false}={}){
   const claims={sub:'actor',session_id:'fixture-staff-session',aal:'aal2',exp:Math.floor(Date.now()/1000)+3600};
   const session={user:{id:'actor'},access_token:'e30.'+btoa(JSON.stringify(claims)).replaceAll('=','')+'.synthetic'};
   const groups=evidence?['diagnostic','practice','practice'].map((mode,index)=>({mode,sessions:1,correct:index===1?0:4,answered:5,accuracy:index===1?0:80,lastActivityAt:'2026-11-0'+(index+1)+'T10:00:00Z',context:{classId:'current-a',subjectProgramId:'a',unitCode:'SYN-U'},contract:{mode,releaseId:'release-a',unitId:index===1?null:'unit-a',blueprintId:'blueprint-'+mode,policyBindingId:'binding-'+mode,modelId:'model-a',runtimeBuildId:'build-'+index}})):[];
-  const analytics=body=>({scope:{...body,academicYearId:'year-a'},options:{academicYears:[{id:'year-a',label:'2026–2027'}],programmes:[{id:'a',label:'Առարկա Ա'},{id:'b',label:'Առարկա Բ'}],classes,releases:evidence?[{id:'release-a',label:'Թողարկում 1',subjectProgramId:'a'}]:[],units:evidence?[{id:'unit-a',unitCode:'SYN-U',curriculumReleaseId:'release-a',label:'Փորձնական գլուխ'}]:[]},analytics:{enrollment:{students:2,contexts:2},participation:{students:1,rate:50},diagnostic:{completedContexts:evidence?1:0,eligibleContexts:2,completionRate:evidence?50:0,averageAccuracy:evidence?80:null},mastery:{attemptedContexts:0,passedContexts:0,passRate:null},evidence:{exactSessions:groups.length,completedSessions:groups.length},chapterReview:{completedSessions:0},evidenceGroups:groups}});
+  const analytics=body=>({scope:{...body,academicYearId:'year-a'},options:{academicYears:[{id:'year-a',label:'2026–2027'}],programmes:[{id:'a',label:'Առարկա Ա'},{id:'b',label:'Առարկա Բ'}],classes,releases:evidence?[{id:'release-a',label:'Թողարկում 1',subjectProgramId:'a'}]:[],units:evidence?[{id:'unit-a',unitCode:'SYN-U',curriculumReleaseId:'release-a',label:'Փորձնական գլուխ'}]:[]},analytics:{enrollment:{students:2,contexts:2},participation:{students:1,rate:50},diagnostic:{completedContexts:evidence?1:0,eligibleContexts:2,completionRate:evidence?50:0,averageAccuracy:evidence?80:null},mastery:{attemptedContexts:0,passedContexts:0,passRate:null},evidence:{exactSessions:groups.length,completedSessions:groups.length},chapterReview:{completedSessions:0},evidenceGroups:groups,activity:{windowDays:7,currentStudents:2,weeks:[]},classes:evidence?[{classId:'current-a',subjectProgramId:'a',students:2,currentStudents:2,weeks:[0,0,0,0,0,0,0,1],units:[{unitCode:'SYN-U',started:1,diagnosticCompleted:1,practiceCompleted:1,checkAttempted:0,checkPassed:0,recent:1}]}]:[]}});
   window.__haieduSupabaseClient={auth:{getSession:async()=>({data:{session}}),getUser:async()=>({data:{user:{id:'actor'}}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),mfa:{getAuthenticatorAssuranceLevel:async()=>({data:{currentLevel:'aal2'}})}},from:table=>({select(){return this;},eq(){return this;},order:async()=>({data:[{...school,school_code:school.schoolCode}]}),maybeSingle:async()=>({data:{role,account_status:'active'}})}),functions:{invoke:async(name,{body})=>{
    window.__calls.push({name,body});
    if(name==='get-school-performance-analytics'){
@@ -54,13 +54,12 @@ for(const file of ['school-admin','admin'])for(const width of [390,1280])test(`$
  const {page:p,errors}=await fixture(t,file,{width,large:true,evidence:true});
  if(file==='admin'){
   await p.getByTestId('admin-school-row').click();
-  await expect(p.getByTestId('school-result-row')).toHaveCount(1);await expect(p.getByTestId('school-result-row')).toContainText('80%');
+  await expect(p.getByTestId('school-result-row')).toHaveCount(1);await expect(p.getByTestId('school-result-row')).toContainText('0 / 2');
   await p.locator('#schoolResultsBody [data-record]>summary').click();
  }else{
   await p.locator('.hm-role-nav a[href="#resultsPanel"]').click();
-  // The table keeps versions apart too: the newest leads and the older one has its own line.
-  await expect(p.getByTestId('school-result-row')).toHaveCount(1);await expect(p.getByTestId('school-result-row')).toContainText('80%');
-  await expect(p.getByTestId('school-results')).toContainText('Մյուս գլուխներն ու տարբերակները · 1');
+  // The grid counts pupils; results of different versions stay apart in the record below.
+  await expect(p.getByTestId('school-result-row')).toHaveCount(1);await expect(p.getByTestId('school-result-row')).toContainText('0 / 2');
   await p.getByTestId('school-results-details').locator(':scope>summary').click();
  }
  const root=file==='admin'?p.locator('#schoolResultsBody [data-evidence]'):p.locator('#analyticsEvidenceGroups');
@@ -83,7 +82,7 @@ for(const file of ['school-admin','admin'])for(const width of [390,1280])test(`$
 });
 for(const width of [390,1280])test(`School Admin uses scoped active classes and folded named history at ${width}px/200%`,async t=>{
  const {page:p,errors}=await fixture(t,'school-admin',{width,large:true});
- await p.locator('.hm-role-nav a[href="#resultsPanel"]').click();await p.locator('#analyticsFilters>summary').click();
+ await p.locator('.hm-role-nav a[href="#resultsPanel"]').click();await p.locator('#analyticsMoreFilters>summary').click();
  await expect(p.locator('#analyticsClassFilter option')).toHaveCount(3);
  await p.locator('#analyticsProgrammeFilter').selectOption('a');await expect(p.locator('#analyticsClassFilter option')).toHaveCount(2);
  await p.locator('#analyticsArchivedClasses').check();await expect(p.locator('#analyticsClassFilter option')).toHaveCount(3);
@@ -93,8 +92,8 @@ for(const width of [390,1280])test(`School Admin uses scoped active classes and 
  assert.deepEqual(await wordBreaks(p,'.analytics-filters label,.sa-stat>span'),[]);
  const layout=await p.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,outside:[...document.querySelectorAll('main *')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>innerWidth+1&&!e.closest('.hm-role-nav')).slice(0,8).map(e=>({tag:e.tagName,className:e.className,text:e.textContent.slice(0,100),right:e.getBoundingClientRect().right}))}));assert.ok(layout.scrollWidth<=layout.width+1,JSON.stringify(layout));
  await p.locator('.hm-role-nav a[href="#teachersPanel"]').click();
- // The list says how many classes; their names and history are on the teacher's own page.
- await expect(p.getByTestId('school-teacher-row')).toHaveCount(1);await expect(p.getByTestId('school-teacher-row')).toContainText('2 դասարան');
+ // The list names the open classes; their history is on the teacher's own page.
+ await expect(p.getByTestId('school-teacher-row')).toHaveCount(1);await expect(p.getByTestId('school-teacher-row')).toContainText('Ընթացիկ դասարան Ա');
  await screenshot(p,'school-class-history-'+width);
  const rosterLayout=await p.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,outside:[...document.querySelectorAll('#teachersPanel *')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>({tag:e.tagName,className:e.className,text:e.textContent.slice(0,100),right:e.getBoundingClientRect().right}))}));assert.ok(rosterLayout.scrollWidth<=rosterLayout.width+1,JSON.stringify(rosterLayout));
  await p.getByTestId('school-teacher-row').click();await expect(p.locator('#teacherClasses details.class-history')).toHaveCount(1);

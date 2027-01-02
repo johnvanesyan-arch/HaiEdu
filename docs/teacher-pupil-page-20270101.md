@@ -1,6 +1,6 @@
 # The teacher's pupil page after a final check — 1 January 2027
 
-**Status:** built, not released. From [rehearsal step 8](pilot-unit-3-rehearsal-20261231.md). John approved the drawing and asked for all three fixes on 1 January 2027.
+**Status:** live since 2 January 2027 (seen at 00:27 UTC). From [rehearsal step 8](pilot-unit-3-rehearsal-20261231.md). John approved the drawing and asked for all three fixes on 1 January 2027.
 
 ## What changes
 
@@ -24,6 +24,12 @@ Shared core; no subject, grade or unit is assumed. The personal teacher account'
 - On the personal account's page the server marks a mistake in the latest check only when that check was not passed, so «Ոչ» there can mean "passed". This was so before. On the school page it means no mistake in the latest check.
 - «Աշխատանքների պատմություն» does not name the skill each practice was for. Not part of this change; whether it needs a server update is not checked yet.
 
+## Release evidence, 2 January 2027
+
+- PR 669: all required checks passed on `28441e13`. John approved the merge and confirmed that no other agent was active.
+- Merged as `7e4655ca` on 1 January 2027 at 23:24 UTC. All required checks passed on that commit at 00:04 UTC, and `haiedu.am` and `www.haiedu.am` were both serving it at 00:27 UTC.
+- No database change and no Edge Function deploy. No Supabase logs were read.
+
 ## Affected production QA
 
 None needs a change: no production QA script reads the changed table, note or wording. Suites that open teacher pages: Chapter III–VI pilots, English Units 1–3 pilots, mobile browser QA, resource assignments, Sprint 14 actions, Sprint 14D analytics and teacher feedback. Production QA not run (paused by owner).
@@ -35,6 +41,6 @@ None needs a change: no production QA script reads the changed table, note or wo
 - CI finding on PR 669, fixed: the signed-in Mastery journey compared the page with the server's old next-step sentence. It now expects the approved wording and also checks the skill-name table; it passes locally with the real database functions.
 - New unit test for the table, including skills without a result, missing skills and unsafe text.
 - All 2,433 unit tests and 1,508 browser tests pass locally, and so do the browser-QA trigger, syntax and generated-file checks.
-- A signed-in check on the live site is not done.
+- The agent did not check the live site signed in; John did (see the end of this record).
 
-Owner usability acceptance: not given.
+Owner usability acceptance: given for «Հաջորդ քայլը». John sent a screenshot of the live page as the test teacher on 2 January 2027: "seems like works as planned". Not given for the review table, which the screenshot does not show.

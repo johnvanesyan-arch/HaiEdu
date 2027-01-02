@@ -10,6 +10,12 @@ The [status register](docs/project-status.md) is the source of truth for deliver
 
 **2 January 2027** — [Master admin pages](docs/master-admin-design-20270102.md): a school opens on its results, and Home and the school list show how many pupils take part. Built, not released.
 
+**2 January 2027** — [The teacher's work history names each practice](docs/teacher-practice-names-20270102.md): built, not released.
+
+**1 January 2027** — [The teacher's pupil page after a final check](docs/teacher-pupil-page-20270101.md): skill names, real status and a clear next step. Live.
+
+**1 January 2027** — [School admin pages](docs/school-admin-dashboard-20270101.md): pupil activity, a grid of class results, a page for each class and compact lists. Built, not released.
+
 **1 January 2027** — [The teacher's pupil page after a final check](docs/teacher-pupil-page-20270101.md): skill names, real status and a clear next step. Built, not released.
 
 **1 January 2027** — [Results, past work and the next unit](docs/results-and-past-work-20270101.md): clearer results after a final check and a button to the next unit. Live.

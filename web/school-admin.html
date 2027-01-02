@@ -54,17 +54,39 @@
         <h2 id="overviewStepsTitle" data-ui-copy="html.school-admin.overviewStepsTitle">Սկսեք այստեղից</h2>
         <ol id="overviewStepList" class="sa-steps"></ol>
       </section>
-      <section id="overviewTodo" class="card sa-card" aria-labelledby="overviewTodoTitle" data-testid="school-home-todo" hidden>
-        <h2 id="overviewTodoTitle" data-ui-copy="html.school-admin.overviewTodoTitle">Ձեր ուշադրությանը</h2>
-        <ul id="overviewTodoList" class="sa-todo-list"></ul>
-        <p id="overviewTodoEmpty" class="sa-muted" data-ui-copy="html.school-admin.overviewTodoEmpty" hidden>Այս պահին անելիք չկա։</p>
+      <div class="sa-home-top">
+        <section id="overviewTodo" class="card sa-card" aria-labelledby="overviewTodoTitle" data-testid="school-home-todo" hidden>
+          <h2 id="overviewTodoTitle" data-ui-copy="html.school-admin.overviewTodoTitle">Ձեր ուշադրությանը</h2>
+          <ul id="overviewTodoList" class="sa-todo-list"></ul>
+          <p id="overviewTodoEmpty" class="sa-muted" data-ui-copy="html.school-admin.overviewTodoEmpty" hidden>Այս պահին անելիք չկա։</p>
+        </section>
+        <section id="overviewActivity" class="card sa-card" aria-labelledby="overviewActivityTitle" data-testid="school-home-activity" hidden>
+          <h2 id="overviewActivityTitle" data-ui-copy="html.school-admin.overviewActivityTitle">Վերջին 7 օրում աշխատել են</h2>
+          <p id="overviewActive" class="sa-big" data-ui-copy-exempt="runtime-data">—</p>
+          <p id="overviewActiveNote"></p>
+          <ol id="overviewWeeks" class="sa-weeks" data-testid="school-home-weeks"></ol>
+        </section>
+      </div>
+      <section id="overviewClassList" class="card sa-card" aria-labelledby="overviewClassListTitle" data-testid="school-home-classes" hidden>
+        <h2 id="overviewClassListTitle" data-ui-copy="html.school-admin.overviewClassListTitle">Դասարանները՝ նախ քիչ ակտիվները</h2>
+        <p class="sa-muted" data-ui-copy="html.school-admin.overviewClassListNote">Ակտիվ է այն աշակերտը, որը վերջին 7 օրում աշխատանք է սկսել կամ ավարտել։</p>
+        <table class="sa-table sa-class-table">
+          <thead><tr>
+            <th scope="col" data-ui-copy="html.school-admin.span.12">Դասարան</th>
+            <th scope="col" data-ui-copy="html.school-admin.column.teacher">Ուսուցիչ</th>
+            <th scope="col" data-ui-copy="html.school-admin.column.active">Վերջին 7 օրում աշխատած աշակերտներ</th>
+            <th scope="col" data-ui-copy="html.school-admin.column.chapter">Ընթացիկ գլուխ</th>
+          </tr></thead>
+          <tbody id="overviewClassRows"></tbody>
+        </table>
+        <button id="overviewClassMore" type="button" class="ghost" data-ui-copy-exempt="runtime-data" hidden></button>
       </section>
       <section id="overviewToday" aria-labelledby="overviewTodayTitle" data-testid="school-home-today">
         <h2 id="overviewTodayTitle" data-ui-copy="html.school-admin.overviewTodayTitle">Դպրոցն այսօր</h2>
         <div class="sa-stats">
           <a class="sa-stat" href="#teachersPanel"><strong id="overviewTeachers" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.strong.2">Ուսուցիչներ</span><small id="overviewTeachersNote"></small></a>
           <a class="sa-stat" href="#resultsPanel"><strong id="overviewClasses" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.classes">Դասարաններ</span><small id="overviewClassesNote"></small></a>
-          <a class="sa-stat" href="#resultsPanel"><strong id="overviewParticipation" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.14">Մասնակցած աշակերտներ</span><small id="overviewParticipationNote"></small></a>
+          <a class="sa-stat" href="#pupilsPanel"><strong id="overviewPupils" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.overviewPupils">Դասարաններում սովորող աշակերտներ</span><small id="overviewPupilsNote"></small></a>
           <a class="sa-stat" href="#yearPanel"><strong id="overviewYear" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.10">Ուսումնական տարի</span><small id="overviewYearNote"></small></a>
         </div>
       </section>
@@ -116,7 +138,13 @@
         </label>
         <p id="rosterMessage" class="message" role="status" aria-live="polite"></p>
         <button id="refreshTeachersBtn" type="button" class="ghost" data-ui-copy="html.school-admin.retry" hidden>Կրկին փորձել</button>
+        <div id="teacherColumns" class="sa-teacher-columns" aria-hidden="true" hidden>
+          <span data-ui-copy="html.school-admin.column.teacher">Ուսուցիչ</span>
+          <span data-ui-copy="html.school-admin.classes">Դասարաններ</span>
+          <span data-ui-copy="html.school-admin.column.active">Վերջին 7 օրում աշխատած աշակերտներ</span>
+        </div>
         <div id="teacherRoster"></div>
+        <p id="teacherActivityNote" class="sa-muted" data-ui-copy="html.school-admin.teacherActivityNote" hidden>Աշակերտը հաշվվում է ուսուցչի ամեն դասարանում առանձին։</p>
       </section>
       <div id="teacherArchive" class="sa-page"></div>
     </section>
@@ -128,30 +156,34 @@
           <p id="analyticsScope"></p>
         </div>
       </header>
-      <details id="analyticsFilters" class="sa-fold">
-        <summary data-ui-copy="html.school-admin.analyticsFilters">Ընտրել տարի, առարկա կամ դասարան</summary>
+      <div id="analyticsFilters" class="sa-filters" data-testid="school-results-filters">
         <div class="analytics-filters">
           <label class="form-field"><span data-ui-copy="html.school-admin.span.10">Ուսումնական տարի</span><select id="analyticsYearFilter"></select></label>
           <label class="form-field"><span data-ui-copy="html.school-admin.span.11">Առարկա և դասարան</span><select id="analyticsProgrammeFilter"></select></label>
           <label class="form-field"><span data-ui-copy="html.school-admin.span.12">Դասարան</span><select id="analyticsClassFilter"></select></label>
-          <label class="form-field"><span data-ui-copy="html.school-admin.analyticsReleaseFilter">Թողարկում</span><select id="analyticsReleaseFilter"></select></label>
-          <label class="form-field"><span data-ui-copy="html.school-admin.analyticsUnitFilter">Գլուխ</span><select id="analyticsUnitFilter"></select></label>
-          <label class="form-field class-archive-toggle"><input type="checkbox" id="analyticsArchivedClasses"><span data-ui-copy="html.school-admin.span.13">Ներառել արխիվը</span></label>
         </div>
-      </details>
+        <details id="analyticsMoreFilters" class="sa-inner-fold" data-testid="school-results-more-filters">
+          <summary data-ui-copy="html.school-admin.analyticsMoreFilters">Գլուխ, թողարկում և արխիվ</summary>
+          <div class="analytics-filters">
+            <label class="form-field"><span data-ui-copy="html.school-admin.analyticsReleaseFilter">Թողարկում</span><select id="analyticsReleaseFilter"></select></label>
+            <label class="form-field"><span data-ui-copy="html.school-admin.analyticsUnitFilter">Գլուխ</span><select id="analyticsUnitFilter"></select></label>
+            <label class="form-field class-archive-toggle"><input type="checkbox" id="analyticsArchivedClasses"><span data-ui-copy="html.school-admin.span.13">Ներառել արխիվը</span></label>
+          </div>
+        </details>
+      </div>
       <p id="analyticsMessage" class="message" role="status" aria-live="polite"></p>
       <button id="refreshAnalyticsBtn" type="button" class="ghost" data-ui-copy="html.school-admin.retry" hidden>Կրկին փորձել</button>
-      <div id="analyticsMetrics" class="sa-stats">
-        <div class="sa-stat"><strong id="analyticsParticipation" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.14">Մասնակցած աշակերտներ</span><small data-ui-copy="html.school-admin.note.participation">Սկսել են գոնե մեկ աշխատանք</small></div>
-        <div class="sa-stat"><strong id="analyticsDiagnostic" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.15">Ավարտված ախտորոշիչներ</span><small data-ui-copy="html.school-admin.note.diagnostic">Աշակերտը հաշվվում է ամեն դասարանում առանձին</small></div>
-        <div class="sa-stat"><strong id="analyticsMastery" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.16">Հանձնված յուրացման ստուգումներ</span><small data-ui-copy="html.school-admin.note.mastery">Միայն հանձնածներից, ամեն գլուխը՝ առանձին</small></div>
-        <div class="sa-stat"><strong id="analyticsReview" data-ui-copy-exempt="runtime-data">—</strong><span data-ui-copy="html.school-admin.span.17">Ավարտված գլխի կրկնություններ</span><small data-ui-copy="html.school-admin.note.review">Մեկ աշակերտը կարող է ունենալ մի քանիսը</small></div>
+      <div id="analyticsMetrics" class="sa-stats sa-kpis" data-testid="school-results-totals">
+        <div class="sa-stat"><span data-ui-copy="html.school-admin.span.14">Մասնակցել են</span><strong id="analyticsParticipation" data-ui-copy-exempt="runtime-data">—</strong><span id="analyticsParticipationBar" class="sa-track" aria-hidden="true"></span><small data-ui-copy="html.school-admin.note.participation">աշակերտ՝ գոնե մեկ աշխատանքով</small></div>
+        <div class="sa-stat"><span data-ui-copy="html.school-admin.span.15">Ախտորոշիչն ավարտել են</span><strong id="analyticsDiagnostic" data-ui-copy-exempt="runtime-data">—</strong><span id="analyticsDiagnosticBar" class="sa-track" aria-hidden="true"></span><small data-ui-copy="html.school-admin.note.diagnostic">աշակերտը հաշվվում է ամեն դասարանում առանձին</small></div>
+        <div class="sa-stat"><span data-ui-copy="html.school-admin.span.16">Ստուգումը հանձնել են</span><strong id="analyticsMastery" data-ui-copy-exempt="runtime-data">—</strong><span id="analyticsMasteryBar" class="sa-track" aria-hidden="true"></span><small data-ui-copy="html.school-admin.note.mastery">փորձածներից. ամեն գլուխը՝ առանձին</small></div>
       </div>
       <div id="analyticsResults" class="sa-page" data-testid="school-results"></div>
       <details id="analyticsDetails" class="sa-fold" data-testid="school-results-details" hidden>
         <summary data-ui-copy="html.school-admin.analyticsDetails">Ինչպես են հաշվվում արդյունքները</summary>
         <div class="sa-fold-body">
           <p class="sa-muted" data-ui-copy="html.school-admin.p.8">Հաշվվում են միայն դպրոցի դասարաններում ավարտված աշխատանքները։ Եթե աշխատանք չկա, տոկոս չի ցուցադրվում։ Թեստի տարբեր տարբերակների արդյունքները պահվում են առանձին։</p>
+          <p id="analyticsReview" class="sa-muted"></p>
           <div id="analyticsEvidenceGroups"></div>
         </div>
       </details>
@@ -162,6 +194,38 @@
         <p id="regionReportNote" class="sa-muted" data-ui-copy="html.school-admin.regionReportNote">Մասնակցել է այն աշակերտը, որը սկսել է գոնե մեկ աշխատանք։ Թվերը կլորացված են մինչև մոտակա 5-ը։ Փոքր խմբերի թվերը չեն ցուցադրվում։</p>
         <p id="regionReportAccess" class="sa-muted"></p>
       </section>
+    </section>
+
+    <section id="classPanel" class="sa-page hidden" aria-labelledby="classTitle" data-testid="school-class-page">
+      <a class="sa-back" href="#resultsPanel" data-ui-copy="html.school-admin.classBack">‹ Արդյունքներ</a>
+      <header class="sa-head">
+        <div>
+          <h1 id="classTitle" data-ui-copy="html.school-admin.span.12">Դասարան</h1>
+          <p id="classScope"></p>
+          <p id="classTeachers"></p>
+        </div>
+      </header>
+      <p id="classMessage" class="message" role="status" aria-live="polite"></p>
+      <div id="classBody" class="sa-class-body" hidden>
+        <section id="classActivity" class="card sa-card" aria-labelledby="classActiveTitle">
+          <h2 id="classActiveTitle" data-ui-copy="html.school-admin.overviewActivityTitle">Վերջին 7 օրում աշխատել են</h2>
+          <p class="sa-muted" data-ui-copy="html.school-admin.classWeeksNote">Աշխատած աշակերտները՝ յոթօրյա շրջաններով։ Ամսաթիվը շրջանի սկիզբն է։</p>
+          <ol id="classWeeks" class="sa-weeks"></ol>
+        </section>
+        <section class="card sa-card" aria-labelledby="classChaptersTitle">
+          <h2 id="classChaptersTitle" data-ui-copy="html.school-admin.classChaptersTitle">Որտեղ է դասարանը</h2>
+          <p class="sa-muted" data-ui-copy="html.school-admin.classChaptersNote">Քանի՞ աշակերտ է ավարտել ախտորոշիչը, վարժվել և հանձնել ստուգումը</p>
+          <table class="sa-table sa-chapter-table">
+            <thead><tr>
+              <th scope="col" data-ui-copy="html.school-admin.analyticsUnitFilter">Գլուխ</th>
+              <th scope="col" data-ui-copy="html.school-admin.column.diagnostic">Ախտորոշիչ</th>
+              <th scope="col" data-ui-copy="html.school-admin.column.practice">Վարժություն</th>
+              <th scope="col" data-ui-copy="html.school-admin.column.check">Ստուգում</th>
+            </tr></thead>
+            <tbody id="classChapters"></tbody>
+          </table>
+        </section>
+      </div>
     </section>
 
     <section id="pupilsPanel" class="sa-page hidden" aria-labelledby="pupilsTitle">
@@ -179,6 +243,7 @@
         <span class="sr-only" data-ui-copy="html.school-admin.pupilsSearch">Որոնել աշակերտի անունով</span>
         <input id="pupilsSearch" type="search" autocomplete="off" placeholder="Որոնել աշակերտի անունով" data-ui-copy-placeholder="html.school-admin.pupilsSearch" />
       </label>
+      <div id="pupilsClasses" class="sa-actions" data-testid="pupils-classes" hidden></div>
       <div id="pupilsList" class="sa-page"></div>
     </section>
 

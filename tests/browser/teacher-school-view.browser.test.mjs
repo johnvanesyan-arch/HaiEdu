@@ -32,7 +32,7 @@ const studentB = { id: 'student-b', displayName: 'Դավիթ Հակոբյան', 
   activeSession: null, chapterReview: { requiredReviewsCompleted: 1, optionalReviewsCompleted: 0, totalReviewsCompleted: 1, history: [{ qualifying: true, cycleNumber: 3, sessionNumber: 2, completedAt: '2026-11-08T10:00:00Z', targetQuestions: 12 }], skills: [] } };
 const detailsB = { ...studentB, student: studentB, unitCode: 'SYN-1', skills: matrixB, modeSummary: {}, academicContext: { subjectNameHy: 'Ֆիզիկա', gradeLabelHy: '7-րդ դասարան', unitTitleHy: 'Բաժին 1' },
   recentAttempts: Array.from({ length: 20 }, (_, i) => ({ id: 'a' + i, itemCode: 'SYN-Q' + i, correct: i % 5 < 2, hintUsed: false, createdAt: '2026-11-14T09:00:00Z', contract: contract('practice') })),
-  sessions: [session('practice', '2026-11-14T09:30:00Z', 1, 8), session('mastery_check', '2026-11-12T10:00:00Z', 15, 20, { reporting: i2, assessmentResult: 'passed', scorePercent: 75 }),
+  sessions: [session('practice', '2026-11-14T09:30:00Z', 1, 8, { targetSkillId: 's7' }), session('mastery_check', '2026-11-12T10:00:00Z', 15, 20, { reporting: i2, assessmentResult: 'passed', scorePercent: 75 }),
     session('chapter_review', '2026-11-08T10:00:00Z', 9, 12), session('mastery_check', '2026-11-05T10:00:00Z', 16, 20, { assessmentResult: 'failed', scorePercent: 80 }), session('diagnostic', '2026-11-02T10:00:00Z', 12, 20)] };
 // A: older pass, no saved record; counts only from the one matching session.
 const studentA = { id: 'student-a', displayName: 'Անի Պետրոսյան', matrix: matrixB.map(r => skill(Number(r.skillId.slice(1)), [estimate('secure', 'practice', '2026-11-06T09:00:00Z', 88)])), weakSkills: [],
@@ -115,6 +115,9 @@ for (const width of [390, 768, 1280]) test(`school panel: saved results, separat
   await expect(history.locator('[data-testid="history-recent-notice"]')).toHaveText('Ցուցադրվում են այս դասարանի վերջին աշխատանքները։');
   await expect(history).toContainText('Ստուգումը դեռ չի հանձնվել · 16 / 20 · 80%');
   await expect(history).toContainText('Ստուգումը հանձնված է · 15 / 18 · 83%');
+  // A practice names its skill; checks and reviews cover the whole unit and name none.
+  await expect(history.getByTestId('history-skill')).toHaveText(['Միավորների փոխարկում']);
+  await expect(history.getByRole('listitem').first().getByTestId('history-skill')).toBeVisible();
   assert.equal(await history.locator('.evidence-technical-details').count(), 5, 'each session keeps its own contract');
   const details = panel.locator('[data-testid="more-details"]');
   await expect(details).not.toHaveAttribute('open', ''); await expect(details.locator('summary')).toHaveText('Լրացուցիչ մանրամասներ');

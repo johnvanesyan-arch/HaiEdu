@@ -3,6 +3,7 @@ export type SchoolAnalyticsEnrollment = {
   id: string;
   student_id: string;
   school_id?: string; academic_year_id?: string; class_id?: string; teacher_assignment_id?: string; subject_program_id?: string;
+  status?: string; valid_from?: string | null; valid_to?: string | null;
 };
 
 export type SchoolAnalyticsSession = {
@@ -57,10 +58,86 @@ function masteryContextKey(session: SchoolAnalyticsSession): string | null {
   return [session.institutional_class_enrollment_id, session.curriculum_release_id, session.unit_code].join(":");
 }
 
+const DAY = 86_400_000;
+const ACTIVITY_WEEKS = 8;
+const RECENT_DAYS = 14;
+
+// Counts of different pupils, never of attempts, and never a name or an id of a pupil.
+// A week is a rolling window of seven days that ends now, so a Monday does not look empty.
+function pupilActivity(enrollments: SchoolAnalyticsEnrollment[], sessions: SchoolAnalyticsSession[], now: number) {
+  const isCurrent = (row: SchoolAnalyticsEnrollment) => (!row.status || row.status === "active")
+    && (!row.valid_from || Date.parse(row.valid_from) <= now) && (!row.valid_to || Date.parse(row.valid_to) > now);
+  const emptyWeeks = () => Array.from({ length: ACTIVITY_WEEKS }, () => new Set<string>());
+  const times = (row: SchoolAnalyticsSession) => [row.started_at, row.completed_at]
+    .map((value) => Date.parse(value ?? "")).filter((time) => Number.isFinite(time) && time <= now);
+  // Weeks count the pupils of today, so a week is never larger than the class it is compared with.
+  const addWeeks = (weeks: Set<string>[], students: Set<string>, row: SchoolAnalyticsSession) => {
+    if (!students.has(row.student_id)) return;
+    for (const time of times(row)) weeks[ACTIVITY_WEEKS - 1 - Math.floor((now - time) / (7 * DAY))]?.add(row.student_id);
+  };
+  const sizes = (weeks: Set<string>[]) => weeks.map((week) => week.size);
+
+  const schoolStudents = new Set(enrollments.filter(isCurrent).map((row) => row.student_id));
+  const schoolWeeks = emptyWeeks();
+  const classes = new Map<string, any>();
+  const classKey = (row: SchoolAnalyticsEnrollment) => row.class_id ? JSON.stringify([row.class_id, row.subject_program_id ?? null]) : null;
+  const enrollmentClass = new Map<string, any>();
+  for (const row of enrollments) {
+    const key = classKey(row);
+    if (!key) continue;
+    const found = classes.get(key) ?? { classId: row.class_id, subjectProgramId: row.subject_program_id ?? null,
+      students: new Set<string>(), participating: new Set<string>(), current: new Set<string>(), weeks: emptyWeeks(), units: new Map<string, any>() };
+    found.students.add(row.student_id);
+    if (isCurrent(row)) found.current.add(row.student_id);
+    classes.set(key, found);
+    enrollmentClass.set(row.id, found);
+  }
+  for (const row of sessions) {
+    addWeeks(schoolWeeks, schoolStudents, row);
+    const found = enrollmentClass.get(String(row.institutional_class_enrollment_id));
+    if (!found) continue;
+    found.participating.add(row.student_id);
+    addWeeks(found.weeks, found.current, row);
+    if (!row.unit_code) continue;
+    const unit = found.units.get(row.unit_code) ?? { started: new Set<string>(), diagnostic: new Set<string>(),
+      practice: new Set<string>(), attempted: new Set<string>(), passed: new Set<string>(), recent: new Set<string>(), latest: null };
+    found.units.set(row.unit_code, unit);
+    unit.started.add(row.student_id);
+    unit.latest = latestIso([unit.latest, row.completed_at || row.started_at]);
+    if (times(row).some((time) => now - time < RECENT_DAYS * DAY)) unit.recent.add(row.student_id);
+    if (row.status !== "completed") continue;
+    if (row.mode === "diagnostic" || row.mode === "practice") unit[row.mode].add(row.student_id);
+    if (row.mode === "mastery_check") {
+      unit.attempted.add(row.student_id);
+      // A later attempt never adds a second pupil and never takes an earlier pass away.
+      if (row.assessment_result === "passed") unit.passed.add(row.student_id);
+    }
+  }
+  return {
+    activity: {
+      windowDays: 7,
+      currentStudents: schoolStudents.size,
+      weeks: sizes(schoolWeeks).map((students, index) => ({
+        from: new Date(now - (ACTIVITY_WEEKS - index) * 7 * DAY).toISOString(),
+        to: new Date(now - (ACTIVITY_WEEKS - 1 - index) * 7 * DAY).toISOString(), students,
+      })),
+    },
+    classes: [...classes.values()].map((found) => ({
+      classId: found.classId, subjectProgramId: found.subjectProgramId,
+      students: found.students.size, participating: found.participating.size, currentStudents: found.current.size, weeks: sizes(found.weeks),
+      units: [...found.units].map(([unitCode, unit]: [string, any]) => ({
+        unitCode, started: unit.started.size, diagnosticCompleted: unit.diagnostic.size, practiceCompleted: unit.practice.size,
+        checkAttempted: unit.attempted.size, checkPassed: unit.passed.size, recent: unit.recent.size, lastActivityAt: unit.latest,
+      })),
+    })),
+  };
+}
+
 export function aggregateSchoolPerformanceAnalytics(args: {
   enrollments: SchoolAnalyticsEnrollment[];
   sessions: SchoolAnalyticsSession[];
   reviewSessions: SchoolAnalyticsReviewSession[];
+  now?: number;
 }) {
   const enrollments = uniqueById(args.enrollments ?? []);
   const enrollmentById = new Map(enrollments.map((row) => [row.id,row]));
@@ -130,23 +207,7 @@ export function aggregateSchoolPerformanceAnalytics(args: {
     .filter((value): value is string => Boolean(value)));
   const qualifyingReviews = reviews.filter((row) => row.qualifying === true);
 
-  // The same two numbers for every class and programme. A pupil in two programmes of one class counts once in each.
-  const classGroups = new Map<string, { classId: string; subjectProgramId: string | null; students: Set<string>; participating: Set<string> }>();
-  for (const row of enrollments) {
-    if (!row.class_id) continue;
-    const key = `${row.class_id}:${row.subject_program_id ?? ""}`;
-    const group = classGroups.get(key) ?? { classId: row.class_id, subjectProgramId: row.subject_program_id ?? null, students: new Set<string>(), participating: new Set<string>() };
-    group.students.add(row.student_id);
-    classGroups.set(key, group);
-  }
-  for (const session of sessions) {
-    const enrollment = enrollmentById.get(String(session.institutional_class_enrollment_id));
-    if (enrollment?.class_id) classGroups.get(`${enrollment.class_id}:${enrollment.subject_program_id ?? ""}`)?.participating.add(session.student_id);
-  }
-
   return {
-    classes: [...classGroups.values()].map((group) => ({ classId: group.classId, subjectProgramId: group.subjectProgramId,
-      students: group.students.size, participating: group.participating.size })),
     enrollment: {
       students: enrolledStudentIds.size,
       contexts: enrollments.length,
@@ -175,6 +236,7 @@ export function aggregateSchoolPerformanceAnalytics(args: {
     },
     evidenceGroups: [...contractGroups.values()].map(group => ({...group, accuracy: group.contract.blueprintId && group.contract.modelId ? percent(group.correct,group.answered) : null})),
     comparability: "separate_original_contracts",
+    ...pupilActivity(enrollments, sessions, args.now ?? Date.now()),
     evidence: {
       exactSessions: sessions.length,
       completedSessions: completed.length,

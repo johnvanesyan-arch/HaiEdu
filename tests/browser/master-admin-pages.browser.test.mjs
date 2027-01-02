@@ -107,7 +107,7 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
           : name === 'get-admin-dashboard' ? {data: {actor: w.actor, ...views[body.view](body)}}
           : name === 'manage-staff-invitation' ? {data: body.action === 'list' ? {invitations: w.invitations} : body.action === 'revoke' ? (w.invitations = w.invitations.filter(row => row.invitation_id !== body.invitationId), {revoked: true}) : (w.invitations = w.invitations.map(row => row.invitation_id === body.invitationId ? {...row, expired: false} : row), {resendRequested: true})}
           : name === 'provision-staff-account' ? (body.schoolId && w.invitations.push({invitation_id: 'i9', kind: 'school_admin', school_id: body.schoolId, recipient_email: body.email, school_name: 'Դպրոց 1', expires_at: '2026-12-31T10:00:00Z', expired: false}), {data: {requestId: 'i9', delivery: w.delivery ?? 'email'}})
-          : name === 'get-school-performance-analytics' ? {data: {scope: {}, options: {academicYears: [], programmes: [{id: 'p1', label: 'Առարկա Ա'}], classes: [{id: 'c1', name: '7Ա', isActive: true, subjectProgramIds: ['p1']}, {id: 'c2', name: '7Բ', isActive: true, subjectProgramIds: ['p1']}], releases: [{id: 'r1', label: 'Թողարկում 1', subjectProgramId: 'p1'}], units: [{id: 'u1', unitCode: 'U1', curriculumReleaseId: 'r1', label: 'Գլուխ I'}]}, analytics: {enrollment: {students: 22}, participation: {students: 7}, diagnostic: {completedContexts: 8, eligibleContexts: 22}, mastery: {passedContexts: 0, attemptedContexts: 0}, evidence: {completedSessions: 8, lastActivityAt: '2026-12-01T10:00:00Z'}, chapterReview: {completedSessions: 0}, classes: [{classId: 'c1', subjectProgramId: 'p1', students: 15, participating: 7}, {classId: 'c2', subjectProgramId: 'p1', students: 7, participating: 0}],
+          : name === 'get-school-performance-analytics' ? {data: {scope: {}, options: {academicYears: [], programmes: [{id: 'p1', label: 'Առարկա Ա'}], classes: [{id: 'c1', name: '7Ա', isActive: true, subjectProgramIds: ['p1']}, {id: 'c2', name: '7Բ', isActive: true, subjectProgramIds: ['p1']}], releases: [{id: 'r1', label: 'Թողարկում 1', subjectProgramId: 'p1'}], units: [{id: 'u1', unitCode: 'U1', curriculumReleaseId: 'r1', label: 'Գլուխ I'}]}, analytics: {enrollment: {students: 22}, participation: {students: 7}, diagnostic: {completedContexts: 8, eligibleContexts: 22}, mastery: {passedContexts: 0, attemptedContexts: 0}, evidence: {completedSessions: 8, lastActivityAt: '2026-12-01T10:00:00Z'}, chapterReview: {completedSessions: 0}, activity: {windowDays: 7, currentStudents: 22, weeks: []}, classes: [{classId: 'c1', subjectProgramId: 'p1', students: 15, participating: 7, currentStudents: 15, weeks: [], units: [{unitCode: 'U1', started: 7, diagnosticCompleted: 7, practiceCompleted: 0, checkAttempted: 4, checkPassed: 3, recent: 7}]}, {classId: 'c2', subjectProgramId: 'p1', students: 7, participating: 0, currentStudents: 7, weeks: [], units: []}],
             evidenceGroups: [{mode: 'diagnostic', sessions: 8, answered: 100, correct: 58, accuracy: 58, masteryPassed: 0, lastActivityAt: '2026-12-01T10:00:00Z', context: {classId: 'c1', subjectProgramId: 'p1', unitCode: 'U1'}, contract: {mode: 'diagnostic', releaseId: 'r1', unitId: null, blueprintId: 'b1'}}]}}}
           : body.action === 'region' ? (regionChanges[body.operation](body), {data: {changed: true}})
           : {data: name === 'manage-admin-account' && body.action === 'execute_deletion' ? {deletion: {completed: true}} : {updated: true}};
@@ -237,12 +237,12 @@ test('the results of a school name every class with its pupils and keep all thei
   await expect(results.locator('.sa-stat')).toHaveCount(4);
   await expect(results.locator('.sa-stat').nth(0)).toContainText('7 / 22');
   await expect(results.locator('.sa-stat').nth(1)).toContainText('8 / 22');
-  await expect(results.locator('.sa-stat').nth(2)).toContainText('—');
+  await expect(results.locator('.sa-stat').nth(2)).toContainText('3 / 4');
   await expect(results.locator('.sa-stat').nth(3)).toContainText('վերջին աշխատանքը՝ 01.12.2026');
-  await expect(rows.nth(0)).toContainText('7 / 15');
-  await expect(rows.nth(0)).toContainText('58%');
+  await expect(rows.nth(0).getByRole('cell')).toHaveText(['7 / 15', '3 / 15'], {useInnerText: true});
+  await expect(rows.getByRole('link')).toHaveCount(0);
   await expect(rows.nth(1)).toContainText('7Բ');
-  await expect(rows.nth(1)).toContainText('0 / 7');
+  await expect(rows.nth(1).getByRole('cell')).toHaveText(['0 / 7', '—'], {useInnerText: true});
   for (const name of ['Ուսումնական տարի', 'Առարկա և դասարան', 'Դասարան']) await expect(results.getByLabel(name, {exact: true})).toBeVisible();
   await expect(results.getByLabel('Թողարկում')).toBeHidden();
   await results.getByText('Լրացուցիչ ընտրություն').click();
@@ -252,6 +252,19 @@ test('the results of a school name every class with its pupils and keep all thei
   await results.getByText('Ինչպես են հաշվվում արդյունքները').click();
   await expect(results.locator('[data-evidence]')).not.toBeEmpty();
   assert.deepEqual(errors, []);
+});
+
+test('on a narrow phone the participation and the first chapter of a class are both in view', async t => {
+  for (const scale of [100, 200]) {
+    const {page} = await open(t, 'admin.html#school=s1', world(), {width: scale === 100 ? 320 : 390, scale});
+    await ready(page, 'schoolSection');
+    const row = page.getByTestId('admin-school-results').getByTestId('school-result-row').first();
+    await expect(row.getByText('7 / 15', {exact: true})).toBeVisible();
+    for (const text of ['7 / 15', '3 / 15']) {
+      const box = await row.getByText(text, {exact: true}).boundingBox();
+      assert.ok(box.x >= 0 && box.x + box.width <= await page.evaluate(() => innerWidth), `${text} at ${scale}%: ${JSON.stringify(box)}`);
+    }
+  }
 });
 
 test('a person without a name is called so once, and the filters of the list are in view', async t => {
