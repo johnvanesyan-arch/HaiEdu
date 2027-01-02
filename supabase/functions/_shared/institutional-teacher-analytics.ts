@@ -221,7 +221,7 @@ export function buildExactInstitutionalStudentAnalytics(args: {
   else if (["review_required_attempt_2", "review_required_attempt_3"].includes(review?.lifecycleState)) intervention = { action: "required_chapter_review", skillId: null, code: null, messageHy: "Առաջնահերթ քայլ՝ ավարտել պահանջվող Գլխի կրկնությունը։" };
   else if (["mastery_retry_2_ready", "mastery_retry_3_ready"].includes(review?.lifecycleState)) intervention = { action: "mastery_check_retry", skillId: null, code: null, messageHy: "Պահանջվող կրկնությունն ավարտված է. յուրացման ստուգման հաջորդ փորձը հասանելի է։" };
   else if (review?.lifecycleState === "mastery_failed_final") intervention = { action: "review_chapter", skillId: null, code: null, messageHy: "Յուրացման թույլատրված փորձերն ավարտված են. շարունակել Գլխի կրկնությունը։" };
-  else if (review?.lifecycleState === "mastery_passed" || passedMastery) intervention = { action: "unit_complete", skillId: null, code: null, messageHy: passedMastery?.metadata?.assessmentResultReporting ? "Ստուգարքի պահանջները կատարված են։" : "Գլուխն ավարտված է․ յուրացման ստուգումն անցած է։" };
+  else if (review?.lifecycleState === "mastery_passed" || passedMastery) intervention = { action: "unit_complete", skillId: null, code: null, messageHy: passedMastery?.metadata?.assessmentResultReporting ? "Ստուգումը հանձնված է։" : "Գլուխն ավարտված է․ յուրացման ստուգումն անցած է։" };
   else if (!latestDiagnostic) intervention = { action: "take_diagnostic", skillId: null, code: null, messageHy: "Առաջին քայլ՝ անցնել ընտրված գլխի ախտորոշիչը։" };
   else if (knownWeak) intervention = { action: "practice_skill", skillId: knownWeak.skillId, code: knownWeak.code, messageHy: `Առաջարկվող միջամտություն՝ աշխատել ${knownWeak.code} հմտության վրա։` };
   else intervention = { action: "monitor", skillId: null, code: null, messageHy: "Համեմատեք ընտրված գլխի արդյունքները և ուսումնական ապացույցները։ Յուրացման ստուգման հասանելիությունը որոշվում է ուսումնական կանոններով։" };
@@ -268,7 +268,7 @@ export function buildExactInstitutionalStudentAnalytics(args: {
       errorCode: row.error_code, createdAt: row.created_at,
     })),
     sessions: studentSessions.slice(0, 20).map((row) => ({
-      id: row.id, mode: row.mode, status: row.status, answered: Number(row.answered_count),
+      id: row.id, mode: row.mode, status: row.status, targetSkillId: row.target_skill_id ?? null, answered: Number(row.answered_count),
       planned: Number(row.planned_item_count), correct: row.status === "active" && ["diagnostic","mastery_check"].includes(row.mode) ? null : Number(row.correct_count), contract: evidenceContract(row),
       assessmentResult: row.assessment_result,
       reporting: row.status === "completed" ? row.metadata?.assessmentResultReporting ?? null : null,

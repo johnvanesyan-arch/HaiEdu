@@ -115,6 +115,12 @@ export function recentAccuracySummary(student = {}) {
   return { percent: student.recentAccuracy, kind: workKindLabel(sample[0]), count: sample.length };
 }
 
+// The skill a practice was for, by name. Work without one saved skill, or with one this unit does not list, shows none.
+export function workSkillMarkup(work, rows = []) {
+  const name = work?.targetSkillId ? rows.find(row => (row.skillId ?? row.id) === work.targetSkillId)?.nameHy : null;
+  return name ? `<p data-testid="history-skill">${esc(name)}</p>` : '';
+}
+
 // The review, skill by skill, beside where the pupil stands now. The status is the one the skill cards show,
 // read from the same rows, so the two places cannot disagree.
 const REVIEW_COLUMNS = ['Ճիշտ՝ կրկնության ժամանակ', 'Սխալ՝ վերջին ստուգման ժամանակ', 'Վիճակ'];

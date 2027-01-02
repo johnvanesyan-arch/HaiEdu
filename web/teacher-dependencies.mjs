@@ -5,7 +5,7 @@ export {renderArchive} from './archive-browser.mjs';
 export {mountWrittenWork} from './written-work.mjs';
 export {assessmentResultMarkup,assessmentScopeMarkup,schoolCheckResultMarkup,schoolCheckStatus,schoolCheckPercent,schoolAttemptMarkup} from './assessment-reporting.mjs';
 export {contractMarkup} from './analytics-provenance.mjs';
-export {skillAttentionBand,classSkillOverview,skillMatrixCell,skillEvidenceMarkup,schoolSkillCardsMarkup,reviewSkillsMarkup,supportEvidence,answeredBeforeCheck,pupilNextStep,activeWorkProgress,recentAccuracySummary,workKindLabel} from './teacher-skill-evidence.mjs';
+export {skillAttentionBand,classSkillOverview,skillMatrixCell,skillEvidenceMarkup,schoolSkillCardsMarkup,reviewSkillsMarkup,workSkillMarkup,supportEvidence,answeredBeforeCheck,pupilNextStep,activeWorkProgress,recentAccuracySummary,workKindLabel} from './teacher-skill-evidence.mjs';
 export {rememberSentPractice,sentPracticeStatus,sentPracticeNote,sentPracticeStep} from './teacher-pupil-practice.mjs';
 export {unitName,unitNumber,unitOptionName} from './unit-names.mjs';
 export {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY} from './config.js';
