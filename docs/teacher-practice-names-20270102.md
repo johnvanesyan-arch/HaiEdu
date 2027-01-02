@@ -1,6 +1,6 @@
 # The teacher's work history names each practice — 2 January 2027
 
-**Status:** built, not released. John asked for it on 2 January 2027 ("Build practice names").
+**Status:** live since 2 January 2027, seen at 08:48 UTC. John asked for it on 2 January 2027 ("Build practice names").
 
 ## What changes
 
@@ -20,7 +20,7 @@
 - Page: `workSkillMarkup` in `web/teacher-skill-evidence.mjs` finds the name in the rows the page already has.
 - No database change. This is shared core: it uses saved skills and names no subject.
 
-## Edge Functions to deploy
+## Edge Functions
 
 `_shared/institutional-teacher-analytics.ts` is imported by two deployed functions. On 2 January 2027 both were read back and every file matched the repository before this change.
 
@@ -44,6 +44,18 @@ None needs a change. Only `scripts/teacher-class-qa.mjs` opens this history for 
 - Full suites on this source: 2,433 of 2,433 unit tests and 1,508 of 1,508 browser tests pass.
 - The signed-in class-mastery journey also passes locally.
 
-Production QA not run (paused by owner).
+## Release evidence, 2 January 2027
+
+- John approved the merge ("Merge PR 671 when green, no other agent active") and the deploys ("Update both functions").
+- PR 671 merged at 07:47 UTC as `5ecae5d3`, with every required check green on its head `05146c0c`. It went in after PR 670, which was live by then.
+- `get-teacher-student`: version 29 to 30, `verify_jwt` off. All 9 files were read back. The code matches the merged source; the only difference is one missing blank line at the end of `index.ts`.
+- `get-teacher-dashboard`: version 37 to 38, `verify_jwt` on. All 12 files were read back and match exactly.
+- Both functions answer 401 to a request without a sign-in and to one with an invalid sign-in.
+- Main CI run 53268208105 passed, including `Platform release checks` (08:47 UTC). The database job took about 59 minutes instead of the usual 40 to 42; it passed without a re-run.
+- `haiedu.am` and `www.haiedu.am` both served `5ecae5d3` at 08:48 UTC.
+- Not exercised: a signed-in live check as the teacher. John has been asked to look.
+- Supabase log reads: none.
+
+Production QA not run (paused by owner). Affected suites: none.
 
 Owner usability acceptance: not given.
