@@ -238,6 +238,9 @@ jobs:
       - name: Verify regions and the yearly report
         timeout-minutes: 8
         run: python tests/regions-integration.py
+      - name: Verify participation totals for the platform administrator
+        timeout-minutes: 8
+        run: python tests/platform-learning-integration.py
       - name: Install Chromium for owned local staging
         run: npx playwright install --with-deps chromium
       - name: Verify pinned gateway success and denial response integrity

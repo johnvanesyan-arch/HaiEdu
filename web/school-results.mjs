@@ -45,7 +45,7 @@ export function classResults(payload) {
       || time(b.lastActivityAt) - time(a.lastActivityAt))[0] ?? null;
     return {classId: row.classId, programmeId, label: known ? analyticsClassLabel(known) : uiText('home.class.kicker'), active: known?.isActive !== false,
       programme: (options.programmes ?? []).find(item => item.id === programmeId)?.label || uiText('admin.school_results.unknownProgramme', undefined, adminTextHy),
-      order: programmeOrder.get(programmeId) ?? programmeOrder.size, students: count(row.students), size, weeks,
+      order: programmeOrder.get(programmeId) ?? programmeOrder.size, students: count(row.students), participating: row.participating === undefined ? null : count(row.participating), size, weeks,
       last: weeks.at(-1) ?? 0, previous: weeks.at(-2) ?? 0, dropped: !quiet && hasDropped(weeks, size), chapters, lately};
   }).sort((a, b) => a.order - b.order || Number(b.active) - Number(a.active) || a.label.localeCompare(b.label, 'hy', {numeric: true}));
 }
@@ -148,23 +148,31 @@ function passCell(chapter, students, name) {
   return cell;
 }
 
+function partCell(item, name) {
+  const cell = element('td', 'sa-results-part');
+  // An older service does not send this number: unknown is not zero.
+  cell.append(element('span', 'sa-cell-label', name), item.participating === null ? element('b', '', '—') : shareBar(item.participating, item.students));
+  return cell;
+}
+
 // One grid per subject: a row for each class, a column for each chapter anyone has worked on.
-export function renderSchoolResults(root, payload, {linked = false} = {}) {
+// The platform administrator's page also shows how many pupils of each class take part, so it lists a class before any work.
+export function renderSchoolResults(root, payload, {linked = false, participation = false} = {}) {
   const classes = classResults(payload);
   root.replaceChildren();
   if (!classes) {
     root.append(element('p', 'sa-muted', uiText('admin.school_results.unavailable', undefined, adminTextHy)));
     return 0;
   }
-  const programmes = new Map();
+  const programmes = new Map(), participated = participation ? uiText('admin.school_results.participated', undefined, adminTextHy) : '';
   for (const item of classes) programmes.set(item.programmeId, [...(programmes.get(item.programmeId) ?? []), item]);
   const grids = element('div', 'sa-grids');
   for (const rows of programmes.values()) {
     const chapters = [...new Map(rows.flatMap(item => item.chapters).map(chapter => [chapter.unitCode, chapter])).values()].sort((a, b) => a.order - b.order);
-    if (!chapters.length) continue;
+    if (!chapters.length && !participation) continue;
     const card = element('section', `card sa-card sa-results${chapters.length > 4 ? ' is-wide' : ''}`), scroll = element('div', 'sa-scroll'), table = element('table');
     const head = element('thead'), headRow = element('tr'), body = element('tbody'), title = element('h2', '', rows[0].programme);
-    for (const [label, full] of [[uiText('admin.school_results.class', undefined, adminTextHy)], ...chapters.map(chapter => [chapter.short, chapter.label])]) {
+    for (const [label, full] of [[uiText('admin.school_results.class', undefined, adminTextHy)], ...(participation ? [[participated]] : []), ...chapters.map(chapter => [chapter.short, chapter.label])]) {
       const cell = element('th', '', label);
       cell.scope = 'col';
       if (full && full !== label) cell.title = full;
@@ -176,11 +184,11 @@ export function renderSchoolResults(root, payload, {linked = false} = {}) {
       row.dataset.testid = 'school-result-row';
       name.scope = 'row';
       name.append(className(item, linked), teacherPlace(item.classId));
-      row.append(name, ...chapters.map(chapter => passCell(item.chapters.find(other => other.unitCode === chapter.unitCode), item.students, chapter.short)));
+      row.append(name, ...(participation ? [partCell(item, participated)] : []), ...chapters.map(chapter => passCell(item.chapters.find(other => other.unitCode === chapter.unitCode), item.students, chapter.short)));
       body.append(row);
     }
     table.append(head, body);
-    table.style.setProperty('--chapters', String(chapters.length));
+    table.style.setProperty('--chapters', String(chapters.length + (participation ? 2 : 0)));
     // Many chapters move inside their own frame, which the keyboard can reach; the page itself never moves sideways.
     scroll.tabIndex = 0;
     scroll.setAttribute('role', 'region');

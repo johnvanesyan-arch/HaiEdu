@@ -11,6 +11,7 @@ import {deletionRejection} from './deletion-rejection.hy.mjs';
 import { signOutAccount } from './account-signout.mjs';
 import { mountSchoolAnalytics } from "./school-analytics-view.mjs";
 import { createAdminRegions, regionError } from "./admin-regions.mjs";
+import { quietSchools, renderLearning, schoolAddress, schoolTable } from "./admin-learning.mjs";
 import { createClient, createReadOnlyClient, accountSessionIdentity } from "./supabase-browser.bundle.mjs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 
@@ -30,6 +31,7 @@ const sectionByView = {
   region: "regionSection",
 };
 const accountViews = ["accounts", "archive", "deletions"];
+const schoolTabs = ["results", "teachers", "admins"];
 let actor = null;
 let currentView = "overview";
 // Each reading of a view gets a number. Only the newest one may draw or report.
@@ -44,6 +46,10 @@ let invitationsVersion = 0;
 let deletionsVersion = 0;
 let rosterVersion = 0;
 let disposeSchoolAnalytics = () => {};
+// The school whose page is complete, so choosing one of its tabs reads nothing again.
+let shownSchoolId = null;
+let auditData = null;
+let auditGroup = "";
 let closeDialog = () => {};
 let accountCache = new Map();
 const pendingDeletionIds = new Set();
@@ -130,16 +136,19 @@ function requestedView() {
   return Object.keys(sectionByView).find((view) => sectionByView[view] === section) || "overview";
 }
 
+// "#school=<id>" opens the results; "#school=<id>/teachers" and "/admins" open the other two tabs.
+const schoolPath = () => window.location.hash.slice("#school=".length).split("/");
 function requestedSchoolId() {
-  try { return decodeURIComponent(window.location.hash.slice("#school=".length)); }
+  try { return decodeURIComponent(schoolPath()[0]); }
   catch { return ""; }
 }
+const requestedSchoolTab = () => schoolTabs.includes(schoolPath()[1]) ? schoolPath()[1] : "results";
 
 function showView(view) {
   currentView = view;
   for (const [name, id] of Object.entries(sectionByView)) $(id).hidden = name !== view;
   $("accountsHead").hidden = !accountViews.includes(view);
-  document.querySelectorAll(".admin-tabs a").forEach((link) => {
+  document.querySelectorAll("#accountsHead .admin-tabs a").forEach((link) => {
     if (link.getAttribute("href") === `#${sectionByView[view]}`) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
@@ -210,7 +219,6 @@ function bindAccountLinks(root) {
     if (archived) return;
     $("accountRole").value = link.dataset.accountsRole || "";
     $("accountStatus").value = "";
-    $("accountFilters").open = Boolean(link.dataset.accountsRole);
     accountPage = 1;
   }));
 }
@@ -227,12 +235,15 @@ function renderOverview(data) {
   ];
   $("stats").innerHTML = cards.map(([label, value, href, role]) => `<a class="sa-stat" href="${href}"${role ? ` data-accounts-role="${role}"` : ""}><strong>${esc(value)}</strong><span>${esc(label)}</span></a>`).join("");
   bindAccountLinks($("stats"));
+  renderLearning(data.learning);
   renderAttention();
 }
 
 // What needs a decision now. The archive never does, and a waiting invitation needs one only after it expires.
 function renderAttention() {
-  const items = [];
+  const items = [], quiet = quietSchools(overviewData?.learning);
+  if (quiet.length) items.push([uiText("admin.learning.quiet",{count:String(quiet.length)},adminTextHy),
+    quiet.slice(0, 3).map((school) => school.name).join(" · ") + (quiet.length > 3 ? ` +${quiet.length - 3}` : ""), uiText("admin.platform.home.openSchools",undefined,adminTextHy), "#schoolsSection", "activity"]);
   for (const item of overviewData?.attention || []) {
     if (item.href === "#archiveSection" || item.href?.startsWith("./school-admin.html")) continue;
     if (item.href === "#schoolsSection") items.push([item.label, item.detail, uiText("admin.platform.home.openSchools",undefined,adminTextHy), item.href]);
@@ -246,7 +257,12 @@ function renderAttention() {
     [expired[0].recipient_email, expired[0].school_name].filter(Boolean).join(" · ") + (expired.length > 1 ? ` +${expired.length - 1}` : ""),
     uiText("admin.platform.home.openInvites",undefined,adminTextHy), "#invitesPanel"]);
   if (invitationsFailed) items.push([uiText("admin.platform.home.invitesFailed",undefined,adminTextHy), "", uiText("admin.platform.home.openInvites",undefined,adminTextHy), "#invitesPanel"]);
-  $("attentionList").innerHTML = items.map(([title, detail, label, href]) => `<li><div><strong>${esc(title)}</strong><span>${esc(detail || "")}</span></div>${isSafeInternalHref(href,location.href) ? `<a class="button-link ghost" href="${esc(href)}">${esc(label)}</a>` : ""}</li>`).join("");
+  $("attentionList").innerHTML = items.map(([title, detail, label, href, sort]) => `<li><div><strong>${esc(title)}</strong><span>${esc(detail || "")}</span></div>${isSafeInternalHref(href,location.href) ? `<a class="admin-open-account" href="${esc(href)}"${sort ? ` data-schools-sort="${sort}"` : ""}>${esc(label)}</a>` : ""}</li>`).join("");
+  $("attentionList").querySelectorAll("[data-schools-sort]").forEach((link) => link.addEventListener("click", () => {
+    $("schoolSort").value = link.dataset.schoolsSort;
+    $("schoolSearch").value = "";
+    schoolPage = 1;
+  }));
   $("attentionCard").classList.toggle("sa-attention", items.length > 0);
   $("attentionEmpty").hidden = items.length > 0 || !invitations;
 }
@@ -256,7 +272,10 @@ function renderSchools(data) {
   const schools = data.schools || [];
   $("directoryHeading").textContent = $("schoolSearch").value.trim() ? uiText("admin.platform.schools.found",undefined,adminTextHy) : uiText("admin.platform.schools.all",undefined,adminTextHy);
   $("directoryCount").textContent = countText(data.total || 0);
-  $("schoolDirectory").innerHTML = schools.length ? schools.map((school) => `<li><a class="sa-row" data-testid="admin-school-row" href="#school=${esc(encodeURIComponent(school.id))}"><div><strong>${esc(school.name)}</strong><span>${esc(school.teacherCount)} ${esc(uiText("admin.platform.teacher",undefined,adminTextHy))} · ${esc(school.studentCount)} ${esc(uiText("admin.platform.studentLower",undefined,adminTextHy))}</span></div>${school.adminCount ? `<em>${esc(school.adminCount)} ${esc(uiText("admin.platform.admin",undefined,adminTextHy))}</em>` : `<em class="admin-bad">${esc(uiText("admin.platform.schools.noAdmin",undefined,adminTextHy))}</em>`}<i aria-hidden="true">›</i></a></li>`).join("") : emptyRow(uiText("admin.platform.schools.empty",undefined,adminTextHy));
+  // Without the totals the service keeps the order by name, and the choice says the same.
+  $("schoolSort").value = data.sort || "name";
+  $("schoolLearningNote").hidden = !schools.length || data.learningAvailable === true;
+  $("schoolDirectory").innerHTML = schools.length ? schoolTable(schools, data.learningAvailable) : `<p class="admin-empty">${esc(uiText("admin.platform.schools.empty",undefined,adminTextHy))}</p>`;
   renderPager("schoolPager", data.page || 1, data.total || 0, (next) => { schoolPage = next; void loadCurrentView(); });
 }
 
@@ -457,9 +476,11 @@ function renderSchoolDetail(data) {
   const teachers = data.teachers || [];
   $("schoolTitle").textContent = school.name;
   $("schoolCode").textContent = school.schoolCode ? uiText("admin.platform.school.code",{code:String(school.schoolCode)},adminTextHy) : "";
-  const stats = [[admins.length, uiText("admin.platform.school.admin",undefined,adminTextHy)], [teachers.length, uiText("admin.platform.school.teacher",undefined,adminTextHy)], [data.classCount || 0, uiText("admin.platform.school.class",undefined,adminTextHy)], [data.studentCount || 0, uiText("admin.platform.school.student",undefined,adminTextHy)]];
-  target.innerHTML = `<div class="sa-stats">${stats.map(([value, label]) => `<div class="sa-stat"><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`).join("")}</div>
-  <section class="card sa-card" data-testid="admin-school-admins"><h2>${esc(uiText("admin.platform.school.admins",undefined,adminTextHy))} ${countText(admins.length)}</h2>
+  $("schoolCode").textContent = [$("schoolCode").textContent, uiText("admin.platform.school.facts",{classes:String(data.classCount || 0),students:String(data.studentCount || 0)},adminTextHy)].filter(Boolean).join(" · ");
+  $("schoolTeachersCount").textContent = countText(teachers.length);
+  $("schoolAdminsCount").textContent = countText(admins.length);
+  $("schoolNoAdmin").hidden = admins.length > 0;
+  target.innerHTML = `<section class="card sa-card" data-testid="admin-school-admins" data-school-panel="admins" hidden><h2>${esc(uiText("admin.platform.school.admins",undefined,adminTextHy))} ${countText(admins.length)}</h2>
     ${admins.length ? `<ul class="sa-rows">${admins.map((user) => `<li>${openAccount(user, "sa-row", `<div><strong>${esc(displayUser(user))}</strong><span>${esc(user.email || uiText("admin.platform.noEmail",undefined,adminTextHy))}</span></div><em>${schoolTrouble(user) || esc(statusLabel("active"))}</em><i aria-hidden="true">›</i>`)}</li>`).join("")}</ul>` : `<p class="admin-bad">${esc(uiText("admin.platform.school.noAdmin",undefined,adminTextHy))}</p>`}
     <ul id="schoolAdminInvites" class="sa-invites" data-school="${esc(school.id)}" hidden></ul>
     <p id="schoolAdminMessage" class="message" role="status" aria-live="polite"></p>
@@ -470,7 +491,7 @@ function renderSchoolDetail(data) {
       <div class="sa-actions sa-form-wide"><button type="submit">${esc(uiText("admin.platform.school.sendInvite",undefined,adminTextHy))}</button><button type="button" class="ghost sa-link" data-close-invite>${esc(uiText("control.close"))}</button></div>
     </form>
   </section>
-  <section class="card sa-card" data-testid="admin-school-teachers"><h2>${esc(uiText("admin.platform.home.teachers",undefined,adminTextHy))} ${countText(teachers.length)}</h2>
+  <section class="card sa-card" data-testid="admin-school-teachers" data-school-panel="teachers" hidden><h2>${esc(uiText("admin.platform.home.teachers",undefined,adminTextHy))} ${countText(teachers.length)}</h2>
     ${teachers.length ? `<ul class="admin-people">${teachers.map((teacher, index) => {
       const classes = teacher.classes || [], active = classes.filter((klass) => klass.active !== false).length;
       return `<li${index >= firstTeachers ? " hidden" : ""}><details><summary class="sa-row"><div><strong>${esc(displayUser(teacher))}</strong><span>${esc((teacher.subjects || []).join(", ") || uiText("admin.platform.school.noSubject",undefined,adminTextHy))} · ${schoolTrouble(teacher) || `${active} ${esc(uiText("admin.platform.school.classLower",undefined,adminTextHy))}`}</span></div><i aria-hidden="true">›</i></summary><div class="admin-classes">${renderTeacherClasses(classes, school.id)}</div>${openAccount(teacher, "admin-open-account", esc(uiText("admin.platform.school.openAccount",undefined,adminTextHy)))}</details></li>`;
@@ -490,6 +511,20 @@ function renderSchoolDetail(data) {
   }));
 }
 
+// The three parts of a school's page. The results are a large reply, so they are read when that part is first shown.
+function showSchoolTab() {
+  const tab = requestedSchoolTab(), address = schoolAddress(shownSchoolId);
+  document.querySelectorAll("[data-school-tab]").forEach((link) => {
+    const own = link.dataset.schoolTab;
+    link.setAttribute("href", own === "results" ? address : `${address}/${own}`);
+    if (own === tab) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  $("schoolResults").hidden = tab !== "results";
+  $("schoolDetail").querySelectorAll("[data-school-panel]").forEach((panel) => { panel.hidden = panel.dataset.schoolPanel !== tab; });
+  if (tab === "results" && !$("schoolResultsBody").childElementCount) disposeSchoolAnalytics = mountSchoolAnalytics($("schoolResultsBody"), supabase, shownSchoolId);
+}
+
 function renderTeacherClasses(classes, schoolId) {
   if (!classes.length) return `<p class="sa-muted">${esc(uiText("admin.platform.school.noClasses",undefined,adminTextHy))}</p>`;
   return classHistoryMarkup(classes,(klass) => `<details data-load-roster="${esc(klass.id)}" data-school="${esc(schoolId)}"><summary class="sa-row"><div><strong>${esc(klass.name)}</strong><span>${esc([klass.subjectName, klass.academicYear].filter(Boolean).join(" · "))}</span></div><em>${esc(klass.studentCount || 0)} ${esc(uiText("admin.platform.studentLower",undefined,adminTextHy))}</em><i aria-hidden="true">›</i></summary><div class="admin-roster" role="status"></div></details>`,{isActive:klass=>klass.active!==false});
@@ -500,12 +535,13 @@ function renderAccounts(data, archived = false) {
   const users = data.users || [];
   cacheUsers(users);
   const target = archived ? $("archiveRows") : $("userRows");
-  target.innerHTML = users.length ? users.map((user) => {
-    const when = archived ? uiText("admin.platform.accounts.archivedOn",{date:String(fmtDate(user.statusChangedAt))},adminTextHy)
-      : user.lastSignInAt ? uiText("admin.platform.accounts.lastSignIn",{date:String(fmtDate(user.lastSignInAt))},adminTextHy) : uiText("admin.platform.accounts.neverSignedIn",undefined,adminTextHy);
-    const status = archived ? "" : `<b${user.accountStatus === "active" ? "" : ' class="admin-bad"'}>${esc(statusLabel(user.accountStatus).toLocaleLowerCase("hy"))}</b> · `;
-    return `<li data-testid="admin-account-row"><div><strong>${esc(displayUser(user))}</strong><span>${esc(user.email || uiText("admin.platform.noEmail",undefined,adminTextHy))}</span><span>${esc(roleLabel(user.role))} · ${status}${esc(when)}</span></div><div class="sa-actions">${actionButtons(user)}</div></li>`;
-  }).join("") : emptyRow(uiText("admin.platform.accounts.empty",undefined,adminTextHy));
+  const heads = [uiText("admin.platform.accounts.name",undefined,adminTextHy), uiText("admin.platform.accounts.role",undefined,adminTextHy), archived ? "" : uiText("admin.platform.accounts.status",undefined,adminTextHy),
+    archived ? uiText("admin.platform.accounts.archived",undefined,adminTextHy) : uiText("admin.platform.accounts.signedIn",undefined,adminTextHy)].filter(Boolean);
+  target.innerHTML = users.length ? `<table class="admin-table admin-accounts"><thead><tr>${heads.map((label) => `<th scope="col">${esc(label)}</th>`).join("")}<th scope="col"><span class="sr-only">${esc(uiText("admin.platform.accounts.actions",undefined,adminTextHy))}</span></th></tr></thead><tbody>${users.map((user) => {
+    const when = archived ? fmtDate(user.statusChangedAt) : user.lastSignInAt ? fmtDate(user.lastSignInAt) : uiText("admin.platform.accounts.neverSignedIn",undefined,adminTextHy);
+    const look = user.accountStatus === "active" ? " is-good" : user.accountStatus === "suspended" ? " is-bad" : "";
+    return `<tr data-testid="admin-account-row"><th scope="row">${esc(user.displayName || uiText("admin.regions.unnamed",undefined,adminTextHy))}<small>${esc(user.email || uiText("admin.platform.noEmail",undefined,adminTextHy))}</small></th><td>${esc(roleLabel(user.role))}</td>${archived ? "" : `<td><span class="admin-tag${look}">${esc(statusLabel(user.accountStatus))}</span></td>`}<td data-label="${esc(heads.at(-1))}">${esc(when)}</td><td class="is-wide"><div class="sa-actions">${actionButtons(user)}</div></td></tr>`;
+  }).join("")}</tbody></table>` : `<p class="admin-empty">${esc(uiText("admin.platform.accounts.empty",undefined,adminTextHy))}</p>`;
   bindAccountActions(target);
   renderPager(archived ? "archivePager" : "accountPager", data.page || 1, data.total || 0, (next) => {
     if (archived) archivePage = next; else accountPage = next;
@@ -573,10 +609,23 @@ function dayTitle(value) {
   return year ? `${day} ${months[month - 1]} ${year}` : "—";
 }
 
+// The part of the history an action belongs to. One that belongs to none is listed only among all.
+const auditGroups = [["regions", /^admin\.region_/], ["privacy", /^privacy\.|deletion|erased$/], ["accounts", /^admin\.(account_|role_|class_|auth_)|^profile\./]];
+const auditGroupOf = (action) => auditGroups.find(([, pattern]) => pattern.test(action || ""))?.[0];
+// The stored name of the region or school, as it was at the time.
+function regionSubject(event) {
+  const details = event.details || {}, moved = (from, to) => uiText("admin.platform.history.moved",{from:String(from),to:String(to)},adminTextHy);
+  const nowhere = uiText("admin.regions.noRegion",undefined,adminTextHy);
+  if (event.action === "admin.region_school_changed") return [details.school, moved(details.from || nowhere, details.to || nowhere)].filter(Boolean).join(" · ");
+  return details.oldName && details.name ? moved(details.oldName, details.name) : details.name || "";
+}
+
 function renderAudit(data) {
   actor = data.actor;
+  auditData = data;
   cacheUsers(data.users || []);
-  const rows = data.auditEvents || [], days = new Map();
+  document.querySelectorAll("[data-audit]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.audit === auditGroup)));
+  const rows = (data.auditEvents || []).filter((event) => !auditGroup || auditGroupOf(event.action) === auditGroup), days = new Map();
   for (const event of rows) {
     const day = dayTitle(event.created_at);
     if (!days.has(day)) days.set(day, []);
@@ -584,14 +633,17 @@ function renderAudit(data) {
   }
   const person = (id, missing) => id && id === actor?.id ? uiText("admin.platform.history.you",undefined,adminTextHy) : accountCache.has(id) ? displayUser(accountCache.get(id)) : missing;
   const line = (event) => {
-    const about = person(event.target_user_id, event.target_user_id || event.action === "admin.student_account_erased" ? uiText("admin.platform.deletedAccount",undefined,adminTextHy) : "");
+    // The link to an account is emptied when the account is deleted, so an action on an account without one is about a deleted account.
+    const onAccount = event.target_user_id || ["user", "profile", "deletion_request"].includes(event.target_type) || /region_viewer_/.test(event.action);
+    const about = person(event.target_user_id, onAccount ? uiText("admin.platform.deletedAccount",undefined,adminTextHy) : "") || regionSubject(event);
     const role = event.action === "admin.role_changed" && event.details?.newRole ? uiText("admin.platform.history.newRole",{role:String(roleLabel(event.details.newRole))},adminTextHy) : "";
     const by = person(event.actor_user_id, event.actor_role ? roleLabel(event.actor_role) : uiText("admin.platform.history.system",undefined,adminTextHy));
-    return `<li><div><strong>${esc(eventTitle(event.action))}</strong>${event.outcome && event.outcome !== "success" ? `<span class="admin-bad">${esc(uiText("admin.platform.history.failed",undefined,adminTextHy))}</span>` : ""}${about || role ? `<span>${esc([about, role].filter(Boolean).join(" · "))}</span>` : ""}<span>${esc(uiText("admin.platform.history.by",{name:String(by)},adminTextHy))}</span></div><time>${esc((numericDateTime(event.created_at) ?? "—").split(" ").at(-1))}</time></li>`;
+    const failed = event.outcome && event.outcome !== "success" ? ` <b class="admin-tag is-bad">${esc(uiText("admin.platform.history.failed",undefined,adminTextHy))}</b>` : "";
+    return `<li data-testid="admin-event"><time>${esc((numericDateTime(event.created_at) ?? "—").split(" ").at(-1))}</time><strong>${esc(eventTitle(event.action))}</strong><span>${esc([about, role].filter(Boolean).join(" · "))}${failed}</span><span>${esc(uiText("admin.platform.history.by",{name:String(by)},adminTextHy))}</span></li>`;
   };
   const technical = (event) => [numericDateTime(event.created_at) ?? "—", event.action, event.outcome, event.target_type, event.target_key, ...Object.entries(event.details || {}).slice(0, 4).map(([key, value]) => `${key}: ${String(value)}`)].filter(Boolean).join(" · ");
   $("auditRows").innerHTML = rows.length ? [...days].map(([day, events]) => `<section class="card sa-card"><h2>${esc(day)}</h2><ul class="admin-events">${events.map(line).join("")}</ul></section>`).join("")
-    + `<details class="sa-fold"><summary>${esc(uiText("admin.platform.history.technical",undefined,adminTextHy))}</summary><div class="sa-fold-body">${rows.map((event) => `<p class="admin-technical">${esc(technical(event))}</p>`).join("")}</div></details>` : `<section class="card sa-card"><p class="sa-muted">${esc(uiText("admin.platform.history.empty",undefined,adminTextHy))}</p></section>`;
+    + `<details class="sa-fold"><summary>${esc(uiText("admin.platform.history.technical",undefined,adminTextHy))}</summary><div class="sa-fold-body">${rows.map((event) => `<p class="admin-technical">${esc(technical(event))}</p>`).join("")}</div></details>` : `<section class="card sa-card"><p class="sa-muted">${esc(auditGroup ? uiText("admin.platform.history.none",undefined,adminTextHy) : uiText("admin.platform.history.empty",undefined,adminTextHy))}</p></section>`;
 }
 
 async function ensureMfa(session) {
@@ -608,7 +660,7 @@ async function loadOverview(isCurrent = () => true) {
 
 async function loadSchools(isCurrent = () => true, arrived = true) {
   const reading = arrived ? loadInvitations() : null;
-  const data = await invoke("get-admin-dashboard", { view: "schools", page: schoolPage, pageSize, search: $("schoolSearch").value.trim() });
+  const data = await invoke("get-admin-dashboard", { view: "schools", page: schoolPage, pageSize, search: $("schoolSearch").value.trim(), sort: $("schoolSort").value });
   if (!isCurrent()) return;
   renderSchools(data);
   if (!reading || window.location.hash !== "#invitesPanel") return;
@@ -623,25 +675,20 @@ async function loadSchools(isCurrent = () => true, arrived = true) {
 
 async function loadSchoolDetail(isCurrent = () => true, arrived = true) {
   const schoolId = requestedSchoolId();
+  shownSchoolId = null;
   disposeSchoolAnalytics();
   disposeSchoolAnalytics = () => {};
-  $("schoolResults").open = false;
   $("schoolDetail").replaceChildren();
   $("schoolTitle").textContent = uiText("admin.platform.school.title",undefined,adminTextHy);
-  $("schoolCode").textContent = "";
+  for (const id of ["schoolCode", "schoolTeachersCount", "schoolAdminsCount"]) $(id).textContent = "";
+  $("schoolNoAdmin").hidden = true;
   $("schoolSection").dataset.state = "loading";
   const data = await invoke("get-admin-dashboard", { view: "school_detail", schoolId });
   if (!isCurrent()) return;
+  shownSchoolId = schoolId;
   renderSchoolDetail(data);
+  showSchoolTab();
   if (arrived) void loadInvitations();
-  $("schoolResults").dataset.school = schoolId;
-}
-
-// The results are a large reply, so they are read only when someone opens them.
-function openSchoolResults() {
-  const fold = $("schoolResults");
-  if (!fold.open || !fold.dataset.school || $("schoolResultsBody").childElementCount) return;
-  disposeSchoolAnalytics = mountSchoolAnalytics($("schoolResultsBody"), supabase, fold.dataset.school);
 }
 
 async function loadClassStudents(fold, schoolId, classId, page = 1) {
@@ -666,7 +713,6 @@ async function loadClassStudents(fold, schoolId, classId, page = 1) {
 
 async function loadAccounts(isCurrent = () => true, arrived = true) {
   if (arrived) void loadDeletionCount();
-  if ($("accountRole").value || $("accountStatus").value) $("accountFilters").open = true;
   const data = await invoke("get-admin-dashboard", { view: "accounts", page: accountPage, pageSize, search: accountQuery($("accountSearch").value), role: $("accountRole").value, status: $("accountStatus").value, archived: false });
   if (isCurrent()) renderAccounts(data, false);
 }
@@ -898,16 +944,18 @@ function observeAdminIdentity(session, { signedOut = false, authorityChanged = f
   schoolPage = accountPage = archivePage = 1;
   regions.forget();
   closeDialog();
+  shownSchoolId = auditData = null;
+  auditGroup = "";
   disposeSchoolAnalytics();
   disposeSchoolAnalytics = () => {};
   // Nothing about the previous account stays on the page, including what was typed.
-  for (const id of ["stats", "attentionList", "schoolInvites", "teacherInvites", "schoolDirectory", "schoolPager", "schoolDetail", "userRows", "accountPager", "archiveRows", "archivePager", "deletionRows", "deletionsDoneRows", "auditRows"]) $(id)?.replaceChildren();
-  for (const id of ["invitesCount", "teacherInvitesCount", "invitesMessage", "schoolMessage", "directoryCount", "schoolTitle", "schoolCode", "deletionTabCount", "deletionsCount", "deletionsDoneCount", "viewProblemText"]) $(id).textContent = "";
+  for (const id of ["stats", "attentionList", "weeksChart", "participationRows", "schoolInvites", "teacherInvites", "schoolDirectory", "schoolPager", "schoolDetail", "userRows", "accountPager", "archiveRows", "archivePager", "deletionRows", "deletionsDoneRows", "auditRows"]) $(id)?.replaceChildren();
+  for (const id of ["invitesCount", "teacherInvitesCount", "invitesMessage", "schoolMessage", "directoryCount", "schoolTitle", "schoolCode", "schoolTeachersCount", "schoolAdminsCount", "participationTotal", "deletionTabCount", "deletionsCount", "deletionsDoneCount", "viewProblemText"]) $(id).textContent = "";
   for (const id of ["schoolSearch", "accountSearch", "accountRole", "accountStatus", "archiveSearch", "schoolName", "schoolAdminEmail"]) $(id).value = "";
-  for (const id of ["invitesPanel", "schoolInvitePanel", "deletionsDone", "viewProblem"]) $(id).hidden = true;
+  $("schoolSort").value = "name";
+  for (const id of ["invitesPanel", "schoolInvitePanel", "deletionsDone", "viewProblem", "schoolNoAdmin", "schoolLearningNote", "participationMore"]) $(id).hidden = true;
   for (const id of Object.values(sectionByView)) delete $(id).dataset.state;
   $("inviteSchoolBtn").hidden = false;
-  delete $("schoolResults").dataset.school;
   hideConsole();
   $("mfaPanel").classList.add("hidden");
   $("authMessage").textContent = "";
@@ -960,7 +1008,6 @@ $("invitesRetry").addEventListener("click", loadInvitations);
 $("inviteSchoolBtn").addEventListener("click", () => { openInviteForm(true); $("schoolName").focus(); });
 $("closeSchoolInviteBtn").addEventListener("click", () => { openInviteForm(false); $("inviteSchoolBtn").focus(); });
 $("schoolForm").addEventListener("submit", inviteSchool);
-$("schoolResults").addEventListener("toggle", openSchoolResults);
 // A search starts by itself after a short pause in typing, or at once with Enter.
 function bindSearch(formId, inputId, resetPage) {
   let timer;
@@ -977,7 +1024,15 @@ bindSearch("regionFreeForm", "regionFreeSearch", () => regions.firstFreePage());
 bindSearch("accountFilterForm", "accountSearch", () => { accountPage = 1; });
 bindSearch("archiveFilterForm", "archiveSearch", () => { archivePage = 1; });
 for (const id of ["accountRole", "accountStatus"]) $(id).addEventListener("change", () => { accountPage = 1; void loadCurrentView(); });
-window.addEventListener("hashchange", () => { closeDialog(); if (!$("console").classList.contains("hidden")) void loadCurrentView({ arrived: true }); });
+$("schoolSort").addEventListener("change", () => { schoolPage = 1; void loadCurrentView(); });
+document.querySelectorAll("[data-audit]").forEach((button) => button.addEventListener("click", () => {
+  auditGroup = button.dataset.audit;
+  if (auditData) renderAudit(auditData);
+}));
+window.addEventListener("hashchange", () => { closeDialog();
+  // Another tab of the school that is already shown.
+  if (currentView === "school" && requestedView() === "school" && shownSchoolId && requestedSchoolId() === shownSchoolId) return showSchoolTab();
+  if (!$("console").classList.contains("hidden")) void loadCurrentView({ arrived: true }); });
 function bootstrapAdminConsole(session, { force = false } = {}) {
   observeAdminIdentity(session);
   const userId = session?.user?.id ?? null;

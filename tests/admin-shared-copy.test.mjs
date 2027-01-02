@@ -9,7 +9,8 @@ import {uiText} from '../web/interface-locale.mjs';
 // Frozen before extraction, copied byte-for-byte from the archived baseline
 // blobs. This checks the complete modules, including all workflow branches.
 // The school-analytics-view entry was frozen again on 24 December 2026, when its
-// layout was redesigned on purpose (master admin audit item 4).
+// layout was redesigned on purpose (master admin audit item 4), and again on
+// 2 January 2027 (approved master admin design, item 1).
 const baseline=JSON.parse(readFileSync(new URL('./fixtures/admin-shared-copy-baseline.json',import.meta.url),'utf8'));
 const source=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 // Approved change of 1 January 2027: a unit's label also carries its book number. Everything else stays compared.
@@ -59,7 +60,7 @@ for(const [path,before] of Object.entries(baseline))test(`complete archived sour
 });
 
 test('scoped dictionary is immutable plain text and every literal key resolves exactly',()=>{
- assert.ok(Object.isFrozen(adminSharedTextHy));assert.equal(Object.keys(adminSharedTextHy).length,89);
+ assert.ok(Object.isFrozen(adminSharedTextHy));assert.equal(Object.keys(adminSharedTextHy).length,97);
  const keys=new Set();
  for(const path of Object.keys(baseline)) {
   const ast=ts.createSourceFile(path,source(path),ts.ScriptTarget.Latest,true);

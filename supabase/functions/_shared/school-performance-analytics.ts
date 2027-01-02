@@ -86,7 +86,7 @@ function pupilActivity(enrollments: SchoolAnalyticsEnrollment[], sessions: Schoo
     const key = classKey(row);
     if (!key) continue;
     const found = classes.get(key) ?? { classId: row.class_id, subjectProgramId: row.subject_program_id ?? null,
-      students: new Set<string>(), current: new Set<string>(), weeks: emptyWeeks(), units: new Map<string, any>() };
+      students: new Set<string>(), participating: new Set<string>(), current: new Set<string>(), weeks: emptyWeeks(), units: new Map<string, any>() };
     found.students.add(row.student_id);
     if (isCurrent(row)) found.current.add(row.student_id);
     classes.set(key, found);
@@ -96,6 +96,7 @@ function pupilActivity(enrollments: SchoolAnalyticsEnrollment[], sessions: Schoo
     addWeeks(schoolWeeks, schoolStudents, row);
     const found = enrollmentClass.get(String(row.institutional_class_enrollment_id));
     if (!found) continue;
+    found.participating.add(row.student_id);
     addWeeks(found.weeks, found.current, row);
     if (!row.unit_code) continue;
     const unit = found.units.get(row.unit_code) ?? { started: new Set<string>(), diagnostic: new Set<string>(),
@@ -123,7 +124,7 @@ function pupilActivity(enrollments: SchoolAnalyticsEnrollment[], sessions: Schoo
     },
     classes: [...classes.values()].map((found) => ({
       classId: found.classId, subjectProgramId: found.subjectProgramId,
-      students: found.students.size, currentStudents: found.current.size, weeks: sizes(found.weeks),
+      students: found.students.size, participating: found.participating.size, currentStudents: found.current.size, weeks: sizes(found.weeks),
       units: [...found.units].map(([unitCode, unit]: [string, any]) => ({
         unitCode, started: unit.started.size, diagnosticCompleted: unit.diagnostic.size, practiceCompleted: unit.practice.size,
         checkAttempted: unit.attempted.size, checkPassed: unit.passed.size, recent: unit.recent.size, lastActivityAt: unit.latest,
