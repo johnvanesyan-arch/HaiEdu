@@ -1,6 +1,6 @@
 # The teacher's extra pupil details are shorter and say where a status comes from — 2 January 2027
 
-**Status:** built, not released. John saw the mockup on 2 January 2027 and asked for it ("Build all four as drawn").
+**Status:** live since 2 January 2027, seen at 12:55 UTC. John saw the mockup on 2 January 2027 and asked for it ("Build all four as drawn").
 
 Scope: «Լրացուցիչ մանրամասներ» on the school teacher's pupil page.
 
@@ -46,6 +46,16 @@ None. No production suite reads these details; `scripts/teacher-class-qa.mjs` op
 - The signed-in class-mastery journey passes locally with the real database and functions. It now checks that the latest answers show the skill name and no question code.
 - Not exercised: a signed-in live check.
 
+## Release evidence, 2 January 2027
+
+- John held PR 674 until PR 672 was live, then approved the merge ("Merge PR 674 when green, no other agent active").
+- PR 672 was merged into the branch first; the record files and the generated browser files were the only overlaps. On that source all 2,452 unit tests and the teacher and master admin browser tests pass.
+- PR 674 merged at 12:01 UTC as `4ea4e0fb`, with every required check green on its head `9fbf8532` and nothing running on `main`.
+- Main CI run 53294420570 passed, including `Platform release checks` (12:54 UTC).
+- `haiedu.am` and `www.haiedu.am` both served `4ea4e0fb` at 12:55 UTC, and the page code with the grouped answers is served on both.
+- No function or database change. Supabase log reads: none.
+- Not exercised: a signed-in live check as the teacher. John has been asked to look.
+
 Production QA not run (paused by owner). Affected suites: none.
 
-Owner usability acceptance: not given.
+Owner usability acceptance: given for the extra details on the live page, 2 January 2027 ("Yes, it is clear"). He was not asked about other parts of the page.

@@ -7,8 +7,11 @@ Use the [status register](project-status.md) to check whether a later decision s
 ## Dated updates
 
 <!-- teacher-screen-release-20261224 -->
+<!-- school-admin-display-fixes-20270102 -->
+**2 January 2027 UTC — [School admin: three display fixes from rehearsal step 9](school-admin-display-fixes-20270102.md).** **Built, not released.** Chapter names keep their words on the class page, the reminder on Home is no longer squeezed by its button, and the final check card says that it counts only the pupils who tried. John checked the numbers of step 9 on the live pages and they match the saved data. Page change only. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- teacher-pupil-details-20270102 -->
-**2 January 2027 UTC — [The teacher's extra pupil details are shorter and say where a status comes from](teacher-pupil-details-20270102.md).** **Built, not released.** In «Լրացուցիչ մանրամասներ» each status names the work and the number of answers behind it, one line replaces nine number boxes, the duplicate review history is gone, and the latest answers are grouped by work with skill names. Percentages and learning rules do not change. Page change only; the personal-account page is left for after the pilot. Production QA not run (paused by owner). Owner usability acceptance: not given.
+**2 January 2027 UTC — [The teacher's extra pupil details are shorter and say where a status comes from](teacher-pupil-details-20270102.md).** **Live since 2 January 2027, seen at 12:55 UTC** (PR 674, commit `4ea4e0fb`). In «Լրացուցիչ մանրամասներ» each status names the work and the number of answers behind it, one line replaces nine number boxes, the duplicate review history is gone, and the latest answers are grouped by work with skill names. Percentages and learning rules do not change. Page change only; the personal-account page is left for after the pilot. Production QA not run (paused by owner). Owner usability acceptance: the extra details, 2 January 2027.
 
 <!-- master-admin-design-20270102 -->
 **2 January 2027 UTC — [Master admin pages: new design and participation totals](master-admin-design-20270102.md).** **Built, not released.** A school opens on its results, accounts are a table, the history names what each action was about, and Home and the school list show how many pupils take part. Needs database package `platform-learning-1` and two function deployments before the merge; each waits for John's approval. Production QA not run (paused by owner). Owner usability acceptance: not given.

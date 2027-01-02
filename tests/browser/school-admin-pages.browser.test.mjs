@@ -4,6 +4,7 @@ import test, {before, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {chromium, expect} from '@playwright/test';
+import {wordBreaks} from '../fixtures/word-boundaries.mjs';
 
 let browser;
 before(async () => { browser = await chromium.launch({headless: true}); });
@@ -58,7 +59,7 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
       return {scope: {...body, academicYearId: body.academicYearId || (w.years[0]?.id ?? null)},
         options: {academicYears: w.years, programmes: none ? [] : [{id: 'p1', label: 'Առարկա Ա · 7-րդ դասարան'}], classes,
           releases: none ? [] : [{id: 'r1', label: 'Թողարկում 1', subjectProgramId: 'p1'}],
-          units: none ? [] : [{id: 'u1', unitCode: 'U1', curriculumReleaseId: 'r1', sequenceOrder: 1, label: 'Գլուխ I'}, {id: 'u2', unitCode: 'U2', curriculumReleaseId: 'r1', sequenceOrder: 2, label: 'Գլուխ II'}]},
+          units: none ? [] : [{id: 'u1', unitCode: 'U1', curriculumReleaseId: 'r1', sequenceOrder: 1, label: w.chapterLabels?.[0] ?? 'Գլուխ I'}, {id: 'u2', unitCode: 'U2', curriculumReleaseId: 'r1', sequenceOrder: 2, label: w.chapterLabels?.[1] ?? 'Գլուխ II'}]},
         analytics: {enrollment: {students: none ? 0 : body.classId ? 20 : 84, contexts: none ? 0 : 102}, participation: {students: none ? 0 : body.classId ? 7 : 61},
           diagnostic: {completedContexts: none ? 0 : 66, eligibleContexts: none ? 0 : 102}, mastery: {passedContexts: none ? 0 : 11, attemptedContexts: none ? 0 : 18},
           chapterReview: {completedSessions: none ? 0 : 5}, ...(w.oldService ? {} : figures(body, none)), evidence: {exactSessions: none ? 0 : 20},
@@ -689,6 +690,31 @@ test('pupils stand in one list that a class or a name makes shorter', async t =>
   await expect(rows).toHaveCount(1);
   await expect(rows).toContainText('7Բ');
   await fits(page, 'pupils');
+  assert.deepEqual(errors, []);
+});
+
+// The names are the longest words of the live chapters and classes.
+for (const [width, scale] of [[1630, 100], [1280, 100], [1100, 100], [1024, 100], [768, 100], [390, 100], [1630, 200], [1280, 200], [390, 200]]) test(`long chapter names keep their words, and a reminder is not squeezed by its button, at ${width}px with ${scale}% text`, async t => {
+  const state = {...world(), chapterLabels: ['Գլուխ I. Բնության ուսումնասիրության ֆիզիկական մեթոդները', 'Գլուխ IV. Մարմինների փոխազդեցությունը'], withoutStudents: ['c1', 'c2']};
+  const {page, errors} = await open(t, 'school-admin.html#class=c1/p1', state, {width, scale});
+  const chapters = page.getByTestId('school-class-chapter');
+  await expect(chapters.first()).toContainText('ուսումնասիրության'); await expect(chapters).toHaveCount(2);
+  assert.deepEqual(await wordBreaks(page, '#classChapters'), []);
+  await fits(page, 'class page');
+  if (process.env.SHOT_DIR) await page.screenshot({path: `${process.env.SHOT_DIR}/class-${width}-${scale}.png`, fullPage: true});
+  await menu(page, 'Արդյունքներ').click();
+  await expect(page.getByTestId('school-results-totals')).toBeVisible();
+  await expect(page.getByTestId('school-results-totals')).toContainText('Ստուգումը հանձնել են փորձածներից');
+  assert.deepEqual(await wordBreaks(page, '#analyticsMetrics'), []);
+  await fits(page, 'results');
+  if (process.env.SHOT_DIR) await page.screenshot({path: `${process.env.SHOT_DIR}/results-${width}-${scale}.png`, fullPage: true});
+  await menu(page, 'Գլխավոր').click();
+  const todo = page.getByTestId('school-home-todo').getByRole('listitem').first(); await expect(todo).toBeVisible();
+  const [row, text] = await todo.evaluate(li => [li, li.firstElementChild].map(el => el.getBoundingClientRect().width));
+  assert.ok(text >= Math.min(row - 1, 320 * scale / 100), `the text has room: ${text} of ${row}`);
+  assert.deepEqual(await wordBreaks(page, '#overviewTodoList'), []);
+  await fits(page, 'home');
+  if (process.env.SHOT_DIR) await page.screenshot({path: `${process.env.SHOT_DIR}/home-${width}-${scale}.png`, fullPage: true});
   assert.deepEqual(errors, []);
 });
 
