@@ -22,7 +22,7 @@ const refusalText = {
 const closedOffer = {accepted: uiText('admin.school_pupils.outgoing.accepted', undefined, adminTextHy), declined: uiText('admin.school_pupils.outgoing.declined', undefined, adminTextHy), cancelled: uiText('admin.school_pupils.outgoing.cancelled', undefined, adminTextHy), expired: uiText('admin.school_pupils.outgoing.expired', undefined, adminTextHy)};
 
 export function createSchoolPupils({invoke, act, message, busy, refusal, waitMessage, onYears, onMoved, onOffers}) {
-  let school = '', years = [], yearId = '', data = null, offers = null, query = '', version = 0, offerVersion = 0, editing = '', known = false, plan = null;
+  let school = '', years = [], yearId = '', data = null, offers = null, query = '', chosenClass = '', shown = 30, version = 0, offerVersion = 0, editing = '', known = false, plan = null;
   const edits = new Map(), opened = new Set();
 
   const running = () => years.find((year) => year.status === 'active' && year.starts_on <= day() && day() <= year.ends_on);
@@ -47,7 +47,7 @@ export function createSchoolPupils({invoke, act, message, busy, refusal, waitMes
     return now.value !== before.value || now.startAgain !== before.startAgain || (now.value && now.value !== 'leaving' && now.classLabel.trim().toUpperCase() !== before.classLabel);
   };
   const undecided = () => data.pupils.filter((pupil) => !pupil.outcome).length;
-  function reset() { ++version; data = null; editing = ''; edits.clear(); opened.clear(); $('pupilsList').replaceChildren(); }
+  function reset() { ++version; data = null; editing = ''; edits.clear(); opened.clear(); chosenClass = ''; shown = 30; $('pupilsList').replaceChildren(); $('pupilsClasses').replaceChildren(); $('pupilsClasses').hidden = true; }
   function forget() {
     reset(); ++offerVersion;
     school = ''; years = []; yearId = ''; offers = null; query = ''; known = false; plan = null;
@@ -127,14 +127,57 @@ export function createSchoolPupils({invoke, act, message, busy, refusal, waitMes
     return [...found.values()].sort((a, b) => Number(b.plan) - Number(a.plan) || a.number - b.number || a.label.localeCompare(b.label));
   }
 
+  // This year's pupils stand in one list. A class, or a name, makes it shorter.
+  const classKey = (group) => group.gradeId ? group.key : 'none';
+  function renderClassFilter(all) {
+    const box = $('pupilsClasses'), total = all.reduce((sum, group) => sum + group.pupils.length, 0);
+    const choices = [['', uiText('admin.school_pupils.allClasses', {count: String(total)}, adminTextHy)],
+      ...all.map((group) => [classKey(group), `${groupName(group)} · ${group.pupils.length}`])];
+    box.hidden = all.length < 2 && !chosenClass;
+    const choose = (key) => { chosenClass = key; shown = 30; render(); };
+    if (box.hidden) return box.replaceChildren();
+    if (choices.length > 9) {
+      const select = make('select', {}, ...choices.map(([key, text]) => new Option(text, key)));
+      select.setAttribute('aria-label', uiText('admin.school_pupils.classFilter', undefined, adminTextHy));
+      select.value = chosenClass;
+      select.addEventListener('change', () => { choose(select.value); box.querySelector('select')?.focus(); });
+      return box.replaceChildren(select);
+    }
+    box.replaceChildren(...choices.map(([key, text], index) => {
+      const button = make('button', {type: 'button', className: 'ghost', textContent: text});
+      button.setAttribute('aria-pressed', String(key === chosenClass));
+      button.addEventListener('click', () => { choose(key); box.children[index]?.focus(); });
+      return button;
+    }));
+  }
+  const groupName = (group) => group.gradeId ? className(group.gradeId, group.label) : uiText('admin.school_pupils.noClass', undefined, adminTextHy);
+  function currentCard(all) {
+    const open = all.filter((group) => !chosenClass || classKey(group) === chosenClass);
+    const rows = open.flatMap((group) => group.pupils.map((pupil) => [pupil, groupName(group)]));
+    if (!rows.length) return null;
+    const list = make('ul', {className: 'sa-rows sa-pupils'}, ...rows.slice(0, shown).map(([pupil, place]) => currentRow(pupil, place)));
+    const card = make('section', {className: 'card sa-card', dataset: {testid: 'pupils-list'}}, list);
+    card.setAttribute('aria-labelledby', 'pupilsTitle');
+    card.append(make('p', {className: 'sa-muted', textContent: uiText('admin.school_pupils.shown', {shown: String(Math.min(shown, rows.length)), total: String(rows.length)}, adminTextHy)}));
+    if (rows.length > shown) {
+      const from = shown, more = make('button', {type: 'button', className: 'ghost', textContent: uiText('admin.school_pupils.more', {count: String(Math.min(30, rows.length - shown))}, adminTextHy)});
+      more.addEventListener('click', () => { shown += 30; render(); document.querySelectorAll('.sa-pupils > li')[from]?.querySelector('button')?.focus(); });
+      card.append(more);
+    }
+    return card;
+  }
+
   function render() {
-    const planning = data.year.status === 'draft', all = groups();
+    const planning = data.year.status === 'draft', every = groups(), all = every.filter((group) => group.plan), now = every.filter((group) => !group.plan);
+    // A chosen class that has just lost its last pupil would leave an empty page.
+    if (chosenClass && !query && !now.some((group) => classKey(group) === chosenClass)) chosenClass = '';
+    renderClassFilter(now);
     $('pupilsSearchField').hidden = data.pupils.length < 9;
     if (!data.pupils.length) { $('pupilsList').replaceChildren(); return message('pupilsMessage', uiText('admin.school_pupils.none', undefined, adminTextHy)); }
     const intro = planning ? make('p', {className: 'sa-muted', textContent: uiText('admin.school_pupils.planIntro', {total: String(data.pupils.length), done: String(data.pupils.length - undecided())}, adminTextHy), dataset: {testid: 'pupils-progress'}}) : null;
     const gap = planning ? missingProgramme() : null;
-    $('pupilsList').replaceChildren(...[intro, gap, ...all.map((group, index) => groupCard(group, all.length === 1 || Boolean(query) || (!opened.size && index === 0)))].filter(Boolean));
-    if (query && !all.length) message('pupilsMessage', uiText('admin.school_pupils.noMatch', undefined, adminTextHy));
+    $('pupilsList').replaceChildren(...[intro, gap, ...all.map((group, index) => groupCard(group, all.length === 1 || Boolean(query) || (!opened.size && index === 0))), now.length ? currentCard(now) : null].filter(Boolean));
+    if (query && !$('pupilsList').querySelector('[data-testid=pupils-list],[data-testid=pupils-group]')) message('pupilsMessage', uiText('admin.school_pupils.noMatch', undefined, adminTextHy));
     else if ($('pupilsMessage').textContent === uiText('admin.school_pupils.noMatch', undefined, adminTextHy)) message('pupilsMessage', '');
   }
 
@@ -149,20 +192,13 @@ export function createSchoolPupils({invoke, act, message, busy, refusal, waitMes
   }
 
   function groupCard(group, open) {
-    const planning = group.plan;
-    const title = group.gradeId ? className(group.gradeId, group.label) : uiText('admin.school_pupils.noClass', undefined, adminTextHy);
+    const title = groupName(group);
     const done = group.pupils.filter((pupil) => pupil.outcome).length;
     const fold = make('details', {className: 'sa-fold', open: open || opened.has(group.key), dataset: {testid: 'pupils-group'}});
-    fold.append(make('summary', {textContent: planning ? uiText('admin.school_pupils.groupPlan', {name: String(title), count: String(group.pupils.length), done: String(done)}, adminTextHy)
-      : uiText('admin.school_pupils.group', {name: String(title), count: String(group.pupils.length)}, adminTextHy)}));
+    fold.append(make('summary', {textContent: uiText('admin.school_pupils.groupPlan', {name: String(title), count: String(group.pupils.length), done: String(done)}, adminTextHy)}));
     fold.addEventListener('toggle', () => { opened[fold.open ? 'add' : 'delete'](group.key); });
     if (fold.open) opened.add(group.key);
     const body = make('div', {className: 'sa-fold-body'}), list = make('ul', {className: 'sa-rows'});
-    if (!planning) {
-      list.append(...group.pupils.map(currentRow));
-      body.append(list); fold.append(body);
-      return fold;
-    }
     const status = make('p', {className: 'message'}); status.setAttribute('role', 'status');
     const save = make('button', {type: 'button', textContent: uiText('admin.school_pupils.save', undefined, adminTextHy)});
     const refresh = () => { save.disabled = !group.pupils.some(changed); };
@@ -262,7 +298,7 @@ export function createSchoolPupils({invoke, act, message, busy, refusal, waitMes
     return make('li', {className: 'sa-plan', dataset: {testid: 'pupil-plan'}}, make('strong', {textContent: pupil.name}), select, letter, repeat.box);
   }
 
-  function currentRow(pupil) {
+  function currentRow(pupil, place) {
     const item = make('li', {dataset: {testid: 'pupil-row'}}), open = editing === pupil.membershipId;
     const button = make('button', {type: 'button', className: 'ghost', textContent: open ? uiText('admin.school_pupils.close', undefined, adminTextHy) : uiText('admin.school_pupils.change', undefined, adminTextHy)});
     button.setAttribute('aria-expanded', String(open));
@@ -274,7 +310,7 @@ export function createSchoolPupils({invoke, act, message, busy, refusal, waitMes
       document.querySelector(`[data-pupil="${pupil.membershipId}"]`)?.focus();
     });
     const notes = [startsAgain(pupil, pupil.gradeId) && uiText('admin.school_pupils.repeat.noted', undefined, adminTextHy), !pupil.active && uiText('admin.school_pupils.suspended', undefined, adminTextHy), pupil.transferOffered && uiText('admin.school_pupils.offered', undefined, adminTextHy)].filter(Boolean).join(' · ');
-    item.append(make('div', {className: 'sa-row'}, make('div', {}, make('strong', {textContent: pupil.name}), notes && make('span', {textContent: notes})), button));
+    item.append(make('div', {className: 'sa-row'}, make('div', {}, make('strong', {textContent: pupil.name}), notes && make('span', {textContent: notes})), make('span', {className: 'sa-place', textContent: place}), button));
     if (open) item.append(editor(pupil));
     return item;
   }

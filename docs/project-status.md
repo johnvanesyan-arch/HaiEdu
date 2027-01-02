@@ -6,6 +6,9 @@ Read the newest dated entry for the area you are checking. Older inventories and
 
 ## Dated updates
 
+<!-- school-admin-dashboard-20270101 -->
+**1 January 2027 UTC — [School admin pages: activity, class results and compact lists](school-admin-dashboard-20270101.md).** **Built, not released.** Home shows how many pupils worked in the last 7 days, eight weeks of activity and the least active classes first. Results are one grid of classes and chapters per subject, and each class has its own page. Passes count pupils, not attempts, everywhere. Teachers and Pupils are compact lists. The function `get-school-performance-analytics` must be deployed first and waits for John's approval; there is no database change. Production QA not run (paused by owner). Owner usability acceptance: not given.
+
 <!-- teacher-pupil-page-20270101 -->
 **1 January 2027 UTC — [The teacher's pupil page after a final check](teacher-pupil-page-20270101.md).** **Built, not released.** The review table names each skill, fits the page and shows the skill's real status instead of an unset-threshold placeholder. After a passed check the next step says so and names the skill an optional practice would be for. Page change only. Production QA not run (paused by owner). Owner usability acceptance: not given.
 

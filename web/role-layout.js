@@ -478,11 +478,12 @@ function syncSchoolSections() {
   if (page !== "school") return;
   const sidebar = document.querySelector(".hm-role-sidebar");
   if (sidebar?.dataset.workspace !== configs.school.label) return;
-  const views = ["overviewPanel", "teachersPanel", "pupilsPanel", "resultsPanel", "yearPanel"];
+  const views = ["overviewPanel", "teachersPanel", "pupilsPanel", "resultsPanel", "classPanel", "yearPanel"];
   // Saved links to the former invitation sections open the Teachers page, which now holds them.
   const moved = { teacherPanel: "teachersPanel", pendingPanel: "teachersPanel" };
   const hash = window.location.hash.slice(1);
-  const requested = moved[hash] || hash;
+  // One class has its own address and belongs to the Results item of the menu.
+  const requested = hash.startsWith("class=") ? "classPanel" : moved[hash] || hash;
   const selected = views.includes(requested) ? requested : "overviewPanel";
   for (const id of views) {
     const section = document.getElementById(id);
@@ -493,7 +494,7 @@ function syncSchoolSections() {
   for (const link of sidebar.querySelectorAll(".hm-role-nav a")) {
     const current = selected === "overviewPanel"
       ? link.getAttribute("href") === "./school-admin.html"
-      : link.getAttribute("href") === `#${selected}`;
+      : link.getAttribute("href") === `#${selected === "classPanel" ? "resultsPanel" : selected}`;
     if (current) {
       link.setAttribute("aria-current", "page");
       const title = `${link.textContent.trim()} — HaiEdu`;

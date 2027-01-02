@@ -7,10 +7,10 @@ import vm from 'node:vm';
 const source=fs.readFileSync('web/school-admin.js','utf8');
 function harness(){
   const pending=[],rows=[],messages=[];
-  const elements={overviewSchool:{value:'A'},teacherRoster:{replaceChildren:()=>{rows.length=0;}},teacherArchive:{replaceChildren(){}},rosterCount:{},refreshTeachersBtn:{disabled:false}};
+  const elements={overviewSchool:{value:'A'},teacherRoster:{replaceChildren:()=>{rows.length=0;}},teacherArchive:{replaceChildren(){}},rosterCount:{},teacherColumns:{},teacherActivityNote:{},analyticsResults:{},refreshTeachersBtn:{disabled:false}};
   const state={teachers:new Map()};
   const context=vm.createContext(Object.assign({},interfaceCopyBindings,Object.assign({$:id=>elements[id],dashboardState:state,message:(_id,text)=>messages.push(text),
-    setButtonBusy:(button,busy)=>{button.disabled=busy;},renderOverview:()=>{},
+    setButtonBusy:(button,busy)=>{button.disabled=busy;},renderOverview:()=>{},renderClassPage:()=>{},showResultTeachers:()=>{},teachersOfClass:()=>[],
     markLoad:()=>{},renderTeacherRoster:teachers=>rows.push(...teachers.map(t=>t.person_id)),
     supabase:{functions:{invoke:()=>new Promise(resolve=>pending.push(resolve))}},
   },rateFeedbackBindings)));

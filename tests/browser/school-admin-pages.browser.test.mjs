@@ -11,7 +11,7 @@ after(async () => browser?.close());
 const origin = 'https://school-pages.test';
 
 function world() {
-  const klass = (id, name, isActive = true) => ({id, name, isActive, subjectProgramIds: ['p1'], subjectName: 'Առարկա Ա', academicYear: '2026–2027'});
+  const klass = (id, name, isActive = true) => ({id, classId: id, name, isActive, subjectProgramIds: ['p1'], subjectName: 'Առարկա Ա', academicYear: '2026–2027'});
   const teacher = (id, display_name, classes = [], membership_status = 'active') => ({membership_id: id, display_name, email: `${id}@example.test`,
     membership_status, account_status: 'active', subjects: [{nameHy: 'Առարկա Ա'}], classes});
   const year = new Date().getUTCFullYear();
@@ -44,15 +44,24 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
     const refused = (status, error) => ({data: null, error: {context: new Response(JSON.stringify({error}), {status})}});
     const group = (mode, unit, day, extra) => ({mode, sessions: 8, answered: 100, correct: 58, accuracy: 58, masteryPassed: 5, lastActivityAt: `2026-12-${day}T10:00:00Z`,
       context: {classId: 'c1', subjectProgramId: 'p1', unitCode: unit}, contract: {mode, releaseId: 'r1', unitId: null, blueprintId: `b-${mode}-${unit}`, ...extra}});
+    const week = 7 * 86400000, now = Date.now(), unit = (unitCode, [started, diagnosticCompleted, practiceCompleted, checkAttempted, checkPassed], recent) =>
+      ({unitCode, started, diagnosticCompleted, practiceCompleted, checkAttempted, checkPassed, recent, lastActivityAt: new Date(now - 86400000).toISOString()});
+    const figures = (body, none) => ({
+      activity: {windowDays: 7, currentStudents: none ? 0 : 84, weeks: [40, 44, 50, 52, 48, 55, 49, 58].map((students, index) =>
+        ({from: new Date(now - (8 - index) * week).toISOString(), to: new Date(now - (7 - index) * week).toISOString(), students: none ? 0 : students}))},
+      classes: none ? [] : [
+        {classId: 'c1', subjectProgramId: 'p1', students: 24, currentStudents: 24, weeks: w.weeks ?? [18, 17, 19, 20, 18, 19, 17, 18], units: [unit('U1', [24, 22, 20, 14, 11], 3), unit('U2', [20, 17, 12, 8, 5], 15)]},
+        {classId: 'c2', subjectProgramId: 'p1', students: 25, currentStudents: 23, weeks: [18, 17, 19, 15, 12, 9, 8, 5], units: [unit('U1', [20, 18, 9, 4, 0], 6)]},
+      ].filter(row => !body.classId || row.classId === body.classId)});
     const analytics = body => {
       const classes = w.teachers.flatMap(row => row.classes), none = !classes.length;
       return {scope: {...body, academicYearId: body.academicYearId || (w.years[0]?.id ?? null)},
         options: {academicYears: w.years, programmes: none ? [] : [{id: 'p1', label: 'Առարկա Ա · 7-րդ դասարան'}], classes,
           releases: none ? [] : [{id: 'r1', label: 'Թողարկում 1', subjectProgramId: 'p1'}],
-          units: none ? [] : [{id: 'u1', unitCode: 'U1', curriculumReleaseId: 'r1', label: 'Գլուխ I'}, {id: 'u2', unitCode: 'U2', curriculumReleaseId: 'r1', label: 'Գլուխ II'}]},
+          units: none ? [] : [{id: 'u1', unitCode: 'U1', curriculumReleaseId: 'r1', sequenceOrder: 1, label: 'Գլուխ I'}, {id: 'u2', unitCode: 'U2', curriculumReleaseId: 'r1', sequenceOrder: 2, label: 'Գլուխ II'}]},
         analytics: {enrollment: {students: none ? 0 : body.classId ? 20 : 84, contexts: none ? 0 : 102}, participation: {students: none ? 0 : body.classId ? 7 : 61},
           diagnostic: {completedContexts: none ? 0 : 66, eligibleContexts: none ? 0 : 102}, mastery: {passedContexts: none ? 0 : 11, attemptedContexts: none ? 0 : 18},
-          chapterReview: {completedSessions: none ? 0 : 5}, evidence: {exactSessions: none ? 0 : 20},
+          chapterReview: {completedSessions: none ? 0 : 5}, ...(w.oldService ? {} : figures(body, none)), evidence: {exactSessions: none ? 0 : 20},
           evidenceGroups: none ? [] : [group('diagnostic', 'U1', '01'), group('diagnostic', 'U2', '10'), group('practice', 'U2', '11'), group('mastery_check', 'U2', '12')]}};
     };
     const respond = (name, body) => {
@@ -163,17 +172,18 @@ async function open(t, path, state = world(), {width = 1280, scale = 100} = {}) 
 const menu = (page, name) => page.locator('.hm-role-nav').getByRole('link', {name, exact: true});
 const fits = async (page, label) => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${label}: no sideways scrolling`);
 
-test('Home shows what needs attention and four numbers that lead to their pages', async t => {
+test('Home shows what needs attention and the activity of the week, and four numbers that lead to their pages', async t => {
   const {page, errors} = await open(t, 'school-admin.html');
   await expect(page.getByRole('heading', {level: 1})).toHaveText(['Դպրոց Մեկ']);
   const todo = page.getByTestId('school-home-todo');
-  await expect(todo.getByRole('listitem')).toHaveCount(2);
+  // An expired invitation, a teacher to decide about, and a class whose activity has dropped.
+  await expect(todo.getByRole('listitem')).toHaveCount(3);
   await expect(todo).toContainText('expired@example.test');
   await expect(todo.getByRole('link', {name: 'Բացել ուսուցչի էջը'})).toHaveAttribute('href', './school-teacher.html?school=s1&membership=t2');
   const today = page.getByTestId('school-home-today');
   await expect(today.getByRole('link', {name: /^2\s*Ուսուցիչներ\s*1 սպասվող հրավեր$/})).toBeVisible();
   await expect(today.getByRole('link', {name: /^2\s*Դասարաններ$/})).toBeVisible();
-  await expect(today.getByRole('link', {name: /^61 \/ 84/})).toHaveAttribute('href', '#resultsPanel');
+  await expect(today.getByRole('link', {name: /^84/})).toHaveAttribute('href', '#pupilsPanel');
   await expect(page.getByTestId('school-home-problem')).toBeHidden();
   await expect(page.getByTestId('school-home-steps')).toBeHidden();
   assert.deepEqual(errors, []);
@@ -188,7 +198,7 @@ test('a part that fails to load is named, is never shown as zero or ready, and c
   await expect(page.locator('#overviewYear')).toHaveText('—');
   await expect(page.locator('#overviewYearNote')).toHaveText('չբեռնվեց');
   await expect(page.locator('#overviewTeachersNote')).toHaveText('հրավերները չբեռնվեցին');
-  await expect(page.locator('#overviewParticipation')).toHaveText('61 / 84');
+  await expect(page.locator('#overviewActive')).toHaveText('58 / 84');
   await expect(page.getByTestId('school-home-todo')).toBeHidden();
   await page.evaluate(() => { window.__w.fail = []; });
   await problem.getByRole('button', {name: 'Կրկին փորձել'}).click();
@@ -557,27 +567,128 @@ test('a failed teacher page offers another try, while an unknown teacher does no
   assert.deepEqual([...errors, ...other.errors], []);
 });
 
-test('Results lead with the latest chapter, and filtering them does not change Home', async t => {
+test('Results count the pupils who passed in one way, and filtering them does not change Home', async t => {
   const {page, errors, calls} = await open(t, 'school-admin.html#resultsPanel');
-  const row = page.getByTestId('school-result-row');
-  await expect(row).toHaveCount(1);
-  await expect(row.getByRole('rowheader')).toContainText('Գլուխ II');
-  await expect(row).toContainText('5 / 8 անցած');
-  await expect(row.getByRole('link', {name: 'Ուսուցիչ Ա', exact: true})).toHaveAttribute('href', './school-teacher.html?school=s1&membership=t1');
-  await expect(page.locator('#analyticsMetrics')).toContainText('Աշակերտը հաշվվում է ամեն դասարանում առանձին');
-  const results = page.getByTestId('school-results');
-  await results.locator('summary').click();
-  await expect(results.locator('details')).toContainText('Գլուխ I');
-  await expect(page.locator('#analyticsMastery')).toHaveText('11 / 18');
-  await page.getByText('Ընտրել տարի, առարկա կամ դասարան').click();
+  const rows = page.getByTestId('school-result-row'), first = rows.filter({hasText: '7Ա'});
+  await expect(rows).toHaveCount(2);
+  await expect(first.getByRole('cell')).toHaveText(['11 / 24', '5 / 24'], {useInnerText: true});
+  // Nobody of this class has opened the second chapter; in the first one nobody has passed yet.
+  await expect(rows.filter({hasText: '7Բ'}).getByRole('cell')).toHaveText(['0 / 25', '—'], {useInnerText: true});
+  await expect(first.getByRole('link', {name: 'Ուսուցիչ Ա', exact: true})).toHaveAttribute('href', './school-teacher.html?school=s1&membership=t1');
+  // The total is the sum of the grid, not a count of attempts.
+  await expect(page.locator('#analyticsMastery')).toHaveText('16 / 26');
+  await expect(page.locator('#analyticsMetrics')).toContainText('աշակերտը հաշվվում է ամեն դասարանում առանձին');
   await page.locator('#analyticsClassFilter').selectOption('c1');
   await expect(page.locator('#analyticsParticipation')).toHaveText('7 / 20');
+  await expect(page.locator('#analyticsMastery')).toHaveText('16 / 22');
   await expect(page.locator('#analyticsScope')).toContainText('7Ա');
-  await expect(row.getByRole('link')).toHaveCount(1);
-  assert.equal((await calls('get-school-admin-overview')).length, 1, 'teachers of classes are read once');
+  await expect(rows).toHaveCount(1);
+  assert.equal((await calls('get-school-admin-overview')).length, 0, 'the list of pupils is not read for the results');
   // Return without loading the page again, as Back does.
   await page.evaluate(() => { location.hash = ''; });
-  await expect(page.locator('#overviewParticipation')).toHaveText('61 / 84');
+  await expect(page.locator('#overviewActive')).toHaveText('58 / 84');
+  await expect(page.getByTestId('school-home-class')).toHaveCount(2);
+  assert.deepEqual(errors, []);
+});
+
+test('Home puts the least active class first and names a class whose activity has dropped', async t => {
+  const {page, errors} = await open(t, 'school-admin.html'), rows = page.getByTestId('school-home-class');
+  await expect(page.getByTestId('school-home-activity')).toContainText('նախորդ 7 օրում՝ 49');
+  await expect(page.getByTestId('school-home-weeks').getByRole('listitem')).toHaveCount(8);
+  await expect(page.getByTestId('school-home-weeks').getByRole('listitem').last()).toContainText('58 աշակերտ');
+  await expect(rows.getByRole('rowheader')).toContainText(['7Բ', '7Ա']);
+  await expect(rows.first()).toContainText('5 / 23');
+  await expect(rows.first()).toContainText('Ակտիվությունը նվազել է');
+  await expect(rows.last()).not.toContainText('նվազել');
+  await expect(rows.last()).toContainText('Գլուխ II');
+  const task = page.getByTestId('school-home-todo').getByRole('listitem').filter({hasText: '7Բ. ակտիվությունը նվազել է'});
+  await expect(task).toContainText('վերջին 7 օրում աշխատել են՝ 5 / 23, նախորդ 7 օրում՝ 8');
+  await task.getByRole('link', {name: 'Բացել դասարանը'}).click();
+  await expect(page.getByRole('heading', {level: 1})).toHaveText(['7Բ']);
+  assert.deepEqual(errors, []);
+});
+
+test('a class has its own page with an address, a way back, and every chapter even after filtering', async t => {
+  const {page, errors} = await open(t, 'school-admin.html#class=c1/p1'), body = page.getByTestId('school-class-page');
+  const chapters = page.getByTestId('school-class-chapter');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText(['7Ա']);
+  await expect(body).toContainText('Առարկա Ա · 7-րդ դասարան · 24 աշակերտ');
+  await expect(body).toContainText('Վերջին 7 օրում աշխատել են՝ 18 / 24');
+  await expect(body.getByRole('link', {name: 'Ուսուցիչ Ա'})).toHaveAttribute('href', './school-teacher.html?school=s1&membership=t1');
+  await expect(chapters.first()).toContainText('22 / 24');
+  await expect(chapters.first()).toContainText('11 / 24');
+  await expect(menu(page, 'Արդյունքներ')).toHaveAttribute('aria-current', 'page');
+  await body.getByRole('link', {name: '‹ Արդյունքներ'}).click();
+  await page.locator('#analyticsClassFilter').selectOption('c1');
+  await expect(page.getByTestId('school-result-row')).toHaveCount(1);
+  await page.evaluate(() => { location.hash = '#class=c2/p1'; });
+  await expect(body).toContainText('Հիմա՝ 23 աշակերտ, տարվա ընթացքում՝ 25');
+  await expect(chapters).toHaveCount(1);
+  await page.evaluate(() => { location.hash = '#class=gone/p1'; });
+  await expect(page.locator('#classMessage')).toContainText('չեն գտնվել');
+  await expect(page.locator('#classBody')).toBeHidden();
+  assert.deepEqual(errors, []);
+});
+
+test('a pupil leaving the school refreshes the figures of Home, Teachers and the class page, even after filtering', async t => {
+  const {page, errors} = await open(t, 'school-admin.html#resultsPanel', schoolWithPupils());
+  await page.locator('#analyticsClassFilter').selectOption('c1');
+  await expect(page.getByTestId('school-result-row')).toHaveCount(1);
+  await menu(page, 'Աշակերտներ').click();
+  await page.getByRole('button', {name: 'Փոխել՝ Անի Օրինակ'}).click();
+  const editor = page.getByTestId('pupil-editor');
+  await page.evaluate(() => { window.__w.weeks = [18, 17, 19, 20, 18, 19, 17, 13]; });
+  await editor.getByRole('button', {name: 'Հեռացել է դպրոցից'}).click();
+  await editor.locator('button.danger-ghost').click();
+  await expect(editor).toBeHidden();
+  await page.evaluate(() => { location.hash = '#class=c1/p1'; });
+  await expect(page.getByTestId('school-class-page')).toContainText('Վերջին 7 օրում աշխատել են՝ 13 / 24');
+  await page.evaluate(() => { location.hash = '#teachersPanel'; });
+  await expect(page.getByTestId('school-teacher-row').filter({hasText: 'Ուսուցիչ Ա'})).toContainText('18 / 47');
+  assert.deepEqual(errors, []);
+});
+
+test('without class figures the pages say so and show no zeros', async t => {
+  const {page, errors} = await open(t, 'school-admin.html', Object.assign(world(), {oldService: true}));
+  await expect(page.locator('#overviewActive')).toHaveText('—');
+  await expect(page.locator('#overviewActiveNote')).toContainText('հասանելի չեն');
+  await expect(page.getByTestId('school-home-classes')).toBeHidden();
+  await menu(page, 'Արդյունքներ').click();
+  await expect(page.getByTestId('school-results')).toContainText('հասանելի չեն');
+  await expect(page.locator('#analyticsMastery')).toHaveText('11 / 18');
+  await menu(page, 'Ուսուցիչներ').click();
+  await expect(page.getByTestId('school-teacher-row').first()).toContainText('7Ա');
+  await expect(page.getByTestId('school-teacher-row').first()).not.toContainText(' / ');
+  assert.deepEqual(errors, []);
+});
+
+test('a teacher row names the open classes and adds up their active pupils', async t => {
+  const {page, errors} = await open(t, 'school-admin.html#teachersPanel'), row = page.getByTestId('school-teacher-row').filter({hasText: 'Ուսուցիչ Ա'});
+  await expect(row).toContainText('7Ա');
+  await expect(row).toContainText('7Բ');
+  await expect(row).not.toContainText('6Ա');
+  await expect(row).toContainText('23 / 47');
+  assert.deepEqual(errors, []);
+});
+
+test('pupils stand in one list that a class or a name makes shorter', async t => {
+  const state = schoolWithPupils();
+  for (let index = 1; index <= 40; index++) state.pupils.push(pupil(`x${index}`, `Լրացուցիչ ${index}`, 'g7', 'Գ'));
+  const {page, errors} = await open(t, 'school-admin.html#pupilsPanel', state, {width: 390}), rows = page.getByTestId('pupil-row'), classes = page.getByTestId('pupils-classes');
+  await expect(rows).toHaveCount(30);
+  await expect(page.getByTestId('pupils-list')).toContainText('Ցուցադրված է՝ 30 / 44');
+  await page.getByRole('button', {name: 'Ցույց տալ ևս 14'}).click();
+  await expect(rows).toHaveCount(44);
+  await expect(rows.nth(30).getByRole('button')).toBeFocused();
+  await classes.getByRole('button', {name: '7Ա · 2'}).click();
+  await expect(rows).toHaveCount(2);
+  await expect(classes.getByRole('button', {name: '7Ա · 2'})).toHaveAttribute('aria-pressed', 'true');
+  await expect(classes.getByRole('button', {name: '7Ա · 2'})).toBeFocused();
+  await classes.getByRole('button', {name: /Բոլորը/}).click();
+  await page.locator('#pupilsSearch').fill('Գայանե');
+  await expect(rows).toHaveCount(1);
+  await expect(rows).toContainText('7Բ');
+  await fits(page, 'pupils');
   assert.deepEqual(errors, []);
 });
 
@@ -617,7 +728,7 @@ test('Home names the open classes without students and leads to their teacher', 
   await expect(item).toContainText('1 դասարան դեռ աշակերտ չունի');
   await expect(item).toContainText('7Բ · Ուսուցիչ Ա։ Աշակերտներին կարող է ավելացնել ուսուցիչը։');
   await expect(item.getByRole('link', {name: 'Բացել ուսուցչի էջը'})).toHaveAttribute('href', './school-teacher.html?school=s1&membership=t1');
-  await expect(page.locator('#overviewParticipation')).toHaveText('61 / 84');
+  await expect(page.locator('#overviewActive')).toHaveText('58 / 84');
   assert.equal((await calls('get-school-admin-overview')).length, 1, 'asked once');
   assert.deepEqual(errors, []);
 });
@@ -650,30 +761,26 @@ test('Home keeps its other reminders when there is no year or no class to look i
   assert.deepEqual([...first.errors, ...second.errors], []);
 });
 
-test('results stay complete when the teachers of the classes cannot be read, and Home says nothing it does not know', async t => {
+test('results stay complete when the lists of pupils cannot be read, and Home says nothing it does not know', async t => {
   const state = world();
   state.fail = ['get-school-admin-overview'];
   const {page, errors, calls} = await open(t, 'school-admin.html', state);
-  await expect(page.locator('#overviewParticipation')).toHaveText('61 / 84');
+  await expect(page.locator('#overviewActive')).toHaveText('58 / 84');
   await expect.poll(async () => (await calls('get-school-admin-overview')).length).toBe(1);
   await expect(page.getByTestId('school-home-todo')).not.toContainText('աշակերտ չունի');
   await menu(page, 'Արդյունքներ').click();
-  const row = page.getByTestId('school-result-row');
-  await expect(row).toContainText('5 / 8 անցած');
-  await expect.poll(async () => (await calls('get-school-admin-overview')).length).toBe(2);
-  await expect(row.getByRole('link')).toHaveCount(0);
-  await expect(page.locator('#analyticsMessage')).toBeEmpty();
-  await page.evaluate(() => { window.__w.fail = []; location.hash = '#teachersPanel'; });
-  await menu(page, 'Արդյունքներ').click();
+  const row = page.getByTestId('school-result-row').first();
+  await expect(row).toContainText('11 / 24');
   await expect(row.getByRole('link', {name: 'Ուսուցիչ Ա', exact: true})).toBeVisible();
+  await expect(page.locator('#analyticsMessage')).toBeEmpty();
   assert.deepEqual(errors, []);
 });
 
 test('on a phone each result keeps to one line and a long subject name is not cut', async t => {
   const {page, errors} = await open(t, 'school-admin.html#resultsPanel', world(), {width: 390});
-  const cells = page.getByTestId('school-result-row').getByRole('cell');
-  await expect(cells).toHaveCount(3);
-  for (const cell of await cells.all()) assert.ok((await cell.boundingBox()).height < 32, 'one line');
+  const cells = page.locator('.sa-heat');
+  await expect(cells).toHaveCount(4);
+  for (const cell of await cells.all()) assert.ok((await cell.boundingBox()).height < 56, 'one line');
   await page.goto(`${origin}/school-teacher.html?school=s1&membership=t1`);
   const form = page.getByTestId('teacher-subject-form'), select = await form.getByRole('combobox').boundingBox(), button = await form.getByRole('button').boundingBox();
   assert.ok(select.width > 300 && button.y >= select.y + select.height, 'the list has the full width, with the button below');
@@ -689,12 +796,12 @@ test('the skip link keeps the chosen section open', async t => {
   await expect(page.locator('#teachersPanel')).toBeVisible();
 });
 
-for (const path of ['school-admin.html#teachersPanel', 'school-teacher.html?school=s1&membership=t1']) test(`signing out clears school data from ${path.split(/[?#]/)[0]}`, async t => {
+for (const path of ['school-admin.html#teachersPanel', 'school-admin.html#class=c1/p1', 'school-teacher.html?school=s1&membership=t1']) test(`signing out clears school data from ${path}`, async t => {
   const {page, errors} = await open(t, path);
   await expect(page.locator('main')).toContainText('Ուսուցիչ Ա');
   await page.evaluate(() => { for (const listener of window.__auth) listener('SIGNED_OUT', null); });
   const text = await page.locator('main').evaluate(element => element.textContent);
-  for (const secret of ['Ուսուցիչ Ա', 'Դպրոց Մեկ', '7Ա', '@example.test']) assert.ok(!text.includes(secret), `${secret} is gone`);
+  for (const secret of ['Ուսուցիչ Ա', 'Դպրոց Մեկ', '7Ա', '@example.test', ' / 24', '58 / 84']) assert.ok(!text.includes(secret), `${secret} is gone`);
   assert.deepEqual(errors, []);
 });
 
@@ -848,8 +955,8 @@ test('this year: change a class, end access after a second step, and move a pupi
   await editor.getByRole('button', {name: 'Պահպանել'}).click();
   await expect(page.locator('#pupilsMessage')).toHaveText('Անի Օրինակ․ դասարանը պահպանված է։');
 
-  await expect(page.getByTestId('pupils-group').filter({hasText: 'Անի'}).locator('summary')).toHaveText('7Բ · 2 աշակերտ');
-  if (!await line('Անի').isVisible()) await page.getByTestId('pupils-group').filter({hasText: 'Անի'}).locator('summary').click();
+  await expect(line('Անի')).toContainText('7Բ');
+  await expect(page.getByTestId('pupils-classes').getByRole('button', {name: '7Բ · 2'})).toBeVisible();
   await line('Անի').getByRole('button').click();
   await editor.getByRole('button', {name: 'Տեղափոխել այլ դպրոց'}).click();
   await editor.getByLabel('Մյուս դպրոցի կոդը').fill('CODE-2');
@@ -882,7 +989,7 @@ test('a pupil from another school arrives only with its code, and sign-out leave
   await offer.getByLabel('Տեղափոխության կոդ').fill('FGHIJ-67890');
   await offer.getByRole('button', {name: 'Ընդունել աշակերտին'}).click();
   await expect(page.locator('#pupilsMessage')).toContainText('Նոր Աշակերտ․ աշակերտն ընդունված է։');
-  await expect(page.getByTestId('pupils-group').first()).toContainText('Դասարանը նշված չէ');
+  await expect(page.getByTestId('pupil-row').first()).toContainText('Դասարանը նշված չէ');
   await expect(page.getByTestId('school-transfers')).toBeHidden();
   assert.equal((await calls('manage-school-academic-year', 'accept_transfer')).length, 2);
   await page.evaluate(() => { for (const listener of window.__auth) listener('SIGNED_OUT', null); });
