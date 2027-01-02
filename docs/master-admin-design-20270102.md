@@ -1,6 +1,6 @@
 # Master admin pages: new design and participation totals — 2 January 2027
 
-**Status:** server side live and PR 672 merged on 2 January 2027; the domains do not serve the new pages yet (see [Release](#release)). John approved the drawings, asked for all seven items and approved the full release on 2 January 2027.
+**Status:** live since 2 January 2027, 11:32 UTC (see [Release](#release)). John approved the drawings, asked for all seven items and approved the full release on 2 January 2027.
 
 ## What changes
 
@@ -55,8 +55,9 @@ PR 670 was merged into `main` while this one was open and gave both admins one g
 | Database | `platform-learning-1` installed at 10:38, migration `20270102103845`. Read back: the function body equals the repository; only `postgres` and `service_role` may call it. A test read returned totals for the platform and both schools |
 | Functions | `get-admin-dashboard` version 10 to 11, bundle `3232eaad3450…`; `get-school-performance-analytics` version 14 to 15, bundle `8deb94051d70…`; `verify_jwt` on for both. Before the deploy the live files matched `main`; after it all ten files matched the branch. A preflight request reached each function; an unsigned POST was refused with 401 |
 | Merge | [PR 672](https://github.com/johnvanesyan-arch/HaiEdu/pull/672), `618c0ef8`, 10:43. `main` had not moved and no workflow was running or queued on it |
-| `main` checks | CI run 53286294651 is still running |
-| Domains | Waiting: at 10:45 both domains still served `c66c641b` |
+| `main` checks | CI run 53286294651 passed, including `Platform release checks`, at 11:26 |
+| Domains | `haiedu.am` and `www.haiedu.am` serve `618c0ef8` from 11:32, deployment `dpl_HSGu9rfNGscagGqUFFeief3tf6Q3`. The scripts and styles of the live Home, curriculum-change and school admin pages equal the committed build |
+| Manual build | Vercel listed no build for the merge commit in the 48 minutes after the merge; the cause is not known. John approved starting one production build of `618c0ef8` by hand ("Start the build"). The domains were then assigned by Vercel, not promoted by hand |
 | Production QA | Not run (paused by owner) |
 | Supabase logs | No reads |
 
