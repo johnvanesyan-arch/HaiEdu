@@ -7,7 +7,7 @@ Use the [status register](project-status.md) to check whether a later decision s
 ## Dated updates
 
 <!-- design-framework-20270102 -->
-**2 January 2027 UTC — [Design framework for all pages](design-framework.md).** **Built, not released; waiting for John's acceptance.** One set of rules, shared styles and a visual guide for every role, and a check that stops new differences between pages. No page uses it yet, so nothing changes for users. The pupil home with the climb is proposed as the first page. Production QA not run (paused by owner). Owner usability acceptance: not given.
+**2 January 2027 UTC — [Design framework for all pages](design-framework.md).** **Built, not released.** John accepted version 1; the seven additions in version 1.1 wait for his look. One set of rules, shared styles and a visual guide for every role, and a check that stops new differences between pages. No page uses it yet. The class page's assignments tab is renamed «Առաջադրանքներ». The pupil home with the climb is proposed as the first page. Production QA not run (paused by owner). Owner usability acceptance: not given.
 
 <!-- teacher-screen-release-20261224 -->
 <!-- teacher-pupil-details-20270102 -->

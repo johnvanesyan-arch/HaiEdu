@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 
-const tabs = {students:'Աշակերտներ', skills:'Հմտություններ', assignments:'Հանձնարարություններ', invites:'Հրավերներ'};
+const tabs = {students:'Աշակերտներ', skills:'Հմտություններ', assignments:'Առաջադրանքներ', invites:'Հրավերներ'};
 
 // Exercise the same visible class controls as a person. Never reveal a panel
 // with script, click a hidden duplicate, or replace this journey with a URL.

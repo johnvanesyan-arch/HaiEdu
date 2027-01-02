@@ -12,7 +12,7 @@ async function fixture(t,{duplicate=false,blocked=false}={}) {
   await page.setContent(`<div data-testid="teacher-class-tabs">
     <button role="tab" aria-selected="true" data-tab="students">Աշակերտներ</button>
     <button role="tab" aria-selected="false" data-tab="skills">Հմտություններ</button>
-    <button role="tab" aria-selected="false" data-tab="assignments">Հանձնարարություններ</button>
+    <button role="tab" aria-selected="false" data-tab="assignments">Առաջադրանքներ</button>
     <button role="tab" aria-selected="false" data-tab="invites">Հրավերներ</button>
     ${duplicate?'<button role="tab" aria-selected="false">Հմտություններ</button>':''}
     <div hidden><button role="tab">Հմտություններ</button></div>

@@ -41,7 +41,7 @@ export function mountTeacherClassWorkspace({ document: doc, klass, client, actor
   host.classList.add('teacher-class-workspace-active');
   byId('teacherClassDetailTitle').textContent = klass.name;
   const root = doc.createElement('div'); root.className = 'teacher-class-workspace';
-  const tabs = [['students', 'Աշակերտներ'], ['skills', 'Հմտություններ'], ['assignments', 'Հանձնարարություններ'], ['invites', 'Հրավերներ']];
+  const tabs = [['students', 'Աշակերտներ'], ['skills', 'Հմտություններ'], ['assignments', 'Առաջադրանքներ'], ['invites', 'Հրավերներ']];
   const inactive = () => students.filter(s => isClassInactive(s, clock)).length;
   const total = students.length, support = students.filter(isSupport).length,
     notStarted = students.filter(s => !s.latestActivityAt).length;

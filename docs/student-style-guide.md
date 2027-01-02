@@ -1,6 +1,6 @@
 # HaiEdu student interface style guide
 
-> **2 January 2027:** the [design framework](design-framework.md) covers all pages and will replace the visual rules below once John accepts it. Until then this guide stays in force for pupil pages.
+> **2 January 2027:** the [design framework](design-framework.md) covers all pages and replaces the visual rules below. Pages not yet moved over still follow this guide.
 
 **Version 1.0 · 27 October 2026 · Asia/Yerevan**  
 **Direction:** Forest green + warm cream, selected by John.  

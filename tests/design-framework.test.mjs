@@ -36,6 +36,6 @@ test('every text pair in the framework has at least 4.5:1 contrast, and control 
   const ratio = (a, b) => { const [x, y] = [luminance(colour(a)), luminance(colour(b))].sort((p, q) => q - p); return (x + .05) / (y + .05); };
   for (const [text, back] of [['ink', 'canvas'], ['ink', 'surface'], ['ink', 'quiet'], ['ink', 'selected'], ['ink', 'attention-bg'], ['ink', 'error-bg'], ['ink', 'success-bg'], ['ink', 'feedback-bg'],
     ['muted', 'canvas'], ['muted', 'surface'], ['muted', 'quiet'], ['accent', 'surface'], ['accent', 'canvas'], ['accent', 'selected'], ['surface', 'accent'], ['surface', 'hover'], ['hero-ink', 'hero'], ['hero-muted', 'hero'],
-    ['success', 'success-bg'], ['attention', 'attention-bg'], ['error', 'error-bg'], ['error', 'surface'], ['feedback', 'feedback-bg']]) assert.ok(ratio(text, back) >= 4.5, `${text} on ${back}: ${ratio(text, back).toFixed(2)}`);
+    ['success', 'success-bg'], ['attention', 'attention-bg'], ['attention', 'surface'], ['attention', 'canvas'], ['surface', 'attention'], ['success', 'surface'], ['success', 'canvas'], ['error', 'canvas'], ['error', 'error-bg'], ['error', 'surface'], ['feedback', 'feedback-bg']]) assert.ok(ratio(text, back) >= 4.5, `${text} on ${back}: ${ratio(text, back).toFixed(2)}`);
   for (const back of ['surface', 'canvas']) assert.ok(ratio('control', back) >= 3, `control on ${back}`);
 });
