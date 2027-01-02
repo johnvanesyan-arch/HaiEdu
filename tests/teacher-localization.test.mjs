@@ -8,9 +8,8 @@ const teacherDashboard = read("supabase/functions/get-teacher-dashboard/index.ts
 const teacherStudent = read("supabase/functions/get-teacher-student/index.ts");
 
 test("teacher Review and Mastery labels are fully learner-facing Armenian", () => {
-  assert.match(teacherUi, /Գլխի կրկնության «ուշադրության» շեմերը/);
   assert.match(teacherUi, /Գլխի կրկնության հմտությունների տվյալներ/);
-  assert.match(teacherUi, /Սխալ՝ վերջին յուրացման ստուգման ժամանակ/);
+  assert.match(read("web/teacher-skill-evidence.mjs"), /Սխալ՝ վերջին ստուգման ժամանակ/);
   assert.match(teacherUi, /Վերջին պատասխանների ընդհանուր ճշգրտություն/);
   assert.match(teacherUi, /Ֆիզիկա 7 · Գլուխ I/);
   assert.match(teacherUi, /Բնության ուսումնասիրության ֆիզիկական մեթոդները/);

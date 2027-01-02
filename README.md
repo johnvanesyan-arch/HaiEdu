@@ -10,7 +10,9 @@ The [status register](docs/project-status.md) is the source of truth for deliver
 
 **1 January 2027** — [School admin pages](docs/school-admin-dashboard-20270101.md): pupil activity, a grid of class results, a page for each class and compact lists. Built, not released.
 
-**1 January 2027** — [Results, past work and the next unit](docs/results-and-past-work-20270101.md): clearer results after a final check and a button to the next unit. Built, not released.
+**1 January 2027** — [The teacher's pupil page after a final check](docs/teacher-pupil-page-20270101.md): skill names, real status and a clear next step. Built, not released.
+
+**1 January 2027** — [Results, past work and the next unit](docs/results-and-past-work-20270101.md): clearer results after a final check and a button to the next unit. Live.
 
 **1 January 2027** — [Unit numbers and what the final check still needs](docs/unit-numbers-and-needed-skills-20270101.md): units carry the book's number, and the pupil sees which skills to practise. Live.
 

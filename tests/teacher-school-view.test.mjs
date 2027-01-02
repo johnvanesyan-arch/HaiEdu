@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  supportEvidence, answeredBeforeCheck, schoolNextStep, pupilNextStep, activeWorkProgress,
+  supportEvidence, reviewSkillsMarkup, answeredBeforeCheck, schoolNextStep, pupilNextStep, activeWorkProgress,
   recentAccuracySummary, schoolSkillCardsMarkup, skillAttentionBand, currentSkillResult, classSkillOverview, workKindLabel,
 } from '../web/teacher-skill-evidence.mjs';
 import { schoolCheckResultMarkup, schoolCheckPercent, schoolAttemptMarkup, matchedCheckCounts, assessmentResultMarkup } from '../web/assessment-reporting.mjs';
@@ -103,10 +103,26 @@ test('panel skills: support is open and weakest first, the rest are folded, and 
   assert.match(schoolSkillCardsMarkup([row('S01', [], { nameHy: '<script>x</script>' })]), /&lt;script&gt;x/);
 });
 
+test('review table: names, the card\'s own status, help only when used, and no invented status', () => {
+  const rows = [row('S01', [est('needs_support', 'practice', '2027-01-01T10:00:00Z', { percent: 26 })], { nameHy: 'Առաջին' }), row('S02', [est('developing', 'practice', '2027-01-01T10:00:00Z', { percent: 60 })], { nameHy: 'Երկրորդ <b>' }), row('S03', [], { nameHy: 'Երրորդ', evidenceCount: 0 })];
+  const review = (r, extra = {}) => ({ skillId: r?.skillId, code: r?.code ?? 'X-S09', independentCorrect: 1, independentObservations: 2, hintAssistedResponses: 0, failedLatestMastery: false, ...extra });
+  const html = reviewSkillsMarkup([review(rows[0], { failedLatestMastery: true }), review(rows[1], { hintAssistedResponses: 3 }), review(rows[2]), review(null)], rows);
+  const lines = html.match(/<tr role="row" data-testid="review-skill-row">[\s\S]*?<\/tr>/g);
+  assert.equal(lines.length, 4);
+  assert.match(lines[0], /Առաջին[\s\S]*1 \/ 2[\s\S]*Այո[\s\S]*school-pill needs_support">Աջակցություն է պետք · 26%/);
+  assert.doesNotMatch(lines[0], /օգնությամբ/);
+  assert.match(lines[1], /Երկրորդ &lt;b&gt;[\s\S]*օգնությամբ՝ 3[\s\S]*Ոչ[\s\S]*Զարգացող · 60%/);
+  assert.doesNotMatch(lines[2] + lines[3], /school-pill/); assert.match(lines[2], /Տվյալ դեռ չկա/); assert.match(lines[3], /X-S09/);
+  assert.doesNotMatch(html, /Շեմերը/);
+  assert.match(reviewSkillsMarkup([], rows), /բավարար տվյալ դեռ չկա/);
+  assert.match(reviewSkillsMarkup(undefined, undefined), /բավարար տվյալ դեռ չկա/);
+});
+
 test('next step: school-only texts for class-based actions; every other action keeps the server text', () => {
   assert.equal(schoolNextStep({ action: 'mastery_check_retry', messageHy: 'server' }), 'Այս դասարանում ավարտվել է գլխի պարտադիր կրկնություն։');
   assert.equal(schoolNextStep({ action: 'review_chapter', messageHy: 'server' }), 'Առաջարկվում է կրկնել գլուխը։');
-  for (const action of ['unit_complete', 'practice_skill', 'monitor', 'finish_active_session'])
+  assert.equal(schoolNextStep({ action: 'unit_complete', messageHy: 'server' }), 'Ստուգումը հանձնված է։');
+  for (const action of ['practice_skill', 'monitor', 'finish_active_session'])
     assert.equal(schoolNextStep({ action, messageHy: `server ${action}` }), `server ${action}`);
   assert.equal(schoolNextStep(null), null);
   assert.equal(activeWorkProgress({ mode: 'practice', answered_count: 3, planned_item_count: 8 }), 'Վարժությունն ընթացքի մեջ է · պատասխանել է 8 հարցից 3-ին');
