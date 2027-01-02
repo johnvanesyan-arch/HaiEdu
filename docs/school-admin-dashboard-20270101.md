@@ -1,6 +1,6 @@
 # School admin pages: activity, class results and compact lists — 1 January 2027
 
-**Status:** built, not released. John approved items 1 to 5 of the proposal on 1 January 2027. Item 6, skills by need of support on the class page, is not approved and not built. The Edge Function deploy and the merge need their own approval.
+**Status:** live since 2 January 2027; see [Release](#release). John approved items 1 to 5 of the proposal on 1 January 2027. Item 6, skills by need of support on the class page, is not approved and not built. John approved the Edge Function deploy and the merge separately.
 
 ## Why
 
@@ -34,7 +34,7 @@ Planning the next year keeps its form and its Save buttons. Scores, pass marks, 
 - **Dropped activity (assumption, not calibrated):** at least 5 pupils, a usual level of at least 3 over the four windows before, and now under 60% of it. Nothing is flagged when the whole school drops by the same rule, as in holidays.
 - **No result** is «—», never 0. Subjects are not compared, and no class is ranked by results.
 
-## Server change, not deployed
+## Server change
 
 `supabase/functions/_shared/school-performance-analytics.ts` adds `analytics.activity` and `analytics.classes` to the reply of `get-school-performance-analytics`, the only function that imports it. Existing fields and authorization are unchanged. The reply still holds no pupil names, emails or ids. There is no database change.
 
@@ -68,10 +68,27 @@ This is shared core. It reads programmes, releases and chapter order, and holds 
 
 **Merge with `main` on 2 January:** the branch includes PR 669. After the merge 706 tests of the school, teacher, master admin and wording areas passed locally; CI runs the full suites on the merged code.
 
+## Release
+
+2 January 2027, times in UTC.
+
+| Step | Evidence |
+|---|---|
+| Approval | John: deploy the function once all checks pass, merge PR 670 once it is deployed, and release PR 670 before PR 671 |
+| PR checks | All required checks, including `Platform release checks`, passed on `9601740` |
+| Function | `get-school-performance-analytics` version 13 to 14, `verify_jwt` on, bundle `f4cffb75e1a8…`. Before the deploy the live files matched `main`. After it all five files matched the branch. A preflight request reached the function; an unsigned POST was refused with 401 |
+| Merge | [PR 670](https://github.com/johnvanesyan-arch/HaiEdu/pull/670), `4b3e4b0`. `main` had not moved and no workflow was running or queued on it |
+| `main` checks | CI run 53263766608 passed, including `Platform release checks` |
+| Domains | `haiedu.am` and `www.haiedu.am` served `4b3e4b0` from 07:46, deployment `dpl_F35LBGKGNFjZxW1w1TSox4Kx6wk2`, with the new school admin files. Assigned by Vercel, not promoted by hand |
+| Production QA | Not run (paused by owner) |
+| Supabase logs | No reads |
+
+Not done: a signed-in check of the new pages, and a check of the new figures against real school data.
+
 ## Affected production QA
 
 Scripts updated: Sprint 14D analytics (the filters are no longer folded) and the local staging dashboard checks. Neither was run against a live site.
 
-Affected suites: directly, Sprint 14D analytics and Sprint 14 actions. The shared navigation file `web/role-layout.js` also changed, with one rule for class addresses, so the other suites that load it are affected in principle: mobile browser, teacher feedback, resource assignments, the Chapter read checks and the English Unit 1 to 3 read checks. Recommended after the release: a manual run of Sprint 14D analytics only. Production QA not run (paused by owner).
+Affected suites: directly, Sprint 14D analytics and Sprint 14 actions. The shared navigation file `web/role-layout.js` also changed, with one rule for class addresses, so the other suites that load it are affected in principle: mobile browser, teacher feedback, resource assignments, the Chapter read checks and the English Unit 1 to 3 read checks. Recommended: a manual run of Sprint 14D analytics only. Production QA not run (paused by owner).
 
 Owner usability acceptance: not given.
