@@ -41,6 +41,6 @@ None needs a change: no production QA script reads the changed table, note or wo
 - CI finding on PR 669, fixed: the signed-in Mastery journey compared the page with the server's old next-step sentence. It now expects the approved wording and also checks the skill-name table; it passes locally with the real database functions.
 - New unit test for the table, including skills without a result, missing skills and unsafe text.
 - All 2,433 unit tests and 1,508 browser tests pass locally, and so do the browser-QA trigger, syntax and generated-file checks.
-- A signed-in check on the live site is not done.
+- The agent did not check the live site signed in; John did (see the end of this record).
 
-Owner usability acceptance: not given.
+Owner usability acceptance: given for «Հաջորդ քայլը». John sent a screenshot of the live page as the test teacher on 2 January 2027: "seems like works as planned". Not given for the review table, which the screenshot does not show.
